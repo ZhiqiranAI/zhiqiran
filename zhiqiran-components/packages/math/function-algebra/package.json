@@ -1,0 +1,38 @@
+{
+  "name": "@zhiqiran/function-algebra",
+  "version": "0.1.0",
+  "private": false,
+  "description": "函数与代数组件包。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "pnpm --dir ../../.. --filter @zhiqiran/canvas-core --filter @zhiqiran/protocol --filter @zhiqiran/shared-types build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/math/function-algebra/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/canvas-core": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/shared-types": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

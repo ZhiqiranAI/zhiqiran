@@ -1,0 +1,29 @@
+{
+  "name": "@zhiqiran/db-schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./manifest": "./manifest.ts",
+    "./scripts/apply-migrations": "./scripts/apply-migrations.ts",
+    "./scripts/status-migrations": "./scripts/status-migrations.ts"
+  },
+  "files": ["index.ts", "manifest.ts", "migrations", "scripts", "seed"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "migrations:apply": "tsx scripts/apply-migrations.ts",
+    "migrations:status": "tsx scripts/status-migrations.ts",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.6"
+  }
+}

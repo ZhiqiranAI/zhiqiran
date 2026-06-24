@@ -1,0 +1,34 @@
+{
+  "name": "@zhiqiran/formula-editor-lite",
+  "version": "0.1.0",
+  "private": false,
+  "description": "FormulaEditorLite 包模板。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/rendering/formula-editor-lite/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/formula-engine": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*",
+    "react": "^19.1.0"
+  }
+}

@@ -1,0 +1,27 @@
+import { TEACHING_ASSIST_COMMAND_TYPES } from "../constants/command-types";
+export const TEACHING_ASSIST_COMMAND_MAP = {
+    addAnnotation: TEACHING_ASSIST_COMMAND_TYPES.addAnnotation,
+    moveAnnotation: TEACHING_ASSIST_COMMAND_TYPES.moveAnnotation,
+    updateAnnotationText: TEACHING_ASSIST_COMMAND_TYPES.updateAnnotationText,
+    removeAnnotation: TEACHING_ASSIST_COMMAND_TYPES.removeAnnotation,
+    highlightElement: TEACHING_ASSIST_COMMAND_TYPES.highlightElement,
+    traceElement: TEACHING_ASSIST_COMMAND_TYPES.traceElement,
+    flashElement: TEACHING_ASSIST_COMMAND_TYPES.flashElement,
+    clearHighlight: TEACHING_ASSIST_COMMAND_TYPES.clearHighlight,
+    showHintBubble: TEACHING_ASSIST_COMMAND_TYPES.showHintBubble,
+    updateHintBubble: TEACHING_ASSIST_COMMAND_TYPES.updateHintBubble,
+    dismissHintBubble: TEACHING_ASSIST_COMMAND_TYPES.dismissHintBubble,
+    appendStep: TEACHING_ASSIST_COMMAND_TYPES.appendStep,
+    highlightStep: TEACHING_ASSIST_COMMAND_TYPES.highlightStep,
+    collapseStep: TEACHING_ASSIST_COMMAND_TYPES.collapseStep,
+    replaySteps: TEACHING_ASSIST_COMMAND_TYPES.replaySteps,
+    clearSteps: TEACHING_ASSIST_COMMAND_TYPES.clearSteps,
+    showCard: TEACHING_ASSIST_COMMAND_TYPES.showCard,
+    showKnowledgeCard: TEACHING_ASSIST_COMMAND_TYPES.showKnowledgeCard,
+    updateCard: TEACHING_ASSIST_COMMAND_TYPES.updateCard,
+    dismissCard: TEACHING_ASSIST_COMMAND_TYPES.dismissCard,
+    pinCard: TEACHING_ASSIST_COMMAND_TYPES.pinCard,
+    compareViews: TEACHING_ASSIST_COMMAND_TYPES.compareViews,
+    focusOnElement: TEACHING_ASSIST_COMMAND_TYPES.focusOnElement,
+};
+//# sourceMappingURL=teaching-assist-types.js.map

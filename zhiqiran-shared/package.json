@@ -1,0 +1,24 @@
+{
+  "name": "zhiqiran-shared",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "build": "turbo build",
+    "check": "turbo check",
+    "test": "turbo test",
+    "changeset": "changeset",
+    "version:packages": "changeset version",
+    "release:check": "pnpm check && pnpm test && pnpm build",
+    "release:pack": "node ./scripts/release-pack.mjs",
+    "release:manifest": "node ./scripts/write-release-manifest.mjs",
+    "clean": "turbo clean"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "@types/node": "^24.0.1",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.9"
+  }
+}

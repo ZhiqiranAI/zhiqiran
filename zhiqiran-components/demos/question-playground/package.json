@@ -1,0 +1,46 @@
+{
+  "name": "@zhiqiran/question-playground",
+  "version": "0.1.0",
+  "private": false,
+  "description": "题型演示工作台与联调壳层。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../.. exec vitest run --config vitest.config.ts demos/question-playground/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/formula-input-question": "workspace:*",
+    "@zhiqiran/equation-building-question": "workspace:*",
+    "@zhiqiran/fraction-building-question": "workspace:*",
+    "@zhiqiran/free-response-question": "workspace:*",
+    "@zhiqiran/drag-order-question": "workspace:*",
+    "@zhiqiran/geometry-construction-question": "workspace:*",
+    "@zhiqiran/graph-plotting-question": "workspace:*",
+    "@zhiqiran/multiple-choice-question": "workspace:*",
+    "@zhiqiran/numeric-input-question": "workspace:*",
+    "@zhiqiran/number-line-question": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/question-engine": "workspace:*",
+    "@zhiqiran/single-choice-question": "workspace:*",
+    "@zhiqiran/stepwise-solution-question": "workspace:*",
+    "react": "^19.1.0"
+  }
+}

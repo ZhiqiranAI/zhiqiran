@@ -1,0 +1,29 @@
+{
+  "id": "number-line-fixture",
+  "type": "number_line_question",
+  "stem": "在数轴上表示区间",
+  "numberLineConfig": {
+    "range": [0, 10],
+    "tickStep": 1,
+    "showTickLabels": true,
+    "showArrows": true,
+    "showZero": true,
+    "snapToInteger": false,
+    "showIntervals": true,
+    "showDirectionHint": true
+  },
+  "expectedAnswer": [
+    {
+      "id": "interval-1",
+      "type": "interval",
+      "range": [2, 5],
+      "leftEndpointStyle": "closed",
+      "rightEndpointStyle": "open"
+    }
+  ],
+  "referencePoints": [
+    { "id": "ref-1", "type": "point", "value": 3, "label": "参考点" }
+  ],
+  "tolerance": 0.2,
+  "maxAttempts": 2
+}

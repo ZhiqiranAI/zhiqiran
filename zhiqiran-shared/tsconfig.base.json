@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai-command-gateway": ["packages/ai-command-gateway/index.ts"],
+      "@zhiqiran/ai-command-gateway/*": ["packages/ai-command-gateway/*"],
+      "@zhiqiran/db": ["packages/db/index.ts"],
+      "@zhiqiran/db/*": ["packages/db/*"],
+      "@zhiqiran/observability": ["packages/observability/index.ts"],
+      "@zhiqiran/observability/*": ["packages/observability/*"],
+      "@zhiqiran/protocol": ["../zhiqiran-components/packages/core/protocol/src/index.ts"],
+      "@zhiqiran/protocol/*": ["../zhiqiran-components/packages/core/protocol/src/*"]
+    }
+  }
+}

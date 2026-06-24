@@ -1,0 +1,19 @@
+{
+  "extends": "../../../tsconfig.package.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai-command-gateway": ["../../../../zhiqiran-shared/packages/ai-command-gateway/dist/ai-command-gateway/index.d.ts"],
+      "@zhiqiran/observability": ["../../../../zhiqiran-shared/packages/observability/dist/observability/index.d.ts"],
+      "@zhiqiran/observability/memory-audit-logger": ["../../../../zhiqiran-shared/packages/observability/dist/observability/memory-audit-logger.d.ts"],
+      "@zhiqiran/observability/runtime-command-audit": ["../../../../zhiqiran-shared/packages/observability/dist/observability/runtime-command-audit.d.ts"],
+      "@zhiqiran/protocol": ["../../core/protocol/dist/index.d.ts"],
+      "@zhiqiran/runtime-session": ["../../../../zhiqiran-shared/packages/runtime-session/dist/zhiqiran-shared/packages/runtime-session/index.d.ts"]
+    },
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/__tests__/**"]
+}

@@ -1,0 +1,53 @@
+name: zhiqiran-components-release
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: zhiqiran-components-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify components workspace
+        run: pnpm --dir ./zhiqiran-components verify
+
+      - name: Check changesets
+        run: pnpm --dir ./zhiqiran-components release:check
+
+      - name: Pack component artifacts
+        run: pnpm --dir ./zhiqiran-components release:pack
+
+      - name: Write release manifest
+        run: pnpm --dir ./zhiqiran-components release:manifest
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhiqiran-components-release
+          path: |
+            zhiqiran-components/.artifacts/**
+            zhiqiran-components/docs/release/release-manifest.json

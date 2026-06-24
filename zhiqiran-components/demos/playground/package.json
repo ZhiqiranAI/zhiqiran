@@ -1,0 +1,44 @@
+{
+  "name": "@zhiqiran/demo-playground",
+  "version": "0.1.0",
+  "private": false,
+  "description": "画布、函数、几何场景的联调 playground。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "pnpm --dir ../.. --filter @zhiqiran/ai-command-gateway --filter @zhiqiran/component-command-metadata --filter @zhiqiran/observability --filter @zhiqiran/runtime-session --filter @zhiqiran/ai-gateway --filter @zhiqiran/canvas-core --filter @zhiqiran/component-kit --filter @zhiqiran/function-algebra --filter @zhiqiran/geometry-lab --filter @zhiqiran/protocol --filter @zhiqiran/runtime-core --filter @zhiqiran/server-core --filter @zhiqiran/shared-types build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../.. exec vitest run --config vitest.config.ts demos/playground/__tests__/PlaygroundBase.test.ts",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/ai-command-gateway": "workspace:*",
+    "@zhiqiran/ai-gateway": "workspace:*",
+    "@zhiqiran/canvas-core": "workspace:*",
+    "@zhiqiran/component-command-metadata": "workspace:*",
+    "@zhiqiran/component-kit": "workspace:*",
+    "@zhiqiran/function-algebra": "workspace:*",
+    "@zhiqiran/geometry-lab": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/runtime-core": "workspace:*",
+    "@zhiqiran/server-core": "workspace:*",
+    "@zhiqiran/shared-types": "workspace:*",
+    "react": "^19.1.0"
+  }
+}

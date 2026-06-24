@@ -1,0 +1,25 @@
+{
+  "name": "@zhiqiran/upload",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./dedupe": "./dedupe.ts",
+    "./file-meta": "./file-meta.ts",
+    "./hashing": "./hashing.ts",
+    "./mime": "./mime.ts",
+    "./storage-upload": "./storage-upload.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/cloudbase": "workspace:*"
+  }
+}

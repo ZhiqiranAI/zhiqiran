@@ -1,0 +1,33 @@
+{
+  "name": "@zhiqiran/annotation-engine",
+  "version": "0.1.0",
+  "private": false,
+  "description": "AnnotationEngine 正式批注引擎。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/teaching/annotation-engine/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/shared-types": "workspace:*"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "zhiqiranai",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check": "turbo check",
+    "test": "turbo test",
+    "db-schema:migrations:status": "pnpm --filter @zhiqiran/db-schema migrations:status",
+    "db-schema:migrations:apply": "pnpm --filter @zhiqiran/db-schema migrations:apply",
+    "clean": "turbo clean"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}

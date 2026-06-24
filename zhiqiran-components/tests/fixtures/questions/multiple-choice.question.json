@@ -1,0 +1,16 @@
+{
+  "id": "multiple-choice-fixture",
+  "type": "multiple_choice_question",
+  "stem": "选择所有正确选项",
+  "question": "下面哪些数是质数？",
+  "options": [
+    { "id": "a", "label": "A", "text": "2" },
+    { "id": "b", "label": "B", "text": "4" },
+    { "id": "c", "label": "C", "text": "5" }
+  ],
+  "correctOptionIds": ["a", "c"],
+  "maxSelections": 2,
+  "shuffleOptions": false,
+  "feedback": "优先排除偶合数。",
+  "maxAttempts": 2
+}

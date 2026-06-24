@@ -1,0 +1,28 @@
+{
+  "name": "@zhiqiran/observability",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./audit": "./audit.ts",
+    "./logger": "./logger.ts",
+    "./memory-audit-logger": "./memory-audit-logger.ts",
+    "./metrics": "./metrics.ts",
+    "./runtime-command-audit": "./runtime-command-audit.ts",
+    "./tracing": "./tracing.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/ai-command-gateway": "workspace:*",
+    "@zhiqiran/db": "workspace:*",
+    "@zhiqiran/utils": "workspace:*"
+  }
+}

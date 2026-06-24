@@ -1,0 +1,8 @@
+packages:
+  - zhiqiran-shared/packages/*
+  - zhiqiranai/apps/*
+  - zhiqiranai/packages/*
+  - ideatone/apps/*
+  - ideatone/packages/*
+  - zhiqiran-components/packages/*/*
+  - zhiqiran-components/demos/*

@@ -1,0 +1,30 @@
+{
+  "name": "@zhiqiran/ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./config": "./config.ts",
+    "./factory": "./factory.ts",
+    "./retry": "./retry.ts",
+    "./stream-structured": "./stream-structured.ts",
+    "./stream-text": "./stream-text.ts",
+    "./tokens": "./tokens.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/llm-adapters": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/utils": "workspace:*",
+    "server-only": "^0.0.1",
+    "zod": "^4.4.3"
+  }
+}

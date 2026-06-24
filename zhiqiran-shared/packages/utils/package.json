@@ -1,0 +1,26 @@
+{
+  "name": "@zhiqiran/utils",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./cn": "./cn.ts",
+    "./format": "./format.ts",
+    "./request-id": "./request-id.ts",
+    "./safe-json": "./safe-json.ts",
+    "./time": "./time.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.6.0"
+  }
+}

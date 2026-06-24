@@ -1,0 +1,45 @@
+{
+  "name": "@zhiqiran/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./client": "./client.ts",
+    "./policies": "./policies/index.ts",
+    "./policies/ownership-policies.sql": "./policies/ownership-policies.sql.ts",
+    "./policies/rls-shared.sql": "./policies/rls-shared.sql.ts",
+    "./queries": "./queries/index.ts",
+    "./queries/filters": "./queries/filters.ts",
+    "./queries/ownership": "./queries/ownership.ts",
+    "./queries/pagination": "./queries/pagination.ts",
+    "./repositories": "./repositories/index.ts",
+    "./repositories/ai-command-idempotency-repository": "./repositories/ai-command-idempotency-repository.ts",
+    "./repositories/audit-logs-repository": "./repositories/audit-logs-repository.ts",
+    "./repositories/background-jobs-repository": "./repositories/background-jobs-repository.ts",
+    "./repositories/credit-accounts-repository": "./repositories/credit-accounts-repository.ts",
+    "./repositories/credit-transactions-repository": "./repositories/credit-transactions-repository.ts",
+    "./repositories/export-products-repository": "./repositories/export-products-repository.ts",
+    "./repositories/file-assets-repository": "./repositories/file-assets-repository.ts",
+    "./repositories/resource-attachments-repository": "./repositories/resource-attachments-repository.ts",
+    "./repositories/user-profiles-repository": "./repositories/user-profiles-repository.ts",
+    "./schema": "./schema/index.ts",
+    "./schema/shared-functions": "./schema/shared-functions.ts",
+    "./schema/shared-indexes": "./schema/shared-indexes.ts",
+    "./schema/shared-tables": "./schema/shared-tables.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/cloudbase": "workspace:*",
+    "@zhiqiran/types": "workspace:*",
+    "postgres": "^3.4.9",
+    "server-only": "^0.0.1"
+  }
+}

@@ -1,0 +1,4 @@
+packages:
+  - "../zhiqiran-shared/packages/*"
+  - "packages/*/*"
+  - "demos/*"

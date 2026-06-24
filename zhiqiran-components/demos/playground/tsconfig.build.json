@@ -1,0 +1,55 @@
+{
+  "extends": "../../tsconfig.package.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai-command-gateway": [
+        "../../../zhiqiran-shared/packages/ai-command-gateway/dist/ai-command-gateway/index.d.ts"
+      ],
+      "@zhiqiran/component-command-metadata": [
+        "../../../zhiqiran-shared/packages/component-command-metadata/dist/index.d.ts"
+      ],
+      "@zhiqiran/observability": [
+        "../../../zhiqiran-shared/packages/observability/dist/index.d.ts"
+      ],
+      "@zhiqiran/runtime-session": [
+        "../../../zhiqiran-shared/packages/runtime-session/dist/index.d.ts"
+      ],
+      "@zhiqiran/ai-gateway": [
+        "../../packages/runtime/ai-gateway/dist/index.d.ts"
+      ],
+      "@zhiqiran/canvas-core": [
+        "../../packages/rendering/canvas-core/dist/index.d.ts"
+      ],
+      "@zhiqiran/component-kit": [
+        "../../packages/teaching/component-kit/dist/index.d.ts"
+      ],
+      "@zhiqiran/component-kit/memory": [
+        "../../packages/teaching/component-kit/dist/memory.d.ts"
+      ],
+      "@zhiqiran/function-algebra": [
+        "../../packages/math/function-algebra/dist/index.d.ts"
+      ],
+      "@zhiqiran/geometry-lab": [
+        "../../packages/math/geometry-lab/dist/index.d.ts"
+      ],
+      "@zhiqiran/protocol": [
+        "../../packages/core/protocol/dist/index.d.ts"
+      ],
+      "@zhiqiran/runtime-core": [
+        "../../packages/runtime/runtime-core/dist/index.d.ts"
+      ],
+      "@zhiqiran/server-core": [
+        "../../packages/runtime/server-core/dist/index.d.ts"
+      ],
+      "@zhiqiran/shared-types": [
+        "../../packages/core/shared-types/dist/index.d.ts"
+      ]
+    },
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/__tests__/**"]
+}

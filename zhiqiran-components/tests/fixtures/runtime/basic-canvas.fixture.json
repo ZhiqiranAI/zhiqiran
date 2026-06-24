@@ -1,0 +1,41 @@
+{
+  "fixtureId": "basic-canvas-fixture",
+  "title": "Basic canvas runtime fixture",
+  "sceneType": "basic-canvas",
+  "sessionId": "session-basic-canvas",
+  "actor": {
+    "actorId": "teacher-1",
+    "actorType": "teacher"
+  },
+  "commands": [
+    {
+      "commandId": "canvas-1",
+      "targetComponentId": "demo-math-canvas",
+      "componentType": "math_canvas_2d",
+      "type": "resize_canvas",
+      "params": {
+        "width": 1000,
+        "height": 600
+      },
+      "idempotencyKey": "fixture:canvas-1"
+    },
+    {
+      "commandId": "canvas-2",
+      "targetComponentId": "demo-annotation-layer",
+      "componentType": "annotation_layer",
+      "type": "show_hint_bubble",
+      "params": {
+        "annotation": {
+          "id": "bubble-1",
+          "type": "bubble",
+          "position": {
+            "x": 1,
+            "y": 2
+          },
+          "text": "先观察图像走势"
+        }
+      },
+      "idempotencyKey": "fixture:canvas-2"
+    }
+  ]
+}

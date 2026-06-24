@@ -1,0 +1,31 @@
+{
+  "name": "@zhiqiran/protocol",
+  "version": "0.1.0",
+  "private": false,
+  "description": "AI 教学系统统一协议与命令校验。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/core/protocol/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/shared-types": "workspace:*",
+    "zod": "^3.25.76"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "@zhiqiran/cloudbase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./admin": "./admin.ts",
+    "./auth-client": "./auth-client.ts",
+    "./browser": "./browser.ts",
+    "./client-entry": "./client-entry.ts",
+    "./config": "./public-config.ts",
+    "./database": "./database.ts",
+    "./edgeone": "./edgeone.ts",
+    "./public-config": "./public-config.ts",
+    "./server-config": "./server-config.ts",
+    "./server-auth": "./server-auth.ts",
+    "./server-entry": "./server-entry.ts",
+    "./storage": "./storage.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "peerDependencies": {
+    "next": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@zhiqiran/types": "workspace:*",
+    "postgres": "^3.4.9",
+    "server-only": "^0.0.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "next": "^15.5.6"
+  }
+}

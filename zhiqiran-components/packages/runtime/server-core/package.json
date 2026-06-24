@@ -1,0 +1,35 @@
+{
+  "name": "@zhiqiran/server-core",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Memory runtime adapters for demo, playground and test scenarios.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/runtime/server-core/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/ai-command-gateway": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/runtime-session": "workspace:*"
+  }
+}

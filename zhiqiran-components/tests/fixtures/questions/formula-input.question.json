@@ -1,0 +1,10 @@
+{
+  "id": "formula-fixture-1",
+  "type": "formula_input_question",
+  "stem": "输入与 x+y 等价的表达式",
+  "expectedExpression": "x+y",
+  "equivalenceRules": ["commutative_addition"],
+  "showStructureHint": true,
+  "allowSymbolPalette": true,
+  "maxAttempts": 2
+}

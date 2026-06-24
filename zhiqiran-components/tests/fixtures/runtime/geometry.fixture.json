@@ -1,0 +1,33 @@
+{
+  "fixtureId": "geometry-fixture",
+  "title": "Geometry runtime fixture",
+  "sceneType": "geometry",
+  "sessionId": "session-geometry",
+  "actor": {
+    "actorId": "teacher-1",
+    "actorType": "teacher"
+  },
+  "commands": [
+    {
+      "commandId": "geometry-1",
+      "targetComponentId": "demo-geometry-board",
+      "componentType": "geometry_board_lite",
+      "type": "add_point",
+      "params": {
+        "id": "point-z",
+        "label": "Z",
+        "x": 5,
+        "y": -2
+      },
+      "idempotencyKey": "fixture:geometry-1"
+    },
+    {
+      "commandId": "geometry-2",
+      "targetComponentId": "demo-polygon-lab",
+      "componentType": "polygon_lab",
+      "type": "regularize_polygon",
+      "params": {},
+      "idempotencyKey": "fixture:geometry-2"
+    }
+  ]
+}

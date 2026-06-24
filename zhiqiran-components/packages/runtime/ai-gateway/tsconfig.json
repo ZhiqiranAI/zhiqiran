@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai-command-gateway": ["../../../../zhiqiran-shared/packages/ai-command-gateway/index.ts"],
+      "@zhiqiran/component-command-metadata": ["../../../../zhiqiran-shared/packages/component-command-metadata/index.ts"],
+      "@zhiqiran/observability": ["../../../../zhiqiran-shared/packages/observability/index.ts"],
+      "@zhiqiran/protocol": ["../../core/protocol/src/index.ts"],
+      "@zhiqiran/runtime-core": ["../runtime-core/src/index.ts"],
+      "@zhiqiran/server-core": ["../server-core/src/index.ts"]
+    },
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"]
+}

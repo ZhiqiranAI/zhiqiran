@@ -1,0 +1,50 @@
+{
+  "fixtureId": "function-algebra-advanced-fixture",
+  "title": "Function algebra advanced runtime fixture",
+  "sceneType": "function-algebra",
+  "sessionId": "session-function-advanced",
+  "actor": {
+    "actorId": "teacher-1",
+    "actorType": "teacher"
+  },
+  "commands": [
+    {
+      "commandId": "advanced-function-1",
+      "targetComponentId": "demo-function-plotter",
+      "componentType": "function_plotter_lite",
+      "type": "add_tangent",
+      "params": {
+        "referenceLineId": "tan-1",
+        "functionId": "linear-main",
+        "atX": 2
+      },
+      "idempotencyKey": "fixture:advanced-function-1"
+    },
+    {
+      "commandId": "advanced-function-2",
+      "targetComponentId": "demo-function-plotter",
+      "componentType": "function_plotter_lite",
+      "type": "shade_region",
+      "params": {
+        "regionId": "region-1",
+        "functionId": "linear-main",
+        "xRange": [-1, 3],
+        "opacity": 0.35
+      },
+      "idempotencyKey": "fixture:advanced-function-2"
+    },
+    {
+      "commandId": "advanced-function-3",
+      "targetComponentId": "demo-function-plotter",
+      "componentType": "function_plotter_lite",
+      "type": "compare_functions",
+      "params": {
+        "comparisonId": "compare-1",
+        "baseFunctionId": "linear-main",
+        "compareFunctionId": "linear-main",
+        "mode": "difference"
+      },
+      "idempotencyKey": "fixture:advanced-function-3"
+    }
+  ]
+}

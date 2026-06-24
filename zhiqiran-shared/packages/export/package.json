@@ -1,0 +1,24 @@
+{
+  "name": "@zhiqiran/export",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./docx": "./docx.ts",
+    "./manifest": "./manifest.ts",
+    "./markdown": "./markdown.ts",
+    "./pdf": "./pdf.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/cloudbase": "workspace:*"
+  }
+}

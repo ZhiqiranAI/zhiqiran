@@ -1,0 +1,11 @@
+{
+  "id": "numeric-fixture-1",
+  "type": "numeric_input_question",
+  "stem": "计算圆周率近似值",
+  "blanks": ["answer"],
+  "correctAnswers": [3.14],
+  "tolerance": 0.02,
+  "maxAttempts": 2,
+  "feedbackMode": "immediate",
+  "showUnits": false
+}

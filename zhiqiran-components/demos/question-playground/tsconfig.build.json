@@ -1,0 +1,53 @@
+{
+  "extends": "../../tsconfig.package.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/formula-input-question": [
+        "../../packages/questions/formula-input-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/equation-building-question": [
+        "../../packages/questions/equation-building-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/free-response-question": [
+        "../../packages/questions/free-response-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/fraction-building-question": [
+        "../../packages/questions/fraction-building-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/drag-order-question": [
+        "../../packages/questions/drag-order-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/geometry-construction-question": [
+        "../../packages/questions/geometry-construction-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/graph-plotting-question": [
+        "../../packages/questions/graph-plotting-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/multiple-choice-question": [
+        "../../packages/questions/multiple-choice-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/numeric-input-question": [
+        "../../packages/questions/numeric-input-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/number-line-question": [
+        "../../packages/questions/number-line-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/protocol": ["../../packages/core/protocol/dist/index.d.ts"],
+      "@zhiqiran/question-engine": [
+        "../../packages/questions/question-engine/dist/index.d.ts"
+      ],
+      "@zhiqiran/single-choice-question": [
+        "../../packages/questions/single-choice-question/dist/index.d.ts"
+      ],
+      "@zhiqiran/stepwise-solution-question": [
+        "../../packages/questions/stepwise-solution-question/dist/index.d.ts"
+      ]
+    },
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/__tests__/**"]
+}

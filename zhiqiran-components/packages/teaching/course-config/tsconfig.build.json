@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.package.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai-command-gateway": ["../../../../zhiqiran-shared/packages/ai-command-gateway/dist/ai-command-gateway/index.d.ts"],
+      "@zhiqiran/protocol": ["../../core/protocol/dist/index.d.ts"],
+      "@zhiqiran/server-core": ["../../runtime/server-core/dist/index.d.ts"]
+    },
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/__tests__/**"]
+}

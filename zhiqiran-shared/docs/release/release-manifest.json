@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-06-07T07:14:35.288Z",
+  "packageCount": 12,
+  "packages": [
+    {
+      "name": "@zhiqiran/ai",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./config",
+        "./factory",
+        "./retry",
+        "./stream-structured",
+        "./stream-text",
+        "./tokens"
+      ]
+    },
+    {
+      "name": "@zhiqiran/auth",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./client",
+        "./client-entry",
+        "./guards",
+        "./identity",
+        "./redirects",
+        "./server-entry",
+        "./session",
+        "./types"
+      ]
+    },
+    {
+      "name": "@zhiqiran/cloudbase",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./admin",
+        "./auth-client",
+        "./browser",
+        "./client-entry",
+        "./config",
+        "./database",
+        "./edgeone",
+        "./server-auth",
+        "./server-entry",
+        "./storage"
+      ]
+    },
+    {
+      "name": "@zhiqiran/db",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./client",
+        "./policies",
+        "./policies/ownership-policies.sql",
+        "./policies/rls-shared.sql",
+        "./queries",
+        "./queries/filters",
+        "./queries/ownership",
+        "./queries/pagination",
+        "./repositories",
+        "./repositories/audit-logs-repository",
+        "./repositories/background-jobs-repository",
+        "./repositories/credit-accounts-repository",
+        "./repositories/credit-transactions-repository",
+        "./repositories/export-products-repository",
+        "./repositories/file-assets-repository",
+        "./repositories/resource-attachments-repository",
+        "./repositories/user-profiles-repository",
+        "./schema",
+        "./schema/shared-functions",
+        "./schema/shared-indexes",
+        "./schema/shared-tables"
+      ]
+    },
+    {
+      "name": "@zhiqiran/db-schema",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./manifest",
+        "./scripts/apply-migrations",
+        "./scripts/status-migrations"
+      ]
+    },
+    {
+      "name": "@zhiqiran/export",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./docx",
+        "./manifest",
+        "./markdown",
+        "./pdf"
+      ]
+    },
+    {
+      "name": "@zhiqiran/llm-adapters",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./anthropic-compatible",
+        "./openai-compatible"
+      ]
+    },
+    {
+      "name": "@zhiqiran/observability",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./audit",
+        "./logger",
+        "./metrics",
+        "./tracing"
+      ]
+    },
+    {
+      "name": "@zhiqiran/types",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./auth",
+        "./credits",
+        "./export-products",
+        "./file-assets",
+        "./jobs"
+      ]
+    },
+    {
+      "name": "@zhiqiran/upload",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./dedupe",
+        "./file-meta",
+        "./hashing",
+        "./mime",
+        "./storage-upload"
+      ]
+    },
+    {
+      "name": "@zhiqiran/utils",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./cn",
+        "./format",
+        "./request-id",
+        "./safe-json",
+        "./time"
+      ]
+    },
+    {
+      "name": "@zhiqiran/validation",
+      "version": "0.1.0",
+      "private": true,
+      "exports": [
+        ".",
+        "./auth",
+        "./env",
+        "./file",
+        "./jobs",
+        "./pagination"
+      ]
+    }
+  ]
+}

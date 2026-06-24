@@ -1,0 +1,22 @@
+{
+  "name": "@zhiqiran/runtime-session",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/ai-command-gateway": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*"
+  }
+}

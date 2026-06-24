@@ -1,0 +1,22 @@
+{
+  "name": "@zhiqiran/types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./auth": "./auth.ts",
+    "./credits": "./credits.ts",
+    "./export-products": "./export-products.ts",
+    "./file-assets": "./file-assets.ts",
+    "./jobs": "./jobs.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  }
+}

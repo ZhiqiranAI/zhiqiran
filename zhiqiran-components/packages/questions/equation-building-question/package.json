@@ -1,0 +1,35 @@
+{
+  "name": "@zhiqiran/equation-building-question",
+  "version": "0.1.0",
+  "private": false,
+  "description": "方程构造题组件。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/questions/equation-building-question/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/question-engine": "workspace:*",
+    "@zhiqiran/scoring-engine": "workspace:*",
+    "react": "^19.1.0"
+  }
+}

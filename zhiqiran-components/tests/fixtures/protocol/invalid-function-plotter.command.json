@@ -1,0 +1,8 @@
+{
+  "commandId": "",
+  "targetComponentId": "plotter-1",
+  "componentType": "function_plotter_lite",
+  "type": "set_function",
+  "params": "y=x^2",
+  "idempotencyKey": ""
+}

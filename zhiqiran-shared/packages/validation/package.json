@@ -1,0 +1,25 @@
+{
+  "name": "@zhiqiran/validation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./auth": "./auth.ts",
+    "./env": "./env.ts",
+    "./file": "./file.ts",
+    "./jobs": "./jobs.ts",
+    "./pagination": "./pagination.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  }
+}

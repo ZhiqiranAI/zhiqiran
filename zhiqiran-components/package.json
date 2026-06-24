@@ -1,0 +1,50 @@
+{
+  "name": "zhiqiran-components",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.12.1",
+  "description": "AI 教学系统正式组件工作区。",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build:shared": "pnpm --dir ../zhiqiran-shared --filter @zhiqiran/ai-command-gateway --filter @zhiqiran/component-command-metadata --filter @zhiqiran/observability --filter @zhiqiran/runtime-session build",
+    "build:local": "pnpm -r --filter \"./packages/*/*\" --filter \"./demos/*\" --if-present run build",
+    "build": "pnpm build:shared && pnpm build:local",
+    "clean": "pnpm -r --filter \"./packages/*/*\" --filter \"./demos/*\" --if-present run clean && rimraf .turbo node_modules",
+    "lint": "pnpm -r --filter \"./packages/*/*\" --filter \"./demos/*\" --if-present run lint",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "create:package": "node ./scripts/create-package.mjs",
+    "changeset": "pnpm dlx @changesets/cli changeset",
+    "version:packages": "pnpm dlx @changesets/cli version",
+    "release:check": "pnpm verify && pnpm dlx @changesets/cli status --output=.changeset/status.json",
+    "release:pack": "node ./scripts/release-pack.mjs",
+    "release:manifest": "node ./scripts/write-release-manifest.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.0.7",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@typescript-eslint/eslint-plugin": "^8.35.0",
+    "@typescript-eslint/parser": "^8.35.0",
+    "eslint": "^9.30.0",
+    "eslint-config-prettier": "^10.1.5",
+    "globals": "^16.3.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.6.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.8"
+  }
+}

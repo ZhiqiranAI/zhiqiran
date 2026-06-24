@@ -1,0 +1,40 @@
+{
+  "name": "@zhiqiran/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./client": "./client.ts",
+    "./client-entry": "./client-entry.ts",
+    "./guards": "./guards.ts",
+    "./identity": "./identity.ts",
+    "./redirects": "./redirects.ts",
+    "./server-entry": "./server-entry.ts",
+    "./session": "./session.ts",
+    "./types": "./types.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "peerDependencies": {
+    "next": ">=15"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@zhiqiran/cloudbase": "workspace:*",
+    "@zhiqiran/types": "workspace:*"
+  },
+  "devDependencies": {
+    "next": "^15.5.6"
+  }
+}

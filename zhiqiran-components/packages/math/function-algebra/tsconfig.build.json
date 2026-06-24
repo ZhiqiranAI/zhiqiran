@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.package.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/canvas-core": ["../../rendering/canvas-core/dist/index.d.ts"],
+      "@zhiqiran/protocol": ["../../core/protocol/dist/index.d.ts"],
+      "@zhiqiran/shared-types": ["../../core/shared-types/dist/index.d.ts"]
+    },
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/__tests__/**"]
+}

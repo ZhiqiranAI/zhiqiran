@@ -1,0 +1,33 @@
+{
+  "fixtureId": "function-algebra-fixture",
+  "title": "Function algebra runtime fixture",
+  "sceneType": "function-algebra",
+  "sessionId": "session-function-algebra",
+  "actor": {
+    "actorId": "teacher-1",
+    "actorType": "teacher"
+  },
+  "commands": [
+    {
+      "commandId": "function-1",
+      "targetComponentId": "demo-parameter-slider-group",
+      "componentType": "parameter_slider_group",
+      "type": "set_slider_value",
+      "params": {
+        "sliderId": "slider-a",
+        "value": 3
+      },
+      "idempotencyKey": "fixture:function-1"
+    },
+    {
+      "commandId": "function-2",
+      "targetComponentId": "demo-equation-balance-board",
+      "componentType": "equation_balance_board",
+      "type": "replace_left_expression",
+      "params": {
+        "expression": "x - 4"
+      },
+      "idempotencyKey": "fixture:function-2"
+    }
+  ]
+}

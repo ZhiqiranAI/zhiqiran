@@ -1,0 +1,262 @@
+{
+  "generatedAt": "2026-06-23T11:56:41.000Z",
+  "packageCount": 32,
+  "packages": [
+    {
+      "name": "@zhiqiran/ai-gateway",
+      "version": "0.1.0",
+      "directory": "packages/runtime/ai-gateway",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/annotation-engine",
+      "version": "0.1.0",
+      "directory": "packages/teaching/annotation-engine",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/canvas-core",
+      "version": "0.1.0",
+      "directory": "packages/rendering/canvas-core",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/component-kit",
+      "version": "0.1.0",
+      "directory": "packages/teaching/component-kit",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/course-config",
+      "version": "0.1.0",
+      "directory": "packages/teaching/course-config",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/drag-order-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/drag-order-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/equation-building-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/equation-building-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/demo-playground",
+      "version": "0.1.0",
+      "directory": "demos/playground",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/formula-editor-lite",
+      "version": "0.1.0",
+      "directory": "packages/rendering/formula-editor-lite",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/formula-engine",
+      "version": "0.1.0",
+      "directory": "packages/math/formula-engine",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/formula-input-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/formula-input-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/formula-rendering",
+      "version": "0.1.0",
+      "directory": "packages/rendering/formula-rendering",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/function-algebra",
+      "version": "0.1.0",
+      "directory": "packages/math/function-algebra",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/fraction-building-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/fraction-building-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/free-response-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/free-response-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/geometry-lab",
+      "version": "0.1.0",
+      "directory": "packages/math/geometry-lab",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/geometry-construction-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/geometry-construction-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/graph-plotting-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/graph-plotting-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/multiple-choice-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/multiple-choice-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/number-line-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/number-line-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/numeric-input-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/numeric-input-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/protocol",
+      "version": "0.1.0",
+      "directory": "packages/core/protocol",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/question-engine",
+      "version": "0.1.0",
+      "directory": "packages/questions/question-engine",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/question-playground",
+      "version": "0.1.0",
+      "directory": "demos/question-playground",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/renderer-svg",
+      "version": "0.1.0",
+      "directory": "packages/rendering/renderer-svg",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/runtime-core",
+      "version": "0.1.0",
+      "directory": "packages/runtime/runtime-core",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/scoring-engine",
+      "version": "0.1.0",
+      "directory": "packages/questions/scoring-engine",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/server-core",
+      "version": "0.1.0",
+      "directory": "packages/runtime/server-core",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/shared-types",
+      "version": "0.1.0",
+      "directory": "packages/core/shared-types",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/single-choice-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/single-choice-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/stepwise-solution-question",
+      "version": "0.1.0",
+      "directory": "packages/questions/stepwise-solution-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/teaching-assist",
+      "version": "0.1.0",
+      "directory": "packages/teaching/teaching-assist",
+      "exports": [
+        "."
+      ]
+    }
+  ]
+}

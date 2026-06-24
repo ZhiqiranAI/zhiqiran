@@ -1,0 +1,22 @@
+{
+  "name": "zhiqiran-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.20.0",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "lightningcss"
+    ]
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4",
+    "vitest": "^4.1.5"
+  },
+  "scripts": {
+    "build": "turbo build --filter=./zhiqiran-shared/packages/* --filter=./zhiqiranai/apps/* --filter=./zhiqiranai/packages/* --filter=./ideatone/apps/* --filter=./ideatone/packages/*",
+    "check": "turbo check --filter=./zhiqiran-shared/packages/* --filter=./zhiqiranai/apps/* --filter=./zhiqiranai/packages/* --filter=./ideatone/apps/* --filter=./ideatone/packages/*",
+    "test": "turbo test --filter=./zhiqiran-shared/packages/* --filter=./zhiqiranai/apps/* --filter=./zhiqiranai/packages/* --filter=./ideatone/apps/* --filter=./ideatone/packages/*",
+    "clean": "turbo clean --filter=./zhiqiran-shared/packages/* --filter=./zhiqiranai/apps/* --filter=./zhiqiranai/packages/* --filter=./ideatone/apps/* --filter=./ideatone/packages/*"
+  }
+}

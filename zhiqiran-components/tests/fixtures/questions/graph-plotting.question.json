@@ -1,0 +1,34 @@
+{
+  "id": "graph-plotting-fixture",
+  "type": "graph_plotting_question",
+  "stem": "在坐标系中标出点 A",
+  "taskDescription": "将点 A 放在 (2, 3) 位置。",
+  "graphConfig": {
+    "showGrid": true,
+    "showCoordinates": true,
+    "showMeasurements": false,
+    "snapToGrid": true,
+    "snapToAngle": false,
+    "allowConstruction": false,
+    "allowDrag": false,
+    "theme": "classic"
+  },
+  "expectedShapes": [
+    {
+      "id": "shape-a",
+      "type": "point",
+      "label": "A",
+      "position": { "x": 2, "y": 3 }
+    }
+  ],
+  "allowFreehand": false,
+  "snapRules": {
+    "snapToGrid": true,
+    "gridStep": 1
+  },
+  "referencePoints": [
+    { "id": "ref-o", "label": "O", "position": { "x": 0, "y": 0 } }
+  ],
+  "tolerance": 0.2,
+  "maxAttempts": 2
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@zhiqiran/ai-gateway",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Teaching command adapter compatibility layer for demo and local runtime wiring.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/runtime/ai-gateway/src/__tests__",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@zhiqiran/ai-command-gateway": "workspace:*",
+    "@zhiqiran/component-command-metadata": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/server-core": "workspace:*"
+  }
+}

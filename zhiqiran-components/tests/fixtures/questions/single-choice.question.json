@@ -1,0 +1,18 @@
+{
+  "id": "single-choice-fixture",
+  "type": "single_choice_question",
+  "stem": "选择唯一正确的答案",
+  "question": "下列哪个数是偶数？",
+  "options": [
+    { "id": "a", "label": "A", "text": "3" },
+    { "id": "b", "label": "B", "text": "4" },
+    { "id": "c", "label": "C", "text": "5" }
+  ],
+  "correctOptionId": "b",
+  "lockedOptionIds": ["a"],
+  "highlightedOptionIds": ["c"],
+  "shuffleOptions": true,
+  "displayMode": "grid",
+  "feedback": "先看奇偶性。",
+  "maxAttempts": 2
+}

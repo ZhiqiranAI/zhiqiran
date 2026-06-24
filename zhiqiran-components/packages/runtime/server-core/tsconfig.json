@@ -1,0 +1,16 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai-command-gateway": ["../../../../zhiqiran-shared/packages/ai-command-gateway/index.ts"],
+      "@zhiqiran/observability": ["../../../../zhiqiran-shared/packages/observability/index.ts"],
+      "@zhiqiran/observability/memory-audit-logger": ["../../../../zhiqiran-shared/packages/observability/memory-audit-logger.ts"],
+      "@zhiqiran/observability/runtime-command-audit": ["../../../../zhiqiran-shared/packages/observability/runtime-command-audit.ts"],
+      "@zhiqiran/protocol": ["../../core/protocol/src/index.ts"],
+      "@zhiqiran/runtime-session": ["../../../../zhiqiran-shared/packages/runtime-session/index.ts"]
+    },
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"]
+}

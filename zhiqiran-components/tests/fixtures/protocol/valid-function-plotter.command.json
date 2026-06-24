@@ -1,0 +1,12 @@
+{
+  "commandId": "cmd-function-001",
+  "targetComponentId": "plotter-1",
+  "targetElementId": "curve-a",
+  "componentType": "function_plotter_lite",
+  "type": "set_function",
+  "params": {
+    "expression": "y=x^2",
+    "color": "#2563eb"
+  },
+  "idempotencyKey": "lesson-1:cmd-function-001"
+}

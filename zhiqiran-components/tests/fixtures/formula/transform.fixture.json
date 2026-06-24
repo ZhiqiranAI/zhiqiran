@@ -1,0 +1,13 @@
+{
+  "fixtureId": "formula-transform-view",
+  "title": "Formula transform sample",
+  "sourceExpression": "x+1",
+  "targetExpression": "x+2",
+  "steps": [
+    {
+      "id": "step-1",
+      "expression": "x+2",
+      "reason": "常数项增加"
+    }
+  ]
+}

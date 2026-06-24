@@ -1,0 +1,6 @@
+{
+  "fixtureId": "formula-basic-expression",
+  "title": "Basic formula expression",
+  "expression": "\\frac{x+1}{2}+\\sqrt{y}",
+  "expectedStringified": "\\frac{x + 1}{2} + \\sqrt{y}"
+}
