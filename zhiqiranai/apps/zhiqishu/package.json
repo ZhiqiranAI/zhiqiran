@@ -16,7 +16,7 @@
     "start": "node .output/server/index.mjs",
     "test": "vitest run --passWithNoTests",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "pnpm components:build && tsc --noEmit",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check . && pnpm lint && pnpm typecheck",
     "migrations": "pnpm migrations:status",
