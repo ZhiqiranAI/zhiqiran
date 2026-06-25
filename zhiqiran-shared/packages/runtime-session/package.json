@@ -17,7 +17,8 @@
   "dependencies": {
     "@zhiqiran/ai-command-gateway": "workspace:*",
     "@zhiqiran/observability": "workspace:*",
-    "@zhiqiran/protocol": "workspace:*"
+    "@zhiqiran/protocol": "workspace:*",
+    "@zhiqiran/shared-types": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.13.1"

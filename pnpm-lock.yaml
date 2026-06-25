@@ -866,6 +866,9 @@ importers:
       '@zhiqiran/protocol':
         specifier: workspace:*
         version: link:../../../zhiqiran-components/packages/core/protocol
+      '@zhiqiran/shared-types':
+        specifier: workspace:*
+        version: link:../../../zhiqiran-components/packages/core/shared-types
     devDependencies:
       '@types/node':
         specifier: ^24.13.1
