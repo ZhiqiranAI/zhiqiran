@@ -3,7 +3,10 @@
   "compilerOptions": {
     "paths": {
       "@zhiqiran/ai-command-gateway": ["../ai-command-gateway/index.ts"],
-      "@zhiqiran/protocol": ["../../../zhiqiran-components/packages/core/protocol/src/index.ts"]
+      "@zhiqiran/protocol": ["../../../zhiqiran-components/packages/core/protocol/src/index.ts"],
+      "@zhiqiran/protocol/*": ["../../../zhiqiran-components/packages/core/protocol/src/*"],
+      "@zhiqiran/shared-types": ["../../../zhiqiran-components/packages/core/shared-types/src/index.ts"],
+      "@zhiqiran/shared-types/*": ["../../../zhiqiran-components/packages/core/shared-types/src/*"]
     }
   }
 }
