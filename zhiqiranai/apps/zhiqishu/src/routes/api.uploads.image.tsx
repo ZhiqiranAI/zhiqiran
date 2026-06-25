@@ -69,7 +69,9 @@ export const Route = createFileRoute('/api/uploads/image')({
           return Response.json(
             {
               message:
-                error instanceof Error ? error.message : '图片上传失败，请稍后重试。',
+                error instanceof Error
+                  ? error.message
+                  : '图片上传失败，请稍后重试。',
             },
             { status: 400 },
           )

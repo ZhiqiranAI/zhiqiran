@@ -24,12 +24,12 @@ export const Route = createFileRoute('/api/zhiqishu/sessions/$id/images')({
           )
         }
 
-        const sessionDetail = await getUserSessionDetail(params.id, identity.userId)
+        const sessionDetail = await getUserSessionDetail(
+          params.id,
+          identity.userId,
+        )
         if (!sessionDetail && process.env.DATABASE_URL) {
-          return Response.json(
-            { message: '未找到对应会话。' },
-            { status: 404 },
-          )
+          return Response.json({ message: '未找到对应会话。' }, { status: 404 })
         }
 
         if (!fileAssetId.startsWith('local:')) {
@@ -57,18 +57,20 @@ export const Route = createFileRoute('/api/zhiqishu/sessions/$id/images')({
       },
       POST: async ({ request, params }) => {
         const identity = await requireRequestIdentity(request)
-        const sessionDetail = await getUserSessionDetail(params.id, identity.userId)
+        const sessionDetail = await getUserSessionDetail(
+          params.id,
+          identity.userId,
+        )
         if (!sessionDetail && process.env.DATABASE_URL) {
-          return Response.json(
-            { message: '未找到对应会话。' },
-            { status: 404 },
-          )
+          return Response.json({ message: '未找到对应会话。' }, { status: 404 })
         }
 
         const contentType = request.headers.get('content-type') ?? ''
         if (contentType.includes('application/json')) {
           const payload = asObject(await request.json().catch(() => null))
-          const currentFileAssetId = readTrimmedString(payload?.currentFileAssetId)
+          const currentFileAssetId = readTrimmedString(
+            payload?.currentFileAssetId,
+          )
           const restoreImage = readSessionQuestionImage(payload?.restoreImage)
 
           if (payload?.action !== 'undo_replace') {
@@ -147,7 +149,10 @@ export const Route = createFileRoute('/api/zhiqishu/sessions/$id/images')({
             userId: identity.userId,
           })
 
-          if (typeof replaceFileAssetId === 'string' && replaceFileAssetId.trim()) {
+          if (
+            typeof replaceFileAssetId === 'string' &&
+            replaceFileAssetId.trim()
+          ) {
             const targetFileAssetId = replaceFileAssetId.trim()
             if (!targetFileAssetId.startsWith('local:')) {
               await detachQuestionImageFromSession({
@@ -170,7 +175,8 @@ export const Route = createFileRoute('/api/zhiqishu/sessions/$id/images')({
             bizModule: 'zhiqishu.session',
             actorUserId: identity.userId,
             action:
-              typeof replaceFileAssetId === 'string' && replaceFileAssetId.trim()
+              typeof replaceFileAssetId === 'string' &&
+              replaceFileAssetId.trim()
                 ? 'replace_question_image'
                 : 'add_question_image',
             targetType: 'session_question_image',
@@ -191,7 +197,9 @@ export const Route = createFileRoute('/api/zhiqishu/sessions/$id/images')({
           return Response.json(
             {
               message:
-                error instanceof Error ? error.message : '题图替换失败，请稍后重试。',
+                error instanceof Error
+                  ? error.message
+                  : '题图替换失败，请稍后重试。',
             },
             { status: 400 },
           )

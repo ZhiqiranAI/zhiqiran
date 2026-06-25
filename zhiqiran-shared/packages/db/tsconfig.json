@@ -17,6 +17,6 @@
     "allowSyntheticDefaultImports": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "policies/*.ts", "queries/*.ts", "repositories/*.ts", "schema/*.ts"],
+  "include": ["*.ts", "*.d.ts", "policies/*.ts", "queries/*.ts", "repositories/*.ts", "schema/*.ts"],
   "exclude": ["node_modules", "dist", "test"]
 }

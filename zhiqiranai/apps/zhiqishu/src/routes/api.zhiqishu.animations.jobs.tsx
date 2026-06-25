@@ -3,10 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import type { AnimationJobRequest } from '#/lib/zhiqishu-stage3'
 import { requireRequestIdentity } from '#/server/auth'
 import { recordZhiqishuAudit } from '#/server/zhiqishu-db'
-import {
-  createAnimationJob,
-  listUserResources,
-} from '#/server/zhiqishu-stage3'
+import { createAnimationJob, listUserResources } from '#/server/zhiqishu-stage3'
 
 export const Route = createFileRoute('/api/zhiqishu/animations/jobs')({
   server: {

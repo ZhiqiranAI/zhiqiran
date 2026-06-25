@@ -20,9 +20,9 @@ function SharePage() {
     })
       .then(async (response) => {
         if (!response.ok) {
-          const content = (await response.json().catch(() => null)) as
-            | { message?: string }
-            | null
+          const content = (await response.json().catch(() => null)) as {
+            message?: string
+          } | null
           throw new Error(content?.message || '分享页加载失败。')
         }
 
@@ -53,7 +53,9 @@ function SharePage() {
           <p className="text-sm uppercase tracking-[0.3em] text-rose-100">
             Share
           </p>
-          <h1 className="mt-4 text-3xl font-semibold text-white">无法查看分享</h1>
+          <h1 className="mt-4 text-3xl font-semibold text-white">
+            无法查看分享
+          </h1>
           <p className="mt-3 text-sm leading-7 text-rose-50/90">{error}</p>
           <div className="mt-6 flex gap-3">
             <Link
@@ -97,9 +99,13 @@ function SharePage() {
             {payload.summary}
           </p>
           <div className="mt-4 flex flex-wrap gap-3 text-xs text-slate-400">
-            <span>创建时间：{new Date(payload.createdAt).toLocaleString('zh-CN')}</span>
+            <span>
+              创建时间：{new Date(payload.createdAt).toLocaleString('zh-CN')}
+            </span>
             <span>格式：{payload.format ?? 'markdown'}</span>
-            {payload.fileUrl ? <a href={payload.fileUrl}>查看导出文件</a> : null}
+            {payload.fileUrl ? (
+              <a href={payload.fileUrl}>查看导出文件</a>
+            ) : null}
           </div>
         </section>
 

@@ -15,7 +15,8 @@ export const ZHIQISHU_QUESTION_INTEGRATION_FIXTURES: readonly QuestionIntegratio
       presetId: 'numeric-input-basic',
       routePath: '/app/questions',
       title: 'numeric_input_question 联调链路',
-      description: '使用数字题预设验证渲染、提交、评分和反馈是否在消费工程中闭环。',
+      description:
+        '使用数字题预设验证渲染、提交、评分和反馈是否在消费工程中闭环。',
       sampleAnswer: '将唯一输入框填写为 4 并提交。',
       expectedOutcome: '结果面板返回 score=1，预览区展示“回答正确”。',
     },

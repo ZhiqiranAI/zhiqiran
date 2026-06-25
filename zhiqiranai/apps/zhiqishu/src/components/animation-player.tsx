@@ -2,11 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import type { AnimationJobRecord } from '#/lib/zhiqishu-stage3'
 
-export function AnimationPlayer({
-  job,
-}: {
-  job: AnimationJobRecord
-}) {
+export function AnimationPlayer({ job }: { job: AnimationJobRecord }) {
   const keyframes = job.keyframes
   const [playing, setPlaying] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
@@ -131,7 +127,9 @@ export function AnimationPlayer({
 
       <div className="mt-4 rounded-2xl border border-emerald-300/20 bg-emerald-300/10 px-4 py-3 text-sm leading-6 text-emerald-50">
         关键帧校验：{job.validation.score === 'pass' ? '通过' : '需复核'}
-        {job.validation.issues.length > 0 ? `，${job.validation.issues.join(' / ')}` : '，可作为动画验收结果。'}
+        {job.validation.issues.length > 0
+          ? `，${job.validation.issues.join(' / ')}`
+          : '，可作为动画验收结果。'}
       </div>
     </section>
   )

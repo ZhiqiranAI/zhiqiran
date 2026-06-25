@@ -29,7 +29,8 @@ export function ResponseBlockRenderer({
       : null
   const isActive = anchorKey ? activeAnchor === anchorKey : false
   const linkedVisuals =
-    block.renderHints.linkedVisuals && Array.isArray(block.renderHints.linkedVisuals)
+    block.renderHints.linkedVisuals &&
+    Array.isArray(block.renderHints.linkedVisuals)
       ? (block.renderHints.linkedVisuals as Array<{
           stepIndex: number
           anchorKey: string
@@ -111,7 +112,8 @@ export function ResponseBlockRenderer({
         </p>
       ) : null}
 
-      {Array.isArray(block.content.mistakes) && block.content.mistakes.length > 0 ? (
+      {Array.isArray(block.content.mistakes) &&
+      block.content.mistakes.length > 0 ? (
         <div className="mt-4 rounded-2xl border border-amber-300/20 bg-amber-300/10 px-4 py-3 text-sm leading-6 text-amber-50">
           <p className="font-medium">易错点提示</p>
           <ul className="mt-2 space-y-1">

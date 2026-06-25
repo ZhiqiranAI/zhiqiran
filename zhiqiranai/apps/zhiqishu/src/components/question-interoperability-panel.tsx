@@ -20,20 +20,22 @@ const initialPlaygroundState: QuestionPlaygroundRenderState = {
 }
 
 export function QuestionInteroperabilityPanel() {
-  const [playgroundState, setPlaygroundState] = useState<QuestionPlaygroundRenderState>(
-    initialPlaygroundState,
-  )
+  const [playgroundState, setPlaygroundState] =
+    useState<QuestionPlaygroundRenderState>(initialPlaygroundState)
 
   return (
     <div className="space-y-6">
       <section className="grid gap-4 rounded-[28px] border border-white/10 bg-white/5 p-5 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-cyan-200">D6 / D7</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-cyan-200">
+            D6 / D7
+          </p>
           <h2 className="mt-2 text-3xl font-semibold text-white">
             Question Playground 联调页
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-300">
-            当前页面直接消费 `@zhiqiran/question-playground`。这条链路会在 `zhiqishu`
+            当前页面直接消费 `@zhiqiran/question-playground`。这条链路会在
+            `zhiqishu`
             中复用正式题型组件、评分器与结果面板，验证渲染、作答、评分与反馈闭环。
           </p>
         </div>
@@ -45,20 +47,27 @@ export function QuestionInteroperabilityPanel() {
           <dl className="mt-4 space-y-3">
             <div className="flex items-center justify-between gap-4">
               <dt className="text-cyan-50/80">Preset</dt>
-              <dd className="font-medium text-white">{playgroundState.presetId}</dd>
+              <dd className="font-medium text-white">
+                {playgroundState.presetId}
+              </dd>
             </div>
             <div className="flex items-center justify-between gap-4">
               <dt className="text-cyan-50/80">Question Type</dt>
-              <dd className="font-medium text-white">{playgroundState.activeType}</dd>
+              <dd className="font-medium text-white">
+                {playgroundState.activeType}
+              </dd>
             </div>
             <div className="flex items-center justify-between gap-4">
               <dt className="text-cyan-50/80">Session Status</dt>
-              <dd className="font-medium text-white">{playgroundState.sessionStatus}</dd>
+              <dd className="font-medium text-white">
+                {playgroundState.sessionStatus}
+              </dd>
             </div>
             <div className="flex items-center justify-between gap-4">
               <dt className="text-cyan-50/80">Score</dt>
               <dd className="font-medium text-white">
-                {typeof playgroundState.evaluation?.scoreResult.score === 'number'
+                {typeof playgroundState.evaluation?.scoreResult.score ===
+                'number'
                   ? playgroundState.evaluation.scoreResult.score
                   : '未提交'}
               </dd>
@@ -78,7 +87,9 @@ export function QuestionInteroperabilityPanel() {
               key={fixture.fixtureId}
               className="rounded-[24px] border border-white/10 bg-white/5 p-4"
             >
-              <div className="text-sm font-semibold text-white">{fixture.title}</div>
+              <div className="text-sm font-semibold text-white">
+                {fixture.title}
+              </div>
               <p className="mt-2 text-sm leading-6 text-slate-300">
                 {fixture.description}
               </p>

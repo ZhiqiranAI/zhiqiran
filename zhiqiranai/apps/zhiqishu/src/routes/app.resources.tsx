@@ -24,9 +24,8 @@ function ResourcesPage() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<'all' | ResourceCategory>('all')
   const [items, setItems] = useState<ResourceArchiveRecord[]>([])
-  const [activeAnimation, setActiveAnimation] = useState<AnimationJobRecord | null>(
-    null,
-  )
+  const [activeAnimation, setActiveAnimation] =
+    useState<AnimationJobRecord | null>(null)
   const [searchAnimationJobId, setSearchAnimationJobId] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -57,9 +56,12 @@ function ResourcesPage() {
           params.set('category', category)
         }
 
-        const response = await fetch(`/api/zhiqishu/resources?${params.toString()}`, {
-          credentials: 'include',
-        })
+        const response = await fetch(
+          `/api/zhiqishu/resources?${params.toString()}`,
+          {
+            credentials: 'include',
+          },
+        )
         if (!response.ok) {
           throw new Error('资源列表加载失败。')
         }
@@ -74,7 +76,9 @@ function ResourcesPage() {
       } catch (loadError) {
         if (!cancelled) {
           setError(
-            loadError instanceof Error ? loadError.message : '资源列表加载失败。',
+            loadError instanceof Error
+              ? loadError.message
+              : '资源列表加载失败。',
           )
         }
       } finally {
@@ -234,9 +238,12 @@ function ResourcesPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        void fetch(`/api/zhiqishu/animations/jobs/${String(item.metadata.animationJobId ?? item.id.replace('animation_', ''))}`, {
-                          credentials: 'include',
-                        })
+                        void fetch(
+                          `/api/zhiqishu/animations/jobs/${String(item.metadata.animationJobId ?? item.id.replace('animation_', ''))}`,
+                          {
+                            credentials: 'include',
+                          },
+                        )
                           .then((response) => response.json())
                           .then((payload: AnimationJobRecord) =>
                             setActiveAnimation(payload),

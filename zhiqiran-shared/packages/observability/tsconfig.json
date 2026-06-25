@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@zhiqiran/ai-command-gateway": ["../ai-command-gateway/index.ts"],
       "@zhiqiran/db": ["../db/index.ts"],
@@ -23,6 +24,6 @@
     "allowSyntheticDefaultImports": true,
     "types": ["node"]
   },
-  "include": ["*.ts"],
+  "include": ["*.ts", "*.d.ts"],
   "exclude": ["node_modules", "dist", "test"]
 }

@@ -15,7 +15,9 @@ export const Route = createFileRoute('/api/zhiqishu/resources')({
           return Response.json(
             {
               message:
-                error instanceof Error ? error.message : '当前账号无权访问资源中心。',
+                error instanceof Error
+                  ? error.message
+                  : '当前账号无权访问资源中心。',
             },
             { status: 403 },
           )
@@ -23,9 +25,9 @@ export const Route = createFileRoute('/api/zhiqishu/resources')({
 
         const url = new URL(request.url)
         const query = url.searchParams.get('query')
-        const category = url.searchParams.get('category') as
-          | ResourceCategory
-          | null
+        const category = url.searchParams.get(
+          'category',
+        ) as ResourceCategory | null
 
         const items = await listUserResources({
           identity,

@@ -14,7 +14,7 @@
   "files": ["index.ts", "manifest.ts", "migrations", "scripts", "seed"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "tsc --noEmit -p tsconfig.json",
+    "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "migrations:apply": "tsx scripts/apply-migrations.ts",
     "migrations:status": "tsx scripts/status-migrations.ts",

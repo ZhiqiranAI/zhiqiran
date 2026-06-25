@@ -184,7 +184,9 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
     }).catch(() => undefined)
 
     const payload = response
-      ? ((await response.json().catch(() => null)) as { redirectUrl?: string } | null)
+      ? ((await response.json().catch(() => null)) as {
+          redirectUrl?: string
+        } | null)
       : null
 
     set({

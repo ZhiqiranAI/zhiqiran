@@ -220,7 +220,8 @@ function normalizeStringArray(value: unknown) {
   }
 
   return value.filter(
-    (item): item is string => typeof item === 'string' && item.trim().length > 0,
+    (item): item is string =>
+      typeof item === 'string' && item.trim().length > 0,
   )
 }
 

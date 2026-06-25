@@ -106,9 +106,9 @@ export function QuestionComposer({ sessionId }: QuestionComposerProps) {
         })
 
         if (!response.ok) {
-          const payload = (await response.json().catch(() => null)) as
-            | { message?: string }
-            | null
+          const payload = (await response.json().catch(() => null)) as {
+            message?: string
+          } | null
           throw new Error(payload?.message || '题图上传失败。')
         }
 
@@ -215,7 +215,9 @@ export function QuestionComposer({ sessionId }: QuestionComposerProps) {
                         {image.originalFilename}
                       </p>
                       <div className="flex items-center justify-between gap-2">
-                        <span>{Math.max(1, Math.round(image.fileSize / 1024))} KB</span>
+                        <span>
+                          {Math.max(1, Math.round(image.fileSize / 1024))} KB
+                        </span>
                         {isRetained ? (
                           <span className="rounded-full border border-cyan-300/20 px-3 py-1 text-cyan-100">
                             已关联
@@ -223,7 +225,9 @@ export function QuestionComposer({ sessionId }: QuestionComposerProps) {
                         ) : (
                           <button
                             type="button"
-                            onClick={() => removeUploadedImage(image.fileAssetId)}
+                            onClick={() =>
+                              removeUploadedImage(image.fileAssetId)
+                            }
                             className="rounded-full border border-white/10 px-3 py-1 text-slate-300 transition hover:border-rose-300/40 hover:text-rose-200"
                           >
                             移除
@@ -274,10 +278,10 @@ export function QuestionComposer({ sessionId }: QuestionComposerProps) {
             {uploading
               ? '题图上传中...'
               : submitting
-              ? '正在生成结构化回答...'
-              : sessionId
-                ? '提交当前问题'
-                : '创建会话并继续'}
+                ? '正在生成结构化回答...'
+                : sessionId
+                  ? '提交当前问题'
+                  : '创建会话并继续'}
           </button>
         </div>
       </form>

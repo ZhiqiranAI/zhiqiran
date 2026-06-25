@@ -9,6 +9,7 @@
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@zhiqiran/ai-command-gateway": ["packages/ai-command-gateway/index.ts"],
       "@zhiqiran/ai-command-gateway/*": ["packages/ai-command-gateway/*"],

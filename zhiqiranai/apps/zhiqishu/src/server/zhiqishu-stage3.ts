@@ -154,7 +154,9 @@ function buildExportSummary(request: ExportTaskRequest) {
       ? `已包含 ${request.payload.questionImages.length} 张题图引用。`
       : null,
   ]
-    .filter((item): item is string => typeof item === 'string' && item.length > 0)
+    .filter(
+      (item): item is string => typeof item === 'string' && item.length > 0,
+    )
     .join(' ')
 }
 
@@ -297,8 +299,7 @@ function buildSharePayloadFromExport(input: {
     code: input.shareCode,
     visibility: input.visibility,
     title: input.product.title,
-    summary:
-      readMetadataString(metadata, 'summary') ?? input.product.title,
+    summary: readMetadataString(metadata, 'summary') ?? input.product.title,
     content: input.content,
     sessionId: readMetadataString(payload, 'sessionId'),
     responseId: readMetadataString(payload, 'responseId'),
@@ -311,7 +312,15 @@ function buildSharePayloadFromExport(input: {
 function buildAnimationKeyframes(input: AnimationJobRequest) {
   return input.blocks
     .filter((block) =>
-      ['problem_understanding', 'strategy_analysis', 'step_explanation', 'chart', 'geogebra', 'illustration', 'summary'].includes(block.blockType),
+      [
+        'problem_understanding',
+        'strategy_analysis',
+        'step_explanation',
+        'chart',
+        'geogebra',
+        'illustration',
+        'summary',
+      ].includes(block.blockType),
     )
     .slice(0, 6)
     .map((block, index) => {
@@ -522,11 +531,9 @@ export async function createExportTask(input: {
     format: input.request.format,
     visibility: input.request.visibility,
   })
-  recordPlatformDuration(
-    'zhiqishu.exports.duration',
-    Date.now() - startedAt,
-    { format: input.request.format },
-  )
+  recordPlatformDuration('zhiqishu.exports.duration', Date.now() - startedAt, {
+    format: input.request.format,
+  })
 
   return {
     product,
@@ -623,8 +630,10 @@ export async function getExportArtifact(input: {
     format: row.format ?? 'markdown',
     title: row.title,
     downloadFileName:
-      readMetadataString(readMetadataObject(row.metadata, 'options'), 'downloadFileName') ??
-      createDownloadFileName(row.title, row.format ?? 'markdown'),
+      readMetadataString(
+        readMetadataObject(row.metadata, 'options'),
+        'downloadFileName',
+      ) ?? createDownloadFileName(row.title, row.format ?? 'markdown'),
   }
 }
 
@@ -672,7 +681,11 @@ export async function resolveSharePayload(input: {
   )
 
   if (fallback) {
-    enforceShareAccess(fallback.visibility, fallback.ownerUserId, input.identity)
+    enforceShareAccess(
+      fallback.visibility,
+      fallback.ownerUserId,
+      input.identity,
+    )
     return buildSharePayloadFromExport({
       shareCode: input.shareCode,
       visibility: fallback.visibility,
@@ -714,7 +727,10 @@ export async function resolveSharePayload(input: {
     id: row.id,
     bizModule: 'zhiqishu.export',
     ownerType: 'zhiqishu_session',
-    ownerId: readMetadataString(readMetadataObject(row.metadata, 'payload'), 'sessionId'),
+    ownerId: readMetadataString(
+      readMetadataObject(row.metadata, 'payload'),
+      'sessionId',
+    ),
     ownerUserId: row.owner_user_id,
     projectId: null,
     type: 'solution_export',
@@ -752,7 +768,10 @@ function enforceShareAccess(
     throw new Error('当前分享仅对已登录用户开放。')
   }
 
-  if (identity?.isAdmin || (identity?.userId && identity.userId === ownerUserId)) {
+  if (
+    identity?.isAdmin ||
+    (identity?.userId && identity.userId === ownerUserId)
+  ) {
     return
   }
 
@@ -864,7 +883,8 @@ export async function getAnimationJob(input: {
   return {
     id: row.id,
     sessionId: readRecordString(row.payload, 'sessionId') ?? '',
-    responseId: readRecordString(row.payload, 'responseId') ?? (row.owner_id ?? ''),
+    responseId:
+      readRecordString(row.payload, 'responseId') ?? row.owner_id ?? '',
     ownerUserId: row.owner_user_id ?? 'anonymous',
     title: readRecordString(row.payload, 'title') ?? '动画任务',
     templateId: readRecordString(row.payload, 'templateId') ?? 'board-clean',
@@ -935,7 +955,10 @@ export async function listUserResources(input: {
     ? await buildDatabaseResources(input.identity)
     : []
   const resources = [...dbResources, ...fallbackResources]
-    .filter((item, index, list) => list.findIndex((target) => target.id === item.id) === index)
+    .filter(
+      (item, index, list) =>
+        list.findIndex((target) => target.id === item.id) === index,
+    )
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 
   return resources.filter((item) => {
@@ -946,7 +969,9 @@ export async function listUserResources(input: {
           .toLowerCase()
           .includes(query)
       : true
-    const matchesCategory = input.category ? item.category === input.category : true
+    const matchesCategory = input.category
+      ? item.category === input.category
+      : true
     return matchesQuery && matchesCategory
   })
 }
@@ -1025,7 +1050,10 @@ async function buildDatabaseResources(identity: AppRequestIdentity) {
           id: row.id,
           bizModule: 'zhiqishu.export',
           ownerType: 'zhiqishu_session',
-          ownerId: readMetadataString(readMetadataObject(row.metadata, 'payload'), 'sessionId'),
+          ownerId: readMetadataString(
+            readMetadataObject(row.metadata, 'payload'),
+            'sessionId',
+          ),
           ownerUserId: row.owner_user_id,
           projectId: null,
           type: 'solution_export',
@@ -1048,7 +1076,8 @@ async function buildDatabaseResources(identity: AppRequestIdentity) {
         responseId: readRecordString(row.payload, 'responseId') ?? '',
         ownerUserId: row.owner_user_id ?? 'anonymous',
         title: readRecordString(row.payload, 'title') ?? '动画任务',
-        templateId: readRecordString(row.payload, 'templateId') ?? 'board-clean',
+        templateId:
+          readRecordString(row.payload, 'templateId') ?? 'board-clean',
         status: normalizeAnimationStatus(row.status),
         keyframes: Array.isArray(row.result.keyframes)
           ? (row.result.keyframes as AnimationKeyframeRecord[])
@@ -1069,24 +1098,27 @@ async function buildDatabaseResources(identity: AppRequestIdentity) {
         updatedAt: row.updated_at,
       }),
     ),
-    ...fileRows.map((row) => ({
-      id: `asset_${row.id}`,
-      category: 'question_image',
-      title: row.original_filename,
-      summary: '图片题资产，可继续用于提问、导出或资源复用。',
-      createdAt: row.created_at,
-      sessionId: readMetadataString(row.metadata, 'sessionId'),
-      responseId: null,
-      fileUrl: null,
-      shareUrl: null,
-      replayUrl: null,
-      keywords: ['题图', row.mime_type ?? 'image'],
-      metadata: {
-        fileAssetId: row.id,
-        mimeType: row.mime_type,
-        fileSize: row.file_size,
-      },
-    } satisfies ResourceArchiveRecord)),
+    ...fileRows.map(
+      (row) =>
+        ({
+          id: `asset_${row.id}`,
+          category: 'question_image',
+          title: row.original_filename,
+          summary: '图片题资产，可继续用于提问、导出或资源复用。',
+          createdAt: row.created_at,
+          sessionId: readMetadataString(row.metadata, 'sessionId'),
+          responseId: null,
+          fileUrl: null,
+          shareUrl: null,
+          replayUrl: null,
+          keywords: ['题图', row.mime_type ?? 'image'],
+          metadata: {
+            fileAssetId: row.id,
+            mimeType: row.mime_type,
+            fileSize: row.file_size,
+          },
+        }) satisfies ResourceArchiveRecord,
+    ),
   ]
 }
 
@@ -1100,8 +1132,7 @@ function buildResourceFromExport(
     category: 'export',
     title: product.title,
     summary:
-      readMetadataString(product.metadata, 'summary') ??
-      '结构化讲解导出产物',
+      readMetadataString(product.metadata, 'summary') ?? '结构化讲解导出产物',
     createdAt: product.createdAt,
     sessionId: readMetadataString(payload, 'sessionId'),
     responseId: readMetadataString(payload, 'responseId'),
@@ -1195,9 +1226,7 @@ export async function listAdminJobs(identity: AppRequestIdentity) {
             issues: row.error_message ? [row.error_message] : [],
           },
     replayUrl:
-      typeof row.result.replayUrl === 'string'
-        ? row.result.replayUrl
-        : null,
+      typeof row.result.replayUrl === 'string' ? row.result.replayUrl : null,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }))
@@ -1226,7 +1255,9 @@ export async function getAdminMetricSummary(
   })
   const jobs = await listAdminJobs(identity)
 
-  const exportCount = resources.filter((item) => item.category === 'export').length
+  const exportCount = resources.filter(
+    (item) => item.category === 'export',
+  ).length
   const animationCount = resources.filter(
     (item) => item.category === 'animation',
   ).length

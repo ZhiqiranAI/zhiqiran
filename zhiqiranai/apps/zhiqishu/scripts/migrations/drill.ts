@@ -17,10 +17,7 @@ function parseArg(flag: string) {
   return index >= 0 ? process.argv[index + 1] : undefined
 }
 
-async function buildDirectoryStatus(input: {
-  namespace: string
-  dir: string
-}) {
+async function buildDirectoryStatus(input: { namespace: string; dir: string }) {
   const files = await listSqlMigrationFiles(input.dir)
   const records = files.map((fileName) => {
     const migrationId = createMigrationId(input.namespace, fileName)

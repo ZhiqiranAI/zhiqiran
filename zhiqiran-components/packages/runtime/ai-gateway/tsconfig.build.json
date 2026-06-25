@@ -2,6 +2,7 @@
   "extends": "../../../tsconfig.package.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@zhiqiran/ai-command-gateway": ["../../../../zhiqiran-shared/packages/ai-command-gateway/dist/ai-command-gateway/index.d.ts"],
       "@zhiqiran/component-command-metadata": ["../../../../zhiqiran-shared/packages/component-command-metadata/dist/index.d.ts"],

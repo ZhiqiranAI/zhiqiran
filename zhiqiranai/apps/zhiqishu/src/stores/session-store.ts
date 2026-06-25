@@ -206,9 +206,9 @@ export const useSessionStore = create<SessionStoreState>()(
           questionImageUndoMap: {
             ...state.questionImageUndoMap,
             [sessionId]: Object.fromEntries(
-              Object.entries(state.questionImageUndoMap[sessionId] ?? {}).filter(
-                ([key]) => key !== fileAssetId,
-              ),
+              Object.entries(
+                state.questionImageUndoMap[sessionId] ?? {},
+              ).filter(([key]) => key !== fileAssetId),
             ),
           },
         }))
@@ -254,9 +254,15 @@ export const useSessionStore = create<SessionStoreState>()(
           },
         }))
       },
-      undoReplaceSessionQuestionImage(sessionId, currentFileAssetId, restoreImage) {
+      undoReplaceSessionQuestionImage(
+        sessionId,
+        currentFileAssetId,
+        restoreImage,
+      ) {
         set((state) => {
-          const currentUndoMap = { ...(state.questionImageUndoMap[sessionId] ?? {}) }
+          const currentUndoMap = {
+            ...(state.questionImageUndoMap[sessionId] ?? {}),
+          }
           delete currentUndoMap[currentFileAssetId]
 
           return {
@@ -729,8 +735,9 @@ function previousImageForUndo(
   const previousImage =
     sessions
       .find((session) => session.id === sessionId)
-      ?.questionImages.find((item) => item.fileAssetId === previousFileAssetId) ??
-    null
+      ?.questionImages.find(
+        (item) => item.fileAssetId === previousFileAssetId,
+      ) ?? null
 
   if (!previousImage) {
     return {}

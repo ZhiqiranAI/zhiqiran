@@ -10,19 +10,19 @@ import type {
 import { getLatestResponse } from '#/lib/sessions'
 import { AnimationPlayer } from '#/components/animation-player'
 
-export function SessionDeliveryPanel({
-  session,
-}: {
-  session: SessionRecord
-}) {
+export function SessionDeliveryPanel({ session }: { session: SessionRecord }) {
   const latestResponse = getLatestResponse(session)
   const [visibility, setVisibility] = useState<ShareVisibility>('restricted')
   const [templates, setTemplates] = useState<AnimationTemplateRecord[]>([])
   const [templateId, setTemplateId] = useState('board-clean')
   const [pendingExport, setPendingExport] = useState(false)
   const [pendingAnimation, setPendingAnimation] = useState(false)
-  const [exportResult, setExportResult] = useState<ExportTaskResponse | null>(null)
-  const [animationJob, setAnimationJob] = useState<AnimationJobRecord | null>(null)
+  const [exportResult, setExportResult] = useState<ExportTaskResponse | null>(
+    null,
+  )
+  const [animationJob, setAnimationJob] = useState<AnimationJobRecord | null>(
+    null,
+  )
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -93,16 +93,18 @@ export function SessionDeliveryPanel({
       })
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { message?: string }
-          | null
+        const payload = (await response.json().catch(() => null)) as {
+          message?: string
+        } | null
         throw new Error(payload?.message || '导出任务创建失败。')
       }
 
       setExportResult((await response.json()) as ExportTaskResponse)
     } catch (exportError) {
       setError(
-        exportError instanceof Error ? exportError.message : '导出任务创建失败。',
+        exportError instanceof Error
+          ? exportError.message
+          : '导出任务创建失败。',
       )
     } finally {
       setPendingExport(false)
@@ -130,9 +132,9 @@ export function SessionDeliveryPanel({
       })
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { message?: string }
-          | null
+        const payload = (await response.json().catch(() => null)) as {
+          message?: string
+        } | null
         throw new Error(payload?.message || '动画任务创建失败。')
       }
 

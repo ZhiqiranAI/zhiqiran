@@ -56,10 +56,7 @@ export const Route = createFileRoute('/api/zhiqishu/followup')({
           requestId: `followup_${responseId}`,
         })
         const mergedFeatures = Array.from(
-          new Set([
-            'text',
-            ...(imageAnalysis?.suggestedFeatures ?? []),
-          ]),
+          new Set(['text', ...(imageAnalysis?.suggestedFeatures ?? [])]),
         )
 
         await attachQuestionImagesToSession({

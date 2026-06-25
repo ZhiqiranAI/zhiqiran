@@ -16,13 +16,14 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "tsc --noEmit -p tsconfig.json",
+    "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist coverage"
   },
   "dependencies": {
     "@zhiqiran/ai-command-gateway": "workspace:*",
     "@zhiqiran/db": "workspace:*",
-    "@zhiqiran/utils": "workspace:*"
+    "@zhiqiran/utils": "workspace:*",
+    "server-only": "^0.0.1"
   }
 }

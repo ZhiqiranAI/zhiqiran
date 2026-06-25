@@ -10,11 +10,7 @@ declare global {
   }
 }
 
-export function GeoGebraEmbed({
-  block,
-}: {
-  block: ResponseBlockRecord
-}) {
+export function GeoGebraEmbed({ block }: { block: ResponseBlockRecord }) {
   const mountRef = useRef<HTMLDivElement>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -97,7 +93,13 @@ export function GeoGebraEmbed({
     <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 text-xs text-slate-400">
         <span>GeoGebra 交互坐标系</span>
-        <span>{status === 'ready' ? '已就绪' : status === 'loading' ? '加载中' : '失败'}</span>
+        <span>
+          {status === 'ready'
+            ? '已就绪'
+            : status === 'loading'
+              ? '加载中'
+              : '失败'}
+        </span>
       </div>
       <div ref={mountRef} className="min-h-[360px] bg-white" />
       {errorMessage ? (

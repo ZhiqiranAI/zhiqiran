@@ -18,7 +18,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "tsc --noEmit -p tsconfig.json",
+    "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist coverage"
   },
@@ -32,7 +32,8 @@
   },
   "dependencies": {
     "@zhiqiran/cloudbase": "workspace:*",
-    "@zhiqiran/types": "workspace:*"
+    "@zhiqiran/types": "workspace:*",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "next": "^15.5.6"

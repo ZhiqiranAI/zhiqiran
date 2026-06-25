@@ -25,11 +25,10 @@ function SessionDetailPage() {
   const undoReplaceSessionQuestionImage = useSessionStore(
     (state) => state.undoReplaceSessionQuestionImage,
   )
-  const questionImageUndoMap = useSessionStore(
-    (state) =>
-      Object.prototype.hasOwnProperty.call(state.questionImageUndoMap, sessionId)
-        ? state.questionImageUndoMap[sessionId]
-        : undefined,
+  const questionImageUndoMap = useSessionStore((state) =>
+    Object.prototype.hasOwnProperty.call(state.questionImageUndoMap, sessionId)
+      ? state.questionImageUndoMap[sessionId]
+      : undefined,
   )
   const latestResponse = getLatestResponse(session)
   const [activeAnchor, setActiveAnchor] = useState<string | null>(null)
@@ -63,9 +62,9 @@ function SessionDetailPage() {
       )
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { message?: string }
-          | null
+        const payload = (await response.json().catch(() => null)) as {
+          message?: string
+        } | null
         throw new Error(payload?.message || '移除题图失败。')
       }
 
@@ -95,16 +94,19 @@ function SessionDetailPage() {
       formData.append('image', file)
       formData.append('replaceFileAssetId', previousFileAssetId)
 
-      const response = await fetch(`/api/zhiqishu/sessions/${sessionId}/images`, {
-        method: 'POST',
-        credentials: 'include',
-        body: formData,
-      })
+      const response = await fetch(
+        `/api/zhiqishu/sessions/${sessionId}/images`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          body: formData,
+        },
+      )
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { message?: string }
-          | null
+        const payload = (await response.json().catch(() => null)) as {
+          message?: string
+        } | null
         throw new Error(payload?.message || '替换题图失败。')
       }
 
@@ -129,29 +131,32 @@ function SessionDetailPage() {
     setImageActionError(null)
 
     try {
-      const response = await fetch(`/api/zhiqishu/sessions/${sessionId}/images`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-          'content-type': 'application/json',
+      const response = await fetch(
+        `/api/zhiqishu/sessions/${sessionId}/images`,
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify({
+            action: 'undo_replace',
+            currentFileAssetId,
+            restoreImage,
+          }),
         },
-        body: JSON.stringify({
-          action: 'undo_replace',
-          currentFileAssetId,
-          restoreImage,
-        }),
-      })
+      )
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { message?: string }
-          | null
+        const payload = (await response.json().catch(() => null)) as {
+          message?: string
+        } | null
         throw new Error(payload?.message || '撤销替换失败。')
       }
 
-      const payload = (await response.json().catch(() => null)) as
-        | { image?: SessionQuestionImage }
-        | null
+      const payload = (await response.json().catch(() => null)) as {
+        image?: SessionQuestionImage
+      } | null
       undoReplaceSessionQuestionImage(
         sessionId,
         currentFileAssetId,
@@ -227,7 +232,8 @@ function SessionDetailPage() {
           ) : null}
           <div className="mt-4 grid gap-3 md:grid-cols-3">
             {session.questionImages.map((image) => {
-              const undoImage = questionImageUndoEntries[image.fileAssetId] ?? null
+              const undoImage =
+                questionImageUndoEntries[image.fileAssetId] ?? null
 
               return (
                 <article
@@ -244,24 +250,31 @@ function SessionDetailPage() {
                       {image.originalFilename}
                     </p>
                     <div className="flex items-center justify-between gap-2">
-                      <span>{Math.max(1, Math.round(image.fileSize / 1024))} KB</span>
+                      <span>
+                        {Math.max(1, Math.round(image.fileSize / 1024))} KB
+                      </span>
                       <span className="rounded-full border border-cyan-300/20 px-3 py-1 text-cyan-100">
                         会话级
                       </span>
                     </div>
                     {undoImage ? (
                       <p className="rounded-2xl border border-amber-300/20 bg-amber-300/10 px-3 py-2 text-[11px] leading-5 text-amber-100">
-                        当前题图由“{undoImage.originalFilename}”替换而来，可一键撤销。
+                        当前题图由“{undoImage.originalFilename}
+                        ”替换而来，可一键撤销。
                       </p>
                     ) : null}
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         disabled={pendingImageId === image.fileAssetId}
-                        onClick={() => void handleRemoveQuestionImage(image.fileAssetId)}
+                        onClick={() =>
+                          void handleRemoveQuestionImage(image.fileAssetId)
+                        }
                         className="rounded-full border border-white/10 px-3 py-1 text-slate-200 transition hover:border-rose-300/40 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-60"
                       >
-                        {pendingImageId === image.fileAssetId ? '处理中...' : '移除'}
+                        {pendingImageId === image.fileAssetId
+                          ? '处理中...'
+                          : '移除'}
                       </button>
                       <label className="cursor-pointer rounded-full border border-cyan-300/30 px-3 py-1 text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/10">
                         替换
@@ -283,7 +296,10 @@ function SessionDetailPage() {
                           type="button"
                           disabled={pendingImageId === image.fileAssetId}
                           onClick={() =>
-                            void handleUndoQuestionImage(image.fileAssetId, undoImage)
+                            void handleUndoQuestionImage(
+                              image.fileAssetId,
+                              undoImage,
+                            )
                           }
                           className="rounded-full border border-amber-300/30 px-3 py-1 text-amber-100 transition hover:border-amber-200 hover:bg-amber-300/10 disabled:cursor-not-allowed disabled:opacity-60"
                         >

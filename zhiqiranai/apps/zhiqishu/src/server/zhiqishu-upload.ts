@@ -1,7 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-import { createFileAsset, listFileAssetsByIds } from '@zhiqiran/db/repositories/file-assets-repository'
+import {
+  createFileAsset,
+  listFileAssetsByIds,
+} from '@zhiqiran/db/repositories/file-assets-repository'
 import { computeFileSha256, extractFileMeta } from '@zhiqiran/upload'
 
 import type { UploadedImageAsset } from '#/lib/zhiqishu-protocol'
@@ -219,7 +222,9 @@ export async function resolveUploadedQuestionImages(input: {
 
       return {
         fileAssetId: asset.id,
-        url: item.url || buildQuestionImagePreviewUrl(localStorageKey, asset.mimeType),
+        url:
+          item.url ||
+          buildQuestionImagePreviewUrl(localStorageKey, asset.mimeType),
         originalFilename: asset.originalFilename,
         mimeType: normalizeImageMimeType(asset.mimeType),
         fileSize: asset.fileSize,

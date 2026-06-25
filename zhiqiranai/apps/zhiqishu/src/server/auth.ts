@@ -60,9 +60,9 @@ function getPlatformAuthRuntimeConfig(): PlatformAuthRuntimeConfig {
   return {
     sessionEndpoint:
       trimEnvValue(process.env.PLATFORM_CORE_AUTH_UPSTREAM_SESSION_ENDPOINT) ??
-      (trimEnvValue(process.env.PLATFORM_CORE_AUTH_SESSION_ENDPOINT)?.startsWith(
-        'http',
-      )
+      (trimEnvValue(
+        process.env.PLATFORM_CORE_AUTH_SESSION_ENDPOINT,
+      )?.startsWith('http')
         ? trimEnvValue(process.env.PLATFORM_CORE_AUTH_SESSION_ENDPOINT)
         : null),
     loginUrl: trimEnvValue(process.env.PLATFORM_CORE_AUTH_LOGIN_URL),
@@ -137,12 +137,15 @@ function parseUpstreamAuthSessionPayload(input: unknown) {
       app_metadata: normalizeMetadata(input.app_metadata),
       user_metadata: normalizeMetadata(input.user_metadata),
     } satisfies UpstreamAuthSessionPayload,
-      warning: null,
+    warning: null,
   }
 }
 
 function logAuthWarning(message: string) {
-  if (process.env.NODE_ENV !== 'production' && !reportedAuthWarnings.has(message)) {
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    !reportedAuthWarnings.has(message)
+  ) {
     reportedAuthWarnings.add(message)
     console.warn(`[zhiqishu-auth] ${message}`)
   }
@@ -268,7 +271,9 @@ async function fetchUpstreamAuthSession(request: Request) {
   }
 }
 
-export async function readAppSession(request: Request): Promise<AppAuthSession> {
+export async function readAppSession(
+  request: Request,
+): Promise<AppAuthSession> {
   const result = await fetchUpstreamAuthSession(request)
   if (result.warning) {
     logAuthWarning(result.warning)
@@ -326,7 +331,10 @@ function buildAuthRedirectUrl(
   const origin = resolveRequestOrigin(request)
   const returnToUrl = new URL(redirectTarget, origin)
   const callbackUrl = new URL('/login', origin)
-  callbackUrl.searchParams.set('reason', reason === 'login' ? 'callback' : 'logout')
+  callbackUrl.searchParams.set(
+    'reason',
+    reason === 'login' ? 'callback' : 'logout',
+  )
   callbackUrl.searchParams.set('redirect', redirectTarget)
 
   resolvedUrl.searchParams.set('redirect', callbackUrl.toString())

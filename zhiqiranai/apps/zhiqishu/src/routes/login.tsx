@@ -66,7 +66,8 @@ function LoginPage() {
             登录知其数工作台
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 md:text-lg">
-            第二阶段先打通登录、登出、会话恢复、未登录拦截和回跳链路。当前页面不再创建本地伪会话，而是统一跳转到 CloudBase 登录体系完成认证。
+            第二阶段先打通登录、登出、会话恢复、未登录拦截和回跳链路。当前页面不再创建本地伪会话，而是统一跳转到
+            CloudBase 登录体系完成认证。
           </p>
           <div className="mt-6 rounded-[28px] border border-white/10 bg-slate-900/80 p-5">
             <p className="text-sm leading-6 text-slate-300">{reasonText}</p>

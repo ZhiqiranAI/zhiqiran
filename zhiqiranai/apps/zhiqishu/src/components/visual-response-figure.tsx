@@ -114,11 +114,7 @@ export function VisualResponseFigure({
   return null
 }
 
-function ChartFigure({
-  block,
-}: {
-  block: ResponseBlockRecord
-}) {
+function ChartFigure({ block }: { block: ResponseBlockRecord }) {
   const [activeViewIndex, setActiveViewIndex] = useState(0)
   const chart =
     block.renderHints.chart && typeof block.renderHints.chart === 'object'
@@ -159,7 +155,8 @@ function ChartFigure({
                 <span
                   className="h-2.5 w-2.5 rounded-full"
                   style={{
-                    backgroundColor: series.color ?? CHART_COLORS[index % CHART_COLORS.length],
+                    backgroundColor:
+                      series.color ?? CHART_COLORS[index % CHART_COLORS.length],
                   }}
                 />
                 {series.label}
@@ -194,16 +191,22 @@ function ChartFigure({
         </div>
       ) : null}
       {chartDescription && chartDescription !== chartTitle ? (
-        <p className="mb-3 text-xs leading-6 text-slate-400">{chartDescription}</p>
+        <p className="mb-3 text-xs leading-6 text-slate-400">
+          {chartDescription}
+        </p>
       ) : null}
       {activeChart?.kind === 'function' ? (
         <FunctionChart block={block} chart={activeChart} />
       ) : null}
-      {activeChart?.kind === 'bar' ? <BarChart block={block} chart={activeChart} /> : null}
+      {activeChart?.kind === 'bar' ? (
+        <BarChart block={block} chart={activeChart} />
+      ) : null}
       {activeChart?.kind === 'stacked-bar' ? (
         <StackedBarChart block={block} chart={activeChart} />
       ) : null}
-      {activeChart?.kind === 'line' ? <LineChart block={block} chart={activeChart} /> : null}
+      {activeChart?.kind === 'line' ? (
+        <LineChart block={block} chart={activeChart} />
+      ) : null}
       {activeChart?.kind === 'dual-axis' ? (
         <DualAxisChart block={block} chart={activeChart} />
       ) : null}
@@ -281,12 +284,7 @@ function FunctionChart({
               stroke="rgb(251 191 36)"
               strokeWidth="2"
             />
-            <text
-              x={px + 10}
-              y={py - 10}
-              fontSize="12"
-              fill="rgb(253 224 71)"
-            >
+            <text x={px + 10} y={py - 10} fontSize="12" fill="rgb(253 224 71)">
               {item.label}
             </text>
           </g>
@@ -304,8 +302,12 @@ function BarChart({
   chart: BarChartConfig
 }) {
   const yDomain = chart.yDomain ?? [0, inferSeriesMax(chart.series)]
-  const groupWidth = (PLOT_RIGHT - PLOT_LEFT - 16) / Math.max(1, chart.categories.length)
-  const barWidth = Math.min(42, groupWidth / Math.max(1, chart.series.length + 0.5))
+  const groupWidth =
+    (PLOT_RIGHT - PLOT_LEFT - 16) / Math.max(1, chart.categories.length)
+  const barWidth = Math.min(
+    42,
+    groupWidth / Math.max(1, chart.series.length + 0.5),
+  )
 
   return (
     <svg
@@ -314,7 +316,10 @@ function BarChart({
       role="img"
       aria-label={block.title}
     >
-      <ChartAxes xLabel={chart.xLabel ?? '类别'} yLabel={chart.yLabel ?? '数值'} />
+      <ChartAxes
+        xLabel={chart.xLabel ?? '类别'}
+        yLabel={chart.yLabel ?? '数值'}
+      />
       {chart.categories.map((category, categoryIndex) => {
         const groupX = PLOT_LEFT + 16 + categoryIndex * groupWidth
         return (
@@ -333,7 +338,10 @@ function BarChart({
       {chart.series.flatMap((series, seriesIndex) =>
         series.values.map((value, valueIndex) => {
           const x =
-            PLOT_LEFT + 16 + valueIndex * groupWidth + seriesIndex * (barWidth + 6)
+            PLOT_LEFT +
+            16 +
+            valueIndex * groupWidth +
+            seriesIndex * (barWidth + 6)
           const y = scale(value, yDomain, [PLOT_BOTTOM, PLOT_TOP])
           return (
             <g key={`${series.label}-${valueIndex}`}>
@@ -343,7 +351,10 @@ function BarChart({
                 width={barWidth}
                 height={PLOT_BOTTOM - y}
                 rx="10"
-                fill={series.color ?? CHART_COLORS[seriesIndex % CHART_COLORS.length]}
+                fill={
+                  series.color ??
+                  CHART_COLORS[seriesIndex % CHART_COLORS.length]
+                }
               />
               <text
                 x={x + barWidth / 2}
@@ -370,7 +381,8 @@ function StackedBarChart({
   chart: StackedBarChartConfig
 }) {
   const yDomain = chart.yDomain ?? [0, inferStackedSeriesMax(chart.series)]
-  const groupWidth = (PLOT_RIGHT - PLOT_LEFT - 24) / Math.max(1, chart.categories.length)
+  const groupWidth =
+    (PLOT_RIGHT - PLOT_LEFT - 24) / Math.max(1, chart.categories.length)
   const barWidth = Math.min(58, groupWidth * 0.62)
 
   return (
@@ -380,7 +392,10 @@ function StackedBarChart({
       role="img"
       aria-label={block.title}
     >
-      <ChartAxes xLabel={chart.xLabel ?? '类别'} yLabel={chart.yLabel ?? '总量'} />
+      <ChartAxes
+        xLabel={chart.xLabel ?? '类别'}
+        yLabel={chart.yLabel ?? '总量'}
+      />
       {chart.categories.map((category, categoryIndex) => {
         const x = PLOT_LEFT + 12 + categoryIndex * groupWidth + groupWidth / 2
         const total = chart.series.reduce(
@@ -395,7 +410,10 @@ function StackedBarChart({
               const value = series.values[categoryIndex] ?? 0
               const nextCumulative = cumulative + value
               const y = scale(nextCumulative, yDomain, [PLOT_BOTTOM, PLOT_TOP])
-              const previousY = scale(cumulative, yDomain, [PLOT_BOTTOM, PLOT_TOP])
+              const previousY = scale(cumulative, yDomain, [
+                PLOT_BOTTOM,
+                PLOT_TOP,
+              ])
               cumulative = nextCumulative
 
               return (
@@ -406,7 +424,10 @@ function StackedBarChart({
                   width={barWidth}
                   height={Math.max(0, previousY - y)}
                   rx={seriesIndex === chart.series.length - 1 ? 10 : 0}
-                  fill={series.color ?? CHART_COLORS[seriesIndex % CHART_COLORS.length]}
+                  fill={
+                    series.color ??
+                    CHART_COLORS[seriesIndex % CHART_COLORS.length]
+                  }
                 />
               )
             })}
@@ -443,7 +464,8 @@ function LineChart({
   chart: LineChartConfig
 }) {
   const yDomain = chart.yDomain ?? [0, inferSeriesMax(chart.series)]
-  const pointStep = (PLOT_RIGHT - PLOT_LEFT) / Math.max(1, chart.categories.length - 1)
+  const pointStep =
+    (PLOT_RIGHT - PLOT_LEFT) / Math.max(1, chart.categories.length - 1)
 
   return (
     <svg
@@ -452,7 +474,10 @@ function LineChart({
       role="img"
       aria-label={block.title}
     >
-      <ChartAxes xLabel={chart.xLabel ?? '阶段'} yLabel={chart.yLabel ?? '数值'} />
+      <ChartAxes
+        xLabel={chart.xLabel ?? '阶段'}
+        yLabel={chart.yLabel ?? '数值'}
+      />
       {chart.categories.map((category, categoryIndex) => (
         <text
           key={`${category}-${categoryIndex}`}
@@ -466,7 +491,8 @@ function LineChart({
         </text>
       ))}
       {chart.series.map((series, seriesIndex) => {
-        const color = series.color ?? CHART_COLORS[seriesIndex % CHART_COLORS.length]
+        const color =
+          series.color ?? CHART_COLORS[seriesIndex % CHART_COLORS.length]
         const path = series.values
           .map((value, valueIndex) => {
             const x = PLOT_LEFT + valueIndex * pointStep
@@ -491,7 +517,8 @@ function LineChart({
               const activeHighlight = (chart.highlights ?? []).find(
                 (item) =>
                   item.index === valueIndex &&
-                  (item.seriesIndex === undefined || item.seriesIndex === seriesIndex),
+                  (item.seriesIndex === undefined ||
+                    item.seriesIndex === seriesIndex),
               )
 
               return (
@@ -532,14 +559,26 @@ function DualAxisChart({
   block: ResponseBlockRecord
   chart: DualAxisChartConfig
 }) {
-  const leftDomain =
-    chart.leftDomain ?? [0, inferAxisSeriesMax(chart.series, 'left')]
-  const rightDomain =
-    chart.rightDomain ?? [0, inferAxisSeriesMax(chart.series, 'right')]
-  const groupWidth = (PLOT_RIGHT - PLOT_LEFT - 12) / Math.max(1, chart.categories.length)
-  const barSeries = chart.series.filter((series) => series.presentation !== 'line')
-  const lineSeries = chart.series.filter((series) => series.presentation === 'line')
-  const barWidth = Math.min(34, groupWidth / Math.max(1, barSeries.length + 0.75))
+  const leftDomain = chart.leftDomain ?? [
+    0,
+    inferAxisSeriesMax(chart.series, 'left'),
+  ]
+  const rightDomain = chart.rightDomain ?? [
+    0,
+    inferAxisSeriesMax(chart.series, 'right'),
+  ]
+  const groupWidth =
+    (PLOT_RIGHT - PLOT_LEFT - 12) / Math.max(1, chart.categories.length)
+  const barSeries = chart.series.filter(
+    (series) => series.presentation !== 'line',
+  )
+  const lineSeries = chart.series.filter(
+    (series) => series.presentation === 'line',
+  )
+  const barWidth = Math.min(
+    34,
+    groupWidth / Math.max(1, barSeries.length + 0.75),
+  )
   const barGap = 6
   const totalBarWidth =
     barSeries.length * barWidth + Math.max(0, barSeries.length - 1) * barGap
@@ -557,7 +596,8 @@ function DualAxisChart({
         rightYLabel={chart.rightLabel ?? '右轴'}
       />
       {chart.categories.map((category, categoryIndex) => {
-        const centerX = PLOT_LEFT + 6 + categoryIndex * groupWidth + groupWidth / 2
+        const centerX =
+          PLOT_LEFT + 6 + categoryIndex * groupWidth + groupWidth / 2
         return (
           <text
             key={`${category}-${categoryIndex}`}
@@ -587,7 +627,10 @@ function DualAxisChart({
                 width={barWidth}
                 height={PLOT_BOTTOM - y}
                 rx="10"
-                fill={series.color ?? CHART_COLORS[seriesIndex % CHART_COLORS.length]}
+                fill={
+                  series.color ??
+                  CHART_COLORS[seriesIndex % CHART_COLORS.length]
+                }
                 opacity="0.92"
               />
               <text
@@ -605,7 +648,8 @@ function DualAxisChart({
       )}
       {lineSeries.map((series, seriesIndex) => {
         const color =
-          series.color ?? CHART_COLORS[(barSeries.length + seriesIndex) % CHART_COLORS.length]
+          series.color ??
+          CHART_COLORS[(barSeries.length + seriesIndex) % CHART_COLORS.length]
         const path = series.values
           .map((value, valueIndex) => {
             const x = PLOT_LEFT + 6 + valueIndex * groupWidth + groupWidth / 2
@@ -638,7 +682,8 @@ function DualAxisChart({
               const activeHighlight = (chart.highlights ?? []).find(
                 (item) =>
                   item.index === valueIndex &&
-                  (item.seriesLabel === undefined || item.seriesLabel === series.label),
+                  (item.seriesLabel === undefined ||
+                    item.seriesLabel === series.label),
               )
 
               return (
@@ -672,11 +717,7 @@ function DualAxisChart({
   )
 }
 
-function IllustrationFigure({
-  block,
-}: {
-  block: ResponseBlockRecord
-}) {
+function IllustrationFigure({ block }: { block: ResponseBlockRecord }) {
   const illustration =
     block.renderHints.illustration &&
     typeof block.renderHints.illustration === 'object'
@@ -829,7 +870,13 @@ function ChartAxes({
           strokeDasharray="4 6"
         />
       ))}
-      <text x={WIDTH - 28} y={HEIGHT - 18} textAnchor="end" fontSize="12" fill="rgb(148 163 184)">
+      <text
+        x={WIDTH - 28}
+        y={HEIGHT - 18}
+        textAnchor="end"
+        fontSize="12"
+        fill="rgb(148 163 184)"
+      >
         {xLabel}
       </text>
       <text x="18" y="20" fontSize="12" fill="rgb(148 163 184)">
@@ -853,7 +900,9 @@ function ChartAxes({
 function inferSeriesMax(series: ChartSeries[]) {
   const maxValue = Math.max(
     1,
-    ...series.flatMap((item) => item.values.filter((value) => Number.isFinite(value))),
+    ...series.flatMap((item) =>
+      item.values.filter((value) => Number.isFinite(value)),
+    ),
   )
 
   return Math.ceil(maxValue * 1.2)
@@ -871,10 +920,7 @@ function inferStackedSeriesMax(series: ChartSeries[]) {
   return Math.ceil(maxValue * 1.15)
 }
 
-function inferAxisSeriesMax(
-  series: ChartSeries[],
-  axis: 'left' | 'right',
-) {
+function inferAxisSeriesMax(series: ChartSeries[], axis: 'left' | 'right') {
   const maxValue = Math.max(
     1,
     ...series
@@ -885,10 +931,7 @@ function inferAxisSeriesMax(
   return Math.ceil(maxValue * 1.2)
 }
 
-function resolveChartView(
-  chart: ChartConfig | null,
-  activeViewIndex: number,
-) {
+function resolveChartView(chart: ChartConfig | null, activeViewIndex: number) {
   if (!chart) {
     return null
   }
@@ -897,7 +940,9 @@ function resolveChartView(
     return {
       chart,
       title:
-        'title' in chart && typeof chart.title === 'string' ? chart.title : undefined,
+        'title' in chart && typeof chart.title === 'string'
+          ? chart.title
+          : undefined,
       description: undefined,
       activeViewIndex: 0,
     }
@@ -907,7 +952,10 @@ function resolveChartView(
     return null
   }
 
-  const safeIndex = Math.min(Math.max(activeViewIndex, 0), chart.views.length - 1)
+  const safeIndex = Math.min(
+    Math.max(activeViewIndex, 0),
+    chart.views.length - 1,
+  )
   const activeView = chart.views[safeIndex]
   const activeChart = activeView.chart
   const activeTitle =

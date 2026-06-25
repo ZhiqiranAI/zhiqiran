@@ -2,6 +2,7 @@
   "extends": "../../../tsconfig.package.json",
   "compilerOptions": {
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@zhiqiran/formula-editor-lite": ["../../rendering/formula-editor-lite/dist/index.d.ts"],
       "@zhiqiran/formula-rendering": ["../../rendering/formula-rendering/dist/index.d.ts"],

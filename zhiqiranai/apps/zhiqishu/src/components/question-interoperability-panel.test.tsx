@@ -18,18 +18,30 @@ describe('QuestionInteroperabilityPanel', () => {
 
     fireEvent.click(screen.getAllByRole('button', { name: /公式题/i })[0])
 
-    const formulaQuestionCard = screen.getByText('公式输入题').closest('section')
+    const formulaQuestionCard = screen
+      .getByText('公式输入题')
+      .closest('section')
     if (!formulaQuestionCard) {
       throw new Error('未找到公式题联调卡片')
     }
 
-    fireEvent.click(within(formulaQuestionCard).getAllByRole('button', { name: 'y' })[0])
-    fireEvent.click(within(formulaQuestionCard).getAllByRole('button', { name: '+' })[0])
-    fireEvent.click(within(formulaQuestionCard).getAllByRole('button', { name: 'x' })[0])
-    fireEvent.click(within(formulaQuestionCard).getByRole('button', { name: 'submit' }))
+    fireEvent.click(
+      within(formulaQuestionCard).getAllByRole('button', { name: 'y' })[0],
+    )
+    fireEvent.click(
+      within(formulaQuestionCard).getAllByRole('button', { name: '+' })[0],
+    )
+    fireEvent.click(
+      within(formulaQuestionCard).getAllByRole('button', { name: 'x' })[0],
+    )
+    fireEvent.click(
+      within(formulaQuestionCard).getByRole('button', { name: 'submit' }),
+    )
 
     expect(await screen.findByText('公式等价')).toBeTruthy()
     expect((await screen.findAllByText(/"score": 1/)).length).toBeGreaterThan(0)
-    expect(screen.getAllByText('formula-input-equivalence').length).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText('formula-input-equivalence').length,
+    ).toBeGreaterThan(0)
   })
 })

@@ -98,7 +98,9 @@ describe('/app/questions route', () => {
       component: QuestionInteroperabilityPanel,
     })
 
-    const routeTree = rootRoute.addChildren([appRoute.addChildren([questionsRoute])])
+    const routeTree = rootRoute.addChildren([
+      appRoute.addChildren([questionsRoute]),
+    ])
     const router = createRouter({
       routeTree,
       history: createMemoryHistory({
@@ -110,7 +112,9 @@ describe('/app/questions route', () => {
 
     expect(await screen.findByText('Question Playground 联调页')).toBeTruthy()
     expect(await screen.findByText('Zhiqishu Question Playground')).toBeTruthy()
-    expect(await screen.findByText(/formula_input_question 联调链路/)).toBeTruthy()
+    expect(
+      await screen.findByText(/formula_input_question 联调链路/),
+    ).toBeTruthy()
     expect(await screen.findByText('题型联调')).toBeTruthy()
   })
 })

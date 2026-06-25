@@ -106,7 +106,9 @@ export function generateStructuredResponse(
   )
   const blocks: ResponseBlockRecord[] = []
   let blockOrder = 1
-  const linkedVisuals = buildLinkedVisuals(enabledFeatures.map((item) => item.key))
+  const linkedVisuals = buildLinkedVisuals(
+    enabledFeatures.map((item) => item.key),
+  )
   const imageSummary = input.imageAnalysis?.summary.trim()
   const imageObservations = input.imageAnalysis?.observations ?? []
 
@@ -299,7 +301,9 @@ export function generateStructuredResponse(
 
   const validationReport: SessionValidationReport = {
     score:
-      hasRequiredProcess && !input.imageAnalysis?.degradedReason ? 'pass' : 'warn',
+      hasRequiredProcess && !input.imageAnalysis?.degradedReason
+        ? 'pass'
+        : 'warn',
     summary: hasRequiredProcess
       ? '回答包含理解、步骤、验证和总结，满足当前阶段结构化输出要求。'
       : '回答已生成，但仍需补足完整过程说明与验证项。',
@@ -484,10 +488,9 @@ function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-function buildLinkedVisuals(
-  featureKeys: Array<FeatureModule['key']>,
-) {
-  const links: Array<{ stepIndex: number; anchorKey: string; label: string }> = []
+function buildLinkedVisuals(featureKeys: Array<FeatureModule['key']>) {
+  const links: Array<{ stepIndex: number; anchorKey: string; label: string }> =
+    []
 
   if (featureKeys.includes('geogebra')) {
     links.push({
@@ -542,7 +545,8 @@ function buildChartHints(question: string) {
       views: [
         {
           label: '分组对比',
-          description: '并排比较各次统计项的平均分和优秀人数，适合先看离散差异。',
+          description:
+            '并排比较各次统计项的平均分和优秀人数，适合先看离散差异。',
           chart: {
             kind: 'bar',
             title: '统计分组柱状图',
@@ -616,7 +620,9 @@ function buildChartHints(question: string) {
             ],
             leftDomain: [0, 100],
             rightDomain: [0, 20],
-            highlights: [{ label: '增长最明显', index: 2, seriesLabel: '优秀人数' }],
+            highlights: [
+              { label: '增长最明显', index: 2, seriesLabel: '优秀人数' },
+            ],
           },
         },
       ],
@@ -699,7 +705,9 @@ function buildIllustrationHints(question: string) {
     question.includes('勾股')
   ) {
     const isRightTriangle =
-      question.includes('直角') || question.includes('Rt') || question.includes('勾股')
+      question.includes('直角') ||
+      question.includes('Rt') ||
+      question.includes('勾股')
     const needsAuxiliaryLine =
       question.includes('辅助线') ||
       question.includes('中点') ||
@@ -763,7 +771,12 @@ function buildIllustrationHints(question: string) {
   return {
     nodes: [
       { id: 'known', label: '已知条件', x: 80, y: 60 },
-      { id: 'method', label: question.includes('几何') ? '图形关系' : '解题方法', x: 260, y: 60 },
+      {
+        id: 'method',
+        label: question.includes('几何') ? '图形关系' : '解题方法',
+        x: 260,
+        y: 60,
+      },
       { id: 'steps', label: '步骤展开', x: 260, y: 180 },
       { id: 'answer', label: '最终结论', x: 440, y: 120 },
     ],

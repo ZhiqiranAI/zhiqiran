@@ -41,13 +41,17 @@ function AdminPage() {
       setError(null)
 
       try {
-        const [templatesResponse, jobsResponse, metricsResponse, auditResponse] =
-          await Promise.all([
-            fetch('/api/admin/zhiqishu/templates', { credentials: 'include' }),
-            fetch('/api/admin/zhiqishu/jobs', { credentials: 'include' }),
-            fetch('/api/admin/zhiqishu/metrics', { credentials: 'include' }),
-            fetch('/api/admin/zhiqishu/audit-logs', { credentials: 'include' }),
-          ])
+        const [
+          templatesResponse,
+          jobsResponse,
+          metricsResponse,
+          auditResponse,
+        ] = await Promise.all([
+          fetch('/api/admin/zhiqishu/templates', { credentials: 'include' }),
+          fetch('/api/admin/zhiqishu/jobs', { credentials: 'include' }),
+          fetch('/api/admin/zhiqishu/metrics', { credentials: 'include' }),
+          fetch('/api/admin/zhiqishu/audit-logs', { credentials: 'include' }),
+        ])
 
         if (
           !templatesResponse.ok ||
@@ -63,7 +67,8 @@ function AdminPage() {
         const jobsPayload = (await jobsResponse.json()) as {
           items?: AnimationJobRecord[]
         }
-        const metricsPayload = (await metricsResponse.json()) as AdminMetricSummary
+        const metricsPayload =
+          (await metricsResponse.json()) as AdminMetricSummary
         const auditPayload = (await auditResponse.json()) as {
           items?: AuditLogItem[]
         }
@@ -75,7 +80,9 @@ function AdminPage() {
         setTemplates(templatesPayload)
         setJobs(Array.isArray(jobsPayload.items) ? jobsPayload.items : [])
         setMetrics(metricsPayload)
-        setAuditLogs(Array.isArray(auditPayload.items) ? auditPayload.items : [])
+        setAuditLogs(
+          Array.isArray(auditPayload.items) ? auditPayload.items : [],
+        )
       } catch (loadError) {
         if (!cancelled) {
           setError(
@@ -127,7 +134,9 @@ function AdminPage() {
               className="rounded-[24px] border border-white/10 bg-slate-950/40 p-5"
             >
               <div className="text-sm text-slate-400">{label}</div>
-              <div className="mt-3 text-3xl font-semibold text-white">{value}</div>
+              <div className="mt-3 text-3xl font-semibold text-white">
+                {value}
+              </div>
             </article>
           ))}
         </section>
@@ -205,8 +214,8 @@ function AdminPage() {
                         {job.title}
                       </div>
                       <div className="mt-1 text-xs leading-5 text-slate-400">
-                        模板：{job.templateId} · 关键帧：{job.keyframes.length} ·
-                        用户：{job.ownerUserId}
+                        模板：{job.templateId} · 关键帧：{job.keyframes.length}{' '}
+                        · 用户：{job.ownerUserId}
                       </div>
                     </div>
                     <span
