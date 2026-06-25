@@ -19,5 +19,5 @@
     "types": ["node"]
   },
   "include": ["*.ts", "runtime/**/*.ts"],
-  "exclude": ["node_modules", "dist", "test"]
+  "exclude": ["node_modules", "dist", "test", "*.test.ts", "runtime/**/*.test.ts"]
 }

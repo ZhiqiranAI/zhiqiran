@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@zhiqiran/ai-command-gateway": ["../ai-command-gateway/index.ts"],
+      "@zhiqiran/protocol": ["../../../zhiqiran-components/packages/core/protocol/src/index.ts"]
+    }
+  }
+}

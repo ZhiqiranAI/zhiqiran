@@ -10,7 +10,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
+    "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.check.json",
     "test": "vitest run",
     "clean": "rm -rf dist coverage"
   },
