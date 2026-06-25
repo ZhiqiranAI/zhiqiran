@@ -16,5 +16,8 @@
   },
   "dependencies": {
     "@zhiqiran/db": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }

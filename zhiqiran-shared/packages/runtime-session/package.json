@@ -18,5 +18,8 @@
     "@zhiqiran/ai-command-gateway": "workspace:*",
     "@zhiqiran/observability": "workspace:*",
     "@zhiqiran/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }

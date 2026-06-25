@@ -25,5 +25,8 @@
     "@zhiqiran/db": "workspace:*",
     "@zhiqiran/utils": "workspace:*",
     "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }

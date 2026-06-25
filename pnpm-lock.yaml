@@ -703,12 +703,20 @@ importers:
       zod:
         specifier: ^4.4.3
         version: 4.4.3
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/ai-command-gateway:
     dependencies:
       '@zhiqiran/db':
         specifier: workspace:*
         version: link:../db
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/auth:
     dependencies:
@@ -722,6 +730,9 @@ importers:
         specifier: ^0.0.1
         version: 0.0.1
     devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
       next:
         specifier: ^15.5.6
         version: 15.5.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -741,6 +752,9 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
     devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
       next:
         specifier: ^15.5.6
         version: 15.5.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -753,6 +767,10 @@ importers:
       '@zhiqiran/protocol':
         specifier: workspace:*
         version: link:../../../zhiqiran-components/packages/core/protocol
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/db:
     dependencies:
@@ -768,6 +786,10 @@ importers:
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/db-schema:
     dependencies:
@@ -775,6 +797,9 @@ importers:
         specifier: ^3.4.9
         version: 3.4.9
     devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
       tsx:
         specifier: ^4.20.6
         version: 4.22.4
@@ -784,12 +809,20 @@ importers:
       '@zhiqiran/cloudbase':
         specifier: workspace:*
         version: link:../cloudbase
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/llm-adapters:
     dependencies:
       '@ai-sdk/openai':
         specifier: ^3.0.63
         version: 3.0.68(zod@4.4.3)
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/observability:
     dependencies:
@@ -805,6 +838,10 @@ importers:
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/runtime-session:
     dependencies:
@@ -817,14 +854,26 @@ importers:
       '@zhiqiran/protocol':
         specifier: workspace:*
         version: link:../../../zhiqiran-components/packages/core/protocol
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
-  zhiqiran-shared/packages/types: {}
+  zhiqiran-shared/packages/types:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/upload:
     dependencies:
       '@zhiqiran/cloudbase':
         specifier: workspace:*
         version: link:../cloudbase
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/utils:
     dependencies:
@@ -834,12 +883,20 @@ importers:
       tailwind-merge:
         specifier: ^3.6.0
         version: 3.6.0
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiran-shared/packages/validation:
     dependencies:
       zod:
         specifier: ^4.4.3
         version: 4.4.3
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
 
   zhiqiranai/apps/zhiqishu:
     dependencies:
@@ -5675,7 +5732,6 @@ snapshots:
   '@types/node@24.13.1':
     dependencies:
       undici-types: 7.18.2
-    optional: true
 
   '@types/prop-types@15.7.15': {}
 
@@ -7002,8 +7058,7 @@ snapshots:
 
   undici-types@6.21.0: {}
 
-  undici-types@7.18.2:
-    optional: true
+  undici-types@7.18.2: {}
 
   undici@7.27.2: {}
 

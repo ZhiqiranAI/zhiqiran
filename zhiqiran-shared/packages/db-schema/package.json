@@ -24,6 +24,7 @@
     "postgres": "^3.4.9"
   },
   "devDependencies": {
+    "@types/node": "^24.13.1",
     "tsx": "^4.20.6"
   }
 }

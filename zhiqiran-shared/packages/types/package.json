@@ -18,5 +18,8 @@
     "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "clean": "rm -rf dist coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }

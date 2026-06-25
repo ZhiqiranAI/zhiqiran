@@ -41,5 +41,8 @@
     "@zhiqiran/types": "workspace:*",
     "postgres": "^3.4.9",
     "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }

@@ -20,5 +20,8 @@
   },
   "dependencies": {
     "@zhiqiran/cloudbase": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }
