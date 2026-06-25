@@ -29,8 +29,5 @@ coverage
 .tmp-config
 **/.tmp-config
 
-pnpm-lock.yaml
-**/pnpm-lock.yaml
-
 **/.generated
 **/.uploads
