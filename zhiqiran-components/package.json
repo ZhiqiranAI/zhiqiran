@@ -9,7 +9,7 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
-    "build:shared": "pnpm --dir ../zhiqiran-shared --filter @zhiqiran/ai-command-gateway --filter @zhiqiran/component-command-metadata --filter @zhiqiran/observability --filter @zhiqiran/runtime-session build",
+    "build:shared": "pnpm --dir ../zhiqiran-shared --filter @zhiqiran/shared-types --filter @zhiqiran/protocol --filter @zhiqiran/ai-command-gateway --filter @zhiqiran/component-command-metadata --filter @zhiqiran/observability --filter @zhiqiran/runtime-session build",
     "build:local": "pnpm -r --filter \"./packages/*/*\" --filter \"./demos/*\" --if-present run build",
     "build": "pnpm build:shared && pnpm build:local",
     "clean": "pnpm -r --filter \"./packages/*/*\" --filter \"./demos/*\" --if-present run clean && rimraf .turbo node_modules",

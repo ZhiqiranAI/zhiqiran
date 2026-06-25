@@ -147,6 +147,9 @@ importers:
       '@zhiqiran/protocol':
         specifier: workspace:*
         version: link:../../../zhiqiran-components/packages/core/protocol
+      '@zhiqiran/shared-types':
+        specifier: workspace:*
+        version: link:../../../zhiqiran-components/packages/core/shared-types
     devDependencies:
       '@types/node':
         specifier: ^24.13.1
@@ -234,6 +237,9 @@ importers:
       '@zhiqiran/protocol':
         specifier: workspace:*
         version: link:../../../zhiqiran-components/packages/core/protocol
+      '@zhiqiran/shared-types':
+        specifier: workspace:*
+        version: link:../../../zhiqiran-components/packages/core/shared-types
     devDependencies:
       '@types/node':
         specifier: ^24.13.1
@@ -503,8 +509,16 @@ importers:
       zod:
         specifier: ^3.25.76
         version: 3.25.76
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.2
 
-  packages/core/shared-types: {}
+  packages/core/shared-types:
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.2
 
   packages/math/formula-engine:
     dependencies:

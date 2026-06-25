@@ -23,5 +23,8 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
     "test": "pnpm --dir ../../.. exec vitest run --config vitest.config.ts packages/core/shared-types/src/__tests__",
     "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
   }
 }
