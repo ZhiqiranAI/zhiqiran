@@ -1,8 +1,13 @@
 import "@testing-library/jest-dom/vitest";
+import type { ReactNode } from "react";
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { AboutPage } from "@/components/about-page";
+
+vi.mock("@/components/animations/scroll-reveal", () => ({
+  ScrollReveal: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
 
 describe("AboutPage", () => {
   it("renders the about hero and principle content", () => {
