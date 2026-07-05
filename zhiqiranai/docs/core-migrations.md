@@ -31,6 +31,7 @@ pnpm install
 
 ```bash
 pnpm db-schema:migrations:status
+pnpm migrations:status:zhiqishu
 ```
 
 默认会读取共享仓中的：
@@ -38,18 +39,29 @@ pnpm db-schema:migrations:status
 - `../zhiqiran-shared/packages/db-schema/migrations`
 - 环境变量 `DATABASE_URL`
 
+根级应用迁移命令采用统一注册表转发机制。当前 `pnpm migrations:*:zhiqishu` 会直接转发到 `apps/zhiqishu` 的业务私有迁移脚本，默认处理：
+
+- `apps/zhiqishu/migrations`
+- `apps/zhiqishu/migrations/compensations`
+- 命名空间 `@zhiqiranai/zhiqishu` 与 `@zhiqiranai/zhiqishu-compensation`
+
+同时已预留 `pnpm migrations:*:zhiqiwen` 命令名；待 `apps/zhiqiwen` 补齐 `package.json` 与迁移脚本后，只需在根级应用注册表中启用即可复用同一套转发逻辑。
+
 ### 2.2 预演迁移执行
 
 ```bash
 pnpm db-schema:migrations:apply -- --dry-run
+pnpm migrations:apply:zhiqishu -- --dry-run
 ```
 
-该命令只输出待执行 SQL 文件，不会真正写入数据库。
+该命令会先连接数据库读取迁移状态，再输出待执行 SQL 文件，不会真正写入数据库。
+如果本地暂时没有可用 PostgreSQL，可先使用 `pnpm migrations:status:zhiqishu` 或 `pnpm migrations:drill:zhiqishu` 查看待执行列表。
 
 ### 2.3 正式执行迁移
 
 ```bash
 pnpm db-schema:migrations:apply
+pnpm migrations:apply:zhiqishu
 ```
 
 执行逻辑：
@@ -82,7 +94,9 @@ pnpm db-schema:migrations:status -- --database-url postgresql://... --dir ./pack
 pnpm check
 pnpm test
 pnpm db-schema:migrations:apply -- --dry-run
+pnpm migrations:apply:zhiqishu -- --dry-run
 pnpm db-schema:migrations:status
+pnpm migrations:status:zhiqishu
 ```
 
 ### 发版前
@@ -98,6 +112,9 @@ pnpm build
 pnpm db-schema:migrations:status
 pnpm db-schema:migrations:apply
 pnpm db-schema:migrations:status
+pnpm migrations:status:zhiqishu
+pnpm migrations:apply:zhiqishu
+pnpm migrations:status:zhiqishu
 ```
 
 ## 5. 注意事项

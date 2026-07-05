@@ -27,13 +27,61 @@ pnpm dev
 
 所有应用与脚本统一读取 `zhiqiranai` 根目录环境文件，不再在 `apps/*` 下维护独立 `.env.example` 模板。
 
+`pnpm dev` 在启动前会自动执行根环境检查；如果缺少根目录 `.env.local`，命令会直接提示并中止。
+
+根级 `dev / build / check / test / clean / migrations:*:<app>` 统一通过 `scripts/app-script-targets.mjs` 中的一份应用注册表解析目标信息，不再在多个运行器里重复维护 app metadata。
+
+## Monorepo 开发启动
+
+推荐始终在 `zhiqiranai` 根目录执行开发命令，而不是切到各个 app 子目录。
+
+```bash
+pnpm env:check
+pnpm dev
+pnpm dev:api
+pnpm dev:zhiqishu
+pnpm dev:www
+pnpm build:api
+pnpm check:api
+pnpm test:api
+```
+
+含义如下：
+
+- `pnpm env:check`：检查根目录 `.env.local` 是否存在，并提示是否仍有 `apps/*/.env.local`
+- `pnpm dev`：并行启动 `apps/api`、`apps/zhiqishu`、`apps/www`
+- `pnpm dev:api`：只启动 `apps/api`
+- `pnpm dev:zhiqishu`：只启动 `apps/zhiqishu`
+- `pnpm dev:www`：只启动 `apps/www`
+- `pnpm build`：按顺序执行 `packages/ui`、`apps/api`、`apps/zhiqishu`、`apps/www` 的 `build`
+- `pnpm build:api` / `pnpm build:zhiqishu` / `pnpm build:www`：只执行对应 app 的 `build`
+- `pnpm check`：按顺序执行上述工作区的 `check`
+- `pnpm check:api` / `pnpm check:zhiqishu` / `pnpm check:www`：只执行对应 app 的 `check`
+- `pnpm test`：按顺序执行定义了 `test` 脚本的工作区测试
+- `pnpm test:api` / `pnpm test:zhiqishu` / `pnpm test:www`：只执行对应 app 的 `test`
+- `pnpm clean`：统一清理根目录 `.turbo`、各 app 的 `.output` / `.turbo` / `node_modules/.nitro` / `node_modules/.vite`，以及 `packages/ui/dist`
+- `pnpm migrations:status:zhiqishu` / `pnpm migrations:apply:zhiqishu`：从根目录直接执行 `zhiqishu` 业务迁移
+- `pnpm migrations:compensate:zhiqishu` / `pnpm migrations:drill:zhiqishu`：从根目录直接执行 `zhiqishu` 补偿与演练迁移
+- `pnpm migrations:*:zhiqiwen`：已预留 `zhiqiwen` 同风格入口，待 `apps/zhiqiwen` 补齐 `package.json` 和迁移脚本后启用
+
 ## 常用命令
 
 ```bash
+pnpm env:check
 pnpm dev
+pnpm dev:api
+pnpm dev:zhiqishu
+pnpm dev:www
 pnpm build
+pnpm build:api
 pnpm check
+pnpm check:api
 pnpm test
+pnpm test:api
+pnpm clean
+pnpm migrations:status:zhiqishu
+pnpm migrations:apply:zhiqishu -- --dry-run
+pnpm migrations:status:zhiqiwen
 pnpm db-schema:migrations:status
 pnpm db-schema:migrations:apply -- --dry-run
 ```

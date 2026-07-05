@@ -19,6 +19,16 @@
 
 ```bash
 cp .env.example .env.local
+pnpm env:check
+```
+
+开发启动统一从 `zhiqiranai` 根目录发起：
+
+```bash
+pnpm dev
+pnpm dev:api
+pnpm dev:zhiqishu
+pnpm dev:www
 ```
 
 ---

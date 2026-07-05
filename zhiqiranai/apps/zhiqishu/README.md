@@ -35,6 +35,16 @@ pnpm test
 
 This app keeps its private SQL migrations in `./migrations`.
 
+Recommended entrypoint:
+
+```bash
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai migrations:status:zhiqishu
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai migrations:apply:zhiqishu -- --dry-run
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai migrations:apply:zhiqishu
+```
+
+You can still run the app-local commands below when working inside `apps/zhiqishu`:
+
 ```bash
 pnpm migrations:status
 pnpm migrations:apply -- --dry-run
