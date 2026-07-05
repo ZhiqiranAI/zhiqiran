@@ -1,22 +1,23 @@
 # 共享迁移脚本操作手册
 
-本文档用于说明 `zhiqiranai` 根仓库如何直接调用 `@zhiqiran/db-schema` 的数据库迁移脚本，适用于 CloudBase PostgreSQL 统一底座初始化、状态检查与变更发布。
+本文档用于说明 `zhiqiranai` 根仓库如何直接调用 `@zhiqiran/db-schema` 的数据库迁移脚本，适用于 PostgreSQL 兼容统一底座初始化、状态检查与变更发布。
 
 ## 1. 前置准备
 
 1. 复制环境变量模板：
 
 ```bash
-cp .env.example .env
+cp .env.example .env.local
 ```
+
+迁移脚本统一读取 `zhiqiranai` 根目录下的 `.env` / `.env.local` / `.env.{NODE_ENV}` / `.env.{NODE_ENV}.local`，不再依赖 `apps/zhiqishu` 子目录内的独立环境文件。
 
 2. 至少补齐以下变量：
 
 - `DATABASE_URL`
 - `DIRECT_DATABASE_URL`（可与 `DATABASE_URL` 相同）
-- `CLOUDBASE_SERVICE_ROLE_KEY`
-- `NEXT_PUBLIC_CLOUDBASE_URL`
-- `NEXT_PUBLIC_CLOUDBASE_ANON_KEY`
+- `DB_PROVIDER`
+- `DB_SCHEMA`
 
 3. 安装依赖：
 
@@ -105,3 +106,4 @@ pnpm db-schema:migrations:status
 - 迁移记录以 `namespace:fileName` 写入 `public.schema_migrations`
 - 多业务工程共享同一底座时，建议保持 `namespace` 固定，避免记录重复
 - 正式环境执行前，先使用 `--dry-run` 检查变更列表
+- 底层数据库可以是 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，但迁移口径统一通过 PostgreSQL 兼容连接串执行

@@ -2,6 +2,12 @@ Welcome to your new TanStack Start app!
 
 # Getting Started
 
+This app reads the shared environment file from the `zhiqiranai` workspace root. Prepare the root `.env.local` before running local commands:
+
+```bash
+cp /Users/anray/Documents/project/zhiqiran/zhiqiranai/.env.example /Users/anray/Documents/project/zhiqiran/zhiqiranai/.env.local
+```
+
 To run this application:
 
 ```bash
@@ -35,7 +41,7 @@ pnpm migrations:apply -- --dry-run
 pnpm migrations:apply
 ```
 
-The default namespace is `@zhiqiranai/zhiqishu`, and the scripts read `DATABASE_URL` by default.
+The default namespace is `@zhiqiranai/zhiqishu`, and the scripts read `DATABASE_URL` from the workspace root environment files by default.
 
 ## Styling
 
@@ -60,7 +66,7 @@ pnpm format
 pnpm check
 ```
 
-## Deploy with Nitro / EdgeOne
+## Deploy with Nitro / CDN
 
 This project builds with Nitro and emits the deployment artifacts below:
 
@@ -72,7 +78,7 @@ pnpm build
 pnpm start
 ```
 
-For Node-compatible hosts or EdgeOne packaging, treat `.output/public` as the static publish directory and `.output/server` as the server runtime bundle. The current second-phase baseline verifies these outputs as the official release artifacts.
+For Node-compatible hosts or CDN plus edge-gateway packaging, treat `.output/public` as the static publish directory and `.output/server` as the server runtime bundle. The current second-phase baseline verifies these outputs as the official release artifacts.
 
 If you need to inspect the generated server locally after a build, run:
 

@@ -32,14 +32,14 @@ packages/ui/
 - 集成失败重试、请求级日志、Token 统计、请求耗时指标
 - 输出统一的标准化流式事件，支持 `ndjson / sse`
 
-### 3.2 CloudBase 基础接入
+### 3.2 统一认证与基础设施适配
 
-- 统一封装 CloudBase 公共配置与服务端配置读取
-- 统一浏览器端、服务端、管理端客户端创建逻辑
-- 统一文件上传票据结构与默认存储桶解析
-- 统一 EdgeOne 资源分发 URL 和缓存清理目标收集
+- 统一封装认证中心地址、服务端配置读取与会话解析入口
+- 统一浏览器端、服务端、管理端的身份上下文消费方式
+- 统一文件上传票据结构、资产归属字段和对象存储适配入口
+- 统一资源分发 URL、缓存刷新目标和可选 CDN / 分发层接入点
 
-### 3.3 CloudBase PostgreSQL 数据底座
+### 3.3 PostgreSQL 兼容数据底座
 
 - 统一 PostgreSQL 连接池与事务入口
 - 沉淀共享仓储：
@@ -51,9 +51,9 @@ packages/ui/
   - `credit_transactions`
   - `audit_logs`
   - `background_jobs`
-- 已同步迁移 CloudBase 迁移脚本与共享 seed 数据
+- 已同步迁移共享迁移脚本与共享 seed 数据
 
-> CloudBase PostgreSQL 官方文档给出的初始化方式为“环境开通后自动启用”，基座侧统一通过 `DATABASE_URL / DIRECT_DATABASE_URL` 和共享迁移脚本接入，以保证各业务线数据库结构与权限口径一致。
+> 基座侧统一通过 `DATABASE_URL / DIRECT_DATABASE_URL` 和共享迁移脚本接入，以保证各业务线数据库结构与权限口径一致。底层数据库可按环境使用 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，但业务层只依赖 PostgreSQL 通用能力。
 
 ## 4. 统一观测能力
 
@@ -80,23 +80,31 @@ packages/ui/
 - `AI_STREAM_TIMEOUT_MS`
 - `AI_TASK_TIMEOUT_MS`
 
-### CloudBase / PostgreSQL
+### Auth / PostgreSQL / Storage
 
-- `NEXT_PUBLIC_CLOUDBASE_URL`
-- `NEXT_PUBLIC_CLOUDBASE_ANON_KEY`
-- `NEXT_PUBLIC_CLOUDBASE_ENV_ID`
-- `NEXT_PUBLIC_CLOUDBASE_REGION`
-- `CLOUDBASE_SERVICE_ROLE_KEY`
-- `CLOUDBASE_STORAGE_BUCKET`
+- `AUTH_PROVIDER`
+- `AUTH_BASE_URL`
+- `AUTH_API_BASE_URL`
+- `AUTH_COOKIE_NAME`
+- `AUTH_COOKIE_DOMAIN`
+- `AUTH_SESSION_SECRET`
+- `AUTH_JWT_ISSUER`
+- `AUTH_JWT_AUDIENCE`
+- `AUTH_ALLOWED_RETURN_TO_ORIGINS`
+- `STORAGE_PROVIDER`
+- `STORAGE_PUBLIC_BASE_URL`
+- `STORAGE_BUCKET`
 - `DATABASE_URL`
 - `DIRECT_DATABASE_URL`
+- `DB_PROVIDER`
+- `DB_SCHEMA`
 
 ### 观测
 
 - `PLATFORM_ALERT_WEBHOOK_URL`
-- `EDGEONE_ASSET_DOMAIN`
-- `EDGEONE_ASSET_DOMAIN_STAGING`
-- `EDGEONE_ASSET_DOMAIN_GRAY`
+- `ASSET_PUBLIC_BASE_URL`
+- `ASSET_PUBLIC_BASE_URL_STAGING`
+- `ASSET_PUBLIC_BASE_URL_GRAY`
 
 ## 6. 验证结果
 
@@ -113,7 +121,7 @@ packages/ui/
 - `pnpm db-schema:migrations:status`
 - `pnpm db-schema:migrations:apply -- --dry-run`
 
-同时已新增根目录 `.env.example`，用于统一提供 AI、CloudBase、PostgreSQL、EdgeOne 与告警相关环境变量模板。
+同时已新增根目录 `.env.example`，用于统一提供 AI、统一认证、PostgreSQL、对象存储 / 分发层与告警相关环境变量模板，并作为 `apps/api`、`apps/zhiqishu`、`apps/www` 的统一环境真相源。
 
 ## 8. 后续建议
 

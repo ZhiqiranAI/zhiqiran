@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
 const config = defineConfig({
+  envDir: '../..',
   resolve: {
     tsconfigPaths: true,
     dedupe: ['react', 'react-dom'],

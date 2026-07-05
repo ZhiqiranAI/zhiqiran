@@ -21,9 +21,11 @@ zhiqiranai/
 
 ```bash
 pnpm install
-cp .env.example .env
+cp .env.example .env.local
 pnpm dev
 ```
+
+所有应用与脚本统一读取 `zhiqiranai` 根目录环境文件，不再在 `apps/*` 下维护独立 `.env.example` 模板。
 
 ## 常用命令
 
