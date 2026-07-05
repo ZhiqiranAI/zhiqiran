@@ -58,11 +58,21 @@ function normalizeSession(
   const role =
     input.role === 'teacher' || input.role === 'admin'
       ? input.role
+      : input.role === 'parent'
+        ? input.role
       : input.authenticated
         ? 'student'
         : null
+  const authProvider =
+    input.authProvider === 'platform-adapter' ||
+    input.authProvider === 'zhiqiran_auth' ||
+    input.authProvider === 'dev-cookie'
+      ? input.authProvider
+      : 'zhiqiran_auth'
 
   return {
+    sessionId:
+      typeof input.sessionId === 'string' ? input.sessionId : null,
     authenticated: input.authenticated,
     userId: input.userId,
     email: input.email,
@@ -72,7 +82,7 @@ function normalizeSession(
       input.email,
     ),
     expiresAt: typeof input.expiresAt === 'string' ? input.expiresAt : null,
-    authProvider: 'platform-adapter',
+    authProvider,
     isAdmin: Boolean(input.isAdmin || role === 'admin'),
   }
 }

@@ -3,6 +3,11 @@ import { subjects } from "@/data/home-content";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 export function SubjectsSection() {
+  const productLinks: Record<string, string> = {
+    知其文: "https://wen.zhiqiran.ai",
+    知其数: "https://shu.zhiqiran.ai/app/sessions",
+  };
+
   return (
     <section
       id="subjects"
@@ -79,6 +84,16 @@ export function SubjectsSection() {
                       </span>
                     ))}
                   </div>
+                  <a
+                    href={productLinks[subject.name] ?? "/products"}
+                    className="mt-6 inline-flex items-center text-sm font-semibold text-[color:var(--accent-strong)] transition hover:text-[color:var(--ink)]"
+                  >
+                    {subject.name === "知其数"
+                      ? "进入知其数"
+                      : subject.name === "知其文"
+                        ? "查看知其文"
+                        : "了解更多"}
+                  </a>
                 </article>
               );
             })}

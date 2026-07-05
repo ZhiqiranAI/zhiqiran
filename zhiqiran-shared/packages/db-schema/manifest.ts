@@ -10,6 +10,7 @@ export const SHARED_SCHEMA_TABLES = [
   "public.ai_command_idempotency_keys",
   "public.background_jobs",
   "public.export_products",
+  "public.platform_cloudbase_pg_sdk_checks",
 ] as const;
 
 export const SHARED_SCHEMA_RLS_TARGETS = [

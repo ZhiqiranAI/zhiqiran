@@ -1,5 +1,5 @@
 import { badgeItems, heroStats } from "@/data/home-content";
-import { RippleButton } from "@/components/ui/ripple-button";
+import { SiteAuthActions } from "@/components/auth/site-auth-actions";
 import { SlideArrowButton } from "@/components/ui/slide-arrow-button";
 
 export function HeroSection() {
@@ -50,14 +50,10 @@ export function HeroSection() {
             </p>
           </div>
 
+          <div data-stagger-item>
+            <SiteAuthActions variant="hero" />
+          </div>
           <div data-stagger-item className="flex flex-col gap-4 sm:flex-row">
-            <RippleButton
-              href="#contact"
-              size="lg"
-              className="min-w-[10rem]"
-            >
-              立即体验
-            </RippleButton>
             <SlideArrowButton
               href="#demos"
               className="min-h-14"

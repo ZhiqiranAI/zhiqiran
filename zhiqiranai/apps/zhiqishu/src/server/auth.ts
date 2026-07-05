@@ -16,6 +16,7 @@ import {
 const LEGACY_SESSION_COOKIE = 'zhiqishu_session'
 
 interface UpstreamAuthSessionPayload {
+  sessionId?: string | null
   authenticated: boolean
   userId: string | null
   email: string | null
@@ -119,15 +120,18 @@ function normalizeAuthProvider(value: unknown): AppAuthSession['authProvider'] {
 }
 
 function parseUpstreamAuthSessionPayload(input: unknown) {
-  if (!isObjectRecord(input) || typeof input.authenticated !== 'boolean') {
+  const source =
+    isObjectRecord(input) && isObjectRecord(input.data) ? input.data : input
+
+  if (!isObjectRecord(source) || typeof source.authenticated !== 'boolean') {
     return {
       payload: null,
       warning: '上游 /api/auth/session 返回结构缺少 authenticated 字段。',
     }
   }
 
-  const authenticated = input.authenticated
-  const userId = normalizeOptionalString(input.userId)
+  const authenticated = source.authenticated
+  const userId = normalizeOptionalString(source.userId)
   if (authenticated && !userId) {
     return {
       payload: null,
@@ -137,16 +141,17 @@ function parseUpstreamAuthSessionPayload(input: unknown) {
 
   return {
     payload: {
+      sessionId: normalizeOptionalString(source.sessionId),
       authenticated,
       userId,
-      email: normalizeOptionalString(input.email),
-      expiresAt: normalizeOptionalString(input.expiresAt),
-      role: normalizeOptionalString(input.role),
-      displayName: normalizeOptionalString(input.displayName),
-      authProvider: normalizeOptionalString(input.authProvider),
-      isAdmin: normalizeOptionalBoolean(input.isAdmin) ?? undefined,
-      app_metadata: normalizeMetadata(input.app_metadata),
-      user_metadata: normalizeMetadata(input.user_metadata),
+      email: normalizeOptionalString(source.email),
+      expiresAt: normalizeOptionalString(source.expiresAt),
+      role: normalizeOptionalString(source.role),
+      displayName: normalizeOptionalString(source.displayName),
+      authProvider: normalizeOptionalString(source.authProvider),
+      isAdmin: normalizeOptionalBoolean(source.isAdmin) ?? undefined,
+      app_metadata: normalizeMetadata(source.app_metadata),
+      user_metadata: normalizeMetadata(source.user_metadata),
     } satisfies UpstreamAuthSessionPayload,
     warning: null,
   }
@@ -211,6 +216,7 @@ async function loadUserProfileRepository() {
 
 function buildFallbackSession(): AppAuthSession {
   return {
+    sessionId: null,
     authenticated: false,
     userId: null,
     email: null,
@@ -298,6 +304,7 @@ export async function readAppSession(
 
   const role = resolveSessionRole(payload)
   return {
+    sessionId: payload.sessionId ?? null,
     authenticated: true,
     userId: payload.userId,
     email: payload.email,
@@ -311,6 +318,7 @@ export async function readAppSession(
 
 export function buildSessionResponse(session: AppAuthSession) {
   return {
+    sessionId: session.sessionId ?? null,
     authenticated: session.authenticated,
     userId: session.userId,
     email: session.email,
@@ -326,9 +334,15 @@ export function buildSharedSessionResponse(
   session: AppAuthSession,
 ): AuthSessionResponse {
   return {
+    sessionId: session.sessionId ?? null,
     authenticated: session.authenticated,
     userId: session.userId,
     email: session.email,
+    role: session.role,
+    displayName: session.displayName,
+    expiresAt: session.expiresAt,
+    authProvider: session.authProvider,
+    isAdmin: session.isAdmin,
   }
 }
 

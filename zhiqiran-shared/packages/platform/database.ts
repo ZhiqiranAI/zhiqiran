@@ -1,5 +1,3 @@
-import "server-only";
-
 import postgres from "postgres";
 
 import { requireDatabaseUrl, requireDirectDatabaseUrl } from "./server-config";

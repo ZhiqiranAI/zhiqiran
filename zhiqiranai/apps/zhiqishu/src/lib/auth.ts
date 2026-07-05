@@ -1,9 +1,10 @@
-export type AppUserRole = 'student' | 'teacher' | 'admin'
+export type AppUserRole = 'student' | 'parent' | 'teacher' | 'admin'
 export type AskMode = 'text_plus' | 'animation'
 
 export type AppPermission = 'workspace' | 'resources' | 'admin'
 
 export interface AppAuthSession {
+  sessionId?: string | null
   authenticated: boolean
   userId: string | null
   email: string | null
@@ -24,18 +25,22 @@ export interface AppViewerProfile {
 
 export const roleLabels: Record<AppUserRole, string> = {
   student: '学生',
+  parent: '家长',
   teacher: '教师',
   admin: '管理员',
 }
 
 export const rolePermissions: Record<AppUserRole, AppPermission[]> = {
   student: ['workspace'],
+  parent: ['workspace'],
   teacher: ['workspace', 'resources'],
   admin: ['workspace', 'resources', 'admin'],
 }
 
 export function normalizeRole(value: unknown): AppUserRole {
-  return value === 'teacher' || value === 'admin' ? value : 'student'
+  return value === 'parent' || value === 'teacher' || value === 'admin'
+    ? value
+    : 'student'
 }
 
 export function getRoleLabel(role: AppUserRole | null | undefined) {

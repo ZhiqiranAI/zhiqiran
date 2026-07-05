@@ -2,6 +2,7 @@ export {
   getPlatformRuntimeConfig,
   requirePlatformRuntimeConfig,
   getPlatformAuthPublicConfig,
+  getPlatformRelationalPublicConfig,
   PlatformCoreConfigError,
 } from "./runtime-config";
 export {
@@ -10,6 +11,9 @@ export {
   requirePlatformServerConfig,
   requireDatabaseUrl,
   requireDirectDatabaseUrl,
+  getPlatformRelationalServerConfig,
+  requirePlatformRelationalPublicConfig,
+  requirePlatformRelationalServerConfig,
   getDeliveryRuntimeConfig,
   requireDeliveryRuntimeConfig,
 } from "./server-config";
@@ -23,6 +27,20 @@ export {
   withPlatformTransaction,
 } from "./database";
 export {
+  createPlatformRelationalServerClient,
+  getPlatformRelationalServerClient,
+  verifyPlatformRelationalConnection,
+  assertRelationalOperationResult,
+} from "./relational-server";
+export {
+  createPlatformCloudbasePgSdkCheck,
+  getPlatformCloudbasePgSdkCheckById,
+  listPlatformCloudbasePgSdkChecks,
+  updatePlatformCloudbasePgSdkCheck,
+  deletePlatformCloudbasePgSdkCheck,
+  runPlatformCloudbasePgSdkCrudVerification,
+} from "./relational-repository";
+export {
   buildStorageUploadTicket,
   getDefaultStorageBucket,
 } from "./storage";
@@ -33,3 +51,10 @@ export {
   collectDeliveryPurgeTargets,
   resolveAssetDeliveryPolicy,
 } from "./delivery";
+export type {
+  PlatformRelationalClient,
+  PlatformRelationalOperationResult,
+  PlatformRelationalOperationContext,
+  PlatformRelationalStatus,
+} from "./relational-types";
+export { PlatformRelationalOperationError } from "./relational-types";

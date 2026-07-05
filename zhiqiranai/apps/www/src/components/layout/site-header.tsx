@@ -1,8 +1,8 @@
 import { Menu } from "lucide-react";
 
 import { navItems } from "@/data/home-content";
+import { SiteAuthActions } from "@/components/auth/site-auth-actions";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { RippleButton } from "@/components/ui/ripple-button";
 import { SlideArrowButton } from "@/components/ui/slide-arrow-button";
 
 export function SiteHeader() {
@@ -51,9 +51,7 @@ export function SiteHeader() {
           >
             观看演示
           </SlideArrowButton>
-          <RippleButton href="/#contact" className="min-h-11">
-            立即体验
-          </RippleButton>
+          <SiteAuthActions />
         </div>
 
         <details className="group relative lg:hidden">
@@ -75,9 +73,12 @@ export function SiteHeader() {
             </div>
             <div className="mt-5 grid gap-3">
               <ThemeToggle compact className="w-full" />
-              <RippleButton href="/#contact" className="w-full">
-                立即体验
-              </RippleButton>
+              <a
+                href="/api/auth/login?returnTo=%2F"
+                className="inline-flex w-full items-center justify-center rounded-full bg-[color:var(--accent)] px-5 py-3 text-sm font-semibold text-slate-950 transition hover:opacity-90"
+              >
+                统一登录
+              </a>
               <SlideArrowButton
                 href="/#demos"
                 inverted
