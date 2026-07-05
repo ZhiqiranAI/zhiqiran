@@ -6,23 +6,23 @@
 
 关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
 
-| 选项 | 说明 | 使用要求 |
-| --- | --- | --- |
-| `Aliyun PostgreSQL` | 自主管理或云数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
+| 选项                   | 说明                   | 使用要求                               |
+| ---------------------- | ---------------------- | -------------------------------------- |
+| `Aliyun PostgreSQL`    | 自主管理或云数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
 | `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
 
 统一配置项如下：
 
-| 配置项 | 说明 |
-| --- | --- |
+| 配置项        | 说明                          |
+| ------------- | ----------------------------- |
 | `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST` | 数据库地址 |
-| `DB_PORT` | 数据库端口 |
-| `DB_NAME` | 逻辑库名 |
-| `DB_USER` | 连接账号 |
-| `DB_PASSWORD` | 连接密码 |
-| `DB_SSL_MODE` | SSL 模式，如 `require` |
-| `DB_SCHEMA` | 默认 schema，通常为 `public` |
+| `DB_HOST`     | 数据库地址                    |
+| `DB_PORT`     | 数据库端口                    |
+| `DB_NAME`     | 逻辑库名                      |
+| `DB_USER`     | 连接账号                      |
+| `DB_PASSWORD` | 连接密码                      |
+| `DB_SSL_MODE` | SSL 模式，如 `require`        |
+| `DB_SCHEMA`   | 默认 schema，通常为 `public`  |
 
 本文仅定义逻辑模型、索引口径与对象存储目录，不绑定具体云厂商实现。
 

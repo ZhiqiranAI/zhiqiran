@@ -65,12 +65,11 @@ function getPlatformAuthRuntimeConfig(): PlatformAuthRuntimeConfig {
     trimEnvValue(process.env.AUTH_API_BASE_URL) ?? authBaseUrl
 
   return {
-    sessionEndpoint:
-      authApiBaseUrl ? `${authApiBaseUrl.replace(/\/+$/, '')}/api/auth/session` : null,
-    loginUrl:
-      authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/login` : null,
-    logoutUrl:
-      authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/logout` : null,
+    sessionEndpoint: authApiBaseUrl
+      ? `${authApiBaseUrl.replace(/\/+$/, '')}/api/auth/session`
+      : null,
+    loginUrl: authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/login` : null,
+    logoutUrl: authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/logout` : null,
   }
 }
 
@@ -278,7 +277,8 @@ async function fetchUpstreamAuthSession(request: Request) {
     return {
       payload: null,
       source: null,
-      warning: '读取统一认证上游 /api/auth/session 失败，请检查统一认证平台连通性。',
+      warning:
+        '读取统一认证上游 /api/auth/session 失败，请检查统一认证平台连通性。',
     } satisfies UpstreamSessionFetchResult
   }
 }
@@ -364,9 +364,7 @@ export function buildLoginRedirectUrl(
 ) {
   const { loginUrl } = getPlatformAuthRuntimeConfig()
   if (!loginUrl) {
-    throw new Error(
-      '尚未配置统一认证登录入口，当前无法跳转到认证中心。',
-    )
+    throw new Error('尚未配置统一认证登录入口，当前无法跳转到认证中心。')
   }
 
   return buildAuthRedirectUrl(loginUrl, request, redirectPath, 'login')

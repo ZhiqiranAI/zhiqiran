@@ -34,44 +34,44 @@
 
 ### 3.1 认证与用户
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 认证 | `GET /api/auth/session` | 查询当前登录会话 |
-| 认证 | `POST /api/auth/login` | 登录 |
-| 认证 | `POST /api/auth/logout` | 登出 |
-| 用户 | `GET /api/users/me` | 获取当前用户资料与角色 |
+| 分类 | 接口                    | 说明                   |
+| ---- | ----------------------- | ---------------------- |
+| 认证 | `GET /api/auth/session` | 查询当前登录会话       |
+| 认证 | `POST /api/auth/login`  | 登录                   |
+| 认证 | `POST /api/auth/logout` | 登出                   |
+| 用户 | `GET /api/users/me`     | 获取当前用户资料与角色 |
 
 ### 3.2 会话与问答
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 会话 | `GET /api/zhiqiwen/sessions` | 查询会话列表 |
-| 会话 | `POST /api/zhiqiwen/sessions` | 创建会话 |
-| 会话 | `GET /api/zhiqiwen/sessions/:id` | 查询会话详情 |
-| 会话 | `DELETE /api/zhiqiwen/sessions/:id` | 删除会话 |
-| 问答 | `POST /api/zhiqiwen/ask` | 非流式问答或调试入口 |
-| 问答 | `POST /api/zhiqiwen/ask/stream` | 正式主链路 SSE 接口 |
-| 问答 | `POST /api/zhiqiwen/followup` | 基于已有回答继续追问 |
+| 分类 | 接口                                | 说明                 |
+| ---- | ----------------------------------- | -------------------- |
+| 会话 | `GET /api/zhiqiwen/sessions`        | 查询会话列表         |
+| 会话 | `POST /api/zhiqiwen/sessions`       | 创建会话             |
+| 会话 | `GET /api/zhiqiwen/sessions/:id`    | 查询会话详情         |
+| 会话 | `DELETE /api/zhiqiwen/sessions/:id` | 删除会话             |
+| 问答 | `POST /api/zhiqiwen/ask`            | 非流式问答或调试入口 |
+| 问答 | `POST /api/zhiqiwen/ask/stream`     | 正式主链路 SSE 接口  |
+| 问答 | `POST /api/zhiqiwen/followup`       | 基于已有回答继续追问 |
 
 ### 3.3 上传、导出与分享
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 上传 | `POST /api/uploads/image` | 图片上传与资产落库 |
-| 导出 | `POST /api/zhiqiwen/exports` | 创建导出任务 |
-| 导出 | `GET /api/zhiqiwen/exports/:id` | 查询导出结果 |
-| 分享 | `GET /api/zhiqiwen/share/:id` | 查看分享内容 |
-| 分享 | `POST /api/zhiqiwen/share/:id/revoke` | 撤销分享 |
+| 分类 | 接口                                  | 说明               |
+| ---- | ------------------------------------- | ------------------ |
+| 上传 | `POST /api/uploads/image`             | 图片上传与资产落库 |
+| 导出 | `POST /api/zhiqiwen/exports`          | 创建导出任务       |
+| 导出 | `GET /api/zhiqiwen/exports/:id`       | 查询导出结果       |
+| 分享 | `GET /api/zhiqiwen/share/:id`         | 查看分享内容       |
+| 分享 | `POST /api/zhiqiwen/share/:id/revoke` | 撤销分享           |
 
 ### 3.4 管理接口
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 管理 | `GET /api/admin/zhiqiwen/templates` | 模板列表 |
-| 管理 | `POST /api/admin/zhiqiwen/templates` | 新建或更新模板 |
-| 管理 | `GET /api/admin/zhiqiwen/review-cases` | 案例列表 |
-| 管理 | `POST /api/admin/zhiqiwen/review-cases` | 创建案例 |
-| 管理 | `GET /api/admin/zhiqiwen/audit-logs` | 审计日志查看 |
+| 分类 | 接口                                    | 说明           |
+| ---- | --------------------------------------- | -------------- |
+| 管理 | `GET /api/admin/zhiqiwen/templates`     | 模板列表       |
+| 管理 | `POST /api/admin/zhiqiwen/templates`    | 新建或更新模板 |
+| 管理 | `GET /api/admin/zhiqiwen/review-cases`  | 案例列表       |
+| 管理 | `POST /api/admin/zhiqiwen/review-cases` | 创建案例       |
+| 管理 | `GET /api/admin/zhiqiwen/audit-logs`    | 审计日志查看   |
 
 ---
 
@@ -81,12 +81,12 @@
 
 所有非公开接口建议至少支持以下请求头：
 
-| Header | 是否必填 | 说明 |
-| --- | --- | --- |
-| `Authorization` | 是 | 自主统一认证签发的会话凭据 |
-| `Content-Type` | 是 | `application/json` 或 `multipart/form-data` |
-| `X-Client-Request-Id` | 建议 | 客户端幂等与排查标识 |
-| `X-Request-Id` | 可选 | 若客户端未传，服务端生成 |
+| Header                | 是否必填 | 说明                                        |
+| --------------------- | -------- | ------------------------------------------- |
+| `Authorization`       | 是       | 自主统一认证签发的会话凭据                  |
+| `Content-Type`        | 是       | `application/json` 或 `multipart/form-data` |
+| `X-Client-Request-Id` | 建议     | 客户端幂等与排查标识                        |
+| `X-Request-Id`        | 可选     | 若客户端未传，服务端生成                    |
 
 ### 4.2 通用 JSON 响应包络
 
@@ -169,19 +169,19 @@
 
 字段说明：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `sessionId` | 否 | 为空时服务端自动创建会话 |
-| `taskType` | 是 | 四类任务之一 |
-| `question` | 是 | 用户问题 |
-| `sourceText` | 否 | 原文、题干、草稿等文本 |
-| `images` | 否 | 已上传的图片资产引用 |
-| `options.audience` | 否 | `student/parent/teacher` |
-| `options.needStandardAnswer` | 否 | 是否强制输出规范答案 |
-| `options.needCitations` | 否 | 是否尽量输出引用 |
-| `options.needSummary` | 否 | 是否输出方法总结 |
-| `clientRequestId` | 建议 | 客户端幂等与追踪 |
-| `meta` | 否 | 额外上下文 |
+| 字段                         | 必填 | 说明                     |
+| ---------------------------- | ---- | ------------------------ |
+| `sessionId`                  | 否   | 为空时服务端自动创建会话 |
+| `taskType`                   | 是   | 四类任务之一             |
+| `question`                   | 是   | 用户问题                 |
+| `sourceText`                 | 否   | 原文、题干、草稿等文本   |
+| `images`                     | 否   | 已上传的图片资产引用     |
+| `options.audience`           | 否   | `student/parent/teacher` |
+| `options.needStandardAnswer` | 否   | 是否强制输出规范答案     |
+| `options.needCitations`      | 否   | 是否尽量输出引用         |
+| `options.needSummary`        | 否   | 是否输出方法总结         |
+| `clientRequestId`            | 建议 | 客户端幂等与追踪         |
+| `meta`                       | 否   | 额外上下文               |
 
 校验规则：
 
@@ -219,13 +219,13 @@
 
 字段说明：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `sessionId` | 是 | 所属会话 |
-| `responseId` | 是 | 被追问的回答 |
-| `instruction` | 是 | 追问内容 |
-| `intent` | 否 | 追问意图 |
-| `options` | 否 | 追问输出偏好 |
+| 字段          | 必填 | 说明         |
+| ------------- | ---- | ------------ |
+| `sessionId`   | 是   | 所属会话     |
+| `responseId`  | 是   | 被追问的回答 |
+| `instruction` | 是   | 追问内容     |
+| `intent`      | 否   | 追问意图     |
+| `options`     | 否   | 追问输出偏好 |
 
 校验规则：
 
@@ -241,12 +241,12 @@
 
 查询参数建议：
 
-| 参数 | 说明 |
-| --- | --- |
-| `page` | 页码，从 `1` 开始 |
-| `pageSize` | 每页条数，默认 `20` |
-| `taskType` | 按任务类型筛选 |
-| `keyword` | 按标题或最近问题搜索 |
+| 参数       | 说明                 |
+| ---------- | -------------------- |
+| `page`     | 页码，从 `1` 开始    |
+| `pageSize` | 每页条数，默认 `20`  |
+| `taskType` | 按任务类型筛选       |
+| `keyword`  | 按标题或最近问题搜索 |
 
 返回示例：
 
@@ -324,13 +324,13 @@
 
 字段建议：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `file` | 是 | 图片文件 |
-| `bizModule` | 是 | `zhiqiwen.ask` 或 `zhiqiwen.essay` |
-| `ownerType` | 是 | `user` / `session` |
-| `ownerId` | 是 | 归属实体 |
-| `scene` | 是 | `reading_image` / `essay_draft` |
+| 字段        | 必填 | 说明                               |
+| ----------- | ---- | ---------------------------------- |
+| `file`      | 是   | 图片文件                           |
+| `bizModule` | 是   | `zhiqiwen.ask` 或 `zhiqiwen.essay` |
+| `ownerType` | 是   | `user` / `session`                 |
+| `ownerId`   | 是   | 归属实体                           |
+| `scene`     | 是   | `reading_image` / `essay_draft`    |
 
 返回示例：
 
@@ -370,13 +370,13 @@
 
 字段说明：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `sessionId` | 是 | 所属会话 |
-| `responseId` | 是 | 导出目标回答 |
-| `exportType` | 是 | `markdown/pdf/image_summary/html` |
-| `audience` | 否 | `student/parent/teacher` |
-| `title` | 否 | 导出标题 |
+| 字段         | 必填 | 说明                              |
+| ------------ | ---- | --------------------------------- |
+| `sessionId`  | 是   | 所属会话                          |
+| `responseId` | 是   | 导出目标回答                      |
+| `exportType` | 是   | `markdown/pdf/image_summary/html` |
+| `audience`   | 否   | `student/parent/teacher`          |
+| `title`      | 否   | 导出标题                          |
 
 返回示例：
 
@@ -551,20 +551,20 @@
 
 ### 10.2 事件最小载荷
 
-| 事件 | 说明 | 最小载荷 |
-| --- | --- | --- |
-| `session.created` | 会话已创建 | `sessionId` |
-| `message.accepted` | 提问消息已写入 | `messageId`、`sessionId` |
-| `input.parsed` | 输入已标准化与识别 | `inputId`、`taskType`、`sourceType` |
-| `stage.changed` | 阶段切换 | `stage`、`message` |
-| `response.started` | 响应已创建 | `responseId`、`taskType` |
-| `block.started` | block 开始生成 | `responseId`、`blockId`、`blockType`、`blockOrder` |
-| `block.delta` | block 增量文本 | `responseId`、`blockId`、`delta` |
-| `citation.reported` | 引用已识别 | `responseId`、`blockId`、`citation` |
-| `block.completed` | 单个 block 完成 | `responseId`、`block` |
-| `risk.notice` | 风险提示 | `responseId`、`riskLevel`、`message` |
-| `response.completed` | 全部回答完成 | `responseId`、`stats` |
-| `response.failed` | 回答失败 | `responseId`、`errorCode`、`message` |
+| 事件                 | 说明               | 最小载荷                                           |
+| -------------------- | ------------------ | -------------------------------------------------- |
+| `session.created`    | 会话已创建         | `sessionId`                                        |
+| `message.accepted`   | 提问消息已写入     | `messageId`、`sessionId`                           |
+| `input.parsed`       | 输入已标准化与识别 | `inputId`、`taskType`、`sourceType`                |
+| `stage.changed`      | 阶段切换           | `stage`、`message`                                 |
+| `response.started`   | 响应已创建         | `responseId`、`taskType`                           |
+| `block.started`      | block 开始生成     | `responseId`、`blockId`、`blockType`、`blockOrder` |
+| `block.delta`        | block 增量文本     | `responseId`、`blockId`、`delta`                   |
+| `citation.reported`  | 引用已识别         | `responseId`、`blockId`、`citation`                |
+| `block.completed`    | 单个 block 完成    | `responseId`、`block`                              |
+| `risk.notice`        | 风险提示           | `responseId`、`riskLevel`、`message`               |
+| `response.completed` | 全部回答完成       | `responseId`、`stats`                              |
+| `response.failed`    | 回答失败           | `responseId`、`errorCode`、`message`               |
 
 ### 10.3 阶段枚举建议
 
@@ -652,12 +652,12 @@ data: {"responseId":"resp_123","stats":{"tokensInput":1200,"tokensOutput":860,"d
 
 ### 11.2 各任务的最小 block 组合
 
-| 任务类型 | 最小 block |
-| --- | --- |
-| `modern_reading` | `task_understanding`、`evidence_reference`、`analysis_explanation`、`standard_answer`、`method_summary` |
+| 任务类型            | 最小 block                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `modern_reading`    | `task_understanding`、`evidence_reference`、`analysis_explanation`、`standard_answer`、`method_summary`             |
 | `classical_chinese` | `task_understanding`、`classical_notes` 或 `translation`、`technique_analysis`、`standard_answer`、`method_summary` |
-| `essay_coaching` | `essay_prompt_analysis`、`essay_outline`、`essay_paragraph_suggestion`、`expression_polish` |
-| `language_training` | `task_understanding`、`analysis_explanation`、`standard_answer`、`mistake_alert` |
+| `essay_coaching`    | `essay_prompt_analysis`、`essay_outline`、`essay_paragraph_suggestion`、`expression_polish`                         |
+| `language_training` | `task_understanding`、`analysis_explanation`、`standard_answer`、`mistake_alert`                                    |
 
 ### 11.3 特殊规则
 
@@ -671,42 +671,42 @@ data: {"responseId":"resp_123","stats":{"tokensInput":1200,"tokensOutput":860,"d
 
 ### 12.1 通用错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQW_AUTH_REQUIRED` | 未登录 | `401` |
-| `ZQW_PERMISSION_DENIED` | 无权限访问 | `403` |
-| `ZQW_NOT_FOUND` | 资源不存在 | `404` |
-| `ZQW_INVALID_ARGUMENT` | 参数不合法 | `400` |
-| `ZQW_RATE_LIMITED` | 请求过于频繁 | `429` |
-| `ZQW_INTERNAL_ERROR` | 系统内部错误 | `500` |
+| 错误码                  | 含义         | HTTP 状态 |
+| ----------------------- | ------------ | --------- |
+| `ZQW_AUTH_REQUIRED`     | 未登录       | `401`     |
+| `ZQW_PERMISSION_DENIED` | 无权限访问   | `403`     |
+| `ZQW_NOT_FOUND`         | 资源不存在   | `404`     |
+| `ZQW_INVALID_ARGUMENT`  | 参数不合法   | `400`     |
+| `ZQW_RATE_LIMITED`      | 请求过于频繁 | `429`     |
+| `ZQW_INTERNAL_ERROR`    | 系统内部错误 | `500`     |
 
 ### 12.2 问答链路错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQW_ASK_EMPTY_INPUT` | 输入为空 | `400` |
-| `ZQW_ASK_INVALID_TASK_TYPE` | 任务类型非法 | `400` |
-| `ZQW_ASK_ASSET_NOT_READY` | 图片资产未准备完成 | `400` |
-| `ZQW_ASK_SOURCE_NOT_OWNED` | 图片资产不归当前用户 | `403` |
-| `ZQW_ASK_RESPONSE_FAILED` | 模型生成失败 | `500` |
-| `ZQW_ASK_STREAM_BROKEN` | SSE 链路中断 | `500` |
+| 错误码                      | 含义                 | HTTP 状态 |
+| --------------------------- | -------------------- | --------- |
+| `ZQW_ASK_EMPTY_INPUT`       | 输入为空             | `400`     |
+| `ZQW_ASK_INVALID_TASK_TYPE` | 任务类型非法         | `400`     |
+| `ZQW_ASK_ASSET_NOT_READY`   | 图片资产未准备完成   | `400`     |
+| `ZQW_ASK_SOURCE_NOT_OWNED`  | 图片资产不归当前用户 | `403`     |
+| `ZQW_ASK_RESPONSE_FAILED`   | 模型生成失败         | `500`     |
+| `ZQW_ASK_STREAM_BROKEN`     | SSE 链路中断         | `500`     |
 
 ### 12.3 上传错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQW_UPLOAD_TYPE_UNSUPPORTED` | 文件类型不支持 | `400` |
-| `ZQW_UPLOAD_TOO_LARGE` | 文件过大 | `400` |
-| `ZQW_UPLOAD_FAILED` | 上传失败 | `500` |
+| 错误码                        | 含义           | HTTP 状态 |
+| ----------------------------- | -------------- | --------- |
+| `ZQW_UPLOAD_TYPE_UNSUPPORTED` | 文件类型不支持 | `400`     |
+| `ZQW_UPLOAD_TOO_LARGE`        | 文件过大       | `400`     |
+| `ZQW_UPLOAD_FAILED`           | 上传失败       | `500`     |
 
 ### 12.4 导出与分享错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQW_EXPORT_NOT_FOUND` | 导出任务不存在 | `404` |
-| `ZQW_EXPORT_NOT_OWNED` | 导出任务不归当前用户 | `403` |
-| `ZQW_SHARE_REVOKED` | 分享已撤销 | `410` |
-| `ZQW_SHARE_TOKEN_INVALID` | 分享令牌无效 | `403` |
+| 错误码                    | 含义                 | HTTP 状态 |
+| ------------------------- | -------------------- | --------- |
+| `ZQW_EXPORT_NOT_FOUND`    | 导出任务不存在       | `404`     |
+| `ZQW_EXPORT_NOT_OWNED`    | 导出任务不归当前用户 | `403`     |
+| `ZQW_SHARE_REVOKED`       | 分享已撤销           | `410`     |
+| `ZQW_SHARE_TOKEN_INVALID` | 分享令牌无效         | `403`     |
 
 ---
 

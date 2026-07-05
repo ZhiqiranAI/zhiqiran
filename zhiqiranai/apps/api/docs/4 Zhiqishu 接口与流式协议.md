@@ -35,46 +35,46 @@
 
 ### 3.1 认证与用户
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 认证 | `GET /api/auth/session` | 查询当前登录会话 |
-| 认证 | `POST /api/auth/login` | 登录 |
-| 认证 | `POST /api/auth/logout` | 登出 |
-| 用户 | `GET /api/users/me` | 获取当前用户资料与角色 |
+| 分类 | 接口                    | 说明                   |
+| ---- | ----------------------- | ---------------------- |
+| 认证 | `GET /api/auth/session` | 查询当前登录会话       |
+| 认证 | `POST /api/auth/login`  | 登录                   |
+| 认证 | `POST /api/auth/logout` | 登出                   |
+| 用户 | `GET /api/users/me`     | 获取当前用户资料与角色 |
 
 ### 3.2 会话与问答
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 会话 | `GET /api/zhiqishu/sessions` | 查询会话列表 |
-| 会话 | `POST /api/zhiqishu/sessions` | 创建会话 |
-| 会话 | `GET /api/zhiqishu/sessions/:id` | 查询会话详情 |
-| 会话 | `DELETE /api/zhiqishu/sessions/:id` | 删除会话 |
-| 问答 | `POST /api/zhiqishu/ask` | 非流式问答或调试入口 |
-| 问答 | `POST /api/zhiqishu/ask/stream` | 正式主链路 SSE 接口 |
-| 问答 | `POST /api/zhiqishu/followup` | 基于已有回答继续追问 |
+| 分类 | 接口                                | 说明                 |
+| ---- | ----------------------------------- | -------------------- |
+| 会话 | `GET /api/zhiqishu/sessions`        | 查询会话列表         |
+| 会话 | `POST /api/zhiqishu/sessions`       | 创建会话             |
+| 会话 | `GET /api/zhiqishu/sessions/:id`    | 查询会话详情         |
+| 会话 | `DELETE /api/zhiqishu/sessions/:id` | 删除会话             |
+| 问答 | `POST /api/zhiqishu/ask`            | 非流式问答或调试入口 |
+| 问答 | `POST /api/zhiqishu/ask/stream`     | 正式主链路 SSE 接口  |
+| 问答 | `POST /api/zhiqishu/followup`       | 基于已有回答继续追问 |
 
 ### 3.3 上传、导出、分享与资源
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 上传 | `POST /api/uploads/image` | 图片上传与资产落库 |
-| 导出 | `POST /api/zhiqishu/exports` | 创建导出任务 |
-| 导出 | `GET /api/zhiqishu/exports/:id` | 查询导出结果 |
-| 分享 | `GET /api/zhiqishu/share/:id` | 查看分享内容 |
-| 分享 | `POST /api/zhiqishu/share/:id/revoke` | 撤销分享 |
-| 资源 | `GET /api/zhiqishu/resources` | 查询资源列表 |
+| 分类 | 接口                                  | 说明               |
+| ---- | ------------------------------------- | ------------------ |
+| 上传 | `POST /api/uploads/image`             | 图片上传与资产落库 |
+| 导出 | `POST /api/zhiqishu/exports`          | 创建导出任务       |
+| 导出 | `GET /api/zhiqishu/exports/:id`       | 查询导出结果       |
+| 分享 | `GET /api/zhiqishu/share/:id`         | 查看分享内容       |
+| 分享 | `POST /api/zhiqishu/share/:id/revoke` | 撤销分享           |
+| 资源 | `GET /api/zhiqishu/resources`         | 查询资源列表       |
 
 ### 3.4 动画与管理接口
 
-| 分类 | 接口 | 说明 |
-| --- | --- | --- |
-| 动画 | `GET /api/zhiqishu/animations/templates` | 动画模板列表 |
-| 动画 | `POST /api/zhiqishu/animations/jobs` | 创建动画任务 |
-| 动画 | `GET /api/zhiqishu/animations/jobs/:id` | 查询动画任务状态 |
-| 管理 | `GET /api/admin/zhiqishu/templates` | 模板治理列表 |
-| 管理 | `GET /api/admin/zhiqishu/audit-logs` | 审计日志查看 |
-| 管理 | `GET /api/admin/zhiqishu/jobs` | 后台任务治理 |
+| 分类 | 接口                                     | 说明             |
+| ---- | ---------------------------------------- | ---------------- |
+| 动画 | `GET /api/zhiqishu/animations/templates` | 动画模板列表     |
+| 动画 | `POST /api/zhiqishu/animations/jobs`     | 创建动画任务     |
+| 动画 | `GET /api/zhiqishu/animations/jobs/:id`  | 查询动画任务状态 |
+| 管理 | `GET /api/admin/zhiqishu/templates`      | 模板治理列表     |
+| 管理 | `GET /api/admin/zhiqishu/audit-logs`     | 审计日志查看     |
+| 管理 | `GET /api/admin/zhiqishu/jobs`           | 后台任务治理     |
 
 ---
 
@@ -84,12 +84,12 @@
 
 所有非公开接口建议至少支持以下请求头：
 
-| Header | 是否必填 | 说明 |
-| --- | --- | --- |
-| `Authorization` | 是 | 自主统一认证签发的会话凭据 |
-| `Content-Type` | 是 | `application/json` 或 `multipart/form-data` |
-| `X-Client-Request-Id` | 建议 | 客户端幂等与排查标识 |
-| `X-Request-Id` | 可选 | 若客户端未传，服务端生成 |
+| Header                | 是否必填 | 说明                                        |
+| --------------------- | -------- | ------------------------------------------- |
+| `Authorization`       | 是       | 自主统一认证签发的会话凭据                  |
+| `Content-Type`        | 是       | `application/json` 或 `multipart/form-data` |
+| `X-Client-Request-Id` | 建议     | 客户端幂等与排查标识                        |
+| `X-Request-Id`        | 可选     | 若客户端未传，服务端生成                    |
 
 ### 4.2 通用 JSON 响应包络
 
@@ -173,20 +173,20 @@
 
 字段说明：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `sessionId` | 否 | 为空时服务端自动创建会话 |
-| `question` | 是 | 用户问题 |
-| `mode` | 是 | `text_plus` 或 `animation` |
-| `subject` | 是 | 固定为 `math` |
-| `features` | 否 | 期望能力，如 `geogebra/chart/illustration` |
-| `images` | 否 | 已上传的图片资产引用 |
-| `options.audience` | 否 | `student/parent/teacher` |
-| `options.needVerification` | 否 | 是否强制输出验证过程 |
-| `options.needSummary` | 否 | 是否输出方法总结 |
-| `options.preferVisualization` | 否 | 是否优先使用图形化表达 |
-| `clientRequestId` | 建议 | 客户端幂等与追踪 |
-| `meta` | 否 | 额外上下文 |
+| 字段                          | 必填 | 说明                                       |
+| ----------------------------- | ---- | ------------------------------------------ |
+| `sessionId`                   | 否   | 为空时服务端自动创建会话                   |
+| `question`                    | 是   | 用户问题                                   |
+| `mode`                        | 是   | `text_plus` 或 `animation`                 |
+| `subject`                     | 是   | 固定为 `math`                              |
+| `features`                    | 否   | 期望能力，如 `geogebra/chart/illustration` |
+| `images`                      | 否   | 已上传的图片资产引用                       |
+| `options.audience`            | 否   | `student/parent/teacher`                   |
+| `options.needVerification`    | 否   | 是否强制输出验证过程                       |
+| `options.needSummary`         | 否   | 是否输出方法总结                           |
+| `options.preferVisualization` | 否   | 是否优先使用图形化表达                     |
+| `clientRequestId`             | 建议 | 客户端幂等与追踪                           |
+| `meta`                        | 否   | 额外上下文                                 |
 
 校验规则：
 
@@ -224,13 +224,13 @@
 
 字段说明：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `sessionId` | 是 | 所属会话 |
-| `responseId` | 是 | 被追问的回答 |
-| `instruction` | 是 | 追问内容 |
-| `intent` | 否 | 追问意图 |
-| `options` | 否 | 追问偏好 |
+| 字段          | 必填 | 说明         |
+| ------------- | ---- | ------------ |
+| `sessionId`   | 是   | 所属会话     |
+| `responseId`  | 是   | 被追问的回答 |
+| `instruction` | 是   | 追问内容     |
+| `intent`      | 否   | 追问意图     |
+| `options`     | 否   | 追问偏好     |
 
 校验规则：
 
@@ -246,12 +246,12 @@
 
 查询参数建议：
 
-| 参数 | 说明 |
-| --- | --- |
-| `page` | 页码，从 `1` 开始 |
-| `pageSize` | 每页条数，默认 `20` |
-| `mode` | 按模式筛选 |
-| `keyword` | 按标题或最近问题搜索 |
+| 参数       | 说明                 |
+| ---------- | -------------------- |
+| `page`     | 页码，从 `1` 开始    |
+| `pageSize` | 每页条数，默认 `20`  |
+| `mode`     | 按模式筛选           |
+| `keyword`  | 按标题或最近问题搜索 |
 
 返回示例：
 
@@ -329,13 +329,13 @@
 
 字段建议：
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `file` | 是 | 图片文件 |
-| `bizModule` | 是 | `zhiqishu.ask` 或 `zhiqishu.animation` |
-| `ownerType` | 是 | `user` / `session` |
-| `ownerId` | 是 | 归属实体 |
-| `scene` | 是 | `question_image` / `render_snapshot` |
+| 字段        | 必填 | 说明                                   |
+| ----------- | ---- | -------------------------------------- |
+| `file`      | 是   | 图片文件                               |
+| `bizModule` | 是   | `zhiqishu.ask` 或 `zhiqishu.animation` |
+| `ownerType` | 是   | `user` / `session`                     |
+| `ownerId`   | 是   | 归属实体                               |
+| `scene`     | 是   | `question_image` / `render_snapshot`   |
 
 返回示例：
 
@@ -553,18 +553,18 @@
 
 ### 10.2 事件最小载荷
 
-| 事件 | 说明 | 最小载荷 |
-| --- | --- | --- |
-| `session.created` | 会话已创建 | `sessionId` |
-| `message.accepted` | 提问消息已写入 | `messageId`、`sessionId` |
-| `stage.changed` | 执行阶段切换 | `stage`、`message` |
-| `block.started` | block 开始生成 | `responseId`、`blockId`、`blockType`、`blockOrder` |
-| `block.delta` | block 增量文本 | `responseId`、`blockId`、`delta` |
-| `block.completed` | 单个 block 完成 | `responseId`、`block` |
-| `validation.reported` | 验证报告已生成 | `responseId`、`report` |
-| `animation.suggested` | 可触发动画入口 | `responseId`、`templateId`、`label` |
-| `response.completed` | 全部回答完成 | `responseId`、`stats` |
-| `response.failed` | 回答失败 | `responseId`、`errorCode`、`message` |
+| 事件                  | 说明            | 最小载荷                                           |
+| --------------------- | --------------- | -------------------------------------------------- |
+| `session.created`     | 会话已创建      | `sessionId`                                        |
+| `message.accepted`    | 提问消息已写入  | `messageId`、`sessionId`                           |
+| `stage.changed`       | 执行阶段切换    | `stage`、`message`                                 |
+| `block.started`       | block 开始生成  | `responseId`、`blockId`、`blockType`、`blockOrder` |
+| `block.delta`         | block 增量文本  | `responseId`、`blockId`、`delta`                   |
+| `block.completed`     | 单个 block 完成 | `responseId`、`block`                              |
+| `validation.reported` | 验证报告已生成  | `responseId`、`report`                             |
+| `animation.suggested` | 可触发动画入口  | `responseId`、`templateId`、`label`                |
+| `response.completed`  | 全部回答完成    | `responseId`、`stats`                              |
+| `response.failed`     | 回答失败        | `responseId`、`errorCode`、`message`               |
 
 ### 10.3 阶段枚举建议
 
@@ -643,43 +643,43 @@
 
 ### 12.1 通用错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQS_AUTH_REQUIRED` | 未登录 | `401` |
-| `ZQS_PERMISSION_DENIED` | 无权限访问 | `403` |
-| `ZQS_NOT_FOUND` | 资源不存在 | `404` |
-| `ZQS_INVALID_ARGUMENT` | 参数不合法 | `400` |
-| `ZQS_RATE_LIMITED` | 请求过于频繁 | `429` |
-| `ZQS_INTERNAL_ERROR` | 系统内部错误 | `500` |
+| 错误码                  | 含义         | HTTP 状态 |
+| ----------------------- | ------------ | --------- |
+| `ZQS_AUTH_REQUIRED`     | 未登录       | `401`     |
+| `ZQS_PERMISSION_DENIED` | 无权限访问   | `403`     |
+| `ZQS_NOT_FOUND`         | 资源不存在   | `404`     |
+| `ZQS_INVALID_ARGUMENT`  | 参数不合法   | `400`     |
+| `ZQS_RATE_LIMITED`      | 请求过于频繁 | `429`     |
+| `ZQS_INTERNAL_ERROR`    | 系统内部错误 | `500`     |
 
 ### 12.2 问答链路错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQS_ASK_EMPTY_INPUT` | 输入为空 | `400` |
-| `ZQS_ASK_INVALID_MODE` | 模式非法 | `400` |
-| `ZQS_ASK_ASSET_NOT_READY` | 图片资产未准备完成 | `400` |
-| `ZQS_ASK_RESPONSE_FAILED` | 模型生成失败 | `500` |
-| `ZQS_ASK_STREAM_BROKEN` | SSE 链路中断 | `500` |
+| 错误码                    | 含义               | HTTP 状态 |
+| ------------------------- | ------------------ | --------- |
+| `ZQS_ASK_EMPTY_INPUT`     | 输入为空           | `400`     |
+| `ZQS_ASK_INVALID_MODE`    | 模式非法           | `400`     |
+| `ZQS_ASK_ASSET_NOT_READY` | 图片资产未准备完成 | `400`     |
+| `ZQS_ASK_RESPONSE_FAILED` | 模型生成失败       | `500`     |
+| `ZQS_ASK_STREAM_BROKEN`   | SSE 链路中断       | `500`     |
 
 ### 12.3 上传与动画错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQS_UPLOAD_TYPE_UNSUPPORTED` | 文件类型不支持 | `400` |
-| `ZQS_UPLOAD_TOO_LARGE` | 文件过大 | `400` |
-| `ZQS_UPLOAD_FAILED` | 上传失败 | `500` |
-| `ZQS_ANIMATION_TEMPLATE_INVALID` | 动画模板非法 | `400` |
-| `ZQS_ANIMATION_JOB_FAILED` | 动画任务失败 | `500` |
+| 错误码                           | 含义           | HTTP 状态 |
+| -------------------------------- | -------------- | --------- |
+| `ZQS_UPLOAD_TYPE_UNSUPPORTED`    | 文件类型不支持 | `400`     |
+| `ZQS_UPLOAD_TOO_LARGE`           | 文件过大       | `400`     |
+| `ZQS_UPLOAD_FAILED`              | 上传失败       | `500`     |
+| `ZQS_ANIMATION_TEMPLATE_INVALID` | 动画模板非法   | `400`     |
+| `ZQS_ANIMATION_JOB_FAILED`       | 动画任务失败   | `500`     |
 
 ### 12.4 导出与分享错误码
 
-| 错误码 | 含义 | HTTP 状态 |
-| --- | --- | --- |
-| `ZQS_EXPORT_NOT_FOUND` | 导出任务不存在 | `404` |
-| `ZQS_EXPORT_NOT_OWNED` | 导出任务不归当前用户 | `403` |
-| `ZQS_SHARE_REVOKED` | 分享已撤销 | `410` |
-| `ZQS_SHARE_TOKEN_INVALID` | 分享令牌无效 | `403` |
+| 错误码                    | 含义                 | HTTP 状态 |
+| ------------------------- | -------------------- | --------- |
+| `ZQS_EXPORT_NOT_FOUND`    | 导出任务不存在       | `404`     |
+| `ZQS_EXPORT_NOT_OWNED`    | 导出任务不归当前用户 | `403`     |
+| `ZQS_SHARE_REVOKED`       | 分享已撤销           | `410`     |
+| `ZQS_SHARE_TOKEN_INVALID` | 分享令牌无效         | `403`     |
 
 ---
 

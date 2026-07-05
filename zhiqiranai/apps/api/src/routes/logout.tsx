@@ -1,23 +1,23 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/logout')({
+export const Route = createFileRoute("/logout")({
   validateSearch: (search: Record<string, unknown>) => ({
-    returnTo: typeof search.returnTo === 'string' ? search.returnTo : '',
+    returnTo: typeof search.returnTo === "string" ? search.returnTo : "",
   }),
   component: LogoutPage,
-})
+});
 
 function LogoutPage() {
-  const search = Route.useSearch()
+  const search = Route.useSearch();
 
   return (
     <main
       style={{
         fontFamily:
-          'ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif',
-        maxWidth: '480px',
-        margin: '48px auto',
-        padding: '24px',
+          "ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+        maxWidth: "480px",
+        margin: "48px auto",
+        padding: "24px",
         lineHeight: 1.6,
       }}
     >
@@ -29,9 +29,9 @@ function LogoutPage() {
         <button type="submit">确认退出</button>
       </form>
 
-      <p style={{ marginTop: '16px' }}>
+      <p style={{ marginTop: "16px" }}>
         <a href="/login">返回登录页</a>
       </p>
     </main>
-  )
+  );
 }

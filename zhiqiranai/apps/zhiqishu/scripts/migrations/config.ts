@@ -23,7 +23,9 @@ function parseEnvFile(content: string) {
       continue
     }
 
-    const match = rawLine.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/)
+    const match = rawLine.match(
+      /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/,
+    )
     if (!match) {
       continue
     }
@@ -49,12 +51,7 @@ function parseEnvFile(content: string) {
 function loadWorkspaceRootEnv() {
   const workspaceRootDir = resolveWorkspaceRootDir()
   const mode = process.env.NODE_ENV?.trim() || 'development'
-  const envFiles = [
-    '.env',
-    '.env.local',
-    `.env.${mode}`,
-    `.env.${mode}.local`,
-  ]
+  const envFiles = ['.env', '.env.local', `.env.${mode}`, `.env.${mode}.local`]
   const lockedKeys = new Set(Object.keys(process.env))
 
   for (const fileName of envFiles) {

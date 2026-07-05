@@ -1,24 +1,24 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/callback')({
+export const Route = createFileRoute("/callback")({
   validateSearch: (search: Record<string, unknown>) => ({
-    returnTo: typeof search.returnTo === 'string' ? search.returnTo : '',
+    returnTo: typeof search.returnTo === "string" ? search.returnTo : "",
   }),
   component: CallbackPage,
-})
+});
 
 function CallbackPage() {
-  const search = Route.useSearch()
-  const target = search.returnTo || '/'
+  const search = Route.useSearch();
+  const target = search.returnTo || "/";
 
   return (
     <main
       style={{
         fontFamily:
-          'ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif',
-        maxWidth: '480px',
-        margin: '48px auto',
-        padding: '24px',
+          "ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+        maxWidth: "480px",
+        margin: "48px auto",
+        padding: "24px",
         lineHeight: 1.6,
       }}
     >
@@ -30,5 +30,5 @@ function CallbackPage() {
         </a>
       </p>
     </main>
-  )
+  );
 }

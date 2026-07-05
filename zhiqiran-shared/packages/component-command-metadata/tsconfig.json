@@ -15,6 +15,7 @@
     "skipLibCheck": true,
     "declaration": true,
     "emitDeclarationOnly": true,
+    "rootDir": "..",
     "outDir": "dist",
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,

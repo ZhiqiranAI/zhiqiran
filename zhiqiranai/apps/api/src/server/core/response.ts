@@ -1,9 +1,9 @@
 import type {
   ApiFailureEnvelope,
   ApiSuccessEnvelope,
-} from '#/lib/contracts/common'
-import { AppError, toAppError } from '#/server/core/errors'
-import { getRequestId } from '#/server/core/request-id'
+} from "#/lib/contracts/common";
+import { AppError, toAppError } from "#/server/core/errors";
+import { getRequestId } from "#/server/core/request-id";
 
 export function jsonOk<T>(
   requestId: string,
@@ -15,9 +15,9 @@ export function jsonOk<T>(
     requestId,
     data,
     error: null,
-  }
+  };
 
-  return Response.json(payload, init)
+  return Response.json(payload, init);
 }
 
 export function jsonError(error: AppError, requestId: string) {
@@ -30,33 +30,33 @@ export function jsonError(error: AppError, requestId: string) {
       message: error.message,
       details: error.details,
     },
-  }
+  };
 
   return Response.json(payload, {
     status: error.status,
-  })
+  });
 }
 
 export function jsonNotImplemented(requestId: string, message: string) {
   return jsonError(
     new AppError({
       status: 501,
-      code: 'API_NOT_IMPLEMENTED',
+      code: "API_NOT_IMPLEMENTED",
       message,
     }),
     requestId,
-  )
+  );
 }
 
 export async function withApiHandler(
   request: Request,
   handler: (requestId: string) => Promise<Response>,
 ) {
-  const requestId = getRequestId(request)
+  const requestId = getRequestId(request);
 
   try {
-    return await handler(requestId)
+    return await handler(requestId);
   } catch (error) {
-    return jsonError(toAppError(error), requestId)
+    return jsonError(toAppError(error), requestId);
   }
 }

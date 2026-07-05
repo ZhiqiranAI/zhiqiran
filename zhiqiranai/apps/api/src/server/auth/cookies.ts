@@ -1,101 +1,107 @@
-import { getAppEnv } from '#/server/core/env'
+import { getAppEnv } from "#/server/core/env";
 
 function resolveRequestProtocol(request: Request) {
-  const url = new URL(request.url)
-  return request.headers.get('x-forwarded-proto') ?? url.protocol.replace(':', '')
+  const url = new URL(request.url);
+  return (
+    request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "")
+  );
 }
 
 function serializeCookie(input: {
-  name: string
-  value: string
-  path?: string
-  domain?: string
-  httpOnly?: boolean
-  secure?: boolean
-  sameSite?: 'Lax' | 'Strict' | 'None'
-  expires?: string
-  maxAge?: number
+  name: string;
+  value: string;
+  path?: string;
+  domain?: string;
+  httpOnly?: boolean;
+  secure?: boolean;
+  sameSite?: "Lax" | "Strict" | "None";
+  expires?: string;
+  maxAge?: number;
 }) {
-  const parts = [`${input.name}=${encodeURIComponent(input.value)}`]
+  const parts = [`${input.name}=${encodeURIComponent(input.value)}`];
 
   if (input.path) {
-    parts.push(`Path=${input.path}`)
+    parts.push(`Path=${input.path}`);
   }
 
   if (input.domain) {
-    parts.push(`Domain=${input.domain}`)
+    parts.push(`Domain=${input.domain}`);
   }
 
-  if (typeof input.maxAge === 'number') {
-    parts.push(`Max-Age=${input.maxAge}`)
+  if (typeof input.maxAge === "number") {
+    parts.push(`Max-Age=${input.maxAge}`);
   }
 
   if (input.expires) {
-    parts.push(`Expires=${new Date(input.expires).toUTCString()}`)
+    parts.push(`Expires=${new Date(input.expires).toUTCString()}`);
   }
 
   if (input.httpOnly) {
-    parts.push('HttpOnly')
+    parts.push("HttpOnly");
   }
 
   if (input.secure) {
-    parts.push('Secure')
+    parts.push("Secure");
   }
 
   if (input.sameSite) {
-    parts.push(`SameSite=${input.sameSite}`)
+    parts.push(`SameSite=${input.sameSite}`);
   }
 
-  return parts.join('; ')
+  return parts.join("; ");
 }
 
 export function readCookie(request: Request, name: string) {
-  const cookieHeader = request.headers.get('cookie')
+  const cookieHeader = request.headers.get("cookie");
   if (!cookieHeader) {
-    return null
+    return null;
   }
 
-  const cookies = cookieHeader.split(';').map((item) => item.trim())
-  const match = cookies.find((item) => item.startsWith(`${name}=`))
+  const cookies = cookieHeader.split(";").map((item) => item.trim());
+  const match = cookies.find((item) => item.startsWith(`${name}=`));
 
   if (!match) {
-    return null
+    return null;
   }
 
-  return decodeURIComponent(match.slice(name.length + 1))
+  return decodeURIComponent(match.slice(name.length + 1));
 }
 
-export function createSessionCookieHeader(request: Request, token: string, expiresAt: string) {
-  const env = getAppEnv()
-  const protocol = resolveRequestProtocol(request)
-  const useSecure = env.NODE_ENV === 'production' || protocol === 'https'
+export function createSessionCookieHeader(
+  request: Request,
+  token: string,
+  expiresAt: string,
+) {
+  const env = getAppEnv();
+  const protocol = resolveRequestProtocol(request);
+  const useSecure = env.NODE_ENV === "production" || protocol === "https";
 
   return serializeCookie({
     name: env.AUTH_COOKIE_NAME,
     value: token,
-    path: '/',
+    path: "/",
     domain: env.AUTH_COOKIE_DOMAIN || undefined,
     httpOnly: true,
     secure: useSecure,
-    sameSite: 'Lax',
+    sameSite: "Lax",
     expires: expiresAt,
-  })
+  });
 }
 
 export function createClearSessionCookieHeader(request: Request) {
-  const env = getAppEnv()
-  const protocol = resolveRequestProtocol(request)
-  const useSecure = env.NODE_ENV === 'production' || protocol === 'https'
+  const env = getAppEnv();
+  const protocol = resolveRequestProtocol(request);
+  const useSecure = env.NODE_ENV === "production" || protocol === "https";
 
   return serializeCookie({
     name: env.AUTH_COOKIE_NAME,
-    value: '',
-    path: '/',
+    value: "",
+    path: "/",
     domain: env.AUTH_COOKIE_DOMAIN || undefined,
     httpOnly: true,
     secure: useSecure,
-    sameSite: 'Lax',
+    sameSite: "Lax",
     maxAge: 0,
     expires: new Date(0).toISOString(),
-  })
+  });
 }

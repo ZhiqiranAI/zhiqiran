@@ -2,12 +2,12 @@
 
 ## 文档信息
 
-| 项目 | 内容 |
-| --- | --- |
-| 文档名称 | Zhiqishu 技术方案 |
-| 版本号 | V1.5 |
-| 日期 | 2026-06-30 |
-| 状态 | 标准化修订版 |
+| 项目     | 内容                                       |
+| -------- | ------------------------------------------ |
+| 文档名称 | Zhiqishu 技术方案                          |
+| 版本号   | V1.5                                       |
+| 日期     | 2026-06-30                                 |
+| 状态     | 标准化修订版                               |
 | 适用阶段 | 正式版本立项、研发实施、测试验收、部署上线 |
 
 ---
@@ -110,43 +110,43 @@
 
 ### 3.1 Zhiqishu 工程技术栈
 
-| 层级 | 技术选型 | 说明 |
-| --- | --- | --- |
-| Web / SSR 框架 | `@tanstack/react-start` + `nitro` + `vite` | 统一 SSR、构建与服务端产物输出 |
-| 路由 | `@tanstack/react-router` + `@tanstack/router-plugin` | 统一文件路由、预加载与路由类型生成 |
-| 前端框架 | `react` 19 + `react-dom` 19 | 与现有工程保持一致 |
-| UI | `tailwindcss` 4 + `shadcn/ui` + `lucide-react` | 保持统一设计语言 |
-| 客户端状态 | `zustand` | 管理局部交互状态 |
-| 服务端状态 | `@tanstack/react-query` + `@tanstack/react-router-ssr-query` | 统一 SSR 数据获取、缓存与失效 |
-| AI 抽象 | `ai` (AI SDK v6) | 统一模型调用入口 |
-| 认证 / 数据 | `@zhiqiran/auth` + `@zhiqiran/db` + `@zhiqiran/db-schema` | 统一身份上下文、数据访问与模式定义 |
-| 参数校验 | `zod` | 统一协议与接口校验 |
-| 工程能力 | `eslint` + `prettier` + `vitest` | 统一代码质量与测试流程 |
+| 层级           | 技术选型                                                     | 说明                               |
+| -------------- | ------------------------------------------------------------ | ---------------------------------- |
+| Web / SSR 框架 | `@tanstack/react-start` + `nitro` + `vite`                   | 统一 SSR、构建与服务端产物输出     |
+| 路由           | `@tanstack/react-router` + `@tanstack/router-plugin`         | 统一文件路由、预加载与路由类型生成 |
+| 前端框架       | `react` 19 + `react-dom` 19                                  | 与现有工程保持一致                 |
+| UI             | `tailwindcss` 4 + `shadcn/ui` + `lucide-react`               | 保持统一设计语言                   |
+| 客户端状态     | `zustand`                                                    | 管理局部交互状态                   |
+| 服务端状态     | `@tanstack/react-query` + `@tanstack/react-router-ssr-query` | 统一 SSR 数据获取、缓存与失效      |
+| AI 抽象        | `ai` (AI SDK v6)                                             | 统一模型调用入口                   |
+| 认证 / 数据    | `@zhiqiran/auth` + `@zhiqiran/db` + `@zhiqiran/db-schema`    | 统一身份上下文、数据访问与模式定义 |
+| 参数校验       | `zod`                                                        | 统一协议与接口校验                 |
+| 工程能力       | `eslint` + `prettier` + `vitest`                             | 统一代码质量与测试流程             |
 
 ### 3.2 `zhiqiran-shared` 共享能力映射
 
 知其数优先复用以下共享包：
 
-| 共享包 | 主要职责 |
-| --- | --- |
-| `@zhiqiran/auth` | 登录态解析、守卫、会话、登录回跳与单点登出辅助 |
-| `@zhiqiran/db` | 共享查询、仓储、权限过滤与公共数据访问模式 |
-| `@zhiqiran/db-schema` | 共享表结构与迁移定义 |
-| `@zhiqiran/ai` | 模型工厂、重试、流式文本与结构化生成辅助 |
-| `@zhiqiran/export` | Markdown / PDF / DOCX 等导出能力 |
-| `@zhiqiran/upload` | 文件上传、去重、元数据处理 |
-| `@zhiqiran/validation` | 环境、认证、文件、任务等校验能力 |
-| `@zhiqiran/observability` | 日志、审计、指标与追踪 |
-| `@zhiqiran/types` / `@zhiqiran/utils` | 共享类型与基础工具 |
+| 共享包                                | 主要职责                                       |
+| ------------------------------------- | ---------------------------------------------- |
+| `@zhiqiran/auth`                      | 登录态解析、守卫、会话、登录回跳与单点登出辅助 |
+| `@zhiqiran/db`                        | 共享查询、仓储、权限过滤与公共数据访问模式     |
+| `@zhiqiran/db-schema`                 | 共享表结构与迁移定义                           |
+| `@zhiqiran/ai`                        | 模型工厂、重试、流式文本与结构化生成辅助       |
+| `@zhiqiran/export`                    | Markdown / PDF / DOCX 等导出能力               |
+| `@zhiqiran/upload`                    | 文件上传、去重、元数据处理                     |
+| `@zhiqiran/validation`                | 环境、认证、文件、任务等校验能力               |
+| `@zhiqiran/observability`             | 日志、审计、指标与追踪                         |
+| `@zhiqiran/types` / `@zhiqiran/utils` | 共享类型与基础工具                             |
 
 ### 3.3 Zhiqishu 业务补充能力
 
-| 类别 | 技术选型 | 说明 |
-| --- | --- | --- |
-| 数学渲染 | `katex` | 负责公式与数学表达渲染 |
-| 图形渲染 | GeoGebra Embed API | 支持交互式几何、函数图像和坐标关系表达 |
-| 图片理解与视觉校验 | `Qwen3.7-Max Vision` | 处理图片题理解、截图校验与视觉验收 |
-| 动画渲染 | Manim Worker | 长任务异步渲染，不运行在 Web 入口实例内 |
+| 类别               | 技术选型             | 说明                                    |
+| ------------------ | -------------------- | --------------------------------------- |
+| 数学渲染           | `katex`              | 负责公式与数学表达渲染                  |
+| 图形渲染           | GeoGebra Embed API   | 支持交互式几何、函数图像和坐标关系表达  |
+| 图片理解与视觉校验 | `Qwen3.7-Max Vision` | 处理图片题理解、截图校验与视觉验收      |
+| 动画渲染           | Manim Worker         | 长任务异步渲染，不运行在 Web 入口实例内 |
 
 ### 3.4 模型分工与调用约束
 
@@ -163,14 +163,14 @@
 
 统一认证方案由知其然系统内建设并维护，业务工程与 API 工程只消费以下标准配置：
 
-| 配置项 | 说明 |
-| --- | --- |
-| `AUTH_PROVIDER` | 固定为 `zhiqiran_auth` |
-| `AUTH_BASE_URL` | 统一认证服务入口 |
-| `AUTH_SESSION_SECRET` | 会话签名或加密密钥 |
-| `AUTH_COOKIE_NAME` | SSR / API 共用会话 Cookie 名称 |
-| `AUTH_JWT_ISSUER` | 令牌签发方标识 |
-| `AUTH_JWT_AUDIENCE` | 令牌受众标识 |
+| 配置项                | 说明                           |
+| --------------------- | ------------------------------ |
+| `AUTH_PROVIDER`       | 固定为 `zhiqiran_auth`         |
+| `AUTH_BASE_URL`       | 统一认证服务入口               |
+| `AUTH_SESSION_SECRET` | 会话签名或加密密钥             |
+| `AUTH_COOKIE_NAME`    | SSR / API 共用会话 Cookie 名称 |
+| `AUTH_JWT_ISSUER`     | 令牌签发方标识                 |
+| `AUTH_JWT_AUDIENCE`   | 令牌受众标识                   |
 
 约束要求：
 
@@ -182,23 +182,23 @@
 
 关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
 
-| 选项 | 说明 | 适用场景 |
-| --- | --- | --- |
-| `Aliyun PostgreSQL` | 自主管理或云数据库实例 | 优先用于更独立的生产环境治理 |
+| 选项                   | 说明                   | 适用场景                            |
+| ---------------------- | ---------------------- | ----------------------------------- |
+| `Aliyun PostgreSQL`    | 自主管理或云数据库实例 | 优先用于更独立的生产环境治理        |
 | `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 适用于已有 CloudBase 资源体系的环境 |
 
 统一配置项建议如下：
 
-| 配置项 | 说明 |
-| --- | --- |
+| 配置项        | 说明                          |
+| ------------- | ----------------------------- |
 | `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST` | 数据库地址 |
-| `DB_PORT` | 数据库端口 |
-| `DB_NAME` | 逻辑库名 |
-| `DB_USER` | 连接账号 |
-| `DB_PASSWORD` | 连接密码 |
-| `DB_SSL_MODE` | SSL 模式，如 `require` |
-| `DB_SCHEMA` | 默认 schema，通常为 `public` |
+| `DB_HOST`     | 数据库地址                    |
+| `DB_PORT`     | 数据库端口                    |
+| `DB_NAME`     | 逻辑库名                      |
+| `DB_USER`     | 连接账号                      |
+| `DB_PASSWORD` | 连接密码                      |
+| `DB_SSL_MODE` | SSL 模式，如 `require`        |
+| `DB_SCHEMA`   | 默认 schema，通常为 `public`  |
 
 兼容要求：
 
@@ -264,12 +264,12 @@ type ZhiqishuResponse = {
 
 ### 4.5 典型最小输出组合
 
-| 场景 | 最小输出组合 |
-| --- | --- |
-| 代数 / 方程 | `problem_understanding` + `strategy_analysis` + `step_explanation` + `verification` + `summary` |
-| 函数图像 | `problem_understanding` + `strategy_analysis` + `step_explanation` + `geogebra/chart` + `verification` + `summary` |
-| 几何题 | `problem_understanding` + `strategy_analysis` + `illustration/geogebra` + `step_explanation` + `verification` + `summary` |
-| 动画说明 | `problem_understanding` + `strategy_analysis` + `animation_entry` + `summary` |
+| 场景        | 最小输出组合                                                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| 代数 / 方程 | `problem_understanding` + `strategy_analysis` + `step_explanation` + `verification` + `summary`                           |
+| 函数图像    | `problem_understanding` + `strategy_analysis` + `step_explanation` + `geogebra/chart` + `verification` + `summary`        |
+| 几何题      | `problem_understanding` + `strategy_analysis` + `illustration/geogebra` + `step_explanation` + `verification` + `summary` |
+| 动画说明    | `problem_understanding` + `strategy_analysis` + `animation_entry` + `summary`                                             |
 
 ---
 
@@ -375,12 +375,12 @@ Cookie、回跳、登出、会话校验的完整真相源以 `/Users/anray/Docum
 
 采用“**统一身份 + 服务端仓储收口 + ACL/所有权断言**”三层控制。
 
-| 原语义 | 统一替代策略 |
-| --- | --- |
-| `auth.uid() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件 |
-| 表级策略控制 | 业务侧不直连敏感表，核心读写统一走共享仓储与事务封装 |
-| 管理态旁路访问 | 仅 BFF、Worker、迁移脚本使用管理员连接串或受控高权限账号 |
-| 审计追踪 | 统一写入 `audit_logs`，记录 `requestId`、`userId`、`bizModule`、`action` |
+| 原语义                 | 统一替代策略                                                             |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `auth.uid() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件     |
+| 表级策略控制           | 业务侧不直连敏感表，核心读写统一走共享仓储与事务封装                     |
+| 管理态旁路访问         | 仅 BFF、Worker、迁移脚本使用管理员连接串或受控高权限账号                 |
+| 审计追踪               | 统一写入 `audit_logs`，记录 `requestId`、`userId`、`bizModule`、`action` |
 
 ---
 

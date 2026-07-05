@@ -1,18 +1,18 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/logged-out')({
+export const Route = createFileRoute("/logged-out")({
   component: LoggedOutPage,
-})
+});
 
 function LoggedOutPage() {
   return (
     <main
       style={{
         fontFamily:
-          'ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif',
-        maxWidth: '480px',
-        margin: '48px auto',
-        padding: '24px',
+          "ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+        maxWidth: "480px",
+        margin: "48px auto",
+        padding: "24px",
         lineHeight: 1.6,
       }}
     >
@@ -22,5 +22,5 @@ function LoggedOutPage() {
         <a href="/login">重新登录</a>
       </p>
     </main>
-  )
+  );
 }

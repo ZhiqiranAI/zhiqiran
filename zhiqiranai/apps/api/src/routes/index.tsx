@@ -1,16 +1,16 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   component: ApiHomePage,
-})
+});
 
 function ApiHomePage() {
   return (
     <main
       style={{
         fontFamily:
-          'ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif',
-        padding: '32px',
+          "ui-sans-serif, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif",
+        padding: "32px",
         lineHeight: 1.6,
       }}
     >
@@ -31,5 +31,5 @@ function ApiHomePage() {
         <li>`/api/zhiqiwen/ask/stream`：知其文 SSE 示例</li>
       </ul>
     </main>
-  )
+  );
 }

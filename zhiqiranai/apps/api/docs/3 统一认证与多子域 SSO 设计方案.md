@@ -68,12 +68,12 @@ flowchart LR
 
 ### 3.2 部署与域名边界
 
-| 域名 | 主要职责 | 代码落点 |
-| --- | --- | --- |
-| `www.zhiqiran.ai` | 官网主站、品牌入口、登录按钮与登录回跳起点 | `apps/www` |
-| `shu.zhiqiran.ai` | 知其数独立业务站点 | `apps/zhiqishu` |
-| `wen.zhiqiran.ai` | 知其文独立业务站点 | `apps/zhiqiwen` |
-| `auth.zhiqiran.ai` | 统一认证中心、登录页、回调、会话签发、单点登出、统一业务 API | `apps/api` |
+| 域名               | 主要职责                                                     | 代码落点        |
+| ------------------ | ------------------------------------------------------------ | --------------- |
+| `www.zhiqiran.ai`  | 官网主站、品牌入口、登录按钮与登录回跳起点                   | `apps/www`      |
+| `shu.zhiqiran.ai`  | 知其数独立业务站点                                           | `apps/zhiqishu` |
+| `wen.zhiqiran.ai`  | 知其文独立业务站点                                           | `apps/zhiqiwen` |
+| `auth.zhiqiran.ai` | 统一认证中心、登录页、回调、会话签发、单点登出、统一业务 API | `apps/api`      |
 
 说明：
 
@@ -132,32 +132,32 @@ src/
 
 #### 4.2.1 浏览器页面路由
 
-| Host | Path | 作用 |
-| --- | --- | --- |
-| `auth.zhiqiran.ai` | `/login` | 登录页，支持邮箱/密码登录与未来扩展登录方式 |
-| `auth.zhiqiran.ai` | `/callback` | 浏览器回跳承接页，完成 `returnTo` 验签与跳转 |
-| `auth.zhiqiran.ai` | `/logout` | 统一退出页 |
-| `auth.zhiqiran.ai` | `/logged-out` | 退出完成页 |
+| Host               | Path          | 作用                                         |
+| ------------------ | ------------- | -------------------------------------------- |
+| `auth.zhiqiran.ai` | `/login`      | 登录页，支持邮箱/密码登录与未来扩展登录方式  |
+| `auth.zhiqiran.ai` | `/callback`   | 浏览器回跳承接页，完成 `returnTo` 验签与跳转 |
+| `auth.zhiqiran.ai` | `/logout`     | 统一退出页                                   |
+| `auth.zhiqiran.ai` | `/logged-out` | 退出完成页                                   |
 
 #### 4.2.2 认证 API 路由
 
-| Host | Path | 方法 | 作用 |
-| --- | --- | --- | --- |
-| `auth.zhiqiran.ai` | `/api/auth/login` | `POST` | 校验邮箱/密码，创建会话，签发 Cookie |
+| Host               | Path                 | 方法           | 作用                                              |
+| ------------------ | -------------------- | -------------- | ------------------------------------------------- |
+| `auth.zhiqiran.ai` | `/api/auth/login`    | `POST`         | 校验邮箱/密码，创建会话，签发 Cookie              |
 | `auth.zhiqiran.ai` | `/api/auth/callback` | `GET` / `POST` | 承接未来手机号、机构账号、校园账号或外部 IdP 回调 |
-| `auth.zhiqiran.ai` | `/api/auth/session` | `GET` | 返回当前会话摘要 |
-| `auth.zhiqiran.ai` | `/api/auth/refresh` | `POST` | 静默续期或刷新短期令牌 |
-| `auth.zhiqiran.ai` | `/api/auth/logout` | `POST` | 销毁服务端会话并清理根域 Cookie |
+| `auth.zhiqiran.ai` | `/api/auth/session`  | `GET`          | 返回当前会话摘要                                  |
+| `auth.zhiqiran.ai` | `/api/auth/refresh`  | `POST`         | 静默续期或刷新短期令牌                            |
+| `auth.zhiqiran.ai` | `/api/auth/logout`   | `POST`         | 销毁服务端会话并清理根域 Cookie                   |
 
 #### 4.2.3 业务 API 路由
 
-| Host | Path 前缀 | 作用 |
-| --- | --- | --- |
-| `auth.zhiqiran.ai` | `/api/users/*` | 用户信息接口 |
-| `auth.zhiqiran.ai` | `/api/uploads/*` | 上传接口 |
-| `auth.zhiqiran.ai` | `/api/zhiqishu/*` | 知其数接口 |
-| `auth.zhiqiran.ai` | `/api/zhiqiwen/*` | 知其文接口 |
-| `auth.zhiqiran.ai` | `/api/admin/*` | 管理接口 |
+| Host               | Path 前缀         | 作用         |
+| ------------------ | ----------------- | ------------ |
+| `auth.zhiqiran.ai` | `/api/users/*`    | 用户信息接口 |
+| `auth.zhiqiran.ai` | `/api/uploads/*`  | 上传接口     |
+| `auth.zhiqiran.ai` | `/api/zhiqishu/*` | 知其数接口   |
+| `auth.zhiqiran.ai` | `/api/zhiqiwen/*` | 知其文接口   |
+| `auth.zhiqiran.ai` | `/api/admin/*`    | 管理接口     |
 
 统一要求：
 
@@ -183,15 +183,15 @@ src/
 
 推荐配置如下：
 
-| 配置项 | 建议值 | 说明 |
-| --- | --- | --- |
-| `Cookie Name` | `zhiqiran_session` | 统一会话 Cookie 名称 |
-| `Domain` | `.zhiqiran.ai` | 允许 `www`、`shu`、`wen` 自动携带 |
-| `Path` | `/` | 全站点可用 |
-| `HttpOnly` | `true` | 禁止前端脚本直接读取 |
-| `Secure` | `true` | 仅允许 HTTPS 传输 |
-| `SameSite` | `Lax` | 适配站内跳转与登录回跳场景 |
-| `Max-Age` | 按会话策略配置 | 支持短会话 + 续期策略 |
+| 配置项        | 建议值             | 说明                              |
+| ------------- | ------------------ | --------------------------------- |
+| `Cookie Name` | `zhiqiran_session` | 统一会话 Cookie 名称              |
+| `Domain`      | `.zhiqiran.ai`     | 允许 `www`、`shu`、`wen` 自动携带 |
+| `Path`        | `/`                | 全站点可用                        |
+| `HttpOnly`    | `true`             | 禁止前端脚本直接读取              |
+| `Secure`      | `true`             | 仅允许 HTTPS 传输                 |
+| `SameSite`    | `Lax`              | 适配站内跳转与登录回跳场景        |
+| `Max-Age`     | 按会话策略配置     | 支持短会话 + 续期策略             |
 
 ### 5.2 会话载荷建议
 
@@ -199,15 +199,15 @@ src/
 
 ```ts
 type AppAuthSession = {
-  authenticated: boolean
-  userId: string | null
-  email: string | null
-  role: 'student' | 'parent' | 'teacher' | 'admin' | null
-  displayName: string
-  expiresAt: string | null
-  authProvider: string | null
-  isAdmin: boolean
-}
+  authenticated: boolean;
+  userId: string | null;
+  email: string | null;
+  role: "student" | "parent" | "teacher" | "admin" | null;
+  displayName: string;
+  expiresAt: string | null;
+  authProvider: string | null;
+  isAdmin: boolean;
+};
 ```
 
 ### 5.3 会话存储策略
