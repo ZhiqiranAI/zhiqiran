@@ -1,4 +1,4 @@
-export type EdgeOneStage = "prod" | "staging" | "gray";
+export type DeliveryStage = "prod" | "staging" | "gray";
 
 function normalizeOptionalUrl(value: string | undefined) {
   if (!value) {
@@ -12,33 +12,27 @@ function normalizeOptionalUrl(value: string | undefined) {
   return `https://${value}`;
 }
 
-function getCloudbasePublicConfigured() {
-  return Boolean(
-    process.env.NEXT_PUBLIC_CLOUDBASE_URL &&
-      process.env.NEXT_PUBLIC_CLOUDBASE_ANON_KEY,
-  );
+function getAuthPublicConfigured() {
+  return Boolean(process.env.AUTH_API_BASE_URL || process.env.AUTH_BASE_URL);
 }
 
-function getCloudbaseServerConfigured() {
-  return (
-    getCloudbasePublicConfigured() &&
-    Boolean(process.env.CLOUDBASE_SERVICE_ROLE_KEY)
-  );
+function getAuthServerConfigured() {
+  return getAuthPublicConfigured() && Boolean(process.env.AUTH_SESSION_SECRET);
 }
 
-function getEdgeOneRuntimeConfig() {
+function getAssetDeliveryRuntimeConfig() {
   const notebookPrimaryDomain = normalizeOptionalUrl(
-    process.env.EDGEONE_PRIMARY_DOMAIN_NOTEBOOK,
+    process.env.SITE_PRIMARY_DOMAIN_NOTEBOOK,
   );
   const zhiqishuPrimaryDomain = normalizeOptionalUrl(
-    process.env.EDGEONE_PRIMARY_DOMAIN_ZHIQISHU,
+    process.env.SITE_PRIMARY_DOMAIN_ZHIQISHU,
   );
-  const assetDomain = normalizeOptionalUrl(process.env.EDGEONE_ASSET_DOMAIN);
+  const assetDomain = normalizeOptionalUrl(process.env.ASSET_PUBLIC_BASE_URL);
   const stagingAssetDomain = normalizeOptionalUrl(
-    process.env.EDGEONE_ASSET_DOMAIN_STAGING,
+    process.env.ASSET_PUBLIC_BASE_URL_STAGING,
   );
   const grayAssetDomain = normalizeOptionalUrl(
-    process.env.EDGEONE_ASSET_DOMAIN_GRAY,
+    process.env.ASSET_PUBLIC_BASE_URL_GRAY,
   );
 
   if (
@@ -60,12 +54,12 @@ function getEdgeOneRuntimeConfig() {
   };
 }
 
-function requireEdgeOneRuntimeConfig() {
-  const config = getEdgeOneRuntimeConfig();
+function requireAssetDeliveryRuntimeConfig() {
+  const config = getAssetDeliveryRuntimeConfig();
 
   if (!config) {
     throw new Error(
-      "缺少 EdgeOne 资源分发配置，请补充 EDGEONE_ASSET_DOMAIN 或业务主域名相关环境变量。",
+      "缺少资源分发配置，请补充 ASSET_PUBLIC_BASE_URL 或业务主域名相关环境变量。",
     );
   }
 
@@ -74,16 +68,16 @@ function requireEdgeOneRuntimeConfig() {
 
 export function validatePlatformEnv() {
   return {
-    cloudbasePublicConfigured: getCloudbasePublicConfigured(),
-    cloudbaseServerConfigured: getCloudbaseServerConfigured(),
-    edgeoneConfigured: Boolean(getEdgeOneRuntimeConfig()),
+    authPublicConfigured: getAuthPublicConfigured(),
+    authServerConfigured: getAuthServerConfigured(),
+    assetDeliveryConfigured: Boolean(getAssetDeliveryRuntimeConfig()),
     alertingConfigured: Boolean(process.env.PLATFORM_ALERT_WEBHOOK_URL),
   };
 }
 
-export function validateEdgeOneDeliveryEnv(stage: EdgeOneStage = "prod") {
+export function validateDeliveryEnv(stage: DeliveryStage = "prod") {
   try {
-    const config = requireEdgeOneRuntimeConfig();
+    const config = requireAssetDeliveryRuntimeConfig();
     const assetDomain =
       stage === "staging"
         ? config.stagingAssetDomain
@@ -92,7 +86,7 @@ export function validateEdgeOneDeliveryEnv(stage: EdgeOneStage = "prod") {
           : config.assetDomain;
 
     if (!assetDomain) {
-      throw new Error(`缺少 EdgeOne 资源域名配置，无法生成 ${stage} 阶段的资源 URL。`);
+      throw new Error(`缺少资源分发域名配置，无法生成 ${stage} 阶段的资源 URL。`);
     }
 
     return {
@@ -104,13 +98,13 @@ export function validateEdgeOneDeliveryEnv(stage: EdgeOneStage = "prod") {
     return {
       ok: false as const,
       stage,
-      error: error instanceof Error ? error.message : "EdgeOne 环境变量校验失败。",
+      error: error instanceof Error ? error.message : "资源分发环境变量校验失败。",
     };
   }
 }
 
-export function requireEdgeOneDeliveryEnv(stage: EdgeOneStage = "prod") {
-  const result = validateEdgeOneDeliveryEnv(stage);
+export function requireDeliveryEnv(stage: DeliveryStage = "prod") {
+  const result = validateDeliveryEnv(stage);
 
   if (!result.ok) {
     throw new Error(result.error);

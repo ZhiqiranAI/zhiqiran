@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
 import { GraduationCap, LogOut, Plus, ShieldCheck } from 'lucide-react'
-import { getCloudbasePublicConfig } from '@zhiqiran/cloudbase/public-config'
+import { getPlatformAuthPublicConfig } from '@zhiqiran/platform/runtime-config'
 
 import { getRoleLabel, hasPermission } from '#/lib/auth'
 import { useAuthStore } from '#/stores/auth-store'
@@ -36,7 +36,7 @@ const navItems = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const cloudbaseReady = Boolean(getCloudbasePublicConfig())
+  const authReady = Boolean(getPlatformAuthPublicConfig())
   const { profile, session, logout } = useAuthStore()
   const { sessions, createSession, deleteSession } = useSessionStore()
 
@@ -82,12 +82,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span
               className={`rounded-full px-3 py-1.5 ${
-                cloudbaseReady
+                authReady
                   ? 'border border-emerald-300/30 bg-emerald-300/10 text-emerald-100'
                   : 'border border-amber-300/30 bg-amber-300/10 text-amber-100'
               }`}
             >
-              {cloudbaseReady ? 'CloudBase 统一认证' : 'CloudBase 配置缺失'}
+              {authReady ? '统一认证已连接' : '统一认证未配置'}
             </span>
             <button
               type="button"

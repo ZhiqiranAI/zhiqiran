@@ -100,37 +100,15 @@ importers:
 
   ../zhiqiran-shared/packages/auth:
     dependencies:
-      '@zhiqiran/cloudbase':
+      '@zhiqiran/platform':
         specifier: workspace:*
-        version: link:../cloudbase
+        version: link:../platform
       '@zhiqiran/types':
         specifier: workspace:*
         version: link:../types
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
-    devDependencies:
-      '@types/node':
-        specifier: ^24.13.1
-        version: 24.13.2
-      next:
-        specifier: ^15.5.6
-        version: 15.5.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-
-  ../zhiqiran-shared/packages/cloudbase:
-    dependencies:
-      '@zhiqiran/types':
-        specifier: workspace:*
-        version: link:../types
-      postgres:
-        specifier: ^3.4.9
-        version: 3.4.9
-      server-only:
-        specifier: ^0.0.1
-        version: 0.0.1
-      zod:
-        specifier: ^4.4.3
-        version: 4.4.3
     devDependencies:
       '@types/node':
         specifier: ^24.13.1
@@ -157,9 +135,9 @@ importers:
 
   ../zhiqiran-shared/packages/db:
     dependencies:
-      '@zhiqiran/cloudbase':
+      '@zhiqiran/platform':
         specifier: workspace:*
-        version: link:../cloudbase
+        version: link:../platform
       '@zhiqiran/types':
         specifier: workspace:*
         version: link:../types
@@ -189,9 +167,9 @@ importers:
 
   ../zhiqiran-shared/packages/export:
     dependencies:
-      '@zhiqiran/cloudbase':
+      '@zhiqiran/platform':
         specifier: workspace:*
-        version: link:../cloudbase
+        version: link:../platform
     devDependencies:
       '@types/node':
         specifier: ^24.13.1
@@ -226,6 +204,28 @@ importers:
         specifier: ^24.13.1
         version: 24.13.2
 
+  ../zhiqiran-shared/packages/platform:
+    dependencies:
+      '@zhiqiran/types':
+        specifier: workspace:*
+        version: link:../types
+      postgres:
+        specifier: ^3.4.9
+        version: 3.4.9
+      server-only:
+        specifier: ^0.0.1
+        version: 0.0.1
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.2
+      next:
+        specifier: ^15.5.6
+        version: 15.5.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+
   ../zhiqiran-shared/packages/runtime-session:
     dependencies:
       '@zhiqiran/ai-command-gateway':
@@ -253,9 +253,9 @@ importers:
 
   ../zhiqiran-shared/packages/upload:
     dependencies:
-      '@zhiqiran/cloudbase':
+      '@zhiqiran/platform':
         specifier: workspace:*
-        version: link:../cloudbase
+        version: link:../platform
     devDependencies:
       '@types/node':
         specifier: ^24.13.1

@@ -15,6 +15,8 @@
       "@zhiqiran/ai-command-gateway/*": ["packages/ai-command-gateway/*"],
       "@zhiqiran/db": ["packages/db/index.ts"],
       "@zhiqiran/db/*": ["packages/db/*"],
+      "@zhiqiran/platform": ["packages/platform/index.ts"],
+      "@zhiqiran/platform/*": ["packages/platform/*"],
       "@zhiqiran/observability": ["packages/observability/index.ts"],
       "@zhiqiran/observability/*": ["packages/observability/*"],
       "@zhiqiran/protocol": ["../zhiqiran-components/packages/core/protocol/src/index.ts"],

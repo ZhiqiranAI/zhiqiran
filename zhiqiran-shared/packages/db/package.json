@@ -37,7 +37,7 @@
     "clean": "rm -rf dist coverage"
   },
   "dependencies": {
-    "@zhiqiran/cloudbase": "workspace:*",
+    "@zhiqiran/platform": "workspace:*",
     "@zhiqiran/types": "workspace:*",
     "postgres": "^3.4.9",
     "server-only": "^0.0.1"

@@ -10,7 +10,7 @@ export interface AppAuthSession {
   role: AppUserRole | null
   displayName: string
   expiresAt: string | null
-  authProvider: 'cloudbase-adapter' | 'dev-cookie'
+  authProvider: 'platform-adapter' | 'zhiqiran_auth' | 'dev-cookie'
   isAdmin: boolean
 }
 

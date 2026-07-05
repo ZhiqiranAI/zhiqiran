@@ -22,7 +22,7 @@ const sharedPackages = [
   '@zhiqiran/utils',
   '@zhiqiran/types',
   '@zhiqiran/auth',
-  '@zhiqiran/cloudbase',
+  '@zhiqiran/platform',
   '@zhiqiran/db',
 ] as const
 

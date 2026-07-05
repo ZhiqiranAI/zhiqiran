@@ -4,14 +4,10 @@
 
 | 配置项 | 说明 |
 | --- | --- |
-| `AI_ROUTE_STRATEGY` | `cloudbase-first` 或 `direct-first` |
+| `AI_ROUTE_STRATEGY` | `standard` 或 `direct-first` |
 | `AI_MAX_RETRIES` | 最大重试次数 |
 | `AI_TASK_TIMEOUT_MS` | 普通任务超时 |
 | `AI_STREAM_TIMEOUT_MS` | 流式任务超时 |
-| `CLOUDBASE_AI_ENABLED` | 是否启用 CloudBase 原生 AI 优先路由 |
-| `CLOUDBASE_AI_ENV_ID` | CloudBase AI 环境 ID |
-| `CLOUDBASE_AI_ACCESS_TOKEN` | CloudBase AI 凭证 |
-| `CLOUDBASE_AI_BASE_URL` | CloudBase AI 网关地址 |
 
 ## OpenAI-compatible
 
@@ -35,8 +31,7 @@
 ## zhiqiranai 推荐值
 
 ```env
-AI_ROUTE_STRATEGY=cloudbase-first
-CLOUDBASE_AI_ENABLED=true
+AI_ROUTE_STRATEGY=standard
 OPENAI_TEXT_BASE_URL=https://api.deepseek.com
 OPENAI_TEXT_API_KEY=your-deepseek-api-key
 OPENAI_TEXT_MODEL=deepseek-v4-pro
@@ -49,7 +44,6 @@ OPENAI_VISION_MODEL=qwen3.7-max-vision
 
 ```env
 AI_ROUTE_STRATEGY=direct-first
-CLOUDBASE_AI_ENABLED=true
 OPENAI_TEXT_BASE_URL=https://api.openai.com/v1
 OPENAI_TEXT_API_KEY=your-openai-key
 OPENAI_TEXT_MODEL=gpt-4.1

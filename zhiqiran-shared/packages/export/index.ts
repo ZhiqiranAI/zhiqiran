@@ -3,8 +3,8 @@ export * from "./pdf";
 export * from "./docx";
 export * from "./manifest";
 export {
-  buildEdgeOneAssetUrl,
+  buildAssetUrl,
   buildSharePageUrl,
-  collectEdgeOnePurgeTargets,
+  collectDeliveryPurgeTargets,
   resolveAssetDeliveryPolicy,
-} from "@zhiqiran/cloudbase/edgeone";
+} from "@zhiqiran/platform/delivery";

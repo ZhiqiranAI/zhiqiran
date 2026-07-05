@@ -5,9 +5,9 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档名称 | 2 Zhiqiwen 技术方案 |
-| 版本号 | V1.0 |
-| 日期 | 2026-06-25 |
-| 状态 | 首版技术方案 |
+| 版本号 | V1.2 |
+| 日期 | 2026-06-30 |
+| 状态 | 统一认证补充版 |
 | 适用阶段 | 正式版本立项、研发实施、测试验收、部署上线 |
 
 ---
@@ -23,7 +23,7 @@
 1. 把语文答案升级为可理解、可讲解、可复盘的教学内容单元。
 2. 把“文本理解、阅读分析、写作表达、古诗文讲解”落实到结构化输出协议与任务编排链路。
 3. 建立学生、家长、教师可复用的分享、导出与案例沉淀闭环。
-4. 保持 CloudBase 与 EdgeOne 的统一云平台治理能力。
+4. 让认证、数据库和对象存储具备可替换能力，避免对单一云厂商产生强绑定。
 
 ### 1.2 本次技术结论
 
@@ -31,19 +31,23 @@
 
 1. **工程目录固定**：Zhiqiwen 工程目录为 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`。
 2. **Web 技术底座统一**：采用 `TanStack Start + TanStack Router + Nitro + Vite` 作为 Web / SSR 技术底座，与现有 `Zhiqishu` 保持一致。
-3. **共享能力统一复用**：认证、CloudBase 接入、数据库仓储、AI 工厂、导出、上传、校验和可观测能力，优先复用 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared` 中的 `@zhiqiran/*` 共享包。
-4. **平台职责分层明确**：CloudBase 负责认证、数据库、对象存储和后台能力；EdgeOne 负责站点接入、域名、HTTPS、静态资源分发、边缘缓存与灰度切流。
-5. **语文内容块协议独立设计**：阅读理解、古诗文、作文与语言运用采用统一响应协议，但保留各任务类型的专属 block 类型。
-6. **文本类与图片类任务分流编排**：纯文本任务优先走文本模型，图片任务先走视觉理解，再进入语文教学生成链路。
+3. **共享能力统一复用**：认证、数据库仓储、AI 工厂、导出、上传、校验和可观测能力优先复用 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared` 中的 `@zhiqiran/*` 共享包。
+4. **认证体系自主可控**：统一用户体系由知其然系统内自建的统一认证方案承载，业务侧只消费统一身份上下文、会话和角色信息。
+5. **数据库部署双选项**：关系型数据库统一采用 PostgreSQL 兼容能力，可按环境自由选择 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，业务表结构、仓储接口和迁移规则保持一致。
+6. **语文内容块协议独立设计**：阅读理解、古诗文、作文与语言运用采用统一响应协议，但保留各任务类型的专属 block 类型。
+7. **文本类与图片类任务分流编排**：纯文本任务优先走文本模型，图片任务先走视觉理解，再进入语文教学生成链路。
+8. **接口真相源统一收口**：所有 API 接口定义、请求响应格式、SSE 事件和错误码统一收口到 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md`。
+9. **统一认证中心收口到 API 工程**：知其然统一认证中心由 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api` 承载，对外首选域名为 `auth.zhiqiran.ai`，通过根域 Cookie 支撑 `www`、`shu`、`wen` 多子域单点登录。
 
 ### 1.3 总体原则
 
 1. **工程独立**：`zhiqiwen` 是独立业务工程，不直接引用其他业务工程的应用代码。
 2. **共享仓复用**：通用能力统一从 `zhiqiran-shared` 输出，避免业务层重复造轮子。
-3. **框架统一**：路由、SSR、服务端动作、数据获取和鉴权方式与 `Zhiqishu` 保持一致。
+3. **基础设施解耦**：认证、数据库、对象存储对业务层透明，通过共享层和配置切换实现环境适配。
 4. **教学优先**：所有技术设计都服务“读得懂、讲得清、写得出”的产品目标，而不是只优化生成速度。
 5. **证据优先**：阅读和古诗文场景要优先保留文本定位与引用关系，便于建立可信度。
 6. **风险前置**：作文辅导、图片识别、分享导出等链路需内建风控、降级和审计能力。
+7. **登录收口**：业务工程不再各自实现完整登录逻辑，只消费统一认证中心签发的会话与角色信息。
 
 ---
 
@@ -51,12 +55,15 @@
 
 ### 2.1 总体架构
 
-正式版采用“**单业务工程 + 共享能力仓库 + CloudBase 数据底座 + EdgeOne 站点分发**”架构。
+正式版采用“**单业务工程 + 统一 API 工程 + 共享能力仓库 + 可切换数据与存储底座 + 站点分发层**”架构。
 
 - **业务工程**：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`
+- **统一 API 工程**：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api`
 - **共享能力仓库**：`/Users/anray/Documents/project/zhiqiran/zhiqiran-shared`
-- **数据与存储底座**：CloudBase Auth + CloudBase PostgreSQL + CloudBase 对象存储
-- **站点与资源分发**：EdgeOne
+- **认证体系**：知其然自主统一认证中心，代码落在 `apps/api`，对外域名为 `auth.zhiqiran.ai`
+- **关系型数据库**：`Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`
+- **对象存储**：按部署环境接入兼容的对象存储服务
+- **站点与资源分发**：站点接入、HTTPS、缓存、灰度与静态资源分发层
 - **长任务执行**：作文导出任务、批量摘要任务、后台内容审核任务
 
 ### 2.2 分层模式
@@ -71,9 +78,9 @@
    - 语文教学工作流、文本分段、原文定位、结构化讲解生成、作文辅导编排、导出分享编排。
    - 负责把“文本定位 - 分析过程 - 规范表达 - 方法总结”的产品标准落到执行流程。
 4. **共享能力层**
-   - 由 `zhiqiran-shared` 提供认证、CloudBase 连接、数据库仓储、AI 工厂、上传、导出、校验与审计能力。
+   - 由 `zhiqiran-shared` 提供认证、数据库仓储、AI 工厂、上传、导出、校验与审计能力。
 5. **基础设施层**
-   - CloudBase、EdgeOne、对象存储、Nitro SSR 服务、后台 Worker、可观测链路。
+   - 认证服务、PostgreSQL 实例、对象存储、Nitro SSR 服务、后台 Worker、可观测链路。
 
 ### 2.3 核心链路概览
 
@@ -112,8 +119,8 @@
 | 客户端状态 | `zustand` | 管理局部交互状态，如高亮段落、快捷追问、导出面板 |
 | 服务端状态 | `@tanstack/react-query` + `@tanstack/react-router-ssr-query` | 统一 SSR 数据获取、缓存与失效 |
 | AI 抽象 | `ai` (AI SDK v6) | 统一模型调用入口 |
-| 认证 / 数据 | `@cloudbase/js-sdk` + `@cloudbase/node-sdk` + `@zhiqiran/*` 共享包 | 统一 CloudBase 与数据访问方式 |
-| 参数校验 | `zod` | 统一接口和结构化输出校验 |
+| 认证 / 数据 | `@zhiqiran/auth` + `@zhiqiran/db` + `@zhiqiran/db-schema` | 统一身份上下文、仓储访问和模式定义 |
+| 参数校验 | `zod` | 统一结构化输出和服务端输入校验 |
 | 工程能力 | `eslint` + `prettier` + `vitest` | 统一代码质量与测试流程 |
 
 ### 3.2 `zhiqiran-shared` 共享能力映射
@@ -122,8 +129,7 @@
 
 | 共享包 | 主要职责 |
 | --- | --- |
-| `@zhiqiran/auth` | 登录态解析、守卫、会话与登录回跳辅助 |
-| `@zhiqiran/cloudbase` | CloudBase Auth、PostgreSQL、Storage、EdgeOne 配置封装 |
+| `@zhiqiran/auth` | 登录态解析、守卫、会话与统一身份上下文 |
 | `@zhiqiran/db` | 共享查询、仓储、权限过滤与公共数据访问模式 |
 | `@zhiqiran/db-schema` | 共享表结构与迁移定义 |
 | `@zhiqiran/ai` | 模型工厂、重试、流式文本与结构化生成辅助 |
@@ -133,28 +139,57 @@
 | `@zhiqiran/observability` | 日志、审计、指标与追踪 |
 | `@zhiqiran/types` / `@zhiqiran/utils` | 共享类型与基础工具 |
 
-### 3.3 Zhiqiwen 业务补充能力
+### 3.3 自主认证配置口径
 
-| 类别 | 技术方案 | 说明 |
+统一认证方案由知其然系统内建设并维护，业务工程与 API 工程只消费以下标准配置：
+
+| 配置项 | 说明 |
+| --- | --- |
+| `AUTH_PROVIDER` | 固定为 `zhiqiran_auth` |
+| `AUTH_BASE_URL` | 统一认证服务入口 |
+| `AUTH_API_BASE_URL` | 统一业务 API 入口，如 `https://auth.zhiqiran.ai`，接口路径统一使用 `auth.zhiqiran.ai/api/*` |
+| `AUTH_SESSION_SECRET` | 会话签名或加密密钥 |
+| `AUTH_COOKIE_NAME` | SSR / API 共用会话 Cookie 名称 |
+| `AUTH_COOKIE_DOMAIN` | 统一会话 Cookie 域，正式环境固定为 `.zhiqiran.ai` |
+| `AUTH_JWT_ISSUER` | 令牌签发方标识 |
+| `AUTH_JWT_AUDIENCE` | 令牌受众标识 |
+| `AUTH_ALLOWED_RETURN_TO_ORIGINS` | 登录回跳白名单域名集合 |
+
+约束要求：
+
+1. 业务表统一使用 `user_profiles.id` 作为业务主键。
+2. 认证映射字段统一使用 `auth_user_id`，不再使用云厂商专属标识。
+3. SSR、API、后台任务统一通过共享认证层获取 `userId`、`roles`、`sessionId`。
+4. `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai` 共用由 `auth.zhiqiran.ai` 签发的根域 Cookie。
+5. 未登录访问知其文受保护路由时，统一跳转 `https://auth.zhiqiran.ai/login?returnTo=当前URL`。
+
+### 3.4 数据库双部署选项与配置口径
+
+关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
+
+| 选项 | 说明 | 适用场景 |
 | --- | --- | --- |
-| 文本分段与锚点定位 | 服务端文本预处理模块 | 把原文切分为段落、句子、关键词锚点，支撑证据引用 |
-| 结构化结果渲染 | 响应 block 渲染器 | 统一渲染阅读、古诗文、作文和语言运用内容块 |
-| Markdown / 富文本渲染 | 受控 Markdown 渲染 | 用于讲解、提纲、范例与导出视图 |
-| 图片理解与 OCR | `Qwen3.7-Max Vision` | 处理阅读题截图、试卷图片、作文草稿图片等输入 |
-| 风险策略 | 服务端策略层 | 识别疑似代写、越界求助、异常输入和低可信结果 |
+| `Aliyun PostgreSQL` | 自主管理或云数据库实例 | 优先用于更独立的生产环境治理 |
+| `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 适用于已有 CloudBase 资源体系的环境 |
 
-### 3.4 模型分工与调用约束
+统一配置项建议如下：
 
-1. **`DeepSeek v4 Pro` 负责文本类任务**
-   - 阅读讲解、古诗文分析、作文辅导、语言运用训练、答案规范化、摘要与导出文本生成。
-2. **`Qwen3.7-Max Vision` 负责图片类任务**
-   - 题图理解、作文草稿 OCR、原文截图识别和截图校验。
-3. **统一模型出口**
-   - 业务层不得绕过 `@zhiqiran/ai` 或 `@zhiqiran/llm-adapters` 直接选择模型。
-4. **统一审计字段**
-   - 所有模型请求必须带 `bizModule`、`taskType`、`requestId`，并写入可观测链路。
-5. **风险任务限流**
-   - 对“直接帮我写整篇作文”“代写考试答案”等高风险任务，策略层需强制降级为辅导模式。
+| 配置项 | 说明 |
+| --- | --- |
+| `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
+| `DB_HOST` | 数据库地址 |
+| `DB_PORT` | 数据库端口 |
+| `DB_NAME` | 逻辑库名 |
+| `DB_USER` | 连接账号 |
+| `DB_PASSWORD` | 连接密码 |
+| `DB_SSL_MODE` | SSL 模式，如 `require` |
+| `DB_SCHEMA` | 默认 schema，通常为 `public` |
+
+兼容要求：
+
+1. 业务层只依赖 PostgreSQL 通用能力，如 `UUID`、`JSONB`、`TIMESTAMPTZ`、B-Tree 索引和标准事务。
+2. 仓储接口、SQL 语义、迁移脚本、分页和审计规则不得绑定单一厂商能力。
+3. 连接切换只允许发生在配置层与基础连接层，业务代码与文档口径保持不变。
 
 ---
 
@@ -166,7 +201,7 @@
 
 ### 4.2 统一响应结构
 
-建议服务端统一输出以下结构：
+建议服务端统一输出以下领域结构：
 
 ```ts
 type ZhiqiwenResponse = {
@@ -237,19 +272,19 @@ type CitationRef = {
 
 ---
 
-## 5. CloudBase PostgreSQL 数据与存储架构
+## 5. 数据与对象存储设计
 
-### 5.1 总体原则
+### 5.1 数据建模原则
 
-1. **单平台统一**：知其文基于 CloudBase 平台体系，其中关系型数据库统一落在 CloudBase PostgreSQL。
-2. **多环境隔离**：至少划分 `dev`、`prod` 两套 CloudBase 环境，并分别对应独立 PostgreSQL 实例或逻辑库。
-3. **共享结构统一维护**：共享表与公共查询模式由 `zhiqiran-shared` 中的 `@zhiqiran/db` / `@zhiqiran/db-schema` 维护。
-4. **业务边界清晰**：知其文业务表统一使用 `zhiqiwen_*` 前缀，与共享表分层管理。
-5. **访问收口**：核心数据写操作与跨表查询统一经由服务端仓储层执行。
+1. 正式版业务表统一使用 `zhiqiwen_*` 前缀。
+2. 通用能力优先复用共享表，不在业务层重复建模。
+3. 所有归属型业务记录必须能追溯到 `user_profiles.id`。
+4. 主问答链路统一按照 `session -> messages -> responses -> response_blocks -> citations` 建模。
+5. 文件类资源必须遵循“先存对象存储，再写 `file_assets`，最后建立业务关联”的顺序。
 
-### 5.2 共享表抽离方案
+### 5.2 共享表与业务表边界
 
-与 `Zhiqishu` 保持一致，统一复用以下共享表：
+统一复用以下共享表：
 
 - `user_profiles`
 - `file_assets`
@@ -259,8 +294,6 @@ type CitationRef = {
 - `credit_transactions`
 - `audit_logs`
 - `background_jobs`
-
-### 5.3 Zhiqiwen 业务表
 
 首发建议建立以下业务表：
 
@@ -275,77 +308,7 @@ type CitationRef = {
 - `zhiqiwen_review_cases`
 - `zhiqiwen_quality_reports`
 
-### 5.4 关键表结构模型
-
-#### 5.4.1 `zhiqiwen_sessions`
-
-```sql
-CREATE TABLE zhiqiwen_sessions (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id UUID NOT NULL REFERENCES user_profiles(id) ON DELETE CASCADE,
-    title TEXT NOT NULL DEFAULT '',
-    subject TEXT NOT NULL DEFAULT 'chinese',
-    task_type TEXT NOT NULL DEFAULT 'modern_reading',
-    status TEXT NOT NULL DEFAULT 'running',
-    latest_question TEXT,
-    latest_response_summary TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-```
-
-#### 5.4.2 `zhiqiwen_responses`
-
-```sql
-CREATE TABLE zhiqiwen_responses (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    session_id UUID NOT NULL REFERENCES zhiqiwen_sessions(id) ON DELETE CASCADE,
-    question_message_id UUID,
-    answer_message_id UUID,
-    protocol_version TEXT NOT NULL DEFAULT '1.0',
-    subject TEXT NOT NULL DEFAULT 'chinese',
-    task_type TEXT NOT NULL,
-    risk_level TEXT NOT NULL DEFAULT 'normal',
-    has_citations BOOLEAN NOT NULL DEFAULT false,
-    has_summary BOOLEAN NOT NULL DEFAULT false,
-    status TEXT NOT NULL DEFAULT 'completed',
-    tokens_input INTEGER NOT NULL DEFAULT 0,
-    tokens_output INTEGER NOT NULL DEFAULT 0,
-    duration_ms INTEGER NOT NULL DEFAULT 0,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-```
-
-#### 5.4.3 `zhiqiwen_response_blocks`
-
-```sql
-CREATE TABLE zhiqiwen_response_blocks (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    response_id UUID NOT NULL REFERENCES zhiqiwen_responses(id) ON DELETE CASCADE,
-    block_type TEXT NOT NULL,
-    block_order INTEGER NOT NULL,
-    title TEXT,
-    content JSONB NOT NULL DEFAULT '{}'::jsonb,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-```
-
-#### 5.4.4 `zhiqiwen_citations`
-
-```sql
-CREATE TABLE zhiqiwen_citations (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    response_block_id UUID NOT NULL REFERENCES zhiqiwen_response_blocks(id) ON DELETE CASCADE,
-    source_type TEXT NOT NULL DEFAULT 'input_text',
-    paragraph_index INTEGER NOT NULL,
-    sentence_index INTEGER,
-    excerpt TEXT NOT NULL,
-    label TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
-);
-```
-
-### 5.5 CloudBase 对象存储目录规划
+### 5.3 对象存储目录规划
 
 ```text
 /{env}/
@@ -368,16 +331,9 @@ CREATE TABLE zhiqiwen_citations (
 3. `temp/` 目录启用生命周期回收。
 4. 公开分享资源使用受控 URL 或独立分发域名，不直接暴露管理接口。
 
-### 5.6 索引与查询策略
+### 5.4 详细数据口径引用
 
-- `zhiqiwen_sessions`: `(user_id, updated_at desc)`
-- `zhiqiwen_messages`: `(session_id, created_at)`
-- `zhiqiwen_inputs`: `(session_id, created_at)`
-- `zhiqiwen_responses`: `(session_id, created_at)`
-- `zhiqiwen_response_blocks`: `(response_id, block_order)`
-- `zhiqiwen_citations`: `(response_block_id, paragraph_index, sentence_index)`
-- `zhiqiwen_followups`: `(session_id, created_at)`
-- `zhiqiwen_review_cases`: `(task_type, created_at)`
+完整字段、索引、对象存储生命周期与挂载规则以 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/4 Zhiqiwen 数据与对象存储口径.md` 为准。
 
 ---
 
@@ -385,18 +341,29 @@ CREATE TABLE zhiqiwen_citations (
 
 ### 6.1 总体要求
 
-知其文采用统一的 **CloudBase 登录态 + TanStack SSR 请求上下文 + 路由守卫 + 服务端身份断言** 方案。
+知其文采用统一的 **自主认证登录态 + TanStack SSR 请求上下文 + 路由守卫 + 服务端身份断言** 方案。
 
 ### 6.2 统一账号体系
 
-- 统一身份：CloudBase Auth 用户体系
+- 统一身份：知其然自主统一认证用户体系
 - 统一业务主键：`user_profiles.id`
-- 统一认证映射字段：`cloudbase_auth_id`
+- 统一认证映射字段：`auth_user_id`
 - 统一资料表：`user_profiles`
 - 首发登录方式：邮箱 / 密码
 - 可扩展登录方式：手机号、机构账号、校园账号映射
 
-### 6.3 推荐角色模型
+### 6.3 多子域 SSO 接入口径
+
+知其文接入统一认证中心时，采用“**统一认证中心 + 根域 Cookie + SSR/BFF 读取登录态**”方案：
+
+1. 登录入口统一收口到 `https://auth.zhiqiran.ai/login`。
+2. 登录成功后由认证中心写入 `Domain=.zhiqiran.ai` 的会话 Cookie。
+3. 用户访问 `https://wen.zhiqiran.ai` 时，浏览器会自动携带统一会话 Cookie。
+4. `zhiqiwen` 的 SSR、Server Functions、Server Routes 与 BFF 层统一通过 `@zhiqiran/auth` 读取会话。
+5. 若访问受保护页面时未登录，则 302 跳转到 `https://auth.zhiqiran.ai/login?returnTo=https://wen.zhiqiran.ai/...`。
+6. 语文业务接口只消费 `userId`、`role`、`sessionId`，不再在业务工程内重复建设登录页、会话存储与登出逻辑。
+
+### 6.4 推荐角色模型
 
 - `student`
 - `parent`
@@ -410,18 +377,18 @@ CREATE TABLE zhiqiwen_citations (
 - `teacher` 可访问自己创建的案例、模板与班级资源空间。
 - `admin` 可访问模板管理、审计日志、任务控制和运维页面。
 
-### 6.4 CloudBase PostgreSQL 权限边界设计
+### 6.5 数据权限边界设计
 
-采用“**登录身份 + 服务端 SQL 仓储收口 + ACL/所有权断言**”三层控制。
+采用“**统一身份 + 服务端仓储收口 + ACL/所有权断言**”三层控制。
 
-| 原语义 | CloudBase 替代策略 |
+| 原语义 | 统一替代策略 |
 | --- | --- |
-| `auth.uid() = user_id` | 服务端从 CloudBase Auth 会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件 |
+| `auth.uid() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件 |
 | 表级策略控制 | 业务侧不直连敏感表，核心读写统一走共享仓储与事务封装 |
 | 管理态旁路访问 | 仅 BFF、Worker、迁移脚本使用管理员连接串或受控高权限账号 |
 | 审计追踪 | 统一写入 `audit_logs`，记录 `requestId`、`userId`、`bizModule`、`action` |
 
-### 6.5 分享权限策略
+### 6.6 分享权限策略
 
 1. 分享页默认走只读渲染。
 2. 分享链接需支持过期时间、访问令牌或可撤销控制。
@@ -452,24 +419,15 @@ CREATE TABLE zhiqiwen_citations (
 
 1. 用户输入题干与阅读材料。
 2. 服务端完成段落切分、题型识别和关键词抽取。
-3. 模型输出：
-   - 题意理解。
-   - 文本依据。
-   - 分析过程。
-   - 规范答案。
-   - 方法总结。
+3. 模型输出题意理解、文本依据、分析过程、规范答案和方法总结。
 4. 系统对引用片段和输出结构做校验。
-5. 通过 SSE 流式回传 block，并写入 `zhiqiwen_responses` 与 `zhiqiwen_response_blocks`。
+5. 输出统一事件流，并写入 `zhiqiwen_responses` 与 `zhiqiwen_response_blocks`。
 
 ### 7.3 古诗文链路
 
 1. 用户输入古诗词或文言文及题目。
 2. 服务端识别文本类型、句段边界和重点词句。
-3. 模型输出：
-   - 字词解释或句意说明。
-   - 白话翻译。
-   - 手法/意象/情感/主旨分析。
-   - 答题模板与注意点。
+3. 模型输出字词解释、白话翻译、手法/意象/情感/主旨分析和答题模板。
 4. 若存在高风险误判项，附加 `risk_notice` block。
 
 ### 7.4 作文辅导链路
@@ -488,256 +446,40 @@ CREATE TABLE zhiqiwen_citations (
 
 ### 7.6 继续追问链路
 
-1. 继续追问默认绑定最近一次 `response_id`。
+1. 继续追问默认绑定最近一次 `responseId`。
 2. 服务端读取当前 block、引用关系和任务类型上下文。
 3. 优先做局部展开，而非完整重生成。
-4. 新追问结果单独保存，但保留与原 `response_id` 的关联关系。
+4. 新追问结果单独保存，但保留与原 `responseId` 的关联关系。
 
 ---
 
-## 8. BFF 接口与流式协议设计
+## 8. 文档职责边界
 
-### 8.1 接口分层建议
+### 8.1 本文件负责
 
-首发建议采用以下接口分层：
+1. 冻结知其文的技术架构、模块分层和基础设施抽象方式。
+2. 明确自主认证、数据库双部署选项和对象存储规范。
+3. 冻结领域模型、block 协议和权限边界。
 
-- 页面路由：负责 SSR 页面渲染和基础数据加载。
-- Server Functions：负责创建任务、查询历史、发起导出等非流式动作。
-- API 路由：负责 SSE 流式问答、图片上传回调、分享页访问和后台审核接口。
+### 8.2 本文件不再承载
 
-### 8.2 关键接口建议
+1. API 接口定义、参数说明、请求响应格式。
+2. SSE 事件载荷、错误码枚举与联调流程。
+3. 管理接口、上传接口和分享接口的逐项协议细节。
 
-| 接口 | 方法 | 说明 |
-| --- | --- | --- |
-| `/api/zhiqiwen/ask.stream` | `POST` | 发起主问答与流式返回 |
-| `/api/zhiqiwen/followup` | `POST` | 基于已有结果继续追问 |
-| `/api/zhiqiwen/sessions` | `GET/POST` | 历史记录查询与新建会话 |
-| `/api/zhiqiwen/sessions/:id` | `GET` | 查询单次任务详情 |
-| `/api/zhiqiwen/exports` | `POST` | 创建导出任务 |
-| `/api/zhiqiwen/share/:id` | `GET` | 查看分享内容 |
-| `/api/uploads/image` | `POST` | 上传图片题、草稿图、阅读材料图 |
+### 8.3 对应真相源
 
-### 8.3 SSE 事件建议
-
-流式链路建议输出以下事件：
-
-- `meta`
-- `block_start`
-- `block_delta`
-- `block_complete`
-- `citation`
-- `risk_notice`
-- `done`
-- `error`
-
-### 8.4 协议约束
-
-1. SSE 的每个 `block_complete` 必须带 `blockType`、`blockOrder` 和可落盘内容。
-2. `citation` 事件需与当前 block 关联。
-3. 出现高风险作文请求时，需优先发送 `risk_notice`，再输出辅导式内容。
+- 数据与对象存储：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/4 Zhiqiwen 数据与对象存储口径.md`
+- 接口与流式协议：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md`
+- 统一认证与多子域 SSO：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/3 统一认证与多子域 SSO 设计方案.md`
+- 后端工程实施口径：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/1 API 统一后端工程开发方案.md`
 
 ---
 
-## 9. 前端交互与渲染实现建议
+## 9. 实施结论
 
-### 9.1 页面结构建议
-
-首发优先建设以下页面：
-
-- `app.index`：工作台 / 任务入口
-- `app.sessions.index`：历史记录页
-- `app.sessions.$sessionId`：任务详情页
-- `app.essay`：作文辅导页
-- `share.$id`：分享页
-- `app.admin`：后台治理页
-
-### 9.2 关键组件建议
-
-- `task-type-selector`
-- `source-text-panel`
-- `citation-highlight-viewer`
-- `response-block-renderer`
-- `followup-quick-actions`
-- `essay-outline-panel`
-- `share-summary-card`
-- `quality-review-panel`
-
-### 9.3 渲染策略
-
-1. 结果渲染以 block 为基本单位，避免整页大段文本一次性重绘。
-2. 原文与讲解采用双栏布局，确保“看依据”和“看答案”能来回对照。
-3. 作文辅导采用分步骤卡片布局，减少长文本阅读压力。
-4. 分享页采用精简视图，不暴露编辑控件和内部元数据。
-
----
-
-## 10. 导出、分享与内容沉淀方案
-
-### 10.1 导出目标
-
-知其文导出能力需要服务三类对象：
-
-- 学生复习
-- 家长陪学
-- 教师讲解或备课
-
-### 10.2 导出形态
-
-首发建议支持：
-
-- Markdown
-- PDF
-- 图片摘要页
-- HTML 分享页
-
-### 10.3 导出流程
-
-1. 将结构化 block 序列化为标准导出 payload。
-2. 按目标视图裁剪内容，如学生版、家长版、教师版。
-3. 生成导出文件并写入 `export_products` 与对象存储。
-4. 通过 EdgeOne 资源域名进行访问分发。
-
-### 10.4 案例沉淀策略
-
-1. 高质量结果可被收藏为标准案例。
-2. 教师/教研可按题型、年级、体裁、任务类型打标签。
-3. 后台可对案例进行人工审核、推荐和下线处理。
-
----
-
-## 11. EdgeOne 部署方案
-
-### 11.1 部署目标
-
-1. `zhiqiwen` 作为独立站点发布。
-2. 项目复用 `zhiqiran-shared` 共享能力，但保持独立构建产物、独立域名和独立灰度策略。
-3. TanStack SSR 产物通过 Nitro 生成，静态资源、导出文件和分享资源通过 EdgeOne 分发。
-
-### 11.2 发布模型
-
-1. 构建 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`。
-2. 生成 `.output/public` 与 `.output/server`。
-3. `.output/public` 作为静态资源发布到 EdgeOne 分发层。
-4. `.output/server` 作为 Nitro SSR / BFF 服务部署。
-5. 预发域名验收通过后再进入灰度或正式域名。
-
-### 11.3 域名配置规则
-
-| 站点 | 正式域名 | 预发域名 | 灰度域名 |
-| --- | --- | --- | --- |
-| Zhiqiwen | `zhiqiwen.example.com` | `staging-zhiqiwen.example.com` | `gray-zhiqiwen.example.com` |
-
-### 11.4 CDN 与缓存策略
-
-| 资源类型 | 缓存策略 | 说明 |
-| --- | --- | --- |
-| TanStack SSR HTML | 短 TTL / 可控刷新 | 避免页面长期缓存导致版本不一致 |
-| 带 hash 的 JS/CSS/图片 | 长 TTL + immutable | 最大化静态资源命中率 |
-| 导出文件 / 分享封面 | 中长 TTL + 手动刷新 | 兼顾下载性能和内容更新 |
-| API / SSE / SSR 动态回源 | 不缓存 | 保持实时性与身份一致性 |
-
-### 11.5 部署流程
-
-1. 代码合并到主干后触发 CI。
-2. 执行共享仓测试与构建。
-3. 执行 `zhiqiwen` 自身的 `lint`、`test`、`build`。
-4. 先发布数据库迁移与服务端配置，再部署 Nitro SSR 服务与 EdgeOne 站点静态产物。
-5. 在预发域名完成验收后，进入灰度域名放量。
-6. 灰度稳定后切换正式域名，并执行精确缓存刷新。
-
----
-
-## 12. 安全、可观测与测试策略
-
-### 12.1 安全策略
-
-1. 所有核心数据访问必须绑定身份和资源所有权。
-2. 图片上传、作文草稿、导出文件和分享页均需具备访问边界控制。
-3. 作文高风险场景需做服务端风控策略与审计记录。
-
-### 12.2 可观测性要求
-
-统一记录以下信息：
-
-- `requestId`
-- `userId`
-- `taskType`
-- `modelName`
-- `durationMs`
-- `tokensInput`
-- `tokensOutput`
-- `riskFlags`
-- `exportType`
-
-### 12.3 测试策略
-
-建议按以下层次建设测试：
-
-1. **单元测试**
-   - 文本切段、block 解析、风险策略、引用关系映射。
-2. **集成测试**
-   - 主问答链路、继续追问链路、分享导出链路、鉴权链路。
-3. **验收测试**
-   - 现代文阅读、古诗文、作文辅导、语言运用四类典型题集回归。
-4. **人工抽检**
-   - 重点检查文本依据、规范表达、代写降级与分享页脱敏。
-
----
-
-## 13. 风险与应对
-
-| 风险 | 描述 | 应对 |
-| --- | --- | --- |
-| 输出风格不稳定 | 语文学科开放度高，回答可能忽长忽短、结构不稳 | 强制结构化 block 协议 + 模板化提示词 |
-| 文本依据缺失 | 回答可能只给结论，不给原文依据 | 引用模型前置 + `has_citations` 质量校验 |
-| 作文代写风险 | 用户可能直接请求整篇代写 | 服务端策略层识别并降级为提纲、修改和表达辅导 |
-| 图片 OCR 偏差 | 题图或草稿识别错误会污染后续分析 | OCR 摘要展示 + 用户可补正 + 风险提示 |
-| 分享泄露 | 分享页可能暴露隐私输入或草稿 | 分享视图裁剪 + 访问令牌 + 可撤销机制 |
-| 查询性能劣化 | 会话、block、citation 表增长快 | 按查询模式建索引 + 冷数据归档 |
-
----
-
-## 14. 验收标准
-
-### 14.1 架构验收
-
-- `zhiqiwen` 工程目录固定为 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`。
-- 共享能力来自 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared`，不引入重复底座实现。
-- TanStack Start、TanStack Router、Nitro、Vite 的职责边界清晰，部署链路可独立演示。
-- CloudBase 与 EdgeOne 职责边界清晰，静态分发与 SSR 回源方案可独立演示。
-
-### 14.2 数据验收
-
-- 各业务表边界清晰，关键主外键关系正确。
-- `zhiqiwen_response_blocks` 能覆盖阅读、古诗文、作文和语言运用的核心 block。
-- `zhiqiwen_citations` 能支撑原文依据定位与前端高亮展示。
-- 用户访问、管理访问和导出访问均通过身份断言与 ACL 校验，无跨用户越权。
-
-### 14.3 业务链路验收
-
-- 现代文阅读链路可完成“识别 - 定位 - 分析 - 标准答案 - 总结”闭环。
-- 古诗文链路可完成“释义 - 翻译 - 分析 - 答题模板”闭环。
-- 作文辅导链路可完成“审题 - 立意 - 提纲 - 修改建议”闭环。
-- 继续追问可围绕当前上下文局部展开，而非完全重置。
-- 导出与分享链路完整可用。
-
-### 14.4 风控与质量验收
-
-- 高风险作文请求能够触发降级策略，不直接输出整篇代写结果。
-- 阅读和古诗文任务中，重点答案具备明确引用或风险提示。
-- 图片 OCR 结果可被用户纠正，且系统能处理识别异常。
-- 分享页不暴露隐私元数据和内部控制信息。
-
-### 14.5 部署验收
-
-- `zhiqiwen` 可独立构建并生成 `.output/public` 与 `.output/server`。
-- CloudBase PostgreSQL、对象存储、管理员上下文与环境变量配置齐备。
-- EdgeOne 域名、HTTPS、灰度、缓存刷新、回滚演练全部通过。
-
----
-
-## 15. 结论
-
-知其文以 **TanStack SSR + CloudBase PostgreSQL + EdgeOne** 为正式版技术底座，在前端渲染、SSR 服务、认证、关系型数据、对象存储、资源分发和灰度发布层面形成统一标准。通过复用 `zhiqiran-shared` 共享仓中的认证、数据库、AI、导出、上传与可观测能力，知其文可以在保持业务工程独立的前提下快速承接 PRD 中的核心产品能力。
-
-在语文学科场景下，技术方案最关键的不是单纯“把答案生成出来”，而是把“原文依据、分析过程、规范表达、方法总结”沉淀为可流转、可渲染、可追问、可审计的结构化内容。只有把这套教学内容单元真正落到协议、数据、编排和部署链路中，知其文才能稳定兑现“读得懂、讲得清、写得出”的产品承诺。
+1. 知其文正式版继续沿用现有 TanStack SSR 技术体系。
+2. 用户体系统一切换为知其然系统内自建的统一认证方案，不再依赖云厂商专属用户体系。
+3. 数据库明确支持 `Aliyun PostgreSQL` 与 `CloudBase PostgreSQL` 双部署选项，并通过统一配置与仓储实现切换。
+4. 业务工程只保留业务与架构文档，API 协议统一沉淀到 `apps/api/docs`，避免接口口径重复维护。
+5. `wen.zhiqiran.ai` 通过 `auth.zhiqiran.ai` 与根域 Cookie 接入多子域 SSO，不在业务工程内重复实现登录。

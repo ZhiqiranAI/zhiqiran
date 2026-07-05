@@ -31,7 +31,7 @@
     }
   },
   "dependencies": {
-    "@zhiqiran/cloudbase": "workspace:*",
+    "@zhiqiran/platform": "workspace:*",
     "@zhiqiran/types": "workspace:*",
     "server-only": "^0.0.1"
   },

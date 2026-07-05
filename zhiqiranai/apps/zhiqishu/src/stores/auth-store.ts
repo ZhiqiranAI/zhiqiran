@@ -72,7 +72,7 @@ function normalizeSession(
       input.email,
     ),
     expiresAt: typeof input.expiresAt === 'string' ? input.expiresAt : null,
-    authProvider: 'cloudbase-adapter',
+    authProvider: 'platform-adapter',
     isAdmin: Boolean(input.isAdmin || role === 'admin'),
   }
 }
@@ -162,7 +162,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
     if (!redirectUrl) {
       set({
         status: 'error',
-        error: '未获取到 CloudBase 登录跳转地址。',
+        error: '未获取到统一认证登录跳转地址。',
       })
       return false
     }

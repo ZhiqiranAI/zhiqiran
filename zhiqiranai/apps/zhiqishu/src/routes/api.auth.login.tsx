@@ -34,7 +34,7 @@ export const Route = createFileRoute('/api/auth/login')({
               error:
                 error instanceof Error
                   ? error.message
-                  : '当前无法跳转到 CloudBase 登录入口。',
+                  : '当前无法跳转到统一认证登录入口。',
             },
             { status: 503 },
           )

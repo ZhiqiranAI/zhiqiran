@@ -1,10 +1,16 @@
 "use client";
 
 import type { AuthSessionResponse } from "./types";
-import { getCloudbasePublicConfig } from "@zhiqiran/cloudbase/public-config";
+import { getPlatformAuthPublicConfig } from "@zhiqiran/platform/runtime-config";
+
+interface AuthSessionEnvelope {
+  success?: boolean;
+  data?: AuthSessionResponse | null;
+  error?: unknown;
+}
 
 export async function requestAuthSession() {
-  const config = getCloudbasePublicConfig();
+  const config = getPlatformAuthPublicConfig();
   const endpoint = config?.authSessionEndpoint ?? "/api/auth/session";
 
   const response = await fetch(endpoint, {
@@ -16,5 +22,15 @@ export async function requestAuthSession() {
     throw new Error(payload?.error ?? "读取登录状态失败。");
   }
 
-  return (await response.json()) as AuthSessionResponse;
+  const payload = (await response.json()) as AuthSessionResponse | AuthSessionEnvelope;
+
+  if (payload && typeof payload === "object" && "data" in payload) {
+    return (payload.data ?? {
+      authenticated: false,
+      userId: null,
+      email: null,
+    }) as AuthSessionResponse;
+  }
+
+  return payload as AuthSessionResponse;
 }

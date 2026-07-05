@@ -18,7 +18,6 @@ import { createRequestId } from "@zhiqiran/utils/request-id";
 import {
   aiConfig,
   requireAnthropicApiKey,
-  requireCloudbaseAiAccessToken,
   requireOpenAITextApiKey,
   requireOpenAIVisionApiKey,
   resolveAiTaskRoute,
@@ -28,27 +27,12 @@ import {
 import { runModelWithRetry } from "./retry";
 import { measureTokenUsage, type AiTokenUsage } from "./tokens";
 
-export interface CloudbaseNativeAiModel {
-  kind: "cloudbase-native";
-  accessToken: string;
-  route: AiTaskRoute;
-}
-
 export type AiModelInstance =
   | ReturnType<typeof createOpenAICompatibleChatModel>
-  | ReturnType<typeof createAnthropicCompatibleClient>
-  | CloudbaseNativeAiModel;
+  | ReturnType<typeof createAnthropicCompatibleClient>;
 
 export function createTextModel(): AiModelInstance {
   const route = resolveAiTaskRoute("text");
-
-  if (route.adapter === "cloudbase-native") {
-    return {
-      kind: "cloudbase-native",
-      accessToken: requireCloudbaseAiAccessToken(),
-      route,
-    };
-  }
 
   if (route.adapter === "anthropic-compatible") {
     return createAnthropicCompatibleClient({
@@ -69,14 +53,6 @@ export function createTextModel(): AiModelInstance {
 
 export function createVisionModel(): AiModelInstance {
   const route = resolveAiTaskRoute("vision");
-
-  if (route.adapter === "cloudbase-native") {
-    return {
-      kind: "cloudbase-native",
-      accessToken: requireCloudbaseAiAccessToken(),
-      route,
-    };
-  }
 
   return createOpenAICompatibleChatModel({
     apiKey: requireOpenAIVisionApiKey(),

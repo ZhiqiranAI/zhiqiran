@@ -3,11 +3,11 @@ import "server-only";
 import type postgres from "postgres";
 
 import {
-  getCloudbasePgPool,
-  withCloudbaseTransaction,
-  type CloudbasePgPool,
-  type CloudbasePgTransaction,
-} from "@zhiqiran/cloudbase/database";
+  getPlatformPgPool,
+  withPlatformTransaction,
+  type PlatformPgPool,
+  type PlatformPgTransaction,
+} from "@zhiqiran/platform/database";
 
 export interface RepositoryAccessContext {
   actingUserId?: string | null;
@@ -17,13 +17,13 @@ export interface RepositoryAccessContext {
 }
 
 export function getSql() {
-  return getCloudbasePgPool();
+  return getPlatformPgPool();
 }
 
 export async function withTransaction<T>(
-  callback: (tx: CloudbasePgTransaction) => Promise<T>,
+  callback: (tx: PlatformPgTransaction) => Promise<T>,
 ) {
-  return withCloudbaseTransaction(callback);
+  return withPlatformTransaction(callback);
 }
 
 export function resolveActorUserId(access?: RepositoryAccessContext | null) {
@@ -52,4 +52,4 @@ export function createAuditStamp(access?: RepositoryAccessContext | null) {
   } satisfies Record<string, unknown>;
 }
 
-export type SqlExecutor = postgres.Sql<any> | CloudbasePgPool | CloudbasePgTransaction;
+export type SqlExecutor = postgres.Sql<any> | PlatformPgPool | PlatformPgTransaction;

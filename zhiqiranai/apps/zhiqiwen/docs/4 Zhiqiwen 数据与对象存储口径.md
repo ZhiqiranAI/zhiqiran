@@ -6,7 +6,7 @@
 
 本文件覆盖：
 
-- CloudBase PostgreSQL 共享表与业务表边界
+- PostgreSQL 共享表与业务表边界
 - `zhiqiwen_*` 业务表字段与约束
 - block 与 citation 数据口径
 - 对象存储目录、生命周期与 ACL 规则
@@ -22,17 +22,40 @@
 
 - `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`
 - `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared`
-- CloudBase PostgreSQL
-- CloudBase 对象存储
+- `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`
+- 按部署环境接入的对象存储服务
 
-### 2.2 冻结原则
+### 2.2 数据库部署选项
+
+关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
+
+| 选项 | 说明 | 使用要求 |
+| --- | --- | --- |
+| `Aliyun PostgreSQL` | 自主管理或云数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
+| `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
+
+统一配置项如下：
+
+| 配置项 | 说明 |
+| --- | --- |
+| `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
+| `DB_HOST` | 数据库地址 |
+| `DB_PORT` | 数据库端口 |
+| `DB_NAME` | 逻辑库名 |
+| `DB_USER` | 连接账号 |
+| `DB_PASSWORD` | 连接密码 |
+| `DB_SSL_MODE` | SSL 模式，如 `require` |
+| `DB_SCHEMA` | 默认 schema，通常为 `public` |
+
+### 2.3 冻结原则
 
 1. 正式版业务表统一使用 `zhiqiwen_*` 前缀。
 2. 通用能力优先复用共享表，不在业务层重复建模。
 3. 所有归属型业务记录必须能追溯到 `user_profiles.id`。
 4. 主问答链路统一按照 `session -> messages -> responses -> response_blocks -> citations` 建模。
 5. 文件类资源必须遵循“先存对象存储，再写 `file_assets`，最后建立业务关联”的顺序。
-6. 数据表以 CloudBase PostgreSQL 为唯一关系型事实来源，对象存储只保存文件二进制与导出产物。
+6. 数据表统一以 PostgreSQL 为关系型事实来源，对象存储只保存文件二进制与导出产物。
+7. 业务层只依赖 PostgreSQL 通用能力，不绑定厂商专属权限模型、扩展语义和连接方式。
 
 ---
 
@@ -641,7 +664,7 @@ CREATE TABLE zhiqiwen_quality_reports (
 ### 8.6 ACL 与访问策略
 
 1. 原始上传文件默认私有。
-2. 分享页所需静态资源可通过受控 URL 或 EdgeOne 受限分发访问。
+2. 分享页所需静态资源可通过受控 URL 或站点分发层的受限 CDN 能力访问。
 3. `temp/` 目录不得暴露公开访问。
 4. 文件删除必须先校验业务归属，再执行对象删除。
 
@@ -658,7 +681,7 @@ CREATE TABLE zhiqiwen_quality_reports (
 | `biz_module` | 固定为 `zhiqiwen` 或其子模块值，如 `zhiqiwen.ask`、`zhiqiwen.export` |
 | `owner_type` | `user` / `session` / `response` / `export` |
 | `owner_id` | 资源归属实体主键 |
-| `storage_provider` | `cloudbase` |
+| `storage_provider` | `aliyun_oss` / `cloudbase` / 统一适配层枚举值 |
 | `bucket_key` | 对象存储 key |
 | `mime_type` | 文件 MIME |
 | `size_bytes` | 文件大小 |

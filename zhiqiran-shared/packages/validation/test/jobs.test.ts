@@ -10,11 +10,11 @@ describe("@zhiqiran/validation jobs", () => {
       ownerId: "11111111-1111-4111-8111-111111111111",
       attemptNumber: 1,
       modelKind: "text",
-      provider: "cloudbase",
+      provider: "platform",
       modelName: "deepseek-v4-pro",
       status: "pending",
     });
 
-    expect(parsed.provider).toBe("cloudbase");
+    expect(parsed.provider).toBe("platform");
   });
 });

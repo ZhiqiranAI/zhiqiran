@@ -1,11 +1,8 @@
 import { z } from "zod";
 
 export type AiTaskCategory = "text" | "vision";
-export type AiRouteStrategy = "cloudbase-first" | "direct-first";
-export type AiRouteAdapter =
-  | "cloudbase-native"
-  | "openai-compatible"
-  | "anthropic-compatible";
+export type AiRouteStrategy = "direct-first" | "standard";
+export type AiRouteAdapter = "openai-compatible" | "anthropic-compatible";
 
 export interface AiTaskRoute {
   category: AiTaskCategory;
@@ -17,32 +14,11 @@ export interface AiTaskRoute {
 
 const aiEnvSchema = z.object({
   AI_ROUTE_STRATEGY: z
-    .enum(["cloudbase-first", "direct-first"])
-    .default("cloudbase-first"),
+    .enum(["direct-first", "standard"])
+    .default("standard"),
   AI_STREAM_TIMEOUT_MS: z.coerce.number().int().positive().default(60_000),
   AI_MAX_RETRIES: z.coerce.number().int().min(0).default(2),
   AI_TASK_TIMEOUT_MS: z.coerce.number().int().positive().default(120_000),
-  CLOUDBASE_AI_ENABLED: z
-    .union([z.string(), z.boolean(), z.number()])
-    .optional()
-    .transform((value: string | boolean | number | undefined) => {
-      if (typeof value === "boolean") {
-        return value;
-      }
-
-      if (typeof value === "number") {
-        return value !== 0;
-      }
-
-      if (typeof value === "string") {
-        return value === "1" || value.toLowerCase() === "true";
-      }
-
-      return false;
-    }),
-  CLOUDBASE_AI_ENV_ID: z.string().optional(),
-  CLOUDBASE_AI_ACCESS_TOKEN: z.string().optional(),
-  CLOUDBASE_AI_BASE_URL: z.string().optional(),
   OPENAI_TEXT_BASE_URL: z.string().optional(),
   OPENAI_TEXT_API_KEY: z.string().optional(),
   OPENAI_TEXT_MODEL: z.string().optional(),
@@ -82,10 +58,6 @@ const parsed = aiEnvSchema.parse({
   AI_STREAM_TIMEOUT_MS: process.env.AI_STREAM_TIMEOUT_MS,
   AI_MAX_RETRIES: process.env.AI_MAX_RETRIES,
   AI_TASK_TIMEOUT_MS: process.env.AI_TASK_TIMEOUT_MS,
-  CLOUDBASE_AI_ENABLED: process.env.CLOUDBASE_AI_ENABLED,
-  CLOUDBASE_AI_ENV_ID: process.env.CLOUDBASE_AI_ENV_ID,
-  CLOUDBASE_AI_ACCESS_TOKEN: process.env.CLOUDBASE_AI_ACCESS_TOKEN,
-  CLOUDBASE_AI_BASE_URL: process.env.CLOUDBASE_AI_BASE_URL,
   OPENAI_TEXT_BASE_URL: process.env.OPENAI_TEXT_BASE_URL,
   OPENAI_TEXT_API_KEY: process.env.OPENAI_TEXT_API_KEY,
   OPENAI_TEXT_MODEL: process.env.OPENAI_TEXT_MODEL,
@@ -143,50 +115,24 @@ function resolveAnthropicRoute(): AiTaskRoute {
   };
 }
 
-function resolveCloudbaseNativeRoute(category: AiTaskCategory): AiTaskRoute | null {
-  if (
-    !parsed.CLOUDBASE_AI_ENABLED ||
-    !parsed.CLOUDBASE_AI_BASE_URL ||
-    !parsed.CLOUDBASE_AI_ACCESS_TOKEN
-  ) {
-    return null;
-  }
-
-  return {
-    category,
-    adapter: "cloudbase-native",
-    provider: "cloudbase",
-    model: category === "vision" ? "cloudbase-native-vision" : "cloudbase-native-text",
-    baseUrl: parsed.CLOUDBASE_AI_BASE_URL,
-  };
-}
-
 export const aiConfig = {
   routeStrategy: parsed.AI_ROUTE_STRATEGY,
   textRoute: resolveOpenAITextRoute(),
   visionRoute: resolveOpenAIVisionRoute(),
   anthropicRoute: resolveAnthropicRoute(),
-  cloudbaseEnabled: parsed.CLOUDBASE_AI_ENABLED,
-  cloudbaseBaseUrl: parsed.CLOUDBASE_AI_BASE_URL ?? null,
-  cloudbaseEnvId: parsed.CLOUDBASE_AI_ENV_ID ?? null,
   streamTimeoutMs: parsed.AI_STREAM_TIMEOUT_MS,
   taskTimeoutMs: parsed.AI_TASK_TIMEOUT_MS,
   maxRetries: parsed.AI_MAX_RETRIES,
 } as const;
 
 export function resolveAiTaskRoute(category: AiTaskCategory): AiTaskRoute {
-  const cloudbaseRoute = resolveCloudbaseNativeRoute(category);
-
-  if (aiConfig.routeStrategy === "cloudbase-first" && cloudbaseRoute) {
-    return cloudbaseRoute;
-  }
-
   if (category === "vision") {
     return aiConfig.visionRoute;
   }
 
   if (
-    aiConfig.routeStrategy === "direct-first" &&
+    (aiConfig.routeStrategy === "direct-first" ||
+      aiConfig.routeStrategy === "standard") &&
     parsed.ANTHROPIC_API_KEY &&
     parsed.ANTHROPIC_BASE_URL
   ) {
@@ -236,14 +182,4 @@ export function requireAnthropicApiKey() {
   }
 
   return parsed.ANTHROPIC_API_KEY;
-}
-
-export function requireCloudbaseAiAccessToken() {
-  if (!parsed.CLOUDBASE_AI_ACCESS_TOKEN) {
-    throw new PlatformCoreAiConfigError(
-      "缺少 CLOUDBASE_AI_ACCESS_TOKEN，无法调用 CloudBase 原生 AI。",
-    );
-  }
-
-  return parsed.CLOUDBASE_AI_ACCESS_TOKEN;
 }

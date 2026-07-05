@@ -8,7 +8,7 @@ import {
   shouldBypassOwnership,
   type RepositoryAccessContext,
 } from "../client";
-import { buildEdgeOneAssetUrl, buildSharePageUrl } from "@zhiqiran/cloudbase/edgeone";
+import { buildAssetUrl, buildSharePageUrl } from "@zhiqiran/platform/delivery";
 
 interface ExportProductRow {
   id: string;
@@ -87,7 +87,7 @@ export async function createExportProduct(input: {
       }
 
       try {
-        return buildEdgeOneAssetUrl({
+        return buildAssetUrl({
           storagePath: input.storagePath,
         });
       } catch {

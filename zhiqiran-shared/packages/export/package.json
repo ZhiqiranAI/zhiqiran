@@ -19,7 +19,7 @@
     "clean": "rm -rf dist coverage"
   },
   "dependencies": {
-    "@zhiqiran/cloudbase": "workspace:*"
+    "@zhiqiran/platform": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.13.1"

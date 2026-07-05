@@ -10,7 +10,7 @@ export const ideatoneSharedCapabilities = [
   "@zhiqiran/utils",
   "@zhiqiran/types",
   "@zhiqiran/validation",
-  "@zhiqiran/cloudbase",
+  "@zhiqiran/platform",
   "@zhiqiran/db",
   "@zhiqiran/ai",
   "@zhiqiran/upload",

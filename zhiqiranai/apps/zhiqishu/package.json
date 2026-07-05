@@ -35,7 +35,7 @@
     "@tanstack/router-plugin": "^1.132.0",
     "@zhiqiran/ai": "workspace:*",
     "@zhiqiran/auth": "workspace:*",
-    "@zhiqiran/cloudbase": "workspace:*",
+    "@zhiqiran/platform": "workspace:*",
     "@zhiqiran/db": "workspace:*",
     "@zhiqiran/db-schema": "workspace:*",
     "@zhiqiran/export": "workspace:*",

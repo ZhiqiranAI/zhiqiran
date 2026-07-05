@@ -4,6 +4,8 @@
 
 在 `zhiqishu` 消费工程中直接接入 `@zhiqiran/question-playground`，复用正式题型组件、统一协议与评分基础设施，验证多条题目作答链路可直接跑通。
 
+说明：本文件仅描述题型联调范围与验证步骤，不承担知其数正式版 API 契约定义；接口与流式协议真相源统一以 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/4 Zhiqishu 接口与流式协议.md` 为准。
+
 ## 当前联调范围
 
 - 路由：`/app/questions`

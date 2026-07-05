@@ -47,7 +47,7 @@ function LoginPage() {
       return '你已安全退出，可随时重新登录。'
     }
 
-    return '当前页面已切换到 CloudBase 正式登录入口，登录成功后会自动恢复会话并跳回原访问页面。'
+    return '当前页面已切换到统一认证正式登录入口，登录成功后会自动恢复会话并跳回原访问页面。'
   }, [search.reason])
 
   async function handleLogin() {
@@ -60,14 +60,14 @@ function LoginPage() {
         <section className="rounded-[36px] border border-cyan-400/20 bg-white/5 p-8 shadow-2xl shadow-cyan-950/40 backdrop-blur md:p-10">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-sm text-cyan-100">
             <ShieldCheck className="h-4 w-4" />
-            P2-05 / P2-06 CloudBase 登录态适配
+            P2-05 / P2-06 统一认证登录态适配
           </div>
           <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white md:text-5xl">
             登录知其数工作台
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300 md:text-lg">
             第二阶段先打通登录、登出、会话恢复、未登录拦截和回跳链路。当前页面不再创建本地伪会话，而是统一跳转到
-            CloudBase 登录体系完成认证。
+            知其然统一认证体系完成认证。
           </p>
           <div className="mt-6 rounded-[28px] border border-white/10 bg-slate-900/80 p-5">
             <p className="text-sm leading-6 text-slate-300">{reasonText}</p>
@@ -78,7 +78,7 @@ function LoginPage() {
           <div className="flex items-center gap-3 text-cyan-100">
             <KeyRound className="h-5 w-5" />
             <span className="text-sm uppercase tracking-[0.3em]">
-              CloudBase 登录
+              统一认证登录
             </span>
           </div>
 
@@ -93,7 +93,7 @@ function LoginPage() {
               disabled={status === 'loading'}
               className="w-full rounded-full bg-cyan-300 px-5 py-3 text-sm font-medium text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {status === 'loading' ? '正在跳转登录...' : '前往 CloudBase 登录'}
+              {status === 'loading' ? '正在跳转登录...' : '前往统一认证登录'}
             </button>
 
             {error ? <p className="text-sm text-rose-300">{error}</p> : null}

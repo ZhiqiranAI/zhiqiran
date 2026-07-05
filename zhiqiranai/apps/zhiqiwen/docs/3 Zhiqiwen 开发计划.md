@@ -5,7 +5,7 @@
 | 项目 | 内容 |
 | --- | --- |
 | 文档名称 | 3 Zhiqiwen 开发计划 |
-| 版本 | V1.0 |
+| 版本 | V1.1 |
 | 适用对象 | 产品、前端、服务端、数据平台、测试、运维、项目管理 |
 | 执行目标 | 作为知其文正式版开发、排期、联调、验收的唯一执行底稿 |
 
@@ -27,7 +27,7 @@
 - 在 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen` 内完成 TanStack SSR 正式版工程搭建。
 - 复用 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared` 中的认证、数据、AI、上传、导出和可观测能力。
 - 将知其文的“结构化讲解 + 原文引用 + 作文辅导风控 + 导出分享”落实到正式版架构。
-- 建立数据库、对象存储、部署、灰度、回滚和验收闭环。
+- 建立自主统一认证、双 PostgreSQL 部署选项、对象存储、部署、灰度、回滚和验收闭环。
 
 ### 2.3 执行原则
 
@@ -45,15 +45,18 @@
 
 - 已完成 [1 Zhiqiwen PRD.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/1%20Zhiqiwen%20PRD.md)
 - 已完成 [2 Zhiqiwen 技术方案.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/2%20Zhiqiwen%20%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.md)
+- 已完成 [4 Zhiqiwen 数据与对象存储口径.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/4%20Zhiqiwen%20%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8%E5%8F%A3%E5%BE%84.md)
+- 已完成 [2 Zhiqiwen 接口与流式协议.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2%20Zhiqiwen%20%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%B5%81%E5%BC%8F%E5%8D%8F%E8%AE%AE.md)
 - `zhiqiwen` 当前仅存在文档目录，尚未形成正式业务工程实现
-- 可复用的正式版工程参考来自 `zhiqishu`
+- 可复用的正式版工程参考来自 `zhiqishu` 与统一 API 工程
 
 ### 3.2 正式版目标形态
 
 - TanStack Start + TanStack Router + Nitro + Vite
-- CloudBase 认证、CloudBase PostgreSQL、对象存储
+- 知其然自主统一认证
+- `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`
+- 统一对象存储目录与资产挂载规则
 - `zhiqiran-shared` 共享能力接入
-- EdgeOne 静态分发、域名治理与灰度发布
 - 支持结构化 block、原文引用、继续追问、导出分享、案例治理
 
 ### 3.3 首发范围冻结
@@ -66,7 +69,7 @@
 - 语言运用训练
 - 历史记录与继续追问
 - 导出与分享
-- 教师/教研基础治理
+- 教师 / 教研基础治理
 
 明确不纳入本轮首发：
 
@@ -85,7 +88,7 @@
 | 模块编码 | 模块名称 | 核心职责 |
 | --- | --- | --- |
 | M01 | 工程与前端基座 | TanStack SSR、路由、页面壳、构建脚本 |
-| M02 | 认证与权限 | CloudBase 登录态、守卫、角色与 ACL |
+| M02 | 认证与权限 | 统一认证接入、守卫、角色与 ACL |
 | M03 | 会话与主问答链路 | 会话、消息、响应、SSE、继续追问 |
 | M04 | 阅读与古诗文能力 | 原文切分、引用定位、阅读/古诗文结果结构 |
 | M05 | 作文与语言运用能力 | 作文辅导、语言运用、风控降级 |
@@ -159,15 +162,15 @@
 退出条件：
 
 - 页面壳、工作台、历史页占位完成
-- CloudBase 登录态闭环可演示
+- 统一认证闭环可演示
 - 构建脚本、lint/test/build 链路可执行
 
-### 6.3 阶段三 -> 阶段四/五
+### 6.3 阶段三 -> 阶段四 / 五
 
 进入条件：
 
 - `zhiqiwen_sessions`、`zhiqiwen_messages`、`zhiqiwen_responses`、`zhiqiwen_response_blocks` 可稳定写入
-- `ask.stream` 与 `followup` 可稳定返回标准事件流
+- `ask/stream` 与 `followup` 可稳定返回标准事件流
 
 退出条件：
 
@@ -213,7 +216,7 @@
 | P1-02 | 明确共享仓复用边界 | M01 / M02 / M10 | 0.5 天 | 明确 `@zhiqiran/*` 包职责与接入方式 | `zhiqiran-shared` 可读 |
 | P1-03 | 冻结业务表与迁移口径 | M08 | 1 天 | `zhiqiwen_*` 表、索引、字段口径冻结 | 技术方案已完成 |
 | P1-04 | 冻结对象存储与分享目录口径 | M06 / M07 / M10 | 0.5 天 | 上传目录、导出目录、分享目录明确 | 技术方案已完成 |
-| P1-05 | 冻结接口与 SSE 事件协议 | M03 / M04 / M05 | 1 天 | `ask.stream`、`followup`、`exports`、`share` 协议文档定稿 | P1-01 |
+| P1-05 | 冻结接口与 SSE 事件协议 | M03 / M04 / M05 | 1 天 | `ask/stream`、`followup`、`exports`、`share` 协议文档定稿 | P1-01 |
 | P1-06 | 设计 block 类型与引用模型 | M04 / M05 | 1 天 | block schema、citation schema、最小输出组合冻结 | P1-05 |
 | P1-07 | 建立首发题型测试题集 | M09 | 1 天 | 阅读、古诗文、作文、语言运用四类题集入库 | P1-01 |
 
@@ -223,9 +226,9 @@
 | --- | --- | --- | --- | --- | --- |
 | P2-01 | 初始化 `zhiqiwen` TanStack Start 工程 | M01 | 1 天 | 根布局、基础路由、错误边界可运行 | P1-01 |
 | P2-02 | 建立工程脚本与构建链路 | M01 | 0.5 天 | `dev`、`build`、`lint`、`test`、`typecheck` 可执行 | P2-01 |
-| P2-03 | 接入共享仓依赖 | M01 | 0.5 天 | `@zhiqiran/auth`、`cloudbase`、`db`、`ai` 等接入成功 | P1-02 |
+| P2-03 | 接入共享仓依赖 | M01 | 0.5 天 | `@zhiqiran/auth`、`db`、`ai`、上传与导出能力接入成功 | P1-02 |
 | P2-04 | 建立基础 UI 壳与工作台 | M01 | 1 天 | 顶部导航、任务入口、历史入口、空态页可用 | P2-01 |
-| P2-05 | 接入 CloudBase 登录态 | M02 | 1 天 | 登录、登出、会话恢复完成 | P2-03 |
+| P2-05 | 接入统一认证登录态 | M02 | 1 天 | 登录、登出、会话恢复完成 | P2-03 |
 | P2-06 | 建立路由守卫与登录回跳 | M02 | 0.5 天 | 未登录拦截、登录回跳可用 | P2-05 |
 | P2-07 | 建立角色模型与服务端身份断言 | M02 | 1 天 | `student/parent/teacher/admin` 权限边界可用 | P2-05 |
 | P2-08 | 建立历史记录页与会话壳 | M03 | 1 天 | 会话列表页、详情页路由与空态可用 | P2-04、P2-05 |
@@ -237,22 +240,22 @@
 | --- | --- | --- | --- | --- | --- |
 | P3-01 | 建立会话、消息、响应落库仓储 | M03 / M08 | 1 天 | `session/message/response/block` 可稳定写入 | P1-03、P2-03 |
 | P3-02 | 建立主问答输入区 | M03 | 1 天 | 文本输入、任务类型选择、基础校验可用 | P2-04 |
-| P3-03 | 建立 `ask.stream` 服务端接口 | M03 | 1.5 天 | 可返回标准 SSE 事件流 | P1-05、P3-01、P2-07 |
+| P3-03 | 建立 `ask/stream` 服务端接口 | M03 | 1.5 天 | 可返回标准 SSE 事件流 | P1-05、P3-01、P2-07 |
 | P3-04 | 建立响应 block 渲染器 | M03 / M04 | 1.5 天 | 文本型 block 可按顺序渲染 | P1-06 |
 | P3-05 | 建立继续追问能力 | M03 | 1 天 | `followup` 可围绕当前上下文生成结果 | P3-03、P3-04 |
-| P3-06 | 接入基础审计日志与 requestId | M10 | 0.5 天 | 问答接口记录 requestId、userId、taskType | P2-07 |
+| P3-06 | 接入基础审计日志与 requestId | M10 | 0.5 天 | 问答接口记录 `requestId`、`userId`、`taskType` | P2-07 |
 | P3-07 | 主链路联调与回归 | M03 / M09 | 1 天 | 登录 -> 提问 -> 流式输出 -> 落库 -> 追问链路通过 | P3-01 至 P3-06 |
 
 ### 7.4 第四阶段：阅读与古诗文能力
 
 | 任务ID | 任务名称 | 负责模块 | 预计工期 | 交付标准 | 依赖条件 |
 | --- | --- | --- | --- | --- | --- |
-| P4-01 | 建立原文切段与锚点定位 | M04 | 1.5 天 | 原文可切为段落/句子并生成锚点 | P1-06 |
+| P4-01 | 建立原文切段与锚点定位 | M04 | 1.5 天 | 原文可切为段落 / 句子并生成锚点 | P1-06 |
 | P4-02 | 建立 citation 数据映射与落库 | M04 / M08 | 1 天 | `zhiqiwen_citations` 可稳定写入 | P1-03、P4-01 |
 | P4-03 | 建立阅读理解模板编排 | M04 | 1.5 天 | 输出题意、依据、分析、标准答案、总结 | P3-03、P4-01 |
-| P4-04 | 建立古诗文模板编排 | M04 | 1.5 天 | 输出释义、翻译、情感/主旨分析、答题模板 | P3-03、P4-01 |
+| P4-04 | 建立古诗文模板编排 | M04 | 1.5 天 | 输出释义、翻译、情感 / 主旨分析、答题模板 | P3-03、P4-01 |
 | P4-05 | 建立原文高亮与讲解联动组件 | M04 | 1 天 | 点击依据可高亮原文句段 | P4-02、P3-04 |
-| P4-06 | 建立阅读/古诗文质量规则 | M04 / M08 | 1 天 | 缺依据、缺分析、缺标准答案时触发质量标记 | P4-03、P4-04 |
+| P4-06 | 建立阅读 / 古诗文质量规则 | M04 / M08 | 1 天 | 缺依据、缺分析、缺标准答案时触发质量标记 | P4-03、P4-04 |
 | P4-07 | 阅读与古诗文专项回归 | M04 / M09 | 1 天 | 两类题集通过专项回归 | P4-01 至 P4-06 |
 
 ### 7.5 第五阶段：作文与语言运用能力
@@ -272,20 +275,20 @@
 | 任务ID | 任务名称 | 负责模块 | 预计工期 | 交付标准 | 依赖条件 |
 | --- | --- | --- | --- | --- | --- |
 | P6-01 | 建立图片上传与资产落库 | M06 | 1 天 | 图片校验、对象存储写入、`file_assets` 写入完成 | P1-04、P2-05 |
-| P6-02 | 接入 OCR/视觉识别并注入主链路 | M06 | 1.5 天 | 阅读题截图、草稿图可进入正式问答链路 | P6-01、P3-03 |
+| P6-02 | 接入 OCR / 视觉识别并注入主链路 | M06 | 1.5 天 | 阅读题截图、草稿图可进入正式问答链路 | P6-01、P3-03 |
 | P6-03 | 建立 OCR 失败兜底与补正交互 | M06 | 1 天 | 识别异常时支持用户补正内容 | P6-02 |
-| P6-04 | 建立导出 payload 与导出任务 | M07 | 1 天 | 可生成 Markdown/PDF/图片摘要的导出任务 | P3-01、P3-04 |
+| P6-04 | 建立导出 payload 与导出任务 | M07 | 1 天 | 可生成 Markdown / PDF / 图片摘要的导出任务 | P3-01、P3-04 |
 | P6-05 | 建立分享页与分享权限控制 | M07 | 1.5 天 | 分享结果可查看，支持只读与受限分享 | P6-04、P2-07 |
-| P6-06 | 建立学生版/家长版/教师版摘要裁剪 | M07 | 1 天 | 导出与分享支持受众视图切换 | P6-04、P6-05 |
+| P6-06 | 建立学生版 / 家长版 / 教师版摘要裁剪 | M07 | 1 天 | 导出与分享支持受众视图切换 | P6-04、P6-05 |
 | P6-07 | 图片与导出分享专项回归 | M06 / M07 / M09 | 1 天 | 图片识别、导出、分享、脱敏回归通过 | P6-01 至 P6-06 |
 
 ### 7.7 第七阶段：治理、联调与预发准备
 
 | 任务ID | 任务名称 | 负责模块 | 预计工期 | 交付标准 | 依赖条件 |
 | --- | --- | --- | --- | --- | --- |
-| P7-01 | 建立案例收藏与标签体系 | M08 | 1 天 | 案例可收藏并按年级/题型/任务类型打标签 | P3-01、P6-04 |
+| P7-01 | 建立案例收藏与标签体系 | M08 | 1 天 | 案例可收藏并按年级 / 题型 / 任务类型打标签 | P3-01、P6-04 |
 | P7-02 | 建立模板管理与质量报告入口 | M08 | 1 天 | 后台可查看模板、案例、质量标记 | P4-06、P5-04 |
-| P7-03 | 建立后台基础页面 | M08 / M01 | 1 天 | 教师/教研治理页可访问 | P7-01、P7-02 |
+| P7-03 | 建立后台基础页面 | M08 / M01 | 1 天 | 教师 / 教研治理页可访问 | P7-01、P7-02 |
 | P7-04 | 建立监控指标与错误告警口径 | M10 | 0.5 天 | 关键接口、导出、OCR、分享的监控字段明确 | P3-06 |
 | P7-05 | 全链路联调 | M03 / M04 / M05 / M06 / M07 / M08 / M09 | 1.5 天 | 四类任务、追问、导出、分享、治理链路联调通过 | P4-07、P5-07、P6-07 |
 | P7-06 | 预发环境部署与联调 | M10 / M09 | 1 天 | 预发环境可完整演示 | P7-05 |
@@ -346,68 +349,20 @@
 
 ---
 
-## 9. 核心数据、接口与协议口径
+## 9. 文档依赖与收口关系
 
-### 9.1 核心数据对象
+### 9.1 业务文档分工
 
-- 共享层：`user_profiles`、`file_assets`、`resource_attachments`、`export_products`、`audit_logs`、`background_jobs`
-- 业务层：`zhiqiwen_sessions`、`zhiqiwen_messages`、`zhiqiwen_inputs`、`zhiqiwen_responses`、`zhiqiwen_response_blocks`、`zhiqiwen_citations`、`zhiqiwen_followups`、`zhiqiwen_template_profiles`、`zhiqiwen_review_cases`、`zhiqiwen_quality_reports`
+- 产品需求以 [1 Zhiqiwen PRD.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/1%20Zhiqiwen%20PRD.md) 为准。
+- 架构与基础设施以 [2 Zhiqiwen 技术方案.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/2%20Zhiqiwen%20%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.md) 为准。
+- 数据与对象存储以 [4 Zhiqiwen 数据与对象存储口径.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/4%20Zhiqiwen%20%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8%E5%8F%A3%E5%BE%84.md) 为准。
+- 接口、请求响应、错误码与 SSE 事件统一以 [2 Zhiqiwen 接口与流式协议.md](file:///Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2%20Zhiqiwen%20%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%B5%81%E5%BC%8F%E5%8D%8F%E8%AE%AE.md) 为准。
 
-### 9.2 标准 block 类型
+### 9.2 执行要求
 
-- `task_understanding`
-- `evidence_reference`
-- `analysis_explanation`
-- `standard_answer`
-- `answer_points`
-- `translation`
-- `classical_notes`
-- `technique_analysis`
-- `emotion_theme`
-- `essay_prompt_analysis`
-- `essay_outline`
-- `essay_paragraph_suggestion`
-- `expression_polish`
-- `mistake_alert`
-- `method_summary`
-- `followup_suggestion`
-- `risk_notice`
-
-### 9.3 核心接口
-
-- 认证：`/api/auth/session`、`/api/auth/login`、`/api/auth/logout`、`/api/users/me`
-- 会话：`/api/zhiqiwen/sessions`
-- 问答：`/api/zhiqiwen/ask.stream`、`/api/zhiqiwen/followup`
-- 图片：`/api/uploads/image`
-- 导出分享：`/api/zhiqiwen/exports`、`/api/zhiqiwen/share/:id`
-- 管理：`/api/admin/zhiqiwen/templates`、`/api/admin/zhiqiwen/review-cases`、`/api/admin/zhiqiwen/audit-logs`
-
-### 9.4 流式事件协议
-
-- `meta`
-- `block_start`
-- `block_delta`
-- `block_complete`
-- `citation`
-- `risk_notice`
-- `done`
-- `error`
-
-### 9.5 对象存储目录
-
-```text
-/{env}/
-  /shared/
-    /avatars/
-    /exports/
-    /attachments/
-  /zhiqiwen/
-    /reading-images/
-    /essay-drafts/
-    /share-covers/
-    /html-exports/
-    /temp/
-```
+1. 业务工程文档不再重复维护 API 路径、请求体和错误码细节。
+2. 数据库部署选项统一按 `Aliyun PostgreSQL` / `CloudBase PostgreSQL` 双选项执行，不得写死单一方案。
+3. 用户体系统一按自主认证方案执行，不再引用厂商专属 Auth 用户模型。
 
 ---
 
@@ -452,10 +407,11 @@
 
 | 风险 | 应对策略 |
 | --- | --- |
-| 协议漂移 | 先冻结正式版 block 协议、citation 协议和接口结构 |
+| 协议漂移 | 统一以后端接口文档为 API 真相源，业务侧只保留引用关系 |
+| 认证口径漂移 | 统一使用自主认证配置项与共享认证上下文 |
+| 数据库厂商绑定 | 固定 PostgreSQL 通用能力基线，连接切换仅发生在配置层 |
 | 作文代写风险 | 服务端前置风控，默认降级为提纲、修改和表达辅导 |
 | OCR 误识别 | 显示 OCR 摘要，允许用户补正后继续生成 |
-| 引用缺失 | 将 citation 校验作为阅读/古诗文链路必经步骤 |
 | 分享泄露 | 分享视图裁剪、受控 URL、脱敏校验纳入回归 |
 | 发布链路不清 | 固定 `.output/server` 与 `.output/public` 发布规则 |
 
@@ -463,7 +419,7 @@
 
 1. 先搭工程和鉴权
 2. 再打通主问答链路
-3. 再补阅读/古诗文与作文/语言运用能力
+3. 再补阅读 / 古诗文与作文 / 语言运用能力
 4. 再接图片、导出、分享
 5. 最后做治理、联调、灰度和上线
 

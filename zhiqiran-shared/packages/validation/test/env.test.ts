@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+declare const process: {
+  env: Record<string, string | undefined>;
+};
+
 const ENV_KEYS = [
-  "NEXT_PUBLIC_CLOUDBASE_URL",
-  "NEXT_PUBLIC_CLOUDBASE_ANON_KEY",
-  "CLOUDBASE_SERVICE_ROLE_KEY",
-  "EDGEONE_ASSET_DOMAIN",
+  "AUTH_API_BASE_URL",
+  "AUTH_SESSION_SECRET",
+  "ASSET_PUBLIC_BASE_URL",
 ] as const;
 
 describe("@zhiqiran/validation env", () => {
@@ -19,36 +22,35 @@ describe("@zhiqiran/validation env", () => {
     vi.unstubAllEnvs();
   });
 
-  it("reports cloudbase and edgeone readiness", async () => {
-    vi.stubEnv("NEXT_PUBLIC_CLOUDBASE_URL", "https://example.cloudbase.local");
-    vi.stubEnv("NEXT_PUBLIC_CLOUDBASE_ANON_KEY", "anon-key");
-    vi.stubEnv("CLOUDBASE_SERVICE_ROLE_KEY", "service-role");
-    vi.stubEnv("EDGEONE_ASSET_DOMAIN", "assets.example.com");
+  it("reports auth and asset delivery readiness", async () => {
+    vi.stubEnv("AUTH_API_BASE_URL", "https://auth.example.com");
+    vi.stubEnv("AUTH_SESSION_SECRET", "session-secret");
+    vi.stubEnv("ASSET_PUBLIC_BASE_URL", "assets.example.com");
 
-    const { validatePlatformEnv, validateEdgeOneDeliveryEnv } = await import(
+    const { validatePlatformEnv, validateDeliveryEnv } = await import(
       "../env"
     );
 
     expect(validatePlatformEnv()).toEqual({
-      cloudbasePublicConfigured: true,
-      cloudbaseServerConfigured: true,
-      edgeoneConfigured: true,
+      authPublicConfigured: true,
+      authServerConfigured: true,
+      assetDeliveryConfigured: true,
       alertingConfigured: false,
     });
-    expect(validateEdgeOneDeliveryEnv()).toEqual({
+    expect(validateDeliveryEnv()).toEqual({
       ok: true,
       stage: "prod",
       assetDomain: "https://assets.example.com",
     });
   });
 
-  it("returns error payload when edgeone env is incomplete", async () => {
-    const { validateEdgeOneDeliveryEnv } = await import("../env");
+  it("returns error payload when asset delivery env is incomplete", async () => {
+    const { validateDeliveryEnv } = await import("../env");
 
-    expect(validateEdgeOneDeliveryEnv("prod")).toEqual({
+    expect(validateDeliveryEnv("prod")).toEqual({
       ok: false,
       stage: "prod",
-      error: "缺少 EdgeOne 资源分发配置，请补充 EDGEONE_ASSET_DOMAIN 或业务主域名相关环境变量。",
+      error: "缺少资源分发配置，请补充 ASSET_PUBLIC_BASE_URL 或业务主域名相关环境变量。",
     });
   });
 });

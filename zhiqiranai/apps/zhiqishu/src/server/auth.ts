@@ -15,7 +15,10 @@ import {
 
 const LEGACY_SESSION_COOKIE = 'zhiqishu_session'
 
-interface UpstreamAuthSessionPayload extends AuthSessionResponse {
+interface UpstreamAuthSessionPayload {
+  authenticated: boolean
+  userId: string | null
+  email: string | null
   expiresAt?: string | null
   role?: string | null
   displayName?: string | null
@@ -57,16 +60,17 @@ function isObjectRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function getPlatformAuthRuntimeConfig(): PlatformAuthRuntimeConfig {
+  const authBaseUrl = trimEnvValue(process.env.AUTH_BASE_URL)
+  const authApiBaseUrl =
+    trimEnvValue(process.env.AUTH_API_BASE_URL) ?? authBaseUrl
+
   return {
     sessionEndpoint:
-      trimEnvValue(process.env.PLATFORM_CORE_AUTH_UPSTREAM_SESSION_ENDPOINT) ??
-      (trimEnvValue(
-        process.env.PLATFORM_CORE_AUTH_SESSION_ENDPOINT,
-      )?.startsWith('http')
-        ? trimEnvValue(process.env.PLATFORM_CORE_AUTH_SESSION_ENDPOINT)
-        : null),
-    loginUrl: trimEnvValue(process.env.PLATFORM_CORE_AUTH_LOGIN_URL),
-    logoutUrl: trimEnvValue(process.env.PLATFORM_CORE_AUTH_LOGOUT_URL),
+      authApiBaseUrl ? `${authApiBaseUrl.replace(/\/+$/, '')}/api/auth/session` : null,
+    loginUrl:
+      authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/login` : null,
+    logoutUrl:
+      authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/logout` : null,
   }
 }
 
@@ -105,6 +109,14 @@ function normalizeOptionalString(value: unknown) {
 
 function normalizeOptionalBoolean(value: unknown) {
   return typeof value === 'boolean' ? value : null
+}
+
+function normalizeAuthProvider(value: unknown): AppAuthSession['authProvider'] {
+  if (value === 'dev-cookie' || value === 'platform-adapter') {
+    return value
+  }
+
+  return 'zhiqiran_auth'
 }
 
 function parseUpstreamAuthSessionPayload(input: unknown) {
@@ -206,7 +218,7 @@ function buildFallbackSession(): AppAuthSession {
     role: null,
     displayName: '访客',
     expiresAt: null,
-    authProvider: 'cloudbase-adapter',
+    authProvider: 'zhiqiran_auth',
     isAdmin: false,
   }
 }
@@ -217,7 +229,7 @@ async function fetchUpstreamAuthSession(request: Request) {
     return {
       payload: null,
       source: null,
-      warning: '未配置 PLATFORM_CORE_AUTH_UPSTREAM_SESSION_ENDPOINT。',
+      warning: '未配置统一认证上游会话接口。',
     } satisfies UpstreamSessionFetchResult
   }
 
@@ -229,7 +241,7 @@ async function fetchUpstreamAuthSession(request: Request) {
         payload: null,
         source: upstreamUrl.toString(),
         warning:
-          'PLATFORM_CORE_AUTH_UPSTREAM_SESSION_ENDPOINT 指向了当前应用自身的 /api/auth/session，请改为统一认证平台的上游会话接口。',
+          '统一认证上游会话接口指向了当前应用自身的 /api/auth/session，请改为统一认证中心的上游会话接口。',
       } satisfies UpstreamSessionFetchResult
     }
 
@@ -266,7 +278,7 @@ async function fetchUpstreamAuthSession(request: Request) {
     return {
       payload: null,
       source: null,
-      warning: '读取上游 /api/auth/session 失败，请检查统一认证平台连通性。',
+      warning: '读取统一认证上游 /api/auth/session 失败，请检查统一认证平台连通性。',
     } satisfies UpstreamSessionFetchResult
   }
 }
@@ -292,7 +304,7 @@ export async function readAppSession(
     role,
     displayName: resolveSessionDisplayName(payload),
     expiresAt: typeof payload.expiresAt === 'string' ? payload.expiresAt : null,
-    authProvider: 'cloudbase-adapter',
+    authProvider: normalizeAuthProvider(payload.authProvider),
     isAdmin: Boolean(payload.isAdmin || role === 'admin'),
   }
 }
@@ -353,7 +365,7 @@ export function buildLoginRedirectUrl(
   const { loginUrl } = getPlatformAuthRuntimeConfig()
   if (!loginUrl) {
     throw new Error(
-      '尚未配置 PLATFORM_CORE_AUTH_LOGIN_URL，当前无法跳转到 CloudBase 登录入口。',
+      '尚未配置统一认证登录入口，当前无法跳转到认证中心。',
     )
   }
 

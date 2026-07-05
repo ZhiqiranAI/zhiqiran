@@ -33,19 +33,21 @@
       ]
     },
     {
-      "name": "@zhiqiran/cloudbase",
+      "name": "@zhiqiran/platform",
       "version": "0.1.0",
       "private": true,
       "exports": [
         ".",
         "./admin",
-        "./auth-client",
-        "./browser",
+        "./auth",
+        "./browser-auth",
         "./client-entry",
         "./config",
         "./database",
-        "./edgeone",
+        "./delivery",
+        "./runtime-config",
         "./server-auth",
+        "./server-config",
         "./server-entry",
         "./storage"
       ]

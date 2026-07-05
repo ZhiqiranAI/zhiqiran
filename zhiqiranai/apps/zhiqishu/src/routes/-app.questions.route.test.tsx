@@ -21,7 +21,7 @@ vi.mock('#/lib/auth-queries', () => ({
     role: 'teacher',
     displayName: '测试教师',
     expiresAt: null,
-    authProvider: 'cloudbase-adapter',
+    authProvider: 'platform-adapter',
     isAdmin: false,
   })),
 }))
@@ -38,7 +38,7 @@ vi.mock('#/stores/auth-store', () => ({
       role: 'teacher',
       displayName: '测试教师',
       expiresAt: null,
-      authProvider: 'cloudbase-adapter',
+      authProvider: 'platform-adapter',
       isAdmin: false,
     },
     profile: {
@@ -60,8 +60,8 @@ vi.mock('#/stores/session-store', () => ({
   })),
 }))
 
-vi.mock('@zhiqiran/cloudbase/public-config', () => ({
-  getCloudbasePublicConfig: vi.fn(() => null),
+vi.mock('@zhiqiran/platform/runtime-config', () => ({
+  getPlatformAuthPublicConfig: vi.fn(() => null),
 }))
 
 describe('/app/questions route', () => {

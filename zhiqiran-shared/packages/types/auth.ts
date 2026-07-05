@@ -1,3 +1,5 @@
+export type AuthUserRole = "student" | "parent" | "teacher" | "admin";
+
 export interface AuthenticatedUser {
   id: string;
   email: string | null;
@@ -18,7 +20,13 @@ export interface UserProfile {
 }
 
 export interface AuthSessionResponse {
+  sessionId?: string | null;
   authenticated: boolean;
   userId: string | null;
   email: string | null;
+  role?: AuthUserRole | null;
+  displayName?: string | null;
+  expiresAt?: string | null;
+  authProvider?: string | null;
+  isAdmin?: boolean;
 }

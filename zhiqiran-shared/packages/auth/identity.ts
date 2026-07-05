@@ -5,7 +5,7 @@ import { performance } from "node:perf_hooks";
 import type { NextRequest } from "next/server";
 
 import type { RequestIdentity } from "./types";
-import { getCloudbaseServerAuthClient } from "@zhiqiran/cloudbase/server-auth";
+import { getPlatformServerAuthClient } from "@zhiqiran/platform/server-auth";
 
 export function getRequestIdentity(request: NextRequest): RequestIdentity {
   void request;
@@ -18,10 +18,10 @@ export function getRequestIdentity(request: NextRequest): RequestIdentity {
 
 export async function getServerRequestIdentity(): Promise<RequestIdentity> {
   const start = performance.now();
-  const cloudbase = await getCloudbaseServerAuthClient();
+  const authClient = await getPlatformServerAuthClient();
   const {
     data: { user },
-  } = await cloudbase.auth.getUser();
+  } = await authClient.auth.getUser();
 
   const isAdmin =
     (user?.app_metadata?.role as string | undefined) === "admin" ||
@@ -31,7 +31,7 @@ export async function getServerRequestIdentity(): Promise<RequestIdentity> {
     scope: "getServerRequestIdentity",
     durationMs: Number((performance.now() - start).toFixed(1)),
     isAuthenticated: Boolean(user?.id),
-    authProvider: "cloudbase",
+    authProvider: "platform",
     isAdmin,
   });
 
@@ -39,7 +39,7 @@ export async function getServerRequestIdentity(): Promise<RequestIdentity> {
     userId: user?.id ?? null,
     email: user?.email ?? null,
     isAuthenticated: Boolean(user?.id),
-    authProvider: "cloudbase",
+    authProvider: "platform",
     isAdmin,
   };
 }
