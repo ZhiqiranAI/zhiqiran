@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type {
   PlatformRelationalClient,
   PlatformRelationalOperationResult,
+  PlatformRelationalQueryBuilder,
+  PlatformRelationalSelectBuilder,
 } from "../relational-types";
 
 const queue: Array<PlatformRelationalOperationResult<any>> = [];
@@ -10,28 +12,33 @@ const queue: Array<PlatformRelationalOperationResult<any>> = [];
 function createClientMock() {
   return {
     from() {
-      const state = {
-        operation: "select",
-      };
-
-      const builder = {
-        select() {
-          return Promise.resolve(
+      const builder: PlatformRelationalQueryBuilder<any> & PlatformRelationalSelectBuilder<any> = {
+        then<TResult1 = PlatformRelationalOperationResult<any>, TResult2 = never>(
+          onfulfilled?:
+            | ((value: PlatformRelationalOperationResult<any>) => TResult1 | PromiseLike<TResult1>)
+            | null,
+          onrejected?:
+            | ((reason: unknown) => TResult2 | PromiseLike<TResult2>)
+            | null,
+        ) {
+          const value =
             queue.shift() ?? {
               data: [],
               error: null,
               count: 0,
-            },
-          );
+            };
+
+          return Promise.resolve(value).then(onfulfilled ?? undefined, onrejected ?? undefined);
+        },
+        select() {
+          return builder;
         },
         insert() {
-          state.operation = "insert";
           return {
             select: builder.select,
           };
         },
         update() {
-          state.operation = "update";
           return {
             eq() {
               return {
@@ -41,7 +48,6 @@ function createClientMock() {
           };
         },
         delete() {
-          state.operation = "delete";
           return {
             eq() {
               return {
@@ -152,6 +158,12 @@ describe("platform relational repository", () => {
 
     const report = await runPlatformCloudbasePgSdkCrudVerification({ client });
 
+    expect(report.bootstrap).toEqual({
+      table: "platform_cloudbase_pg_sdk_checks",
+      existed: true,
+      created: false,
+      strategy: "existing",
+    });
     expect(report.connection).toEqual({
       ok: true,
       table: "platform_cloudbase_pg_sdk_checks",

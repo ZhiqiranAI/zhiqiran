@@ -19,24 +19,36 @@ export interface PlatformRelationalOperationResult<T> {
   readonly statusText?: string;
 }
 
+export interface PlatformRelationalSelectBuilder<T = Record<string, unknown>>
+  extends PromiseLike<PlatformRelationalOperationResult<T[]>> {
+  eq(column: string, value: unknown): PlatformRelationalSelectBuilder<T>;
+  order(
+    column: string,
+    options?: {
+      ascending?: boolean;
+    },
+  ): PlatformRelationalSelectBuilder<T>;
+  limit(value: number): PlatformRelationalSelectBuilder<T>;
+}
+
 export interface PlatformRelationalQueryBuilder<T = Record<string, unknown>> {
   select(
     columns?: string,
     options?: { count?: "exact"; head?: boolean },
-  ): Promise<PlatformRelationalOperationResult<T[]>>;
+  ): PlatformRelationalSelectBuilder<T>;
   insert(
     values: Record<string, unknown> | Array<Record<string, unknown>>,
   ): {
-    select(columns?: string): Promise<PlatformRelationalOperationResult<T[]>>;
+    select(columns?: string): PlatformRelationalSelectBuilder<T>;
   };
   update(values: Record<string, unknown>): {
     eq(column: string, value: unknown): {
-      select(columns?: string): Promise<PlatformRelationalOperationResult<T[]>>;
+      select(columns?: string): PlatformRelationalSelectBuilder<T>;
     };
   };
   delete(): {
     eq(column: string, value: unknown): {
-      select(columns?: string): Promise<PlatformRelationalOperationResult<T[]>>;
+      select(columns?: string): PlatformRelationalSelectBuilder<T>;
     };
   };
   eq(column: string, value: unknown): PlatformRelationalQueryBuilder<T>;

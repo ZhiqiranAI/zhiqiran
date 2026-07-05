@@ -17,6 +17,11 @@ export {
   withPlatformTransaction,
 } from "./database";
 export {
+  buildCreatePlatformCloudbasePgSdkChecksTableSql,
+  createPlatformRelationalSqlExecutor,
+  ensurePlatformCloudbasePgSdkCheckTableReady,
+} from "./relational-bootstrap";
+export {
   createPlatformRelationalServerClient,
   getPlatformRelationalServerClient,
   verifyPlatformRelationalConnection,

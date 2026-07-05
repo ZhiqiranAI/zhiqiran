@@ -38,6 +38,10 @@
 5. 如果需要浏览器端直连，则在 CloudBase 控制台的安全来源中放通：
    - 本地开发域名，如 `localhost:3000`
    - 实际生产域名
+6. 如果希望验证脚本在“缺表”时自动创建 `platform_cloudbase_pg_sdk_checks`，还需要准备 CloudBase 管理端凭证：
+   - `PLATFORM_SECRET_ID`
+   - `PLATFORM_SECRET_KEY`
+   - 可选 `PLATFORM_SESSION_TOKEN`
 
 ### 3.2 网络访问要求
 
@@ -96,6 +100,7 @@ TENCENTCLOUD_SESSIONTOKEN=your-session-token
 
 - `packages/platform/relational-server.ts`
 - `packages/platform/relational-browser.ts`
+- `packages/platform/relational-bootstrap.ts`
 - `packages/platform/relational-types.ts`
 
 ### 5.2 CRUD 示例仓储
@@ -164,19 +169,29 @@ await deletePlatformCloudbasePgSdkCheck(updated.id);
 
 ## 7. 验证步骤
 
-### 7.1 云端建表准备
+### 7.1 自动建表流程
 
-CloudBase PostgreSQL SDK 的 CRUD 访问并不依赖 `DATABASE_URL` / `DIRECT_DATABASE_URL`，但在执行验证前，目标环境中必须**先存在**被访问的表。
+CloudBase PostgreSQL SDK 的 CRUD 访问并不依赖 `DATABASE_URL` / `DIRECT_DATABASE_URL`。当前仓库已经实现以下验证流程：
 
-本次验证使用的表为：
+1. 先通过 `rdb()` 连接 CloudBase PostgreSQL 并检查 `platform_cloudbase_pg_sdk_checks` 是否可访问。
+2. 如果表已存在，则直接继续 CRUD 验证。
+3. 如果返回“资源不存在”，则自动切换到 CloudBase 管理端 `executePGSql` 能力检查并创建验证表。
+4. 建表成功后，再重新执行连接校验与 CRUD 验证。
 
-- `platform_cloudbase_pg_sdk_checks`
+要启用自动建表，服务端运行环境必须提供：
 
-可复用如下 DDL 在 CloudBase PostgreSQL 环境中建表：
+- `PLATFORM_SECRET_ID`
+- `PLATFORM_SECRET_KEY`
+- 可选 `PLATFORM_SESSION_TOKEN`
+
+若只提供 `PLATFORM_API_KEY` / `PLATFORM_PUBLISHABLE_KEY`，则可以访问 `rdb()`，但**无法执行自动建表**。
+
+### 7.2 自动建表 DDL
+本次验证使用的表为 `platform_cloudbase_pg_sdk_checks`，自动建表使用如下 SQL：
 
 ```sql
 create table if not exists public.platform_cloudbase_pg_sdk_checks (
-  id uuid primary key default gen_random_uuid(),
+  id uuid primary key,
   label text not null,
   status text not null check (status in ('pending', 'verified', 'failed', 'archived')),
   payload jsonb not null default '{}'::jsonb,
@@ -192,18 +207,13 @@ create index if not exists platform_cloudbase_pg_sdk_checks_created_at_idx
   on public.platform_cloudbase_pg_sdk_checks (created_at desc);
 ```
 
-建表方式可选：
-
-1. 在 CloudBase 控制台提供的 PostgreSQL SQL 执行入口中手动执行。
-2. 使用 CloudBase 管理端能力执行 SQL，例如官方文档中的 `executePGSql`。
-
 说明：
 
-1. 仓库中的 `packages/db-schema` 迁移脚本是基于 `DATABASE_URL` 的直连 Postgres 工具链。
-2. 这套迁移脚本默认不会自动作用到 CloudBase PostgreSQL 的 `rdb()` 访问链路。
-3. 因此若要验证 CloudBase 真库，需先通过 CloudBase 支持的方式完成云端建表。
+1. `id` 由应用层使用 `randomUUID()` 生成，不依赖数据库扩展函数。
+2. `updated_at` 由应用层更新，不依赖触发器或共享函数。
+3. 若自动建表不可用，也可在 CloudBase 控制台 SQL 执行入口手动执行这段 DDL。
 
-### 7.2 运行单元测试
+### 7.3 运行单元测试
 
 ```bash
 cd /Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/platform
@@ -218,7 +228,7 @@ pnpm test
 4. 查询字段错误归一化
 5. 新增结果为空时的保护性报错
 
-### 7.3 运行在线验证脚本
+### 7.4 运行在线验证脚本
 
 ```bash
 cd /Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/platform
@@ -228,11 +238,12 @@ pnpm verify:cloudbase-pg-sdk
 脚本会执行：
 
 1. 连接校验
-2. 新增记录
-3. 按 ID 查询
-4. 更新状态
-5. 列表查询
-6. 删除记录
+2. 缺表时自动建表
+3. 新增记录
+4. 按 ID 查询
+5. 更新状态
+6. 列表查询
+7. 删除记录
 
 ## 8. 异常处理
 
@@ -244,6 +255,7 @@ pnpm verify:cloudbase-pg-sdk
 4. `DB_OPERATION_FAILED`：其他操作失败
 5. `DB_SDK_INIT_FAILED`：SDK 初始化后未返回可用的 `rdb()` 客户端
 6. `DB_RESOURCE_NOT_FOUND`：目标表或 PostgreSQL 资源端点不存在、未开放或当前凭证无法命中对应资源
+7. `DB_TABLE_BOOTSTRAP_FAILED`：验证表不存在且无法通过 CloudBase 管理端能力自动创建
 
 ## 9. 安全要求
 
@@ -260,11 +272,18 @@ pnpm verify:cloudbase-pg-sdk
 1. `packages/platform` 类型检查通过。
 2. `packages/platform` 单元测试通过，覆盖 CRUD 与关键异常归一化逻辑。
 3. Node 侧运行依赖缺口已修复，新增 `@cloudbase/signature-nodejs` 以保证 `@cloudbase/js-sdk` 在服务端可正常导入。
-4. 经用户确认，当前 CloudBase 环境的 PostgreSQL 服务已真正开通，且可通过 RDB API 访问；当前阻断点为**表尚未创建**。
-5. 使用 `.env.local` 注入真实 `PLATFORM_ENV_ID`、`PLATFORM_REGION`、`PLATFORM_API_KEY`、`PLATFORM_PUBLISHABLE_KEY` 后，在线验证脚本已成功进入真实 CloudBase 请求阶段。
-6. 真实环境返回结果为统一 `404`，当前已确认：
-   - `platform_cloudbase_pg_sdk_checks` 查询返回 `status: 404`
-   - `user_profiles`、`audit_logs`、`background_jobs` 等共享表探测同样返回 `status: 404`
-   - 改用 `PLATFORM_PUBLISHABLE_KEY` 与增加 `public.` schema 前缀后结果仍为 `404`
-7. 因此当前生产前验收结论为：**本地代码链路通过，但 CloudBase PostgreSQL 真库尚未完成建表，暂不满足 CRUD 验收条件**。阻断点已经收敛为“云端表结构未准备完成”。
-8. `.env.local` 中的 `DATABASE_URL` / `DIRECT_DATABASE_URL` 当前仍指向 `127.0.0.1:5432`，但这并不是 CloudBase PostgreSQL SDK 的必需参数；它们仅对应本地直连 Postgres 工具链，不影响 `cloudbase.init(...).rdb()` 这条官方 SDK 访问路径。
+4. 经用户确认，当前 CloudBase 环境的 PostgreSQL 服务已真正开通，且可通过 RDB API 访问。
+5. 当前代码已实现“缺表自动建表”流程：先用 `rdb()` 探测，再在需要时切换到 CloudBase 管理端 `executePGSql` 自动建表。
+6. 使用 `.env.local` 注入真实 `PLATFORM_ENV_ID`、`PLATFORM_REGION`、`PLATFORM_API_KEY`、`PLATFORM_PUBLISHABLE_KEY`、`PLATFORM_SECRET_ID`、`PLATFORM_SECRET_KEY` 后，在线验证脚本已成功进入真实 CloudBase 请求阶段并通过。
+7. 默认验证表 `platform_cloudbase_pg_sdk_checks` 的真库校验结果：
+   - `bootstrap.strategy = existing`
+   - `connection.ok = true`
+   - 新增、按 ID 查询、更新、列表、删除全部成功
+8. 为验证“缺表自动建表”分支，又使用临时表 `platform_cloudbase_pg_sdk_checks_tmp_cf0edd918132` 做了真库回归：
+   - `bootstrap.existed = false`
+   - `bootstrap.created = true`
+   - `bootstrap.strategy = manager-node`
+   - 建表后 CRUD 全流程成功
+   - 测试完成后已执行 `drop table if exists` 清理临时表
+9. 因此当前生产前验收结论为：**CloudBase PostgreSQL SDK 真库接入已通过验收**。连接校验、缺表自动建表、CRUD、错误归一化与本地单元测试均已闭环。
+10. `.env.local` 中的 `DATABASE_URL` / `DIRECT_DATABASE_URL` 当前仍指向 `127.0.0.1:5432`，但这并不是 CloudBase PostgreSQL SDK 的必需参数；它们仅对应本地直连 Postgres 工具链，不影响 `cloudbase.init(...).rdb()` 这条官方 SDK 访问路径。

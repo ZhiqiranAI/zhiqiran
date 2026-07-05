@@ -1,8 +1,10 @@
+import { randomUUID } from "node:crypto";
+
 import {
   assertRelationalOperationResult,
   getPlatformRelationalServerClient,
-  verifyPlatformRelationalConnection,
 } from "./relational-server";
+import { ensurePlatformCloudbasePgSdkCheckTableReady } from "./relational-bootstrap";
 import type {
   PlatformRelationalClient,
   PlatformRelationalStatus,
@@ -76,6 +78,7 @@ export async function createPlatformCloudbasePgSdkCheck(
   const result = await client
     .from<PlatformCloudbasePgSdkCheckRow>(table)
     .insert({
+      id: randomUUID(),
       label: input.label,
       status: input.status ?? "pending",
       payload: input.payload ?? {},
@@ -104,9 +107,9 @@ export async function getPlatformCloudbasePgSdkCheckById(
   const client = getClient(options?.client);
   const result = await client
     .from<PlatformCloudbasePgSdkCheckRow>(table)
+    .select("*")
     .eq("id", id)
-    .limit(1)
-    .select("*");
+    .limit(1);
 
   assertRelationalOperationResult(result, {
     operation: "select",
@@ -131,11 +134,12 @@ export async function listPlatformCloudbasePgSdkChecks(
   const client = getClient(options?.client);
   const baseQuery = client
     .from<PlatformCloudbasePgSdkCheckRow>(table)
+    .select("*")
     .order("created_at", { ascending: false })
     .limit(input?.limit ?? 20);
 
   const query = input?.status ? baseQuery.eq("status", input.status) : baseQuery;
-  const result = await query.select("*");
+  const result = await query;
 
   assertRelationalOperationResult(result, {
     operation: "list",
@@ -165,6 +169,7 @@ export async function updatePlatformCloudbasePgSdkCheck(
       ...(input.label ? { label: input.label } : {}),
       ...(input.status ? { status: input.status } : {}),
       ...(input.payload ? { payload: input.payload } : {}),
+      updated_at: new Date().toISOString(),
     })
     .eq("id", id)
     .select("*");
@@ -211,7 +216,7 @@ export async function runPlatformCloudbasePgSdkCrudVerification(options?: {
   const table = options?.table ?? DEFAULT_TABLE;
   const client = getClient(options?.client);
 
-  const connection = await verifyPlatformRelationalConnection({
+  const { connection, bootstrap } = await ensurePlatformCloudbasePgSdkCheckTableReady({
     table,
     client,
   });
@@ -258,6 +263,7 @@ export async function runPlatformCloudbasePgSdkCrudVerification(options?: {
 
   return {
     verifiedAt: new Date().toISOString(),
+    bootstrap,
     connection,
     created,
     fetched,
