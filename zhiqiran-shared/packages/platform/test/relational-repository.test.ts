@@ -6,6 +6,14 @@ import type {
   PlatformRelationalQueryBuilder,
   PlatformRelationalSelectBuilder,
 } from "../relational-types";
+import {
+  createPlatformCloudbasePgSdkCheck,
+  runPlatformCloudbasePgSdkCrudVerification,
+} from "../relational-repository";
+import {
+  assertRelationalOperationResult,
+  verifyPlatformRelationalConnection,
+} from "../relational-server";
 
 const queue: Array<PlatformRelationalOperationResult<any>> = [];
 
@@ -152,10 +160,6 @@ describe("platform relational repository", () => {
       error: null,
     });
 
-    const { runPlatformCloudbasePgSdkCrudVerification } = await import(
-      "../relational-repository"
-    );
-
     const report = await runPlatformCloudbasePgSdkCrudVerification({ client });
 
     expect(report.bootstrap).toEqual({
@@ -176,8 +180,6 @@ describe("platform relational repository", () => {
   });
 
   it("throws a normalized permission error when the SDK reports authorization failure", async () => {
-    const { assertRelationalOperationResult } = await import("../relational-server");
-
     try {
       assertRelationalOperationResult(
         {
@@ -211,8 +213,6 @@ describe("platform relational repository", () => {
       },
     });
 
-    const { verifyPlatformRelationalConnection } = await import("../relational-server");
-
     await expect(
       verifyPlatformRelationalConnection({ client }),
     ).rejects.toMatchObject({
@@ -224,8 +224,6 @@ describe("platform relational repository", () => {
   });
 
   it("throws a normalized invalid-query error when the SDK reports malformed fields", async () => {
-    const { assertRelationalOperationResult } = await import("../relational-server");
-
     try {
       assertRelationalOperationResult(
         {
@@ -251,8 +249,6 @@ describe("platform relational repository", () => {
   });
 
   it("throws a resource-not-found error when the SDK returns top-level 404 status", async () => {
-    const { assertRelationalOperationResult } = await import("../relational-server");
-
     try {
       assertRelationalOperationResult(
         {
@@ -283,10 +279,6 @@ describe("platform relational repository", () => {
       data: [],
       error: null,
     });
-
-    const { createPlatformCloudbasePgSdkCheck } = await import(
-      "../relational-repository"
-    );
 
     await expect(
       createPlatformCloudbasePgSdkCheck(
