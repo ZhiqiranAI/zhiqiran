@@ -48,6 +48,18 @@ jobs:
             pnpm-lock.yaml
             zhiqiran-components/pnpm-lock.yaml
 
+      - name: Diagnose lockfile snapshot
+        run: |
+          echo "Checked out commit: $GITHUB_SHA"
+          git rev-parse HEAD
+          echo ""
+          echo "platform package specifiers in pnpm-lock.yaml:"
+          awk '
+            /^  zhiqiran-shared\/packages\/platform:$/ { in_block=1 }
+            in_block { print }
+            in_block && /^  zhiqiran-shared\/packages\/runtime-session:$/ { exit }
+          ' pnpm-lock.yaml
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
