@@ -44,7 +44,7 @@ zhiqiranai/
 
 说明：
 
-- 第一阶段不调整 `zhiqishu` 已上线 SQL 的文件名，避免影响 `schema_migrations` 中的 `namespace:fileName` 记录。
+- 当前应用层 SQL 尚未上线，可在首轮改造中同步完成目录迁移、文件名规范化与 namespace 收敛。
 - `zhiqiwen` 先建立目录与 README，占位统一迁移边界；待业务表结构冻结后再补齐 SQL。
 - 共享底座仍由 `@zhiqiran/db-schema` 单独维护，不迁入 `apps/api`。
 
@@ -273,13 +273,17 @@ zhiqiranai/
 
 1. 将 `apps/zhiqishu/migrations/*.sql` 迁入 `apps/api/migrations/apps/zhiqishu/`
 2. 将 `apps/zhiqishu/migrations/compensations/README.md` 迁入 `apps/api/migrations/compensations/zhiqishu/`
-3. 保持文件名不变
-4. 第一阶段保持原 namespace `@zhiqiranai/zhiqishu` 也可接受；若切到新 namespace，必须做历史记录映射
+3. 同步将文件名收敛为统一编号规范，保留现有语义前缀，例如：
+   - `001_zhiqishu_conversation_core.sql`
+   - `002_zhiqishu_validation_reports.sql`
+4. 同步切换到新 namespace：
+   - `@zhiqiran/api/zhiqishu`
+   - `@zhiqiran/api/zhiqishu-compensation`
 
 推荐策略：
 
-- 第一期仅迁目录与执行入口，不改已执行文件名
-- 若生产环境已执行过这些 SQL，建议第一期同时保留旧 namespace，待后续专门处理 namespace 收敛
+- 由于当前 SQL 尚未上线，建议在第一期一次性完成目录、脚本、文件名和 namespace 的统一收敛
+- 收敛后立即以新命令和新目录作为唯一权威入口，避免后续再做二次迁移
 
 ### 阶段三：切换根级命令与文档
 
@@ -302,14 +306,14 @@ zhiqiranai/
 
 风险来源：
 
-- 修改 SQL 文件名
-- 修改 namespace
-- 同时修改文件名与 namespace
+- 后续在已经执行过迁移之后再次修改 SQL 文件名
+- 后续在已经执行过迁移之后再次修改 namespace
+- 在迁移体系稳定后重复搬迁目录或调整命名约定
 
 规避策略：
 
-- 已上线 SQL 在第一阶段不改文件名
-- 已上线 SQL 在第一阶段不改 namespace，或先补 `schema_migrations` 映射迁移
+- 由于当前 SQL 尚未上线，本次改造可以直接采用最终文件名与最终 namespace
+- 从本次改造完成开始，将 `apps/api/migrations/**` 与新 namespace 视为唯一正式口径，后续不再重复改名
 
 ### 8.2 根命令与真实执行器不一致
 
