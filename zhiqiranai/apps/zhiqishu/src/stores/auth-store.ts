@@ -60,9 +60,9 @@ function normalizeSession(
       ? input.role
       : input.role === 'parent'
         ? input.role
-      : input.authenticated
-        ? 'student'
-        : null
+        : input.authenticated
+          ? 'student'
+          : null
   const authProvider =
     input.authProvider === 'platform-adapter' ||
     input.authProvider === 'zhiqiran_auth' ||
@@ -71,8 +71,7 @@ function normalizeSession(
       : 'zhiqiran_auth'
 
   return {
-    sessionId:
-      typeof input.sessionId === 'string' ? input.sessionId : null,
+    sessionId: typeof input.sessionId === 'string' ? input.sessionId : null,
     authenticated: input.authenticated,
     userId: input.userId,
     email: input.email,
