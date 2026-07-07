@@ -29,7 +29,7 @@ pnpm dev
 
 `pnpm dev` 在启动前会自动执行根环境检查；如果缺少根目录 `.env.local`，命令会直接提示并中止。
 
-根级 `dev / build / check / test / clean / migrations:*:<app>` 统一通过 `scripts/app-script-targets.mjs` 中的一份应用注册表解析目标信息，不再在多个运行器里重复维护 app metadata。
+根级 `dev / build / check / test / clean` 统一通过仓库根命令协调执行；数据库迁移统一收口为 shared 层 `db-schema:migrations:*` 与应用层 `db:migrations:*:api` 两套入口。
 
 ## Monorepo 开发启动
 
@@ -60,9 +60,9 @@ pnpm test:api
 - `pnpm test`：按顺序执行定义了 `test` 脚本的工作区测试
 - `pnpm test:api` / `pnpm test:zhiqishu` / `pnpm test:www`：只执行对应 app 的 `test`
 - `pnpm clean`：统一清理根目录 `.turbo`、各 app 的 `.output` / `.turbo` / `node_modules/.nitro` / `node_modules/.vite`，以及 `packages/ui/dist`
-- `pnpm migrations:status:zhiqishu` / `pnpm migrations:apply:zhiqishu`：从根目录直接执行 `zhiqishu` 业务迁移
-- `pnpm migrations:compensate:zhiqishu` / `pnpm migrations:drill:zhiqishu`：从根目录直接执行 `zhiqishu` 补偿与演练迁移
-- `pnpm migrations:*:zhiqiwen`：已预留 `zhiqiwen` 同风格入口，待 `apps/zhiqiwen` 补齐 `package.json` 和迁移脚本后启用
+- `pnpm db-schema:migrations:status` / `pnpm db-schema:migrations:apply`：执行 shared 底座迁移
+- `pnpm db:migrations:status:api` / `pnpm db:migrations:apply:api`：执行 `apps/api` 持有的应用层迁移
+- `pnpm db:migrations:compensate:api` / `pnpm db:migrations:drill:api`：执行 `apps/api` 的补偿迁移与演练检查
 
 ## 常用命令
 
@@ -79,9 +79,11 @@ pnpm check:api
 pnpm test
 pnpm test:api
 pnpm clean
-pnpm migrations:status:zhiqishu
-pnpm migrations:apply:zhiqishu -- --dry-run
-pnpm migrations:status:zhiqiwen
+pnpm db:migrations:status:api -- --scope zhiqishu
+pnpm db:migrations:apply:api -- --scope zhiqishu --dry-run
+pnpm db:migrations:status:api -- --scope zhiqiwen
+pnpm db:migrations:drill:api -- --scope all
+pnpm db:migrations:compensate:api -- --scope zhiqishu --dry-run
 pnpm db-schema:migrations:status
 pnpm db-schema:migrations:apply -- --dry-run
 ```
@@ -90,3 +92,4 @@ pnpm db-schema:migrations:apply -- --dry-run
 
 - 核心业务基座总结：`docs/core-foundation-summary.md`
 - 迁移脚本操作手册：`docs/core-migrations.md`
+- 迁移治理规范：`docs/database-migration-governance.md`

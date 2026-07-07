@@ -14,7 +14,12 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check": "prettier --check . && pnpm lint && pnpm typecheck",
-    "format": "prettier --write . && eslint --fix"
+    "format": "prettier --write . && eslint --fix",
+    "db:migrations": "pnpm db:migrations:status -- --scope all",
+    "db:migrations:status": "tsx scripts/migrations/status.ts",
+    "db:migrations:apply": "tsx scripts/migrations/apply.ts",
+    "db:migrations:compensate": "tsx scripts/migrations/compensate.ts",
+    "db:migrations:drill": "tsx scripts/migrations/drill.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "latest",
@@ -44,6 +49,7 @@
     "eslint": "^10.4.1",
     "jsdom": "^28.1.0",
     "prettier": "^3.8.1",
+    "tsx": "^4.20.6",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
     "vitest": "^4.1.5"

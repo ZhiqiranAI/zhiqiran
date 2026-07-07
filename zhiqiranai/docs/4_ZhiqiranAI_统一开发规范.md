@@ -241,6 +241,8 @@ apps/api/
 
 数据库配置默认采用以下变量：
 
+说明：以下 `DATABASE_URL` / `DIRECT_DATABASE_URL` 表示 PostgreSQL 兼容连接串，适用于共享仓储、仓库内迁移 CLI 与直连 PostgreSQL 的工具链；如果采用 CloudBase PostgreSQL SDK，则应使用独立的 `PLATFORM_*` / CloudBase 官方鉴权参数，不把这两套口径混用。
+
 | 配置项 | 说明 |
 | --- | --- |
 | `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |

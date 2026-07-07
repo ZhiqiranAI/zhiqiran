@@ -1,6 +1,6 @@
 # zhiqishu compensation sql
 
-`apps/zhiqishu/migrations/compensations` 用于承载发布后发现数据问题时的前向补偿 SQL。
+`apps/api/migrations/compensations/zhiqishu` 用于承载发布后发现数据问题时的前向补偿 SQL。
 
 ## 使用原则
 
@@ -16,8 +16,8 @@
 ## 执行命令
 
 ```bash
-pnpm migrations:compensate -- --dry-run
-pnpm migrations:compensate
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai db:migrations:compensate:api -- --scope zhiqishu --dry-run
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai db:migrations:compensate:api -- --scope zhiqishu
 ```
 
 ## 与回滚的关系

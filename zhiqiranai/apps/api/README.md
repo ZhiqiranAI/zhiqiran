@@ -24,6 +24,32 @@ pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api install
 pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api dev
 ```
 
+## 数据库迁移
+
+`apps/api` 统一承载应用层私有数据库迁移：
+
+- `apps/api/migrations/apps/zhiqishu`
+- `apps/api/migrations/apps/zhiqiwen`
+- `apps/api/migrations/compensations/zhiqishu`
+- `apps/api/migrations/compensations/zhiqiwen`
+
+共享底座迁移仍保留在 `../zhiqiran-shared/packages/db-schema/migrations`。
+
+推荐从 `zhiqiranai` 根目录执行：
+
+```bash
+pnpm db-schema:migrations:status
+pnpm db-schema:migrations:apply -- --dry-run
+pnpm db:migrations:status:api -- --scope zhiqishu
+pnpm db:migrations:apply:api -- --scope zhiqishu --dry-run
+pnpm db:migrations:status:api -- --scope zhiqiwen
+pnpm db:migrations:drill:api -- --scope all
+```
+
+`apps/zhiqishu` 与其他前端应用不再保留本地迁移脚本，应用层迁移统一由 `apps/api` 持有。
+
 ## 关键文档
 
 - `docs/1 API 统一后端工程开发方案.md`
+- `../docs/core-migrations.md`
+- `../docs/database-migration-governance.md`

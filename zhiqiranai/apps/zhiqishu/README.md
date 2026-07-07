@@ -33,25 +33,19 @@ pnpm test
 
 ## Migrations
 
-This app keeps its private SQL migrations in `./migrations`.
+This app no longer owns a local migration runner.
 
 Recommended entrypoint:
 
 ```bash
-pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai migrations:status:zhiqishu
-pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai migrations:apply:zhiqishu -- --dry-run
-pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai migrations:apply:zhiqishu
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai db:migrations:status:api -- --scope zhiqishu
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai db:migrations:apply:api -- --scope zhiqishu --dry-run
+pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai db:migrations:apply:api -- --scope zhiqishu
 ```
 
-You can still run the app-local commands below when working inside `apps/zhiqishu`:
+The actual SQL files live under `apps/api/migrations/apps/zhiqishu`, and the root commands call the unified API migration runner directly.
 
-```bash
-pnpm migrations:status
-pnpm migrations:apply -- --dry-run
-pnpm migrations:apply
-```
-
-The default namespace is `@zhiqiranai/zhiqishu`, and the scripts read `DATABASE_URL` from the workspace root environment files by default.
+The namespace is now `@zhiqiran/api/zhiqishu`, and the scripts read `DATABASE_URL` from the workspace root environment files by default.
 
 ## Styling
 

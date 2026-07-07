@@ -53,7 +53,7 @@ packages/ui/
   - `background_jobs`
 - 已同步迁移共享迁移脚本与共享 seed 数据
 
-> 基座侧统一通过 `DATABASE_URL / DIRECT_DATABASE_URL` 和共享迁移脚本接入，以保证各业务线数据库结构与权限口径一致。底层数据库可按环境使用 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，但业务层只依赖 PostgreSQL 通用能力。
+> 基座侧统一通过 `DATABASE_URL / DIRECT_DATABASE_URL` 和共享迁移脚本接入，以保证各业务线数据库结构与权限口径一致。这里的 `DATABASE_URL / DIRECT_DATABASE_URL` 指向 PostgreSQL 兼容连接串，用于共享仓储与迁移 CLI；底层数据库可按环境使用 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，但这不等同于 CloudBase PostgreSQL SDK 的 `cloudbase.init(...).rdb()` 访问参数体系，业务层只依赖 PostgreSQL 通用能力。
 
 ## 4. 统一观测能力
 
@@ -82,6 +82,7 @@ packages/ui/
 
 ### Auth / PostgreSQL / Storage
 
+- `DATABASE_URL` / `DIRECT_DATABASE_URL` 仅表示 PostgreSQL 兼容连接串，主要供共享仓储与迁移脚本使用；如走 CloudBase PostgreSQL SDK，则另有独立的 `PLATFORM_*` 配置口径
 - `AUTH_PROVIDER`
 - `AUTH_BASE_URL`
 - `AUTH_API_BASE_URL`

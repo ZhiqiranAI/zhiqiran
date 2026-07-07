@@ -125,4 +125,4 @@
 
 - 共享表与业务表边界已冻结。
 - block 类型与对象存储目录已冻结。
-- 第二阶段可直接开始编写 `apps/zhiqishu/migrations` 下的业务迁移脚本。
+- 第二阶段可直接开始编写 `apps/api/migrations/apps/zhiqishu` 下的业务迁移脚本。

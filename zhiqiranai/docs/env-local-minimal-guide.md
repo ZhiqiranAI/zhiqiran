@@ -2,7 +2,7 @@
 
 本文档说明如何在 `zhiqiranai` 根目录创建一份“最小可运行”的 `.env.local`，用于本地启动和验证共享基座能力。
 
-`apps/api`、`apps/zhiqishu`、`apps/www` 以及 `apps/zhiqishu/scripts/migrations/*` 脚本统一读取这份根目录环境文件，不再在各自子目录维护独立环境模板。
+`apps/api`、`apps/zhiqishu`、`apps/www` 以及根目录数据库迁移命令统一读取这份根目录环境文件，不再在各自子目录维护独立环境模板。
 
 本文已按当前统一口径更新为：
 
@@ -79,6 +79,8 @@ AUTH_ALLOWED_RETURN_TO_ORIGINS=http://localhost:3000,http://localhost:3001,http:
 ### 2.3 PostgreSQL
 
 关系型数据库统一使用 PostgreSQL 兼容能力，允许按环境选择 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`。
+
+这里的 `DATABASE_URL` / `DIRECT_DATABASE_URL` 是 PostgreSQL 兼容连接串，供仓库内共享仓储、迁移脚本和直连 PostgreSQL 工具链使用；如果当前场景采用 CloudBase PostgreSQL SDK，则需改用独立的 CloudBase / `PLATFORM_*` 配置，不把两条链路混写。
 
 ```env
 DB_PROVIDER=aliyun_pg

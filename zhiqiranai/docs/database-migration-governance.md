@@ -195,7 +195,7 @@ pnpm db:migrations:drill:api -- --scope all
 - `--scope zhiqishu`
 - `--scope zhiqiwen`
 - `--scope all`
-- `--database-url`
+- `--database-url`：仅用于迁移 CLI 覆盖直连 PostgreSQL 数据源，不对应 CloudBase PostgreSQL SDK 的 `rdb()` 访问参数
 - `--dry-run`
 
 限制：
@@ -265,15 +265,21 @@ pnpm db:migrations:apply:api -- --scope zhiqishu
 - 切换 namespace
 - 引入新的补偿流程
 
-## 11. 历史兼容原则
+## 11. 当前落地状态
 
-从旧结构迁移到新结构时，遵循以下原则：
+当前仓库已完成以下迁移治理收口：
 
-- 第一阶段优先迁目录和执行入口
-- 已上线 SQL 文件名保持不变
-- 已上线 namespace 保持不变，或单独设计记录迁移
-- 在兼容期内保留旧命令作为转发别名
-- 验证完成后再删除 `apps/zhiqishu` 下旧迁移目录和脚本
+- `apps/zhiqishu/migrations/**` 已迁入 `apps/api/migrations/**`
+- `apps/zhiqishu` 本地迁移脚本已删除
+- 应用层迁移 namespace 已统一为 `@zhiqiran/api/*`
+- 根目录仅保留 `db:migrations:*:api` 作为应用层迁移入口
+- 共享层与应用层迁移职责边界已经固定
+
+后续维护要求：
+
+- 不再恢复 `apps/zhiqishu` 或其他前端应用的本地迁移脚本
+- 不再新增 `migrations:*:*` 这类按业务 app 暴露的根级兼容别名
+- 如需调整 namespace 或目录结构，必须先补充正式迁移方案与风险评估
 
 ## 12. 验收标准
 
@@ -282,5 +288,6 @@ pnpm db:migrations:apply:api -- --scope zhiqishu
 - shared 层迁移仅保留在 `../zhiqiran-shared/packages/db-schema`
 - 应用层迁移仅保留在 `apps/api/migrations/apps`
 - 根级命令与真实执行器口径一致
+- 根目录仅保留 `db:migrations:*:api` 作为应用层迁移入口
 - `README.md`、`docs/core-migrations.md`、`apps/api/README.md` 与本规范一致
 - 团队成员能够仅通过 shared 包和 `apps/api` 完成所有数据库迁移操作
