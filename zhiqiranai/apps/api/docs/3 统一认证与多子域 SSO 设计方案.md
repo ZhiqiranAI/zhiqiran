@@ -134,7 +134,7 @@ src/
 
 | Host               | Path          | 作用                                         |
 | ------------------ | ------------- | -------------------------------------------- |
-| `auth.zhiqiran.ai` | `/login`      | 登录页，支持邮箱/密码登录与未来扩展登录方式  |
+| `auth.zhiqiran.ai` | `/login`      | 登录页，支持账号/密码登录与未来扩展登录方式  |
 | `auth.zhiqiran.ai` | `/callback`   | 浏览器回跳承接页，完成 `returnTo` 验签与跳转 |
 | `auth.zhiqiran.ai` | `/logout`     | 统一退出页                                   |
 | `auth.zhiqiran.ai` | `/logged-out` | 退出完成页                                   |
@@ -143,7 +143,7 @@ src/
 
 | Host               | Path                 | 方法           | 作用                                              |
 | ------------------ | -------------------- | -------------- | ------------------------------------------------- |
-| `auth.zhiqiran.ai` | `/api/auth/login`    | `POST`         | 校验邮箱/密码，创建会话，签发 Cookie              |
+| `auth.zhiqiran.ai` | `/api/auth/login`    | `POST`         | 校验账号/密码，创建会话，签发 Cookie              |
 | `auth.zhiqiran.ai` | `/api/auth/callback` | `GET` / `POST` | 承接未来手机号、机构账号、校园账号或外部 IdP 回调 |
 | `auth.zhiqiran.ai` | `/api/auth/session`  | `GET`          | 返回当前会话摘要                                  |
 | `auth.zhiqiran.ai` | `/api/auth/refresh`  | `POST`         | 静默续期或刷新短期令牌                            |
@@ -331,7 +331,7 @@ sequenceDiagram
   APP-->>B: 302 到 auth.zhiqiran.ai/login?returnTo=当前URL
   B->>AUTH: GET /login?returnTo=当前URL
   AUTH-->>B: 返回登录页
-  U->>B: 输入邮箱/密码
+  U->>B: 输入账号/密码
   B->>AUTH: POST /api/auth/login
   AUTH->>STORE: 校验账号并创建会话
   STORE-->>AUTH: 返回 sessionId / expiresAt
@@ -463,7 +463,7 @@ AUTH_ALLOWED_RETURN_TO_ORIGINS=https://www.zhiqiran.ai,https://shu.zhiqiran.ai,h
 ### 10.3 第三阶段
 
 1. 增加 `refresh`、多端会话管理与单点登出增强能力。
-2. 支持手机号、机构账号、校园账号等扩展登录方式。
+2. 支持手机验证码登录、微信登录等扩展登录方式。
 3. 增加统一账号安全策略，如设备管理、风控审计与异常登录告警。
 
 ---

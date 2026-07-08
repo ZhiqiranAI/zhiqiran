@@ -29,11 +29,11 @@ function LoginPage() {
       <form method="post" action="/api/auth/login">
         <input type="hidden" name="returnTo" value={search.returnTo} />
         <label style={{ display: "block", marginBottom: "12px" }}>
-          <span>邮箱</span>
+          <span>账号</span>
           <input
-            name="email"
-            type="email"
-            defaultValue="demo@zhiqiran.ai"
+            name="username"
+            type="text"
+            defaultValue=""
             style={{
               display: "block",
               width: "100%",

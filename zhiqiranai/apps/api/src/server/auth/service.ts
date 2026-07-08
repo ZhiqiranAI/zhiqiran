@@ -94,7 +94,7 @@ export async function loginWithPassword(input: {
     throw new AppError({
       status: 401,
       code: "API_AUTH_INVALID_CREDENTIALS",
-      message: "邮箱或密码不正确。",
+      message: "账号或密码不正确。",
     });
   }
 

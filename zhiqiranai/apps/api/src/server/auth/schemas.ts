@@ -3,7 +3,7 @@ import { z } from "zod";
 const returnToSchema = z.string().trim().max(2048).optional();
 
 export const loginInputSchema = z.object({
-  email: z.string().trim().email("请输入合法的邮箱地址。"),
+  username: z.string().trim().min(1, "请输入账号。"),
   password: z.string().min(1, "请输入密码。"),
   returnTo: returnToSchema,
 });
