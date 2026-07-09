@@ -1,0 +1,84 @@
+import { z } from "zod";
+
+const returnToSchema = z.string().trim().max(2048).optional();
+
+export const loginInputSchema = z.object({
+  username: z.string().trim().min(1, "请输入账号。"),
+  password: z.string().min(1, "请输入密码。"),
+  returnTo: returnToSchema,
+});
+
+export const logoutInputSchema = z.object({
+  returnTo: returnToSchema,
+});
+
+export const refreshInputSchema = z.object({
+  returnTo: returnToSchema,
+});
+
+export const callbackInputSchema = z.object({
+  returnTo: returnToSchema,
+  code: z.string().trim().optional(),
+  state: z.string().trim().optional(),
+});
+
+function formDataToObject(formData: FormData) {
+  return Object.fromEntries(
+    Array.from(formData.entries()).map(([key, value]) => [key, String(value)]),
+  );
+}
+
+async function readRequestBody(request: Request) {
+  const contentType = request.headers.get("content-type") ?? "";
+
+  if (contentType.includes("application/json")) {
+    return (await request.json()) as Record<string, unknown>;
+  }
+
+  if (
+    contentType.includes("application/x-www-form-urlencoded") ||
+    contentType.includes("multipart/form-data")
+  ) {
+    return formDataToObject(await request.formData());
+  }
+
+  return {};
+}
+
+export async function parseLoginInput(request: Request) {
+  return loginInputSchema.parse(await readRequestBody(request));
+}
+
+export async function parseLogoutInput(request: Request) {
+  const body = await readRequestBody(request);
+  const url = new URL(request.url);
+
+  return logoutInputSchema.parse({
+    returnTo:
+      (body.returnTo as string | undefined) ??
+      url.searchParams.get("returnTo") ??
+      undefined,
+  });
+}
+
+export async function parseRefreshInput(request: Request) {
+  const body = await readRequestBody(request);
+  const url = new URL(request.url);
+
+  return refreshInputSchema.parse({
+    returnTo:
+      (body.returnTo as string | undefined) ??
+      url.searchParams.get("returnTo") ??
+      undefined,
+  });
+}
+
+export function parseCallbackInput(request: Request) {
+  const url = new URL(request.url);
+
+  return callbackInputSchema.parse({
+    returnTo: url.searchParams.get("returnTo") ?? undefined,
+    code: url.searchParams.get("code") ?? undefined,
+    state: url.searchParams.get("state") ?? undefined,
+  });
+}

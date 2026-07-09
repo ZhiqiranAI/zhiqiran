@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eef4ff;
+  --foreground: #12213f;
+  --surface: rgba(240, 246, 255, 0.82);
+  --surface-alt: #dbe7ff;
+  --surface-glass: rgba(243, 248, 255, 0.8);
+  --surface-raised: rgba(255, 255, 255, 0.78);
+  --surface-raised-strong: rgba(255, 255, 255, 0.92);
+  --surface-raised-soft: rgba(239, 245, 255, 0.92);
+  --panel-top: rgba(251, 253, 255, 0.98);
+  --panel-bottom: rgba(227, 238, 255, 0.98);
+  --ink: #102542;
+  --muted-ink: #587096;
+  --fill-strong: #173a72;
+  --on-fill-strong: #eff6ff;
+  --accent: #5aa2ff;
+  --accent-strong: #2459d6;
+  --accent-soft: rgba(90, 162, 255, 0.18);
+  --warm: #8fcaff;
+  --border-soft: rgba(16, 37, 66, 0.1);
+  --border-strong: rgba(28, 70, 140, 0.18);
+  --shadow-color: rgba(18, 34, 71, 0.12);
+  --blob-first: rgba(90, 162, 255, 0.36);
+  --blob-second: rgba(116, 150, 255, 0.34);
+  --blob-third: rgba(56, 189, 248, 0.22);
+  --font-body: "PingFang SC", "Noto Serif SC", "Source Han Sans SC", sans-serif;
+  --font-display: "STSong", "Songti SC", "Noto Serif SC", serif;
+}
+
+.dark {
+  --background: #061121;
+  --foreground: #e8efff;
+  --surface: rgba(9, 20, 41, 0.74);
+  --surface-alt: #102a50;
+  --surface-glass: rgba(8, 18, 36, 0.72);
+  --surface-raised: rgba(16, 32, 58, 0.82);
+  --surface-raised-strong: rgba(19, 39, 72, 0.92);
+  --surface-raised-soft: rgba(15, 31, 56, 0.9);
+  --panel-top: rgba(10, 22, 43, 0.96);
+  --panel-bottom: rgba(13, 31, 61, 0.98);
+  --ink: #edf4ff;
+  --muted-ink: #97aed5;
+  --fill-strong: #1b4d97;
+  --on-fill-strong: #eff6ff;
+  --accent: #79b5ff;
+  --accent-strong: #b8d6ff;
+  --accent-soft: rgba(121, 181, 255, 0.18);
+  --warm: #8bcaff;
+  --border-soft: rgba(217, 231, 255, 0.1);
+  --border-strong: rgba(173, 206, 255, 0.2);
+  --shadow-color: rgba(0, 0, 0, 0.32);
+  --blob-first: rgba(52, 136, 255, 0.28);
+  --blob-second: rgba(110, 129, 255, 0.26);
+  --blob-third: rgba(56, 189, 248, 0.16);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-serif-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(16, 37, 66, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 37, 66, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 90%);
+}
+
+.hero-glow {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 42%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+.hero-glow-secondary {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--blob-second) 65%, transparent) 0%,
+    transparent 74%
+  );
+}
+
+@keyframes pop-blob {
+  0% {
+    transform: scale(1);
+  }
+
+  33% {
+    transform: scale(1.18);
+  }
+
+  66% {
+    transform: scale(0.84);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.blob-pop {
+  animation: pop-blob 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

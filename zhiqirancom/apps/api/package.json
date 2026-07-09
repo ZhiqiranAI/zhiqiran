@@ -1,0 +1,57 @@
+{
+  "name": "@zhiqiran/api",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3010",
+    "build": "vite build",
+    "preview": "vite preview --port 3010",
+    "start": "node .output/server/index.mjs",
+    "test": "vitest run --passWithNoTests",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "check": "prettier --check . && pnpm lint && pnpm typecheck",
+    "format": "prettier --write . && eslint --fix",
+    "db:migrations": "pnpm db:migrations:status -- --scope all",
+    "db:migrations:status": "tsx scripts/migrations/status.ts",
+    "db:migrations:apply": "tsx scripts/migrations/apply.ts",
+    "db:migrations:compensate": "tsx scripts/migrations/compensate.ts",
+    "db:migrations:drill": "tsx scripts/migrations/drill.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "latest",
+    "@tanstack/react-start": "latest",
+    "@tanstack/router-plugin": "^1.132.0",
+    "@zhiqiran/auth": "workspace:*",
+    "@zhiqiran/platform": "workspace:*",
+    "@zhiqiran/db": "workspace:*",
+    "@zhiqiran/db-schema": "workspace:*",
+    "@zhiqiran/export": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/types": "workspace:*",
+    "@zhiqiran/upload": "workspace:*",
+    "@zhiqiran/utils": "workspace:*",
+    "@zhiqiran/validation": "workspace:*",
+    "nitro": "npm:nitro-nightly@latest",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tanstack/eslint-config": "latest",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.4.1",
+    "jsdom": "^28.1.0",
+    "prettier": "^3.8.1",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.5"
+  }
+}

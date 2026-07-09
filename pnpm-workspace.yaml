@@ -2,7 +2,14 @@ packages:
   - zhiqiran-shared/packages/*
   - zhiqiranai/apps/*
   - zhiqiranai/packages/*
+  - zhiqirancom/apps/*
+  - zhiqirancom/packages/*
   - ideatone/apps/*
   - ideatone/packages/*
   - zhiqiran-components/packages/*/*
   - zhiqiran-components/demos/*
+allowBuilds:
+  core-js-pure: set this to true or false
+  esbuild: set this to true or false
+  sharp: set this to true or false
+  unrs-resolver: set this to true or false
