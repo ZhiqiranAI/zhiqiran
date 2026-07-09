@@ -9,6 +9,46 @@ vi.mock("@/components/animations/scroll-reveal", () => ({
   ScrollReveal: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 
+vi.mock("@/components/ui/animated-border-trail", () => ({
+  AnimatedBorderTrail: ({ children }: { children: ReactNode }) => (
+    <div data-testid="animated-border-trail">{children}</div>
+  ),
+}));
+
+vi.mock("@/components/ui/section-heading", () => ({
+  SectionHeading: ({
+    title,
+    description,
+  }: {
+    title: string;
+    description?: string;
+  }) => (
+    <section data-testid="section-heading">
+      <h2>{title}</h2>
+      {description ? <p>{description}</p> : null}
+    </section>
+  ),
+}));
+
+vi.mock("@/lib/site-content", () => ({
+  subjects: [
+    {
+      name: "知其数",
+      english: "Math",
+      tagline: "用可视化方式讲清楚数学推导。",
+      state: "Available",
+      icon: () => <svg aria-hidden="true" />,
+    },
+  ],
+  subjectProfiles: [
+    {
+      name: "知其数",
+      summary: "聚焦数学表达与可视化讲解。",
+      details: ["公式演示"],
+    },
+  ],
+}));
+
 describe("ProductsPage", () => {
   it("renders the product matrix and subject cards", () => {
     render(<ProductsPage />);
@@ -35,5 +75,6 @@ describe("ProductsPage", () => {
     ).toBeInTheDocument();
 
     expect(screen.getByText("公式演示")).toBeInTheDocument();
+    expect(screen.getByTestId("animated-border-trail")).toBeInTheDocument();
   });
 });
