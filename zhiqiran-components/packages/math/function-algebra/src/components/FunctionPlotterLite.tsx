@@ -338,7 +338,7 @@ export function FunctionPlotterLite({
     <div
       style={{
         border: "1px solid rgba(15, 23, 42, 0.06)",
-        borderRadius: 28,
+        borderRadius: 8,
         background: "linear-gradient(180deg, #f8f7f3 0%, #f4f3ef 100%)",
         padding: 24,
         color: "#111827",
@@ -365,10 +365,10 @@ export function FunctionPlotterLite({
               textAlign: "center",
             }}
           >
-            {title}
+            {title === "function_plotter_lite" ? "函数绘图板" : title}
           </div>
           <div style={{ marginTop: 8, fontSize: 14, color: "#6b7280", textAlign: "center" }}>
-            xRange: [{xRange[0]}, {xRange[1]}] | yRange: [{yRange[0]}, {yRange[1]}]
+            x 轴范围 [{xRange[0]}, {xRange[1]}] | y 轴范围 [{yRange[0]}, {yRange[1]}]
           </div>
         </div>
         {showLegend && (
@@ -383,12 +383,13 @@ export function FunctionPlotterLite({
                     alignItems: "center",
                     gap: 8,
                     padding: "8px 10px",
-                    borderRadius: 999,
+                  borderRadius: 6,
                     background: "rgba(255,255,255,0.82)",
                     fontSize: 13,
+                  border: "1px solid rgba(15, 23, 42, 0.08)",
                   }}
                 >
-                  <span style={{ width: 10, height: 10, borderRadius: 999, background: item.color }} />
+                  <span style={{ width: 10, height: 10, borderRadius: 2, background: item.color }} />
                   {item.label ?? item.expr}
                 </span>
               ))}
@@ -417,7 +418,7 @@ export function FunctionPlotterLite({
         style={{
           width: "100%",
           height: "auto",
-          borderRadius: 24,
+          borderRadius: 8,
           boxShadow: "none",
           border: "1px solid rgba(15, 23, 42, 0.06)",
         }}
@@ -447,11 +448,11 @@ export function FunctionPlotterLite({
           marginTop: 18,
         }}
       >
-        <div style={{ padding: 14, borderRadius: 18, background: "rgba(255,255,255,0.72)" }}>
+        <div style={{ padding: 14, borderRadius: 6, background: "rgba(255,255,255,0.72)", border: "1px solid rgba(15, 23, 42, 0.08)" }}>
           <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 6 }}>关联滑块</div>
           <div style={{ fontSize: 14, color: "#111827" }}>{sliderValueText}</div>
         </div>
-        <div style={{ padding: 14, borderRadius: 18, background: "rgba(255,255,255,0.72)" }}>
+        <div style={{ padding: 14, borderRadius: 6, background: "rgba(255,255,255,0.72)", border: "1px solid rgba(15, 23, 42, 0.08)" }}>
           <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 6 }}>值域提示</div>
           <div style={{ fontSize: 14, color: "#111827" }}>{rangeHintText}</div>
         </div>

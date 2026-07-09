@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-23T11:56:41.000Z",
+  "generatedAt": "2026-07-08T04:46:00.966Z",
   "packageCount": 32,
   "packages": [
     {
@@ -31,13 +31,22 @@
       "version": "0.1.0",
       "directory": "packages/teaching/component-kit",
       "exports": [
-        "."
+        ".",
+        "./memory"
       ]
     },
     {
       "name": "@zhiqiran/course-config",
       "version": "0.1.0",
       "directory": "packages/teaching/course-config",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/demo-playground",
+      "version": "0.1.0",
+      "directory": "demos/playground",
       "exports": [
         "."
       ]
@@ -54,14 +63,6 @@
       "name": "@zhiqiran/equation-building-question",
       "version": "0.1.0",
       "directory": "packages/questions/equation-building-question",
-      "exports": [
-        "."
-      ]
-    },
-    {
-      "name": "@zhiqiran/demo-playground",
-      "version": "0.1.0",
-      "directory": "demos/playground",
       "exports": [
         "."
       ]
@@ -99,14 +100,6 @@
       ]
     },
     {
-      "name": "@zhiqiran/function-algebra",
-      "version": "0.1.0",
-      "directory": "packages/math/function-algebra",
-      "exports": [
-        "."
-      ]
-    },
-    {
       "name": "@zhiqiran/fraction-building-question",
       "version": "0.1.0",
       "directory": "packages/questions/fraction-building-question",
@@ -123,9 +116,9 @@
       ]
     },
     {
-      "name": "@zhiqiran/geometry-lab",
+      "name": "@zhiqiran/function-algebra",
       "version": "0.1.0",
-      "directory": "packages/math/geometry-lab",
+      "directory": "packages/math/function-algebra",
       "exports": [
         "."
       ]
@@ -134,6 +127,14 @@
       "name": "@zhiqiran/geometry-construction-question",
       "version": "0.1.0",
       "directory": "packages/questions/geometry-construction-question",
+      "exports": [
+        "."
+      ]
+    },
+    {
+      "name": "@zhiqiran/geometry-lab",
+      "version": "0.1.0",
+      "directory": "packages/math/geometry-lab",
       "exports": [
         "."
       ]

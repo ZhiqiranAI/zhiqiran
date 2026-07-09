@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 
 import type { InlineAnnotationProps } from "./types/public-types";
+import { actionButtonStyle, chipStyle, panelSurfaceStyle } from "./ui-styles";
 
 export function InlineAnnotation({
   text,
@@ -8,7 +9,7 @@ export function InlineAnnotation({
   temporary,
   dismissible,
   arrow,
-  title = "inline_annotation",
+  title = "行内批注",
   authorType = "teacher",
   onDismiss,
 }: InlineAnnotationProps) {
@@ -17,13 +18,13 @@ export function InlineAnnotation({
       <div style={headerStyle}>
         <span>{title}</span>
         <span style={badgeStyle(authorType, temporary)}>
-          {temporary ? "temporary" : authorType}
+          {temporary ? "临时批注" : authorTypeLabels[authorType] ?? authorType}
         </span>
       </div>
       <div style={{ marginTop: 6, fontSize: 14, fontWeight: 600 }}>{text}</div>
       {arrow && <div style={arrowStyle}>↘ 指向当前元素</div>}
-      {dismissible && (
-        <button type="button" onClick={onDismiss} style={actionButtonStyle}>
+      {dismissible && onDismiss && (
+        <button type="button" onClick={onDismiss} style={actionButtonStyle("ghost")}>
           关闭
         </button>
       )}
@@ -33,19 +34,22 @@ export function InlineAnnotation({
 
 function containerStyle(position: { x: number; y: number }): CSSProperties {
   return {
+    ...panelSurfaceStyle,
     position: "relative",
     display: "inline-flex",
     flexDirection: "column",
     gap: 4,
     minWidth: 160,
-    padding: 14,
-    borderRadius: 16,
     border: "1px solid rgba(47, 128, 237, 0.16)",
-    background: "#ffffff",
-    boxShadow: "0 14px 36px rgba(15, 23, 42, 0.1)",
     transform: `translate(${position.x}px, ${position.y}px)`,
   };
 }
+
+const authorTypeLabels: Record<string, string> = {
+  teacher: "教师",
+  ai: "智能批注",
+  student: "学生",
+};
 
 const headerStyle: CSSProperties = {
   display: "flex",
@@ -54,14 +58,12 @@ const headerStyle: CSSProperties = {
   gap: 8,
   fontSize: 12,
   color: "#5b7aa5",
-  textTransform: "uppercase",
   letterSpacing: "0.08em",
 };
 
 function badgeStyle(authorType: string, temporary: boolean): CSSProperties {
   return {
-    padding: "4px 8px",
-    borderRadius: 999,
+    ...chipStyle,
     fontSize: 11,
     background: temporary ? "rgba(246, 173, 85, 0.16)" : "rgba(47, 128, 237, 0.12)",
     color: authorType === "student" ? "#7c4dff" : authorType === "ai" ? "#0f766e" : "#2f80ed",
@@ -71,13 +73,4 @@ function badgeStyle(authorType: string, temporary: boolean): CSSProperties {
 const arrowStyle: CSSProperties = {
   fontSize: 12,
   color: "#62748c",
-};
-
-const actionButtonStyle: CSSProperties = {
-  alignSelf: "flex-start",
-  marginTop: 4,
-  padding: "6px 10px",
-  borderRadius: 10,
-  border: "1px solid rgba(18, 32, 56, 0.1)",
-  background: "#f7f9fc",
 };

@@ -12,7 +12,7 @@ function rotateItems(items: readonly string[]): string[] {
 }
 
 export function DragOrderQuestion({
-  title = "drag_order_question",
+  title = "拖拽排序题",
   onEvaluationChange,
   ...definition
 }: DragOrderQuestionProps) {
@@ -90,7 +90,7 @@ export function DragOrderQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>排序题</div>
       <p style={stemStyle}>{definition.stem}</p>
 
@@ -119,13 +119,19 @@ export function DragOrderQuestion({
                 {locked ? " · 锁定" : ""}
               </button>
               <div style={{ display: "flex", gap: 8 }}>
-                <button type="button" onClick={() => swapItem(index, -1)} disabled={locked || index === 0}>
+                <button
+                  type="button"
+                  onClick={() => swapItem(index, -1)}
+                  disabled={locked || index === 0}
+                  style={miniActionButtonStyle}
+                >
                   ↑
                 </button>
                 <button
                   type="button"
                   onClick={() => swapItem(index, 1)}
                   disabled={locked || index === orderedItems.length - 1}
+                  style={miniActionButtonStyle}
                 >
                   ↓
                 </button>
@@ -136,29 +142,33 @@ export function DragOrderQuestion({
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => setOrderedItems((current) => rotateItems(current))}>
-          shuffle
+        <button type="button" onClick={() => setOrderedItems((current) => rotateItems(current))} style={actionButtonStyle("secondary")}>
+          打乱顺序
         </button>
-        <button type="button" onClick={() => setHighlightedIndex((current) => (current === null ? 0 : (current + 1) % orderedItems.length))}>
-          highlight position
+        <button
+          type="button"
+          onClick={() => setHighlightedIndex((current) => (current === null ? 0 : (current + 1) % orderedItems.length))}
+          style={actionButtonStyle("secondary")}
+        >
+          高亮位置
         </button>
-        <button type="button" onClick={revealNextPosition}>
-          reveal next
+        <button type="button" onClick={revealNextPosition} style={actionButtonStyle("secondary")}>
+          显示下一位
         </button>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={handleReveal}>
-          reveal
+        <button type="button" onClick={handleReveal} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={handleReset}>
-          reset
+        <button type="button" onClick={handleReset} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {evaluation && (
@@ -177,6 +187,22 @@ export function DragOrderQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "drag_order_question" ? "拖拽排序题" : title;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -223,9 +249,57 @@ const itemButtonStyle: CSSProperties = {
 
 const actionsStyle: CSSProperties = {
   display: "flex",
-  gap: 8,
-  marginTop: 18,
+  gap: 10,
+  marginTop: 20,
   flexWrap: "wrap",
+};
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(28, 78, 216, 0.2)",
+      background: "linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 12px 20px rgba(37, 99, 235, 0.22)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      background: "linear-gradient(180deg, #ffffff 0%, #eef4fb 100%)",
+      color: "#203047",
+      boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+  };
+}
+
+const miniActionButtonStyle: CSSProperties = {
+  width: 36,
+  height: 36,
+  borderRadius: 10,
+  border: "1px solid rgba(18, 32, 56, 0.12)",
+  background: "linear-gradient(180deg, #ffffff 0%, #eef4fb 100%)",
+  color: "#203047",
+  fontWeight: 700,
+  boxShadow: "0 8px 14px rgba(15, 23, 42, 0.08)",
 };
 
 function feedbackCardStyle(correct: boolean): CSSProperties {

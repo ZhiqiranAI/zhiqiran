@@ -41,7 +41,7 @@ function buildRevealText(step: StepDefinitionView): string {
 }
 
 export function StepwiseSolutionQuestion({
-  title = "stepwise_solution_question",
+  title = "分步作答题",
   onEvaluationChange,
   ...definition
 }: StepwiseSolutionQuestionProps) {
@@ -144,13 +144,13 @@ export function StepwiseSolutionQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>分步解题题</div>
       <p style={stemStyle}>{definition.stem}</p>
 
       <div style={layoutStyle}>
         <StepsPanel
-          title="steps_panel"
+          title="步骤面板"
           steps={stepsPanelRecords}
           showNumbers={true}
           collapsible={true}
@@ -195,11 +195,15 @@ export function StepwiseSolutionQuestion({
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => void validateCurrentStep()}>
-          validate current step
+        <button type="button" onClick={() => void validateCurrentStep()} style={actionButtonStyle("secondary")}>
+          校验当前步骤
         </button>
-        <button type="button" onClick={showHintForCurrentStep}>
-          show step hint
+        <button
+          type="button"
+          onClick={showHintForCurrentStep}
+          style={actionButtonStyle(visibleHints[currentStepIndex] ? "secondary" : "ghost")}
+        >
+          {visibleHints[currentStepIndex] ? "隐藏步骤提示" : "显示步骤提示"}
         </button>
         <button
           type="button"
@@ -207,24 +211,25 @@ export function StepwiseSolutionQuestion({
             setCurrentStepIndex((current) => Math.min(steps.length - 1, current + 1))
           }
           disabled={currentStepIndex >= steps.length - 1}
+          style={actionButtonStyle("ghost", currentStepIndex >= steps.length - 1)}
         >
-          unlock next step
+          解锁下一步
         </button>
-        <button type="button" onClick={() => void submitResponses()}>
-          submit all
+        <button type="button" onClick={() => void submitResponses()} style={actionButtonStyle("primary")}>
+          提交全部步骤
         </button>
-        <button type="button" onClick={revealAnswers}>
-          reveal
+        <button type="button" onClick={revealAnswers} style={actionButtonStyle("secondary")}>
+          显示参考答案
         </button>
-        <button type="button" onClick={resetQuestion}>
-          reset
+        <button type="button" onClick={resetQuestion} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`current step ${currentStepIndex + 1}/${steps.length}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前步骤 ${currentStepIndex + 1}/${steps.length}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {evaluation && (
@@ -253,6 +258,22 @@ export function StepwiseSolutionQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "stepwise_solution_question" ? "分步作答题" : title;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示参考答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -311,6 +332,49 @@ const actionsStyle: CSSProperties = {
   marginTop: 18,
   flexWrap: "wrap",
 };
+
+function actionButtonStyle(
+  variant: "primary" | "secondary" | "ghost",
+  disabled = false,
+): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: disabled ? "not-allowed" : "pointer",
+    opacity: disabled ? 0.52 : 1,
+    boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 14px 24px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(14, 116, 144, 0.18)",
+      background: "linear-gradient(180deg, #ffffff 0%, #eef7fb 100%)",
+      color: "#114a67",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
 
 const hintCardStyle: CSSProperties = {
   marginTop: 10,

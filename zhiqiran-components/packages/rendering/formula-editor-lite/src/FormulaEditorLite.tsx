@@ -1,4 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import "katex/dist/katex.min.css";
+import "mathlive";
+
+import katex from "katex";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
 import { createFormulaEngine, flattenNodes } from "@zhiqiran/formula-engine";
@@ -49,6 +53,36 @@ function safeParse(expression: string): ExpressionNode | null {
   }
 }
 
+type MathfieldElementLike = HTMLElement & {
+  value: string;
+  readOnly: boolean;
+  smartFence: boolean;
+  virtualKeyboardMode: string;
+  mathVirtualKeyboardPolicy: string;
+  placeholder: string;
+};
+
+function normalizeForKatex(expression: string): string {
+  return expression.replaceAll("*", " \\cdot ");
+}
+
+function renderFormulaMarkup(expression: string): string | null {
+  if (!expression.trim()) {
+    return null;
+  }
+
+  try {
+    return katex.renderToString(normalizeForKatex(expression), {
+      displayMode: true,
+      throwOnError: false,
+      strict: "ignore",
+      output: "htmlAndMathml",
+    });
+  } catch {
+    return null;
+  }
+}
+
 function appendToken(expression: string, token: string): string {
   if (!expression.trim()) {
     if (token === "\\frac") {
@@ -92,11 +126,12 @@ export function FormulaEditorLite({
   showPreview,
   showStructureHints,
   onExpressionChange,
-  title = "formula_editor_lite",
+  title = "公式编辑器",
 }: FormulaEditorLiteProps) {
   const [expression, setExpression] = useState(initialExpression);
   const [isLocked, setIsLocked] = useState(readonly || mode === "readonly");
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const mathfieldHostRef = useRef<HTMLDivElement | null>(null);
+  const mathfieldRef = useRef<MathfieldElementLike | null>(null);
 
   useEffect(() => {
     setExpression(initialExpression);
@@ -108,6 +143,7 @@ export function FormulaEditorLite({
 
   const root = useMemo(() => safeParse(expression), [expression]);
   const nodes = useMemo(() => (root ? flattenNodes(root) : []), [root]);
+  const previewMarkup = useMemo(() => renderFormulaMarkup(expression), [expression]);
 
   function commit(nextExpression: string): void {
     const normalized = maxLength ? nextExpression.slice(0, maxLength) : nextExpression;
@@ -127,26 +163,7 @@ export function FormulaEditorLite({
     if (isLocked) {
       return;
     }
-
-    if (!selectedNodeId || !root) {
-      commit(expression.slice(0, -1));
-      return;
-    }
-
-    const targetNode = nodes.find((node) => node.id === selectedNodeId);
-    if (!targetNode) {
-      commit(expression.slice(0, -1));
-      return;
-    }
-
-    const replacement = engine.parse("0").root;
-    const nextRoot = engine.replaceSelection(
-      root,
-      engine.createStructureSelection(targetNode.id),
-      replacement,
-    );
-    setSelectedNodeId(null);
-    commit(engine.stringify(nextRoot));
+    commit(expression.slice(0, -1));
   }
 
   const keyboardTokens = [
@@ -163,10 +180,68 @@ export function FormulaEditorLite({
     ")",
   ].filter((token) => inferTokenAllowed(token, { initialExpression, mode, showVirtualKeyboard, allowFractions, allowRoots, allowPowers, allowGreek, allowFunctions, allowedSymbols, maxLength, readonly, showPreview, showStructureHints, title, onExpressionChange }));
 
+  useEffect(() => {
+    if (!mathfieldHostRef.current || mathfieldRef.current) {
+      return;
+    }
+
+    const mathfield = document.createElement("math-field") as MathfieldElementLike;
+    mathfield.style.cssText = mathFieldStyleText;
+    mathfield.smartFence = true;
+    mathfield.readOnly = isLocked;
+    mathfield.virtualKeyboardMode = showVirtualKeyboard ? "onfocus" : "off";
+    mathfield.mathVirtualKeyboardPolicy = showVirtualKeyboard ? "auto" : "manual";
+    mathfield.placeholder = "请输入公式";
+    mathfield.setAttribute("aria-label", "公式输入框");
+    mathfield.value = expression;
+
+    const handleInput = () => {
+      const nextValue = mathfield.value ?? "";
+      setExpression((current) => {
+        const normalized = maxLength ? nextValue.slice(0, maxLength) : nextValue;
+        if (current === normalized) {
+          return current;
+        }
+        onExpressionChange?.(normalized);
+        return normalized;
+      });
+    };
+
+    mathfield.addEventListener("input", handleInput);
+    mathfieldHostRef.current.appendChild(mathfield);
+    mathfieldRef.current = mathfield;
+
+    return () => {
+      mathfield.removeEventListener("input", handleInput);
+      mathfield.remove();
+      mathfieldRef.current = null;
+    };
+  }, [expression, isLocked, maxLength, onExpressionChange, showVirtualKeyboard]);
+
+  useEffect(() => {
+    if (!mathfieldRef.current) {
+      return;
+    }
+
+    if (mathfieldRef.current.value !== expression) {
+      mathfieldRef.current.value = expression;
+    }
+  }, [expression]);
+
+  useEffect(() => {
+    if (!mathfieldRef.current) {
+      return;
+    }
+
+    mathfieldRef.current.readOnly = isLocked;
+    mathfieldRef.current.virtualKeyboardMode = showVirtualKeyboard ? "onfocus" : "off";
+    mathfieldRef.current.mathVirtualKeyboardPolicy = showVirtualKeyboard ? "auto" : "manual";
+  }, [isLocked, showVirtualKeyboard]);
+
   return (
     <div
       style={{
-        borderRadius: 24,
+        borderRadius: 8,
         border: "1px solid rgba(18, 32, 56, 0.12)",
         background: "#ffffff",
         padding: 20,
@@ -182,34 +257,15 @@ export function FormulaEditorLite({
         onReset={() => {
           if (!isLocked) {
             commit(initialExpression);
-            setSelectedNodeId(null);
           }
         }}
       />
 
       <div style={editorCardStyle}>
-        <div style={{ fontSize: 12, color: "#5b7aa5", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-          expression
+        <div id="formula-engine-editor" style={{ fontSize: 12, color: "#5b7aa5", letterSpacing: "0.08em" }}>
+          公式表达式
         </div>
-        <div style={{ marginTop: 12, fontSize: 28, lineHeight: 1.6, minHeight: 60 }}>
-          {nodes.length > 0 ? (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {nodes.map((node) => (
-                <button
-                  key={node.id}
-                  type="button"
-                  disabled={isLocked}
-                  onClick={() => setSelectedNodeId(node.id)}
-                  style={tokenButtonStyle(selectedNodeId === node.id)}
-                >
-                  {node.kind === "literal" ? node.value : node.kind}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div style={{ color: "#8da0bc" }}>请输入公式</div>
-          )}
-        </div>
+        <div ref={mathfieldHostRef} style={{ marginTop: 12 }} />
       </div>
 
       {showVirtualKeyboard && (
@@ -228,28 +284,35 @@ export function FormulaEditorLite({
               </button>
             ))}
             <button type="button" disabled={isLocked} onClick={handleDeleteSelection} style={chipButtonStyle}>
-              delete
+              删除
             </button>
           </div>
         </div>
       )}
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 16 }}>
-        <StatusChip active={!isLocked} text="editable" />
-        <StatusChip active={showPreview} text="preview" />
-        <StatusChip active={showStructureHints} text="structure hints" />
-        <StatusChip active={allowGreek} text="greek" />
-        <StatusChip active={allowFunctions} text="functions" />
+        <StatusChip active={!isLocked} text="可编辑" />
+        <StatusChip active={showPreview} text="预览开启" />
+        <StatusChip active={showStructureHints} text="结构提示" />
+        <StatusChip active={allowGreek} text="希腊字母" />
+        <StatusChip active={allowFunctions} text="函数符号" />
       </div>
 
       {showPreview && (
-        <Panel title="preview" style={{ marginTop: 16 }}>
-          <div>{expression || "空公式"}</div>
+        <Panel title="预览结果" style={{ marginTop: 16 }}>
+          {previewMarkup ? (
+            <div
+              style={katexPreviewStyle}
+              dangerouslySetInnerHTML={{ __html: previewMarkup }}
+            />
+          ) : (
+            <div style={{ color: "#8da0bc" }}>{expression ? "公式暂无法排版" : "空公式"}</div>
+          )}
         </Panel>
       )}
 
       {showStructureHints && (
-        <Panel title="structure" style={{ marginTop: 16 }}>
+        <Panel title="结构信息" style={{ marginTop: 16 }}>
           {nodes.length > 0 ? (
             <div style={{ display: "grid", gap: 8 }}>
               {nodes.map((node) => (
@@ -284,22 +347,22 @@ function Header({
   return (
     <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center" }}>
       <div>
-        <div style={{ fontSize: 12, color: "#5b7aa5", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-          {title}
+        <div style={{ fontSize: 12, color: "#5b7aa5", letterSpacing: "0.08em" }}>
+          {title === "formula_editor_lite" ? "公式编辑器" : title}
         </div>
         <div style={{ marginTop: 4, fontSize: 20, fontWeight: 700 }}>
           {isLocked ? "只读公式编辑器" : "可编辑公式输入"}
         </div>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
-        <button type="button" onClick={onLock}>
-          lock
+        <button type="button" onClick={onLock} style={toolbarButtonStyle("ghost")}>
+          锁定
         </button>
-        <button type="button" onClick={onUnlock}>
-          unlock
+        <button type="button" onClick={onUnlock} style={toolbarButtonStyle("secondary")}>
+          解锁
         </button>
-        <button type="button" onClick={onReset}>
-          reset
+        <button type="button" onClick={onReset} style={toolbarButtonStyle("ghost")}>
+          重置
         </button>
       </div>
     </div>
@@ -319,8 +382,9 @@ function Panel({
     <div
       style={{
         padding: 16,
-        borderRadius: 18,
+        borderRadius: 6,
         background: "#f7f9fc",
+        border: "1px solid rgba(18, 32, 56, 0.08)",
         ...style,
       }}
     >
@@ -335,11 +399,12 @@ function StatusChip({ active, text }: { active: boolean; text: string }) {
     <span
       style={{
         padding: "8px 10px",
-        borderRadius: 999,
+        borderRadius: 6,
         background: active ? "rgba(47, 128, 237, 0.12)" : "#f1f4f8",
         color: active ? "#2f80ed" : "#60738f",
         fontSize: 12,
         fontWeight: 600,
+        border: "1px solid rgba(18, 32, 56, 0.08)",
       }}
     >
       {text}
@@ -350,25 +415,68 @@ function StatusChip({ active, text }: { active: boolean; text: string }) {
 const editorCardStyle: CSSProperties = {
   marginTop: 16,
   padding: 18,
-  borderRadius: 18,
+  borderRadius: 6,
   background: "#f9fbff",
   border: "1px solid rgba(47, 128, 237, 0.12)",
 };
 
-function tokenButtonStyle(active: boolean): CSSProperties {
-  return {
-    padding: "8px 10px",
-    borderRadius: 12,
-    border: active ? "1px solid rgba(47, 128, 237, 0.5)" : "1px solid rgba(18, 32, 56, 0.08)",
-    background: active ? "rgba(47, 128, 237, 0.1)" : "#ffffff",
-    color: "#203047",
-  };
-}
-
 const chipButtonStyle: CSSProperties = {
   padding: "8px 10px",
-  borderRadius: 12,
+  borderRadius: 6,
   border: "1px solid rgba(18, 32, 56, 0.08)",
   background: "#ffffff",
   color: "#203047",
+  fontWeight: 700,
 };
+
+const katexPreviewStyle: CSSProperties = {
+  minHeight: 64,
+  borderRadius: 6,
+  border: "1px solid rgba(18, 32, 56, 0.08)",
+  background: "#ffffff",
+  padding: "16px 18px",
+  overflowX: "auto",
+};
+
+function toolbarButtonStyle(variant: "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 38,
+    padding: "8px 12px",
+    borderRadius: 6,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    cursor: "pointer",
+  };
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(14, 116, 144, 0.18)",
+      background: "linear-gradient(180deg, #ffffff 0%, #eef7fb 100%)",
+      color: "#114a67",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+  };
+}
+
+const mathFieldStyleText = [
+  "display:block",
+  "width:100%",
+  "min-height:72px",
+  "padding:16px 18px",
+  "border-radius:6px",
+  "border:1px solid rgba(18, 32, 56, 0.08)",
+  "background:#ffffff",
+  "font-size:28px",
+  "line-height:1.5",
+  "color:#203047",
+  "--caret-color:#2f80ed",
+  "--selection-background-color:rgba(47,128,237,0.18)",
+  "--contains-highlight-background-color:rgba(47,128,237,0.12)",
+  "--primary-color:#2f80ed",
+].join(";");

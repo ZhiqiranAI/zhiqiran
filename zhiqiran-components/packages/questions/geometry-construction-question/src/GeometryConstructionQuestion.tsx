@@ -139,7 +139,7 @@ function GeometryBoardPreview({
 }
 
 export function GeometryConstructionQuestion({
-  title = "geometry_construction_question",
+  title = "几何构造题",
   onEvaluationChange,
   ...definition
 }: GeometryConstructionQuestionProps) {
@@ -202,7 +202,7 @@ export function GeometryConstructionQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>几何构造题</div>
       <p style={stemStyle}>{definition.stem}</p>
       <p style={{ marginTop: -6, color: "#5f6f86" }}>{definition.taskDescription}</p>
@@ -214,12 +214,10 @@ export function GeometryConstructionQuestion({
             type="button"
             onClick={() => setActiveTool(tool)}
             style={{
-              ...toolStyle,
-              borderColor: activeTool === tool ? "#2563eb" : "rgba(148, 163, 184, 0.22)",
-              background: activeTool === tool ? "rgba(37, 99, 235, 0.08)" : "#ffffff",
+              ...toolButtonStyle(activeTool === tool),
             }}
           >
-            {tool}
+            {toolLabel(tool)}
           </button>
         ))}
       </div>
@@ -241,9 +239,7 @@ export function GeometryConstructionQuestion({
                 type="button"
                 onClick={() => setSelectedOptionId(option.id)}
                 style={{
-                  ...optionStyle,
-                  borderColor:
-                    selectedOptionId === option.id ? "#7c3aed" : "rgba(148, 163, 184, 0.22)",
+                  ...optionButtonStyle(selectedOptionId === option.id),
                 }}
               >
                 {option.label}
@@ -262,24 +258,28 @@ export function GeometryConstructionQuestion({
       )}
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => setShowAuxiliary(true)}>
-          show auxiliary
+        <button
+          type="button"
+          onClick={() => setShowAuxiliary((current) => !current)}
+          style={actionButtonStyle(showAuxiliary ? "secondary" : "ghost")}
+        >
+          {showAuxiliary ? "隐藏辅助线" : "显示辅助线"}
         </button>
-        <button type="button" onClick={() => void handleSubmit()}>
-          validate
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          校验构造
         </button>
-        <button type="button" onClick={revealAnswer}>
-          reveal
+        <button type="button" onClick={revealAnswer} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={resetQuestion}>
-          reset
+        <button type="button" onClick={resetQuestion} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`tool ${activeTool || "none"}`} />
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`当前工具 ${activeTool ? toolLabel(activeTool) : "未选择"}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {evaluation && (
@@ -292,7 +292,21 @@ export function GeometryConstructionQuestion({
       )}
 
       {sessionState.status === "revealed" && (
-        <div style={answerCardStyle}>参考构造：{JSON.stringify(definition.expectedConstruction)}</div>
+        <div style={answerCardStyle}>
+          <div style={{ fontWeight: 700 }}>参考构造方案</div>
+          {constructionSpec.requiredTool && (
+            <div style={{ marginTop: 6 }}>推荐工具：{toolLabel(constructionSpec.requiredTool)}</div>
+          )}
+          {constructionSpec.steps && constructionSpec.steps.length > 0 ? (
+            <div style={{ display: "grid", gap: 6, marginTop: 10 }}>
+              {constructionSpec.steps.map((step, index) => (
+                <div key={`answer-step-${index + 1}`}>{index + 1}. {step}</div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ marginTop: 6 }}>请按构造逻辑依次完成选点、连线与验证。</div>
+          )}
+        </div>
       )}
     </section>
   );
@@ -300,6 +314,39 @@ export function GeometryConstructionQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "geometry_construction_question" ? "几何构造题" : title;
+}
+
+function toolLabel(tool: string): string {
+  const labels: Record<string, string> = {
+    point: "点",
+    segment: "线段",
+    line: "直线",
+    ray: "射线",
+    circle: "圆",
+    perpendicular_bisector: "中垂线",
+    angle_bisector: "角平分线",
+    perpendicular: "垂线",
+    parallel: "平行线",
+    polygon: "多边形",
+  };
+
+  return labels[tool] ?? tool;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -334,19 +381,24 @@ const svgStyle: CSSProperties = {
 };
 
 const toolStyle: CSSProperties = {
+  minHeight: 40,
   padding: "10px 14px",
-  borderRadius: 999,
+  borderRadius: 10,
   border: "1px solid rgba(148, 163, 184, 0.22)",
   fontWeight: 700,
+  color: "#203047",
+  boxShadow: "0 8px 16px rgba(15, 23, 42, 0.06)",
 };
 
 const optionStyle: CSSProperties = {
+  minHeight: 40,
   padding: "10px 14px",
-  borderRadius: 14,
+  borderRadius: 10,
   border: "1px solid rgba(148, 163, 184, 0.22)",
   background: "#faf5ff",
   color: "#5b21b6",
   fontWeight: 600,
+  boxShadow: "0 10px 18px rgba(91, 33, 182, 0.08)",
 };
 
 const stepsCardStyle: CSSProperties = {
@@ -365,6 +417,67 @@ const actionsStyle: CSSProperties = {
   marginTop: 18,
   flexWrap: "wrap",
 };
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+    boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 14px 24px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(124, 58, 237, 0.16)",
+      background: "linear-gradient(180deg, #ffffff 0%, #f4efff 100%)",
+      color: "#5b21b6",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
+
+function toolButtonStyle(active: boolean): CSSProperties {
+  return {
+    ...toolStyle,
+    cursor: "pointer",
+    borderColor: active ? "rgba(37, 99, 235, 0.24)" : "rgba(148, 163, 184, 0.22)",
+    background: active
+      ? "linear-gradient(180deg, #eef5ff 0%, #dbeafe 100%)"
+      : "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+  };
+}
+
+function optionButtonStyle(active: boolean): CSSProperties {
+  return {
+    ...optionStyle,
+    cursor: "pointer",
+    borderColor: active ? "rgba(124, 58, 237, 0.26)" : "rgba(148, 163, 184, 0.22)",
+    background: active
+      ? "linear-gradient(180deg, #fbf7ff 0%, #f2e8ff 100%)"
+      : "linear-gradient(180deg, #ffffff 0%, #faf5ff 100%)",
+  };
+}
 
 function feedbackCardStyle(correct: boolean): CSSProperties {
   return {

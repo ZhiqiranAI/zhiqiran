@@ -9,7 +9,7 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: lazyRouteComponent(() => import("./pages/home-page.tsx"), "HomePage"),
+  component: lazyRouteComponent(() => import("./pages/lab-page.tsx"), "LabPage"),
 });
 
 const coreRoute = createRoute({
@@ -54,6 +54,12 @@ const runtimeRoute = createRoute({
   component: lazyRouteComponent(() => import("./pages/runtime-page.tsx"), "RuntimePage"),
 });
 
+const labRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "lab",
+  component: lazyRouteComponent(() => import("./pages/lab-page.tsx"), "LabPage"),
+});
+
 export const routeTree = rootRoute.addChildren([
   indexRoute,
   coreRoute,
@@ -63,4 +69,5 @@ export const routeTree = rootRoute.addChildren([
   questionsRoute,
   teachingRoute,
   runtimeRoute,
+  labRoute,
 ]);

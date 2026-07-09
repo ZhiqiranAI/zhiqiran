@@ -85,6 +85,12 @@ export function DataPlotBoard({
     () => toHistogramSeries(filteredSeries, inferChartBinCount(localChartType, histogramBinCount)),
     [filteredSeries, histogramBinCount, localChartType],
   );
+  const chartTypeOptions: Array<{ label: string; value: DataPlotChartType }> = [
+    { label: "散点图", value: "scatter" },
+    { label: "折线图", value: "line" },
+    { label: "柱状图", value: "bar" },
+    { label: "直方图", value: "histogram" },
+  ];
 
   const renderSeries = () => {
     if (localChartType === "histogram") {
@@ -139,16 +145,22 @@ export function DataPlotBoard({
           </p>
         </div>
         <div style={{ display: "grid", gap: 8 }}>
-          <label style={{ display: "grid", gap: 6 }}>
+          <div style={{ display: "grid", gap: 6 }}>
             <span style={{ fontSize: 13, color: "#475569" }}>图表类型</span>
-            <select value={localChartType} onChange={(event) => setLocalChartType(event.target.value as DataPlotChartType)}>
-              <option value="scatter">scatter</option>
-              <option value="line">line</option>
-              <option value="bar">bar</option>
-              <option value="histogram">histogram</option>
-            </select>
-          </label>
-          <button type="button" onClick={() => setLocalFilterRange(null)}>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              {chartTypeOptions.map((item) => (
+                <button
+                  key={item.value}
+                  type="button"
+                  onClick={() => setLocalChartType(item.value)}
+                  style={segmentButtonStyle(localChartType === item.value)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <button type="button" onClick={() => setLocalFilterRange(null)} style={actionButtonStyle("ghost")}>
             重置筛选
           </button>
         </div>
@@ -175,6 +187,7 @@ export function DataPlotBoard({
             onChange={(event) =>
               setLocalFilterRange([Number(event.target.value), localFilterRange?.[1] ?? computedXRange[1]])
             }
+            style={sliderStyle}
           />
         </label>
         <label style={{ display: "grid", gap: 8 }}>
@@ -190,6 +203,7 @@ export function DataPlotBoard({
             onChange={(event) =>
               setLocalFilterRange([localFilterRange?.[0] ?? computedXRange[0], Number(event.target.value)])
             }
+            style={sliderStyle}
           />
         </label>
       </div>
@@ -201,7 +215,7 @@ export function DataPlotBoard({
           background="#f8fafc"
           preserveUnitAspectRatio
           viewport={{ xRange: computedXRange, yRange: computedYRange, zoomable: false, panable: false }}
-          style={{ width: "100%", height: "auto", borderRadius: 24, boxShadow: "none" }}
+          style={{ width: "100%", height: "auto", borderRadius: 8, boxShadow: "none", border: "1px solid rgba(15, 23, 42, 0.06)" }}
         >
           <MathViewport xRange={computedXRange} yRange={computedYRange} zoomable={false} panable={false} />
           <AxisSystem showGrid showTicks showTickLabels axisLabels={{ x: "x", y: "y" }} />
@@ -222,21 +236,21 @@ export function DataPlotBoard({
           marginTop: 18,
         }}
       >
-        <div style={{ padding: 14, borderRadius: 18, background: "rgba(255,255,255,0.86)" }}>
+        <div style={metricCardStyle}>
           <div style={{ fontSize: 12, color: "#64748b" }}>图表类型</div>
-          <div style={{ marginTop: 6, fontSize: 22, fontWeight: 700, color: "#0f172a" }}>{localChartType}</div>
+          <div style={{ marginTop: 6, fontSize: 22, fontWeight: 700, color: "#0f172a" }}>{chartTypeLabel(localChartType)}</div>
         </div>
-        <div style={{ padding: 14, borderRadius: 18, background: "rgba(255,255,255,0.86)" }}>
+        <div style={metricCardStyle}>
           <div style={{ fontSize: 12, color: "#64748b" }}>均值</div>
           <div style={{ marginTop: 6, fontSize: 22, fontWeight: 700, color: "#0f766e" }}>{formatNumber(meanX)}</div>
         </div>
-        <div style={{ padding: 14, borderRadius: 18, background: "rgba(255,255,255,0.86)" }}>
+        <div style={metricCardStyle}>
           <div style={{ fontSize: 12, color: "#64748b" }}>中位数</div>
           <div style={{ marginTop: 6, fontSize: 22, fontWeight: 700, color: "#c2410c" }}>
             {formatNumber(medianX)}
           </div>
         </div>
-        <div style={{ padding: 14, borderRadius: 18, background: "rgba(255,255,255,0.86)" }}>
+        <div style={metricCardStyle}>
           <div style={{ fontSize: 12, color: "#64748b" }}>系列数量</div>
           <div style={{ marginTop: 6, fontSize: 22, fontWeight: 700, color: "#0f172a" }}>{filteredSeries.length}</div>
         </div>
@@ -244,3 +258,56 @@ export function DataPlotBoard({
     </div>
   );
 }
+
+function chartTypeLabel(value: DataPlotChartType): string {
+  const labels: Record<DataPlotChartType, string> = {
+    scatter: "散点图",
+    line: "折线图",
+    bar: "柱状图",
+    histogram: "直方图",
+  };
+
+  return labels[value];
+}
+
+function actionButtonStyle(variant: "ghost"): CSSProperties {
+  return {
+    minHeight: 40,
+    padding: "10px 14px",
+    borderRadius: 6,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    background: "#f7f9fc",
+    color: "#53657e",
+    fontWeight: 700,
+    cursor: "pointer",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
+
+function segmentButtonStyle(active: boolean): CSSProperties {
+  return {
+    minHeight: 38,
+    padding: "8px 12px",
+    borderRadius: 6,
+    border: active ? "1px solid rgba(37, 99, 235, 0.24)" : "1px solid rgba(18, 32, 56, 0.12)",
+    background: active
+      ? "linear-gradient(180deg, #e9f2ff 0%, #dbeafe 100%)"
+      : "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+    color: active ? "#1d4ed8" : "#203047",
+    fontWeight: 700,
+    cursor: "pointer",
+  };
+}
+
+const sliderStyle: CSSProperties = {
+  width: "100%",
+  accentColor: "#2563eb",
+  cursor: "pointer",
+};
+
+const metricCardStyle: CSSProperties = {
+  padding: 14,
+  borderRadius: 6,
+  background: "rgba(255,255,255,0.86)",
+  border: "1px solid rgba(15, 23, 42, 0.08)",
+};

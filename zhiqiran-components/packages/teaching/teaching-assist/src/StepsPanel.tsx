@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 
 import type { StepsPanelProps } from "./types/public-types";
+import { actionButtonStyle, cardInsetStyle, panelSurfaceStyle } from "./ui-styles";
 
 export function StepsPanel({
   steps,
@@ -11,9 +12,13 @@ export function StepsPanel({
   allowReplay,
   collapsed = false,
   onReplay,
-  title = "steps_panel",
+  title = "步骤面板",
 }: StepsPanelProps) {
   const [panelCollapsed, setPanelCollapsed] = useState(collapsed);
+
+  useEffect(() => {
+    setPanelCollapsed(collapsed);
+  }, [collapsed]);
 
   return (
     <section style={containerStyle}>
@@ -23,8 +28,8 @@ export function StepsPanel({
           <div style={{ marginTop: 4, fontSize: 18, fontWeight: 700 }}>解题步骤</div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
-          {allowReplay && (
-            <button type="button" onClick={onReplay} style={headerButtonStyle}>
+          {allowReplay && onReplay && (
+            <button type="button" onClick={onReplay} style={actionButtonStyle("secondary")}>
               回放
             </button>
           )}
@@ -32,7 +37,8 @@ export function StepsPanel({
             <button
               type="button"
               onClick={() => setPanelCollapsed((current) => !current)}
-              style={headerButtonStyle}
+              style={actionButtonStyle(panelCollapsed ? "ghost" : "secondary")}
+              aria-expanded={!panelCollapsed}
             >
               {panelCollapsed ? "展开" : "折叠"}
             </button>
@@ -42,10 +48,8 @@ export function StepsPanel({
       {!panelCollapsed && (
         <div style={{ display: "grid", gap: 10, marginTop: 16 }}>
           {steps.map((step, index) => {
-            const highlighted =
-              highlightCurrentStep && (step.status === "current" || step.status === "completed");
             return (
-              <div key={step.id} style={stepStyle(highlighted)}>
+              <div key={step.id} style={stepStyle(step.status, highlightCurrentStep)}>
                 {showNumbers && <div style={indexStyle}>{index + 1}</div>}
                 <div>
                   <div style={{ fontWeight: 600 }}>{step.content}</div>
@@ -63,11 +67,7 @@ export function StepsPanel({
 }
 
 const containerStyle: CSSProperties = {
-  borderRadius: 22,
-  border: "1px solid rgba(18, 32, 56, 0.12)",
-  background: "#ffffff",
-  padding: 18,
-  boxShadow: "0 16px 44px rgba(15, 23, 42, 0.08)",
+  ...panelSurfaceStyle,
 };
 
 const headerStyle: CSSProperties = {
@@ -79,33 +79,39 @@ const headerStyle: CSSProperties = {
 
 const eyebrowStyle: CSSProperties = {
   fontSize: 12,
-  textTransform: "uppercase",
   letterSpacing: "0.08em",
   color: "#5b7aa5",
 };
 
-const headerButtonStyle: CSSProperties = {
-  padding: "8px 10px",
-  borderRadius: 12,
-  border: "1px solid rgba(18, 32, 56, 0.08)",
-  background: "#f7f9fc",
-};
-
-function stepStyle(highlighted: boolean): CSSProperties {
+function stepStyle(
+  status: "pending" | "current" | "completed",
+  highlightCurrentStep: boolean,
+): CSSProperties {
+  const isCurrent = highlightCurrentStep && status === "current";
+  const isCompleted = status === "completed";
   return {
+    ...cardInsetStyle,
     display: "grid",
     gridTemplateColumns: "auto minmax(0, 1fr)",
     gap: 12,
     padding: 14,
-    borderRadius: 16,
-    background: highlighted ? "rgba(47, 128, 237, 0.08)" : "#f7f9fc",
+    background: isCurrent
+      ? "linear-gradient(180deg, rgba(227, 242, 253, 1) 0%, rgba(243, 248, 255, 1) 100%)"
+      : isCompleted
+        ? "linear-gradient(180deg, rgba(240, 253, 244, 1) 0%, rgba(247, 252, 249, 1) 100%)"
+        : "#f7f9fc",
+    borderColor: isCurrent
+      ? "rgba(59, 130, 246, 0.24)"
+      : isCompleted
+        ? "rgba(22, 163, 74, 0.18)"
+        : "rgba(18, 32, 56, 0.08)",
   };
 }
 
 const indexStyle: CSSProperties = {
   width: 28,
   height: 28,
-  borderRadius: 999,
+  borderRadius: 6,
   display: "grid",
   placeItems: "center",
   background: "#2f80ed",

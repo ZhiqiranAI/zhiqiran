@@ -5,7 +5,7 @@ import { createNumericInputQuestionController } from "./runtime/create-numeric-q
 import type { NumericInputQuestionProps } from "./types/public-types";
 
 export function NumericInputQuestion({
-  title = "numeric_input_question",
+  title = "数字填空题",
   onEvaluationChange,
   ...definition
 }: NumericInputQuestionProps) {
@@ -59,7 +59,7 @@ export function NumericInputQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>数字填空题</div>
       <p style={stemStyle}>{definition.stem}</p>
 
@@ -79,27 +79,27 @@ export function NumericInputQuestion({
                 }}
                 style={inputStyle}
               />
-              {definition.showUnits && <span style={{ color: "#62748c", fontSize: 13 }}>unit</span>}
+              {definition.showUnits && <span style={{ color: "#62748c", fontSize: 13 }}>单位</span>}
             </div>
           </label>
         ))}
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={handleReveal}>
-          reveal
+        <button type="button" onClick={handleReveal} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={handleReset}>
-          reset
+        <button type="button" onClick={handleReset} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {evaluation && (
@@ -110,7 +110,7 @@ export function NumericInputQuestion({
           </div>
           {shouldShowDetailedFeedback && evaluation.remainingAttempts !== null && (
             <div style={{ marginTop: 8, fontSize: 13, color: "#62748c" }}>
-              remaining attempts: {evaluation.remainingAttempts}
+              剩余次数：{evaluation.remainingAttempts}
             </div>
           )}
         </div>
@@ -127,6 +127,22 @@ export function NumericInputQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "numeric_input_question" ? "数字填空题" : title;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -166,9 +182,47 @@ const inputStyle: CSSProperties = {
 
 const actionsStyle: CSSProperties = {
   display: "flex",
-  gap: 8,
-  marginTop: 18,
+  gap: 10,
+  marginTop: 20,
+  flexWrap: "wrap",
 };
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(28, 78, 216, 0.2)",
+      background: "linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 12px 20px rgba(37, 99, 235, 0.22)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      background: "linear-gradient(180deg, #ffffff 0%, #eef4fb 100%)",
+      color: "#203047",
+      boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+  };
+}
 
 function feedbackCardStyle(correct: boolean): CSSProperties {
   return {

@@ -125,28 +125,28 @@ function RuntimeExperience() {
 
   return (
     <div className="interaction-stack">
-      <Panel title="预设场景预览" subtitle="切换 runtime demo 场景，验证路由页中的独立渲染容器">
+      <Panel title="预设场景预览" subtitle="切换运行时演示场景，验证路由页中的独立渲染容器">
         <div className="segmented">
           <button
             type="button"
             className={previewId === "canvas" ? "segment is-active" : "segment"}
             onClick={() => setPreviewId("canvas")}
           >
-            canvas
+            画布
           </button>
           <button
             type="button"
             className={previewId === "function" ? "segment is-active" : "segment"}
             onClick={() => setPreviewId("function")}
           >
-            function
+            函数
           </button>
           <button
             type="button"
             className={previewId === "geometry" ? "segment is-active" : "segment"}
             onClick={() => setPreviewId("geometry")}
           >
-            geometry
+            几何
           </button>
         </div>
       </Panel>
@@ -162,7 +162,7 @@ function RuntimeExperience() {
       </div>
 
       <div className="debug-grid">
-        <JsonCard title="Runtime / Server / Gateway 输出" data={runtimeState} />
+        <JsonCard title="运行时 / 服务端 / 网关输出" data={runtimeState} />
       </div>
     </div>
   );

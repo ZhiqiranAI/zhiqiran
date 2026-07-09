@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import type { CSSProperties } from "react";
 
 import type { AiHintBubbleProps } from "./types/public-types";
+import { actionButtonStyle, panelSurfaceStyle } from "./ui-styles";
 
 export function AiHintBubble({
   content,
@@ -10,7 +11,7 @@ export function AiHintBubble({
   dismissible,
   timeout,
   targetElementId,
-  title = "ai_hint_bubble",
+  title = "提示卡片",
   onDismiss,
 }: AiHintBubbleProps) {
   useEffect(() => {
@@ -31,14 +32,14 @@ export function AiHintBubble({
     <div style={containerStyle(position, tone)}>
       <div style={eyebrowStyle}>
         <span>{title}</span>
-        {targetElementId && <span>{targetElementId}</span>}
+        {targetElementId && <span>目标：{targetElementId}</span>}
       </div>
       <div style={{ marginTop: 8, fontSize: 14, lineHeight: 1.6 }}>{content}</div>
       <div style={footerStyle}>
-        <span>{tone}</span>
-        <span>{timeout ? `${timeout}ms` : "persistent"}</span>
-        {dismissible && (
-          <button type="button" onClick={onDismiss} style={dismissButtonStyle}>
+        <span>{toneLabels[tone] ?? tone}</span>
+        <span>{timeout ? `${timeout}毫秒` : "持续显示"}</span>
+        {dismissible && onDismiss && (
+          <button type="button" onClick={onDismiss} style={actionButtonStyle("ghost")}>
             收起
           </button>
         )}
@@ -56,23 +57,25 @@ function containerStyle(position: { x: number; y: number }, tone: string): CSSPr
         : "linear-gradient(135deg, #f5f9ff 0%, #ffffff 100%)";
 
   return {
+    ...panelSurfaceStyle,
     minWidth: 240,
     maxWidth: 320,
-    padding: 16,
-    borderRadius: 20,
-    border: "1px solid rgba(18, 32, 56, 0.08)",
     background,
-    boxShadow: "0 16px 44px rgba(15, 23, 42, 0.1)",
     transform: `translate(${position.x}px, ${position.y}px)`,
   };
 }
+
+const toneLabels: Record<string, string> = {
+  encouraging: "鼓励提示",
+  probing: "追问提示",
+  neutral: "中性提示",
+};
 
 const eyebrowStyle: CSSProperties = {
   display: "flex",
   justifyContent: "space-between",
   gap: 8,
   fontSize: 12,
-  textTransform: "uppercase",
   letterSpacing: "0.08em",
   color: "#5b7aa5",
 };
@@ -84,12 +87,5 @@ const footerStyle: CSSProperties = {
   marginTop: 12,
   fontSize: 12,
   color: "#62748c",
-};
-
-const dismissButtonStyle: CSSProperties = {
-  marginLeft: "auto",
-  padding: "6px 10px",
-  borderRadius: 10,
-  border: "1px solid rgba(18, 32, 56, 0.08)",
-  background: "#ffffff",
+  flexWrap: "wrap",
 };

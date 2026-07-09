@@ -28,7 +28,7 @@ const templates = [
 ] as const;
 
 export function FormulaInputQuestion({
-  title = "formula_input_question",
+  title = "公式输入题",
   onEvaluationChange,
   ...definition
 }: FormulaInputQuestionProps) {
@@ -92,7 +92,7 @@ export function FormulaInputQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{title === "formula_input_question" ? "公式输入题" : title}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>公式输入题</div>
       <p style={stemStyle}>{definition.stem}</p>
 
@@ -130,20 +130,20 @@ export function FormulaInputQuestion({
       )}
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={revealAnswer}>
-          reveal
+        <button type="button" onClick={revealAnswer} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={resetQuestion}>
-          reset
+        <button type="button" onClick={resetQuestion} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {evaluation && (
@@ -188,6 +188,18 @@ function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
 }
 
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
+}
+
 const containerStyle: CSSProperties = {
   borderRadius: 24,
   border: "1px solid rgba(18, 32, 56, 0.12)",
@@ -213,9 +225,47 @@ const stemStyle: CSSProperties = {
 
 const actionsStyle: CSSProperties = {
   display: "flex",
-  gap: 8,
-  marginTop: 18,
+  gap: 10,
+  marginTop: 20,
+  flexWrap: "wrap",
 };
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(28, 78, 216, 0.2)",
+      background: "linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 12px 20px rgba(37, 99, 235, 0.22)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      background: "linear-gradient(180deg, #ffffff 0%, #eef4fb 100%)",
+      color: "#203047",
+      boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+  };
+}
 
 function feedbackCardStyle(correct: boolean): CSSProperties {
   return {

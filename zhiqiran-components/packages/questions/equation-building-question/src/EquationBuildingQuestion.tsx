@@ -24,7 +24,7 @@ function buildExpression(
 }
 
 export function EquationBuildingQuestion({
-  title = "equation_building_question",
+  title = "等式构造题",
   onEvaluationChange,
   ...definition
 }: EquationBuildingQuestionProps) {
@@ -95,7 +95,7 @@ export function EquationBuildingQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>结构构造题</div>
       <p style={stemStyle}>{definition.stem}</p>
 
@@ -113,12 +113,10 @@ export function EquationBuildingQuestion({
               type="button"
               onClick={() => setActiveSlotIndex(index)}
               style={{
-                ...slotStyle,
-                borderColor: active ? "#7c3aed" : "rgba(148, 163, 184, 0.28)",
-                background: active ? "rgba(124, 58, 237, 0.08)" : "#ffffff",
+                ...slotButtonStyle(active),
               }}
             >
-              <strong>{slotId}</strong>
+              <strong>{slotLabel(slotId, index)}</strong>
               <span>{slotValues[index] || "待填充"}</span>
             </button>
           );
@@ -126,7 +124,7 @@ export function EquationBuildingQuestion({
       </div>
 
       <div style={{ marginTop: 18 }}>
-        <div style={{ fontSize: 13, color: "#53657e", marginBottom: 10 }}>token 池</div>
+        <div style={{ fontSize: 13, color: "#53657e", marginBottom: 10 }}>可用符号池</div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           {tokenPool.map((token, index) => (
             <button
@@ -134,7 +132,7 @@ export function EquationBuildingQuestion({
               type="button"
               onClick={() => setSlotValue(token)}
               style={{
-                ...tokenStyle,
+                ...tokenButtonStyle,
                 opacity: index < revealedTokenCount || revealedTokenCount === 0 ? 1 : 0.45,
               }}
             >
@@ -145,33 +143,41 @@ export function EquationBuildingQuestion({
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => setHighlightedSlotIndex(activeSlotIndex)}>
-          highlight slot
+        <button
+          type="button"
+          onClick={() => setHighlightedSlotIndex(activeSlotIndex)}
+          style={actionButtonStyle("ghost")}
+        >
+          高亮当前槽位
         </button>
-        <button type="button" onClick={revealNextToken}>
-          reveal token
+        <button type="button" onClick={revealNextToken} style={actionButtonStyle("secondary")}>
+          显示下一个符号
         </button>
-        <button type="button" onClick={() => setSlotValues(new Array(definition.targetSlots.length).fill("□"))}>
-          insert template
+        <button
+          type="button"
+          onClick={() => setSlotValues(new Array(definition.targetSlots.length).fill("□"))}
+          style={actionButtonStyle("ghost")}
+        >
+          插入占位模板
         </button>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={revealAnswer}>
-          reveal
+        <button type="button" onClick={revealAnswer} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={resetQuestion}>
-          reset
+        <button type="button" onClick={resetQuestion} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {definition.showHints && sessionState.status !== "correct" && (
-        <div style={hintStyle}>提示：先选择槽位，再从 token 池中插入对应结构。</div>
+        <div style={hintStyle}>提示：先选择槽位，再从符号池中插入对应结构。</div>
       )}
 
       {evaluation && (
@@ -192,6 +198,26 @@ export function EquationBuildingQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "equation_building_question" ? "等式构造题" : title;
+}
+
+function slotLabel(slotId: string, index: number): string {
+  return /^slot\d+$/i.test(slotId) ? `槽位 ${index + 1}` : slotId;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -229,17 +255,10 @@ const slotStyle: CSSProperties = {
   gap: 6,
   minWidth: 108,
   padding: 12,
-  borderRadius: 16,
-  border: "1px solid rgba(148, 163, 184, 0.28)",
-};
-
-const tokenStyle: CSSProperties = {
-  padding: "10px 14px",
-  borderRadius: 999,
-  background: "#f5f3ff",
-  border: "1px solid rgba(124, 58, 237, 0.16)",
-  color: "#5b21b6",
-  fontWeight: 700,
+  borderRadius: 12,
+  border: "1px solid rgba(148, 163, 184, 0.2)",
+  color: "#203047",
+  boxShadow: "0 10px 18px rgba(15, 23, 42, 0.06)",
 };
 
 const actionsStyle: CSSProperties = {
@@ -247,6 +266,67 @@ const actionsStyle: CSSProperties = {
   gap: 8,
   marginTop: 18,
   flexWrap: "wrap",
+};
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+    boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 14px 24px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(124, 58, 237, 0.16)",
+      background: "linear-gradient(180deg, #ffffff 0%, #f4efff 100%)",
+      color: "#5b21b6",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
+
+function slotButtonStyle(active: boolean): CSSProperties {
+  return {
+    ...slotStyle,
+    cursor: "pointer",
+    borderColor: active ? "rgba(124, 58, 237, 0.26)" : "rgba(148, 163, 184, 0.2)",
+    background: active
+      ? "linear-gradient(180deg, rgba(250, 245, 255, 1) 0%, rgba(242, 234, 255, 1) 100%)"
+      : "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+  };
+}
+
+const tokenButtonStyle: CSSProperties = {
+  minHeight: 40,
+  padding: "10px 14px",
+  borderRadius: 10,
+  background: "linear-gradient(180deg, #fbf7ff 0%, #f2e8ff 100%)",
+  border: "1px solid rgba(124, 58, 237, 0.16)",
+  color: "#5b21b6",
+  fontWeight: 700,
+  boxShadow: "0 10px 18px rgba(91, 33, 182, 0.08)",
 };
 
 const hintStyle: CSSProperties = {

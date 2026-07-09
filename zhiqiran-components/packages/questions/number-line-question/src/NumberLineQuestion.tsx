@@ -240,7 +240,7 @@ export function NumberLineQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{title === "number_line_question" ? "数轴作答题" : title}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>数轴作答题</div>
       <p style={stemStyle}>{definition.stem}</p>
 
@@ -254,7 +254,7 @@ export function NumberLineQuestion({
         {answers.map((element, index) =>
           element.type === "point" ? (
             <label key={element.id} style={fieldStyle}>
-              <span>point-{index + 1}</span>
+              <span>点 {index + 1}</span>
               <div style={editorRowStyle}>
                 <input
                   aria-label={`point-${index + 1}`}
@@ -274,14 +274,14 @@ export function NumberLineQuestion({
                     })
                   }
                 >
-                  <option value="closed">closed</option>
-                  <option value="open">open</option>
+                  <option value="closed">实心点</option>
+                  <option value="open">空心点</option>
                 </select>
               </div>
             </label>
           ) : (
             <div key={element.id} style={fieldStyle}>
-              <span>interval-{index + 1}</span>
+              <span>区间 {index + 1}</span>
               <div style={editorGridStyle}>
                 <input
                   aria-label={`interval-${index + 1}-start`}
@@ -314,8 +314,8 @@ export function NumberLineQuestion({
                     })
                   }
                 >
-                  <option value="closed">left closed</option>
-                  <option value="open">left open</option>
+                  <option value="closed">左端实心</option>
+                  <option value="open">左端空心</option>
                 </select>
                 <select
                   aria-label={`interval-${index + 1}-right-style`}
@@ -327,8 +327,8 @@ export function NumberLineQuestion({
                     })
                   }
                 >
-                  <option value="closed">right closed</option>
-                  <option value="open">right open</option>
+                  <option value="closed">右端实心</option>
+                  <option value="open">右端空心</option>
                 </select>
               </div>
             </div>
@@ -337,21 +337,21 @@ export function NumberLineQuestion({
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={handleReveal}>
-          reveal
+        <button type="button" onClick={handleReveal} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={handleReset}>
-          reset
+        <button type="button" onClick={handleReset} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
-        <StatusChip text={`tolerance ${definition.tolerance ?? 0}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
+        <StatusChip text={`容差 ${definition.tolerance ?? 0}`} />
       </div>
 
       {evaluation && (
@@ -368,6 +368,18 @@ export function NumberLineQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -414,7 +426,47 @@ const actionsStyle: CSSProperties = {
   display: "flex",
   gap: 8,
   marginTop: 18,
+  flexWrap: "wrap",
 };
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+    boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 14px 24px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(14, 116, 144, 0.18)",
+      background: "linear-gradient(180deg, #ffffff 0%, #eef7fb 100%)",
+      color: "#114a67",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
 
 const supportStyle: CSSProperties = {
   marginTop: 14,

@@ -93,7 +93,7 @@ export function EquationBalanceBoard({
   return (
     <div
       style={{
-        borderRadius: 24,
+        borderRadius: 8,
         border: "1px solid rgba(18, 32, 56, 0.12)",
         background: "#ffffff",
         padding: 20,
@@ -103,7 +103,7 @@ export function EquationBalanceBoard({
       }}
     >
       <div style={{ fontSize: 12, color: "#5b7aa5", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>
-        {title}
+        {formatTitle(title)}
       </div>
 
       <div
@@ -115,7 +115,7 @@ export function EquationBalanceBoard({
           gap: 18,
           alignItems: "center",
           padding: 20,
-          borderRadius: 20,
+          borderRadius: 8,
           background: "linear-gradient(180deg, #f9fbff, #f5f8fc)",
           border: "1px solid rgba(47, 128, 237, 0.12)",
         }}
@@ -144,10 +144,10 @@ export function EquationBalanceBoard({
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 16 }}>
-        <StatusChip active={allowTermDrag} text="allowTermDrag" />
-        <StatusChip active={allowStepValidation} text="allowStepValidation" />
-        <StatusChip active={showTransformationHistory} text="showTransformationHistory" />
-        <StatusChip active={showSimplificationHints} text="showSimplificationHints" />
+        <StatusChip active={allowTermDrag} text="允许拖动项" />
+        <StatusChip active={allowStepValidation} text="步骤校验" />
+        <StatusChip active={showTransformationHistory} text="显示历史" />
+        <StatusChip active={showSimplificationHints} text="显示提示" />
       </div>
 
       {allowStepValidation && (
@@ -159,7 +159,7 @@ export function EquationBalanceBoard({
             gap: 12,
             marginTop: 16,
             padding: 14,
-            borderRadius: 16,
+            borderRadius: 6,
             background: "#f7f9fc",
           }}
         >
@@ -174,6 +174,7 @@ export function EquationBalanceBoard({
                 valid ? "当前步骤结构完整，可继续下一步讲解。" : "当前步骤还不完整，请补充表达式。",
               );
             }}
+            style={actionButtonStyle("primary")}
           >
             校验当前步骤
           </button>
@@ -181,7 +182,7 @@ export function EquationBalanceBoard({
       )}
 
       {showSimplificationHints && (
-        <div style={{ marginTop: 16, padding: 16, borderRadius: 18, background: "#f7f9fc" }}>
+        <div style={{ marginTop: 16, padding: 16, borderRadius: 6, background: "#f7f9fc" }}>
           <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 10 }}>化简提示</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             {defaultHints.map((item) => (
@@ -189,10 +190,11 @@ export function EquationBalanceBoard({
                 key={item}
                 style={{
                   padding: "8px 10px",
-                  borderRadius: 999,
+                  borderRadius: 6,
                   background: "#ffffff",
                   fontSize: 13,
                   color: "#4d607d",
+                  border: "1px solid rgba(18, 32, 56, 0.08)",
                 }}
               >
                 {item}
@@ -214,7 +216,7 @@ export function EquationBalanceBoard({
                   gridTemplateColumns: "auto minmax(0, 1fr)",
                   gap: 12,
                   padding: 14,
-                  borderRadius: 16,
+                  borderRadius: 6,
                   background: "#f7f9fc",
                 }}
               >
@@ -222,7 +224,7 @@ export function EquationBalanceBoard({
                   style={{
                     width: 28,
                     height: 28,
-                    borderRadius: 999,
+                    borderRadius: 6,
                     background: "#2f80ed",
                     color: "#ffffff",
                     display: "grid",
@@ -248,6 +250,10 @@ export function EquationBalanceBoard({
       )}
     </div>
   );
+}
+
+function formatTitle(title: string): string {
+  return title === "equation_balance_board" ? "等式平衡板" : title;
 }
 
 function ExpressionCard({
@@ -276,7 +282,7 @@ function ExpressionCard({
       style={{
         minHeight: 120,
         padding: 18,
-        borderRadius: 18,
+        borderRadius: 6,
         background: "#ffffff",
         border: "1px solid rgba(18, 32, 56, 0.08)",
       }}
@@ -302,7 +308,7 @@ function ExpressionCard({
             onClick={() => onSelect(token)}
             style={{
               padding: "8px 10px",
-              borderRadius: 12,
+              borderRadius: 6,
               border:
                 activeTerm === token
                   ? "1px solid rgba(47, 128, 237, 0.5)"
@@ -327,13 +333,41 @@ function StatusChip({ active, text }: { active: boolean; text: string }) {
     <span
       style={{
         padding: "8px 12px",
-        borderRadius: 999,
+        borderRadius: 6,
         background: active ? "rgba(47, 128, 237, 0.12)" : "#f3f5f8",
         color: active ? "#1d5fb8" : "#6d7d92",
         fontSize: 13,
+        border: "1px solid rgba(18, 32, 56, 0.08)",
       }}
     >
       {text}
     </span>
   );
+}
+
+function actionButtonStyle(variant: "primary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 38,
+    padding: "8px 12px",
+    borderRadius: 6,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    cursor: "pointer",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 10px 18px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+  };
 }

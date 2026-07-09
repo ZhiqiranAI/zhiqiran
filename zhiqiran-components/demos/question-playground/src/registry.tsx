@@ -70,7 +70,7 @@ const numericRenderer: QuestionRenderer<NumericInputQuestionRenderProps> = {
     return (
       <NumericInputQuestion
         {...definition}
-        title="numeric_input_question"
+        title="数字填空题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -87,7 +87,7 @@ const formulaRenderer: QuestionRenderer<FormulaInputQuestionRenderProps> = {
     return (
       <FormulaInputQuestion
         {...definition}
-        title="formula_input_question"
+        title="公式输入题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -104,7 +104,7 @@ const singleChoiceRenderer: QuestionRenderer<SingleChoiceQuestionRenderProps> = 
     return (
       <SingleChoiceQuestion
         {...definition}
-        title="single_choice_question"
+        title="单选题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -121,7 +121,7 @@ const multipleChoiceRenderer: QuestionRenderer<MultipleChoiceQuestionRenderProps
     return (
       <MultipleChoiceQuestion
         {...definition}
-        title="multiple_choice_question"
+        title="多选题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -138,7 +138,7 @@ const dragOrderRenderer: QuestionRenderer<DragOrderQuestionRenderProps> = {
     return (
       <DragOrderQuestion
         {...definition}
-        title="drag_order_question"
+        title="拖拽排序题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -150,12 +150,12 @@ const dragOrderRenderer: QuestionRenderer<DragOrderQuestionRenderProps> = {
 
 const equationBuildingRenderer: QuestionRenderer<EquationBuildingQuestionRenderProps> = {
   title: "方程构造题",
-  description: "支持 token/slot 构造、槽位高亮与结构校验。",
+  description: "支持符号/槽位构造、槽位高亮与结构校验。",
   render(definition, onEvaluationChange) {
     return (
       <EquationBuildingQuestion
         {...definition}
-        title="equation_building_question"
+        title="等式构造题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -172,7 +172,7 @@ const fractionBuildingRenderer: QuestionRenderer<FractionBuildingQuestionRenderP
     return (
       <FractionBuildingQuestion
         {...definition}
-        title="fraction_building_question"
+        title="分数构造题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -184,12 +184,12 @@ const fractionBuildingRenderer: QuestionRenderer<FractionBuildingQuestionRenderP
 
 const freeResponseRenderer: QuestionRenderer<FreeResponseQuestionRenderProps> = {
   title: "开放作答题",
-  description: "支持关键词提示、rubric 评分与开放文本输入。",
+  description: "支持关键词提示、评分标准与开放文本输入。",
   render(definition, onEvaluationChange) {
     return (
       <FreeResponseQuestion
         {...definition}
-        title="free_response_question"
+        title="开放作答题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -206,7 +206,7 @@ const numberLineRenderer: QuestionRenderer<NumberLineQuestionRenderProps> = {
     return (
       <NumberLineQuestion
         {...definition}
-        title="number_line_question"
+        title="数轴作答题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -223,7 +223,7 @@ const graphPlottingRenderer: QuestionRenderer<GraphPlottingQuestionRenderProps> 
     return (
       <GraphPlottingQuestion
         {...definition}
-        title="graph_plotting_question"
+        title="图形作答题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -240,7 +240,7 @@ const geometryConstructionRenderer: QuestionRenderer<GeometryConstructionQuestio
     return (
       <GeometryConstructionQuestion
         {...definition}
-        title="geometry_construction_question"
+        title="几何构造题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
@@ -251,13 +251,13 @@ const geometryConstructionRenderer: QuestionRenderer<GeometryConstructionQuestio
 };
 
 const stepwiseSolutionRenderer: QuestionRenderer<StepwiseSolutionQuestionRenderProps> = {
-  title: "分步解题题",
-  description: "支持 steps_panel、逐步校验与步骤得分展示。",
+  title: "分步作答题",
+  description: "支持步骤面板、逐步校验与步骤得分展示。",
   render(definition, onEvaluationChange) {
     return (
       <StepwiseSolutionQuestion
         {...definition}
-        title="stepwise_solution_question"
+        title="分步作答题"
         onEvaluationChange={(evaluation) => onEvaluationChange(wrapEvaluation(evaluation))}
       />
     );
