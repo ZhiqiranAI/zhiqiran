@@ -48,10 +48,10 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check ideatone scope
-        run: pnpm turbo check --filter='./zhiqiran-shared/packages/*' --filter='./ideatone/apps/*' --filter='./ideatone/packages/*'
+        run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './ideatone/apps/*' --filter './ideatone/packages/*' --if-present run check
 
       - name: Test ideatone scope
-        run: pnpm turbo test --filter='./zhiqiran-shared/packages/*' --filter='./ideatone/apps/*' --filter='./ideatone/packages/*'
+        run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './ideatone/apps/*' --filter './ideatone/packages/*' --if-present run test
 
       - name: Build ideatone scope
-        run: pnpm turbo build --filter='./zhiqiran-shared/packages/*' --filter='./ideatone/apps/*' --filter='./ideatone/packages/*'
+        run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './ideatone/apps/*' --filter './ideatone/packages/*' --if-present run build

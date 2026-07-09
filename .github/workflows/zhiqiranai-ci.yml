@@ -65,10 +65,10 @@ jobs:
         run: pnpm --dir zhiqiran-components install --frozen-lockfile
 
       - name: Check zhiqiranai scope
-        run: pnpm turbo check --filter='./zhiqiran-shared/packages/*' --filter='./zhiqiranai/apps/*' --filter='./zhiqiranai/packages/*'
+        run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './zhiqiranai/apps/*' --filter './zhiqiranai/packages/*' --if-present run check
 
       - name: Test zhiqiranai scope
-        run: pnpm turbo test --filter='./zhiqiran-shared/packages/*' --filter='./zhiqiranai/apps/*' --filter='./zhiqiranai/packages/*'
+        run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './zhiqiranai/apps/*' --filter './zhiqiranai/packages/*' --if-present run test
 
       - name: Build zhiqiranai scope
-        run: pnpm turbo build --filter='./zhiqiran-shared/packages/*' --filter='./zhiqiranai/apps/*' --filter='./zhiqiranai/packages/*'
+        run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './zhiqiranai/apps/*' --filter './zhiqiranai/packages/*' --if-present run build
