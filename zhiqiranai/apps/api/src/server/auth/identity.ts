@@ -5,10 +5,7 @@ import {
 } from "@zhiqiran/auth/session";
 import type { NormalizedAuthSession } from "@zhiqiran/auth/types";
 
-import type {
-  AppAuthSession,
-  AppRequestIdentity,
-} from "#/lib/contracts/auth";
+import type { AppAuthSession, AppRequestIdentity } from "#/lib/contracts/auth";
 import { readCookie } from "#/server/auth/cookies";
 import { readStoredSession } from "#/server/auth/session-store";
 import {

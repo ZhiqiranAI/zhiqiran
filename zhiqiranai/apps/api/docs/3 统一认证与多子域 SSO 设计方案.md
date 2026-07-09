@@ -132,22 +132,22 @@ src/
 
 #### 4.2.1 浏览器页面路由
 
-| Host               | Path          | 作用                                         |
-| ------------------ | ------------- | -------------------------------------------- |
+| Host               | Path          | 作用                                                                       |
+| ------------------ | ------------- | -------------------------------------------------------------------------- |
 | `auth.zhiqiran.ai` | `/login`      | 登录页，统一支持 `username + 密码` 与 `手机号 + 密码` 登录，并承接注册入口 |
-| `auth.zhiqiran.ai` | `/callback`   | 浏览器回跳承接页，完成 `returnTo` 验签与跳转 |
-| `auth.zhiqiran.ai` | `/logout`     | 统一退出页                                   |
-| `auth.zhiqiran.ai` | `/logged-out` | 退出完成页                                   |
+| `auth.zhiqiran.ai` | `/callback`   | 浏览器回跳承接页，完成 `returnTo` 验签与跳转                               |
+| `auth.zhiqiran.ai` | `/logout`     | 统一退出页                                                                 |
+| `auth.zhiqiran.ai` | `/logged-out` | 退出完成页                                                                 |
 
 #### 4.2.2 认证 API 路由
 
-| Host               | Path                 | 方法           | 作用                                              |
-| ------------------ | -------------------- | -------------- | ------------------------------------------------- |
+| Host               | Path                 | 方法           | 作用                                                                                           |
+| ------------------ | -------------------- | -------------- | ---------------------------------------------------------------------------------------------- |
 | `auth.zhiqiran.ai` | `/api/auth/login`    | `POST`         | 校验 `username + 密码` 或 `手机号 + 密码`，并在服务端归一到 `username` 后创建会话、签发 Cookie |
-| `auth.zhiqiran.ai` | `/api/auth/callback` | `GET` / `POST` | 承接未来手机号、机构账号、校园账号或外部 IdP 回调 |
-| `auth.zhiqiran.ai` | `/api/auth/session`  | `GET`          | 返回当前会话摘要                                  |
-| `auth.zhiqiran.ai` | `/api/auth/refresh`  | `POST`         | 静默续期或刷新短期令牌                            |
-| `auth.zhiqiran.ai` | `/api/auth/logout`   | `POST`         | 销毁服务端会话并清理根域 Cookie                   |
+| `auth.zhiqiran.ai` | `/api/auth/callback` | `GET` / `POST` | 承接未来手机号、机构账号、校园账号或外部 IdP 回调                                              |
+| `auth.zhiqiran.ai` | `/api/auth/session`  | `GET`          | 返回当前会话摘要                                                                               |
+| `auth.zhiqiran.ai` | `/api/auth/refresh`  | `POST`         | 静默续期或刷新短期令牌                                                                         |
+| `auth.zhiqiran.ai` | `/api/auth/logout`   | `POST`         | 销毁服务端会话并清理根域 Cookie                                                                |
 
 #### 4.2.3 业务 API 路由
 
