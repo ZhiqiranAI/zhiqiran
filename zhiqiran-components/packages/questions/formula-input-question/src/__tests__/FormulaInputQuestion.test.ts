@@ -30,10 +30,10 @@ describe("FormulaInputQuestion", () => {
       }),
     );
 
-    await user.click(screen.getAllByRole("button", { name: "y" })[0]!);
-    await user.click(screen.getAllByRole("button", { name: "+" })[0]!);
-    await user.click(screen.getAllByRole("button", { name: "x" })[0]!);
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByText("y", { selector: "button" }));
+    await user.click(screen.getByText("+", { selector: "button" }));
+    await user.click(screen.getByText("x", { selector: "button" }));
+    await user.click(screen.getByText("提交答案", { selector: "button" }));
 
     expect(screen.getByText("公式等价")).toBeTruthy();
     expect(
@@ -72,16 +72,16 @@ describe("FormulaInputQuestion", () => {
       }),
     );
 
-    await user.click(screen.getAllByRole("button", { name: "x" })[0]!);
-    await user.click(screen.getAllByRole("button", { name: "+" })[0]!);
-    await user.click(screen.getAllByRole("button", { name: "y" })[0]!);
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByText("x", { selector: "button" }));
+    await user.click(screen.getByText("+", { selector: "button" }));
+    await user.click(screen.getByText("y", { selector: "button" }));
+    await user.click(screen.getByText("提交答案", { selector: "button" }));
 
     expect(screen.getByText("需要继续修正")).toBeTruthy();
     expect(screen.getAllByText(/结构类型不一致|公式结构/).length).toBeGreaterThan(0);
-    await user.click(screen.getByRole("button", { name: "reveal" }));
+    await user.click(screen.getByText("显示答案", { selector: "button" }));
     expect(screen.getAllByText("\\frac{x}{2}").length).toBeGreaterThan(0);
-    await user.click(screen.getAllByRole("button", { name: "reset" }).at(-1)!);
-    expect(screen.getByText("请输入公式")).toBeTruthy();
+    await user.click(screen.getByText("重新作答", { selector: "button" }));
+    expect(screen.getByText(/当前状态\s*未作答/)).toBeTruthy();
   });
 });

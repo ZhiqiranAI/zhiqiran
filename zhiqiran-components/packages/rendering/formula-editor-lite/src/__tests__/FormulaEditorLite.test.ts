@@ -38,8 +38,8 @@ describe("FormulaEditorLite", () => {
     render(createElement(FormulaEditorLite, createBaseProps()));
 
     expect(screen.getByText("可编辑公式输入")).toBeTruthy();
-    expect(screen.getAllByText("preview").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("structure").length).toBeGreaterThan(0);
+    expect(screen.getByText("预览结果")).toBeTruthy();
+    expect(screen.getByText("结构信息")).toBeTruthy();
   });
 
   it("supports inserting token, deleting, resetting and locking", async () => {
@@ -56,9 +56,9 @@ describe("FormulaEditorLite", () => {
     await user.click(screen.getAllByRole("button", { name: "\\sqrt" }).at(-1)!);
     expect(onExpressionChange).toHaveBeenCalled();
 
-    await user.click(screen.getAllByRole("button", { name: "delete" }).at(-1)!);
-    await user.click(screen.getAllByRole("button", { name: "reset" }).at(-1)!);
-    await user.click(screen.getByRole("button", { name: "lock" }));
+    await user.click(screen.getAllByRole("button", { name: "删除" }).at(-1)!);
+    await user.click(screen.getByRole("button", { name: "重置" }));
+    await user.click(screen.getByRole("button", { name: "锁定" }));
     await user.click(screen.getAllByRole("button", { name: "x" }).at(-1)!);
 
     const lastCall =

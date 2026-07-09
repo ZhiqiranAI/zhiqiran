@@ -49,7 +49,7 @@ describe("FreeResponseQuestion", () => {
       screen.getByLabelText("free-response-editor"),
       "先分离变量，再进行积分，最后写出积分常数。",
     );
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("开放作答达标")).toBeTruthy();
     expect(

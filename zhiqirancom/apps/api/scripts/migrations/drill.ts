@@ -5,9 +5,7 @@ import {
   listSqlMigrationFiles,
 } from "@zhiqiran/db-schema/scripts/apply-migrations";
 
-import {
-  resolvePrimaryMigrationTargets,
-} from "./config";
+import { resolvePrimaryMigrationTargets } from "./config";
 
 function parseArg(flag: string) {
   const index = process.argv.indexOf(flag);

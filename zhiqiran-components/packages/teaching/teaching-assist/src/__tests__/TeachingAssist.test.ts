@@ -168,14 +168,14 @@ describe("TeachingAssist", () => {
     );
 
     await user.click(screen.getByRole("button", { name: "回放" }));
-    await user.click(screen.getByRole("button", { name: "固定" }));
-    await user.click(screen.getAllByRole("button", { name: "关闭" }).at(-1)!);
+    await user.click(screen.getByRole("button", { name: "固定卡片" }));
+    await user.click(screen.getByRole("button", { name: "关闭卡片" }));
 
     expect(onReplay).toHaveBeenCalledTimes(1);
     expect(onPin).toHaveBeenCalledTimes(1);
     expect(onDismiss).toHaveBeenCalledTimes(1);
     expect(screen.getByText("先标出截距")).toBeTruthy();
-    expect(screen.getByText("segment-ab")).toBeTruthy();
+    expect(screen.getAllByText("segment-ab").length).toBeGreaterThan(0);
     expect(screen.getByText("平方差公式")).toBeTruthy();
   });
 

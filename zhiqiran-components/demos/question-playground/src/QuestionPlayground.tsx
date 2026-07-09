@@ -243,7 +243,9 @@ export function QuestionPlayground({
                 >
                   <div style={{ fontWeight: 700 }}>{preset.title}</div>
                   <div style={presetSummaryStyle}>{preset.summary}</div>
-                  <div style={presetTypeStyle}>{questionTypeLabel(preset.definition.type)}</div>
+                  <div style={presetTypeStyle}>
+                    {questionTypeLabel(preset.definition.type as SupportedQuestionType)}
+                  </div>
                 </button>
               );
             })}

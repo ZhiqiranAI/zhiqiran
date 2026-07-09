@@ -52,7 +52,7 @@ describe("NumberLineQuestion", () => {
     await user.type(screen.getByLabelText("interval-1-end"), "4.9");
     await user.selectOptions(screen.getByLabelText("interval-1-left-style"), "closed");
     await user.selectOptions(screen.getByLabelText("interval-1-right-style"), "open");
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("回答正确")).toBeTruthy();
     expect(
@@ -120,9 +120,9 @@ describe("NumberLineQuestion", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "reveal" }));
+    await user.click(screen.getByRole("button", { name: "显示答案" }));
     expect((screen.getByLabelText("point-1") as HTMLInputElement).value).toBe("4");
-    await user.click(screen.getByRole("button", { name: "reset" }));
+    await user.click(screen.getByRole("button", { name: "重新作答" }));
     expect((screen.getByLabelText("point-1") as HTMLInputElement).value).not.toBe("4");
   });
 });

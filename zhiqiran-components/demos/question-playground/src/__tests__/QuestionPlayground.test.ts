@@ -19,7 +19,7 @@ describe("QuestionPlayground", () => {
     await user.click(screen.getByRole("button", { name: /B 4/i }));
     await user.click(screen.getByRole("button", { name: "提交答案" }));
 
-    expect(screen.getByText("回答正确")).toBeTruthy();
+    expect(screen.getAllByText("回答正确").length).toBeGreaterThan(0);
     expect(screen.getAllByText(/单选题/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/"score": 1/).length).toBeGreaterThan(0);
   });

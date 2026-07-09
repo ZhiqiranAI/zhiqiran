@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import type { EquationTransformationStep } from "@zhiqiran/shared-types";
 
 import {
   AlgebraTilesBoard,
@@ -229,9 +230,9 @@ const integralAreaConfig: IntegralAreaDemoConfig = {
   expression: "x^2",
   xRange: [0, 3],
   yRange: [0, 10],
-  interval: [0, 2],
-  subdivisionCount: 4,
-  sumType: "left",
+  initialInterval: [0, 2],
+  initialSubdivisions: 4,
+  initialMethod: "left",
 };
 
 const dataPlotConfig: DataPlotDemoConfig = {
@@ -626,17 +627,25 @@ const equationBalanceDefinition = createSimpleMathDefinition<EquationBalanceDemo
     return [
       { label: "左式", value: config.leftExpression },
       { label: "右式", value: config.rightExpression },
-      { label: "历史步骤", value: String(config.transformationHistory.length) },
+      { label: "历史步骤", value: String(config.transformationHistory?.length ?? 0) },
     ];
   },
   executeCommand(command, config) {
     const params = command.params as { expression?: string; step?: string };
     if (command.type === FUNCTION_ALGEBRA_COMMAND_TYPES.replaceLeftExpression) {
-      return success({ ...config, leftExpression: String(params.expression ?? config.leftExpression) }, "左式已替换", "左侧表达式已更新。");
+      return success<EquationBalanceDemoConfig>(
+        { ...config, leftExpression: String(params.expression ?? config.leftExpression) },
+        "左式已替换",
+        "左侧表达式已更新。",
+      );
     }
     if (command.type === FUNCTION_ALGEBRA_COMMAND_TYPES.appendTransformationStep) {
+      const nextStep: EquationTransformationStep = {
+        id: `step-${(config.transformationHistory?.length ?? 0) + 1}`,
+        expression: String(params.step ?? "新增步骤"),
+      };
       return success(
-        { ...config, transformationHistory: [...(config.transformationHistory ?? []), String(params.step ?? "新增步骤")] },
+        { ...config, transformationHistory: [...(config.transformationHistory ?? []), nextStep] },
         "变形步骤已追加",
         "新的变形记录已加入历史区。",
       );
@@ -1008,7 +1017,7 @@ const integralAreaDefinition = createSimpleMathDefinition<IntegralAreaDemoConfig
   componentType: FUNCTION_ALGEBRA_COMPONENT_TYPES.integralAreaBoard,
   description: "观察积分区间、细分数量与黎曼和变化。",
   focus: "积分区间与细分",
-  coverage: ["expression", "interval", "subdivisionCount"],
+  coverage: ["expression", "initialInterval", "initialSubdivisions"],
   planReference: "8.4",
   tags: ["定积分", "黎曼和"],
   defaultConfig: integralAreaConfig,
@@ -1021,7 +1030,7 @@ const integralAreaDefinition = createSimpleMathDefinition<IntegralAreaDemoConfig
   }),
   configFields: [
     { path: "expression", label: "表达式", description: "函数表达式。", kind: "text" },
-    { path: "subdivisionCount", label: "细分数量", description: "黎曼和细分数。", kind: "number", min: 1, max: 24, step: 1 },
+    { path: "initialSubdivisions", label: "细分数量", description: "黎曼和细分数。", kind: "number", min: 1, max: 24, step: 1 },
   ],
   commandFields: [
     { path: "type", label: "指令类型", description: "积分板动作。", kind: "select", options: [
@@ -1039,14 +1048,14 @@ const integralAreaDefinition = createSimpleMathDefinition<IntegralAreaDemoConfig
   createSummary(config) {
     return [
       { label: "表达式", value: config.expression },
-      { label: "积分区间", value: `${config.interval[0]} ~ ${config.interval[1]}` },
-      { label: "细分数量", value: String(config.subdivisionCount) },
+      { label: "积分区间", value: `${config.initialInterval?.[0] ?? 0} ~ ${config.initialInterval?.[1] ?? 0}` },
+      { label: "细分数量", value: String(config.initialSubdivisions ?? 0) },
     ];
   },
   executeCommand(command, config) {
-    const count = Number((command.params as { count?: number }).count ?? config.subdivisionCount);
+    const count = Number((command.params as { count?: number }).count ?? config.initialSubdivisions ?? 0);
     if (command.type === FUNCTION_ALGEBRA_COMMAND_TYPES.setSubdivisionCount) {
-      return success({ ...config, subdivisionCount: count }, "细分数量已更新", "积分近似精度已经改变。");
+      return success({ ...config, initialSubdivisions: count }, "细分数量已更新", "积分近似精度已经改变。");
     }
     return unknownCommand(config, "定积分探索板", String(command.type ?? ""));
   },

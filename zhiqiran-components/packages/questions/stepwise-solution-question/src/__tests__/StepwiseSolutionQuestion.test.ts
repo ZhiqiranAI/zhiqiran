@@ -46,9 +46,9 @@ describe("StepwiseSolutionQuestion", () => {
     );
 
     await user.type(screen.getByLabelText("step-response-1"), "移项");
-    await user.click(screen.getByRole("button", { name: "validate current step" }));
+    await user.click(screen.getByRole("button", { name: "校验当前步骤" }));
     await user.type(screen.getByLabelText("step-response-2"), "化简后得出结果");
-    await user.click(screen.getByRole("button", { name: "submit all" }));
+    await user.click(screen.getByRole("button", { name: "提交全部步骤" }));
 
     expect(screen.getByText("分步解题完成")).toBeTruthy();
     expect(

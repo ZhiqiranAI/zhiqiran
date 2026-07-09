@@ -59,9 +59,9 @@ describe("GeometryConstructionQuestion", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "perpendicular_bisector" }));
+    await user.click(screen.getByRole("button", { name: "中垂线" }));
     await user.click(screen.getByRole("button", { name: "作 AB 的垂直平分线" }));
-    await user.click(screen.getByRole("button", { name: "validate" }));
+    await user.click(screen.getByRole("button", { name: "校验构造" }));
 
     expect(screen.getByText("构造结果正确")).toBeTruthy();
     expect(

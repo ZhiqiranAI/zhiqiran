@@ -49,7 +49,7 @@ export function StepsPanel({
         <div style={{ display: "grid", gap: 10, marginTop: 16 }}>
           {steps.map((step, index) => {
             return (
-              <div key={step.id} style={stepStyle(step.status, highlightCurrentStep)}>
+              <div key={step.id} style={stepStyle(step.status ?? "pending", highlightCurrentStep)}>
                 {showNumbers && <div style={indexStyle}>{index + 1}</div>}
                 <div>
                   <div style={{ fontWeight: 600 }}>{step.content}</div>

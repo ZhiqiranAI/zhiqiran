@@ -60,7 +60,7 @@ describe("GraphPlottingQuestion", () => {
     await user.type(screen.getByLabelText("shape-1-x"), "2");
     await user.clear(screen.getByLabelText("shape-1-y"));
     await user.type(screen.getByLabelText("shape-1-y"), "3");
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("回答正确")).toBeTruthy();
     expect(
@@ -145,9 +145,9 @@ describe("GraphPlottingQuestion", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "reveal" }));
+    await user.click(screen.getByRole("button", { name: "显示答案" }));
     expect((screen.getByLabelText("shape-1-x2") as HTMLInputElement).value).toBe("2");
-    await user.click(screen.getByRole("button", { name: "reset" }));
+    await user.click(screen.getByRole("button", { name: "重新作答" }));
     expect((screen.getByLabelText("shape-1-x2") as HTMLInputElement).value).not.toBe("2");
   });
 });

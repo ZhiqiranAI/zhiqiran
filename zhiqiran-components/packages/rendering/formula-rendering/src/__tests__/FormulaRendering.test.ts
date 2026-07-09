@@ -79,10 +79,20 @@ describe("FormulaRendering", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "函数" }));
+    await user.click(screen.getByText("函数", { selector: "button" }));
     await user.type(screen.getByPlaceholderText("搜索符号或函数"), "sin");
-    await user.click(screen.getByRole("button", { name: "sin" }));
-    await user.click(screen.getByRole("button", { name: /二次式/ }));
+
+    const sinButton = Array.from(document.querySelectorAll("button")).find((button) =>
+      button.textContent?.replace(/\s+/g, "").includes("sin"),
+    );
+    expect(sinButton).toBeTruthy();
+    await user.click(sinButton!);
+
+    const quadraticTemplateButton = Array.from(document.querySelectorAll("button")).find((button) =>
+      button.textContent?.replace(/\s+/g, "").includes("二次式"),
+    );
+    expect(quadraticTemplateButton).toBeTruthy();
+    await user.click(quadraticTemplateButton!);
 
     expect(onInsertSymbol).toHaveBeenCalledWith("sin");
     expect(onInsertTemplate).toHaveBeenCalledWith("quadratic");

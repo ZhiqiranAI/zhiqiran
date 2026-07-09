@@ -38,7 +38,7 @@ describe("MultipleChoiceQuestion", () => {
     await user.click(screen.getByRole("button", { name: /A 2/i }));
     await user.click(screen.getByRole("button", { name: /C 5/i }));
     expect(screen.getByRole("button", { name: /B 4/i }).hasAttribute("disabled")).toBe(true);
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("回答正确")).toBeTruthy();
     expect(
@@ -84,9 +84,9 @@ describe("MultipleChoiceQuestion", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "reveal" }));
+    await user.click(screen.getByRole("button", { name: "显示答案" }));
     expect(screen.getByText(/正确答案：(A，C|C，A)/)).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "reset" }));
+    await user.click(screen.getByRole("button", { name: "重新作答" }));
     expect(screen.queryByText(/正确答案：(A，C|C，A)/)).toBeNull();
   });
 });

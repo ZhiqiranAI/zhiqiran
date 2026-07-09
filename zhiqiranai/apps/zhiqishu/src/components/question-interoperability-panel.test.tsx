@@ -19,23 +19,23 @@ describe('QuestionInteroperabilityPanel', () => {
     fireEvent.click(screen.getAllByRole('button', { name: /公式题/i })[0])
 
     const formulaQuestionCard = screen
-      .getByText('公式输入题')
-      .closest('section')
+      .getAllByLabelText('question-preview-panel')
+      .find((panel) => panel.textContent.includes('公式输入题'))
     if (!formulaQuestionCard) {
-      throw new Error('未找到公式题联调卡片')
+      throw new Error('未找到公式题预览面板')
     }
 
     fireEvent.click(
-      within(formulaQuestionCard).getAllByRole('button', { name: 'y' })[0],
+      within(formulaQuestionCard).getByText('y', { selector: 'button' }),
     )
     fireEvent.click(
-      within(formulaQuestionCard).getAllByRole('button', { name: '+' })[0],
+      within(formulaQuestionCard).getByText('+', { selector: 'button' }),
     )
     fireEvent.click(
-      within(formulaQuestionCard).getAllByRole('button', { name: 'x' })[0],
+      within(formulaQuestionCard).getByText('x', { selector: 'button' }),
     )
     fireEvent.click(
-      within(formulaQuestionCard).getByRole('button', { name: 'submit' }),
+      within(formulaQuestionCard).getByText('提交答案', { selector: 'button' }),
     )
 
     expect(await screen.findByText('公式等价')).toBeTruthy()

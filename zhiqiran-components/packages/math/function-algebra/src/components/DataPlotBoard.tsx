@@ -160,7 +160,7 @@ export function DataPlotBoard({
               ))}
             </div>
           </div>
-          <button type="button" onClick={() => setLocalFilterRange(null)} style={actionButtonStyle("ghost")}>
+          <button type="button" onClick={() => setLocalFilterRange(null)} style={actionButtonStyle()}>
             重置筛选
           </button>
         </div>
@@ -270,7 +270,7 @@ function chartTypeLabel(value: DataPlotChartType): string {
   return labels[value];
 }
 
-function actionButtonStyle(variant: "ghost"): CSSProperties {
+function actionButtonStyle(): CSSProperties {
   return {
     minHeight: 40,
     padding: "10px 14px",

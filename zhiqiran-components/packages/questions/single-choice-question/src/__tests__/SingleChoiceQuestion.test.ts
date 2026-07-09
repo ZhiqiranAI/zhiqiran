@@ -37,9 +37,9 @@ describe("SingleChoiceQuestion", () => {
       }),
     );
 
-    expect(screen.getByRole("button", { name: /A 3 locked/i }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: /A 3 已锁定/i }).hasAttribute("disabled")).toBe(true);
     await user.click(screen.getByRole("button", { name: /B 4/i }));
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("回答正确")).toBeTruthy();
     expect(
@@ -84,9 +84,9 @@ describe("SingleChoiceQuestion", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "reveal" }));
+    await user.click(screen.getByRole("button", { name: "显示答案" }));
     expect(screen.getByText("正确答案：B")).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "reset" }));
+    await user.click(screen.getByRole("button", { name: "重新作答" }));
     expect(screen.queryByText("正确答案：B")).toBeNull();
   });
 });

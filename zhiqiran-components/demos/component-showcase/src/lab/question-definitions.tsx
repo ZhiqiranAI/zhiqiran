@@ -197,7 +197,7 @@ function toNumericInputProps(config: NumericInputDemoConfig): NumericInputQuesti
     type: config.type,
     title: config.title,
     stem: config.stem,
-    blanks: config.blanks.map((blank, index) => `空位 ${index + 1}`),
+    blanks: config.blanks.map((_, index) => `空位 ${index + 1}`),
     correctAnswers: config.blanks.map((blank) => blank.expected),
     tolerance: config.blanks[0]?.tolerance ?? 0,
     feedbackMode: "immediate",
@@ -221,6 +221,25 @@ const singleChoiceConfig: SingleChoiceDemoConfig = {
   maxAttempts: 1,
 };
 
+function toSingleChoiceProps(config: SingleChoiceDemoConfig) {
+  return {
+    id: config.id,
+    type: config.type,
+    title: config.title,
+    stem: config.question,
+    question: config.question,
+    options: config.options.map((option, index) => ({
+      id: option.id,
+      label: String.fromCharCode(65 + index),
+      text: option.text,
+    })),
+    correctOptionId: config.correctOptionId,
+    shuffleOptions: false,
+    displayMode: "list" as const,
+    maxAttempts: config.maxAttempts,
+  };
+}
+
 const multipleChoiceConfig: MultipleChoiceDemoConfig = {
   id: "multiple-choice",
   type: QUESTION_COMPONENT_TYPES.multipleChoiceQuestion,
@@ -234,6 +253,24 @@ const multipleChoiceConfig: MultipleChoiceDemoConfig = {
   correctOptionIds: ["o1", "o2"],
   maxAttempts: 2,
 };
+
+function toMultipleChoiceProps(config: MultipleChoiceDemoConfig) {
+  return {
+    id: config.id,
+    type: config.type,
+    title: config.title,
+    stem: config.question,
+    question: config.question,
+    options: config.options.map((option, index) => ({
+      id: option.id,
+      label: String.fromCharCode(65 + index),
+      text: option.text,
+    })),
+    correctOptionIds: config.correctOptionIds,
+    shuffleOptions: false,
+    maxAttempts: config.maxAttempts,
+  };
+}
 
 const dragOrderConfig: DragOrderDemoConfig = {
   id: "drag-order",
@@ -425,13 +462,30 @@ const stepwiseSolutionConfig: StepwiseSolutionDemoConfig = {
   ],
 };
 
+function toStepwiseSolutionProps(config: StepwiseSolutionDemoConfig) {
+  return {
+    id: config.id,
+    type: config.type,
+    title: config.title,
+    stem: config.title,
+    steps: config.steps.map((step) => ({
+      id: step.id,
+      prompt: step.content,
+    })),
+    validationPerStep: true,
+    allowBacktrack: true,
+    showStepHints: true,
+    showStepScore: false,
+  };
+}
+
 const geometryConstructionConfig: GeometryConstructionDemoConfig = {
   id: "geometry-construction",
   type: QUESTION_COMPONENT_TYPES.geometryConstructionQuestion,
   title: "几何构造题",
   taskDescription: "请构造线段 AB 的中点。",
   initialElements: [],
-  expectedConstruction: [],
+  expectedConstruction: {},
 };
 
 function toGeometryConstructionProps(
@@ -831,10 +885,10 @@ const singleChoiceDefinition = createSimpleQuestionDefinition<SingleChoiceDemoCo
   ] }],
   commandTemplates: [],
   renderPreview(config, seed) {
-    return createElement(SingleChoiceQuestion, { ...config, key: `${config.id}-${seed}` });
+    return createElement(SingleChoiceQuestion, { ...toSingleChoiceProps(config), key: `${config.id}-${seed}` });
   },
   createDescriptor(config) {
-    return createSingleChoiceQuestionDescriptor(config);
+    return createSingleChoiceQuestionDescriptor(toSingleChoiceProps(config));
   },
   createSummary(config) {
     return [
@@ -878,10 +932,10 @@ const multipleChoiceDefinition = createSimpleQuestionDefinition<MultipleChoiceDe
   ] }],
   commandTemplates: [],
   renderPreview(config, seed) {
-    return createElement(MultipleChoiceQuestion, { ...config, key: `${config.id}-${seed}` });
+    return createElement(MultipleChoiceQuestion, { ...toMultipleChoiceProps(config), key: `${config.id}-${seed}` });
   },
   createDescriptor(config) {
-    return createMultipleChoiceQuestionDescriptor(config);
+    return createMultipleChoiceQuestionDescriptor(toMultipleChoiceProps(config));
   },
   createSummary(config) {
     return [
@@ -1179,10 +1233,10 @@ const stepwiseSolutionDefinition = createSimpleQuestionDefinition<StepwiseSoluti
   ] }],
   commandTemplates: [],
   renderPreview(config, seed) {
-    return createElement(StepwiseSolutionQuestion, { ...config, key: `${config.id}-${seed}` });
+    return createElement(StepwiseSolutionQuestion, { ...toStepwiseSolutionProps(config), key: `${config.id}-${seed}` });
   },
   createDescriptor(config) {
-    return createStepwiseSolutionQuestionDescriptor(config);
+    return createStepwiseSolutionQuestionDescriptor(toStepwiseSolutionProps(config));
   },
   createSummary(config) {
     return [

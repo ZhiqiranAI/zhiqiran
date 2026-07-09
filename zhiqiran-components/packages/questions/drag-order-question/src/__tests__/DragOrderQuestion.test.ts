@@ -32,7 +32,7 @@ describe("DragOrderQuestion", () => {
 
     await user.click(screen.getAllByRole("button", { name: "↑" })[1]!);
     await user.click(screen.getAllByRole("button", { name: "↑" })[2]!);
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("排序正确")).toBeTruthy();
     expect(

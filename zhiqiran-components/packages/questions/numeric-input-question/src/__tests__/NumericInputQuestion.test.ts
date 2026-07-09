@@ -28,12 +28,12 @@ describe("NumericInputQuestion", () => {
     );
 
     await user.type(screen.getByLabelText("answer"), "3.3");
-    await user.click(screen.getByRole("button", { name: "submit" }));
-    expect(screen.getByText(/remaining attempts: 1/)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
+    expect(screen.getByText(/作答次数 1\/2/)).toBeTruthy();
 
     await user.clear(screen.getByLabelText("answer"));
     await user.type(screen.getByLabelText("answer"), "3.15");
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("回答正确")).toBeTruthy();
     expect(
@@ -71,9 +71,9 @@ describe("NumericInputQuestion", () => {
       }),
     );
 
-    await user.click(screen.getByRole("button", { name: "reveal" }));
+    await user.click(screen.getByRole("button", { name: "显示答案" }));
     expect(screen.getByText("正确答案：4")).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: "reset" }));
+    await user.click(screen.getByRole("button", { name: "重新作答" }));
     expect(screen.queryByText("正确答案：4")).toBeNull();
   });
 });

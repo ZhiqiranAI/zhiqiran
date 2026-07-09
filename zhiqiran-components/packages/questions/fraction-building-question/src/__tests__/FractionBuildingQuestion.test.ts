@@ -33,7 +33,7 @@ describe("FractionBuildingQuestion", () => {
 
     await user.click(screen.getByRole("button", { name: "选择分子 2" }));
     await user.click(screen.getByRole("button", { name: "选择分母 4" }));
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("分数构造正确")).toBeTruthy();
     expect(

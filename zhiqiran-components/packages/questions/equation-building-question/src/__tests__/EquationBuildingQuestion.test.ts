@@ -35,7 +35,7 @@ describe("EquationBuildingQuestion", () => {
     await user.click(screen.getByRole("button", { name: "x" }));
     await user.click(screen.getByRole("button", { name: /right/i }));
     await user.click(screen.getByRole("button", { name: "5" }));
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("结构构造正确")).toBeTruthy();
     expect(
