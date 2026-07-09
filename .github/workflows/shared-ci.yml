@@ -52,4 +52,4 @@ jobs:
         run: pnpm -r --filter './zhiqiran-shared/packages/*' --if-present run test
 
       - name: Build shared packages
-        run: pnpm -r --filter @zhiqiran/protocol --filter './zhiqiran-shared/packages/*' --if-present run build
+        run: pnpm -r --filter @zhiqiran/shared-types --filter @zhiqiran/protocol --filter './zhiqiran-shared/packages/*' --if-present run build
