@@ -6,7 +6,7 @@ import type { MultipleChoiceQuestionProps } from "./types/public-types";
 import { orderChoiceOptions } from "./utils/order-options";
 
 export function MultipleChoiceQuestion({
-  title = "multiple_choice_question",
+  title = "多选题",
   onEvaluationChange,
   ...definition
 }: MultipleChoiceQuestionProps) {
@@ -82,7 +82,7 @@ export function MultipleChoiceQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>多选题</div>
       <p style={stemStyle}>{definition.stem}</p>
       <div style={questionStyle}>{definition.question}</div>
@@ -112,29 +112,29 @@ export function MultipleChoiceQuestion({
             >
               <div style={optionLabelStyle}>{option.label}</div>
               <div style={{ fontSize: 14, lineHeight: 1.6 }}>{option.text}</div>
-              {locked && <span style={pillStyle}>locked</span>}
-              {highlighted && !locked && <span style={pillStyle}>highlight</span>}
+              {locked && <span style={pillStyle}>已锁定</span>}
+              {highlighted && !locked && <span style={pillStyle}>高亮提示</span>}
             </button>
           );
         })}
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={handleReveal}>
-          reveal
+        <button type="button" onClick={handleReveal} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={handleReset}>
-          reset
+        <button type="button" onClick={handleReset} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`selected ${selectedOptionIds.length}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`已选项数 ${selectedOptionIds.length}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {definition.feedback && <div style={supportStyle}>提示：{definition.feedback}</div>}
@@ -163,6 +163,22 @@ export function MultipleChoiceQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "multiple_choice_question" ? "多选题" : title;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -231,9 +247,47 @@ const optionLabelStyle: CSSProperties = {
 
 const actionsStyle: CSSProperties = {
   display: "flex",
-  gap: 8,
-  marginTop: 18,
+  gap: 10,
+  marginTop: 20,
+  flexWrap: "wrap",
 };
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(28, 78, 216, 0.2)",
+      background: "linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 12px 20px rgba(37, 99, 235, 0.22)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      background: "linear-gradient(180deg, #ffffff 0%, #eef4fb 100%)",
+      color: "#203047",
+      boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+  };
+}
 
 function feedbackCardStyle(correct: boolean): CSSProperties {
   return {

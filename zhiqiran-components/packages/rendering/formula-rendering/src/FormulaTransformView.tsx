@@ -1,3 +1,6 @@
+import "katex/dist/katex.min.css";
+
+import katex from "katex";
 import type { CSSProperties } from "react";
 
 import { createFormulaEngine } from "@zhiqiran/formula-engine";
@@ -19,6 +22,27 @@ function diffParts(source: string, target: string): Set<string> {
   return new Set(getExpressionParts(target).filter((item) => !sourceParts.has(item)));
 }
 
+function normalizeForKatex(expression: string): string {
+  return expression.replaceAll("*", " \\cdot ");
+}
+
+function renderFormulaMarkup(expression: string): string | null {
+  if (!expression.trim()) {
+    return null;
+  }
+
+  try {
+    return katex.renderToString(normalizeForKatex(expression), {
+      displayMode: true,
+      throwOnError: false,
+      strict: "ignore",
+      output: "htmlAndMathml",
+    });
+  } catch {
+    return null;
+  }
+}
+
 export function FormulaTransformView({
   sourceExpression,
   targetExpression,
@@ -26,20 +50,20 @@ export function FormulaTransformView({
   showHighlight,
   showReasonLabels,
   steps = [],
-  title = "formula_transform_view",
+  title = "公式变形视图",
 }: FormulaTransformViewProps) {
   const changedParts = diffParts(sourceExpression, targetExpression);
 
   return (
     <div style={containerStyle}>
-      <div style={headerLabelStyle}>{title}</div>
+      <div style={headerLabelStyle}>{title === "formula_transform_view" ? "公式变形视图" : title}</div>
       <div style={{ marginTop: 4, fontSize: 20, fontWeight: 700 }}>公式变形对比</div>
 
       <div style={gridStyle}>
-        <ExpressionPanel label="before" expression={sourceExpression} />
+        <ExpressionPanel label="变形前" expression={sourceExpression} />
         <div style={{ fontSize: 32, fontWeight: 700, color: "#2f80ed" }}>→</div>
         <ExpressionPanel
-          label="after"
+          label="变形后"
           expression={targetExpression}
           highlightValues={showHighlight ? changedParts : undefined}
         />
@@ -79,11 +103,20 @@ function ExpressionPanel({
   highlightValues?: Set<string>;
 }) {
   const parts = getExpressionParts(expression);
+  const markup = renderFormulaMarkup(expression);
 
   return (
     <div style={panelStyle}>
       <div style={headerLabelStyle}>{label}</div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+      {markup ? (
+        <div
+          style={formulaBlockStyle}
+          dangerouslySetInnerHTML={{ __html: markup }}
+        />
+      ) : (
+        <div style={{ marginTop: 10, color: "#8da0bc" }}>当前公式暂无法排版</div>
+      )}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
         {parts.map((part, index) => {
           const highlighted = highlightValues?.has(part) ?? false;
           return (
@@ -135,7 +168,6 @@ const headerLabelStyle: CSSProperties = {
   fontSize: 12,
   color: "#5b7aa5",
   letterSpacing: "0.08em",
-  textTransform: "uppercase",
 };
 
 const stepCardStyle: CSSProperties = {
@@ -145,6 +177,15 @@ const stepCardStyle: CSSProperties = {
   padding: 14,
   borderRadius: 16,
   background: "#f7f9fc",
+};
+
+const formulaBlockStyle: CSSProperties = {
+  marginTop: 10,
+  padding: "14px 16px",
+  borderRadius: 14,
+  border: "1px solid rgba(18, 32, 56, 0.08)",
+  background: "#ffffff",
+  overflowX: "auto",
 };
 
 const stepIndexStyle: CSSProperties = {

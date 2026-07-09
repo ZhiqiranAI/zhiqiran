@@ -100,7 +100,7 @@ function getPresetById(
     presets[0] ?? {
       presetId: DEFAULT_QUESTION_PLAYGROUND_PRESET_ID,
       title: "默认预设",
-      summary: "Question Playground 默认题型。",
+      summary: "题型工作台默认题型。",
       definition: QUESTION_PLAYGROUND_PRESETS[0]!.definition,
     }
   );
@@ -125,7 +125,7 @@ function deriveStatus(
 }
 
 export function QuestionPlayground({
-  title = "Question Playground",
+  title = "题型工作台",
   presets = QUESTION_PLAYGROUND_PRESETS,
   defaultPresetId = DEFAULT_QUESTION_PLAYGROUND_PRESET_ID,
   onStateChange,
@@ -220,7 +220,7 @@ export function QuestionPlayground({
         <div style={chipRowStyle}>
           <StatusChip text={`${presets.length} 类题型`} tone="default" />
           <StatusChip text={renderer.title} tone="accent" />
-          <StatusChip text={`状态 ${sessionStatus}`} tone="soft" />
+          <StatusChip text={`状态 ${sessionStatusLabel(sessionStatus)}`} tone="soft" />
         </div>
       </div>
 
@@ -243,7 +243,7 @@ export function QuestionPlayground({
                 >
                   <div style={{ fontWeight: 700 }}>{preset.title}</div>
                   <div style={presetSummaryStyle}>{preset.summary}</div>
-                  <div style={presetTypeStyle}>{preset.definition.type}</div>
+                  <div style={presetTypeStyle}>{questionTypeLabel(preset.definition.type)}</div>
                 </button>
               );
             })}
@@ -259,13 +259,13 @@ export function QuestionPlayground({
               </div>
               <div style={toolbarStyle}>
                 <button type="button" onClick={handleFormat} style={ghostButtonStyle}>
-                  format
+                  格式化
                 </button>
                 <button type="button" onClick={handleResetPreset} style={ghostButtonStyle}>
-                  reset preset
+                  重置预设
                 </button>
                 <button type="button" onClick={handleApply} style={primaryButtonStyle}>
-                  apply json
+                  应用 JSON
                 </button>
               </div>
             </div>
@@ -288,7 +288,7 @@ export function QuestionPlayground({
                 <div style={panelTitleStyle}>题型预览区</div>
                 <div style={panelMetaStyle}>{renderer.description}</div>
               </div>
-              <StatusChip text={activeType} tone="default" />
+              <StatusChip text={questionTypeLabel(activeType)} tone="default" />
             </div>
             <div style={previewViewportStyle}>
               <PreviewErrorBoundary resetKey={previewResetKey}>
@@ -306,8 +306,8 @@ export function QuestionPlayground({
             </div>
             <div aria-live="polite" style={metricListStyle}>
               <MetricItem label="当前题型" value={renderer.title} />
-              <MetricItem label="Question ID" value={activeDefinition.id} />
-              <MetricItem label="会话状态" value={sessionStatus} />
+              <MetricItem label="题目 ID" value={activeDefinition.id} />
+              <MetricItem label="会话状态" value={sessionStatusLabel(sessionStatus)} />
               <MetricItem
                 label="剩余次数"
                 value={
@@ -320,12 +320,27 @@ export function QuestionPlayground({
             </div>
           </section>
 
-          <JsonPanel title="Descriptor" data={descriptor} />
-          <JsonPanel title="Last Evaluation" data={lastEvaluation} emptyLabel="尚未提交作答。" />
+          <JsonPanel title="组件描述" data={descriptor} />
+          <JsonPanel title="最近一次评测" data={lastEvaluation} emptyLabel="尚未提交作答。" />
         </aside>
       </div>
     </section>
   );
+}
+
+function sessionStatusLabel(status: ExternalSessionStatus): string {
+  const labels: Record<ExternalSessionStatus, string> = {
+    idle: "未作答",
+    incorrect: "回答错误",
+    correct: "回答正确",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status];
+}
+
+function questionTypeLabel(type: SupportedQuestionType): string {
+  return questionRendererRegistry[type].title;
 }
 
 function JsonPanel({
@@ -524,22 +539,29 @@ function presetButtonStyle(active: boolean): CSSProperties {
 }
 
 const ghostButtonStyle: CSSProperties = {
-  padding: "10px 14px",
-  borderRadius: 999,
-  border: "1px solid rgba(148, 163, 184, 0.18)",
-  background: "transparent",
-  color: "#cbd5e1",
+  minHeight: 40,
+  padding: "10px 16px",
+  borderRadius: 10,
+  border: "1px solid rgba(148, 163, 184, 0.22)",
+  background: "linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.98))",
+  color: "#e2e8f0",
   fontSize: 13,
+  fontWeight: 700,
+  letterSpacing: "0.02em",
+  boxShadow: "0 10px 18px rgba(2, 6, 23, 0.22)",
 };
 
 const primaryButtonStyle: CSSProperties = {
-  padding: "10px 14px",
-  borderRadius: 999,
-  border: "1px solid rgba(103, 232, 249, 0.24)",
-  background: "#67e8f9",
+  minHeight: 40,
+  padding: "10px 16px",
+  borderRadius: 10,
+  border: "1px solid rgba(34, 211, 238, 0.2)",
+  background: "linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%)",
   color: "#082f49",
   fontWeight: 700,
   fontSize: 13,
+  letterSpacing: "0.02em",
+  boxShadow: "0 12px 20px rgba(14, 165, 233, 0.26)",
 };
 
 const errorBannerStyle: CSSProperties = {

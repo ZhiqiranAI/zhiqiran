@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 
 import { createFormulaEngine, createFormulaEngineDescriptor, flattenNodes } from "@zhiqiran/formula-engine";
 import { FunctionPlaygroundPreview, GeometryPlaygroundPreview } from "@zhiqiran/demo-playground";
+import { FormulaEditorLite } from "@zhiqiran/formula-editor-lite";
 
 import { JsonCard, ModulePageScaffold } from "../components/showcase-shell";
 import { getShowcaseModule } from "../content/modules";
@@ -32,19 +33,29 @@ function MathExperience() {
   return (
     <div className="interaction-stack">
       <div className="preview-stage">
-        <label className="field-label" htmlFor="formula-engine-input">
-          公式引擎输入
+        <label className="field-label" htmlFor="formula-engine-editor">
+          公式引擎体验
         </label>
-        <input
-          id="formula-engine-input"
-          className="showcase-input"
-          value={formula}
-          onChange={(event) => setFormula(event.target.value)}
+        <FormulaEditorLite
+          title="公式引擎输入板"
+          initialExpression={formula}
+          mode="input"
+          showVirtualKeyboard={true}
+          allowFractions={true}
+          allowRoots={true}
+          allowPowers={true}
+          allowGreek={false}
+          allowFunctions={true}
+          allowedSymbols={[]}
+          readonly={false}
+          showPreview={true}
+          showStructureHints={false}
+          onExpressionChange={setFormula}
         />
       </div>
 
       <div className="debug-grid">
-        <JsonCard title="Formula Engine 输出" data={parseResult} />
+        <JsonCard title="公式引擎输出" data={parseResult} />
       </div>
 
       <div className="preview-grid preview-grid--two">

@@ -22,7 +22,8 @@ export type ModuleId =
   | "math"
   | "questions"
   | "teaching"
-  | "runtime";
+  | "runtime"
+  | "lab";
 
 export const SHOWCASE_MODULES: readonly ShowcaseModule[] = [
   {
@@ -57,20 +58,20 @@ export const SHOWCASE_MODULES: readonly ShowcaseModule[] = [
     packages: ["@zhiqiran/formula-rendering", "@zhiqiran/formula-editor-lite"],
     coverage: [
       "FormulaTransformView",
-      "SymbolPalette 分组/搜索/模板插入",
-      "FormulaEditorLite 虚拟键盘与结构提示",
+      "符号面板分组/搜索/模板插入",
+      "公式编辑器虚拟键盘与结构提示",
       "受控表达式回写与状态同步",
     ],
     props: [
-      { name: "sourceExpression", detail: "公式变形前表达式。" },
-      { name: "targetExpression", detail: "目标表达式，用于高亮差异。" },
-      { name: "allowedSymbols", detail: "编辑器允许的 token 范围。" },
-      { name: "onExpressionChange", detail: "编辑器表达式变化回调。" },
+      { name: "原表达式", detail: "公式变形前表达式。" },
+      { name: "目标表达式", detail: "目标表达式，用于高亮差异。" },
+      { name: "允许符号", detail: "编辑器允许的符号范围。" },
+      { name: "表达式变化回调", detail: "编辑器表达式变化回调。" },
     ],
     events: [
-      { name: "onInsertSymbol()", detail: "符号面板点击后插入具体符号。" },
-      { name: "onInsertTemplate()", detail: "插入模板表达式片段。" },
-      { name: "onExpressionChange()", detail: "编辑区每次变更都同步到宿主。" },
+      { name: "插入符号", detail: "符号面板点击后插入具体符号。" },
+      { name: "插入模板", detail: "插入模板表达式片段。" },
+      { name: "表达式变化", detail: "编辑区每次变更都同步到宿主。" },
     ],
     code: `import { FormulaTransformView, SymbolPalette } from "@zhiqiran/formula-rendering";\nimport { FormulaEditorLite } from "@zhiqiran/formula-editor-lite";\n\n<FormulaTransformView sourceExpression="x+1" targetExpression="x+2" showHighlight />\n<SymbolPalette groups={["basic"]} onInsertSymbol={console.log} />\n<FormulaEditorLite initialExpression="x+1" mode="input" onExpressionChange={console.log} />`,
   },
@@ -147,9 +148,9 @@ export const SHOWCASE_MODULES: readonly ShowcaseModule[] = [
     ],
     coverage: [
       "12 类题型统一预设切换",
-      "JSON 编辑、descriptor 摘要与实时评分结果",
-      "QuestionSession 提交、重试、revealed answer",
-      "Tolerance scoring 样例链路",
+      "JSON 编辑、组件描述摘要与实时评分结果",
+      "题目会话提交、重试与显示答案",
+      "容差评分样例链路",
     ],
     props: [
       { name: "definition", detail: "题目定义对象，是 question-engine 的核心输入。" },
@@ -224,7 +225,58 @@ export const SHOWCASE_MODULES: readonly ShowcaseModule[] = [
     ],
     code: `import { basicCanvasRuntimeModule, createRuntimeEngine } from "@zhiqiran/runtime-core";\nimport { createServerRuntime } from "@zhiqiran/server-core";\nimport { createAiCommandGateway } from "@zhiqiran/ai-gateway";\n\nconst engine = createRuntimeEngine(basicCanvasRuntimeModule);\nconst runtime = createServerRuntime();\nconst gateway = createAiCommandGateway({ nowMs: () => Date.now() });`,
   },
+  {
+    id: "lab",
+    title: "用户反馈组件工作台",
+    path: "/lab",
+    summary:
+      "聚合仓库当前已接入的教学辅助、题目作答、函数代数、微积分、统计数据和几何实验组件，在一个工作台里统一调试配置、指令、预览和日志。",
+    packages: [
+      "@zhiqiran/teaching-assist",
+      "@zhiqiran/formula-input-question",
+      "@zhiqiran/graph-plotting-question",
+      "@zhiqiran/numeric-input-question",
+      "@zhiqiran/single-choice-question",
+      "@zhiqiran/multiple-choice-question",
+      "@zhiqiran/drag-order-question",
+      "@zhiqiran/equation-building-question",
+      "@zhiqiran/fraction-building-question",
+      "@zhiqiran/number-line-question",
+      "@zhiqiran/free-response-question",
+      "@zhiqiran/stepwise-solution-question",
+      "@zhiqiran/geometry-construction-question",
+      "@zhiqiran/function-algebra",
+      "@zhiqiran/geometry-lab",
+      "@zhiqiran/protocol",
+    ],
+    coverage: [
+      "教学辅助组件：AiHintBubble / StepsPanel / KnowledgeCard / InlineAnnotation / FocusHighlight",
+      "题目作答组件：数字填空、公式输入、单选、多选、拖拽排序、等式构造、分数构造、数轴、开放题、分步题、图形绘制、几何构造",
+      "数学组件：函数代数、微积分、统计数据、几何实验四大类",
+      "JSON 修改与 UI 修改双模式联动",
+      "配置编辑、指令执行、模板装填与活动日志",
+      "descriptor 快照与真实反馈预览同屏验证",
+    ],
+    props: [
+      { name: "feedbackComponent", detail: "当前聚焦的用户反馈组件定义与元数据。" },
+      { name: "editorMode", detail: "切换 JSON 编辑或 UI 表单编辑。" },
+      { name: "actionMode", detail: "在配置修改与指令执行之间切换。" },
+      { name: "configDraft", detail: "当前组件配置草稿，支持 JSON 直接应用。" },
+      { name: "commandDraft", detail: "当前指令草稿，支持模板装填与执行。" },
+    ],
+    events: [
+      { name: "applyConfig()", detail: "将 JSON 或 UI 中的配置同步到真实预览。" },
+      { name: "executeCommand()", detail: "执行当前组件的演示指令，并记录日志。" },
+      { name: "loadCommandTemplate()", detail: "把预置模板装填到当前指令编辑区。" },
+      { name: "resetCurrent()", detail: "恢复当前组件的默认配置与默认指令。" },
+    ],
+    code: `import { LAB_COMPONENTS } from "./lab/registry";\n\n// 工作台当前覆盖六类组件：\n// 1. 教学辅助\n// 2. 题目作答\n// 3. 函数代数\n// 4. 微积分\n// 5. 统计数据\n// 6. 几何实验\n\nconsole.log(LAB_COMPONENTS.map((item) => item.title));`,
+  },
 ] as const;
+
+export const FEEDBACK_SHOWCASE_MODULES = SHOWCASE_MODULES.filter(
+  (module) => module.id === "lab",
+) as readonly ShowcaseModule[];
 
 export const SHOWCASE_MODULE_MAP = Object.fromEntries(
   SHOWCASE_MODULES.map((module) => [module.id, module]),

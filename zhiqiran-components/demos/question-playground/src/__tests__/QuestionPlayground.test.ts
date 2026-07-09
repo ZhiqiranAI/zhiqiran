@@ -17,10 +17,10 @@ describe("QuestionPlayground", () => {
 
     await user.click(screen.getByRole("button", { name: /单选题/i }));
     await user.click(screen.getByRole("button", { name: /B 4/i }));
-    await user.click(screen.getByRole("button", { name: "submit" }));
+    await user.click(screen.getByRole("button", { name: "提交答案" }));
 
     expect(screen.getByText("回答正确")).toBeTruthy();
-    expect(screen.getAllByText(/single_choice_question/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/单选题/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/"score": 1/).length).toBeGreaterThan(0);
   });
 
@@ -31,10 +31,10 @@ describe("QuestionPlayground", () => {
 
     const editor = screen.getByLabelText("question-json-editor");
     fireEvent.change(editor, { target: { value: "{" } });
-    await user.click(screen.getByRole("button", { name: "apply json" }));
+    await user.click(screen.getByRole("button", { name: "应用 JSON" }));
 
     expect(screen.getByText(/JSON 错误/)).toBeTruthy();
-    expect(screen.getAllByText(/numeric_input_question/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/数字填空题/).length).toBeGreaterThan(0);
   });
 
   it("exposes labeled regions and a polite result panel for accessibility", () => {

@@ -29,6 +29,7 @@
   "dependencies": {
     "@zhiqiran/formula-engine": "workspace:*",
     "@zhiqiran/protocol": "workspace:*",
+    "katex": "^0.17.0",
     "react": "^19.1.0"
   }
 }

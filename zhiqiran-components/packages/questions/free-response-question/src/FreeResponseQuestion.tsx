@@ -11,7 +11,7 @@ function rubricLabel(item: FreeResponseQuestionProps["rubric"][number]): string 
 }
 
 export function FreeResponseQuestion({
-  title = "free_response_question",
+  title = "开放作答题",
   onEvaluationChange,
   ...definition
 }: FreeResponseQuestionProps) {
@@ -36,7 +36,7 @@ export function FreeResponseQuestion({
   const [showKeywordHint, setShowKeywordHint] = useState(false);
   const [showRubric, setShowRubric] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [autosaveLabel, setAutosaveLabel] = useState("未保存");
+  const [autosaveLabel, setAutosaveLabel] = useState("未暂存");
   const sessionState = controller.getState();
   const evaluation = sessionState.lastEvaluation;
   const scorePercent =
@@ -62,7 +62,7 @@ export function FreeResponseQuestion({
     controller.reset();
     setResponse("");
     setLocked(false);
-    setAutosaveLabel("未保存");
+    setAutosaveLabel("未暂存");
     forceRefresh();
   }
 
@@ -80,20 +80,20 @@ export function FreeResponseQuestion({
 
     setResponse((current) => `${current}${token}`);
     if (definition.autosave) {
-      setAutosaveLabel("草稿已保存");
+      setAutosaveLabel("草稿已暂存");
     }
   }
 
   function updateResponse(nextValue: string) {
     setResponse(nextValue);
     if (definition.autosave) {
-      setAutosaveLabel("草稿已保存");
+      setAutosaveLabel("草稿已暂存");
     }
   }
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>开放作答题</div>
       <p style={stemStyle}>{definition.stem}</p>
       <div style={promptCardStyle}>{definition.prompt}</div>
@@ -110,18 +110,18 @@ export function FreeResponseQuestion({
 
       <div style={{ display: "flex", gap: 10, marginTop: 10, flexWrap: "wrap" }}>
         {typeof definition.maxLength === "number" && (
-          <StatusChip text={`length ${response.length}/${definition.maxLength}`} />
+          <StatusChip text={`字数 ${response.length}/${definition.maxLength}`} />
         )}
-        <StatusChip text={`autosave ${definition.autosave ? autosaveLabel : "off"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
+        <StatusChip text={`草稿状态 ${definition.autosave ? autosaveLabel : "手动模式"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
       </div>
 
       {definition.useMathTokens && (
         <div style={{ marginTop: 16 }}>
-          <div style={sectionLabelStyle}>数学 token</div>
+          <div style={sectionLabelStyle}>数学符号</div>
           <div style={chipListStyle}>
             {mathTokens.map((token) => (
-              <button key={token} type="button" onClick={() => insertToken(token)} style={tokenStyle}>
+              <button key={token} type="button" onClick={() => insertToken(token)} style={tokenButtonStyle}>
                 {token}
               </button>
             ))}
@@ -130,26 +130,47 @@ export function FreeResponseQuestion({
       )}
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => setShowPromptHint((current) => !current)}>
-          show response hint
+        <button
+          type="button"
+          onClick={() => setShowPromptHint((current) => !current)}
+          style={actionButtonStyle(showPromptHint ? "secondary" : "ghost")}
+        >
+          {showPromptHint ? "隐藏作答提示" : "显示作答提示"}
         </button>
-        <button type="button" onClick={() => setShowKeywordHint((current) => !current)}>
-          show keyword hint
+        <button
+          type="button"
+          onClick={() => setShowKeywordHint((current) => !current)}
+          style={actionButtonStyle(showKeywordHint ? "secondary" : "ghost")}
+        >
+          {showKeywordHint ? "隐藏关键词提示" : "显示关键词提示"}
         </button>
-        <button type="button" onClick={() => setShowRubric((current) => !current)}>
-          show rubric tip
+        <button
+          type="button"
+          onClick={() => setShowRubric((current) => !current)}
+          style={actionButtonStyle(showRubric ? "secondary" : "ghost")}
+        >
+          {showRubric ? "隐藏评分标准" : "显示评分标准"}
         </button>
-        <button type="button" onClick={() => setLocked((current) => !current)}>
-          {locked ? "unlock submission" : "lock submission"}
+        <button
+          type="button"
+          onClick={() => setLocked((current) => !current)}
+          style={actionButtonStyle(locked ? "secondary" : "ghost")}
+        >
+          {locked ? "解除锁定" : "锁定作答"}
         </button>
-        <button type="button" onClick={() => void handleSubmit()} disabled={locked}>
-          submit
+        <button
+          type="button"
+          onClick={() => void handleSubmit()}
+          disabled={locked}
+          style={actionButtonStyle("primary", locked)}
+        >
+          提交答案
         </button>
-        <button type="button" onClick={revealAnswer}>
-          reveal
+        <button type="button" onClick={revealAnswer} style={actionButtonStyle("secondary")}>
+          显示参考要点
         </button>
-        <button type="button" onClick={resetQuestion}>
-          reset
+        <button type="button" onClick={resetQuestion} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
@@ -174,7 +195,7 @@ export function FreeResponseQuestion({
 
       {showRubric && definition.rubric.length > 0 && (
         <div style={panelCardStyle}>
-          <div style={sectionTitleStyle}>Rubric</div>
+          <div style={sectionTitleStyle}>评分标准</div>
           <div style={{ display: "grid", gap: 8 }}>
             {definition.rubric.map((item, index) => (
               <div key={`${rubricLabel(item)}-${index}`} style={rubricItemStyle}>
@@ -221,7 +242,7 @@ export function FreeResponseQuestion({
 
       {sessionState.status === "revealed" && (
         <div style={answerCardStyle}>
-          参考要点：{definition.expectedKeywords.join("、") || "请结合 rubric 自主组织答案。"}
+          参考要点：{definition.expectedKeywords.join("、") || "请结合评分标准自主组织答案。"}
         </div>
       )}
     </section>
@@ -230,6 +251,22 @@ export function FreeResponseQuestion({
 
 function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
+}
+
+function formatTitle(title: string): string {
+  return title === "free_response_question" ? "开放作答题" : title;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示参考要点",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
 }
 
 const containerStyle: CSSProperties = {
@@ -291,20 +328,66 @@ const chipListStyle: CSSProperties = {
   flexWrap: "wrap",
 };
 
-const tokenStyle: CSSProperties = {
-  padding: "8px 12px",
-  borderRadius: 999,
-  border: "1px solid rgba(59, 130, 246, 0.16)",
-  background: "#eff6ff",
-  color: "#1d4ed8",
-  fontWeight: 700,
-};
-
 const actionsStyle: CSSProperties = {
   display: "flex",
   gap: 8,
   marginTop: 18,
   flexWrap: "wrap",
+};
+
+function actionButtonStyle(
+  variant: "primary" | "secondary" | "ghost",
+  disabled = false,
+): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: disabled ? "not-allowed" : "pointer",
+    transition: "transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease",
+    opacity: disabled ? 0.52 : 1,
+    boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 14px 24px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(14, 116, 144, 0.18)",
+      background: "linear-gradient(180deg, #ffffff 0%, #eef7fb 100%)",
+      color: "#114a67",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
+
+const tokenButtonStyle: CSSProperties = {
+  minHeight: 38,
+  padding: "8px 14px",
+  borderRadius: 10,
+  border: "1px solid rgba(59, 130, 246, 0.16)",
+  background: "linear-gradient(180deg, #f8fbff 0%, #eaf3ff 100%)",
+  color: "#1d4ed8",
+  fontWeight: 700,
+  boxShadow: "0 8px 16px rgba(37, 99, 235, 0.08)",
 };
 
 const hintCardStyle: CSSProperties = {

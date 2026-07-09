@@ -130,7 +130,7 @@ export const QUESTION_PLAYGROUND_PRESETS: readonly QuestionPlaygroundPreset[] = 
   {
     presetId: "free-response-rubric",
     title: "开放作答题",
-    summary: "关键词提示、rubric 明细与自动保存状态。",
+    summary: "关键词提示、评分标准明细与自动保存状态。",
     definition: {
       id: "free-response-q1",
       type: "free_response_question",
@@ -161,7 +161,7 @@ export const QUESTION_PLAYGROUND_PRESETS: readonly QuestionPlaygroundPreset[] = 
   {
     presetId: "stepwise-solution-basic",
     title: "分步解题题",
-    summary: "复用 steps_panel，支持逐步校验与步骤得分。",
+    summary: "复用步骤面板，支持逐步校验与步骤得分。",
     definition: {
       id: "stepwise-solution-q1",
       type: "stepwise_solution_question",

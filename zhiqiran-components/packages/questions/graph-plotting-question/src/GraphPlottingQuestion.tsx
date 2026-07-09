@@ -342,7 +342,7 @@ export function GraphPlottingQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{title}</div>
+      <div style={eyebrowStyle}>{formatTitle(title)}</div>
       <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>图形作答题</div>
       <p style={stemStyle}>{definition.stem}</p>
       <div style={supportStyle}>{definition.taskDescription}</div>
@@ -359,7 +359,7 @@ export function GraphPlottingQuestion({
         {shapes.map((shape, index) => (
           <div key={shape.id} style={editorCardStyle}>
             <div style={{ fontWeight: 700, marginBottom: 8 }}>
-              shape-{index + 1}: {shape.type}
+              图形 {index + 1} · {shapeTypeLabel(shape.type)}
             </div>
             {shape.position && (
               <div style={editorGridStyle}>
@@ -493,21 +493,21 @@ export function GraphPlottingQuestion({
       </div>
 
       <div style={actionsStyle}>
-        <button type="button" onClick={() => void handleSubmit()}>
-          submit
+        <button type="button" onClick={() => void handleSubmit()} style={actionButtonStyle("primary")}>
+          提交答案
         </button>
-        <button type="button" onClick={handleReveal}>
-          reveal
+        <button type="button" onClick={handleReveal} style={actionButtonStyle("secondary")}>
+          显示答案
         </button>
-        <button type="button" onClick={handleReset}>
-          reset
+        <button type="button" onClick={handleReset} style={actionButtonStyle("ghost")}>
+          重新作答
         </button>
       </div>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <StatusChip text={`attempts ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
-        <StatusChip text={`status ${sessionState.status}`} />
-        <StatusChip text={`tolerance ${definition.tolerance ?? 0}`} />
+        <StatusChip text={`作答次数 ${sessionState.attempts.length}/${definition.maxAttempts ?? "∞"}`} />
+        <StatusChip text={`当前状态 ${statusText(sessionState.status)}`} />
+        <StatusChip text={`容差 ${definition.tolerance ?? 0}`} />
       </div>
 
       {evaluation && (
@@ -526,6 +526,33 @@ function StatusChip({ text }: { text: string }) {
   return <span style={chipStyle}>{text}</span>;
 }
 
+function formatTitle(title: string): string {
+  return title === "graph_plotting_question" ? "图形作答题" : title;
+}
+
+function shapeTypeLabel(type: string): string {
+  const labels: Record<string, string> = {
+    point: "点",
+    line: "线段",
+    circle: "圆",
+    polygon: "多边形",
+  };
+
+  return labels[type] ?? type;
+}
+
+function statusText(status: string): string {
+  const labels: Record<string, string> = {
+    idle: "未作答",
+    correct: "回答正确",
+    incorrect: "回答错误",
+    revealed: "已显示答案",
+    exhausted: "次数用尽",
+  };
+
+  return labels[status] ?? status;
+}
+
 const containerStyle: CSSProperties = {
   borderRadius: 24,
   border: "1px solid rgba(18, 32, 56, 0.12)",
@@ -539,7 +566,6 @@ const eyebrowStyle: CSSProperties = {
   fontSize: 12,
   color: "#5b7aa5",
   letterSpacing: "0.08em",
-  textTransform: "uppercase",
 };
 
 const stemStyle: CSSProperties = {
@@ -571,7 +597,47 @@ const actionsStyle: CSSProperties = {
   display: "flex",
   gap: 8,
   marginTop: 18,
+  flexWrap: "wrap",
 };
+
+function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSProperties {
+  const base: CSSProperties = {
+    minHeight: 42,
+    padding: "10px 16px",
+    borderRadius: 10,
+    border: "1px solid rgba(18, 32, 56, 0.12)",
+    fontWeight: 700,
+    letterSpacing: "0.02em",
+    cursor: "pointer",
+    boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+  };
+
+  if (variant === "primary") {
+    return {
+      ...base,
+      borderColor: "rgba(37, 99, 235, 0.22)",
+      background: "linear-gradient(180deg, #2f6df6 0%, #1d4ed8 100%)",
+      color: "#f8fbff",
+      boxShadow: "0 14px 24px rgba(37, 99, 235, 0.24)",
+    };
+  }
+
+  if (variant === "secondary") {
+    return {
+      ...base,
+      borderColor: "rgba(99, 102, 241, 0.18)",
+      background: "linear-gradient(180deg, #ffffff 0%, #eef2ff 100%)",
+      color: "#4338ca",
+    };
+  }
+
+  return {
+    ...base,
+    background: "#f7f9fc",
+    color: "#53657e",
+    boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.72)",
+  };
+}
 
 function feedbackCardStyle(correct: boolean): CSSProperties {
   return {

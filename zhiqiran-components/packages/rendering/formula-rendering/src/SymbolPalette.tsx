@@ -1,3 +1,6 @@
+import "katex/dist/katex.min.css";
+
+import katex from "katex";
 import { useMemo, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -14,7 +17,7 @@ export function SymbolPalette({
   pinnedSymbols = [],
   onInsertSymbol,
   onInsertTemplate,
-  title = "symbol_palette",
+  title = "符号面板",
 }: SymbolPaletteProps) {
   const [query, setQuery] = useState("");
   const [activeGroupId, setActiveGroupId] = useState(groups[0] ?? paletteGroups[0]?.id ?? "");
@@ -29,18 +32,34 @@ export function SymbolPalette({
     return source.filter((symbol) => symbol.toLowerCase().includes(query.trim().toLowerCase()));
   }, [activeGroup, query]);
 
+  function renderMarkup(expression: string): string | null {
+    try {
+      return katex.renderToString(toDisplayLatex(expression), {
+        displayMode: false,
+        throwOnError: false,
+        strict: "ignore",
+        output: "htmlAndMathml",
+      });
+    } catch {
+      return null;
+    }
+  }
+
   return (
     <div style={containerStyle}>
-      <div style={headerLabelStyle}>{title}</div>
+      <div style={headerLabelStyle}>{title === "symbol_palette" ? "符号面板" : title}</div>
       <div style={{ marginTop: 4, fontSize: 20, fontWeight: 700 }}>符号与模板面板</div>
 
       {showSearch && (
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="搜索符号或函数"
-          style={inputStyle}
-        />
+        <label style={{ display: "grid", gap: 8, marginTop: 16 }}>
+          <span style={{ fontSize: 13, color: "#53657e" }}>搜索符号</span>
+          <input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="搜索符号或函数"
+            style={inputStyle}
+          />
+        </label>
       )}
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
@@ -50,13 +69,14 @@ export function SymbolPalette({
             type="button"
             onClick={() => setActiveGroupId(group.id)}
             style={tabStyle(group.id === activeGroup?.id)}
+            aria-pressed={group.id === activeGroup?.id}
           >
             {group.label}
           </button>
         ))}
       </div>
 
-      <Panel title={activeGroup?.label ?? "symbols"} style={{ marginTop: 16 }}>
+      <Panel title={activeGroup?.label ?? "符号"} style={{ marginTop: 16 }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
           {filteredSymbols.map((symbol) => (
             <button
@@ -65,38 +85,42 @@ export function SymbolPalette({
               onClick={() => onInsertSymbol?.(symbol)}
               style={symbolButtonStyle}
             >
-              {symbol}
+              {renderMarkup(symbol) ? (
+                <span dangerouslySetInnerHTML={{ __html: renderMarkup(symbol) ?? "" }} />
+              ) : (
+                symbol
+              )}
             </button>
           ))}
         </div>
       </Panel>
 
       {showRecent && recentSymbols.length > 0 && (
-        <Panel title="recent" style={{ marginTop: 16 }}>
+        <Panel title="最近使用" style={{ marginTop: 16 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {recentSymbols.map((symbol) => (
-              <span key={symbol} style={smallChipStyle}>
+              <button key={symbol} type="button" onClick={() => onInsertSymbol?.(symbol)} style={smallChipStyle}>
                 {symbol}
-              </span>
+              </button>
             ))}
           </div>
         </Panel>
       )}
 
       {pinnedSymbols.length > 0 && (
-        <Panel title="pinned" style={{ marginTop: 16 }}>
+        <Panel title="常用置顶" style={{ marginTop: 16 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {pinnedSymbols.map((symbol) => (
-              <span key={symbol} style={smallChipStyle}>
+              <button key={symbol} type="button" onClick={() => onInsertSymbol?.(symbol)} style={smallChipStyle}>
                 {symbol}
-              </span>
+              </button>
             ))}
           </div>
         </Panel>
       )}
 
       {showTemplates && templates.length > 0 && (
-        <Panel title="templates" style={{ marginTop: 16 }}>
+        <Panel title="公式模板" style={{ marginTop: 16 }}>
           <div style={{ display: "grid", gap: 10 }}>
             {templates.map((template) => (
               <button
@@ -106,7 +130,14 @@ export function SymbolPalette({
                 style={templateButtonStyle}
               >
                 <div style={{ fontWeight: 600 }}>{template.label}</div>
-                <div style={{ marginTop: 4, color: "#62748c", fontSize: 13 }}>{template.value}</div>
+                {renderMarkup(template.value) ? (
+                  <div
+                    style={{ marginTop: 8, color: "#203047", fontSize: 18, overflowX: "auto" }}
+                    dangerouslySetInnerHTML={{ __html: renderMarkup(template.value) ?? "" }}
+                  />
+                ) : (
+                  <div style={{ marginTop: 4, color: "#62748c", fontSize: 13 }}>{template.value}</div>
+                )}
               </button>
             ))}
           </div>
@@ -129,8 +160,9 @@ function Panel({
     <div
       style={{
         padding: 16,
-        borderRadius: 18,
+        borderRadius: 6,
         background: "#f7f9fc",
+        border: "1px solid rgba(18, 32, 56, 0.08)",
         ...style,
       }}
     >
@@ -141,7 +173,7 @@ function Panel({
 }
 
 const containerStyle: CSSProperties = {
-  borderRadius: 24,
+  borderRadius: 8,
   border: "1px solid rgba(18, 32, 56, 0.12)",
   background: "#ffffff",
   padding: 20,
@@ -153,44 +185,63 @@ const headerLabelStyle: CSSProperties = {
   fontSize: 12,
   color: "#5b7aa5",
   letterSpacing: "0.08em",
-  textTransform: "uppercase",
 };
 
 const inputStyle: CSSProperties = {
   width: "100%",
-  marginTop: 16,
   padding: "12px 14px",
-  borderRadius: 14,
+  borderRadius: 6,
   border: "1px solid rgba(18, 32, 56, 0.1)",
 };
 
 function tabStyle(active: boolean): CSSProperties {
   return {
     padding: "8px 10px",
-    borderRadius: 999,
+    borderRadius: 6,
     border: active ? "1px solid rgba(47, 128, 237, 0.4)" : "1px solid rgba(18, 32, 56, 0.08)",
     background: active ? "rgba(47, 128, 237, 0.12)" : "#ffffff",
+    fontWeight: 700,
+    cursor: "pointer",
   };
 }
 
 const symbolButtonStyle: CSSProperties = {
   padding: "8px 12px",
-  borderRadius: 12,
+  borderRadius: 6,
   border: "1px solid rgba(18, 32, 56, 0.08)",
   background: "#ffffff",
+  color: "#203047",
+  fontWeight: 700,
 };
 
 const smallChipStyle: CSSProperties = {
   padding: "8px 10px",
-  borderRadius: 999,
+  borderRadius: 6,
   background: "#ffffff",
   border: "1px solid rgba(18, 32, 56, 0.08)",
+  cursor: "pointer",
 };
 
 const templateButtonStyle: CSSProperties = {
   textAlign: "left",
   padding: 14,
-  borderRadius: 16,
+  borderRadius: 6,
   border: "1px solid rgba(18, 32, 56, 0.08)",
   background: "#ffffff",
 };
+
+function toDisplayLatex(value: string): string {
+  if (value === "\\frac") {
+    return "\\frac{x}{y}";
+  }
+
+  if (value === "\\sqrt") {
+    return "\\sqrt{x}";
+  }
+
+  if (value === "*") {
+    return "\\times";
+  }
+
+  return value;
+}

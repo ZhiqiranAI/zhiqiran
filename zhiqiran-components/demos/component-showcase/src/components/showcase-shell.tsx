@@ -2,7 +2,11 @@ import type { ReactNode } from "react";
 
 import { Link, Outlet } from "@tanstack/react-router";
 
-import { SHOWCASE_MODULES, type DocRow, type ShowcaseModule } from "../content/modules";
+import {
+  FEEDBACK_SHOWCASE_MODULES,
+  type DocRow,
+  type ShowcaseModule,
+} from "../content/modules";
 
 export function ShowcaseLayout() {
   return (
@@ -11,16 +15,12 @@ export function ShowcaseLayout() {
         <aside className="showcase-sidebar">
           <div className="showcase-brand">
             <div className="showcase-kicker">ZHIQIRAN</div>
-            <h1>组件集成展示平台</h1>
-            <p>多页面路由化演示站点，按模块独立承载真实组件、文档与调试能力。</p>
+            <h1>用户反馈组件工作台</h1>
+            <p>当前导航聚焦直接反馈给用户的组件，集中验证教学辅助与题目作答两类核心交互。</p>
           </div>
 
-          <nav className="sidebar-nav" aria-label="组件分类导航">
-          <Link to="/" className="nav-link" activeProps={{ "data-active": "true" }}>
-              <span>总览首页</span>
-              <small>{SHOWCASE_MODULES.length} 个模块</small>
-            </Link>
-            {SHOWCASE_MODULES.map((module) => (
+          <nav className="sidebar-nav" aria-label="反馈组件导航">
+            {FEEDBACK_SHOWCASE_MODULES.map((module) => (
               <Link
                 key={module.id}
                 to={module.path}
@@ -46,17 +46,17 @@ export function OverviewHero() {
   return (
     <section className="hero-banner">
       <div className="hero-copy">
-        <div className="showcase-kicker">Demos / Routed Showcase</div>
-        <h2>路由拆分后的标准化组件展示站</h2>
+        <div className="showcase-kicker">反馈组件工作台</div>
+        <h2>聚焦用户反馈组件的精简工作台</h2>
         <p>
-          每个模块独立成页，展示区域与文档区域完全分离，避免多组件并排堆叠导致的尺寸污染、主题继承冲突与交互错位。
+          当前演示聚焦所有直接面向用户的反馈组件，统一覆盖教学辅助与题目作答链路，避免非前台组件干扰验证过程。
         </p>
       </div>
       <div className="hero-metrics">
-        <MetricCard label="模块路由" value={String(SHOWCASE_MODULES.length)} />
-        <MetricCard label="全局导航" value="常驻" />
-        <MetricCard label="加载策略" value="懒加载" />
-        <MetricCard label="布局模式" value="响应式" />
+        <MetricCard label="重点模块" value={String(FEEDBACK_SHOWCASE_MODULES.length)} />
+        <MetricCard label="当前目标" value="用户反馈" />
+        <MetricCard label="调试方式" value="配置 + 指令" />
+        <MetricCard label="布局模式" value="聚焦式" />
       </div>
     </section>
   );
@@ -75,7 +75,7 @@ export function ModulePageScaffold({
     <div className="page-stack">
       <section className="page-hero">
         <div className="page-hero-copy">
-          <div className="showcase-kicker">Module</div>
+          <div className="showcase-kicker">模块</div>
           <h2>{module.title}</h2>
           <p>{module.summary}</p>
         </div>
@@ -135,14 +135,14 @@ export function ModulePageScaffold({
 export function OverviewCards() {
   return (
     <section className="module-card-grid">
-      {SHOWCASE_MODULES.map((module) => (
+      {FEEDBACK_SHOWCASE_MODULES.map((module) => (
         <Link
           key={module.id}
           to={module.path}
           className="module-card"
           activeProps={{ "data-active": "true" }}
         >
-          <div className="showcase-kicker">Module</div>
+          <div className="showcase-kicker">模块</div>
           <h3>{module.title}</h3>
           <p>{module.summary}</p>
           <div className="module-card-footer">
@@ -193,7 +193,7 @@ export function CodeCopyBlock({ code }: { code: string }) {
   return (
     <>
       <div className="code-toolbar">
-        <span>TSX / Usage Sample</span>
+        <span>TSX / 使用示例</span>
         <button type="button" className="showcase-button" onClick={() => void handleCopy()}>
           复制代码
         </button>

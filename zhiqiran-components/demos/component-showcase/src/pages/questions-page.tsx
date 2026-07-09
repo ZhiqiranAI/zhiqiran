@@ -50,7 +50,7 @@ function QuestionsExperience() {
       <Panel title="题型运行链路" subtitle="保留真实题型总览台，并在旁侧提供独立评分链路验证">
         <div className="toolbar-row">
           <button type="button" className="showcase-button" onClick={() => void runQuestionSession()}>
-            运行 question-engine 评分链路
+            运行题目引擎评分链路
           </button>
           <span className="status-chip neutral">已接入 {QUESTION_PLAYGROUND_PRESETS.length} 个预设</span>
         </div>
@@ -63,7 +63,7 @@ function QuestionsExperience() {
       </div>
 
       <div className="debug-grid">
-        <JsonCard title="Question Session 运行结果" data={sessionResult} />
+        <JsonCard title="题目会话运行结果" data={sessionResult} />
       </div>
     </div>
   );

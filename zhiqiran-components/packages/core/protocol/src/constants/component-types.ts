@@ -17,6 +17,13 @@ export const FUNCTION_ALGEBRA_COMPONENT_TYPES = {
   algebraTilesBoard: "algebra_tiles_board",
   numberLineLite: "number_line_lite",
   sequenceVisualizer: "sequence_visualizer",
+  derivativeExplorer: "derivative_explorer",
+  limitExplorer: "limit_explorer",
+  monotonicityBoard: "monotonicity_board",
+  integralAreaBoard: "integral_area_board",
+  dataPlotBoard: "data_plot_board",
+  distributionBoard: "distribution_board",
+  tableBoard: "table_board",
 } as const;
 
 export type FunctionAlgebraComponentType =

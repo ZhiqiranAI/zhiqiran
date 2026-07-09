@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 export const sectionCardStyle: CSSProperties = {
-  borderRadius: 24,
+  borderRadius: 8,
   border: "1px solid rgba(18, 32, 56, 0.12)",
   background: "#ffffff",
   padding: 20,

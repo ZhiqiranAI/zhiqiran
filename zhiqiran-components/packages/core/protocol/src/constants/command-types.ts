@@ -82,6 +82,11 @@ export const FUNCTION_ALGEBRA_COMMAND_TYPES = {
   showPartialSum: "show_partial_sum",
   animateTermGrowth: "animate_term_growth",
   resetSequence: "reset_sequence",
+  setX: "set_x",
+  showTangent: "show_tangent",
+  setApproachValue: "set_approach_value",
+  highlightIncreasingInterval: "highlight_increasing_interval",
+  setSubdivisionCount: "set_subdivision_count",
 } as const;
 
 export type FunctionAlgebraCommandType =
