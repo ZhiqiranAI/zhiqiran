@@ -11,7 +11,7 @@ export function getRequestIdentity(request: NextRequest): RequestIdentity {
   void request;
   return {
     userId: null,
-    email: null,
+    username: null,
     isAuthenticated: false,
   };
 }
@@ -37,6 +37,10 @@ export async function getServerRequestIdentity(): Promise<RequestIdentity> {
 
   return {
     userId: user?.id ?? null,
+    username:
+      (user?.user_metadata?.username as string | undefined) ??
+      user?.email ??
+      null,
     email: user?.email ?? null,
     isAuthenticated: Boolean(user?.id),
     authProvider: "platform",

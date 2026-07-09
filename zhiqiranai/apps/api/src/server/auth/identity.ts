@@ -1,7 +1,13 @@
+import {
+  buildAnonymousAuthSession,
+  buildRequestIdentity,
+  normalizeAuthSessionPayload,
+} from "@zhiqiran/auth/session";
+import type { NormalizedAuthSession } from "@zhiqiran/auth/types";
+
 import type {
   AppAuthSession,
   AppRequestIdentity,
-  AppUserRole,
 } from "#/lib/contracts/auth";
 import { readCookie } from "#/server/auth/cookies";
 import { readStoredSession } from "#/server/auth/session-store";
@@ -12,40 +18,22 @@ import {
 import { AppError } from "#/server/core/errors";
 import { getAppEnv, getUpstreamAuthSessionEndpoint } from "#/server/core/env";
 
-interface UpstreamSessionPayload {
-  authenticated: boolean;
-  userId: string | null;
-  email: string | null;
-  role?: string | null;
-  displayName?: string | null;
-  expiresAt?: string | null;
-  authProvider?: string | null;
-  isAdmin?: boolean;
-}
-
-function normalizeRole(input: string | null | undefined): AppUserRole | null {
-  switch (input) {
-    case "student":
-    case "parent":
-    case "teacher":
-    case "admin":
-      return input;
-    default:
-      return null;
-  }
-}
-
 function buildAnonymousSession(): AppAuthSession {
+  return toAppSession(buildAnonymousAuthSession());
+}
+
+function toAppSession(session: NormalizedAuthSession): AppAuthSession {
   return {
-    sessionId: null,
-    authenticated: false,
-    userId: null,
-    email: null,
-    role: null,
-    displayName: "访客",
-    expiresAt: null,
-    authProvider: null,
-    isAdmin: false,
+    sessionId: session.sessionId,
+    authenticated: session.authenticated,
+    userId: session.userId,
+    username: session.username,
+    email: session.email,
+    role: session.role,
+    displayName: session.displayName,
+    expiresAt: session.expiresAt,
+    authProvider: session.authProvider,
+    isAdmin: session.isAdmin,
   };
 }
 
@@ -94,6 +82,7 @@ export async function readLocalAppSession(
     sessionId: session.sessionId,
     authenticated: true,
     userId: session.userId,
+    username: session.username,
     email: session.email,
     role: session.role,
     displayName: session.displayName,
@@ -147,24 +136,15 @@ export async function readAppSession(
     });
   }
 
-  const payload = (await response.json()) as UpstreamSessionPayload;
-  if (!payload.authenticated || !payload.userId) {
+  const payload = normalizeAuthSessionPayload(await response.json());
+  if (!payload?.authenticated || !payload.userId) {
     return buildAnonymousSession();
   }
 
-  const role = normalizeRole(payload.role) ?? "student";
-
-  return {
-    sessionId: null,
-    authenticated: true,
-    userId: payload.userId,
-    email: payload.email,
-    role,
-    displayName: payload.displayName ?? payload.email ?? "已登录用户",
-    expiresAt: payload.expiresAt ?? null,
+  return toAppSession({
+    ...payload,
     authProvider: payload.authProvider ?? env.AUTH_PROVIDER,
-    isAdmin: Boolean(payload.isAdmin || role === "admin"),
-  };
+  });
 }
 
 export function buildSessionResponse(session: AppAuthSession) {
@@ -172,6 +152,7 @@ export function buildSessionResponse(session: AppAuthSession) {
     sessionId: session.sessionId,
     authenticated: session.authenticated,
     userId: session.userId,
+    username: session.username,
     email: session.email,
     role: session.role,
     displayName: session.displayName,
@@ -185,14 +166,16 @@ export async function getRequestIdentity(
   request: Request,
 ): Promise<AppRequestIdentity> {
   const session = await readAppSession(request);
+  const identity = buildRequestIdentity(session);
 
   return {
-    sessionId: session.sessionId,
-    userId: session.userId,
-    email: session.email,
+    sessionId: identity.sessionId ?? null,
+    userId: identity.userId,
+    username: identity.username,
+    email: identity.email,
     role: session.role,
-    isAuthenticated: session.authenticated,
-    isAdmin: session.isAdmin,
+    isAuthenticated: identity.isAuthenticated,
+    isAdmin: identity.isAdmin ?? false,
   };
 }
 

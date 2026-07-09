@@ -134,7 +134,7 @@ src/
 
 | Host               | Path          | 作用                                         |
 | ------------------ | ------------- | -------------------------------------------- |
-| `auth.zhiqiran.ai` | `/login`      | 登录页，支持账号/密码登录与未来扩展登录方式  |
+| `auth.zhiqiran.ai` | `/login`      | 登录页，统一支持 `username + 密码` 与 `手机号 + 密码` 登录，并承接注册入口 |
 | `auth.zhiqiran.ai` | `/callback`   | 浏览器回跳承接页，完成 `returnTo` 验签与跳转 |
 | `auth.zhiqiran.ai` | `/logout`     | 统一退出页                                   |
 | `auth.zhiqiran.ai` | `/logged-out` | 退出完成页                                   |
@@ -143,7 +143,7 @@ src/
 
 | Host               | Path                 | 方法           | 作用                                              |
 | ------------------ | -------------------- | -------------- | ------------------------------------------------- |
-| `auth.zhiqiran.ai` | `/api/auth/login`    | `POST`         | 校验账号/密码，创建会话，签发 Cookie              |
+| `auth.zhiqiran.ai` | `/api/auth/login`    | `POST`         | 校验 `username + 密码` 或 `手机号 + 密码`，并在服务端归一到 `username` 后创建会话、签发 Cookie |
 | `auth.zhiqiran.ai` | `/api/auth/callback` | `GET` / `POST` | 承接未来手机号、机构账号、校园账号或外部 IdP 回调 |
 | `auth.zhiqiran.ai` | `/api/auth/session`  | `GET`          | 返回当前会话摘要                                  |
 | `auth.zhiqiran.ai` | `/api/auth/refresh`  | `POST`         | 静默续期或刷新短期令牌                            |
@@ -164,6 +164,15 @@ src/
 1. 认证页、认证接口和业务接口统一由 `apps/api` 提供，不再下放到业务工程。
 2. 学科业务接口统一收口在 `auth.zhiqiran.ai/api/*`，不再额外拆出独立 API 域名。
 3. 各业务工程的 SSR/BFF 可以保留少量本地 server route，但只做 UI 就近编排，不重复建设认证中心。
+
+#### 4.2.4 注册与登录业务规则
+
+统一认证中心的注册登录要求冻结如下：
+
+1. 注册时用户必须填写手机号与密码，且必须先完成手机验证码校验，验证码校验通过后方可创建统一认证账号。
+2. 登录统一支持 `username + 密码` 与 `手机号 + 密码` 两类凭证组合。
+3. 无论用户以哪类凭证登录，服务端都必须解析并确认唯一 `username`，并将 `username` 纳入最终登录身份校验。
+4. `email` 可保留在资料或会话摘要中作为展示信息，但不参与注册主流程、登录判定或鉴权决策。
 
 ### 4.3 Host 与路由匹配原则
 
@@ -201,7 +210,8 @@ src/
 type AppAuthSession = {
   authenticated: boolean;
   userId: string | null;
-  email: string | null;
+  username: string | null;
+  email?: string | null;
   role: "student" | "parent" | "teacher" | "admin" | null;
   displayName: string;
   expiresAt: string | null;
@@ -210,12 +220,17 @@ type AppAuthSession = {
 };
 ```
 
+说明：
+
+1. `username` 是统一账号的核心身份标识；登录统一支持 `username + 密码` 与 `手机号 + 密码`，且服务端在会话创建前必须完成 `username` 归一与校验。
+2. `email` 允许在用户信息或会话摘要中保留，但仅作为展示信息或联系信息使用，不参与登录、鉴权或会话主键生成。
+
 ### 5.3 会话存储策略
 
 建议采用“**服务端会话记录 + 浏览器持有会话令牌**”的混合模式：
 
 1. 浏览器仅保存会话标识或签名令牌，不保存可直接伪造身份的明文用户信息。
-2. 服务端会话存储中记录 `sessionId`、`userId`、`role`、`expiresAt`、`revokedAt`、`lastSeenAt`。
+2. 服务端会话存储中记录 `sessionId`、`userId`、`username`、`role`、`expiresAt`、`revokedAt`、`lastSeenAt`，可选保留 `email` 仅用于展示。
 3. `@zhiqiran/auth` 统一提供会话创建、解析、续期、失效与权限判断工具。
 4. 业务工程和统一 API 工程统一依赖 `@zhiqiran/auth`，不允许自行拼 Cookie 或解析裸 token。
 
@@ -331,9 +346,9 @@ sequenceDiagram
   APP-->>B: 302 到 auth.zhiqiran.ai/login?returnTo=当前URL
   B->>AUTH: GET /login?returnTo=当前URL
   AUTH-->>B: 返回登录页
-  U->>B: 输入账号/密码
+  U->>B: 输入 username/密码 或 手机号/密码
   B->>AUTH: POST /api/auth/login
-  AUTH->>STORE: 校验账号并创建会话
+  AUTH->>STORE: 校验登录凭证并归一到 username 后创建会话
   STORE-->>AUTH: 返回 sessionId / expiresAt
   AUTH-->>B: Set-Cookie zhiqiran_session; Domain=.zhiqiran.ai; HttpOnly; Secure; SameSite=Lax
   AUTH-->>B: 302 到 returnTo
@@ -463,7 +478,7 @@ AUTH_ALLOWED_RETURN_TO_ORIGINS=https://www.zhiqiran.ai,https://shu.zhiqiran.ai,h
 ### 10.3 第三阶段
 
 1. 增加 `refresh`、多端会话管理与单点登出增强能力。
-2. 支持手机验证码登录、微信登录等扩展登录方式。
+2. 强化手机号验证码能力，用于注册校验、账号安全校验与未来身份增强场景。
 3. 增加统一账号安全策略，如设备管理、风控审计与异常登录告警。
 
 ---

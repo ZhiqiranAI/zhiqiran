@@ -13,6 +13,7 @@ export const Route = createFileRoute("/api/users/me")({
 
           return jsonOk(requestId, {
             id: identity.userId,
+            username: identity.username,
             email: identity.email,
             role: identity.role,
             isAdmin: identity.isAdmin,

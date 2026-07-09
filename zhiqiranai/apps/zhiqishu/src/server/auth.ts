@@ -2,6 +2,12 @@ import {
   assertResourceOwner,
   requireAuthenticatedUser,
 } from '@zhiqiran/auth/guards'
+import {
+  buildAnonymousAuthSession,
+  buildRequestIdentity,
+  normalizeAuthSessionPayload,
+} from '@zhiqiran/auth/session'
+import type { NormalizedAuthSession } from '@zhiqiran/auth/types'
 import type { AuthSessionResponse } from '@zhiqiran/types/auth'
 
 import type { AppAuthSession, AppPermission, AppUserRole } from '#/lib/auth'
@@ -9,25 +15,10 @@ import {
   buildDisplayName,
   getPermissions,
   hasPermission,
-  normalizeRole,
   sanitizeRedirectPath,
 } from '#/lib/auth'
 
 const LEGACY_SESSION_COOKIE = 'zhiqishu_session'
-
-interface UpstreamAuthSessionPayload {
-  sessionId?: string | null
-  authenticated: boolean
-  userId: string | null
-  email: string | null
-  expiresAt?: string | null
-  role?: string | null
-  displayName?: string | null
-  authProvider?: string | null
-  isAdmin?: boolean
-  app_metadata?: Record<string, unknown> | null
-  user_metadata?: Record<string, unknown> | null
-}
 
 interface PlatformAuthRuntimeConfig {
   sessionEndpoint: string | null
@@ -36,7 +27,7 @@ interface PlatformAuthRuntimeConfig {
 }
 
 interface UpstreamSessionFetchResult {
-  payload: UpstreamAuthSessionPayload | null
+  payload: NormalizedAuthSession | null
   source: string | null
   warning: string | null
 }
@@ -45,7 +36,8 @@ const reportedAuthWarnings = new Set<string>()
 
 export interface AppRequestIdentity {
   userId: string | null
-  email: string | null
+  username: string | null
+  email?: string | null
   role: AppUserRole | null
   isAuthenticated: boolean
   isAdmin: boolean
@@ -54,10 +46,6 @@ export interface AppRequestIdentity {
 function trimEnvValue(value: string | undefined) {
   const trimmed = value?.trim()
   return trimmed ? trimmed : null
-}
-
-function isObjectRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 }
 
 function getPlatformAuthRuntimeConfig(): PlatformAuthRuntimeConfig {
@@ -95,68 +83,6 @@ function resolveRequestUrl(input: string, request: Request) {
     : new URL(input, resolveRequestOrigin(request))
 }
 
-function normalizeMetadata(value: unknown) {
-  if (!isObjectRecord(value)) {
-    return null
-  }
-
-  return value
-}
-
-function normalizeOptionalString(value: unknown) {
-  return typeof value === 'string' ? value : null
-}
-
-function normalizeOptionalBoolean(value: unknown) {
-  return typeof value === 'boolean' ? value : null
-}
-
-function normalizeAuthProvider(value: unknown): AppAuthSession['authProvider'] {
-  if (value === 'dev-cookie' || value === 'platform-adapter') {
-    return value
-  }
-
-  return 'zhiqiran_auth'
-}
-
-function parseUpstreamAuthSessionPayload(input: unknown) {
-  const source =
-    isObjectRecord(input) && isObjectRecord(input.data) ? input.data : input
-
-  if (!isObjectRecord(source) || typeof source.authenticated !== 'boolean') {
-    return {
-      payload: null,
-      warning: '上游 /api/auth/session 返回结构缺少 authenticated 字段。',
-    }
-  }
-
-  const authenticated = source.authenticated
-  const userId = normalizeOptionalString(source.userId)
-  if (authenticated && !userId) {
-    return {
-      payload: null,
-      warning: '上游 /api/auth/session 在 authenticated=true 时缺少 userId。',
-    }
-  }
-
-  return {
-    payload: {
-      sessionId: normalizeOptionalString(source.sessionId),
-      authenticated,
-      userId,
-      email: normalizeOptionalString(source.email),
-      expiresAt: normalizeOptionalString(source.expiresAt),
-      role: normalizeOptionalString(source.role),
-      displayName: normalizeOptionalString(source.displayName),
-      authProvider: normalizeOptionalString(source.authProvider),
-      isAdmin: normalizeOptionalBoolean(source.isAdmin) ?? undefined,
-      app_metadata: normalizeMetadata(source.app_metadata),
-      user_metadata: normalizeMetadata(source.user_metadata),
-    } satisfies UpstreamAuthSessionPayload,
-    warning: null,
-  }
-}
-
 function logAuthWarning(message: string) {
   if (
     process.env.NODE_ENV !== 'production' &&
@@ -165,45 +91,6 @@ function logAuthWarning(message: string) {
     reportedAuthWarnings.add(message)
     console.warn(`[zhiqishu-auth] ${message}`)
   }
-}
-
-function resolveSessionRole(
-  payload: UpstreamAuthSessionPayload,
-): AppUserRole | null {
-  const appMetadata = normalizeMetadata(payload.app_metadata)
-  const userMetadata = normalizeMetadata(payload.user_metadata)
-  const roleCandidates = [
-    payload.role,
-    typeof appMetadata?.role === 'string' ? appMetadata.role : null,
-    typeof userMetadata?.role === 'string' ? userMetadata.role : null,
-  ]
-
-  for (const candidate of roleCandidates) {
-    if (typeof candidate === 'string' && candidate.length > 0) {
-      return normalizeRole(candidate)
-    }
-  }
-
-  return payload.authenticated ? 'student' : null
-}
-
-function resolveSessionDisplayName(payload: UpstreamAuthSessionPayload) {
-  const userMetadata = normalizeMetadata(payload.user_metadata)
-  const displayNameCandidates = [
-    payload.displayName,
-    typeof userMetadata?.displayName === 'string'
-      ? userMetadata.displayName
-      : null,
-    typeof userMetadata?.name === 'string' ? userMetadata.name : null,
-  ]
-
-  for (const candidate of displayNameCandidates) {
-    if (typeof candidate === 'string' && candidate.trim()) {
-      return buildDisplayName(candidate, payload.email)
-    }
-  }
-
-  return buildDisplayName(null, payload.email)
 }
 
 function hasDatabaseConfig() {
@@ -215,16 +102,19 @@ async function loadUserProfileRepository() {
 }
 
 function buildFallbackSession(): AppAuthSession {
+  const session = buildAnonymousAuthSession()
+
   return {
-    sessionId: null,
-    authenticated: false,
-    userId: null,
-    email: null,
-    role: null,
-    displayName: '访客',
-    expiresAt: null,
+    sessionId: session.sessionId,
+    authenticated: session.authenticated,
+    userId: session.userId,
+    username: session.username,
+    email: session.email,
+    role: session.role,
+    displayName: session.displayName,
+    expiresAt: session.expiresAt,
     authProvider: 'zhiqiran_auth',
-    isAdmin: false,
+    isAdmin: session.isAdmin,
   }
 }
 
@@ -273,11 +163,13 @@ async function fetchUpstreamAuthSession(request: Request) {
       } satisfies UpstreamSessionFetchResult
     }
 
-    const parsed = parseUpstreamAuthSessionPayload(await response.json())
+    const parsed = normalizeAuthSessionPayload(await response.json())
     return {
-      payload: parsed.payload,
+      payload: parsed,
       source: upstreamUrl.toString(),
-      warning: parsed.warning,
+      warning: parsed
+        ? null
+        : '上游 /api/auth/session 返回结构不合法或缺少关键字段。',
     } satisfies UpstreamSessionFetchResult
   } catch {
     return {
@@ -302,17 +194,21 @@ export async function readAppSession(
     return buildFallbackSession()
   }
 
-  const role = resolveSessionRole(payload)
   return {
     sessionId: payload.sessionId ?? null,
     authenticated: true,
     userId: payload.userId,
+    username: payload.username,
     email: payload.email,
-    role,
-    displayName: resolveSessionDisplayName(payload),
-    expiresAt: typeof payload.expiresAt === 'string' ? payload.expiresAt : null,
-    authProvider: normalizeAuthProvider(payload.authProvider),
-    isAdmin: Boolean(payload.isAdmin || role === 'admin'),
+    role: payload.role,
+    displayName: payload.displayName,
+    expiresAt: payload.expiresAt,
+    authProvider:
+      payload.authProvider === 'dev-cookie' ||
+      payload.authProvider === 'platform-adapter'
+        ? payload.authProvider
+        : 'zhiqiran_auth',
+    isAdmin: payload.isAdmin,
   }
 }
 
@@ -321,6 +217,7 @@ export function buildSessionResponse(session: AppAuthSession) {
     sessionId: session.sessionId ?? null,
     authenticated: session.authenticated,
     userId: session.userId,
+    username: session.username,
     email: session.email,
     role: session.role,
     displayName: session.displayName,
@@ -337,6 +234,7 @@ export function buildSharedSessionResponse(
     sessionId: session.sessionId ?? null,
     authenticated: session.authenticated,
     userId: session.userId,
+    username: session.username,
     email: session.email,
     role: session.role,
     displayName: session.displayName,
@@ -413,12 +311,14 @@ export async function getRequestIdentity(
   request: Request,
 ): Promise<AppRequestIdentity> {
   const session = await readAppSession(request)
+  const identity = buildRequestIdentity(session)
   return {
-    userId: session.userId,
-    email: session.email,
+    userId: identity.userId,
+    username: identity.username,
+    email: identity.email,
     role: session.role,
-    isAuthenticated: session.authenticated,
-    isAdmin: session.isAdmin,
+    isAuthenticated: identity.isAuthenticated,
+    isAdmin: identity.isAdmin ?? false,
   }
 }
 
@@ -450,7 +350,14 @@ export async function assertRequestOwner(
 }
 
 export async function ensureUserProfile(session: AppAuthSession) {
-  if (!session.authenticated || !session.userId || !hasDatabaseConfig()) {
+  if (
+    !session.authenticated ||
+    !session.userId ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+      session.userId,
+    ) ||
+    !hasDatabaseConfig()
+  ) {
     return null
   }
 
@@ -458,6 +365,7 @@ export async function ensureUserProfile(session: AppAuthSession) {
     const { upsertUserProfile } = await loadUserProfileRepository()
     return await upsertUserProfile({
       userId: session.userId,
+      username: session.username,
       email: session.email,
       displayName: session.displayName,
     })
@@ -469,7 +377,7 @@ export async function ensureUserProfile(session: AppAuthSession) {
 export async function getViewerProfile(request: Request) {
   const identity = await requireRequestIdentity(request)
 
-  let displayName = buildDisplayName(null, identity.email)
+  let displayName = buildDisplayName(null, identity.username)
   if (hasDatabaseConfig()) {
     try {
       const { getUserProfileById } = await loadUserProfileRepository()
@@ -485,6 +393,7 @@ export async function getViewerProfile(request: Request) {
   return {
     id: identity.userId,
     displayName,
+    username: identity.username,
     email: identity.email,
     role: identity.role ?? 'student',
     permissions: getPermissions(identity.role ?? 'student'),

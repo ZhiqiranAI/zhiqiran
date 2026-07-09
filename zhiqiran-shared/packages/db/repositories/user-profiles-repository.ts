@@ -5,6 +5,8 @@ import { getSql } from "../client";
 
 interface UserProfileRow {
   id: string;
+  username: string | null;
+  email: string | null;
   display_name: string;
   avatar_url: string | null;
   phone: string | null;
@@ -18,6 +20,8 @@ interface UserProfileRow {
 function mapProfile(row: UserProfileRow): UserProfile {
   return {
     id: row.id,
+    username: row.username,
+    email: row.email,
     displayName: row.display_name,
     avatarUrl: row.avatar_url,
     phone: row.phone,
@@ -34,6 +38,8 @@ export async function getUserProfileById(userId: string) {
   const [row] = await sql<UserProfileRow[]>`
     select
       id,
+      username,
+      email,
       display_name,
       avatar_url,
       phone,
@@ -52,16 +58,20 @@ export async function getUserProfileById(userId: string) {
 
 export async function upsertUserProfile(input: {
   userId: string;
+  username?: string | null;
   email?: string | null;
   phone?: string | null;
   displayName?: string | null;
 }) {
   const sql = getSql();
-  const fallbackName = input.email?.split("@")[0] ?? input.phone ?? "平台用户";
+  const fallbackName =
+    input.username?.trim() || input.email?.split("@")[0] || input.phone || "平台用户";
 
   const [row] = await sql<UserProfileRow[]>`
     insert into public.user_profiles (
       id,
+      username,
+      email,
       display_name,
       phone,
       locale,
@@ -70,6 +80,8 @@ export async function upsertUserProfile(input: {
     )
     values (
       ${input.userId},
+      ${input.username?.trim() || null},
+      ${input.email?.trim() || null},
       ${input.displayName?.trim() || fallbackName},
       ${input.phone ?? null},
       'zh-CN',
@@ -78,11 +90,15 @@ export async function upsertUserProfile(input: {
     )
     on conflict (id) do update
     set
+      username = coalesce(excluded.username, public.user_profiles.username),
+      email = coalesce(excluded.email, public.user_profiles.email),
       display_name = excluded.display_name,
       phone = coalesce(excluded.phone, public.user_profiles.phone),
       updated_at = now()
     returning
       id,
+      username,
+      email,
       display_name,
       avatar_url,
       phone,

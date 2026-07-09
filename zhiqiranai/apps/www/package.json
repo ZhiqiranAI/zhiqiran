@@ -24,6 +24,7 @@
     "@tanstack/react-router-devtools": "latest",
     "@tanstack/react-start": "latest",
     "@tanstack/router-plugin": "^1.132.0",
+    "@zhiqiran/auth": "workspace:*",
     "clsx": "^2.1.1",
     "gsap": "^3.15.0",
     "lucide-react": "^0.545.0",

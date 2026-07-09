@@ -17,6 +17,7 @@ vi.mock('#/lib/auth-queries', () => ({
   fetchRouteAuthSession: vi.fn(async () => ({
     authenticated: true,
     userId: 'teacher-1',
+    username: 'teacher-demo',
     email: 'teacher@example.com',
     role: 'teacher',
     displayName: '测试教师',
@@ -34,6 +35,7 @@ vi.mock('#/stores/auth-store', () => ({
     session: {
       authenticated: true,
       userId: 'teacher-1',
+      username: 'teacher-demo',
       email: 'teacher@example.com',
       role: 'teacher',
       displayName: '测试教师',
@@ -44,6 +46,7 @@ vi.mock('#/stores/auth-store', () => ({
     profile: {
       id: 'teacher-1',
       displayName: '测试教师',
+      username: 'teacher-demo',
       email: 'teacher@example.com',
       role: 'teacher',
       permissions: ['workspace', 'resources'],

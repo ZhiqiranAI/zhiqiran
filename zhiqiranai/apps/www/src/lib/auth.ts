@@ -2,7 +2,8 @@ export interface SiteAuthSession {
   sessionId?: string | null;
   authenticated: boolean;
   userId: string | null;
-  email: string | null;
+  username: string | null;
+  email?: string | null;
   role?: "student" | "parent" | "teacher" | "admin" | null;
   displayName?: string | null;
   expiresAt?: string | null;

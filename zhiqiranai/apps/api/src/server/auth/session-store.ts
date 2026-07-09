@@ -17,7 +17,8 @@ function isExpired(expiresAt: string | null) {
 
 export function createStoredSession(input: {
   userId: string;
-  email: string;
+  username: string;
+  email?: string | null;
   role: AppUserRole;
   displayName: string;
   authProvider?: string | null;
@@ -32,7 +33,8 @@ export function createStoredSession(input: {
     sessionId: randomUUID(),
     authenticated: true,
     userId: input.userId,
-    email: input.email,
+    username: input.username,
+    email: input.email ?? null,
     role: input.role,
     displayName: input.displayName,
     expiresAt,

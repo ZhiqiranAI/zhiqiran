@@ -17,7 +17,8 @@ interface LogoutInput {
 interface ViewerProfile {
   id: string
   displayName: string
-  email: string | null
+  username: string | null
+  email?: string | null
   role: AppUserRole
   permissions: string[]
 }
@@ -74,11 +75,17 @@ function normalizeSession(
     sessionId: typeof input.sessionId === 'string' ? input.sessionId : null,
     authenticated: input.authenticated,
     userId: input.userId,
+    username:
+      typeof input.username === 'string'
+        ? input.username
+        : typeof input.email === 'string'
+          ? input.email
+          : null,
     email: input.email,
     role,
     displayName: buildDisplayName(
       typeof input.displayName === 'string' ? input.displayName : null,
-      input.email,
+      typeof input.username === 'string' ? input.username : input.email,
     ),
     expiresAt: typeof input.expiresAt === 'string' ? input.expiresAt : null,
     authProvider,
@@ -121,6 +128,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       const profile = (await fetchViewerProfile()) ?? {
         id: session.userId!,
         displayName: session.displayName,
+        username: session.username,
         email: session.email,
         role: session.role ?? 'student',
         permissions: getPermissions(session.role ?? 'student'),

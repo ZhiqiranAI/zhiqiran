@@ -111,8 +111,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {profile?.displayName ?? session?.displayName}
             </h2>
             <p className="mt-2 text-sm leading-6 text-cyan-50/90">
-              {profile?.email ??
-                session?.email ??
+              {profile?.username ??
+                session?.username ??
                 '当前登录信息由统一认证会话提供。'}
             </p>
           </section>

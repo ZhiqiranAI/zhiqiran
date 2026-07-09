@@ -11,7 +11,9 @@
     "./client-entry": "./client-entry.ts",
     "./guards": "./guards.ts",
     "./identity": "./identity.ts",
+    "./permissions": "./permissions.ts",
     "./redirects": "./redirects.ts",
+    "./server": "./server.ts",
     "./server-entry": "./server-entry.ts",
     "./session": "./session.ts",
     "./types": "./types.ts"

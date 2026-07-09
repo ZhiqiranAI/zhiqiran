@@ -7,7 +7,8 @@ export interface AppAuthSession {
   sessionId?: string | null
   authenticated: boolean
   userId: string | null
-  email: string | null
+  username: string | null
+  email?: string | null
   role: AppUserRole | null
   displayName: string
   expiresAt: string | null
@@ -18,7 +19,8 @@ export interface AppAuthSession {
 export interface AppViewerProfile {
   id: string
   displayName: string
-  email: string | null
+  username: string | null
+  email?: string | null
   role: AppUserRole
   permissions: AppPermission[]
 }
@@ -84,15 +86,15 @@ export function sanitizeRedirectPath(value: unknown) {
 
 export function buildDisplayName(
   value: string | null | undefined,
-  email: string | null | undefined,
+  username: string | null | undefined,
 ) {
   const trimmed = value?.trim()
   if (trimmed) {
     return trimmed
   }
 
-  if (email) {
-    return email.split('@')[0] || '知其数用户'
+  if (username?.trim()) {
+    return username
   }
 
   return '知其数用户'

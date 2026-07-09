@@ -33,13 +33,14 @@ function normalizeRole(input: string | null | undefined): AppUserRole {
   }
 }
 
-function buildDemoUserId(email: string) {
-  return `demo_${createHash("sha256").update(email).digest("hex").slice(0, 16)}`;
+function buildDemoUserId(username: string) {
+  return `demo_${createHash("sha256").update(username).digest("hex").slice(0, 16)}`;
 }
 
 function resolveDemoCredentials() {
   const env = getAppEnv();
-  const email = process.env.AUTH_DEMO_USER_EMAIL?.trim() || "demo@zhiqiran.ai";
+  const username = process.env.AUTH_DEMO_USER_USERNAME?.trim() || "demo";
+  const email = process.env.AUTH_DEMO_USER_EMAIL?.trim() || null;
   const password = process.env.AUTH_DEMO_USER_PASSWORD?.trim() || "zhiqiran123";
   const role = normalizeRole(
     process.env.AUTH_DEMO_USER_ROLE?.trim() ?? "teacher",
@@ -59,6 +60,7 @@ function resolveDemoCredentials() {
   }
 
   return {
+    username,
     email,
     password,
     role,
@@ -71,6 +73,7 @@ function toAppSession(session: AppAuthSession) {
     sessionId: session.sessionId,
     authenticated: session.authenticated,
     userId: session.userId,
+    username: session.username,
     email: session.email,
     role: session.role,
     displayName: session.displayName,
@@ -81,7 +84,7 @@ function toAppSession(session: AppAuthSession) {
 }
 
 export async function loginWithPassword(input: {
-  email: string;
+  username: string;
   password: string;
   returnTo?: string;
   request: Request;
@@ -90,7 +93,7 @@ export async function loginWithPassword(input: {
   const env = getAppEnv();
   const demo = resolveDemoCredentials();
 
-  if (input.email !== demo.email || input.password !== demo.password) {
+  if (input.username !== demo.username || input.password !== demo.password) {
     throw new AppError({
       status: 401,
       code: "API_AUTH_INVALID_CREDENTIALS",
@@ -99,8 +102,9 @@ export async function loginWithPassword(input: {
   }
 
   const storedSession = createStoredSession({
-    userId: buildDemoUserId(input.email),
-    email: input.email,
+    userId: buildDemoUserId(input.username),
+    username: input.username,
+    email: demo.email,
     role: demo.role,
     displayName: demo.displayName,
     authProvider: env.AUTH_PROVIDER,

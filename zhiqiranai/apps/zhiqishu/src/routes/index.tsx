@@ -13,6 +13,7 @@ export const Route = createFileRoute('/')({ component: Home })
 
 const workspaceOwner: AuthenticatedUser = {
   id: 'starter-owner',
+  username: 'owner',
   email: 'owner@zhiqiran.ai',
   phone: null,
   displayName: 'EduCraft Starter',

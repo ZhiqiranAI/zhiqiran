@@ -3,7 +3,8 @@ import type { PlatformRuntimeConfig } from "./config-base";
 export interface PlatformAuthSessionPayload {
   authenticated: boolean;
   userId: string | null;
-  email: string | null;
+  username: string | null;
+  email?: string | null;
   role?: string | null;
   app_metadata?: Record<string, unknown> | null;
   user_metadata?: Record<string, unknown> | null;
@@ -15,7 +16,8 @@ export interface PlatformAuthSessionPayload {
 
 export interface PlatformAuthUser {
   id: string;
-  email: string | null;
+  username: string | null;
+  email?: string | null;
   app_metadata: Record<string, unknown>;
   user_metadata: Record<string, unknown>;
 }
@@ -65,6 +67,7 @@ function mapSessionToUser(
 
   return {
     id: session.userId,
+    username: session.username ?? session.email ?? null,
     email: session.email ?? null,
     app_metadata: appMetadata,
     user_metadata: userMetadata,

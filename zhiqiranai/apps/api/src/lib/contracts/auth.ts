@@ -4,7 +4,8 @@ export interface AppAuthSession {
   sessionId: string | null;
   authenticated: boolean;
   userId: string | null;
-  email: string | null;
+  username: string | null;
+  email?: string | null;
   role: AppUserRole | null;
   displayName: string;
   expiresAt: string | null;
@@ -15,7 +16,8 @@ export interface AppAuthSession {
 export interface AppRequestIdentity {
   sessionId: string | null;
   userId: string | null;
-  email: string | null;
+  username: string | null;
+  email?: string | null;
   role: AppUserRole | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
