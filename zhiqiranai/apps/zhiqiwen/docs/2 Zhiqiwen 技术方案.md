@@ -2,12 +2,12 @@
 
 ## 文档信息
 
-| 项目 | 内容 |
-| --- | --- |
-| 文档名称 | 2 Zhiqiwen 技术方案 |
-| 版本号 | V1.2 |
-| 日期 | 2026-06-30 |
-| 状态 | 统一认证补充版 |
+| 项目     | 内容                                       |
+| -------- | ------------------------------------------ |
+| 文档名称 | 2 Zhiqiwen 技术方案                        |
+| 版本号   | V1.2                                       |
+| 日期     | 2026-06-30                                 |
+| 状态     | 统一认证补充版                             |
 | 适用阶段 | 正式版本立项、研发实施、测试验收、部署上线 |
 
 ---
@@ -37,7 +37,7 @@
 6. **语文内容块协议独立设计**：阅读理解、古诗文、作文与语言运用采用统一响应协议，但保留各任务类型的专属 block 类型。
 7. **文本类与图片类任务分流编排**：纯文本任务优先走文本模型，图片任务先走视觉理解，再进入语文教学生成链路。
 8. **接口真相源统一收口**：所有 API 接口定义、请求响应格式、SSE 事件和错误码统一收口到 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md`。
-9. **统一认证中心收口到 API 工程**：知其然统一认证中心由 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api` 承载，对外首选域名为 `auth.zhiqiran.ai`，通过根域 Cookie 支撑 `www`、`shu`、`wen` 多子域单点登录。
+9. **统一认证升级为跨主域 SSO**：全局统一认证中心落在 `/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api`，对外域名为 `auth.zhiqiranai.com`；`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api` 调整为 `auth.zhiqiran.ai` 会话网关与统一业务 API 入口，知其文仅消费 `zhiqiran.ai` 域本地会话。
 
 ### 1.3 总体原则
 
@@ -58,9 +58,10 @@
 正式版采用“**单业务工程 + 统一 API 工程 + 共享能力仓库 + 可切换数据与存储底座 + 站点分发层**”架构。
 
 - **业务工程**：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`
-- **统一 API 工程**：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api`
+- **AI 域会话网关 / 统一 API 工程**：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api`
+- **全局统一认证中心**：`/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api`
 - **共享能力仓库**：`/Users/anray/Documents/project/zhiqiran/zhiqiran-shared`
-- **认证体系**：知其然自主统一认证中心，代码落在 `apps/api`，对外域名为 `auth.zhiqiran.ai`
+- **认证体系**：`auth.zhiqiranai.com` 统一认证中心 + `auth.zhiqiran.ai` AI 域会话网关
 - **关系型数据库**：`Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`
 - **对象存储**：按部署环境接入兼容的对象存储服务
 - **站点与资源分发**：站点接入、HTTPS、缓存、灰度与静态资源分发层
@@ -80,7 +81,7 @@
 4. **共享能力层**
    - 由 `zhiqiran-shared` 提供认证、数据库仓储、AI 工厂、上传、导出、校验与审计能力。
 5. **基础设施层**
-   - 认证服务、PostgreSQL 实例、对象存储、Nitro SSR 服务、后台 Worker、可观测链路。
+   - 统一认证中心、AI 域会话网关、PostgreSQL 实例、对象存储、Nitro SSR 服务、后台 Worker、可观测链路。
 
 ### 2.3 核心链路概览
 
@@ -110,80 +111,84 @@
 
 ### 3.1 Zhiqiwen 工程技术栈
 
-| 层级 | 技术选型 | 说明 |
-| --- | --- | --- |
-| Web / SSR 框架 | `@tanstack/react-start` + `nitro` + `vite` | 统一 SSR、构建与服务端产物输出 |
-| 路由 | `@tanstack/react-router` + `@tanstack/router-plugin` | 统一文件路由、预加载与路由类型生成 |
-| 前端框架 | `react` 19 + `react-dom` 19 | 与现有工程保持一致 |
-| UI | `tailwindcss` 4 + 统一设计组件 | 保持品牌与页面风格一致 |
-| 客户端状态 | `zustand` | 管理局部交互状态，如高亮段落、快捷追问、导出面板 |
-| 服务端状态 | `@tanstack/react-query` + `@tanstack/react-router-ssr-query` | 统一 SSR 数据获取、缓存与失效 |
-| AI 抽象 | `ai` (AI SDK v6) | 统一模型调用入口 |
-| 认证 / 数据 | `@zhiqiran/auth` + `@zhiqiran/db` + `@zhiqiran/db-schema` | 统一身份上下文、仓储访问和模式定义 |
-| 参数校验 | `zod` | 统一结构化输出和服务端输入校验 |
-| 工程能力 | `eslint` + `prettier` + `vitest` | 统一代码质量与测试流程 |
+| 层级           | 技术选型                                                     | 说明                                             |
+| -------------- | ------------------------------------------------------------ | ------------------------------------------------ |
+| Web / SSR 框架 | `@tanstack/react-start` + `nitro` + `vite`                   | 统一 SSR、构建与服务端产物输出                   |
+| 路由           | `@tanstack/react-router` + `@tanstack/router-plugin`         | 统一文件路由、预加载与路由类型生成               |
+| 前端框架       | `react` 19 + `react-dom` 19                                  | 与现有工程保持一致                               |
+| UI             | `tailwindcss` 4 + 统一设计组件                               | 保持品牌与页面风格一致                           |
+| 客户端状态     | `zustand`                                                    | 管理局部交互状态，如高亮段落、快捷追问、导出面板 |
+| 服务端状态     | `@tanstack/react-query` + `@tanstack/react-router-ssr-query` | 统一 SSR 数据获取、缓存与失效                    |
+| AI 抽象        | `ai` (AI SDK v6)                                             | 统一模型调用入口                                 |
+| 认证 / 数据    | `@zhiqiran/auth` + `@zhiqiran/db` + `@zhiqiran/db-schema`    | 统一身份上下文、仓储访问和模式定义               |
+| 参数校验       | `zod`                                                        | 统一结构化输出和服务端输入校验                   |
+| 工程能力       | `eslint` + `prettier` + `vitest`                             | 统一代码质量与测试流程                           |
 
 ### 3.2 `zhiqiran-shared` 共享能力映射
 
 知其文优先复用以下共享包：
 
-| 共享包 | 主要职责 |
-| --- | --- |
-| `@zhiqiran/auth` | 登录态解析、守卫、会话与统一身份上下文 |
-| `@zhiqiran/db` | 共享查询、仓储、权限过滤与公共数据访问模式 |
-| `@zhiqiran/db-schema` | 共享表结构与迁移定义 |
-| `@zhiqiran/ai` | 模型工厂、重试、流式文本与结构化生成辅助 |
-| `@zhiqiran/export` | Markdown / PDF / DOCX 等导出能力 |
-| `@zhiqiran/upload` | 文件上传、去重、元数据处理 |
-| `@zhiqiran/validation` | 环境、认证、文件、任务等校验能力 |
-| `@zhiqiran/observability` | 日志、审计、指标与追踪 |
-| `@zhiqiran/types` / `@zhiqiran/utils` | 共享类型与基础工具 |
+| 共享包                                | 主要职责                                                            |
+| ------------------------------------- | ------------------------------------------------------------------- |
+| `@zhiqiran/auth`                      | 登录态解析、守卫、跨主域 SSO 接入辅助、本地会话消费与统一身份上下文 |
+| `@zhiqiran/db`                        | 共享查询、仓储、权限过滤与公共数据访问模式                          |
+| `@zhiqiran/db-schema`                 | 共享表结构与迁移定义                                                |
+| `@zhiqiran/ai`                        | 模型工厂、重试、流式文本与结构化生成辅助                            |
+| `@zhiqiran/export`                    | Markdown / PDF / DOCX 等导出能力                                    |
+| `@zhiqiran/upload`                    | 文件上传、去重、元数据处理                                          |
+| `@zhiqiran/validation`                | 环境、认证、文件、任务等校验能力                                    |
+| `@zhiqiran/observability`             | 日志、审计、指标与追踪                                              |
+| `@zhiqiran/types` / `@zhiqiran/utils` | 共享类型与基础工具                                                  |
 
 ### 3.3 自主认证配置口径
 
 统一认证方案由知其然系统内建设并维护，业务工程与 API 工程只消费以下标准配置：
 
-| 配置项 | 说明 |
-| --- | --- |
-| `AUTH_PROVIDER` | 固定为 `zhiqiran_auth` |
-| `AUTH_BASE_URL` | 统一认证服务入口 |
-| `AUTH_API_BASE_URL` | 统一业务 API 入口，如 `https://auth.zhiqiran.ai`，接口路径统一使用 `auth.zhiqiran.ai/api/*` |
-| `AUTH_SESSION_SECRET` | 会话签名或加密密钥 |
-| `AUTH_COOKIE_NAME` | SSR / API 共用会话 Cookie 名称 |
-| `AUTH_COOKIE_DOMAIN` | 统一会话 Cookie 域，正式环境固定为 `.zhiqiran.ai` |
-| `AUTH_JWT_ISSUER` | 令牌签发方标识 |
-| `AUTH_JWT_AUDIENCE` | 令牌受众标识 |
-| `AUTH_ALLOWED_RETURN_TO_ORIGINS` | 登录回跳白名单域名集合 |
+| 配置项                           | 说明                                                           |
+| -------------------------------- | -------------------------------------------------------------- |
+| `AUTH_PROVIDER`                  | 固定为 `zhiqiran_auth`                                         |
+| `AUTH_BASE_URL`                  | AI 域会话网关入口，正式环境为 `https://auth.zhiqiran.ai`       |
+| `AUTH_API_BASE_URL`              | 统一业务 API 入口，如 `https://auth.zhiqiran.ai/api/*`         |
+| `AUTH_SSO_SERVER_BASE_URL`       | 全局统一认证中心入口，正式环境为 `https://auth.zhiqiranai.com` |
+| `AUTH_LOGIN_ENTRY_URL`           | 业务应用登录入口，正式环境为 `https://auth.zhiqiran.ai/login`  |
+| `AUTH_SESSION_SECRET`            | 本地主域会话签名或加密密钥                                     |
+| `AUTH_COOKIE_NAME`               | SSR / API 共用会话 Cookie 名称                                 |
+| `AUTH_COOKIE_DOMAIN`             | 统一会话 Cookie 域，正式环境固定为 `.zhiqiran.ai`              |
+| `AUTH_JWT_ISSUER`                | 令牌签发方标识，统一为 `https://auth.zhiqiranai.com`           |
+| `AUTH_JWT_AUDIENCE`              | 令牌受众标识                                                   |
+| `AUTH_ALLOWED_RETURN_TO_ORIGINS` | 登录回跳白名单域名集合                                         |
 
 约束要求：
 
 1. 业务表统一使用 `user_profiles.id` 作为业务主键。
 2. 认证映射字段统一使用 `auth_user_id`，不再使用云厂商专属标识。
 3. SSR、API、后台任务统一通过共享认证层获取 `userId`、`roles`、`sessionId`。
-4. `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai` 共用由 `auth.zhiqiran.ai` 签发的根域 Cookie。
-5. 未登录访问知其文受保护路由时，统一跳转 `https://auth.zhiqiran.ai/login?returnTo=当前URL`。
+4. `auth.zhiqiranai.com` 是唯一全局 SSO-Server；`auth.zhiqiran.ai` 只负责 `zhiqiran.ai` 域本地会话建立、会话读取和业务 API 网关能力。
+5. `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai` 共用由 `auth.zhiqiran.ai` 建立的 `.zhiqiran.ai` 本地主域会话，但其全局身份真相源仍为 `auth.zhiqiranai.com`。
+6. 未登录访问知其文受保护路由时，统一跳转 `https://auth.zhiqiran.ai/login?returnTo=当前URL`，再由 AI 域会话网关跳转到 `auth.zhiqiranai.com` 完成 OAuth 2.0 / OIDC 授权。
+7. 业务工程不直接对接阿里云短信服务或微信开放平台，只消费统一认证中心签发的会话与共享层输出的认证能力。
 
 ### 3.4 数据库双部署选项与配置口径
 
 关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
 
-| 选项 | 说明 | 适用场景 |
-| --- | --- | --- |
-| `Aliyun PostgreSQL` | 自主管理或云数据库实例 | 优先用于更独立的生产环境治理 |
+| 选项                   | 说明                   | 适用场景                            |
+| ---------------------- | ---------------------- | ----------------------------------- |
+| `Aliyun PostgreSQL`    | 自主管理或云数据库实例 | 优先用于更独立的生产环境治理        |
 | `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 适用于已有 CloudBase 资源体系的环境 |
 
 统一配置项建议如下：
 
-| 配置项 | 说明 |
-| --- | --- |
+| 配置项        | 说明                          |
+| ------------- | ----------------------------- |
 | `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST` | 数据库地址 |
-| `DB_PORT` | 数据库端口 |
-| `DB_NAME` | 逻辑库名 |
-| `DB_USER` | 连接账号 |
-| `DB_PASSWORD` | 连接密码 |
-| `DB_SSL_MODE` | SSL 模式，如 `require` |
-| `DB_SCHEMA` | 默认 schema，通常为 `public` |
+| `DB_HOST`     | 数据库地址                    |
+| `DB_PORT`     | 数据库端口                    |
+| `DB_NAME`     | 逻辑库名                      |
+| `DB_USER`     | 连接账号                      |
+| `DB_PASSWORD` | 连接密码                      |
+| `DB_SSL_MODE` | SSL 模式，如 `require`        |
+| `DB_SCHEMA`   | 默认 schema，通常为 `public`  |
 
 兼容要求：
 
@@ -205,16 +210,20 @@
 
 ```ts
 type ZhiqiwenResponse = {
-  responseId: string
-  sessionId: string
-  taskType: 'modern_reading' | 'classical_chinese' | 'essay_coaching' | 'language_training'
-  title: string
-  summary?: string
-  blocks: ZhiqiwenResponseBlock[]
-  citations?: CitationRef[]
-  riskFlags?: string[]
-  createdAt: string
-}
+  responseId: string;
+  sessionId: string;
+  taskType:
+    | "modern_reading"
+    | "classical_chinese"
+    | "essay_coaching"
+    | "language_training";
+  title: string;
+  summary?: string;
+  blocks: ZhiqiwenResponseBlock[];
+  citations?: CitationRef[];
+  riskFlags?: string[];
+  createdAt: string;
+};
 ```
 
 ### 4.3 Block 类型设计
@@ -246,13 +255,13 @@ type ZhiqiwenResponse = {
 
 ```ts
 type CitationRef = {
-  citationId: string
-  sourceType: 'input_text' | 'ocr_text'
-  paragraphIndex: number
-  sentenceIndex?: number
-  excerpt: string
-  label?: string
-}
+  citationId: string;
+  sourceType: "input_text" | "ocr_text";
+  paragraphIndex: number;
+  sentenceIndex?: number;
+  excerpt: string;
+  label?: string;
+};
 ```
 
 引用模型要求：
@@ -263,12 +272,12 @@ type CitationRef = {
 
 ### 4.5 各任务类型的最小 block 组合
 
-| 任务类型 | 最小输出组合 |
-| --- | --- |
-| 现代文阅读 | `task_understanding` + `evidence_reference` + `analysis_explanation` + `standard_answer` + `method_summary` |
-| 古诗文 | `task_understanding` + `classical_notes/translation` + `technique_analysis` + `standard_answer` + `method_summary` |
-| 作文辅导 | `essay_prompt_analysis` + `essay_outline` + `essay_paragraph_suggestion` + `expression_polish` |
-| 语言运用 | `task_understanding` + `analysis_explanation` + `standard_answer` + `mistake_alert` |
+| 任务类型   | 最小输出组合                                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------------------------------------ |
+| 现代文阅读 | `task_understanding` + `evidence_reference` + `analysis_explanation` + `standard_answer` + `method_summary`        |
+| 古诗文     | `task_understanding` + `classical_notes/translation` + `technique_analysis` + `standard_answer` + `method_summary` |
+| 作文辅导   | `essay_prompt_analysis` + `essay_outline` + `essay_paragraph_suggestion` + `expression_polish`                     |
+| 语言运用   | `task_understanding` + `analysis_explanation` + `standard_answer` + `mistake_alert`                                |
 
 ---
 
@@ -341,7 +350,7 @@ type CitationRef = {
 
 ### 6.1 总体要求
 
-知其文采用统一的 **自主认证登录态 + TanStack SSR 请求上下文 + 路由守卫 + 服务端身份断言** 方案。
+知其文采用统一的 **自主认证登录态 + 跨主域 OAuth 2.0 SSO + TanStack SSR 请求上下文 + 路由守卫 + 服务端身份断言** 方案。
 
 ### 6.2 统一账号体系
 
@@ -349,20 +358,21 @@ type CitationRef = {
 - 统一业务主键：`user_profiles.id`
 - 统一认证映射字段：`auth_user_id`
 - 统一资料表：`user_profiles`
-- 注册流程：用户注册时必须填写手机号与密码，并先完成手机验证码校验，验证码校验通过后方可创建统一认证账号
-- 登录方式：统一支持 `username + 密码` 与 `手机号 + 密码` 两类凭证组合
-- 登录判定：`username` 必须纳入服务端登录身份校验逻辑，是登录判定的必要条件；手机号登录在密码校验通过后也必须归一到唯一 `username`
+- 注册流程：统一认证中心支持“手动注册”和“微信扫码注册”两条路径；手动注册必须填写 `username`、手机号、密码并完成短信验证码校验，微信扫码注册在拿到微信身份后仍需补全统一账号字段并完成手机号校验
+- 登录方式：统一支持 `username + 密码`、`手机号 + 密码`、`微信扫码登录`
+- 登录判定：`username` 是统一账号的核心身份标识；手机号密码登录在密码校验通过后必须归一到唯一 `username`，微信登录则优先按 `wechatUnionId` 命中统一账号后再下发登录态
+- 业务侧约束：知其文只消费归一后的统一身份上下文，不直接处理短信验证码发送、微信扫码授权和密码凭据存储逻辑
 
-### 6.3 多子域 SSO 接入口径
+### 6.3 跨主域 SSO 接入口径
 
-知其文接入统一认证中心时，采用“**统一认证中心 + 根域 Cookie + SSR/BFF 读取登录态**”方案：
+知其文位于 `wen.zhiqiran.ai`，接入统一登录时采用“**`auth.zhiqiranai.com` 全局统一认证中心 + `auth.zhiqiran.ai` AI 域会话网关 + OAuth 2.0 Authorization Code with PKCE + `.zhiqiran.ai` 本地主域会话**”方案：
 
-1. 登录入口统一收口到 `https://auth.zhiqiran.ai/login`。
-2. 登录成功后由认证中心写入 `Domain=.zhiqiran.ai` 的会话 Cookie。
-3. 用户访问 `https://wen.zhiqiran.ai` 时，浏览器会自动携带统一会话 Cookie。
-4. `zhiqiwen` 的 SSR、Server Functions、Server Routes 与 BFF 层统一通过 `@zhiqiran/auth` 读取会话。
-5. 若访问受保护页面时未登录，则 302 跳转到 `https://auth.zhiqiran.ai/login?returnTo=https://wen.zhiqiran.ai/...`。
-6. 语文业务接口只消费 `userId`、`role`、`sessionId`，不再在业务工程内重复建设登录页、会话存储与登出逻辑。
+1. 业务应用登录入口统一收口到 `https://auth.zhiqiran.ai/login?returnTo=https://wen.zhiqiran.ai/...`。
+2. `auth.zhiqiran.ai` 作为 `zr-ai-gateway` 客户端，负责把浏览器重定向到 `https://auth.zhiqiranai.com/oauth2/authorize`。
+3. 用户在 `auth.zhiqiranai.com` 完成手动注册、微信注册、账号密码登录、手机号密码登录或微信扫码登录后，由统一认证中心签发授权码。
+4. `auth.zhiqiran.ai/callback` 在服务端换取令牌，并建立 `.zhiqiran.ai` 本地主域会话 Cookie。
+5. `zhiqiwen` 的 SSR、Server Functions、Server Routes 与 BFF 层统一通过 `@zhiqiran/auth` 读取 AI 域本地会话，不直接解析 OAuth 令牌。
+6. 语文业务接口只消费 `userId`、`role`、`sessionId` 等归一后的身份上下文，不在业务工程内重复建设登录页、会话存储、短信验证、微信回调与登出逻辑。
 
 ### 6.4 推荐角色模型
 
@@ -382,12 +392,12 @@ type CitationRef = {
 
 采用“**统一身份 + 服务端仓储收口 + ACL/所有权断言**”三层控制。
 
-| 原语义 | 统一替代策略 |
-| --- | --- |
-| `auth.uid() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件 |
-| 表级策略控制 | 业务侧不直连敏感表，核心读写统一走共享仓储与事务封装 |
-| 管理态旁路访问 | 仅 BFF、Worker、迁移脚本使用管理员连接串或受控高权限账号 |
-| 审计追踪 | 统一写入 `audit_logs`，记录 `requestId`、`userId`、`bizModule`、`action` |
+| 原语义                 | 统一替代策略                                                             |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `auth.uid() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件     |
+| 表级策略控制           | 业务侧不直连敏感表，核心读写统一走共享仓储与事务封装                     |
+| 管理态旁路访问         | 仅 BFF、Worker、迁移脚本使用管理员连接串或受控高权限账号                 |
+| 审计追踪               | 统一写入 `audit_logs`，记录 `requestId`、`userId`、`bizModule`、`action` |
 
 ### 6.6 分享权限策略
 
@@ -472,7 +482,7 @@ type CitationRef = {
 
 - 数据与对象存储：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen/docs/4 Zhiqiwen 数据与对象存储口径.md`
 - 接口与流式协议：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md`
-- 统一认证与多子域 SSO：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/3 统一认证与多子域 SSO 设计方案.md`
+- 统一认证与多域名 SSO：`/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api/docs/1 统一认证与多域名 SSO 设计方案.md`
 - 后端工程实施口径：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/1 API 统一后端工程开发方案.md`
 
 ---
@@ -483,4 +493,4 @@ type CitationRef = {
 2. 用户体系统一切换为知其然系统内自建的统一认证方案，不再依赖云厂商专属用户体系。
 3. 数据库明确支持 `Aliyun PostgreSQL` 与 `CloudBase PostgreSQL` 双部署选项，并通过统一配置与仓储实现切换。
 4. 业务工程只保留业务与架构文档，API 协议统一沉淀到 `apps/api/docs`，避免接口口径重复维护。
-5. `wen.zhiqiran.ai` 通过 `auth.zhiqiran.ai` 与根域 Cookie 接入多子域 SSO，不在业务工程内重复实现登录。
+5. `wen.zhiqiran.ai` 通过 `auth.zhiqiran.ai` 会话网关接入 `auth.zhiqiranai.com` 全局统一认证中心，按 OAuth 2.0 / OIDC 跨主域 SSO 方案消费统一登录态，不在业务工程内重复实现短信、微信或密码认证能力。

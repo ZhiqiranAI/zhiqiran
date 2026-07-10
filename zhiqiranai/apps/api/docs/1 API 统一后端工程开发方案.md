@@ -17,7 +17,11 @@
 配套业务接口文档位于：
 
 - `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md`
-- `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/4 Zhiqishu 接口与流式协议.md`
+- `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/3 Zhiqishu 接口与流式协议.md`
+
+关联统一认证真相源：
+
+- `/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api/docs/1 统一认证与多域名 SSO 设计方案.md`
 
 ## 2. 选型结论
 
@@ -43,8 +47,9 @@
 
 ## 3. 工程定位
 
-`@zhiqiran/api` 是知其然项目的统一后端服务载体，负责：
+`@zhiqiran/api` 是 `zhiqiran.ai` 主域下的 **AI 域会话网关 + 统一业务 API 服务载体**，负责：
 
+- 统一承载 `auth.zhiqiran.ai/login`、`/callback`、`/logout`、`/logged-out`
 - 统一承载 `/api/auth/*`
 - 统一承载 `/api/users/*`
 - 统一承载 `/api/uploads/*`
@@ -52,8 +57,17 @@
 - 统一承载 `/api/zhiqiwen/*`
 - 统一承载 `/api/admin/*`
 
+并额外承担：
+
+- 作为 `zr-ai-gateway` OAuth 客户端对接 `auth.zhiqiranai.com`
+- 为 `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai` 建立 `.zhiqiran.ai` 本地主域会话
+- 在服务端读取本地会话，并在必要时向统一认证中心探测中心会话状态
+
 不负责：
 
+- 全局统一认证中心账号体系真相源
+- OAuth 2.0 / OIDC 授权服务器本体
+- 阿里云短信服务与微信开放平台的直接业务编排真相源
 - 页面 UI 渲染
 - 学科产品前端交互实现
 - 长时任务实际执行
@@ -76,9 +90,15 @@ apps/api/
     routes/
       __root.tsx
       index.tsx
+      login.tsx
+      callback.tsx
+      logout.tsx
+      logged-out.tsx
       api.health.tsx
+      api.auth.callback.tsx
       api.auth.session.tsx
       api.auth.login.tsx
+      api.auth.refresh.tsx
       api.auth.logout.tsx
       api.users.me.tsx
       api.uploads.image.tsx
@@ -105,9 +125,14 @@ apps/api/
       api.admin.zhiqiwen.audit-logs.tsx
     server/
       auth/
+        cookies.ts
         identity.ts
         permissions.ts
-        middleware.ts
+        redirect.ts
+        schemas.ts
+        service.ts
+        session-store.ts
+        session-token.ts
       core/
         audit.ts
         env.ts
@@ -143,6 +168,11 @@ apps/api/
 
 该工程统一读取 `zhiqiranai` 根目录环境文件，不再在 `apps/api` 下维护独立 `.env.example` 模板。
 
+补充说明：
+
+1. `/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api` 才是全局统一认证中心与 OAuth 2.0 / OIDC 授权服务器。
+2. `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api` 只负责 AI 域登录入口、本地会话建立、会话校验与统一业务 API。
+
 ## 5. 依赖配置要求
 
 ### 5.1 核心运行时依赖
@@ -172,6 +202,21 @@ apps/api/
 2. 数据层统一依赖 PostgreSQL 兼容能力，通过配置切换 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`。
 3. 对象存储能力通过上传与导出模块的统一适配层接入，不在 API 工程文档中写死单一云厂商依赖。
 
+共享层职责进一步冻结如下：
+
+1. `@zhiqiran/auth`
+   - 负责本地会话读取、统一身份构建、权限判断、登录跳转辅助与中心会话探测封装。
+   - 不负责在业务应用内直接持有阿里云短信或微信开放平台 SDK。
+2. `@zhiqiran/db` / `@zhiqiran/db-schema`
+   - 负责 `user_profiles`、认证域表、业务表与迁移治理。
+   - 认证敏感数据如 `auth_accounts`、密码凭据、微信身份、验证码事务统一落在共享数据层定义中。
+3. `@zhiqiran/validation` / `@zhiqiran/types`
+   - 负责认证、业务接口、错误码与共享 DTO 的契约冻结。
+4. `@zhiqiran/observability`
+   - 负责登录失败、越权、中心会话探测失败、刷新失败与业务写操作的统一审计口径。
+5. `@zhiqiran/upload` / `@zhiqiran/export`
+   - 继续负责文件上传、导出与资产编排，不与认证提供方实现耦合。
+
 ### 5.3 协议与校验依赖
 
 - `zod`
@@ -197,6 +242,7 @@ apps/api/
 - 分发到具体业务模块
 - 统一返回 JSON 或 SSE
 - `src/routes/api.*.tsx` 只做协议转换、鉴权入口、状态码返回和 SSE 建链
+- `src/routes/login.tsx`、`callback.tsx`、`logout.tsx`、`logged-out.tsx` 只负责 AI 域会话网关页面入口与跳转编排
 - 路由处理器不写业务编排细节，不直接拼接 SQL，不直接处理审计规则
 
 路由层不应承担：
@@ -204,6 +250,7 @@ apps/api/
 - 业务编排细节
 - SQL 细节
 - 审计规则拼装
+- 直接实现 OAuth 2.0 / OIDC 授权服务器语义
 
 ### 6.2 基础能力层
 
@@ -220,8 +267,13 @@ apps/api/
 
 鉴权层统一位于 `src/server/auth`：
 
+- `cookies.ts`：AI 域本地会话 Cookie 读写
 - `identity.ts`：读取当前会话、构造请求身份、登录态校验
+- `redirect.ts`：统一登录跳转、`returnTo` 白名单校验与回跳组装
+- `service.ts`：AI 域登录入口、回调换票、本地会话建立、刷新与登出编排
+- `session-store.ts` / `session-token.ts`：本地会话载荷与存储抽象
 - `permissions.ts`：角色权限映射
+- `schemas.ts`：认证相关请求契约校验
 
 统一要求：
 
@@ -229,7 +281,9 @@ apps/api/
 - 管理接口必须做额外权限判断
 - 不允许仅依赖前端路由守卫作为安全边界
 - 鉴权能力统一抽到 `src/server/auth/*`
-- 沿用当前 `auth.ts` 的身份读取与权限断言思路，对所有私有接口强制做服务端校验
+- 浏览器侧鉴权优先读取 `.zhiqiran.ai` HttpOnly 本地会话，不依赖前端持久化 Bearer Token
+- 当本地会话缺失、会话过期或中心会话失效时，统一返回标准 `401` 与登录跳转信息
+- `/api/auth/login` 在本工程内是“登录入口或会话网关登录”语义，不直接承载账号密码校验真相；账号密码、手机号密码、微信扫码认证真相源位于 `auth.zhiqiranai.com`
 
 ### 6.4 参数校验层
 
@@ -260,6 +314,7 @@ apps/api/
 - 仓储层优先复用 `@zhiqiran/db` 的仓储与事务封装
 - 业务特有 SQL 再放到本模块 `repository.ts`
 - 禁止 web app 直接访问数据库，核心数据库访问统一收口到 `apps/api`
+- 认证提供方能力、验证码事务、微信身份绑定与密码凭据仓储优先沉淀到 `zhiqiran-shared`，AI 域网关仅做编排和消费
 
 ### 6.6 响应层
 
@@ -330,13 +385,20 @@ SSE 接口统一要求：
 - 每个事件均携带可追踪标识
 - 发生异常时输出标准错误事件
 
+认证相关 JSON 错误补充要求：
+
+- 未登录或未建立 AI 域本地会话时返回 `401`
+- 中心会话失效时返回 `401`
+- 错误包络 `error.details` 中应携带 `loginUrl`、`returnTo`、`authProvider`
+
 ## 7. 当前已初始化内容
 
 当前骨架已包含：
 
 - `health` 健康检查接口
 - `auth/session` 会话读取接口
-- `auth/login`、`auth/logout` 预留接口
+- `login`、`callback`、`logout`、`logged-out` 页面路由骨架
+- `auth/login`、`auth/callback`、`auth/refresh`、`auth/logout` 预留接口
 - `users/me` 当前用户接口
 - `uploads/image` 上传接口预留入口
 - `zhiqishu/sessions` 与 `zhiqishu/ask/stream` 骨架
@@ -345,7 +407,8 @@ SSE 接口统一要求：
 说明：
 
 - 现阶段 `ask/stream` 为示例流式输出，用于证明统一后端工程已具备承载 SSE 的运行能力。
-- `login/logout/uploads` 仍是预留入口，后续需接入共享能力与真实平台逻辑。
+- `login/callback/logout` 相关路由仍需继续接入统一认证中心、共享认证包与真实中心会话探测逻辑。
+- 业务 API 骨架已可承接学科接口，但仍需统一到新的跨主域鉴权错误码与登录跳转约束。
 
 ## 8. 迁移实施步骤
 
@@ -353,32 +416,45 @@ SSE 接口统一要求：
 
 - 新建 `apps/api`
 - 完成 `TanStack Start + Nitro + Vite` 基础配置
-- 固化统一响应、异常、SSE、请求 ID 与鉴权骨架
+- 固化统一响应、异常、SSE、请求 ID 与 AI 域鉴权骨架
 
-### 8.2 第二阶段：公共接口迁移
+### 8.2 第二阶段：AI 域会话网关落地
 
-- 迁移 `/api/auth/session`
-- 迁移 `/api/auth/login`
-- 迁移 `/api/auth/logout`
+- 落地 `login`、`callback`、`logout`、`logged-out` 页面路由
+- 落地 `/api/auth/session`、`/api/auth/login`、`/api/auth/callback`、`/api/auth/refresh`、`/api/auth/logout`
+- 打通 `auth.zhiqiran.ai/login -> auth.zhiqiranai.com/oauth2/authorize -> auth.zhiqiran.ai/callback` 全链路
+- 建立 `.zhiqiran.ai` 本地主域会话，并统一向 `www`、`shu`、`wen` 暴露登录入口
+
+### 8.3 第三阶段：共享认证基础设施对齐
+
+- 在 `zhiqiran-shared` 中对齐 `@zhiqiran/auth`、`@zhiqiran/db`、`@zhiqiran/db-schema`、`@zhiqiran/validation` 的认证职责
+- 接入共享认证域表：`auth_accounts`、密码凭据、微信身份、验证码事务
+- 统一本地会话读取、中心会话探测、错误码与登录跳转契约
+
+### 8.4 第四阶段：公共接口迁移
+
 - 迁移 `/api/users/me`
 - 迁移 `/api/uploads/image`
+- 把所有公共接口对齐到新的认证前置条件、`401` 错误包络与登录跳转约束
 
-### 8.3 第三阶段：知其数接口迁移
+### 8.5 第五阶段：知其数接口迁移
 
 - 先迁移 `/api/zhiqishu/sessions`
 - 再迁移 `/api/zhiqishu/ask/stream`
 - 继续迁移 followup、exports、share、animations、admin
+- 保持与 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/3 Zhiqishu 接口与流式协议.md` 一致
 
-### 8.4 第四阶段：知其文接口迁移
+### 8.6 第六阶段：知其文接口迁移
 
 - 按既有文档冻结口径迁移 `/api/zhiqiwen/*`
-- 保持与 `Zhiqiwen 接口与流式事件协议` 一致
+- 保持与 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md` 一致
 
-### 8.5 第五阶段：网关切流
+### 8.7 第七阶段：网关切流与联调
 
 - 保持前端请求路径仍为 `/api/*`
 - 在站点网关、CDN 回源层或反向代理层将 `/api/*` 反代至 `apps/api`
 - 避免前端直接跨域请求 API 服务
+- 验证未登录跳转、中心会话失效、刷新续期、统一登出与跨主域再授权链路
 
 ## 9. 需要特别注意的坑
 
@@ -413,13 +489,20 @@ SSE 接口统一要求：
 - 现阶段优先保持 `/api/*` 同路径访问
 - 通过反向代理收口，减少 Cookie、CORS、CSRF 复杂度
 
+### 9.7 不要把 AI 域网关误当成全局认证中心
+
+- `auth.zhiqiran.ai` 只负责 AI 域本地会话与业务 API 网关
+- 账号密码、手机号密码、微信扫码、授权码与令牌真相源都在 `auth.zhiqiranai.com`
+- 新增认证方式时优先扩展统一认证中心与共享层，而不是在 `apps/api` 私自实现
+
 ## 10. 后续待办
 
-- 对接上游统一认证平台
+- 对接 `auth.zhiqiranai.com` 统一认证中心
+- 对齐 `@zhiqiran/auth` 与共享认证域表职责
 - 接入 `@zhiqiran/upload` 完成图片上传与 `file_assets` 落库
 - 将知其数现有 API 路由迁移到 `apps/api`
 - 按 `Zhiqiwen` 协议补齐知其文接口
-- 加入集成测试、越权测试与 SSE 协议测试
+- 加入集成测试、越权测试、SSE 协议测试与跨主域认证回归测试
 
 ## 11. 验收标准
 
@@ -427,5 +510,6 @@ SSE 接口统一要求：
 - 能输出 `.output/server`
 - 至少存在可运行的 `Server Routes`
 - 已具备统一 JSON 响应与 SSE 响应能力
-- 已具备统一请求 ID、基础鉴权与角色权限骨架
+- 已具备统一请求 ID、AI 域本地会话鉴权与角色权限骨架
 - 已有可承接 `zhiqishu`、`zhiqiwen` 的业务模块结构
+- 已能按新方案完成 `401 -> loginUrl -> auth.zhiqiran.ai -> auth.zhiqiranai.com` 的登录跳转闭环

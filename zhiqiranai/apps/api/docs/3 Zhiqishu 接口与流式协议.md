@@ -13,7 +13,7 @@
 关联文档：
 
 - 后端工程实施口径：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/1 API 统一后端工程开发方案.md`
-- 统一认证方案：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/3 统一认证与多子域 SSO 设计方案.md`
+- 统一认证方案：`/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api/docs/1 统一认证与多域名 SSO 设计方案.md`
 - 业务架构口径：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqishu/docs/2 Zhiqishu 技术方案.md`
 - 数据与对象存储口径：`/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqishu/docs/4 Zhiqishu 数据与对象存储口径.md`
 
@@ -28,6 +28,8 @@
 5. 数学图形、验证报告、动画任务、导出和资源沉淀都以结构化字段表达，不向前端暴露内部执行细节。
 6. 前端不得依赖历史 MVP 事件名，只消费本文件冻结的正式版事件名。
 7. 认证会话统一由知其然自主统一认证方案签发，接口层不绑定厂商专属 Auth 用户体系。
+8. 浏览器侧业务请求优先通过 `auth.zhiqiran.ai` 建立的 `.zhiqiran.ai` HttpOnly 本地主域会话进行鉴权，不依赖前端持久化 Bearer Token。
+9. 未登录、会话失效或中心会话撤销时，接口层必须返回稳定错误码，并给出统一登录入口信息，前端统一跳转到 `https://auth.zhiqiran.ai/login?returnTo=当前URL`。
 
 ---
 
@@ -38,7 +40,7 @@
 | 分类 | 接口                    | 说明                   |
 | ---- | ----------------------- | ---------------------- |
 | 认证 | `GET /api/auth/session` | 查询当前登录会话       |
-| 认证 | `POST /api/auth/login`  | 登录                   |
+| 认证 | `POST /api/auth/login`  | 登录入口或会话网关登录 |
 | 认证 | `POST /api/auth/logout` | 登出                   |
 | 用户 | `GET /api/users/me`     | 获取当前用户资料与角色 |
 
@@ -84,12 +86,13 @@
 
 所有非公开接口建议至少支持以下请求头：
 
-| Header                | 是否必填 | 说明                                        |
-| --------------------- | -------- | ------------------------------------------- |
-| `Authorization`       | 是       | 自主统一认证签发的会话凭据                  |
-| `Content-Type`        | 是       | `application/json` 或 `multipart/form-data` |
-| `X-Client-Request-Id` | 建议     | 客户端幂等与排查标识                        |
-| `X-Request-Id`        | 可选     | 若客户端未传，服务端生成                    |
+| Header                | 是否必填 | 说明                                                                                 |
+| --------------------- | -------- | ------------------------------------------------------------------------------------ |
+| `Cookie`              | 是       | 浏览器主链路必须携带由 `auth.zhiqiran.ai` 建立的 `.zhiqiran.ai` HttpOnly 会话 Cookie |
+| `Authorization`       | 否       | 仅限受控服务端调用或内部代理链路，不作为浏览器首选鉴权方式                           |
+| `Content-Type`        | 是       | `application/json` 或 `multipart/form-data`                                          |
+| `X-Client-Request-Id` | 建议     | 客户端幂等与排查标识                                                                 |
+| `X-Request-Id`        | 可选     | 若客户端未传，服务端生成                                                             |
 
 ### 4.2 通用 JSON 响应包络
 
@@ -113,7 +116,12 @@
   "data": null,
   "error": {
     "code": "ZQS_AUTH_REQUIRED",
-    "message": "请先登录后再继续使用知其数。"
+    "message": "请先登录后再继续使用知其数。",
+    "details": {
+      "loginUrl": "https://auth.zhiqiran.ai/login",
+      "returnTo": "https://shu.zhiqiran.ai/...",
+      "authProvider": "zhiqiran_sso"
+    }
   }
 }
 ```
@@ -133,6 +141,22 @@
 ---
 
 ## 5. 主问答与追问接口
+
+### 5.0 认证前置条件与登录跳转约束
+
+以下前置条件适用于 `ask`、`ask/stream`、`followup`、会话、上传、导出、分享撤销、资源、动画与管理接口：
+
+1. 浏览器调用前必须已通过 `auth.zhiqiran.ai` 完成本地主域会话建立。
+2. `auth.zhiqiran.ai` 是 `zhiqiran.ai` 域会话网关，真正的全局统一认证中心位于 `https://auth.zhiqiranai.com`。
+3. 若浏览器无本地会话、会话已过期、中心会话已撤销或账号状态无效，接口统一返回 `401`，前端不得自行拼装第三方认证流程。
+4. 前端收到 `401 + ZQS_AUTH_REQUIRED` 或 `ZQS_AUTH_SESSION_EXPIRED` 后，统一跳转：
+
+```text
+https://auth.zhiqiran.ai/login?returnTo=当前完整 URL
+```
+
+5. `returnTo` 必须使用当前页面完整 URL，并保持与统一认证中心白名单约束一致。
+6. 浏览器侧不得在 `localStorage`、`sessionStorage`、URL 参数中持久化 access token、refresh token 或 id token。
 
 ### 5.1 `POST /api/zhiqishu/ask/stream`
 
@@ -643,14 +667,16 @@
 
 ### 12.1 通用错误码
 
-| 错误码                  | 含义         | HTTP 状态 |
-| ----------------------- | ------------ | --------- |
-| `ZQS_AUTH_REQUIRED`     | 未登录       | `401`     |
-| `ZQS_PERMISSION_DENIED` | 无权限访问   | `403`     |
-| `ZQS_NOT_FOUND`         | 资源不存在   | `404`     |
-| `ZQS_INVALID_ARGUMENT`  | 参数不合法   | `400`     |
-| `ZQS_RATE_LIMITED`      | 请求过于频繁 | `429`     |
-| `ZQS_INTERNAL_ERROR`    | 系统内部错误 | `500`     |
+| 错误码                     | 含义                       | HTTP 状态 |
+| -------------------------- | -------------------------- | --------- |
+| `ZQS_AUTH_REQUIRED`        | 未登录或未建立本地会话     | `401`     |
+| `ZQS_AUTH_SESSION_EXPIRED` | 本地会话过期或中心会话失效 | `401`     |
+| `ZQS_AUTH_ACCOUNT_INVALID` | 账号被锁定、禁用或未激活   | `403`     |
+| `ZQS_PERMISSION_DENIED`    | 无权限访问                 | `403`     |
+| `ZQS_NOT_FOUND`            | 资源不存在                 | `404`     |
+| `ZQS_INVALID_ARGUMENT`     | 参数不合法                 | `400`     |
+| `ZQS_RATE_LIMITED`         | 请求过于频繁               | `429`     |
+| `ZQS_INTERNAL_ERROR`       | 系统内部错误               | `500`     |
 
 ### 12.2 问答链路错误码
 
@@ -690,6 +716,8 @@
 1. 认证、会话、问答、上传、导出、分享撤销、资源、动画、管理接口全部要求登录态。
 2. 分享查看接口可根据 `visibility` 放宽为只读受控访问。
 3. 管理接口必须要求 `teacher` 或 `admin`，其中审计日志建议只开放给 `admin`。
+4. 浏览器端登录态只认 `.zhiqiran.ai` 域本地会话；若网关检测到会话缺失、会话过期或统一认证中心状态失效，必须返回标准 `401` 与认证错误码。
+5. 当接口返回 `ZQS_AUTH_REQUIRED` 或 `ZQS_AUTH_SESSION_EXPIRED` 时，前端必须统一跳转 `https://auth.zhiqiran.ai/login?returnTo=当前URL`，而不是留在业务页自行提示用户手动刷新 Cookie。
 
 ### 13.2 审计要求
 
@@ -724,11 +752,19 @@
 
 ### 14.1 主问答流
 
-1. 客户端先确保已拿到统一认证会话。
+1. 客户端先确保已拿到由 `auth.zhiqiran.ai` 建立的 `.zhiqiran.ai` 本地主域会话。
 2. 如有图片，先调用 `POST /api/uploads/image` 完成资产落库。
 3. 客户端调用 `POST /api/zhiqishu/ask/stream` 发起主问答。
 4. 服务端按 `session.created -> message.accepted -> stage.changed -> block.* -> validation.reported -> response.completed` 输出事件流。
 5. 前端以 `block.completed` 作为最终展示与落盘事实，`block.delta` 只用于增量体验。
+
+### 14.0 未登录跳转流
+
+1. 用户访问 `shu.zhiqiran.ai` 受保护页面或调用受保护接口。
+2. 若本地会话不存在、已过期或中心会话已撤销，业务接口返回 `401`。
+3. 错误体中必须带 `ZQS_AUTH_REQUIRED` 或 `ZQS_AUTH_SESSION_EXPIRED`。
+4. 前端统一跳转 `https://auth.zhiqiran.ai/login?returnTo=当前完整 URL`。
+5. `auth.zhiqiran.ai` 再将浏览器重定向到 `https://auth.zhiqiranai.com/oauth2/authorize` 完成跨主域统一认证。
 
 ### 14.2 继续追问流
 
