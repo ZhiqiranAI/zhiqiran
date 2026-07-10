@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { parseCallbackInput } from "#/server/auth/schemas";
-import { resolveCallbackRedirect } from "#/server/auth/service";
+import { completeOAuthCallback } from "#/server/auth/service";
 import { jsonOk, withApiHandler } from "#/server/core/response";
 
 export const Route = createFileRoute("/api/auth/callback")({
@@ -9,33 +9,40 @@ export const Route = createFileRoute("/api/auth/callback")({
     handlers: {
       GET: async ({ request }) =>
         withApiHandler(request, async (requestId) => {
-          const input = parseCallbackInput(request);
-          const result = await resolveCallbackRedirect({
+          const input = await parseCallbackInput(request);
+          const result = await completeOAuthCallback({
             ...input,
             request,
             requestId,
           });
 
+          const headers = new Headers(result.responseHeaders);
+          headers.set("Location", result.redirectTo);
+
           return new Response(null, {
             status: 302,
-            headers: {
-              Location: result.redirectTo,
-            },
+            headers,
           });
         }),
       POST: async ({ request }) =>
         withApiHandler(request, async (requestId) => {
-          const input = parseCallbackInput(request);
-          const result = await resolveCallbackRedirect({
+          const input = await parseCallbackInput(request);
+          const result = await completeOAuthCallback({
             ...input,
             request,
             requestId,
           });
 
-          return jsonOk(requestId, {
-            ...result.session,
-            redirectTo: result.redirectTo,
-          });
+          return jsonOk(
+            requestId,
+            {
+              ...result.session,
+              redirectTo: result.redirectTo,
+            },
+            {
+              headers: result.responseHeaders,
+            },
+          );
         }),
     },
   },

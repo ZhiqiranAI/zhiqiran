@@ -23,40 +23,13 @@ function LoginPage() {
     >
       <h1>统一认证中心</h1>
       <p>
-        当前为认证中心骨架实现，默认提供演示登录能力，后续可切换到真实统一认证服务。
+        当前登录入口会跳转到 `auth.zhiqiranai.com` 统一认证中心完成 OAuth 2.0
+        登录，再回到当前网关建立 `.zhiqiran.ai` 本地主域会话。
       </p>
 
       <form method="post" action="/api/auth/login">
         <input type="hidden" name="returnTo" value={search.returnTo} />
-        <label style={{ display: "block", marginBottom: "12px" }}>
-          <span>账号</span>
-          <input
-            name="username"
-            type="text"
-            defaultValue=""
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "8px",
-              marginTop: "4px",
-            }}
-          />
-        </label>
-        <label style={{ display: "block", marginBottom: "12px" }}>
-          <span>密码</span>
-          <input
-            name="password"
-            type="password"
-            defaultValue="zhiqiran123"
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "8px",
-              marginTop: "4px",
-            }}
-          />
-        </label>
-        <button type="submit">登录</button>
+        <button type="submit">前往统一登录</button>
       </form>
 
       <p style={{ marginTop: "16px", color: "#666" }}>

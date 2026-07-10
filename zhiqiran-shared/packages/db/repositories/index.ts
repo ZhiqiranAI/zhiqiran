@@ -1,4 +1,5 @@
 export * from "./user-profiles-repository";
+export * from "./auth-gateway-sessions-repository";
 export * from "./ai-command-idempotency-repository";
 export * from "./file-assets-repository";
 export * from "./resource-attachments-repository";

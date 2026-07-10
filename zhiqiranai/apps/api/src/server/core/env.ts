@@ -8,7 +8,19 @@ const envSchema = z.object({
   AUTH_PROVIDER: z.string().trim().default("zhiqiran_auth"),
   AUTH_BASE_URL: z.string().trim().default("http://localhost:3010"),
   AUTH_API_BASE_URL: z.string().trim().default("http://localhost:3010"),
+  AUTH_SSO_SERVER_BASE_URL: z.string().trim().default("http://localhost:3020"),
+  AUTH_OAUTH_CLIENT_ID: z.string().trim().default("zr-ai-gateway"),
+  AUTH_OAUTH_CLIENT_SECRET: z.string().trim().optional(),
+  AUTH_CALLBACK_URL: z
+    .string()
+    .trim()
+    .default("http://localhost:3010/callback"),
+  AUTH_LOGIN_ENTRY_URL: z
+    .string()
+    .trim()
+    .default("http://localhost:3010/login"),
   AUTH_COOKIE_NAME: z.string().trim().default("zhiqiran_session"),
+  AUTH_TRANSACTION_COOKIE_NAME: z.string().trim().default("__Host-zr_oauth_tx"),
   AUTH_COOKIE_DOMAIN: z.string().trim().default(".zhiqiran.ai"),
   AUTH_SESSION_SECRET: z.string().trim().default("dev-session-secret"),
   AUTH_ALLOWED_RETURN_TO_ORIGINS: z.string().trim().default(""),
@@ -21,7 +33,13 @@ const parsedEnv = envSchema.parse({
   AUTH_PROVIDER: process.env.AUTH_PROVIDER,
   AUTH_BASE_URL: process.env.AUTH_BASE_URL,
   AUTH_API_BASE_URL: process.env.AUTH_API_BASE_URL,
+  AUTH_SSO_SERVER_BASE_URL: process.env.AUTH_SSO_SERVER_BASE_URL,
+  AUTH_OAUTH_CLIENT_ID: process.env.AUTH_OAUTH_CLIENT_ID,
+  AUTH_OAUTH_CLIENT_SECRET: process.env.AUTH_OAUTH_CLIENT_SECRET,
+  AUTH_CALLBACK_URL: process.env.AUTH_CALLBACK_URL,
+  AUTH_LOGIN_ENTRY_URL: process.env.AUTH_LOGIN_ENTRY_URL,
   AUTH_COOKIE_NAME: process.env.AUTH_COOKIE_NAME,
+  AUTH_TRANSACTION_COOKIE_NAME: process.env.AUTH_TRANSACTION_COOKIE_NAME,
   AUTH_COOKIE_DOMAIN: process.env.AUTH_COOKIE_DOMAIN,
   AUTH_SESSION_SECRET: process.env.AUTH_SESSION_SECRET,
   AUTH_ALLOWED_RETURN_TO_ORIGINS: process.env.AUTH_ALLOWED_RETURN_TO_ORIGINS,
@@ -37,7 +55,7 @@ export function hasDatabaseConfig() {
 }
 
 export function hasUpstreamAuthConfig() {
-  return Boolean(getUpstreamAuthSessionEndpoint());
+  return Boolean(parsedEnv.AUTH_SSO_SERVER_BASE_URL);
 }
 
 export function getAllowedReturnToOrigins() {
@@ -50,10 +68,38 @@ export function getUpstreamAuthSessionEndpoint() {
   return `${parsedEnv.AUTH_API_BASE_URL.replace(/\/+$/, "")}/api/auth/session`;
 }
 
+export function getSsoServerBaseUrl() {
+  return parsedEnv.AUTH_SSO_SERVER_BASE_URL.replace(/\/+$/, "");
+}
+
+export function getOAuthAuthorizeEndpoint() {
+  return `${getSsoServerBaseUrl()}/oauth2/authorize`;
+}
+
+export function getOAuthTokenEndpoint() {
+  return `${getSsoServerBaseUrl()}/oauth2/token`;
+}
+
+export function getOAuthUserInfoEndpoint() {
+  return `${getSsoServerBaseUrl()}/oauth2/userinfo`;
+}
+
+export function getOAuthRevokeEndpoint() {
+  return `${getSsoServerBaseUrl()}/oauth2/revoke`;
+}
+
+export function getGatewayLoginUrl() {
+  return parsedEnv.AUTH_LOGIN_ENTRY_URL.replace(/\/+$/, "");
+}
+
+export function getGatewayCallbackUrl() {
+  return parsedEnv.AUTH_CALLBACK_URL.replace(/\/+$/, "");
+}
+
 export function getPlatformLoginUrl() {
-  return `${parsedEnv.AUTH_BASE_URL.replace(/\/+$/, "")}/login`;
+  return getGatewayLoginUrl();
 }
 
 export function getPlatformLogoutUrl() {
-  return `${parsedEnv.AUTH_BASE_URL.replace(/\/+$/, "")}/logout`;
+  return `${getGatewayLoginUrl().replace(/\/login$/, "")}/logout`;
 }

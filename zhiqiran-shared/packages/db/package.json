@@ -16,6 +16,7 @@
     "./queries/ownership": "./queries/ownership.ts",
     "./queries/pagination": "./queries/pagination.ts",
     "./repositories": "./repositories/index.ts",
+    "./repositories/auth-gateway-sessions-repository": "./repositories/auth-gateway-sessions-repository.ts",
     "./repositories/ai-command-idempotency-repository": "./repositories/ai-command-idempotency-repository.ts",
     "./repositories/audit-logs-repository": "./repositories/audit-logs-repository.ts",
     "./repositories/background-jobs-repository": "./repositories/background-jobs-repository.ts",

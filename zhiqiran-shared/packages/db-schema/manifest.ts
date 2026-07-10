@@ -2,6 +2,7 @@ export const SHARED_SCHEMA_NAMESPACE = "@zhiqiran/db-schema";
 
 export const SHARED_SCHEMA_TABLES = [
   "public.user_profiles",
+  "public.auth_gateway_sessions",
   "public.credit_accounts",
   "public.credit_transactions",
   "public.file_assets",

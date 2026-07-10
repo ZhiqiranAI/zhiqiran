@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { parseLoginInput } from "#/server/auth/schemas";
-import { isHtmlFormRequest, loginWithPassword } from "#/server/auth/service";
+import { beginLoginRedirect, isHtmlFormRequest } from "#/server/auth/service";
 import { jsonOk, withApiHandler } from "#/server/core/response";
 
 export const Route = createFileRoute("/api/auth/login")({
@@ -10,8 +10,8 @@ export const Route = createFileRoute("/api/auth/login")({
       POST: async ({ request }) =>
         withApiHandler(request, async (requestId) => {
           const input = await parseLoginInput(request);
-          const result = await loginWithPassword({
-            ...input,
+          const result = await beginLoginRedirect({
+            returnTo: input.returnTo,
             request,
             requestId,
           });
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/auth/login")({
               status: 302,
               headers: {
                 Location: result.redirectTo,
-                "Set-Cookie": result.setCookieHeader,
+                "Set-Cookie": result.transactionCookieHeader,
               },
             });
           }
@@ -29,12 +29,12 @@ export const Route = createFileRoute("/api/auth/login")({
           return jsonOk(
             requestId,
             {
-              ...result.session,
+              authProvider: result.provider,
               redirectTo: result.redirectTo,
             },
             {
               headers: {
-                "Set-Cookie": result.setCookieHeader,
+                "Set-Cookie": result.transactionCookieHeader,
               },
             },
           );

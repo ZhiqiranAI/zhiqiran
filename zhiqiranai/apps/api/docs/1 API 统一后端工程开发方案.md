@@ -410,6 +410,151 @@ SSE 接口统一要求：
 - `login/callback/logout` 相关路由仍需继续接入统一认证中心、共享认证包与真实中心会话探测逻辑。
 - 业务 API 骨架已可承接学科接口，但仍需统一到新的跨主域鉴权错误码与登录跳转约束。
 
+### 7.1 与 `src/routes` 实际结构对齐清单
+
+基于当前代码目录 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/src/routes` 的实扫结果，对齐状态如下：
+
+#### 7.1.1 已存在且与文档主方向一致
+
+- `__root.tsx`
+- `index.tsx`
+- `login.tsx`
+- `callback.tsx`
+- `logout.tsx`
+- `logged-out.tsx`
+- `api.health.tsx`
+- `api.auth.callback.tsx`
+- `api.auth.session.tsx`
+- `api.auth.login.tsx`
+- `api.auth.refresh.tsx`
+- `api.auth.logout.tsx`
+- `api.users.me.tsx`
+- `api.uploads.image.tsx`
+- `api.zhiqishu.sessions.tsx`
+- `api.zhiqishu.ask.stream.tsx`
+- `api.zhiqiwen.sessions.tsx`
+- `api.zhiqiwen.ask.stream.tsx`
+
+#### 7.1.2 文档已声明但当前代码尚未落地
+
+- `api.zhiqishu.sessions.$id.tsx`
+- `api.zhiqishu.followup.tsx`
+- `api.zhiqishu.exports.tsx`
+- `api.zhiqishu.share.$id.tsx`
+- `api.zhiqishu.animations.jobs.tsx`
+- `api.zhiqishu.animations.jobs.$id.tsx`
+- `api.zhiqiwen.sessions.$id.tsx`
+- `api.zhiqiwen.ask.tsx`
+- `api.zhiqiwen.followup.tsx`
+- `api.zhiqiwen.exports.tsx`
+- `api.zhiqiwen.share.$id.tsx`
+- `api.admin.zhiqishu.audit-logs.tsx`
+- `api.admin.zhiqishu.jobs.tsx`
+- `api.admin.zhiqishu.templates.tsx`
+- `api.admin.zhiqiwen.templates.tsx`
+- `api.admin.zhiqiwen.review-cases.tsx`
+- `api.admin.zhiqiwen.audit-logs.tsx`
+
+#### 7.1.3 对齐结论
+
+1. AI 域会话网关核心路由已经具备基础骨架。
+2. 学科业务 API 目前只落了 `sessions` 与 `ask/stream` 的最小入口，尚未达到文档中“统一后端工程完整接口面”。
+3. 管理接口、导出接口、分享接口、追问接口、动画接口仍属于待补齐项。
+
+### 7.2 与 `src/server/auth` 实际结构对齐清单
+
+基于当前代码目录 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/src/server/auth` 的实扫结果，对齐状态如下：
+
+#### 7.2.1 已存在文件
+
+- `cookies.ts`
+- `identity.ts`
+- `permissions.ts`
+- `redirect.ts`
+- `schemas.ts`
+- `service.ts`
+- `session-store.ts`
+- `session-token.ts`
+
+#### 7.2.2 结构对齐结论
+
+1. `src/server/auth` 的文件结构已与当前文档声明基本一致。
+2. 文档中当前未再声明但旧版本曾出现的 `middleware.ts` 已被移除，现状与新版文档一致。
+3. 认证相关的 Cookie、身份读取、回跳校验、会话存储与令牌封装已经具备独立文件边界。
+
+### 7.3 结构已对齐但实现语义仍未对齐的项
+
+以下问题不是“缺文件”，而是“已有文件但实现仍停留在演示态或旧语义”：
+
+1. `src/server/auth/service.ts`
+   - 当前仍使用 `AUTH_DEMO_USER_*` 演示账号做本地密码校验。
+   - 尚未对接 `auth.zhiqiranai.com/oauth2/authorize` 与 `/oauth2/token`。
+   - `loginWithPassword()` 仍是本地建会话逻辑，不是 AI 域网关跳转到统一认证中心的真实实现。
+2. `src/server/auth/session-store.ts`
+   - 当前使用进程内 `Map` 作为会话存储。
+   - 尚未对接共享会话存储或中心会话引用模型，无法满足多实例、重启恢复与中心吊销同步要求。
+3. `src/server/auth/identity.ts`
+   - 已支持本地会话读取和上游会话探测入口。
+   - 但当前探测能力仍依赖 `getUpstreamAuthSessionEndpoint()`，尚未明确落到新方案中的统一认证中心状态探测契约。
+4. `src/server/auth/schemas.ts`
+   - 当前 `parseLoginInput()` 仅支持 `username + password`。
+   - 尚未对齐文档中的“登录入口 / 会话网关登录”语义，也未覆盖手机号密码登录、统一回调换票参数校验等新契约。
+5. `src/routes/api.auth.callback.tsx`
+   - 当前只做本地回跳解析与重定向。
+   - 尚未真正完成 `code`、`state`、`PKCE` 等 OAuth 回调换票逻辑。
+6. `src/routes/api.auth.login.tsx`
+   - 当前仍直接调用本地 `loginWithPassword()`。
+   - 与文档中“AI 域会话网关登录入口”语义相比，仍缺少跳转统一认证中心与区分 HTML / API 登录入口的完整 OAuth 编排。
+
+### 7.4 建议的直接对齐动作清单
+
+#### 7.4.1 第一批：先对齐认证网关语义
+
+- 将 `src/routes/api.auth.login.tsx` 改造成 AI 域登录入口处理器：
+  - 浏览器请求优先 302 到 `auth.zhiqiranai.com/oauth2/authorize`
+  - 非浏览器请求返回标准化 `loginUrl`
+- 将 `src/routes/api.auth.callback.tsx` 改造成真实 OAuth 回调处理器：
+  - 校验 `code`、`state`
+  - 服务端换取 token
+  - 建立 `.zhiqiran.ai` 本地主域会话
+- 将 `src/server/auth/service.ts` 从“演示密码登录服务”重构为：
+  - `beginLoginRedirect`
+  - `exchangeAuthorizationCode`
+  - `refreshLocalSession`
+  - `logoutLocalSession`
+
+#### 7.4.2 第二批：对齐共享层职责
+
+- 将本地演示会话模型替换为共享层统一抽象：
+  - 优先接入 `@zhiqiran/auth`
+  - 会话引用、统一身份、错误码与回跳校验统一由共享层输出
+- 将 `session-store.ts` 的进程内 `Map` 方案替换为可持久化存储或共享会话引用模型。
+- 将手机号密码登录、微信扫码、验证码事务的真相源继续留在 `auth.zhiqiranai.com` 与 `zhiqiran-shared`，避免在 AI 域网关重复实现。
+
+#### 7.4.3 第三批：补齐缺失业务路由
+
+- 补齐 `zhiqishu`：
+  - `sessions.$id`
+  - `followup`
+  - `exports`
+  - `share.$id`
+  - `animations.jobs`
+  - `animations.jobs.$id`
+  - `admin/*`
+- 补齐 `zhiqiwen`：
+  - `sessions.$id`
+  - `ask`
+  - `followup`
+  - `exports`
+  - `share.$id`
+  - `admin/*`
+
+### 7.5 当前总评
+
+1. `src/server/auth` 已基本完成“文件级结构对齐”。
+2. `src/routes` 已完成 AI 域会话网关最小骨架，但距离文档中的完整 API 面仍有明显缺口。
+3. 当前最大不一致点不再是目录命名，而是认证实现语义仍偏“本地演示登录”，尚未真正切换到 `auth.zhiqiranai.com` 主导的跨主域 SSO 网关模式。
+
 ## 8. 迁移实施步骤
 
 ### 8.1 第一阶段：工程基础设施完成

@@ -1,6 +1,9 @@
 import { sanitizeReturnTo } from "@zhiqiran/auth/redirects";
 
-import { getAllowedReturnToOrigins, getAppEnv } from "#/server/core/env";
+import {
+  getAllowedReturnToOrigins,
+  getGatewayLoginUrl,
+} from "#/server/core/env";
 
 function toOrigin(value: string) {
   try {
@@ -24,10 +27,9 @@ function resolveRequestOrigin(request: Request) {
 }
 
 export function resolveAllowedReturnToOrigins(request: Request) {
-  const env = getAppEnv();
   const candidates = [
     resolveRequestOrigin(request),
-    env.AUTH_BASE_URL,
+    getGatewayLoginUrl(),
     ...getAllowedReturnToOrigins(),
   ];
 
@@ -41,10 +43,7 @@ export function resolveSafeReturnTo(
   returnTo: string | undefined,
   fallbackPath = "/",
 ) {
-  const fallbackUrl = new URL(
-    fallbackPath,
-    getAppEnv().AUTH_BASE_URL,
-  ).toString();
+  const fallbackUrl = new URL(fallbackPath, getGatewayLoginUrl()).toString();
 
   return sanitizeReturnTo({
     returnTo,

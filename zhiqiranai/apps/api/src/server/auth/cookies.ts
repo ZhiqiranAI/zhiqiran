@@ -1,13 +1,19 @@
 import { getAppEnv } from "#/server/core/env";
 
-function resolveRequestProtocol(request: Request) {
+export function resolveRequestProtocol(request: Request) {
   const url = new URL(request.url);
   return (
     request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "")
   );
 }
 
-function serializeCookie(input: {
+export function shouldUseSecureCookie(request: Request) {
+  const env = getAppEnv();
+  const protocol = resolveRequestProtocol(request);
+  return env.NODE_ENV === "production" || protocol === "https";
+}
+
+export function serializeCookie(input: {
   name: string;
   value: string;
   path?: string;
@@ -73,8 +79,6 @@ export function createSessionCookieHeader(
   expiresAt: string,
 ) {
   const env = getAppEnv();
-  const protocol = resolveRequestProtocol(request);
-  const useSecure = env.NODE_ENV === "production" || protocol === "https";
 
   return serializeCookie({
     name: env.AUTH_COOKIE_NAME,
@@ -82,7 +86,7 @@ export function createSessionCookieHeader(
     path: "/",
     domain: env.AUTH_COOKIE_DOMAIN || undefined,
     httpOnly: true,
-    secure: useSecure,
+    secure: shouldUseSecureCookie(request),
     sameSite: "Lax",
     expires: expiresAt,
   });
@@ -90,8 +94,6 @@ export function createSessionCookieHeader(
 
 export function createClearSessionCookieHeader(request: Request) {
   const env = getAppEnv();
-  const protocol = resolveRequestProtocol(request);
-  const useSecure = env.NODE_ENV === "production" || protocol === "https";
 
   return serializeCookie({
     name: env.AUTH_COOKIE_NAME,
@@ -99,7 +101,7 @@ export function createClearSessionCookieHeader(request: Request) {
     path: "/",
     domain: env.AUTH_COOKIE_DOMAIN || undefined,
     httpOnly: true,
-    secure: useSecure,
+    secure: shouldUseSecureCookie(request),
     sameSite: "Lax",
     maxAge: 0,
     expires: new Date(0).toISOString(),

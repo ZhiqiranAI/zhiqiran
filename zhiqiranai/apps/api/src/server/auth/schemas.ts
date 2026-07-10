@@ -3,8 +3,8 @@ import { z } from "zod";
 const returnToSchema = z.string().trim().max(2048).optional();
 
 export const loginInputSchema = z.object({
-  username: z.string().trim().min(1, "请输入账号。"),
-  password: z.string().min(1, "请输入密码。"),
+  username: z.string().trim().optional(),
+  password: z.string().optional(),
   returnTo: returnToSchema,
 });
 
@@ -73,12 +73,22 @@ export async function parseRefreshInput(request: Request) {
   });
 }
 
-export function parseCallbackInput(request: Request) {
+export async function parseCallbackInput(request: Request) {
+  const body = await readRequestBody(request);
   const url = new URL(request.url);
 
   return callbackInputSchema.parse({
-    returnTo: url.searchParams.get("returnTo") ?? undefined,
-    code: url.searchParams.get("code") ?? undefined,
-    state: url.searchParams.get("state") ?? undefined,
+    returnTo:
+      (body.returnTo as string | undefined) ??
+      url.searchParams.get("returnTo") ??
+      undefined,
+    code:
+      (body.code as string | undefined) ??
+      url.searchParams.get("code") ??
+      undefined,
+    state:
+      (body.state as string | undefined) ??
+      url.searchParams.get("state") ??
+      undefined,
   });
 }

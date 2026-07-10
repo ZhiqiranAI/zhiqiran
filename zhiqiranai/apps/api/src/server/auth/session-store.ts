@@ -1,98 +1,190 @@
-import { randomUUID } from "node:crypto";
-
 import type { AppAuthSession, AppUserRole } from "#/lib/contracts/auth";
+import {
+  createAuthGatewaySession,
+  getAuthGatewaySessionById,
+  revokeAuthGatewaySession,
+  touchAuthGatewaySession,
+  updateAuthGatewaySession,
+} from "@zhiqiran/db/repositories/auth-gateway-sessions-repository";
+import { hasDatabaseConfig } from "#/server/core/env";
+import { AppError } from "#/server/core/errors";
 
 export interface StoredAuthSession extends AppAuthSession {
   sessionId: string;
   createdAt: string;
   lastSeenAt: string;
   revokedAt: string | null;
+  refreshExpiresAt: string | null;
+  accessToken: string | null;
+  refreshToken: string | null;
+  idToken: string | null;
+  tokenType: string | null;
+  scope: string | null;
+  upstreamSubject: string | null;
+  upstreamSessionId: string | null;
+  metadata: Record<string, unknown>;
 }
-
-const sessionStore = new Map<string, StoredAuthSession>();
 
 function isExpired(expiresAt: string | null) {
   return !expiresAt || new Date(expiresAt).getTime() <= Date.now();
 }
 
-export function createStoredSession(input: {
+function ensurePersistentSessionStore() {
+  if (!hasDatabaseConfig()) {
+    throw new AppError({
+      status: 503,
+      code: "API_AUTH_SESSION_STORE_UNAVAILABLE",
+      message: "统一认证会话存储未配置数据库连接。",
+    });
+  }
+}
+
+function mapStoredSession(
+  row: Awaited<ReturnType<typeof getAuthGatewaySessionById>>,
+) {
+  if (!row) {
+    return null;
+  }
+
+  return {
+    sessionId: row.sessionId,
+    authenticated: true,
+    userId: row.userId,
+    username: row.username,
+    email: row.email,
+    role: row.role,
+    displayName: row.displayName,
+    expiresAt: row.expiresAt,
+    authProvider: row.authProvider,
+    isAdmin: row.isAdmin,
+    createdAt: row.createdAt,
+    lastSeenAt: row.lastSeenAt,
+    revokedAt: row.revokedAt,
+    refreshExpiresAt: row.refreshExpiresAt,
+    accessToken: row.accessToken,
+    refreshToken: row.refreshToken,
+    idToken: row.idToken,
+    tokenType: row.tokenType,
+    scope: row.scope,
+    upstreamSubject: row.upstreamSubject,
+    upstreamSessionId: row.upstreamSessionId,
+    metadata: row.metadata,
+  } satisfies StoredAuthSession;
+}
+
+export async function createStoredSession(input: {
+  sessionId: string;
   userId: string;
   username: string;
   email?: string | null;
   role: AppUserRole;
   displayName: string;
-  authProvider?: string | null;
+  authProvider: string;
   isAdmin?: boolean;
-  ttlMs?: number;
+  accessToken?: string | null;
+  refreshToken?: string | null;
+  idToken?: string | null;
+  tokenType?: string | null;
+  scope?: string | null;
+  upstreamSubject?: string | null;
+  upstreamSessionId?: string | null;
+  expiresAt: string;
+  refreshExpiresAt?: string | null;
+  metadata?: Record<string, unknown>;
 }) {
-  const ttlMs = input.ttlMs ?? 1000 * 60 * 60 * 12;
-  const now = new Date();
-  const expiresAt = new Date(now.getTime() + ttlMs).toISOString();
+  ensurePersistentSessionStore();
 
-  const session: StoredAuthSession = {
-    sessionId: randomUUID(),
-    authenticated: true,
+  const row = await createAuthGatewaySession({
+    sessionId: input.sessionId,
     userId: input.userId,
     username: input.username,
     email: input.email ?? null,
     role: input.role,
     displayName: input.displayName,
-    expiresAt,
-    authProvider: input.authProvider ?? "zhiqiran_auth",
+    authProvider: input.authProvider,
     isAdmin: Boolean(input.isAdmin || input.role === "admin"),
-    createdAt: now.toISOString(),
-    lastSeenAt: now.toISOString(),
-    revokedAt: null,
-  };
+    accessToken: input.accessToken ?? null,
+    refreshToken: input.refreshToken ?? null,
+    idToken: input.idToken ?? null,
+    tokenType: input.tokenType ?? null,
+    scope: input.scope ?? null,
+    upstreamSubject: input.upstreamSubject ?? null,
+    upstreamSessionId: input.upstreamSessionId ?? null,
+    expiresAt: input.expiresAt,
+    refreshExpiresAt: input.refreshExpiresAt ?? null,
+    metadata: input.metadata ?? {},
+  });
 
-  sessionStore.set(session.sessionId, session);
-  return session;
+  return mapStoredSession(row)!;
 }
 
-export function readStoredSession(sessionId: string) {
-  const session = sessionStore.get(sessionId);
+export async function readStoredSession(sessionId: string) {
+  if (!hasDatabaseConfig()) {
+    return null;
+  }
+
+  const session = mapStoredSession(await getAuthGatewaySessionById(sessionId));
   if (!session) {
     return null;
   }
 
   if (session.revokedAt || isExpired(session.expiresAt)) {
-    sessionStore.delete(sessionId);
     return null;
   }
 
+  await touchAuthGatewaySession(sessionId);
   return session;
 }
 
-export function refreshStoredSession(sessionId: string, ttlMs?: number) {
-  const session = readStoredSession(sessionId);
-  if (!session) {
-    return null;
-  }
+export async function updateStoredSession(input: {
+  sessionId: string;
+  username?: string | null;
+  email?: string | null;
+  role?: AppUserRole | null;
+  displayName?: string | null;
+  authProvider?: string | null;
+  isAdmin?: boolean;
+  accessToken?: string | null;
+  refreshToken?: string | null;
+  idToken?: string | null;
+  tokenType?: string | null;
+  scope?: string | null;
+  upstreamSubject?: string | null;
+  upstreamSessionId?: string | null;
+  expiresAt: string;
+  refreshExpiresAt?: string | null;
+  metadata?: Record<string, unknown>;
+}) {
+  ensurePersistentSessionStore();
 
-  const nextExpiresAt = new Date(
-    Date.now() + (ttlMs ?? 1000 * 60 * 60 * 12),
-  ).toISOString();
-  const updatedSession: StoredAuthSession = {
-    ...session,
-    expiresAt: nextExpiresAt,
-    lastSeenAt: new Date().toISOString(),
-  };
+  const row = await updateAuthGatewaySession({
+    sessionId: input.sessionId,
+    username: input.username ?? null,
+    email: input.email ?? null,
+    role: input.role ?? null,
+    displayName: input.displayName ?? null,
+    authProvider: input.authProvider ?? null,
+    isAdmin: input.isAdmin,
+    accessToken: input.accessToken ?? null,
+    refreshToken: input.refreshToken ?? null,
+    idToken: input.idToken ?? null,
+    tokenType: input.tokenType ?? null,
+    scope: input.scope ?? null,
+    upstreamSubject: input.upstreamSubject ?? null,
+    upstreamSessionId: input.upstreamSessionId ?? null,
+    expiresAt: input.expiresAt,
+    refreshExpiresAt: input.refreshExpiresAt ?? null,
+    metadata: input.metadata ?? {},
+  });
 
-  sessionStore.set(sessionId, updatedSession);
-  return updatedSession;
+  return mapStoredSession(row);
 }
 
-export function revokeStoredSession(sessionId: string) {
-  const session = sessionStore.get(sessionId);
-  if (!session) {
+export async function revokeStoredSession(sessionId: string) {
+  if (!hasDatabaseConfig()) {
     return null;
   }
 
-  const revokedSession: StoredAuthSession = {
-    ...session,
-    revokedAt: new Date().toISOString(),
-  };
-
-  sessionStore.set(sessionId, revokedSession);
-  return revokedSession;
+  const session = await revokeAuthGatewaySession(sessionId);
+  return mapStoredSession(session);
 }
