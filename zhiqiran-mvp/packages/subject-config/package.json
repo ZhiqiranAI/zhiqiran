@@ -1,0 +1,11 @@
+{
+  "name": "@zhiqiran/mvp-subject-config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@zhiqiran/mvp-protocol": "workspace:*"
+  }
+}

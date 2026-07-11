@@ -1,0 +1,14 @@
+{
+  "name": "@zhiqiran/mvp-renderer-core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "test": "pnpm --dir ../../.. exec vitest run zhiqiran-mvp/packages/renderer-core/index.test.ts"
+  },
+  "dependencies": {
+    "@zhiqiran/mvp-protocol": "workspace:*"
+  }
+}

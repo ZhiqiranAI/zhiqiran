@@ -1,0 +1,16 @@
+{
+  "name": "@zhiqiran/mvp-geogebra-skill",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./runtime-shared": "./runtime-shared.ts"
+  },
+  "scripts": {
+    "test": "pnpm --dir ../../.. exec vitest run zhiqiran-mvp/packages/geogebra-skill/index.test.ts zhiqiran-mvp/packages/geogebra-skill/runtime-shared.test.ts"
+  },
+  "dependencies": {
+    "@zhiqiran/mvp-ai-adapters": "workspace:*",
+    "@zhiqiran/mvp-protocol": "workspace:*"
+  }
+}

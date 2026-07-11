@@ -1,0 +1,14 @@
+{
+  "name": "@zhiqiran/mvp-protocol",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "test": "pnpm --dir ../../.. exec vitest run zhiqiran-mvp/packages/protocol/index.test.ts"
+  },
+  "dependencies": {
+    "@zhiqiran/protocol": "workspace:*"
+  }
+}

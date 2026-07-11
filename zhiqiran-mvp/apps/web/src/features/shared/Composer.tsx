@@ -1,0 +1,168 @@
+import { useRef, useState } from 'react'
+import { ImagePlus, LoaderCircle, SendHorizonal, X } from 'lucide-react'
+import type { AskStreamRequest } from '@zhiqiran/mvp-protocol'
+
+type ComposerProps = {
+  composerId?: string
+  placeholder: string
+  loading: boolean
+  sendShortcut?: 'enter' | 'mod+enter'
+  title?: string
+  description?: string
+  submitLabel?: string
+  onSubmit: (payload: AskStreamRequest) => Promise<void>
+}
+
+export function Composer(props: ComposerProps) {
+  const [question, setQuestion] = useState('')
+  const [images, setImages] = useState<string[]>([])
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const sendShortcut = props.sendShortcut ?? 'enter'
+  const title = props.title ?? '直接提问就行'
+  const description =
+    props.description ?? '可以直接输入问题，也可以粘贴题目、原文或草稿。'
+  const submitLabel = props.submitLabel ?? '开始讲解'
+
+  async function handleFiles(fileList: FileList | null) {
+    if (!fileList?.length) {
+      return
+    }
+
+    const nextImages = await Promise.all(Array.from(fileList).map(fileToDataUrl))
+    setImages((current) => [...current, ...nextImages])
+  }
+
+  async function handleSubmit() {
+    if (!question.trim()) {
+      return
+    }
+
+    await props.onSubmit({
+      question: question.trim(),
+      imageDataUrls: images,
+      options: {
+        audience: 'student',
+      },
+    })
+
+    setQuestion('')
+    setImages([])
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    const shouldSubmit =
+      sendShortcut === 'enter'
+        ? event.key === 'Enter' && !event.shiftKey
+        : event.key === 'Enter' && (event.metaKey || event.ctrlKey)
+
+    if (!shouldSubmit) {
+      return
+    }
+
+    event.preventDefault()
+    void handleSubmit()
+  }
+
+  return (
+    <section
+      id={props.composerId}
+      className="workspace-composer-card rounded-[30px] p-4 xl:p-5"
+    >
+      <div className="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <p className="workspace-kicker mb-1">
+            输入
+          </p>
+          <h2 className="text-[1.05rem] font-semibold text-[var(--text-primary)]">{title}</h2>
+          <p className="mt-1 text-sm text-[var(--text-secondary)]">{description}</p>
+        </div>
+        <div className="workspace-composer-shortcut">
+          {sendShortcut === 'enter' ? 'Enter 发送 · Shift + Enter 换行' : 'Cmd/Ctrl + Enter 发送'}
+        </div>
+      </div>
+
+      <label className="mb-4 block">
+        <textarea
+          rows={5}
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          onKeyDown={handleKeyDown}
+          className="workspace-composer-textarea w-full rounded-3xl px-4 py-3 text-sm leading-7 outline-none transition"
+          placeholder={`${props.placeholder}\n\n也可以直接粘贴题目、原文、作文题或需要讲解的内容。`}
+        />
+      </label>
+
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={() => inputRef.current?.click()}
+          className="workspace-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+        >
+          <ImagePlus size={16} />
+          上传图片
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setQuestion('')
+            setImages([])
+          }}
+          className="workspace-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+        >
+          <X size={16} />
+          清空重来
+        </button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          onChange={(event) => {
+            void handleFiles(event.target.files)
+            event.currentTarget.value = ''
+          }}
+        />
+      </div>
+
+      {images.length ? (
+        <div className="mb-4 grid grid-cols-3 gap-3">
+          {images.map((image) => (
+            <div
+              key={image}
+              className="relative overflow-hidden rounded-3xl border border-[var(--line-soft)] bg-[var(--surface-secondary)]"
+            >
+              <img src={image} alt="上传预览" className="h-28 w-full object-cover" />
+              <button
+                type="button"
+                className="absolute right-2 top-2 rounded-full bg-[rgba(21,34,50,0.76)] p-1 text-white shadow-[var(--shadow-soft)]"
+                onClick={() => setImages((current) => current.filter((item) => item !== image))}
+              >
+                <X size={14} />
+              </button>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={() => void handleSubmit()}
+        disabled={props.loading}
+        className="app-primary-button inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-70"
+      >
+        {props.loading ? <LoaderCircle className="animate-spin" size={16} /> : <SendHorizonal size={16} />}
+        {props.loading ? '正在生成教学内容...' : submitLabel}
+      </button>
+    </section>
+  )
+}
+
+function fileToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })
+}
