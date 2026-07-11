@@ -2,6 +2,13 @@ export const SHARED_SCHEMA_NAMESPACE = "@zhiqiran/db-schema";
 
 export const SHARED_SCHEMA_TABLES = [
   "public.user_profiles",
+  "public.auth_accounts",
+  "public.auth_password_credentials",
+  "public.auth_wechat_identities",
+  "public.auth_verification_challenges",
+  "public.sso_oauth_clients",
+  "public.sso_authorization_codes",
+  "public.sso_refresh_tokens",
   "public.auth_gateway_sessions",
   "public.credit_accounts",
   "public.credit_transactions",

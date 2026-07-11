@@ -7,6 +7,23 @@ import { jsonOk, withApiHandler } from "#/server/core/response";
 export const Route = createFileRoute("/api/auth/login")({
   server: {
     handlers: {
+      GET: async ({ request }) =>
+        withApiHandler(request, async (requestId) => {
+          const input = await parseLoginInput(request);
+          const result = await beginLoginRedirect({
+            returnTo: input.returnTo,
+            request,
+            requestId,
+          });
+
+          return new Response(null, {
+            status: 302,
+            headers: {
+              Location: result.redirectTo,
+              "Set-Cookie": result.transactionCookieHeader,
+            },
+          });
+        }),
       POST: async ({ request }) =>
         withApiHandler(request, async (requestId) => {
           const input = await parseLoginInput(request);

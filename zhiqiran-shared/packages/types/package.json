@@ -8,6 +8,7 @@
   "exports": {
     ".": "./index.ts",
     "./auth": "./auth.ts",
+    "./auth-sso": "./auth-sso.ts",
     "./credits": "./credits.ts",
     "./export-products": "./export-products.ts",
     "./file-assets": "./file-assets.ts",

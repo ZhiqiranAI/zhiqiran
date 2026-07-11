@@ -1356,7 +1356,265 @@ AUTH_LOGIN_ENTRY_URL=https://auth.zhiqiranai.com/login
 
 ---
 
-## 17. 实施结论
+## 17. 联调检查清单
+
+### 17.1 本地联调检查清单
+
+本地联调目标是验证以下四条关键链路：
+
+1. `auth.zhiqiranai.com` 统一认证中心可正常签发授权码、access token、refresh token 与统一 SSO 会话。
+2. `auth.zhiqiran.ai` AI 域会话网关可正常完成 OAuth 2.0 换票、建立 `.zhiqiran.ai` 本地主域会话并回跳业务站点。
+3. `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai` 可共享 `.zhiqiran.ai` 本地会话并消费统一登录态。
+4. `www.zhiqiranai.com` 可作为独立主域客户端完成接入，验证跨主域无感再授权能力。
+
+#### 17.1.1 本地环境准备
+
+1. 在本机 `hosts` 中增加以下映射，统一指向 `127.0.0.1`：
+   - `auth.zhiqiran.ai`
+   - `www.zhiqiran.ai`
+   - `shu.zhiqiran.ai`
+   - `wen.zhiqiran.ai`
+   - `auth.zhiqiranai.com`
+   - `www.zhiqiranai.com`
+2. 在 `/Users/anray/Documents/project/zhiqiran/zhiqirancom/.env.local` 与 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/.env.local` 中分别配置本地联调环境变量。
+3. `zhiqirancom` 与 `zhiqiranai` 两侧必须对齐以下密钥与客户端信息：
+   - `AUTH_SESSION_SECRET`
+   - `AUTH_OAUTH_CLIENT_SECRET`
+   - `AUTH_OAUTH_CLIENT_ID`
+   - `AUTH_CALLBACK_URL`
+4. 本地若使用 `http` 联调，`zhiqiranai` 侧必须避免使用 `__Host-` 前缀事务 Cookie，建议设置 `AUTH_TRANSACTION_COOKIE_NAME=zr_oauth_tx`。
+5. 本地默认端口建议冻结如下，避免两个 `apps/api` 均占用 `3010`：
+   - `auth.zhiqiranai.com` -> `3020`
+   - `auth.zhiqiran.ai` -> `3010`
+   - `www.zhiqiran.ai` -> `3001`
+   - `shu.zhiqiran.ai` -> `3000`
+   - `wen.zhiqiran.ai` -> `3002`
+
+#### 17.1.2 本地数据库与共享表准备
+
+1. 按项目规则，运行态数据库优先使用 CloudBase PostgreSQL，不回退到本地 PostgreSQL 直连。
+2. 在统一认证中心联调前，必须确认以下共享认证基础设施已存在：
+   - `auth_accounts`
+   - `auth_password_credentials`
+   - `auth_wechat_identities`
+   - `auth_verification_challenges`
+   - `sso_oauth_clients`
+   - `sso_authorization_codes`
+   - `sso_refresh_tokens`
+3. 统一认证中心应先执行认证基础设施迁移与客户端初始化脚本：
+   - `pnpm auth:migrate:cloudbase:sso-foundation`
+   - `pnpm auth:seed:oauth-clients`
+4. 若联调仅验证 OAuth 跳转与 AI 域会话建立，可先使用演示账号完成最小闭环；若验证注册、手机号密码登录、短信验证码、微信扫码，则必须先确保 CloudBase 表结构与初始化数据齐备。
+
+#### 17.1.3 本地服务启动顺序
+
+建议按以下顺序启动：
+
+1. 启动统一认证中心：
+
+```bash
+cd /Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api
+pnpm exec vite dev --port 3020
+```
+
+2. 启动 AI 域会话网关：
+
+```bash
+cd /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api
+pnpm dev
+```
+
+3. 启动业务前端：
+
+```bash
+cd /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/www
+pnpm dev
+
+cd /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqishu
+pnpm dev
+
+cd /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen
+pnpm dev
+```
+
+4. 启动完成后，先手工访问以下地址确认页面与接口可达：
+   - `http://auth.zhiqiranai.com:3020`
+   - `http://auth.zhiqiran.ai:3010`
+   - `http://www.zhiqiran.ai:3001`
+   - `http://shu.zhiqiran.ai:3000`
+   - `http://wen.zhiqiran.ai:3002`
+
+#### 17.1.4 本地联调主流程检查项
+
+本地联调建议按以下顺序逐步验证：
+
+1. 清理浏览器中 `zhiqiran.ai` 与 `zhiqiranai.com` 两个主域下的 Cookie。
+2. 打开无痕窗口访问 `http://www.zhiqiran.ai:3001`。
+3. 点击登录，确认网络链路依次经过：
+   - `auth.zhiqiran.ai/api/auth/login`
+   - `auth.zhiqiranai.com/oauth2/authorize`
+   - `auth.zhiqiran.ai/callback`
+   - `auth.zhiqiran.ai/api/auth/callback`
+   - 回跳 `www.zhiqiran.ai`
+4. 在浏览器开发者工具中检查：
+   - `auth.zhiqiranai.com` 是否存在统一认证中心会话 Cookie
+   - `auth.zhiqiran.ai` 是否下发 `.zhiqiran.ai` 域会话 Cookie
+   - `www.zhiqiran.ai` 是否能自动携带 `.zhiqiran.ai` Cookie 访问业务页面
+5. 登录成功后直接访问 `http://shu.zhiqiran.ai:3000` 与 `http://wen.zhiqiran.ai:3002`，确认无需重复登录。
+6. 访问 `http://auth.zhiqiran.ai:3010/api/auth/session`，确认 AI 域网关返回已登录会话摘要。
+7. 若需要验证跨主域无感再授权，继续访问 `http://www.zhiqiranai.com:3001`，确认主链路为：
+   - `www.zhiqiranai.com`
+   - `auth.zhiqiranai.com/oauth2/authorize`
+   - `www.zhiqiranai.com` 本地主域会话建立
+8. 在任一业务站点执行退出登录，确认链路依次完成：
+   - 当前业务端发起退出
+   - `auth.zhiqiran.ai/api/auth/logout`
+   - AI 域 Cookie 清理
+   - 业务页回跳
+9. 退出后重新访问 `www`、`shu`、`wen`，确认都恢复为未登录状态。
+
+#### 17.1.5 本地注册与多渠道登录专项检查
+
+1. 手动注册：
+   - 调用短信验证码发送接口
+   - 提交 `username + phone + password + smsCode`
+   - 确认注册成功后自动建立统一认证会话
+2. 账号密码登录：
+   - 使用 `username + password`
+   - 确认统一认证中心成功签发授权码
+   - 确认 AI 域网关完成回调换票
+3. 手机号密码登录：
+   - 使用 `phone + password`
+   - 确认服务端最终归一到唯一 `username`
+   - 确认会话摘要中身份核心字段仍以 `username` 为准
+4. 微信扫码注册与登录：
+   - 服务端生成 `state`
+   - 微信回调后完成 `code` 换票与资料拉取
+   - 使用 `unionid` 做统一身份绑定
+   - 未注册用户支持跳转注册绑定流程
+5. 短信风控：
+   - 确认短信验证码有效期、生效冷却与尝试次数上限生效
+   - 确认错误验证码与超限场景返回统一错误码与审计日志
+
+#### 17.1.6 本地联调判定标准
+
+以下条件全部满足，方可判定本地联调通过：
+
+1. 统一认证中心、AI 域网关、`www`、`shu`、`wen` 均能正常启动。
+2. 登录从业务端进入后，不再需要手动点击中间回调页即可自动完成换票。
+3. `.zhiqiran.ai` 会话在 `www`、`shu`、`wen` 间可稳定共享。
+4. `zhiqiran.ai` 与 `zhiqiranai.com` 之间不依赖跨主域 Cookie，共享登录状态仅通过 OAuth 2.0/OIDC 再授权完成。
+5. 注册、账号密码登录、手机号密码登录、短信验证码与退出登录链路均可复现且无明显异常。
+
+#### 17.1.7 本地联调常见故障排查
+
+1. `transaction missing`：
+   - 检查 `AUTH_TRANSACTION_COOKIE_NAME`
+   - 检查浏览器是否实际收到了事务 Cookie
+   - 检查本地是否仍使用 `__Host-` 前缀且走 `http`
+2. `redirect_uri mismatch`：
+   - 检查统一认证中心中客户端注册表与 `AUTH_CALLBACK_URL` 是否完全一致
+   - 注意协议、主机、端口、路径必须逐字匹配
+3. 登录成功但 `www`、`shu`、`wen` 未登录：
+   - 检查 AI 域下发的 Cookie 是否为 `Domain=.zhiqiran.ai`
+   - 检查 `AUTH_COOKIE_DOMAIN` 是否误配为 `.zhiqiranai.com`
+4. 回跳被拒绝：
+   - 检查 `AUTH_ALLOWED_RETURN_TO_ORIGINS` 是否包含本地带端口地址
+5. 注册或短信接口异常：
+   - 检查 CloudBase 表结构是否已补齐
+   - 检查短信配置是否为空或被限流
+
+### 17.2 线上联调检查清单
+
+线上联调目标是验证真实 HTTPS、真实域名、真实风控策略、真实外部服务与多环境网关配置均已闭环。
+
+#### 17.2.1 线上联调前置检查
+
+1. 域名与证书：
+   - `auth.zhiqiranai.com`
+   - `www.zhiqiranai.com`
+   - `auth.zhiqiran.ai`
+   - `www.zhiqiran.ai`
+   - `shu.zhiqiran.ai`
+   - `wen.zhiqiran.ai`
+     均已完成 DNS 指向与 HTTPS 证书部署。
+2. 统一认证中心客户端注册表中必须预先登记所有正式环境、预发环境、灰度环境 `redirect_uri` 与 `post_logout_redirect_uri`。
+3. CloudBase PostgreSQL 中认证域表结构、索引、初始化客户端记录、权限策略均已完成部署。
+4. 阿里云短信服务与微信开放平台正式配置已在服务端环境变量中注入，且密钥不暴露给前端。
+5. 日志、审计、告警、回滚方案已准备完毕。
+
+#### 17.2.2 线上认证主链路检查
+
+1. 从 `www.zhiqiran.ai` 触发登录，确认链路为：
+   - `auth.zhiqiran.ai/api/auth/login`
+   - `auth.zhiqiranai.com/oauth2/authorize`
+   - `auth.zhiqiran.ai/callback`
+   - `auth.zhiqiran.ai/api/auth/callback`
+   - 回跳业务页
+2. 登录成功后，确认 `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai` 三端均自动识别已登录状态。
+3. 从 `zhiqiran.ai` 域登录后访问 `www.zhiqiranai.com`，确认无需再次输入凭证，仅通过中心 SSO 会话完成无感再授权。
+4. 从 `www.zhiqiranai.com` 反向访问 `www.zhiqiran.ai`、`shu.zhiqiran.ai`、`wen.zhiqiran.ai`，确认可经 AI 域网关建立本地主域会话。
+5. 执行退出登录，确认两侧本地主域会话与中心会话均按预期失效。
+
+#### 17.2.3 线上安全策略检查
+
+1. 所有认证相关 Cookie 均满足：
+   - `HttpOnly=true`
+   - `Secure=true`
+   - `SameSite` 符合设计要求
+   - 域作用域符合各自主域边界
+2. 所有授权请求均包含 `state`，OIDC 登录均包含 `nonce`，授权码交换均启用 PKCE。
+3. 浏览器中不落明文 access token、refresh token、id token。
+4. `redirect_uri`、`returnTo`、`post_logout_redirect_uri` 均经过服务端白名单校验。
+5. 审计日志中必须能检索到：
+   - 登录成功
+   - 登录失败
+   - 授权码签发
+   - 令牌刷新
+   - 令牌吊销
+   - 单点登出
+   - 风控命中
+
+#### 17.2.4 线上注册与外部服务检查
+
+1. 手动注册：
+   - 阿里云短信发送成功率正常
+   - 短信验证码时效、冷却与次数限制生效
+   - 重复手机号、重复用户名、错误验证码场景返回正确错误码
+2. 账号密码登录：
+   - 密码加密传输正常
+   - 服务端哈希比对与异常审计正常
+3. 手机号密码登录：
+   - 手机号格式校验正确
+   - 归一到账户唯一 `username`
+4. 微信扫码注册与登录：
+   - 微信扫码授权页可正常拉起
+   - 微信 `code` 可正常换票
+   - `unionid` 绑定逻辑正确
+   - 未注册用户的补绑定/注册流程可用
+
+#### 17.2.5 线上异常场景回归检查
+
+1. 授权码过期、重复使用、PKCE 校验失败。
+2. refresh token 过期、吊销、旋转后旧 token 重放。
+3. 无效 `state`、无效 `nonce`、伪造 `redirect_uri`。
+4. 同一 IP、同一手机号、同一用户名的短时间高频注册/登录请求。
+5. 微信扫码回调超时、短信通道失败、统一认证中心短时不可用、AI 域网关短时不可用。
+6. 灰度环境与正式环境配置串用、回调域错配、Cookie 域错配。
+
+#### 17.2.6 线上放行判定标准
+
+以下条件全部满足，方可进入正式放量或全量：
+
+1. 本地联调、预发联调、灰度联调结果一致。
+2. 所有关键域名均可在 HTTPS 下完成完整登录、刷新与登出闭环。
+3. 跨主域无感再授权稳定，无重定向环与回调卡死。
+4. 安全策略、审计日志、短信与微信外部服务均达到上线标准。
+5. 出现异常时可快速回滚到“仅中心登录、关闭扫码或关闭灰度入口”的降级策略。
+
+---
+
+## 18. 实施结论
 
 1. `/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api` 是唯一统一认证中心与 OAuth 2.0 / OIDC 授权服务器承载工程。
 2. `auth.zhiqiranai.com` 通过 `@zitadel/tanstack-auth` + TanStack Start 实现统一登录、令牌签发、刷新、吊销与单点登出。

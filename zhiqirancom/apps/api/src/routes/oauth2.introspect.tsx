@@ -1,0 +1,24 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
+
+import { introspectOAuthToken } from "#/server/auth/oauth-service";
+import { jsonOk, withApiHandler } from "#/server/core/response";
+
+const inputSchema = z.object({
+  token: z.string().trim().min(1),
+});
+
+export const Route = createFileRoute("/oauth2/introspect")({
+  server: {
+    handlers: {
+      POST: async ({ request }) =>
+        withApiHandler(request, async (requestId) => {
+          const formData = await request.formData();
+          const input = inputSchema.parse(
+            Object.fromEntries(formData.entries()),
+          );
+          return jsonOk(requestId, await introspectOAuthToken(input.token));
+        }),
+    },
+  },
+});

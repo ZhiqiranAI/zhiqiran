@@ -1,4 +1,7 @@
-import { createHash } from "node:crypto";
+import {
+  createAuthAccount,
+  getAuthAccountByUsernameOrPhone,
+} from "@zhiqiran/db/repositories";
 
 import type { AppAuthSession, AppUserRole } from "#/lib/contracts/auth";
 import {
@@ -17,6 +20,10 @@ import {
   createSessionToken,
   requireSessionSecret,
 } from "#/server/auth/session-token";
+import {
+  findRegisteredUserByCredential,
+  verifyRegisteredPassword,
+} from "#/server/auth/register-service";
 import { getAppEnv } from "#/server/core/env";
 import { AppError } from "#/server/core/errors";
 import { recordAuditEvent } from "#/server/core/audit";
@@ -33,14 +40,12 @@ function normalizeRole(input: string | null | undefined): AppUserRole {
   }
 }
 
-function buildDemoUserId(username: string) {
-  return `demo_${createHash("sha256").update(username).digest("hex").slice(0, 16)}`;
-}
-
 function resolveDemoCredentials() {
   const env = getAppEnv();
   const username = process.env.AUTH_DEMO_USER_USERNAME?.trim() || "demo";
   const email = process.env.AUTH_DEMO_USER_EMAIL?.trim() || null;
+  const phone =
+    process.env.AUTH_DEMO_USER_PHONE?.trim() || env.AUTH_DEMO_USER_PHONE;
   const password = process.env.AUTH_DEMO_USER_PASSWORD?.trim() || "zhiqiran123";
   const role = normalizeRole(
     process.env.AUTH_DEMO_USER_ROLE?.trim() ?? "teacher",
@@ -62,9 +67,46 @@ function resolveDemoCredentials() {
   return {
     username,
     email,
+    phone,
     password,
     role,
     displayName,
+  };
+}
+
+async function ensureDemoAuthUser() {
+  const demo = resolveDemoCredentials();
+  const existing =
+    (await getAuthAccountByUsernameOrPhone({ username: demo.username })) ??
+    (demo.phone
+      ? await getAuthAccountByUsernameOrPhone({ phone: demo.phone })
+      : null);
+
+  if (existing) {
+    return {
+      userId: existing.id,
+      username: existing.username,
+      email: existing.email,
+      role: demo.role,
+      displayName: existing.displayName,
+    };
+  }
+
+  const created = await createAuthAccount({
+    username: demo.username,
+    phone: demo.phone,
+    email: demo.email,
+    displayName: demo.displayName,
+    registerSource: "manual",
+    status: "active",
+  });
+
+  return {
+    userId: created.id,
+    username: created.username,
+    email: created.email,
+    role: demo.role,
+    displayName: created.displayName,
   };
 }
 
@@ -84,7 +126,8 @@ function toAppSession(session: AppAuthSession) {
 }
 
 export async function loginWithPassword(input: {
-  username: string;
+  credentialType: "username" | "phone";
+  credential: string;
   password: string;
   returnTo?: string;
   request: Request;
@@ -92,8 +135,30 @@ export async function loginWithPassword(input: {
 }) {
   const env = getAppEnv();
   const demo = resolveDemoCredentials();
+  const registered =
+    input.credentialType === "phone"
+      ? await findRegisteredUserByCredential({
+          credentialType: "phone",
+          credential: input.credential,
+        })
+      : await verifyRegisteredPassword({
+          username: input.credential,
+          password: input.password,
+        });
 
-  if (input.username !== demo.username || input.password !== demo.password) {
+  const phoneMatchedDemo =
+    input.credentialType === "phone" && input.credential === demo.phone;
+  const usernameMatchedDemo =
+    input.credentialType === "username" && input.credential === demo.username;
+
+  const loginUser =
+    registered ??
+    ((phoneMatchedDemo || usernameMatchedDemo) &&
+    input.password === demo.password
+      ? await ensureDemoAuthUser()
+      : null);
+
+  if (!loginUser) {
     throw new AppError({
       status: 401,
       code: "API_AUTH_INVALID_CREDENTIALS",
@@ -102,13 +167,13 @@ export async function loginWithPassword(input: {
   }
 
   const storedSession = createStoredSession({
-    userId: buildDemoUserId(input.username),
-    username: input.username,
-    email: demo.email,
-    role: demo.role,
-    displayName: demo.displayName,
+    userId: loginUser.userId,
+    username: loginUser.username,
+    email: loginUser.email,
+    role: loginUser.role,
+    displayName: loginUser.displayName,
     authProvider: env.AUTH_PROVIDER,
-    isAdmin: demo.role === "admin",
+    isAdmin: loginUser.role === "admin",
   });
 
   const token = createSessionToken({

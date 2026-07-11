@@ -11,6 +11,7 @@
     "./client-entry": "./client-entry.ts",
     "./guards": "./guards.ts",
     "./identity": "./identity.ts",
+    "./oauth": "./oauth.ts",
     "./permissions": "./permissions.ts",
     "./redirects": "./redirects.ts",
     "./server": "./server.ts",

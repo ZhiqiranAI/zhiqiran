@@ -15,6 +15,9 @@
     "typecheck": "tsc --noEmit",
     "check": "prettier --check . && pnpm lint && pnpm typecheck",
     "format": "prettier --write . && eslint --fix",
+    "auth:migrate:cloudbase:sso-foundation": "tsx scripts/auth/apply-cloudbase-sso-foundation.ts",
+    "auth:seed:oauth-clients": "tsx scripts/auth/seed-oauth-clients.ts",
+    "auth:verify:cloudbase:sso-bootstrap": "tsx scripts/auth/verify-cloudbase-sso-bootstrap.ts",
     "db:migrations": "pnpm db:migrations:status -- --scope all",
     "db:migrations:status": "tsx scripts/migrations/status.ts",
     "db:migrations:apply": "tsx scripts/migrations/apply.ts",
@@ -22,9 +25,11 @@
     "db:migrations:drill": "tsx scripts/migrations/drill.ts"
   },
   "dependencies": {
+    "@auth/core": "^0.40.0",
     "@tanstack/react-router": "latest",
     "@tanstack/react-start": "latest",
     "@tanstack/router-plugin": "^1.132.0",
+    "@zitadel/tanstack-auth": "^1.1.3",
     "@zhiqiran/auth": "workspace:*",
     "@zhiqiran/platform": "workspace:*",
     "@zhiqiran/db": "workspace:*",
@@ -36,6 +41,7 @@
     "@zhiqiran/utils": "workspace:*",
     "@zhiqiran/validation": "workspace:*",
     "nitro": "npm:nitro-nightly@latest",
+    "postgres": "^3.4.9",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zod": "^4.4.3"

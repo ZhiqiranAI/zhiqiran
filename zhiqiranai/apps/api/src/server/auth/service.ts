@@ -76,6 +76,35 @@ interface OAuthUserInfo {
   phone_number?: string;
 }
 
+function mapUpstreamCallbackErrorCode(error: string | undefined) {
+  switch (error) {
+    case "access_denied":
+      return "API_AUTH_UPSTREAM_ACCESS_DENIED";
+    case "temporarily_unavailable":
+      return "API_AUTH_UPSTREAM_TEMPORARILY_UNAVAILABLE";
+    default:
+      return "API_AUTH_UPSTREAM_AUTHORIZATION_FAILED";
+  }
+}
+
+function mapUpstreamCallbackErrorMessage(
+  error: string | undefined,
+  errorDescription: string | undefined,
+) {
+  switch (error) {
+    case "access_denied":
+      return errorDescription?.trim() || "统一认证中心未完成授权，请重新登录。";
+    case "temporarily_unavailable":
+      return (
+        errorDescription?.trim() || "统一认证中心当前暂不可用，请稍后重试。"
+      );
+    default:
+      return (
+        errorDescription?.trim() || "统一认证中心返回了授权错误，请重新登录。"
+      );
+  }
+}
+
 function toAppSession(session: AppAuthSession) {
   return {
     sessionId: session.sessionId,
@@ -534,11 +563,28 @@ export async function completeOAuthCallback(input: {
   code?: string;
   state?: string;
   returnTo?: string;
+  error?: string;
+  errorDescription?: string;
   request: Request;
   requestId: string;
 }) {
   const env = getAppEnv();
   const transaction = readOAuthTransaction(input.request);
+
+  if (input.error) {
+    throw new AppError({
+      status: 401,
+      code: mapUpstreamCallbackErrorCode(input.error),
+      message: mapUpstreamCallbackErrorMessage(
+        input.error,
+        input.errorDescription,
+      ),
+      details: {
+        upstreamError: input.error,
+        upstreamErrorDescription: input.errorDescription ?? null,
+      },
+    });
+  }
 
   if (!input.code || !input.state || !transaction) {
     throw new AppError({

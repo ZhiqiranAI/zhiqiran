@@ -34,7 +34,7 @@ export function sanitizeReturnTo(options: SanitizeReturnToOptions) {
 }
 
 export function buildLoginRedirectUrl(options: BuildAuthRedirectOptions) {
-  const url = new URL("/login", options.authBaseUrl);
+  const url = new URL("/api/auth/login", options.authBaseUrl);
   if (options.returnTo) {
     url.searchParams.set("returnTo", options.returnTo);
   }
@@ -43,7 +43,7 @@ export function buildLoginRedirectUrl(options: BuildAuthRedirectOptions) {
 }
 
 export function buildLogoutRedirectUrl(options: BuildAuthRedirectOptions) {
-  const url = new URL("/logout", options.authBaseUrl);
+  const url = new URL("/api/auth/logout", options.authBaseUrl);
   if (options.returnTo) {
     url.searchParams.set("returnTo", options.returnTo);
   }

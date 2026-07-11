@@ -20,6 +20,8 @@ export const callbackInputSchema = z.object({
   returnTo: returnToSchema,
   code: z.string().trim().optional(),
   state: z.string().trim().optional(),
+  error: z.string().trim().optional(),
+  errorDescription: z.string().trim().optional(),
 });
 
 function formDataToObject(formData: FormData) {
@@ -46,7 +48,23 @@ async function readRequestBody(request: Request) {
 }
 
 export async function parseLoginInput(request: Request) {
-  return loginInputSchema.parse(await readRequestBody(request));
+  const body = await readRequestBody(request);
+  const url = new URL(request.url);
+
+  return loginInputSchema.parse({
+    username:
+      (body.username as string | undefined) ??
+      url.searchParams.get("username") ??
+      undefined,
+    password:
+      (body.password as string | undefined) ??
+      url.searchParams.get("password") ??
+      undefined,
+    returnTo:
+      (body.returnTo as string | undefined) ??
+      url.searchParams.get("returnTo") ??
+      undefined,
+  });
 }
 
 export async function parseLogoutInput(request: Request) {
@@ -89,6 +107,16 @@ export async function parseCallbackInput(request: Request) {
     state:
       (body.state as string | undefined) ??
       url.searchParams.get("state") ??
+      undefined,
+    error:
+      (body.error as string | undefined) ??
+      url.searchParams.get("error") ??
+      undefined,
+    errorDescription:
+      (body.errorDescription as string | undefined) ??
+      (body.error_description as string | undefined) ??
+      url.searchParams.get("errorDescription") ??
+      url.searchParams.get("error_description") ??
       undefined,
   });
 }

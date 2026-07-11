@@ -1,5 +1,28 @@
 import { z } from "zod";
 
+const DEFAULT_ALLOWED_RETURN_TO_ORIGINS = [
+  "https://auth.zhiqiran.ai",
+  "https://www.zhiqiran.ai",
+  "https://shu.zhiqiran.ai",
+  "https://wen.zhiqiran.ai",
+  "https://staging-auth.zhiqiran.ai",
+  "https://staging-www.zhiqiran.ai",
+  "https://staging-shu.zhiqiran.ai",
+  "https://staging-wen.zhiqiran.ai",
+  "https://gray-auth.zhiqiran.ai",
+  "https://gray-www.zhiqiran.ai",
+  "https://gray-shu.zhiqiran.ai",
+  "https://gray-wen.zhiqiran.ai",
+  "http://auth.zhiqiran.ai:3010",
+  "http://www.zhiqiran.ai:3001",
+  "http://shu.zhiqiran.ai:3000",
+  "http://wen.zhiqiran.ai:3002",
+  "http://localhost:3010",
+  "http://localhost:3001",
+  "http://localhost:3000",
+  "http://localhost:3002",
+] as const;
+
 const envSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
@@ -58,10 +81,19 @@ export function hasUpstreamAuthConfig() {
   return Boolean(parsedEnv.AUTH_SSO_SERVER_BASE_URL);
 }
 
+export function getDefaultAllowedReturnToOrigins() {
+  return [...DEFAULT_ALLOWED_RETURN_TO_ORIGINS];
+}
+
 export function getAllowedReturnToOrigins() {
-  return parsedEnv.AUTH_ALLOWED_RETURN_TO_ORIGINS.split(",")
-    .map((item) => item.trim())
-    .filter(Boolean);
+  return Array.from(
+    new Set([
+      ...getDefaultAllowedReturnToOrigins(),
+      ...parsedEnv.AUTH_ALLOWED_RETURN_TO_ORIGINS.split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ]),
+  );
 }
 
 export function getUpstreamAuthSessionEndpoint() {

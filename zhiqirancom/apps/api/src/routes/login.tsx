@@ -23,15 +23,32 @@ function LoginPage() {
     >
       <h1>统一认证中心</h1>
       <p>
-        当前为认证中心骨架实现，默认提供演示登录能力，后续可切换到真实统一认证服务。
+        当前为统一认证中心第一阶段骨架，实现了账号/手机号密码登录、OAuth 2.0
+        授权端点、注册入口与短信验证码发送接口。
       </p>
 
       <form method="post" action="/api/auth/login">
         <input type="hidden" name="returnTo" value={search.returnTo} />
         <label style={{ display: "block", marginBottom: "12px" }}>
-          <span>账号</span>
+          <span>登录方式</span>
+          <select
+            name="credentialType"
+            defaultValue="username"
+            style={{
+              display: "block",
+              width: "100%",
+              padding: "8px",
+              marginTop: "4px",
+            }}
+          >
+            <option value="username">用户名</option>
+            <option value="phone">手机号</option>
+          </select>
+        </label>
+        <label style={{ display: "block", marginBottom: "12px" }}>
+          <span>账号/手机号</span>
           <input
-            name="username"
+            name="credential"
             type="text"
             defaultValue=""
             style={{
@@ -60,6 +77,13 @@ function LoginPage() {
       </form>
 
       <p style={{ marginTop: "16px", color: "#666" }}>
+        注册入口请访问{" "}
+        <a href={`/register?returnTo=${encodeURIComponent(search.returnTo)}`}>
+          /register
+        </a>
+      </p>
+
+      <p style={{ marginTop: "8px", color: "#666" }}>
         退出登录请访问 <a href="/logout">/logout</a>
       </p>
     </main>

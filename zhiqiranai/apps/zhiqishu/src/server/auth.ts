@@ -57,8 +57,12 @@ function getPlatformAuthRuntimeConfig(): PlatformAuthRuntimeConfig {
     sessionEndpoint: authApiBaseUrl
       ? `${authApiBaseUrl.replace(/\/+$/, '')}/api/auth/session`
       : null,
-    loginUrl: authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/login` : null,
-    logoutUrl: authBaseUrl ? `${authBaseUrl.replace(/\/+$/, '')}/logout` : null,
+    loginUrl: authBaseUrl
+      ? `${authBaseUrl.replace(/\/+$/, '')}/api/auth/login`
+      : null,
+    logoutUrl: authBaseUrl
+      ? `${authBaseUrl.replace(/\/+$/, '')}/api/auth/logout`
+      : null,
   }
 }
 
