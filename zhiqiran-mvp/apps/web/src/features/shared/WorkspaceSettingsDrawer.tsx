@@ -29,14 +29,24 @@ export function WorkspaceSettingsDrawer({
 
   return (
     <>
-      <button type="button" className="workspace-settings-overlay" onClick={onClose} />
+      <button
+        type="button"
+        aria-label="关闭设置面板"
+        className="workspace-settings-overlay"
+        onClick={onClose}
+      />
       <aside className="workspace-settings-drawer">
         <div className="workspace-settings-head">
           <div>
             <p className="workspace-settings-kicker">设置</p>
             <h2>知其然工作台</h2>
           </div>
-          <button type="button" onClick={onClose} className="workspace-settings-close">
+          <button
+            type="button"
+            aria-label="关闭设置面板"
+            onClick={onClose}
+            className="workspace-settings-close"
+          >
             <X size={16} />
           </button>
         </div>

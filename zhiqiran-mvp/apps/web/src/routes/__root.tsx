@@ -22,7 +22,7 @@ export const Route = createRootRoute({
       { title: '知其然 MVP' },
       {
         name: 'description',
-        content: '知其然 MVP：聚焦知其数与知其文的多模态文本、交互式讲解与学科化 AI Agent 能力验证。',
+        content: '知其然：面向知其数与知其文的多模态 AI 教学工作台，提供结构化讲解、互动课堂与学习笔记能力。',
       },
     ],
     links: [

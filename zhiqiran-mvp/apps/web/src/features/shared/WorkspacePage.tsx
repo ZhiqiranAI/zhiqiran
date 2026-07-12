@@ -5,8 +5,6 @@ import {
   BookOpenText,
   ChevronDown,
   Clapperboard,
-  Clock3,
-  FolderOpen,
   FolderTree,
   GraduationCap,
   LoaderCircle,
@@ -15,7 +13,6 @@ import {
   MoreHorizontal,
   NotebookTabs,
   Plus,
-  Search,
   Settings2,
   Sparkles,
   Trash2,
@@ -304,9 +301,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         title: '笔记模式',
         subtitle: '结构化沉淀、富媒体讲解、可收藏管理',
         points: [
-          '当前多模态文本对话链路已映射为笔记模式。',
+          '围绕多模态讲解、结构化沉淀与内容管理组织学习过程。',
           '支持从回答中沉淀到笔记库，按文件夹与标签管理。',
-          '作为当前 MVP 的主可用功能继续承载实际生成能力。',
+          '适合整理正文、图示、导图与教学组件等学习材料。',
         ],
       },
       {
@@ -315,9 +312,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         title: '视频模式',
         subtitle: '过程演示、片段答疑、资源复用',
         points: [
-          '当前先建立播放器式信息架构与章节骨架。',
-          '后续可接入动画脚本、关键帧和片段问答。',
-          '现阶段不接真实视频渲染，只保留框架与入口。',
+          '围绕过程演示、章节组织与片段答疑组织视频化内容。',
+          '支持以章节骨架呈现讲解脚本、关键片段与学习资源。',
+          '适合统一承接播放器区域、目录结构与问答入口。',
         ],
       },
     ],
@@ -921,9 +918,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                 active={workspaceView === 'modes'}
                 onClick={() => setWorkspaceView('modes')}
               />
-              <SidebarAction icon={<Search size={15} />} label="搜索课堂" />
-              <SidebarAction icon={<FolderOpen size={15} />} label="项目" />
-              <SidebarAction icon={<Clock3 size={15} />} label="已安排" />
               <SidebarAction
                 icon={<Map size={15} />}
                 label="大纲与导图"
@@ -1038,8 +1032,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
-                    <span>{config.name}</span>
-                    <ChevronDown size={14} className="text-[var(--text-tertiary)]" />
                     <span className="workspace-mode-pill">{currentModeMeta.stagePill}</span>
                   </div>
                   <p className="mt-0.5 text-sm text-[var(--text-secondary)]">

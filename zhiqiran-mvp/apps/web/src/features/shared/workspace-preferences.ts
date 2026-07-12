@@ -130,10 +130,10 @@ export const teachingModeDefinitions: Record<TeachingMode, TeachingModeDefinitio
     id: 'video',
     label: '视频模式',
     shortLabel: '过程演示',
-    summary: '面向过程演示和片段答疑的动态教学壳层，当前先提供框架预览。',
+    summary: '面向过程演示、章节组织与片段答疑的视频化教学空间。',
     accent: '#314a7a',
     availability: 'preview',
-    stagePill: '视频预览',
+    stagePill: '视频模式',
   },
 }
 
@@ -220,6 +220,6 @@ export function getModePlaceholder(subject: Subject, mode: TeachingMode) {
   }
 
   return subject === 'shu'
-    ? '输入一个需要过程演示的数学知识点，先建立视频模式脚本和章节框架。'
-    : '输入一个需要过程演示的语文/综合知识点，先建立视频模式脚本和章节框架。'
+    ? '输入一个需要过程演示的数学知识点，我会组织视频讲解脚本和章节框架。'
+    : '输入一个需要过程演示的语文或综合知识点，我会组织视频讲解脚本和章节框架。'
 }

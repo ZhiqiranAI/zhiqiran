@@ -89,7 +89,7 @@ function HomePage() {
             多模态 AI 教育工作台
           </h1>
           <p className="app-home-hero-body mt-5 max-w-3xl text-sm leading-8 lg:text-base">
-            本轮 MVP 不再只验证“能讲”，而是验证“会组织内容、会穿插图形、会校验脚本、会自动修复”。核心验收集中在知其数与知其文两条主链路。
+            围绕知其数与知其文两条主链路，工作台提供多模态内容组织、图形穿插、脚本校验与自动修复能力，帮助把答案、依据与过程讲清楚。
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link

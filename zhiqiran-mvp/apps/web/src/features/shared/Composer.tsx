@@ -135,6 +135,7 @@ export function Composer(props: ComposerProps) {
               <img src={image} alt="上传预览" className="h-28 w-full object-cover" />
               <button
                 type="button"
+                aria-label="移除已上传图片"
                 className="absolute right-2 top-2 rounded-full bg-[rgba(21,34,50,0.76)] p-1 text-white shadow-[var(--shadow-soft)]"
                 onClick={() => setImages((current) => current.filter((item) => item !== image))}
               >

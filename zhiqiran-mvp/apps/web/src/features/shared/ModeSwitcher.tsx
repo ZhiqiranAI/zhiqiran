@@ -43,9 +43,6 @@ export function ModeSwitcher({ activeMode, onChange, variant = 'default' }: Mode
               <strong>{mode.label}</strong>
               {variant === 'default' ? <span>{mode.shortLabel}</span> : null}
             </span>
-            {variant === 'default' && mode.availability === 'preview' ? (
-              <span className="mode-switcher-badge">框架预览</span>
-            ) : null}
           </button>
         )
       })}
