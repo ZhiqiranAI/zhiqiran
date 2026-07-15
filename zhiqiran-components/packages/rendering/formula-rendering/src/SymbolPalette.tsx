@@ -174,10 +174,10 @@ function Panel({
 
 const containerStyle: CSSProperties = {
   borderRadius: 8,
-  border: "1px solid rgba(18, 32, 56, 0.12)",
+  border: "1px solid rgba(18, 32, 56, 0.18)",
   background: "#ffffff",
   padding: 20,
-  boxShadow: "0 18px 48px rgba(15, 23, 42, 0.08)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.86), 0 18px 48px rgba(15, 23, 42, 0.08)",
   color: "#203047",
 };
 
@@ -191,43 +191,47 @@ const inputStyle: CSSProperties = {
   width: "100%",
   padding: "12px 14px",
   borderRadius: 6,
-  border: "1px solid rgba(18, 32, 56, 0.1)",
+  border: "1px solid rgba(18, 32, 56, 0.16)",
 };
 
 function tabStyle(active: boolean): CSSProperties {
   return {
     padding: "8px 10px",
     borderRadius: 6,
-    border: active ? "1px solid rgba(47, 128, 237, 0.4)" : "1px solid rgba(18, 32, 56, 0.08)",
+    border: active ? "1px solid rgba(47, 128, 237, 0.46)" : "1px solid rgba(18, 32, 56, 0.14)",
     background: active ? "rgba(47, 128, 237, 0.12)" : "#ffffff",
     fontWeight: 700,
     cursor: "pointer",
+    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 0 rgba(18,32,56,0.04)",
   };
 }
 
 const symbolButtonStyle: CSSProperties = {
   padding: "8px 12px",
   borderRadius: 6,
-  border: "1px solid rgba(18, 32, 56, 0.08)",
+  border: "1px solid rgba(18, 32, 56, 0.16)",
   background: "#ffffff",
   color: "#203047",
   fontWeight: 700,
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 0 rgba(18,32,56,0.04)",
 };
 
 const smallChipStyle: CSSProperties = {
   padding: "8px 10px",
   borderRadius: 6,
   background: "#ffffff",
-  border: "1px solid rgba(18, 32, 56, 0.08)",
+  border: "1px solid rgba(18, 32, 56, 0.16)",
   cursor: "pointer",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 0 rgba(18,32,56,0.04)",
 };
 
 const templateButtonStyle: CSSProperties = {
   textAlign: "left",
   padding: 14,
   borderRadius: 6,
-  border: "1px solid rgba(18, 32, 56, 0.08)",
+  border: "1px solid rgba(18, 32, 56, 0.16)",
   background: "#ffffff",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 0 rgba(18,32,56,0.04)",
 };
 
 function toDisplayLatex(value: string): string {

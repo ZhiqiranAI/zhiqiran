@@ -1,11 +1,13 @@
 export type ThemeMode = 'light' | 'dark' | 'auto'
 
+import { readBrowserStorage } from '../features/shared/browser-storage'
+
 export function getInitialThemeMode(): ThemeMode {
   if (typeof window === 'undefined') {
     return 'auto'
   }
 
-  const stored = window.localStorage.getItem('theme')
+  const stored = readBrowserStorage('theme')
   if (stored === 'light' || stored === 'dark' || stored === 'auto') {
     return stored
   }

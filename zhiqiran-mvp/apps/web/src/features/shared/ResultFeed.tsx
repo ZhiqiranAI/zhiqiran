@@ -11,23 +11,45 @@ import type { ReactNode } from 'react'
 import type { ContentItem, StructuredResponse } from '@zhiqiran/mvp-protocol'
 import {
   isClassroomSessionItem,
+  isDragOrderQuestionItem,
+  isEquationBuildingQuestionItem,
   isFormulaInputQuestionItem,
+  isFractionBuildingQuestionItem,
+  isFreeResponseQuestionItem,
   isFunctionPlotterItem,
   isGeoGebraItem,
+  isGraphPlottingQuestionItem,
+  isGeometryConstructionQuestionItem,
   isGeometryLabItem,
   isMindMapItem,
+  isMultipleChoiceQuestionItem,
+  isNumberLineQuestionItem,
+  isNumericInputQuestionItem,
   isOutlineItem,
+  isParameterSliderGroupItem,
   isSingleChoiceQuestionItem,
   isSourceReferenceItem,
+  isStepwiseSolutionQuestionItem,
   isTeachingAssistItem,
 } from '@zhiqiran/mvp-protocol'
 import { OutlinePanel } from './OutlinePanel'
 import { ClassroomSessionPanel } from './ClassroomSessionPanel'
 import { MarkdownBlock } from './MarkdownBlock'
 import {
+  DragOrderQuestionCard,
+  EquationBuildingQuestionCard,
+  FractionBuildingQuestionCard,
+  FreeResponseQuestionCard,
   FormulaInputQuestionCard,
   FunctionPlotterCard,
+  GraphPlottingQuestionCard,
+  GeometryConstructionQuestionCard,
   GeometryLabCard,
+  MultipleChoiceQuestionCard,
+  NumberLineQuestionCard,
+  NumericInputQuestionCard,
+  ParameterSliderGroupCard,
+  StepwiseSolutionQuestionCard,
   TeachingAssistCard,
 } from './RichStudyComponentCards'
 import { SingleChoiceQuestionCard } from './SingleChoiceQuestionCard'
@@ -58,10 +80,10 @@ type ResultFeedProps = {
 export function ResultFeed(props: ResultFeedProps) {
   if (!props.response) {
     return (
-      <section className="app-shell-surface rounded-[28px] p-7 backdrop-blur">
-        <p className="text-xs font-semibold tracking-[0.24em] text-slate-500 uppercase">内容流</p>
-        <h2 className="mt-3 text-2xl font-semibold text-slate-950">等待一次真正的教学型回答</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">
+      <section className="app-shell-surface result-feed-summary rounded-[28px] p-7 backdrop-blur">
+        <p className="text-xs font-semibold tracking-[0.24em] text-[var(--text-tertiary)] uppercase">内容流</p>
+        <h2 className="mt-3 text-2xl font-semibold text-[var(--text-primary)]">等待一次真正的教学型回答</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">
           这里会按教学顺序穿插展示正文、图形、依据定位、导图和交互步骤，而不是只显示一段聊天文本。
         </p>
       </section>
@@ -72,16 +94,16 @@ export function ResultFeed(props: ResultFeedProps) {
 
   return (
     <div className="space-y-5">
-      <section className="app-shell-surface rounded-[28px] p-6">
+      <section className="app-shell-surface result-feed-summary rounded-[28px] p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-[0.24em] text-slate-500 uppercase">当前回答</p>
-            <h2 className="mt-2 text-2xl font-semibold text-slate-950">{response.title}</h2>
+            <p className="text-xs font-semibold tracking-[0.24em] text-[var(--text-tertiary)] uppercase">当前回答</p>
+            <h2 className="mt-2 text-2xl font-semibold text-[var(--text-primary)]">{response.title}</h2>
             {response.summary ? (
-              <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">{response.summary}</p>
+              <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--text-secondary)]">{response.summary}</p>
             ) : null}
           </div>
-          <div className="rounded-full border border-[#d6dde8] bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600">
+          <div className="result-feed-badge rounded-full border border-[#d6dde8] bg-white/90 px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)]">
             {props.subject === 'shu' ? '知其数内容流' : '知其文内容流'}
           </div>
         </div>
@@ -185,8 +207,52 @@ function ResultItem({
     return <FormulaInputQuestionCard item={item} order={index + 1} onInteraction={onClassroomInteraction} />
   }
 
+  if (isMultipleChoiceQuestionItem(item)) {
+    return <MultipleChoiceQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isNumericInputQuestionItem(item)) {
+    return <NumericInputQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isDragOrderQuestionItem(item)) {
+    return <DragOrderQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isEquationBuildingQuestionItem(item)) {
+    return <EquationBuildingQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isFractionBuildingQuestionItem(item)) {
+    return <FractionBuildingQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isNumberLineQuestionItem(item)) {
+    return <NumberLineQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isGraphPlottingQuestionItem(item)) {
+    return <GraphPlottingQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isGeometryConstructionQuestionItem(item)) {
+    return <GeometryConstructionQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isFreeResponseQuestionItem(item)) {
+    return <FreeResponseQuestionCard item={item} order={index + 1} />
+  }
+
+  if (isStepwiseSolutionQuestionItem(item)) {
+    return <StepwiseSolutionQuestionCard item={item} order={index + 1} />
+  }
+
   if (isFunctionPlotterItem(item)) {
     return <FunctionPlotterCard item={item} order={index + 1} onInteraction={onClassroomInteraction} />
+  }
+
+  if (isParameterSliderGroupItem(item)) {
+    return <ParameterSliderGroupCard item={item} order={index + 1} />
   }
 
   if (isGeometryLabItem(item)) {
@@ -215,7 +281,7 @@ function ResultItem({
 
   if (item.kind === 'divider') {
     return (
-      <div className="flex items-center gap-4 px-1">
+      <div className="result-feed-divider flex items-center gap-4 px-1">
         <div className="h-px flex-1 bg-slate-200" />
         <span className="text-xs font-semibold tracking-[0.22em] text-slate-400 uppercase">{item.title}</span>
         <div className="h-px flex-1 bg-slate-200" />
@@ -225,18 +291,18 @@ function ResultItem({
 
   if (item.kind === 'steps') {
     return (
-      <section className="app-shell-surface rounded-[26px] p-5">
+      <section className="app-shell-surface result-feed-card rounded-[26px] p-5">
         <ResultCardHeader eyebrow={`内容 ${index + 1}`} title={item.title} icon={<ScrollText size={18} />} />
         <div className="space-y-3">
           {item.steps.map((step, stepIndex) => (
             <article
               key={step.id}
-              className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/74 px-4 py-4"
+              className="result-feed-step-card rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/74 px-4 py-4"
             >
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#1d6a73] uppercase">
+              <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">
                 Step {stepIndex + 1}
               </p>
-              <h4 className="mt-2 text-sm font-semibold text-slate-900">{step.title}</h4>
+              <h4 className="mt-2 text-sm font-semibold text-[var(--text-primary)]">{step.title}</h4>
               <MarkdownBlock content={step.content} className="mt-2 text-sm" />
             </article>
           ))}
@@ -247,13 +313,13 @@ function ResultItem({
 
   if (item.kind === 'text') {
     return (
-      <section className="app-shell-surface rounded-[26px] p-5">
+      <section className="app-shell-surface result-feed-card rounded-[26px] p-5">
         <ResultCardHeader
           eyebrow={`内容 ${index + 1}`}
           title={item.title ?? roleLabel(item.role)}
           icon={iconForRole(item.role)}
         />
-        <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+        <div className="result-feed-text-card rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
           <MarkdownBlock content={item.content} className="text-sm" />
         </div>
       </section>
@@ -283,10 +349,10 @@ function ResultCardHeader({
 }) {
   return (
     <div className="mb-4 flex items-center gap-3">
-      <div className="rounded-2xl bg-[var(--accent-soft)] p-2 text-[var(--accent-strong)]">{icon}</div>
+      <div className="result-feed-header-icon rounded-2xl bg-[var(--accent-soft)] p-2 text-[var(--accent-strong)]">{icon}</div>
       <div>
-        <p className="text-xs font-semibold tracking-[0.22em] text-slate-500 uppercase">{eyebrow}</p>
-        <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
+        <p className="text-xs font-semibold tracking-[0.22em] text-[var(--text-tertiary)] uppercase">{eyebrow}</p>
+        <h3 className="text-lg font-semibold text-[var(--text-primary)]">{title}</h3>
       </div>
     </div>
   )

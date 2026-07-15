@@ -1,14 +1,37 @@
 import type {
+  DragOrderQuestionRenderProps,
+  EquationBuildingQuestionRenderProps,
   FormulaInputQuestionRenderProps,
+  FractionBuildingQuestionRenderProps,
+  FreeResponseQuestionRenderProps,
+  FunctionPlotterLiteRenderProps,
+  GraphPlottingQuestionRenderProps,
+  GeometryConstructionQuestionRenderProps,
+  MultipleChoiceQuestionRenderProps,
+  NumberLineQuestionRenderProps,
+  NumericInputQuestionRenderProps,
+  ParameterSliderGroupRenderProps,
   SingleChoiceQuestionRenderProps,
+  StepwiseSolutionQuestionRenderProps,
 } from '@zhiqiran/protocol'
 
 export type Subject = 'shu' | 'wen'
 export type TeachingMode = 'classroom' | 'note' | 'video'
 export type NoteComponentType =
   | 'single_choice_question'
+  | 'multiple_choice_question'
+  | 'numeric_input_question'
   | 'formula_input_question'
+  | 'drag_order_question'
+  | 'equation_building_question'
+  | 'fraction_building_question'
+  | 'number_line_question'
+  | 'graph_plotting_question'
+  | 'geometry_construction_question'
+  | 'free_response_question'
+  | 'stepwise_solution_question'
   | 'function_plotter'
+  | 'parameter_slider_group'
   | 'geometry_lab'
   | 'teaching_assist'
 
@@ -38,6 +61,7 @@ export type FollowupRequest = {
   mode?: 'followup' | 'outline_confirm' | 'outline_regenerate'
   teachingMode?: TeachingMode
   preferredComponents?: NoteComponentType[]
+  classroomInteraction?: ClassroomInteraction
   outlineAction?: {
     outlineItemId: string
     editedOutline?: string
@@ -160,6 +184,86 @@ export type FormulaInputQuestionContentItem = {
   definition: FormulaInputQuestionRenderProps
 }
 
+export type MultipleChoiceQuestionContentItem = {
+  id: string
+  kind: 'multiple_choice_question'
+  title: string
+  prompt?: string
+  definition: MultipleChoiceQuestionRenderProps
+}
+
+export type NumericInputQuestionContentItem = {
+  id: string
+  kind: 'numeric_input_question'
+  title: string
+  prompt?: string
+  definition: NumericInputQuestionRenderProps
+}
+
+export type DragOrderQuestionContentItem = {
+  id: string
+  kind: 'drag_order_question'
+  title: string
+  prompt?: string
+  definition: DragOrderQuestionRenderProps
+}
+
+export type EquationBuildingQuestionContentItem = {
+  id: string
+  kind: 'equation_building_question'
+  title: string
+  prompt?: string
+  definition: EquationBuildingQuestionRenderProps
+}
+
+export type FractionBuildingQuestionContentItem = {
+  id: string
+  kind: 'fraction_building_question'
+  title: string
+  prompt?: string
+  definition: FractionBuildingQuestionRenderProps
+}
+
+export type NumberLineQuestionContentItem = {
+  id: string
+  kind: 'number_line_question'
+  title: string
+  prompt?: string
+  definition: NumberLineQuestionRenderProps
+}
+
+export type GraphPlottingQuestionContentItem = {
+  id: string
+  kind: 'graph_plotting_question'
+  title: string
+  prompt?: string
+  definition: GraphPlottingQuestionRenderProps
+}
+
+export type GeometryConstructionQuestionContentItem = {
+  id: string
+  kind: 'geometry_construction_question'
+  title: string
+  prompt?: string
+  definition: GeometryConstructionQuestionRenderProps
+}
+
+export type FreeResponseQuestionContentItem = {
+  id: string
+  kind: 'free_response_question'
+  title: string
+  prompt?: string
+  definition: FreeResponseQuestionRenderProps
+}
+
+export type StepwiseSolutionQuestionContentItem = {
+  id: string
+  kind: 'stepwise_solution_question'
+  title: string
+  prompt?: string
+  definition: StepwiseSolutionQuestionRenderProps
+}
+
 export type FunctionExpressionDefinition = {
   id: string
   expr: string
@@ -175,22 +279,15 @@ export type FunctionPlotterContentItem = {
   kind: 'function_plotter'
   title: string
   prompt?: string
-  config: {
-    functions: FunctionExpressionDefinition[]
-    xRange: readonly [number, number]
-    yRange: readonly [number, number]
-    showGrid: boolean
-    showLegend: boolean
-    showIntercepts: boolean
-    showVertex: boolean
-    showVertexCoordinates: boolean
-    showAxisOfSymmetry: boolean
-    showRoots: boolean
-    showSamplePoints: boolean
-    sampleDensity: number
-    showDomainMask: boolean
-    showRangeHint: boolean
-  }
+  config: FunctionPlotterLiteRenderProps
+}
+
+export type ParameterSliderGroupContentItem = {
+  id: string
+  kind: 'parameter_slider_group'
+  title: string
+  prompt?: string
+  config: ParameterSliderGroupRenderProps
 }
 
 export type GeometryPoint2D = {
@@ -272,6 +369,24 @@ export type TeachingAssistContentItem = {
 }
 
 export type ClassroomPhase = 'diagnose' | 'teach' | 'practice' | 'assess' | 'adjust'
+
+export type ClassroomInteraction = {
+  id: string
+  itemId: string
+  itemTitle: string
+  kind:
+    | 'single_choice_question'
+    | 'formula_input_question'
+    | 'function_plotter'
+    | 'parameter_slider_group'
+    | 'geometry_lab'
+    | 'teaching_assist'
+    | 'source_reference'
+  outcome: 'correct' | 'incorrect' | 'progress'
+  feedback?: string
+  detail?: string
+  remainingAttempts?: number
+}
 
 export type ClassroomAction = {
   id: string
@@ -359,8 +474,19 @@ export type ContentItem =
   | GeoGebraContentItem
   | InteractiveContentItem
   | SingleChoiceQuestionContentItem
+  | MultipleChoiceQuestionContentItem
+  | NumericInputQuestionContentItem
   | FormulaInputQuestionContentItem
+  | DragOrderQuestionContentItem
+  | EquationBuildingQuestionContentItem
+  | FractionBuildingQuestionContentItem
+  | NumberLineQuestionContentItem
+  | GraphPlottingQuestionContentItem
+  | GeometryConstructionQuestionContentItem
+  | FreeResponseQuestionContentItem
+  | StepwiseSolutionQuestionContentItem
   | FunctionPlotterContentItem
+  | ParameterSliderGroupContentItem
   | GeometryLabContentItem
   | TeachingAssistContentItem
   | ClassroomSessionContentItem
@@ -414,8 +540,52 @@ export function isFormulaInputQuestionItem(item: ContentItem): item is FormulaIn
   return item.kind === 'formula_input_question'
 }
 
+export function isMultipleChoiceQuestionItem(item: ContentItem): item is MultipleChoiceQuestionContentItem {
+  return item.kind === 'multiple_choice_question'
+}
+
+export function isNumericInputQuestionItem(item: ContentItem): item is NumericInputQuestionContentItem {
+  return item.kind === 'numeric_input_question'
+}
+
+export function isDragOrderQuestionItem(item: ContentItem): item is DragOrderQuestionContentItem {
+  return item.kind === 'drag_order_question'
+}
+
+export function isEquationBuildingQuestionItem(item: ContentItem): item is EquationBuildingQuestionContentItem {
+  return item.kind === 'equation_building_question'
+}
+
+export function isFractionBuildingQuestionItem(item: ContentItem): item is FractionBuildingQuestionContentItem {
+  return item.kind === 'fraction_building_question'
+}
+
+export function isNumberLineQuestionItem(item: ContentItem): item is NumberLineQuestionContentItem {
+  return item.kind === 'number_line_question'
+}
+
+export function isGraphPlottingQuestionItem(item: ContentItem): item is GraphPlottingQuestionContentItem {
+  return item.kind === 'graph_plotting_question'
+}
+
+export function isGeometryConstructionQuestionItem(item: ContentItem): item is GeometryConstructionQuestionContentItem {
+  return item.kind === 'geometry_construction_question'
+}
+
+export function isFreeResponseQuestionItem(item: ContentItem): item is FreeResponseQuestionContentItem {
+  return item.kind === 'free_response_question'
+}
+
+export function isStepwiseSolutionQuestionItem(item: ContentItem): item is StepwiseSolutionQuestionContentItem {
+  return item.kind === 'stepwise_solution_question'
+}
+
 export function isFunctionPlotterItem(item: ContentItem): item is FunctionPlotterContentItem {
   return item.kind === 'function_plotter'
+}
+
+export function isParameterSliderGroupItem(item: ContentItem): item is ParameterSliderGroupContentItem {
+  return item.kind === 'parameter_slider_group'
 }
 
 export function isGeometryLabItem(item: ContentItem): item is GeometryLabContentItem {
@@ -489,10 +659,86 @@ export function itemTextPreview(item: ContentItem): string {
       .join('\n')
   }
 
+  if (item.kind === 'multiple_choice_question') {
+    return [
+      item.prompt,
+      item.definition.question,
+      ...item.definition.options.map((option) => `${option.label}. ${option.text}`),
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
+  if (item.kind === 'numeric_input_question') {
+    return [item.prompt, item.definition.stem, ...item.definition.blanks].filter(Boolean).join('\n')
+  }
+
+  if (item.kind === 'drag_order_question') {
+    return [item.prompt, item.definition.stem, ...item.definition.items].filter(Boolean).join('\n')
+  }
+
+  if (item.kind === 'equation_building_question') {
+    return [
+      item.prompt,
+      item.definition.stem,
+      item.definition.template,
+      ...item.definition.availableTokens,
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
+  if (item.kind === 'fraction_building_question') {
+    return [
+      item.prompt,
+      item.definition.stem,
+      `目标分数：${item.definition.targetValue}`,
+      ...item.definition.numerators,
+      ...item.definition.denominators,
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
+  if (item.kind === 'number_line_question') {
+    return [item.prompt, item.definition.stem].filter(Boolean).join('\n')
+  }
+
+  if (item.kind === 'graph_plotting_question') {
+    return [item.prompt, item.definition.stem, item.definition.taskDescription].filter(Boolean).join('\n')
+  }
+
+  if (item.kind === 'geometry_construction_question') {
+    return [item.prompt, item.definition.stem, item.definition.taskDescription].filter(Boolean).join('\n')
+  }
+
+  if (item.kind === 'free_response_question') {
+    return [item.prompt, item.definition.stem, item.definition.prompt].filter(Boolean).join('\n')
+  }
+
+  if (item.kind === 'stepwise_solution_question') {
+    return [
+      item.prompt,
+      item.definition.stem,
+      ...item.definition.steps.map((step) => (typeof step === 'string' ? step : step.prompt)),
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
   if (item.kind === 'function_plotter') {
     return [
       item.prompt,
       ...item.config.functions.map((fn) => `${fn.label ?? fn.id}: ${fn.expr}`),
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
+  if (item.kind === 'parameter_slider_group') {
+    return [
+      item.prompt,
+      ...item.config.sliders.map((slider) => `${slider.label}: ${slider.hint ?? '滑块参数'}`),
     ]
       .filter(Boolean)
       .join('\n')

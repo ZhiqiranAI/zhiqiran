@@ -1,13 +1,17 @@
-import { Maximize2, Mic, Minimize2, PlayCircle, Volume2 } from 'lucide-react'
+import { ArrowRight, BookmarkPlus, Maximize2, Minimize2, Volume2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type {
   ClassroomStage as ClassroomStageDefinition,
   ClassroomSessionContentItem,
   ContentItem,
+  FormulaInputQuestionContentItem,
   FunctionPlotterContentItem,
   GeometryLabContentItem,
+  ParameterSliderGroupContentItem,
+  SingleChoiceQuestionContentItem,
   SourceReferenceContentItem,
   StructuredResponse,
+  TeachingAssistContentItem,
   TextContentItem,
 } from '@zhiqiran/mvp-protocol'
 import {
@@ -15,18 +19,22 @@ import {
   isFormulaInputQuestionItem,
   isFunctionPlotterItem,
   isGeometryLabItem,
+  isParameterSliderGroupItem,
   isSingleChoiceQuestionItem,
   isSourceReferenceItem,
   isTeachingAssistItem,
 } from '@zhiqiran/mvp-protocol'
-import { MarkdownBlock } from './MarkdownBlock'
 import {
   FormulaInputQuestionCard,
   FunctionPlotterCard,
   GeometryLabCard,
+  ParameterSliderGroupCard,
+  TeachingAssistCard,
 } from './RichStudyComponentCards'
+import { MarkdownBlock } from './MarkdownBlock'
 import { SingleChoiceQuestionCard } from './SingleChoiceQuestionCard'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
+import { WenSourcePanel } from '../wen/WenSourcePanel'
 
 type ClassroomStageProps = {
   response: StructuredResponse
@@ -34,10 +42,8 @@ type ClassroomStageProps = {
   busy: boolean
   voiceEnabled: boolean
   canSave: boolean
-  quickActions: string[]
   isFullscreen: boolean
   onVoiceToggle: () => void
-  onFollowupSubmit: (instruction: string) => void
   onToggleFullscreen: () => void
   onSaveNotebook: () => void
   onClassroomAction: (instruction: string) => void
@@ -47,63 +53,142 @@ type ClassroomStageProps = {
 export function ClassroomStage(props: ClassroomStageProps) {
   const session = props.response.items.find(isClassroomSessionItem) ?? null
   const currentStage = useMemo(() => getCurrentStage(session), [session])
-  const stageItems = useMemo(
+  const currentStageItems = useMemo(
     () => getStageItems(props.response.items, currentStage),
     [currentStage, props.response.items],
   )
-  const stageVisual = useMemo(() => selectMainVisual(stageItems), [stageItems])
-  const stageTeachingAssist = useMemo(
-    () => stageItems.find(isTeachingAssistItem) ?? props.response.items.find(isTeachingAssistItem) ?? null,
-    [props.response.items, stageItems],
-  )
-  const stageTexts = useMemo(
-    () => stageItems.filter((item): item is TextContentItem => item.kind === 'text'),
-    [stageItems],
-  )
-  const stageNarrative = useMemo(
-    () => stageTexts.find((item) => item.content.trim().length > 0) ?? null,
-    [stageTexts],
-  )
-  const stageSupportNote = useMemo(() => stageTexts.slice(1, 2)[0] ?? null, [stageTexts])
-  const stageTasks = useMemo(
-    () =>
-      stageItems.filter(
-        (item) =>
-          isSingleChoiceQuestionItem(item) ||
-          isFormulaInputQuestionItem(item) ||
-          isSourceReferenceItem(item),
-      ),
-    [stageItems],
-  )
-  const stageProgressPercent = useMemo(
-    () => getStageProgressPercent(session, currentStage),
-    [currentStage, session],
-  )
-  const primaryActions = useMemo(() => {
-    if (currentStage?.actions?.length) {
-      return currentStage.actions.slice(0, 2)
-    }
-
-    return session?.suggestedActions.slice(0, 1) ?? []
-  }, [currentStage, session])
-  const secondaryActions = useMemo(() => {
-    if (currentStage?.actions?.length) {
-      return []
-    }
-
-    return props.quickActions.slice(0, 3)
-  }, [currentStage, props.quickActions])
-
-  const voiceScript = useMemo(
-    () => buildVoiceScript(session, currentStage, stageTexts),
-    [currentStage, session, stageTexts],
-  )
   const lastSpokenScriptRef = useRef<string>('')
   const [voiceSupported, setVoiceSupported] = useState(false)
+  const [activeSourceSegmentId, setActiveSourceSegmentId] = useState<string | null>(null)
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([])
+  const [currentSubtitleIndex, setCurrentSubtitleIndex] = useState(0)
+  const [sliderValues, setSliderValues] = useState<Record<string, number>>({})
 
   useEffect(() => {
-    setVoiceSupported(typeof window !== 'undefined' && 'speechSynthesis' in window)
+    setActiveSourceSegmentId(null)
+  }, [props.response.responseId])
+
+  const currentStageTexts = useMemo(
+    () => currentStageItems.filter((item): item is TextContentItem => item.kind === 'text'),
+    [currentStageItems],
+  )
+  const currentStagePanels = useMemo(
+    () => currentStageItems.filter(isRenderableClassroomStageItem),
+    [currentStageItems],
+  )
+  const currentStageTeachingAssist = useMemo(
+    () =>
+      currentStageItems.find(isTeachingAssistItem) ??
+      props.response.items.find(isTeachingAssistItem) ??
+      null,
+    [currentStageItems, props.response.items],
+  )
+  const currentNarrative = useMemo(
+    () => currentStageTexts.find((item) => item.content.trim().length > 0) ?? null,
+    [currentStageTexts],
+  )
+  const primaryStageItem = useMemo(
+    () => selectPrimaryStageItem(currentStage?.kind, currentStagePanels),
+    [currentStage?.kind, currentStagePanels],
+  )
+  const supportStageItems = useMemo(
+    () => currentStagePanels.filter((item) => item.id !== primaryStageItem?.id),
+    [currentStagePanels, primaryStageItem],
+  )
+
+  const voiceScript = useMemo(
+    () => buildVoiceScript(session, currentStage, currentStageTexts),
+    [currentStage, currentStageTexts, session],
+  )
+  const aiNarrative = useMemo(() => {
+    const textBlocks = [
+      currentStage?.teacherScript,
+      currentNarrative?.content,
+      currentStageTeachingAssist?.knowledgeCard?.content,
+    ].filter((block): block is string => Boolean(block?.trim()))
+
+    const merged = Array.from(new Set(textBlocks)).join('\n\n')
+    return merged || session?.teacherDirective || '先围绕当前重点继续讲清楚。'
+  }, [
+    currentNarrative?.content,
+    currentStage?.teacherScript,
+    currentStageTeachingAssist?.knowledgeCard?.content,
+    session?.teacherDirective,
+  ])
+  const subtitleLines = useMemo(() => splitNarrativeIntoSubtitleLines(aiNarrative), [aiNarrative])
+  const currentActions = useMemo(
+    () => (currentStage?.actions?.length ? currentStage.actions : session?.suggestedActions ?? []),
+    [currentStage?.actions, session?.suggestedActions],
+  )
+  const phaseSteps = useMemo(
+    () =>
+      [
+        { id: 'diagnose', label: '诊断' },
+        { id: 'teach', label: '讲解' },
+        { id: 'practice', label: '练习' },
+        { id: 'assess', label: '评估' },
+        { id: 'adjust', label: '调整' },
+      ].map((step) => ({
+        ...step,
+        active: session?.phase === step.id,
+      })),
+    [session?.phase],
+  )
+  const stageProgress = useMemo(() => {
+    if (!session?.stages.length) {
+      return 0
+    }
+
+    const stageOrder = currentStage?.order ?? session.currentStageIndex ?? 1
+    return Math.min(100, Math.max(12, (stageOrder / session.stages.length) * 100))
+  }, [currentStage?.order, session?.currentStageIndex, session?.stages.length])
+  const visibleSubtitleLines = useMemo(() => {
+    const lines = subtitleLines.length ? subtitleLines : ['先围绕当前重点继续讲清楚。']
+    return [lines[currentSubtitleIndex] ?? lines[0]]
+  }, [currentSubtitleIndex, subtitleLines])
+  const conciseActions = useMemo(() => currentActions.slice(0, 2), [currentActions])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      return
+    }
+
+    const synth = window.speechSynthesis
+    const syncVoices = () => {
+      setVoiceSupported(true)
+      setAvailableVoices(synth.getVoices())
+    }
+
+    syncVoices()
+    synth.addEventListener('voiceschanged', syncVoices)
+    return () => {
+      synth.removeEventListener('voiceschanged', syncVoices)
+    }
   }, [])
+
+  useEffect(() => {
+    setCurrentSubtitleIndex(0)
+  }, [props.response.responseId, aiNarrative])
+
+  useEffect(() => {
+    setSliderValues(buildInitialSliderValues(currentStagePanels))
+  }, [currentStage?.id, currentStagePanels])
+
+  useEffect(() => {
+    if (subtitleLines.length <= 1) {
+      return
+    }
+
+    const line = subtitleLines[currentSubtitleIndex] ?? ''
+    const duration = Math.min(5200, Math.max(1800, line.length * 180))
+    const timer = window.setTimeout(() => {
+      setCurrentSubtitleIndex((index) => Math.min(index + 1, subtitleLines.length - 1))
+    }, duration)
+
+    return () => {
+      window.clearTimeout(timer)
+    }
+  }, [currentSubtitleIndex, subtitleLines])
 
   useEffect(() => {
     if (!props.voiceEnabled || !voiceSupported || !voiceScript.trim()) {
@@ -117,288 +202,453 @@ export function ClassroomStage(props: ClassroomStageProps) {
     window.speechSynthesis.cancel()
     const utterance = new SpeechSynthesisUtterance(voiceScript)
     utterance.lang = 'zh-CN'
-    utterance.rate = 1
-    utterance.pitch = 1
+    utterance.rate = 0.94
+    utterance.pitch = 1.08
+    const preferredVoice = selectPreferredChineseVoice(availableVoices)
+    if (preferredVoice) {
+      utterance.voice = preferredVoice
+      utterance.lang = preferredVoice.lang || utterance.lang
+    }
     lastSpokenScriptRef.current = voiceScript
     window.speechSynthesis.speak(utterance)
 
     return () => {
       window.speechSynthesis.cancel()
     }
-  }, [props.voiceEnabled, voiceScript, voiceSupported])
+  }, [availableVoices, props.voiceEnabled, voiceScript, voiceSupported])
 
   return (
-    <section className="classroom-stage-shell grid h-full min-h-0 gap-4 rounded-[34px] p-4 md:p-5 xl:grid-cols-[252px_minmax(0,1fr)]">
-      <aside className="classroom-stage-rail min-h-0 space-y-4">
-        <div className="classroom-stage-rail-toolbar flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={props.onToggleFullscreen}
-            className="classroom-stage-control rounded-full px-4 py-2 text-sm"
-          >
-            {props.isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-            {props.isFullscreen ? '退出全屏' : '全屏课堂'}
-          </button>
-          <button
-            type="button"
-            onClick={props.onVoiceToggle}
-            className="classroom-stage-control rounded-full px-4 py-2 text-sm"
-          >
-            <Volume2 size={16} />
-            {props.voiceEnabled ? '语音已开' : '语音已关'}
-          </button>
-        </div>
-
-        <section className="classroom-stage-rail-overview rounded-[28px] px-4 py-4">
-          <p className="workspace-kicker">本节课堂</p>
-          <h1 className="mt-2 text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-            {props.response.title}
-          </h1>
-          {props.response.summary ? (
-            <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)] classroom-clamp-4">
-              {props.response.summary}
-            </p>
-          ) : null}
-        </section>
-
-        <div className="classroom-stage-rail-scroll min-h-0 space-y-4">
-          <DigitalTeacherCard
-            phaseLabel={currentStage?.title ?? session?.phaseLabel ?? '课堂准备'}
-            directive={currentStage?.teacherScript ?? session?.teacherDirective ?? '先从这节课的关键点开始。'}
-            voiceEnabled={props.voiceEnabled}
-            voiceSupported={voiceSupported}
-          />
-          <StageProgressPanel session={session} currentStage={currentStage} />
-          {stageTeachingAssist ? <CompactTeachingAssistCard item={stageTeachingAssist} /> : null}
-          {stageSupportNote ? (
-            <article className="classroom-side-note rounded-[24px] px-4 py-4">
-              <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">
-                {roleLabel(stageSupportNote.role)}
-              </p>
-              <MarkdownBlock
-                content={stageSupportNote.content}
-                className="mt-2 text-sm leading-7 classroom-clamp-5"
-              />
-            </article>
-          ) : null}
-        </div>
-      </aside>
-
-      <div className="classroom-stage-board min-h-0 rounded-[30px] p-4 md:p-5">
-        <header className="classroom-stage-board-head shrink-0">
-          <div className="classroom-stage-progress-track">
-            <span style={{ width: `${stageProgressPercent}%` }} />
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="workspace-kicker">当前阶段</p>
-              <h2 className="mt-2 text-2xl font-semibold text-[var(--text-primary)]">
-                {currentStage?.title ?? session?.phaseLabel ?? '课堂进行中'}
-              </h2>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="workspace-mode-pill">
-                {session?.phaseLabel ?? labelForStageKind(currentStage?.kind)}
-              </span>
-              <span className="classroom-stage-step-pill">
-                第 {currentStage?.order ?? 1} / {session?.stages.length ?? 1} 步
-              </span>
-            </div>
+    <section className="classroom-stage-shell classroom-stage-lesson-shell min-h-0 p-2 md:p-3">
+      <div className="classroom-stage-browser">
+        <header className="classroom-stage-browser-chrome">
+          <div className="classroom-stage-browser-progress" aria-hidden="true">
+            <span style={{ width: `${stageProgress}%` }} />
           </div>
         </header>
 
-        <div className="classroom-stage-board-body mt-4 min-h-0">
-          <section className="classroom-stage-hero rounded-[24px] px-5 py-5">
-            <p className="text-sm leading-7 text-[var(--text-secondary)]">
-              {currentStage?.objective ?? session?.objective ?? 'AI 正在根据你的当前状态安排下一步课堂。'}
-            </p>
-            {currentStage?.checkpoint ? (
-              <div className="mt-4 rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/78 px-4 py-3 text-sm text-[var(--text-secondary)]">
-                {currentStage.checkpoint}
-              </div>
-            ) : null}
-            {stageNarrative ? (
-              <div className="mt-4 rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4">
-                <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">
-                  当前讲解
-                </p>
-                <MarkdownBlock content={stageNarrative.content} className="mt-2 text-sm leading-7 classroom-clamp-4" />
-              </div>
-            ) : null}
-          </section>
-
-          <section className="classroom-stage-canvas min-h-0 rounded-[28px] p-4">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="workspace-kicker">主教学屏</p>
-                <h3 className="mt-1 text-lg font-semibold text-[var(--text-primary)]">
-                  {currentStage?.boardTitle ?? '当前教学主屏'}
-                </h3>
-              </div>
-              <span className="text-xs text-[var(--text-tertiary)]">只保留当前阶段真正需要看到的内容</span>
-            </div>
-            <div className="classroom-visual-host">
-              {stageVisual ? renderMainVisual(stageVisual, props.onClassroomInteraction) : <EmptyVisual />}
-            </div>
-          </section>
-
-          <section className="classroom-stage-taskdeck rounded-[24px] p-4">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="workspace-kicker">课堂任务</p>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  {currentStage?.decisionPrompt ?? '先完成当前这一步，再决定是否继续推进课堂。'}
-                </p>
-              </div>
-              {primaryActions[0] ? (
+        <div className="classroom-stage-workspace">
+          <aside className="classroom-stage-sidebar">
+            <div className="classroom-stage-sidebar-tools">
+              <button
+                type="button"
+                className="classroom-stage-side-icon"
+                onClick={props.onVoiceToggle}
+                aria-pressed={props.voiceEnabled}
+                title={props.voiceEnabled ? '关闭讲解' : '开启讲解'}
+              >
+                <Volume2 size={16} />
+              </button>
+              <button
+                type="button"
+                className="classroom-stage-side-icon"
+                onClick={props.onToggleFullscreen}
+                title={props.isFullscreen ? '退出全屏' : '网页全屏'}
+              >
+                {props.isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              </button>
+              {props.canSave ? (
                 <button
                   type="button"
-                  onClick={() => props.onClassroomAction(primaryActions[0].instruction)}
-                  disabled={props.busy}
-                  className="classroom-stage-primary rounded-full px-4 py-2 text-sm disabled:opacity-60"
+                  className="classroom-stage-side-icon"
+                  onClick={props.onSaveNotebook}
+                  title="整理为课堂笔记"
                 >
-                  <PlayCircle size={16} />
-                  {primaryActions[0].label}
+                  <BookmarkPlus size={16} />
                 </button>
               ) : null}
             </div>
-            <div className="classroom-stage-taskdeck-body space-y-4">
-              {stageTasks.length ? (
-                stageTasks.map((item, index) =>
-                  isSingleChoiceQuestionItem(item) ? (
-                    <SingleChoiceQuestionCard
-                      key={item.id}
-                      item={item}
-                      order={index + 1}
-                      onInteraction={props.onClassroomInteraction}
-                    />
-                  ) : isFormulaInputQuestionItem(item) ? (
-                    <FormulaInputQuestionCard
-                      key={item.id}
-                      item={item}
-                      order={index + 1}
-                      onInteraction={props.onClassroomInteraction}
-                    />
-                  ) : isSourceReferenceItem(item) ? (
-                    <StageSourceCard key={item.id} item={item} />
-                  ) : null,
-                )
-              ) : (
-                <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4 text-sm text-[var(--text-secondary)]">
-                  这一步先由系统继续讲解，等你完成观察或追问后，再自动进入下一步任务。
-                </div>
-              )}
-            </div>
-          </section>
-        </div>
 
-        <footer className="classroom-stage-dock mt-4 shrink-0 rounded-[24px] px-4 py-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-1 flex-wrap gap-2">
-              {session?.focusPoints.slice(0, 4).map((point, index) => (
-                <div key={point} className="classroom-path-item rounded-full px-4 py-2">
-                  <span className="classroom-path-index">{index + 1}</span>
-                  <span className="text-sm text-[var(--text-primary)]">{point}</span>
+            <div className="classroom-stage-sidebar-panel">
+              <div className="classroom-stage-sidebar-copy">
+                <p className="classroom-stage-sidebar-mode">{props.subject === 'wen' ? '知其文' : '知其数'} · 课堂模式</p>
+                <h2 className="classroom-stage-sidebar-kicker">
+                  {currentStage?.title ?? session?.phaseLabel ?? session?.objective ?? '当前课堂'}
+                </h2>
+                <p className="classroom-stage-sidebar-objective">{summarizeObjective(session?.objective ?? currentStage?.objective ?? '')}</p>
+              </div>
+
+              <section className="classroom-stage-phase-strip" aria-label="课堂闭环进度">
+                {phaseSteps.map((step) => (
+                  <div
+                    key={step.id}
+                    className={`classroom-stage-phase-chip ${step.active ? 'is-active' : ''}`}
+                  >
+                    {step.label}
+                  </div>
+                ))}
+              </section>
+
+              <article className="classroom-stage-minimal-narrative" aria-live="polite">
+                <div className="classroom-stage-subtitle-stack">
+                  {visibleSubtitleLines.map((line, index) => {
+                    const isActive = index === visibleSubtitleLines.length - 1
+                    return (
+                      <p
+                        key={`${currentSubtitleIndex}-${index}-${line.slice(0, 12)}`}
+                        className={`classroom-stage-subtitle-bubble ${isActive ? 'is-active' : ''}`}
+                      >
+                        {line}
+                      </p>
+                    )
+                  })}
                 </div>
-              )) ?? null}
+                {subtitleLines.length > 1 ? (
+                  <div className="classroom-stage-subtitle-progress" aria-hidden="true">
+                    {subtitleLines.map((line, index) => (
+                      <span
+                        key={`${index}-${line.slice(0, 12)}`}
+                        className={index === currentSubtitleIndex ? 'is-active' : ''}
+                      />
+                    ))}
+                  </div>
+                ) : null}
+              </article>
+
+              {conciseActions.length ? (
+                <section className="classroom-stage-action-strip" aria-label="课堂下一步动作">
+                  {conciseActions.map((action) => (
+                    <button
+                      key={action.id}
+                      type="button"
+                      disabled={props.busy}
+                      onClick={() => props.onClassroomAction(action.instruction)}
+                      className="classroom-action-button classroom-stage-action-card flex items-center justify-between gap-3 px-4 py-3 text-left disabled:opacity-60"
+                    >
+                      <div>
+                        <p className="text-sm font-semibold text-[var(--text-primary)]">{action.label}</p>
+                        <p className="mt-1 text-xs leading-6 text-[var(--text-secondary)]">{action.instruction}</p>
+                      </div>
+                      <ArrowRight size={16} className="shrink-0 text-[var(--text-tertiary)]" />
+                    </button>
+                  ))}
+                </section>
+              ) : null}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {primaryActions.slice(1).map((action) => (
-                <button
-                  key={action.id}
-                  type="button"
-                  disabled={props.busy}
-                  onClick={() => props.onClassroomAction(action.instruction)}
-                  className="classroom-action-button rounded-full px-4 py-2 text-sm disabled:opacity-60"
-                >
-                  {action.label}
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={props.onSaveNotebook}
-                disabled={!props.canSave}
-                className="classroom-stage-control rounded-full px-4 py-2 text-sm disabled:opacity-50"
-              >
-                保存到笔记库
-              </button>
+          </aside>
+
+          <div className="classroom-stage-canvas-shell">
+            <div className="classroom-stage-minimal-visual">
+              {renderStageScene({
+                subject: props.subject,
+                primaryStageItem,
+                supportStageItems,
+                activeSourceSegmentId,
+                onSourceSegmentSelect: setActiveSourceSegmentId,
+                onClassroomInteraction: props.onClassroomInteraction,
+                sliderValues,
+                onSliderValuesChange: setSliderValues,
+                stageTitle: currentStage?.title ?? session?.phaseLabel ?? '课堂阶段',
+                objective: currentStage?.objective ?? session?.objective ?? '围绕当前问题继续推进课堂。',
+              })}
             </div>
           </div>
-
-          {secondaryActions.length ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {secondaryActions.map((action) => (
-                <button
-                  key={action}
-                  type="button"
-                  className="workspace-quick-pill rounded-full px-4 py-2 text-sm"
-                  onClick={() => props.onFollowupSubmit(action)}
-                  disabled={props.busy}
-                >
-                  {compactActionLabel(action)}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </footer>
+        </div>
       </div>
     </section>
   )
 }
 
-function DigitalTeacherCard({
-  phaseLabel,
-  directive,
-  voiceEnabled,
-  voiceSupported,
+type ClassroomRenderableStageItem =
+  | FunctionPlotterContentItem
+  | GeometryLabContentItem
+  | SingleChoiceQuestionContentItem
+  | FormulaInputQuestionContentItem
+  | ParameterSliderGroupContentItem
+  | TeachingAssistContentItem
+  | SourceReferenceContentItem
+  | TextContentItem
+
+function isRenderableClassroomStageItem(item: ContentItem): item is ClassroomRenderableStageItem {
+  return (
+    item.kind === 'function_plotter' ||
+    item.kind === 'geometry_lab' ||
+    item.kind === 'single_choice_question' ||
+    item.kind === 'formula_input_question' ||
+    item.kind === 'parameter_slider_group' ||
+    item.kind === 'teaching_assist' ||
+    item.kind === 'source_reference' ||
+    item.kind === 'text'
+  )
+}
+
+function renderStageScene({
+  subject,
+  primaryStageItem,
+  supportStageItems,
+  activeSourceSegmentId,
+  onSourceSegmentSelect,
+  onClassroomInteraction,
+  sliderValues,
+  onSliderValuesChange,
+  stageTitle,
+  objective,
 }: {
-  phaseLabel: string
-  directive: string
-  voiceEnabled: boolean
-  voiceSupported: boolean
+  subject: 'shu' | 'wen'
+  primaryStageItem: ClassroomRenderableStageItem | null
+  supportStageItems: ClassroomRenderableStageItem[]
+  activeSourceSegmentId: string | null
+  onSourceSegmentSelect: (segmentId: string | null) => void
+  onClassroomInteraction: (event: ClassroomInteractionEvent) => void
+  sliderValues: Record<string, number>
+  onSliderValuesChange: (nextValues: Record<string, number>) => void
+  stageTitle: string
+  objective: string
+}) {
+  if (primaryStageItem || supportStageItems.length > 0) {
+    return (
+      <div
+        className={`classroom-stage-scene ${
+          primaryStageItem ? 'classroom-stage-scene-split' : 'classroom-stage-scene-grid-only'
+        }`}
+      >
+        {primaryStageItem ? (
+          <div className="classroom-stage-primary-pane">
+            {renderStageItemCard({
+              item: primaryStageItem,
+              order: 1,
+              prominence: 'primary',
+              activeSourceSegmentId,
+              onSourceSegmentSelect,
+              onClassroomInteraction,
+              sliderValues,
+              onSliderValuesChange,
+            })}
+          </div>
+        ) : null}
+
+        {supportStageItems.length > 0 ? (
+          <div className="classroom-stage-support-grid">
+            {supportStageItems.map((item, index) => (
+              <div key={item.id} className="classroom-stage-support-cell">
+                {renderStageItemCard({
+                  item,
+                  order: primaryStageItem ? index + 2 : index + 1,
+                  prominence: 'support',
+                  activeSourceSegmentId,
+                  onSourceSegmentSelect,
+                  onClassroomInteraction,
+                  sliderValues,
+                  onSliderValuesChange,
+                })}
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    )
+  }
+
+  return (
+    <StructuredLessonCanvas
+      subject={subject}
+      stageTitle={stageTitle}
+      objective={objective}
+    />
+  )
+}
+
+function selectPrimaryStageItem(
+  stageKind: ClassroomStageDefinition['kind'] | undefined,
+  items: ClassroomRenderableStageItem[],
+): ClassroomRenderableStageItem | null {
+  const findItem = (
+    matcher: (item: ClassroomRenderableStageItem) => boolean,
+  ) => items.find(matcher) ?? null
+
+  if (stageKind === 'practice' || stageKind === 'assess') {
+    return (
+      findItem(isSingleChoiceQuestionItem) ??
+      findItem(isFormulaInputQuestionItem) ??
+      findItem(isSourceReferenceItem) ??
+      findItem(isFunctionPlotterItem) ??
+      findItem(isGeometryLabItem) ??
+      findItem(isParameterSliderGroupItem) ??
+      findItem(isTeachingAssistItem)
+    )
+  }
+
+  if (stageKind === 'summary') {
+    return (
+      findItem(isSourceReferenceItem) ??
+      findItem(isSingleChoiceQuestionItem) ??
+      findItem(isFormulaInputQuestionItem) ??
+      findItem(isFunctionPlotterItem) ??
+      findItem(isGeometryLabItem) ??
+      findItem(isTeachingAssistItem) ??
+      findItem(isParameterSliderGroupItem)
+    )
+  }
+
+  return (
+    findItem(isFunctionPlotterItem) ??
+    findItem(isGeometryLabItem) ??
+    findItem(isSourceReferenceItem) ??
+    findItem(isSingleChoiceQuestionItem) ??
+    findItem(isFormulaInputQuestionItem) ??
+    findItem(isTeachingAssistItem) ??
+    findItem(isParameterSliderGroupItem) ??
+    findItem((item) => item.kind === 'text')
+  )
+}
+
+function renderStageItemCard({
+  item,
+  order,
+  prominence,
+  activeSourceSegmentId,
+  onSourceSegmentSelect,
+  onClassroomInteraction,
+  sliderValues,
+  onSliderValuesChange,
+}: {
+  item: ClassroomRenderableStageItem
+  order: number
+  prominence: 'primary' | 'support'
+  activeSourceSegmentId: string | null
+  onSourceSegmentSelect: (segmentId: string | null) => void
+  onClassroomInteraction: (event: ClassroomInteractionEvent) => void
+  sliderValues: Record<string, number>
+  onSliderValuesChange: (nextValues: Record<string, number>) => void
+}) {
+  switch (item.kind) {
+    case 'function_plotter':
+      return (
+        <FunctionPlotterCard
+          item={item}
+          order={order}
+          onInteraction={onClassroomInteraction}
+          parameterValues={sliderValues}
+          preferLargeCanvas={prominence === 'primary'}
+          variant="embedded"
+        />
+      )
+    case 'geometry_lab':
+      return <GeometryLabCard item={item} order={order} variant="embedded" />
+    case 'single_choice_question':
+      return (
+        <SingleChoiceQuestionCard
+          item={item}
+          order={order}
+          onInteraction={onClassroomInteraction}
+          variant="embedded"
+        />
+      )
+    case 'formula_input_question':
+      return (
+        <FormulaInputQuestionCard
+          item={item}
+          order={order}
+          onInteraction={onClassroomInteraction}
+          variant="embedded"
+        />
+      )
+    case 'parameter_slider_group':
+      return (
+        <ParameterSliderGroupCard
+          item={item}
+          order={order}
+          values={sliderValues}
+          onValuesChange={onSliderValuesChange}
+          variant="embedded"
+        />
+      )
+    case 'teaching_assist':
+      return (
+        <TeachingAssistCard
+          item={item}
+          order={order}
+          onInteraction={onClassroomInteraction}
+          variant="embedded"
+        />
+      )
+    case 'source_reference':
+      return (
+        <WenSourcePanel
+          title={item.title}
+          segments={item.segments}
+          citations={item.citations ?? []}
+          activeSegmentId={activeSourceSegmentId}
+          onSegmentSelect={onSourceSegmentSelect}
+          onInteraction={(payload) => {
+            onClassroomInteraction({
+              id: `${item.id}:${payload.id}`,
+              itemId: item.id,
+              itemTitle: item.title,
+              kind: 'source_reference',
+              outcome: 'progress',
+              detail: payload.detail,
+            })
+          }}
+        />
+      )
+    case 'text':
+      return <ClassroomTextCard item={item} />
+    default:
+      return null
+  }
+}
+
+function ClassroomTextCard({ item }: { item: TextContentItem }) {
+  return (
+    <section className="classroom-embedded-card classroom-embedded-card-compact classroom-stage-text-card rounded-[16px] p-3 md:p-4">
+      <p className="classroom-stage-text-card-kicker">{getTextRoleLabel(item)}</p>
+      <h4 className="classroom-stage-text-card-title">{item.title ?? getTextRoleLabel(item)}</h4>
+      <MarkdownBlock content={item.content} className="classroom-stage-text-card-content text-sm" />
+    </section>
+  )
+}
+
+function getTextRoleLabel(item: TextContentItem) {
+  switch (item.role) {
+    case 'problem_understanding':
+      return '题意拆解'
+    case 'task_understanding':
+      return '任务拆解'
+    case 'strategy_analysis':
+      return '策略分析'
+    case 'analysis_explanation':
+      return '分析说明'
+    case 'verification':
+      return '验证检查'
+    case 'standard_answer':
+      return '规范答案'
+    case 'method_summary':
+      return '方法总结'
+    case 'summary':
+      return '课堂收口'
+    default:
+      return '讲解补充'
+  }
+}
+
+function StructuredLessonCanvas({
+  subject,
+  stageTitle,
+  objective,
+}: {
+  subject: 'shu' | 'wen'
+  stageTitle: string
+  objective: string
 }) {
   return (
-    <section className="classroom-teacher-card rounded-[28px] px-5 py-5">
-      <div className="flex items-center gap-4">
-        <div className="classroom-avatar">
-          <div className="classroom-avatar-core" />
-          <div className="classroom-avatar-mouth" />
-        </div>
-        <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">{phaseLabel}</p>
-          <h2 className="mt-1 text-lg font-semibold text-[var(--text-primary)]">AI 课堂助教</h2>
-        </div>
-      </div>
-      <div className="classroom-speech-bubble mt-4 rounded-[22px] px-4 py-4">
-        <p className="text-sm leading-7 text-[var(--text-primary)]">{directive}</p>
-      </div>
-      <div className="mt-4 flex items-center gap-2 text-xs text-[var(--text-secondary)]">
-        <Mic size={14} />
-        <span>{voiceEnabled ? '数字人讲解播报中' : '数字人讲解待命中'}</span>
-        {!voiceSupported ? <span className="opacity-70">当前浏览器不支持语音播报</span> : null}
+    <section className="classroom-structured-canvas classroom-stage-empty-visual">
+      <div className="classroom-stage-empty-visual-copy">
+        <p className="classroom-stage-empty-visual-kicker">{subject === 'wen' ? '课堂阅读区' : '课堂主舞台'}</p>
+        <h4>{stageTitle}</h4>
+        <p className="classroom-stage-empty-visual-hint">{summarizeObjective(objective)}</p>
       </div>
     </section>
   )
 }
 
-function renderMainVisual(
-  item: FunctionPlotterContentItem | GeometryLabContentItem,
-  onInteraction: (event: ClassroomInteractionEvent) => void,
-) {
-  if (isFunctionPlotterItem(item)) {
-    return <FunctionPlotterCard item={item} order={1} onInteraction={onInteraction} />
-  }
-
-  return <GeometryLabCard item={item} order={1} />
-}
-
-function selectMainVisual(items: ContentItem[]) {
-  const functionPlotter = items.find(isFunctionPlotterItem)
-  if (functionPlotter) {
-    return functionPlotter
-  }
-
-  return items.find(isGeometryLabItem) ?? null
+function buildInitialSliderValues(items: ClassroomRenderableStageItem[]) {
+  return items
+    .filter(isParameterSliderGroupItem)
+    .flatMap((item) => item.config.sliders.map((slider) => [slider.id, slider.value ?? item.config.defaultValue] as const))
+    .reduce<Record<string, number>>((accumulator, [sliderId, value]) => {
+      accumulator[sliderId] = value
+      return accumulator
+    }, {})
 }
 
 function buildVoiceScript(
@@ -406,21 +656,70 @@ function buildVoiceScript(
   currentStage: ClassroomStageDefinition | null,
   texts: TextContentItem[],
 ) {
-  return [
-    currentStage?.teacherScript ?? session?.teacherDirective,
-    texts[0]?.content,
-    texts[1]?.content,
-  ]
+  return [currentStage?.teacherScript ?? session?.teacherDirective, texts[0]?.content, texts[1]?.content]
     .filter(Boolean)
     .join('。')
 }
 
-function EmptyVisual() {
-  return (
-    <div className="flex min-h-[460px] items-center justify-center rounded-[22px] border border-dashed border-[var(--line-soft)] bg-[var(--surface-primary)] text-sm text-[var(--text-secondary)]">
-      当前课堂还没有加载主视觉图板，系统会在下一轮自动补入自研图形组件。
-    </div>
-  )
+function selectPreferredChineseVoice(voices: SpeechSynthesisVoice[]) {
+  if (!voices.length) {
+    return null
+  }
+
+  const chineseVoices = voices.filter((voice) => /zh/i.test(voice.lang) || /chinese|xiao|hui|yun|ting/i.test(voice.name))
+  const candidates = chineseVoices.length ? chineseVoices : voices
+  const preferredPatterns = [
+    /xiaoxiao/i,
+    /xiaoyi/i,
+    /huihui/i,
+    /hiumaan/i,
+    /tingting/i,
+    /yunxi/i,
+    /female/i,
+  ]
+
+  for (const pattern of preferredPatterns) {
+    const matched = candidates.find((voice) => pattern.test(voice.name))
+    if (matched) {
+      return matched
+    }
+  }
+
+  return candidates.find((voice) => /zh-cn/i.test(voice.lang)) ?? candidates[0] ?? null
+}
+
+function splitNarrativeIntoSubtitleLines(content: string) {
+  const cleaned = content
+    .replace(/\r/g, '\n')
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/[*_~`>-]+/g, ' ')
+    .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
+    .replace(/\n{2,}/g, '\n')
+    .trim()
+
+  if (!cleaned) {
+    return []
+  }
+
+  return cleaned
+    .split(/\n+/)
+    .flatMap((block) =>
+      block
+        .split(/(?<=[。！？；!?;])/)
+        .map((line) => line.replace(/\s+/g, ' ').trim())
+        .filter(Boolean),
+    )
+    .slice(0, 8)
+}
+
+function summarizeObjective(objective: string) {
+  const firstLine = objective
+    .replace(/\s+/g, ' ')
+    .split(/(?<=[。！？；!?;])/)
+    .map((line) => line.trim())
+    .find(Boolean)
+
+  return firstLine || '等待课堂组件进入主舞台。'
 }
 
 function getCurrentStage(session: ClassroomSessionContentItem | null) {
@@ -446,174 +745,4 @@ function getStageItems(items: ContentItem[], stage: ClassroomStageDefinition | n
     .map((itemId) => itemMap.get(itemId))
     .filter((item): item is ContentItem => item != null)
     .filter((item) => item.kind !== 'classroom_session')
-}
-
-function StageProgressPanel({
-  session,
-  currentStage,
-}: {
-  session: ClassroomSessionContentItem | null
-  currentStage: ClassroomStageDefinition | null
-}) {
-  if (!session) {
-    return null
-  }
-
-  return (
-    <section className="classroom-task-panel rounded-[28px] p-5">
-      <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">课堂进度</p>
-      <div className="mt-4 space-y-2">
-        {session.stages.map((stage) => {
-          const isActive = stage.id === currentStage?.id
-          const isCompleted = stage.order < (currentStage?.order ?? 1)
-          return (
-            <div
-              key={stage.id}
-              className={[
-                'rounded-[18px] border px-4 py-3 transition',
-                isActive
-                  ? 'border-[var(--accent-strong)] bg-[var(--accent-soft)]/72'
-                  : isCompleted
-                    ? 'border-[var(--line-soft)] bg-[var(--surface-secondary)]/72 opacity-75'
-                    : 'border-[var(--line-soft)] bg-[var(--surface-primary)]/88',
-              ].join(' ')}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-[var(--text-primary)]">{stage.title}</p>
-                <span className="text-xs text-[var(--text-tertiary)]">
-                  {isActive ? '当前' : isCompleted ? '已完成' : '待进入'}
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-6 text-[var(--text-secondary)]">{stage.objective}</p>
-            </div>
-          )
-        })}
-      </div>
-    </section>
-  )
-}
-
-function StageSourceCard({ item }: { item: SourceReferenceContentItem }) {
-  return (
-    <section className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4">
-      <p className="text-sm font-semibold text-[var(--text-primary)]">{item.title}</p>
-      <div className="mt-3 space-y-2">
-        {item.segments.map((segment, index) => (
-          <div key={segment.id} className="rounded-[16px] bg-[var(--surface-secondary)]/70 px-3 py-3 text-sm text-[var(--text-secondary)]">
-            <span className="mr-2 text-xs text-[var(--text-tertiary)]">依据 {index + 1}</span>
-            {segment.text}
-          </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function labelForStageKind(kind: ClassroomStageDefinition['kind'] | undefined) {
-  switch (kind) {
-    case 'bridge':
-      return '引入阶段'
-    case 'practice':
-      return '检查阶段'
-    case 'review_choice':
-      return '补讲决策'
-    case 'assess':
-      return '评估阶段'
-    case 'summary':
-      return '总结阶段'
-    default:
-      return '讲解阶段'
-  }
-}
-
-function compactActionLabel(action: string) {
-  if (action.length <= 14) {
-    return action
-  }
-
-  if (action.includes('诊断')) {
-    return '先做诊断'
-  }
-
-  if (action.includes('继续讲解')) {
-    return '继续讲解'
-  }
-
-  if (action.includes('练习')) {
-    return '再做一题'
-  }
-
-  if (action.includes('评估')) {
-    return '开始评估'
-  }
-
-  return `${action.slice(0, 14)}...`
-}
-
-function getStageProgressPercent(
-  session: ClassroomSessionContentItem | null,
-  currentStage: ClassroomStageDefinition | null,
-) {
-  if (!session?.stages.length) {
-    return 20
-  }
-
-  const currentIndex = session.stages.findIndex((stage) => stage.id === currentStage?.id)
-  const safeIndex = currentIndex >= 0 ? currentIndex : Math.max((session.currentStageIndex ?? 1) - 1, 0)
-  return ((safeIndex + 1) / session.stages.length) * 100
-}
-
-function CompactTeachingAssistCard({
-  item,
-}: {
-  item: Extract<ContentItem, { kind: 'teaching_assist' }>
-}) {
-  return (
-    <section className="classroom-task-panel rounded-[28px] p-4">
-      <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">教学提示</p>
-      {item.prompt ? (
-        <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)] classroom-clamp-4">{item.prompt}</p>
-      ) : null}
-      {item.knowledgeCard ? (
-        <div className="mt-3 rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/72 px-4 py-3">
-          <p className="text-sm font-semibold text-[var(--text-primary)]">{item.knowledgeCard.title}</p>
-          <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)] classroom-clamp-4">
-            {item.knowledgeCard.content}
-          </p>
-        </div>
-      ) : null}
-      {item.stepsPanel?.steps?.length ? (
-        <div className="mt-3 space-y-2">
-          {item.stepsPanel.steps.slice(0, 3).map((step, index) => (
-            <div key={step.id} className="rounded-[16px] bg-[var(--surface-primary)] px-3 py-3">
-              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--text-tertiary)] uppercase">
-                步骤 {index + 1}
-              </p>
-              <p className="mt-1 text-sm leading-6 text-[var(--text-secondary)] classroom-clamp-2">{step.content}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
-    </section>
-  )
-}
-
-function roleLabel(role: string) {
-  switch (role) {
-    case 'problem_understanding':
-      return '问题定位'
-    case 'analysis_explanation':
-      return '讲解说明'
-    case 'verification':
-      return '课堂评估'
-    case 'summary':
-    case 'method_summary':
-      return '课堂总结'
-    case 'standard_answer':
-      return '规范表达'
-    case 'task_understanding':
-      return '任务说明'
-    default:
-      return '课堂笔记'
-  }
 }

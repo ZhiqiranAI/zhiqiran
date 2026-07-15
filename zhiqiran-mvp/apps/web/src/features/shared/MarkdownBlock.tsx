@@ -1,5 +1,38 @@
-import { marked } from 'marked'
+import { marked, Renderer } from 'marked'
 import { useMemo } from 'react'
+
+const renderer = new Renderer()
+
+renderer.html = ({ text }) => escapeHtml(text)
+renderer.link = ({ href, title, tokens }) => {
+  const text = renderer.parser.parseInline(tokens)
+  const safeHref = sanitizeUrl(href)
+  if (!safeHref) {
+    return text
+  }
+
+  const safeTitle = title ? ` title="${escapeHtml(title)}"` : ''
+  return `<a href="${escapeHtml(safeHref)}"${safeTitle} rel="noopener noreferrer">${text}</a>`
+}
+renderer.image = ({ href, title, text }) => {
+  const safeHref = sanitizeUrl(href)
+  if (!safeHref) {
+    return escapeHtml(text)
+  }
+
+  const safeTitle = title ? ` title="${escapeHtml(title)}"` : ''
+  return `<img src="${escapeHtml(safeHref)}" alt="${escapeHtml(text)}"${safeTitle}>`
+}
+
+export function renderSafeMarkdown(content: string) {
+  const raw = marked.parse(content, {
+    breaks: true,
+    gfm: true,
+    renderer,
+  })
+
+  return typeof raw === 'string' ? raw : ''
+}
 
 export function MarkdownBlock({
   content,
@@ -8,14 +41,7 @@ export function MarkdownBlock({
   content: string
   className?: string
 }) {
-  const html = useMemo(() => {
-    const raw = marked.parse(content, {
-      breaks: true,
-      gfm: true,
-    })
-
-    return typeof raw === 'string' ? raw : ''
-  }, [content])
+  const html = useMemo(() => renderSafeMarkdown(content), [content])
 
   return (
     <div
@@ -23,4 +49,22 @@ export function MarkdownBlock({
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )
+}
+
+function sanitizeUrl(value: string) {
+  const normalized = value.trim().replace(/[\u0000-\u001f\u007f\s]+/g, '')
+  if (/^(?:javascript|vbscript|data):/i.test(normalized)) {
+    return null
+  }
+
+  return value
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }

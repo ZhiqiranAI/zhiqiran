@@ -7,19 +7,31 @@ import {
 } from '@zhiqiran/mvp-ai-adapters'
 import { streamEventsFromResponse } from '@zhiqiran/mvp-renderer-core'
 import {
+  type ClassroomInteraction,
   type ClassroomPhase,
   type ClassroomSessionContentItem,
   itemTextPreview,
   type AskStreamRequest,
   type ClassroomStage,
   type ContentItem,
+  type DragOrderQuestionContentItem,
+  type EquationBuildingQuestionContentItem,
   type FormulaInputQuestionContentItem,
+  type FractionBuildingQuestionContentItem,
   type FollowupRequest,
+  type FreeResponseQuestionContentItem,
   type FunctionPlotterContentItem,
   type GeoGebraContentItem,
+  type GeometryConstructionQuestionContentItem,
   type GeometryLabContentItem,
+  type GraphPlottingQuestionContentItem,
+  type MultipleChoiceQuestionContentItem,
   type NoteComponentType,
+  type NumberLineQuestionContentItem,
+  type NumericInputQuestionContentItem,
+  type ParameterSliderGroupContentItem,
   type SingleChoiceQuestionContentItem,
+  type StepwiseSolutionQuestionContentItem,
   type StreamEvent,
   type StructuredResponse,
   type Subject,
@@ -33,6 +45,25 @@ type ModelPayload = {
   title: string
   summary?: string
   items: unknown[]
+}
+
+type ClassroomTransitionPlan = {
+  phase: ClassroomPhase
+  targetStageId?: string
+  targetStageOrder?: number
+  targetStageKind?: ClassroomStage['kind']
+  transitionInstruction?: string
+  learnerState?: string
+  teacherDirective?: string
+  mastery?: ClassroomSessionContentItem['mastery']
+}
+
+function logAgentDebugJson(label: string, payload: unknown) {
+  try {
+    console.info(`[agent-core] ${label}\n${JSON.stringify(payload, null, 2)}`)
+  } catch (error) {
+    console.info(`[agent-core] ${label}`, payload, error)
+  }
 }
 
 export async function generateStructuredResponse(
@@ -83,6 +114,11 @@ async function createRealResponse(
       : null
 
   const prompt = buildPrompt(subject, input, visionSummary)
+  logAgentDebugJson('Prompt JSON', {
+    responseId,
+    subject,
+    prompt,
+  })
   const raw = await callTextModel({
     system: prompt.system,
     user: prompt.user,
@@ -90,6 +126,7 @@ async function createRealResponse(
   })
 
   const parsed = safeJsonParse<Record<string, unknown>>(raw)
+  logAgentDebugJson('Agent Output JSON', parsed ?? { raw })
   const normalizedPayload = normalizeModelPayload(parsed)
   if (!normalizedPayload?.items?.length) {
     throw new Error('模型返回格式不正确。')
@@ -101,13 +138,17 @@ async function createRealResponse(
     normalizedPayload.items.map(ensureContentItem),
   )
 
-  return {
+  const structuredResponse = {
     responseId,
     subject,
     title: normalizedPayload.title,
     summary: normalizedPayload.summary,
     items,
   }
+
+  logAgentDebugJson('Structured Response JSON', structuredResponse)
+
+  return structuredResponse
 }
 
 function buildPrompt(
@@ -122,6 +163,8 @@ function buildPrompt(
     const itemSummary = input.context.items
       .map((item) => `${item.kind}\n${itemTextPreview(item)}`)
       .join('\n\n')
+    const transitionPlan = resolveClassroomTransitionPlan(input)
+    const classroomContext = buildClassroomTransitionContext(input, transitionPlan)
 
     if (input.mode === 'outline_confirm') {
       return {
@@ -157,10 +200,16 @@ function buildPrompt(
       system: createSystemPrompt(subject, 'followup', teachingMode, preferredComponents),
       user: [
         `这是一次基于已有回答的继续追问。`,
-        `追问指令：${input.instruction}`,
+        input.classroomInteraction
+          ? `课堂交互事件：\n${JSON.stringify(input.classroomInteraction)}`
+          : `追问指令：${input.instruction ?? ''}`,
+        classroomContext,
         `已有内容：\n${itemSummary}`,
+        input.classroomInteraction
+          ? `请根据课堂交互事件和 classroom_session 的当前阶段、掌握度与阶段分支，自主决定维持、推进或调整阶段。不要依赖前端自然语言模板推断事件。`
+          : '',
         `请只输出 JSON，保留该学科的 items 类型，不要输出额外说明。`,
-      ].join('\n\n'),
+      ].filter(Boolean).join('\n\n'),
     }
   }
 
@@ -192,17 +241,26 @@ function createSystemPrompt(
     teachingMode === 'note' && mode !== 'outline_draft'
       ? getEnabledNoteComponents(subject, preferredComponents)
       : []
+  const selectedClassroomComponents =
+    teachingMode === 'classroom'
+      ? resolveEnabledTeachingComponents(subject, preferredComponents)
+      : []
   const noteModeSchemas =
     selectedNoteComponents.length > 0 ? buildNoteModeComponentSchemas(subject, selectedNoteComponents) : ''
   const noteModeRules =
     selectedNoteComponents.length > 0 ? buildNoteModeComponentRules(subject, selectedNoteComponents) : ''
+  const classroomComponentSkillPrompt =
+    teachingMode === 'classroom'
+      ? buildClassroomComponentSkillPrompt(selectedClassroomComponents)
+      : ''
 
   if (teachingMode === 'classroom') {
     if (subject === 'shu') {
       return `
 你是知其数的课堂模式 AI 教师。
 你要围绕“诊断 -> 讲解 -> 练习 -> 评估 -> 调整”组织一节可继续推进的数学课堂。
-课堂模式禁止输出 geogebra，必须优先使用自研组件：function_plotter、geometry_lab、single_choice_question、formula_input_question、teaching_assist。
+课堂模式禁止输出 geogebra。你只能从当前启用的教学组件中选用组件，不能输出未启用组件。
+下面 items 里的组件结构只是示例模板，不代表都必须返回；只要某个组件没有出现在“当前启用组件”里，就绝对不要输出它。
 必须输出结构化 JSON，字段为：
 {
   "title": "string",
@@ -211,7 +269,8 @@ function createSystemPrompt(
     {"id":"string","kind":"classroom_session","title":"string","phase":"diagnose|teach|practice|assess|adjust","phaseLabel":"string","objective":"string","learnerState":"string","teacherDirective":"string","mastery":"unknown|emerging|developing|secure","focusPoints":["string"],"suggestedActions":[{"id":"string","label":"string","instruction":"string"}],"progressMode":"sequential","currentStageId":"string","currentStageIndex":1,"stages":[{"id":"string","title":"string","kind":"bridge|teach|practice|review_choice|assess|summary","order":1,"objective":"string","teacherScript":"string","itemIds":["string"],"boardTitle":"string","checkpoint":"string","decisionPrompt":"string","actions":[{"id":"string","label":"string","instruction":"string"}],"onCorrectInstruction":"string","onIncorrectInstruction":"string","onProgressInstruction":"string"}]},
     {"id":"string","kind":"text","role":"problem_understanding","title":"string","content":"string"},
     {"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","type":"definition","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}},
-    {"id":"string","kind":"function_plotter","title":"string","prompt":"string","config":{"functions":[{"id":"string","expr":"string","color":"#2563eb","lineWidth":3,"lineStyle":"solid","visible":true,"label":"string"}],"xRange":[-6,6],"yRange":[-6,8],"showGrid":true,"showLegend":true,"showIntercepts":true,"showVertex":true,"showVertexCoordinates":true,"showAxisOfSymmetry":true,"showRoots":true,"showSamplePoints":false,"sampleDensity":12,"showDomainMask":false,"showRangeHint":true}},
+    {"id":"string","kind":"function_plotter","title":"string","prompt":"string","config":{"functions":[{"id":"f","expr":"a*(x-h)^2+k","color":"#2563eb","lineWidth":3,"lineStyle":"solid","visible":true,"label":"f(x)"}],"xRange":[-6,6],"yRange":[-6,8],"showGrid":true,"showLegend":true,"showIntercepts":true,"showVertex":true,"showVertexCoordinates":true,"showAxisOfSymmetry":true,"showRoots":true,"showSamplePoints":false,"sampleDensity":12,"showDomainMask":false,"showRangeHint":true,"interactivePoints":[],"linkedSliders":[{"sliderId":"a","targetId":"a"},{"sliderId":"h","targetId":"h"},{"sliderId":"k","targetId":"k"}],"referenceLines":[],"shadedRegions":[],"comparison":null}},
+    {"id":"string","kind":"parameter_slider_group","title":"string","prompt":"string","config":{"sliders":[{"id":"a","label":"参数 a","value":1,"hint":"调节开口方向和伸缩","locked":false},{"id":"h","label":"参数 h","value":0,"hint":"调节顶点横向位置","locked":false},{"id":"k","label":"参数 k","value":0,"hint":"调节顶点纵向位置","locked":false}],"min":-5,"max":5,"step":0.5,"defaultValue":0,"showValue":true,"formatValue":"0.0","layout":"horizontal","bindTargets":["f"]}},
     {"id":"string","kind":"geometry_lab","title":"string","prompt":"string","variant":"triangle_lab","config":{"vertices":[{"x":-4,"y":-1},{"x":0,"y":4},{"x":4,"y":-1}],"showSideLengths":true,"showAngles":true,"showArea":true,"showPerimeter":true,"showAltitude":false,"showMedian":true,"showAngleBisector":false,"showCircumcenter":false,"showIncenter":true,"showCentroid":true,"showOrthocenter":false,"title":"string"}},
     {"id":"string","kind":"single_choice_question","title":"string","prompt":"string","definition":{"id":"string","type":"single_choice_question","stem":"string","question":"string","options":[{"id":"string","label":"A","text":"string"}],"correctOptionId":"string","shuffleOptions":false,"displayMode":"list","feedback":"string","maxAttempts":2}},
     {"id":"string","kind":"formula_input_question","title":"string","prompt":"string","definition":{"id":"string","type":"formula_input_question","stem":"string","expectedExpression":"string","equivalenceRules":["string"],"showStructureHint":true,"allowSymbolPalette":true,"maxAttempts":2}},
@@ -221,9 +280,9 @@ function createSystemPrompt(
 }
 规则：
 1. 你是课堂老师，不是聊天助手。必须先输出 1 个 classroom_session item，用它决定整节课的阶段脚本、当前阶段、正误分支和下一步动作。
-2. 至少输出 6 个 items，必须包含 classroom_session、teaching_assist、至少 1 个练习题组件、至少 1 个自研可视化组件、以及 1 个总结/评估文本。
-3. 函数、坐标、变化趋势题优先用 function_plotter；几何关系题优先用 geometry_lab。可以二选一，也可以同时返回，但绝不能输出 geogebra。
-4. stages 必须表达“循序渐进”的教学链路。当前阶段只允许露出真正需要看到的 2 到 4 个 items，其余阶段只作为计划保存在 stages 中，不要把整节课的内容一次性平铺出来。
+2. 至少输出 6 个 items，必须包含 classroom_session、至少 1 个已启用的教学组件，以及 1 个总结/评估文本。每个 stage 可以同时包含 1 个主组件和 1 到 4 个辅助组件，数量由你根据教学需要自主决定，不能默认每个板块只有 1 个组件。
+3. 只有函数、坐标、变化趋势题才优先用 function_plotter；只有几何关系题才优先用 geometry_lab；方程、应用题、代数推理题可以不返回图板，而是让公式作答、教学提示或阶段性检查题成为主教学组件。绝不能为了凑组件硬塞图板，也绝不能输出未启用组件或 geogebra。
+4. stages 必须表达“循序渐进”的教学链路。当前阶段通常展示 3 到 8 个 items，可以同时包含图板、滑块、题目、知识卡、文字讲解与对比说明；其余阶段保存在 stages 中，不要把整节课的所有内容一次性平铺出来。
 5. 每个 stage.itemIds 必须只引用本次 items 中真实存在的 item.id。前端会只渲染 currentStageId 对应的那些内容。
 6. 课堂可以先回到前置知识再回主线。例如讲二次函数时，你可以先用一次函数作引入，再出几道检查题；如果学生没掌握，要先生成 review_choice 阶段，询问是否回去复习一次函数，并提供“是/否”两种 actions。
 7. 练习题必须紧扣当前课堂阶段：诊断阶段更偏识别理解，练习阶段更偏独立作答，评估阶段要根据前文暴露的问题做针对性检查。
@@ -232,14 +291,19 @@ function createSystemPrompt(
 10. learnerState 必须明确写出学生当前最可能的掌握状态或薄弱点。
 11. 如果是追问或继续课堂，必须结合已有 items 决定下一阶段，而不是重新从头上一整节课。
 12. 当前阶段一旦推进到下一阶段，就默认隐藏上一阶段的主体内容，不要在新阶段重复平铺旧内容。
-13. 语言风格像老师，清晰、可执行、能推动课堂继续向前。
+13. 当题目涉及参数变化、顶点平移、斜率截距、原函数与导函数对比、函数族观察时，如果 function_plotter 和 parameter_slider_group 都已启用，必须优先把它们组合使用；滑块不能孤立出现，必须明确绑定到图板中的表达式参数。
+14. 允许一个 stage 同时展示“原函数 + 导函数”“函数图像 + 顶点式/一般式说明”“图像 + 题目 + 知识卡”等组合。你要主动决定组件种类和数量，而不是把决定权交给前端。
+15. 组件支持 TeachingCommand / TeachingEvent 指令体系。虽然本轮只输出课堂 JSON，但你在选组件时要考虑它们后续可被高亮、比较、调参、提示、追踪与复盘。
+16. 语言风格像老师，清晰、可执行、能推动课堂继续向前。
+${classroomComponentSkillPrompt}
 `.trim()
     }
 
     return `
 你是知其文的课堂模式 AI 教师。
 你要围绕“诊断 -> 讲解 -> 练习 -> 评估 -> 调整”组织一节可继续推进的语文课堂。
-课堂模式必须优先使用自研组件 single_choice_question 与 teaching_assist，可按需要补 source_reference、task_understanding、analysis_explanation、standard_answer、method_summary。
+课堂模式只能从当前启用的教学组件中选用组件，不能输出未启用组件。
+下面 items 里的组件结构只是示例模板，不代表都必须返回；只要某个组件没有出现在“当前启用组件”里，就绝对不要输出它。
 必须输出结构化 JSON，字段为：
 {
   "title": "string",
@@ -257,15 +321,17 @@ function createSystemPrompt(
 }
 规则：
 1. 你是课堂老师，不是聊天助手。必须先输出 1 个 classroom_session item，用它决定阶段脚本、当前阶段、正误分支和下一步动作。
-2. 至少输出 6 个 items，必须包含 classroom_session、source_reference、teaching_assist、single_choice_question。
-3. stages 必须表达“循序渐进”的教学链路。当前阶段只允许露出真正需要看到的内容，不要把整节课一次性平铺出来。
+2. 至少输出 6 个 items，必须包含 classroom_session、至少 1 个已启用的教学组件。
+3. stages 必须表达“循序渐进”的教学链路。当前阶段可以同时展示题意拆解、原文依据、教学提示、小测与补充说明，不要默认每个板块只有 1 个组件。
 4. 每个 stage.itemIds 必须只引用本次 items 中真实存在的 item.id。前端会只渲染 currentStageId 对应的那些内容。
 5. 讲解阶段强调“题意 -> 依据 -> 分析 -> 表达”，练习/评估阶段的小测要围绕依据定位、表达作用或答题方法。
 6. 当学生在某一步答错时，要优先考虑先回到上一个薄弱环节，并提供明确的 stage.actions，让学生决定是“回顾前置知识”还是“继续当前主线补讲”。
 7. suggestedActions 必须是学生下一步可以直接执行的课堂动作，例如“继续定位依据”“再来一道小测”“开始评估”“重写规范答案”。
 8. 如果是追问或继续课堂，必须承接已有内容决定下一阶段，不要重新从头生成。
 9. 当前阶段一旦推进到下一阶段，就默认隐藏上一阶段主体内容，不要重新平铺旧内容。
-10. 语言风格清晰、规范、像课堂老师即时带学。
+10. 组件支持 TeachingCommand / TeachingEvent 指令体系。虽然本轮只输出课堂 JSON，但你在选用当前已启用组件时，要考虑后续可被定位、标注、提示、回放和复盘。
+11. 语言风格清晰、规范、像课堂老师即时带学。
+${classroomComponentSkillPrompt}
 `.trim()
   }
 
@@ -421,21 +487,134 @@ function createMockResponse(
   }
 }
 
+type MockShuTopic = 'quadratic' | 'linear' | 'equation' | 'geometry' | 'generic'
+
+type MockShuScenario = {
+  topic: MockShuTopic
+  seed: string
+  displayName: string
+  focus: string
+  summary: string
+  visualMode: 'function' | 'geometry' | 'none'
+}
+
+function extractMockSeed(input: AskStreamRequest | FollowupRequest): string {
+  const primary = 'instruction' in input
+    ? [input.instruction, input.classroomInteraction?.itemTitle, input.classroomInteraction?.feedback]
+        .filter(Boolean)
+        .join('\n')
+    : input.question
+  const source = 'sourceText' in input && input.sourceText ? input.sourceText : ''
+  const context =
+    'context' in input
+      ? input.context.items.map((item) => itemTextPreview(item)).filter(Boolean).join('\n')
+      : ''
+  return [primary, source, context].filter(Boolean).join('\n')
+}
+
+function analyzeMockShuScenario(seed: string): MockShuScenario {
+  const normalized = seed.toLowerCase()
+
+  if (/三角形|几何|圆|边长|角度|夹角|直角|锐角|钝角|全等|相似|辅助线|平行四边形|梯形|面积|周长/.test(normalized)) {
+    return {
+      topic: 'geometry',
+      seed,
+      displayName: '几何关系',
+      focus: '先看图形关系，再决定辅助线或推理顺序。',
+      summary: '围绕图形关系、辅助线和推理链条组织讲解。',
+      visualMode: 'geometry',
+    }
+  }
+
+  if (/方程|解方程|因式分解|根|解集|不等式/.test(normalized)) {
+    return {
+      topic: 'equation',
+      seed,
+      displayName: '方程求解',
+      focus: '先判断结构，再选择合适的求解步骤与验证方式。',
+      summary: '围绕结构识别、求解步骤和代回验证组织讲解。',
+      visualMode: 'none',
+    }
+  }
+
+  if (/二次函数|抛物线|顶点|对称轴|最值|开口/.test(normalized)) {
+    return {
+      topic: 'quadratic',
+      seed,
+      displayName: '二次函数',
+      focus: '先看函数式与图像对应，再定位顶点、对称轴和最值。',
+      summary: '围绕函数关系、图像观察和式图互证组织讲解。',
+      visualMode: 'function',
+    }
+  }
+
+  if (/一次函数|正比例|反比例|斜率|截距|直线|函数/.test(normalized)) {
+    return {
+      topic: 'linear',
+      seed,
+      displayName: '函数关系',
+      focus: '先看解析式，再理解图像里的变化趋势与关键点。',
+      summary: '围绕函数解析式、图像变化和关键点判断组织讲解。',
+      visualMode: 'function',
+    }
+  }
+
+  return {
+    topic: 'generic',
+    seed,
+    displayName: '数学问题',
+    focus: '先拆清条件和目标，再决定用代数、图形还是推理推进。',
+    summary: '围绕题目理解、核心关系、步骤推进与验证复盘组织讲解。',
+    visualMode: 'none',
+  }
+}
+
 function createMockShuItems(input: AskStreamRequest | FollowupRequest): ContentItem[] {
-  const seed = 'instruction' in input ? input.instruction : input.question
+  const scenario = analyzeMockShuScenario(extractMockSeed(input))
+  const seed = scenario.seed
 
   if (extractTeachingMode(input) === 'classroom') {
-    return createMockShuClassroomItems(seed, input)
+    return createMockShuClassroomItems(scenario, input)
   }
 
   if (isOutlineDraftRequest(input)) {
+    const outlineSections =
+      scenario.topic === 'geometry'
+        ? [
+            { id: crypto.randomUUID(), title: '图形关系', summary: '先确认已知边角关系和目标结论，明确图中哪些量最关键。' },
+            { id: crypto.randomUUID(), title: '辅助线计划', summary: '判断是否需要作中线、高线、角平分线或构造全等/相似。' },
+            { id: crypto.randomUUID(), title: '推理步骤', summary: '按“观察 -> 构造 -> 证明 -> 回扣结论”的顺序推进。' },
+            { id: crypto.randomUUID(), title: '验证复盘', summary: '最后检查每一步依据是否完整，并总结同类几何题入口。' },
+          ]
+        : scenario.topic === 'equation'
+          ? [
+              { id: crypto.randomUUID(), title: '结构识别', summary: '先判断方程类型和最合适的求解方法。' },
+              { id: crypto.randomUUID(), title: '求解步骤', summary: '按移项、变形、分解或公式法逐步推进，不跳步。' },
+              { id: crypto.randomUUID(), title: '结果验证', summary: '把结果代回原式，确认没有增根漏根。' },
+              { id: crypto.randomUUID(), title: '方法总结', summary: '沉淀这类方程的判断入口和常见易错点。' },
+            ]
+          : scenario.topic === 'quadratic'
+            ? [
+                { id: crypto.randomUUID(), title: '题目理解', summary: '先识别已知函数、目标量和最值/顶点/对称轴之间的关系。' },
+                { id: crypto.randomUUID(), title: '关键关系', summary: '把二次函数写成顶点式或配方法，明确 a、h、k 各自控制什么。' },
+                { id: crypto.randomUUID(), title: '图形计划', summary: '准备函数图板观察顶点、对称轴、零点与开口变化。' },
+                { id: crypto.randomUUID(), title: '分步推导', summary: '按“读题 -> 变形 -> 观察 -> 推导 -> 结论”的顺序展开。' },
+                { id: crypto.randomUUID(), title: '验证复盘', summary: '最后用代入和图像双重验证，并总结同类题判断方法。' },
+              ]
+            : [
+                { id: crypto.randomUUID(), title: '题目理解', summary: '先抽出条件、目标和最关键的数学关系。' },
+                { id: crypto.randomUUID(), title: '核心关系', summary: '明确式子、图像或数量关系之间的对应。' },
+                { id: crypto.randomUUID(), title: '步骤安排', summary: '按由浅入深的顺序组织推导或计算。' },
+                { id: crypto.randomUUID(), title: '验证复盘', summary: '最后核对结果并总结同类题的通用抓手。' },
+              ]
+
     return [
       {
         id: crypto.randomUUID(),
         kind: 'text',
         role: 'problem_understanding',
         title: '题目理解',
-        content: `我先把这道题拆成可确认的大纲，确保图形计划、推导顺序和验证环节都清楚。当前重点：${seed}`,
+        content: `我先把这道题拆成可确认的大纲，确保当前问题按真实题型组织，不会套固定模板。当前重点：${seed}`,
       },
       {
         id: crypto.randomUUID(),
@@ -445,17 +624,55 @@ function createMockShuItems(input: AskStreamRequest | FollowupRequest): ContentI
         summary: '先确认解题框架与图形方案，再展开正式讲解。',
         confirmLabel: '确认大纲后生成正式讲解',
         mermaid:
-          'mindmap\n  root((数学讲解大纲))\n    题目理解\n    关键关系\n    图形计划\n    分步推导\n    验证复盘',
-        sections: [
-          { id: crypto.randomUUID(), title: '题目理解', summary: '先识别已知函数、目标量和最值/顶点/对称轴之间的关系。' },
-          { id: crypto.randomUUID(), title: '关键关系', summary: '把二次函数写成顶点式或配方法，明确 a、h、k 各自控制什么。' },
-          { id: crypto.randomUUID(), title: '图形计划', summary: '准备 2 个 GeoGebra：一个主图展示顶点与对称轴，一个参数图展示 a、h、k 变化。' },
-          { id: crypto.randomUUID(), title: '分步推导', summary: '按“读题 -> 变形 -> 观察 -> 推导 -> 结论”的顺序展开，避免一步到位。' },
-          { id: crypto.randomUUID(), title: '验证复盘', summary: '最后用代入和图像双重验证，并总结遇到同类题的判断方法。' },
-        ],
+          `mindmap\n  root((数学讲解大纲))\n    ${outlineSections.map((section) => section.title).join('\n    ')}`,
+        sections: outlineSections,
       },
     ]
   }
+
+  const visualItem =
+    scenario.visualMode === 'function'
+      ? ([
+          {
+            id: crypto.randomUUID(),
+            kind: 'geogebra' as const,
+            title: scenario.topic === 'quadratic' ? '函数图形观察' : '函数变化观察',
+            caption:
+              scenario.topic === 'quadratic'
+                ? '可以调节参数并观察顶点、对称轴和零点变化。'
+                : '可以观察解析式、斜率和图像位置之间的对应关系。',
+            intent:
+              scenario.topic === 'quadratic'
+                ? '用函数本体、滑动条和关键点帮助理解二次函数图像性质。'
+                : '用直线和关键点帮助理解解析式与图像之间的对应关系。',
+            script:
+              scenario.topic === 'quadratic'
+                ? [
+                    'a = Slider(0.5, 2, 0.1, 1, 160, false, true, false, false)',
+                    'SetValue(a, 1)',
+                    'h = Slider(-3, 3, 0.1, 1, 160, false, true, false, false)',
+                    'SetValue(h, 2)',
+                    'k = Slider(-3, 3, 0.1, 1, 160, false, true, false, false)',
+                    'SetValue(k, -1)',
+                    'f(x) = a * (x - h)^2 + k',
+                    'V = (h, k)',
+                    'd: x = h',
+                    'Text("观察顶点、对称轴和开口如何随参数变化", (-6, 6))',
+                  ].join('\n')
+                : [
+                    'k = Slider(-3, 3, 0.1, 1, 160, false, true, false, false)',
+                    'SetValue(k, 2)',
+                    'b = Slider(-3, 3, 0.1, 1, 160, false, true, false, false)',
+                    'SetValue(b, 1)',
+                    'f(x) = k * x + b',
+                    'A = (0, b)',
+                    'B = (1, k + b)',
+                    'Text("观察斜率和截距怎样影响直线位置", (-6, 6))',
+                  ].join('\n'),
+            validation: { status: 'pending', attempts: 0 },
+          },
+        ] satisfies ContentItem[])
+      : []
 
   return [
     {
@@ -466,13 +683,22 @@ function createMockShuItems(input: AskStreamRequest | FollowupRequest): ContentI
       summary: '按确认后的框架生成正式讲解。',
       confirmLabel: '已确认',
       mermaid:
-        'mindmap\n  root((数学正式讲解))\n    题目理解\n    图形直观\n    参数变化\n    分步推导\n    验证总结',
+        scenario.topic === 'geometry'
+          ? 'mindmap\n  root((几何正式讲解))\n    图形关系\n    辅助线判断\n    推理展开\n    结论验证'
+          : scenario.topic === 'equation'
+            ? 'mindmap\n  root((方程正式讲解))\n    结构识别\n    求解步骤\n    代回验证\n    方法总结'
+            : 'mindmap\n  root((数学正式讲解))\n    题目理解\n    关键关系\n    图形或结构观察\n    分步推导\n    验证总结',
       sections: [
-        { id: crypto.randomUUID(), title: '题目理解', summary: '明确题目考查顶点、对称轴与最值。' },
-        { id: crypto.randomUUID(), title: '图形直观', summary: '用主图先看清顶点和对称轴位置。' },
-        { id: crypto.randomUUID(), title: '参数变化', summary: '再用参数图观察开口、平移和坐标变化。' },
-        { id: crypto.randomUUID(), title: '分步推导', summary: '把代数推导和图像观察并排讲清楚。' },
-        { id: crypto.randomUUID(), title: '验证总结', summary: '通过代入和图像双重验证，沉淀同类题方法。' },
+        scenario.topic === 'geometry'
+          ? { id: crypto.randomUUID(), title: '图形关系', summary: '先判断已知边角和目标结论之间的关联。' }
+          : { id: crypto.randomUUID(), title: '题目理解', summary: `围绕“${scenario.displayName}”明确已知、目标和关键关系。` },
+        scenario.topic === 'geometry'
+          ? { id: crypto.randomUUID(), title: '辅助线判断', summary: '根据图形结构决定是否需要作辅助线。' }
+          : scenario.topic === 'equation'
+            ? { id: crypto.randomUUID(), title: '结构识别', summary: '先判断方程结构，再选择合适求解方法。' }
+            : { id: crypto.randomUUID(), title: '关键关系', summary: scenario.focus },
+        { id: crypto.randomUUID(), title: '分步推导', summary: '把观察、变形、推导和结论按顺序讲清楚。' },
+        { id: crypto.randomUUID(), title: '验证总结', summary: '通过代回、图形或逻辑核对完成验证，并总结通法。' },
       ],
     },
     {
@@ -482,39 +708,18 @@ function createMockShuItems(input: AskStreamRequest | FollowupRequest): ContentI
       title: '题目理解',
       content: `这道题的核心是先看清已知条件，再判断最适合的数学关系。当前请求重点：${seed}`,
     },
-    {
-      id: crypto.randomUUID(),
-      kind: 'geogebra',
-      title: '图形直观',
-      caption: '可以调节滑动条、拖动曲线上的点，并通过布尔开关切换对称轴显示，观察二次函数图像变化。',
-      intent: '用函数本体、滑动条、曲线上可拖点和显示控制共同展示二次函数的开口、顶点和对称轴变化。',
-      script: [
-        'a = Slider(0.5, 2, 0.1, 1, 160, false, true, false, false)',
-        'SetValue(a, 1)',
-        'SetCaption(a, "开口大小")',
-        'h = Slider(-3, 3, 0.1, 1, 160, false, true, false, false)',
-        'SetValue(h, 2)',
-        'SetCaption(h, "顶点横坐标")',
-        'k = Slider(-3, 3, 0.1, 1, 160, false, true, false, false)',
-        'SetValue(k, -1)',
-        'SetCaption(k, "顶点纵坐标")',
-        'f(x) = a * (x - h)^2 + k',
-        'V = (h, k)',
-        'd: x = h',
-        'P = Point(f)',
-        'showAxis = true',
-        'SetCaption(showAxis, "显示对称轴")',
-        'SetConditionToShowObject(d, showAxis)',
-        'Text("调节 a、h、k，或拖动曲线上的点 P，观察抛物线与对称轴变化", (-6, 6))',
-      ].join('\n'),
-      validation: { status: 'pending', attempts: 0 },
-    },
+    ...visualItem,
     {
       id: crypto.randomUUID(),
       kind: 'text',
       role: 'strategy_analysis',
       title: '思路分析',
-      content: '先抽出变量关系，再把代数计算和图形理解放到同一条讲解链路中。',
+      content:
+        scenario.topic === 'geometry'
+          ? '先从图形中抓住稳定关系，再决定辅助线和证明顺序，不要一上来就机械套结论。'
+          : scenario.topic === 'equation'
+            ? '先判断结构，再选方法，最后代回验证，避免只顾求解不检查。'
+            : '先抽出变量关系，再把代数计算和图形理解放到同一条讲解链路中。',
     },
     {
       id: crypto.randomUUID(),
@@ -667,7 +872,22 @@ function createMockWenItems(input: AskStreamRequest | FollowupRequest): ContentI
 }
 
 function deriveClassroomPhase(input: AskStreamRequest | FollowupRequest): ClassroomPhase {
-  const seed = ('instruction' in input ? input.instruction : input.question).toLowerCase()
+  const transitionPlan = resolveClassroomTransitionPlan(input)
+  if (transitionPlan) {
+    return transitionPlan.phase
+  }
+
+  if ('classroomInteraction' in input && input.classroomInteraction) {
+    if (input.classroomInteraction.outcome === 'incorrect') {
+      return 'adjust'
+    }
+    if (input.classroomInteraction.outcome === 'correct') {
+      return 'practice'
+    }
+    return getExistingClassroomSession(input)?.phase ?? 'teach'
+  }
+
+  const seed = ('instruction' in input ? input.instruction ?? '' : input.question).toLowerCase()
 
   if (seed.includes('评估') || seed.includes('检测') || seed.includes('批改')) {
     return 'assess'
@@ -713,6 +933,227 @@ function mapClassroomPhaseToStageKind(phase: ClassroomPhase): ClassroomStage['ki
     default:
       return 'bridge'
   }
+}
+
+function mapStageKindToPhase(kind: ClassroomStage['kind'] | undefined): ClassroomPhase {
+  switch (kind) {
+    case 'bridge':
+      return 'diagnose'
+    case 'teach':
+      return 'teach'
+    case 'practice':
+      return 'practice'
+    case 'assess':
+    case 'summary':
+      return 'assess'
+    case 'review_choice':
+      return 'adjust'
+    default:
+      return 'teach'
+  }
+}
+
+function getClassroomInteraction(input: AskStreamRequest | FollowupRequest): ClassroomInteraction | undefined {
+  return 'classroomInteraction' in input ? input.classroomInteraction : undefined
+}
+
+function getCurrentSessionStage(session: ClassroomSessionContentItem | undefined) {
+  if (!session) {
+    return undefined
+  }
+
+  return (
+    session.stages.find((stage) => stage.id === session.currentStageId) ??
+    session.stages[Math.max(session.currentStageIndex - 1, 0)] ??
+    session.stages[0]
+  )
+}
+
+function findNearestStageByKind(
+  stages: ClassroomStage[],
+  kind: ClassroomStage['kind'],
+  preferredOrder?: number,
+) {
+  const orderedStages = [...stages].sort((left, right) => left.order - right.order)
+  const exactMatch = orderedStages.find(
+    (stage) => stage.kind === kind && (preferredOrder == null || stage.order === preferredOrder),
+  )
+  if (exactMatch) {
+    return exactMatch
+  }
+
+  const kindMatches = orderedStages.filter((stage) => stage.kind === kind)
+  if (!kindMatches.length) {
+    return undefined
+  }
+
+  if (preferredOrder == null) {
+    return kindMatches[0]
+  }
+
+  return kindMatches.reduce((best, stage) =>
+    Math.abs(stage.order - preferredOrder) < Math.abs(best.order - preferredOrder) ? stage : best,
+  )
+}
+
+function findNextStage(stages: ClassroomStage[], currentOrder: number, offset = 1) {
+  return [...stages]
+    .sort((left, right) => left.order - right.order)
+    .find((stage) => stage.order >= currentOrder + offset)
+}
+
+function inferPhaseFromInstruction(instruction: string, fallback: ClassroomPhase): ClassroomPhase {
+  const normalized = instruction.toLowerCase()
+
+  if (/评估|检测|批改|收口|总结/.test(normalized)) {
+    return 'assess'
+  }
+  if (/练习|做题|小测|再来一题|独立作答/.test(normalized)) {
+    return 'practice'
+  }
+  if (/补讲|回顾|复习|重讲|重新讲|回到/.test(normalized)) {
+    return 'adjust'
+  }
+  if (/继续讲|讲解|解释|主线/.test(normalized)) {
+    return 'teach'
+  }
+
+  return fallback
+}
+
+function buildClassroomTransitionContext(
+  input: AskStreamRequest | FollowupRequest,
+  transitionPlan: ClassroomTransitionPlan | null,
+) {
+  if (!('context' in input)) {
+    return ''
+  }
+
+  const session = getExistingClassroomSession(input)
+  const currentStage = getCurrentSessionStage(session)
+  if (!session) {
+    return ''
+  }
+
+  return [
+    '上一轮课堂状态：',
+    JSON.stringify(
+      {
+        phase: session.phase,
+        phaseLabel: session.phaseLabel,
+        currentStageId: session.currentStageId,
+        currentStageTitle: currentStage?.title,
+        currentStageKind: currentStage?.kind,
+        currentStageOrder: currentStage?.order,
+        mastery: session.mastery,
+        learnerState: session.learnerState,
+        suggestedActions: session.suggestedActions.map((action) => action.label),
+      },
+      null,
+      2,
+    ),
+    transitionPlan
+      ? `建议的阶段推进：\n${JSON.stringify(transitionPlan, null, 2)}`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
+function resolveClassroomTransitionPlan(
+  input: AskStreamRequest | FollowupRequest,
+): ClassroomTransitionPlan | null {
+  const session = getExistingClassroomSession(input)
+  if (!session) {
+    return null
+  }
+
+  const currentStage = getCurrentSessionStage(session)
+  const interaction = getClassroomInteraction(input)
+  if (interaction) {
+    if (interaction.outcome === 'correct') {
+      const nextStage = findNextStage(session.stages, currentStage?.order ?? session.currentStageIndex, 1)
+      return {
+        phase: mapStageKindToPhase(nextStage?.kind ?? currentStage?.kind),
+        targetStageId: nextStage?.id,
+        targetStageOrder: nextStage?.order,
+        targetStageKind: nextStage?.kind ?? currentStage?.kind,
+        transitionInstruction: currentStage?.onCorrectInstruction,
+        learnerState: '学生刚通过当前检查，可以进入下一步并提高任务完整度。',
+        teacherDirective: nextStage?.teacherScript ?? session.teacherDirective,
+        mastery: session.mastery === 'secure' ? 'secure' : 'developing',
+      }
+    }
+
+    if (interaction.outcome === 'incorrect') {
+      const reviewStage =
+        findNearestStageByKind(session.stages, 'review_choice', currentStage?.order) ??
+        findNearestStageByKind(session.stages, 'teach', currentStage?.order) ??
+        findNearestStageByKind(session.stages, 'bridge', currentStage?.order) ??
+        currentStage
+      return {
+        phase: 'adjust',
+        targetStageId: reviewStage?.id,
+        targetStageOrder: reviewStage?.order,
+        targetStageKind: reviewStage?.kind ?? 'review_choice',
+        transitionInstruction: currentStage?.onIncorrectInstruction,
+        learnerState: '学生在当前检查里暴露出薄弱点，需要先回到更小一步补讲再继续。',
+        teacherDirective: reviewStage?.teacherScript ?? session.teacherDirective,
+        mastery: 'emerging',
+      }
+    }
+
+    return {
+      phase: mapStageKindToPhase(currentStage?.kind),
+      targetStageId: currentStage?.id,
+      targetStageOrder: currentStage?.order,
+      targetStageKind: currentStage?.kind,
+      transitionInstruction: currentStage?.onProgressInstruction,
+      learnerState: '学生正在当前课堂阶段内继续探索，需要保留上下文并维持当前任务。',
+      teacherDirective: currentStage?.teacherScript ?? session.teacherDirective,
+      mastery: session.mastery,
+    }
+  }
+
+  if (!('instruction' in input)) {
+    return null
+  }
+
+  const phase = inferPhaseFromInstruction(input.instruction ?? '', session.phase)
+  const targetStageKind = mapClassroomPhaseToStageKind(phase)
+  const targetStage =
+    findNearestStageByKind(session.stages, targetStageKind, currentStage?.order) ??
+    (phase === 'teach' ? findNextStage(session.stages, currentStage?.order ?? session.currentStageIndex, 1) : undefined) ??
+    currentStage
+
+  return {
+    phase,
+    targetStageId: targetStage?.id,
+    targetStageOrder: targetStage?.order,
+    targetStageKind: targetStage?.kind ?? targetStageKind,
+    learnerState: session.learnerState,
+    teacherDirective: targetStage?.teacherScript ?? session.teacherDirective,
+    mastery: session.mastery,
+  }
+}
+
+function pickStageForTransition(
+  stages: ClassroomStage[],
+  transitionPlan: ClassroomTransitionPlan | null,
+  fallbackStage: ClassroomStage | undefined,
+) {
+  if (!transitionPlan) {
+    return fallbackStage
+  }
+
+  return (
+    stages.find((stage) => stage.id === transitionPlan.targetStageId) ??
+    stages.find((stage) => stage.order === transitionPlan.targetStageOrder) ??
+    (transitionPlan.targetStageKind
+      ? findNearestStageByKind(stages, transitionPlan.targetStageKind, transitionPlan.targetStageOrder)
+      : undefined) ??
+    fallbackStage
+  )
 }
 
 function createClassroomSuggestedActions(phase: ClassroomPhase, subject: Subject) {
@@ -790,11 +1231,26 @@ function createMockClassroomSessionItem(
   input: AskStreamRequest | FollowupRequest,
   stages: ClassroomStage[],
 ): ClassroomSessionContentItem {
-  const phase = deriveClassroomPhase(input)
+  const transitionPlan = resolveClassroomTransitionPlan(input)
+  const phase = transitionPlan?.phase ?? deriveClassroomPhase(input)
+  const previousSession = getExistingClassroomSession(input)
+  const previousStage = previousSession
+    ? previousSession.stages.find((stage) => stage.id === previousSession.currentStageId)
+    : undefined
+  const interaction = getClassroomInteraction(input)
   const currentStage =
-    stages.find((stage) => stage.kind === mapClassroomPhaseToStageKind(phase)) ??
-    stages[Math.min(Math.max(stages.length - 1, 0), 1)] ??
-    stages[0]
+    pickStageForTransition(
+      stages,
+      transitionPlan,
+      interaction
+        ? interaction.outcome === 'correct'
+      ? stages.find((stage) => stage.order > (previousStage?.order ?? previousSession?.currentStageIndex ?? 0)) ?? stages.at(-1)
+      : stages.find((stage) => stage.order === (previousStage?.order ?? previousSession?.currentStageIndex)) ??
+        stages.find((stage) => stage.kind === mapClassroomPhaseToStageKind(phase))
+    : stages.find((stage) => stage.kind === mapClassroomPhaseToStageKind(phase)) ??
+      stages[Math.min(Math.max(stages.length - 1, 0), 1)] ??
+      stages[0],
+    ) ?? stages[0]
 
   return {
     id: `classroom-session-${crypto.randomUUID()}`,
@@ -807,7 +1263,8 @@ function createMockClassroomSessionItem(
         ? '先判断你对当前知识点的理解状态，再用自研图板和题目组件推进讲解、练习和评估。'
         : '先判断你对题意、依据和表达的掌握状态，再推进讲解、小测、评估与调整。',
     learnerState:
-      phase === 'diagnose'
+      transitionPlan?.learnerState ??
+      (phase === 'diagnose'
         ? '目前先用一小步诊断来判断你是概念不稳，还是步骤容易断。'
         : phase === 'teach'
           ? '你已经进入讲解阶段，当前需要把关键关系或答题路径真正讲透。'
@@ -815,12 +1272,23 @@ function createMockClassroomSessionItem(
             ? '你已经进入练习阶段，重点看能不能独立完成当前课堂任务。'
             : phase === 'assess'
               ? '当前进入评估阶段，要定位真正掌握与仍然含混的地方。'
-              : '当前进入调整阶段，需要根据刚暴露的问题补讲和定向训练。',
+              : '当前进入调整阶段，需要根据刚暴露的问题补讲和定向训练。'),
     teacherDirective:
-      subject === 'shu'
+      transitionPlan?.teacherDirective ??
+      (subject === 'shu'
         ? '先盯住当前最关键的关系，不要急着跳步骤；看懂后马上做一题检查。'
-        : '先把依据找准，再组织表达；不要先背答案，要先理解答题路线。',
-    mastery: phase === 'assess' ? 'developing' : phase === 'adjust' ? 'emerging' : 'unknown',
+        : '先把依据找准，再组织表达；不要先背答案，要先理解答题路线。'),
+    mastery:
+      transitionPlan?.mastery ??
+      (interaction?.outcome === 'correct'
+        ? 'developing'
+        : interaction?.outcome === 'incorrect'
+          ? 'emerging'
+          : phase === 'assess'
+            ? 'developing'
+            : phase === 'adjust'
+              ? 'emerging'
+              : previousSession?.mastery ?? 'unknown'),
     focusPoints:
       subject === 'shu'
         ? ['先判断核心关系有没有抓住', '再把图板观察和代数步骤连起来', '最后用练习和评估收口']
@@ -835,67 +1303,176 @@ function createMockClassroomSessionItem(
   }
 }
 
+function getExistingClassroomSession(input: AskStreamRequest | FollowupRequest) {
+  if (!('context' in input)) {
+    return undefined
+  }
+
+  return input.context.items.find(
+    (item): item is ClassroomSessionContentItem => item.kind === 'classroom_session',
+  )
+}
+
 function createMockShuClassroomItems(
-  seed: string,
+  scenario: MockShuScenario,
   input: AskStreamRequest | FollowupRequest,
 ): ContentItem[] {
+  const seed = scenario.seed
   const introTextId = crypto.randomUUID()
-  const teachingAssist = createMockTeachingAssistItem('shu', 'linear_intro')
-  const functionPlotter = createMockFunctionPlotterItem('linear_intro')
-  const quadraticPlotter = createMockFunctionPlotterItem('quadratic')
-  const formulaQuestion = createMockFormulaInputQuestionItem()
-  const choiceQuestion = createMockSingleChoiceItem(
-    'math-classroom-check',
-    '课堂快测',
-    '先用一道小测判断你是否掌握了一次函数最关键的前置知识。',
-    '一次函数 y = kx + b 中，k 最直接决定的是：',
-    [
-      { id: 'a', label: 'A', text: '直线的倾斜方向和变化快慢' },
-      { id: 'b', label: 'B', text: '抛物线的顶点位置' },
-      { id: 'c', label: 'C', text: '函数的开口方向' },
-      { id: 'd', label: 'D', text: '二次项系数的符号' },
-    ],
-    'a',
-    '进入二次函数之前，要先稳住一次函数里“斜率决定增减和倾斜方向”的基本感觉。',
-  )
+  const companionTextId = crypto.randomUUID()
+  const teachingAssist = createMockTeachingAssistItem('shu', scenario.topic === 'linear' ? 'linear_intro' : scenario.topic)
+  const visualItem =
+    scenario.visualMode === 'geometry'
+      ? createMockGeometryLabItem()
+      : scenario.visualMode === 'function'
+        ? createMockFunctionPlotterItem(scenario.topic === 'quadratic' ? 'quadratic' : 'linear')
+        : null
+  const sliderItem =
+    scenario.visualMode === 'function'
+      ? createMockParameterSliderGroupItem(scenario.topic === 'quadratic' ? 'quadratic' : 'linear')
+      : null
+  const formulaQuestion =
+    scenario.topic === 'geometry' ? null : createMockFormulaInputQuestionItem(scenario.topic)
+  const choiceQuestion =
+    scenario.topic === 'geometry'
+      ? createMockSingleChoiceItem(
+          'math-classroom-geometry-check',
+          '课堂快测',
+          '先用一道小测判断你是否抓住了当前图形里最关键的几何关系。',
+          '遇到几何证明题时，最稳妥的第一步通常是：',
+          [
+            { id: 'a', label: 'A', text: '先观察已知条件和目标结论之间的关系' },
+            { id: 'b', label: 'B', text: '直接写最终结论' },
+            { id: 'c', label: 'C', text: '先设很多未知数' },
+            { id: 'd', label: 'D', text: '先背一条结论再套用' },
+          ],
+          'a',
+          '几何题最怕跳步。先看已知和目标怎么连，再决定是否作辅助线。',
+        )
+      : scenario.topic === 'equation'
+        ? createMockSingleChoiceItem(
+            'math-classroom-equation-check',
+            '课堂快测',
+            '先用一道小测判断你是否会先判断结构，再选方法。',
+            '处理方程题时，更稳妥的做法是：',
+            [
+              { id: 'a', label: 'A', text: '先看结构，再选择配方法、因式分解或公式法' },
+              { id: 'b', label: 'B', text: '直接把数字代进去试' },
+              { id: 'c', label: 'C', text: '先把答案猜出来' },
+              { id: 'd', label: 'D', text: '不验证结果' },
+            ],
+            'a',
+            '先判断方程结构，再选方法，最后代回验证，这样最稳。',
+          )
+        : createMockSingleChoiceItem(
+            'math-classroom-function-check',
+            '课堂快测',
+            '先用一道小测判断你是否抓住了函数图像里最关键的关系。',
+            scenario.topic === 'quadratic'
+              ? '关于二次函数图像，下列说法正确的是：'
+              : '一次函数 y = kx + b 中，k 最直接决定的是：',
+            scenario.topic === 'quadratic'
+              ? [
+                  { id: 'a', label: 'A', text: '顶点横坐标与对称轴位置对应' },
+                  { id: 'b', label: 'B', text: '顶点横坐标一定等于 0' },
+                  { id: 'c', label: 'C', text: '开口方向由 b 决定' },
+                  { id: 'd', label: 'D', text: '最值和图像无关' },
+                ]
+              : [
+                  { id: 'a', label: 'A', text: '直线的倾斜方向和变化快慢' },
+                  { id: 'b', label: 'B', text: '抛物线的顶点位置' },
+                  { id: 'c', label: 'C', text: '函数的开口方向' },
+                  { id: 'd', label: 'D', text: '二次项系数的符号' },
+                ],
+            'a',
+            scenario.topic === 'quadratic'
+              ? '看到顶点和对称轴时，要把“顶点横坐标对应对称轴位置”一起记住。'
+              : '进入更复杂函数前，要先稳住“斜率决定增减和倾斜方向”的基本感觉。',
+          )
   const verificationId = crypto.randomUUID()
   const summaryId = crypto.randomUUID()
   const stages: ClassroomStage[] = [
     {
       id: 'shu-stage-1',
-      title: '函数引入',
+      title:
+        scenario.topic === 'geometry'
+          ? '图形引入'
+          : scenario.topic === 'equation'
+            ? '结构引入'
+            : '概念引入',
       kind: 'bridge',
       order: 1,
-      objective: '先用一次函数和坐标系里的直线关系，给二次函数做一个自然引入。',
-      teacherScript: '先不要急着看完整的二次函数，我们先借一次函数回忆坐标系里图像和解析式是怎么对应的。',
-      itemIds: [functionPlotter.id, teachingAssist.id, introTextId],
-      checkpoint: '你需要先看懂图像和式子之间是如何对应的。',
+      objective:
+        scenario.topic === 'geometry'
+          ? '先从图形里看清当前最重要的边角关系，再决定证明入口。'
+          : scenario.topic === 'equation'
+            ? '先识别结构和目标，再决定最合适的求解路线。'
+            : `先围绕“${scenario.displayName}”建立最关键的观察视角。`,
+      teacherScript:
+        scenario.topic === 'geometry'
+          ? '先别急着证明，我们先把图形里最关键的关系看清楚。'
+          : scenario.topic === 'equation'
+            ? '先别急着算，先判断这道题是什么结构，适合用什么方法。'
+            : scenario.topic === 'quadratic'
+              ? '先不要急着算完整结果，我们先把函数式和图像的对应关系看清楚。'
+              : '先把解析式和图像里的变化对应起来，再进入正式推导。',
+      itemIds: [visualItem?.id, sliderItem?.id, teachingAssist.id, introTextId].filter(Boolean) as string[],
+      checkpoint:
+        scenario.visualMode === 'geometry'
+          ? '你需要先看懂图形里哪些量真正彼此关联。'
+          : scenario.visualMode === 'function'
+            ? '你需要先看懂图像和式子之间是如何对应的。'
+            : '你需要先明确结构，再进入真正求解。',
     },
     {
       id: 'shu-stage-2',
       title: '前置检查',
       kind: 'practice',
       order: 2,
-      objective: '先确认你是否掌握了一次函数的前置知识，再进入二次函数。',
-      teacherScript: '先做这道前置检查题，我用它判断你能不能直接进入二次函数。',
-      itemIds: [choiceQuestion.id],
-      decisionPrompt: '如果这一步不稳，我可以先带你复习一次函数，再回到二次函数。',
+      objective: `先确认你是否掌握了“${scenario.displayName}”当前最关键的前置点。`,
+      teacherScript: '先做这道前置检查题，我用它判断你能不能直接进入主线讲解。',
+      itemIds: [choiceQuestion.id, teachingAssist.id, visualItem?.id].filter(Boolean) as string[],
+      decisionPrompt:
+        scenario.topic === 'geometry'
+          ? '如果这一步不稳，我可以先回到图形关系和辅助线判断，再继续主线。'
+          : scenario.topic === 'equation'
+            ? '如果这一步不稳，我可以先回到结构判断和求解方法选择，再继续主线。'
+            : '如果这一步不稳，我可以先回到前置关系重新讲，再继续主线。',
       actions: [
-        { id: 'review-linear', label: '先复习一次函数', instruction: '请先复习一次函数，并按课堂模式带我走完一轮前置知识。' },
-        { id: 'continue-quadratic', label: '继续当前课堂', instruction: '请继续当前课堂，但把前置知识重新讲清楚，再进入二次函数。' },
+        {
+          id: 'review-prerequisite',
+          label: '先回顾前置点',
+          instruction: `请先回顾“${scenario.displayName}”这一步的前置知识，并按课堂模式带我走完一轮补讲。`,
+        },
+        {
+          id: 'continue-mainline',
+          label: '继续当前课堂',
+          instruction: `请继续当前课堂，但把“${scenario.displayName}”前置关系重新讲清楚，再进入主线。`,
+        },
       ],
-      onCorrectInstruction: '学生已经通过前置检查。请隐藏这一阶段，正式进入二次函数讲解阶段。',
-      onIncorrectInstruction: '学生没有通过前置检查。请不要直接进入二次函数，而是先生成一个是否回顾一次函数的课堂选择阶段。',
+      onCorrectInstruction: '学生已经通过前置检查。请隐藏这一阶段，正式进入主线讲解阶段。',
+      onIncorrectInstruction: '学生没有通过前置检查。请不要直接进入主线，而是先生成一个是否回顾前置知识的课堂选择阶段。',
     },
     {
       id: 'shu-stage-3',
-      title: '二次函数讲解与收口',
+      title: `${scenario.displayName}讲解与收口`,
       kind: 'assess',
       order: 3,
-      objective: '进入二次函数主线讲解，并在最后用练习和总结做收口。',
-      teacherScript: '现在开始进入二次函数本身，我会边讲边让你做一小步检查，最后再做掌握评估。',
-      itemIds: [quadraticPlotter.id, formulaQuestion.id, verificationId, summaryId],
-      checkpoint: '最后要确认你既能看图，也能把式子和图像关系说出来。',
+      objective: `进入“${scenario.displayName}”主线讲解，并在最后用练习和总结做收口。`,
+      teacherScript: `现在开始进入“${scenario.displayName}”本身，我会边讲边让你做一小步检查，最后再做掌握评估。`,
+      itemIds: [
+        visualItem?.id,
+        sliderItem?.id,
+        formulaQuestion?.id,
+        teachingAssist.id,
+        companionTextId,
+        verificationId,
+        summaryId,
+      ].filter(Boolean) as string[],
+      checkpoint:
+        scenario.visualMode === 'none'
+          ? '最后要确认你既会做，也能把每一步为什么这么做讲出来。'
+          : '最后要确认你既能观察图或图形，也能把关系和步骤说出来。',
     },
   ]
 
@@ -906,13 +1483,23 @@ function createMockShuClassroomItems(
       kind: 'text',
       role: 'problem_understanding',
       title: '课堂诊断',
-      content: `这节课会围绕“${seed}”先用一次函数建立图像直觉，再判断你能不能顺利进入二次函数。`,
+      content: `这节课会围绕“${seed}”先判断你当前卡在哪一步，再按“${scenario.displayName}”真正需要的路径推进。`,
     },
     teachingAssist,
-    functionPlotter,
-    quadraticPlotter,
-    formulaQuestion,
+    ...(visualItem ? [visualItem] : []),
+    ...(sliderItem ? [sliderItem] : []),
+    ...(formulaQuestion ? [formulaQuestion] : []),
     choiceQuestion,
+    {
+      id: companionTextId,
+      kind: 'text',
+      role: 'strategy_analysis',
+      title: scenario.topic === 'quadratic' ? '式图联动提示' : '图像辅助说明',
+      content:
+        scenario.topic === 'quadratic'
+          ? '同一块黑板里同时看原函数、导函数和参数滑块：拖动 a 看开口与导函数斜率变化，拖动 h、k 看顶点平移与表达式如何同步改变。'
+          : '把图像、滑块和解析式放在一起看：调 k 看斜率，调 b 看截距，这样更容易把“式”和“图”真正连起来。',
+    },
     {
       id: verificationId,
       kind: 'text',
@@ -925,7 +1512,7 @@ function createMockShuClassroomItems(
       kind: 'text',
       role: 'summary',
       title: '本轮课堂总结',
-      content: '课堂不是一次性把所有内容摊开，而是先引入、再检查、再进入主线，最后再做掌握评估。',
+      content: `课堂不是一次性把所有内容摊开，而是围绕“${scenario.displayName}”先引入、再检查、再进入主线，最后再做掌握评估。`,
     },
   ]
 }
@@ -1156,6 +1743,106 @@ function normalizeExternalContentItem(item: Record<string, unknown>): Record<str
     }
   }
 
+  if (type === 'multiple_choice_question') {
+    return {
+      ...item,
+      kind: 'multiple_choice_question',
+      title: pickFirstString(item.title, item.name) || '多选辨析',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractMultipleChoiceQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'numeric_input_question') {
+    return {
+      ...item,
+      kind: 'numeric_input_question',
+      title: pickFirstString(item.title, item.name) || '数字填空',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractNumericInputQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'drag_order_question') {
+    return {
+      ...item,
+      kind: 'drag_order_question',
+      title: pickFirstString(item.title, item.name) || '步骤排序',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractDragOrderQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'equation_building_question') {
+    return {
+      ...item,
+      kind: 'equation_building_question',
+      title: pickFirstString(item.title, item.name) || '方程拼装',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractEquationBuildingQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'fraction_building_question') {
+    return {
+      ...item,
+      kind: 'fraction_building_question',
+      title: pickFirstString(item.title, item.name) || '分数拼装',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractFractionBuildingQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'number_line_question') {
+    return {
+      ...item,
+      kind: 'number_line_question',
+      title: pickFirstString(item.title, item.name) || '数轴作答',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractNumberLineQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'graph_plotting_question') {
+    return {
+      ...item,
+      kind: 'graph_plotting_question',
+      title: pickFirstString(item.title, item.name) || '图像作答',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractGraphPlottingQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'geometry_construction_question') {
+    return {
+      ...item,
+      kind: 'geometry_construction_question',
+      title: pickFirstString(item.title, item.name) || '几何作图',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractGeometryConstructionQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'free_response_question') {
+    return {
+      ...item,
+      kind: 'free_response_question',
+      title: pickFirstString(item.title, item.name) || '简答追问',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractFreeResponseQuestionDefinition(item),
+    }
+  }
+
+  if (type === 'stepwise_solution_question') {
+    return {
+      ...item,
+      kind: 'stepwise_solution_question',
+      title: pickFirstString(item.title, item.name) || '分步作答',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      definition: extractStepwiseSolutionQuestionDefinition(item),
+    }
+  }
+
   if (type === 'function_plotter') {
     return {
       ...item,
@@ -1163,6 +1850,16 @@ function normalizeExternalContentItem(item: Record<string, unknown>): Record<str
       title: pickFirstString(item.title, item.name) || '函数图板',
       prompt: pickFirstString(item.prompt, item.description, item.summary),
       config: extractFunctionPlotterConfig(item),
+    }
+  }
+
+  if (type === 'parameter_slider_group') {
+    return {
+      ...item,
+      kind: 'parameter_slider_group',
+      title: pickFirstString(item.title, item.name) || '参数滑块',
+      prompt: pickFirstString(item.prompt, item.description, item.summary),
+      config: extractParameterSliderGroupConfig(item),
     }
   }
 
@@ -1272,8 +1969,52 @@ function ensureContentItem(item: unknown): ContentItem {
     return ensureFormulaInputQuestionItem(contentItem)
   }
 
+  if (contentItem.kind === 'multiple_choice_question') {
+    return ensureMultipleChoiceQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'numeric_input_question') {
+    return ensureNumericInputQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'drag_order_question') {
+    return ensureDragOrderQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'equation_building_question') {
+    return ensureEquationBuildingQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'fraction_building_question') {
+    return ensureFractionBuildingQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'number_line_question') {
+    return ensureNumberLineQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'graph_plotting_question') {
+    return ensureGraphPlottingQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'geometry_construction_question') {
+    return ensureGeometryConstructionQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'free_response_question') {
+    return ensureFreeResponseQuestionItem(contentItem)
+  }
+
+  if (contentItem.kind === 'stepwise_solution_question') {
+    return ensureStepwiseSolutionQuestionItem(contentItem)
+  }
+
   if (contentItem.kind === 'function_plotter') {
     return ensureFunctionPlotterItem(contentItem)
+  }
+
+  if (contentItem.kind === 'parameter_slider_group') {
+    return ensureParameterSliderGroupItem(contentItem)
   }
 
   if (contentItem.kind === 'geometry_lab') {
@@ -1458,6 +2199,560 @@ function extractFormulaInputQuestionDefinition(
   }
 }
 
+function ensureMultipleChoiceQuestionItem(
+  item: MultipleChoiceQuestionContentItem,
+): MultipleChoiceQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '多选辨析',
+    definition: extractMultipleChoiceQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractMultipleChoiceQuestionDefinition(
+  source: Record<string, unknown>,
+): MultipleChoiceQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const options = extractChoiceOptions(definitionSource.options)
+  const fallbackCorrectOptionIds = options.slice(0, 2).map((option) => option.id)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `multiple-choice-${crypto.randomUUID()}`,
+    type: 'multiple_choice_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请完成这道多选题。',
+    question:
+      pickFirstString(definitionSource.question, definitionSource.stem, source.prompt, source.title) ||
+      '请选择所有符合题意的选项。',
+    options:
+      options.length > 0
+        ? options
+        : [
+            { id: 'a', label: 'A', text: '选项 A' },
+            { id: 'b', label: 'B', text: '选项 B' },
+            { id: 'c', label: 'C', text: '选项 C' },
+            { id: 'd', label: 'D', text: '选项 D' },
+          ],
+    correctOptionIds:
+      toStringArray(definitionSource.correctOptionIds).length > 0
+        ? toStringArray(definitionSource.correctOptionIds)
+        : fallbackCorrectOptionIds,
+    maxSelections:
+      typeof definitionSource.maxSelections === 'number' ? definitionSource.maxSelections : undefined,
+    lockedOptionIds: toStringArray(definitionSource.lockedOptionIds),
+    highlightedOptionIds: toStringArray(definitionSource.highlightedOptionIds),
+    shuffleOptions: typeof definitionSource.shuffleOptions === 'boolean' ? definitionSource.shuffleOptions : false,
+    feedback: pickFirstString(definitionSource.feedback, source.feedback),
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureNumericInputQuestionItem(
+  item: NumericInputQuestionContentItem,
+): NumericInputQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '数字填空',
+    definition: extractNumericInputQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractNumericInputQuestionDefinition(
+  source: Record<string, unknown>,
+): NumericInputQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const blanks = toStringArray(definitionSource.blanks)
+  const correctAnswers = extractStringOrNumberArray(definitionSource.correctAnswers)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `numeric-input-${crypto.randomUUID()}`,
+    type: 'numeric_input_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请完成这道数字填空题。',
+    blanks: blanks.length > 0 ? blanks : ['第 1 空'],
+    correctAnswers: correctAnswers.length > 0 ? correctAnswers : ['0'],
+    tolerance:
+      typeof definitionSource.tolerance === 'number' ? definitionSource.tolerance : undefined,
+    acceptEquivalent:
+      typeof definitionSource.acceptEquivalent === 'boolean'
+        ? definitionSource.acceptEquivalent
+        : true,
+    feedbackMode: definitionSource.feedbackMode === 'deferred' ? 'deferred' : 'immediate',
+    showUnits:
+      typeof definitionSource.showUnits === 'boolean' ? definitionSource.showUnits : false,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureDragOrderQuestionItem(
+  item: DragOrderQuestionContentItem,
+): DragOrderQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '步骤排序',
+    definition: extractDragOrderQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractDragOrderQuestionDefinition(
+  source: Record<string, unknown>,
+): DragOrderQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const items = toStringArray(definitionSource.items)
+  const correctOrder = toStringArray(definitionSource.correctOrder)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `drag-order-${crypto.randomUUID()}`,
+    type: 'drag_order_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请把下面的步骤按正确顺序排列。',
+    items: items.length > 0 ? items : ['步骤一', '步骤二', '步骤三'],
+    correctOrder: correctOrder.length > 0 ? correctOrder : items.length > 0 ? items : ['步骤一', '步骤二', '步骤三'],
+    verticalList:
+      typeof definitionSource.verticalList === 'boolean' ? definitionSource.verticalList : true,
+    showNumbers:
+      typeof definitionSource.showNumbers === 'boolean' ? definitionSource.showNumbers : true,
+    lockedItems: toStringArray(definitionSource.lockedItems),
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureEquationBuildingQuestionItem(
+  item: EquationBuildingQuestionContentItem,
+): EquationBuildingQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '方程拼装',
+    definition: extractEquationBuildingQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractEquationBuildingQuestionDefinition(
+  source: Record<string, unknown>,
+): EquationBuildingQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const availableTokens = toStringArray(definitionSource.availableTokens)
+  const targetSlots = toStringArray(definitionSource.targetSlots)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `equation-building-${crypto.randomUUID()}`,
+    type: 'equation_building_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请拼出满足条件的方程。',
+    template: pickFirstString(definitionSource.template) || '__ + __ = __',
+    availableTokens:
+      availableTokens.length > 0 ? availableTokens : ['x', '+', '2', '=', '5'],
+    targetSlots: targetSlots.length > 0 ? targetSlots : ['left-1', 'left-2', 'right-1'],
+    correctConstruction:
+      pickFirstString(definitionSource.correctConstruction, source.correctConstruction) || 'x+2=5',
+    randomizeOrder:
+      typeof definitionSource.randomizeOrder === 'boolean'
+        ? definitionSource.randomizeOrder
+        : false,
+    showHints: typeof definitionSource.showHints === 'boolean' ? definitionSource.showHints : true,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureFractionBuildingQuestionItem(
+  item: FractionBuildingQuestionContentItem,
+): FractionBuildingQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '分数拼装',
+    definition: extractFractionBuildingQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractFractionBuildingQuestionDefinition(
+  source: Record<string, unknown>,
+): FractionBuildingQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const numerators = toStringArray(definitionSource.numerators)
+  const denominators = toStringArray(definitionSource.denominators)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `fraction-building-${crypto.randomUUID()}`,
+    type: 'fraction_building_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请拼出目标分数。',
+    targetValue: pickFirstString(definitionSource.targetValue, source.targetValue) || '3/4',
+    numerators: numerators.length > 0 ? numerators : ['1', '2', '3', '4'],
+    denominators: denominators.length > 0 ? denominators : ['2', '4', '6', '8'],
+    acceptEquivalent:
+      typeof definitionSource.acceptEquivalent === 'boolean'
+        ? definitionSource.acceptEquivalent
+        : true,
+    simplifyRequired:
+      typeof definitionSource.simplifyRequired === 'boolean'
+        ? definitionSource.simplifyRequired
+        : false,
+    showVisual:
+      typeof definitionSource.showVisual === 'boolean' ? definitionSource.showVisual : true,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureNumberLineQuestionItem(
+  item: NumberLineQuestionContentItem,
+): NumberLineQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '数轴作答',
+    definition: extractNumberLineQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractNumberLineQuestionDefinition(
+  source: Record<string, unknown>,
+): NumberLineQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const configSource =
+    definitionSource.numberLineConfig && typeof definitionSource.numberLineConfig === 'object'
+      ? (definitionSource.numberLineConfig as Record<string, unknown>)
+      : {}
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `number-line-${crypto.randomUUID()}`,
+    type: 'number_line_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请在数轴上表示答案。',
+    numberLineConfig: {
+      range: extractNumericRange(configSource.range, [-5, 5]),
+      tickStep: typeof configSource.tickStep === 'number' ? configSource.tickStep : 1,
+      showTickLabels:
+        typeof configSource.showTickLabels === 'boolean' ? configSource.showTickLabels : true,
+      showArrows: typeof configSource.showArrows === 'boolean' ? configSource.showArrows : true,
+      showZero: typeof configSource.showZero === 'boolean' ? configSource.showZero : true,
+      snapToInteger:
+        typeof configSource.snapToInteger === 'boolean' ? configSource.snapToInteger : true,
+      showIntervals:
+        typeof configSource.showIntervals === 'boolean' ? configSource.showIntervals : true,
+      showDirectionHint:
+        typeof configSource.showDirectionHint === 'boolean' ? configSource.showDirectionHint : true,
+    },
+    expectedAnswer: extractUnknownObjectArray(
+      definitionSource.expectedAnswer,
+    ) as unknown as NumberLineQuestionContentItem['definition']['expectedAnswer'],
+    referencePoints: extractUnknownObjectArray(
+      definitionSource.referencePoints,
+    ) as unknown as NumberLineQuestionContentItem['definition']['referencePoints'],
+    tolerance:
+      typeof definitionSource.tolerance === 'number' ? definitionSource.tolerance : 0.25,
+    showAnswerAfter:
+      typeof definitionSource.showAnswerAfter === 'number' ? definitionSource.showAnswerAfter : undefined,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureGraphPlottingQuestionItem(
+  item: GraphPlottingQuestionContentItem,
+): GraphPlottingQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '图像作答',
+    definition: extractGraphPlottingQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractGraphPlottingQuestionDefinition(
+  source: Record<string, unknown>,
+): GraphPlottingQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+  const graphConfigSource =
+    definitionSource.graphConfig && typeof definitionSource.graphConfig === 'object'
+      ? (definitionSource.graphConfig as Record<string, unknown>)
+      : {}
+  const snapRulesSource =
+    definitionSource.snapRules && typeof definitionSource.snapRules === 'object'
+      ? (definitionSource.snapRules as Record<string, unknown>)
+      : {}
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `graph-plotting-${crypto.randomUUID()}`,
+    type: 'graph_plotting_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请按要求完成图像作答。',
+    taskDescription:
+      pickFirstString(definitionSource.taskDescription, source.taskDescription) || '请在坐标系中完成作图。',
+    graphConfig: {
+      showGrid: typeof graphConfigSource.showGrid === 'boolean' ? graphConfigSource.showGrid : true,
+      showCoordinates:
+        typeof graphConfigSource.showCoordinates === 'boolean'
+          ? graphConfigSource.showCoordinates
+          : true,
+      showMeasurements:
+        typeof graphConfigSource.showMeasurements === 'boolean'
+          ? graphConfigSource.showMeasurements
+          : false,
+      snapToGrid:
+        typeof graphConfigSource.snapToGrid === 'boolean' ? graphConfigSource.snapToGrid : true,
+      snapToAngle:
+        typeof graphConfigSource.snapToAngle === 'boolean' ? graphConfigSource.snapToAngle : false,
+      allowConstruction:
+        typeof graphConfigSource.allowConstruction === 'boolean'
+          ? graphConfigSource.allowConstruction
+          : false,
+      allowDrag:
+        typeof graphConfigSource.allowDrag === 'boolean' ? graphConfigSource.allowDrag : true,
+      theme:
+        graphConfigSource.theme === 'classic' || graphConfigSource.theme === 'contrast'
+          ? graphConfigSource.theme
+          : 'soft',
+      width: typeof graphConfigSource.width === 'number' ? graphConfigSource.width : 520,
+      height: typeof graphConfigSource.height === 'number' ? graphConfigSource.height : 320,
+    },
+    expectedShapes: extractUnknownObjectArray(
+      definitionSource.expectedShapes,
+    ) as unknown as GraphPlottingQuestionContentItem['definition']['expectedShapes'],
+    allowFreehand:
+      typeof definitionSource.allowFreehand === 'boolean' ? definitionSource.allowFreehand : false,
+    snapRules: {
+      snapToGrid:
+        typeof snapRulesSource.snapToGrid === 'boolean' ? snapRulesSource.snapToGrid : true,
+      gridStep: typeof snapRulesSource.gridStep === 'number' ? snapRulesSource.gridStep : 1,
+    },
+    tolerance:
+      typeof definitionSource.tolerance === 'number' ? definitionSource.tolerance : 0.25,
+    referencePoints: extractUnknownObjectArray(
+      definitionSource.referencePoints,
+    ) as unknown as GraphPlottingQuestionContentItem['definition']['referencePoints'],
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureGeometryConstructionQuestionItem(
+  item: GeometryConstructionQuestionContentItem,
+): GeometryConstructionQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '几何作图',
+    definition: extractGeometryConstructionQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractGeometryConstructionQuestionDefinition(
+  source: Record<string, unknown>,
+): GeometryConstructionQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `geometry-construction-${crypto.randomUUID()}`,
+    type: 'geometry_construction_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请按要求完成几何作图。',
+    taskDescription:
+      pickFirstString(definitionSource.taskDescription, source.taskDescription) || '请完成目标构造。',
+    initialElements: extractUnknownObjectArray(definitionSource.initialElements),
+    allowedTools: toStringArray(definitionSource.allowedTools),
+    expectedConstruction:
+      extractUnknownObject(definitionSource.expectedConstruction) ?? { type: 'segment' },
+    showConstructionSteps:
+      typeof definitionSource.showConstructionSteps === 'boolean'
+        ? definitionSource.showConstructionSteps
+        : true,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureFreeResponseQuestionItem(
+  item: FreeResponseQuestionContentItem,
+): FreeResponseQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '简答追问',
+    definition: extractFreeResponseQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractFreeResponseQuestionDefinition(
+  source: Record<string, unknown>,
+): FreeResponseQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `free-response-${crypto.randomUUID()}`,
+    type: 'free_response_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请完成这道简答题。',
+    prompt:
+      pickFirstString(definitionSource.prompt, definitionSource.stem, source.prompt, source.title) ||
+      '请简要说明你的理由。',
+    placeholder: pickFirstString(definitionSource.placeholder),
+    maxLength:
+      typeof definitionSource.maxLength === 'number' ? definitionSource.maxLength : undefined,
+    useMathTokens:
+      typeof definitionSource.useMathTokens === 'boolean' ? definitionSource.useMathTokens : false,
+    expectedKeywords: toStringArray(definitionSource.expectedKeywords),
+    rubric: extractRubricItems(definitionSource.rubric),
+    autosave: typeof definitionSource.autosave === 'boolean' ? definitionSource.autosave : true,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureStepwiseSolutionQuestionItem(
+  item: StepwiseSolutionQuestionContentItem,
+): StepwiseSolutionQuestionContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '分步作答',
+    definition: extractStepwiseSolutionQuestionDefinition(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractStepwiseSolutionQuestionDefinition(
+  source: Record<string, unknown>,
+): StepwiseSolutionQuestionContentItem['definition'] {
+  const definitionSource = getDefinitionSource(source)
+
+  return {
+    id:
+      pickFirstString(definitionSource.id, source.id, source.itemId) ||
+      `stepwise-solution-${crypto.randomUUID()}`,
+    type: 'stepwise_solution_question',
+    stem:
+      pickFirstString(definitionSource.stem, definitionSource.question, source.prompt, source.title) ||
+      '请按步骤完成作答。',
+    steps: extractStepwiseSolutionSteps(definitionSource.steps),
+    validationPerStep:
+      typeof definitionSource.validationPerStep === 'boolean'
+        ? definitionSource.validationPerStep
+        : true,
+    allowBacktrack:
+      typeof definitionSource.allowBacktrack === 'boolean' ? definitionSource.allowBacktrack : true,
+    showStepHints:
+      typeof definitionSource.showStepHints === 'boolean' ? definitionSource.showStepHints : true,
+    showStepScore:
+      typeof definitionSource.showStepScore === 'boolean' ? definitionSource.showStepScore : false,
+    maxAttempts:
+      typeof definitionSource.maxAttempts === 'number'
+        ? definitionSource.maxAttempts
+        : typeof source.maxAttempts === 'number'
+          ? source.maxAttempts
+          : 2,
+  }
+}
+
+function ensureParameterSliderGroupItem(
+  item: ParameterSliderGroupContentItem,
+): ParameterSliderGroupContentItem {
+  return {
+    ...item,
+    id: item.id || crypto.randomUUID(),
+    title: item.title || '参数滑块',
+    config: extractParameterSliderGroupConfig(item as unknown as Record<string, unknown>),
+  }
+}
+
+function extractParameterSliderGroupConfig(
+  source: Record<string, unknown>,
+): ParameterSliderGroupContentItem['config'] {
+  const configSource =
+    source.config && typeof source.config === 'object'
+      ? (source.config as Record<string, unknown>)
+      : source
+
+  return {
+    sliders: toObjectArray(configSource.sliders).map((slider, index) => ({
+      id: pickFirstString(slider.id) || `slider-${index + 1}`,
+      label: pickFirstString(slider.label, slider.name) || `参数 ${index + 1}`,
+      value: typeof slider.value === 'number' ? slider.value : 0,
+      hint: pickFirstString(slider.hint),
+      locked: typeof slider.locked === 'boolean' ? slider.locked : false,
+    })),
+    min: typeof configSource.min === 'number' ? configSource.min : -5,
+    max: typeof configSource.max === 'number' ? configSource.max : 5,
+    step: typeof configSource.step === 'number' ? configSource.step : 1,
+    defaultValue: typeof configSource.defaultValue === 'number' ? configSource.defaultValue : 0,
+    showValue: typeof configSource.showValue === 'boolean' ? configSource.showValue : true,
+    formatValue: pickFirstString(configSource.formatValue) || '0.0',
+    layout: configSource.layout === 'vertical' ? 'vertical' : 'horizontal',
+    bindTargets: toStringArray(configSource.bindTargets),
+  }
+}
+
 function ensureFunctionPlotterItem(item: FunctionPlotterContentItem): FunctionPlotterContentItem {
   const config = extractFunctionPlotterConfig(item as unknown as Record<string, unknown>)
   return {
@@ -1527,6 +2822,82 @@ function extractFunctionPlotterConfig(
       typeof configSource.showDomainMask === 'boolean' ? configSource.showDomainMask : false,
     showRangeHint:
       typeof configSource.showRangeHint === 'boolean' ? configSource.showRangeHint : true,
+    interactivePoints: toObjectArray(configSource.interactivePoints).map((point, index) => ({
+      id: pickFirstString(point.id) || `point-${index + 1}`,
+      position: extractPoint2D(point.position ?? point, { x: 0, y: 0 }),
+      label: pickFirstString(point.label),
+      color: pickFirstString(point.color),
+      draggable: typeof point.draggable === 'boolean' ? point.draggable : true,
+    })),
+    linkedSliders: toObjectArray(configSource.linkedSliders).map((binding, index) => ({
+      sliderId: pickFirstString(binding.sliderId, binding.id) || `slider-${index + 1}`,
+      targetId: pickFirstString(binding.targetId, binding.functionId) || 'f',
+    })),
+    referenceLines: toObjectArray(configSource.referenceLines).map((line, index) => ({
+      id: pickFirstString(line.id) || `line-${index + 1}`,
+      functionId: pickFirstString(line.functionId) || 'f-1',
+      kind:
+        line.kind === 'normal' || line.kind === 'secant'
+          ? line.kind
+          : 'tangent',
+      atX: typeof line.atX === 'number' ? line.atX : undefined,
+      start:
+        line.start && typeof line.start === 'object'
+          ? extractPoint2D(line.start, { x: -2, y: 0 })
+          : undefined,
+      end:
+        line.end && typeof line.end === 'object'
+          ? extractPoint2D(line.end, { x: 2, y: 0 })
+          : undefined,
+      color: pickFirstString(line.color),
+      lineStyle:
+        line.lineStyle === 'dashed' || line.lineStyle === 'dotted' ? line.lineStyle : 'solid',
+      label: pickFirstString(line.label),
+    })),
+    shadedRegions: toObjectArray(configSource.shadedRegions).map((region, index) => ({
+      id: pickFirstString(region.id) || `region-${index + 1}`,
+      functionId: pickFirstString(region.functionId) || 'f-1',
+      xRange: extractNumericRange(region.xRange, [-2, 2]),
+      against: region.against === 'function' ? 'function' : 'x-axis',
+      compareFunctionId: pickFirstString(region.compareFunctionId),
+      fillColor: pickFirstString(region.fillColor, region.color),
+      opacity: typeof region.opacity === 'number' ? region.opacity : undefined,
+      label: pickFirstString(region.label),
+    })),
+    comparison:
+      configSource.comparison && typeof configSource.comparison === 'object'
+        ? {
+            id:
+              pickFirstString(
+                (configSource.comparison as Record<string, unknown>).id,
+              ) || `comparison-${crypto.randomUUID()}`,
+            baseFunctionId:
+              pickFirstString(
+                (configSource.comparison as Record<string, unknown>).baseFunctionId,
+              ) || 'f-1',
+            compareFunctionId:
+              pickFirstString(
+                (configSource.comparison as Record<string, unknown>).compareFunctionId,
+              ) || 'f-2',
+            mode:
+              (configSource.comparison as Record<string, unknown>).mode === 'intersection' ||
+              (configSource.comparison as Record<string, unknown>).mode === 'dominance'
+                ? ((configSource.comparison as Record<string, unknown>).mode as
+                    | 'intersection'
+                    | 'dominance')
+                : 'difference',
+            xRange: extractNumericRange(
+              (configSource.comparison as Record<string, unknown>).xRange,
+              [-4, 4],
+            ),
+            label: pickFirstString(
+              (configSource.comparison as Record<string, unknown>).label,
+            ),
+            color: pickFirstString(
+              (configSource.comparison as Record<string, unknown>).color,
+            ),
+          }
+        : null,
   }
 }
 
@@ -1836,6 +3207,7 @@ function createMockSelectedNoteComponents(
   }
 
   const selectedComponents = getEnabledNoteComponents(subject, extractPreferredComponents(input))
+  const mathScenario = subject === 'shu' ? analyzeMockShuScenario(extractMockSeed(input)) : null
 
   return selectedComponents.flatMap<ContentItem>((component) => {
     switch (component) {
@@ -1846,15 +3218,48 @@ function createMockSelectedNoteComponents(
                 'math-note-check',
                 '随堂自测',
                 '先用一道单选题快速检查自己是否真正抓住了本题的核心关系。',
-                '关于二次函数顶点横坐标与对称轴的关系，下列说法正确的是：',
-                [
-                  { id: 'a', label: 'A', text: '顶点横坐标总是 0' },
-                  { id: 'b', label: 'B', text: '顶点横坐标就是对称轴方程 x = h 中的 h' },
-                  { id: 'c', label: 'C', text: '顶点横坐标和开口方向无关，所以无法判断' },
-                  { id: 'd', label: 'D', text: '顶点横坐标一定等于最小值' },
-                ],
+                mathScenario?.topic === 'geometry'
+                  ? '几何证明题最稳妥的切入口通常是：'
+                  : mathScenario?.topic === 'equation'
+                    ? '处理方程题时，最稳妥的做法是：'
+                    : mathScenario?.topic === 'quadratic'
+                      ? '关于二次函数顶点横坐标与对称轴的关系，下列说法正确的是：'
+                      : '关于函数图像与解析式的关系，下列说法更稳妥的是：',
+                mathScenario?.topic === 'geometry'
+                  ? [
+                      { id: 'a', label: 'A', text: '先看已知和目标之间的关系，再决定辅助线' },
+                      { id: 'b', label: 'B', text: '先写结论，再补过程' },
+                      { id: 'c', label: 'C', text: '先背一个模板直接套' },
+                      { id: 'd', label: 'D', text: '先忽略图形，只看字面' },
+                    ]
+                  : mathScenario?.topic === 'equation'
+                    ? [
+                        { id: 'a', label: 'A', text: '先判断结构，再选求解方法，最后代回验证' },
+                        { id: 'b', label: 'B', text: '直接猜答案' },
+                        { id: 'c', label: 'C', text: '只做变形，不验证' },
+                        { id: 'd', label: 'D', text: '看见方程就一律公式法' },
+                      ]
+                    : mathScenario?.topic === 'quadratic'
+                      ? [
+                          { id: 'a', label: 'A', text: '顶点横坐标总是 0' },
+                          { id: 'b', label: 'B', text: '顶点横坐标就是对称轴方程 x = h 中的 h' },
+                          { id: 'c', label: 'C', text: '顶点横坐标和开口方向无关，所以无法判断' },
+                          { id: 'd', label: 'D', text: '顶点横坐标一定等于最小值' },
+                        ]
+                      : [
+                          { id: 'a', label: 'A', text: '图像变化通常和解析式里的关键参数对应' },
+                          { id: 'b', label: 'B', text: '函数图像和解析式没有直接关系' },
+                          { id: 'c', label: 'C', text: '只看图像不用看式子' },
+                          { id: 'd', label: 'D', text: '只看式子不用看图像' },
+                        ],
                 'b',
-                '顶点横坐标和对称轴位置是一致的。看到顶点式或图像时，要把“顶点横坐标 = 对称轴位置”这组关系同时记住。',
+                mathScenario?.topic === 'geometry'
+                  ? '几何题最稳的入口，是先看已知和目标怎么连，再决定构造和证明顺序。'
+                  : mathScenario?.topic === 'equation'
+                    ? '方程题最稳的路径是“先判断结构，再选方法，最后代回验证”。'
+                    : mathScenario?.topic === 'quadratic'
+                      ? '顶点横坐标和对称轴位置是一致的。看到顶点式或图像时，要把“顶点横坐标 = 对称轴位置”这组关系同时记住。'
+                      : '函数题最稳的方式，是把解析式和图像对应着看，不要只盯一边。',
               ),
             ]
           : [
@@ -1874,13 +3279,20 @@ function createMockSelectedNoteComponents(
               ),
             ]
       case 'formula_input_question':
-        return subject === 'shu' ? [createMockFormulaInputQuestionItem()] : []
+        return subject === 'shu' ? [createMockFormulaInputQuestionItem(mathScenario?.topic)] : []
       case 'function_plotter':
-        return subject === 'shu' ? [createMockFunctionPlotterItem()] : []
+        return subject === 'shu'
+          ? [createMockFunctionPlotterItem(mathScenario?.topic === 'quadratic' ? 'quadratic' : 'linear')]
+          : []
       case 'geometry_lab':
         return subject === 'shu' ? [createMockGeometryLabItem()] : []
       case 'teaching_assist':
-        return [createMockTeachingAssistItem(subject)]
+        return [
+          createMockTeachingAssistItem(
+            subject,
+            subject === 'shu' ? mathScenario?.topic ?? 'default' : 'default',
+          ),
+        ]
       default:
         return []
     }
@@ -1911,8 +3323,19 @@ function applySelectedNoteComponents(
   const selectedComponents = getEnabledNoteComponents(subject, extractPreferredComponents(input))
   const allowedKinds = new Set<ContentItem['kind']>([
     'single_choice_question',
+    'multiple_choice_question',
+    'numeric_input_question',
     'formula_input_question',
+    'drag_order_question',
+    'equation_building_question',
+    'fraction_building_question',
+    'number_line_question',
+    'graph_plotting_question',
+    'geometry_construction_question',
+    'free_response_question',
+    'stepwise_solution_question',
     'function_plotter',
+    'parameter_slider_group',
     'geometry_lab',
     'teaching_assist',
   ])
@@ -1932,6 +3355,10 @@ function applySelectedNoteComponents(
     return filteredItems
   }
 
+  if (isAiConfigured(getAiRuntimeConfig())) {
+    return filteredItems
+  }
+
   const fallbackItems = createMockSelectedNoteComponents(subject, input)
   const missingItems = fallbackItems.filter(
     (fallbackItem) => !filteredItems.some((item) => item.kind === fallbackItem.kind),
@@ -1946,32 +3373,14 @@ function applyClassroomModeItems(
   items: ContentItem[],
 ): ContentItem[] {
   const filteredItems = items.filter((item) => item.kind !== 'geogebra' && item.kind !== 'interactive')
-  const fallbackItems = createClassroomFallbackItems(subject, input)
-  const requiredKinds = new Set<ContentItem['kind']>(
-    subject === 'shu'
-      ? ['classroom_session', 'teaching_assist', 'single_choice_question', 'formula_input_question', 'function_plotter']
-      : ['classroom_session', 'teaching_assist', 'single_choice_question', 'source_reference'],
-  )
-
-  const ensuredRequiredItems = fallbackItems.filter(
-    (fallbackItem) =>
-      requiredKinds.has(fallbackItem.kind) &&
-      !filteredItems.some((item) => item.kind === fallbackItem.kind),
-  )
-
-  return finalizeClassroomSessionFlow(subject, [...filteredItems, ...ensuredRequiredItems])
+  return finalizeClassroomSessionFlow(subject, input, filteredItems)
 }
 
-function createClassroomFallbackItems(
+function finalizeClassroomSessionFlow(
   subject: Subject,
   input: AskStreamRequest | FollowupRequest,
+  items: ContentItem[],
 ): ContentItem[] {
-  return subject === 'shu'
-    ? createMockShuClassroomItems('课堂模式兜底', input)
-    : createMockWenClassroomItems('课堂模式兜底', input)
-}
-
-function finalizeClassroomSessionFlow(subject: Subject, items: ContentItem[]): ContentItem[] {
   const sessionIndex = items.findIndex((item) => item.kind === 'classroom_session')
 
   if (sessionIndex < 0) {
@@ -1990,24 +3399,31 @@ function finalizeClassroomSessionFlow(subject: Subject, items: ContentItem[]): C
     .filter((stage) => stage.itemIds.length > 0 || stage.actions.length > 0)
 
   const stages = nextStages.length ? nextStages : buildFallbackClassroomStages(subject, items, session)
-  const currentStage =
+  const transitionPlan = resolveClassroomTransitionPlan(input)
+  const sessionFallbackStage =
     stages.find((stage) => stage.id === session.currentStageId) ??
     stages[Math.min(Math.max(session.currentStageIndex - 1, 0), Math.max(stages.length - 1, 0))] ??
     stages[0]
+  const currentStage = pickStageForTransition(stages, transitionPlan, sessionFallbackStage) ?? stages[0]
+  const phase = transitionPlan?.phase ?? mapStageKindToPhase(currentStage?.kind) ?? session.phase
 
   const nextSession: ClassroomSessionContentItem = {
     ...session,
+    phase,
+    phaseLabel: getClassroomPhaseLabel(phase),
     progressMode: 'sequential',
     currentStageId: currentStage?.id ?? session.currentStageId,
     currentStageIndex: currentStage?.order ?? 1,
     stages,
+    learnerState: transitionPlan?.learnerState ?? session.learnerState,
+    mastery: transitionPlan?.mastery ?? session.mastery,
     suggestedActions:
       currentStage?.actions?.length
         ? currentStage.actions
         : session.suggestedActions.length
           ? session.suggestedActions
-          : createClassroomSuggestedActions(session.phase, subject),
-    teacherDirective: currentStage?.teacherScript || session.teacherDirective,
+          : createClassroomSuggestedActions(phase, subject),
+    teacherDirective: transitionPlan?.teacherDirective ?? currentStage?.teacherScript ?? session.teacherDirective,
   }
 
   return items.map((item, index) => (index === sessionIndex ? nextSession : item))
@@ -2020,6 +3436,7 @@ function buildFallbackClassroomStages(
 ): ClassroomStage[] {
   const teachingAssist = items.find((item) => item.kind === 'teaching_assist')
   const visualItems = items.filter((item) => item.kind === 'function_plotter' || item.kind === 'geometry_lab')
+  const sliderItems = items.filter((item) => item.kind === 'parameter_slider_group')
   const practiceItems = items.filter(
     (item) => item.kind === 'single_choice_question' || item.kind === 'formula_input_question',
   )
@@ -2036,9 +3453,26 @@ function buildFallbackClassroomStages(
           item.role === 'task_understanding')),
   )
 
-  const introIds = [teachingAssist?.id, visualItems[0]?.id, summaryItems[0]?.id].filter(Boolean) as string[]
-  const practiceIds = [practiceItems[0]?.id, practiceItems[1]?.id].filter(Boolean) as string[]
-  const assessIds = [summaryItems[1]?.id, summaryItems[2]?.id, practiceItems[1]?.id].filter(Boolean) as string[]
+  const introIds = [
+    visualItems[0]?.id,
+    sliderItems[0]?.id,
+    teachingAssist?.id,
+    summaryItems[0]?.id,
+    summaryItems[1]?.id,
+  ].filter(Boolean) as string[]
+  const practiceIds = [
+    practiceItems[0]?.id,
+    practiceItems[1]?.id,
+    teachingAssist?.id,
+    visualItems[0]?.id,
+  ].filter(Boolean) as string[]
+  const assessIds = [
+    visualItems[0]?.id,
+    sliderItems[0]?.id,
+    practiceItems[1]?.id,
+    summaryItems[1]?.id,
+    summaryItems[2]?.id,
+  ].filter(Boolean) as string[]
   const stageSeed = subject === 'shu' ? '数学课堂' : '语文课堂'
 
   const stages: ClassroomStage[] = [
@@ -2066,7 +3500,7 @@ function buildFallbackClassroomStages(
       itemIds: practiceIds,
       decisionPrompt:
         subject === 'shu'
-          ? '如果你在这里出错，我可以先带你回顾前置知识，再继续讲二次函数。'
+          ? '如果你在这里出错，我可以先带你回顾前置知识，再继续当前主线。'
           : '如果你在这里出错，我可以先回到依据定位或表达模板重新讲。',
       actions: [
         {
@@ -2104,10 +3538,32 @@ function buildFallbackClassroomStages(
 
 function mapItemKindToNoteComponent(kind: ContentItem['kind']): NoteComponentType {
   switch (kind) {
+    case 'multiple_choice_question':
+      return 'multiple_choice_question'
+    case 'numeric_input_question':
+      return 'numeric_input_question'
     case 'formula_input_question':
       return 'formula_input_question'
+    case 'drag_order_question':
+      return 'drag_order_question'
+    case 'equation_building_question':
+      return 'equation_building_question'
+    case 'fraction_building_question':
+      return 'fraction_building_question'
+    case 'number_line_question':
+      return 'number_line_question'
+    case 'graph_plotting_question':
+      return 'graph_plotting_question'
+    case 'geometry_construction_question':
+      return 'geometry_construction_question'
+    case 'free_response_question':
+      return 'free_response_question'
+    case 'stepwise_solution_question':
+      return 'stepwise_solution_question'
     case 'function_plotter':
       return 'function_plotter'
+    case 'parameter_slider_group':
+      return 'parameter_slider_group'
     case 'geometry_lab':
       return 'geometry_lab'
     case 'teaching_assist':
@@ -2117,17 +3573,38 @@ function mapItemKindToNoteComponent(kind: ContentItem['kind']): NoteComponentTyp
   }
 }
 
-function createMockFormulaInputQuestionItem(): FormulaInputQuestionContentItem {
+function createMockFormulaInputQuestionItem(topic: MockShuTopic = 'quadratic'): FormulaInputQuestionContentItem {
   return {
     id: `formula-input-${crypto.randomUUID()}`,
     kind: 'formula_input_question',
     title: '公式作答',
-    prompt: '把顶点式展开成一般式，检查自己是否能把代数步骤写对。',
+    prompt:
+      topic === 'equation'
+        ? '先把方程求解过程写清楚，再检查自己有没有漏根或增根。'
+        : topic === 'linear'
+          ? '把解析式和关键点关系写清楚，检查自己是否真正理解函数变化。'
+          : topic === 'generic'
+            ? '把关键代数步骤写出来，检查自己有没有跳步。'
+            : '把顶点式展开成一般式，检查自己是否能把代数步骤写对。',
     definition: {
       id: `formula-input-definition-${crypto.randomUUID()}`,
       type: 'formula_input_question',
-      stem: '请把 (x - 2)^2 - 1 展开成一般式。',
-      expectedExpression: 'x^2 - 4*x + 3',
+      stem:
+        topic === 'equation'
+          ? '请解方程 x^2 - 5x + 6 = 0，并把结果写成 x=?, x=? 的形式。'
+          : topic === 'linear'
+            ? '已知直线经过点 (0,1) 和 (2,5)，请写出它的解析式。'
+            : topic === 'generic'
+              ? '请把 2(x + 3) - x 化简。'
+              : '请把 (x - 2)^2 - 1 展开成一般式。',
+      expectedExpression:
+        topic === 'equation'
+          ? 'x=2,x=3'
+          : topic === 'linear'
+            ? 'y=2*x+1'
+            : topic === 'generic'
+              ? 'x+6'
+              : 'x^2 - 4*x + 3',
       equivalenceRules: ['commutative', 'associative'],
       showStructureHint: true,
       allowSymbolPalette: true,
@@ -2137,42 +3614,115 @@ function createMockFormulaInputQuestionItem(): FormulaInputQuestionContentItem {
 }
 
 function createMockFunctionPlotterItem(
-  variant: 'quadratic' | 'linear_intro' = 'quadratic',
+  variant: 'quadratic' | 'linear_intro' | 'linear' = 'quadratic',
 ): FunctionPlotterContentItem {
   const isLinearIntro = variant === 'linear_intro'
+  const isLinear = variant === 'linear' || isLinearIntro
 
   return {
     id: `function-plotter-${crypto.randomUUID()}`,
     kind: 'function_plotter',
-    title: isLinearIntro ? '一次函数引入图板' : '函数图板',
+    title: isLinearIntro ? '一次函数引入图板' : isLinear ? '函数关系图板' : '函数图板',
     prompt: isLinearIntro
       ? '先用一次函数回忆图像和解析式的对应关系，再为二次函数做铺垫。'
-      : '把解析式和图像放在一起看，最适合用来理解顶点、零点和对称轴之间的关系。',
+      : isLinear
+        ? '把解析式和图像放在一起看，理解斜率、截距和直线位置之间的关系。'
+        : '把解析式和图像放在一起看，最适合用来理解顶点、零点和对称轴之间的关系。',
     config: {
-      functions: [
-        {
-          id: 'f-1',
-          expr: isLinearIntro ? '2*x + 1' : 'x^2 - 4*x + 3',
-          color: '#2563eb',
-          lineWidth: 3,
-          lineStyle: 'solid',
-          visible: true,
-          label: isLinearIntro ? 'f(x) = 2x + 1' : 'f(x) = x^2 - 4x + 3',
-        },
-      ],
-      xRange: isLinearIntro ? [-4, 4] : [-3, 7],
-      yRange: isLinearIntro ? [-5, 9] : [-5, 9],
+      functions: isLinear
+        ? [
+            {
+              id: 'f-1',
+              expr: 'k*x + b',
+              color: '#2563eb',
+              lineWidth: 3,
+              lineStyle: 'solid',
+              visible: true,
+              label: 'f(x) = kx + b',
+            },
+          ]
+        : [
+            {
+              id: 'f-1',
+              expr: 'a*(x-h)^2 + k',
+              color: '#2563eb',
+              lineWidth: 3,
+              lineStyle: 'solid',
+              visible: true,
+              label: 'f(x) = a(x-h)^2 + k',
+            },
+            {
+              id: 'f-2',
+              expr: '2*a*(x-h)',
+              color: '#f97316',
+              lineWidth: 2,
+              lineStyle: 'dashed',
+              visible: true,
+              label: "f'(x) = 2a(x-h)",
+            },
+          ],
+      xRange: isLinear ? [-4, 4] : [-3, 7],
+      yRange: isLinear ? [-5, 9] : [-5, 9],
       showGrid: true,
       showLegend: true,
       showIntercepts: true,
-      showVertex: !isLinearIntro,
-      showVertexCoordinates: !isLinearIntro,
-      showAxisOfSymmetry: !isLinearIntro,
-      showRoots: !isLinearIntro,
+      showVertex: !isLinear,
+      showVertexCoordinates: !isLinear,
+      showAxisOfSymmetry: !isLinear,
+      showRoots: !isLinear,
       showSamplePoints: false,
       sampleDensity: 12,
       showDomainMask: false,
       showRangeHint: true,
+      interactivePoints: [],
+      linkedSliders: isLinear
+        ? [
+            { sliderId: 'k', targetId: 'k' },
+            { sliderId: 'b', targetId: 'b' },
+          ]
+        : [
+            { sliderId: 'a', targetId: 'a' },
+            { sliderId: 'h', targetId: 'h' },
+            { sliderId: 'k', targetId: 'k' },
+          ],
+      referenceLines: [],
+      shadedRegions: [],
+      comparison: null,
+    },
+  }
+}
+
+function createMockParameterSliderGroupItem(
+  variant: 'quadratic' | 'linear' = 'quadratic',
+): ParameterSliderGroupContentItem {
+  return {
+    id: `parameter-slider-group-${crypto.randomUUID()}`,
+    kind: 'parameter_slider_group',
+    title: variant === 'linear' ? '直线参数滑块' : '函数参数滑块',
+    prompt:
+      variant === 'linear'
+        ? '拖动参数，观察直线的截距和平移变化，再把图像变化和解析式对起来。'
+        : '拖动参数，观察开口、顶点与平移变化，再把图像规律和表达式对起来。',
+    config: {
+      sliders:
+        variant === 'linear'
+          ? [
+              { id: 'k', label: '参数 k', value: 2, hint: '调节斜率，观察倾斜方向与变化快慢。', locked: false },
+              { id: 'b', label: '参数 b', value: 1, hint: '调节截距，观察直线整体上下平移。', locked: false },
+            ]
+          : [
+              { id: 'a', label: '参数 a', value: 1, hint: '调节开口方向与伸缩。', locked: false },
+              { id: 'h', label: '参数 h', value: 2, hint: '调节顶点横向位置。', locked: false },
+              { id: 'k', label: '参数 k', value: -1, hint: '调节顶点纵向位置。', locked: false },
+            ],
+      min: -5,
+      max: 5,
+      step: 0.5,
+      defaultValue: 0,
+      showValue: true,
+      formatValue: '0.0',
+      layout: 'horizontal',
+      bindTargets: ['f'],
     },
   }
 }
@@ -2208,35 +3758,69 @@ function createMockGeometryLabItem(): GeometryLabContentItem {
 
 function createMockTeachingAssistItem(
   subject: Subject,
-  variant: 'default' | 'linear_intro' = 'default',
+  variant: 'default' | 'linear_intro' | MockShuTopic = 'default',
 ): TeachingAssistContentItem {
   const isLinearIntro = subject === 'shu' && variant === 'linear_intro'
+  const mathTopic = subject === 'shu' && variant !== 'default' && variant !== 'linear_intro' ? variant : 'quadratic'
+  const mathPrompt =
+    isLinearIntro
+      ? '先用一次函数回忆图像和解析式的对应关系，再过渡到二次函数。'
+      : mathTopic === 'geometry'
+        ? '把图形关系、辅助线判断和证明顺序抽出来，方便回看。'
+        : mathTopic === 'equation'
+          ? '把结构识别、求解步骤和验证提醒抽出来，方便回看。'
+          : mathTopic === 'linear'
+            ? '把解析式、图像和关键点对应关系抽出来，方便回看。'
+            : '把这次讲解的关键提醒和步骤条抽出来，方便回看。'
 
   return {
     id: `teaching-assist-${crypto.randomUUID()}`,
     kind: 'teaching_assist',
     title: '教学提示',
-    prompt:
-      subject === 'shu'
-        ? isLinearIntro
-          ? '先用一次函数回忆图像和解析式的对应关系，再过渡到二次函数。'
-          : '把这次讲解的关键提醒和步骤条抽出来，方便回看。'
-        : '把阅读题最关键的依据、步骤和答题提醒抽出来，方便复盘。',
+    prompt: subject === 'shu' ? mathPrompt : '把阅读题最关键的依据、步骤和答题提醒抽出来，方便复盘。',
     knowledgeCard: {
-      title: subject === 'shu' ? (isLinearIntro ? '一次函数引入重点' : '本题最重要的关系') : '本题最重要的答题路径',
+      title:
+        subject === 'shu'
+          ? isLinearIntro
+            ? '一次函数引入重点'
+            : mathTopic === 'geometry'
+              ? '本题最重要的图形关系'
+              : mathTopic === 'equation'
+                ? '本题最重要的求解抓手'
+                : '本题最重要的关系'
+          : '本题最重要的答题路径',
       content:
         subject === 'shu'
           ? isLinearIntro
             ? '先记住一次函数里“斜率决定倾斜方向，截距决定和 y 轴的交点”，后面讲二次函数时要继续用这种“图像对应解析式”的思路。'
-            : '顶点横坐标、对称轴和顶点式里的 h 是同一组关系。先看图，再回到式子。'
+            : mathTopic === 'geometry'
+              ? '先找已知和目标之间最稳定的关系，再决定是否作辅助线，不要一上来就套结论。'
+              : mathTopic === 'equation'
+                ? '先判断结构，再选求解方法，最后代回验证，这样最不容易漏根。'
+                : mathTopic === 'linear'
+                  ? '斜率决定倾斜方向和变化快慢，截距决定和 y 轴的交点。'
+                  : '顶点横坐标、对称轴和顶点式里的 h 是同一组关系。先看图，再回到式子。'
           : '先回到原文找依据，再分析写法和效果，最后组织规范表达。',
-      type: subject === 'shu' ? (isLinearIntro ? 'definition' : 'formula') : 'note',
+      type:
+        subject === 'shu'
+          ? isLinearIntro || mathTopic === 'geometry'
+            ? 'definition'
+            : mathTopic === 'equation'
+              ? 'theorem'
+              : 'formula'
+          : 'note',
       severity: 'medium',
       example:
         subject === 'shu'
           ? isLinearIntro
             ? '例如 y = 2x + 1，x 每增加 1，y 就增加 2；它和 y 轴交于 (0, 1)。'
-            : '看到 f(x)=a(x-h)^2+k，要同时想到顶点(h,k)和对称轴 x=h。'
+            : mathTopic === 'geometry'
+              ? '例如等腰三角形里，常常要先盯住底边中点、角平分线或对称关系。'
+              : mathTopic === 'equation'
+                ? '例如 x^2 - 5x + 6 = 0，先判断能否因式分解，再写成 (x-2)(x-3)=0。'
+                : mathTopic === 'linear'
+                  ? '例如 y = 2x + 1，斜率是 2，说明 x 每增加 1，y 增加 2。'
+                  : '看到 f(x)=a(x-h)^2+k，要同时想到顶点(h,k)和对称轴 x=h。'
           : '写答案时不要只写感受，要写“依据 + 作用 + 情感/主旨”。',
       showIcon: true,
     },
@@ -2246,13 +3830,25 @@ function createMockTeachingAssistItem(
           ? [
               isLinearIntro
                 ? { id: 'math-step-1', content: '先观察直线怎样随 x 的变化而变化。', status: 'completed' as const }
-                : { id: 'math-step-1', content: '先识别函数形式，锁定顶点和对称轴。', status: 'completed' as const },
+                : mathTopic === 'geometry'
+                  ? { id: 'math-step-1', content: '先观察图形中最关键的边角关系。', status: 'completed' as const }
+                  : mathTopic === 'equation'
+                    ? { id: 'math-step-1', content: '先判断方程结构，再选求解方法。', status: 'completed' as const }
+                    : mathTopic === 'linear'
+                      ? { id: 'math-step-1', content: '先看斜率和截距分别控制什么。', status: 'completed' as const }
+                      : { id: 'math-step-1', content: '先识别函数形式，锁定顶点和对称轴。', status: 'completed' as const },
               isLinearIntro
                 ? { id: 'math-step-2', content: '再把斜率和截距与图像位置对应起来。', status: 'current' as const }
-                : { id: 'math-step-2', content: '再把图像观察和代数变形对应起来。', status: 'current' as const },
+                : mathTopic === 'geometry'
+                  ? { id: 'math-step-2', content: '再决定是否需要作辅助线或构造全等/相似。', status: 'current' as const }
+                  : mathTopic === 'equation'
+                    ? { id: 'math-step-2', content: '再按步骤变形求解，并随时检查有没有跳步。', status: 'current' as const }
+                    : mathTopic === 'linear'
+                      ? { id: 'math-step-2', content: '再把图像变化和解析式参数对应起来。', status: 'current' as const }
+                      : { id: 'math-step-2', content: '再把图像观察和代数变形对应起来。', status: 'current' as const },
               isLinearIntro
                 ? { id: 'math-step-3', content: '最后过渡到二次函数，比较直线和抛物线的区别。', status: 'pending' as const }
-                : { id: 'math-step-3', content: '最后代入验证并沉淀通法。', status: 'pending' as const },
+                : { id: 'math-step-3', content: '最后代入、回图或回结论验证，并沉淀通法。', status: 'pending' as const },
             ]
           : [
               { id: 'wen-step-1', content: '先判断题型和题干问法。', status: 'completed' },
@@ -2344,18 +3940,96 @@ function getEnabledNoteComponents(
   subject: Subject,
   preferredComponents: NoteComponentType[],
 ): NoteComponentType[] {
-  const available: NoteComponentType[] =
-    subject === 'shu'
-      ? [
-          'single_choice_question',
-          'formula_input_question',
-          'function_plotter',
-          'geometry_lab',
-          'teaching_assist',
-        ]
-      : ['single_choice_question', 'teaching_assist']
+  const available = getAvailableTeachingComponents(subject)
 
   return preferredComponents.filter((component) => available.includes(component))
+}
+
+function getAvailableTeachingComponents(subject: Subject): NoteComponentType[] {
+  return subject === 'shu'
+    ? [
+        'single_choice_question',
+        'multiple_choice_question',
+        'numeric_input_question',
+        'formula_input_question',
+        'drag_order_question',
+        'equation_building_question',
+        'fraction_building_question',
+        'number_line_question',
+        'graph_plotting_question',
+        'geometry_construction_question',
+        'free_response_question',
+        'stepwise_solution_question',
+        'function_plotter',
+        'parameter_slider_group',
+        'geometry_lab',
+        'teaching_assist',
+      ]
+    : [
+        'single_choice_question',
+        'multiple_choice_question',
+        'drag_order_question',
+        'free_response_question',
+        'stepwise_solution_question',
+        'teaching_assist',
+      ]
+}
+
+function resolveEnabledTeachingComponents(
+  subject: Subject,
+  preferredComponents: NoteComponentType[],
+): NoteComponentType[] {
+  const selected = getEnabledNoteComponents(subject, preferredComponents)
+  return selected.length > 0 ? selected : getAvailableTeachingComponents(subject)
+}
+
+function buildClassroomComponentSkillPrompt(enabledComponents: NoteComponentType[]): string {
+  const commonRules = [
+    `当前启用组件：${enabledComponents.join('、')}`,
+    '只能使用上面这些已启用组件；未启用组件即使适合也不要输出。',
+    '统一编排要求：每个 stage 都要把组件当成可组合的教学技能，而不是单独孤立卡片。',
+    '如果图像、公式、题目、知识卡之间存在强互补关系，要在同一个 stage 一起输出，让前端用主卡 + 网格辅助卡的方式排布。',
+    'boardTitle 要像黑板标题，itemIds 顺序要体现主次关系，前面的 item 会优先占据主卡区域。',
+  ]
+
+  const skillMap: Record<NoteComponentType, string> = {
+    single_choice_question:
+      'Skill: single_choice_question。用于快速诊断、易错辨析、阶段检查。触发时机：需要低成本判断当前是否可以推进下一阶段。',
+    multiple_choice_question:
+      'Skill: multiple_choice_question。用于多条件辨析、易错组合判断。触发时机：需要同时检查多个条件是否成立。',
+    numeric_input_question:
+      'Skill: numeric_input_question。用于关键数值、结果或中间量检查。触发时机：重点在算对数值，而不是只会讲思路。',
+    formula_input_question:
+      'Skill: formula_input_question。用于方程整理、顶点式/一般式转换、表达式填写。触发时机：关键难点在代数表达是否真正写对。',
+    drag_order_question:
+      'Skill: drag_order_question。用于步骤排序、过程复盘。触发时机：学生容易把方法顺序搞乱。',
+    equation_building_question:
+      'Skill: equation_building_question。用于方程结构拼装。触发时机：重点在建立方程而不是数值代算。',
+    fraction_building_question:
+      'Skill: fraction_building_question。用于分数意义、约分和等值分数理解。触发时机：需要用构造方式理解分数结构。',
+    number_line_question:
+      'Skill: number_line_question。用于数轴、区间、不等式位置关系。触发时机：重点是范围和位置判断。',
+    graph_plotting_question:
+      'Skill: graph_plotting_question。用于把点、线、函数关系直接画出来。触发时机：需要通过作图验证理解。',
+    geometry_construction_question:
+      'Skill: geometry_construction_question。用于几何作图与构型验证。触发时机：需要学生亲手构造而不是只看图。',
+    free_response_question:
+      'Skill: free_response_question。用于一句到几句话解释理由、依据或方法。触发时机：需要学生说出为什么。',
+    stepwise_solution_question:
+      'Skill: stepwise_solution_question。用于分步作答与过程纠偏。触发时机：需要检查完整思路是否连贯。',
+    function_plotter:
+      'Skill: function_plotter。用于函数关系、变化趋势、图像比较、关键点观察。触发时机：题目核心依赖式图对应、顶点/零点/单调性/导数关系。',
+    parameter_slider_group:
+      'Skill: parameter_slider_group。用于参数连续变化、平移伸缩、原函数与导函数对比。触发时机：学生需要通过拖动参数理解规律；必须与 function_plotter 同 stage 联动出现。',
+    geometry_lab:
+      'Skill: geometry_lab。用于几何构型观察、拖点验证、中心与辅助线关系。触发时机：题目核心依赖图形关系，而不是纯代数推导。',
+    teaching_assist:
+      'Skill: teaching_assist。用于知识卡、步骤条、提示收束。触发时机：当前 stage 有 2 个以上知识点，或需要把观察路径压缩成可回放提示。',
+  }
+
+  const skills = enabledComponents.map((component) => skillMap[component]).filter(Boolean)
+
+  return ['组件 Skills：', ...skills.map((item) => `- ${item}`), ...commonRules.map((item) => `- ${item}`)].join('\n')
 }
 
 function buildNoteModeComponentSchemas(
@@ -2368,16 +4042,74 @@ function buildNoteModeComponentSchemas(
         return [
           `{"id":"string","kind":"single_choice_question","title":"string","prompt":"string","definition":{"id":"string","type":"single_choice_question","stem":"string","question":"string","options":[{"id":"string","label":"A","text":"string","hint":"string"},{"id":"string","label":"B","text":"string","hint":"string"},{"id":"string","label":"C","text":"string","hint":"string"},{"id":"string","label":"D","text":"string","hint":"string"}],"correctOptionId":"string","shuffleOptions":false,"displayMode":"list","feedback":"string","maxAttempts":2}}`,
         ]
+      case 'multiple_choice_question':
+        return [
+          `{"id":"string","kind":"multiple_choice_question","title":"string","prompt":"string","definition":{"id":"string","type":"multiple_choice_question","stem":"string","question":"string","options":[{"id":"string","label":"A","text":"string"},{"id":"string","label":"B","text":"string"},{"id":"string","label":"C","text":"string"},{"id":"string","label":"D","text":"string"}],"correctOptionIds":["string","string"],"maxSelections":2,"shuffleOptions":false,"feedback":"string","maxAttempts":2}}`,
+        ]
+      case 'numeric_input_question':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"numeric_input_question","title":"string","prompt":"string","definition":{"id":"string","type":"numeric_input_question","stem":"string","blanks":["第1空","第2空"],"correctAnswers":["string","string"],"tolerance":0.01,"acceptEquivalent":true,"feedbackMode":"immediate","showUnits":false,"maxAttempts":2}}`,
+            ]
+          : []
       case 'formula_input_question':
         return subject === 'shu'
           ? [
               `{"id":"string","kind":"formula_input_question","title":"string","prompt":"string","definition":{"id":"string","type":"formula_input_question","stem":"string","expectedExpression":"string","equivalenceRules":["string"],"showStructureHint":true,"allowSymbolPalette":true,"maxAttempts":2}}`,
             ]
           : []
+      case 'drag_order_question':
+        return [
+          `{"id":"string","kind":"drag_order_question","title":"string","prompt":"string","definition":{"id":"string","type":"drag_order_question","stem":"string","items":["string","string","string"],"correctOrder":["string","string","string"],"verticalList":true,"showNumbers":true,"lockedItems":[],"maxAttempts":2}}`,
+        ]
+      case 'equation_building_question':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"equation_building_question","title":"string","prompt":"string","definition":{"id":"string","type":"equation_building_question","stem":"string","template":"__ + __ = __","availableTokens":["x","+","2","=","5"],"targetSlots":["left-1","left-2","right-1"],"correctConstruction":"x+2=5","randomizeOrder":false,"showHints":true,"maxAttempts":2}}`,
+            ]
+          : []
+      case 'fraction_building_question':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"fraction_building_question","title":"string","prompt":"string","definition":{"id":"string","type":"fraction_building_question","stem":"string","targetValue":"3/4","numerators":["1","2","3","4"],"denominators":["2","4","6","8"],"acceptEquivalent":true,"simplifyRequired":false,"showVisual":true,"maxAttempts":2}}`,
+            ]
+          : []
+      case 'number_line_question':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"number_line_question","title":"string","prompt":"string","definition":{"id":"string","type":"number_line_question","stem":"string","numberLineConfig":{"range":[-5,5],"tickStep":1,"showTickLabels":true,"showArrows":true,"showZero":true,"snapToInteger":true,"showIntervals":true,"showDirectionHint":true},"expectedAnswer":[{"id":"p1","type":"point","value":2,"label":"A","endpointStyle":"closed"}],"referencePoints":[{"id":"p0","type":"point","value":0,"label":"0","endpointStyle":"closed"}],"tolerance":0.25,"showAnswerAfter":2,"maxAttempts":2}}`,
+            ]
+          : []
+      case 'graph_plotting_question':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"graph_plotting_question","title":"string","prompt":"string","definition":{"id":"string","type":"graph_plotting_question","stem":"string","taskDescription":"string","graphConfig":{"showGrid":true,"showCoordinates":true,"showMeasurements":false,"snapToGrid":true,"snapToAngle":false,"allowConstruction":false,"allowDrag":true,"theme":"soft","width":520,"height":320},"expectedShapes":[{"id":"pt-1","type":"point","label":"A","position":{"x":2,"y":3},"color":"#2563eb"}],"allowFreehand":false,"snapRules":{"snapToGrid":true,"gridStep":1},"tolerance":0.25,"referencePoints":[],"maxAttempts":2}}`,
+            ]
+          : []
+      case 'geometry_construction_question':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"geometry_construction_question","title":"string","prompt":"string","definition":{"id":"string","type":"geometry_construction_question","stem":"string","taskDescription":"string","initialElements":[{"id":"seg-ab","type":"segment"}],"allowedTools":["point","segment","circle"],"expectedConstruction":{"type":"perpendicular_bisector"},"showConstructionSteps":true,"maxAttempts":2}}`,
+            ]
+          : []
+      case 'free_response_question':
+        return [
+          `{"id":"string","kind":"free_response_question","title":"string","prompt":"string","definition":{"id":"string","type":"free_response_question","stem":"string","prompt":"string","placeholder":"string","maxLength":180,"useMathTokens":false,"expectedKeywords":["string","string"],"rubric":["说清依据","说明方法"],"autosave":true,"maxAttempts":2}}`,
+        ]
+      case 'stepwise_solution_question':
+        return [
+          `{"id":"string","kind":"stepwise_solution_question","title":"string","prompt":"string","definition":{"id":"string","type":"stepwise_solution_question","stem":"string","steps":[{"id":"step-1","prompt":"string","expectedAnswer":"string","hint":"string"},{"id":"step-2","prompt":"string","expectedAnswer":"string","hint":"string"}],"validationPerStep":true,"allowBacktrack":true,"showStepHints":true,"showStepScore":false,"maxAttempts":2}}`,
+        ]
       case 'function_plotter':
         return subject === 'shu'
           ? [
-              `{"id":"string","kind":"function_plotter","title":"string","prompt":"string","config":{"functions":[{"id":"string","expr":"string","color":"#2563eb","lineWidth":3,"lineStyle":"solid","visible":true,"label":"string"}],"xRange":[-6,6],"yRange":[-6,8],"showGrid":true,"showLegend":true,"showIntercepts":true,"showVertex":true,"showVertexCoordinates":true,"showAxisOfSymmetry":true,"showRoots":true,"showSamplePoints":false,"sampleDensity":12,"showDomainMask":false,"showRangeHint":true}}`,
+              `{"id":"string","kind":"function_plotter","title":"string","prompt":"string","config":{"functions":[{"id":"string","expr":"string","color":"#2563eb","lineWidth":3,"lineStyle":"solid","visible":true,"label":"string"}],"xRange":[-6,6],"yRange":[-6,8],"showGrid":true,"showLegend":true,"showIntercepts":true,"showVertex":true,"showVertexCoordinates":true,"showAxisOfSymmetry":true,"showRoots":true,"showSamplePoints":false,"sampleDensity":12,"showDomainMask":false,"showRangeHint":true,"interactivePoints":[],"linkedSliders":[],"referenceLines":[],"shadedRegions":[],"comparison":null}}`,
+            ]
+          : []
+      case 'parameter_slider_group':
+        return subject === 'shu'
+          ? [
+              `{"id":"string","kind":"parameter_slider_group","title":"string","prompt":"string","config":{"sliders":[{"id":"a","label":"参数 a","value":1,"hint":"调节开口方向或伸缩","locked":false},{"id":"h","label":"参数 h","value":0,"hint":"调节横向位置","locked":false}],"min":-5,"max":5,"step":0.5,"defaultValue":0,"showValue":true,"formatValue":"0.0","layout":"horizontal","bindTargets":["f"]}}`,
             ]
           : []
       case 'geometry_lab':
@@ -2410,13 +4142,49 @@ function buildNoteModeComponentRules(
             ? '当前是笔记模式，且已选择 single_choice_question。只有当本次内容里存在一个明显易混淆点时，才返回 1 个单选自测；如果正文已经足够紧凑，不要硬加。'
             : '当前是笔记模式，且已选择 single_choice_question。只有当本次内容里确实需要快速检查依据或方法时，才返回 1 个单选自测。',
         ]
+      case 'multiple_choice_question':
+        return ['已选择 multiple_choice_question。仅当学生需要同时辨析多个条件、易错项或多个成立结论时，再返回 1 个多选题。']
+      case 'numeric_input_question':
+        return subject === 'shu'
+          ? ['已选择 numeric_input_question。只有关键难点落在计算结果、关键数值或中间量判断上时，才返回 1 个数字填空题。']
+          : []
       case 'formula_input_question':
         return subject === 'shu'
           ? ['已选择 formula_input_question。仅当本题的关键难点就是公式变形、方程整理或代数表达时，再返回 1 个公式作答组件。']
           : []
+      case 'drag_order_question':
+        return ['已选择 drag_order_question。只有步骤顺序本身会影响理解或答案组织时，才返回 1 个排序题。']
+      case 'equation_building_question':
+        return subject === 'shu'
+          ? ['已选择 equation_building_question。只有学生需要通过拼装结构来真正理解方程组成时，再返回 1 个方程拼装组件。']
+          : []
+      case 'fraction_building_question':
+        return subject === 'shu'
+          ? ['已选择 fraction_building_question。只有目标分数、等值分数或约分本身是核心难点时，再返回 1 个分数拼装组件。']
+          : []
+      case 'number_line_question':
+        return subject === 'shu'
+          ? ['已选择 number_line_question。仅当题目涉及数轴、区间、不等式或范围理解时，再返回 1 个数轴作答组件。']
+          : []
+      case 'graph_plotting_question':
+        return subject === 'shu'
+          ? ['已选择 graph_plotting_question。只有让学生自己画点、线、图像确实能提升理解时，再返回 1 个图像作答组件。']
+          : []
+      case 'geometry_construction_question':
+        return subject === 'shu'
+          ? ['已选择 geometry_construction_question。只有题目确实需要尺规作图、构造轨迹或几何构型搭建时，再返回 1 个几何作图组件。']
+          : []
+      case 'free_response_question':
+        return ['已选择 free_response_question。只有学生确实需要用一句到几句话解释依据、方法或反思时，再返回 1 个简答题。']
+      case 'stepwise_solution_question':
+        return ['已选择 stepwise_solution_question。仅当完整过程需要拆步检查、而正文又不适合全部平铺时，再返回 1 个分步作答组件。']
       case 'function_plotter':
         return subject === 'shu'
           ? ['已选择 function_plotter。只有函数图像能明显帮助理解时，再返回 1 个函数图板组件。']
+          : []
+      case 'parameter_slider_group':
+        return subject === 'shu'
+          ? ['已选择 parameter_slider_group。只有参数连续变化本身就是核心理解点时，再返回 1 个滑块组件；不要孤立生成没有观察目标的滑块。']
           : []
       case 'geometry_lab':
         return subject === 'shu'
@@ -2429,7 +4197,11 @@ function buildNoteModeComponentRules(
     }
   })
 
-  return rules.length > 0 ? `\n补充组件要求：\n${rules.map((rule) => `- ${rule}`).join('\n')}` : ''
+  return rules.length > 0
+    ? `\n补充组件要求：\n- 所有组件都只是可选增强，不是必选清单。先把正文讲清楚，再决定是否真的需要插入组件。\n${rules
+        .map((rule) => `- ${rule}`)
+        .join('\n')}`
+    : ''
 }
 
 function extractTeachingMode(input: AskStreamRequest | FollowupRequest): TeachingMode | undefined {
@@ -2446,6 +4218,12 @@ function shouldIncludeMindMap(input: AskStreamRequest | FollowupRequest) {
   }
 
   return Boolean(input.options?.preferMindMap) || input.question.includes('导图') || input.question.includes('结构')
+}
+
+function getDefinitionSource(source: Record<string, unknown>): Record<string, unknown> {
+  return source.definition && typeof source.definition === 'object'
+    ? (source.definition as Record<string, unknown>)
+    : source
 }
 
 function pickFirstString(...values: unknown[]): string | undefined {
@@ -2470,6 +4248,98 @@ function toObjectArray(value: unknown): Record<string, unknown>[] {
         (item): item is Record<string, unknown> => typeof item === 'object' && item !== null,
       )
     : []
+}
+
+function extractStringOrNumberArray(value: unknown): Array<string | number> {
+  return Array.isArray(value)
+    ? value.filter((item): item is string | number => typeof item === 'string' || typeof item === 'number')
+    : []
+}
+
+function extractUnknownObject(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' ? (value as Record<string, unknown>) : null
+}
+
+function extractUnknownObjectArray(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value)
+    ? value.filter(
+        (item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object',
+      )
+    : []
+}
+
+function extractRubricItems(
+  value: unknown,
+): FreeResponseQuestionContentItem['definition']['rubric'] {
+  if (!Array.isArray(value)) {
+    return []
+  }
+
+  const items: Array<
+    string | { id: string; description: string; keywords?: readonly string[]; score?: number }
+  > = []
+
+  value.forEach((item, index) => {
+    if (typeof item === 'string' && item.trim()) {
+      items.push(item)
+      return
+    }
+
+    if (item && typeof item === 'object') {
+      const criterion = item as Record<string, unknown>
+      const description = pickFirstString(criterion.description, criterion.text, criterion.label)
+      if (!description) {
+        return
+      }
+
+      items.push({
+        id: pickFirstString(criterion.id) || `rubric-${index + 1}`,
+        description,
+        keywords: toStringArray(criterion.keywords),
+        score: typeof criterion.score === 'number' ? criterion.score : undefined,
+      })
+    }
+  })
+
+  return items
+}
+
+function extractStepwiseSolutionSteps(
+  value: unknown,
+): StepwiseSolutionQuestionContentItem['definition']['steps'] {
+  if (!Array.isArray(value)) {
+    return []
+  }
+
+  const items: Array<
+    string | { id: string; prompt: string; expectedAnswer?: string; keywords?: readonly string[]; hint?: string; score?: number }
+  > = []
+
+  value.forEach((step, index) => {
+    if (typeof step === 'string' && step.trim()) {
+      items.push(step)
+      return
+    }
+
+    if (step && typeof step === 'object') {
+      const stepRecord = step as Record<string, unknown>
+      const prompt = pickFirstString(stepRecord.prompt, stepRecord.title, stepRecord.content)
+      if (!prompt) {
+        return
+      }
+
+      items.push({
+        id: pickFirstString(stepRecord.id) || `step-${index + 1}`,
+        prompt,
+        expectedAnswer: pickFirstString(stepRecord.expectedAnswer),
+        keywords: toStringArray(stepRecord.keywords),
+        hint: pickFirstString(stepRecord.hint),
+        score: typeof stepRecord.score === 'number' ? stepRecord.score : undefined,
+      })
+    }
+  })
+
+  return items
 }
 
 function isGeoGebraValidation(

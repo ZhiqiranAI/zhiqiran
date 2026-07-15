@@ -1,6 +1,7 @@
 import { MoonStar, SunMedium } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { applyThemeMode, getInitialThemeMode, type ThemeMode } from './theme-mode'
+import { writeBrowserStorage } from '../features/shared/browser-storage'
 
 export default function ThemeToggle() {
   const [mode, setMode] = useState<ThemeMode>('auto')
@@ -30,7 +31,7 @@ export default function ThemeToggle() {
       mode === 'light' ? 'dark' : mode === 'dark' ? 'auto' : 'light'
     setMode(nextMode)
     applyThemeMode(nextMode)
-    window.localStorage.setItem('theme', nextMode)
+    writeBrowserStorage('theme', nextMode)
   }
 
   const label =
@@ -44,7 +45,7 @@ export default function ThemeToggle() {
       onClick={toggleMode}
       aria-label={label}
       title={label}
-      className="inline-flex items-center gap-2 rounded-full border border-[var(--line-soft)] bg-[color:var(--surface-elevated)] px-3 py-2 text-sm font-semibold text-[var(--text-primary)] shadow-[var(--shadow-soft)] transition hover:-translate-y-0.5"
+      className="app-theme-toggle inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[var(--text-primary)] transition hover:-translate-y-0.5"
     >
       {mode === 'dark' ? <MoonStar size={16} /> : <SunMedium size={16} />}
       {mode === 'auto' ? '跟随系统' : mode === 'dark' ? '深色' : '浅色'}

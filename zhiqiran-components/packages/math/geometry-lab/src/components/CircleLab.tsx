@@ -16,6 +16,7 @@ export function CircleLab({
   showCentralAngle,
   showInscribedAngle,
   title = "circle_lab",
+  compact = false,
 }: CircleLabProps) {
   const colors = getThemeColors("classic");
   const centerSvg = toSvg(center);
@@ -31,12 +32,14 @@ export function CircleLab({
   const inscribedRight = toSvg(fromPolar(center, radius, 320));
 
   return (
-    <article style={boardStyle("classic")}>
-      <div>
-        <h3 style={titleStyle}>{title}</h3>
-        <p style={{ margin: "6px 0 0", color: "#64748b", fontSize: 13 }}>圆实验板，用于讲半径、弧、扇形、切线与圆周角。</p>
-      </div>
-      <svg viewBox="0 0 520 320" style={svgStyle("classic")}>
+    <article style={boardStyle("classic", compact)}>
+      {!compact && title ? (
+        <div>
+          <h3 style={titleStyle}>{title}</h3>
+          <p style={{ margin: "6px 0 0", color: "#64748b", fontSize: 13 }}>圆实验板，用于讲半径、弧、扇形、切线与圆周角。</p>
+        </div>
+      ) : null}
+      <svg viewBox="0 0 520 320" style={svgStyle("classic", compact)}>
         {renderGrid("classic")}
         <circle cx={centerSvg.x} cy={centerSvg.y} r={radiusPx} fill="rgba(79, 70, 229, 0.08)" stroke={colors.accent} strokeWidth={3} />
         <circle cx={centerSvg.x} cy={centerSvg.y} r={5} fill={colors.point} />
@@ -68,10 +71,10 @@ export function CircleLab({
         ) : null}
       </svg>
       <div style={chipRowStyle()}>
-        <span style={chipStyle("classic")}>半径 {radius.toFixed(2)}</span>
-        <span style={chipStyle("classic")}>{showRadius ? "显示半径" : "隐藏半径"}</span>
-        <span style={chipStyle("classic")}>{showSector ? "显示扇形" : "隐藏扇形"}</span>
-        <span style={chipStyle("classic")}>{showTangent ? "显示切线" : "隐藏切线"}</span>
+        <span style={chipStyle("classic", compact)}>半径 {radius.toFixed(2)}</span>
+        <span style={chipStyle("classic", compact)}>{showRadius ? "显示半径" : "隐藏半径"}</span>
+        <span style={chipStyle("classic", compact)}>{showSector ? "显示扇形" : "隐藏扇形"}</span>
+        <span style={chipStyle("classic", compact)}>{showTangent ? "显示切线" : "隐藏切线"}</span>
       </div>
     </article>
   );

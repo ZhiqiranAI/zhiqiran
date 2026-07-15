@@ -40,6 +40,7 @@ export function TriangleLab({
   showCentroid,
   showOrthocenter,
   title = "triangle_lab",
+  compact = false,
 }: TriangleLabProps) {
   const [a, b, c] = vertices;
   const colors = getThemeColors("soft");
@@ -68,12 +69,14 @@ export function TriangleLab({
   );
 
   return (
-    <article style={boardStyle("soft")}>
-      <div>
-        <h3 style={titleStyle}>{title}</h3>
-        <p style={{ margin: "6px 0 0", color: "#64748b", fontSize: 13 }}>三角形实验板，用来讲边长、角度、面积和重要中心。</p>
-      </div>
-      <svg viewBox="0 0 520 320" style={svgStyle("soft")}>
+    <article style={boardStyle("soft", compact)}>
+      {!compact && title ? (
+        <div>
+          <h3 style={titleStyle}>{title}</h3>
+          <p style={{ margin: "6px 0 0", color: "#64748b", fontSize: 13 }}>三角形实验板，用来讲边长、角度、面积和重要中心。</p>
+        </div>
+      ) : null}
+      <svg viewBox="0 0 520 320" style={svgStyle("soft", compact)}>
         {renderGrid("soft")}
         <polygon
           points={vertices.map((item) => {
@@ -139,10 +142,10 @@ export function TriangleLab({
         ) : null}
       </svg>
       <div style={chipRowStyle()}>
-        {showSideLengths ? <span style={chipStyle("soft")}>AB {sideAB.toFixed(2)} / BC {sideBC.toFixed(2)} / CA {sideCA.toFixed(2)}</span> : null}
-        {showAngles ? <span style={chipStyle("soft")}>∠A {angleDegrees(b, a, c).toFixed(1)}° / ∠B {angleDegrees(a, b, c).toFixed(1)}° / ∠C {angleDegrees(a, c, b).toFixed(1)}°</span> : null}
-        {showArea ? <span style={chipStyle("soft")}>面积 {triangleArea(vertices).toFixed(2)}</span> : null}
-        {showPerimeter ? <span style={chipStyle("soft")}>周长 {(sideAB + sideBC + sideCA).toFixed(2)}</span> : null}
+        {showSideLengths ? <span style={chipStyle("soft", compact)}>AB {sideAB.toFixed(2)} / BC {sideBC.toFixed(2)} / CA {sideCA.toFixed(2)}</span> : null}
+        {showAngles ? <span style={chipStyle("soft", compact)}>∠A {angleDegrees(b, a, c).toFixed(1)}° / ∠B {angleDegrees(a, b, c).toFixed(1)}° / ∠C {angleDegrees(a, c, b).toFixed(1)}°</span> : null}
+        {showArea ? <span style={chipStyle("soft", compact)}>面积 {triangleArea(vertices).toFixed(2)}</span> : null}
+        {showPerimeter ? <span style={chipStyle("soft", compact)}>周长 {(sideAB + sideBC + sideCA).toFixed(2)}</span> : null}
       </div>
     </article>
   );

@@ -95,6 +95,7 @@ export interface TriangleLabProps {
   showCentroid: boolean;
   showOrthocenter: boolean;
   title?: string;
+  compact?: boolean;
 }
 
 export interface CircleLabProps {
@@ -109,6 +110,7 @@ export interface CircleLabProps {
   showCentralAngle: boolean;
   showInscribedAngle: boolean;
   title?: string;
+  compact?: boolean;
 }
 
 export interface PolygonLabProps {
@@ -120,4 +122,5 @@ export interface PolygonLabProps {
   showArea: boolean;
   allowVertexDrag: boolean;
   title?: string;
+  compact?: boolean;
 }

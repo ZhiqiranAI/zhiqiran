@@ -156,25 +156,26 @@ function statusText(status: string): string {
 
 const containerStyle: CSSProperties = {
   borderRadius: 24,
-  border: "1px solid rgba(18, 32, 56, 0.12)",
+  border: "2px solid rgba(12, 43, 84, 0.72)",
   background: "#ffffff",
   padding: 20,
-  boxShadow: "0 18px 48px rgba(15, 23, 42, 0.08)",
-  color: "#203047",
+  boxShadow: "8px 8px 0 rgba(13, 53, 103, 0.1)",
+  color: "#08111b",
 };
 
 const eyebrowStyle: CSSProperties = {
   fontSize: 12,
-  color: "#5b7aa5",
-  letterSpacing: "0.08em",
+  color: "#2a5f9b",
+  letterSpacing: "0.14em",
   textTransform: "uppercase",
+  fontWeight: 700,
 };
 
 const stemStyle: CSSProperties = {
   marginTop: 14,
   marginBottom: 8,
   lineHeight: 1.7,
-  color: "#40546d",
+  color: "#24415f",
 };
 
 const questionStyle: CSSProperties = {
@@ -196,29 +197,34 @@ function optionButtonStyle(selected: boolean, highlighted: boolean, locked: bool
     display: "grid",
     gap: 8,
     textAlign: "left",
-    padding: 16,
-    borderRadius: 18,
+    padding: 18,
+    borderRadius: 22,
     border: selected
-      ? "1px solid rgba(47, 128, 237, 0.32)"
+      ? "2px solid rgba(13, 53, 103, 0.92)"
       : highlighted
-        ? "1px solid rgba(245, 158, 11, 0.28)"
-        : "1px solid rgba(18, 32, 56, 0.1)",
+        ? "2px solid rgba(42, 111, 219, 0.7)"
+        : "2px solid rgba(12, 43, 84, 0.26)",
     background: locked
       ? "#f3f5f8"
       : selected
-        ? "rgba(47, 128, 237, 0.08)"
+        ? "linear-gradient(180deg, rgba(221, 234, 251, 1) 0%, rgba(241, 247, 255, 1) 100%)"
         : highlighted
-          ? "rgba(245, 158, 11, 0.08)"
-          : "#ffffff",
-    color: locked ? "#7a8699" : "#203047",
+          ? "linear-gradient(180deg, rgba(236, 244, 255, 1) 0%, rgba(249, 252, 255, 1) 100%)"
+          : "linear-gradient(180deg, #ffffff 0%, #f7faff 100%)",
+    color: locked ? "#7a8699" : "#08111b",
     cursor: locked ? "not-allowed" : "pointer",
+    boxShadow: locked
+      ? "none"
+      : selected
+        ? "6px 6px 0 rgba(13,53,103,0.18)"
+        : "4px 4px 0 rgba(13,53,103,0.08)",
   };
 }
 
 const optionLabelStyle: CSSProperties = {
-  fontSize: 13,
+  fontSize: 14,
   fontWeight: 700,
-  color: "#5b7aa5",
+  color: "#2a5f9b",
 };
 
 const actionsStyle: CSSProperties = {
@@ -233,7 +239,7 @@ function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSPrope
     minHeight: 42,
     padding: "10px 16px",
     borderRadius: 10,
-    border: "1px solid rgba(18, 32, 56, 0.12)",
+    border: "2px solid rgba(12, 43, 84, 0.3)",
     fontWeight: 700,
     letterSpacing: "0.02em",
     cursor: "pointer",
@@ -242,26 +248,27 @@ function actionButtonStyle(variant: "primary" | "secondary" | "ghost"): CSSPrope
   if (variant === "primary") {
     return {
       ...base,
-      borderColor: "rgba(28, 78, 216, 0.2)",
-      background: "linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)",
+      borderColor: "rgba(8, 17, 27, 0.9)",
+      background: "linear-gradient(180deg, #134789 0%, #0d3567 100%)",
       color: "#f8fbff",
-      boxShadow: "0 12px 20px rgba(37, 99, 235, 0.22)",
+      boxShadow: "5px 5px 0 rgba(13,53,103,0.2)",
     };
   }
 
   if (variant === "secondary") {
     return {
       ...base,
-      background: "linear-gradient(180deg, #ffffff 0%, #eef4fb 100%)",
-      color: "#203047",
-      boxShadow: "0 10px 18px rgba(15, 23, 42, 0.08)",
+      background: "#edf4ff",
+      color: "#0d3567",
+      boxShadow: "4px 4px 0 rgba(13,53,103,0.12)",
     };
   }
 
   return {
     ...base,
-    background: "#f7f9fc",
-    color: "#53657e",
+    background: "#ffffff",
+    color: "#20344f",
+    boxShadow: "4px 4px 0 rgba(8,17,27,0.08)",
   };
 }
 
@@ -270,10 +277,10 @@ function feedbackCardStyle(correct: boolean): CSSProperties {
     marginTop: 18,
     padding: 14,
     borderRadius: 18,
-    background: correct ? "rgba(5, 150, 105, 0.08)" : "rgba(47, 128, 237, 0.08)",
+    background: correct ? "rgba(221, 234, 251, 0.9)" : "rgba(236, 244, 255, 0.9)",
     border: correct
-      ? "1px solid rgba(5, 150, 105, 0.16)"
-      : "1px solid rgba(47, 128, 237, 0.16)",
+      ? "2px solid rgba(13, 53, 103, 0.22)"
+      : "2px solid rgba(42, 111, 219, 0.22)",
   };
 }
 
@@ -281,23 +288,26 @@ const supportStyle: CSSProperties = {
   marginTop: 14,
   padding: 12,
   borderRadius: 14,
-  background: "#f7f9fc",
-  color: "#53657e",
+  background: "#edf4ff",
+  border: "2px solid rgba(42, 111, 219, 0.24)",
+  color: "#24415f",
 };
 
 const answerRevealStyle: CSSProperties = {
   marginTop: 16,
   padding: 12,
   borderRadius: 14,
-  background: "#f7f9fc",
-  color: "#43556f",
+  background: "#f8fbff",
+  border: "2px solid rgba(12, 43, 84, 0.16)",
+  color: "#20344f",
 };
 
 const chipStyle: CSSProperties = {
   padding: "8px 10px",
   borderRadius: 999,
-  background: "#f7f9fc",
-  color: "#5f6f86",
+  background: "#edf4ff",
+  border: "2px solid rgba(42, 111, 219, 0.22)",
+  color: "#24415f",
   fontSize: 12,
   fontWeight: 600,
 };
@@ -306,7 +316,8 @@ const pillStyle: CSSProperties = {
   justifySelf: "start",
   padding: "4px 8px",
   borderRadius: 999,
-  background: "rgba(18, 32, 56, 0.08)",
+  background: "#edf4ff",
+  border: "2px solid rgba(42, 111, 219, 0.22)",
   fontSize: 12,
-  color: "#5f6f86",
+  color: "#24415f",
 };

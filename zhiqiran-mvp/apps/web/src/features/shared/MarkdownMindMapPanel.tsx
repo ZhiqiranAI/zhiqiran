@@ -15,7 +15,7 @@ export function MarkdownMindMapPanel({
 
   if (!nodes.length) {
     return (
-      <section className="rounded-[26px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/88 p-5">
+      <section className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/88 p-5">
         <div className="mb-4 flex items-center gap-2 text-sm font-medium text-[var(--text-secondary)]">
           <Network size={16} />
           Markdown 思维导图
@@ -28,14 +28,14 @@ export function MarkdownMindMapPanel({
   }
 
   return (
-    <section className="rounded-[26px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/90 p-5">
+    <section className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/90 p-5">
       <div className="mb-4">
         <p className="text-xs font-semibold tracking-[0.2em] text-[var(--accent-strong)] uppercase">
           Markdown Outline Map
         </p>
         <h3 className="mt-2 text-lg font-semibold text-[var(--text-primary)]">{title}</h3>
       </div>
-      <div className="overflow-auto rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/75 p-4">
+      <div className="overflow-auto rounded-[14px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/75 p-4">
         <div className="flex min-w-max flex-col gap-5">
           {nodes.map((node) => (
             <MindMapBranch
@@ -73,7 +73,7 @@ function MindMapBranch({
       <button
         type="button"
         onClick={() => (hasChildren ? onToggle(node.id) : undefined)}
-        className={`group inline-flex min-w-[220px] items-center gap-2 rounded-[20px] border px-4 py-3 text-left transition ${
+        className={`group inline-flex min-w-[220px] items-center gap-2 rounded-[14px] border px-4 py-3 text-left transition ${
           hasChildren
             ? 'border-[var(--line-strong)] bg-white text-[var(--text-primary)] hover:border-[var(--accent-strong)]'
             : 'border-[var(--line-soft)] bg-white/80 text-[var(--text-primary)]'
@@ -86,7 +86,7 @@ function MindMapBranch({
             <ChevronDown size={16} className="shrink-0 text-[var(--accent-strong)]" />
           )
         ) : (
-          <span className="h-4 w-4 shrink-0 rounded-full border border-[var(--line-strong)] bg-[var(--surface-secondary)]" />
+          <span className="h-4 w-4 shrink-0 rounded-[8px] border border-[var(--line-strong)] bg-[var(--surface-secondary)]" />
         )}
         <span className="text-sm font-medium leading-6">{node.title}</span>
       </button>

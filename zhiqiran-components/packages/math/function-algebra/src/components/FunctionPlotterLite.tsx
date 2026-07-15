@@ -10,6 +10,7 @@ export interface FunctionPlotterLiteProps extends FunctionPlotterLiteRenderProps
   width?: number;
   height?: number;
   title?: string;
+  compact?: boolean;
   style?: CSSProperties;
   parameterValues?: Record<string, number>;
   onInteractivePointsChange?: (nextPoints: FunctionInteractivePoint[]) => void;
@@ -250,6 +251,7 @@ export function FunctionPlotterLite({
   width = 720,
   height = 420,
   title = "function_plotter_lite",
+  compact = false,
   style,
   parameterValues = {},
   onInteractivePointsChange,
@@ -340,62 +342,64 @@ export function FunctionPlotterLite({
         border: "1px solid rgba(15, 23, 42, 0.06)",
         borderRadius: 8,
         background: "linear-gradient(180deg, #f8f7f3 0%, #f4f3ef 100%)",
-        padding: 24,
+        padding: compact ? 16 : 24,
         color: "#111827",
         boxShadow: "0 16px 44px rgba(15, 23, 42, 0.07)",
         ...style,
       }}
     >
-      <div
-        style={{
-          display: "grid",
-          gap: 12,
-          justifyItems: "center",
-          marginBottom: 18,
-        }}
-      >
-        <div>
-          <div
-            style={{
-              fontSize: title === "function_plotter_lite" ? 12 : 30,
-              letterSpacing: title === "function_plotter_lite" ? "0.12em" : "0",
-              textTransform: title === "function_plotter_lite" ? "uppercase" : "none",
-              fontWeight: title === "function_plotter_lite" ? 600 : 500,
-              color: title === "function_plotter_lite" ? "#7b8798" : "#111827",
-              textAlign: "center",
-            }}
-          >
-            {title === "function_plotter_lite" ? "函数绘图板" : title}
+      {!compact && (
+        <div
+          style={{
+            display: "grid",
+            gap: 12,
+            justifyItems: "center",
+            marginBottom: 18,
+          }}
+        >
+          <div>
+            <div
+              style={{
+                fontSize: title === "function_plotter_lite" ? 12 : 30,
+                letterSpacing: title === "function_plotter_lite" ? "0.12em" : "0",
+                textTransform: title === "function_plotter_lite" ? "uppercase" : "none",
+                fontWeight: title === "function_plotter_lite" ? 600 : 500,
+                color: title === "function_plotter_lite" ? "#7b8798" : "#111827",
+                textAlign: "center",
+              }}
+            >
+              {title === "function_plotter_lite" ? "函数绘图板" : title}
+            </div>
+            <div style={{ marginTop: 8, fontSize: 14, color: "#6b7280", textAlign: "center" }}>
+              x 轴范围 [{xRange[0]}, {xRange[1]}] | y 轴范围 [{yRange[0]}, {yRange[1]}]
+            </div>
           </div>
-          <div style={{ marginTop: 8, fontSize: 14, color: "#6b7280", textAlign: "center" }}>
-            x 轴范围 [{xRange[0]}, {xRange[1]}] | y 轴范围 [{yRange[0]}, {yRange[1]}]
-          </div>
+          {showLegend && (
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
+              {functions
+                .filter((item) => item.visible)
+                .map((item) => (
+                  <span
+                    key={item.id}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      padding: "8px 10px",
+                      borderRadius: 6,
+                      background: "rgba(255,255,255,0.82)",
+                      fontSize: 13,
+                      border: "1px solid rgba(15, 23, 42, 0.08)",
+                    }}
+                  >
+                    <span style={{ width: 10, height: 10, borderRadius: 2, background: item.color }} />
+                    {item.label ?? item.expr}
+                  </span>
+                ))}
+            </div>
+          )}
         </div>
-        {showLegend && (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
-            {functions
-              .filter((item) => item.visible)
-              .map((item) => (
-                <span
-                  key={item.id}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 8,
-                    padding: "8px 10px",
-                  borderRadius: 6,
-                    background: "rgba(255,255,255,0.82)",
-                    fontSize: 13,
-                  border: "1px solid rgba(15, 23, 42, 0.08)",
-                  }}
-                >
-                  <span style={{ width: 10, height: 10, borderRadius: 2, background: item.color }} />
-                  {item.label ?? item.expr}
-                </span>
-              ))}
-          </div>
-        )}
-      </div>
+      )}
 
       <MathCanvas2D
         width={width}
@@ -440,23 +444,25 @@ export function FunctionPlotterLite({
         />
       </MathCanvas2D>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
-          gap: 12,
-          marginTop: 18,
-        }}
-      >
-        <div style={{ padding: 14, borderRadius: 6, background: "rgba(255,255,255,0.72)", border: "1px solid rgba(15, 23, 42, 0.08)" }}>
-          <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 6 }}>关联滑块</div>
-          <div style={{ fontSize: 14, color: "#111827" }}>{sliderValueText}</div>
+      {!compact && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+            gap: 12,
+            marginTop: 18,
+          }}
+        >
+          <div style={{ padding: 14, borderRadius: 6, background: "rgba(255,255,255,0.72)", border: "1px solid rgba(15, 23, 42, 0.08)" }}>
+            <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 6 }}>关联滑块</div>
+            <div style={{ fontSize: 14, color: "#111827" }}>{sliderValueText}</div>
+          </div>
+          <div style={{ padding: 14, borderRadius: 6, background: "rgba(255,255,255,0.72)", border: "1px solid rgba(15, 23, 42, 0.08)" }}>
+            <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 6 }}>值域提示</div>
+            <div style={{ fontSize: 14, color: "#111827" }}>{rangeHintText}</div>
+          </div>
         </div>
-        <div style={{ padding: 14, borderRadius: 6, background: "rgba(255,255,255,0.72)", border: "1px solid rgba(15, 23, 42, 0.08)" }}>
-          <div style={{ fontSize: 13, color: "#6b7280", marginBottom: 6 }}>值域提示</div>
-          <div style={{ fontSize: 14, color: "#111827" }}>{rangeHintText}</div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

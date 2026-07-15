@@ -1,4 +1,17 @@
-import { Blocks, BrainCircuit, ChartNoAxesCombined, FormInput, Shapes, Sparkles } from 'lucide-react'
+import {
+  Blocks,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  FormInput,
+  ListChecks,
+  ListOrdered,
+  MessageSquareQuote,
+  PenLine,
+  Ruler,
+  Shapes,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react'
 import type { NoteComponentType, Subject } from '@zhiqiran/mvp-protocol'
 import {
   getAvailableNoteComponents,
@@ -8,8 +21,19 @@ import {
 
 const iconMap: Record<NoteComponentType, typeof Sparkles> = {
   single_choice_question: Sparkles,
+  multiple_choice_question: ListChecks,
+  numeric_input_question: PenLine,
   formula_input_question: FormInput,
+  drag_order_question: ListOrdered,
+  equation_building_question: FormInput,
+  fraction_building_question: Blocks,
+  number_line_question: Ruler,
+  graph_plotting_question: ChartNoAxesCombined,
+  geometry_construction_question: Shapes,
+  free_response_question: MessageSquareQuote,
+  stepwise_solution_question: ListOrdered,
   function_plotter: ChartNoAxesCombined,
+  parameter_slider_group: SlidersHorizontal,
   geometry_lab: Shapes,
   teaching_assist: BrainCircuit,
 }
@@ -42,14 +66,14 @@ export function NoteComponentSelector({
     <section
       className={[
         'workspace-component-selector',
-        compact ? 'workspace-component-selector-compact rounded-[24px] p-3' : 'rounded-[28px] p-4',
+        compact ? 'workspace-component-selector-compact rounded-[18px] p-3' : 'rounded-[20px] p-4',
       ].join(' ')}
     >
       <div className={`flex flex-wrap justify-between gap-3 ${compact ? 'items-center' : 'items-start'}`}>
         <div>
           <p className="workspace-kicker">组件工坊</p>
           <h3 className={`font-semibold text-[var(--text-primary)] ${compact ? 'mt-0.5 text-sm' : 'mt-1 text-base'}`}>
-            选择这次笔记模式优先调用的组件
+            当前学科允许调用的教学组件
           </h3>
           <p
             className={[
@@ -58,8 +82,8 @@ export function NoteComponentSelector({
             ].join(' ')}
           >
             {compact
-              ? '发送后只额外控制这些富组件，不再占据聊天区大面积空间。'
-              : '已选组件会作为本次生成的优先能力传给 AI。数学可以额外启用公式作答、函数图板和几何实验，语文默认保留自测与教学提示。'}
+              ? '这里只定义可用范围，课堂模式和笔记模式都会遵守。'
+              : '这里控制的是“允许范围”，不是强制清单。AI 只会在当前内容确实有帮助时，再从这些组件里选择合适的教学组件，不会为了凑数量硬塞进答案。'}
           </p>
         </div>
 
@@ -67,7 +91,7 @@ export function NoteComponentSelector({
           <button
             type="button"
             onClick={onSelectAll}
-            className={`workspace-secondary-button rounded-full ${compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'}`}
+            className={`workspace-secondary-button rounded-[12px] ${compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'}`}
           >
             <Blocks size={15} className="mr-2 inline-flex" />
             {compact ? '全选' : '全选可用组件'}
@@ -75,7 +99,7 @@ export function NoteComponentSelector({
           <button
             type="button"
             onClick={onResetRecommended}
-            className={`workspace-secondary-button rounded-full ${compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'}`}
+            className={`workspace-secondary-button rounded-[12px] ${compact ? 'px-3 py-1.5 text-xs' : 'px-4 py-2 text-sm'}`}
           >
             {compact ? '推荐' : '恢复推荐组合'}
           </button>
@@ -94,7 +118,7 @@ export function NoteComponentSelector({
               onClick={() => onToggle(component.id)}
               className={[
                 'workspace-component-chip text-left',
-                compact ? 'workspace-component-chip-compact rounded-full px-3 py-2' : 'rounded-[22px] p-4',
+                compact ? 'workspace-component-chip-compact rounded-[12px] px-3 py-2' : 'rounded-[16px] p-4',
                 selected ? 'workspace-component-chip-active' : '',
               ].join(' ')}
             >

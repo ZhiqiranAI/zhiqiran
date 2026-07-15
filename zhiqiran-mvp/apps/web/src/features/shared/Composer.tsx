@@ -66,7 +66,7 @@ export function Composer(props: ComposerProps) {
   return (
     <section
       id={props.composerId}
-      className="workspace-composer-card rounded-[30px] p-4 xl:p-5"
+      className="workspace-composer-card workspace-composer-stage rounded-[20px] p-4 xl:p-5"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
@@ -87,7 +87,7 @@ export function Composer(props: ComposerProps) {
           value={question}
           onChange={(event) => setQuestion(event.target.value)}
           onKeyDown={handleKeyDown}
-          className="workspace-composer-textarea w-full rounded-3xl px-4 py-3 text-sm leading-7 outline-none transition"
+          className="workspace-composer-textarea w-full rounded-[14px] px-4 py-3 text-sm leading-7 outline-none transition"
           placeholder={`${props.placeholder}\n\n也可以直接粘贴题目、原文、作文题或需要讲解的内容。`}
         />
       </label>
@@ -96,7 +96,7 @@ export function Composer(props: ComposerProps) {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="workspace-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+          className="workspace-secondary-button workspace-command-button inline-flex items-center gap-2 rounded-[12px] px-4 py-2 text-sm font-medium"
         >
           <ImagePlus size={16} />
           上传图片
@@ -107,7 +107,7 @@ export function Composer(props: ComposerProps) {
             setQuestion('')
             setImages([])
           }}
-          className="workspace-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+          className="workspace-secondary-button workspace-command-button inline-flex items-center gap-2 rounded-[12px] px-4 py-2 text-sm font-medium"
         >
           <X size={16} />
           清空重来
@@ -130,13 +130,13 @@ export function Composer(props: ComposerProps) {
           {images.map((image) => (
             <div
               key={image}
-              className="relative overflow-hidden rounded-3xl border border-[var(--line-soft)] bg-[var(--surface-secondary)]"
+              className="workspace-image-preview relative overflow-hidden rounded-[16px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]"
             >
               <img src={image} alt="上传预览" className="h-28 w-full object-cover" />
               <button
                 type="button"
                 aria-label="移除已上传图片"
-                className="absolute right-2 top-2 rounded-full bg-[rgba(21,34,50,0.76)] p-1 text-white shadow-[var(--shadow-soft)]"
+                className="workspace-image-preview-remove absolute right-2 top-2 rounded-[10px] bg-[rgba(21,34,50,0.76)] p-1 text-white shadow-[var(--shadow-soft)]"
                 onClick={() => setImages((current) => current.filter((item) => item !== image))}
               >
                 <X size={14} />
@@ -150,7 +150,7 @@ export function Composer(props: ComposerProps) {
         type="button"
         onClick={() => void handleSubmit()}
         disabled={props.loading}
-        className="app-primary-button inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-70"
+        className="app-primary-button workspace-primary-command inline-flex w-full items-center justify-center gap-2 rounded-[12px] px-5 py-3 text-sm font-semibold disabled:opacity-70"
       >
         {props.loading ? <LoaderCircle className="animate-spin" size={16} /> : <SendHorizonal size={16} />}
         {props.loading ? '正在生成教学内容...' : submitLabel}

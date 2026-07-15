@@ -1,3 +1,7 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
 type OpenAIMessage =
   | { role: 'system' | 'assistant' | 'user'; content: string }
   | {
@@ -26,7 +30,15 @@ export type AiRuntimeConfig = {
   qwenVisionModel?: string
 }
 
+const currentFilePath = fileURLToPath(import.meta.url)
+const packageDir = dirname(currentFilePath)
+const repoRootDir = resolve(packageDir, '..', '..')
+const loadedEnvKeys = new Set<string>()
+let runtimeEnvLoaded = false
+
 export function getAiRuntimeConfig(): AiRuntimeConfig {
+  loadRuntimeEnv()
+
   return {
     deepseekApiKey: process.env.DEEPSEEK_API_KEY,
     deepseekBaseUrl: process.env.DEEPSEEK_BASE_URL ?? 'https://api.deepseek.com/v1',
@@ -36,6 +48,75 @@ export function getAiRuntimeConfig(): AiRuntimeConfig {
       process.env.QWEN_BASE_URL ?? 'https://dashscope.aliyuncs.com/compatible-mode/v1',
     qwenVisionModel: process.env.QWEN_VISION_MODEL ?? 'qwen-vl-max',
   }
+}
+
+function loadRuntimeEnv() {
+  if (runtimeEnvLoaded) {
+    return
+  }
+
+  runtimeEnvLoaded = true
+
+  const envFiles = [resolve(repoRootDir, '.env'), resolve(repoRootDir, 'apps', 'web', '.env')]
+  for (const filePath of envFiles) {
+    loadEnvFile(filePath)
+  }
+}
+
+function loadEnvFile(filePath: string) {
+  if (!existsSync(filePath)) {
+    return
+  }
+
+  const raw = readFileSync(filePath, 'utf8')
+  const entries = parseEnvFile(raw)
+
+  for (const [key, value] of Object.entries(entries)) {
+    if (typeof process.env[key] === 'string' && process.env[key] !== '' && !loadedEnvKeys.has(key)) {
+      continue
+    }
+
+    process.env[key] = value
+    loadedEnvKeys.add(key)
+  }
+}
+
+function parseEnvFile(raw: string): Record<string, string> {
+  const entries: Record<string, string> = {}
+
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim()
+    if (!trimmed || trimmed.startsWith('#')) {
+      continue
+    }
+
+    const normalized = trimmed.startsWith('export ') ? trimmed.slice(7).trim() : trimmed
+    const separatorIndex = normalized.indexOf('=')
+    if (separatorIndex <= 0) {
+      continue
+    }
+
+    const key = normalized.slice(0, separatorIndex).trim()
+    if (!key) {
+      continue
+    }
+
+    const value = normalized.slice(separatorIndex + 1).trim()
+    entries[key] = stripWrappingQuotes(value)
+  }
+
+  return entries
+}
+
+function stripWrappingQuotes(value: string): string {
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return value.slice(1, -1)
+  }
+
+  return value
 }
 
 export function isAiConfigured(config = getAiRuntimeConfig()): boolean {

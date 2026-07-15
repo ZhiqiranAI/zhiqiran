@@ -9,9 +9,15 @@ type SingleChoiceQuestionCardProps = {
   item: SingleChoiceQuestionContentItem
   order: number
   onInteraction?: (event: ClassroomInteractionEvent) => void
+  variant?: 'default' | 'embedded'
 }
 
-export function SingleChoiceQuestionCard({ item, order, onInteraction }: SingleChoiceQuestionCardProps) {
+export function SingleChoiceQuestionCard({
+  item,
+  order,
+  onInteraction,
+  variant = 'default',
+}: SingleChoiceQuestionCardProps) {
   const [evaluation, setEvaluation] = useState<QuestionEvaluationResult<string> | null>(null)
   const [QuestionComponent, setQuestionComponent] = useState<ComponentType<SingleChoiceQuestionProps> | null>(
     null,
@@ -62,9 +68,15 @@ export function SingleChoiceQuestionCard({ item, order, onInteraction }: SingleC
   }, [evaluation, item.definition.feedback, item.definition.question, item.id, item.title, onInteraction])
 
   return (
-    <section className="app-shell-surface rounded-[26px] p-5">
-      <div className="mb-4 flex items-center gap-3">
-        <div className="rounded-2xl bg-[var(--accent-soft)] p-2 text-[var(--accent-strong)]">
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[20px] p-5'
+      }
+    >
+      <div className="classroom-card-header mb-4 flex items-center gap-3">
+        <div className="classroom-card-header-icon rounded-[10px] bg-[var(--accent-soft)] p-2 text-[var(--accent-strong)]">
           <CircleHelp size={18} />
         </div>
         <div>
@@ -75,7 +87,7 @@ export function SingleChoiceQuestionCard({ item, order, onInteraction }: SingleC
         </div>
       </div>
 
-      <div className="rounded-[24px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 p-4">
+      <div className="classroom-card-panel rounded-[14px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 p-4">
         {item.prompt ? (
           <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p>
         ) : null}
@@ -85,19 +97,19 @@ export function SingleChoiceQuestionCard({ item, order, onInteraction }: SingleC
             <QuestionComponent
               title={item.definition.stem}
               {...item.definition}
-              onEvaluationChange={(result) => {
+              onEvaluationChange={(result: QuestionEvaluationResult<string>) => {
                 setEvaluation(result)
               }}
             />
           </div>
         ) : (
-          <div className="rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-3 text-sm text-[var(--text-secondary)]">
+          <div className="classroom-inline-panel rounded-[12px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-3 text-sm text-[var(--text-secondary)]">
             正在加载单选题组件...
           </div>
         )}
 
         {evaluation ? (
-          <div className="mt-4 rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-3">
+          <div className="classroom-inline-panel mt-4 rounded-[12px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-3">
             <div className="flex items-start gap-2">
               <Sparkles size={16} className="mt-1 text-[var(--accent-strong)]" />
               <div className="space-y-1 text-sm leading-7">

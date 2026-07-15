@@ -1,5 +1,6 @@
 import type { StructuredResponse, Subject } from '@zhiqiran/mvp-protocol'
 import { subjectConfigs } from '@zhiqiran/mvp-subject-config'
+import { readBrowserStorage, writeBrowserStorage } from './browser-storage'
 
 export type KnowledgeFolder = {
   id: string
@@ -98,7 +99,7 @@ export function loadStoredKnowledgeBase(): KnowledgeBaseData {
   }
 
   try {
-    const raw = window.localStorage.getItem(KNOWLEDGE_STORAGE_KEY)
+    const raw = readBrowserStorage(KNOWLEDGE_STORAGE_KEY)
     return raw ? sanitizeKnowledgeData(JSON.parse(raw)) : { folders: [], notes: [] }
   } catch {
     return { folders: [], notes: [] }
@@ -110,7 +111,7 @@ export function saveStoredKnowledgeBase(data: KnowledgeBaseData) {
     return
   }
 
-  window.localStorage.setItem(KNOWLEDGE_STORAGE_KEY, JSON.stringify(data))
+  writeBrowserStorage(KNOWLEDGE_STORAGE_KEY, JSON.stringify(data))
 }
 
 export function responseToKnowledgeNote(

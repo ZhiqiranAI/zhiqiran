@@ -21,7 +21,6 @@ import {
 import type {
   AskStreamRequest,
   ContentItem,
-  ClassroomSessionContentItem,
   FollowupRequest,
   GeoGebraContentItem,
   NoteComponentType,
@@ -29,10 +28,11 @@ import type {
   StructuredResponse,
   Subject,
 } from '@zhiqiran/mvp-protocol'
-import { isClassroomSessionItem, isGeoGebraItem, isOutlineItem } from '@zhiqiran/mvp-protocol'
+import { isGeoGebraItem, isOutlineItem } from '@zhiqiran/mvp-protocol'
 import { subjectConfigs } from '@zhiqiran/mvp-subject-config'
 import { applyThemeMode } from '../../components/theme-mode'
 import { Composer } from './Composer'
+import { writeBrowserStorage } from './browser-storage'
 import { ClassroomStage } from './ClassroomStage'
 import {
   createKnowledgeId,
@@ -45,7 +45,6 @@ import {
   type KnowledgeFolder,
   type KnowledgeNote,
 } from './knowledge-base'
-import { NoteComponentSelector } from './NoteComponentSelector'
 import { NotebookLibrary } from './NotebookLibrary'
 import { ResultFeed } from './ResultFeed'
 import { consumeStructuredStream, consumeSubjectStream } from './stream-client'
@@ -63,6 +62,7 @@ import {
   teachingModeDefinitions,
   type StoredConversationTurn,
   type TeachingMode,
+  type WorkspaceLandingView,
   type WorkspaceSettings,
 } from './workspace-preferences'
 import { WorkspaceSettingsDrawer } from './WorkspaceSettingsDrawer'
@@ -90,7 +90,7 @@ type ConversationTurn = {
   createdAt: number
 }
 
-type WorkspaceView = 'workspace' | 'library' | 'modes'
+type WorkspaceView = WorkspaceLandingView
 
 function isDebugEnabled() {
   return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
@@ -128,6 +128,14 @@ function hasItemChanged(current: ContentItem, next: ContentItem) {
   return JSON.stringify(current) !== JSON.stringify(next)
 }
 
+function isAbortError(error: unknown) {
+  return error instanceof DOMException
+    ? error.name === 'AbortError'
+    : error instanceof Error
+      ? error.name === 'AbortError'
+      : false
+}
+
 export function WorkspacePage({ subject }: { subject: Subject }) {
   const config = subjectConfigs[subject]
   const store = subject === 'shu' ? useShuWorkspaceStore() : useWenWorkspaceStore()
@@ -136,7 +144,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const [followup, setFollowup] = useState('')
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>('workspace')
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [classroomVoiceEnabled, setClassroomVoiceEnabled] = useState(true)
+  const [classroomVoiceEnabled, setClassroomVoiceEnabled] = useState(false)
   const [classroomFullscreen, setClassroomFullscreen] = useState(false)
   const [storageHydrated, setStorageHydrated] = useState(false)
   const [settings, setSettings] = useState<WorkspaceSettings>(DEFAULT_WORKSPACE_SETTINGS)
@@ -148,6 +156,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     sanitizeSelectedComponents(subject, DEFAULT_WORKSPACE_SETTINGS.preferredNoteComponentsBySubject[subject]),
   )
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
+  const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
 
   useEffect(() => {
     reportDebugEvent({
@@ -167,6 +176,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     }
   }, [subject])
 
+  useEffect(() => () => activeRequestRef.current?.controller.abort(), [])
+
   useEffect(() => {
     setSettings(loadWorkspaceSettings())
     setKnowledgeBase(loadStoredKnowledgeBase())
@@ -182,7 +193,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       loadStoredConversation(subject) as ConversationTurn[],
     )
     setConversation(storedConversation)
-    setWorkspaceView('workspace')
+    setWorkspaceView(settings.defaultViewBySubject[subject] ?? 'workspace')
     setFollowup('')
     const latestTurn = [...storedConversation]
       .reverse()
@@ -195,7 +206,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     setSelectedNoteComponents(
       sanitizeSelectedComponents(subject, settings.preferredNoteComponentsBySubject[subject]),
     )
-  }, [settings.preferredModeBySubject, settings.preferredNoteComponentsBySubject, subject])
+    setClassroomVoiceEnabled(settings.autoEnableClassroomVoice)
+  }, [
+    settings.autoEnableClassroomVoice,
+    settings.preferredModeBySubject,
+    settings.preferredNoteComponentsBySubject,
+    subject,
+  ])
 
   useEffect(() => {
     if (!storageHydrated) {
@@ -204,7 +221,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
     saveWorkspaceSettings(settings)
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('theme', settings.theme)
+      writeBrowserStorage('theme', settings.theme)
     }
     applyThemeMode(settings.theme)
   }, [settings, storageHydrated])
@@ -245,6 +262,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     return [...conversation].reverse().find((turn) => Boolean(turn.response)) ?? latestTurn
   }, [conversation, latestTurn])
   const isFixedClassroomViewport = workspaceView === 'workspace' && activeMode === 'classroom'
+  const isImmersiveClassroom =
+    settings.autoCollapseSidebarInClassroom &&
+    isFixedClassroomViewport &&
+    (conversation.length > 0 || latestTurn?.status === 'loading')
   const handledClassroomInteractionsRef = useRef<Set<string>>(new Set())
   const classroomFullscreenRef = useRef<HTMLDivElement | null>(null)
   const noteTurnCount = useMemo(
@@ -288,38 +309,201 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         id: 'classroom' as const,
         icon: <GraduationCap size={18} />,
         title: '课堂模式',
-        subtitle: '讲解 - 提问 - 练习 - 评估 - 调整',
+        subtitle: '个性化、交互式、闭环化',
         points: [
-          '默认主教学入口，强调边学边练边调整。',
-          '会按诊断、讲解、练习、评估与调整组织真实课堂链路。',
-          '课堂中优先调用自研题目、图板和教学提示组件，不再依赖 GeoGebra。',
+          '默认主教学入口，适合边学边练边调整的互动式学习。',
+          '会按诊断、讲解、练习、评估与调整组织完整课堂闭环。',
+          '系统会依据你的作答、追问和掌握状态决定下一步讲什么、练什么、补什么。',
         ],
       },
       {
         id: 'note' as const,
         icon: <NotebookTabs size={18} />,
         title: '笔记模式',
-        subtitle: '结构化沉淀、富媒体讲解、可收藏管理',
+        subtitle: '结构化、富媒体、可收藏',
         points: [
-          '围绕多模态讲解、结构化沉淀与内容管理组织学习过程。',
-          '支持从回答中沉淀到笔记库，按文件夹与标签管理。',
-          '适合整理正文、图示、导图与教学组件等学习材料。',
+          '适合把知识结构整理成可复习、可收藏、可导出的学习笔记。',
+          '支持按内容特点嵌入图示、脑图、公式、提示卡等富媒体组件。',
+          '可把追问补充继续沉淀进笔记库，形成长期学习资产。',
         ],
       },
       {
         id: 'video' as const,
         icon: <Clapperboard size={18} />,
         title: '视频模式',
-        subtitle: '过程演示、片段答疑、资源复用',
+        subtitle: '可视化、可复用、可互动',
         points: [
-          '围绕过程演示、章节组织与片段答疑组织视频化内容。',
-          '支持以章节骨架呈现讲解脚本、关键片段与学习资源。',
-          '适合统一承接播放器区域、目录结构与问答入口。',
+          '适合把变化过程、推导过程和关系演化演示出来。',
+          '后续会承接脚本生成、关键片段播放和边看边问答疑。',
+          '面向课堂演示、课前预习和内容复用三类场景。',
         ],
       },
     ],
     [],
   )
+  const subjectNoteCount = useMemo(
+    () => knowledgeBase.notes.filter((note) => note.subject === subject).length,
+    [knowledgeBase.notes, subject],
+  )
+  const subjectFolderCount = useMemo(
+    () => knowledgeBase.folders.length,
+    [knowledgeBase.folders.length],
+  )
+  const latestNoteUpdatedAt = useMemo(() => {
+    const notes = knowledgeBase.notes
+      .filter((note) => note.subject === subject)
+      .sort((left, right) => right.updatedAt - left.updatedAt)
+    return notes[0]?.updatedAt ?? null
+  }, [knowledgeBase.notes, subject])
+  const pageNavigatorTabs = useMemo(
+    () => [
+      { id: 'workspace' as const, label: '工作台', icon: <Sparkles size={14} /> },
+      { id: 'library' as const, label: '笔记库', icon: <BookOpenText size={14} /> },
+      { id: 'modes' as const, label: '模式框架', icon: <FolderTree size={14} /> },
+    ],
+    [],
+  )
+  const pageInsightCards = useMemo(() => {
+    if (workspaceView === 'library') {
+      return [
+        { label: '当前学科笔记', value: String(subjectNoteCount), hint: '已沉淀的学习笔记' },
+        { label: '文件夹', value: String(subjectFolderCount), hint: '跨学科共用目录' },
+        {
+          label: '最近更新',
+          value: latestNoteUpdatedAt ? formatSidebarTime(latestNoteUpdatedAt) : '--',
+          hint: latestNoteUpdatedAt ? '最近一次笔记变更' : '还没有笔记记录',
+        },
+      ]
+    }
+
+    if (workspaceView === 'modes') {
+      return [
+        { label: '当前模式', value: currentModeMeta.label, hint: currentModeMeta.shortLabel },
+        { label: '推荐入口', value: settings.defaultViewBySubject[subject] === 'workspace' ? '工作台' : settings.defaultViewBySubject[subject] === 'library' ? '笔记库' : '模式框架', hint: '当前学科默认打开页' },
+        { label: '组件策略', value: `${selectedNoteComponents.length} 项`, hint: '当前允许的教学组件范围' },
+      ]
+    }
+
+    if (activeMode === 'classroom') {
+      return [
+        { label: '课堂回合', value: String(conversation.length), hint: '当前学科累计课堂轮次' },
+        {
+          label: '自动行为',
+          value: settings.autoCollapseSidebarInClassroom ? '沉浸开启' : '保持工作台',
+          hint: settings.autoEnableClassroomVoice ? '进入课堂自动讲解' : '进入课堂手动讲解',
+        },
+        {
+          label: '最近结果',
+          value: latestCompletedTurn?.response?.title ?? '待开始',
+          hint: latestCompletedTurn ? '已完成的最近一轮课堂' : '还没有课堂内容',
+        },
+      ]
+    }
+
+    return [
+      { label: '笔记回合', value: String(noteTurnCount), hint: '当前学科已生成的笔记轮次' },
+      { label: '允许组件', value: `${selectedNoteComponents.length} 项`, hint: 'AI 在当前学科可调用的教学组件' },
+      {
+        label: '默认落地页',
+        value:
+          settings.defaultViewBySubject[subject] === 'workspace'
+            ? '工作台'
+            : settings.defaultViewBySubject[subject] === 'library'
+              ? '笔记库'
+              : '模式框架',
+        hint: '当前学科下次进入时的首页',
+      },
+    ]
+  }, [
+    activeMode,
+    conversation.length,
+    currentModeMeta.label,
+    currentModeMeta.shortLabel,
+    latestCompletedTurn,
+    latestNoteUpdatedAt,
+    noteTurnCount,
+    selectedNoteComponents.length,
+    settings.autoCollapseSidebarInClassroom,
+    settings.autoEnableClassroomVoice,
+    settings.defaultViewBySubject,
+    subject,
+    subjectFolderCount,
+    subjectNoteCount,
+    workspaceView,
+  ])
+
+  const quickActionButtons =
+    workspaceView === 'library'
+      ? [
+          {
+            id: 'create-note',
+            label: '新建空白笔记',
+            hint: '直接开始整理',
+            onClick: () => createNote(null),
+          },
+          {
+            id: 'create-folder',
+            label: '新建文件夹',
+            hint: '整理笔记结构',
+            onClick: () => createFolder(`新文件夹 ${knowledgeBase.folders.length + 1}`),
+          },
+          {
+            id: 'back-workspace',
+            label: '回到工作台',
+            hint: '继续提问或讲解',
+            onClick: () => setWorkspaceView('workspace'),
+          },
+        ]
+      : workspaceView === 'modes'
+        ? [
+            {
+              id: 'mode-classroom',
+              label: '切到课堂模式',
+              hint: '讲解、练习、评估一体',
+              onClick: () => updateActiveMode('classroom'),
+            },
+            {
+              id: 'mode-note',
+              label: '切到笔记模式',
+              hint: '结构化整理内容',
+              onClick: () => updateActiveMode('note'),
+            },
+            {
+              id: 'open-settings',
+              label: '打开设置',
+              hint: '修改默认入口和页面增强',
+              onClick: () => setSettingsOpen(true),
+            },
+          ]
+        : (
+            conversation.length
+              ? (activeMode === 'classroom'
+                  ? [
+                      '继续讲下一步',
+                      '再出一道练习题',
+                      '总结这节课重点',
+                    ]
+                  : [
+                      '压缩成考前复习版',
+                      '补一张更适合理解的图',
+                      '把结论改写成提纲',
+                    ])
+              : config.quickActions.slice(0, 3)
+          ).map((action) => ({
+            id: action,
+            label: action,
+            hint: conversation.length ? '直接基于当前内容继续' : '用这个主题直接开始',
+            onClick: () => {
+              if (conversation.length) {
+                void submitFollowup(action)
+                return
+              }
+              void submitAsk({
+                question: action,
+                taskType: subject === 'wen' ? taskType : undefined,
+              })
+            },
+          }))
 
   function mergeAskPayload(payload: AskStreamRequest): AskStreamRequest {
     return {
@@ -327,7 +511,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       taskType: payload.taskType ?? (subject === 'wen' ? taskType : undefined),
       options: {
         teachingMode: activeMode,
-        preferredComponents: activeMode === 'note' ? selectedNoteComponents : undefined,
+        preferredComponents: selectedNoteComponents,
         audience: 'student',
         explainMode: DEFAULT_EXPLAIN_MODE,
         outlineMode: activeMode === 'note' ? 'draft_first' : 'direct',
@@ -347,6 +531,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
     const mergedPayload = mergeAskPayload(payload)
     const turnId = crypto.randomUUID()
+    const request = beginRequest(turnId)
     reportDebugEvent({
       hypothesisId: 'H2',
       location: 'WorkspacePage.tsx:submitAsk',
@@ -380,6 +565,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       const response = await consumeSubjectStream({
         subject,
         payload: mergedPayload,
+        signal: request.controller.signal,
         onEvent: (event) => {
           if (event.event === 'item.delta') {
             store.pushStreamLog(event.data.chunk)
@@ -387,6 +573,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         },
       })
 
+      if (!isActiveRequest(request.id)) {
+        return
+      }
       store.setResponse(response)
       setConversation((current) =>
         current.map((turn) =>
@@ -401,6 +590,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         ),
       )
     } catch (error) {
+      if (!isActiveRequest(request.id) || isAbortError(error)) {
+        return
+      }
       const message = error instanceof Error ? error.message : '生成失败。'
       store.setError(message)
       setConversation((current) =>
@@ -415,12 +607,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         ),
       )
     } finally {
-      store.setLoading(false)
+      finishRequest(request.id)
     }
   }
 
   async function submitStructuredFollowup(promptText: string, payload: FollowupRequest) {
     const turnId = crypto.randomUUID()
+    const request = beginRequest(turnId)
     setConversation((current) => [
       ...current,
       {
@@ -441,14 +634,18 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         payload: {
           ...payload,
           teachingMode: activeMode,
-          preferredComponents: activeMode === 'note' ? selectedNoteComponents : undefined,
+          preferredComponents: selectedNoteComponents,
         } satisfies FollowupRequest,
+        signal: request.controller.signal,
         onEvent: (event) => {
           if (event.event === 'item.delta') {
             store.pushStreamLog(event.data.chunk)
           }
         },
       })
+      if (!isActiveRequest(request.id)) {
+        return
+      }
       store.setResponse(response)
       setConversation((current) =>
         current.map((turn) =>
@@ -463,6 +660,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         ),
       )
     } catch (error) {
+      if (!isActiveRequest(request.id) || isAbortError(error)) {
+        return
+      }
       const message = error instanceof Error ? error.message : '追问失败。'
       store.setError(message)
       setConversation((current) =>
@@ -477,8 +677,28 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         ),
       )
     } finally {
-      store.setLoading(false)
+      finishRequest(request.id)
     }
+  }
+
+  function beginRequest(id: string) {
+    activeRequestRef.current?.controller.abort()
+    const request = { id, controller: new AbortController() }
+    activeRequestRef.current = request
+    return request
+  }
+
+  function isActiveRequest(id: string) {
+    return activeRequestRef.current?.id === id
+  }
+
+  function finishRequest(id: string) {
+    if (!isActiveRequest(id)) {
+      return
+    }
+
+    activeRequestRef.current = null
+    store.setLoading(false)
   }
 
   async function submitFollowup(instruction: string) {
@@ -486,15 +706,22 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return
     }
 
+    const nextInstruction = instruction.trim()
+    if (!nextInstruction) {
+      return
+    }
+
+    setFollowup('')
+
     if (draftOutline) {
-      await submitStructuredFollowup(instruction, {
+      await submitStructuredFollowup(nextInstruction, {
         responseId: store.response.responseId,
-        instruction: instruction || '请根据我的意见重生成大纲',
+        instruction: nextInstruction || '请根据我的意见重生成大纲',
         mode: 'outline_regenerate',
         outlineAction: {
           outlineItemId: draftOutline.id,
           editedOutline: serializeOutline(draftOutline),
-          feedback: instruction,
+          feedback: nextInstruction,
         },
         context: {
           subject,
@@ -504,9 +731,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return
     }
 
-    await submitStructuredFollowup(instruction, {
+    await submitStructuredFollowup(nextInstruction, {
       responseId: store.response.responseId,
-      instruction,
+      instruction: nextInstruction,
       mode: 'followup',
       context: {
         subject,
@@ -527,13 +754,16 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
       handledClassroomInteractionsRef.current.add(event.id)
 
-      const instruction = buildClassroomAutoInstruction(event)
-      if (!instruction) {
-        return
-      }
-
-      setFollowup(instruction)
-      void submitFollowup(instruction)
+      void submitStructuredFollowup(event.itemTitle, {
+        responseId: store.response.responseId,
+        instruction: '',
+        mode: 'followup',
+        classroomInteraction: event,
+        context: {
+          subject,
+          items: store.response.items,
+        },
+      })
     },
     [activeMode, store.loading, store.response],
   )
@@ -686,7 +916,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return
     }
 
-    await element.requestFullscreen().catch(() => undefined)
+    await element
+      .requestFullscreen({ navigationUI: 'hide' })
+      .catch(() => element.requestFullscreen().catch(() => undefined))
   }
 
   function updateSelectedNoteComponents(nextComponents: NoteComponentType[]) {
@@ -839,18 +1071,32 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     setWorkspaceView('library')
   }
 
+  const showUtilityRail =
+    !(workspaceView === 'workspace' && activeMode === 'classroom') &&
+    (settings.showPageNavigator || settings.showWorkspaceInsights || settings.showQuickActions)
+
   return (
     <>
-      <main className="workspace-app-shell min-h-screen p-2.5 text-[var(--text-primary)]">
-        <div className="workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full overflow-hidden rounded-[28px] border">
+      <main className="workspace-app-shell workspace-app-shell-spatial min-h-screen p-2.5 text-[var(--text-primary)]">
+        <div className="workspace-spacefield" aria-hidden="true">
+          <span className="workspace-space-glow workspace-space-glow-a" />
+          <span className="workspace-space-glow workspace-space-glow-b" />
+          <span className="workspace-space-grid" />
+        </div>
+        <div
+          className={`workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full overflow-hidden rounded-[20px] border ${
+            isImmersiveClassroom ? 'workspace-app-frame-classroom' : ''
+          }`}
+        >
           <aside
             className={[
               'workspace-sidebar hidden h-full w-[296px] shrink-0 lg:flex lg:flex-col',
               compactSidebar ? 'workspace-sidebar-compact' : '',
+              isImmersiveClassroom ? 'workspace-sidebar-hidden' : '',
             ].join(' ')}
           >
             <div className="flex items-center justify-between px-3 pb-3 pt-4">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--surface-primary)] text-[var(--text-primary)] shadow-[var(--shadow-soft)]">
+              <div className="workspace-brand-badge flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--surface-primary)] text-[var(--text-primary)] shadow-[var(--shadow-soft)]">
                 <MessagesSquare size={16} />
               </div>
               <button
@@ -864,11 +1110,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             </div>
 
             <div className="px-3">
-              <div className="workspace-surface-panel mb-3 rounded-[18px] p-1">
+              <div className="workspace-surface-panel workspace-subject-dock-shell mb-3 rounded-[14px] p-1">
                 <div className="grid grid-cols-2 gap-1">
                   <Link
                     to="/workspace/shu"
-                    className={`rounded-[14px] px-3 py-2 text-center text-sm font-medium no-underline transition ${
+                    className={`workspace-subject-dock-link rounded-[10px] px-3 py-2 text-center text-sm font-medium no-underline transition ${
                       subject === 'shu'
                         ? 'app-segment-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
@@ -878,7 +1124,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                   </Link>
                   <Link
                     to="/workspace/wen"
-                    className={`rounded-[14px] px-3 py-2 text-center text-sm font-medium no-underline transition ${
+                    className={`workspace-subject-dock-link rounded-[10px] px-3 py-2 text-center text-sm font-medium no-underline transition ${
                       subject === 'wen'
                         ? 'app-segment-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
@@ -892,7 +1138,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
               <button
                 type="button"
                 onClick={resetConversation}
-                className="workspace-secondary-button mt-3 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium"
+                className="workspace-secondary-button workspace-command-button mt-3 flex w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-sm font-medium"
               >
                 <Plus size={15} />
                 新聊天
@@ -938,60 +1184,65 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
               <SidebarAction icon={<MoreHorizontal size={15} />} label="更多" />
             </div>
 
-            <div className="mt-5 px-4">
-              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--text-tertiary)]">
-                最近会话
-              </p>
-            </div>
+            <section className="workspace-recent-log-panel workspace-surface-panel mx-3 mt-5 flex min-h-0 flex-1 flex-col rounded-[16px] p-3">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs font-semibold tracking-[0.12em] text-[var(--text-tertiary)]">
+                  最近会话
+                </p>
+                <span className="workspace-log-count text-[11px] font-semibold">
+                  {recentLogs.length} 条日志
+                </span>
+              </div>
 
-            <div className="mt-2 flex-1 space-y-1 overflow-y-auto px-2 pb-3">
-              {recentLogs.length ? (
-                recentLogs.map((turn, index) => (
-                  <div key={turn.id} className="group flex items-start gap-2 rounded-xl px-2 py-1 transition hover:bg-[var(--surface-secondary)]">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        document
-                          .getElementById(`turn-${turn.id}`)
-                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                      }
-                      className="block min-w-0 flex-1 rounded-xl px-3 py-2.5 text-left"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-[11px] font-semibold tracking-[0.16em] text-[var(--text-tertiary)] uppercase">
-                          Log {String(Math.min(recentLogs.length - index, 10)).padStart(2, '0')}
-                        </span>
-                        <span className="text-[11px] text-[var(--text-tertiary)]">
-                          {formatSidebarTime(turn.createdAt)}
-                        </span>
-                      </div>
-                      <p className="mt-1 line-clamp-2 text-sm leading-6 text-[var(--text-primary)]">
-                        {turn.userText}
-                      </p>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-secondary)]">
-                        {turn.response?.title ??
-                          (turn.status === 'loading' ? '正在生成回答...' : turn.error ?? '等待回答')}
-                      </p>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => deleteConversationTurn(turn.id)}
-                      className="workspace-icon-button mt-2 h-8 w-8 shrink-0 opacity-0 transition group-hover:opacity-100"
-                      title="删除这条会话"
-                    >
-                      <Trash2 size={14} />
-                    </button>
+              <div className="mt-3 flex-1 space-y-2 overflow-y-auto">
+                {recentLogs.length ? (
+                  recentLogs.map((turn, index) => (
+                    <div key={turn.id} className="workspace-recent-log-card group flex items-start gap-2 rounded-[12px] p-1 transition">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          document
+                            .getElementById(`turn-${turn.id}`)
+                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                        }
+                        className="workspace-recent-log-main block min-w-0 flex-1 rounded-[10px] px-3 py-2.5 text-left"
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="text-[11px] font-semibold tracking-[0.16em] text-[var(--text-tertiary)] uppercase">
+                            Log {String(Math.min(recentLogs.length - index, 10)).padStart(2, '0')}
+                          </span>
+                          <span className="text-[11px] text-[var(--text-tertiary)]">
+                            {formatSidebarTime(turn.createdAt)}
+                          </span>
+                        </div>
+                        <p className="mt-1 line-clamp-2 text-sm leading-6 text-[var(--text-primary)]">
+                          {turn.userText}
+                        </p>
+                        <p className="mt-0.5 line-clamp-1 text-xs text-[var(--text-secondary)]">
+                          {turn.response?.title ??
+                            (turn.status === 'loading' ? '正在生成回答...' : turn.error ?? '等待回答')}
+                        </p>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteConversationTurn(turn.id)}
+                        className="workspace-icon-button mt-2 h-8 w-8 shrink-0 opacity-0 transition group-hover:opacity-100"
+                        title="删除这条会话"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <div className="workspace-recent-log-empty px-3 py-4 text-sm leading-7 text-[var(--text-secondary)]">
+                    还没有聊天记录。开始一次提问后，这里会保留最近 10 条日志。
                   </div>
-                ))
-              ) : (
-                <div className="px-3 py-4 text-sm leading-7 text-[var(--text-secondary)]">
-                  还没有聊天记录。开始一次提问后，这里会保留最近 10 条日志。
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            </section>
 
             <div className="border-t border-[var(--line-soft)] px-4 py-3">
-              <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-3 py-3">
+              <div className="workspace-surface-panel rounded-[14px] px-3 py-3">
                 <p className="text-xs font-semibold tracking-[0.16em] text-[var(--text-tertiary)] uppercase">
                   当前模式
                 </p>
@@ -1005,13 +1256,17 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             </div>
           </aside>
 
-          <section className="workspace-main-panel flex min-w-0 flex-1 flex-col">
-            <div className="workspace-main-topbar flex min-h-16 items-center justify-between gap-4 border-b px-6">
+          <section
+            className={`workspace-main-panel flex min-w-0 flex-1 flex-col ${
+              isImmersiveClassroom ? 'workspace-main-panel-classroom' : ''
+            }`}
+          >
+            <div className="workspace-main-topbar workspace-floating-toolbar flex min-h-16 items-center justify-between gap-4 border-b px-6">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="inline-flex items-center gap-1 rounded-full border border-[var(--line-soft)] bg-[var(--surface-primary)] p-1">
+                <div className="workspace-subject-dock inline-flex items-center gap-1 rounded-[14px] border border-[var(--line-soft)] bg-[var(--surface-primary)] p-1">
                   <Link
                     to="/workspace/shu"
-                    className={`rounded-full px-3 py-1.5 text-sm font-medium no-underline transition ${
+                    className={`workspace-subject-dock-link rounded-[10px] px-3 py-1.5 text-sm font-medium no-underline transition ${
                       subject === 'shu'
                         ? 'app-segment-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
@@ -1021,7 +1276,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                   </Link>
                   <Link
                     to="/workspace/wen"
-                    className={`rounded-full px-3 py-1.5 text-sm font-medium no-underline transition ${
+                    className={`workspace-subject-dock-link rounded-[10px] px-3 py-1.5 text-sm font-medium no-underline transition ${
                       subject === 'wen'
                         ? 'app-segment-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
@@ -1034,16 +1289,18 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                   <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
                     <span className="workspace-mode-pill">{currentModeMeta.stagePill}</span>
                   </div>
-                  <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-                    {config.slogan} · {currentModeMeta.summary}
-                  </p>
+                  {!(workspaceView === 'workspace' && activeMode === 'classroom') ? (
+                    <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
+                      {config.slogan} · {currentModeMeta.summary}
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div className="flex items-center gap-2 text-[var(--text-secondary)]">
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(true)}
-                  className="workspace-secondary-button inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm"
+                  className="workspace-secondary-button workspace-command-button inline-flex items-center gap-2 rounded-[12px] px-3 py-1.5 text-sm"
                 >
                   <Settings2 size={14} />
                   设置
@@ -1052,10 +1309,74 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             </div>
 
             <div
-              className={`flex-1 px-4 py-6 sm:px-8 ${
-                isFixedClassroomViewport ? 'workspace-classroom-viewport overflow-hidden' : 'overflow-y-auto'
+              className={`flex-1 ${
+                isImmersiveClassroom
+                  ? 'workspace-classroom-viewport workspace-classroom-viewport-immersive overflow-y-auto overflow-x-hidden px-2 py-2 sm:px-3 sm:py-3'
+                  : isFixedClassroomViewport
+                    ? 'workspace-classroom-viewport overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-5 sm:py-5'
+                    : 'overflow-y-auto px-4 py-6 sm:px-8'
               }`}
             >
+              {showUtilityRail ? (
+                <section className="workspace-utility-rail mx-auto mb-5 grid w-full max-w-[1360px] gap-4">
+                  {settings.showPageNavigator ? (
+                    <div className="workspace-page-switcher">
+                      {pageNavigatorTabs.map((tab) => (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setWorkspaceView(tab.id)}
+                          className={`workspace-page-switcher-button ${
+                            workspaceView === tab.id ? 'workspace-page-switcher-button-active' : ''
+                          }`}
+                        >
+                          {tab.icon}
+                          <span>{tab.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {settings.showWorkspaceInsights ? (
+                    <div className="workspace-overview-strip">
+                      {pageInsightCards.map((card) => (
+                        <article key={card.label} className="workspace-overview-card">
+                          <p className="workspace-overview-label">{card.label}</p>
+                          <h3 className="workspace-overview-value">{card.value}</h3>
+                          <p className="workspace-overview-hint">{card.hint}</p>
+                        </article>
+                      ))}
+                    </div>
+                  ) : null}
+
+                  {settings.showQuickActions ? (
+                    <div className="workspace-quick-action-strip">
+                      {quickActionButtons.map((action) => {
+                        const disabled =
+                          workspaceView === 'workspace' && conversation.length > 0
+                            ? store.loading || !store.response
+                            : workspaceView === 'workspace'
+                              ? store.loading
+                              : false
+
+                        return (
+                          <button
+                            key={action.id}
+                            type="button"
+                            onClick={action.onClick}
+                            disabled={disabled}
+                            className="workspace-quick-action-card"
+                          >
+                            <span className="workspace-quick-action-label">{action.label}</span>
+                            <span className="workspace-quick-action-hint">{action.hint}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ) : null}
+                </section>
+              ) : null}
+
               {workspaceView === 'library' ? (
                 <div className="mx-auto w-full max-w-[1180px]">
                   <NotebookLibrary
@@ -1130,7 +1451,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                               <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
                                 {draftOutline
                                   ? '当前只允许改大纲或确认大纲，正式内容会在确认后再流式展开。'
-                                  : '这里保留最小操作面板，让正文区尽量大，适合持续阅读与整理。'}
+                                  : '这里保留最小操作面板，让正文区尽量大，适合持续阅读与整理。组件偏好已移到设置里，由 AI 自主判断是否真的需要添加。'}
                               </p>
                             </div>
                             <button
@@ -1144,25 +1465,14 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                             </button>
                           </div>
 
-                          <div className="mt-4">
-                            <NoteComponentSelector
-                              subject={subject}
-                              selectedComponents={selectedNoteComponents}
-                              onToggle={toggleNoteComponent}
-                              onSelectAll={selectAllNoteComponents}
-                              onResetRecommended={resetRecommendedNoteComponents}
-                              variant="compact"
-                            />
-                          </div>
-
-                          <div className="mt-4 rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4">
+                            <div className="workspace-followup-panel mt-4 rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4">
                             <p className="text-sm font-semibold text-[var(--text-primary)]">继续补充</p>
                             <p className="mt-1 text-sm leading-7 text-[var(--text-secondary)]">
                               {draftOutline
                                 ? '例如指出哪一节需要更细、是否需要图示、是否要补验证环节。'
                                 : '例如要求换一种讲法、压缩成答题点，或补一张真正有用的图。'}
                             </p>
-                            <div className="mt-3 flex items-center gap-3 rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)] px-4 py-3">
+                            <div className="workspace-followup-input mt-3 flex items-center gap-3 rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)] px-4 py-3">
                               <input
                                 value={followup}
                                 onChange={(event) => setFollowup(event.target.value)}
@@ -1188,7 +1498,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                                 type="button"
                                 onClick={() => void submitFollowup(followup)}
                                 disabled={!store.response || store.loading || !followup.trim()}
-                                className="app-primary-button inline-flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-50"
+                                  className="app-primary-button workspace-primary-command inline-flex h-9 w-9 items-center justify-center rounded-full disabled:opacity-50"
                               >
                                 {store.loading ? (
                                   <LoaderCircle className="animate-spin" size={16} />
@@ -1211,10 +1521,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                                   key={action}
                                   type="button"
                                   className="workspace-quick-pill rounded-full px-4 py-2 text-sm"
-                                  onClick={() => {
-                                    setFollowup(action)
-                                    void submitFollowup(action)
-                                  }}
+                                  onClick={() => void submitFollowup(action)}
                                   disabled={!store.response || store.loading}
                                 >
                                   {action}
@@ -1313,14 +1620,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
                       <div className="mt-6 w-full max-w-[760px] text-left">
                         {inlineModeSwitcher}
-                        <NoteComponentSelector
-                          subject={subject}
-                          selectedComponents={selectedNoteComponents}
-                          onToggle={toggleNoteComponent}
-                          onSelectAll={selectAllNoteComponents}
-                          onResetRecommended={resetRecommendedNoteComponents}
-                        />
-
                         <div className="mt-4">
                           <Composer
                             composerId="main-composer"
@@ -1328,7 +1627,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                             loading={store.loading}
                             sendShortcut={settings.sendShortcut}
                             title="笔记模式"
-                            description="第一轮只先给你一份可确认的大纲。确认后，再按需要补正文、图示和少量增强组件。"
+                            description="第一轮只先给你一份可确认的大纲。确认后，再按需要补正文、图示和必要组件。是否添加组件由 AI 自主判断。"
                             submitLabel="开始整理"
                             onSubmit={submitAsk}
                           />
@@ -1359,8 +1658,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
               {workspaceView === 'workspace' && activeMode === 'classroom' ? (
                 <div
-                  className={`mx-auto flex w-full max-w-[1480px] flex-col gap-4 ${
-                    isFixedClassroomViewport ? 'h-full' : ''
+                  className={`mx-auto flex w-full max-w-[1680px] flex-col gap-4 ${
+                    isFixedClassroomViewport ? 'min-h-full' : ''
                   }`}
                 >
                   {conversation.length ? (
@@ -1386,20 +1685,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                             busy={store.loading}
                             voiceEnabled={classroomVoiceEnabled}
                             canSave={Boolean(latestCompletedTurn?.response)}
-                            quickActions={getClassroomQuickActions(
-                              subject,
-                              findLatestClassroomSession(latestRenderableClassroomTurn.response),
-                            )}
                             isFullscreen={classroomFullscreen}
                             onVoiceToggle={() => setClassroomVoiceEnabled((current) => !current)}
-                            onFollowupSubmit={(instruction) => {
-                              const nextInstruction = instruction.trim()
-                              if (!nextInstruction) {
-                                return
-                              }
-                              setFollowup(nextInstruction)
-                              void submitFollowup(nextInstruction)
-                            }}
                             onToggleFullscreen={() => void toggleClassroomFullscreen()}
                             onSaveNotebook={saveLatestResponseToNotebook}
                             onClassroomAction={(instruction) => void submitFollowup(instruction)}
@@ -1409,18 +1696,18 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       ) : null}
                     </div>
                   ) : (
-                    <section className="flex min-h-[68vh] flex-col items-center justify-center px-6 text-center">
+                    <section className="flex min-h-[68vh] flex-col items-center justify-center gap-4 px-6 py-8 text-center">
                       <div className="workspace-empty-badge">课堂模式</div>
-                      <h1 className="text-[2rem] font-semibold tracking-tight text-[var(--text-primary)]">
-                        想先上哪一节互动课堂？
+                      <h1 className="max-w-3xl text-[2rem] font-semibold tracking-tight text-[var(--text-primary)]">
+                        从这节课开始边学边练边调整
                       </h1>
-                      <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">
+                      <p className="max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">
                         {subject === 'shu'
-                          ? '输入你要学习的知识点后，系统会按课堂逻辑自动组织讲解、提问、练习和评估，但进入前界面先保持和笔记模式一样简洁。'
-                          : '输入你要学习的主题后，系统会按课堂逻辑自动组织讲解、提问、练习和评估，但进入前界面先保持和笔记模式一样简洁。'}
+                          ? '输入一道题、一个知识点或一段题干后，系统会先判断你的理解状态，再围绕诊断、讲解、练习、评估和调整组织互动课堂。'
+                          : '输入阅读题、作文题或语文学习主题后，系统会先判断你的理解状态，再围绕诊断、讲解、练习、评估和调整组织互动课堂。'}
                       </p>
 
-                      <div className="mt-6 w-full max-w-[760px] text-left">
+                      <div className="w-full max-w-[760px] pt-2 text-left">
                         {inlineModeSwitcher}
                         <div className="mt-4">
                           <Composer
@@ -1429,8 +1716,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                             loading={store.loading}
                             sendShortcut={settings.sendShortcut}
                             title="课堂模式"
-                            description="先在这里选择模式，再输入你想学的内容；进入后仍然按课堂模式原有逻辑推进。"
-                            submitLabel="进入课堂"
+                            description="课堂模式会根据你的实时作答和提问继续调整讲解路径，形成真正的互动教学闭环。"
+                            submitLabel="开始课堂"
                             onSubmit={submitAsk}
                           />
                         </div>
@@ -1520,10 +1807,15 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
       <WorkspaceSettingsDrawer
         open={settingsOpen}
+        subject={subject}
         settings={settings}
+        selectedNoteComponents={selectedNoteComponents}
         onClose={() => setSettingsOpen(false)}
         onChange={setSettings}
         onClearConversation={resetConversation}
+        onToggleNoteComponent={toggleNoteComponent}
+        onSelectAllNoteComponents={selectAllNoteComponents}
+        onResetRecommendedNoteComponents={resetRecommendedNoteComponents}
       />
     </>
   )
@@ -1592,86 +1884,13 @@ function serializeOutline(item: OutlineContentItem) {
     .join('\n\n')
 }
 
-function findLatestClassroomSession(response: StructuredResponse | null) {
-  if (!response) {
-    return null
-  }
-
-  return (
-    response.items.find(
-      (item): item is ClassroomSessionContentItem => isClassroomSessionItem(item),
-    ) ?? null
-  )
-}
-
-function getClassroomQuickActions(
-  subject: Subject,
-  session: ClassroomSessionContentItem | null,
-): string[] {
-  const currentStage =
-    session?.stages.find((stage) => stage.id === session.currentStageId) ??
-    (typeof session?.currentStageIndex === 'number' ? session.stages[session.currentStageIndex - 1] : undefined)
-
-  if (currentStage?.actions?.length) {
-    return currentStage.actions.map((action) => action.instruction)
-  }
-
-  if (session?.suggestedActions.length) {
-    return session.suggestedActions.map((action) => action.instruction)
-  }
-
-  return subject === 'shu'
-    ? ['先帮我做课堂诊断', '继续讲解这一步', '给我一道练习题', '开始评估我的掌握情况']
-    : ['先帮我判断薄弱点', '继续讲解文本依据', '给我一道小测', '开始评估我的掌握情况']
-}
-
 function getClassroomPromptLabel(promptText: string) {
   const text = promptText.trim()
   if (!text) {
     return '继续课堂'
   }
 
-  const incorrectMatch = text.match(/课堂里学生刚刚在「(.+?)」这一步答错了/)
-  if (incorrectMatch) {
-    return `回到「${incorrectMatch[1]}」重讲`
-  }
-
-  const correctMatch = text.match(/课堂里学生刚刚在「(.+?)」这一步答对了/)
-  if (correctMatch) {
-    return `完成「${correctMatch[1]}」，进入下一步`
-  }
-
-  if (text.includes('学生已经主动操作了当前函数图板')) {
-    return '根据图板观察继续讲解'
-  }
-
-  if (text.includes('学生刚刚主动回放或固定了教学提示')) {
-    return '围绕当前步骤继续讲解'
-  }
-
   return text.length > 28 ? `${text.slice(0, 28)}...` : text
-}
-
-function buildClassroomAutoInstruction(event: ClassroomInteractionEvent) {
-  if (event.kind === 'single_choice_question' || event.kind === 'formula_input_question') {
-    if (event.outcome === 'incorrect') {
-      return `课堂里学生刚刚在「${event.itemTitle}」这一步答错了。请不要把整节课重新摊开，也不要直接只给答案。请由你自行决定下一阶段：如果需要回到前置知识，就先生成一个 review_choice 阶段，明确询问学生是否要回顾前置知识，并给出“是/否”两个课堂动作；如果不需要回到前置知识，就把当前这一步重新讲清楚，再给一道更小一步的检查题。反馈：${event.feedback ?? '本题作答存在偏差。'}`
-    }
-
-    if (event.outcome === 'correct') {
-      return `课堂里学生刚刚在「${event.itemTitle}」这一步答对了。请简短肯定，并由你自行推进到下一个课堂阶段；新阶段要隐藏当前阶段主体内容，只保留必要的阶段进度信息，再展示下一步讲解或稍微进阶一点的新练习。`
-    }
-  }
-
-  if (event.kind === 'function_plotter' && event.outcome === 'progress') {
-    return `学生已经主动操作了当前函数图板。请基于他刚才的观察动作，用一句教师讲解指出应重点观察的图像关系，并继续推动课堂。`
-  }
-
-  if (event.kind === 'teaching_assist' && event.outcome === 'progress') {
-    return `学生刚刚主动回放或固定了教学提示，说明他还在关注当前步骤。请继续围绕这一步补一句更清楚的教师讲解，并维持当前课堂节奏。`
-  }
-
-  return ''
 }
 
 function sanitizeSelectedComponents(

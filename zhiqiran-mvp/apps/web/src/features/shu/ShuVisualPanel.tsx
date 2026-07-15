@@ -418,7 +418,7 @@ export function ShuVisualPanel({
         : 'border-[#d6dde8] bg-white/88 text-slate-600'
 
   return (
-    <section className="rounded-[26px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-5 shadow-[var(--shadow-soft)]">
+    <section className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-5 shadow-[var(--shadow-soft)]">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-[0.22em] text-[#1d6a73] uppercase">
@@ -427,7 +427,7 @@ export function ShuVisualPanel({
           <h3 className="mt-2 text-lg font-semibold text-slate-950">{item.title}</h3>
           {item.caption ? <p className="mt-2 max-w-2xl text-sm leading-7 text-slate-600">{item.caption}</p> : null}
         </div>
-        <div className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium ${tone}`}>
+        <div className={`inline-flex items-center gap-2 rounded-[12px] border px-3 py-1.5 text-xs font-medium ${tone}`}>
           {validation?.status === 'failed' ? <AlertTriangle size={14} /> : null}
           {validation?.status === 'passed' || validation?.status === 'repaired' ? <BadgeCheck size={14} /> : null}
           {validation?.status === 'validating' || validation?.status === 'repairing' ? (
@@ -440,19 +440,19 @@ export function ShuVisualPanel({
 
       <div
         id={appletId}
-        className={`min-h-[360px] overflow-hidden rounded-[20px] border border-[var(--line-soft)] bg-[linear-gradient(180deg,#f8fbff,#eef3f8)] ${
+        className={`min-h-[360px] overflow-hidden rounded-[14px] border border-[var(--line-soft)] bg-[linear-gradient(180deg,#f8fbff,#eef3f8)] ${
           shouldStartValidation ? '' : 'flex items-center justify-center'
         }`}
       >
       </div>
 
-      <div className="mt-4 rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/82 px-4 py-3 text-sm leading-7 text-slate-600">
+      <div className="mt-4 rounded-[14px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/82 px-4 py-3 text-sm leading-7 text-slate-600">
         <p className="font-medium text-slate-900">GeoGebra Skill 状态</p>
         <p className="mt-1">
           {validation?.message ?? '脚本会先真实执行，再根据执行结果决定是否继续让 AI 自动修复。'}
         </p>
         {validation?.failedCommand ? (
-          <p className="mt-2 rounded-2xl bg-white/90 px-3 py-2 font-mono text-xs text-slate-700">
+          <p className="mt-2 rounded-[10px] bg-white/90 px-3 py-2 font-mono text-xs text-slate-700">
             失败命令：{validation.failedCommand}
           </p>
         ) : null}

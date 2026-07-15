@@ -1,10 +1,33 @@
-import { BookMarked, FunctionSquare, PencilRuler, Shapes } from 'lucide-react'
+import {
+  ArrowUpDown,
+  BookMarked,
+  ChartScatter,
+  CircleEllipsis,
+  FunctionSquare,
+  ListChecks,
+  MessageSquareQuote,
+  PenLine,
+  PencilRuler,
+  Shapes,
+  SlidersHorizontal,
+} from 'lucide-react'
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import type { QuestionEvaluationResult } from '@zhiqiran/question-engine'
 import type {
+  DragOrderQuestionContentItem,
+  EquationBuildingQuestionContentItem,
   FormulaInputQuestionContentItem,
+  FractionBuildingQuestionContentItem,
+  FreeResponseQuestionContentItem,
   FunctionPlotterContentItem,
+  GraphPlottingQuestionContentItem,
+  GeometryConstructionQuestionContentItem,
   GeometryLabContentItem,
+  MultipleChoiceQuestionContentItem,
+  NumberLineQuestionContentItem,
+  NumericInputQuestionContentItem,
+  ParameterSliderGroupContentItem,
+  StepwiseSolutionQuestionContentItem,
   TeachingAssistContentItem,
 } from '@zhiqiran/mvp-protocol'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
@@ -13,10 +36,12 @@ export function FormulaInputQuestionCard({
   item,
   order,
   onInteraction,
+  variant = 'default',
 }: {
   item: FormulaInputQuestionContentItem
   order: number
   onInteraction?: (event: ClassroomInteractionEvent) => void
+  variant?: 'default' | 'embedded'
 }) {
   const [QuestionComponent, setQuestionComponent] = useState<ComponentType<any> | null>(null)
   const [evaluation, setEvaluation] = useState<QuestionEvaluationResult<string> | null>(null)
@@ -64,9 +89,15 @@ export function FormulaInputQuestionCard({
   }, [evaluation, item.definition.stem, item.id, item.title, onInteraction])
 
   return (
-    <section className="app-shell-surface rounded-[26px] p-5">
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[26px] p-5'
+      }
+    >
       <CardHeader icon={<PencilRuler size={18} />} title={item.title} order={order} />
-      <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+      <div className="classroom-card-panel rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
         {item.prompt ? <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p> : null}
         {QuestionComponent ? (
           <QuestionComponent
@@ -88,13 +119,21 @@ export function FunctionPlotterCard({
   item,
   order,
   onInteraction,
+  parameterValues,
+  preferLargeCanvas = false,
+  variant = 'default',
 }: {
   item: FunctionPlotterContentItem
   order: number
   onInteraction?: (event: ClassroomInteractionEvent) => void
+  parameterValues?: Record<string, number>
+  preferLargeCanvas?: boolean
+  variant?: 'default' | 'embedded'
 }) {
   const [PlotterComponent, setPlotterComponent] = useState<ComponentType<any> | null>(null)
   const interactionTriggeredRef = useRef(false)
+  const panelRef = useRef<HTMLDivElement | null>(null)
+  const [canvasWidth, setCanvasWidth] = useState<number | undefined>(undefined)
 
   useEffect(() => {
     let active = true
@@ -108,19 +147,66 @@ export function FunctionPlotterCard({
     }
   }, [])
 
+  useEffect(() => {
+    if (variant !== 'embedded' || !panelRef.current || typeof window === 'undefined') {
+      return
+    }
+
+    const element = panelRef.current
+
+    const updateSize = () => {
+      const nextWidth = Math.max(420, Math.floor(element.clientWidth - (preferLargeCanvas ? 12 : 28)))
+      setCanvasWidth(nextWidth)
+    }
+
+    updateSize()
+
+    const observer = new ResizeObserver(() => {
+      updateSize()
+    })
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [preferLargeCanvas, variant])
+
+  const resolvedWidth =
+    variant === 'embedded'
+      ? canvasWidth ?? (preferLargeCanvas ? 860 : 520)
+      : undefined
+  const resolvedHeight =
+    variant === 'embedded'
+      ? preferLargeCanvas
+        ? Math.max(420, Math.floor((resolvedWidth ?? 860) * 0.58))
+        : 300
+      : undefined
+
   return (
-    <section className="app-shell-surface rounded-[26px] p-5">
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[26px] p-5'
+      }
+    >
       <CardHeader icon={<FunctionSquare size={18} />} title={item.title} order={order} />
-      <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+      <div
+        ref={panelRef}
+        className={`classroom-card-panel rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4 ${
+          preferLargeCanvas ? 'classroom-plotter-panel-large' : ''
+        }`}
+      >
         {item.prompt ? <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p> : null}
         {PlotterComponent ? (
           <PlotterComponent
             {...item.config}
-            interactivePoints={[]}
-            linkedSliders={[]}
-            referenceLines={[]}
-            shadedRegions={[]}
-            comparison={null}
+            title=""
+            compact
+            width={resolvedWidth}
+            height={resolvedHeight}
+            style={preferLargeCanvas ? { minHeight: '100%' } : undefined}
+            parameterValues={parameterValues}
             onInteractivePointsChange={(points: unknown[]) => {
               if (interactionTriggeredRef.current || !onInteraction || points.length === 0) {
                 return
@@ -148,9 +234,11 @@ export function FunctionPlotterCard({
 export function GeometryLabCard({
   item,
   order,
+  variant = 'default',
 }: {
   item: GeometryLabContentItem
   order: number
+  variant?: 'default' | 'embedded'
 }) {
   const [GeometryComponent, setGeometryComponent] = useState<ComponentType<any> | null>(null)
 
@@ -176,11 +264,21 @@ export function GeometryLabCard({
   }, [item.variant])
 
   return (
-    <section className="app-shell-surface rounded-[26px] p-5">
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[26px] p-5'
+      }
+    >
       <CardHeader icon={<Shapes size={18} />} title={item.title} order={order} />
-      <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+      <div className="classroom-card-panel rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
         {item.prompt ? <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p> : null}
-        {GeometryComponent ? <GeometryComponent {...item.config} /> : <LoadingBox label="正在加载几何实验板..." />}
+        {GeometryComponent ? (
+          <GeometryComponent {...item.config} title="" compact />
+        ) : (
+          <LoadingBox label="正在加载几何实验板..." />
+        )}
       </div>
     </section>
   )
@@ -195,7 +293,7 @@ export function TeachingAssistCard({
   item: TeachingAssistContentItem
   order: number
   onInteraction?: (event: ClassroomInteractionEvent) => void
-  variant?: 'default' | 'compact'
+  variant?: 'default' | 'compact' | 'embedded'
 }) {
   const [KnowledgeCardComponent, setKnowledgeCardComponent] = useState<ComponentType<any> | null>(null)
   const [StepsPanelComponent, setStepsPanelComponent] = useState<ComponentType<any> | null>(null)
@@ -214,11 +312,17 @@ export function TeachingAssistCard({
   }, [])
 
   return (
-    <section className="app-shell-surface rounded-[26px] p-5">
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[26px] p-5'
+      }
+    >
       <CardHeader icon={<BookMarked size={18} />} title={item.title} order={order} />
-      <div className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+      <div className="classroom-card-panel rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
         {item.prompt ? <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p> : null}
-        <div className={variant === 'compact' ? 'grid gap-4' : 'grid gap-4 xl:grid-cols-[0.88fr_1.12fr]'}>
+        <div className={variant === 'compact' || variant === 'embedded' ? 'grid gap-4' : 'grid gap-4 xl:grid-cols-[0.88fr_1.12fr]'}>
           <div>
             {KnowledgeCardComponent && item.knowledgeCard ? (
               <KnowledgeCardComponent
@@ -273,8 +377,8 @@ function CardHeader({
   order: number
 }) {
   return (
-    <div className="mb-4 flex items-center gap-3">
-      <div className="rounded-2xl bg-[var(--accent-soft)] p-2 text-[var(--accent-strong)]">{icon}</div>
+    <div className="classroom-card-header mb-4 flex items-center gap-3">
+      <div className="classroom-card-header-icon rounded-2xl bg-[var(--accent-soft)] p-2 text-[var(--accent-strong)]">{icon}</div>
       <div>
         <p className="text-xs font-semibold tracking-[0.22em] text-slate-500 uppercase">内容 {order}</p>
         <h3 className="text-lg font-semibold text-slate-950">{title}</h3>
@@ -288,5 +392,414 @@ function LoadingBox({ label }: { label: string }) {
     <div className="rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-3 text-sm text-[var(--text-secondary)]">
       {label}
     </div>
+  )
+}
+
+type GenericQuestionItem =
+  | MultipleChoiceQuestionContentItem
+  | NumericInputQuestionContentItem
+  | DragOrderQuestionContentItem
+  | EquationBuildingQuestionContentItem
+  | FractionBuildingQuestionContentItem
+  | NumberLineQuestionContentItem
+  | GraphPlottingQuestionContentItem
+  | GeometryConstructionQuestionContentItem
+  | FreeResponseQuestionContentItem
+  | StepwiseSolutionQuestionContentItem
+
+function GenericQuestionCard({
+  item,
+  order,
+  icon,
+  loadingLabel,
+  moduleName,
+  exportName,
+  variant = 'default',
+}: {
+  item: GenericQuestionItem
+  order: number
+  icon: ReactNode
+  loadingLabel: string
+  moduleName:
+    | '@zhiqiran/multiple-choice-question'
+    | '@zhiqiran/numeric-input-question'
+    | '@zhiqiran/drag-order-question'
+    | '@zhiqiran/equation-building-question'
+    | '@zhiqiran/fraction-building-question'
+    | '@zhiqiran/number-line-question'
+    | '@zhiqiran/graph-plotting-question'
+    | '@zhiqiran/geometry-construction-question'
+    | '@zhiqiran/free-response-question'
+    | '@zhiqiran/stepwise-solution-question'
+  exportName:
+    | 'MultipleChoiceQuestion'
+    | 'NumericInputQuestion'
+    | 'DragOrderQuestion'
+    | 'EquationBuildingQuestion'
+    | 'FractionBuildingQuestion'
+    | 'NumberLineQuestion'
+    | 'GraphPlottingQuestion'
+    | 'GeometryConstructionQuestion'
+    | 'FreeResponseQuestion'
+    | 'StepwiseSolutionQuestion'
+  variant?: 'default' | 'embedded'
+}) {
+  const [QuestionComponent, setQuestionComponent] = useState<ComponentType<any> | null>(null)
+  const [evaluation, setEvaluation] = useState<QuestionEvaluationResult<any> | Record<string, any> | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void import(/* @vite-ignore */ moduleName).then((module) => {
+      if (active) {
+        setQuestionComponent(() => module[exportName] as ComponentType<any>)
+      }
+    })
+
+    return () => {
+      active = false
+    }
+  }, [exportName, moduleName])
+
+  const evaluationSummary = normalizeEvaluation(evaluation)
+
+  return (
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[26px] p-5'
+      }
+    >
+      <CardHeader icon={icon} title={item.title} order={order} />
+      <div className="classroom-card-panel rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+        {item.prompt ? <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p> : null}
+        {QuestionComponent ? (
+          <QuestionComponent
+            title={item.definition.stem}
+            {...item.definition}
+            onEvaluationChange={(result: Record<string, any>) => setEvaluation(result)}
+          />
+        ) : (
+          <LoadingBox label={loadingLabel} />
+        )}
+
+        {evaluationSummary ? (
+          <div className="classroom-inline-panel mt-4 rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-3">
+            <div className="space-y-1 text-sm leading-7">
+              <p className="font-semibold text-[var(--text-primary)]">
+                {evaluationSummary.correct ? '当前结果可接受。' : '这一步还有待修正。'}
+              </p>
+              <p className="text-[var(--text-secondary)]">
+                {evaluationSummary.message || '已经记录本次作答结果，可以继续根据反馈调整。'}
+              </p>
+              {typeof evaluationSummary.remainingAttempts === 'number' ? (
+                <p className="text-xs text-[var(--text-tertiary)]">
+                  剩余作答次数：{evaluationSummary.remainingAttempts}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
+  )
+}
+
+function normalizeEvaluation(
+  evaluation: QuestionEvaluationResult<any> | Record<string, any> | null,
+): { correct: boolean; message?: string; remainingAttempts?: number | null } | null {
+  if (!evaluation) {
+    return null
+  }
+
+  return {
+    correct: Boolean(
+      'isValid' in evaluation
+        ? evaluation.isValid
+        : evaluation.scoreResult && typeof evaluation.scoreResult === 'object'
+          ? evaluation.scoreResult.isCorrect
+          : false,
+    ),
+    message:
+      typeof evaluation.feedback === 'object' && evaluation.feedback
+        ? (evaluation.feedback as { message?: string }).message
+        : undefined,
+    remainingAttempts:
+      typeof evaluation.remainingAttempts === 'number' || evaluation.remainingAttempts === null
+        ? evaluation.remainingAttempts
+        : undefined,
+  }
+}
+
+export function MultipleChoiceQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: MultipleChoiceQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<ListChecks size={18} />}
+      loadingLabel="正在加载多选题组件..."
+      moduleName="@zhiqiran/multiple-choice-question"
+      exportName="MultipleChoiceQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function NumericInputQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: NumericInputQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<PenLine size={18} />}
+      loadingLabel="正在加载数字填空组件..."
+      moduleName="@zhiqiran/numeric-input-question"
+      exportName="NumericInputQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function DragOrderQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: DragOrderQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<ArrowUpDown size={18} />}
+      loadingLabel="正在加载步骤排序组件..."
+      moduleName="@zhiqiran/drag-order-question"
+      exportName="DragOrderQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function EquationBuildingQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: EquationBuildingQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<PencilRuler size={18} />}
+      loadingLabel="正在加载方程拼装组件..."
+      moduleName="@zhiqiran/equation-building-question"
+      exportName="EquationBuildingQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function FractionBuildingQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: FractionBuildingQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<BookMarked size={18} />}
+      loadingLabel="正在加载分数拼装组件..."
+      moduleName="@zhiqiran/fraction-building-question"
+      exportName="FractionBuildingQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function NumberLineQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: NumberLineQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<PenLine size={18} />}
+      loadingLabel="正在加载数轴作答组件..."
+      moduleName="@zhiqiran/number-line-question"
+      exportName="NumberLineQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function GraphPlottingQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: GraphPlottingQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<ChartScatter size={18} />}
+      loadingLabel="正在加载图像作答组件..."
+      moduleName="@zhiqiran/graph-plotting-question"
+      exportName="GraphPlottingQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function GeometryConstructionQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: GeometryConstructionQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<Shapes size={18} />}
+      loadingLabel="正在加载几何作图组件..."
+      moduleName="@zhiqiran/geometry-construction-question"
+      exportName="GeometryConstructionQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function FreeResponseQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: FreeResponseQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<MessageSquareQuote size={18} />}
+      loadingLabel="正在加载简答题组件..."
+      moduleName="@zhiqiran/free-response-question"
+      exportName="FreeResponseQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function StepwiseSolutionQuestionCard({
+  item,
+  order,
+  variant = 'default',
+}: {
+  item: StepwiseSolutionQuestionContentItem
+  order: number
+  variant?: 'default' | 'embedded'
+}) {
+  return (
+    <GenericQuestionCard
+      item={item}
+      order={order}
+      icon={<CircleEllipsis size={18} />}
+      loadingLabel="正在加载分步作答组件..."
+      moduleName="@zhiqiran/stepwise-solution-question"
+      exportName="StepwiseSolutionQuestion"
+      variant={variant}
+    />
+  )
+}
+
+export function ParameterSliderGroupCard({
+  item,
+  order,
+  values,
+  onValuesChange,
+  variant = 'default',
+}: {
+  item: ParameterSliderGroupContentItem
+  order: number
+  values?: Record<string, number>
+  onValuesChange?: (nextValues: Record<string, number>) => void
+  variant?: 'default' | 'embedded'
+}) {
+  const [SliderComponent, setSliderComponent] = useState<ComponentType<any> | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void import('@zhiqiran/function-algebra').then((module) => {
+      if (active) {
+        setSliderComponent(() => module.ParameterSliderGroup)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return (
+    <section
+      className={
+        variant === 'embedded'
+          ? 'classroom-embedded-card classroom-embedded-card-compact rounded-[16px] p-3 md:p-4'
+          : 'app-shell-surface rounded-[26px] p-5'
+      }
+    >
+      <CardHeader icon={<SlidersHorizontal size={18} />} title={item.title} order={order} />
+      <div className="classroom-card-panel rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/68 px-4 py-4">
+        {item.prompt ? <p className="mb-4 text-sm leading-7 text-[var(--text-secondary)]">{item.prompt}</p> : null}
+        {SliderComponent ? (
+          <SliderComponent
+            {...item.config}
+            title=""
+            values={values}
+            onValuesChange={onValuesChange}
+          />
+        ) : (
+          <LoadingBox label="正在加载参数滑块组件..." />
+        )}
+      </div>
+    </section>
   )
 }

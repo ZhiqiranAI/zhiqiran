@@ -21,7 +21,7 @@ export function ClassroomSessionPanel({ item, onAction, busy = false }: Classroo
   const activeIndex = phaseOrder.indexOf(item.phase)
 
   return (
-    <section className="app-shell-surface rounded-[28px] p-5">
+    <section className="app-shell-surface classroom-session-shell rounded-[20px] p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="workspace-kicker">课堂模式</p>
@@ -32,13 +32,13 @@ export function ClassroomSessionPanel({ item, onAction, busy = false }: Classroo
       </div>
 
       <div className="mt-5 grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/72 p-4">
+        <div className="classroom-session-main rounded-[14px] p-4">
           <div className="flex flex-wrap gap-2">
             {phaseOrder.map((phase, index) => (
               <div
                 key={phase}
                 className={[
-                  'classroom-phase-chip rounded-full px-3 py-1.5 text-xs font-semibold',
+                  'classroom-phase-chip rounded-[12px] px-3 py-1.5 text-xs font-semibold',
                   index <= activeIndex ? 'classroom-phase-chip-active' : '',
                 ].join(' ')}
               >
@@ -55,7 +55,7 @@ export function ClassroomSessionPanel({ item, onAction, busy = false }: Classroo
           </div>
         </div>
 
-        <div className="rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/88 p-4">
+        <div className="classroom-session-side rounded-[14px] p-4">
           <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">
             推荐下一步
           </p>
@@ -66,7 +66,7 @@ export function ClassroomSessionPanel({ item, onAction, busy = false }: Classroo
                 type="button"
                 disabled={!onAction || busy}
                 onClick={() => onAction?.(action.instruction)}
-                className="classroom-action-button flex w-full items-center justify-between gap-3 rounded-[18px] px-4 py-3 text-left disabled:opacity-60"
+                className="classroom-action-button flex w-full items-center justify-between gap-3 rounded-[12px] px-4 py-3 text-left disabled:opacity-60"
               >
                 <div>
                   <p className="text-sm font-semibold text-[var(--text-primary)]">{action.label}</p>
@@ -92,7 +92,7 @@ function InfoCard({
   content: string
 }) {
   return (
-    <div className="rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-3">
+    <div className="classroom-session-info-card rounded-[12px] p-3">
       <div className="flex items-center gap-2 text-[var(--text-secondary)]">
         {icon}
         <p className="text-xs font-semibold tracking-[0.14em] uppercase">{label}</p>

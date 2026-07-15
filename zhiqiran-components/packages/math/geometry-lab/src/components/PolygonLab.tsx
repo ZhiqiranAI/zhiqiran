@@ -13,6 +13,7 @@ export function PolygonLab({
   showArea,
   allowVertexDrag,
   title = "polygon_lab",
+  compact = false,
 }: PolygonLabProps) {
   const colors = getThemeColors("contrast");
   const center = centroid(vertices);
@@ -20,12 +21,14 @@ export function PolygonLab({
   const polygonPoints = svgPoints.map((item) => `${item.x},${item.y}`).join(" ");
 
   return (
-    <article style={boardStyle("contrast")}>
-      <div>
-        <h3 style={titleStyle}>{title}</h3>
-        <p style={{ margin: "6px 0 0", color: "#94a3b8", fontSize: 13 }}>多边形实验板，用于讲内角、外角、对角线和面积拆分。</p>
-      </div>
-      <svg viewBox="0 0 520 320" style={svgStyle("contrast")}>
+    <article style={boardStyle("contrast", compact)}>
+      {!compact && title ? (
+        <div>
+          <h3 style={titleStyle}>{title}</h3>
+          <p style={{ margin: "6px 0 0", color: "#94a3b8", fontSize: 13 }}>多边形实验板，用于讲内角、外角、对角线和面积拆分。</p>
+        </div>
+      ) : null}
+      <svg viewBox="0 0 520 320" style={svgStyle("contrast", compact)}>
         {renderGrid("contrast")}
         <polygon points={polygonPoints} fill="rgba(56, 189, 248, 0.12)" stroke={colors.accent} strokeWidth={3} />
         {showDiagonals
@@ -59,10 +62,10 @@ export function PolygonLab({
         {showExteriorAngles ? <text x="120" y="30" fill={colors.text} fontSize={12}>显示外角</text> : null}
       </svg>
       <div style={chipRowStyle()}>
-        <span style={chipStyle("contrast")}>类型：{polygonType}</span>
-        <span style={chipStyle("contrast")}>顶点数：{vertices.length}</span>
-        <span style={chipStyle("contrast")}>周长：{polygonPerimeter(vertices).toFixed(2)}</span>
-        <span style={chipStyle("contrast")}>{allowVertexDrag ? "允许拖顶点" : "锁定顶点"}</span>
+        <span style={chipStyle("contrast", compact)}>类型：{polygonType}</span>
+        <span style={chipStyle("contrast", compact)}>顶点数：{vertices.length}</span>
+        <span style={chipStyle("contrast", compact)}>周长：{polygonPerimeter(vertices).toFixed(2)}</span>
+        <span style={chipStyle("contrast", compact)}>{allowVertexDrag ? "允许拖顶点" : "锁定顶点"}</span>
       </div>
     </article>
   );

@@ -1,4 +1,14 @@
-import { Download, FilePlus2, FolderPlus, Import, PencilLine, Search, Trash2 } from 'lucide-react'
+import {
+  CopyPlus,
+  Download,
+  FilePlus2,
+  FolderPlus,
+  Import,
+  PencilLine,
+  Search,
+  SlidersHorizontal,
+  Trash2,
+} from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MarkdownBlock } from './MarkdownBlock'
 import { WenMindMapPanel } from '../wen/WenMindMapPanel'
@@ -61,6 +71,10 @@ type NotebookLibraryProps = {
   onReplaceData: (data: KnowledgeBaseData) => void
 }
 
+type LibrarySortMode = 'updated_desc' | 'created_desc' | 'title_asc'
+type LibraryModeFilter = 'all' | 'note' | 'classroom' | 'video'
+type LibrarySubjectFilter = 'all' | 'shu' | 'wen'
+
 export function NotebookLibrary({
   data,
   onCreateFolder,
@@ -73,8 +87,12 @@ export function NotebookLibrary({
 }: NotebookLibraryProps) {
   const safeData = useMemo(() => sanitizeKnowledgeData(data), [data])
   const [search, setSearch] = useState('')
-  const [activeFolderId, setActiveFolderId] = useState<string | 'all'>('all')
+  const [activeFolderId, setActiveFolderId] = useState<string | 'all' | 'uncategorized'>('all')
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(safeData.notes[0]?.id ?? null)
+  const [modeFilter, setModeFilter] = useState<LibraryModeFilter>('all')
+  const [subjectFilter, setSubjectFilter] = useState<LibrarySubjectFilter>('all')
+  const [selectedTag, setSelectedTag] = useState<string | null>(null)
+  const [sortMode, setSortMode] = useState<LibrarySortMode>('updated_desc')
   const importInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -88,20 +106,41 @@ export function NotebookLibrary({
   const filteredNotes = useMemo(() => {
     const keyword = search.trim().toLowerCase()
     const scopedFolderIds =
-      activeFolderId === 'all' ? null : collectDescendantFolderIds(safeData.folders, activeFolderId)
+      activeFolderId === 'all' || activeFolderId === 'uncategorized'
+        ? null
+        : collectDescendantFolderIds(safeData.folders, activeFolderId)
     return [...safeData.notes]
-      .filter((note) => (scopedFolderIds ? Boolean(note.folderId && scopedFolderIds.has(note.folderId)) : true))
+      .filter((note) =>
+        activeFolderId === 'uncategorized'
+          ? !note.folderId
+          : scopedFolderIds
+            ? Boolean(note.folderId && scopedFolderIds.has(note.folderId))
+            : true,
+      )
+      .filter((note) => (modeFilter === 'all' ? true : note.mode === modeFilter))
+      .filter((note) => (subjectFilter === 'all' ? true : note.subject === subjectFilter))
+      .filter((note) => (selectedTag ? note.tags.includes(selectedTag) : true))
       .filter((note) => {
         if (!keyword) {
           return true
         }
 
         const haystack =
-          `${note.title}\n${note.summary}\n${note.content}\n${note.tags.join(' ')}`.toLowerCase()
+          `${note.title}\n${note.summary}\n${note.content}\n${note.tags.join(' ')}\n${note.categoryPath.join(' ')}`.toLowerCase()
         return haystack.includes(keyword)
       })
-      .sort((a, b) => b.updatedAt - a.updatedAt)
-  }, [activeFolderId, safeData.folders, safeData.notes, search])
+      .sort((left, right) => {
+        switch (sortMode) {
+          case 'created_desc':
+            return right.createdAt - left.createdAt
+          case 'title_asc':
+            return left.title.localeCompare(right.title, 'zh-CN')
+          case 'updated_desc':
+          default:
+            return right.updatedAt - left.updatedAt
+        }
+      })
+  }, [activeFolderId, modeFilter, safeData.folders, safeData.notes, search, selectedTag, sortMode, subjectFilter])
 
   const selectedNote =
     filteredNotes.find((note) => note.id === selectedNoteId) ??
@@ -116,6 +155,29 @@ export function NotebookLibrary({
   const previewMarkdown = selectedNote
     ? selectedNote.content.replace(/```mermaid\s*[\s\S]*?```/g, '').trim()
     : ''
+  const allTags = useMemo(() => {
+    const counts = new Map<string, number>()
+    safeData.notes.forEach((note) => {
+      note.tags.forEach((tag) => counts.set(tag, (counts.get(tag) ?? 0) + 1))
+    })
+    return [...counts.entries()]
+      .sort((left, right) => right[1] - left[1] || left[0].localeCompare(right[0], 'zh-CN'))
+      .map(([tag, count]) => ({ tag, count }))
+  }, [safeData.notes])
+  const topTags = allTags.slice(0, 8)
+  const libraryStats = useMemo(
+    () => [
+      { label: '笔记总数', value: String(safeData.notes.length), hint: '已沉淀的结构化内容' },
+      { label: '文件夹', value: String(safeData.folders.length), hint: '可继续分层整理' },
+      {
+        label: '未分类',
+        value: String(safeData.notes.filter((note) => !note.folderId).length),
+        hint: '还没有归档的笔记',
+      },
+      { label: '标签', value: String(allTags.length), hint: '可用于检索和回看' },
+    ],
+    [allTags.length, safeData.folders.length, safeData.notes],
+  )
   const folderOptions = useMemo(
     () =>
       [...safeData.folders]
@@ -178,6 +240,43 @@ export function NotebookLibrary({
     }
   }
 
+  const handleDuplicateNote = () => {
+    if (!selectedNote) {
+      return
+    }
+
+    const nextId = onCreateNote(selectedNote.folderId)
+    if (!nextId) {
+      return
+    }
+
+    onUpdateNote(nextId, {
+      title: `${selectedNote.title}（副本）`,
+      summary: selectedNote.summary,
+      content: selectedNote.content,
+      tags: selectedNote.tags,
+      categoryPath: selectedNote.categoryPath,
+      subject: selectedNote.subject,
+      mode: selectedNote.mode,
+      sourceResponseId: selectedNote.sourceResponseId ?? null,
+    })
+    setSelectedNoteId(nextId)
+  }
+
+  const handleExportCurrentMarkdown = () => {
+    if (!selectedNote) {
+      return
+    }
+
+    const blob = new Blob([selectedNote.content], { type: 'text/markdown;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `${selectedNote.title || '未命名笔记'}.md`
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
   const handleRenameFolder = () => {
     if (!activeFolder) {
       return
@@ -191,6 +290,13 @@ export function NotebookLibrary({
     onRenameFolder(activeFolder.id, name.trim())
   }
 
+  const selectedNoteWordCount = selectedNote
+    ? selectedNote.content.replace(/\s+/g, '').length
+    : 0
+  const selectedNoteHeadingCount = selectedNote
+    ? Array.from(selectedNote.content.matchAll(/^#{1,6}\s+/gm)).length
+    : 0
+
   return (
     <div className="notebook-library-shell">
       <aside className="notebook-library-sidebar">
@@ -200,6 +306,16 @@ export function NotebookLibrary({
           <p>
             把当前工作台的讲解、图形说明、思维导图和结论整理到可管理的文件夹与笔记中。
           </p>
+        </div>
+
+        <div className="notebook-library-stats-grid">
+          {libraryStats.map((item) => (
+            <article key={item.label} className="notebook-library-stat-card">
+              <p>{item.label}</p>
+              <h3>{item.value}</h3>
+              <span>{item.hint}</span>
+            </article>
+          ))}
         </div>
 
         <div className="notebook-library-toolbar">
@@ -242,9 +358,80 @@ export function NotebookLibrary({
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="搜索标题、摘要、标签"
+            placeholder="搜索标题、摘要、正文、标签、目录"
           />
         </label>
+
+        <section className="notebook-library-filter-panel">
+          <div className="notebook-library-filter-head">
+            <p className="notebook-library-kicker">检索条件</p>
+            <span className="notebook-library-filter-head-icon">
+              <SlidersHorizontal size={15} />
+            </span>
+          </div>
+          <div className="notebook-library-filter-grid">
+            <label className="notebook-library-field">
+              <span>模式</span>
+              <select value={modeFilter} onChange={(event) => setModeFilter(event.target.value as LibraryModeFilter)}>
+                <option value="all">全部模式</option>
+                <option value="classroom">课堂模式</option>
+                <option value="note">笔记模式</option>
+                <option value="video">视频模式</option>
+              </select>
+            </label>
+            <label className="notebook-library-field">
+              <span>学科</span>
+              <select
+                value={subjectFilter}
+                onChange={(event) => setSubjectFilter(event.target.value as LibrarySubjectFilter)}
+              >
+                <option value="all">全部学科</option>
+                <option value="shu">知其数</option>
+                <option value="wen">知其文</option>
+              </select>
+            </label>
+            <label className="notebook-library-field notebook-library-field-full">
+              <span>排序</span>
+              <select value={sortMode} onChange={(event) => setSortMode(event.target.value as LibrarySortMode)}>
+                <option value="updated_desc">按最近更新</option>
+                <option value="created_desc">按创建时间</option>
+                <option value="title_asc">按标题名称</option>
+              </select>
+            </label>
+          </div>
+          {topTags.length ? (
+            <div className="notebook-library-tag-filter-row">
+              <button
+                type="button"
+                className={[
+                  'notebook-library-tag-filter',
+                  selectedTag === null ? 'notebook-library-tag-filter-active' : '',
+                ].join(' ')}
+                onClick={() => setSelectedTag(null)}
+              >
+                全部标签
+              </button>
+              {topTags.map(({ tag, count }) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className={[
+                    'notebook-library-tag-filter',
+                    selectedTag === tag ? 'notebook-library-tag-filter-active' : '',
+                  ].join(' ')}
+                  onClick={() => setSelectedTag(tag)}
+                >
+                  {tag}
+                  <span>{count}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <p className="notebook-library-filter-summary">
+            当前筛出 {filteredNotes.length} 篇笔记
+            {selectedTag ? ` · 标签：${selectedTag}` : ''}
+          </p>
+        </section>
 
         <div className="notebook-library-folder-list">
           <button
@@ -256,6 +443,20 @@ export function NotebookLibrary({
             onClick={() => setActiveFolderId('all')}
           >
             全部笔记
+            <span className="notebook-library-folder-count">{safeData.notes.length}</span>
+          </button>
+          <button
+            type="button"
+            className={[
+              'notebook-library-folder-chip',
+              activeFolderId === 'uncategorized' ? 'notebook-library-folder-chip-active' : '',
+            ].join(' ')}
+            onClick={() => setActiveFolderId('uncategorized')}
+          >
+            未分类
+            <span className="notebook-library-folder-count">
+              {safeData.notes.filter((note) => !note.folderId).length}
+            </span>
           </button>
           {safeData.folders.map((folder) => (
             <button
@@ -352,6 +553,12 @@ export function NotebookLibrary({
                     目录：{selectedFolderPath.join(' / ')}
                   </p>
                 ) : null}
+                <div className="notebook-library-detail-metrics">
+                  <span>字数 {selectedNoteWordCount}</span>
+                  <span>标签 {selectedNote.tags.length}</span>
+                  <span>标题层级 {selectedNoteHeadingCount}</span>
+                  <span>Mermaid {mermaidBlocks.length}</span>
+                </div>
               </div>
               <div className="notebook-library-detail-actions">
                 {activeFolder ? (
@@ -373,6 +580,22 @@ export function NotebookLibrary({
                     删除文件夹
                   </button>
                 ) : null}
+                <button
+                  type="button"
+                  className="notebook-library-secondary-button"
+                  onClick={handleDuplicateNote}
+                >
+                  <CopyPlus size={15} />
+                  复制笔记
+                </button>
+                <button
+                  type="button"
+                  className="notebook-library-secondary-button"
+                  onClick={handleExportCurrentMarkdown}
+                >
+                  <Download size={15} />
+                  导出 Markdown
+                </button>
                 <button
                   type="button"
                   className="notebook-library-danger-button"
@@ -414,6 +637,37 @@ export function NotebookLibrary({
                 </select>
               </label>
 
+              <label className="notebook-library-field">
+                <span>模式</span>
+                <select
+                  value={selectedNote.mode}
+                  onChange={(event) =>
+                    onUpdateNote(selectedNote.id, {
+                      mode: event.target.value as KnowledgeNote['mode'],
+                    })
+                  }
+                >
+                  <option value="classroom">课堂模式</option>
+                  <option value="note">笔记模式</option>
+                  <option value="video">视频模式</option>
+                </select>
+              </label>
+
+              <label className="notebook-library-field">
+                <span>学科</span>
+                <select
+                  value={selectedNote.subject}
+                  onChange={(event) =>
+                    onUpdateNote(selectedNote.id, {
+                      subject: event.target.value as KnowledgeNote['subject'],
+                    })
+                  }
+                >
+                  <option value="shu">知其数</option>
+                  <option value="wen">知其文</option>
+                </select>
+              </label>
+
               <label className="notebook-library-field notebook-library-field-full">
                 <span>摘要</span>
                 <textarea
@@ -431,6 +685,19 @@ export function NotebookLibrary({
                   value={selectedNote.tags.join('，')}
                   onChange={(event) =>
                     onUpdateNote(selectedNote.id, { tags: parseTags(event.target.value) })
+                  }
+                />
+              </label>
+
+              <label className="notebook-library-field notebook-library-field-full">
+                <span>来源响应 ID</span>
+                <input
+                  value={selectedNote.sourceResponseId ?? ''}
+                  placeholder="没有来源时可留空"
+                  onChange={(event) =>
+                    onUpdateNote(selectedNote.id, {
+                      sourceResponseId: event.target.value.trim() || null,
+                    })
                   }
                 />
               </label>

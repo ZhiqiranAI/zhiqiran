@@ -242,10 +242,10 @@ export function FormulaEditorLite({
     <div
       style={{
         borderRadius: 8,
-        border: "1px solid rgba(18, 32, 56, 0.12)",
+        border: "1px solid rgba(18, 32, 56, 0.18)",
         background: "#ffffff",
         padding: 20,
-        boxShadow: "0 18px 48px rgba(15, 23, 42, 0.08)",
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.86), 0 18px 48px rgba(15, 23, 42, 0.08)",
         color: "#203047",
       }}
     >
@@ -404,7 +404,7 @@ function StatusChip({ active, text }: { active: boolean; text: string }) {
         color: active ? "#2f80ed" : "#60738f",
         fontSize: 12,
         fontWeight: 600,
-        border: "1px solid rgba(18, 32, 56, 0.08)",
+        border: active ? "1px solid rgba(47, 128, 237, 0.22)" : "1px solid rgba(18, 32, 56, 0.12)",
       }}
     >
       {text}
@@ -417,22 +417,23 @@ const editorCardStyle: CSSProperties = {
   padding: 18,
   borderRadius: 6,
   background: "#f9fbff",
-  border: "1px solid rgba(47, 128, 237, 0.12)",
+  border: "1px solid rgba(47, 128, 237, 0.18)",
 };
 
 const chipButtonStyle: CSSProperties = {
   padding: "8px 10px",
   borderRadius: 6,
-  border: "1px solid rgba(18, 32, 56, 0.08)",
+  border: "1px solid rgba(18, 32, 56, 0.16)",
   background: "#ffffff",
   color: "#203047",
   fontWeight: 700,
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.8), 0 1px 0 rgba(18,32,56,0.04)",
 };
 
 const katexPreviewStyle: CSSProperties = {
   minHeight: 64,
   borderRadius: 6,
-  border: "1px solid rgba(18, 32, 56, 0.08)",
+  border: "1px solid rgba(18, 32, 56, 0.14)",
   background: "#ffffff",
   padding: "16px 18px",
   overflowX: "auto",
@@ -443,7 +444,7 @@ function toolbarButtonStyle(variant: "secondary" | "ghost"): CSSProperties {
     minHeight: 38,
     padding: "8px 12px",
     borderRadius: 6,
-    border: "1px solid rgba(18, 32, 56, 0.12)",
+    border: "1px solid rgba(18, 32, 56, 0.16)",
     fontWeight: 700,
     cursor: "pointer",
   };

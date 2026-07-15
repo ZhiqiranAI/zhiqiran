@@ -17,7 +17,7 @@ export function WenMindMapPanel({ title, mermaid }: { title: string; mermaid: st
         mermaidRuntime.initialize({
           startOnLoad: false,
           theme: 'neutral',
-          securityLevel: 'loose',
+          securityLevel: 'strict',
         })
         const repaired = repairMermaidSource(mermaid, title)
         let result
@@ -29,7 +29,7 @@ export function WenMindMapPanel({ title, mermaid }: { title: string; mermaid: st
           repaired.note = '检测到 Mermaid 语法错误，已自动回退为基础导图。'
         }
         if (!cancelled && result?.svg) {
-          setSvg(result.svg)
+          setSvg(sanitizeMermaidSvg(result.svg))
           setRepairNote(repaired.note)
         }
       })
@@ -45,30 +45,50 @@ export function WenMindMapPanel({ title, mermaid }: { title: string; mermaid: st
   }, [mermaid, stableId])
 
   return (
-    <section className="rounded-[26px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-5 shadow-[var(--shadow-soft)]">
+    <section className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-5 shadow-[var(--shadow-soft)]">
       <div className="mb-4">
         <p className="text-xs font-semibold tracking-[0.24em] text-violet-600 uppercase">Mermaid</p>
         <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
       </div>
       {error ? (
-        <div className="rounded-[22px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+        <div className="rounded-[14px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
           {error}
         </div>
       ) : (
         <>
           {repairNote ? (
-            <div className="mb-3 rounded-[18px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
+            <div className="mb-3 rounded-[14px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
               {repairNote}
             </div>
           ) : null}
           <div
-            className="overflow-x-auto rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/75 p-4"
+            className="overflow-x-auto rounded-[14px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/75 p-4"
             dangerouslySetInnerHTML={{ __html: svg }}
           />
         </>
       )}
     </section>
   )
+}
+
+export function sanitizeMermaidSvg(source: string) {
+  const document = new DOMParser().parseFromString(source, 'image/svg+xml')
+  if (document.querySelector('parsererror')) {
+    return ''
+  }
+
+  document.querySelectorAll('script, foreignObject, iframe, object, embed, audio, video').forEach((node) => node.remove())
+  document.querySelectorAll('*').forEach((node) => {
+    for (const attribute of Array.from(node.attributes)) {
+      const name = attribute.name.toLowerCase()
+      const value = attribute.value.replace(/[\u0000-\u001f\u007f\s]+/g, '')
+      if (name.startsWith('on') || ((name === 'href' || name === 'xlink:href') && /^(?:javascript|data):/i.test(value))) {
+        node.removeAttribute(attribute.name)
+      }
+    }
+  })
+
+  return new XMLSerializer().serializeToString(document.documentElement)
 }
 
 function repairMermaidSource(source: string, title: string) {

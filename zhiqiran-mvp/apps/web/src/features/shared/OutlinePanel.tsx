@@ -45,21 +45,21 @@ export function OutlinePanel({
   return (
     <section
       id={`outline-panel-${item.id}`}
-      className="rounded-[26px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 px-5 py-5 shadow-[var(--shadow-soft)]"
+      className="app-shell-surface outline-panel-shell rounded-[20px] px-5 py-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-emerald-600 uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">
             大纲 {String(order).padStart(2, '0')}
           </p>
-          <h3 className="mt-2 text-xl font-semibold text-slate-900">{item.title}</h3>
-          {item.summary ? <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">{item.summary}</p> : null}
+          <h3 className="mt-2 text-xl font-semibold text-[var(--text-primary)]">{item.title}</h3>
+          {item.summary ? <p className="mt-2 max-w-3xl text-sm leading-7 text-[var(--text-secondary)]">{item.summary}</p> : null}
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--line-soft)] bg-[var(--surface-secondary)] p-1 text-sm">
+        <div className="outline-panel-toggle inline-flex items-center gap-2 rounded-[12px] p-1 text-sm">
           <button
             type="button"
             onClick={() => setView('outline')}
-            className={`rounded-full px-3 py-1.5 transition ${
+            className={`rounded-[10px] px-3 py-1.5 transition ${
               view === 'outline' ? 'app-segment-active' : 'text-slate-500 hover:bg-white'
             }`}
           >
@@ -71,7 +71,7 @@ export function OutlinePanel({
           <button
             type="button"
             onClick={() => setView('mind_map')}
-            className={`rounded-full px-3 py-1.5 transition ${
+            className={`rounded-[10px] px-3 py-1.5 transition ${
               view === 'mind_map' ? 'app-segment-active' : 'text-slate-500 hover:bg-white'
             }`}
           >
@@ -92,10 +92,10 @@ export function OutlinePanel({
           {draftSections.map((section, index) => (
             <article
               key={section.id}
-              className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/78 px-4 py-4"
+              className="outline-panel-section rounded-[14px] px-4 py-4"
             >
               <div className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line-soft)] bg-white text-xs font-semibold text-slate-500">
+                <span className="outline-panel-index inline-flex h-7 w-7 items-center justify-center rounded-[10px] text-xs font-semibold">
                   {index + 1}
                 </span>
                 <input
@@ -109,7 +109,7 @@ export function OutlinePanel({
                       ),
                     )
                   }
-                  className="min-w-0 flex-1 bg-transparent text-base font-semibold text-slate-900 outline-none"
+                  className="min-w-0 flex-1 bg-transparent text-base font-semibold text-[var(--text-primary)] outline-none"
                 />
               </div>
               <textarea
@@ -124,7 +124,7 @@ export function OutlinePanel({
                   )
                 }
                 rows={3}
-                className="mt-3 w-full resize-y rounded-[18px] border border-[var(--line-soft)] bg-white/82 px-4 py-3 text-sm leading-7 text-slate-700 outline-none focus:border-[var(--line-strong)]"
+                className="outline-panel-textarea mt-3 w-full resize-y rounded-[14px] px-4 py-3 text-sm leading-7 outline-none"
               />
             </article>
           ))}
@@ -132,8 +132,8 @@ export function OutlinePanel({
       )}
 
       {item.status === 'draft' ? (
-        <div className="mt-5 rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-secondary)]/82 p-4">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+        <div className="outline-panel-feedback mt-5 rounded-[14px] p-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)]">
             <Sparkles size={16} />
             确认前可先修改大纲，或给 AI 一个重生成意见
           </div>
@@ -142,14 +142,14 @@ export function OutlinePanel({
             onChange={(event) => setFeedback(event.target.value)}
             rows={3}
             placeholder="例如：第 3 部分想更强调图形验证；或者导图分支太少，请再细一点。"
-            className="mt-3 w-full resize-y rounded-[18px] border border-[var(--line-soft)] bg-white/84 px-4 py-3 text-sm leading-7 text-slate-700 outline-none focus:border-[var(--line-strong)]"
+            className="outline-panel-textarea mt-3 w-full resize-y rounded-[14px] px-4 py-3 text-sm leading-7 outline-none"
           />
           <div className="mt-4 flex flex-wrap gap-3">
             <button
               type="button"
               disabled={busy}
               onClick={() => onConfirm(outlineText)}
-              className="app-primary-button inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium disabled:opacity-50"
+              className="app-primary-button inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-medium disabled:opacity-50"
             >
               <Check size={15} />
               {item.confirmLabel ?? '确认大纲'}
@@ -158,7 +158,7 @@ export function OutlinePanel({
               type="button"
               disabled={busy}
               onClick={() => onRegenerate(outlineText, feedback.trim())}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--line-soft)] bg-white px-4 py-2.5 text-sm font-medium text-slate-700 disabled:opacity-50"
+              className="app-ghost-button inline-flex items-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-medium disabled:opacity-50"
             >
               <RefreshCcw size={15} />
               根据意见重生成
@@ -166,7 +166,7 @@ export function OutlinePanel({
           </div>
         </div>
       ) : (
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700">
+        <div className="outline-panel-confirmed mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2 text-sm">
           <Check size={14} />
           这份大纲已确认，并作为当前正式讲解的骨架
         </div>

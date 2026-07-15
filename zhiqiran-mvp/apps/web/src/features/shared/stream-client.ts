@@ -46,18 +46,36 @@ function reportDebugEvent(payload: {
   })
 }
 
+function logAgentConsoleJson(label: string, payload: unknown) {
+  if (typeof window === 'undefined') {
+    return
+  }
+
+  const serialized =
+    typeof payload === 'string'
+      ? payload
+      : JSON.stringify(payload, null, 2)
+
+  console.groupCollapsed(`[Agent Debug] ${label}`)
+  console.log(serialized)
+  console.groupEnd()
+}
+
 type ConsumeOptions = {
   url: string
   payload: AskStreamRequest | Record<string, unknown>
   onEvent?: (event: StreamEvent) => void
+  signal?: AbortSignal
 }
 
 export async function consumeStructuredStream({
   url,
   payload,
   onEvent,
+  signal,
 }: ConsumeOptions): Promise<StructuredResponse> {
   const requestSubject = inferSubjectFromUrl(url)
+  logAgentConsoleJson('请求 JSON', payload)
   // #region debug-point H1:request-start
   reportDebugEvent({
     hypothesisId: 'H1',
@@ -85,6 +103,7 @@ export async function consumeStructuredStream({
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(payload),
+    signal,
   })
 
   if (!response.ok || !response.body) {
@@ -111,10 +130,43 @@ export async function consumeStructuredStream({
   let title = ''
   let finalSubject: Subject = requestSubject
   const items: ContentItem[] = []
+  let completed = false
+
+  const processChunk = (chunk: string) => {
+    const event = parseSseChunk(chunk)
+    if (!event) {
+      return
+    }
+
+    onEvent?.(event)
+
+    if (event.event === 'response.started') {
+      responseId = event.data.responseId
+      title = event.data.title
+      finalSubject = event.data.subject
+    }
+
+    if (event.event === 'item.completed') {
+      items.push(event.data.item)
+    }
+
+    if (event.event === 'response.completed') {
+      completed = true
+    }
+
+    if (event.event === 'response.failed') {
+      throw new Error(event.data.message)
+    }
+  }
 
   while (true) {
     const { value, done } = await reader.read()
     if (done) {
+      buffer += decoder.decode()
+      if (buffer.trim()) {
+        processChunk(buffer)
+        buffer = ''
+      }
       // #region debug-point H1:stream-done
       reportDebugEvent({
         hypothesisId: 'H1',
@@ -131,7 +183,7 @@ export async function consumeStructuredStream({
     }
 
     buffer += decoder.decode(value, { stream: true })
-    const chunks = buffer.split('\n\n')
+    const chunks = buffer.split(/\r?\n\r?\n/)
     buffer = chunks.pop() ?? ''
 
     // #region debug-point H1:chunk-received
@@ -148,17 +200,9 @@ export async function consumeStructuredStream({
     // #endregion
 
     for (const chunk of chunks) {
+      processChunk(chunk)
       const event = parseSseChunk(chunk)
-      if (!event) {
-        continue
-      }
-
-      onEvent?.(event)
-
-      if (event.event === 'response.started') {
-        responseId = event.data.responseId
-        title = event.data.title
-        finalSubject = event.data.subject
+      if (event?.event === 'response.started') {
         // #region debug-point H1:response-started
         reportDebugEvent({
           hypothesisId: 'H1',
@@ -173,8 +217,7 @@ export async function consumeStructuredStream({
         // #endregion
       }
 
-      if (event.event === 'item.completed') {
-        items.push(event.data.item)
+      if (event?.event === 'item.completed') {
         // #region debug-point H1:item-completed
         reportDebugEvent({
           hypothesisId: 'H1',
@@ -189,58 +232,55 @@ export async function consumeStructuredStream({
         // #endregion
       }
 
-      if (event.event === 'response.failed') {
-        // #region debug-point H1:response-failed
-        reportDebugEvent({
-          hypothesisId: 'H1',
-          location: 'stream-client.ts:138',
-          msg: '[DEBUG] response.failed received',
-          data: {
-            responseId,
-            message: event.data.message,
-          },
-        })
-        // #endregion
-        throw new Error(event.data.message)
-      }
     }
   }
 
-  return {
+  if (!completed) {
+    throw new Error('流式响应意外中断，请重试。')
+  }
+
+  const structuredResponse = {
     responseId,
     subject: finalSubject,
     title,
     items,
   }
+
+  logAgentConsoleJson('返回 JSON', structuredResponse)
+
+  return structuredResponse
 }
 
 export async function consumeSubjectStream({
   subject,
   payload,
   onEvent,
+  signal,
 }: {
   subject: Subject
   payload: AskStreamRequest
   onEvent?: (event: StreamEvent) => void
+  signal?: AbortSignal
 }) {
   return consumeStructuredStream({
     url: `/api/${subject}/ask/stream`,
     payload,
     onEvent,
+    signal,
   })
 }
 
-function parseSseChunk(chunk: string): StreamEvent | null {
+export function parseSseChunk(chunk: string): StreamEvent | null {
   const eventLine = chunk
-    .split('\n')
+    .split(/\r?\n/)
     .find((line) => line.startsWith('event:'))
     ?.replace('event:', '')
     .trim()
   const dataLine = chunk
-    .split('\n')
-    .find((line) => line.startsWith('data:'))
-    ?.replace('data:', '')
-    .trim()
+    .split(/\r?\n/)
+    .filter((line) => line.startsWith('data:'))
+    .map((line) => line.replace('data:', '').trimStart())
+    .join('\n')
 
   if (!eventLine || !dataLine) {
     return null

@@ -175,25 +175,25 @@ export function renderGrid(theme: GeometryTheme): ReactNode[] {
   return lines;
 }
 
-export function boardStyle(theme: GeometryTheme): CSSProperties {
+export function boardStyle(theme: GeometryTheme, compact = false): CSSProperties {
   const colors = getThemeColors(theme);
   return {
     display: "grid",
-    gap: 14,
-    padding: 18,
-    borderRadius: 24,
+    gap: compact ? 10 : 14,
+    padding: compact ? 14 : 18,
+    borderRadius: compact ? 18 : 24,
     border: "1px solid rgba(15, 23, 42, 0.08)",
     background: colors.surface,
   };
 }
 
-export function svgStyle(theme: GeometryTheme): CSSProperties {
+export function svgStyle(theme: GeometryTheme, compact = false): CSSProperties {
   const colors = getThemeColors(theme);
   return {
     width: "100%",
     maxWidth: SVG_WIDTH,
     background: colors.panel,
-    borderRadius: 22,
+    borderRadius: compact ? 16 : 22,
     border: "1px solid rgba(15, 23, 42, 0.08)",
   };
 }
@@ -202,15 +202,15 @@ export function chipRowStyle(): CSSProperties {
   return { display: "flex", flexWrap: "wrap", gap: 10 };
 }
 
-export function chipStyle(theme: GeometryTheme): CSSProperties {
+export function chipStyle(theme: GeometryTheme, compact = false): CSSProperties {
   const colors = getThemeColors(theme);
   return {
     display: "inline-flex",
     alignItems: "center",
-    minHeight: 32,
-    padding: "0 12px",
+    minHeight: compact ? 28 : 32,
+    padding: compact ? "0 10px" : "0 12px",
     borderRadius: 999,
-    fontSize: 12,
+    fontSize: compact ? 11 : 12,
     color: colors.text,
     background: colors.fill,
   };
