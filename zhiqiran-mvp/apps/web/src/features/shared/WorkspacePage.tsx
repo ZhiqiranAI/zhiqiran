@@ -27,6 +27,7 @@ import type {
   OutlineContentItem,
   StructuredResponse,
   Subject,
+  WenTaskType,
 } from '@zhiqiran/mvp-protocol'
 import { isGeoGebraItem, isOutlineItem } from '@zhiqiran/mvp-protocol'
 import { subjectConfigs } from '@zhiqiran/mvp-subject-config'
@@ -67,6 +68,22 @@ import {
 } from './workspace-preferences'
 import { WorkspaceSettingsDrawer } from './WorkspaceSettingsDrawer'
 import { useShuWorkspaceStore, useWenWorkspaceStore } from './workspace-store'
+import {
+  appendWenExportRecord,
+  buildWenMarkdownExport,
+  clearWenRuntimeConversation,
+  loadWenExportRecords,
+  loadWenRuntimeConversation,
+  loadWenRuntimeKnowledgeBase,
+  saveWenRuntimeConversation,
+  saveWenRuntimeKnowledgeBase,
+} from '../wen/wen-memory-runtime'
+import {
+  defaultWenTaskType,
+  getWenTaskDefinition,
+  getWenTaskDescription,
+  wenTaskDefinitions,
+} from '../wen/wen-task-config'
 
 const DEBUG_SERVER_URL = 'http://127.0.0.1:7779/event'
 const DEBUG_SESSION_ID = 'ai-ask-ui-hang'
@@ -84,6 +101,7 @@ type ConversationTurn = {
   id: string
   userText: string
   sourceText?: string
+  taskType?: WenTaskType
   response: StructuredResponse | null
   status: 'loading' | 'done' | 'error'
   error?: string
@@ -139,7 +157,6 @@ function isAbortError(error: unknown) {
 export function WorkspacePage({ subject }: { subject: Subject }) {
   const config = subjectConfigs[subject]
   const store = subject === 'shu' ? useShuWorkspaceStore() : useWenWorkspaceStore()
-  const taskType = subject === 'wen' ? 'modern_reading' : undefined
   const setStoreResponse = store.setResponse
   const [followup, setFollowup] = useState('')
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>('workspace')
@@ -156,6 +173,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     sanitizeSelectedComponents(subject, DEFAULT_WORKSPACE_SETTINGS.preferredNoteComponentsBySubject[subject]),
   )
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
+  const [wenTaskType, setWenTaskType] = useState<WenTaskType>(defaultWenTaskType)
+  const [wenExportCount, setWenExportCount] = useState(0)
   const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
 
   useEffect(() => {
@@ -180,7 +199,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
   useEffect(() => {
     setSettings(loadWorkspaceSettings())
-    setKnowledgeBase(loadStoredKnowledgeBase())
     setStorageHydrated(true)
   }, [])
 
@@ -190,9 +208,21 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     }
 
     const storedConversation = normalizeStoredConversation(
-      loadStoredConversation(subject) as ConversationTurn[],
+      (subject === 'wen'
+        ? loadWenRuntimeConversation()
+        : loadStoredConversation(subject)) as ConversationTurn[],
     )
+    const storedKnowledgeBase =
+      subject === 'wen' ? loadWenRuntimeKnowledgeBase() : loadStoredKnowledgeBase()
     setConversation(storedConversation)
+    setKnowledgeBase(storedKnowledgeBase)
+    setWenExportCount(subject === 'wen' ? loadWenExportRecords().length : 0)
+    if (subject === 'wen') {
+      const latestTaskTurn = [...storedConversation]
+        .reverse()
+        .find((turn) => Boolean(turn.taskType))
+      setWenTaskType(latestTaskTurn?.taskType ?? defaultWenTaskType)
+    }
     setWorkspaceView(settings.defaultViewBySubject[subject] ?? 'workspace')
     setFollowup('')
     const latestTurn = [...storedConversation]
@@ -231,6 +261,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return
     }
 
+    if (subject === 'wen') {
+      saveWenRuntimeConversation(conversation as StoredConversationTurn[])
+      return
+    }
+
     if (!settings.persistSessions) {
       clearStoredConversation(subject)
       return
@@ -244,8 +279,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return
     }
 
+    if (subject === 'wen') {
+      saveWenRuntimeKnowledgeBase(knowledgeBase)
+      return
+    }
+
     saveStoredKnowledgeBase(knowledgeBase)
-  }, [knowledgeBase, storageHydrated])
+  }, [knowledgeBase, storageHydrated, subject])
 
   const recentLogs = useMemo(() => conversation.slice(-10).reverse(), [conversation])
   const draftOutline = useMemo(() => findDraftOutline(store.response), [store.response])
@@ -273,7 +313,40 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     [conversation],
   )
   const currentModeMeta = teachingModeDefinitions[activeMode]
+  const currentWenTask = useMemo(
+    () => (subject === 'wen' ? getWenTaskDefinition(wenTaskType) : null),
+    [subject, wenTaskType],
+  )
   const compactSidebar = settings.sidebarDensity === 'compact'
+  const wenTaskSwitcher =
+    subject === 'wen' ? (
+      <div className="workspace-inline-mode-picker rounded-[24px] px-4 py-4">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <div>
+            <p className="workspace-kicker">语文任务</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
+              {currentWenTask?.description}
+            </p>
+          </div>
+          <span className="workspace-mode-pill">{currentWenTask?.shortLabel}</span>
+        </div>
+        <label className="workspace-mode-select-wrap">
+          <span className="sr-only">选择语文任务类型</span>
+          <select
+            value={wenTaskType}
+            onChange={(event) => setWenTaskType(event.target.value as WenTaskType)}
+            className="workspace-mode-select"
+          >
+            {Object.values(wenTaskDefinitions).map((task) => (
+              <option key={task.id} value={task.id}>
+                {task.label} · {task.shortLabel}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={16} className="workspace-mode-select-icon" />
+        </label>
+      </div>
+    ) : null
   const inlineModeSwitcher = (
     <div className="workspace-inline-mode-picker rounded-[24px] px-4 py-4">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -368,6 +441,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return [
         { label: '当前学科笔记', value: String(subjectNoteCount), hint: '已沉淀的学习笔记' },
         { label: '文件夹', value: String(subjectFolderCount), hint: '跨学科共用目录' },
+        ...(subject === 'wen'
+          ? [{ label: '导出记录', value: String(wenExportCount), hint: '当前会话内的导出次数' }]
+          : []),
         {
           label: '最近更新',
           value: latestNoteUpdatedAt ? formatSidebarTime(latestNoteUpdatedAt) : '--',
@@ -402,6 +478,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
     return [
       { label: '笔记回合', value: String(noteTurnCount), hint: '当前学科已生成的笔记轮次' },
+      ...(subject === 'wen'
+        ? [{ label: '当前任务', value: currentWenTask?.label ?? '现代文阅读', hint: '知其文当前入口' }]
+        : []),
       { label: '允许组件', value: `${selectedNoteComponents.length} 项`, hint: 'AI 在当前学科可调用的教学组件' },
       {
         label: '默认落地页',
@@ -422,6 +501,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     latestCompletedTurn,
     latestNoteUpdatedAt,
     noteTurnCount,
+    currentWenTask,
     selectedNoteComponents.length,
     settings.autoCollapseSidebarInClassroom,
     settings.autoEnableClassroomVoice,
@@ -429,6 +509,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     subject,
     subjectFolderCount,
     subjectNoteCount,
+    wenExportCount,
     workspaceView,
   ])
 
@@ -484,11 +565,14 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       '总结这节课重点',
                     ]
                   : [
-                      '压缩成考前复习版',
-                      '补一张更适合理解的图',
-                      '把结论改写成提纲',
+                      ...(subject === 'wen'
+                        ? currentWenTask?.quickActions ?? config.quickActions
+                        : ['压缩成考前复习版', '补一张更适合理解的图', '把结论改写成提纲']),
                     ])
-              : config.quickActions.slice(0, 3)
+              : (subject === 'wen'
+                  ? currentWenTask?.quickActions ?? config.quickActions
+                  : config.quickActions
+                ).slice(0, 3)
           ).map((action) => ({
             id: action,
             label: action,
@@ -500,7 +584,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
               }
               void submitAsk({
                 question: action,
-                taskType: subject === 'wen' ? taskType : undefined,
+                taskType: subject === 'wen' ? wenTaskType : undefined,
               })
             },
           }))
@@ -508,7 +592,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   function mergeAskPayload(payload: AskStreamRequest): AskStreamRequest {
     return {
       ...payload,
-      taskType: payload.taskType ?? (subject === 'wen' ? taskType : undefined),
+      taskType: payload.taskType ?? (subject === 'wen' ? wenTaskType : undefined),
       options: {
         teachingMode: activeMode,
         preferredComponents: selectedNoteComponents,
@@ -549,6 +633,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         id: turnId,
         userText: mergedPayload.question,
         sourceText: mergedPayload.sourceText,
+        taskType: subject === 'wen' ? (mergedPayload.taskType as WenTaskType | undefined) : undefined,
         response: null,
         status: 'loading',
         createdAt: Date.now(),
@@ -619,6 +704,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       {
         id: turnId,
         userText: activeMode === 'classroom' ? getClassroomPromptLabel(promptText) : promptText,
+        taskType: subject === 'wen' ? wenTaskType : undefined,
         response: null,
         status: 'loading',
         createdAt: Date.now(),
@@ -633,6 +719,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         url: `/api/${subject}/followup/stream`,
         payload: {
           ...payload,
+          taskType: subject === 'wen' ? wenTaskType : undefined,
           teachingMode: activeMode,
           preferredComponents: selectedNoteComponents,
         } satisfies FollowupRequest,
@@ -858,6 +945,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     setFollowup('')
     handledClassroomInteractionsRef.current.clear()
     store.reset()
+    if (subject === 'wen') {
+      clearWenRuntimeConversation()
+      return
+    }
     clearStoredConversation(subject)
   }
 
@@ -870,6 +961,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     if (!nextConversation.length) {
       handledClassroomInteractionsRef.current.clear()
       store.reset()
+      if (subject === 'wen') {
+        clearWenRuntimeConversation()
+        return
+      }
       clearStoredConversation(subject)
     }
   }
@@ -1069,6 +1164,28 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       }
     })
     setWorkspaceView('library')
+  }
+
+  function exportLatestWenResponse() {
+    if (subject !== 'wen' || !latestCompletedTurn?.response) {
+      return
+    }
+
+    const task = latestCompletedTurn.taskType ?? wenTaskType
+    const note = responseToKnowledgeNote(latestCompletedTurn.response, subject, activeMode)
+    const markdown = buildWenMarkdownExport(latestCompletedTurn.response, task, note.content)
+    downloadTextFile(
+      `${sanitizeDownloadName(latestCompletedTurn.response.title)}.md`,
+      markdown,
+      'text/markdown;charset=utf-8',
+    )
+    appendWenExportRecord({
+      responseId: latestCompletedTurn.response.responseId,
+      title: latestCompletedTurn.response.title,
+      taskType: task,
+      format: 'markdown',
+    })
+    setWenExportCount(loadWenExportRecords().length)
   }
 
   const showUtilityRail =
@@ -1288,10 +1405,15 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
                     <span className="workspace-mode-pill">{currentModeMeta.stagePill}</span>
+                    {subject === 'wen' && currentWenTask ? (
+                      <span className="workspace-mode-pill">{currentWenTask.label}</span>
+                    ) : null}
                   </div>
                   {!(workspaceView === 'workspace' && activeMode === 'classroom') ? (
                     <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-                      {config.slogan} · {currentModeMeta.summary}
+                      {subject === 'wen' && currentWenTask
+                        ? `${config.slogan} · ${getWenTaskDescription(wenTaskType, activeMode)}`
+                        : `${config.slogan} · ${currentModeMeta.summary}`}
                     </p>
                   ) : null}
                 </div>
@@ -1441,6 +1563,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                     <div className="grid gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
                       <aside className="space-y-4 xl:sticky xl:top-0 xl:self-start">
                         {inlineModeSwitcher}
+                        {wenTaskSwitcher}
                         <section className="workspace-composer-card note-side-panel rounded-[28px] p-4">
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
@@ -1463,6 +1586,17 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                               <NotebookTabs size={16} />
                               存入笔记库
                             </button>
+                            {subject === 'wen' ? (
+                              <button
+                                type="button"
+                                onClick={exportLatestWenResponse}
+                                disabled={!latestCompletedTurn?.response}
+                                className="workspace-secondary-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm disabled:opacity-50"
+                              >
+                                <BookOpenText size={16} />
+                                导出 Markdown
+                              </button>
+                            ) : null}
                           </div>
 
                             <div className="workspace-followup-panel mt-4 rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4">
@@ -1557,6 +1691,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                                   {turn.sourceText}
                                 </div>
                               ) : null}
+                              {subject === 'wen' && turn.taskType ? (
+                                <div className="mt-3 inline-flex rounded-full border border-[var(--line-soft)] bg-[var(--surface-primary)] px-3 py-1 text-xs text-[var(--text-secondary)]">
+                                  {getWenTaskDefinition(turn.taskType).label}
+                                </div>
+                              ) : null}
                             </aside>
 
                             <article className="note-turn-response min-w-0 rounded-[24px] px-1 py-1">
@@ -1620,14 +1759,45 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
                       <div className="mt-6 w-full max-w-[760px] text-left">
                         {inlineModeSwitcher}
+                        {wenTaskSwitcher}
+                        {subject === 'wen' ? (
+                          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                            {config.examples
+                              .filter((example) => example.taskType === wenTaskType)
+                              .map((example) => (
+                                <button
+                                  key={example.id}
+                                  type="button"
+                                  className="workspace-quick-action-card text-left"
+                                  onClick={() =>
+                                    void submitAsk({
+                                      question: example.question,
+                                      sourceText: example.sourceText,
+                                      taskType: example.taskType,
+                                      options: {
+                                        explainMode: example.explainMode,
+                                      },
+                                    })
+                                  }
+                                >
+                                  <span className="workspace-quick-action-label">{example.title}</span>
+                                  <span className="workspace-quick-action-hint">{example.sourceText}</span>
+                                </button>
+                              ))}
+                          </div>
+                        ) : null}
                         <div className="mt-4">
                           <Composer
                             composerId="main-composer"
-                            placeholder={getModePlaceholder(subject, activeMode)}
+                            placeholder={getModePlaceholder(subject, activeMode, wenTaskType)}
                             loading={store.loading}
                             sendShortcut={settings.sendShortcut}
                             title="笔记模式"
-                            description="第一轮只先给你一份可确认的大纲。确认后，再按需要补正文、图示和必要组件。是否添加组件由 AI 自主判断。"
+                            description={
+                              subject === 'wen'
+                                ? `${getWenTaskDescription(wenTaskType, activeMode)} 第一轮会先给你一份可确认的大纲。`
+                                : '第一轮只先给你一份可确认的大纲。确认后，再按需要补正文、图示和必要组件。是否添加组件由 AI 自主判断。'
+                            }
                             submitLabel="开始整理"
                             onSubmit={submitAsk}
                           />
@@ -1709,14 +1879,45 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
                       <div className="w-full max-w-[760px] pt-2 text-left">
                         {inlineModeSwitcher}
+                        {wenTaskSwitcher}
+                        {subject === 'wen' ? (
+                          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                            {config.examples
+                              .filter((example) => example.taskType === wenTaskType)
+                              .map((example) => (
+                                <button
+                                  key={example.id}
+                                  type="button"
+                                  className="workspace-quick-action-card text-left"
+                                  onClick={() =>
+                                    void submitAsk({
+                                      question: example.question,
+                                      sourceText: example.sourceText,
+                                      taskType: example.taskType,
+                                      options: {
+                                        explainMode: example.explainMode,
+                                      },
+                                    })
+                                  }
+                                >
+                                  <span className="workspace-quick-action-label">{example.title}</span>
+                                  <span className="workspace-quick-action-hint">{example.sourceText}</span>
+                                </button>
+                              ))}
+                          </div>
+                        ) : null}
                         <div className="mt-4">
                           <Composer
                             composerId="main-composer"
-                            placeholder={getModePlaceholder(subject, activeMode)}
+                            placeholder={getModePlaceholder(subject, activeMode, wenTaskType)}
                             loading={store.loading}
                             sendShortcut={settings.sendShortcut}
                             title="课堂模式"
-                            description="课堂模式会根据你的实时作答和提问继续调整讲解路径，形成真正的互动教学闭环。"
+                            description={
+                              subject === 'wen'
+                                ? `${getWenTaskDescription(wenTaskType, activeMode)} 课堂会根据你的追问和作答继续调整讲解路径。`
+                                : '课堂模式会根据你的实时作答和提问继续调整讲解路径，形成真正的互动教学闭环。'
+                            }
                             submitLabel="开始课堂"
                             onSubmit={submitAsk}
                           />
@@ -1933,6 +2134,24 @@ function normalizeStoredConversation(turns: ConversationTurn[]): ConversationTur
       },
     }
   })
+}
+
+function sanitizeDownloadName(input: string) {
+  return input.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'zhiqiran-wen-export'
+}
+
+function downloadTextFile(fileName: string, content: string, mimeType: string) {
+  if (typeof document === 'undefined') {
+    return
+  }
+
+  const blob = new Blob([content], { type: mimeType })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = fileName
+  link.click()
+  URL.revokeObjectURL(url)
 }
 
 function resetGeoGebraValidation(item: GeoGebraContentItem): GeoGebraContentItem {

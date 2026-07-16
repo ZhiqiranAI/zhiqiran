@@ -1,7 +1,8 @@
-import type { NoteComponentType, StructuredResponse, Subject } from '@zhiqiran/mvp-protocol'
+import type { NoteComponentType, StructuredResponse, Subject, WenTaskType } from '@zhiqiran/mvp-protocol'
 import { subjectConfigs } from '@zhiqiran/mvp-subject-config'
 import type { ThemeMode } from '../../components/theme-mode'
 import { readBrowserStorage, removeBrowserStorage, writeBrowserStorage } from './browser-storage'
+import { getWenTaskPlaceholder } from '../wen/wen-task-config'
 
 export type TeachingMode = 'classroom' | 'note' | 'video'
 export type WorkspaceLandingView = 'workspace' | 'library' | 'modes'
@@ -25,6 +26,7 @@ export type StoredConversationTurn = {
   id: string
   userText: string
   sourceText?: string
+  taskType?: WenTaskType
   response: StructuredResponse | null
   status: 'loading' | 'done' | 'error'
   error?: string
@@ -337,7 +339,15 @@ export function clearStoredConversation(subject: Subject) {
   removeBrowserStorage(`${CONVERSATION_STORAGE_PREFIX}:${subject}`)
 }
 
-export function getModePlaceholder(subject: Subject, mode: TeachingMode) {
+export function getModePlaceholder(
+  subject: Subject,
+  mode: TeachingMode,
+  taskType?: WenTaskType | string,
+) {
+  if (subject === 'wen') {
+    return getWenTaskPlaceholder(taskType, mode)
+  }
+
   if (mode === 'note') {
     return subjectConfigs[subject].placeholder
   }

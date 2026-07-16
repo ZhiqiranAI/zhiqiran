@@ -17,6 +17,11 @@ import type {
 
 export type Subject = 'shu' | 'wen'
 export type TeachingMode = 'classroom' | 'note' | 'video'
+export type WenTaskType =
+  | 'modern_reading'
+  | 'classical_chinese'
+  | 'essay_coaching'
+  | 'language_training'
 export type NoteComponentType =
   | 'single_choice_question'
   | 'multiple_choice_question'
@@ -42,7 +47,7 @@ export type AskStreamRequest = {
   question: string
   sourceText?: string
   imageDataUrls?: string[]
-  taskType?: string
+  taskType?: WenTaskType | string
   options?: {
     teachingMode?: TeachingMode
     preferredComponents?: NoteComponentType[]
@@ -59,6 +64,7 @@ export type FollowupRequest = {
   responseId: string
   instruction: string
   mode?: 'followup' | 'outline_confirm' | 'outline_regenerate'
+  taskType?: WenTaskType | string
   teachingMode?: TeachingMode
   preferredComponents?: NoteComponentType[]
   classroomInteraction?: ClassroomInteraction

@@ -1,11 +1,11 @@
-import type { AskStreamRequest, Subject } from '@zhiqiran/mvp-protocol'
+import type { AskStreamRequest, Subject, WenTaskType } from '@zhiqiran/mvp-protocol'
 
 export type ExampleTask = {
   id: string
   title: string
   question: string
   sourceText: string
-  taskType?: string
+  taskType?: WenTaskType
   explainMode?: 'text_plus' | 'interactive'
 }
 
@@ -82,6 +82,14 @@ export const subjectConfigs: Record<Subject, SubjectConfig> = {
         question: '请完成审题、立意和提纲。',
         sourceText: '作文题：以“慢下来，才能看见”为题，写一篇记叙文。',
         taskType: 'essay_coaching',
+      },
+      {
+        id: 'wen-example-4',
+        title: '语言运用',
+        question: '请给我规则说明、基础版答案和高分版表达。',
+        sourceText:
+          '语言运用题：请将“春天来了，花开了，鸟叫了”扩写成一段富有画面感的话，要求至少运用一种修辞手法。',
+        taskType: 'language_training',
       },
     ],
   },

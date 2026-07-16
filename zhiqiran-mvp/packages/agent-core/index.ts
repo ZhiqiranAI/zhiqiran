@@ -37,6 +37,7 @@ import {
   type Subject,
   type TeachingAssistContentItem,
   type TeachingMode,
+  type WenTaskType,
 } from '@zhiqiran/mvp-protocol'
 import { sanitizeGeoGebraScript } from '@zhiqiran/mvp-geogebra-skill/runtime-shared'
 import { createTaskHint, subjectConfigs } from '@zhiqiran/mvp-subject-config'
@@ -468,21 +469,32 @@ function createMockResponse(
   responseId: string,
 ): StructuredResponse {
   const teachingMode = extractTeachingMode(input)
+  const wenTaskType = subject === 'wen' ? resolveMockWenTaskType(input) : null
   const title =
     teachingMode === 'classroom'
-      ? `${subjectConfigs[subject].name} · 课堂模式`
+      ? subject === 'wen' && wenTaskType
+        ? `${subjectConfigs[subject].name} · ${getMockWenTaskLabel(wenTaskType)}课堂`
+        : `${subjectConfigs[subject].name} · 课堂模式`
       : subject === 'shu'
       ? isOutlineDraftRequest(input)
         ? `${subjectConfigs.shu.name} · 讲解大纲`
         : `${subjectConfigs.shu.name} · 分步讲解`
-      : isOutlineDraftRequest(input)
-        ? `${subjectConfigs.wen.name} · 分析大纲`
-        : `${subjectConfigs.wen.name} · 结构化讲解`
+      : wenTaskType
+        ? isOutlineDraftRequest(input)
+          ? `${subjectConfigs.wen.name} · ${getMockWenTaskLabel(wenTaskType)}大纲`
+          : `${subjectConfigs.wen.name} · ${getMockWenTaskLabel(wenTaskType)}讲解`
+        : isOutlineDraftRequest(input)
+          ? `${subjectConfigs.wen.name} · 分析大纲`
+          : `${subjectConfigs.wen.name} · 结构化讲解`
+  const summary =
+    subject === 'wen' && wenTaskType
+      ? buildMockWenScenario(wenTaskType, extractMockSeed(input)).summary
+      : subjectConfigs[subject].description
   return {
     responseId,
     subject,
     title,
-    summary: subjectConfigs[subject].description,
+    summary,
     items: subject === 'shu' ? createMockShuItems(input) : createMockWenItems(input),
   }
 }
@@ -674,7 +686,7 @@ function createMockShuItems(input: AskStreamRequest | FollowupRequest): ContentI
         ] satisfies ContentItem[])
       : []
 
-  return [
+  const items: ContentItem[] = [
     {
       id: crypto.randomUUID(),
       kind: 'outline',
@@ -758,10 +770,61 @@ function createMockShuItems(input: AskStreamRequest | FollowupRequest): ContentI
       content: '这类题要坚持“先理解条件，再建立关系，最后验证结果”的教学节奏。',
     },
   ]
+
+  return items
+}
+
+type MockWenScenario = {
+  taskType: WenTaskType
+  label: string
+  summary: string
+  outlineSections: Array<{ title: string; summary: string }>
+  outlineMermaid: string
+  draftIntro: string
+  draftSummary: string
+  confirmedSummary: string
+  taskUnderstanding: string
+  sourceTitle: string
+  sourceSegments: Array<{ id: string; text: string }>
+  sourceCitations: Array<{
+    label: string
+    segmentId: string
+    quote: string
+    analysis: string
+  }>
+  analysisTitle: string
+  analysisText: string
+  standardAnswerTitle: string
+  standardAnswerText: string
+  methodSummary: string
+  stepTitle?: string
+  stepList?: Array<{ title: string; content: string }>
+  calloutTitle?: string
+  calloutText?: string
+  mindMapTitle?: string
+  mindMap?: string
+  classroomIntro: string
+  classroomSourceTitle: string
+  classroomSourceSegments: Array<{ id: string; text: string }>
+  classroomCitation: {
+    label: string
+    segmentId: string
+    quote: string
+    analysis: string
+  }
+  classroomChoicePrompt: string
+  classroomChoiceQuestion: string
+  classroomChoiceOptions: Array<{ id: string; label: string; text: string }>
+  classroomChoiceCorrect: string
+  classroomChoiceFeedback: string
+  classroomMainTeaching: string
+  classroomSummary: string
 }
 
 function createMockWenItems(input: AskStreamRequest | FollowupRequest): ContentItem[] {
-  const seed = 'instruction' in input ? input.instruction : input.question
+  const seed = extractMockSeed(input)
+  const taskType = resolveMockWenTaskType(input)
+  const scenario = buildMockWenScenario(taskType, seed)
 
   if (extractTeachingMode(input) === 'classroom') {
     return createMockWenClassroomItems(seed, input)
@@ -774,101 +837,115 @@ function createMockWenItems(input: AskStreamRequest | FollowupRequest): ContentI
         kind: 'text',
         role: 'task_understanding',
         title: '任务理解',
-        content: `我先生成一版可确认的大纲，让你先看分析框架、证据顺序和导图是否合适。当前重点：${seed}`,
+        content: `${scenario.draftIntro} 当前重点：${seed}`,
       },
       {
         id: crypto.randomUUID(),
         kind: 'outline',
-        title: '语文讲解大纲草稿',
+        title: `${scenario.label}讲解大纲草稿`,
         status: 'draft',
-        summary: '先确认答题路线，再生成完整的依据、分析和规范答案。',
+        summary: scenario.draftSummary,
         confirmLabel: '确认大纲后生成正式讲解',
-        mermaid:
-          'mindmap\n  root((语文讲解大纲))\n    任务拆解\n    原文依据\n    表达分析\n    答案组织\n    方法迁移',
-        sections: [
-          { id: crypto.randomUUID(), title: '任务拆解', summary: '先判断题型、题干要求和答题口径，避免一开始就空泛分析。' },
-          { id: crypto.randomUUID(), title: '原文依据', summary: '圈出关键句、关键词和意象，确认后续分析必须依托的文本位置。' },
-          { id: crypto.randomUUID(), title: '表达分析', summary: '拆开写法、作用、情感和结构功能，形成完整解释链。' },
-          { id: crypto.randomUUID(), title: '答案组织', summary: '按“手法 + 内容 + 效果 + 情感/主旨”组织规范答案。' },
-          { id: crypto.randomUUID(), title: '方法迁移', summary: '最后提炼出同类题可复用的阅读/写作方法。' },
-        ],
+        mermaid: scenario.outlineMermaid,
+        sections: scenario.outlineSections.map((section) => ({
+          id: crypto.randomUUID(),
+          title: section.title,
+          summary: section.summary,
+        })),
       },
     ]
   }
 
-  return [
+  const items: ContentItem[] = [
     {
       id: crypto.randomUUID(),
       kind: 'outline',
       title: '已确认大纲',
       status: 'confirmed',
-      summary: '按确认后的阅读/表达框架生成正式内容。',
+      summary: scenario.confirmedSummary,
       confirmLabel: '已确认',
-      mermaid:
-        'mindmap\n  root((语文正式讲解))\n    任务理解\n    原文依据\n    表达分析\n    规范答案\n    方法总结',
-      sections: [
-        { id: crypto.randomUUID(), title: '任务理解', summary: '明确题型和答题口径。' },
-        { id: crypto.randomUUID(), title: '原文依据', summary: '锁定关键句和关键词。' },
-        { id: crypto.randomUUID(), title: '表达分析', summary: '说明写法、效果和情感。' },
-        { id: crypto.randomUUID(), title: '规范答案', summary: '组织成考场可用表述。' },
-        { id: crypto.randomUUID(), title: '方法总结', summary: '提炼通用作答路径。' },
-      ],
+      mermaid: scenario.outlineMermaid,
+      sections: scenario.outlineSections.map((section) => ({
+        id: crypto.randomUUID(),
+        title: section.title,
+        summary: section.summary,
+      })),
     },
     {
       id: crypto.randomUUID(),
       kind: 'text',
       role: 'task_understanding',
       title: '任务理解',
-      content: `当前任务需要先定位文本依据，再把分析整理成规范表达。当前重点：${seed}`,
+      content: scenario.taskUnderstanding,
     },
     {
       id: crypto.randomUUID(),
       kind: 'source_reference',
-      title: '原文依据',
-      segments: [
-        { id: 'seg-1', text: '原文第一层先交代场景与对象。' },
-        { id: 'seg-2', text: '原文第二层通过关键词或意象推动情感表达。' },
-        { id: 'seg-3', text: '原文第三层回到题目要求，形成答题落点。' },
-      ],
-      citations: [
-        { id: crypto.randomUUID(), label: '依据一', segmentId: 'seg-2', quote: '关键词或意象', analysis: '这里是情感与表达效果的主要抓手。' },
-        { id: crypto.randomUUID(), label: '依据二', segmentId: 'seg-3', quote: '形成答题落点', analysis: '说明答案不能只停留在理解，还要落到规范表达。' },
-      ],
+      title: scenario.sourceTitle,
+      segments: scenario.sourceSegments,
+      citations: scenario.sourceCitations.map((citation) => ({
+        id: crypto.randomUUID(),
+        ...citation,
+      })),
     },
     {
       id: crypto.randomUUID(),
       kind: 'text',
       role: 'analysis_explanation',
-      title: '分析过程',
-      content: '先说明原文写了什么，再解释这样写的作用，最后对应题干要求组织语言。',
+      title: scenario.analysisTitle,
+      content: scenario.analysisText,
     },
-    ...createMockSelectedNoteComponents('wen', input),
-    ...(shouldIncludeMindMap(input)
-      ? [
-          {
-            id: crypto.randomUUID(),
-            kind: 'mind_map' as const,
-            title: '结构导图',
-            mermaid:
-              'flowchart TD\n  A["题意理解"] --> B["定位依据"]\n  B --> C["分析表达效果"]\n  C --> D["组织规范答案"]\n  D --> E["方法迁移"]',
-          },
-        ]
-      : []),
     {
       id: crypto.randomUUID(),
       kind: 'text',
       role: 'standard_answer',
-      title: '规范答案',
-      content: '这句话通过具体意象营造出细腻、安静的氛围，同时把人物情感写得更可感。作答时应同时写出手法、效果和情感。',
+      title: scenario.standardAnswerTitle,
+      content: scenario.standardAnswerText,
     },
     {
       id: crypto.randomUUID(),
       kind: 'text',
       role: 'method_summary',
       title: '方法总结',
-      content: '阅读题要形成“题意 -> 依据 -> 分析 -> 规范表达”的固定节奏。',
+      content: scenario.methodSummary,
     },
   ]
+
+  if (scenario.stepTitle && scenario.stepList) {
+    items.splice(4, 0, {
+      id: crypto.randomUUID(),
+      kind: 'steps',
+      title: scenario.stepTitle,
+      steps: scenario.stepList.map((step) => ({
+        id: crypto.randomUUID(),
+        title: step.title,
+        content: step.content,
+      })),
+    })
+  }
+
+  if (scenario.calloutTitle && scenario.calloutText) {
+    items.splice(items.length - 2, 0, {
+      id: crypto.randomUUID(),
+      kind: 'text',
+      role: 'callout',
+      title: scenario.calloutTitle,
+      content: scenario.calloutText,
+    })
+  }
+
+  items.splice(items.length - 2, 0, ...createMockSelectedNoteComponents('wen', input))
+
+  if (scenario.mindMap && (shouldIncludeMindMap(input) || taskType === 'essay_coaching')) {
+    items.splice(items.length - 2, 0, {
+      id: crypto.randomUUID(),
+      kind: 'mind_map',
+      title: scenario.mindMapTitle ?? '结构导图',
+      mermaid: scenario.mindMap,
+    })
+  }
+
+  return items
 }
 
 function deriveClassroomPhase(input: AskStreamRequest | FollowupRequest): ClassroomPhase {
@@ -1521,6 +1598,8 @@ function createMockWenClassroomItems(
   seed: string,
   input: AskStreamRequest | FollowupRequest,
 ): ContentItem[] {
+  const taskType = resolveMockWenTaskType(input)
+  const scenario = buildMockWenScenario(taskType, seed)
   const taskTextId = crypto.randomUUID()
   const sourceReferenceId = crypto.randomUUID()
   const citationId = crypto.randomUUID()
@@ -1528,16 +1607,11 @@ function createMockWenClassroomItems(
   const choiceQuestion = createMockSingleChoiceItem(
     'wen-classroom-check',
     '课堂快测',
-    '先用一道小测判断你会不会按语文课堂的正确顺序思考。',
-    '分析阅读题表达效果时，最稳妥的课堂步骤是：',
-    [
-      { id: 'a', label: 'A', text: '直接背答案模板' },
-      { id: 'b', label: 'B', text: '先找依据，再分析作用，最后组织规范表达' },
-      { id: 'c', label: 'C', text: '先写感受，再回头找依据' },
-      { id: 'd', label: 'D', text: '只抄原文，不做分析' },
-    ],
-    'b',
-    '课堂模式里最重要的是先抓依据，再分析作用，最后组织规范表达。',
+    scenario.classroomChoicePrompt,
+    scenario.classroomChoiceQuestion,
+    scenario.classroomChoiceOptions,
+    scenario.classroomChoiceCorrect,
+    scenario.classroomChoiceFeedback,
   )
   const analysisId = crypto.randomUUID()
   const summaryId = crypto.randomUUID()
@@ -1547,8 +1621,8 @@ function createMockWenClassroomItems(
       title: '任务引入',
       kind: 'bridge',
       order: 1,
-      objective: '先明确题意和文本依据，再决定如何进入主线分析。',
-      teacherScript: '先别急着写答案，先看题干和原文依据是怎么对上的。',
+      objective: `先明确${scenario.label}当前要解决的核心问题，再决定如何进入主线。`,
+      teacherScript: scenario.classroomIntro,
       itemIds: [taskTextId, sourceReferenceId, teachingAssist.id],
     },
     {
@@ -1556,13 +1630,13 @@ function createMockWenClassroomItems(
       title: '阶段检查',
       kind: 'practice',
       order: 2,
-      objective: '先检查你是否掌握了“依据 -> 分析 -> 表达”的基本顺序。',
-      teacherScript: '先做这道小测，我看看你会不会按正确顺序思考。',
+      objective: `先检查你是否掌握了${scenario.label}这条任务链路的基本顺序。`,
+      teacherScript: '先做这道小测，我确认你现在卡在理解、组织还是表达。',
       itemIds: [choiceQuestion.id],
-      decisionPrompt: '如果这一步不稳，我可以先回到依据定位重新讲。',
+      decisionPrompt: '如果这一步不稳，我会先回到前置抓手重新讲，再继续主线。',
       actions: [
-        { id: 'review-reference', label: '先回顾依据定位', instruction: '请先回到依据定位重新讲，再继续当前课堂。' },
-        { id: 'continue-analysis', label: '继续当前课堂', instruction: '请继续当前课堂，但把分析路径重新讲清楚。' },
+        { id: 'review-reference', label: '先补前置抓手', instruction: '请先回到前置抓手重新讲，再继续当前课堂。' },
+        { id: 'continue-analysis', label: '继续当前课堂', instruction: '请继续当前课堂，但把主线分析重新讲清楚。' },
       ],
     },
     {
@@ -1570,8 +1644,8 @@ function createMockWenClassroomItems(
       title: '主线分析与总结',
       kind: 'summary',
       order: 3,
-      objective: '完成主线分析，并把方法沉淀成可复用的课堂结论。',
-      teacherScript: '现在把依据、作用和规范表达真正连成一条完整的答题路径。',
+      objective: `完成${scenario.label}主线分析，并把方法沉淀成可复用结论。`,
+      teacherScript: '现在把关键抓手、分析过程和最终表达真正连成一条完整路径。',
       itemIds: [analysisId, summaryId],
     },
   ]
@@ -1583,23 +1657,17 @@ function createMockWenClassroomItems(
       kind: 'text',
       role: 'task_understanding',
       title: '课堂诊断',
-      content: `这节课先围绕“${seed}”判断你现在是题意不清、依据找不准，还是表达组织不到位。`,
+      content: scenario.classroomIntro,
     },
     {
       id: sourceReferenceId,
       kind: 'source_reference',
-      title: '原文依据',
-      segments: [
-        { id: 'classroom-seg-1', text: '先定位题干对应的关键句。' },
-        { id: 'classroom-seg-2', text: '再抓关键词语、意象或句式。' },
-      ],
+      title: scenario.classroomSourceTitle,
+      segments: scenario.classroomSourceSegments,
       citations: [
         {
           id: citationId,
-          label: '课堂抓手',
-          segmentId: 'classroom-seg-2',
-          quote: '关键词语、意象或句式',
-          analysis: '这部分是后续分析表达作用时最容易失分也最该盯住的点。',
+          ...scenario.classroomCitation,
         },
       ],
     },
@@ -1610,16 +1678,385 @@ function createMockWenClassroomItems(
       kind: 'text',
       role: 'analysis_explanation',
       title: '讲解推进',
-      content: '这一步先把原文依据讲透，再带你把“写法 - 作用 - 情感/主旨”连成完整链条。',
+      content: scenario.classroomMainTeaching,
     },
     {
       id: summaryId,
       kind: 'text',
       role: 'method_summary',
       title: '本轮课堂总结',
-      content: '语文课堂里先看题意，再找依据，再分析表达，最后组织答案，不能跳步骤。',
+      content: scenario.classroomSummary,
     },
   ]
+}
+
+function resolveMockWenTaskType(input: AskStreamRequest | FollowupRequest): WenTaskType {
+  if ('taskType' in input && isWenTaskType(input.taskType)) {
+    return input.taskType
+  }
+
+  return inferWenTaskTypeFromSeed(extractMockSeed(input))
+}
+
+function isWenTaskType(value: unknown): value is WenTaskType {
+  return (
+    value === 'modern_reading' ||
+    value === 'classical_chinese' ||
+    value === 'essay_coaching' ||
+    value === 'language_training'
+  )
+}
+
+function inferWenTaskTypeFromSeed(seed: string): WenTaskType {
+  const text = seed.toLowerCase()
+
+  if (/作文|审题|立意|提纲|草稿|开头|结尾/.test(text)) {
+    return 'essay_coaching'
+  }
+
+  if (/古诗|诗歌|文言|古文|翻译|诗词|主旨情感/.test(text)) {
+    return 'classical_chinese'
+  }
+
+  if (/病句|仿写|扩写|压缩|概括|语言运用|表达|改写|修辞/.test(text)) {
+    return 'language_training'
+  }
+
+  return 'modern_reading'
+}
+
+function getMockWenTaskLabel(taskType: WenTaskType) {
+  switch (taskType) {
+    case 'classical_chinese':
+      return '古诗文'
+    case 'essay_coaching':
+      return '作文辅导'
+    case 'language_training':
+      return '语言运用'
+    case 'modern_reading':
+    default:
+      return '现代文阅读'
+  }
+}
+
+function buildMockWenScenario(taskType: WenTaskType, seed: string): MockWenScenario {
+  switch (taskType) {
+    case 'classical_chinese':
+      return {
+        taskType,
+        label: '古诗文',
+        summary: '围绕字词句讲解、翻译、主旨情感与答题模板组织古诗文教学。',
+        outlineSections: [
+          { title: '题型与文本判断', summary: '先判断是古诗词还是文言文，再明确题干问法与答题口径。' },
+          { title: '字词句突破', summary: '优先处理关键词、虚实词和关键句式，建立逐句理解抓手。' },
+          { title: '翻译与白话释义', summary: '把重点句译清楚，避免只会背字面意思。' },
+          { title: '手法与情感主旨', summary: '说明意象、手法、情感和主旨如何对应。' },
+          { title: '答题模板', summary: '沉淀成可直接套用的考试表达模板。' },
+        ],
+        outlineMermaid:
+          'mindmap\n  root((古诗文讲解))\n    文本判断\n    字词句突破\n    翻译释义\n    情感主旨\n    答题模板',
+        draftIntro: '我先给你一版古诗文讲解骨架，确认逐句顺序和答题模板后再展开。',
+        draftSummary: '先确认字词、翻译和主旨分析顺序，再生成完整讲解。',
+        confirmedSummary: '按确认后的古诗文讲解框架生成正式内容。',
+        taskUnderstanding: `当前任务围绕“${seed}”先突破字词句理解，再落到翻译、情感主旨和答题模板。`,
+        sourceTitle: '原文抓手',
+        sourceSegments: [
+          { id: 'seg-1', text: '先圈出关键实词、虚词或炼字炼句。' },
+          { id: 'seg-2', text: '再对应句意、画面或语境，确认不能只停留在字面。' },
+          { id: 'seg-3', text: '最后回到题干，判断是翻译题、情感题还是手法题。' },
+        ],
+        sourceCitations: [
+          {
+            label: '字词抓手',
+            segmentId: 'seg-1',
+            quote: '关键实词、虚词或炼字炼句',
+            analysis: '这一步决定后续翻译和分析是否站得住。 ',
+          },
+          {
+            label: '题干落点',
+            segmentId: 'seg-3',
+            quote: '判断题型',
+            analysis: '先识别题型，答题模板才不会跑偏。',
+          },
+        ],
+        analysisTitle: '逐句讲解',
+        analysisText: '先解释关键字词和句式，再翻成自然白话，最后补上手法、情感和主旨之间的对应关系。',
+        standardAnswerTitle: '翻译与答题模板',
+        standardAnswerText:
+          '作答时可以写成：诗句先通过关键词和画面营造出特定意境，再借景抒情或托物言志，最终表达作者的情感态度与主旨追求。',
+        methodSummary: '古诗文题先破字词句，再做翻译和主旨分析，最后整理成固定答题模板。',
+        stepTitle: '讲解顺序',
+        stepList: [
+          { title: '关键词突破', content: '优先解释决定句意的实词、虚词、炼字和特殊句式。' },
+          { title: '逐句翻译', content: '把重点句先翻成自然白话，再对照语境检查是否通顺。' },
+          { title: '主旨归纳', content: '结合题干把手法、意象、情感和主旨收束成可作答表述。' },
+        ],
+        mindMapTitle: '古诗文理解导图',
+        mindMap:
+          'flowchart TD\n  A["题型判断"] --> B["字词句突破"]\n  B --> C["白话翻译"]\n  C --> D["手法/情感/主旨"]\n  D --> E["答题模板"]',
+        classroomIntro: `这节课先围绕“${seed}”判断你是卡在字词句、翻译，还是卡在情感主旨和答题模板。`,
+        classroomSourceTitle: '课堂抓手',
+        classroomSourceSegments: [
+          { id: 'classroom-seg-1', text: '先找决定句意的关键词和特殊句式。' },
+          { id: 'classroom-seg-2', text: '再看这些词句怎样支撑情感和主旨判断。' },
+        ],
+        classroomCitation: {
+          label: '课堂抓手',
+          segmentId: 'classroom-seg-1',
+          quote: '关键词和特殊句式',
+          analysis: '这一步是古诗文课堂里最先要讲透的前置抓手。',
+        },
+        classroomChoicePrompt: '先用一道小测判断你会不会按古诗文课堂的顺序思考。',
+        classroomChoiceQuestion: '学习古诗文时，最稳妥的课堂顺序是：',
+        classroomChoiceOptions: [
+          { id: 'a', label: 'A', text: '直接背主旨结论，不看词句' },
+          { id: 'b', label: 'B', text: '先破字词句，再做翻译，最后归纳情感主旨和答题模板' },
+          { id: 'c', label: 'C', text: '先写情感，再回头翻译' },
+          { id: 'd', label: 'D', text: '只翻译，不分析手法和主旨' },
+        ],
+        classroomChoiceCorrect: 'b',
+        classroomChoiceFeedback: '古诗文课堂最稳妥的顺序是先破字词句，再做翻译和主旨归纳。',
+        classroomMainTeaching: '这一步先把关键词和句式讲透，再带你把翻译、情感和答题模板真正串起来。',
+        classroomSummary: '古诗文课堂不能直接背结论，必须先解释词句，再翻译，再归纳情感主旨和答题模板。',
+      }
+    case 'essay_coaching':
+      return {
+        taskType,
+        label: '作文辅导',
+        summary: '围绕审题、立意、提纲、段落建议和表达优化组织写作辅导。',
+        outlineSections: [
+          { title: '审题与限制条件', summary: '先识别题眼、材料重点和不能偏离的限制条件。' },
+          { title: '立意方向', summary: '给出 2-3 个稳妥立意，并判断哪个最适合当前素材。' },
+          { title: '提纲结构', summary: '先搭建开头、主体、结尾的清晰骨架。' },
+          { title: '段落推进', summary: '说明每一段写什么、怎样转折和怎样扣题。' },
+          { title: '表达优化', summary: '补语言亮点和修改建议，避免直接代写整篇。' },
+        ],
+        outlineMermaid:
+          'mindmap\n  root((作文辅导))\n    审题限制\n    立意方向\n    提纲结构\n    段落推进\n    表达优化',
+        draftIntro: '我先给你一版作文辅导大纲，确认立意和提纲结构后再继续展开。',
+        draftSummary: '先确认审题、立意和提纲骨架，再生成段落建议与表达优化。',
+        confirmedSummary: '按确认后的作文辅导框架生成正式内容。',
+        taskUnderstanding: `当前任务围绕“${seed}”先完成审题和立意，再把提纲、段落推进和表达优化真正落下去。`,
+        sourceTitle: '题目限制与材料抓手',
+        sourceSegments: [
+          { id: 'seg-1', text: '先找题眼、材料关键词和写作对象。' },
+          { id: 'seg-2', text: '再判断情感基调、文体要求和限制条件。' },
+          { id: 'seg-3', text: '最后确认最适合展开的素材角度和结构路径。' },
+        ],
+        sourceCitations: [
+          {
+            label: '审题核心',
+            segmentId: 'seg-1',
+            quote: '题眼、材料关键词和写作对象',
+            analysis: '这些决定立意和选材不能偏题。',
+          },
+          {
+            label: '结构落点',
+            segmentId: 'seg-3',
+            quote: '素材角度和结构路径',
+            analysis: '提纲必须围绕可展开的素材路径组织。',
+          },
+        ],
+        analysisTitle: '审题与立意',
+        analysisText: '先把题目真正问什么、限制在哪里讲清楚，再给出稳妥立意和更容易写开的素材方向。',
+        standardAnswerTitle: '段落建议与表达优化',
+        standardAnswerText:
+          '可以先用一个具体场景切入题眼，中段围绕两到三个关键事件递进展开，结尾再回扣主题并抬高立意。语言上优先把抽象观点落到可感细节，不直接整篇代写。',
+        methodSummary: '作文辅导先审题，再定立意，再搭提纲，最后做段落推进和表达优化，避免一上来就写整篇。',
+        stepTitle: '写作推进',
+        stepList: [
+          { title: '先定题眼', content: '把材料中最不能偏离的关键词和限制条件先圈出来。' },
+          { title: '再搭提纲', content: '按开头切入、主体推进、结尾回扣的顺序搭出清晰骨架。' },
+          { title: '最后润色', content: '只优化关键段和表达亮点，不直接替你整篇代写。' },
+        ],
+        calloutTitle: '辅导边界',
+        calloutText: '当前输出以教学辅导为主，优先给结构、段落建议和表达优化，而不是整篇代写。',
+        mindMapTitle: '作文思路导图',
+        mindMap:
+          'flowchart TD\n  A["审题限制"] --> B["立意方向"]\n  B --> C["提纲结构"]\n  C --> D["段落推进"]\n  D --> E["表达优化"]',
+        classroomIntro: `这节课先围绕“${seed}”判断你现在卡在审题、立意，还是卡在提纲和段落推进。`,
+        classroomSourceTitle: '课堂抓手',
+        classroomSourceSegments: [
+          { id: 'classroom-seg-1', text: '先找题眼、材料限制和最适合的写作对象。' },
+          { id: 'classroom-seg-2', text: '再看哪些素材能够支撑立意并形成段落推进。' },
+        ],
+        classroomCitation: {
+          label: '课堂抓手',
+          segmentId: 'classroom-seg-1',
+          quote: '题眼、材料限制和写作对象',
+          analysis: '这一步决定整篇作文会不会一开始就偏题。',
+        },
+        classroomChoicePrompt: '先用一道小测判断你会不会按作文课堂的顺序推进。',
+        classroomChoiceQuestion: '作文课堂里，最稳妥的第一步是：',
+        classroomChoiceOptions: [
+          { id: 'a', label: 'A', text: '直接写开头，写着再想立意' },
+          { id: 'b', label: 'B', text: '先审题和找限制条件，再定立意和提纲' },
+          { id: 'c', label: 'C', text: '先抄素材，再凑成文章' },
+          { id: 'd', label: 'D', text: '先写结尾，再补主体' },
+        ],
+        classroomChoiceCorrect: 'b',
+        classroomChoiceFeedback: '作文课堂最稳妥的入口是先审题，再定立意和提纲。',
+        classroomMainTeaching: '这一步先带你把题眼和限制条件讲透，再把立意、提纲和段落推进真正连起来。',
+        classroomSummary: '作文课堂先审题，再定立意和提纲，最后做段落推进与表达优化，不能直接上手整篇写。',
+      }
+    case 'language_training':
+      return {
+        taskType,
+        label: '语言运用',
+        summary: '围绕规则说明、参考答案、表达优化和易错提醒组织语言运用训练。',
+        outlineSections: [
+          { title: '题型判断', summary: '先判断是病句、仿写、扩写、压缩还是主观表达训练。' },
+          { title: '规则说明', summary: '讲清作答规则、评分口径和不能踩的边界。' },
+          { title: '参考表达', summary: '先给基础版答案，再升级到更规范的高分表达。' },
+          { title: '易错提醒', summary: '指出高频失分点和常见表达毛病。' },
+          { title: '迁移练习', summary: '提炼同类题可复用的方法。' },
+        ],
+        outlineMermaid:
+          'mindmap\n  root((语言运用))\n    题型判断\n    规则说明\n    基础表达\n    高分表达\n    易错提醒',
+        draftIntro: '我先给你一版语言运用训练骨架，确认题型和表达方向后再展开。',
+        draftSummary: '先确认规则说明和表达路径，再生成完整答案与易错提醒。',
+        confirmedSummary: '按确认后的语言运用框架生成正式内容。',
+        taskUnderstanding: `当前任务围绕“${seed}”先判断题型和规则，再把答案整理成基础版与高分版表达。`,
+        sourceTitle: '规则与题目抓手',
+        sourceSegments: [
+          { id: 'seg-1', text: '先识别题型和作答要求，例如字数、修辞或句式限制。' },
+          { id: 'seg-2', text: '再判断答案需要满足哪些结构和表达规范。' },
+          { id: 'seg-3', text: '最后归纳最容易出错的表达位置。' },
+        ],
+        sourceCitations: [
+          {
+            label: '规则边界',
+            segmentId: 'seg-1',
+            quote: '字数、修辞或句式限制',
+            analysis: '先卡清规则，答案才不会形式正确但要求不达标。',
+          },
+          {
+            label: '表达规范',
+            segmentId: 'seg-2',
+            quote: '结构和表达规范',
+            analysis: '这一步决定答案能不能真正用于考试书写。',
+          },
+        ],
+        analysisTitle: '规则说明',
+        analysisText: '先把题目规则、表达目标和评分口径讲清楚，再判断答案要保留哪些信息、怎样组织最稳妥。',
+        standardAnswerTitle: '参考答案',
+        standardAnswerText:
+          '可以先写一版基础版答案，确保信息完整、语法正确，再升级成更凝练、更有层次的高分表达，让内容既符合题目要求又适合直接书写。',
+        methodSummary: '语言运用题先识别规则，再出基础版答案，最后优化成高分表达，并同步记住易错点。',
+        stepTitle: '表达升级路径',
+        stepList: [
+          { title: '先对齐规则', content: '把字数、句式、修辞和信息点要求先对齐。' },
+          { title: '再写基础版', content: '先保证表达正确、完整，再考虑亮点。' },
+          { title: '最后升格', content: '把普通表达改得更凝练、更书面、更有层次。' },
+        ],
+        mindMapTitle: '语言运用训练图',
+        mindMap:
+          'flowchart TD\n  A["题型判断"] --> B["规则说明"]\n  B --> C["基础版答案"]\n  C --> D["高分版表达"]\n  D --> E["易错提醒"]',
+        classroomIntro: `这节课先围绕“${seed}”判断你是没看懂规则，还是会想不会写、表达不够规范。`,
+        classroomSourceTitle: '课堂抓手',
+        classroomSourceSegments: [
+          { id: 'classroom-seg-1', text: '先找清题型、规则和限制条件。' },
+          { id: 'classroom-seg-2', text: '再看答案应保留哪些信息并怎样升级表达。' },
+        ],
+        classroomCitation: {
+          label: '课堂抓手',
+          segmentId: 'classroom-seg-1',
+          quote: '题型、规则和限制条件',
+          analysis: '语言运用题最容易丢分的地方就是没先把规则看清。',
+        },
+        classroomChoicePrompt: '先用一道小测判断你会不会按语言运用课堂的顺序思考。',
+        classroomChoiceQuestion: '面对语言运用题时，最稳妥的顺序是：',
+        classroomChoiceOptions: [
+          { id: 'a', label: 'A', text: '先追求文采，再回头看规则' },
+          { id: 'b', label: 'B', text: '先识别规则和限制，再出基础版答案，最后升级表达' },
+          { id: 'c', label: 'C', text: '看到题目就随手写一句' },
+          { id: 'd', label: 'D', text: '只背模板，不看题型差异' },
+        ],
+        classroomChoiceCorrect: 'b',
+        classroomChoiceFeedback: '语言运用课堂最稳妥的顺序是先看规则，再写基础版，最后升级表达。',
+        classroomMainTeaching: '这一步先把题目规则和信息点讲透，再带你做基础版答案到高分版表达的升级。',
+        classroomSummary: '语言运用课堂先对齐规则，再出基础答案，最后做表达升格，这样答案才稳。',
+      }
+    case 'modern_reading':
+    default:
+      return {
+        taskType,
+        label: '现代文阅读',
+        summary: '围绕题意理解、原文依据、分析过程、规范答案和方法迁移组织阅读讲解。',
+        outlineSections: [
+          { title: '题意拆解', summary: '先判断题干在问什么，是作用题、赏析题还是概括题。' },
+          { title: '原文依据', summary: '圈出关键句、关键词和真正支撑答案的文本位置。' },
+          { title: '分析过程', summary: '把写法、内容、效果和情感主旨连成解释链。' },
+          { title: '规范答案', summary: '按得分点组织成考试可直接书写的表述。' },
+          { title: '方法迁移', summary: '总结同类阅读题的稳妥作答路径。' },
+        ],
+        outlineMermaid:
+          'mindmap\n  root((现代文阅读))\n    题意拆解\n    原文依据\n    分析过程\n    规范答案\n    方法迁移',
+        draftIntro: '我先给你一版现代文阅读讲解骨架，确认答题顺序和依据定位后再展开。',
+        draftSummary: '先确认题意、依据和得分点顺序，再生成完整讲解。',
+        confirmedSummary: '按确认后的现代文阅读框架生成正式内容。',
+        taskUnderstanding: `当前任务围绕“${seed}”先定位题干和原文依据，再把分析整理成规范答案。`,
+        sourceTitle: '原文依据',
+        sourceSegments: [
+          { id: 'seg-1', text: '原文第一层先交代场景与对象。' },
+          { id: 'seg-2', text: '原文第二层通过关键词或意象推动情感表达。' },
+          { id: 'seg-3', text: '原文第三层回到题目要求，形成答题落点。' },
+        ],
+        sourceCitations: [
+          {
+            label: '依据一',
+            segmentId: 'seg-2',
+            quote: '关键词或意象',
+            analysis: '这里是情感与表达效果的主要抓手。',
+          },
+          {
+            label: '依据二',
+            segmentId: 'seg-3',
+            quote: '形成答题落点',
+            analysis: '说明答案不能只停留在理解，还要落到规范表达。',
+          },
+        ],
+        analysisTitle: '分析过程',
+        analysisText: '先说明原文写了什么，再解释这样写的作用，最后对应题干要求组织语言。',
+        standardAnswerTitle: '规范答案',
+        standardAnswerText:
+          '这句话通过具体意象营造出细腻、安静的氛围，同时把人物情感写得更可感。作答时应同时写出手法、效果和情感。',
+        methodSummary: '阅读题要形成“题意 -> 依据 -> 分析 -> 规范表达”的固定节奏。',
+        stepTitle: '答题链路',
+        stepList: [
+          { title: '先审题', content: '先判断题干到底要你回答内容、作用还是情感态度。' },
+          { title: '再找依据', content: '圈出真正支撑答案的关键词、句子和段落位置。' },
+          { title: '最后表达', content: '按得分点组织成完整、规范、可直接书写的答案。' },
+        ],
+        mindMapTitle: '阅读理解导图',
+        mindMap:
+          'flowchart TD\n  A["题意理解"] --> B["定位依据"]\n  B --> C["分析表达效果"]\n  C --> D["组织规范答案"]\n  D --> E["方法迁移"]',
+        classroomIntro: `这节课先围绕“${seed}”判断你现在是题意不清、依据找不准，还是表达组织不到位。`,
+        classroomSourceTitle: '原文依据',
+        classroomSourceSegments: [
+          { id: 'classroom-seg-1', text: '先定位题干对应的关键句。' },
+          { id: 'classroom-seg-2', text: '再抓关键词语、意象或句式。' },
+        ],
+        classroomCitation: {
+          label: '课堂抓手',
+          segmentId: 'classroom-seg-2',
+          quote: '关键词语、意象或句式',
+          analysis: '这部分是后续分析表达作用时最容易失分也最该盯住的点。',
+        },
+        classroomChoicePrompt: '先用一道小测判断你会不会按现代文课堂的正确顺序思考。',
+        classroomChoiceQuestion: '分析阅读题表达效果时，最稳妥的课堂步骤是：',
+        classroomChoiceOptions: [
+          { id: 'a', label: 'A', text: '直接背答案模板' },
+          { id: 'b', label: 'B', text: '先找依据，再分析作用，最后组织规范表达' },
+          { id: 'c', label: 'C', text: '先写感受，再回头找依据' },
+          { id: 'd', label: 'D', text: '只抄原文，不做分析' },
+        ],
+        classroomChoiceCorrect: 'b',
+        classroomChoiceFeedback: '现代文课堂里最重要的是先抓依据，再分析作用，最后组织规范表达。',
+        classroomMainTeaching: '这一步先把原文依据讲透，再带你把“写法 - 作用 - 情感/主旨”连成完整链条。',
+        classroomSummary: '现代文课堂里先看题意，再找依据，再分析表达，最后组织答案，不能跳步骤。',
+      }
+  }
 }
 
 async function generateSseEvents(
