@@ -85,10 +85,6 @@ import {
   wenTaskDefinitions,
 } from '../wen/wen-task-config'
 
-const DEBUG_SERVER_URL = 'http://127.0.0.1:7779/event'
-const DEBUG_SESSION_ID = 'ai-ask-ui-hang'
-let canReportDebugEvent = true
-
 const DEFAULT_EXPLAIN_MODE = 'text_plus' as const
 const DEFAULT_WORKSPACE_OPTIONS = {
   outlineMode: 'draft_first' as const,
@@ -109,34 +105,6 @@ type ConversationTurn = {
 }
 
 type WorkspaceView = WorkspaceLandingView
-
-function isDebugEnabled() {
-  return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
-}
-
-function reportDebugEvent(payload: {
-  hypothesisId: string
-  location: string
-  msg: string
-  data?: Record<string, unknown>
-}) {
-  if (!isDebugEnabled() || !canReportDebugEvent) {
-    return
-  }
-
-  fetch(DEBUG_SERVER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      sessionId: DEBUG_SESSION_ID,
-      runId: 'pre-fix',
-      ts: Date.now(),
-      ...payload,
-    }),
-  }).catch(() => {
-    canReportDebugEvent = false
-  })
-}
 
 function hasItemChanged(current: ContentItem, next: ContentItem) {
   if (current === next) {
@@ -163,6 +131,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [classroomVoiceEnabled, setClassroomVoiceEnabled] = useState(false)
   const [classroomFullscreen, setClassroomFullscreen] = useState(false)
+  const [clientReady, setClientReady] = useState(false)
   const [storageHydrated, setStorageHydrated] = useState(false)
   const [settings, setSettings] = useState<WorkspaceSettings>(DEFAULT_WORKSPACE_SETTINGS)
   const [knowledgeBase, setKnowledgeBase] = useState<KnowledgeBaseData>({ folders: [], notes: [] })
@@ -175,32 +144,25 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
   const [wenTaskType, setWenTaskType] = useState<WenTaskType>(defaultWenTaskType)
   const [wenExportCount, setWenExportCount] = useState(0)
+  const [exportFeedback, setExportFeedback] = useState('')
   const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
-
-  useEffect(() => {
-    reportDebugEvent({
-      hypothesisId: 'H4',
-      location: 'WorkspacePage.tsx:mounted',
-      msg: '[DEBUG] workspace page mounted',
-      data: { subject },
-    })
-
-    return () => {
-      reportDebugEvent({
-        hypothesisId: 'H4',
-        location: 'WorkspacePage.tsx:unmounted',
-        msg: '[DEBUG] workspace page unmounted',
-        data: { subject },
-      })
-    }
-  }, [subject])
 
   useEffect(() => () => activeRequestRef.current?.controller.abort(), [])
 
   useEffect(() => {
+    setClientReady(true)
     setSettings(loadWorkspaceSettings())
     setStorageHydrated(true)
   }, [])
+
+  useEffect(() => {
+    if (!exportFeedback) {
+      return
+    }
+
+    const timer = window.setTimeout(() => setExportFeedback(''), 2400)
+    return () => window.clearTimeout(timer)
+  }, [exportFeedback])
 
   useEffect(() => {
     if (!storageHydrated) {
@@ -616,16 +578,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     const mergedPayload = mergeAskPayload(payload)
     const turnId = crypto.randomUUID()
     const request = beginRequest(turnId)
-    reportDebugEvent({
-      hypothesisId: 'H2',
-      location: 'WorkspacePage.tsx:submitAsk',
-      msg: '[DEBUG] submitAsk start',
-      data: {
-        subject,
-        turnId,
-        conversationLength: conversation.length,
-      },
-    })
 
     setConversation((current) => [
       ...current,
@@ -932,15 +884,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   )
 
   function resetConversation() {
-    reportDebugEvent({
-      hypothesisId: 'H4',
-      location: 'WorkspacePage.tsx:reset',
-      msg: '[DEBUG] resetConversation invoked',
-      data: {
-        subject,
-        conversationLength: conversation.length,
-      },
-    })
+    if (store.loading) {
+      return
+    }
+
     setConversation([])
     setFollowup('')
     handledClassroomInteractionsRef.current.clear()
@@ -1186,11 +1133,25 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       format: 'markdown',
     })
     setWenExportCount(loadWenExportRecords().length)
+    setExportFeedback(`Markdown 已开始下载：${latestCompletedTurn.response.title}.md`)
   }
 
   const showUtilityRail =
     !(workspaceView === 'workspace' && activeMode === 'classroom') &&
     (settings.showPageNavigator || settings.showWorkspaceInsights || settings.showQuickActions)
+
+  if (!clientReady) {
+    return (
+      <main className="workspace-app-shell workspace-app-shell-spatial min-h-screen p-2.5 text-[var(--text-primary)]">
+        <div className="workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full items-center justify-center overflow-hidden rounded-[20px] border">
+          <div className="rounded-[24px] border border-[var(--line-soft)] bg-[var(--surface-panel)] px-6 py-5 text-center shadow-[var(--shadow-soft)]">
+            <p className="workspace-kicker">知其文工作台</p>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">正在准备交互式学习空间...</p>
+          </div>
+        </div>
+      </main>
+    )
+  }
 
   return (
     <>
@@ -1255,7 +1216,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
               <button
                 type="button"
                 onClick={resetConversation}
-                className="workspace-secondary-button workspace-command-button mt-3 flex w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-sm font-medium"
+                disabled={store.loading}
+                className="workspace-secondary-button workspace-command-button mt-3 flex w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-sm font-medium disabled:opacity-50"
+                title={store.loading ? '生成中，暂不可清空当前会话' : '新建一轮会话'}
               >
                 <Plus size={15} />
                 新聊天
@@ -1598,6 +1561,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                               </button>
                             ) : null}
                           </div>
+                          {exportFeedback ? (
+                            <p className="mt-3 text-sm text-[var(--text-secondary)]">{exportFeedback}</p>
+                          ) : null}
 
                             <div className="workspace-followup-panel mt-4 rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-4">
                             <p className="text-sm font-semibold text-[var(--text-primary)]">继续补充</p>
@@ -2150,8 +2116,13 @@ function downloadTextFile(fileName: string, content: string, mimeType: string) {
   const link = document.createElement('a')
   link.href = url
   link.download = fileName
+  link.style.display = 'none'
+  document.body.append(link)
   link.click()
-  URL.revokeObjectURL(url)
+  window.setTimeout(() => {
+    URL.revokeObjectURL(url)
+    link.remove()
+  }, 1000)
 }
 
 function resetGeoGebraValidation(item: GeoGebraContentItem): GeoGebraContentItem {
