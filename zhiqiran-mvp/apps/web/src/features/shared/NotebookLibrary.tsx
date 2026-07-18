@@ -72,7 +72,7 @@ type NotebookLibraryProps = {
 }
 
 type LibrarySortMode = 'updated_desc' | 'created_desc' | 'title_asc'
-type LibraryModeFilter = 'all' | 'note' | 'classroom' | 'video'
+type LibraryModeFilter = 'all' | 'note' | 'classroom'
 type LibrarySubjectFilter = 'all' | 'shu' | 'wen'
 
 export function NotebookLibrary({
@@ -376,7 +376,6 @@ export function NotebookLibrary({
                 <option value="all">全部模式</option>
                 <option value="classroom">课堂模式</option>
                 <option value="note">笔记模式</option>
-                <option value="video">视频模式</option>
               </select>
             </label>
             <label className="notebook-library-field">
@@ -511,11 +510,7 @@ export function NotebookLibrary({
                     {note.subject === 'shu' ? '知其数' : '知其文'}
                   </span>
                   <span className="notebook-library-tag">
-                    {note.mode === 'note'
-                      ? '笔记模式'
-                      : note.mode === 'classroom'
-                        ? '课堂模式'
-                        : '视频模式'}
+                    {note.mode === 'note' ? '笔记模式' : '课堂模式'}
                   </span>
                   {note.tags.slice(0, 3).map((tag) => (
                     <span key={`${note.id}-${tag}`} className="notebook-library-tag">
@@ -649,7 +644,6 @@ export function NotebookLibrary({
                 >
                   <option value="classroom">课堂模式</option>
                   <option value="note">笔记模式</option>
-                  <option value="video">视频模式</option>
                 </select>
               </label>
 

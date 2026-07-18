@@ -37,7 +37,7 @@ function HomePage() {
     {
       title: '结构化内容协议',
       description: '不是一段松散回答，而是一条可以被前端编排、切换、沉淀的教学内容流。',
-      points: ['按 item 顺序渲染', '支持课堂 / 笔记 / 视频形态', '可复用到不同学科工作台'],
+      points: ['按 item 顺序渲染', '支持课堂 / 笔记两种模式', '可复用到不同学科工作台'],
       icon: <CircuitBoard size={18} />,
     },
     {

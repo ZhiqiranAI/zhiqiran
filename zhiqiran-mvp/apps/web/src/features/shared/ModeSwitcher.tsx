@@ -1,10 +1,9 @@
-import { BookMarked, Clapperboard, GraduationCap } from 'lucide-react'
+import { BookMarked, GraduationCap } from 'lucide-react'
 import { teachingModeDefinitions, type TeachingMode } from './workspace-preferences'
 
 const modeIcons = {
   classroom: GraduationCap,
   note: BookMarked,
-  video: Clapperboard,
 }
 
 type ModeSwitcherProps = {

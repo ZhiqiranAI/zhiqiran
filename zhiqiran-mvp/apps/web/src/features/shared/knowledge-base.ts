@@ -19,7 +19,7 @@ export type KnowledgeNote = {
   tags: string[]
   categoryPath: string[]
   subject: Subject
-  mode: 'note' | 'classroom' | 'video'
+  mode: 'note' | 'classroom'
   sourceResponseId?: string | null
   createdAt: number
   updatedAt: number
@@ -80,10 +80,7 @@ export function sanitizeKnowledgeData(rawData: unknown): KnowledgeBaseData {
               ? note.categoryPath.filter((item): item is string => typeof item === 'string')
               : [],
             subject: note.subject === 'wen' ? 'wen' : 'shu',
-            mode:
-              note.mode === 'classroom' || note.mode === 'video' || note.mode === 'note'
-                ? note.mode
-                : 'note',
+            mode: note.mode === 'classroom' || note.mode === 'note' ? note.mode : 'note',
             sourceResponseId:
               typeof note.sourceResponseId === 'string' ? note.sourceResponseId : null,
             createdAt: typeof note.createdAt === 'number' ? note.createdAt : Date.now(),
@@ -117,7 +114,7 @@ export function saveStoredKnowledgeBase(data: KnowledgeBaseData) {
 export function responseToKnowledgeNote(
   response: StructuredResponse,
   subject: Subject,
-  mode: 'note' | 'classroom' | 'video',
+  mode: 'note' | 'classroom',
 ): Omit<KnowledgeNote, 'id' | 'createdAt' | 'updatedAt'> {
   const placement = inferKnowledgePlacement(response, subject)
   const content = response.items
@@ -169,14 +166,9 @@ export function responseToKnowledgeNote(
     title: response.title,
     summary:
       response.summary ??
-      `${subjectConfigs[subject].name} · ${
-        mode === 'note' ? '笔记模式' : mode === 'classroom' ? '课堂模式' : '视频模式'
-      }内容沉淀`,
+      `${subjectConfigs[subject].name} · ${mode === 'note' ? '笔记模式' : '课堂模式'}内容沉淀`,
     content,
-    tags: [
-      ...placement.tags,
-      mode === 'note' ? '笔记模式' : mode === 'classroom' ? '课堂模式' : '视频模式',
-    ],
+    tags: [...placement.tags, mode === 'note' ? '笔记模式' : '课堂模式'],
     categoryPath: placement.path,
     subject,
     mode,

@@ -4,7 +4,7 @@ import type { ThemeMode } from '../../components/theme-mode'
 import { readBrowserStorage, removeBrowserStorage, writeBrowserStorage } from './browser-storage'
 import { getWenTaskPlaceholder } from '../wen/wen-task-config'
 
-export type TeachingMode = 'classroom' | 'note' | 'video'
+export type TeachingMode = 'classroom' | 'note'
 export type WorkspaceLandingView = 'workspace' | 'library' | 'modes'
 
 export type WorkspaceSettings = {
@@ -230,7 +230,6 @@ export type TeachingModeDefinition = {
   shortLabel: string
   summary: string
   accent: string
-  availability: 'ready' | 'preview'
   stagePill: string
 }
 
@@ -241,7 +240,6 @@ export const teachingModeDefinitions: Record<TeachingMode, TeachingModeDefinitio
     shortLabel: '边学边练',
     summary: '围绕诊断、讲解、练习、评估和调整组织互动教学链路。',
     accent: '#9f4d21',
-    availability: 'ready',
     stagePill: '互动课堂',
   },
   note: {
@@ -250,17 +248,7 @@ export const teachingModeDefinitions: Record<TeachingMode, TeachingModeDefinitio
     shortLabel: '整理沉淀',
     summary: '把当前多模态文本讲解整理成结构化、可收藏、可管理的学习笔记。',
     accent: '#1d5a67',
-    availability: 'ready',
     stagePill: '结构化笔记',
-  },
-  video: {
-    id: 'video',
-    label: '视频模式',
-    shortLabel: '过程演示',
-    summary: '面向过程演示、章节组织与片段答疑的视频化教学空间。',
-    accent: '#314a7a',
-    availability: 'preview',
-    stagePill: '视频模式',
   },
 }
 
@@ -283,10 +271,7 @@ export function loadWorkspaceSettings(): WorkspaceSettings {
         ...DEFAULT_WORKSPACE_SETTINGS.defaultViewBySubject,
         ...(parsed.defaultViewBySubject ?? {}),
       },
-      preferredModeBySubject: {
-        ...DEFAULT_WORKSPACE_SETTINGS.preferredModeBySubject,
-        ...(parsed.preferredModeBySubject ?? {}),
-      },
+      preferredModeBySubject: normalizeStoredPreferredModes(parsed.preferredModeBySubject),
       preferredNoteComponentsBySubject: {
         ...DEFAULT_WORKSPACE_SETTINGS.preferredNoteComponentsBySubject,
         ...normalizeStoredPreferredComponents(parsed.preferredNoteComponentsBySubject),
@@ -358,9 +343,20 @@ export function getModePlaceholder(
       : '输入阅读题、作文题或语文任务，我会按课堂节奏组织讲解、练习与反馈框架。'
   }
 
-  return subject === 'shu'
-    ? '输入一个需要过程演示的数学知识点，我会组织视频讲解脚本和章节框架。'
-    : '输入一个需要过程演示的语文或综合知识点，我会组织视频讲解脚本和章节框架。'
+  return subjectConfigs[subject].placeholder
+}
+
+function normalizeStoredPreferredModes(
+  stored?: Partial<Record<Subject, TeachingMode | string>>,
+): Record<Subject, TeachingMode> {
+  return {
+    shu: stored?.shu === 'note' || stored?.shu === 'classroom'
+      ? stored.shu
+      : DEFAULT_WORKSPACE_SETTINGS.preferredModeBySubject.shu,
+    wen: stored?.wen === 'note' || stored?.wen === 'classroom'
+      ? stored.wen
+      : DEFAULT_WORKSPACE_SETTINGS.preferredModeBySubject.wen,
+  }
 }
 
 function normalizeStoredPreferredComponents(

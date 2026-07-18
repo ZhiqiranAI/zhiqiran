@@ -16,7 +16,7 @@ import type {
 } from '@zhiqiran/protocol'
 
 export type Subject = 'shu' | 'wen'
-export type TeachingMode = 'classroom' | 'note' | 'video'
+export type TeachingMode = 'classroom' | 'note'
 export type WenTaskType =
   | 'modern_reading'
   | 'classical_chinese'

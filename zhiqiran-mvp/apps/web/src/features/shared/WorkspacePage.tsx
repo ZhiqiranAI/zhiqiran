@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpenText,
   ChevronDown,
-  Clapperboard,
   FolderTree,
   GraduationCap,
   LoaderCircle,
@@ -362,17 +361,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
           '可把追问补充继续沉淀进笔记库，形成长期学习资产。',
         ],
       },
-      {
-        id: 'video' as const,
-        icon: <Clapperboard size={18} />,
-        title: '视频模式',
-        subtitle: '可视化、可复用、可互动',
-        points: [
-          '适合把变化过程、推导过程和关系演化演示出来。',
-          '后续会承接脚本生成、关键片段播放和边看边问答疑。',
-          '面向课堂演示、课前预习和内容复用三类场景。',
-        ],
-      },
     ],
     [],
   )
@@ -571,10 +559,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   }
 
   async function submitAsk(payload: AskStreamRequest) {
-    if (activeMode === 'video') {
-      return
-    }
-
     const mergedPayload = mergeAskPayload(payload)
     const turnId = crypto.randomUUID()
     const request = beginRequest(turnId)
@@ -1145,7 +1129,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       <main className="workspace-app-shell workspace-app-shell-spatial min-h-screen p-2.5 text-[var(--text-primary)]">
         <div className="workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full items-center justify-center overflow-hidden rounded-[20px] border">
           <div className="rounded-[24px] border border-[var(--line-soft)] bg-[var(--surface-panel)] px-6 py-5 text-center shadow-[var(--shadow-soft)]">
-            <p className="workspace-kicker">知其文工作台</p>
+            <p className="workspace-kicker">{config.name}工作台</p>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">正在准备交互式学习空间...</p>
           </div>
         </div>
@@ -1480,12 +1464,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
               {workspaceView === 'modes' ? (
                 <div className="mx-auto grid w-full max-w-[1180px] gap-6">
                   <section className="workspace-surface-panel workspace-hero-panel workspace-fade-enter rounded-[28px] p-7">
-                    <p className="workspace-kicker">三种核心教学方式</p>
+                    <p className="workspace-kicker">两种核心教学方式</p>
                     <h1 className="workspace-title mt-3">
-                      把工作台先搭成课堂、笔记、视频三种模式的统一壳层
+                      把工作台聚焦成课堂与笔记两种稳定教学模式
                     </h1>
                     <p className="workspace-description mt-4 max-w-4xl">
-                      当前多模态文本对话能力已分别落在“课堂模式”和“笔记模式”。课堂模式负责互动教学闭环，笔记模式负责结构化沉淀，视频模式暂时保留框架预览。
+                      当前多模态文本对话能力聚焦在“课堂模式”和“笔记模式”。课堂模式负责互动教学闭环，笔记模式负责结构化沉淀，两条主链路共用统一工作台与内容协议。
                     </p>
                   </section>
                   <section className="grid gap-4 xl:grid-cols-3">
@@ -1891,79 +1875,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       </div>
                     </section>
                   )}
-                </div>
-              ) : null}
-
-              {workspaceView === 'workspace' && activeMode === 'video' ? (
-                <div className="mx-auto grid w-full max-w-[1120px] gap-6">
-                  {inlineModeSwitcher}
-                  <section className="workspace-surface-panel workspace-mode-preview rounded-[30px] p-7">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                      <div>
-                        <p className="workspace-kicker">{currentModeMeta.label}</p>
-                        <h1 className="workspace-title mt-3">
-                          先把视频演示区、章节目录与片段问答入口搭好
-                        </h1>
-                        <p className="workspace-description mt-4 max-w-3xl">
-                          视频模式会承接过程演示与片段答疑。当前先完成播放器式骨架、章节目录、片段说明与资源沉淀入口，真实视频渲染后续补。
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        className="app-primary-button inline-flex rounded-full px-5 py-3 text-sm font-semibold"
-                        onClick={() => updateActiveMode('note')}
-                      >
-                        先回到笔记模式开始使用
-                      </button>
-                    </div>
-                  </section>
-
-                  <section className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-                    <article className="workspace-surface-panel rounded-[30px] p-6">
-                      <div className="flex items-center gap-3">
-                        <div className="workspace-stage-icon">
-                          <Clapperboard size={18} />
-                        </div>
-                        <div>
-                          <p className="workspace-kicker">视频主画布</p>
-                          <h2 className="mt-1 text-xl font-semibold text-[var(--text-primary)]">
-                            播放器、关键帧与片段问答会放在这里
-                          </h2>
-                        </div>
-                      </div>
-                      <div className="mt-5 grid gap-3">
-                        {[
-                          '章节 1 · 内容概览',
-                          '章节 2 · 脚本分镜',
-                          '章节 3 · 关键帧说明',
-                          '章节 4 · 片段问答与资源沉淀',
-                        ].map((label, index) => (
-                          <div
-                            key={label}
-                            className="workspace-preview-lane"
-                            style={{ animationDelay: `${index * 70}ms` }}
-                          >
-                            {label}
-                          </div>
-                        ))}
-                      </div>
-                    </article>
-
-                    <article className="workspace-surface-panel rounded-[30px] p-6">
-                      <p className="workspace-kicker">后续接入点</p>
-                      <div className="mt-4 space-y-3">
-                        {[
-                          '片段目录：承接视频章节与跳转',
-                          '脚本区：承接教学脚本与镜头安排',
-                          '沉淀区：承接可复用资源与视频 FAQ',
-                        ].map((item) => (
-                          <div key={item} className="workspace-preview-note">
-                            {item}
-                          </div>
-                        ))}
-                      </div>
-                    </article>
-                  </section>
                 </div>
               ) : null}
             </div>
