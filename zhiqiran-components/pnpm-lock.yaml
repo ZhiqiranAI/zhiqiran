@@ -260,6 +260,25 @@ importers:
         specifier: ^24.13.1
         version: 24.13.2
 
+  ../zhiqiran-shared/packages/skill-runtime:
+    dependencies:
+      '@zhiqiran/ai':
+        specifier: workspace:*
+        version: link:../ai
+      '@zhiqiran/observability':
+        specifier: workspace:*
+        version: link:../observability
+      '@zhiqiran/utils':
+        specifier: workspace:*
+        version: link:../utils
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+    devDependencies:
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.2
+
   ../zhiqiran-shared/packages/types:
     devDependencies:
       '@types/node':
