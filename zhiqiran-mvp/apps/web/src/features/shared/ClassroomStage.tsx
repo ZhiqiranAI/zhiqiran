@@ -36,6 +36,11 @@ import { SingleChoiceQuestionCard } from './SingleChoiceQuestionCard'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 import { WenSourcePanel } from '../wen/WenSourcePanel'
 
+const DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
+const DEBUG_SESSION_ID = 'shu-classroom-overflow'
+const DEBUG_RUN_ID = 'post-fix'
+let canReportClassroomDebugEvent = true
+
 type ClassroomStageProps = {
   response: StructuredResponse
   subject: 'shu' | 'wen'
@@ -50,8 +55,74 @@ type ClassroomStageProps = {
   onClassroomInteraction: (event: ClassroomInteractionEvent) => void
 }
 
+function isDebugEnabled() {
+  return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
+}
+
+function reportClassroomDebugEvent(payload: {
+  hypothesisId: string
+  location: string
+  msg: string
+  data?: Record<string, unknown>
+}) {
+  if (!isDebugEnabled() || !canReportClassroomDebugEvent) {
+    return
+  }
+
+  fetch(DEBUG_SERVER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      sessionId: DEBUG_SESSION_ID,
+      runId: DEBUG_RUN_ID,
+      ts: Date.now(),
+      ...payload,
+    }),
+  }).catch(() => {
+    canReportClassroomDebugEvent = false
+  })
+}
+
+function getElementLayoutSnapshot(element: HTMLElement | null) {
+  if (!element) {
+    return null
+  }
+
+  const rect = element.getBoundingClientRect()
+  const style = window.getComputedStyle(element)
+  return {
+    className: element.className,
+    childCount: element.childElementCount,
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+    clientWidth: element.clientWidth,
+    scrollWidth: element.scrollWidth,
+    rectHeight: Number(rect.height.toFixed(2)),
+    rectWidth: Number(rect.width.toFixed(2)),
+    minHeight: style.minHeight,
+    height: style.height,
+    maxHeight: style.maxHeight,
+    overflowY: style.overflowY,
+    overflowX: style.overflowX,
+    display: style.display,
+    position: style.position,
+    alignItems: style.alignItems,
+    gridTemplateRows: style.gridTemplateRows,
+    gridTemplateColumns: style.gridTemplateColumns,
+    isOverflowingY: element.scrollHeight > element.clientHeight + 1,
+    isOverflowingX: element.scrollWidth > element.clientWidth + 1,
+  }
+}
+
 export function ClassroomStage(props: ClassroomStageProps) {
   const session = props.response.items.find(isClassroomSessionItem) ?? null
+  const shellRef = useRef<HTMLElement | null>(null)
+  const browserRef = useRef<HTMLDivElement | null>(null)
+  const workspaceRef = useRef<HTMLDivElement | null>(null)
+  const canvasShellRef = useRef<HTMLDivElement | null>(null)
+  const visualRef = useRef<HTMLDivElement | null>(null)
+  const primaryPaneRef = useRef<HTMLDivElement | null>(null)
+  const supportGridRef = useRef<HTMLDivElement | null>(null)
   const currentStage = useMemo(() => getCurrentStage(session), [session])
   const currentStageItems = useMemo(
     () => getStageItems(props.response.items, currentStage),
@@ -217,16 +288,80 @@ export function ClassroomStage(props: ClassroomStageProps) {
     }
   }, [availableVoices, props.voiceEnabled, voiceScript, voiceSupported])
 
+  useEffect(() => {
+    if (props.subject !== 'shu' || typeof window === 'undefined') {
+      return
+    }
+
+    const emitLayoutSnapshot = (reason: string) => {
+      // #region debug-point H1:classroom-layout
+      reportClassroomDebugEvent({
+        hypothesisId: 'H1',
+        location: 'ClassroomStage.tsx:layout',
+        msg: '[DEBUG] shu classroom layout snapshot',
+        data: {
+          reason,
+          responseId: props.response.responseId,
+          isFullscreen: props.isFullscreen,
+          viewport: {
+            innerWidth: window.innerWidth,
+            innerHeight: window.innerHeight,
+          },
+          shell: getElementLayoutSnapshot(shellRef.current),
+          browser: getElementLayoutSnapshot(browserRef.current),
+          workspace: getElementLayoutSnapshot(workspaceRef.current),
+          canvasShell: getElementLayoutSnapshot(canvasShellRef.current),
+          visual: getElementLayoutSnapshot(visualRef.current),
+          primaryPane: getElementLayoutSnapshot(primaryPaneRef.current),
+          supportGrid: getElementLayoutSnapshot(supportGridRef.current),
+        },
+      })
+      // #endregion
+    }
+
+    const frameId = window.requestAnimationFrame(() => emitLayoutSnapshot('raf-after-render'))
+    const timeoutId = window.setTimeout(() => emitLayoutSnapshot('timeout-after-render'), 300)
+    const resizeObserver = new ResizeObserver(() => emitLayoutSnapshot('resize-observer'))
+    ;[
+      shellRef.current,
+      browserRef.current,
+      workspaceRef.current,
+      canvasShellRef.current,
+      visualRef.current,
+      primaryPaneRef.current,
+      supportGridRef.current,
+    ]
+      .filter((element): element is HTMLElement => Boolean(element))
+      .forEach((element) => resizeObserver.observe(element))
+
+    const handleResize = () => emitLayoutSnapshot('window-resize')
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      window.clearTimeout(timeoutId)
+      window.removeEventListener('resize', handleResize)
+      resizeObserver.disconnect()
+    }
+  }, [
+    props.isFullscreen,
+    props.response.responseId,
+    props.subject,
+    currentStage?.id,
+    primaryStageItem?.id,
+    supportStageItems.length,
+  ])
+
   return (
-    <section className="classroom-stage-shell classroom-stage-lesson-shell min-h-0 p-2 md:p-3">
-      <div className="classroom-stage-browser">
+    <section ref={shellRef} className="classroom-stage-shell classroom-stage-lesson-shell min-h-0 p-2 md:p-3">
+      <div ref={browserRef} className="classroom-stage-browser">
         <header className="classroom-stage-browser-chrome">
           <div className="classroom-stage-browser-progress" aria-hidden="true">
             <span style={{ width: `${stageProgress}%` }} />
           </div>
         </header>
 
-        <div className="classroom-stage-workspace">
+        <div ref={workspaceRef} className="classroom-stage-workspace">
           <aside className="classroom-stage-sidebar">
             <div className="classroom-stage-sidebar-tools">
               <button
@@ -326,8 +461,8 @@ export function ClassroomStage(props: ClassroomStageProps) {
             </div>
           </aside>
 
-          <div className="classroom-stage-canvas-shell">
-            <div className="classroom-stage-minimal-visual">
+          <div ref={canvasShellRef} className="classroom-stage-canvas-shell">
+            <div ref={visualRef} className="classroom-stage-minimal-visual">
               {renderStageScene({
                 subject: props.subject,
                 primaryStageItem,
@@ -339,6 +474,8 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 onSliderValuesChange: setSliderValues,
                 stageTitle: currentStage?.title ?? session?.phaseLabel ?? '课堂阶段',
                 objective: currentStage?.objective ?? session?.objective ?? '围绕当前问题继续推进课堂。',
+                primaryPaneRef,
+                supportGridRef,
               })}
             </div>
           </div>
@@ -382,6 +519,8 @@ function renderStageScene({
   onSliderValuesChange,
   stageTitle,
   objective,
+  primaryPaneRef,
+  supportGridRef,
 }: {
   subject: 'shu' | 'wen'
   primaryStageItem: ClassroomRenderableStageItem | null
@@ -393,6 +532,8 @@ function renderStageScene({
   onSliderValuesChange: (nextValues: Record<string, number>) => void
   stageTitle: string
   objective: string
+  primaryPaneRef: React.RefObject<HTMLDivElement | null>
+  supportGridRef: React.RefObject<HTMLDivElement | null>
 }) {
   if (primaryStageItem || supportStageItems.length > 0) {
     return (
@@ -402,7 +543,7 @@ function renderStageScene({
         }`}
       >
         {primaryStageItem ? (
-          <div className="classroom-stage-primary-pane">
+          <div ref={primaryPaneRef} className="classroom-stage-primary-pane">
             {renderStageItemCard({
               item: primaryStageItem,
               order: 1,
@@ -417,7 +558,7 @@ function renderStageScene({
         ) : null}
 
         {supportStageItems.length > 0 ? (
-          <div className="classroom-stage-support-grid">
+          <div ref={supportGridRef} className="classroom-stage-support-grid">
             {supportStageItems.map((item, index) => (
               <div key={item.id} className="classroom-stage-support-cell">
                 {renderStageItemCard({

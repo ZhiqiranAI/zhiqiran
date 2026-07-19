@@ -2,9 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { AxisSystem, MathCanvas2D, MathViewport, useMathCanvas } from "@zhiqiran/canvas-core";
 import type { FunctionPlotterLiteRenderProps } from "@zhiqiran/protocol";
-import type { FunctionDefinition, FunctionInteractivePoint, NumericRange, Point2D } from "@zhiqiran/shared-types";
+import type {
+  FunctionDefinition,
+  FunctionInteractivePoint,
+  LinkedSliderBinding,
+  NumericRange,
+  Point2D,
+} from "@zhiqiran/shared-types";
 import { createExpressionEvaluator } from "../utils/expression";
 import { analyzeFunctionSamples } from "../utils/function-plotter";
+
+const EMPTY_INTERACTIVE_POINTS: FunctionInteractivePoint[] = [];
+const EMPTY_LINKED_SLIDERS: LinkedSliderBinding[] = [];
 
 export interface FunctionPlotterLiteProps extends FunctionPlotterLiteRenderProps {
   width?: number;
@@ -246,8 +255,8 @@ export function FunctionPlotterLite({
   sampleDensity,
   showDomainMask,
   showRangeHint,
-  interactivePoints,
-  linkedSliders,
+  interactivePoints = EMPTY_INTERACTIVE_POINTS,
+  linkedSliders = EMPTY_LINKED_SLIDERS,
   width = 720,
   height = 420,
   title = "function_plotter_lite",

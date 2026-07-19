@@ -84,6 +84,11 @@ import {
   wenTaskDefinitions,
 } from '../wen/wen-task-config'
 
+const DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
+const DEBUG_SESSION_ID = 'shu-classroom-overflow'
+const DEBUG_RUN_ID = 'post-fix'
+let canReportWorkspaceDebugEvent = true
+
 const DEFAULT_EXPLAIN_MODE = 'text_plus' as const
 const DEFAULT_WORKSPACE_OPTIONS = {
   outlineMode: 'draft_first' as const,
@@ -104,6 +109,56 @@ type ConversationTurn = {
 }
 
 type WorkspaceView = WorkspaceLandingView
+
+function isDebugEnabled() {
+  return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
+}
+
+function reportWorkspaceDebugEvent(payload: {
+  hypothesisId: string
+  location: string
+  msg: string
+  data?: Record<string, unknown>
+}) {
+  if (!isDebugEnabled() || !canReportWorkspaceDebugEvent) {
+    return
+  }
+
+  fetch(DEBUG_SERVER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      sessionId: DEBUG_SESSION_ID,
+      runId: DEBUG_RUN_ID,
+      ts: Date.now(),
+      ...payload,
+    }),
+  }).catch(() => {
+    canReportWorkspaceDebugEvent = false
+  })
+}
+
+function getWorkspaceLayoutSnapshot(element: HTMLElement | null) {
+  if (!element) {
+    return null
+  }
+
+  const rect = element.getBoundingClientRect()
+  const style = window.getComputedStyle(element)
+  return {
+    className: element.className,
+    childCount: element.childElementCount,
+    clientHeight: element.clientHeight,
+    scrollHeight: element.scrollHeight,
+    rectHeight: Number(rect.height.toFixed(2)),
+    minHeight: style.minHeight,
+    height: style.height,
+    overflowY: style.overflowY,
+    display: style.display,
+    flex: style.flex,
+    isOverflowingY: element.scrollHeight > element.clientHeight + 1,
+  }
+}
 
 function hasItemChanged(current: ContentItem, next: ContentItem) {
   if (current === next) {
@@ -127,6 +182,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const setStoreResponse = store.setResponse
   const [followup, setFollowup] = useState('')
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>('workspace')
+  const [showWorkspaceLanding, setShowWorkspaceLanding] = useState(subject === 'shu')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [classroomVoiceEnabled, setClassroomVoiceEnabled] = useState(false)
   const [classroomFullscreen, setClassroomFullscreen] = useState(false)
@@ -145,6 +201,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const [wenExportCount, setWenExportCount] = useState(0)
   const [exportFeedback, setExportFeedback] = useState('')
   const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
+  const classroomViewportRef = useRef<HTMLDivElement | null>(null)
+  const classroomFlowRef = useRef<HTMLDivElement | null>(null)
+  const classroomShellRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => () => activeRequestRef.current?.controller.abort(), [])
 
@@ -184,12 +243,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         .find((turn) => Boolean(turn.taskType))
       setWenTaskType(latestTaskTurn?.taskType ?? defaultWenTaskType)
     }
-    setWorkspaceView(settings.defaultViewBySubject[subject] ?? 'workspace')
+    setWorkspaceView(subject === 'shu' ? 'workspace' : (settings.defaultViewBySubject[subject] ?? 'workspace'))
+    setShowWorkspaceLanding(subject === 'shu')
     setFollowup('')
     const latestTurn = [...storedConversation]
       .reverse()
       .find((turn) => turn.status === 'done' && turn.response)
-    setStoreResponse(latestTurn?.response ?? null)
+    setStoreResponse(subject === 'shu' ? null : (latestTurn?.response ?? null))
   }, [setStoreResponse, storageHydrated, subject])
 
   useEffect(() => {
@@ -262,6 +322,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
     return [...conversation].reverse().find((turn) => Boolean(turn.response)) ?? latestTurn
   }, [conversation, latestTurn])
+  const shouldShowWorkspaceLanding =
+    subject === 'shu' &&
+    workspaceView === 'workspace' &&
+    activeMode === 'classroom' &&
+    showWorkspaceLanding
   const isFixedClassroomViewport = workspaceView === 'workspace' && activeMode === 'classroom'
   const isImmersiveClassroom =
     settings.autoCollapseSidebarInClassroom &&
@@ -278,6 +343,90 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     () => (subject === 'wen' ? getWenTaskDefinition(wenTaskType) : null),
     [subject, wenTaskType],
   )
+  useEffect(() => {
+    if (
+      subject !== 'shu' ||
+      activeMode !== 'classroom' ||
+      workspaceView !== 'workspace' ||
+      typeof window === 'undefined'
+    ) {
+      return
+    }
+
+    const emitLayoutSnapshot = (reason: string) => {
+      // #region debug-point H2:workspace-classroom-layout
+      reportWorkspaceDebugEvent({
+        hypothesisId: 'H2',
+        location: 'WorkspacePage.tsx:classroom-layout',
+        msg: '[DEBUG] shu workspace classroom wrapper snapshot',
+        data: {
+          reason,
+          conversationLength: conversation.length,
+          latestRenderableResponseId: latestRenderableClassroomTurn?.response?.responseId ?? null,
+          viewport: {
+            innerWidth: window.innerWidth,
+            innerHeight: window.innerHeight,
+          },
+          classroomViewport: getWorkspaceLayoutSnapshot(classroomViewportRef.current),
+          classroomFlow: getWorkspaceLayoutSnapshot(classroomFlowRef.current),
+          classroomShell: getWorkspaceLayoutSnapshot(classroomShellRef.current),
+        },
+      })
+      // #endregion
+    }
+
+    const frameId = window.requestAnimationFrame(() => emitLayoutSnapshot('raf-after-render'))
+    const timeoutId = window.setTimeout(() => emitLayoutSnapshot('timeout-after-render'), 300)
+    const resizeObserver = new ResizeObserver(() => emitLayoutSnapshot('resize-observer'))
+    ;[classroomViewportRef.current, classroomFlowRef.current, classroomShellRef.current]
+      .filter((element): element is HTMLDivElement => element !== null)
+      .forEach((element) => resizeObserver.observe(element))
+    const handleResize = () => emitLayoutSnapshot('window-resize')
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      window.clearTimeout(timeoutId)
+      window.removeEventListener('resize', handleResize)
+      resizeObserver.disconnect()
+    }
+  }, [
+    activeMode,
+    conversation.length,
+    latestRenderableClassroomTurn?.response?.responseId,
+    subject,
+    workspaceView,
+  ])
+
+  const openWorkspaceHome = useCallback(() => {
+    setWorkspaceView('workspace')
+    if (subject === 'shu') {
+      setShowWorkspaceLanding(true)
+      setStoreResponse(null)
+    }
+  }, [setStoreResponse, subject])
+
+  const openRecentWorkspaceSession = useCallback(() => {
+    if (subject !== 'shu' || activeMode !== 'classroom' || workspaceView !== 'workspace') {
+      return
+    }
+
+    setShowWorkspaceLanding(false)
+    setStoreResponse(latestRenderableClassroomTurn?.response ?? latestCompletedTurn?.response ?? null)
+
+    if (typeof window !== 'undefined') {
+      window.requestAnimationFrame(() => {
+        classroomViewportRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+      })
+    }
+  }, [
+    activeMode,
+    latestCompletedTurn,
+    latestRenderableClassroomTurn,
+    setStoreResponse,
+    subject,
+    workspaceView,
+  ])
   const compactSidebar = settings.sidebarDensity === 'compact'
   const wenTaskSwitcher =
     subject === 'wen' ? (
@@ -562,6 +711,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     const mergedPayload = mergeAskPayload(payload)
     const turnId = crypto.randomUUID()
     const request = beginRequest(turnId)
+    setShowWorkspaceLanding(false)
 
     setConversation((current) => [
       ...current,
@@ -635,6 +785,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   async function submitStructuredFollowup(promptText: string, payload: FollowupRequest) {
     const turnId = crypto.randomUUID()
     const request = beginRequest(turnId)
+    setShowWorkspaceLanding(false)
     setConversation((current) => [
       ...current,
       {
@@ -874,6 +1025,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
     setConversation([])
     setFollowup('')
+    setShowWorkspaceLanding(subject === 'shu')
     handledClassroomInteractionsRef.current.clear()
     store.reset()
     if (subject === 'wen') {
@@ -890,6 +1042,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     const latestDoneTurn = [...nextConversation].reverse().find((turn) => turn.status === 'done' && turn.response)
     setStoreResponse(latestDoneTurn?.response ?? null)
     if (!nextConversation.length) {
+      setShowWorkspaceLanding(subject === 'shu')
       handledClassroomInteractionsRef.current.clear()
       store.reset()
       if (subject === 'wen') {
@@ -910,6 +1063,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       },
     }))
     setWorkspaceView('workspace')
+    if (subject === 'shu') {
+      setShowWorkspaceLanding(mode === 'classroom')
+      if (mode === 'classroom') {
+        setStoreResponse(null)
+      }
+    }
   }
 
   useEffect(() => {
@@ -1214,7 +1373,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                 icon={<Sparkles size={15} />}
                 label="当前工作台"
                 active={workspaceView === 'workspace'}
-                onClick={() => setWorkspaceView('workspace')}
+                onClick={openWorkspaceHome}
               />
               <SidebarAction
                 icon={<BookOpenText size={15} />}
@@ -1264,11 +1423,16 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                     <div key={turn.id} className="workspace-recent-log-card group flex items-start gap-2 rounded-[12px] p-1 transition">
                       <button
                         type="button"
-                        onClick={() =>
+                        onClick={() => {
+                          if (subject === 'shu' && activeMode === 'classroom' && workspaceView === 'workspace') {
+                            openRecentWorkspaceSession()
+                            return
+                          }
+
                           document
                             .getElementById(`turn-${turn.id}`)
                             ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                        }
+                        }}
                         className="workspace-recent-log-main block min-w-0 flex-1 rounded-[10px] px-3 py-2.5 text-left"
                       >
                         <div className="flex items-center justify-between gap-3">
@@ -1394,7 +1558,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                         <button
                           key={tab.id}
                           type="button"
-                          onClick={() => setWorkspaceView(tab.id)}
+                          onClick={() => (tab.id === 'workspace' ? openWorkspaceHome() : setWorkspaceView(tab.id))}
                           className={`workspace-page-switcher-button ${
                             workspaceView === tab.id ? 'workspace-page-switcher-button-active' : ''
                           }`}
@@ -1778,12 +1942,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
               {workspaceView === 'workspace' && activeMode === 'classroom' ? (
                 <div
+                  ref={classroomViewportRef}
                   className={`mx-auto flex w-full max-w-[1680px] flex-col gap-4 ${
                     isFixedClassroomViewport ? 'min-h-full' : ''
                   }`}
                 >
-                  {conversation.length ? (
-                    <div className="flex min-h-0 flex-1 flex-col gap-3">
+                  {conversation.length && !shouldShowWorkspaceLanding ? (
+                    <div ref={classroomFlowRef} className="flex min-h-0 flex-1 flex-col gap-3">
                       {latestTurn?.status === 'loading' ? (
                         <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[var(--line-soft)] bg-[var(--surface-primary)] px-4 py-2 text-sm text-[var(--text-secondary)] shadow-sm">
                           <LoaderCircle className="animate-spin" size={16} />
@@ -1798,7 +1963,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       ) : null}
 
                       {latestRenderableClassroomTurn?.response ? (
-                        <div ref={classroomFullscreenRef} className="classroom-fullscreen-shell min-h-0 flex-1">
+                        <div
+                          ref={(node) => {
+                            classroomFullscreenRef.current = node
+                            classroomShellRef.current = node
+                          }}
+                          className="classroom-fullscreen-shell min-h-0 flex-1"
+                        >
                           <ClassroomStage
                             response={latestRenderableClassroomTurn.response}
                             subject={subject}
@@ -1827,7 +1998,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                           : '输入阅读题、作文题或语文学习主题后，系统会先判断你的理解状态，再围绕诊断、讲解、练习、评估和调整组织互动课堂。'}
                       </p>
 
-                      <div className="w-full max-w-[760px] pt-2 text-left">
+                      <div className="workspace-empty-content-block">
                         {inlineModeSwitcher}
                         {wenTaskSwitcher}
                         {subject === 'wen' ? (

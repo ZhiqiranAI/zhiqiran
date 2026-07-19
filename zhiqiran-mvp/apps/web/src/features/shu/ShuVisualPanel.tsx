@@ -108,6 +108,8 @@ export function ShuVisualPanel({
   const [shouldStartValidation] = useState(true)
   const onItemUpdateRef = useRef(onItemUpdate)
   const appletHandleRef = useRef<GeoGebraAppletHandle | null>(null)
+  const panelRef = useRef<HTMLElement | null>(null)
+  const hostRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     onItemUpdateRef.current = onItemUpdate
@@ -409,6 +411,63 @@ export function ShuVisualPanel({
     shouldStartValidation,
   ])
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !isDebugEnabled()) {
+      return
+    }
+
+    const snapshot = (reason: string) => {
+      const panel = panelRef.current
+      const host = hostRef.current
+      const panelRect = panel?.getBoundingClientRect()
+      const hostRect = host?.getBoundingClientRect()
+      // #region debug-point H5:panel-layout
+      reportDebugEvent({
+        runId: 'pre-fix',
+        hypothesisId: 'H5',
+        location: 'ShuVisualPanel.tsx:layout',
+        msg: '[DEBUG] shu visual panel layout snapshot',
+        data: {
+          itemId: item.id,
+          reason,
+          panel: panel
+            ? {
+                clientHeight: panel.clientHeight,
+                scrollHeight: panel.scrollHeight,
+                rectHeight: Number((panelRect?.height ?? 0).toFixed(2)),
+                overflowY: window.getComputedStyle(panel).overflowY,
+              }
+            : null,
+          host: host
+            ? {
+                clientHeight: host.clientHeight,
+                scrollHeight: host.scrollHeight,
+                rectHeight: Number((hostRect?.height ?? 0).toFixed(2)),
+                overflowY: window.getComputedStyle(host).overflowY,
+              }
+            : null,
+        },
+      })
+      // #endregion
+    }
+
+    const frameId = window.requestAnimationFrame(() => snapshot('raf-after-render'))
+    const timeoutId = window.setTimeout(() => snapshot('timeout-after-render'), 300)
+    const resizeObserver = new ResizeObserver(() => snapshot('resize-observer'))
+    if (panelRef.current) {
+      resizeObserver.observe(panelRef.current)
+    }
+    if (hostRef.current) {
+      resizeObserver.observe(hostRef.current)
+    }
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      window.clearTimeout(timeoutId)
+      resizeObserver.disconnect()
+    }
+  }, [item.id, item.script, item.validation?.status])
+
   const validation = item.validation
   const tone =
     validation?.status === 'failed'
@@ -418,7 +477,7 @@ export function ShuVisualPanel({
         : 'border-[#d6dde8] bg-white/88 text-slate-600'
 
   return (
-    <section className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-5 shadow-[var(--shadow-soft)]">
+    <section ref={panelRef} className="rounded-[20px] border border-[var(--line-soft)] bg-[var(--surface-primary)]/92 p-5 shadow-[var(--shadow-soft)]">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-[0.22em] text-[#1d6a73] uppercase">
@@ -439,6 +498,7 @@ export function ShuVisualPanel({
       </div>
 
       <div
+        ref={hostRef}
         id={appletId}
         className={`min-h-[360px] overflow-hidden rounded-[14px] border border-[var(--line-soft)] bg-[linear-gradient(180deg,#f8fbff,#eef3f8)] ${
           shouldStartValidation ? '' : 'flex items-center justify-center'

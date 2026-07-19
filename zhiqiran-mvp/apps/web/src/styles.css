@@ -1408,6 +1408,14 @@ h3,
     inset 0 1px 0 rgba(255, 255, 255, 0.84);
 }
 
+.workspace-empty-content-block {
+  width: 100%;
+  max-width: 760px;
+  padding-top: 0.5rem;
+  padding-bottom: 2rem;
+  text-align: left;
+}
+
 .result-feed-step-card,
 .result-feed-text-card,
 .result-feed-header-icon,
@@ -2276,7 +2284,8 @@ h3,
 }
 
 .workspace-classroom-viewport-immersive {
-  height: 100%;
+  min-height: 100%;
+  height: auto;
 }
 
 .classroom-fullscreen-shell {
@@ -2318,6 +2327,7 @@ h3,
 }
 
 .classroom-fullscreen-shell:fullscreen .classroom-stage-minimal-visual {
+  height: calc(100vh - 6.5rem);
   min-height: calc(100vh - 6.5rem);
   border-radius: 18px;
 }
@@ -2488,6 +2498,8 @@ h3,
 }
 
 .classroom-stage-canvas-shell {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   min-height: 0;
   padding: 0.85rem;
@@ -2495,7 +2507,11 @@ h3,
 
 .classroom-stage-minimal-visual {
   position: relative;
-  min-height: clamp(460px, 72vh, 840px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
   border: 1px solid rgba(148, 163, 184, 0.08);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.9);
@@ -3165,7 +3181,12 @@ h3,
   }
 
   .classroom-stage-minimal-visual {
-    min-height: clamp(360px, 58vh, 620px);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .workspace-empty-content-block {
+    padding-bottom: 1.5rem;
   }
 
   .classroom-stage-scene-split {
@@ -3220,7 +3241,12 @@ h3,
   }
 
   .classroom-stage-minimal-visual {
-    min-height: clamp(320px, 54vh, 480px);
+    height: 100%;
+    min-height: 0;
+  }
+
+  .workspace-empty-content-block {
+    padding-bottom: 1.25rem;
   }
 
   .classroom-stage-scene {
