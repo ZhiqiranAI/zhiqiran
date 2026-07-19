@@ -1,0 +1,40 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@zhiqiran/ai": ["../ai/index.ts"],
+      "@zhiqiran/ai/*": ["../ai/*"],
+      "@zhiqiran/observability": ["../observability/index.ts"],
+      "@zhiqiran/observability/*": ["../observability/*"],
+      "@zhiqiran/utils": ["../utils/index.ts"],
+      "@zhiqiran/utils/*": ["../utils/*"]
+    },
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "..",
+    "outDir": "dist",
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["node"]
+  },
+  "include": ["*.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "*.test.ts",
+    "*.test.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
+}

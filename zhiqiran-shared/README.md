@@ -4,6 +4,9 @@ zhiqiran 的 shared foundational packages。
 
 当前与 AI 指令治理迁移直接相关的正式底座包括：
 
+- `@zhiqiran/skill-runtime`
+  - 负责统一 Skill 抽象、生命周期管理、参数校验、模型调用重试与流式执行
+  - 原生支持 OpenAI 系列与 Claude 系列模型 Skill 的统一接入
 - `@zhiqiran/ai-command-gateway`
   - 负责 `validate / dispatch / dispatchBatch`
   - 负责 policy engine、幂等消费与失败释放

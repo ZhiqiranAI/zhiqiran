@@ -1,0 +1,30 @@
+{
+  "name": "@zhiqiran/skill-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./errors": "./errors.ts",
+    "./providers": "./providers.ts",
+    "./runtime": "./runtime.ts",
+    "./types": "./types.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "clean": "rm -rf dist coverage"
+  },
+  "dependencies": {
+    "@zhiqiran/ai": "workspace:*",
+    "@zhiqiran/observability": "workspace:*",
+    "@zhiqiran/utils": "workspace:*",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.1"
+  }
+}
