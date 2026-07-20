@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -7,11 +6,8 @@ import {
   FolderTree,
   GraduationCap,
   LoaderCircle,
-  Map,
   MessagesSquare,
-  MoreHorizontal,
   NotebookTabs,
-  Plus,
   Settings2,
   Sparkles,
   Trash2,
@@ -1209,48 +1205,33 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             <div className="px-3">
               <div className="workspace-surface-panel workspace-subject-dock-shell mb-3 rounded-[14px] p-1">
                 <div className="grid grid-cols-2 gap-1">
-                  <Link
-                    to="/workspace/shu"
+                  <a
+                    href="/workspace/shu"
                     className={`workspace-subject-dock-link rounded-[10px] px-3 py-2 text-center text-sm font-medium no-underline transition ${
                       subject === 'shu'
                         ? 'app-segment-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
                     }`}
+                    aria-current={subject === 'shu' ? 'page' : undefined}
                   >
                     知其数
-                  </Link>
-                  <Link
-                    to="/workspace/wen"
+                  </a>
+                  <a
+                    href="/workspace/wen"
                     className={`workspace-subject-dock-link rounded-[10px] px-3 py-2 text-center text-sm font-medium no-underline transition ${
                       subject === 'wen'
                         ? 'app-segment-active'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
                     }`}
+                    aria-current={subject === 'wen' ? 'page' : undefined}
                   >
                     知其文
-                  </Link>
+                  </a>
                 </div>
               </div>
-
-              <button
-                type="button"
-                onClick={resetConversation}
-                disabled={store.loading}
-                className="workspace-secondary-button workspace-command-button mt-3 flex w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-sm font-medium disabled:opacity-50"
-                title={store.loading ? '生成中，暂不可清空当前会话' : '新建一轮会话'}
-              >
-                <Plus size={15} />
-                新聊天
-              </button>
             </div>
 
             <div className="mt-4 space-y-1 px-3 text-sm">
-              <SidebarAction
-                icon={<Sparkles size={15} />}
-                label="当前工作台"
-                active={workspaceView === 'workspace'}
-                onClick={openWorkspaceHome}
-              />
               <SidebarAction
                 icon={<BookOpenText size={15} />}
                 label="笔记库"
@@ -1263,24 +1244,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                 active={workspaceView === 'modes'}
                 onClick={() => setWorkspaceView('modes')}
               />
-              <SidebarAction
-                icon={<Map size={15} />}
-                label="大纲与导图"
-                onClick={() => {
-                  const target = store.response?.items.find((item) => isOutlineItem(item))
-                  if (target) {
-                    document
-                      .getElementById(`outline-panel-${target.id}`)
-                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                    return
-                  }
-
-                  document
-                    .getElementById('main-composer')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-                }}
-              />
-              <SidebarAction icon={<MoreHorizontal size={15} />} label="更多" />
             </div>
 
             <section className="workspace-recent-log-panel workspace-surface-panel mx-3 mt-5 flex min-h-0 flex-1 flex-col rounded-[16px] p-3">
@@ -1366,36 +1329,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             }`}
           >
             <div className="workspace-main-topbar workspace-floating-toolbar flex min-h-16 items-center justify-between gap-4 border-b px-6">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="workspace-subject-dock inline-flex items-center gap-1 rounded-[14px] border border-[var(--line-soft)] bg-[var(--surface-primary)] p-1">
-                  <Link
-                    to="/workspace/shu"
-                    className={`workspace-subject-dock-link rounded-[10px] px-3 py-1.5 text-sm font-medium no-underline transition ${
-                      subject === 'shu'
-                        ? 'app-segment-active'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
-                    }`}
-                  >
-                    知其数
-                  </Link>
-                  <Link
-                    to="/workspace/wen"
-                    className={`workspace-subject-dock-link rounded-[10px] px-3 py-1.5 text-sm font-medium no-underline transition ${
-                      subject === 'wen'
-                        ? 'app-segment-active'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--surface-secondary)]'
-                    }`}
-                  >
-                    知其文
-                  </Link>
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
-                    <span className="workspace-mode-pill">{currentModeMeta.stagePill}</span>
-                    {subject === 'wen' && currentWenTask ? (
-                      <span className="workspace-mode-pill">{currentWenTask.label}</span>
-                    ) : null}
-                  </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                  <span className="workspace-mode-pill">{currentModeMeta.stagePill}</span>
+                  {subject === 'wen' && currentWenTask ? (
+                    <span className="workspace-mode-pill">{currentWenTask.label}</span>
+                  ) : null}
                 </div>
               </div>
               <div className="flex items-center gap-2 text-[var(--text-secondary)]">

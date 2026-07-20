@@ -1279,6 +1279,37 @@ h3,
 
 .workspace-subject-dock-link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.4rem;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+.workspace-subject-dock-link:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--surface-secondary) 84%, white 16%);
+  border-color: color-mix(in srgb, var(--line-contrast) 58%, white 42%);
+}
+
+.workspace-subject-dock-link.app-segment-active,
+.workspace-subject-dock-link.active,
+.workspace-subject-dock-link[aria-current='page'] {
+  border-color: color-mix(in srgb, var(--accent-strong) 68%, #0f172a 32%) !important;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent-strong) 74%, #1d4ed8 26%) 0%,
+      color-mix(in srgb, var(--accent-strong) 52%, #0f2f6f 48%) 100%
+    ) !important;
+  color: var(--accent-ink) !important;
+  box-shadow:
+    0 10px 24px rgba(14, 64, 146, 0.24),
+    0 0 0 2px color-mix(in srgb, var(--accent-soft) 72%, transparent 28%),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .workspace-floating-toolbar {
