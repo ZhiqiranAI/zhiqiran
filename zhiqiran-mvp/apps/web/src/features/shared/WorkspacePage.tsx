@@ -1396,13 +1396,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       <span className="workspace-mode-pill">{currentWenTask.label}</span>
                     ) : null}
                   </div>
-                  {!(workspaceView === 'workspace' && activeMode === 'classroom') ? (
-                    <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-                      {subject === 'wen' && currentWenTask
-                        ? `${config.slogan} · ${getWenTaskDescription(wenTaskType, activeMode)}`
-                        : `${config.slogan} · ${currentModeMeta.summary}`}
-                    </p>
-                  ) : null}
                 </div>
               </div>
               <div className="flex items-center gap-2 text-[var(--text-secondary)]">
