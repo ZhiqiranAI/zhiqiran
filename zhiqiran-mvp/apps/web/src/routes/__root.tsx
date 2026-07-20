@@ -19,10 +19,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: '知其然 MVP' },
+      { title: '知其然 AI 智能体 MVP' },
       {
         name: 'description',
-        content: '知其然：面向知其数与知其文的多模态 AI 教学工作台，提供结构化讲解、互动课堂与学习笔记能力。',
+        content: '知其然 AI 智能体：面向知其数与知其文的多模态 AI 教学工作台，提供结构化讲解、互动课堂与学习笔记能力。',
       },
     ],
     links: [
