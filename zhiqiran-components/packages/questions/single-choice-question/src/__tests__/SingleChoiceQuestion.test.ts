@@ -89,4 +89,27 @@ describe("SingleChoiceQuestion", () => {
     await user.click(screen.getByRole("button", { name: "重新作答" }));
     expect(screen.queryByText("正确答案：B")).toBeNull();
   });
+
+  it("deduplicates repeated title, stem and question copy", () => {
+    render(
+      createElement(SingleChoiceQuestion, {
+        id: "single-choice-q3",
+        type: "single_choice_question",
+        title: "在句子“树影落在青石板上，像一层轻轻铺开的水”中，本体和喻体分别是什么？",
+        stem: "在句子“树影落在青石板上，像一层轻轻铺开的水”中，本体和喻体分别是什么？",
+        question: "在句子“树影落在青石板上，像一层轻轻铺开的水”中，本体和喻体分别是什么？",
+        options: [
+          { id: "a", label: "A", text: "本体是树影，喻体是水" },
+          { id: "b", label: "B", text: "本体是水，喻体是树影" },
+        ],
+        correctOptionId: "a",
+        shuffleOptions: false,
+        displayMode: "list",
+      }),
+    );
+
+    expect(
+      screen.getAllByText("在句子“树影落在青石板上，像一层轻轻铺开的水”中，本体和喻体分别是什么？"),
+    ).toHaveLength(1);
+  });
 });

@@ -30,6 +30,7 @@ import type {
 } from '@zhiqiran/mvp-protocol'
 import { isGeoGebraItem, isOutlineItem } from '@zhiqiran/mvp-protocol'
 import { subjectConfigs } from '@zhiqiran/mvp-subject-config'
+import type { ExampleTask } from '@zhiqiran/mvp-subject-config'
 import { applyThemeMode } from '../../components/theme-mode'
 import { Composer } from './Composer'
 import { writeBrowserStorage } from './browser-storage'
@@ -71,7 +72,6 @@ import {
   appendWenExportRecord,
   buildWenMarkdownExport,
   clearWenRuntimeConversation,
-  loadWenExportRecords,
   loadWenRuntimeConversation,
   loadWenRuntimeKnowledgeBase,
   saveWenRuntimeConversation,
@@ -102,6 +102,8 @@ type ConversationTurn = {
   userText: string
   sourceText?: string
   taskType?: WenTaskType
+  outlineSourceTurnId?: string
+  outlineActionType?: 'confirm' | 'regenerate'
   response: StructuredResponse | null
   status: 'loading' | 'done' | 'error'
   error?: string
@@ -198,7 +200,27 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   )
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
   const [wenTaskType, setWenTaskType] = useState<WenTaskType>(defaultWenTaskType)
-  const [wenExportCount, setWenExportCount] = useState(0)
+  const wenLandingExamples =
+    subject === 'wen'
+      ? (() => {
+          const filteredExamples = config.examples.filter((example) => example.taskType === wenTaskType)
+          if (wenTaskType !== 'modern_reading') {
+            return filteredExamples
+          }
+
+          const teaHouseExample: ExampleTask = {
+            id: 'wen-modern-reading-teahouse-mindmap',
+            title: '解读老舍先生的《茶馆》，生成思维导图',
+            question: '解读老舍先生的《茶馆》，生成思维导图',
+            sourceText: '从主题思想、人物形象、戏剧结构与语言特色切入，生成一份带思维导图的结构化解读。',
+            taskType: 'modern_reading' as const,
+          }
+
+          return filteredExamples.length > 0
+            ? [filteredExamples[0], teaHouseExample, ...filteredExamples.slice(1)]
+            : [teaHouseExample]
+        })()
+      : []
   const [exportFeedback, setExportFeedback] = useState('')
   const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
   const classroomViewportRef = useRef<HTMLDivElement | null>(null)
@@ -236,7 +258,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       subject === 'wen' ? loadWenRuntimeKnowledgeBase() : loadStoredKnowledgeBase()
     setConversation(storedConversation)
     setKnowledgeBase(storedKnowledgeBase)
-    setWenExportCount(subject === 'wen' ? loadWenExportRecords().length : 0)
     if (subject === 'wen') {
       const latestTaskTurn = [...storedConversation]
         .reverse()
@@ -513,20 +534,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     ],
     [],
   )
-  const subjectNoteCount = useMemo(
-    () => knowledgeBase.notes.filter((note) => note.subject === subject).length,
-    [knowledgeBase.notes, subject],
-  )
-  const subjectFolderCount = useMemo(
-    () => knowledgeBase.folders.length,
-    [knowledgeBase.folders.length],
-  )
-  const latestNoteUpdatedAt = useMemo(() => {
-    const notes = knowledgeBase.notes
-      .filter((note) => note.subject === subject)
-      .sort((left, right) => right.updatedAt - left.updatedAt)
-    return notes[0]?.updatedAt ?? null
-  }, [knowledgeBase.notes, subject])
   const pageNavigatorTabs = useMemo(
     () => [
       { id: 'workspace' as const, label: '工作台', icon: <Sparkles size={14} /> },
@@ -535,158 +542,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     ],
     [],
   )
-  const pageInsightCards = useMemo(() => {
-    if (workspaceView === 'library') {
-      return [
-        { label: '当前学科笔记', value: String(subjectNoteCount), hint: '已沉淀的学习笔记' },
-        { label: '文件夹', value: String(subjectFolderCount), hint: '跨学科共用目录' },
-        ...(subject === 'wen'
-          ? [{ label: '导出记录', value: String(wenExportCount), hint: '当前会话内的导出次数' }]
-          : []),
-        {
-          label: '最近更新',
-          value: latestNoteUpdatedAt ? formatSidebarTime(latestNoteUpdatedAt) : '--',
-          hint: latestNoteUpdatedAt ? '最近一次笔记变更' : '还没有笔记记录',
-        },
-      ]
-    }
-
-    if (workspaceView === 'modes') {
-      return [
-        { label: '当前模式', value: currentModeMeta.label, hint: currentModeMeta.shortLabel },
-        { label: '推荐入口', value: settings.defaultViewBySubject[subject] === 'workspace' ? '工作台' : settings.defaultViewBySubject[subject] === 'library' ? '笔记库' : '模式框架', hint: '当前学科默认打开页' },
-        { label: '组件策略', value: `${selectedNoteComponents.length} 项`, hint: '当前允许的教学组件范围' },
-      ]
-    }
-
-    if (activeMode === 'classroom') {
-      return [
-        { label: '课堂回合', value: String(conversation.length), hint: '当前学科累计课堂轮次' },
-        {
-          label: '自动行为',
-          value: settings.autoCollapseSidebarInClassroom ? '沉浸开启' : '保持工作台',
-          hint: settings.autoEnableClassroomVoice ? '进入课堂自动讲解' : '进入课堂手动讲解',
-        },
-        {
-          label: '最近结果',
-          value: latestCompletedTurn?.response?.title ?? '待开始',
-          hint: latestCompletedTurn ? '已完成的最近一轮课堂' : '还没有课堂内容',
-        },
-      ]
-    }
-
-    return [
-      { label: '笔记回合', value: String(noteTurnCount), hint: '当前学科已生成的笔记轮次' },
-      ...(subject === 'wen'
-        ? [{ label: '当前任务', value: currentWenTask?.label ?? '现代文阅读', hint: '知其文当前入口' }]
-        : []),
-      { label: '允许组件', value: `${selectedNoteComponents.length} 项`, hint: 'AI 在当前学科可调用的教学组件' },
-      {
-        label: '默认落地页',
-        value:
-          settings.defaultViewBySubject[subject] === 'workspace'
-            ? '工作台'
-            : settings.defaultViewBySubject[subject] === 'library'
-              ? '笔记库'
-              : '模式框架',
-        hint: '当前学科下次进入时的首页',
-      },
-    ]
-  }, [
-    activeMode,
-    conversation.length,
-    currentModeMeta.label,
-    currentModeMeta.shortLabel,
-    latestCompletedTurn,
-    latestNoteUpdatedAt,
-    noteTurnCount,
-    currentWenTask,
-    selectedNoteComponents.length,
-    settings.autoCollapseSidebarInClassroom,
-    settings.autoEnableClassroomVoice,
-    settings.defaultViewBySubject,
-    subject,
-    subjectFolderCount,
-    subjectNoteCount,
-    wenExportCount,
-    workspaceView,
-  ])
-
-  const quickActionButtons =
-    workspaceView === 'library'
-      ? [
-          {
-            id: 'create-note',
-            label: '新建空白笔记',
-            hint: '直接开始整理',
-            onClick: () => createNote(null),
-          },
-          {
-            id: 'create-folder',
-            label: '新建文件夹',
-            hint: '整理笔记结构',
-            onClick: () => createFolder(`新文件夹 ${knowledgeBase.folders.length + 1}`),
-          },
-          {
-            id: 'back-workspace',
-            label: '回到工作台',
-            hint: '继续提问或讲解',
-            onClick: () => setWorkspaceView('workspace'),
-          },
-        ]
-      : workspaceView === 'modes'
-        ? [
-            {
-              id: 'mode-classroom',
-              label: '切到课堂模式',
-              hint: '讲解、练习、评估一体',
-              onClick: () => updateActiveMode('classroom'),
-            },
-            {
-              id: 'mode-note',
-              label: '切到笔记模式',
-              hint: '结构化整理内容',
-              onClick: () => updateActiveMode('note'),
-            },
-            {
-              id: 'open-settings',
-              label: '打开设置',
-              hint: '修改默认入口和页面增强',
-              onClick: () => setSettingsOpen(true),
-            },
-          ]
-        : (
-            conversation.length
-              ? (activeMode === 'classroom'
-                  ? [
-                      '继续讲下一步',
-                      '再出一道练习题',
-                      '总结这节课重点',
-                    ]
-                  : [
-                      ...(subject === 'wen'
-                        ? currentWenTask?.quickActions ?? config.quickActions
-                        : ['压缩成考前复习版', '补一张更适合理解的图', '把结论改写成提纲']),
-                    ])
-              : (subject === 'wen'
-                  ? currentWenTask?.quickActions ?? config.quickActions
-                  : config.quickActions
-                ).slice(0, 3)
-          ).map((action) => ({
-            id: action,
-            label: action,
-            hint: conversation.length ? '直接基于当前内容继续' : '用这个主题直接开始',
-            onClick: () => {
-              if (conversation.length) {
-                void submitFollowup(action)
-                return
-              }
-              void submitAsk({
-                question: action,
-                taskType: subject === 'wen' ? wenTaskType : undefined,
-              })
-            },
-          }))
 
   function mergeAskPayload(payload: AskStreamRequest): AskStreamRequest {
     return {
@@ -782,7 +637,15 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     }
   }
 
-  async function submitStructuredFollowup(promptText: string, payload: FollowupRequest) {
+  async function submitStructuredFollowup(
+    promptText: string,
+    payload: FollowupRequest,
+    options?: {
+      outlineSourceTurnId?: string
+      outlineActionType?: 'confirm' | 'regenerate'
+      cleanupSourceTurnOnSuccess?: boolean
+    },
+  ) {
     const turnId = crypto.randomUUID()
     const request = beginRequest(turnId)
     setShowWorkspaceLanding(false)
@@ -792,6 +655,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         id: turnId,
         userText: activeMode === 'classroom' ? getClassroomPromptLabel(promptText) : promptText,
         taskType: subject === 'wen' ? wenTaskType : undefined,
+        outlineSourceTurnId: options?.outlineSourceTurnId,
+        outlineActionType: options?.outlineActionType,
         response: null,
         status: 'loading',
         createdAt: Date.now(),
@@ -821,18 +686,24 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         return
       }
       store.setResponse(response)
-      setConversation((current) =>
-        current.map((turn) =>
+      setConversation((current) => {
+        const nextConversation: ConversationTurn[] = current.map((turn) =>
           turn.id === turnId
             ? {
                 ...turn,
                 response,
-                status: 'done',
+                status: 'done' as const,
                 error: undefined,
               }
             : turn,
-        ),
-      )
+        )
+
+        if (options?.cleanupSourceTurnOnSuccess && options.outlineSourceTurnId) {
+          return nextConversation.filter((turn) => turn.id !== options.outlineSourceTurnId)
+        }
+
+        return nextConversation
+      })
     } catch (error) {
       if (!isActiveRequest(request.id) || isAbortError(error)) {
         return
@@ -943,6 +814,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   )
 
   async function submitOutlineAction(
+    sourceTurnId: string,
     response: StructuredResponse,
     itemId: string,
     action: 'confirm' | 'regenerate',
@@ -968,6 +840,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
           subject,
           items: response.items,
         },
+      },
+      {
+        outlineSourceTurnId: sourceTurnId,
+        outlineActionType: action,
+        cleanupSourceTurnOnSuccess: action === 'confirm',
       },
     )
   }
@@ -1275,13 +1152,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       taskType: task,
       format: 'markdown',
     })
-    setWenExportCount(loadWenExportRecords().length)
     setExportFeedback(`Markdown 已开始下载：${latestCompletedTurn.response.title}.md`)
   }
 
   const showUtilityRail =
     !(workspaceView === 'workspace' && activeMode === 'classroom') &&
-    (settings.showPageNavigator || settings.showWorkspaceInsights || settings.showQuickActions)
+    settings.showPageNavigator
 
   if (!clientReady) {
     return (
@@ -1569,44 +1445,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       ))}
                     </div>
                   ) : null}
-
-                  {settings.showWorkspaceInsights ? (
-                    <div className="workspace-overview-strip">
-                      {pageInsightCards.map((card) => (
-                        <article key={card.label} className="workspace-overview-card">
-                          <p className="workspace-overview-label">{card.label}</p>
-                          <h3 className="workspace-overview-value">{card.value}</h3>
-                          <p className="workspace-overview-hint">{card.hint}</p>
-                        </article>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {settings.showQuickActions ? (
-                    <div className="workspace-quick-action-strip">
-                      {quickActionButtons.map((action) => {
-                        const disabled =
-                          workspaceView === 'workspace' && conversation.length > 0
-                            ? store.loading || !store.response
-                            : workspaceView === 'workspace'
-                              ? store.loading
-                              : false
-
-                        return (
-                          <button
-                            key={action.id}
-                            type="button"
-                            onClick={action.onClick}
-                            disabled={disabled}
-                            className="workspace-quick-action-card"
-                          >
-                            <span className="workspace-quick-action-label">{action.label}</span>
-                            <span className="workspace-quick-action-hint">{action.hint}</span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  ) : null}
                 </section>
               ) : null}
 
@@ -1787,81 +1625,69 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       </aside>
 
                       <div className="min-w-0 space-y-6">
-                        {conversation.map((turn) => (
-                          <section
-                            key={turn.id}
-                            id={`turn-${turn.id}`}
-                            className="note-turn-shell grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)]"
-                          >
-                            <aside className="note-turn-query rounded-[24px] px-4 py-4">
-                              <p className="text-xs font-semibold tracking-[0.18em] text-[var(--text-tertiary)] uppercase">
-                                提问 {formatSidebarTime(turn.createdAt)}
-                              </p>
-                              <p className="mt-3 text-sm leading-7 text-[var(--text-primary)]">
-                                {turn.userText}
-                              </p>
-                              {turn.sourceText ? (
-                                <div className="mt-3 rounded-[18px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-3 py-3 text-sm leading-7 text-[var(--text-secondary)]">
-                                  {turn.sourceText}
-                                </div>
-                              ) : null}
-                              {subject === 'wen' && turn.taskType ? (
-                                <div className="mt-3 inline-flex rounded-full border border-[var(--line-soft)] bg-[var(--surface-primary)] px-3 py-1 text-xs text-[var(--text-secondary)]">
-                                  {getWenTaskDefinition(turn.taskType).label}
-                                </div>
-                              ) : null}
-                            </aside>
+                        {conversation.map((turn) => {
+                          const outlineConfirmFlowActive =
+                            latestTurn?.status === 'loading' &&
+                            latestTurn.outlineActionType === 'confirm' &&
+                            latestTurn.outlineSourceTurnId === turn.id
 
-                            <article className="note-turn-response min-w-0 rounded-[24px] px-1 py-1">
-                              {turn.status === 'loading' ? (
-                                <div className="rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-5 py-4">
-                                  <div className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)]">
-                                    <LoaderCircle className="animate-spin" size={16} />
-                                    {draftOutline && turn.id === latestTurn?.id
-                                      ? '正在根据你确认后的骨架继续展开正文...'
-                                      : '正在流式生成教学内容...'}
-                                  </div>
-                                  {turn.id === latestTurn?.id && store.streamLog.length ? (
-                                    <div className="note-stream-preview mt-4 rounded-[18px] px-4 py-4 text-sm leading-7 text-[var(--text-secondary)]">
-                                      {getStreamPreview(store.streamLog)}
+                          return (
+                            <section
+                              key={turn.id}
+                              id={`turn-${turn.id}`}
+                              className="note-turn-shell"
+                            >
+                              <article className="note-turn-response min-w-0 rounded-[24px] px-1 py-1">
+                                {turn.status === 'loading' ? (
+                                  <div className="rounded-[22px] border border-[var(--line-soft)] bg-[var(--surface-primary)] px-5 py-4">
+                                    <div className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+                                      <LoaderCircle className="animate-spin" size={16} />
+                                      {draftOutline && turn.id === latestTurn?.id
+                                        ? '正在根据你确认后的骨架继续展开正文...'
+                                        : '正在流式生成教学内容...'}
                                     </div>
-                                  ) : null}
-                                </div>
-                              ) : null}
+                                    {turn.id === latestTurn?.id && store.streamLog.length ? (
+                                      <div className="note-stream-preview mt-4 rounded-[18px] px-4 py-4 text-sm leading-7 text-[var(--text-secondary)]">
+                                        {getStreamPreview(store.streamLog)}
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                ) : null}
 
-                              {turn.status === 'error' ? (
-                                <div className="rounded-[24px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-                                  {turn.error ?? '生成失败。'}
-                                </div>
-                              ) : null}
+                                {turn.status === 'error' ? (
+                                  <div className="rounded-[24px] border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                                    {turn.error ?? '生成失败。'}
+                                  </div>
+                                ) : null}
 
-                              {turn.response ? (
-                                <ResultFeed
-                                  response={turn.response}
-                                  question={turn.userText}
-                                  subject={subject}
-                                  activeStepIndex={store.activeStepIndex}
-                                  activeSegmentId={store.activeSegmentId}
-                                  busy={store.loading}
-                                  onStepChange={store.setActiveStepIndex}
-                                  onSegmentSelect={store.setActiveSegmentId}
-                                  onItemUpdate={(itemId, updater) =>
-                                    handleTurnItemUpdate(turn.id, itemId, updater)
-                                  }
-                                  onClassroomAction={undefined}
-                                  onOutlineAction={(itemId, action, payload) =>
-                                    void submitOutlineAction(turn.response!, itemId, action, payload)
-                                  }
-                                />
-                              ) : null}
-                            </article>
-                          </section>
-                        ))}
+                                {turn.response ? (
+                                  <ResultFeed
+                                    response={turn.response}
+                                    question={turn.userText}
+                                    subject={subject}
+                                    activeStepIndex={store.activeStepIndex}
+                                    activeSegmentId={store.activeSegmentId}
+                                    busy={store.loading}
+                                    outlineConfirmFlowActive={outlineConfirmFlowActive}
+                                    onStepChange={store.setActiveStepIndex}
+                                    onSegmentSelect={store.setActiveSegmentId}
+                                    onItemUpdate={(itemId, updater) =>
+                                      handleTurnItemUpdate(turn.id, itemId, updater)
+                                    }
+                                    onClassroomAction={undefined}
+                                    onOutlineAction={(itemId, action, payload) =>
+                                      void submitOutlineAction(turn.id, turn.response!, itemId, action, payload)
+                                    }
+                                  />
+                                ) : null}
+                              </article>
+                            </section>
+                          )
+                        })}
                       </div>
                     </div>
                   ) : (
                     <section className="flex min-h-[68vh] flex-col items-center justify-center px-6 text-center">
-                      <div className="workspace-empty-badge">笔记模式</div>
                       <h1 className="text-[2rem] font-semibold tracking-tight text-[var(--text-primary)]">
                         有什么需要整理成学习笔记？
                       </h1>
@@ -1876,9 +1702,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                         {wenTaskSwitcher}
                         {subject === 'wen' ? (
                           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                            {config.examples
-                              .filter((example) => example.taskType === wenTaskType)
-                              .map((example) => (
+                            {wenLandingExamples.map((example) => (
                                 <button
                                   key={example.id}
                                   type="button"
@@ -1894,6 +1718,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                                     })
                                   }
                                 >
+                                  <span className="workspace-quick-action-badge">示例</span>
                                   <span className="workspace-quick-action-label">{example.title}</span>
                                   <span className="workspace-quick-action-hint">{example.sourceText}</span>
                                 </button>

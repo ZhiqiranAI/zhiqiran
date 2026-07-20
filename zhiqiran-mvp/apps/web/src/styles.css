@@ -1233,7 +1233,6 @@ h3,
 .workspace-floating-toolbar,
 .workspace-followup-panel,
 .workspace-followup-input,
-.note-turn-query,
 .note-turn-response,
 .workspace-empty-badge,
 .workspace-quick-pill,
@@ -1305,7 +1304,6 @@ h3,
 
 .workspace-followup-panel,
 .workspace-followup-input,
-.note-turn-query,
 .note-turn-response {
   border: 1px solid color-mix(in srgb, var(--line-contrast) 42%, white 58%);
   background:
@@ -1362,12 +1360,7 @@ h3,
 
 .note-turn-shell {
   position: relative;
-  align-items: start;
-}
-
-.note-turn-query {
-  position: sticky;
-  top: 5.75rem;
+  display: block;
 }
 
 .result-feed-summary,
@@ -2250,6 +2243,20 @@ h3,
     opacity 180ms ease;
 }
 
+.workspace-quick-action-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(109, 40, 217, 0.12);
+  color: rgb(109, 40, 217);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 .workspace-quick-action-card:disabled {
   opacity: 0.46;
   cursor: not-allowed;
@@ -3098,10 +3105,6 @@ h3,
 @media (max-width: 1100px) {
   .notebook-library-shell {
     grid-template-columns: 1fr;
-  }
-
-  .note-turn-query {
-    position: static;
   }
 }
 

@@ -245,26 +245,6 @@ export function WorkspaceSettingsDrawer({
             />
             <span>显示页面导航切换条</span>
           </label>
-          <label className="workspace-settings-toggle">
-            <input
-              type="checkbox"
-              checked={settings.showWorkspaceInsights}
-              onChange={(event) =>
-                onChange({ ...settings, showWorkspaceInsights: event.target.checked })
-              }
-            />
-            <span>显示页面概览信息</span>
-          </label>
-          <label className="workspace-settings-toggle">
-            <input
-              type="checkbox"
-              checked={settings.showQuickActions}
-              onChange={(event) =>
-                onChange({ ...settings, showQuickActions: event.target.checked })
-              }
-            />
-            <span>显示快捷操作入口</span>
-          </label>
         </section>
 
         <section className="workspace-settings-section">

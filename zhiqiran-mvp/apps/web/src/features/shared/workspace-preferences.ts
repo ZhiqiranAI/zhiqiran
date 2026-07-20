@@ -16,8 +16,6 @@ export type WorkspaceSettings = {
   autoCollapseSidebarInClassroom: boolean
   autoEnableClassroomVoice: boolean
   showPageNavigator: boolean
-  showWorkspaceInsights: boolean
-  showQuickActions: boolean
   preferredModeBySubject: Record<Subject, TeachingMode>
   preferredNoteComponentsBySubject: Record<Subject, NoteComponentType[]>
 }
@@ -27,6 +25,8 @@ export type StoredConversationTurn = {
   userText: string
   sourceText?: string
   taskType?: WenTaskType
+  outlineSourceTurnId?: string
+  outlineActionType?: 'confirm' | 'regenerate'
   response: StructuredResponse | null
   status: 'loading' | 'done' | 'error'
   error?: string
@@ -48,8 +48,6 @@ export const DEFAULT_WORKSPACE_SETTINGS: WorkspaceSettings = {
   autoCollapseSidebarInClassroom: true,
   autoEnableClassroomVoice: false,
   showPageNavigator: true,
-  showWorkspaceInsights: true,
-  showQuickActions: true,
   preferredModeBySubject: {
     shu: 'classroom',
     wen: 'classroom',

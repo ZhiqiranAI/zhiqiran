@@ -10,6 +10,11 @@ export function SingleChoiceQuestion({
   onEvaluationChange,
   ...definition
 }: SingleChoiceQuestionProps) {
+  const displayTitle = formatTitle(title);
+  const displayStem = definition.stem.trim();
+  const displayQuestion = definition.question.trim();
+  const showTitle = shouldRenderSupplementaryText(displayTitle, [displayStem, displayQuestion]);
+  const showStem = shouldRenderSupplementaryText(displayStem, [displayQuestion]);
   const controller = useMemo(
     () => createSingleChoiceQuestionController(definition),
     [
@@ -65,10 +70,9 @@ export function SingleChoiceQuestion({
 
   return (
     <section key={revision} style={containerStyle}>
-      <div style={eyebrowStyle}>{formatTitle(title)}</div>
-      <div style={{ marginTop: 4, fontSize: 22, fontWeight: 700 }}>单选题</div>
-      <p style={stemStyle}>{definition.stem}</p>
-      <div style={questionStyle}>{definition.question}</div>
+      {showTitle ? <div style={eyebrowStyle}>{displayTitle}</div> : null}
+      {showStem ? <p style={stemStyle}>{displayStem}</p> : null}
+      <div style={questionStyle(showTitle || showStem)}>{displayQuestion}</div>
 
       <div style={optionGridStyle(definition.displayMode)}>
         {orderedOptions.map((option) => {
@@ -142,6 +146,19 @@ function formatTitle(title: string): string {
   return title === "single_choice_question" ? "单选题" : title;
 }
 
+function shouldRenderSupplementaryText(text: string, comparedValues: string[]): boolean {
+  const normalizedText = normalizeDisplayText(text);
+  if (!normalizedText) {
+    return false;
+  }
+
+  return comparedValues.every((value) => normalizeDisplayText(value) !== normalizedText);
+}
+
+function normalizeDisplayText(text: string): string {
+  return text.trim().replace(/\s+/g, " ");
+}
+
 function statusText(status: string): string {
   const labels: Record<string, string> = {
     idle: "未作答",
@@ -178,11 +195,14 @@ const stemStyle: CSSProperties = {
   color: "#24415f",
 };
 
-const questionStyle: CSSProperties = {
-  marginBottom: 16,
-  fontSize: 16,
-  fontWeight: 600,
-};
+function questionStyle(hasContextAbove: boolean): CSSProperties {
+  return {
+    marginTop: hasContextAbove ? 10 : 0,
+    marginBottom: 16,
+    fontSize: 16,
+    fontWeight: 600,
+  };
+}
 
 function optionGridStyle(displayMode: "list" | "grid"): CSSProperties {
   return {

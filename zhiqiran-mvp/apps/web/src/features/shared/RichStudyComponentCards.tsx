@@ -407,6 +407,43 @@ type GenericQuestionItem =
   | FreeResponseQuestionContentItem
   | StepwiseSolutionQuestionContentItem
 
+type QuestionModuleName =
+  | '@zhiqiran/multiple-choice-question'
+  | '@zhiqiran/numeric-input-question'
+  | '@zhiqiran/drag-order-question'
+  | '@zhiqiran/equation-building-question'
+  | '@zhiqiran/fraction-building-question'
+  | '@zhiqiran/number-line-question'
+  | '@zhiqiran/graph-plotting-question'
+  | '@zhiqiran/geometry-construction-question'
+  | '@zhiqiran/free-response-question'
+  | '@zhiqiran/stepwise-solution-question'
+
+type QuestionExportName =
+  | 'MultipleChoiceQuestion'
+  | 'NumericInputQuestion'
+  | 'DragOrderQuestion'
+  | 'EquationBuildingQuestion'
+  | 'FractionBuildingQuestion'
+  | 'NumberLineQuestion'
+  | 'GraphPlottingQuestion'
+  | 'GeometryConstructionQuestion'
+  | 'FreeResponseQuestion'
+  | 'StepwiseSolutionQuestion'
+
+const questionModuleLoaders: Record<QuestionModuleName, () => Promise<Record<string, unknown>>> = {
+  '@zhiqiran/multiple-choice-question': () => import('@zhiqiran/multiple-choice-question'),
+  '@zhiqiran/numeric-input-question': () => import('@zhiqiran/numeric-input-question'),
+  '@zhiqiran/drag-order-question': () => import('@zhiqiran/drag-order-question'),
+  '@zhiqiran/equation-building-question': () => import('@zhiqiran/equation-building-question'),
+  '@zhiqiran/fraction-building-question': () => import('@zhiqiran/fraction-building-question'),
+  '@zhiqiran/number-line-question': () => import('@zhiqiran/number-line-question'),
+  '@zhiqiran/graph-plotting-question': () => import('@zhiqiran/graph-plotting-question'),
+  '@zhiqiran/geometry-construction-question': () => import('@zhiqiran/geometry-construction-question'),
+  '@zhiqiran/free-response-question': () => import('@zhiqiran/free-response-question'),
+  '@zhiqiran/stepwise-solution-question': () => import('@zhiqiran/stepwise-solution-question'),
+}
+
 function GenericQuestionCard({
   item,
   order,
@@ -420,40 +457,37 @@ function GenericQuestionCard({
   order: number
   icon: ReactNode
   loadingLabel: string
-  moduleName:
-    | '@zhiqiran/multiple-choice-question'
-    | '@zhiqiran/numeric-input-question'
-    | '@zhiqiran/drag-order-question'
-    | '@zhiqiran/equation-building-question'
-    | '@zhiqiran/fraction-building-question'
-    | '@zhiqiran/number-line-question'
-    | '@zhiqiran/graph-plotting-question'
-    | '@zhiqiran/geometry-construction-question'
-    | '@zhiqiran/free-response-question'
-    | '@zhiqiran/stepwise-solution-question'
-  exportName:
-    | 'MultipleChoiceQuestion'
-    | 'NumericInputQuestion'
-    | 'DragOrderQuestion'
-    | 'EquationBuildingQuestion'
-    | 'FractionBuildingQuestion'
-    | 'NumberLineQuestion'
-    | 'GraphPlottingQuestion'
-    | 'GeometryConstructionQuestion'
-    | 'FreeResponseQuestion'
-    | 'StepwiseSolutionQuestion'
+  moduleName: QuestionModuleName
+  exportName: QuestionExportName
   variant?: 'default' | 'embedded'
 }) {
   const [QuestionComponent, setQuestionComponent] = useState<ComponentType<any> | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
   const [evaluation, setEvaluation] = useState<QuestionEvaluationResult<any> | Record<string, any> | null>(null)
 
   useEffect(() => {
     let active = true
-    void import(/* @vite-ignore */ moduleName).then((module) => {
-      if (active) {
-        setQuestionComponent(() => module[exportName] as ComponentType<any>)
-      }
-    })
+    setQuestionComponent(null)
+    setLoadError(null)
+    void questionModuleLoaders[moduleName]()
+      .then((module) => {
+        const resolvedExport = module[exportName]
+        if (!active) {
+          return
+        }
+
+        if (!resolvedExport) {
+          setLoadError('题型组件导出缺失，请稍后重试。')
+          return
+        }
+
+        setQuestionComponent(() => resolvedExport as ComponentType<any>)
+      })
+      .catch(() => {
+        if (active) {
+          setLoadError('题型组件加载失败，请刷新后重试。')
+        }
+      })
 
     return () => {
       active = false
@@ -479,6 +513,8 @@ function GenericQuestionCard({
             {...item.definition}
             onEvaluationChange={(result: Record<string, any>) => setEvaluation(result)}
           />
+        ) : loadError ? (
+          <LoadingBox label={loadError} />
         ) : (
           <LoadingBox label={loadingLabel} />
         )}

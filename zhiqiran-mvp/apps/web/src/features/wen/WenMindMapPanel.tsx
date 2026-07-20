@@ -77,7 +77,8 @@ export function sanitizeMermaidSvg(source: string) {
     return ''
   }
 
-  document.querySelectorAll('script, foreignObject, iframe, object, embed, audio, video').forEach((node) => node.remove())
+  // Mermaid 的思维导图文本常通过 foreignObject 承载，直接移除会导致只剩节点框和连线。
+  document.querySelectorAll('script, iframe, object, embed, audio, video').forEach((node) => node.remove())
   document.querySelectorAll('*').forEach((node) => {
     for (const attribute of Array.from(node.attributes)) {
       const name = attribute.name.toLowerCase()

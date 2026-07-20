@@ -1,12 +1,14 @@
-import { Check, GitBranch, Map, RefreshCcw, Sparkles } from 'lucide-react'
+import { Check, GitBranch, LoaderCircle, Map, RefreshCcw, Sparkles } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import type { OutlineContentItem } from '@zhiqiran/mvp-protocol'
 import { MarkdownMindMapPanel } from './MarkdownMindMapPanel'
+import { WenMindMapPanel } from '../wen/WenMindMapPanel'
 
 type OutlinePanelProps = {
   item: OutlineContentItem
   order: number
   busy: boolean
+  confirmFlowActive: boolean
   onConfirm: (editedOutline: string) => void
   onRegenerate: (editedOutline: string, feedback: string) => void
 }
@@ -15,6 +17,7 @@ export function OutlinePanel({
   item,
   order,
   busy,
+  confirmFlowActive,
   onConfirm,
   onRegenerate,
 }: OutlinePanelProps) {
@@ -41,6 +44,7 @@ export function OutlinePanel({
       ),
     [draftSections, item.title],
   )
+  const mermaidSource = item.mermaid?.trim() ?? ''
 
   return (
     <section
@@ -85,7 +89,11 @@ export function OutlinePanel({
 
       {view === 'mind_map' ? (
         <div className="mt-5">
-          <MarkdownMindMapPanel title="大纲思维导图" markdown={outlineMarkdown} />
+          {mermaidSource ? (
+            <WenMindMapPanel title={item.title || '大纲思维导图'} mermaid={mermaidSource} />
+          ) : (
+            <MarkdownMindMapPanel title="大纲思维导图" markdown={outlineMarkdown} />
+          )}
         </div>
       ) : (
         <div className="mt-5 space-y-3">
@@ -164,6 +172,17 @@ export function OutlinePanel({
               根据意见重生成
             </button>
           </div>
+          {confirmFlowActive ? (
+            <div className="outline-panel-section mt-4 rounded-[14px] px-4 py-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                <LoaderCircle className="animate-spin" size={16} />
+                已进入“确认大纲至生成完整答案”流程
+              </div>
+              <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)]">
+                系统正在按当前大纲展开正式答案。生成成功后，当前这张大纲卡片会自动从笔记流中清理并卸载。
+              </p>
+            </div>
+          ) : null}
         </div>
       ) : (
         <div className="outline-panel-confirmed mt-5 inline-flex items-center gap-2 rounded-[12px] px-4 py-2 text-sm">

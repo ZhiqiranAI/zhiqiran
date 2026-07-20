@@ -70,6 +70,7 @@ type ResultFeedProps = {
   onItemUpdate: (itemId: string, updater: (item: ContentItem) => ContentItem) => void
   onClassroomAction?: (instruction: string) => void
   onClassroomInteraction?: (event: ClassroomInteractionEvent) => void
+  outlineConfirmFlowActive?: boolean
   onOutlineAction: (
     itemId: string,
     action: 'confirm' | 'regenerate',
@@ -124,6 +125,7 @@ export function ResultFeed(props: ResultFeedProps) {
           onItemUpdate={props.onItemUpdate}
           onClassroomAction={props.onClassroomAction}
           onClassroomInteraction={props.onClassroomInteraction}
+          outlineConfirmFlowActive={props.outlineConfirmFlowActive}
           onOutlineAction={props.onOutlineAction}
         />
       ))}
@@ -142,6 +144,7 @@ function ResultItem({
   onItemUpdate,
   onClassroomAction,
   onClassroomInteraction,
+  outlineConfirmFlowActive = false,
   onOutlineAction,
 }: {
   item: ContentItem
@@ -156,6 +159,7 @@ function ResultItem({
   onItemUpdate: (itemId: string, updater: (item: ContentItem) => ContentItem) => void
   onClassroomAction?: (instruction: string) => void
   onClassroomInteraction?: (event: ClassroomInteractionEvent) => void
+  outlineConfirmFlowActive?: boolean
   onOutlineAction: (
     itemId: string,
     action: 'confirm' | 'regenerate',
@@ -172,6 +176,7 @@ function ResultItem({
         item={item}
         order={index + 1}
         busy={busy}
+        confirmFlowActive={outlineConfirmFlowActive}
         onConfirm={(editedOutline) =>
           onOutlineAction(item.id, 'confirm', {
             editedOutline,
