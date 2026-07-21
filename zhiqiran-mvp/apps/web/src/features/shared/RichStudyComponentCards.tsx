@@ -32,39 +32,6 @@ import type {
 } from '@zhiqiran/mvp-protocol'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 
-const SLIDER_DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
-const SLIDER_DEBUG_SESSION_ID = 'slider-plot-sync'
-const SLIDER_DEBUG_RUN_ID = 'pre-fix'
-let canReportSliderPlotDebugEvent = true
-
-function isSliderDebugEnabled() {
-  return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
-}
-
-function reportSliderPlotDebugEvent(payload: {
-  hypothesisId: string
-  location: string
-  msg: string
-  data?: Record<string, unknown>
-}) {
-  if (!isSliderDebugEnabled() || !canReportSliderPlotDebugEvent) {
-    return
-  }
-
-  fetch(SLIDER_DEBUG_SERVER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      sessionId: SLIDER_DEBUG_SESSION_ID,
-      runId: SLIDER_DEBUG_RUN_ID,
-      ts: Date.now(),
-      ...payload,
-    }),
-  }).catch(() => {
-    canReportSliderPlotDebugEvent = false
-  })
-}
-
 export function FormulaInputQuestionCard({
   item,
   order,
@@ -214,29 +181,6 @@ export function FunctionPlotterCard({
         ? Math.max(420, Math.floor((resolvedWidth ?? 860) * 0.58))
         : 300
       : undefined
-
-  useEffect(() => {
-    // #region debug-point H2:function-plotter-props
-    reportSliderPlotDebugEvent({
-      hypothesisId: 'H2',
-      location: 'RichStudyComponentCards.tsx:FunctionPlotterCard',
-      msg: '[DEBUG] function plotter received parameter values',
-      data: {
-        itemId: item.id,
-        itemTitle: item.title,
-        parameterValues,
-        hasParameterValues: Boolean(parameterValues && Object.keys(parameterValues).length),
-        configKeys: Object.keys(item.config),
-        functions: item.config.functions.map((fn) => ({
-          id: fn.id,
-          expr: fn.expr,
-          label: fn.label,
-        })),
-        linkedSliders: item.config.linkedSliders,
-      },
-    })
-    // #endregion
-  }, [item.config, item.id, item.title, parameterValues])
 
   return (
     <section
@@ -869,22 +813,6 @@ export function ParameterSliderGroupCard({
       active = false
     }
   }, [])
-
-  useEffect(() => {
-    // #region debug-point H1:slider-card-values
-    reportSliderPlotDebugEvent({
-      hypothesisId: 'H1',
-      location: 'RichStudyComponentCards.tsx:ParameterSliderGroupCard',
-      msg: '[DEBUG] slider card received values from classroom stage',
-      data: {
-        itemId: item.id,
-        itemTitle: item.title,
-        values,
-        sliderIds: item.config.sliders.map((slider) => slider.id),
-      },
-    })
-    // #endregion
-  }, [item.config.sliders, item.id, item.title, values])
 
   return (
     <section

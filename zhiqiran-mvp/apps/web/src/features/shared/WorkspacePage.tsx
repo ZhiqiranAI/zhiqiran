@@ -80,11 +80,6 @@ import {
   wenTaskDefinitions,
 } from '../wen/wen-task-config'
 
-const DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
-const DEBUG_SESSION_ID = 'shu-classroom-overflow'
-const DEBUG_RUN_ID = 'post-fix'
-let canReportWorkspaceDebugEvent = true
-
 const DEFAULT_EXPLAIN_MODE = 'text_plus' as const
 const DEFAULT_WORKSPACE_OPTIONS = {
   outlineMode: 'draft_first' as const,
@@ -111,56 +106,6 @@ type WorkspaceLandingExample = ExampleTask & {
   options?: AskStreamRequest['options']
 }
 
-function isDebugEnabled() {
-  return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
-}
-
-function reportWorkspaceDebugEvent(payload: {
-  hypothesisId: string
-  location: string
-  msg: string
-  data?: Record<string, unknown>
-}) {
-  if (!isDebugEnabled() || !canReportWorkspaceDebugEvent) {
-    return
-  }
-
-  fetch(DEBUG_SERVER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      sessionId: DEBUG_SESSION_ID,
-      runId: DEBUG_RUN_ID,
-      ts: Date.now(),
-      ...payload,
-    }),
-  }).catch(() => {
-    canReportWorkspaceDebugEvent = false
-  })
-}
-
-function getWorkspaceLayoutSnapshot(element: HTMLElement | null) {
-  if (!element) {
-    return null
-  }
-
-  const rect = element.getBoundingClientRect()
-  const style = window.getComputedStyle(element)
-  return {
-    className: element.className,
-    childCount: element.childElementCount,
-    clientHeight: element.clientHeight,
-    scrollHeight: element.scrollHeight,
-    rectHeight: Number(rect.height.toFixed(2)),
-    minHeight: style.minHeight,
-    height: style.height,
-    overflowY: style.overflowY,
-    display: style.display,
-    flex: style.flex,
-    isOverflowingY: element.scrollHeight > element.clientHeight + 1,
-  }
-}
-
 function hasItemChanged(current: ContentItem, next: ContentItem) {
   if (current === next) {
     return false
@@ -181,6 +126,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const config = subjectConfigs[subject]
   const store = subject === 'shu' ? useShuWorkspaceStore() : useWenWorkspaceStore()
   const setStoreResponse = store.setResponse
+  const resetStore = store.reset
   const [followup, setFollowup] = useState('')
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>('workspace')
   const [showWorkspaceLanding, setShowWorkspaceLanding] = useState(subject === 'shu')
@@ -268,6 +214,43 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const classroomShellRef = useRef<HTMLDivElement | null>(null)
   const initializedModeSubjectRef = useRef<Subject | null>(null)
 
+  const clearPersistedSceneConversation = useCallback(() => {
+    if (subject === 'wen') {
+      clearWenRuntimeConversation()
+      return
+    }
+
+    clearStoredConversation(subject)
+  }, [subject])
+
+  const resetSceneState = useCallback(
+    (
+      _reason: string,
+      options?: {
+        showWorkspaceLanding?: boolean
+      },
+    ) => {
+      // Every route re-entry, mode switch, and new-scene start must flow through
+      // this reset so transient conversation/cache state never leaks forward.
+      activeRequestRef.current?.controller.abort()
+      activeRequestRef.current = null
+      handledClassroomInteractionsRef.current.clear()
+      setConversation([])
+      setFollowup('')
+      setExportFeedback('')
+      resetStore()
+      setStoreResponse(null)
+      setClassroomFullscreen(false)
+      clearPersistedSceneConversation()
+      if (subject === 'shu') {
+        setShowWorkspaceLanding(options?.showWorkspaceLanding ?? true)
+      } else {
+        setShowWorkspaceLanding(false)
+      }
+    },
+    [clearPersistedSceneConversation, resetStore, setStoreResponse, subject],
+  )
+
   useEffect(() => () => activeRequestRef.current?.controller.abort(), [])
 
   useEffect(() => {
@@ -297,7 +280,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     )
     const storedKnowledgeBase =
       subject === 'wen' ? loadWenRuntimeKnowledgeBase() : loadStoredKnowledgeBase()
-    setConversation(storedConversation)
     setKnowledgeBase(storedKnowledgeBase)
     if (subject === 'wen') {
       const latestTaskTurn = [...storedConversation]
@@ -306,13 +288,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       setWenTaskType(latestTaskTurn?.taskType ?? defaultWenTaskType)
     }
     setWorkspaceView(subject === 'shu' ? 'workspace' : (settings.defaultViewBySubject[subject] ?? 'workspace'))
-    setShowWorkspaceLanding(subject === 'shu')
-    setFollowup('')
-    const latestTurn = [...storedConversation]
-      .reverse()
-      .find((turn) => turn.status === 'done' && turn.response)
-    setStoreResponse(subject === 'shu' ? null : (latestTurn?.response ?? null))
-  }, [setStoreResponse, storageHydrated, subject])
+    resetSceneState('route-entry', {
+      showWorkspaceLanding: subject === 'shu',
+    })
+  }, [resetSceneState, settings.defaultViewBySubject, settings.persistSessions, storageHydrated, subject])
 
   useEffect(() => {
     if (!storageHydrated) {
@@ -363,7 +342,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     }
 
     saveStoredConversation(subject, conversation as StoredConversationTurn[])
-  }, [conversation, settings.persistSessions, storageHydrated, subject])
+  }, [activeMode, conversation, settings.persistSessions, storageHydrated, subject])
 
   useEffect(() => {
     if (!storageHydrated) {
@@ -412,69 +391,16 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     () => (subject === 'wen' ? getWenTaskDefinition(wenTaskType) : null),
     [subject, wenTaskType],
   )
-  useEffect(() => {
-    if (
-      subject !== 'shu' ||
-      activeMode !== 'classroom' ||
-      workspaceView !== 'workspace' ||
-      typeof window === 'undefined'
-    ) {
-      return
-    }
-
-    const emitLayoutSnapshot = (reason: string) => {
-      // #region debug-point H2:workspace-classroom-layout
-      reportWorkspaceDebugEvent({
-        hypothesisId: 'H2',
-        location: 'WorkspacePage.tsx:classroom-layout',
-        msg: '[DEBUG] shu workspace classroom wrapper snapshot',
-        data: {
-          reason,
-          conversationLength: conversation.length,
-          latestRenderableResponseId: latestRenderableClassroomTurn?.response?.responseId ?? null,
-          viewport: {
-            innerWidth: window.innerWidth,
-            innerHeight: window.innerHeight,
-          },
-          classroomViewport: getWorkspaceLayoutSnapshot(classroomViewportRef.current),
-          classroomFlow: getWorkspaceLayoutSnapshot(classroomFlowRef.current),
-          classroomShell: getWorkspaceLayoutSnapshot(classroomShellRef.current),
-        },
-      })
-      // #endregion
-    }
-
-    const frameId = window.requestAnimationFrame(() => emitLayoutSnapshot('raf-after-render'))
-    const timeoutId = window.setTimeout(() => emitLayoutSnapshot('timeout-after-render'), 300)
-    const resizeObserver = new ResizeObserver(() => emitLayoutSnapshot('resize-observer'))
-    ;[classroomViewportRef.current, classroomFlowRef.current, classroomShellRef.current]
-      .filter((element): element is HTMLDivElement => element !== null)
-      .forEach((element) => resizeObserver.observe(element))
-    const handleResize = () => emitLayoutSnapshot('window-resize')
-    window.addEventListener('resize', handleResize)
-
-    return () => {
-      window.cancelAnimationFrame(frameId)
-      window.clearTimeout(timeoutId)
-      window.removeEventListener('resize', handleResize)
-      resizeObserver.disconnect()
-    }
-  }, [
-    activeMode,
-    conversation.length,
-    latestRenderableClassroomTurn?.response?.responseId,
-    subject,
-    workspaceView,
-  ])
 
   const openWorkspaceHome = useCallback(() => {
+    resetSceneState('open-workspace-home', {
+      showWorkspaceLanding: subject === 'shu',
+    })
     setWorkspaceView('workspace')
     if (subject === 'shu') {
       setActiveMode('note')
-      setShowWorkspaceLanding(true)
-      setStoreResponse(null)
     }
-  }, [setStoreResponse, subject])
+  }, [resetSceneState, subject])
 
   const openRecentWorkspaceSession = useCallback(() => {
     if (subject !== 'shu' || activeMode !== 'classroom' || workspaceView !== 'workspace') {
@@ -645,9 +571,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
   async function submitAsk(payload: AskStreamRequest) {
     const mergedPayload = mergeAskPayload(payload)
+    resetSceneState('submit-ask:new-scene', {
+      showWorkspaceLanding: false,
+    })
     const turnId = crypto.randomUUID()
     const request = beginRequest(turnId)
-    setShowWorkspaceLanding(false)
 
     setConversation((current) => [
       ...current,
@@ -981,21 +909,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       return
     }
 
-    setConversation([])
-    setFollowup('')
+    resetSceneState('reset-conversation', {
+      showWorkspaceLanding: subject === 'shu',
+    })
     if (subject === 'shu') {
       setActiveMode('note')
-      setShowWorkspaceLanding(true)
-    } else {
-      setShowWorkspaceLanding(false)
     }
-    handledClassroomInteractionsRef.current.clear()
-    store.reset()
-    if (subject === 'wen') {
-      clearWenRuntimeConversation()
-      return
-    }
-    clearStoredConversation(subject)
   }
 
   function deleteConversationTurn(turnId: string) {
@@ -1005,23 +924,19 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     const latestDoneTurn = [...nextConversation].reverse().find((turn) => turn.status === 'done' && turn.response)
     setStoreResponse(latestDoneTurn?.response ?? null)
     if (!nextConversation.length) {
+      resetSceneState('delete-last-turn', {
+        showWorkspaceLanding: subject === 'shu',
+      })
       if (subject === 'shu') {
         setActiveMode('note')
-        setShowWorkspaceLanding(true)
-      } else {
-        setShowWorkspaceLanding(false)
       }
-      handledClassroomInteractionsRef.current.clear()
-      store.reset()
-      if (subject === 'wen') {
-        clearWenRuntimeConversation()
-        return
-      }
-      clearStoredConversation(subject)
     }
   }
 
   function updateActiveMode(mode: TeachingMode) {
+    resetSceneState('switch-mode', {
+      showWorkspaceLanding: subject === 'shu',
+    })
     setActiveMode(mode)
     setSettings((current) => ({
       ...current,
@@ -1031,12 +946,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       },
     }))
     setWorkspaceView('workspace')
-    if (subject === 'shu') {
-      setShowWorkspaceLanding(true)
-      if (mode === 'classroom') {
-        setStoreResponse(null)
-      }
-    }
   }
 
   useEffect(() => {

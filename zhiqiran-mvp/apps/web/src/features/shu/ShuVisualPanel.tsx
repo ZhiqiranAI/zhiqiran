@@ -47,47 +47,7 @@ const MAX_GEO_COMMANDS = 24
 const GEO_SCRIPT_LOAD_TIMEOUT_MS = 10000
 const GEO_RUNTIME_READY_TIMEOUT_MS = 5000
 const REPAIR_RETRY_DELAY_MS = 1200
-const DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
-const DEBUG_SESSION_ID = 'geogebra-stuck-validating'
-let canReportDebugEvent = true
 let geoScriptLoadPromise: Promise<void> | null = null
-
-function isDebugEnabled() {
-  return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
-}
-
-function reportDebugEvent(payload: {
-  runId: 'pre-fix' | 'post-fix'
-  hypothesisId: string
-  location: string
-  msg: string
-  data?: Record<string, unknown>
-}) {
-  if (!isDebugEnabled() || !canReportDebugEvent) {
-    return
-  }
-
-  fetch(DEBUG_SERVER_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      sessionId: DEBUG_SESSION_ID,
-      ts: Date.now(),
-      ...payload,
-    }),
-  }).catch(() => {
-    canReportDebugEvent = false
-  })
-}
-
-function summarizeScript(script: string) {
-  const commands = parseGeoGebraCommands(script)
-  return {
-    commandCount: commands.length,
-    firstCommands: commands.slice(0, 6).map((item) => item.command),
-    lastCommands: commands.slice(-3).map((item) => item.command),
-  }
-}
 
 export function ShuVisualPanel({
   item,
@@ -120,11 +80,6 @@ export function ShuVisualPanel({
       return
     }
 
-    const effectKey = `${item.id}:${item.script}:${validationAttempts}`
-    const validationRunId = `${item.id}:attempt-${validationAttempts}:ts-${Date.now()}`
-    // #region debug-point A:effect-enter
-    reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'A', location: 'ShuVisualPanel.tsx:64', msg: '[DEBUG] geogebra effect entered', data: { itemId: item.id, effectKey, validationRunId, status: item.validation?.status ?? 'pending', attempts: item.validation?.attempts ?? 0, title: item.title, scriptSummary: summarizeScript(item.script) } })
-    // #endregion
     let cancelled = false
     void (async () => {
       let attempts = validationAttempts
@@ -149,25 +104,12 @@ export function ShuVisualPanel({
               }
             : current,
         )
-
-        // #region debug-point C:status-validating
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'C', location: 'ShuVisualPanel.tsx:99', msg: '[DEBUG] validation state updated to validating', data: { itemId: item.id, validationRunId, attempts, previousStatus: item.validation?.status ?? 'pending', scriptSummary: summarizeScript(workingScript) } })
-        // #endregion
-        // #region debug-point B:validate-start
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:102', msg: '[DEBUG] geogebra validate start', data: { itemId: item.id, validationRunId, scriptLength: workingScript.length, attempts, scriptSummary: summarizeScript(workingScript) } })
-        // #endregion
         const result = await mountAndValidateGeoGebra(appletId, workingScript, appletHandleRef)
         if (cancelled) {
-          // #region debug-point D:validate-cancelled
-          reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'D', location: 'ShuVisualPanel.tsx:104', msg: '[DEBUG] validation result ignored because effect was cancelled', data: { itemId: item.id, validationRunId, attempts } })
-          // #endregion
           return
         }
 
         if (result.ok) {
-          // #region debug-point B:validate-success
-          reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:114', msg: '[DEBUG] geogebra validate success', data: { itemId: item.id, validationRunId, attempts, scriptSummary: summarizeScript(workingScript), containerChildCount: document.getElementById(appletId)?.childElementCount ?? 0 } })
-          // #endregion
           onItemUpdateRef.current(item.id, (current) =>
             current.kind === 'geogebra'
               ? {
@@ -187,16 +129,10 @@ export function ShuVisualPanel({
                 }
               : current,
           )
-          // #region debug-point C:status-passed
-          reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'C', location: 'ShuVisualPanel.tsx:130', msg: '[DEBUG] validation state updated after success', data: { itemId: item.id, validationRunId, nextStatus: attempts > 0 ? 'repaired' : 'passed', attempts } })
-          // #endregion
           return
         }
 
         attempts += 1
-        // #region debug-point C:validate-failed
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'C', location: 'ShuVisualPanel.tsx:135', msg: '[DEBUG] geogebra validate failed', data: { itemId: item.id, validationRunId, attempts, failedCommand: result.failedCommand, message: result.message, runtimeErrorCount: result.runtimeErrors.length } })
-        // #endregion
 
         onItemUpdateRef.current(item.id, (current) =>
           current.kind === 'geogebra'
@@ -215,15 +151,8 @@ export function ShuVisualPanel({
             : current,
         )
 
-        // #region debug-point C:status-repairing
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'C', location: 'ShuVisualPanel.tsx:168', msg: '[DEBUG] validation state updated to repairing', data: { itemId: item.id, validationRunId, attempts, failedCommand: result.failedCommand } })
-        // #endregion
-
         let repaired: { script: string; caption?: string } | null = null
         while (!cancelled && !repaired) {
-          // #region debug-point C:repair-request
-          reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'C', location: 'ShuVisualPanel.tsx:171', msg: '[DEBUG] geogebra repair request start', data: { itemId: item.id, validationRunId, attempts, failedCommand: result.failedCommand } })
-          // #endregion
           try {
             const repairResponse = await fetch('/api/shu/geogebra/repair', {
               method: 'POST',
@@ -243,11 +172,6 @@ export function ShuVisualPanel({
                 },
               }),
             })
-            const repairResponseText = await repairResponse.clone().text()
-
-            // #region debug-point E:repair-response-meta
-            reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'E', location: 'ShuVisualPanel.tsx:187', msg: '[DEBUG] geogebra repair response meta', data: { itemId: item.id, validationRunId, ok: repairResponse.ok, status: repairResponse.status, cancelled, responsePreview: repairResponseText.slice(0, 320), originalScriptSummary: summarizeScript(workingScript) } })
-            // #endregion
 
             if (!repairResponse.ok) {
               throw new Error(`GeoGebra 自动修复请求失败（HTTP ${repairResponse.status}）`)
@@ -262,26 +186,8 @@ export function ShuVisualPanel({
               script: sanitizeGeoGebraScript(nextPayload.script),
               caption: nextPayload.caption,
             }
-
-            // #region debug-point D:repair-response
-            reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'D', location: 'ShuVisualPanel.tsx:208', msg: '[DEBUG] geogebra repair response received', data: { itemId: item.id, validationRunId, attempts, repairedScriptLength: repaired.script.length, repairedScriptSummary: summarizeScript(repaired.script) } })
-            // #endregion
           } catch (error) {
             const message = error instanceof Error ? error.message : 'GeoGebra 自动修复请求失败。'
-            // #region debug-point E:repair-retry
-            reportDebugEvent({
-              runId: 'pre-fix',
-              hypothesisId: 'E',
-              location: 'ShuVisualPanel.tsx:repair-loop',
-              msg: '[DEBUG] repair request failed and will retry',
-              data: {
-                itemId: item.id,
-                validationRunId,
-                attempts,
-                message,
-              },
-            })
-            // #endregion
             onItemUpdateRef.current(item.id, (current) =>
               current.kind === 'geogebra'
                 ? {
@@ -324,28 +230,8 @@ export function ShuVisualPanel({
               }
             : current,
         )
-        // #region debug-point C:status-validating-repaired
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'C', location: 'ShuVisualPanel.tsx:224', msg: '[DEBUG] validation state updated to validating after repair', data: { itemId: item.id, validationRunId, attempts, repairedScriptSummary: summarizeScript(workingScript) } })
-        // #endregion
-        // #region debug-point D:second-validation-start
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'D', location: 'ShuVisualPanel.tsx:225', msg: '[DEBUG] repaired script written back for second validation', data: { itemId: item.id, validationRunId, attempts, repairedScriptPreview: workingScript.slice(0, 320) } })
-        // #endregion
       }
     })().catch((error) => {
-      // #region debug-point E:effect-unhandled
-      reportDebugEvent({
-        runId: 'pre-fix',
-        hypothesisId: 'E',
-        location: 'ShuVisualPanel.tsx:effect',
-        msg: '[DEBUG] geogebra effect async chain threw',
-        data: {
-          itemId: item.id,
-          validationRunId,
-          attempts: validationAttempts,
-          message: error instanceof Error ? error.message : 'unknown',
-        },
-      })
-      // #endregion
       onItemUpdateRef.current(item.id, (current) =>
         current.kind === 'geogebra'
           ? {
@@ -367,9 +253,6 @@ export function ShuVisualPanel({
 
     return () => {
       cancelled = true
-      // #region debug-point D:effect-cleanup
-      reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'D', location: 'ShuVisualPanel.tsx:231', msg: '[DEBUG] geogebra effect cleanup', data: { itemId: item.id, validationRunId, appletId, containerChildCount: document.getElementById(appletId)?.childElementCount ?? 0, containerHtmlLength: document.getElementById(appletId)?.innerHTML.length ?? 0 } })
-      // #endregion
       try {
         appletHandleRef.current?.remove?.()
       } catch {}
@@ -386,87 +269,6 @@ export function ShuVisualPanel({
     outline,
     shouldStartValidation,
   ])
-
-  useEffect(() => {
-    // #region debug-point A:render-validation-snapshot
-    reportDebugEvent({
-      runId: 'pre-fix',
-      hypothesisId: 'A',
-      location: 'ShuVisualPanel.tsx:render',
-      msg: '[DEBUG] geogebra validation snapshot',
-      data: {
-        itemId: item.id,
-        status: item.validation?.status ?? 'pending',
-        attempts: item.validation?.attempts ?? 0,
-        failedCommand: item.validation?.failedCommand,
-        shouldStartValidation,
-      },
-    })
-    // #endregion
-  }, [
-    item.id,
-    item.validation?.status,
-    item.validation?.attempts,
-    item.validation?.failedCommand,
-    shouldStartValidation,
-  ])
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !isDebugEnabled()) {
-      return
-    }
-
-    const snapshot = (reason: string) => {
-      const panel = panelRef.current
-      const host = hostRef.current
-      const panelRect = panel?.getBoundingClientRect()
-      const hostRect = host?.getBoundingClientRect()
-      // #region debug-point H5:panel-layout
-      reportDebugEvent({
-        runId: 'pre-fix',
-        hypothesisId: 'H5',
-        location: 'ShuVisualPanel.tsx:layout',
-        msg: '[DEBUG] shu visual panel layout snapshot',
-        data: {
-          itemId: item.id,
-          reason,
-          panel: panel
-            ? {
-                clientHeight: panel.clientHeight,
-                scrollHeight: panel.scrollHeight,
-                rectHeight: Number((panelRect?.height ?? 0).toFixed(2)),
-                overflowY: window.getComputedStyle(panel).overflowY,
-              }
-            : null,
-          host: host
-            ? {
-                clientHeight: host.clientHeight,
-                scrollHeight: host.scrollHeight,
-                rectHeight: Number((hostRect?.height ?? 0).toFixed(2)),
-                overflowY: window.getComputedStyle(host).overflowY,
-              }
-            : null,
-        },
-      })
-      // #endregion
-    }
-
-    const frameId = window.requestAnimationFrame(() => snapshot('raf-after-render'))
-    const timeoutId = window.setTimeout(() => snapshot('timeout-after-render'), 300)
-    const resizeObserver = new ResizeObserver(() => snapshot('resize-observer'))
-    if (panelRef.current) {
-      resizeObserver.observe(panelRef.current)
-    }
-    if (hostRef.current) {
-      resizeObserver.observe(hostRef.current)
-    }
-
-    return () => {
-      window.cancelAnimationFrame(frameId)
-      window.clearTimeout(timeoutId)
-      resizeObserver.disconnect()
-    }
-  }, [item.id, item.script, item.validation?.status])
 
   const validation = item.validation
   const tone =
@@ -590,7 +392,6 @@ async function mountAndValidateGeoGebra(
   }
 
   return new Promise<GeoValidationResult>((resolve) => {
-    const startedAt = Date.now()
     let settled = false
     let timeoutId = 0
     const settle = (result: GeoValidationResult) => {
@@ -604,9 +405,6 @@ async function mountAndValidateGeoGebra(
 
     timeoutId = window.setTimeout(() => {
       if (!settled) {
-        // #region debug-point B:validate-timeout
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:329', msg: '[DEBUG] geogebra validate timeout watchdog fired', data: { appletId, elapsedMs: Date.now() - startedAt, scriptSummary: summarizeScript(script) } })
-        // #endregion
         settle({
           ok: false,
           failedCommand: 'timeout',
@@ -636,10 +434,7 @@ async function mountAndValidateGeoGebra(
     try {
       const applet = new GGBApplet(
         buildGeoGebraAppletConfig((api: GeoGebraApi) => {
-          // #region debug-point B:applet-loaded
-          reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:358', msg: '[DEBUG] geogebra applet loaded', data: { appletId, commandCount: commands.length, scriptSummary: summarizeScript(script), containerChildCount: document.getElementById(appletId)?.childElementCount ?? 0 } })
-          // #endregion
-          void runGeoCommands(api, commands, appletId).then(settle)
+          void runGeoCommands(api, commands).then(settle)
         }),
         true,
       )
@@ -663,7 +458,6 @@ async function mountAndValidateGeoGebra(
 async function runGeoCommands(
   api: GeoGebraApi,
   commands: Array<{ line: number; command: string }>,
-  appletId: string,
 ): Promise<GeoValidationResult> {
   const runtimeErrors: GeoGebraRuntimeError[] = []
   const blockedLabels = new Set<string>()
@@ -691,13 +485,7 @@ async function runGeoCommands(
     }
 
     try {
-      // #region debug-point B:command-start
-      reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:382', msg: '[DEBUG] geogebra command start', data: { appletId, command, line: item.line } })
-      // #endregion
       const success = api.evalCommand(command)
-      // #region debug-point B:command-returned
-      reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:386', msg: '[DEBUG] geogebra command returned', data: { appletId, command, line: item.line, success } })
-      // #endregion
       if (!success) {
         if (isIgnorablePresentationFailure(api, command)) {
           continue
@@ -707,10 +495,6 @@ async function runGeoCommands(
         if (blockingLabel) {
           blockedLabels.add(blockingLabel)
         }
-
-        // #region debug-point B:command-failed
-        reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:390', msg: '[DEBUG] geogebra command returned false', data: { appletId, command, line: item.line } })
-        // #endregion
         runtimeErrors.push({
           line: item.line,
           command,
@@ -726,10 +510,6 @@ async function runGeoCommands(
       if (blockingLabel) {
         blockedLabels.add(blockingLabel)
       }
-
-      // #region debug-point B:command-exception
-      reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:400', msg: '[DEBUG] geogebra command threw exception', data: { appletId, command, line: item.line, message: error instanceof Error ? error.message : 'unknown' } })
-      // #endregion
       runtimeErrors.push({
         line: item.line,
         command,
@@ -751,9 +531,6 @@ async function runGeoCommands(
   }
 
   if (runtimeErrors.length > 0) {
-    // #region debug-point B:command-run-failed
-    reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:430', msg: '[DEBUG] geogebra command batch failed', data: { appletId, runtimeErrors: runtimeErrors.slice(0, 8), skippedCommands: skippedCommands.slice(0, 5) } })
-    // #endregion
     return {
       ok: false,
       failedCommand: runtimeErrors[0]?.command ?? 'script',
@@ -761,10 +538,6 @@ async function runGeoCommands(
       runtimeErrors,
     }
   }
-
-  // #region debug-point B:command-run-passed
-  reportDebugEvent({ runId: 'pre-fix', hypothesisId: 'B', location: 'ShuVisualPanel.tsx:439', msg: '[DEBUG] geogebra command batch passed', data: { appletId, commandCount: commands.length } })
-  // #endregion
   return { ok: true }
 }
 
