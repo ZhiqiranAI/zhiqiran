@@ -222,6 +222,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const classroomViewportRef = useRef<HTMLDivElement | null>(null)
   const classroomFlowRef = useRef<HTMLDivElement | null>(null)
   const classroomShellRef = useRef<HTMLDivElement | null>(null)
+  const initializedModeSubjectRef = useRef<Subject | null>(null)
 
   useEffect(() => () => activeRequestRef.current?.controller.abort(), [])
 
@@ -270,12 +271,20 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   }, [setStoreResponse, storageHydrated, subject])
 
   useEffect(() => {
-    setActiveMode(settings.preferredModeBySubject[subject] ?? 'note')
+    if (!storageHydrated) {
+      return
+    }
+
+    if (initializedModeSubjectRef.current !== subject) {
+      setActiveMode(subject === 'shu' ? 'note' : (settings.preferredModeBySubject[subject] ?? 'note'))
+      initializedModeSubjectRef.current = subject
+    }
     setSelectedNoteComponents(
       sanitizeSelectedComponents(subject, settings.preferredNoteComponentsBySubject[subject]),
     )
     setClassroomVoiceEnabled(settings.autoEnableClassroomVoice)
   }, [
+    storageHydrated,
     settings.autoEnableClassroomVoice,
     settings.preferredModeBySubject,
     settings.preferredNoteComponentsBySubject,
@@ -342,7 +351,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const shouldShowWorkspaceLanding =
     subject === 'shu' &&
     workspaceView === 'workspace' &&
-    activeMode === 'classroom' &&
     showWorkspaceLanding
   const isFixedClassroomViewport = workspaceView === 'workspace' && activeMode === 'classroom'
   const isImmersiveClassroom =
@@ -418,6 +426,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const openWorkspaceHome = useCallback(() => {
     setWorkspaceView('workspace')
     if (subject === 'shu') {
+      setActiveMode('note')
       setShowWorkspaceLanding(true)
       setStoreResponse(null)
     }
@@ -898,7 +907,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
     setConversation([])
     setFollowup('')
-    setShowWorkspaceLanding(subject === 'shu')
+    if (subject === 'shu') {
+      setActiveMode('note')
+      setShowWorkspaceLanding(true)
+    } else {
+      setShowWorkspaceLanding(false)
+    }
     handledClassroomInteractionsRef.current.clear()
     store.reset()
     if (subject === 'wen') {
@@ -915,7 +929,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     const latestDoneTurn = [...nextConversation].reverse().find((turn) => turn.status === 'done' && turn.response)
     setStoreResponse(latestDoneTurn?.response ?? null)
     if (!nextConversation.length) {
-      setShowWorkspaceLanding(subject === 'shu')
+      if (subject === 'shu') {
+        setActiveMode('note')
+        setShowWorkspaceLanding(true)
+      } else {
+        setShowWorkspaceLanding(false)
+      }
       handledClassroomInteractionsRef.current.clear()
       store.reset()
       if (subject === 'wen') {
@@ -937,7 +956,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     }))
     setWorkspaceView('workspace')
     if (subject === 'shu') {
-      setShowWorkspaceLanding(mode === 'classroom')
+      setShowWorkspaceLanding(false)
       if (mode === 'classroom') {
         setStoreResponse(null)
       }
@@ -1160,8 +1179,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       <main className="workspace-app-shell workspace-app-shell-spatial min-h-screen p-2.5 text-[var(--text-primary)]">
         <div className="workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full items-center justify-center overflow-hidden rounded-[20px] border">
           <div className="rounded-[24px] border border-[var(--line-soft)] bg-[var(--surface-panel)] px-6 py-5 text-center shadow-[var(--shadow-soft)]">
-            <p className="workspace-kicker">{config.name}工作台</p>
-            <p className="mt-2 text-sm text-[var(--text-secondary)]">正在准备交互式学习空间...</p>
+            <p suppressHydrationWarning className="workspace-kicker">
+              {config.name}工作台
+            </p>
+            <p suppressHydrationWarning className="mt-2 text-sm text-[var(--text-secondary)]">
+              正在准备交互式学习空间...
+            </p>
           </div>
         </div>
       </main>
@@ -1263,6 +1286,24 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       <button
                         type="button"
                         onClick={() => {
+                          if (subject === 'shu' && workspaceView === 'workspace' && showWorkspaceLanding) {
+                            setShowWorkspaceLanding(false)
+                            if (activeMode === 'classroom') {
+                              openRecentWorkspaceSession()
+                              return
+                            }
+
+                            setStoreResponse(turn.response ?? latestCompletedTurn?.response ?? null)
+                            if (typeof window !== 'undefined') {
+                              window.requestAnimationFrame(() => {
+                                document
+                                  .getElementById(`turn-${turn.id}`)
+                                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                              })
+                            }
+                            return
+                          }
+
                           if (subject === 'shu' && activeMode === 'classroom' && workspaceView === 'workspace') {
                             openRecentWorkspaceSession()
                             return
@@ -1440,7 +1481,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
               {workspaceView === 'workspace' && activeMode === 'note' ? (
                 <div className="note-mode-pane mx-auto flex w-full max-w-[1360px] flex-col gap-6">
-                  {conversation.length ? (
+                  {conversation.length && !shouldShowWorkspaceLanding ? (
                     <div className="grid gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
                       <aside className="space-y-4 xl:sticky xl:top-0 xl:self-start">
                         {inlineModeSwitcher}
