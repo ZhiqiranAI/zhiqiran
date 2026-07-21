@@ -40,6 +40,10 @@ const DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
 const DEBUG_SESSION_ID = 'shu-classroom-overflow'
 const DEBUG_RUN_ID = 'post-fix'
 let canReportClassroomDebugEvent = true
+const SLIDER_DEBUG_SERVER_URL = 'http://127.0.0.1:7777/event'
+const SLIDER_DEBUG_SESSION_ID = 'slider-plot-sync'
+const SLIDER_DEBUG_RUN_ID = 'pre-fix'
+let canReportSliderDebugEvent = true
 
 type ClassroomStageProps = {
   response: StructuredResponse
@@ -80,6 +84,30 @@ function reportClassroomDebugEvent(payload: {
     }),
   }).catch(() => {
     canReportClassroomDebugEvent = false
+  })
+}
+
+function reportSliderDebugEvent(payload: {
+  hypothesisId: string
+  location: string
+  msg: string
+  data?: Record<string, unknown>
+}) {
+  if (!isDebugEnabled() || !canReportSliderDebugEvent) {
+    return
+  }
+
+  fetch(SLIDER_DEBUG_SERVER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      sessionId: SLIDER_DEBUG_SESSION_ID,
+      runId: SLIDER_DEBUG_RUN_ID,
+      ts: Date.now(),
+      ...payload,
+    }),
+  }).catch(() => {
+    canReportSliderDebugEvent = false
   })
 }
 
@@ -244,6 +272,26 @@ export function ClassroomStage(props: ClassroomStageProps) {
   useEffect(() => {
     setSliderValues(buildInitialSliderValues(currentStagePanels))
   }, [currentStage?.id, currentStagePanels])
+
+  useEffect(() => {
+    if (props.subject !== 'shu') {
+      return
+    }
+
+    // #region debug-point H2:classroom-slider-state
+    reportSliderDebugEvent({
+      hypothesisId: 'H2',
+      location: 'ClassroomStage.tsx:sliderValues',
+      msg: '[DEBUG] classroom slider values updated',
+      data: {
+        responseId: props.response.responseId,
+        stageId: currentStage?.id ?? null,
+        sliderValues,
+        stageItemKinds: currentStagePanels.map((item) => item.kind),
+      },
+    })
+    // #endregion
+  }, [currentStage?.id, currentStagePanels, props.response.responseId, props.subject, sliderValues])
 
   useEffect(() => {
     if (subtitleLines.length <= 1) {

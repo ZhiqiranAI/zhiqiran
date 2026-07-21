@@ -95,6 +95,87 @@ export async function createSseResponse(
   })
 }
 
+const GEOMETRY_POLYGON_KEYWORD_PATTERN = /菱形|平行四边形|四边形|梯形|矩形|正方形|多边形|风筝/
+const GEOMETRY_CIRCLE_KEYWORD_PATTERN = /圆|圆心|半径|直径|弦|弧|扇形/
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function expressionUsesVariable(expression: string, variableName: string) {
+  return new RegExp(`(^|[^A-Za-z0-9_])${escapeRegExp(variableName)}([^A-Za-z0-9_]|$)`).test(
+    expression,
+  )
+}
+
+type FunctionPlotterDefinition = FunctionPlotterContentItem['config']['functions'][number]
+type FunctionPlotterSliderBinding = FunctionPlotterContentItem['config']['linkedSliders'][number]
+
+function inferParameterizedFunctionTemplate(targetIds: string[]) {
+  const targetSet = new Set(targetIds)
+
+  if (targetSet.has('a') && targetSet.has('h') && targetSet.has('k')) {
+    return {
+      expr: 'a*(x-h)^2 + k',
+      label: 'f(x) = a(x-h)^2 + k',
+    }
+  }
+
+  if (targetSet.has('k') && targetSet.has('b')) {
+    return {
+      expr: 'k*x + b',
+      label: 'f(x) = kx + b',
+    }
+  }
+
+  if (targetSet.has('a') && targetSet.has('b') && targetSet.has('c')) {
+    return {
+      expr: 'a*x^2 + b*x + c',
+      label: 'f(x) = ax^2 + bx + c',
+    }
+  }
+
+  return null
+}
+
+export function repairFunctionPlotterExpressionsForLinkedSliders(
+  functions: FunctionPlotterDefinition[],
+  linkedSliders: FunctionPlotterSliderBinding[],
+): FunctionPlotterDefinition[] {
+  if (functions.length === 0 || linkedSliders.length === 0) {
+    return functions
+  }
+
+  const targetIds = Array.from(
+    new Set(linkedSliders.map((binding) => binding.targetId).filter(Boolean)),
+  )
+  if (targetIds.length === 0) {
+    return functions
+  }
+
+  const usesLinkedVariable = functions.some((definition) =>
+    targetIds.some((targetId) => expressionUsesVariable(definition.expr, targetId)),
+  )
+  if (usesLinkedVariable) {
+    return functions
+  }
+
+  const template = inferParameterizedFunctionTemplate(targetIds)
+  if (!template) {
+    return functions
+  }
+
+  return functions.map((definition, index) =>
+    index === 0
+      ? {
+          ...definition,
+          expr: template.expr,
+          label: template.label,
+        }
+      : definition,
+  )
+}
+
 async function createRealResponse(
   subject: Subject,
   input: AskStreamRequest | FollowupRequest,
@@ -272,7 +353,7 @@ function createSystemPrompt(
     {"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","type":"definition","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}},
     {"id":"string","kind":"function_plotter","title":"string","prompt":"string","config":{"functions":[{"id":"f","expr":"a*(x-h)^2+k","color":"#2563eb","lineWidth":3,"lineStyle":"solid","visible":true,"label":"f(x)"}],"xRange":[-6,6],"yRange":[-6,8],"showGrid":true,"showLegend":true,"showIntercepts":true,"showVertex":true,"showVertexCoordinates":true,"showAxisOfSymmetry":true,"showRoots":true,"showSamplePoints":false,"sampleDensity":12,"showDomainMask":false,"showRangeHint":true,"interactivePoints":[],"linkedSliders":[{"sliderId":"a","targetId":"a"},{"sliderId":"h","targetId":"h"},{"sliderId":"k","targetId":"k"}],"referenceLines":[],"shadedRegions":[],"comparison":null}},
     {"id":"string","kind":"parameter_slider_group","title":"string","prompt":"string","config":{"sliders":[{"id":"a","label":"参数 a","value":1,"hint":"调节开口方向和伸缩","locked":false},{"id":"h","label":"参数 h","value":0,"hint":"调节顶点横向位置","locked":false},{"id":"k","label":"参数 k","value":0,"hint":"调节顶点纵向位置","locked":false}],"min":-5,"max":5,"step":0.5,"defaultValue":0,"showValue":true,"formatValue":"0.0","layout":"horizontal","bindTargets":["f"]}},
-    {"id":"string","kind":"geometry_lab","title":"string","prompt":"string","variant":"triangle_lab","config":{"vertices":[{"x":-4,"y":-1},{"x":0,"y":4},{"x":4,"y":-1}],"showSideLengths":true,"showAngles":true,"showArea":true,"showPerimeter":true,"showAltitude":false,"showMedian":true,"showAngleBisector":false,"showCircumcenter":false,"showIncenter":true,"showCentroid":true,"showOrthocenter":false,"title":"string"}},
+    {"id":"string","kind":"geometry_lab","title":"string","prompt":"string","variant":"polygon_lab","config":{"polygonType":"quadrilateral","vertices":[{"x":-4,"y":0},{"x":0,"y":3},{"x":4,"y":0},{"x":0,"y":-3}],"showInteriorAngles":true,"showExteriorAngles":false,"showDiagonals":true,"showArea":true,"allowVertexDrag":true,"title":"string"}},
     {"id":"string","kind":"single_choice_question","title":"string","prompt":"string","definition":{"id":"string","type":"single_choice_question","stem":"string","question":"string","options":[{"id":"string","label":"A","text":"string"}],"correctOptionId":"string","shuffleOptions":false,"displayMode":"list","feedback":"string","maxAttempts":2}},
     {"id":"string","kind":"formula_input_question","title":"string","prompt":"string","definition":{"id":"string","type":"formula_input_question","stem":"string","expectedExpression":"string","equivalenceRules":["string"],"showStructureHint":true,"allowSymbolPalette":true,"maxAttempts":2}},
     {"id":"string","kind":"text","role":"verification","title":"string","content":"string"},
@@ -295,6 +376,7 @@ function createSystemPrompt(
 13. 当题目涉及参数变化、顶点平移、斜率截距、原函数与导函数对比、函数族观察时，如果 function_plotter 和 parameter_slider_group 都已启用，必须优先把它们组合使用；滑块不能孤立出现，必须明确绑定到图板中的表达式参数。
 14. 允许一个 stage 同时展示“原函数 + 导函数”“函数图像 + 顶点式/一般式说明”“图像 + 题目 + 知识卡”等组合。你要主动决定组件种类和数量，而不是把决定权交给前端。
 15. 组件支持 TeachingCommand / TeachingEvent 指令体系。虽然本轮只输出课堂 JSON，但你在选组件时要考虑它们后续可被高亮、比较、调参、提示、追踪与复盘。
+16. geometry_lab 必须按图形类型选对变体：三角形关系用 triangle_lab，圆相关用 circle_lab，菱形/矩形/平行四边形/梯形/一般四边形/多边形一律用 polygon_lab。不要把菱形示例写成 triangle_lab。
 16. 语言风格像老师，清晰、可执行、能推动课堂继续向前。
 ${classroomComponentSkillPrompt}
 `.trim()
@@ -2301,8 +2383,7 @@ function normalizeExternalContentItem(item: Record<string, unknown>): Record<str
   }
 
   if (type === 'geometry_lab') {
-    const variant =
-      item.variant === 'circle_lab' || item.variant === 'polygon_lab' ? item.variant : 'triangle_lab'
+    const variant = inferGeometryLabVariant(item)
     return {
       ...item,
       kind: 'geometry_lab',
@@ -3207,7 +3288,11 @@ function extractFunctionPlotterConfig(
     source.config && typeof source.config === 'object'
       ? (source.config as Record<string, unknown>)
       : source
-  const functions = toObjectArray(configSource.functions).map((definition, index) => ({
+  const linkedSliders = toObjectArray(configSource.linkedSliders).map((binding, index) => ({
+    sliderId: pickFirstString(binding.sliderId, binding.id) || `slider-${index + 1}`,
+    targetId: pickFirstString(binding.targetId, binding.functionId) || 'f',
+  }))
+  const parsedFunctions = toObjectArray(configSource.functions).map((definition, index) => ({
     id: pickFirstString(definition.id) || `f-${index + 1}`,
     expr: pickFirstString(definition.expr, definition.expression) || 'x^2',
     color: pickFirstString(definition.color) || ['#2563eb', '#d97706', '#059669'][index] || '#2563eb',
@@ -3220,22 +3305,27 @@ function extractFunctionPlotterConfig(
     visible: typeof definition.visible === 'boolean' ? definition.visible : true,
     label: pickFirstString(definition.label, definition.name),
   }))
+  const fallbackFunctions = repairFunctionPlotterExpressionsForLinkedSliders(
+    [
+      {
+        id: 'f-1',
+        expr: 'x^2 - 4*x + 3',
+        color: '#2563eb',
+        lineWidth: 3,
+        lineStyle: 'solid',
+        visible: true,
+        label: 'f(x)',
+      },
+    ],
+    linkedSliders,
+  )
+  const functions = repairFunctionPlotterExpressionsForLinkedSliders(
+    parsedFunctions.length > 0 ? parsedFunctions : fallbackFunctions,
+    linkedSliders,
+  )
 
   return {
-    functions:
-      functions.length > 0
-        ? functions
-        : [
-            {
-              id: 'f-1',
-              expr: 'x^2 - 4*x + 3',
-              color: '#2563eb',
-              lineWidth: 3,
-              lineStyle: 'solid',
-              visible: true,
-              label: 'f(x)',
-            },
-          ],
+    functions,
     xRange: extractNumericRange(configSource.xRange, [-6, 6]),
     yRange: extractNumericRange(configSource.yRange, [-6, 8]),
     showGrid: typeof configSource.showGrid === 'boolean' ? configSource.showGrid : true,
@@ -3266,10 +3356,7 @@ function extractFunctionPlotterConfig(
       color: pickFirstString(point.color),
       draggable: typeof point.draggable === 'boolean' ? point.draggable : true,
     })),
-    linkedSliders: toObjectArray(configSource.linkedSliders).map((binding, index) => ({
-      sliderId: pickFirstString(binding.sliderId, binding.id) || `slider-${index + 1}`,
-      targetId: pickFirstString(binding.targetId, binding.functionId) || 'f',
-    })),
+    linkedSliders,
     referenceLines: toObjectArray(configSource.referenceLines).map((line, index) => ({
       id: pickFirstString(line.id) || `line-${index + 1}`,
       functionId: pickFirstString(line.functionId) || 'f-1',
@@ -3345,6 +3432,59 @@ function ensureGeometryLabItem(item: GeometryLabContentItem): GeometryLabContent
     title: item.title || '几何实验',
     config: extractGeometryLabConfig(item as unknown as Record<string, unknown>, item.variant),
   }
+}
+
+export function inferGeometryLabVariant(source: Record<string, unknown>): GeometryLabContentItem['variant'] {
+  const configSource =
+    source.config && typeof source.config === 'object'
+      ? (source.config as Record<string, unknown>)
+      : source
+
+  const declaredVariant = pickFirstString(source.variant, configSource.variant)
+  if (declaredVariant === 'triangle_lab' || declaredVariant === 'circle_lab' || declaredVariant === 'polygon_lab') {
+    return declaredVariant
+  }
+
+  const combinedText = [
+    pickFirstString(source.title, source.name),
+    pickFirstString(source.prompt, source.description, source.summary),
+    pickFirstString(configSource.title),
+  ]
+    .filter(Boolean)
+    .join(' ')
+
+  if (
+    typeof configSource.radius === 'number' ||
+    extractUnknownObject(configSource.center) !== null ||
+    GEOMETRY_CIRCLE_KEYWORD_PATTERN.test(combinedText)
+  ) {
+    return 'circle_lab'
+  }
+
+  if (
+    configSource.polygonType === 'triangle' ||
+    configSource.polygonType === 'quadrilateral' ||
+    configSource.polygonType === 'pentagon' ||
+    configSource.polygonType === 'hexagon' ||
+    configSource.polygonType === 'custom'
+  ) {
+    return 'polygon_lab'
+  }
+
+  const vertices = extractUnknownObjectArray(configSource.vertices)
+  if (vertices.length >= 4) {
+    return 'polygon_lab'
+  }
+
+  if (vertices.length === 3) {
+    return 'triangle_lab'
+  }
+
+  if (GEOMETRY_POLYGON_KEYWORD_PATTERN.test(combinedText)) {
+    return 'polygon_lab'
+  }
+
+  return 'triangle_lab'
 }
 
 function extractGeometryLabConfig(
@@ -4459,7 +4599,7 @@ function buildClassroomComponentSkillPrompt(enabledComponents: NoteComponentType
     parameter_slider_group:
       'Skill: parameter_slider_group。用于参数连续变化、平移伸缩、原函数与导函数对比。触发时机：学生需要通过拖动参数理解规律；必须与 function_plotter 同 stage 联动出现。',
     geometry_lab:
-      'Skill: geometry_lab。用于几何构型观察、拖点验证、中心与辅助线关系。触发时机：题目核心依赖图形关系，而不是纯代数推导。',
+      'Skill: geometry_lab。用于几何构型观察、拖点验证、中心与辅助线关系。触发时机：题目核心依赖图形关系，而不是纯代数推导。三角形用 triangle_lab，圆用 circle_lab，菱形/矩形/平行四边形/梯形/多边形用 polygon_lab。',
     teaching_assist:
       'Skill: teaching_assist。用于知识卡、步骤条、提示收束。触发时机：当前 stage 有 2 个以上知识点，或需要把观察路径压缩成可回放提示。',
   }
@@ -4552,7 +4692,7 @@ function buildNoteModeComponentSchemas(
       case 'geometry_lab':
         return subject === 'shu'
           ? [
-              `{"id":"string","kind":"geometry_lab","title":"string","prompt":"string","variant":"triangle_lab","config":{"vertices":[{"x":-4,"y":-1},{"x":0,"y":4},{"x":4,"y":-1}],"showSideLengths":true,"showAngles":true,"showArea":true,"showPerimeter":true,"showAltitude":false,"showMedian":true,"showAngleBisector":false,"showCircumcenter":false,"showIncenter":true,"showCentroid":true,"showOrthocenter":false,"title":"string"}}`,
+              `{"id":"string","kind":"geometry_lab","title":"string","prompt":"string","variant":"polygon_lab","config":{"polygonType":"quadrilateral","vertices":[{"x":-4,"y":0},{"x":0,"y":3},{"x":4,"y":0},{"x":0,"y":-3}],"showInteriorAngles":true,"showExteriorAngles":false,"showDiagonals":true,"showArea":true,"allowVertexDrag":true,"title":"string"}}`,
             ]
           : []
       case 'teaching_assist':
@@ -4625,7 +4765,9 @@ function buildNoteModeComponentRules(
           : []
       case 'geometry_lab':
         return subject === 'shu'
-          ? ['已选择 geometry_lab。仅当题目本身涉及明显几何构型或性质观察时，再返回 1 个几何实验组件；不要勉强生成。']
+          ? [
+              '已选择 geometry_lab。仅当题目本身涉及明显几何构型或性质观察时，再返回 1 个几何实验组件；不要勉强生成。若题目是菱形、矩形、平行四边形、梯形或一般四边形，必须用 polygon_lab，不要退回 triangle_lab。',
+            ]
           : []
       case 'teaching_assist':
         return ['已选择 teaching_assist。若正文较长或方法点较多，可返回 1 个教学提示组件帮助收束；若正文已经足够清楚，则可以省略。']

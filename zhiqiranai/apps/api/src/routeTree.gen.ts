@@ -9,37 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LogoutRouteImport } from './routes/logout'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LoggedOutRouteImport } from './routes/logged-out'
-import { Route as CallbackRouteImport } from './routes/callback'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CallbackRouteImport } from './routes/callback'
+import { Route as LoggedOutRouteImport } from './routes/logged-out'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiZhiqiwenSessionsRouteImport } from './routes/api.zhiqiwen.sessions'
-import { Route as ApiZhiqishuSessionsRouteImport } from './routes/api.zhiqishu.sessions'
-import { Route as ApiUsersMeRouteImport } from './routes/api.users.me'
-import { Route as ApiUploadsImageRouteImport } from './routes/api.uploads.image'
-import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
-import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
-import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
-import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
 import { Route as ApiAuthCallbackRouteImport } from './routes/api.auth.callback'
-import { Route as ApiZhiqiwenAskStreamRouteImport } from './routes/api.zhiqiwen.ask.stream'
+import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
+import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiUploadsImageRouteImport } from './routes/api.uploads.image'
+import { Route as ApiUsersMeRouteImport } from './routes/api.users.me'
+import { Route as ApiZhiqishuSessionsRouteImport } from './routes/api.zhiqishu.sessions'
+import { Route as ApiZhiqiwenSessionsRouteImport } from './routes/api.zhiqiwen.sessions'
 import { Route as ApiZhiqishuAskStreamRouteImport } from './routes/api.zhiqishu.ask.stream'
+import { Route as ApiZhiqiwenAskStreamRouteImport } from './routes/api.zhiqiwen.ask.stream'
 
-const LogoutRoute = LogoutRouteImport.update({
-  id: '/logout',
-  path: '/logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoggedOutRoute = LoggedOutRouteImport.update({
-  id: '/logged-out',
-  path: '/logged-out',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CallbackRoute = CallbackRouteImport.update({
@@ -47,9 +37,19 @@ const CallbackRoute = CallbackRouteImport.update({
   path: '/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoggedOutRoute = LoggedOutRouteImport.update({
+  id: '/logged-out',
+  path: '/logged-out',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogoutRoute = LogoutRouteImport.update({
+  id: '/logout',
+  path: '/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -57,39 +57,9 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiZhiqiwenSessionsRoute = ApiZhiqiwenSessionsRouteImport.update({
-  id: '/api/zhiqiwen/sessions',
-  path: '/api/zhiqiwen/sessions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiZhiqishuSessionsRoute = ApiZhiqishuSessionsRouteImport.update({
-  id: '/api/zhiqishu/sessions',
-  path: '/api/zhiqishu/sessions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUsersMeRoute = ApiUsersMeRouteImport.update({
-  id: '/api/users/me',
-  path: '/api/users/me',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUploadsImageRoute = ApiUploadsImageRouteImport.update({
-  id: '/api/uploads/image',
-  path: '/api/uploads/image',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
-  id: '/api/auth/session',
-  path: '/api/auth/session',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
-  id: '/api/auth/refresh',
-  path: '/api/auth/refresh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
-  id: '/api/auth/logout',
-  path: '/api/auth/logout',
+const ApiAuthCallbackRoute = ApiAuthCallbackRouteImport.update({
+  id: '/api/auth/callback',
+  path: '/api/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
@@ -97,19 +67,49 @@ const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
   path: '/api/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthCallbackRoute = ApiAuthCallbackRouteImport.update({
-  id: '/api/auth/callback',
-  path: '/api/auth/callback',
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiZhiqiwenAskStreamRoute = ApiZhiqiwenAskStreamRouteImport.update({
-  id: '/api/zhiqiwen/ask/stream',
-  path: '/api/zhiqiwen/ask/stream',
+const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
+  id: '/api/auth/refresh',
+  path: '/api/auth/refresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadsImageRoute = ApiUploadsImageRouteImport.update({
+  id: '/api/uploads/image',
+  path: '/api/uploads/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersMeRoute = ApiUsersMeRouteImport.update({
+  id: '/api/users/me',
+  path: '/api/users/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqishuSessionsRoute = ApiZhiqishuSessionsRouteImport.update({
+  id: '/api/zhiqishu/sessions',
+  path: '/api/zhiqishu/sessions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqiwenSessionsRoute = ApiZhiqiwenSessionsRouteImport.update({
+  id: '/api/zhiqiwen/sessions',
+  path: '/api/zhiqiwen/sessions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiZhiqishuAskStreamRoute = ApiZhiqishuAskStreamRouteImport.update({
   id: '/api/zhiqishu/ask/stream',
   path: '/api/zhiqishu/ask/stream',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqiwenAskStreamRoute = ApiZhiqiwenAskStreamRouteImport.update({
+  id: '/api/zhiqiwen/ask/stream',
+  path: '/api/zhiqiwen/ask/stream',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -253,25 +253,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/logout': {
-      id: '/logout'
-      path: '/logout'
-      fullPath: '/logout'
-      preLoaderRoute: typeof LogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logged-out': {
-      id: '/logged-out'
-      path: '/logged-out'
-      fullPath: '/logged-out'
-      preLoaderRoute: typeof LoggedOutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/callback': {
@@ -281,11 +267,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/logged-out': {
+      id: '/logged-out'
+      path: '/logged-out'
+      fullPath: '/logged-out'
+      preLoaderRoute: typeof LoggedOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logout': {
+      id: '/logout'
+      path: '/logout'
+      fullPath: '/logout'
+      preLoaderRoute: typeof LogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -295,53 +295,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/zhiqiwen/sessions': {
-      id: '/api/zhiqiwen/sessions'
-      path: '/api/zhiqiwen/sessions'
-      fullPath: '/api/zhiqiwen/sessions'
-      preLoaderRoute: typeof ApiZhiqiwenSessionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/sessions': {
-      id: '/api/zhiqishu/sessions'
-      path: '/api/zhiqishu/sessions'
-      fullPath: '/api/zhiqishu/sessions'
-      preLoaderRoute: typeof ApiZhiqishuSessionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/users/me': {
-      id: '/api/users/me'
-      path: '/api/users/me'
-      fullPath: '/api/users/me'
-      preLoaderRoute: typeof ApiUsersMeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/uploads/image': {
-      id: '/api/uploads/image'
-      path: '/api/uploads/image'
-      fullPath: '/api/uploads/image'
-      preLoaderRoute: typeof ApiUploadsImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/session': {
-      id: '/api/auth/session'
-      path: '/api/auth/session'
-      fullPath: '/api/auth/session'
-      preLoaderRoute: typeof ApiAuthSessionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/refresh': {
-      id: '/api/auth/refresh'
-      path: '/api/auth/refresh'
-      fullPath: '/api/auth/refresh'
-      preLoaderRoute: typeof ApiAuthRefreshRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/logout': {
-      id: '/api/auth/logout'
-      path: '/api/auth/logout'
-      fullPath: '/api/auth/logout'
-      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+    '/api/auth/callback': {
+      id: '/api/auth/callback'
+      path: '/api/auth/callback'
+      fullPath: '/api/auth/callback'
+      preLoaderRoute: typeof ApiAuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/login': {
@@ -351,18 +309,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/callback': {
-      id: '/api/auth/callback'
-      path: '/api/auth/callback'
-      fullPath: '/api/auth/callback'
-      preLoaderRoute: typeof ApiAuthCallbackRouteImport
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/zhiqiwen/ask/stream': {
-      id: '/api/zhiqiwen/ask/stream'
-      path: '/api/zhiqiwen/ask/stream'
-      fullPath: '/api/zhiqiwen/ask/stream'
-      preLoaderRoute: typeof ApiZhiqiwenAskStreamRouteImport
+    '/api/auth/refresh': {
+      id: '/api/auth/refresh'
+      path: '/api/auth/refresh'
+      fullPath: '/api/auth/refresh'
+      preLoaderRoute: typeof ApiAuthRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/uploads/image': {
+      id: '/api/uploads/image'
+      path: '/api/uploads/image'
+      fullPath: '/api/uploads/image'
+      preLoaderRoute: typeof ApiUploadsImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/me': {
+      id: '/api/users/me'
+      path: '/api/users/me'
+      fullPath: '/api/users/me'
+      preLoaderRoute: typeof ApiUsersMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/sessions': {
+      id: '/api/zhiqishu/sessions'
+      path: '/api/zhiqishu/sessions'
+      fullPath: '/api/zhiqishu/sessions'
+      preLoaderRoute: typeof ApiZhiqishuSessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqiwen/sessions': {
+      id: '/api/zhiqiwen/sessions'
+      path: '/api/zhiqiwen/sessions'
+      fullPath: '/api/zhiqiwen/sessions'
+      preLoaderRoute: typeof ApiZhiqiwenSessionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/zhiqishu/ask/stream': {
@@ -370,6 +363,13 @@ declare module '@tanstack/react-router' {
       path: '/api/zhiqishu/ask/stream'
       fullPath: '/api/zhiqishu/ask/stream'
       preLoaderRoute: typeof ApiZhiqishuAskStreamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqiwen/ask/stream': {
+      id: '/api/zhiqiwen/ask/stream'
+      path: '/api/zhiqiwen/ask/stream'
+      fullPath: '/api/zhiqiwen/ask/stream'
+      preLoaderRoute: typeof ApiZhiqiwenAskStreamRouteImport
       parentRoute: typeof rootRouteImport
     }
   }

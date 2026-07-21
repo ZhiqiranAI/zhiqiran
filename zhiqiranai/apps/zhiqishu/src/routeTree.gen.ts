@@ -9,42 +9,42 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AppIndexRouteImport } from './routes/app.index'
-import { Route as ShareIdRouteImport } from './routes/share.$id'
-import { Route as AppResourcesRouteImport } from './routes/app.resources'
-import { Route as AppQuestionsRouteImport } from './routes/app.questions'
-import { Route as AppAdminRouteImport } from './routes/app.admin'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as _tsdConsolePipeRouteImport } from './routes/__tsd.console-pipe'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAdminRouteImport } from './routes/app.admin'
+import { Route as AppQuestionsRouteImport } from './routes/app.questions'
+import { Route as AppResourcesRouteImport } from './routes/app.resources'
+import { Route as ShareIdRouteImport } from './routes/share.$id'
+import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiUploadsImageRouteImport } from './routes/api.uploads.image'
+import { Route as ApiUsersMeRouteImport } from './routes/api.users.me'
+import { Route as ApiZhiqishuExportsRouteImport } from './routes/api.zhiqishu.exports'
+import { Route as ApiZhiqishuFollowupRouteImport } from './routes/api.zhiqishu.followup'
+import { Route as ApiZhiqishuResourcesRouteImport } from './routes/api.zhiqishu.resources'
+import { Route as ApiZhiqishuSessionsRouteImport } from './routes/api.zhiqishu.sessions'
 import { Route as AppSessionsIndexRouteImport } from './routes/app.sessions.index'
 import { Route as AppSessionsSessionIdRouteImport } from './routes/app.sessions.$sessionId'
-import { Route as ApiZhiqishuSessionsRouteImport } from './routes/api.zhiqishu.sessions'
-import { Route as ApiZhiqishuResourcesRouteImport } from './routes/api.zhiqishu.resources'
-import { Route as ApiZhiqishuFollowupRouteImport } from './routes/api.zhiqishu.followup'
-import { Route as ApiZhiqishuExportsRouteImport } from './routes/api.zhiqishu.exports'
-import { Route as ApiUsersMeRouteImport } from './routes/api.users.me'
-import { Route as ApiUploadsImageRouteImport } from './routes/api.uploads.image'
-import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
-import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
-import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
-import { Route as ApiZhiqishuShareIdRouteImport } from './routes/api.zhiqishu.share.$id'
-import { Route as ApiZhiqishuSessionsIdRouteImport } from './routes/api.zhiqishu.sessions.$id'
-import { Route as ApiZhiqishuAskStreamRouteImport } from './routes/api.zhiqishu.ask.stream'
-import { Route as ApiZhiqishuAnimationsTemplatesRouteImport } from './routes/api.zhiqishu.animations.templates'
-import { Route as ApiZhiqishuAnimationsJobsRouteImport } from './routes/api.zhiqishu.animations.jobs'
-import { Route as ApiAdminZhiqishuTemplatesRouteImport } from './routes/api.admin.zhiqishu.templates'
-import { Route as ApiAdminZhiqishuMetricsRouteImport } from './routes/api.admin.zhiqishu.metrics'
-import { Route as ApiAdminZhiqishuJobsRouteImport } from './routes/api.admin.zhiqishu.jobs'
 import { Route as ApiAdminZhiqishuAuditLogsRouteImport } from './routes/api.admin.zhiqishu.audit-logs'
-import { Route as ApiZhiqishuSessionsIdImagesRouteImport } from './routes/api.zhiqishu.sessions.$id.images'
-import { Route as ApiZhiqishuExportsIdFileRouteImport } from './routes/api.zhiqishu.exports.$id.file'
+import { Route as ApiAdminZhiqishuJobsRouteImport } from './routes/api.admin.zhiqishu.jobs'
+import { Route as ApiAdminZhiqishuMetricsRouteImport } from './routes/api.admin.zhiqishu.metrics'
+import { Route as ApiAdminZhiqishuTemplatesRouteImport } from './routes/api.admin.zhiqishu.templates'
+import { Route as ApiZhiqishuAnimationsJobsRouteImport } from './routes/api.zhiqishu.animations.jobs'
+import { Route as ApiZhiqishuAnimationsTemplatesRouteImport } from './routes/api.zhiqishu.animations.templates'
+import { Route as ApiZhiqishuAskStreamRouteImport } from './routes/api.zhiqishu.ask.stream'
+import { Route as ApiZhiqishuSessionsIdRouteImport } from './routes/api.zhiqishu.sessions.$id'
+import { Route as ApiZhiqishuShareIdRouteImport } from './routes/api.zhiqishu.share.$id'
 import { Route as ApiZhiqishuAnimationsJobsIdRouteImport } from './routes/api.zhiqishu.animations.jobs.$id'
+import { Route as ApiZhiqishuExportsIdFileRouteImport } from './routes/api.zhiqishu.exports.$id.file'
+import { Route as ApiZhiqishuSessionsIdImagesRouteImport } from './routes/api.zhiqishu.sessions.$id.images'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
@@ -52,9 +52,14 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const _tsdConsolePipeRoute = _tsdConsolePipeRouteImport.update({
+  id: '/__tsd/console-pipe',
+  path: '/console-pipe',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -62,14 +67,9 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const ShareIdRoute = ShareIdRouteImport.update({
-  id: '/share/$id',
-  path: '/share/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppResourcesRoute = AppResourcesRouteImport.update({
-  id: '/resources',
-  path: '/resources',
+const AppAdminRoute = AppAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => AppRoute,
 } as any)
 const AppQuestionsRoute = AppQuestionsRouteImport.update({
@@ -77,14 +77,59 @@ const AppQuestionsRoute = AppQuestionsRouteImport.update({
   path: '/questions',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAdminRoute = AppAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const AppResourcesRoute = AppResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
   getParentRoute: () => AppRoute,
 } as any)
-const _tsdConsolePipeRoute = _tsdConsolePipeRouteImport.update({
-  id: '/__tsd/console-pipe',
-  path: '/console-pipe',
+const ShareIdRoute = ShareIdRouteImport.update({
+  id: '/share/$id',
+  path: '/share/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadsImageRoute = ApiUploadsImageRouteImport.update({
+  id: '/api/uploads/image',
+  path: '/api/uploads/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersMeRoute = ApiUsersMeRouteImport.update({
+  id: '/api/users/me',
+  path: '/api/users/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqishuExportsRoute = ApiZhiqishuExportsRouteImport.update({
+  id: '/api/zhiqishu/exports',
+  path: '/api/zhiqishu/exports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqishuFollowupRoute = ApiZhiqishuFollowupRouteImport.update({
+  id: '/api/zhiqishu/followup',
+  path: '/api/zhiqishu/followup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqishuResourcesRoute = ApiZhiqishuResourcesRouteImport.update({
+  id: '/api/zhiqishu/resources',
+  path: '/api/zhiqishu/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiZhiqishuSessionsRoute = ApiZhiqishuSessionsRouteImport.update({
+  id: '/api/zhiqishu/sessions',
+  path: '/api/zhiqishu/sessions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppSessionsIndexRoute = AppSessionsIndexRouteImport.update({
@@ -97,70 +142,26 @@ const AppSessionsSessionIdRoute = AppSessionsSessionIdRouteImport.update({
   path: '/sessions/$sessionId',
   getParentRoute: () => AppRoute,
 } as any)
-const ApiZhiqishuSessionsRoute = ApiZhiqishuSessionsRouteImport.update({
-  id: '/api/zhiqishu/sessions',
-  path: '/api/zhiqishu/sessions',
+const ApiAdminZhiqishuAuditLogsRoute =
+  ApiAdminZhiqishuAuditLogsRouteImport.update({
+    id: '/api/admin/zhiqishu/audit-logs',
+    path: '/api/admin/zhiqishu/audit-logs',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAdminZhiqishuJobsRoute = ApiAdminZhiqishuJobsRouteImport.update({
+  id: '/api/admin/zhiqishu/jobs',
+  path: '/api/admin/zhiqishu/jobs',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiZhiqishuResourcesRoute = ApiZhiqishuResourcesRouteImport.update({
-  id: '/api/zhiqishu/resources',
-  path: '/api/zhiqishu/resources',
+const ApiAdminZhiqishuMetricsRoute = ApiAdminZhiqishuMetricsRouteImport.update({
+  id: '/api/admin/zhiqishu/metrics',
+  path: '/api/admin/zhiqishu/metrics',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiZhiqishuFollowupRoute = ApiZhiqishuFollowupRouteImport.update({
-  id: '/api/zhiqishu/followup',
-  path: '/api/zhiqishu/followup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiZhiqishuExportsRoute = ApiZhiqishuExportsRouteImport.update({
-  id: '/api/zhiqishu/exports',
-  path: '/api/zhiqishu/exports',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUsersMeRoute = ApiUsersMeRouteImport.update({
-  id: '/api/users/me',
-  path: '/api/users/me',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiUploadsImageRoute = ApiUploadsImageRouteImport.update({
-  id: '/api/uploads/image',
-  path: '/api/uploads/image',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
-  id: '/api/auth/session',
-  path: '/api/auth/session',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
-  id: '/api/auth/logout',
-  path: '/api/auth/logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
-  id: '/api/auth/login',
-  path: '/api/auth/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiZhiqishuShareIdRoute = ApiZhiqishuShareIdRouteImport.update({
-  id: '/api/zhiqishu/share/$id',
-  path: '/api/zhiqishu/share/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiZhiqishuSessionsIdRoute = ApiZhiqishuSessionsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ApiZhiqishuSessionsRoute,
-} as any)
-const ApiZhiqishuAskStreamRoute = ApiZhiqishuAskStreamRouteImport.update({
-  id: '/api/zhiqishu/ask/stream',
-  path: '/api/zhiqishu/ask/stream',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiZhiqishuAnimationsTemplatesRoute =
-  ApiZhiqishuAnimationsTemplatesRouteImport.update({
-    id: '/api/zhiqishu/animations/templates',
-    path: '/api/zhiqishu/animations/templates',
+const ApiAdminZhiqishuTemplatesRoute =
+  ApiAdminZhiqishuTemplatesRouteImport.update({
+    id: '/api/admin/zhiqishu/templates',
+    path: '/api/admin/zhiqishu/templates',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiZhiqishuAnimationsJobsRoute =
@@ -169,33 +170,32 @@ const ApiZhiqishuAnimationsJobsRoute =
     path: '/api/zhiqishu/animations/jobs',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiAdminZhiqishuTemplatesRoute =
-  ApiAdminZhiqishuTemplatesRouteImport.update({
-    id: '/api/admin/zhiqishu/templates',
-    path: '/api/admin/zhiqishu/templates',
+const ApiZhiqishuAnimationsTemplatesRoute =
+  ApiZhiqishuAnimationsTemplatesRouteImport.update({
+    id: '/api/zhiqishu/animations/templates',
+    path: '/api/zhiqishu/animations/templates',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiAdminZhiqishuMetricsRoute = ApiAdminZhiqishuMetricsRouteImport.update({
-  id: '/api/admin/zhiqishu/metrics',
-  path: '/api/admin/zhiqishu/metrics',
+const ApiZhiqishuAskStreamRoute = ApiZhiqishuAskStreamRouteImport.update({
+  id: '/api/zhiqishu/ask/stream',
+  path: '/api/zhiqishu/ask/stream',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAdminZhiqishuJobsRoute = ApiAdminZhiqishuJobsRouteImport.update({
-  id: '/api/admin/zhiqishu/jobs',
-  path: '/api/admin/zhiqishu/jobs',
+const ApiZhiqishuSessionsIdRoute = ApiZhiqishuSessionsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiZhiqishuSessionsRoute,
+} as any)
+const ApiZhiqishuShareIdRoute = ApiZhiqishuShareIdRouteImport.update({
+  id: '/api/zhiqishu/share/$id',
+  path: '/api/zhiqishu/share/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAdminZhiqishuAuditLogsRoute =
-  ApiAdminZhiqishuAuditLogsRouteImport.update({
-    id: '/api/admin/zhiqishu/audit-logs',
-    path: '/api/admin/zhiqishu/audit-logs',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiZhiqishuSessionsIdImagesRoute =
-  ApiZhiqishuSessionsIdImagesRouteImport.update({
-    id: '/images',
-    path: '/images',
-    getParentRoute: () => ApiZhiqishuSessionsIdRoute,
+const ApiZhiqishuAnimationsJobsIdRoute =
+  ApiZhiqishuAnimationsJobsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => ApiZhiqishuAnimationsJobsRoute,
   } as any)
 const ApiZhiqishuExportsIdFileRoute =
   ApiZhiqishuExportsIdFileRouteImport.update({
@@ -203,11 +203,11 @@ const ApiZhiqishuExportsIdFileRoute =
     path: '/$id/file',
     getParentRoute: () => ApiZhiqishuExportsRoute,
   } as any)
-const ApiZhiqishuAnimationsJobsIdRoute =
-  ApiZhiqishuAnimationsJobsIdRouteImport.update({
-    id: '/$id',
-    path: '/$id',
-    getParentRoute: () => ApiZhiqishuAnimationsJobsRoute,
+const ApiZhiqishuSessionsIdImagesRoute =
+  ApiZhiqishuSessionsIdImagesRouteImport.update({
+    id: '/images',
+    path: '/images',
+    getParentRoute: () => ApiZhiqishuSessionsIdRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -443,11 +443,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app': {
@@ -457,11 +457,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/__tsd/console-pipe': {
+      id: '/__tsd/console-pipe'
+      path: '/console-pipe'
+      fullPath: '/console-pipe'
+      preLoaderRoute: typeof _tsdConsolePipeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -471,18 +478,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/share/$id': {
-      id: '/share/$id'
-      path: '/share/$id'
-      fullPath: '/share/$id'
-      preLoaderRoute: typeof ShareIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app/resources': {
-      id: '/app/resources'
-      path: '/resources'
-      fullPath: '/app/resources'
-      preLoaderRoute: typeof AppResourcesRouteImport
+    '/app/admin': {
+      id: '/app/admin'
+      path: '/admin'
+      fullPath: '/app/admin'
+      preLoaderRoute: typeof AppAdminRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/questions': {
@@ -492,18 +492,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppQuestionsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/admin': {
-      id: '/app/admin'
-      path: '/admin'
-      fullPath: '/app/admin'
-      preLoaderRoute: typeof AppAdminRouteImport
+    '/app/resources': {
+      id: '/app/resources'
+      path: '/resources'
+      fullPath: '/app/resources'
+      preLoaderRoute: typeof AppResourcesRouteImport
       parentRoute: typeof AppRoute
     }
-    '/__tsd/console-pipe': {
-      id: '/__tsd/console-pipe'
-      path: '/console-pipe'
-      fullPath: '/console-pipe'
-      preLoaderRoute: typeof _tsdConsolePipeRouteImport
+    '/share/$id': {
+      id: '/share/$id'
+      path: '/share/$id'
+      fullPath: '/share/$id'
+      preLoaderRoute: typeof ShareIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/uploads/image': {
+      id: '/api/uploads/image'
+      path: '/api/uploads/image'
+      fullPath: '/api/uploads/image'
+      preLoaderRoute: typeof ApiUploadsImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/me': {
+      id: '/api/users/me'
+      path: '/api/users/me'
+      fullPath: '/api/users/me'
+      preLoaderRoute: typeof ApiUsersMeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/exports': {
+      id: '/api/zhiqishu/exports'
+      path: '/api/zhiqishu/exports'
+      fullPath: '/api/zhiqishu/exports'
+      preLoaderRoute: typeof ApiZhiqishuExportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/followup': {
+      id: '/api/zhiqishu/followup'
+      path: '/api/zhiqishu/followup'
+      fullPath: '/api/zhiqishu/followup'
+      preLoaderRoute: typeof ApiZhiqishuFollowupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/resources': {
+      id: '/api/zhiqishu/resources'
+      path: '/api/zhiqishu/resources'
+      fullPath: '/api/zhiqishu/resources'
+      preLoaderRoute: typeof ApiZhiqishuResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/sessions': {
+      id: '/api/zhiqishu/sessions'
+      path: '/api/zhiqishu/sessions'
+      fullPath: '/api/zhiqishu/sessions'
+      preLoaderRoute: typeof ApiZhiqishuSessionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/sessions/': {
@@ -520,116 +583,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSessionsSessionIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/api/zhiqishu/sessions': {
-      id: '/api/zhiqishu/sessions'
-      path: '/api/zhiqishu/sessions'
-      fullPath: '/api/zhiqishu/sessions'
-      preLoaderRoute: typeof ApiZhiqishuSessionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/resources': {
-      id: '/api/zhiqishu/resources'
-      path: '/api/zhiqishu/resources'
-      fullPath: '/api/zhiqishu/resources'
-      preLoaderRoute: typeof ApiZhiqishuResourcesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/followup': {
-      id: '/api/zhiqishu/followup'
-      path: '/api/zhiqishu/followup'
-      fullPath: '/api/zhiqishu/followup'
-      preLoaderRoute: typeof ApiZhiqishuFollowupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/exports': {
-      id: '/api/zhiqishu/exports'
-      path: '/api/zhiqishu/exports'
-      fullPath: '/api/zhiqishu/exports'
-      preLoaderRoute: typeof ApiZhiqishuExportsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/users/me': {
-      id: '/api/users/me'
-      path: '/api/users/me'
-      fullPath: '/api/users/me'
-      preLoaderRoute: typeof ApiUsersMeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/uploads/image': {
-      id: '/api/uploads/image'
-      path: '/api/uploads/image'
-      fullPath: '/api/uploads/image'
-      preLoaderRoute: typeof ApiUploadsImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/session': {
-      id: '/api/auth/session'
-      path: '/api/auth/session'
-      fullPath: '/api/auth/session'
-      preLoaderRoute: typeof ApiAuthSessionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/logout': {
-      id: '/api/auth/logout'
-      path: '/api/auth/logout'
-      fullPath: '/api/auth/logout'
-      preLoaderRoute: typeof ApiAuthLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/login': {
-      id: '/api/auth/login'
-      path: '/api/auth/login'
-      fullPath: '/api/auth/login'
-      preLoaderRoute: typeof ApiAuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/share/$id': {
-      id: '/api/zhiqishu/share/$id'
-      path: '/api/zhiqishu/share/$id'
-      fullPath: '/api/zhiqishu/share/$id'
-      preLoaderRoute: typeof ApiZhiqishuShareIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/sessions/$id': {
-      id: '/api/zhiqishu/sessions/$id'
-      path: '/$id'
-      fullPath: '/api/zhiqishu/sessions/$id'
-      preLoaderRoute: typeof ApiZhiqishuSessionsIdRouteImport
-      parentRoute: typeof ApiZhiqishuSessionsRoute
-    }
-    '/api/zhiqishu/ask/stream': {
-      id: '/api/zhiqishu/ask/stream'
-      path: '/api/zhiqishu/ask/stream'
-      fullPath: '/api/zhiqishu/ask/stream'
-      preLoaderRoute: typeof ApiZhiqishuAskStreamRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/animations/templates': {
-      id: '/api/zhiqishu/animations/templates'
-      path: '/api/zhiqishu/animations/templates'
-      fullPath: '/api/zhiqishu/animations/templates'
-      preLoaderRoute: typeof ApiZhiqishuAnimationsTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/zhiqishu/animations/jobs': {
-      id: '/api/zhiqishu/animations/jobs'
-      path: '/api/zhiqishu/animations/jobs'
-      fullPath: '/api/zhiqishu/animations/jobs'
-      preLoaderRoute: typeof ApiZhiqishuAnimationsJobsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/admin/zhiqishu/templates': {
-      id: '/api/admin/zhiqishu/templates'
-      path: '/api/admin/zhiqishu/templates'
-      fullPath: '/api/admin/zhiqishu/templates'
-      preLoaderRoute: typeof ApiAdminZhiqishuTemplatesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/admin/zhiqishu/metrics': {
-      id: '/api/admin/zhiqishu/metrics'
-      path: '/api/admin/zhiqishu/metrics'
-      fullPath: '/api/admin/zhiqishu/metrics'
-      preLoaderRoute: typeof ApiAdminZhiqishuMetricsRouteImport
+    '/api/admin/zhiqishu/audit-logs': {
+      id: '/api/admin/zhiqishu/audit-logs'
+      path: '/api/admin/zhiqishu/audit-logs'
+      fullPath: '/api/admin/zhiqishu/audit-logs'
+      preLoaderRoute: typeof ApiAdminZhiqishuAuditLogsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/zhiqishu/jobs': {
@@ -639,19 +597,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAdminZhiqishuJobsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/admin/zhiqishu/audit-logs': {
-      id: '/api/admin/zhiqishu/audit-logs'
-      path: '/api/admin/zhiqishu/audit-logs'
-      fullPath: '/api/admin/zhiqishu/audit-logs'
-      preLoaderRoute: typeof ApiAdminZhiqishuAuditLogsRouteImport
+    '/api/admin/zhiqishu/metrics': {
+      id: '/api/admin/zhiqishu/metrics'
+      path: '/api/admin/zhiqishu/metrics'
+      fullPath: '/api/admin/zhiqishu/metrics'
+      preLoaderRoute: typeof ApiAdminZhiqishuMetricsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/zhiqishu/sessions/$id/images': {
-      id: '/api/zhiqishu/sessions/$id/images'
-      path: '/images'
-      fullPath: '/api/zhiqishu/sessions/$id/images'
-      preLoaderRoute: typeof ApiZhiqishuSessionsIdImagesRouteImport
-      parentRoute: typeof ApiZhiqishuSessionsIdRoute
+    '/api/admin/zhiqishu/templates': {
+      id: '/api/admin/zhiqishu/templates'
+      path: '/api/admin/zhiqishu/templates'
+      fullPath: '/api/admin/zhiqishu/templates'
+      preLoaderRoute: typeof ApiAdminZhiqishuTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/animations/jobs': {
+      id: '/api/zhiqishu/animations/jobs'
+      path: '/api/zhiqishu/animations/jobs'
+      fullPath: '/api/zhiqishu/animations/jobs'
+      preLoaderRoute: typeof ApiZhiqishuAnimationsJobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/animations/templates': {
+      id: '/api/zhiqishu/animations/templates'
+      path: '/api/zhiqishu/animations/templates'
+      fullPath: '/api/zhiqishu/animations/templates'
+      preLoaderRoute: typeof ApiZhiqishuAnimationsTemplatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/ask/stream': {
+      id: '/api/zhiqishu/ask/stream'
+      path: '/api/zhiqishu/ask/stream'
+      fullPath: '/api/zhiqishu/ask/stream'
+      preLoaderRoute: typeof ApiZhiqishuAskStreamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/sessions/$id': {
+      id: '/api/zhiqishu/sessions/$id'
+      path: '/$id'
+      fullPath: '/api/zhiqishu/sessions/$id'
+      preLoaderRoute: typeof ApiZhiqishuSessionsIdRouteImport
+      parentRoute: typeof ApiZhiqishuSessionsRoute
+    }
+    '/api/zhiqishu/share/$id': {
+      id: '/api/zhiqishu/share/$id'
+      path: '/api/zhiqishu/share/$id'
+      fullPath: '/api/zhiqishu/share/$id'
+      preLoaderRoute: typeof ApiZhiqishuShareIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/zhiqishu/animations/jobs/$id': {
+      id: '/api/zhiqishu/animations/jobs/$id'
+      path: '/$id'
+      fullPath: '/api/zhiqishu/animations/jobs/$id'
+      preLoaderRoute: typeof ApiZhiqishuAnimationsJobsIdRouteImport
+      parentRoute: typeof ApiZhiqishuAnimationsJobsRoute
     }
     '/api/zhiqishu/exports/$id/file': {
       id: '/api/zhiqishu/exports/$id/file'
@@ -660,12 +660,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiZhiqishuExportsIdFileRouteImport
       parentRoute: typeof ApiZhiqishuExportsRoute
     }
-    '/api/zhiqishu/animations/jobs/$id': {
-      id: '/api/zhiqishu/animations/jobs/$id'
-      path: '/$id'
-      fullPath: '/api/zhiqishu/animations/jobs/$id'
-      preLoaderRoute: typeof ApiZhiqishuAnimationsJobsIdRouteImport
-      parentRoute: typeof ApiZhiqishuAnimationsJobsRoute
+    '/api/zhiqishu/sessions/$id/images': {
+      id: '/api/zhiqishu/sessions/$id/images'
+      path: '/images'
+      fullPath: '/api/zhiqishu/sessions/$id/images'
+      preLoaderRoute: typeof ApiZhiqishuSessionsIdImagesRouteImport
+      parentRoute: typeof ApiZhiqishuSessionsIdRoute
     }
   }
 }

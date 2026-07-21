@@ -9,49 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as LogoutRouteImport } from './routes/logout'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LoggedOutRouteImport } from './routes/logged-out'
-import { Route as CallbackRouteImport } from './routes/callback'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as Oauth2UserinfoRouteImport } from './routes/oauth2.userinfo'
-import { Route as Oauth2TokenRouteImport } from './routes/oauth2.token'
-import { Route as Oauth2RevokeRouteImport } from './routes/oauth2.revoke'
-import { Route as Oauth2JwksRouteImport } from './routes/oauth2.jwks'
-import { Route as Oauth2IntrospectRouteImport } from './routes/oauth2.introspect'
-import { Route as Oauth2EndSessionRouteImport } from './routes/oauth2.end-session'
-import { Route as Oauth2AuthorizeRouteImport } from './routes/oauth2.authorize'
+import { Route as CallbackRouteImport } from './routes/callback'
+import { Route as LoggedOutRouteImport } from './routes/logged-out'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LogoutRouteImport } from './routes/logout'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiUsersMeRouteImport } from './routes/api.users.me'
-import { Route as ApiUploadsImageRouteImport } from './routes/api.uploads.image'
-import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
-import { Route as ApiAuthRegisterRouteImport } from './routes/api.auth.register'
-import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
-import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
-import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
-import { Route as ApiAuthCallbackRouteImport } from './routes/api.auth.callback'
+import { Route as Oauth2AuthorizeRouteImport } from './routes/oauth2.authorize'
+import { Route as Oauth2EndSessionRouteImport } from './routes/oauth2.end-session'
+import { Route as Oauth2IntrospectRouteImport } from './routes/oauth2.introspect'
+import { Route as Oauth2JwksRouteImport } from './routes/oauth2.jwks'
+import { Route as Oauth2RevokeRouteImport } from './routes/oauth2.revoke'
+import { Route as Oauth2TokenRouteImport } from './routes/oauth2.token'
+import { Route as Oauth2UserinfoRouteImport } from './routes/oauth2.userinfo'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
+import { Route as ApiAuthCallbackRouteImport } from './routes/api.auth.callback'
+import { Route as ApiAuthLoginRouteImport } from './routes/api.auth.login'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
+import { Route as ApiAuthRegisterRouteImport } from './routes/api.auth.register'
+import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiUploadsImageRouteImport } from './routes/api.uploads.image'
+import { Route as ApiUsersMeRouteImport } from './routes/api.users.me'
 import { Route as ApiAuthSmsSendRouteImport } from './routes/api.auth.sms.send'
 
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LogoutRoute = LogoutRouteImport.update({
-  id: '/logout',
-  path: '/logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoggedOutRoute = LoggedOutRouteImport.update({
-  id: '/logged-out',
-  path: '/logged-out',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CallbackRoute = CallbackRouteImport.update({
@@ -59,44 +44,24 @@ const CallbackRoute = CallbackRouteImport.update({
   path: '/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoggedOutRoute = LoggedOutRouteImport.update({
+  id: '/logged-out',
+  path: '/logged-out',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Oauth2UserinfoRoute = Oauth2UserinfoRouteImport.update({
-  id: '/oauth2/userinfo',
-  path: '/oauth2/userinfo',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Oauth2TokenRoute = Oauth2TokenRouteImport.update({
-  id: '/oauth2/token',
-  path: '/oauth2/token',
+const LogoutRoute = LogoutRouteImport.update({
+  id: '/logout',
+  path: '/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Oauth2RevokeRoute = Oauth2RevokeRouteImport.update({
-  id: '/oauth2/revoke',
-  path: '/oauth2/revoke',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Oauth2JwksRoute = Oauth2JwksRouteImport.update({
-  id: '/oauth2/jwks',
-  path: '/oauth2/jwks',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Oauth2IntrospectRoute = Oauth2IntrospectRouteImport.update({
-  id: '/oauth2/introspect',
-  path: '/oauth2/introspect',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Oauth2EndSessionRoute = Oauth2EndSessionRouteImport.update({
-  id: '/oauth2/end-session',
-  path: '/oauth2/end-session',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Oauth2AuthorizeRoute = Oauth2AuthorizeRouteImport.update({
-  id: '/oauth2/authorize',
-  path: '/oauth2/authorize',
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -104,39 +69,44 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiUsersMeRoute = ApiUsersMeRouteImport.update({
-  id: '/api/users/me',
-  path: '/api/users/me',
+const Oauth2AuthorizeRoute = Oauth2AuthorizeRouteImport.update({
+  id: '/oauth2/authorize',
+  path: '/oauth2/authorize',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiUploadsImageRoute = ApiUploadsImageRouteImport.update({
-  id: '/api/uploads/image',
-  path: '/api/uploads/image',
+const Oauth2EndSessionRoute = Oauth2EndSessionRouteImport.update({
+  id: '/oauth2/end-session',
+  path: '/oauth2/end-session',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
-  id: '/api/auth/session',
-  path: '/api/auth/session',
+const Oauth2IntrospectRoute = Oauth2IntrospectRouteImport.update({
+  id: '/oauth2/introspect',
+  path: '/oauth2/introspect',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthRegisterRoute = ApiAuthRegisterRouteImport.update({
-  id: '/api/auth/register',
-  path: '/api/auth/register',
+const Oauth2JwksRoute = Oauth2JwksRouteImport.update({
+  id: '/oauth2/jwks',
+  path: '/oauth2/jwks',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
-  id: '/api/auth/refresh',
-  path: '/api/auth/refresh',
+const Oauth2RevokeRoute = Oauth2RevokeRouteImport.update({
+  id: '/oauth2/revoke',
+  path: '/oauth2/revoke',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
-  id: '/api/auth/logout',
-  path: '/api/auth/logout',
+const Oauth2TokenRoute = Oauth2TokenRouteImport.update({
+  id: '/oauth2/token',
+  path: '/oauth2/token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
-  id: '/api/auth/login',
-  path: '/api/auth/login',
+const Oauth2UserinfoRoute = Oauth2UserinfoRouteImport.update({
+  id: '/oauth2/userinfo',
+  path: '/oauth2/userinfo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthCallbackRoute = ApiAuthCallbackRouteImport.update({
@@ -144,9 +114,39 @@ const ApiAuthCallbackRoute = ApiAuthCallbackRouteImport.update({
   path: '/api/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ApiAuthLoginRoute = ApiAuthLoginRouteImport.update({
+  id: '/api/auth/login',
+  path: '/api/auth/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
+  id: '/api/auth/refresh',
+  path: '/api/auth/refresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRegisterRoute = ApiAuthRegisterRouteImport.update({
+  id: '/api/auth/register',
+  path: '/api/auth/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUploadsImageRoute = ApiUploadsImageRouteImport.update({
+  id: '/api/uploads/image',
+  path: '/api/uploads/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiUsersMeRoute = ApiUsersMeRouteImport.update({
+  id: '/api/users/me',
+  path: '/api/users/me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSmsSendRoute = ApiAuthSmsSendRouteImport.update({
@@ -344,32 +344,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logout': {
-      id: '/logout'
-      path: '/logout'
-      fullPath: '/logout'
-      preLoaderRoute: typeof LogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logged-out': {
-      id: '/logged-out'
-      path: '/logged-out'
-      fullPath: '/logged-out'
-      preLoaderRoute: typeof LoggedOutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/callback': {
@@ -379,60 +358,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/logged-out': {
+      id: '/logged-out'
+      path: '/logged-out'
+      fullPath: '/logged-out'
+      preLoaderRoute: typeof LoggedOutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oauth2/userinfo': {
-      id: '/oauth2/userinfo'
-      path: '/oauth2/userinfo'
-      fullPath: '/oauth2/userinfo'
-      preLoaderRoute: typeof Oauth2UserinfoRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oauth2/token': {
-      id: '/oauth2/token'
-      path: '/oauth2/token'
-      fullPath: '/oauth2/token'
-      preLoaderRoute: typeof Oauth2TokenRouteImport
+    '/logout': {
+      id: '/logout'
+      path: '/logout'
+      fullPath: '/logout'
+      preLoaderRoute: typeof LogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/oauth2/revoke': {
-      id: '/oauth2/revoke'
-      path: '/oauth2/revoke'
-      fullPath: '/oauth2/revoke'
-      preLoaderRoute: typeof Oauth2RevokeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth2/jwks': {
-      id: '/oauth2/jwks'
-      path: '/oauth2/jwks'
-      fullPath: '/oauth2/jwks'
-      preLoaderRoute: typeof Oauth2JwksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth2/introspect': {
-      id: '/oauth2/introspect'
-      path: '/oauth2/introspect'
-      fullPath: '/oauth2/introspect'
-      preLoaderRoute: typeof Oauth2IntrospectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth2/end-session': {
-      id: '/oauth2/end-session'
-      path: '/oauth2/end-session'
-      fullPath: '/oauth2/end-session'
-      preLoaderRoute: typeof Oauth2EndSessionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth2/authorize': {
-      id: '/oauth2/authorize'
-      path: '/oauth2/authorize'
-      fullPath: '/oauth2/authorize'
-      preLoaderRoute: typeof Oauth2AuthorizeRouteImport
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -442,53 +393,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/users/me': {
-      id: '/api/users/me'
-      path: '/api/users/me'
-      fullPath: '/api/users/me'
-      preLoaderRoute: typeof ApiUsersMeRouteImport
+    '/oauth2/authorize': {
+      id: '/oauth2/authorize'
+      path: '/oauth2/authorize'
+      fullPath: '/oauth2/authorize'
+      preLoaderRoute: typeof Oauth2AuthorizeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/uploads/image': {
-      id: '/api/uploads/image'
-      path: '/api/uploads/image'
-      fullPath: '/api/uploads/image'
-      preLoaderRoute: typeof ApiUploadsImageRouteImport
+    '/oauth2/end-session': {
+      id: '/oauth2/end-session'
+      path: '/oauth2/end-session'
+      fullPath: '/oauth2/end-session'
+      preLoaderRoute: typeof Oauth2EndSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/session': {
-      id: '/api/auth/session'
-      path: '/api/auth/session'
-      fullPath: '/api/auth/session'
-      preLoaderRoute: typeof ApiAuthSessionRouteImport
+    '/oauth2/introspect': {
+      id: '/oauth2/introspect'
+      path: '/oauth2/introspect'
+      fullPath: '/oauth2/introspect'
+      preLoaderRoute: typeof Oauth2IntrospectRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/register': {
-      id: '/api/auth/register'
-      path: '/api/auth/register'
-      fullPath: '/api/auth/register'
-      preLoaderRoute: typeof ApiAuthRegisterRouteImport
+    '/oauth2/jwks': {
+      id: '/oauth2/jwks'
+      path: '/oauth2/jwks'
+      fullPath: '/oauth2/jwks'
+      preLoaderRoute: typeof Oauth2JwksRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/refresh': {
-      id: '/api/auth/refresh'
-      path: '/api/auth/refresh'
-      fullPath: '/api/auth/refresh'
-      preLoaderRoute: typeof ApiAuthRefreshRouteImport
+    '/oauth2/revoke': {
+      id: '/oauth2/revoke'
+      path: '/oauth2/revoke'
+      fullPath: '/oauth2/revoke'
+      preLoaderRoute: typeof Oauth2RevokeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/logout': {
-      id: '/api/auth/logout'
-      path: '/api/auth/logout'
-      fullPath: '/api/auth/logout'
-      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+    '/oauth2/token': {
+      id: '/oauth2/token'
+      path: '/oauth2/token'
+      fullPath: '/oauth2/token'
+      preLoaderRoute: typeof Oauth2TokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/login': {
-      id: '/api/auth/login'
-      path: '/api/auth/login'
-      fullPath: '/api/auth/login'
-      preLoaderRoute: typeof ApiAuthLoginRouteImport
+    '/oauth2/userinfo': {
+      id: '/oauth2/userinfo'
+      path: '/oauth2/userinfo'
+      fullPath: '/oauth2/userinfo'
+      preLoaderRoute: typeof Oauth2UserinfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/callback': {
@@ -498,11 +456,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/api/auth/login': {
+      id: '/api/auth/login'
+      path: '/api/auth/login'
+      fullPath: '/api/auth/login'
+      preLoaderRoute: typeof ApiAuthLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/refresh': {
+      id: '/api/auth/refresh'
+      path: '/api/auth/refresh'
+      fullPath: '/api/auth/refresh'
+      preLoaderRoute: typeof ApiAuthRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/register': {
+      id: '/api/auth/register'
+      path: '/api/auth/register'
+      fullPath: '/api/auth/register'
+      preLoaderRoute: typeof ApiAuthRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/uploads/image': {
+      id: '/api/uploads/image'
+      path: '/api/uploads/image'
+      fullPath: '/api/uploads/image'
+      preLoaderRoute: typeof ApiUploadsImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/users/me': {
+      id: '/api/users/me'
+      path: '/api/users/me'
+      fullPath: '/api/users/me'
+      preLoaderRoute: typeof ApiUsersMeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/sms/send': {

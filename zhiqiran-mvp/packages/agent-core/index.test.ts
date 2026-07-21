@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { getAiRuntimeConfig } from '@zhiqiran/mvp-ai-adapters'
-import { createSseResponse, generateStructuredResponse } from './index'
+import {
+  createSseResponse,
+  generateStructuredResponse,
+  inferGeometryLabVariant,
+  repairFunctionPlotterExpressionsForLinkedSliders,
+} from './index'
 
 declare const process: {
   env: Record<string, string | undefined>
@@ -54,6 +59,54 @@ describe('agent-core', () => {
     expect(response.subject).toBe('shu')
     expect(response.items.some((item) => item.kind === 'outline')).toBe(true)
     expect(response.items.some((item) => item.kind === 'geogebra')).toBe(false)
+  })
+
+  it('repairs static function expressions when linked sliders target quadratic parameters', () => {
+    const repaired = repairFunctionPlotterExpressionsForLinkedSliders(
+      [
+        {
+          id: 'f',
+          expr: '(x-2)^2-1',
+          color: '#2563eb',
+          lineWidth: 3,
+          lineStyle: 'solid',
+          visible: true,
+          label: 'y=(x-2)^2-1',
+        },
+      ],
+      [
+        { sliderId: 'a', targetId: 'a' },
+        { sliderId: 'h', targetId: 'h' },
+        { sliderId: 'k', targetId: 'k' },
+      ],
+    )
+
+    expect(repaired[0]?.expr).toBe('a*(x-h)^2 + k')
+    expect(repaired[0]?.label).toBe('f(x) = a(x-h)^2 + k')
+  })
+
+  it('keeps already parameterized expressions unchanged when linked sliders are present', () => {
+    const repaired = repairFunctionPlotterExpressionsForLinkedSliders(
+      [
+        {
+          id: 'f',
+          expr: 'a*(x-h)^2 + k',
+          color: '#2563eb',
+          lineWidth: 3,
+          lineStyle: 'solid',
+          visible: true,
+          label: 'f(x) = a(x-h)^2 + k',
+        },
+      ],
+      [
+        { sliderId: 'a', targetId: 'a' },
+        { sliderId: 'h', targetId: 'h' },
+        { sliderId: 'k', targetId: 'k' },
+      ],
+    )
+
+    expect(repaired[0]?.expr).toBe('a*(x-h)^2 + k')
+    expect(repaired[0]?.label).toBe('f(x) = a(x-h)^2 + k')
   })
 
   it('can directly generate full shu content without interactive items when outline mode is disabled', async () => {
@@ -188,6 +241,50 @@ describe('agent-core', () => {
     expect(genericResponse.items.some((item) => item.kind === 'formula_input_question')).toBe(true)
     expect(genericResponse.items.some((item) => item.kind === 'function_plotter')).toBe(false)
     expect(genericResponse.items.some((item) => item.kind === 'geometry_lab')).toBe(false)
+  })
+
+  it('infers polygon geometry labs for rhombus-like examples instead of falling back to triangle', () => {
+    expect(
+      inferGeometryLabVariant({
+        title: '菱形性质实验板',
+        config: {
+          vertices: [
+            { x: -4, y: 0 },
+            { x: 0, y: 3 },
+            { x: 4, y: 0 },
+            { x: 0, y: -3 },
+          ],
+        },
+      }),
+    ).toBe('polygon_lab')
+
+    expect(
+      inferGeometryLabVariant({
+        prompt: '请观察平行四边形和菱形对角线的关系',
+        config: {
+          polygonType: 'quadrilateral',
+          vertices: [
+            { x: -3, y: 0 },
+            { x: 0, y: 2 },
+            { x: 3, y: 0 },
+            { x: 0, y: -2 },
+          ],
+        },
+      }),
+    ).toBe('polygon_lab')
+
+    expect(
+      inferGeometryLabVariant({
+        title: '三角形性质实验板',
+        config: {
+          vertices: [
+            { x: -4, y: -1 },
+            { x: 0, y: 4 },
+            { x: 4, y: -1 },
+          ],
+        },
+      }),
+    ).toBe('triangle_lab')
   })
 
   it('advances classroom stage after a correct structured interaction', async () => {

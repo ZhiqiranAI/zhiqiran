@@ -107,6 +107,9 @@ type ConversationTurn = {
 }
 
 type WorkspaceView = WorkspaceLandingView
+type WorkspaceLandingExample = ExampleTask & {
+  options?: AskStreamRequest['options']
+}
 
 function isDebugEnabled() {
   return typeof window !== 'undefined' && window.location.search.includes('__debug_runtime=1')
@@ -196,7 +199,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   )
   const [conversation, setConversation] = useState<ConversationTurn[]>([])
   const [wenTaskType, setWenTaskType] = useState<WenTaskType>(defaultWenTaskType)
-  const wenLandingExamples =
+  const wenLandingExamples: WorkspaceLandingExample[] =
     subject === 'wen'
       ? (() => {
           const filteredExamples = config.examples.filter((example) => example.taskType === wenTaskType)
@@ -216,6 +219,47 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             ? [filteredExamples[0], teaHouseExample, ...filteredExamples.slice(1)]
             : [teaHouseExample]
         })()
+      : []
+  const shuNoteLandingExamples: WorkspaceLandingExample[] =
+    subject === 'shu'
+      ? [
+          {
+            id: 'shu-note-equation-example',
+            title: '一元二次方程整理',
+            question: '请把这道一元二次方程题整理成结构化学习笔记。',
+            sourceText: '题目：解方程 x^2 - 5x + 6 = 0，并写出判断结构、求解步骤与代回验证。',
+          },
+          {
+            id: 'shu-note-function-outline-example',
+            title: '整理二次函数知识框架',
+            question: '请整理二次函数的核心知识框架，并生成复习提纲。',
+            sourceText: '围绕顶点、对称轴、开口方向、最值与式图对应关系，生成一份便于复习的结构化提纲。',
+            options: {
+              preferMindMap: true,
+            },
+          },
+        ]
+      : []
+  const shuClassroomLandingExamples: WorkspaceLandingExample[] =
+    subject === 'shu'
+      ? [
+          {
+            id: 'shu-classroom-vertex-example',
+            title: '二次函数与顶点',
+            question: '请分步讲解这道二次函数题，并说明顶点、对称轴和最值的关系。',
+            sourceText: '题目：已知二次函数 y = x^2 - 4x + 3，求它的顶点坐标、对称轴，并判断当 x 取何值时函数值最小。',
+            explainMode: 'interactive',
+          },
+          {
+            id: 'shu-classroom-rhombus-example',
+            title: '梳理菱形性质，生成思维导图',
+            question: '梳理菱形的性质与判定，生成思维导图。',
+            sourceText: '从边、角、对角线、面积与常见辅助线切入，生成一份带思维导图的结构化讲解。',
+            options: {
+              preferMindMap: true,
+            },
+          },
+        ]
       : []
   const [exportFeedback, setExportFeedback] = useState('')
   const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
@@ -547,6 +591,38 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     ],
     [],
   )
+  const landingExamples =
+    subject === 'shu'
+      ? activeMode === 'note'
+        ? shuNoteLandingExamples
+        : shuClassroomLandingExamples
+      : wenLandingExamples
+  const landingExamplesBlock = landingExamples.length ? (
+    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      {landingExamples.map((example) => (
+        <button
+          key={example.id}
+          type="button"
+          className="workspace-quick-action-card text-left"
+          onClick={() =>
+            void submitAsk({
+              question: example.question,
+              sourceText: example.sourceText,
+              taskType: example.taskType,
+              options: {
+                explainMode: example.explainMode,
+                ...example.options,
+              },
+            })
+          }
+        >
+          <span className="workspace-quick-action-badge">示例</span>
+          <span className="workspace-quick-action-label">{example.title}</span>
+          <span className="workspace-quick-action-hint">{example.sourceText}</span>
+        </button>
+      ))}
+    </div>
+  ) : null
 
   function mergeAskPayload(payload: AskStreamRequest): AskStreamRequest {
     return {
@@ -956,7 +1032,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     }))
     setWorkspaceView('workspace')
     if (subject === 'shu') {
-      setShowWorkspaceLanding(false)
+      setShowWorkspaceLanding(true)
       if (mode === 'classroom') {
         setStoreResponse(null)
       }
@@ -1673,31 +1749,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       <div className="mt-6 w-full max-w-[760px] text-left">
                         {inlineModeSwitcher}
                         {wenTaskSwitcher}
-                        {subject === 'wen' ? (
-                          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                            {wenLandingExamples.map((example) => (
-                                <button
-                                  key={example.id}
-                                  type="button"
-                                  className="workspace-quick-action-card text-left"
-                                  onClick={() =>
-                                    void submitAsk({
-                                      question: example.question,
-                                      sourceText: example.sourceText,
-                                      taskType: example.taskType,
-                                      options: {
-                                        explainMode: example.explainMode,
-                                      },
-                                    })
-                                  }
-                                >
-                                  <span className="workspace-quick-action-badge">示例</span>
-                                  <span className="workspace-quick-action-label">{example.title}</span>
-                                  <span className="workspace-quick-action-hint">{example.sourceText}</span>
-                                </button>
-                              ))}
-                          </div>
-                        ) : null}
+                        {landingExamplesBlock}
                         <div className="mt-4">
                           <Composer
                             composerId="main-composer"
@@ -1799,32 +1851,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                       <div className="workspace-empty-content-block">
                         {inlineModeSwitcher}
                         {wenTaskSwitcher}
-                        {subject === 'wen' ? (
-                          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                            {config.examples
-                              .filter((example) => example.taskType === wenTaskType)
-                              .map((example) => (
-                                <button
-                                  key={example.id}
-                                  type="button"
-                                  className="workspace-quick-action-card text-left"
-                                  onClick={() =>
-                                    void submitAsk({
-                                      question: example.question,
-                                      sourceText: example.sourceText,
-                                      taskType: example.taskType,
-                                      options: {
-                                        explainMode: example.explainMode,
-                                      },
-                                    })
-                                  }
-                                >
-                                  <span className="workspace-quick-action-label">{example.title}</span>
-                                  <span className="workspace-quick-action-hint">{example.sourceText}</span>
-                                </button>
-                              ))}
-                          </div>
-                        ) : null}
+                        {landingExamplesBlock}
                         <div className="mt-4">
                           <Composer
                             composerId="main-composer"
