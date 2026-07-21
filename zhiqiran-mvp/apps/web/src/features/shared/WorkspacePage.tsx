@@ -44,7 +44,7 @@ import {
 } from './knowledge-base'
 import { NotebookLibrary } from './NotebookLibrary'
 import { ResultFeed } from './ResultFeed'
-import { consumeStructuredStream, consumeSubjectStream } from './stream-client'
+import { consumeStructuredResponse, consumeSubjectStream } from './stream-client'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 import {
   clearStoredConversation,
@@ -676,8 +676,8 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     store.clearStreamLog()
 
     try {
-      const response = await consumeStructuredStream({
-        url: `/api/${subject}/followup/stream`,
+      const response = await consumeStructuredResponse({
+        url: `/api/${subject}/followup`,
         payload: {
           ...payload,
           taskType: subject === 'wen' ? wenTaskType : undefined,
@@ -685,11 +685,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
           preferredComponents: selectedNoteComponents,
         } satisfies FollowupRequest,
         signal: request.controller.signal,
-        onEvent: (event) => {
-          if (event.event === 'item.delta') {
-            store.pushStreamLog(event.data.chunk)
-          }
-        },
       })
       if (!isActiveRequest(request.id)) {
         return

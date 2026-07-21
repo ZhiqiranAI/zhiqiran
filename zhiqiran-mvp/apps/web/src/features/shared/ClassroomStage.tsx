@@ -182,12 +182,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
   }, [currentStage?.id, currentStagePanels])
 
   useEffect(() => {
-    if (props.subject !== 'shu') {
-      return
-    }
-  }, [currentStage?.id, currentStagePanels, props.response.responseId, props.subject, sliderValues])
-
-  useEffect(() => {
     if (subtitleLines.length <= 1) {
       return
     }

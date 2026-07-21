@@ -2,7 +2,7 @@ import { createElement } from "react";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { NumberLineLite, SequenceVisualizer } from "../index";
+import { FunctionPlotterLite, NumberLineLite, SequenceVisualizer } from "../index";
 
 describe("FunctionAlgebra", () => {
   afterEach(() => {
@@ -43,5 +43,79 @@ describe("FunctionAlgebra", () => {
 
     expect(screen.getByText("number-line-test")).toBeTruthy();
     expect(screen.getByText("sequence-test")).toBeTruthy();
+  });
+
+  it("falls back to same-name slider bindings when linkedSliders are missing", () => {
+    const { container, rerender } = render(
+      createElement(FunctionPlotterLite, {
+        title: "plotter-test",
+        functions: [
+          {
+            id: "f-1",
+            expr: "a*(x-h)^2 + k",
+            color: "#2563eb",
+            lineWidth: 3,
+            lineStyle: "solid",
+            visible: true,
+            label: "f(x)",
+          },
+        ],
+        xRange: [-3, 7],
+        yRange: [-5, 9],
+        showGrid: true,
+        showLegend: false,
+        showIntercepts: false,
+        showVertex: true,
+        showVertexCoordinates: true,
+        showAxisOfSymmetry: false,
+        showRoots: false,
+        showSamplePoints: false,
+        sampleDensity: 12,
+        showDomainMask: false,
+        showRangeHint: false,
+        interactivePoints: [],
+        linkedSliders: [],
+        parameterValues: { a: 1, h: 2, k: -1 },
+      }),
+    );
+
+    expect(container.textContent).toContain("(2.00, -1.00)");
+    expect(screen.getByText("a -> a = 1 | h -> h = 2 | k -> k = -1")).toBeTruthy();
+
+    rerender(
+      createElement(FunctionPlotterLite, {
+        title: "plotter-test",
+        functions: [
+          {
+            id: "f-1",
+            expr: "a*(x-h)^2 + k",
+            color: "#2563eb",
+            lineWidth: 3,
+            lineStyle: "solid",
+            visible: true,
+            label: "f(x)",
+          },
+        ],
+        xRange: [-3, 7],
+        yRange: [-5, 9],
+        showGrid: true,
+        showLegend: false,
+        showIntercepts: false,
+        showVertex: true,
+        showVertexCoordinates: true,
+        showAxisOfSymmetry: false,
+        showRoots: false,
+        showSamplePoints: false,
+        sampleDensity: 12,
+        showDomainMask: false,
+        showRangeHint: false,
+        interactivePoints: [],
+        linkedSliders: [],
+        parameterValues: { a: 1, h: 3, k: 1 },
+      }),
+    );
+
+    expect(container.textContent).toMatch(/\(3\.0\d, 1\.00\)/);
+    expect(screen.getByText("a -> a = 1 | h -> h = 3 | k -> k = 1")).toBeTruthy();
   });
 });

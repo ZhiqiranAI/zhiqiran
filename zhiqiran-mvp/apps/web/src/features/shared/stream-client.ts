@@ -28,14 +28,19 @@ export async function consumeStructuredStream({
   signal,
 }: ConsumeOptions): Promise<StructuredResponse> {
   const requestSubject = inferSubjectFromUrl(url)
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(payload),
-    signal,
-  })
+  let response: Response
+  try {
+    response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal,
+    })
+  } catch (error) {
+    throw error
+  }
 
   if (!response.ok || !response.body) {
     throw new Error('流式请求失败。')
@@ -129,6 +134,31 @@ export async function consumeSubjectStream({
     onEvent,
     signal,
   })
+}
+
+export async function consumeStructuredResponse({
+  url,
+  payload,
+  signal,
+}: {
+  url: string
+  payload: Record<string, unknown>
+  signal?: AbortSignal
+}): Promise<StructuredResponse> {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+    signal,
+  })
+
+  if (!response.ok) {
+    throw new Error('请求失败。')
+  }
+
+  return (await response.json()) as StructuredResponse
 }
 
 export function parseSseChunk(chunk: string): StreamEvent | null {

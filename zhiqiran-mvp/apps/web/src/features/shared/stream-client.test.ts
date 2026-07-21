@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { consumeStructuredStream } from './stream-client'
+import { consumeStructuredResponse, consumeStructuredStream } from './stream-client'
 
 function createEventStream(chunks: string[]) {
   const encoder = new TextEncoder()
@@ -80,5 +80,31 @@ describe('stream-client', () => {
         },
       }),
     ).rejects.toThrow('流式响应意外中断，请重试。')
+  })
+
+  it('consumes a completed structured json response', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json({
+          responseId: 'resp-json-1',
+          subject: 'shu',
+          title: '课堂追问',
+          items: [{ id: 'item-1', kind: 'text', role: 'summary', content: '完成追问', title: '总结' }],
+        }),
+      ),
+    )
+
+    const response = await consumeStructuredResponse({
+      url: '/api/shu/followup',
+      payload: {
+        responseId: 'resp-1',
+        instruction: '继续讲解',
+      },
+    })
+
+    expect(response.responseId).toBe('resp-json-1')
+    expect(response.subject).toBe('shu')
+    expect(response.items).toHaveLength(1)
   })
 })

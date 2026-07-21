@@ -272,13 +272,24 @@ export function FunctionPlotterLite({
     setInteractivePointState(interactivePoints);
   }, [interactivePoints]);
 
+  const resolvedLinkedSliders = useMemo(
+    () =>
+      linkedSliders.length > 0
+        ? linkedSliders
+        : Object.keys(parameterValues).map((sliderId) => ({
+            sliderId,
+            targetId: sliderId,
+          })),
+    [linkedSliders, parameterValues],
+  );
+
   const sliderScope = useMemo(
     () =>
-      linkedSliders.reduce<Record<string, number>>((scope, binding) => {
+      resolvedLinkedSliders.reduce<Record<string, number>>((scope, binding) => {
         scope[binding.targetId] = parameterValues[binding.sliderId] ?? 0;
         return scope;
       }, {}),
-    [linkedSliders, parameterValues],
+    [parameterValues, resolvedLinkedSliders],
   );
 
   const handleInteractivePointMove = (pointId: string, position: Point2D) => {
@@ -333,17 +344,17 @@ export function FunctionPlotterLite({
   }, [renderedFunctions, showRangeHint]);
 
   const sliderValueText = useMemo(() => {
-    if (linkedSliders.length === 0) {
+    if (resolvedLinkedSliders.length === 0) {
       return "当前没有关联滑块。";
     }
 
-    return linkedSliders
+    return resolvedLinkedSliders
       .map(
         (item) =>
           `${item.sliderId} -> ${item.targetId} = ${parameterValues[item.sliderId] ?? 0}`,
       )
       .join(" | ");
-  }, [linkedSliders, parameterValues]);
+  }, [parameterValues, resolvedLinkedSliders]);
 
   return (
     <div
