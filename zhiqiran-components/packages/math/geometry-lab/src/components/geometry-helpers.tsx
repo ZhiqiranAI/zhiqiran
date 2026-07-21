@@ -16,6 +16,22 @@ export function toSvg(point: Point2D, bounds = DEFAULT_BOUNDS) {
   };
 }
 
+export function fromSvg(point: Point2D, bounds = DEFAULT_BOUNDS): Point2D {
+  const usableWidth = SVG_WIDTH - PADDING * 2;
+  const usableHeight = SVG_HEIGHT - PADDING * 2;
+  return {
+    x: bounds.minX + ((point.x - PADDING) / usableWidth) * (bounds.maxX - bounds.minX),
+    y: bounds.minY + ((SVG_HEIGHT - PADDING - point.y) / usableHeight) * (bounds.maxY - bounds.minY),
+  };
+}
+
+export function clampToBounds(point: Point2D, bounds = DEFAULT_BOUNDS): Point2D {
+  return {
+    x: Math.min(bounds.maxX, Math.max(bounds.minX, point.x)),
+    y: Math.min(bounds.maxY, Math.max(bounds.minY, point.y)),
+  };
+}
+
 export function fromPolar(center: Point2D, radius: number, degrees: number): Point2D {
   const radians = (degrees * Math.PI) / 180;
   return {
