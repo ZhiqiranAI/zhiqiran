@@ -122,6 +122,13 @@ function inferParameterizedFunctionTemplate(targetIds: string[]) {
     }
   }
 
+  if (targetSet.has('h') && targetSet.has('k')) {
+    return {
+      expr: '(x-h)^2 + k',
+      label: 'f(x) = (x-h)^2 + k',
+    }
+  }
+
   if (targetSet.has('k') && targetSet.has('b')) {
     return {
       expr: 'k*x + b',

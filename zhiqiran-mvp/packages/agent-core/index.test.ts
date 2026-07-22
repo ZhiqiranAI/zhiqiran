@@ -85,6 +85,29 @@ describe('agent-core', () => {
     expect(repaired[0]?.label).toBe('f(x) = a(x-h)^2 + k')
   })
 
+  it('repairs static function expressions when linked sliders only target vertex offsets', () => {
+    const repaired = repairFunctionPlotterExpressionsForLinkedSliders(
+      [
+        {
+          id: 'f',
+          expr: 'x^2 - 4*x + 3',
+          color: '#2563eb',
+          lineWidth: 3,
+          lineStyle: 'solid',
+          visible: true,
+          label: 'y = x^2 - 4x + 3',
+        },
+      ],
+      [
+        { sliderId: 'h', targetId: 'h' },
+        { sliderId: 'k', targetId: 'k' },
+      ],
+    )
+
+    expect(repaired[0]?.expr).toBe('(x-h)^2 + k')
+    expect(repaired[0]?.label).toBe('f(x) = (x-h)^2 + k')
+  })
+
   it('keeps already parameterized expressions unchanged when linked sliders are present', () => {
     const repaired = repairFunctionPlotterExpressionsForLinkedSliders(
       [

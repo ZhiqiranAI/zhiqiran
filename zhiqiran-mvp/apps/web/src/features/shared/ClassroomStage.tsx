@@ -181,7 +181,8 @@ export function ClassroomStage(props: ClassroomStageProps) {
   }, [props.response.responseId, aiNarrative])
 
   useEffect(() => {
-    setSliderValues(buildInitialSliderValues(currentStagePanels))
+    const initialSliderValues = buildInitialSliderValues(currentStagePanels)
+    setSliderValues(initialSliderValues)
   }, [currentStage?.id, currentStagePanels])
 
   useEffect(() => {
