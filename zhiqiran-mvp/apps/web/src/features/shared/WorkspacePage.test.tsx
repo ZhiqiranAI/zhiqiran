@@ -12,6 +12,7 @@ import {
 
 const consumeSubjectStreamMock = vi.fn()
 const consumeStructuredStreamMock = vi.fn()
+const classroomStagePropsSpy = vi.fn()
 
 vi.mock('./stream-client', () => ({
   consumeSubjectStream: (...args: unknown[]) => consumeSubjectStreamMock(...args),
@@ -25,9 +26,38 @@ vi.mock('./ResultFeed', () => ({
 }))
 
 vi.mock('./ClassroomStage', () => ({
-  ClassroomStage: ({ response }: { response: StructuredResponse }) => (
-    <div>{`classroom:${response.title}`}</div>
-  ),
+  ClassroomStage: ({
+    response,
+    onClassroomQuestion,
+  }: {
+    response: StructuredResponse
+    onClassroomQuestion: (payload: {
+      question: string
+      stageTitle?: string
+      teacherDirective?: string
+      narrative?: string
+    }) => Promise<StructuredResponse>
+  }) => {
+    classroomStagePropsSpy({ response, onClassroomQuestion })
+    return (
+      <div>
+        <div>{`classroom:${response.title}`}</div>
+        <button
+          type="button"
+          onClick={() =>
+            void onClassroomQuestion({
+              question: '为什么这里先看顶点？',
+              stageTitle: '参数探索',
+              teacherDirective: '先看顶点与对称轴。',
+              narrative: '当前先围绕顶点和开口理解函数图像。',
+            })
+          }
+        >
+          ask-classroom-question
+        </button>
+      </div>
+    )
+  },
 }))
 
 vi.mock('./NotebookLibrary', () => ({
@@ -90,6 +120,7 @@ describe('WorkspacePage scene cache reset', () => {
     clearWenRuntimeConversation()
     consumeSubjectStreamMock.mockReset()
     consumeStructuredStreamMock.mockReset()
+    classroomStagePropsSpy.mockReset()
     window.history.pushState({}, '', '/workspace/shu?__debug_runtime=1')
   })
 
@@ -268,5 +299,205 @@ describe('WorkspacePage scene cache reset', () => {
       expect(loadWenRuntimeConversation()).toEqual([])
     })
     expect(screen.queryByText('旧语文课堂内容')).toBeNull()
+  })
+
+  it('submits classroom questions through the side channel without replacing the main classroom response', async () => {
+    const classroomDeferred = createDeferred<StructuredResponse>()
+    consumeSubjectStreamMock.mockReturnValueOnce(classroomDeferred.promise)
+    consumeStructuredStreamMock.mockResolvedValueOnce({
+      responseId: 'resp-classroom-question',
+      subject: 'shu',
+      title: '课堂补充讲解',
+      summary: 'summary',
+      items: [],
+    } satisfies StructuredResponse)
+
+    render(<WorkspacePage subject="shu" />)
+
+    await screen.findByText('有什么需要整理成学习笔记？')
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classroom' } })
+    await screen.findByText('从这节课开始边学边练边调整')
+    fireEvent.click(screen.getByRole('button', { name: /二次函数与顶点/ }))
+
+    classroomDeferred.resolve({
+      responseId: 'resp-classroom-main',
+      subject: 'shu',
+      title: '新的二次函数课堂',
+      summary: 'summary',
+      items: [
+        {
+          id: 'session-main',
+          kind: 'classroom_session',
+          title: '课堂会话',
+          phase: 'teach',
+          phaseLabel: '讲解',
+          objective: '理解顶点、对称轴和最值。',
+          learnerState: 'developing',
+          teacherDirective: '先围绕顶点和对称轴建立图像直觉。',
+          mastery: 'developing',
+          focusPoints: ['顶点', '对称轴'],
+          suggestedActions: [],
+          progressMode: 'sequential',
+          currentStageId: 'stage-main',
+          currentStageIndex: 1,
+          stages: [
+            {
+              id: 'stage-main',
+              title: '参数探索',
+              kind: 'teach',
+              order: 1,
+              objective: '理解顶点、对称轴和最值。',
+              teacherScript: '先围绕顶点和对称轴建立图像直觉。',
+              itemIds: [],
+            },
+          ],
+        },
+      ],
+    })
+
+    await screen.findByText('classroom:新的二次函数课堂')
+    fireEvent.click(screen.getByRole('button', { name: 'ask-classroom-question' }))
+
+    await waitFor(() => {
+      expect(consumeStructuredStreamMock).toHaveBeenCalledTimes(1)
+    })
+
+    expect(consumeStructuredStreamMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        url: '/api/shu/followup/stream',
+        payload: expect.objectContaining({
+          responseId: 'resp-classroom-main',
+          instruction: '为什么这里先看顶点？',
+          mode: 'followup',
+          teachingMode: 'classroom',
+          classroomQuestion: expect.objectContaining({
+            question: '为什么这里先看顶点？',
+            stageTitle: '参数探索',
+            teacherDirective: '先看顶点与对称轴。',
+            narrative: '当前先围绕顶点和开口理解函数图像。',
+          }),
+          context: {
+            subject: 'shu',
+            items: expect.any(Array),
+          },
+        }),
+        signal: expect.any(AbortSignal),
+      }),
+    )
+    expect(screen.getByText('classroom:新的二次函数课堂')).toBeTruthy()
+    expect(consumeSubjectStreamMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('collapses and re-expands the classroom sidebar from the new control buttons', async () => {
+    const classroomDeferred = createDeferred<StructuredResponse>()
+    consumeSubjectStreamMock.mockReturnValueOnce(classroomDeferred.promise)
+
+    render(<WorkspacePage subject="shu" />)
+
+    await screen.findByText('有什么需要整理成学习笔记？')
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classroom' } })
+    await screen.findByText('从这节课开始边学边练边调整')
+    fireEvent.click(screen.getByRole('button', { name: /二次函数与顶点/ }))
+
+    classroomDeferred.resolve({
+      responseId: 'resp-classroom-layout',
+      subject: 'shu',
+      title: '课堂布局测试',
+      summary: 'summary',
+      items: [
+        {
+          id: 'session-layout',
+          kind: 'classroom_session',
+          title: '课堂会话',
+          phase: 'teach',
+          phaseLabel: '讲解',
+          objective: '验证布局切换。',
+          learnerState: 'developing',
+          teacherDirective: '围绕课堂布局完成验证。',
+          mastery: 'developing',
+          focusPoints: ['布局切换'],
+          suggestedActions: [],
+          progressMode: 'sequential',
+          currentStageId: 'stage-layout',
+          currentStageIndex: 1,
+          stages: [
+            {
+              id: 'stage-layout',
+              title: '课堂布局测试',
+              kind: 'teach',
+              order: 1,
+              objective: '验证布局切换。',
+              teacherScript: '围绕课堂布局完成验证。',
+              itemIds: [],
+            },
+          ],
+        },
+      ],
+    })
+
+    await screen.findByText('classroom:课堂布局测试')
+    const sidebar = screen.getByTestId('workspace-sidebar')
+    const mainPanel = screen.getByTestId('workspace-main-panel')
+    expect(sidebar.className).not.toContain('workspace-sidebar-collapsed')
+
+    fireEvent.click(screen.getByTestId('workspace-sidebar-collapse'))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('workspace-sidebar').className).toContain('workspace-sidebar-collapsed')
+    })
+    expect(mainPanel.className).toContain('workspace-main-panel-expanded')
+
+    fireEvent.click(screen.getByTestId('workspace-sidebar-expand'))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('workspace-sidebar').className).not.toContain('workspace-sidebar-collapsed')
+    })
+  })
+
+  it('collapses and re-expands the sidebar in note mode', async () => {
+    const noteDeferred = createDeferred<StructuredResponse>()
+    consumeSubjectStreamMock.mockReturnValueOnce(noteDeferred.promise)
+
+    render(<WorkspacePage subject="shu" />)
+
+    await screen.findByText('有什么需要整理成学习笔记？')
+    fireEvent.click(screen.getByRole('button', { name: /整理二次函数知识框架/ }))
+
+    noteDeferred.resolve({
+      responseId: 'resp-note-layout',
+      subject: 'shu',
+      title: '笔记布局测试',
+      summary: 'summary',
+      items: [],
+    })
+
+    await screen.findByText('result:笔记布局测试')
+    const sidebar = screen.getByTestId('workspace-sidebar')
+    const mainPanel = screen.getByTestId('workspace-main-panel')
+
+    fireEvent.click(screen.getByTestId('workspace-sidebar-collapse'))
+
+    await waitFor(() => {
+      expect(sidebar.className).toContain('workspace-sidebar-collapsed')
+    })
+    expect(mainPanel.className).toContain('workspace-main-panel-expanded')
+
+    fireEvent.click(screen.getByTestId('workspace-sidebar-expand'))
+
+    await waitFor(() => {
+      expect(sidebar.className).not.toContain('workspace-sidebar-collapsed')
+    })
+  })
+
+  it('keeps the sidebar collapse controls available in wen classroom and note modes', async () => {
+    render(<WorkspacePage subject="wen" />)
+
+    await screen.findByText('从这节课开始边学边练边调整')
+    expect(screen.getByTestId('workspace-sidebar-collapse')).toBeTruthy()
+
+    fireEvent.change(screen.getAllByRole('combobox')[0]!, { target: { value: 'note' } })
+
+    await screen.findByText('有什么需要整理成学习笔记？')
+    expect(screen.getByTestId('workspace-sidebar-collapse')).toBeTruthy()
   })
 })

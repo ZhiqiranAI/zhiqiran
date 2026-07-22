@@ -1,0 +1,280 @@
+// @vitest-environment jsdom
+
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import type { StructuredResponse } from '@zhiqiran/mvp-protocol'
+import { ClassroomStage } from './ClassroomStage'
+
+vi.mock('./RichStudyComponentCards', () => ({
+  FormulaInputQuestionCard: () => null,
+  GeometryLabCard: () => null,
+  TeachingAssistCard: () => null,
+  FunctionPlotterCard: ({ parameterValues }: { parameterValues?: Record<string, number> }) => (
+    <div data-testid="plotter-values">{JSON.stringify(parameterValues ?? {})}</div>
+  ),
+  ParameterSliderGroupCard: ({
+    values,
+    onValuesChange,
+  }: {
+    values?: Record<string, number>
+    onValuesChange?: (nextValues: Record<string, number>) => void
+  }) => (
+    <div>
+      <div data-testid="slider-values">{JSON.stringify(values ?? {})}</div>
+      <button
+        type="button"
+        onClick={() =>
+          onValuesChange?.({
+            ...(values ?? {}),
+            a: 2,
+            h: 3,
+            k: -3.5,
+          })
+        }
+      >
+        update-sliders
+      </button>
+    </div>
+  ),
+}))
+
+vi.mock('./SingleChoiceQuestionCard', () => ({
+  SingleChoiceQuestionCard: () => null,
+}))
+
+vi.mock('./MarkdownBlock', () => ({
+  MarkdownBlock: ({ content }: { content: string }) => <div>{content}</div>,
+}))
+
+vi.mock('../wen/WenSourcePanel', () => ({
+  WenSourcePanel: () => null,
+}))
+
+function createClassroomResponse(): StructuredResponse {
+  return {
+    responseId: 'resp-classroom-stage',
+    subject: 'shu',
+    title: '二次函数与顶点',
+    summary: 'summary',
+    items: [
+      {
+        id: 'session1',
+        kind: 'classroom_session',
+        title: '课堂会话',
+        phase: 'teach',
+        phaseLabel: '讲解',
+        objective: '理解顶点式与参数联动。',
+        learnerState: 'unknown',
+        teacherDirective: '观察参数变化。',
+        mastery: 'developing',
+        focusPoints: ['顶点', '开口'],
+        suggestedActions: [],
+        progressMode: 'sequential',
+        currentStageId: 'stage1',
+        currentStageIndex: 1,
+        stages: [
+          {
+            id: 'stage1',
+            title: '参数探索',
+            kind: 'teach',
+            order: 1,
+            objective: '观察参数变化。',
+            teacherScript: '调整参数并观察。',
+            itemIds: ['text1', 'func1', 'slider1'],
+          },
+        ],
+      },
+      {
+        id: 'text1',
+        kind: 'text',
+        title: '讲解',
+        role: 'analysis_explanation',
+        content: '请观察参数变化。',
+      },
+      {
+        id: 'func1',
+        kind: 'function_plotter',
+        title: '二次函数图像',
+        config: {
+          functions: [
+            {
+              id: 'f',
+              expr: 'a*(x-h)^2 + k',
+              color: '#2563eb',
+              lineWidth: 3,
+              lineStyle: 'solid',
+              visible: true,
+              label: 'f(x)',
+            },
+          ],
+          xRange: [-5, 5],
+          yRange: [-5, 5],
+          showGrid: true,
+          showLegend: false,
+          showIntercepts: false,
+          showVertex: true,
+          showVertexCoordinates: true,
+          showAxisOfSymmetry: false,
+          showRoots: false,
+          showSamplePoints: false,
+          sampleDensity: 12,
+          showDomainMask: false,
+          showRangeHint: false,
+          interactivePoints: [],
+          linkedSliders: [
+            { sliderId: 'a', targetId: 'a' },
+            { sliderId: 'h', targetId: 'h' },
+            { sliderId: 'k', targetId: 'k' },
+          ],
+        },
+      },
+      {
+        id: 'slider1',
+        kind: 'parameter_slider_group',
+        title: '参数调节',
+        config: {
+          sliders: [
+            { id: 'a', label: '参数 a', value: 1 },
+            { id: 'h', label: '参数 h', value: 2 },
+            { id: 'k', label: '参数 k', value: -1 },
+          ],
+          min: -5,
+          max: 5,
+          step: 0.5,
+          defaultValue: 0,
+          showValue: true,
+          formatValue: '0.0',
+          layout: 'horizontal',
+          bindTargets: ['f'],
+        },
+      },
+    ],
+  }
+}
+
+describe('ClassroomStage', () => {
+  it('propagates slider updates from the stage host to the plotter card', async () => {
+    render(
+      <ClassroomStage
+        response={createClassroomResponse()}
+        subject="shu"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={() => undefined}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={async () => createClassroomResponse()}
+      />,
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('slider-values').textContent).toBe('{"a":1,"h":2,"k":-1}')
+      expect(screen.getByTestId('plotter-values').textContent).toBe('{"a":1,"h":2,"k":-1}')
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'update-sliders' }))
+
+    await waitFor(() => {
+      expect(screen.getByTestId('slider-values').textContent).toBe('{"a":2,"h":3,"k":-3.5}')
+      expect(screen.getByTestId('plotter-values').textContent).toBe('{"a":2,"h":3,"k":-3.5}')
+    })
+  })
+
+  it('submits classroom questions with current stage context and renders the followup answer', async () => {
+    const onClassroomQuestion = vi.fn().mockResolvedValue({
+      responseId: 'resp-question-followup',
+      subject: 'shu',
+      title: '参数探索补充讲解',
+      summary: 'summary',
+      items: [
+        {
+          id: 'session-followup',
+          kind: 'classroom_session',
+          title: '课堂会话',
+          phase: 'teach',
+          phaseLabel: '讲解',
+          objective: '理解顶点式与参数联动。',
+          learnerState: 'unknown',
+          teacherDirective: '仍然围绕参数与顶点解释。',
+          mastery: 'developing',
+          focusPoints: ['顶点', '开口'],
+          suggestedActions: [],
+          progressMode: 'sequential',
+          currentStageId: 'stage1',
+          currentStageIndex: 1,
+          stages: [
+            {
+              id: 'stage1',
+              title: '参数探索',
+              kind: 'teach',
+              order: 1,
+              objective: '观察参数变化。',
+              teacherScript: '调整参数并观察。',
+              itemIds: ['text-followup'],
+            },
+          ],
+        },
+        {
+          id: 'text-followup',
+          kind: 'text',
+          title: '补充讲解',
+          role: 'analysis_explanation',
+          content: '参数 a 会改变开口大小，但不会直接改变顶点位置。',
+        },
+      ],
+    } satisfies StructuredResponse)
+
+    render(
+      <ClassroomStage
+        response={createClassroomResponse()}
+        subject="shu"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={() => undefined}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={onClassroomQuestion}
+      />,
+    )
+
+    await waitFor(() => {
+      expect(screen.getAllByLabelText('课堂疑问对话框').length).toBeGreaterThan(0)
+    })
+    const dialog = screen.getAllByLabelText('课堂疑问对话框').at(-1)!
+    expect(screen.queryByRole('button', { name: '课堂疑问' })).toBeNull()
+    fireEvent.change(within(dialog).getByRole('textbox'), {
+      target: { value: '为什么参数 a 改了以后顶点没有变化？' },
+    })
+    fireEvent.click(within(dialog).getByRole('button', { name: '发送疑问' }))
+
+    await waitFor(() => {
+      expect(onClassroomQuestion).toHaveBeenCalledTimes(1)
+    })
+
+    expect(onClassroomQuestion).toHaveBeenCalledWith(
+      expect.objectContaining({
+        question: '为什么参数 a 改了以后顶点没有变化？',
+        sessionTitle: '课堂会话',
+        phase: 'teach',
+        phaseLabel: '讲解',
+        stageId: 'stage1',
+        stageTitle: '参数探索',
+        stageObjective: '观察参数变化。',
+        teacherDirective: '调整参数并观察。',
+        focusPoints: ['顶点', '开口'],
+        relatedItemTitles: ['讲解', '二次函数图像', '参数调节'],
+      }),
+    )
+
+    await screen.findByText('参数探索补充讲解')
+    expect(dialog.textContent).toContain('参数 a 会改变开口大小，但不会直接改变顶点位置。')
+  })
+})

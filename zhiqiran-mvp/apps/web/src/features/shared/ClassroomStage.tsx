@@ -1,6 +1,7 @@
 import { ArrowRight, BookmarkPlus, Maximize2, Minimize2, Volume2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type {
+  ClassroomQuestionContext,
   ClassroomStage as ClassroomStageDefinition,
   ClassroomSessionContentItem,
   ContentItem,
@@ -33,6 +34,7 @@ import {
 } from './RichStudyComponentCards'
 import { MarkdownBlock } from './MarkdownBlock'
 import { SingleChoiceQuestionCard } from './SingleChoiceQuestionCard'
+import { ClassroomQuestionDialog } from './ClassroomQuestionDialog'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 import { WenSourcePanel } from '../wen/WenSourcePanel'
 
@@ -48,6 +50,7 @@ type ClassroomStageProps = {
   onSaveNotebook: () => void
   onClassroomAction: (instruction: string) => void
   onClassroomInteraction: (event: ClassroomInteractionEvent) => void
+  onClassroomQuestion: (payload: ClassroomQuestionContext) => Promise<StructuredResponse>
 }
 
 export function ClassroomStage(props: ClassroomStageProps) {
@@ -349,6 +352,26 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 primaryPaneRef,
                 supportGridRef,
               })}
+            </div>
+            <div className="classroom-question-anchor">
+              <ClassroomQuestionDialog
+                subject={props.subject}
+                response={props.response}
+                stageId={currentStage?.id}
+                stageTitle={currentStage?.title ?? session?.phaseLabel ?? '当前课堂'}
+                stageObjective={currentStage?.objective ?? session?.objective ?? '围绕当前问题继续推进课堂。'}
+                teacherDirective={currentStage?.teacherScript ?? session?.teacherDirective ?? '先把这一步讲清楚。'}
+                phase={session?.phase}
+                phaseLabel={session?.phaseLabel}
+                sessionTitle={session?.title}
+                focusPoints={session?.focusPoints ?? []}
+                narrative={aiNarrative}
+                relatedItemTitles={currentStagePanels
+                  .map((item) => item.title)
+                  .filter((title): title is string => Boolean(title))}
+                disabled={props.busy}
+                onSubmitQuestion={props.onClassroomQuestion}
+              />
             </div>
           </div>
         </div>

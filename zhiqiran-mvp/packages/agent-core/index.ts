@@ -8,6 +8,7 @@ import {
 import { streamEventsFromResponse } from '@zhiqiran/mvp-renderer-core'
 import {
   type ClassroomInteraction,
+  type ClassroomQuestionContext,
   type ClassroomPhase,
   type ClassroomSessionContentItem,
   itemTextPreview,
@@ -282,13 +283,18 @@ function buildPrompt(
       system: createSystemPrompt(subject, 'followup', teachingMode, preferredComponents),
       user: [
         `这是一次基于已有回答的继续追问。`,
-        input.classroomInteraction
-          ? `课堂交互事件：\n${JSON.stringify(input.classroomInteraction)}`
-          : `追问指令：${input.instruction ?? ''}`,
+        input.classroomQuestion
+          ? buildClassroomQuestionPrompt(input.classroomQuestion)
+          : input.classroomInteraction
+            ? `课堂交互事件：\n${JSON.stringify(input.classroomInteraction)}`
+            : `追问指令：${input.instruction ?? ''}`,
         classroomContext,
         `已有内容：\n${itemSummary}`,
         input.classroomInteraction
           ? `请根据课堂交互事件和 classroom_session 的当前阶段、掌握度与阶段分支，自主决定维持、推进或调整阶段。不要依赖前端自然语言模板推断事件。`
+          : '',
+        input.classroomQuestion
+          ? `请把这次请求视为课堂中的即时疑问补讲。只围绕当前知识点范畴回答用户问题，保持与原课堂一致的讲解风格、知识深度和表达逻辑，不要发散到无关知识点，也不要重置整节课主线。`
           : '',
         `请只输出 JSON，保留该学科的 items 类型，不要输出额外说明。`,
       ].filter(Boolean).join('\n\n'),
@@ -545,6 +551,23 @@ ${noteModeRules}
 `.trim()
 }
 
+function buildClassroomQuestionPrompt(question: ClassroomQuestionContext) {
+  return [
+    `这是课堂中的即时疑问补讲。`,
+    `学生疑问：${question.question}`,
+    question.sessionTitle ? `当前课堂：${question.sessionTitle}` : '',
+    question.phaseLabel ? `当前阶段：${question.phaseLabel}` : '',
+    question.stageTitle ? `当前知识点：${question.stageTitle}` : '',
+    question.stageObjective ? `阶段目标：${question.stageObjective}` : '',
+    question.teacherDirective ? `原课堂讲解主线：${question.teacherDirective}` : '',
+    question.focusPoints?.length ? `当前焦点：${question.focusPoints.join('；')}` : '',
+    question.relatedItemTitles?.length ? `关联课堂组件：${question.relatedItemTitles.join('、')}` : '',
+    question.narrative ? `当前讲解片段：\n${question.narrative}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
 function createMockResponse(
   subject: Subject,
   input: AskStreamRequest | FollowupRequest,
@@ -594,7 +617,15 @@ type MockShuScenario = {
 
 function extractMockSeed(input: AskStreamRequest | FollowupRequest): string {
   const primary = 'instruction' in input
-    ? [input.instruction, input.classroomInteraction?.itemTitle, input.classroomInteraction?.feedback]
+    ? [
+        input.instruction,
+        input.classroomInteraction?.itemTitle,
+        input.classroomInteraction?.feedback,
+        input.classroomQuestion?.question,
+        input.classroomQuestion?.stageTitle,
+        input.classroomQuestion?.teacherDirective,
+        input.classroomQuestion?.narrative,
+      ]
         .filter(Boolean)
         .join('\n')
     : input.question
@@ -1229,6 +1260,18 @@ function resolveClassroomTransitionPlan(
 
   const currentStage = getCurrentSessionStage(session)
   const interaction = getClassroomInteraction(input)
+  if ('classroomQuestion' in input && input.classroomQuestion) {
+    return {
+      phase: mapStageKindToPhase(currentStage?.kind),
+      targetStageId: currentStage?.id,
+      targetStageOrder: currentStage?.order,
+      targetStageKind: currentStage?.kind,
+      learnerState: session.learnerState,
+      teacherDirective: currentStage?.teacherScript ?? session.teacherDirective,
+      mastery: session.mastery,
+    }
+  }
+
   if (interaction) {
     if (interaction.outcome === 'correct') {
       const nextStage = findNextStage(session.stages, currentStage?.order ?? session.currentStageIndex, 1)

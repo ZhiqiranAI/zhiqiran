@@ -2,11 +2,12 @@ import type { ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpenText,
+  ChevronLeft,
+  ChevronRight,
   ChevronDown,
   FolderTree,
   GraduationCap,
   LoaderCircle,
-  MessagesSquare,
   NotebookTabs,
   Settings2,
   Sparkles,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react'
 import type {
   AskStreamRequest,
+  ClassroomQuestionContext,
   ContentItem,
   FollowupRequest,
   GeoGebraContentItem,
@@ -44,7 +46,7 @@ import {
 } from './knowledge-base'
 import { NotebookLibrary } from './NotebookLibrary'
 import { ResultFeed } from './ResultFeed'
-import { consumeStructuredResponse, consumeSubjectStream } from './stream-client'
+import { consumeStructuredResponse, consumeStructuredStream, consumeSubjectStream } from './stream-client'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 import {
   clearStoredConversation,
@@ -133,6 +135,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [classroomVoiceEnabled, setClassroomVoiceEnabled] = useState(false)
   const [classroomFullscreen, setClassroomFullscreen] = useState(false)
+  const [workspaceSidebarCollapsed, setWorkspaceSidebarCollapsed] = useState(false)
   const [clientReady, setClientReady] = useState(false)
   const [storageHydrated, setStorageHydrated] = useState(false)
   const [settings, setSettings] = useState<WorkspaceSettings>(DEFAULT_WORKSPACE_SETTINGS)
@@ -209,6 +212,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       : []
   const [exportFeedback, setExportFeedback] = useState('')
   const activeRequestRef = useRef<{ id: string; controller: AbortController } | null>(null)
+  const classroomQuestionRequestRef = useRef<AbortController | null>(null)
   const classroomViewportRef = useRef<HTMLDivElement | null>(null)
   const classroomFlowRef = useRef<HTMLDivElement | null>(null)
   const classroomShellRef = useRef<HTMLDivElement | null>(null)
@@ -234,7 +238,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       // this reset so transient conversation/cache state never leaks forward.
       activeRequestRef.current?.controller.abort()
       activeRequestRef.current = null
+      classroomQuestionRequestRef.current?.abort()
+      classroomQuestionRequestRef.current = null
       handledClassroomInteractionsRef.current.clear()
+      setWorkspaceSidebarCollapsed(false)
       setConversation([])
       setFollowup('')
       setExportFeedback('')
@@ -251,7 +258,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     [clearPersistedSceneConversation, resetStore, setStoreResponse, subject],
   )
 
-  useEffect(() => () => activeRequestRef.current?.controller.abort(), [])
+  useEffect(
+    () => () => {
+      activeRequestRef.current?.controller.abort()
+      classroomQuestionRequestRef.current?.abort()
+    },
+    [],
+  )
 
   useEffect(() => {
     setClientReady(true)
@@ -375,11 +388,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     subject === 'shu' &&
     workspaceView === 'workspace' &&
     showWorkspaceLanding
-  const isFixedClassroomViewport = workspaceView === 'workspace' && activeMode === 'classroom'
-  const isImmersiveClassroom =
-    settings.autoCollapseSidebarInClassroom &&
-    isFixedClassroomViewport &&
-    (conversation.length > 0 || latestTurn?.status === 'loading')
+  const isWorkspaceStudyViewport = workspaceView === 'workspace'
+  const isFixedClassroomViewport = isWorkspaceStudyViewport && activeMode === 'classroom'
+  const isImmersiveWorkspace = isWorkspaceStudyViewport && workspaceSidebarCollapsed
   const handledClassroomInteractionsRef = useRef<Set<string>>(new Set())
   const classroomFullscreenRef = useRef<HTMLDivElement | null>(null)
   const noteTurnCount = useMemo(
@@ -424,6 +435,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     workspaceView,
   ])
   const compactSidebar = settings.sidebarDensity === 'compact'
+
+  useEffect(() => {
+    if (workspaceView !== 'workspace') {
+      setWorkspaceSidebarCollapsed(false)
+    }
+  }, [workspaceView])
+
   const wenTaskSwitcher =
     subject === 'wen' ? (
       <div className="workspace-inline-mode-picker rounded-[24px] px-4 py-4">
@@ -790,6 +808,42 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       },
     })
   }
+
+  const submitClassroomQuestion = useCallback(
+    async (payload: ClassroomQuestionContext) => {
+      if (activeMode !== 'classroom' || !latestRenderableClassroomTurn?.response) {
+        throw new Error('当前课堂上下文不可用，请先重新进入这节课。')
+      }
+
+      classroomQuestionRequestRef.current?.abort()
+      const controller = new AbortController()
+      classroomQuestionRequestRef.current = controller
+
+      try {
+        return await consumeStructuredStream({
+          url: `/api/${subject}/followup/stream`,
+          payload: {
+            responseId: latestRenderableClassroomTurn.response.responseId,
+            instruction: payload.question,
+            mode: 'followup',
+            teachingMode: 'classroom',
+            preferredComponents: selectedNoteComponents,
+            classroomQuestion: payload,
+            context: {
+              subject,
+              items: latestRenderableClassroomTurn.response.items,
+            },
+          } satisfies FollowupRequest,
+          signal: controller.signal,
+        })
+      } finally {
+        if (classroomQuestionRequestRef.current === controller) {
+          classroomQuestionRequestRef.current = null
+        }
+      }
+    },
+    [activeMode, latestRenderableClassroomTurn?.response, selectedNoteComponents, subject],
+  )
 
   const handleClassroomInteraction = useCallback(
     (event: ClassroomInteractionEvent) => {
@@ -1181,28 +1235,44 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         </div>
         <div
           className={`workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full overflow-hidden rounded-[20px] border ${
-            isImmersiveClassroom ? 'workspace-app-frame-classroom' : ''
+            isImmersiveWorkspace ? 'workspace-app-frame-classroom' : ''
           }`}
         >
           <aside
+            data-testid="workspace-sidebar"
             className={[
-              'workspace-sidebar hidden h-full w-[296px] shrink-0 lg:flex lg:flex-col',
+              'workspace-sidebar hidden h-full w-[296px] shrink-0 md:flex md:flex-col',
               compactSidebar ? 'workspace-sidebar-compact' : '',
-              isImmersiveClassroom ? 'workspace-sidebar-hidden' : '',
+              isImmersiveWorkspace ? 'workspace-sidebar-collapsed' : '',
             ].join(' ')}
+            aria-hidden={isImmersiveWorkspace}
           >
             <div className="flex items-center justify-between px-3 pb-3 pt-4">
-              <div className="workspace-brand-badge flex h-9 w-9 items-center justify-center rounded-[10px] bg-[var(--surface-primary)] text-[var(--text-primary)] shadow-[var(--shadow-soft)]">
-                <MessagesSquare size={16} />
+              <div className="flex items-center gap-2">
+                {isWorkspaceStudyViewport ? (
+                  <button
+                    type="button"
+                    onClick={() => setWorkspaceSidebarCollapsed(true)}
+                    className="workspace-sidebar-toggle-button"
+                    title="收拢工作区侧栏"
+                    aria-label="收拢工作区侧栏"
+                    data-testid="workspace-sidebar-collapse"
+                  >
+                    <ChevronLeft size={16} />
+                    <span>收拢</span>
+                  </button>
+                ) : null}
               </div>
-              <button
-                type="button"
-                onClick={() => setSettingsOpen(true)}
-                className="workspace-icon-button"
-                title="打开设置"
-              >
-                <Settings2 size={16} />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSettingsOpen(true)}
+                  className="workspace-icon-button"
+                  title="打开设置"
+                >
+                  <Settings2 size={16} />
+                </button>
+              </div>
             </div>
 
             <div className="px-3">
@@ -1345,13 +1415,27 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
           </aside>
 
           <section
+            data-testid="workspace-main-panel"
             className={`workspace-main-panel flex min-w-0 flex-1 flex-col ${
-              isImmersiveClassroom ? 'workspace-main-panel-classroom' : ''
+              isImmersiveWorkspace ? 'workspace-main-panel-classroom workspace-main-panel-expanded' : ''
             }`}
           >
             <div className="workspace-main-topbar workspace-floating-toolbar flex min-h-16 items-center justify-between gap-4 border-b px-6">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 text-sm font-semibold text-[var(--text-primary)]">
+                  {isImmersiveWorkspace ? (
+                    <button
+                      type="button"
+                      onClick={() => setWorkspaceSidebarCollapsed(false)}
+                      className="workspace-sidebar-expand-button"
+                      title="展开工作区侧栏"
+                      aria-label="展开工作区侧栏"
+                      data-testid="workspace-sidebar-expand"
+                    >
+                      <ChevronRight size={15} />
+                      <span>展开侧栏</span>
+                    </button>
+                  ) : null}
                   <span className="workspace-mode-pill">{currentModeMeta.stagePill}</span>
                   {subject === 'wen' && currentWenTask ? (
                     <span className="workspace-mode-pill">{currentWenTask.label}</span>
@@ -1372,7 +1456,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
 
             <div
               className={`flex-1 ${
-                isImmersiveClassroom
+                isImmersiveWorkspace
                   ? 'workspace-classroom-viewport workspace-classroom-viewport-immersive overflow-y-auto overflow-x-hidden px-2 py-2 sm:px-3 sm:py-3'
                   : isFixedClassroomViewport
                     ? 'workspace-classroom-viewport overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-5 sm:py-5'
@@ -1736,6 +1820,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
                             onSaveNotebook={saveLatestResponseToNotebook}
                             onClassroomAction={(instruction) => void submitFollowup(instruction)}
                             onClassroomInteraction={handleClassroomInteraction}
+                            onClassroomQuestion={submitClassroomQuestion}
                           />
                         </div>
                       ) : null}
