@@ -224,6 +224,61 @@ describe('agent-core', () => {
     }
   })
 
+  it('builds shu classroom with a fixed five-phase stage sequence', async () => {
+    disableAiForTest()
+
+    const response = await generateStructuredResponse('shu', {
+      question: '请用课堂模式讲解二次函数顶点与对称轴，并带我边学边练。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+
+    const session = response.items.find((item) => item.kind === 'classroom_session')
+    expect(session?.kind).toBe('classroom_session')
+    if (session?.kind === 'classroom_session') {
+      expect(session.stages.map((stage) => stage.kind)).toEqual([
+        'bridge',
+        'teach',
+        'practice',
+        'assess',
+        'review_choice',
+      ])
+      expect(session.phase).toBe('diagnose')
+      expect(session.currentStageIndex).toBe(1)
+    }
+  })
+
+  it('builds wen classroom with a fixed five-phase stage sequence', async () => {
+    disableAiForTest()
+
+    const response = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解这道阅读理解题，并带我一步步定位依据。',
+      sourceText: '第一段交代背景，第二段突出人物情感。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+
+    const session = response.items.find((item) => item.kind === 'classroom_session')
+    expect(session?.kind).toBe('classroom_session')
+    if (session?.kind === 'classroom_session') {
+      expect(session.stages.map((stage) => stage.kind)).toEqual([
+        'bridge',
+        'teach',
+        'practice',
+        'assess',
+        'review_choice',
+      ])
+      expect(session.phase).toBe('diagnose')
+      expect(session.currentStageIndex).toBe(1)
+    }
+  })
+
   it('routes different shu classroom prompts to topic-aware mock components', async () => {
     disableAiForTest()
 
@@ -327,6 +382,10 @@ describe('agent-core', () => {
 
     expect(initialSession?.kind).toBe('classroom_session')
     expect(practiceItem?.kind).toBe('single_choice_question')
+    if (initialSession?.kind === 'classroom_session') {
+      expect(initialSession.phase).toBe('diagnose')
+      expect(initialSession.currentStageIndex).toBe(1)
+    }
 
     const followupResponse = await generateStructuredResponse('shu', {
       responseId: initialResponse.responseId,
@@ -350,8 +409,8 @@ describe('agent-core', () => {
     const nextSession = followupResponse.items.find((item) => item.kind === 'classroom_session')
     expect(nextSession?.kind).toBe('classroom_session')
     if (initialSession?.kind === 'classroom_session' && nextSession?.kind === 'classroom_session') {
-      expect(nextSession.currentStageIndex).toBeGreaterThanOrEqual(initialSession.currentStageIndex)
-      expect(nextSession.phase === 'teach' || nextSession.phase === 'practice' || nextSession.phase === 'assess').toBe(true)
+      expect(nextSession.currentStageIndex).toBe(2)
+      expect(nextSession.phase).toBe('teach')
     }
   })
 
@@ -391,8 +450,41 @@ describe('agent-core', () => {
     const nextSession = followupResponse.items.find((item) => item.kind === 'classroom_session')
     expect(nextSession?.kind).toBe('classroom_session')
     if (nextSession?.kind === 'classroom_session') {
-      expect(nextSession.phase).toBe('adjust')
+      expect(nextSession.phase).toBe('teach')
+      expect(nextSession.currentStageIndex).toBe(2)
       expect(nextSession.learnerState).toContain('薄弱')
+    }
+  })
+
+  it('blocks direct cross-stage jumps that violate the fixed classroom order', async () => {
+    disableAiForTest()
+
+    const initialResponse = await generateStructuredResponse('shu', {
+      question: '请用课堂模式讲解二次函数顶点与对称轴，并带我边学边练。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+
+    const followupResponse = await generateStructuredResponse('shu', {
+      responseId: initialResponse.responseId,
+      instruction: '请直接跳到评估阶段，不用讲解和练习。',
+      mode: 'followup',
+      teachingMode: 'classroom',
+      context: {
+        subject: 'shu',
+        items: initialResponse.items,
+      },
+    })
+
+    const session = followupResponse.items.find((item) => item.kind === 'classroom_session')
+    expect(session?.kind).toBe('classroom_session')
+    if (session?.kind === 'classroom_session') {
+      expect(session.phase).toBe('diagnose')
+      expect(session.currentStageIndex).toBe(1)
+      expect(session.learnerState).toContain('硬校验')
     }
   })
 

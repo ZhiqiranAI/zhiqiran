@@ -1068,6 +1068,7 @@ function createMockWenItems(input: AskStreamRequest | FollowupRequest): ContentI
 }
 
 function deriveClassroomPhase(input: AskStreamRequest | FollowupRequest): ClassroomPhase {
+  const existingSession = getExistingClassroomSession(input)
   const transitionPlan = resolveClassroomTransitionPlan(input)
   if (transitionPlan) {
     return transitionPlan.phase
@@ -1080,7 +1081,11 @@ function deriveClassroomPhase(input: AskStreamRequest | FollowupRequest): Classr
     if (input.classroomInteraction.outcome === 'correct') {
       return 'practice'
     }
-    return getExistingClassroomSession(input)?.phase ?? 'teach'
+    return existingSession?.phase ?? 'diagnose'
+  }
+
+  if (!existingSession) {
+    return 'diagnose'
   }
 
   const seed = ('instruction' in input ? input.instruction ?? '' : input.question).toLowerCase()
@@ -1131,6 +1136,8 @@ function mapClassroomPhaseToStageKind(phase: ClassroomPhase): ClassroomStage['ki
   }
 }
 
+const CLASSROOM_PHASE_SEQUENCE: ClassroomPhase[] = ['diagnose', 'teach', 'practice', 'assess', 'adjust']
+
 function mapStageKindToPhase(kind: ClassroomStage['kind'] | undefined): ClassroomPhase {
   switch (kind) {
     case 'bridge':
@@ -1140,13 +1147,32 @@ function mapStageKindToPhase(kind: ClassroomStage['kind'] | undefined): Classroo
     case 'practice':
       return 'practice'
     case 'assess':
-    case 'summary':
       return 'assess'
+    case 'summary':
+      return 'adjust'
     case 'review_choice':
       return 'adjust'
     default:
       return 'teach'
   }
+}
+
+function getPhaseIndex(phase: ClassroomPhase) {
+  return CLASSROOM_PHASE_SEQUENCE.indexOf(phase)
+}
+
+function getNextPhase(phase: ClassroomPhase) {
+  const index = getPhaseIndex(phase)
+  return CLASSROOM_PHASE_SEQUENCE[Math.min(index + 1, CLASSROOM_PHASE_SEQUENCE.length - 1)] ?? 'adjust'
+}
+
+function getFirstStageByPhase(stages: ClassroomStage[], phase: ClassroomPhase) {
+  const targetKind = mapClassroomPhaseToStageKind(phase)
+  return stages.find((stage) => stage.kind === targetKind)
+}
+
+function isForwardOnlyInstruction(instruction: string) {
+  return /进入|开始|继续|推进|下一步/.test(instruction)
 }
 
 function getClassroomInteraction(input: AskStreamRequest | FollowupRequest): ClassroomInteraction | undefined {
@@ -1265,10 +1291,11 @@ function resolveClassroomTransitionPlan(
   }
 
   const currentStage = getCurrentSessionStage(session)
+  const currentPhase = mapStageKindToPhase(currentStage?.kind ?? session.stages[0]?.kind)
   const interaction = getClassroomInteraction(input)
   if ('classroomQuestion' in input && input.classroomQuestion) {
     return {
-      phase: mapStageKindToPhase(currentStage?.kind),
+      phase: currentPhase,
       targetStageId: currentStage?.id,
       targetStageOrder: currentStage?.order,
       targetStageKind: currentStage?.kind,
@@ -1280,39 +1307,49 @@ function resolveClassroomTransitionPlan(
 
   if (interaction) {
     if (interaction.outcome === 'correct') {
-      const nextStage = findNextStage(session.stages, currentStage?.order ?? session.currentStageIndex, 1)
+      const nextPhase = getNextPhase(currentPhase)
+      const nextStage =
+        getFirstStageByPhase(session.stages, nextPhase) ??
+        findNextStage(session.stages, currentStage?.order ?? session.currentStageIndex, 1)
       return {
-        phase: mapStageKindToPhase(nextStage?.kind ?? currentStage?.kind),
+        phase: nextPhase,
         targetStageId: nextStage?.id,
         targetStageOrder: nextStage?.order,
         targetStageKind: nextStage?.kind ?? currentStage?.kind,
         transitionInstruction: currentStage?.onCorrectInstruction,
-        learnerState: '学生刚通过当前检查，可以进入下一步并提高任务完整度。',
+        learnerState:
+          nextPhase === 'adjust'
+            ? '学生已经完成评估且表现稳定，可以进入动态调整并解锁进阶内容。'
+            : '学生已完成当前节点，可以按固定流程进入下一步。',
         teacherDirective: nextStage?.teacherScript ?? session.teacherDirective,
-        mastery: session.mastery === 'secure' ? 'secure' : 'developing',
+        mastery: nextPhase === 'adjust' ? 'secure' : session.mastery === 'secure' ? 'secure' : 'developing',
       }
     }
 
     if (interaction.outcome === 'incorrect') {
+      const reviewPhase = currentPhase === 'diagnose' ? 'teach' : currentPhase === 'assess' ? 'adjust' : currentPhase
       const reviewStage =
+        getFirstStageByPhase(session.stages, reviewPhase) ??
         findNearestStageByKind(session.stages, 'review_choice', currentStage?.order) ??
         findNearestStageByKind(session.stages, 'teach', currentStage?.order) ??
-        findNearestStageByKind(session.stages, 'bridge', currentStage?.order) ??
         currentStage
       return {
-        phase: 'adjust',
+        phase: reviewPhase,
         targetStageId: reviewStage?.id,
         targetStageOrder: reviewStage?.order,
-        targetStageKind: reviewStage?.kind ?? 'review_choice',
+        targetStageKind: reviewStage?.kind ?? mapClassroomPhaseToStageKind(reviewPhase),
         transitionInstruction: currentStage?.onIncorrectInstruction,
-        learnerState: '学生在当前检查里暴露出薄弱点，需要先回到更小一步补讲再继续。',
+        learnerState:
+          reviewPhase === 'adjust'
+            ? '学生评估未达标，需要进入动态调整，回到同知识点做补讲与梯度强化练习。'
+            : '学生在当前阶段暴露出薄弱点，需要继续停留在当前应完成的课堂节点内补足理解。',
         teacherDirective: reviewStage?.teacherScript ?? session.teacherDirective,
         mastery: 'emerging',
       }
     }
 
     return {
-      phase: mapStageKindToPhase(currentStage?.kind),
+      phase: currentPhase,
       targetStageId: currentStage?.id,
       targetStageOrder: currentStage?.order,
       targetStageKind: currentStage?.kind,
@@ -1328,18 +1365,28 @@ function resolveClassroomTransitionPlan(
   }
 
   const phase = inferPhaseFromInstruction(input.instruction ?? '', session.phase)
-  const targetStageKind = mapClassroomPhaseToStageKind(phase)
+  const currentPhaseIndex = getPhaseIndex(currentPhase)
+  const requestedPhaseIndex = getPhaseIndex(phase)
+  const allowForwardJump =
+    isForwardOnlyInstruction(input.instruction ?? '') &&
+    requestedPhaseIndex >= currentPhaseIndex &&
+    requestedPhaseIndex - currentPhaseIndex <= 1
+  const targetPhase = allowForwardJump ? phase : currentPhase
+  const targetStageKind = mapClassroomPhaseToStageKind(targetPhase)
   const targetStage =
+    getFirstStageByPhase(session.stages, targetPhase) ??
     findNearestStageByKind(session.stages, targetStageKind, currentStage?.order) ??
-    (phase === 'teach' ? findNextStage(session.stages, currentStage?.order ?? session.currentStageIndex, 1) : undefined) ??
     currentStage
 
   return {
-    phase,
+    phase: targetPhase,
     targetStageId: targetStage?.id,
     targetStageOrder: targetStage?.order,
     targetStageKind: targetStage?.kind ?? targetStageKind,
-    learnerState: session.learnerState,
+    learnerState:
+      targetPhase === currentPhase
+        ? `${session.learnerState} 当前课堂流程启用了硬校验，暂不允许跨节点跳转。`
+        : session.learnerState,
     teacherDirective: targetStage?.teacherScript ?? session.teacherDirective,
     mastery: session.mastery,
   }
@@ -1528,6 +1575,10 @@ function createMockShuClassroomItems(
   const seed = scenario.seed
   const introTextId = crypto.randomUUID()
   const companionTextId = crypto.randomUUID()
+  const teachTextId = crypto.randomUUID()
+  const practiceTextId = crypto.randomUUID()
+  const assessTextId = crypto.randomUUID()
+  const adjustTextId = crypto.randomUUID()
   const teachingAssist = createMockTeachingAssistItem('shu', scenario.topic === 'linear' ? 'linear_intro' : scenario.topic)
   const visualItem =
     scenario.visualMode === 'geometry'
@@ -1601,86 +1652,110 @@ function createMockShuClassroomItems(
   const summaryId = crypto.randomUUID()
   const stages: ClassroomStage[] = [
     {
-      id: 'shu-stage-1',
-      title:
-        scenario.topic === 'geometry'
-          ? '图形引入'
-          : scenario.topic === 'equation'
-            ? '结构引入'
-            : '概念引入',
+      id: 'shu-stage-diagnose',
+      title: '诊断定位',
       kind: 'bridge',
       order: 1,
       objective:
         scenario.topic === 'geometry'
-          ? '先从图形里看清当前最重要的边角关系，再决定证明入口。'
+          ? '先用基础诊断题判断你是否看懂当前图形中的关键边角关系。'
           : scenario.topic === 'equation'
-            ? '先识别结构和目标，再决定最合适的求解路线。'
-            : `先围绕“${scenario.displayName}”建立最关键的观察视角。`,
+            ? '先用结构诊断题判断你是否能识别题型与求解目标。'
+            : `先用基础诊断判断你对“${scenario.displayName}”的已有基础与盲区。`,
       teacherScript:
         scenario.topic === 'geometry'
-          ? '先别急着证明，我们先把图形里最关键的关系看清楚。'
+          ? '我们先做一轮基础诊断，确认你是否已经抓住当前图形里最关键的关系。'
           : scenario.topic === 'equation'
-            ? '先别急着算，先判断这道题是什么结构，适合用什么方法。'
+            ? '先别急着算，先做一轮诊断，判断你是否能识别结构与方法入口。'
             : scenario.topic === 'quadratic'
-              ? '先不要急着算完整结果，我们先把函数式和图像的对应关系看清楚。'
-              : '先把解析式和图像里的变化对应起来，再进入正式推导。',
-      itemIds: [visualItem?.id, sliderItem?.id, teachingAssist.id, introTextId].filter(Boolean) as string[],
+              ? '先做一轮快速诊断，判断你对函数式、图像、顶点和对称轴的关系是否已经建立。'
+              : '先做一轮快速诊断，判断你对解析式与图像变化的基础理解。',
+      itemIds: [introTextId, choiceQuestion.id, teachingAssist.id, visualItem?.id].filter(Boolean) as string[],
       checkpoint:
         scenario.visualMode === 'geometry'
-          ? '你需要先看懂图形里哪些量真正彼此关联。'
+          ? '诊断要先确认你能否看出图形中真正相关的量。'
           : scenario.visualMode === 'function'
-            ? '你需要先看懂图像和式子之间是如何对应的。'
-            : '你需要先明确结构，再进入真正求解。',
+            ? '诊断要先确认你能否建立图像和式子的基本对应。'
+            : '诊断要先确认你能否判断结构和基本求解方向。',
+      onCorrectInstruction: '学生已经完成诊断并具备进入正式讲解的基础。请进入讲解阶段。',
+      onIncorrectInstruction: '学生在诊断阶段暴露出基础盲区。请进入讲解阶段，并优先补足诊断中暴露的薄弱点。',
     },
     {
-      id: 'shu-stage-2',
-      title: '前置检查',
-      kind: 'practice',
+      id: 'shu-stage-teach',
+      title: '系统讲解',
+      kind: 'teach',
       order: 2,
-      objective: `先确认你是否掌握了“${scenario.displayName}”当前最关键的前置点。`,
-      teacherScript: '先做这道前置检查题，我用它判断你能不能直接进入主线讲解。',
-      itemIds: [choiceQuestion.id, teachingAssist.id, visualItem?.id].filter(Boolean) as string[],
-      decisionPrompt:
-        scenario.topic === 'geometry'
-          ? '如果这一步不稳，我可以先回到图形关系和辅助线判断，再继续主线。'
-          : scenario.topic === 'equation'
-            ? '如果这一步不稳，我可以先回到结构判断和求解方法选择，再继续主线。'
-            : '如果这一步不稳，我可以先回到前置关系重新讲，再继续主线。',
-      actions: [
-        {
-          id: 'review-prerequisite',
-          label: '先回顾前置点',
-          instruction: `请先回顾“${scenario.displayName}”这一步的前置知识，并按课堂模式带我走完一轮补讲。`,
-        },
-        {
-          id: 'continue-mainline',
-          label: '继续当前课堂',
-          instruction: `请继续当前课堂，但把“${scenario.displayName}”前置关系重新讲清楚，再进入主线。`,
-        },
-      ],
-      onCorrectInstruction: '学生已经通过前置检查。请隐藏这一阶段，正式进入主线讲解阶段。',
-      onIncorrectInstruction: '学生没有通过前置检查。请不要直接进入主线，而是先生成一个是否回顾前置知识的课堂选择阶段。',
-    },
-    {
-      id: 'shu-stage-3',
-      title: `${scenario.displayName}讲解与收口`,
-      kind: 'assess',
-      order: 3,
-      objective: `进入“${scenario.displayName}”主线讲解，并在最后用练习和总结做收口。`,
-      teacherScript: `现在开始进入“${scenario.displayName}”本身，我会边讲边让你做一小步检查，最后再做掌握评估。`,
-      itemIds: [
-        visualItem?.id,
-        sliderItem?.id,
-        formulaQuestion?.id,
-        teachingAssist.id,
-        companionTextId,
-        verificationId,
-        summaryId,
-      ].filter(Boolean) as string[],
+      objective: `围绕“${scenario.displayName}”系统讲清核心考点、关键关系与易错点。`,
+      teacherScript: `现在进入“${scenario.displayName}”正式讲解，我会把核心关系、关键步骤和常见误区完整讲清楚。`,
+      itemIds: [teachTextId, visualItem?.id, sliderItem?.id, teachingAssist.id, companionTextId].filter(Boolean) as string[],
       checkpoint:
         scenario.visualMode === 'none'
-          ? '最后要确认你既会做，也能把每一步为什么这么做讲出来。'
-          : '最后要确认你既能观察图或图形，也能把关系和步骤说出来。',
+          ? '讲解阶段要保证你能说清为什么这样做，而不是只记步骤。'
+          : '讲解阶段要保证你能把图、式、步骤和结论真正对应起来。',
+      actions: [
+        {
+          id: 'teach-to-practice',
+          label: '进入练习',
+          instruction: `请基于“${scenario.displayName}”当前讲解内容进入专项练习阶段。`,
+        },
+        {
+          id: 'teach-slower',
+          label: '拆细讲解',
+          instruction: `请把“${scenario.displayName}”当前讲解拆得更细，重点补充易错点。`,
+        },
+      ],
+      onCorrectInstruction: '学生已经完成讲解理解确认。请进入专项练习阶段。',
+      onIncorrectInstruction: '学生在讲解理解确认中仍有盲区。请保持讲解主线并补充拆解说明，然后再进入练习。',
+    },
+    {
+      id: 'shu-stage-practice',
+      title: '专项练习',
+      kind: 'practice',
+      order: 3,
+      objective: `推送与“${scenario.displayName}”精准匹配的专项练习，检查即时理解程度。`,
+      teacherScript: `现在进入“${scenario.displayName}”专项练习，我会用同知识点题目检查你是否真正理解。`,
+      itemIds: [practiceTextId, formulaQuestion?.id, visualItem?.id, sliderItem?.id, teachingAssist.id].filter(Boolean) as string[],
+      checkpoint: '练习阶段要观察你的作答结果、是否独立完成以及错误暴露点。',
+      onCorrectInstruction: '学生已完成专项练习且表现稳定。请进入评估阶段综合判断掌握度。',
+      onIncorrectInstruction: '学生在专项练习中暴露出薄弱点。请进入评估阶段，结合错误类型生成掌握判断。',
+    },
+    {
+      id: 'shu-stage-assess',
+      title: '综合评估',
+      kind: 'assess',
+      order: 4,
+      objective: `根据练习结果、作答表现与错误类型综合评估你对“${scenario.displayName}”的掌握程度。`,
+      teacherScript: `现在进入综合评估，我会根据你的作答结果、错误表现和完成状态判断掌握程度。`,
+      itemIds: [
+        assessTextId,
+        verificationId,
+        teachingAssist.id,
+      ].filter(Boolean) as string[],
+      checkpoint: '评估阶段必须给出是否掌握、薄弱点位置以及下一步进入进阶还是补强的明确判断。',
+      onCorrectInstruction: '评估结果显示学生已基本掌握。请进入调整阶段，并推送更高难度进阶内容。',
+      onIncorrectInstruction: '评估结果显示学生尚未掌握。请进入调整阶段，回到同知识点做深度拆解与梯度强化。',
+    },
+    {
+      id: 'shu-stage-adjust',
+      title: '动态调整',
+      kind: 'review_choice',
+      order: 5,
+      objective: `根据评估结果动态调整“${scenario.displayName}”后续路径：掌握则进阶，未掌握则补讲并强化练习。`,
+      teacherScript: `现在进入动态调整：如果你已经掌握，我会推送更高难度内容；如果还不稳定，我会回到同知识点做补讲和强化练习。`,
+      itemIds: [adjustTextId, summaryId, teachingAssist.id, visualItem?.id, sliderItem?.id].filter(Boolean) as string[],
+      checkpoint: '调整阶段必须明确给出下一轮是“进阶推进”还是“补讲 + 强化练习”。',
+      actions: [
+        {
+          id: 'adjust-advance',
+          label: '进入进阶内容',
+          instruction: `如果评估显示我已掌握“${scenario.displayName}”，请推送更高难度的进阶学习内容。`,
+        },
+        {
+          id: 'adjust-remediate',
+          label: '补讲并强化',
+          instruction: `如果评估显示我尚未掌握“${scenario.displayName}”，请重新拆解讲解并补充梯度强化练习。`,
+        },
+      ],
     },
   ]
 
@@ -1693,11 +1768,30 @@ function createMockShuClassroomItems(
       title: '课堂诊断',
       content: `这节课会围绕“${seed}”先判断你当前卡在哪一步，再按“${scenario.displayName}”真正需要的路径推进。`,
     },
+    {
+      id: teachTextId,
+      kind: 'text',
+      role: 'analysis_explanation',
+      title: '系统讲解',
+      content:
+        scenario.topic === 'quadratic'
+          ? '讲解阶段会系统拆解顶点、对称轴、最值与表达式之间的对应关系，并补充二次函数最易混淆的式图联动误区。'
+          : scenario.topic === 'geometry'
+            ? '讲解阶段会系统拆解图形关系、辅助线入口和证明链路，重点补齐最容易断裂的推理环节。'
+            : '讲解阶段会系统拆解结构识别、求解步骤和验证逻辑，保证你知道每一步为什么这样做。',
+    },
     teachingAssist,
     ...(visualItem ? [visualItem] : []),
     ...(sliderItem ? [sliderItem] : []),
     ...(formulaQuestion ? [formulaQuestion] : []),
     choiceQuestion,
+    {
+      id: practiceTextId,
+      kind: 'text',
+      role: 'strategy_analysis',
+      title: '专项练习说明',
+      content: `专项练习只围绕“${scenario.displayName}”当前讲解知识点设置，用来检测你对核心考点与易错点的即时理解。`,
+    },
     {
       id: companionTextId,
       kind: 'text',
@@ -1709,18 +1803,32 @@ function createMockShuClassroomItems(
           : '把图像、滑块和解析式放在一起看：调 k 看斜率，调 b 看截距，这样更容易把“式”和“图”真正连起来。',
     },
     {
+      id: assessTextId,
+      kind: 'text',
+      role: 'verification',
+      title: '综合评估依据',
+      content: '评估阶段会综合参考你的作答结果、完成表现、错误类型与理解完整度，判断你是否真正掌握当前知识点。',
+    },
+    {
       id: verificationId,
       kind: 'text',
       role: 'verification',
       title: '课堂评估提醒',
-      content: '最后会根据你在阶段检查和主线练习里的表现，决定是继续推进还是回到前置知识补讲。',
+      content: '课堂会严格按照诊断、讲解、练习、评估、调整的固定顺序推进，不会跳过任何一个必经节点。',
+    },
+    {
+      id: adjustTextId,
+      kind: 'text',
+      role: 'method_summary',
+      title: '动态调整策略',
+      content: `如果评估显示你已掌握“${scenario.displayName}”，课堂会推送进阶内容；如果仍未达标，则会回到同知识点做深度补讲与梯度强化练习。`,
     },
     {
       id: summaryId,
       kind: 'text',
       role: 'summary',
       title: '本轮课堂总结',
-      content: `课堂不是一次性把所有内容摊开，而是围绕“${scenario.displayName}”先引入、再检查、再进入主线，最后再做掌握评估。`,
+      content: `本轮课堂围绕“${scenario.displayName}”严格执行诊断、讲解、练习、评估、调整的固定闭环，确保每一步都有清晰目标与下一步策略。`,
     },
   ]
 }
@@ -1746,38 +1854,71 @@ function createMockWenClassroomItems(
   )
   const analysisId = crypto.randomUUID()
   const summaryId = crypto.randomUUID()
+  const teachId = crypto.randomUUID()
+  const practiceId = crypto.randomUUID()
+  const assessId = crypto.randomUUID()
+  const adjustId = crypto.randomUUID()
   const stages: ClassroomStage[] = [
     {
-      id: 'wen-stage-1',
-      title: '任务引入',
+      id: 'wen-stage-diagnose',
+      title: '诊断定位',
       kind: 'bridge',
       order: 1,
-      objective: `先明确${scenario.label}当前要解决的核心问题，再决定如何进入主线。`,
-      teacherScript: scenario.classroomIntro,
-      itemIds: [taskTextId, sourceReferenceId, teachingAssist.id],
+      objective: `先通过基础诊断判断你对${scenario.label}的题意、依据与表达基础掌握情况。`,
+      teacherScript: `我们先做一轮基础诊断，定位你在${scenario.label}里的理解盲区与已有基础。`,
+      itemIds: [taskTextId, sourceReferenceId, choiceQuestion.id],
+      onCorrectInstruction: '学生已完成基础诊断，可以进入系统讲解阶段。',
+      onIncorrectInstruction: '学生在基础诊断中暴露出盲区，请进入系统讲解并优先补足前置理解。',
     },
     {
-      id: 'wen-stage-2',
-      title: '阶段检查',
-      kind: 'practice',
+      id: 'wen-stage-teach',
+      title: '系统讲解',
+      kind: 'teach',
       order: 2,
-      objective: `先检查你是否掌握了${scenario.label}这条任务链路的基本顺序。`,
-      teacherScript: '先做这道小测，我确认你现在卡在理解、组织还是表达。',
-      itemIds: [choiceQuestion.id],
-      decisionPrompt: '如果这一步不稳，我会先回到前置抓手重新讲，再继续主线。',
+      objective: `围绕${scenario.label}系统讲清核心抓手、分析路径与易错表达。`,
+      teacherScript: `现在进入${scenario.label}系统讲解，我会把题意判断、原文依据和表达逻辑完整串起来。`,
+      itemIds: [teachId, sourceReferenceId, teachingAssist.id],
       actions: [
-        { id: 'review-reference', label: '先补前置抓手', instruction: '请先回到前置抓手重新讲，再继续当前课堂。' },
-        { id: 'continue-analysis', label: '继续当前课堂', instruction: '请继续当前课堂，但把主线分析重新讲清楚。' },
+        { id: 'teach-to-practice', label: '进入练习', instruction: '请基于当前讲解进入专项练习阶段。' },
+        { id: 'teach-slower', label: '拆细讲解', instruction: '请把当前讲解拆得更细，并补充易错表达。' },
       ],
+      onCorrectInstruction: '学生已完成讲解理解确认，请进入专项练习阶段。',
+      onIncorrectInstruction: '学生对讲解仍有疑惑，请继续讲解并补充拆解说明，再进入练习。',
     },
     {
-      id: 'wen-stage-3',
-      title: '主线分析与总结',
-      kind: 'summary',
+      id: 'wen-stage-practice',
+      title: '专项练习',
+      kind: 'practice',
       order: 3,
-      objective: `完成${scenario.label}主线分析，并把方法沉淀成可复用结论。`,
-      teacherScript: '现在把关键抓手、分析过程和最终表达真正连成一条完整路径。',
-      itemIds: [analysisId, summaryId],
+      objective: `推送与${scenario.label}精准匹配的专项练习，检验你的即时理解程度。`,
+      teacherScript: '现在进入专项练习，我会用同知识点的小测检查你是否真的掌握当前抓手。',
+      itemIds: [practiceId, choiceQuestion.id],
+      onCorrectInstruction: '学生已完成专项练习，请进入综合评估阶段。',
+      onIncorrectInstruction: '学生在专项练习中暴露问题，请进入综合评估阶段判断掌握度和薄弱点。',
+    },
+    {
+      id: 'wen-stage-assess',
+      title: '综合评估',
+      kind: 'assess',
+      order: 4,
+      objective: `结合你的作答表现、错误类型与表达质量评估你对${scenario.label}的掌握程度。`,
+      teacherScript: '现在进入综合评估，我会判断你是否已经真正掌握当前题型与方法。',
+      itemIds: [assessId, analysisId],
+      onCorrectInstruction: '评估结果显示学生已掌握，请进入动态调整并推送进阶内容。',
+      onIncorrectInstruction: '评估结果显示学生尚未掌握，请进入动态调整并启动补讲与强化训练。',
+    },
+    {
+      id: 'wen-stage-adjust',
+      title: '动态调整',
+      kind: 'review_choice',
+      order: 5,
+      objective: `根据评估结果决定进入更高难度任务，或回到同知识点做补讲与梯度强化练习。`,
+      teacherScript: '现在进入动态调整：掌握则进阶，未掌握则补讲并继续强化。',
+      itemIds: [adjustId, summaryId, teachingAssist.id],
+      actions: [
+        { id: 'adjust-advance', label: '进入进阶内容', instruction: '如果我已掌握当前知识点，请推送更高难度的进阶任务。' },
+        { id: 'adjust-remediate', label: '补讲并强化', instruction: '如果我尚未掌握当前知识点，请重新拆解讲解并补充梯度强化练习。' },
+      ],
     },
   ]
 
@@ -1805,18 +1946,46 @@ function createMockWenClassroomItems(
     teachingAssist,
     choiceQuestion,
     {
-      id: analysisId,
+      id: teachId,
       kind: 'text',
       role: 'analysis_explanation',
-      title: '讲解推进',
+      title: '系统讲解',
       content: scenario.classroomMainTeaching,
+    },
+    {
+      id: practiceId,
+      kind: 'text',
+      role: 'strategy_analysis',
+      title: '专项练习说明',
+      content: `专项练习只围绕${scenario.label}当前讲解知识点设置，用于检查你对依据、思路与表达的即时理解。`,
+    },
+    {
+      id: analysisId,
+      kind: 'text',
+      role: 'verification',
+      title: '综合评估依据',
+      content: `评估阶段会综合参考你的作答结果、错误类型、表达完整度与课堂交互表现，判断你对${scenario.label}的掌握程度。`,
+    },
+    {
+      id: assessId,
+      kind: 'text',
+      role: 'verification',
+      title: '课堂评估提醒',
+      content: '课堂会严格按照诊断、讲解、练习、评估、调整的固定顺序推进，不会跳过任何一个必经节点。',
+    },
+    {
+      id: adjustId,
+      kind: 'text',
+      role: 'method_summary',
+      title: '动态调整策略',
+      content: `如果评估显示你已掌握${scenario.label}，课堂会推送更高难度内容；如果仍未达标，则会回到同知识点补讲并给出梯度强化练习。`,
     },
     {
       id: summaryId,
       kind: 'text',
       role: 'method_summary',
       title: '本轮课堂总结',
-      content: scenario.classroomSummary,
+      content: `${scenario.classroomSummary} 这节课堂会严格遵循诊断、讲解、练习、评估、调整的固定顺序推进。`,
     },
   ]
 }
