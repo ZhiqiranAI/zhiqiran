@@ -201,9 +201,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
           },
           {
             id: 'shu-classroom-rhombus-example',
-            title: '梳理菱形性质，生成思维导图',
-            question: '梳理菱形的性质与判定，生成思维导图。',
-            sourceText: '从边、角、对角线、面积与常见辅助线切入，生成一份带思维导图的结构化讲解。',
+            title: '分步讲解菱形性质与判定',
+            question: '请用课堂模式分步讲解菱形的性质与判定，并带我完成一轮诊断、讲解和练习。',
+            sourceText: '围绕边、角、对角线、面积与常见辅助线，先诊断基础，再系统讲解核心考点与易错点，并补充针对性练习。',
             options: {
               preferMindMap: true,
             },
