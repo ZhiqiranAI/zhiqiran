@@ -1563,9 +1563,18 @@ function getExistingClassroomSession(input: AskStreamRequest | FollowupRequest) 
     return undefined
   }
 
-  return input.context.items.find(
+  const session = input.context.items.find(
     (item): item is ClassroomSessionContentItem => item.kind === 'classroom_session',
   )
+  if (!session) {
+    return undefined
+  }
+
+  if (input.context.subject === 'shu' || input.context.subject === 'wen') {
+    return normalizeClassroomSessionItem(input.context.subject, input.context.items, session)
+  }
+
+  return ensureClassroomSessionItem(session)
 }
 
 function createMockShuClassroomItems(
@@ -3869,6 +3878,7 @@ function extractTeachingStepsPanel(
 
 function ensureClassroomSessionItem(
   item: ClassroomSessionContentItem,
+  subject: Subject = 'shu',
 ): ClassroomSessionContentItem {
   const stages = extractClassroomStages(item as unknown as Record<string, unknown>)
   const currentStage =
@@ -3880,19 +3890,17 @@ function ensureClassroomSessionItem(
       )
     ] ??
     stages[0]
+  const currentPhase = mapStageKindToPhase(currentStage?.kind)
+  // #region debug-point C:ensure-session
+  fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"C",location:"agent-core/index.ts:ensureClassroomSessionItem",msg:"[DEBUG] ensured classroom session item",data:{responseSessionId:item.id,inputPhase:item.phase,currentPhase,currentStageId:item.currentStageId,currentStageIndex:item.currentStageIndex,resolvedStageId:currentStage?.id ?? null,resolvedStageKind:currentStage?.kind ?? null,resolvedStageOrder:currentStage?.order ?? null,resolvedItemIds:currentStage?.itemIds ?? []},ts:Date.now()})}).catch(()=>{});
+  // #endregion
 
   return {
     ...item,
     id: item.id || crypto.randomUUID(),
     title: item.title || '课堂推进面板',
-    phase:
-      item.phase === 'teach' ||
-      item.phase === 'practice' ||
-      item.phase === 'assess' ||
-      item.phase === 'adjust'
-        ? item.phase
-        : 'diagnose',
-    phaseLabel: item.phaseLabel || getClassroomPhaseLabel(item.phase ?? 'diagnose'),
+    phase: currentPhase,
+    phaseLabel: getClassroomPhaseLabel(currentPhase),
     objective: item.objective || '按课堂节奏推进本轮学习。',
     learnerState: item.learnerState || '当前仍在判断掌握状态。',
     teacherDirective: item.teacherDirective || '先盯住当前最关键的一步，不要跳步骤。',
@@ -3908,12 +3916,43 @@ function ensureClassroomSessionItem(
             label: action.label || `课堂动作 ${index + 1}`,
             instruction: action.instruction || action.label || '继续这节课',
           }))
-        : createClassroomSuggestedActions(item.phase ?? 'diagnose', 'shu'),
+        : createClassroomSuggestedActions(currentPhase, subject),
     progressMode: 'sequential',
     currentStageId: currentStage?.id ?? stages[0]?.id ?? `classroom-stage-${crypto.randomUUID()}`,
     currentStageIndex: currentStage?.order ?? 1,
     stages,
   }
+}
+
+export function normalizeClassroomSessionItem(
+  subject: Subject,
+  items: ContentItem[],
+  session: ClassroomSessionContentItem,
+): ClassroomSessionContentItem {
+  const availableItemIds = new Set(items.map((item) => item.id))
+  const nextStages = session.stages
+    .map((stage, index) => ({
+      ...stage,
+      order: typeof stage.order === 'number' && Number.isFinite(stage.order) ? stage.order : index + 1,
+      itemIds: stage.itemIds.filter(
+        (itemId, itemIndex) => availableItemIds.has(itemId) && stage.itemIds.indexOf(itemId) === itemIndex,
+      ),
+      actions: stage.actions?.filter((action, actionIndex) => Boolean(action.instruction) && actionIndex < 4) ?? [],
+    }))
+    .filter((stage) => stage.itemIds.length > 0 || stage.actions.length > 0)
+  const stages = normalizeClassroomStages(
+    items,
+    session,
+    nextStages.length ? nextStages : buildFallbackClassroomStages(items, session),
+  )
+
+  return ensureClassroomSessionItem(
+    {
+      ...session,
+      stages,
+    },
+    subject,
+  )
 }
 
 function extractClassroomStages(source: Record<string, unknown>): ClassroomStage[] {
@@ -4183,58 +4222,114 @@ function finalizeClassroomSessionFlow(
   }
 
   const session = items[sessionIndex] as ClassroomSessionContentItem
-  const availableItemIds = new Set(items.map((item) => item.id))
-  const nextStages = session.stages
-    .map((stage, index) => ({
-      ...stage,
-      order: typeof stage.order === 'number' && Number.isFinite(stage.order) ? stage.order : index + 1,
-      itemIds: stage.itemIds.filter((itemId, itemIndex) => availableItemIds.has(itemId) && stage.itemIds.indexOf(itemId) === itemIndex),
-      actions: stage.actions?.filter((action, index) => Boolean(action.instruction) && index < 4) ?? [],
-    }))
-    .filter((stage) => stage.itemIds.length > 0 || stage.actions.length > 0)
-
-  const stages = nextStages.length ? nextStages : buildFallbackClassroomStages(subject, items, session)
+  const normalizedSession = normalizeClassroomSessionItem(subject, items, session)
+  const stages = normalizedSession.stages
   const transitionPlan = resolveClassroomTransitionPlan(input)
   const sessionFallbackStage =
-    stages.find((stage) => stage.id === session.currentStageId) ??
-    stages[Math.min(Math.max(session.currentStageIndex - 1, 0), Math.max(stages.length - 1, 0))] ??
+    stages.find((stage) => stage.id === normalizedSession.currentStageId) ??
+    stages[
+      Math.min(
+        Math.max(normalizedSession.currentStageIndex - 1, 0),
+        Math.max(stages.length - 1, 0),
+      )
+    ] ??
     stages[0]
   const currentStage = pickStageForTransition(stages, transitionPlan, sessionFallbackStage) ?? stages[0]
-  const phase = transitionPlan?.phase ?? mapStageKindToPhase(currentStage?.kind) ?? session.phase
+  const phase = transitionPlan?.phase ?? mapStageKindToPhase(currentStage?.kind) ?? normalizedSession.phase
+  // #region debug-point C:finalize-session
+  fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"C",location:"agent-core/index.ts:finalizeClassroomSessionFlow",msg:"[DEBUG] finalized classroom session flow",data:{previousPhase:session.phase,nextPhase:phase,sessionCurrentStageId:session.currentStageId,sessionCurrentStageIndex:session.currentStageIndex,resolvedStageId:currentStage?.id ?? null,resolvedStageKind:currentStage?.kind ?? null,resolvedStageOrder:currentStage?.order ?? null,resolvedItemIds:currentStage?.itemIds ?? [],transitionPlan},ts:Date.now()})}).catch(()=>{});
+  // #endregion
 
   const nextSession: ClassroomSessionContentItem = {
-    ...session,
+    ...normalizedSession,
     phase,
     phaseLabel: getClassroomPhaseLabel(phase),
     progressMode: 'sequential',
-    currentStageId: currentStage?.id ?? session.currentStageId,
+    currentStageId: currentStage?.id ?? normalizedSession.currentStageId,
     currentStageIndex: currentStage?.order ?? 1,
     stages,
-    learnerState: transitionPlan?.learnerState ?? session.learnerState,
-    mastery: transitionPlan?.mastery ?? session.mastery,
+    learnerState: transitionPlan?.learnerState ?? normalizedSession.learnerState,
+    mastery: transitionPlan?.mastery ?? normalizedSession.mastery,
     suggestedActions:
       currentStage?.actions?.length
         ? currentStage.actions
-        : session.suggestedActions.length
-          ? session.suggestedActions
+        : normalizedSession.suggestedActions.length
+          ? normalizedSession.suggestedActions
           : createClassroomSuggestedActions(phase, subject),
-    teacherDirective: transitionPlan?.teacherDirective ?? currentStage?.teacherScript ?? session.teacherDirective,
+    teacherDirective:
+      transitionPlan?.teacherDirective ?? currentStage?.teacherScript ?? normalizedSession.teacherDirective,
   }
 
   return items.map((item, index) => (index === sessionIndex ? nextSession : item))
 }
 
 function buildFallbackClassroomStages(
-  subject: Subject,
   items: ContentItem[],
   session: ClassroomSessionContentItem,
 ): ClassroomStage[] {
+  const questionKinds = new Set<ContentItem['kind']>([
+    'single_choice_question',
+    'multiple_choice_question',
+    'numeric_input_question',
+    'formula_input_question',
+    'drag_order_question',
+    'equation_building_question',
+    'fraction_building_question',
+    'number_line_question',
+    'graph_plotting_question',
+    'geometry_construction_question',
+    'free_response_question',
+    'stepwise_solution_question',
+  ])
   const teachingAssist = items.find((item) => item.kind === 'teaching_assist')
   const visualItems = items.filter((item) => item.kind === 'function_plotter' || item.kind === 'geometry_lab')
   const sliderItems = items.filter((item) => item.kind === 'parameter_slider_group')
-  const practiceItems = items.filter(
-    (item) => item.kind === 'single_choice_question' || item.kind === 'formula_input_question',
+  const questionItems = items.filter((item) => questionKinds.has(item.kind))
+  const textItems = items.filter((item): item is Extract<ContentItem, { kind: 'text' }> => item.kind === 'text')
+  const sourceItems = items.filter((item) => item.kind === 'source_reference')
+  const diagnoseQuestions = questionItems.filter((item) =>
+    /诊断|前测|基础|起点|入门/i.test(
+      `${'title' in item ? item.title : ''} ${'prompt' in item ? (item.prompt ?? '') : ''}`,
+    ),
   )
+  const assessQuestions = questionItems.filter((item) =>
+    /评估|综合|达标|检测|测评/i.test(
+      `${'title' in item ? item.title : ''} ${'prompt' in item ? (item.prompt ?? '') : ''}`,
+    ),
+  )
+  const verificationTexts = textItems.filter((item) => item.role === 'verification' || item.role === 'standard_answer')
+  const practiceTexts = textItems.filter((item) => item.role === 'strategy_analysis')
+  const teachTexts = textItems.filter(
+    (item) =>
+      item.role === 'analysis_explanation' ||
+      item.role === 'problem_understanding' ||
+      item.role === 'task_understanding',
+  )
+  const adjustTexts = textItems.filter((item) => item.role === 'summary' || item.role === 'method_summary')
+  const usedQuestionIds = new Set<string>()
+  const takeQuestions = (candidates: typeof questionItems, count: number) => {
+    const selected = candidates.filter((item) => !usedQuestionIds.has(item.id)).slice(0, count)
+    selected.forEach((item) => usedQuestionIds.add(item.id))
+    return selected
+  }
+  const diagnoseItems = [
+    ...takeQuestions(diagnoseQuestions.length ? diagnoseQuestions : questionItems, 2),
+    ...textItems.filter((item) => item.role === 'problem_understanding').slice(0, 1),
+    ...sourceItems.slice(0, 1),
+  ]
+  const practiceItems = takeQuestions(
+    questionItems.filter((item) => !diagnoseQuestions.some((question) => question.id === item.id)),
+    2,
+  )
+  const assessItems = [
+    ...takeQuestions(
+      assessQuestions.length
+        ? assessQuestions
+        : questionItems.filter((item) => !usedQuestionIds.has(item.id)).slice(-1),
+      1,
+    ),
+    ...verificationTexts.slice(0, 2),
+  ]
   const summaryItems = items.filter(
     (item) =>
       item.kind === 'source_reference' ||
@@ -4247,88 +4342,206 @@ function buildFallbackClassroomStages(
           item.role === 'problem_understanding' ||
           item.role === 'task_understanding')),
   )
+  const diagnoseIds = diagnoseItems.map((item) => item.id)
+  const teachIds = [...teachTexts.slice(0, 2), ...sourceItems.slice(0, 1), ...visualItems.slice(0, 1), ...sliderItems.slice(0, 1), ...(teachingAssist ? [teachingAssist] : [])].map((item) => item.id)
+  const practiceIds = [...practiceTexts.slice(0, 1), ...practiceItems, ...visualItems.slice(0, 1)].map((item) => item.id)
+  const assessIds = assessItems.map((item) => item.id)
+  const adjustIds = [...adjustTexts.slice(0, 2), ...(teachingAssist ? [teachingAssist] : []), ...summaryItems.slice(0, 1)].map((item) => item.id)
 
-  const introIds = [
-    visualItems[0]?.id,
-    sliderItems[0]?.id,
-    teachingAssist?.id,
-    summaryItems[0]?.id,
-    summaryItems[1]?.id,
-  ].filter(Boolean) as string[]
-  const practiceIds = [
-    practiceItems[0]?.id,
-    practiceItems[1]?.id,
-    teachingAssist?.id,
-    visualItems[0]?.id,
-  ].filter(Boolean) as string[]
-  const assessIds = [
-    visualItems[0]?.id,
-    sliderItems[0]?.id,
-    practiceItems[1]?.id,
-    summaryItems[1]?.id,
-    summaryItems[2]?.id,
-  ].filter(Boolean) as string[]
-  const stageSeed = subject === 'shu' ? '数学课堂' : '语文课堂'
-
-  const stages: ClassroomStage[] = [
+  const fallbackStages: ClassroomStage[] = [
     {
-      id: `${session.id}-stage-1`,
-      title: subject === 'shu' ? '前置引入' : '任务引入',
-      kind: (summaryItems[0]?.kind === 'source_reference' ? 'bridge' : 'teach') as ClassroomStage['kind'],
+      id: `${session.id}-stage-diagnose`,
+      title: '诊断定位',
+      kind: 'bridge',
       order: 1,
-      objective:
-        subject === 'shu'
-          ? '先用可视化图板或教师提示建立当前知识的切入点。'
-          : '先把题意和依据定位清楚，再进入当前课堂主线。',
-      teacherScript: session.teacherDirective || `先跟着我把这一步的观察点讲清楚。`,
-      itemIds: introIds,
-      boardTitle: `${stageSeed} · 当前主屏`,
-      checkpoint: subject === 'shu' ? '先确认你看懂了图像里的关键关系。' : '先确认你抓住了题意和依据。',
+      objective: '先用基础诊断题定位当前知识点的盲区和已有基础。',
+      teacherScript: '先完成基础诊断，我会据此判断从哪里开始讲。',
+      itemIds: Array.from(new Set(diagnoseIds)),
+      checkpoint: '确认你当前真正不会的是哪一类基础点。',
     },
     {
-      id: `${session.id}-stage-2`,
-      title: '阶段检查',
-      kind: 'practice',
+      id: `${session.id}-stage-teach`,
+      title: '系统讲解',
+      kind: 'teach',
       order: 2,
-      objective: '先用一两道小题确认你是否真正掌握了这一阶段。',
-      teacherScript: '先做这一步小测，我会根据你的作答决定是继续推进还是先补讲。',
-      itemIds: practiceIds,
-      decisionPrompt:
-        subject === 'shu'
-          ? '如果你在这里出错，我可以先带你回顾前置知识，再继续当前主线。'
-          : '如果你在这里出错，我可以先回到依据定位或表达模板重新讲。',
+      objective: '围绕当前知识点展开系统化讲解，覆盖核心考点与易错点。',
+      teacherScript: session.teacherDirective || '先把当前知识点真正讲透，再进入练习。',
+      itemIds: Array.from(new Set(teachIds)),
+      checkpoint: '确认你能把关键关系、方法和步骤真正说清楚。',
+    },
+    {
+      id: `${session.id}-stage-practice`,
+      title: '专项练习',
+      kind: 'practice',
+      order: 3,
+      objective: '用精准匹配的练习题检查即时理解程度。',
+      teacherScript: '现在进入专项练习，检查你是否已经能独立完成这一类题。',
+      itemIds: Array.from(new Set(practiceIds)),
+      checkpoint: '确认你是否能把刚讲过的知识真正用出来。',
+    },
+    {
+      id: `${session.id}-stage-assess`,
+      title: '综合评估',
+      kind: 'assess',
+      order: 4,
+      objective: '结合练习结果和错误类型综合评估掌握程度。',
+      teacherScript: '现在进入综合评估，我会判断你是否已经真正掌握。',
+      itemIds: Array.from(new Set(assessIds)),
+      checkpoint: '确认是否已经达到当前知识点的掌握标准。',
+    },
+    {
+      id: `${session.id}-stage-adjust`,
+      title: '动态调整',
+      kind: 'review_choice',
+      order: 5,
+      objective: '掌握则进阶，未掌握则补讲并强化练习。',
+      teacherScript: '现在进入动态调整，决定下一步是进阶还是补强。',
+      itemIds: Array.from(new Set(adjustIds)),
+      checkpoint: '确认下一轮该进入进阶内容还是回到补讲强化。',
       actions: [
         {
-          id: `${session.id}-action-review`,
-          label: subject === 'shu' ? '先复习前置知识' : '先回顾上一环节',
-          instruction:
-            subject === 'shu'
-              ? '请先回到前置知识重新讲解，再回到当前课堂。'
-              : '请先回到上一环节重新讲解，再回到当前课堂。',
+          id: `${session.id}-action-advance`,
+          label: '进入进阶内容',
+          instruction: '如果我已掌握当前知识点，请继续进入更高难度内容。',
         },
         {
-          id: `${session.id}-action-continue`,
-          label: '继续当前主线',
-          instruction: '请继续当前课堂主线，但把刚才这一步重新讲清楚。',
+          id: `${session.id}-action-remediate`,
+          label: '补讲并强化',
+          instruction: '如果我尚未掌握当前知识点，请重新补讲并提供梯度强化练习。',
         },
       ],
-      onCorrectInstruction: '学生刚刚通过了当前阶段检查。请进入下一阶段，并隐藏当前阶段主体内容。',
-      onIncorrectInstruction:
-        '学生刚刚没有通过当前阶段检查。请不要平铺新内容，而是先进入一个需要学生选择的补讲阶段。',
-    },
-    {
-      id: `${session.id}-stage-3`,
-      title: '课堂收口',
-      kind: (session.phase === 'assess' ? 'assess' : 'summary') as ClassroomStage['kind'],
-      order: 3,
-      objective: '最后根据当前表现做评估、总结与下一步建议。',
-      teacherScript: '这一步我会根据你的表现做收口判断，并决定是否进入下一轮课堂。',
-      itemIds: assessIds,
-      checkpoint: '确认这一轮课堂到底已经掌握了什么，还差什么。',
     },
   ]
 
-  return stages.filter((stage) => stage.itemIds.length > 0 || stage.actions?.length)
+  return fallbackStages.filter((stage) => stage.itemIds.length > 0 || Boolean(stage.actions?.length))
+}
+
+function isQuestionLikeItem(item: ContentItem) {
+  return (
+    item.kind === 'single_choice_question' ||
+    item.kind === 'multiple_choice_question' ||
+    item.kind === 'numeric_input_question' ||
+    item.kind === 'formula_input_question' ||
+    item.kind === 'drag_order_question' ||
+    item.kind === 'equation_building_question' ||
+    item.kind === 'fraction_building_question' ||
+    item.kind === 'number_line_question' ||
+    item.kind === 'graph_plotting_question' ||
+    item.kind === 'geometry_construction_question' ||
+    item.kind === 'free_response_question' ||
+    item.kind === 'stepwise_solution_question'
+  )
+}
+
+function isItemCompatibleWithStageKind(
+  stageKind: ClassroomStage['kind'],
+  item: ContentItem,
+) {
+  if (stageKind === 'bridge') {
+    return (
+      isQuestionLikeItem(item) ||
+      item.kind === 'source_reference' ||
+      (item.kind === 'text' &&
+        (item.role === 'problem_understanding' || item.role === 'task_understanding'))
+    )
+  }
+
+  if (stageKind === 'teach') {
+    return (
+      item.kind === 'function_plotter' ||
+      item.kind === 'geometry_lab' ||
+      item.kind === 'parameter_slider_group' ||
+      item.kind === 'teaching_assist' ||
+      item.kind === 'source_reference' ||
+      (item.kind === 'text' &&
+        (item.role === 'analysis_explanation' ||
+          item.role === 'problem_understanding' ||
+          item.role === 'task_understanding'))
+    )
+  }
+
+  if (stageKind === 'practice') {
+    return (
+      isQuestionLikeItem(item) ||
+      item.kind === 'function_plotter' ||
+      item.kind === 'geometry_lab' ||
+      item.kind === 'parameter_slider_group' ||
+      item.kind === 'teaching_assist' ||
+      (item.kind === 'text' && item.role === 'strategy_analysis')
+    )
+  }
+
+  if (stageKind === 'assess') {
+    return (
+      isQuestionLikeItem(item) ||
+      (item.kind === 'text' &&
+        (item.role === 'verification' || item.role === 'standard_answer'))
+    )
+  }
+
+  return (
+    item.kind === 'teaching_assist' ||
+    item.kind === 'function_plotter' ||
+    item.kind === 'geometry_lab' ||
+    item.kind === 'parameter_slider_group' ||
+    item.kind === 'source_reference' ||
+    (item.kind === 'text' &&
+      (item.role === 'summary' ||
+        item.role === 'method_summary' ||
+        item.role === 'verification' ||
+        item.role === 'standard_answer' ||
+        item.role === 'analysis_explanation'))
+  )
+}
+
+function normalizeClassroomStages(
+  items: ContentItem[],
+  session: ClassroomSessionContentItem,
+  stages: ClassroomStage[],
+): ClassroomStage[] {
+  const fallbackStages = buildFallbackClassroomStages(items, session)
+  const orderedStages = [...stages].sort((left, right) => left.order - right.order)
+  const fixedKinds: ClassroomStage['kind'][] = ['bridge', 'teach', 'practice', 'assess', 'review_choice']
+  const itemMap = new Map(items.map((item) => [item.id, item]))
+
+  return fixedKinds
+    .map<ClassroomStage | null>((kind, index) => {
+      const fallbackStage = fallbackStages[index]
+      const sourceStage = orderedStages[index]
+      if (!fallbackStage && !sourceStage) {
+        return null
+      }
+
+      const sourceItemIds = sourceStage?.itemIds ?? []
+      const canReuseSourceItems =
+        sourceItemIds.length > 0 &&
+        sourceItemIds.every((itemId) => {
+          const item = itemMap.get(itemId)
+          return item ? isItemCompatibleWithStageKind(kind, item) : false
+        })
+
+      return {
+        ...(fallbackStage ?? {
+          id: `${session.id}-normalized-stage-${index + 1}`,
+          title: `课堂阶段 ${index + 1}`,
+          kind,
+          order: index + 1,
+          objective: '继续推进当前课堂。',
+          teacherScript: session.teacherDirective,
+          itemIds: [],
+        }),
+        ...sourceStage,
+        kind,
+        order: index + 1,
+        title: sourceStage?.title || fallbackStage?.title || `课堂阶段 ${index + 1}`,
+        objective: sourceStage?.objective || fallbackStage?.objective || '继续推进当前课堂。',
+        teacherScript: sourceStage?.teacherScript || fallbackStage?.teacherScript || session.teacherDirective,
+        itemIds: Array.from(new Set(canReuseSourceItems ? sourceItemIds : (fallbackStage?.itemIds ?? []))),
+        actions: sourceStage?.actions?.length ? sourceStage.actions : fallbackStage?.actions,
+      }
+    })
+    .filter((stage): stage is ClassroomStage => stage !== null)
+    .filter((stage) => stage.itemIds.length > 0 || Boolean(stage.actions?.length))
 }
 
 function mapItemKindToNoteComponent(kind: ContentItem['kind']): NoteComponentType {

@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { getAiRuntimeConfig } from '@zhiqiran/mvp-ai-adapters'
+import type { ClassroomSessionContentItem, ContentItem } from '@zhiqiran/mvp-protocol'
 import {
   createSseResponse,
   generateStructuredResponse,
   inferGeometryLabVariant,
+  normalizeClassroomSessionItem,
   repairFunctionPlotterExpressionsForLinkedSliders,
 } from './index'
 
@@ -33,6 +35,193 @@ async function readResponseText(response: Response): Promise<string> {
 
   output += decoder.decode()
   return output
+}
+
+function createMalformedClassroomContextItems(): ContentItem[] {
+  return [
+    {
+      id: 'session-stale',
+      kind: 'classroom_session',
+      title: '课堂会话',
+      phase: 'assess',
+      phaseLabel: '评估阶段',
+      objective: '围绕菱形性质推进课堂。',
+      learnerState: '当前进入评估阶段，要定位真正掌握与仍然含混的地方。',
+      teacherDirective: '先完成当前课堂步骤，不要跳节点。',
+      mastery: 'developing',
+      focusPoints: ['菱形性质', '菱形判定'],
+      suggestedActions: [],
+      progressMode: 'sequential',
+      currentStageId: 'stage1',
+      currentStageIndex: 1,
+      stages: [
+        {
+          id: 'stage1',
+          title: '综合评估',
+          kind: 'assess',
+          order: 1,
+          objective: '综合判断掌握度。',
+          teacherScript: '进入综合评估。',
+          itemIds: ['q1', 'q2'],
+        },
+        {
+          id: 'stage2',
+          title: '系统讲解',
+          kind: 'teach',
+          order: 2,
+          objective: '系统讲清菱形性质。',
+          teacherScript: '先把菱形性质讲透。',
+          itemIds: ['text-teach'],
+        },
+        {
+          id: 'stage3',
+          title: '专项练习',
+          kind: 'practice',
+          order: 3,
+          objective: '用练习题检查理解。',
+          teacherScript: '现在开始专项练习。',
+          itemIds: ['q3', 'q4'],
+        },
+        {
+          id: 'stage4',
+          title: '综合评估',
+          kind: 'assess',
+          order: 4,
+          objective: '综合判断掌握度。',
+          teacherScript: '现在进入综合评估。',
+          itemIds: ['q5'],
+        },
+        {
+          id: 'stage5',
+          title: '动态调整',
+          kind: 'review_choice',
+          order: 5,
+          objective: '决定进阶或补讲。',
+          teacherScript: '根据评估结果决定下一步。',
+          itemIds: ['text-adjust'],
+        },
+      ],
+    },
+    {
+      id: 'q1',
+      kind: 'single_choice_question',
+      title: '诊断题1：菱形性质',
+      prompt: '先用基础诊断题确认是否掌握菱形性质。',
+      definition: {
+        id: 'q1-definition',
+        type: 'single_choice_question',
+        stem: '菱形的四条边有什么关系？',
+        question: '菱形的四条边有什么关系？',
+        options: [
+          { id: 'a', label: 'A', text: '四条边都相等' },
+          { id: 'b', label: 'B', text: '只有对边相等' },
+        ],
+        correctOptionId: 'a',
+        shuffleOptions: false,
+        displayMode: 'list',
+        feedback: '菱形四边相等。',
+        maxAttempts: 2,
+      },
+    },
+    {
+      id: 'q2',
+      kind: 'single_choice_question',
+      title: '诊断题2：菱形判定',
+      prompt: '继续判断你对菱形判定的基础是否稳定。',
+      definition: {
+        id: 'q2-definition',
+        type: 'single_choice_question',
+        stem: '下列哪个条件可以判定平行四边形是菱形？',
+        question: '下列哪个条件可以判定平行四边形是菱形？',
+        options: [
+          { id: 'a', label: 'A', text: '两条对角线互相垂直' },
+          { id: 'b', label: 'B', text: '四个角都是直角' },
+        ],
+        correctOptionId: 'a',
+        shuffleOptions: false,
+        displayMode: 'list',
+        feedback: '对角线互相垂直可用于判定菱形。',
+        maxAttempts: 2,
+      },
+    },
+    {
+      id: 'text-teach',
+      kind: 'text',
+      title: '菱形性质讲解',
+      role: 'analysis_explanation',
+      content: '菱形的边、角和对角线之间存在稳定关系。',
+    },
+    {
+      id: 'q3',
+      kind: 'single_choice_question',
+      title: '练习题1：性质应用',
+      prompt: '用一道练习题检验是否会应用菱形性质。',
+      definition: {
+        id: 'q3-definition',
+        type: 'single_choice_question',
+        stem: '菱形两条对角线有什么关系？',
+        question: '菱形两条对角线有什么关系？',
+        options: [
+          { id: 'a', label: 'A', text: '互相垂直平分' },
+          { id: 'b', label: 'B', text: '一定相等' },
+        ],
+        correctOptionId: 'a',
+        shuffleOptions: false,
+        displayMode: 'list',
+        feedback: '菱形对角线互相垂直平分。',
+        maxAttempts: 2,
+      },
+    },
+    {
+      id: 'q4',
+      kind: 'single_choice_question',
+      title: '练习题2：判定应用',
+      prompt: '继续用练习题检验判定方法。',
+      definition: {
+        id: 'q4-definition',
+        type: 'single_choice_question',
+        stem: '已知平行四边形两条邻边相等，可以判定为什么图形？',
+        question: '已知平行四边形两条邻边相等，可以判定为什么图形？',
+        options: [
+          { id: 'a', label: 'A', text: '菱形' },
+          { id: 'b', label: 'B', text: '矩形' },
+        ],
+        correctOptionId: 'a',
+        shuffleOptions: false,
+        displayMode: 'list',
+        feedback: '邻边相等的平行四边形是菱形。',
+        maxAttempts: 2,
+      },
+    },
+    {
+      id: 'q5',
+      kind: 'single_choice_question',
+      title: '评估题：综合判断',
+      prompt: '综合评估你对菱形性质与判定的掌握情况。',
+      definition: {
+        id: 'q5-definition',
+        type: 'single_choice_question',
+        stem: '下列关于菱形的说法，正确的是：',
+        question: '下列关于菱形的说法，正确的是：',
+        options: [
+          { id: 'a', label: 'A', text: '对角线互相垂直平分' },
+          { id: 'b', label: 'B', text: '对角线一定相等' },
+        ],
+        correctOptionId: 'a',
+        shuffleOptions: false,
+        displayMode: 'list',
+        feedback: '综合评估题应聚焦完整掌握度。',
+        maxAttempts: 2,
+      },
+    },
+    {
+      id: 'text-adjust',
+      kind: 'text',
+      title: '调整建议',
+      role: 'summary',
+      content: '根据评估结果决定是否补讲或进阶。',
+    },
+  ]
 }
 
 describe('agent-core', () => {
@@ -412,6 +601,96 @@ describe('agent-core', () => {
       expect(nextSession.currentStageIndex).toBe(2)
       expect(nextSession.phase).toBe('teach')
     }
+  })
+
+  it('normalizes malformed classroom session stages before exposing the current phase', () => {
+    const items = createMalformedClassroomContextItems()
+    const session = items[0] as ClassroomSessionContentItem
+    const normalized = normalizeClassroomSessionItem('shu', items, session)
+    const currentStage = normalized.stages.find((stage) => stage.id === normalized.currentStageId)
+    const assessStage = normalized.stages.find((stage) => stage.kind === 'assess')
+
+    expect(normalized.phase).toBe('diagnose')
+    expect(normalized.currentStageIndex).toBe(1)
+    expect(currentStage?.kind).toBe('bridge')
+    expect(currentStage?.itemIds).toEqual(['q1', 'q2'])
+    expect(assessStage?.itemIds).toEqual(['q5'])
+  })
+
+  it('normalizes stale classroom context before resolving passive followup transitions', async () => {
+    disableAiForTest()
+
+    const response = await generateStructuredResponse('shu', {
+      responseId: 'resp-stale-followup',
+      instruction: '请继续这节课。',
+      mode: 'followup',
+      teachingMode: 'classroom',
+      context: {
+        subject: 'shu',
+        items: createMalformedClassroomContextItems(),
+      },
+    })
+
+    const session = response.items.find((item) => item.kind === 'classroom_session')
+    expect(session?.kind).toBe('classroom_session')
+    if (session?.kind === 'classroom_session') {
+      const currentStage = session.stages.find((stage) => stage.id === session.currentStageId)
+      expect(session.phase).toBe('diagnose')
+      expect(session.currentStageIndex).toBe(1)
+      expect(currentStage?.kind).toBe('bridge')
+    }
+  })
+
+  it('advances from the normalized diagnose stage instead of a stale assess stage after a correct interaction', async () => {
+    disableAiForTest()
+
+    const response = await generateStructuredResponse('shu', {
+      responseId: 'resp-stale-correct',
+      instruction: '',
+      mode: 'followup',
+      teachingMode: 'classroom',
+      classroomInteraction: {
+        id: 'stale-stage-correct',
+        itemId: 'q1',
+        itemTitle: '诊断题1：菱形性质',
+        kind: 'single_choice_question',
+        outcome: 'correct',
+        feedback: '学生答对了诊断题。',
+      },
+      context: {
+        subject: 'shu',
+        items: createMalformedClassroomContextItems(),
+      },
+    })
+
+    const session = response.items.find((item) => item.kind === 'classroom_session')
+    expect(session?.kind).toBe('classroom_session')
+    if (session?.kind === 'classroom_session') {
+      const currentStage = session.stages.find((stage) => stage.id === session.currentStageId)
+      expect(session.phase).toBe('teach')
+      expect(session.currentStageIndex).toBe(2)
+      expect(currentStage?.kind).toBe('teach')
+    }
+  })
+
+  it('rebuilds diagnose stage content when a stale bridge stage incorrectly points to teaching visuals', () => {
+    const items = createMalformedClassroomContextItems()
+    const session = items[0] as ClassroomSessionContentItem
+    session.phase = 'diagnose'
+    session.phaseLabel = '诊断阶段'
+    session.stages[0] = {
+      ...session.stages[0]!,
+      kind: 'bridge',
+      title: '诊断定位',
+      itemIds: ['text-teach'],
+    }
+
+    const normalized = normalizeClassroomSessionItem('shu', items, session)
+    const currentStage = normalized.stages.find((stage) => stage.id === normalized.currentStageId)
+
+    expect(normalized.phase).toBe('diagnose')
+    expect(currentStage?.kind).toBe('bridge')
+    expect(currentStage?.itemIds).toEqual(['q1', 'q2'])
   })
 
   it('falls back to an adjustment phase after an incorrect classroom interaction', async () => {

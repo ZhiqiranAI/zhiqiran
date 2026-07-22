@@ -279,4 +279,125 @@ describe('ClassroomStage', () => {
     await screen.findByText('参数探索补充讲解')
     expect(dialog.textContent).toContain('参数 a 会改变开口大小，但不会直接改变顶点位置。')
   })
+
+  it('renders the current stage content based on the actual current stage instead of a stale session phase', () => {
+    const response = createClassroomResponse()
+    const session = response.items.find((item) => item.kind === 'classroom_session')
+    if (session?.kind === 'classroom_session') {
+      session.phase = 'assess'
+      session.phaseLabel = '评估'
+      session.currentStageId = 'stage-diagnose'
+      session.currentStageIndex = 1
+      session.stages = [
+        {
+          id: 'stage-diagnose',
+          title: '诊断定位',
+          kind: 'bridge',
+          order: 1,
+          objective: '先判断是否掌握菱形性质。',
+          teacherScript: '先做基础诊断。',
+          itemIds: ['text-diagnose'],
+        },
+        {
+          id: 'stage-assess',
+          title: '综合评估',
+          kind: 'assess',
+          order: 2,
+          objective: '综合判断掌握度。',
+          teacherScript: '进入综合评估。',
+          itemIds: ['text-assess'],
+        },
+      ]
+    }
+    response.items = [
+      session!,
+      {
+        id: 'text-diagnose',
+        kind: 'text',
+        title: '诊断说明',
+        role: 'problem_understanding',
+        content: '这里是诊断内容。',
+      },
+      {
+        id: 'text-assess',
+        kind: 'text',
+        title: '评估说明',
+        role: 'verification',
+        content: '这里是评估内容。',
+      },
+    ]
+
+    render(
+      <ClassroomStage
+        response={response}
+        subject="shu"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={() => undefined}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={async () => response}
+      />,
+    )
+
+    expect(screen.queryByLabelText('课堂闭环进度')).toBeNull()
+    expect(screen.getAllByText('诊断定位').length).toBeGreaterThan(0)
+  })
+
+  it('prefers diagnostic content over teaching visuals for bridge stages', () => {
+    const response = createClassroomResponse()
+    const session = response.items.find((item) => item.kind === 'classroom_session')
+    if (session?.kind === 'classroom_session') {
+      session.phase = 'diagnose'
+      session.phaseLabel = '诊断'
+      session.currentStageId = 'stage-diagnose'
+      session.currentStageIndex = 1
+      session.stages = [
+        {
+          id: 'stage-diagnose',
+          title: '诊断定位',
+          kind: 'bridge',
+          order: 1,
+          objective: '先判断是否掌握顶点与对称轴关系。',
+          teacherScript: '先做一轮基础诊断。',
+          itemIds: ['text-diagnose', 'func1', 'slider1'],
+        },
+      ]
+    }
+    response.items = [
+      session!,
+      {
+        id: 'text-diagnose',
+        kind: 'text',
+        title: '课堂诊断',
+        role: 'problem_understanding',
+        content: '先判断你是否已经建立顶点与对称轴的基本对应。',
+      },
+      ...response.items.filter((item) => item.id === 'func1' || item.id === 'slider1'),
+    ]
+
+    render(
+      <ClassroomStage
+        response={response}
+        subject="shu"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={() => undefined}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={async () => response}
+      />,
+    )
+
+    expect(screen.getByText('先判断你是否已经建立顶点与对称轴的基本对应。')).toBeTruthy()
+    expect(screen.queryByLabelText('课堂闭环进度')).toBeNull()
+  })
 })

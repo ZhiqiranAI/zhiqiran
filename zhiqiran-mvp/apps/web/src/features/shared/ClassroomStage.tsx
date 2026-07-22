@@ -130,20 +130,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
     () => (currentStage?.actions?.length ? currentStage.actions : session?.suggestedActions ?? []),
     [currentStage?.actions, session?.suggestedActions],
   )
-  const phaseSteps = useMemo(
-    () =>
-      [
-        { id: 'diagnose', label: '诊断' },
-        { id: 'teach', label: '讲解' },
-        { id: 'practice', label: '练习' },
-        { id: 'assess', label: '评估' },
-        { id: 'adjust', label: '调整' },
-      ].map((step) => ({
-        ...step,
-        active: session?.phase === step.id,
-      })),
-    [session?.phase],
-  )
   const stageProgress = useMemo(() => {
     if (!session?.stages.length) {
       return 0
@@ -157,6 +143,12 @@ export function ClassroomStage(props: ClassroomStageProps) {
     return [lines[currentSubtitleIndex] ?? lines[0]]
   }, [currentSubtitleIndex, subtitleLines])
   const conciseActions = useMemo(() => currentActions.slice(0, 2), [currentActions])
+
+  useEffect(() => {
+    // #region debug-point A:classroom-stage-render
+    fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"A",location:"ClassroomStage.tsx:render-state",msg:"[DEBUG] classroom stage render state",data:{responseId:props.response.responseId,sessionPhase:session?.phase ?? null,sessionPhaseLabel:session?.phaseLabel ?? null,currentStageId:session?.currentStageId ?? null,currentStageIndex:session?.currentStageIndex ?? null,resolvedStageId:currentStage?.id ?? null,resolvedStageKind:currentStage?.kind ?? null,resolvedStageOrder:currentStage?.order ?? null,resolvedItemTitles:currentStageItems.map((item)=>({id:item.id,kind:item.kind,title:'title' in item ? item.title : ''}))},ts:Date.now()})}).catch(()=>{});
+    // #endregion
+  }, [currentStage, currentStageItems, props.response.responseId, session])
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -278,17 +270,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 <p className="classroom-stage-sidebar-objective">{summarizeObjective(session?.objective ?? currentStage?.objective ?? '')}</p>
               </div>
 
-              <section className="classroom-stage-phase-strip" aria-label="课堂闭环进度">
-                {phaseSteps.map((step) => (
-                  <div
-                    key={step.id}
-                    className={`classroom-stage-phase-chip ${step.active ? 'is-active' : ''}`}
-                  >
-                    {step.label}
-                  </div>
-                ))}
-              </section>
-
               <article className="classroom-stage-minimal-narrative" aria-live="polite">
                 <div className="classroom-stage-subtitle-stack">
                   {visibleSubtitleLines.map((line, index) => {
@@ -362,8 +343,8 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 stageTitle={currentStage?.title ?? session?.phaseLabel ?? '当前课堂'}
                 stageObjective={currentStage?.objective ?? session?.objective ?? '围绕当前问题继续推进课堂。'}
                 teacherDirective={currentStage?.teacherScript ?? session?.teacherDirective ?? '先把这一步讲清楚。'}
-                phase={session?.phase}
-                phaseLabel={session?.phaseLabel}
+                phase={deriveStagePhase(currentStage?.kind, session?.phase)}
+                phaseLabel={getPhaseLabel(deriveStagePhase(currentStage?.kind, session?.phase))}
                 sessionTitle={session?.title}
                 narrative={aiNarrative}
                 relatedItemTitles={currentStagePanels
@@ -490,6 +471,23 @@ function selectPrimaryStageItem(
   const findItem = (
     matcher: (item: ClassroomRenderableStageItem) => boolean,
   ) => items.find(matcher) ?? null
+
+  if (stageKind === 'bridge') {
+    return (
+      findItem(isSingleChoiceQuestionItem) ??
+      findItem(isFormulaInputQuestionItem) ??
+      findItem(
+        (item) =>
+          item.kind === 'text' &&
+          (item.role === 'problem_understanding' || item.role === 'task_understanding'),
+      ) ??
+      findItem(isSourceReferenceItem) ??
+      findItem(isTeachingAssistItem) ??
+      findItem(isFunctionPlotterItem) ??
+      findItem(isGeometryLabItem) ??
+      findItem(isParameterSliderGroupItem)
+    )
+  }
 
   if (stageKind === 'practice' || stageKind === 'assess') {
     return (
@@ -769,6 +767,44 @@ function getCurrentStage(session: ClassroomSessionContentItem | null) {
     session.stages[0] ??
     null
   )
+}
+
+function deriveStagePhase(
+  kind: ClassroomStageDefinition['kind'] | undefined,
+  fallback: ClassroomSessionContentItem['phase'] | undefined,
+): ClassroomSessionContentItem['phase'] {
+  switch (kind) {
+    case 'bridge':
+      return 'diagnose'
+    case 'teach':
+      return 'teach'
+    case 'practice':
+      return 'practice'
+    case 'assess':
+      return 'assess'
+    case 'review_choice':
+    case 'summary':
+      return 'adjust'
+    default:
+      return fallback ?? 'diagnose'
+  }
+}
+
+function getPhaseLabel(phase: ClassroomSessionContentItem['phase']) {
+  switch (phase) {
+    case 'diagnose':
+      return '诊断'
+    case 'teach':
+      return '讲解'
+    case 'practice':
+      return '练习'
+    case 'assess':
+      return '评估'
+    case 'adjust':
+      return '调整'
+    default:
+      return '诊断'
+  }
 }
 
 function getStageItems(items: ContentItem[], stage: ClassroomStageDefinition | null) {

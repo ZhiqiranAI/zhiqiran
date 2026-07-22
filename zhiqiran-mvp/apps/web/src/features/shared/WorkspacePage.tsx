@@ -200,10 +200,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             explainMode: 'interactive',
           },
           {
-            id: 'shu-classroom-rhombus-example',
-            title: '分步讲解菱形性质与判定',
-            question: '请用课堂模式分步讲解菱形的性质与判定，并带我完成一轮诊断、讲解和练习。',
-            sourceText: '围绕边、角、对角线、面积与常见辅助线，先诊断基础，再系统讲解核心考点与易错点，并补充针对性练习。',
+            id: 'shu-classroom-equation-example',
+            title: '分步讲解一元二次方程求解',
+            question: '请用课堂模式分步讲解一元二次方程的求解思路，并带我完成一轮诊断、讲解和练习。',
+            sourceText: '围绕结构识别、因式分解、公式法与代回验证，先诊断基础，再系统讲解核心方法与易错点，并补充针对性练习。',
             options: {
               preferMindMap: true,
             },
@@ -629,6 +629,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       if (!isActiveRequest(request.id)) {
         return
       }
+      // #region debug-point D:workspace-ask-response
+      const classroomSession = response.items.find((item) => item.kind === 'classroom_session')
+      fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"D",location:"WorkspacePage.tsx:submitPrompt",msg:"[DEBUG] workspace received ask response",data:{responseId:response.responseId,classroomSession:classroomSession && classroomSession.kind === 'classroom_session' ? {phase:classroomSession.phase,phaseLabel:classroomSession.phaseLabel,currentStageId:classroomSession.currentStageId,currentStageIndex:classroomSession.currentStageIndex,stageKinds:classroomSession.stages.map((stage)=>({id:stage.id,kind:stage.kind,order:stage.order,itemIds:stage.itemIds}))} : null},ts:Date.now()})}).catch(()=>{});
+      // #endregion
       store.setResponse(response)
       setConversation((current) =>
         current.map((turn) =>
@@ -707,6 +711,10 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       if (!isActiveRequest(request.id)) {
         return
       }
+      // #region debug-point D:workspace-followup-response
+      const classroomSession = response.items.find((item) => item.kind === 'classroom_session')
+      fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"D",location:"WorkspacePage.tsx:submitStructuredFollowup",msg:"[DEBUG] workspace received followup response",data:{responseId:response.responseId,classroomSession:classroomSession && classroomSession.kind === 'classroom_session' ? {phase:classroomSession.phase,phaseLabel:classroomSession.phaseLabel,currentStageId:classroomSession.currentStageId,currentStageIndex:classroomSession.currentStageIndex,stageKinds:classroomSession.stages.map((stage)=>({id:stage.id,kind:stage.kind,order:stage.order,itemIds:stage.itemIds}))} : null},ts:Date.now()})}).catch(()=>{});
+      // #endregion
       store.setResponse(response)
       setConversation((current) => {
         const nextConversation: ConversationTurn[] = current.map((turn) =>
