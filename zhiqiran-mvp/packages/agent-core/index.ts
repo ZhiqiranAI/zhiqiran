@@ -560,7 +560,6 @@ function buildClassroomQuestionPrompt(question: ClassroomQuestionContext) {
     question.stageTitle ? `当前知识点：${question.stageTitle}` : '',
     question.stageObjective ? `阶段目标：${question.stageObjective}` : '',
     question.teacherDirective ? `原课堂讲解主线：${question.teacherDirective}` : '',
-    question.focusPoints?.length ? `当前焦点：${question.focusPoints.join('；')}` : '',
     question.relatedItemTitles?.length ? `关联课堂组件：${question.relatedItemTitles.join('、')}` : '',
     question.narrative ? `当前讲解片段：\n${question.narrative}` : '',
   ]

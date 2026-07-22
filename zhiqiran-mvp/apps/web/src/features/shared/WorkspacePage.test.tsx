@@ -438,7 +438,10 @@ describe('WorkspacePage scene cache reset', () => {
     await screen.findByText('classroom:课堂布局测试')
     const sidebar = screen.getByTestId('workspace-sidebar')
     const mainPanel = screen.getByTestId('workspace-main-panel')
+    const classroomViewport = screen.getByTestId('workspace-classroom-viewport')
     expect(sidebar.className).not.toContain('workspace-sidebar-collapsed')
+    expect(classroomViewport.className).toContain('workspace-classroom-viewport-page')
+    expect(classroomViewport.className).not.toContain('overflow-y-auto')
 
     fireEvent.click(screen.getByTestId('workspace-sidebar-collapse'))
 

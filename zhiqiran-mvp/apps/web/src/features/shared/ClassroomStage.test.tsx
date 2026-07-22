@@ -250,6 +250,9 @@ describe('ClassroomStage', () => {
     })
     const dialog = screen.getAllByLabelText('课堂疑问对话框').at(-1)!
     expect(screen.queryByRole('button', { name: '课堂疑问' })).toBeNull()
+    expect(dialog.textContent).not.toContain('当前知识焦点')
+    expect(dialog.textContent).not.toContain('可以随时针对当前知识点提问')
+    expect(dialog.textContent).not.toContain('支持继续追问同一知识点')
     fireEvent.change(within(dialog).getByRole('textbox'), {
       target: { value: '为什么参数 a 改了以后顶点没有变化？' },
     })
@@ -269,7 +272,6 @@ describe('ClassroomStage', () => {
         stageTitle: '参数探索',
         stageObjective: '观察参数变化。',
         teacherDirective: '调整参数并观察。',
-        focusPoints: ['顶点', '开口'],
         relatedItemTitles: ['讲解', '二次函数图像', '参数调节'],
       }),
     )

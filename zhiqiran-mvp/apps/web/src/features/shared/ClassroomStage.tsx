@@ -364,7 +364,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 phase={session?.phase}
                 phaseLabel={session?.phaseLabel}
                 sessionTitle={session?.title}
-                focusPoints={session?.focusPoints ?? []}
                 narrative={aiNarrative}
                 relatedItemTitles={currentStagePanels
                   .map((item) => item.title)

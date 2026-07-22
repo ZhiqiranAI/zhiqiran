@@ -1234,7 +1234,11 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
           <span className="workspace-space-grid" />
         </div>
         <div
-          className={`workspace-app-frame flex h-[calc(100vh-1.25rem)] w-full overflow-hidden rounded-[20px] border ${
+          className={`workspace-app-frame flex w-full rounded-[20px] border ${
+            isFixedClassroomViewport
+              ? 'workspace-app-frame-page-scroll'
+              : 'h-[calc(100vh-1.25rem)] overflow-hidden'
+          } ${
             isImmersiveWorkspace ? 'workspace-app-frame-classroom' : ''
           }`}
         >
@@ -1418,7 +1422,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             data-testid="workspace-main-panel"
             className={`workspace-main-panel flex min-w-0 flex-1 flex-col ${
               isImmersiveWorkspace ? 'workspace-main-panel-classroom workspace-main-panel-expanded' : ''
-            }`}
+            } ${isFixedClassroomViewport ? 'workspace-main-panel-page-scroll' : ''}`}
           >
             <div className="workspace-main-topbar workspace-floating-toolbar flex min-h-16 items-center justify-between gap-4 border-b px-6">
               <div className="min-w-0">
@@ -1455,11 +1459,12 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
             </div>
 
             <div
+              data-testid={isFixedClassroomViewport ? 'workspace-classroom-viewport' : undefined}
               className={`flex-1 ${
                 isImmersiveWorkspace
-                  ? 'workspace-classroom-viewport workspace-classroom-viewport-immersive overflow-y-auto overflow-x-hidden px-2 py-2 sm:px-3 sm:py-3'
+                  ? 'workspace-classroom-viewport workspace-classroom-viewport-immersive workspace-classroom-viewport-page px-2 py-2 sm:px-3 sm:py-3'
                   : isFixedClassroomViewport
-                    ? 'workspace-classroom-viewport overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-5 sm:py-5'
+                    ? 'workspace-classroom-viewport workspace-classroom-viewport-page px-4 py-4 sm:px-5 sm:py-5'
                     : 'overflow-y-auto px-4 py-6 sm:px-8'
               }`}
             >

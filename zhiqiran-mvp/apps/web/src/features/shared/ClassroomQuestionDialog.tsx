@@ -20,7 +20,6 @@ type ClassroomQuestionDialogProps = {
   phase: ClassroomSessionContentItem['phase'] | undefined
   phaseLabel: string | undefined
   sessionTitle: string | undefined
-  focusPoints: string[]
   narrative: string
   relatedItemTitles: string[]
   disabled?: boolean
@@ -46,7 +45,6 @@ export function ClassroomQuestionDialog({
   phase,
   phaseLabel,
   sessionTitle,
-  focusPoints,
   narrative,
   relatedItemTitles,
   disabled = false,
@@ -118,7 +116,6 @@ export function ClassroomQuestionDialog({
         stageTitle,
         stageObjective,
         teacherDirective,
-        focusPoints,
         narrative,
         relatedItemTitles,
       })
@@ -167,53 +164,36 @@ export function ClassroomQuestionDialog({
           <p className="classroom-question-dialog-kicker">即时补讲</p>
           <h3 className="classroom-question-dialog-title">{stageTitle}</h3>
           <p className="classroom-question-dialog-copy">
-            系统会围绕当前课堂知识点补充讲解，不打断主课堂流程。
+            围绕当前课堂主线继续追问，不打断讲解流程。
           </p>
         </div>
       </header>
 
-      <div className="classroom-question-focus-row" aria-label="当前知识焦点">
-        {focusPoints.slice(0, 3).map((point) => (
-          <span key={point} className="classroom-question-focus-chip">
-            {point}
-          </span>
-        ))}
-      </div>
-
       <div ref={historyRef} className="classroom-question-history" aria-live="polite">
-        {entries.length === 0 ? (
-          <div className="classroom-question-empty">
-            <p className="classroom-question-empty-title">可以随时针对当前知识点提问</p>
-            <p className="classroom-question-empty-copy">
-              {stageObjective || teacherDirective || '我会保持当前课堂的讲解风格，围绕这一步继续讲清楚。'}
-            </p>
-          </div>
-        ) : (
-          entries.map((entry) => (
-            <article key={entry.id} className="classroom-question-thread">
-              <div className="classroom-question-bubble classroom-question-bubble-user">
-                <p className="classroom-question-bubble-label">你的疑问</p>
-                <p className="classroom-question-bubble-text">{entry.question}</p>
-              </div>
+        {entries.map((entry) => (
+          <article key={entry.id} className="classroom-question-thread">
+            <div className="classroom-question-bubble classroom-question-bubble-user">
+              <p className="classroom-question-bubble-label">你的疑问</p>
+              <p className="classroom-question-bubble-text">{entry.question}</p>
+            </div>
 
-              <div className="classroom-question-bubble classroom-question-bubble-answer">
-                <p className="classroom-question-bubble-label">{entry.title || '课堂补充讲解'}</p>
-                {entry.status === 'loading' ? (
-                  <div className="classroom-question-loading">
-                    <LoaderCircle className="animate-spin" size={16} />
-                    <span>正在围绕当前知识点补充讲解...</span>
-                  </div>
-                ) : null}
-                {entry.status === 'done' ? (
-                  <MarkdownBlock content={entry.answer} className="classroom-question-answer-markdown" />
-                ) : null}
-                {entry.status === 'error' ? (
-                  <p className="classroom-question-error">{entry.error ?? '补充讲解生成失败，请稍后重试。'}</p>
-                ) : null}
-              </div>
-            </article>
-          ))
-        )}
+            <div className="classroom-question-bubble classroom-question-bubble-answer">
+              <p className="classroom-question-bubble-label">{entry.title || '课堂补充讲解'}</p>
+              {entry.status === 'loading' ? (
+                <div className="classroom-question-loading">
+                  <LoaderCircle className="animate-spin" size={16} />
+                  <span>正在围绕当前知识点补充讲解...</span>
+                </div>
+              ) : null}
+              {entry.status === 'done' ? (
+                <MarkdownBlock content={entry.answer} className="classroom-question-answer-markdown" />
+              ) : null}
+              {entry.status === 'error' ? (
+                <p className="classroom-question-error">{entry.error ?? '补充讲解生成失败，请稍后重试。'}</p>
+              ) : null}
+            </div>
+          </article>
+        ))}
       </div>
 
       <div className="classroom-question-composer">
@@ -236,7 +216,6 @@ export function ClassroomQuestionDialog({
           disabled={loading || disabled}
         />
         <div className="classroom-question-composer-footer">
-          <p className="classroom-question-composer-hint">支持继续追问同一知识点，也可以切换到其他当前课堂重点。</p>
           <button
             type="button"
             className="classroom-question-submit"

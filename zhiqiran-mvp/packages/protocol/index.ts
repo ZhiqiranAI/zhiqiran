@@ -404,7 +404,6 @@ export type ClassroomQuestionContext = {
   stageTitle?: string
   stageObjective?: string
   teacherDirective?: string
-  focusPoints?: string[]
   narrative?: string
   relatedItemTitles?: string[]
 }
