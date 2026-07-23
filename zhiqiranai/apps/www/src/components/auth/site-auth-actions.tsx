@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import type { MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import {
   createLoginHref,
@@ -8,6 +9,7 @@ import {
   fetchSiteAuthSession,
   getSiteTargets,
 } from "@/lib/auth";
+import { ComingSoonToast } from "@/components/ui/coming-soon-toast";
 import type { SiteAuthSession } from "@/lib/auth";
 
 interface SiteAuthActionsProps {
@@ -17,6 +19,8 @@ interface SiteAuthActionsProps {
 export function SiteAuthActions({ variant = "header" }: SiteAuthActionsProps) {
   const [session, setSession] = useState<SiteAuthSession | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [showComingSoon, setShowComingSoon] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
   const targets = useMemo(() => getSiteTargets(), []);
 
   useEffect(() => {
@@ -44,16 +48,39 @@ export function SiteAuthActions({ variant = "header" }: SiteAuthActionsProps) {
     };
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
+
   const loginHref = createLoginHref(targets.shuAppUrl);
   const logoutHref = createLogoutHref(targets.homeUrl);
   const wenHref = `${targets.wenAppUrl.replace(/\/+$/, "")}/app`;
   const shuHref = `${targets.shuAppUrl.replace(/\/+$/, "")}/app/sessions`;
+
+  function handleComingSoonClick(event: MouseEvent<HTMLAnchorElement>) {
+    event.preventDefault();
+    setShowComingSoon(true);
+
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+
+    toastTimerRef.current = window.setTimeout(() => {
+      setShowComingSoon(false);
+      toastTimerRef.current = null;
+    }, 2000);
+  }
 
   if (variant === "hero") {
     return (
       <div className="flex flex-col gap-4 sm:flex-row">
         <a
           href={session?.authenticated ? shuHref : loginHref}
+          onClick={session?.authenticated ? undefined : handleComingSoonClick}
           className="inline-flex min-w-[10rem] items-center justify-center rounded-full bg-[color:var(--accent)] px-6 py-4 text-base font-semibold text-slate-950 transition hover:opacity-90"
         >
           {session?.authenticated ? "进入知其数" : loaded ? "统一登录后体验" : "立即体验"}
@@ -64,6 +91,7 @@ export function SiteAuthActions({ variant = "header" }: SiteAuthActionsProps) {
         >
           {session?.authenticated ? "进入知其文" : "查看语文产品"}
         </a>
+        <ComingSoonToast visible={showComingSoon} />
       </div>
     );
   }
@@ -94,11 +122,13 @@ export function SiteAuthActions({ variant = "header" }: SiteAuthActionsProps) {
       ) : (
         <a
           href={loginHref}
+          onClick={handleComingSoonClick}
           className="inline-flex min-h-11 items-center justify-center rounded-full bg-[color:var(--accent)] px-5 text-sm font-semibold text-slate-950 transition hover:opacity-90"
         >
           {loaded ? "统一登录" : "立即体验"}
         </a>
       )}
+      <ComingSoonToast visible={showComingSoon} />
     </div>
   );
 }

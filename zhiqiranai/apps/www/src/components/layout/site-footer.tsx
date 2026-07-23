@@ -21,7 +21,7 @@ export function SiteFooter() {
             知其然是一款把答案讲明白的多模态 AI 教育助手，让每一次提问都更接近真正的理解。
           </p>
           <p className="text-xs uppercase tracking-[0.26em] text-[color:var(--accent)]">
-            ZhiqiranAI · 见其所以然
+            知其然 · 见其所以然
           </p>
         </div>
 
@@ -43,7 +43,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-white/45 sm:px-8 lg:px-10">
-        © 2026 ZhiqiranAI. 面向初高中的多模态教学表达平台。
+        © 2026 zhiqiranai.com. All rights reserved. 浙ICP备18043162号
       </div>
     </footer>
   );

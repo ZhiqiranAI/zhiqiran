@@ -42,7 +42,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
           <SlideArrowButton
             href="/#demos"
             inverted

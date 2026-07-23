@@ -21,6 +21,17 @@ function readClientEnv(name: string) {
   return (import.meta.env[name as keyof ImportMetaEnv] as string | undefined)?.trim();
 }
 
+function createAuthHref(pathname: string, returnTo?: string) {
+  const searchParams = new URLSearchParams();
+
+  if (returnTo) {
+    searchParams.set("returnTo", returnTo);
+  }
+
+  const query = searchParams.toString();
+  return query ? `${pathname}?${query}` : pathname;
+}
+
 export function getSiteTargets(): SiteTargets {
   return {
     homeUrl: readClientEnv("VITE_WWW_BASE_URL") || "https://www.zhiqiran.ai",
@@ -30,21 +41,11 @@ export function getSiteTargets(): SiteTargets {
 }
 
 export function createLoginHref(returnTo?: string) {
-  const url = new URL("/api/auth/login", window.location.origin);
-  if (returnTo) {
-    url.searchParams.set("returnTo", returnTo);
-  }
-
-  return url.toString();
+  return createAuthHref("/api/auth/login", returnTo);
 }
 
 export function createLogoutHref(returnTo?: string) {
-  const url = new URL("/api/auth/logout", window.location.origin);
-  if (returnTo) {
-    url.searchParams.set("returnTo", returnTo);
-  }
-
-  return url.toString();
+  return createAuthHref("/api/auth/logout", returnTo);
 }
 
 export async function fetchSiteAuthSession() {

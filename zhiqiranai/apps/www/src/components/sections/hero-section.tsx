@@ -1,6 +1,5 @@
 import { badgeItems, heroStats } from "@/data/home-content";
 import { SiteAuthActions } from "@/components/auth/site-auth-actions";
-import { SlideArrowButton } from "@/components/ui/slide-arrow-button";
 
 export function HeroSection() {
   return (
@@ -39,28 +38,19 @@ export function HeroSection() {
               data-stagger-item
               className="max-w-4xl font-serif-display text-5xl leading-[1.04] text-[color:var(--ink)] sm:text-6xl lg:text-[5.2rem]"
             >
-              让答案不止有结果，
-              <span className="text-[color:var(--accent-strong)]"> 更有所以然</span>
+              让每一次求解，不止得到答案，
+              <span className="text-[color:var(--accent-strong)]"> 更能见到所以然</span>
             </h1>
             <p
               data-stagger-item
               className="max-w-2xl text-base leading-8 text-[color:var(--muted-ink)] sm:text-lg"
             >
-              面向初高中的多模态 AI 教育助手，用文本讲解、手写公式、交互图形和动画视频，把答案变成真正适合教学的内容。
+              知其然面向初高中学习场景，把文本讲解、手写板书、交互图形与动画演示整合成完整教学体验，让学生不只会做题，更能讲清思路。
             </p>
           </div>
 
           <div data-stagger-item>
             <SiteAuthActions variant="hero" />
-          </div>
-          <div data-stagger-item className="flex flex-col gap-4 sm:flex-row">
-            <SlideArrowButton
-              href="#demos"
-              className="min-h-14"
-              primaryColor="var(--accent-strong)"
-            >
-              观看演示
-            </SlideArrowButton>
           </div>
 
           <div data-stagger-item className="grid gap-3 sm:grid-cols-3">

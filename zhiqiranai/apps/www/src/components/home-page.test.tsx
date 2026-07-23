@@ -12,7 +12,7 @@ vi.mock("@/components/animations/scroll-reveal", () => ({
 vi.mock("@/components/sections/hero-section", () => ({
   HeroSection: () => (
     <section data-testid="hero-section">
-      <h1>让答案不止有结果，更有所以然</h1>
+      <h1>让每一次求解，不止得到答案，更能见到所以然</h1>
       <a href="/try">立即体验</a>
     </section>
   ),
@@ -61,7 +61,7 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: /让答案不止有结果/i,
+        name: /让每一次求解/i,
       }),
     ).toBeInTheDocument();
 
