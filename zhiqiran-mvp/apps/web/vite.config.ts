@@ -1,4 +1,5 @@
-import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { dirname, resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import { devtools } from '@tanstack/devtools-vite'
 
@@ -8,7 +9,8 @@ import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
-const workspaceRoot = '/Users/anray/Documents/project/zhiqiran'
+const projectRoot = dirname(fileURLToPath(import.meta.url))
+const workspaceRoot = resolve(projectRoot, '../../..')
 const componentSrc = (path: string) => resolve(workspaceRoot, 'zhiqiran-components', path, 'src/index.ts')
 
 const config = defineConfig({
