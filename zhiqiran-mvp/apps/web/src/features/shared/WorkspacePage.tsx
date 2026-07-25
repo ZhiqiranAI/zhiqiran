@@ -108,6 +108,62 @@ type WorkspaceLandingExample = ExampleTask & {
   options?: AskStreamRequest['options']
 }
 
+const wenLandingExtraExamples: Partial<Record<WenTaskType, WorkspaceLandingExample[]>> = {
+  modern_reading: [
+    {
+      id: 'wen-modern-reading-teahouse-mindmap',
+      title: '《茶馆》结构解读',
+      question: '解读老舍先生的《茶馆》，生成思维导图',
+      sourceText: '从主题思想、人物形象、戏剧结构与语言特色切入，生成一份带思维导图的结构化解读。',
+      taskType: 'modern_reading',
+    },
+  ],
+  classical_chinese: [
+    {
+      id: 'wen-classical-chinese-chibi-example',
+      title: '《赤壁》情感赏析',
+      question: '请逐句翻译、梳理手法并概括情感主旨。',
+      sourceText:
+        '《赤壁》：折戟沉沙铁未销，自将磨洗认前朝。东风不与周郎便，铜雀春深锁二乔。',
+      taskType: 'classical_chinese',
+    },
+  ],
+  essay_coaching: [
+    {
+      id: 'wen-essay-coaching-growth-example',
+      title: '记叙文提纲与开头',
+      question: '请帮我完成审题、立意、提纲和开头示范。',
+      sourceText:
+        '作文题：请以“那一次，我真正读懂了你”为题，写一篇记叙文。要求先明确叙事重心，再给出提纲和开头示范。',
+      taskType: 'essay_coaching',
+    },
+  ],
+  language_training: [
+    {
+      id: 'wen-language-training-sentence-example',
+      title: '病句修改训练',
+      question: '请说明规则，并给出基础版与优化版答案。',
+      sourceText:
+        '语言运用题：请修改病句“通过这次活动，使我更加明确了自己的目标”，并说明修改理由。',
+      taskType: 'language_training',
+    },
+  ],
+}
+
+function buildWenLandingExamples(
+  examples: ExampleTask[],
+  wenTaskType: WenTaskType,
+): WorkspaceLandingExample[] {
+  const filteredExamples = examples.filter((example) => example.taskType === wenTaskType)
+  const extraExamples = wenLandingExtraExamples[wenTaskType] ?? []
+
+  if (filteredExamples.length === 0) {
+    return [...extraExamples]
+  }
+
+  return [filteredExamples[0], ...extraExamples, ...filteredExamples.slice(1)]
+}
+
 function hasItemChanged(current: ContentItem, next: ContentItem) {
   if (current === next) {
     return false
@@ -150,24 +206,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const [wenTaskType, setWenTaskType] = useState<WenTaskType>(defaultWenTaskType)
   const wenLandingExamples: WorkspaceLandingExample[] =
     subject === 'wen'
-      ? (() => {
-          const filteredExamples = config.examples.filter((example) => example.taskType === wenTaskType)
-          if (wenTaskType !== 'modern_reading') {
-            return filteredExamples
-          }
-
-          const teaHouseExample: ExampleTask = {
-            id: 'wen-modern-reading-teahouse-mindmap',
-            title: '解读老舍先生的《茶馆》，生成思维导图',
-            question: '解读老舍先生的《茶馆》，生成思维导图',
-            sourceText: '从主题思想、人物形象、戏剧结构与语言特色切入，生成一份带思维导图的结构化解读。',
-            taskType: 'modern_reading' as const,
-          }
-
-          return filteredExamples.length > 0
-            ? [filteredExamples[0], teaHouseExample, ...filteredExamples.slice(1)]
-            : [teaHouseExample]
-        })()
+      ? buildWenLandingExamples(config.examples, wenTaskType)
       : []
   const shuNoteLandingExamples: WorkspaceLandingExample[] =
     subject === 'shu'

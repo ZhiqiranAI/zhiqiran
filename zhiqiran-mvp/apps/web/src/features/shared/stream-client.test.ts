@@ -107,4 +107,30 @@ describe('stream-client', () => {
     expect(response.subject).toBe('shu')
     expect(response.items).toHaveLength(1)
   })
+
+  it('surfaces the server error message for failed structured json responses', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json(
+          {
+            message: '模型返回格式不正确。',
+          },
+          {
+            status: 500,
+          },
+        ),
+      ),
+    )
+
+    await expect(
+      consumeStructuredResponse({
+        url: '/api/wen/followup',
+        payload: {
+          responseId: 'resp-1',
+          instruction: '继续当前课堂',
+        },
+      }),
+    ).rejects.toThrow('模型返回格式不正确。')
+  })
 })

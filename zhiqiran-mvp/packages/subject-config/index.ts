@@ -62,7 +62,7 @@ export const subjectConfigs: Record<Subject, SubjectConfig> = {
     examples: [
       {
         id: 'wen-example-1',
-        title: '现代文阅读',
+        title: '散文句子赏析',
         question: '请定位原文依据并生成规范答案。',
         sourceText:
           '原文：母亲总在清晨把院子打扫得很安静，树影落在青石板上，像一层轻轻铺开的水。题目：请分析“像一层轻轻铺开的水”这句话的表达效果。',
@@ -70,7 +70,7 @@ export const subjectConfigs: Record<Subject, SubjectConfig> = {
       },
       {
         id: 'wen-example-2',
-        title: '古诗文讲解',
+        title: '《陋室铭》逐句讲解',
         question: '请逐句讲解并总结主旨。',
         sourceText:
           '《陋室铭》：山不在高，有仙则名。水不在深，有龙则灵。斯是陋室，惟吾德馨。',
@@ -78,14 +78,14 @@ export const subjectConfigs: Record<Subject, SubjectConfig> = {
       },
       {
         id: 'wen-example-3',
-        title: '作文审题',
+        title: '命题作文审题立意',
         question: '请完成审题、立意和提纲。',
         sourceText: '作文题：以“慢下来，才能看见”为题，写一篇记叙文。',
         taskType: 'essay_coaching',
       },
       {
         id: 'wen-example-4',
-        title: '语言运用',
+        title: '扩写句子训练',
         question: '请给我规则说明、基础版答案和高分版表达。',
         sourceText:
           '语言运用题：请将“春天来了，花开了，鸟叫了”扩写成一段富有画面感的话，要求至少运用一种修辞手法。',

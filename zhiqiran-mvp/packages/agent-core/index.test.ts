@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import * as aiAdapters from '@zhiqiran/mvp-ai-adapters'
 import { getAiRuntimeConfig } from '@zhiqiran/mvp-ai-adapters'
 import type { ClassroomSessionContentItem, ContentItem } from '@zhiqiran/mvp-protocol'
 import {
@@ -227,6 +228,7 @@ function createMalformedClassroomContextItems(): ContentItem[] {
 describe('agent-core', () => {
   afterEach(() => {
     process.env.DEEPSEEK_API_KEY = originalDeepseekKey
+    vi.restoreAllMocks()
   })
 
   function disableAiForTest() {
@@ -248,6 +250,26 @@ describe('agent-core', () => {
     expect(response.subject).toBe('shu')
     expect(response.items.some((item) => item.kind === 'outline')).toBe(true)
     expect(response.items.some((item) => item.kind === 'geogebra')).toBe(false)
+  })
+
+  it('falls back to a mock structured response when the model returns malformed json', async () => {
+    process.env.DEEPSEEK_API_KEY = 'test-key'
+    vi.spyOn(aiAdapters, 'isAiConfigured').mockReturnValue(true)
+    vi.spyOn(aiAdapters, 'callTextModel').mockResolvedValue('not-json-at-all')
+
+    const response = await generateStructuredResponse('wen', {
+      responseId: 'resp-1',
+      instruction: '继续当前课堂讲解',
+      teachingMode: 'classroom',
+      context: {
+        subject: 'wen',
+        items: [],
+      },
+    })
+
+    expect(response.subject).toBe('wen')
+    expect(response.items.length).toBeGreaterThan(0)
+    expect(response.items.some((item) => item.kind === 'classroom_session')).toBe(true)
   })
 
   it('repairs static function expressions when linked sliders target quadratic parameters', () => {

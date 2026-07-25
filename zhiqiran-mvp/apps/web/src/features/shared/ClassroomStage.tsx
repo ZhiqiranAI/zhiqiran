@@ -130,6 +130,15 @@ export function ClassroomStage(props: ClassroomStageProps) {
     () => (currentStage?.actions?.length ? currentStage.actions : session?.suggestedActions ?? []),
     [currentStage?.actions, session?.suggestedActions],
   )
+  const stageFallbackItem = useMemo(
+    () =>
+      buildStageFallbackTextItem({
+        subject: props.subject,
+        session,
+        stage: currentStage,
+      }),
+    [currentStage, props.subject, session],
+  )
   const stageProgress = useMemo(() => {
     if (!session?.stages.length) {
       return 0
@@ -322,7 +331,7 @@ export function ClassroomStage(props: ClassroomStageProps) {
             <div ref={visualRef} className="classroom-stage-minimal-visual">
               {renderStageScene({
                 subject: props.subject,
-                primaryStageItem,
+                primaryStageItem: primaryStageItem ?? (currentStagePanels.length === 0 ? stageFallbackItem : null),
                 supportStageItems,
                 activeSourceSegmentId,
                 onSourceSegmentSelect: setActiveSourceSegmentId,
@@ -331,6 +340,9 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 onSliderValuesChange: setSliderValues,
                 stageTitle: currentStage?.title ?? session?.phaseLabel ?? '课堂阶段',
                 objective: currentStage?.objective ?? session?.objective ?? '围绕当前问题继续推进课堂。',
+                teacherScript: currentStage?.teacherScript ?? session?.teacherDirective ?? '先把这一步讲清楚。',
+                phase: deriveStagePhase(currentStage?.kind, session?.phase),
+                focusPoints: session?.focusPoints ?? [],
                 primaryPaneRef,
                 supportGridRef,
               })}
@@ -395,6 +407,9 @@ function renderStageScene({
   onSliderValuesChange,
   stageTitle,
   objective,
+  teacherScript,
+  phase,
+  focusPoints,
   primaryPaneRef,
   supportGridRef,
 }: {
@@ -408,6 +423,9 @@ function renderStageScene({
   onSliderValuesChange: (nextValues: Record<string, number>) => void
   stageTitle: string
   objective: string
+  teacherScript: string
+  phase: ClassroomSessionContentItem['phase']
+  focusPoints: string[]
   primaryPaneRef: React.RefObject<HTMLDivElement | null>
   supportGridRef: React.RefObject<HTMLDivElement | null>
 }) {
@@ -460,6 +478,9 @@ function renderStageScene({
       subject={subject}
       stageTitle={stageTitle}
       objective={objective}
+      teacherScript={teacherScript}
+      phase={phase}
+      focusPoints={focusPoints}
     />
   )
 }
@@ -659,20 +680,124 @@ function StructuredLessonCanvas({
   subject,
   stageTitle,
   objective,
+  teacherScript,
+  phase,
+  focusPoints,
 }: {
   subject: 'shu' | 'wen'
   stageTitle: string
   objective: string
+  teacherScript: string
+  phase: ClassroomSessionContentItem['phase']
+  focusPoints: string[]
 }) {
+  const fallbackItem = buildStageFallbackTextItem({
+    subject,
+    session: {
+      id: 'structured-lesson-canvas-session',
+      kind: 'classroom_session',
+      title: stageTitle,
+      phase,
+      phaseLabel: getPhaseLabel(phase),
+      objective,
+      learnerState: '',
+      teacherDirective: teacherScript,
+      mastery: 'unknown',
+      focusPoints,
+      suggestedActions: [],
+      progressMode: 'sequential',
+      currentStageId: 'structured-lesson-canvas-stage',
+      currentStageIndex: 1,
+      stages: [],
+    },
+    stage: {
+      id: 'structured-lesson-canvas-stage',
+      title: stageTitle,
+      kind: mapPhaseToFallbackStageKind(phase),
+      order: 1,
+      objective,
+      teacherScript,
+      itemIds: [],
+    },
+  })
+
   return (
-    <section className="classroom-structured-canvas classroom-stage-empty-visual">
-      <div className="classroom-stage-empty-visual-copy">
-        <p className="classroom-stage-empty-visual-kicker">{subject === 'wen' ? '课堂阅读区' : '课堂主舞台'}</p>
-        <h4>{stageTitle}</h4>
-        <p className="classroom-stage-empty-visual-hint">{summarizeObjective(objective)}</p>
-      </div>
+    <section className="classroom-structured-canvas classroom-stage-fallback-visual">
+      <ClassroomTextCard item={fallbackItem} />
     </section>
   )
+}
+
+function buildStageFallbackTextItem({
+  subject,
+  session,
+  stage,
+}: {
+  subject: 'shu' | 'wen'
+  session: ClassroomSessionContentItem | null
+  stage: ClassroomStageDefinition | null
+}): TextContentItem {
+  const phase = deriveStagePhase(stage?.kind, session?.phase)
+  const objective = stage?.objective ?? session?.objective ?? '围绕当前知识点继续推进课堂。'
+  const teacherScript = stage?.teacherScript ?? session?.teacherDirective ?? '先把当前这一步讲清楚。'
+  const focusPoints = session?.focusPoints ?? []
+  const stageTitle = stage?.title ?? session?.phaseLabel ?? '当前课堂阶段'
+  const focusText =
+    focusPoints.length > 0
+      ? `当前重点：${focusPoints.slice(0, 3).join('；')}。`
+      : subject === 'wen'
+        ? '当前重点：先回到文本依据，再说明写法和表达效果。'
+        : '当前重点：先建立知识关系，再说明步骤与结论。'
+
+  return {
+    id: `classroom-stage-fallback-${subject}-${phase}-${stage?.id ?? 'current'}`,
+    kind: 'text',
+    title: stageTitle,
+    role: getFallbackTextRole(phase),
+    content: [
+      `阶段目标：${summarizeObjective(objective)}`,
+      `讲解抓手：${teacherScript.trim() || '先把当前这一步讲清楚。'}`,
+      focusText,
+    ].join('\n\n'),
+  }
+}
+
+function getFallbackTextRole(
+  phase: ClassroomSessionContentItem['phase'],
+): TextContentItem['role'] {
+  switch (phase) {
+    case 'diagnose':
+      return 'task_understanding'
+    case 'teach':
+      return 'analysis_explanation'
+    case 'practice':
+      return 'strategy_analysis'
+    case 'assess':
+      return 'verification'
+    case 'adjust':
+      return 'method_summary'
+    default:
+      return 'analysis_explanation'
+  }
+}
+
+function mapPhaseToFallbackStageKind(
+  phase: ClassroomSessionContentItem['phase'],
+): ClassroomStageDefinition['kind'] {
+  switch (phase) {
+    case 'diagnose':
+      return 'bridge'
+    case 'teach':
+      return 'teach'
+    case 'practice':
+      return 'practice'
+    case 'assess':
+      return 'assess'
+    case 'adjust':
+      return 'review_choice'
+    default:
+      return 'teach'
+  }
 }
 
 function buildInitialSliderValues(items: ClassroomRenderableStageItem[]) {

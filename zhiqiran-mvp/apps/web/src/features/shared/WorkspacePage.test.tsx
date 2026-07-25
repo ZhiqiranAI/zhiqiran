@@ -294,7 +294,7 @@ describe('WorkspacePage scene cache reset', () => {
 
     render(<WorkspacePage subject="wen" />)
 
-    await screen.findByText('从这节课开始边学边练边调整')
+    await screen.findByText('有什么需要整理成学习笔记？')
     await waitFor(() => {
       expect(loadWenRuntimeConversation()).toEqual([])
     })
@@ -495,6 +495,12 @@ describe('WorkspacePage scene cache reset', () => {
   it('keeps the sidebar collapse controls available in wen classroom and note modes', async () => {
     render(<WorkspacePage subject="wen" />)
 
+    await screen.findByText('有什么需要整理成学习笔记？')
+    expect((screen.getAllByRole('combobox')[0] as HTMLSelectElement).value).toBe('note')
+    expect(screen.getByTestId('workspace-sidebar-collapse')).toBeTruthy()
+
+    fireEvent.change(screen.getAllByRole('combobox')[0]!, { target: { value: 'classroom' } })
+
     await screen.findByText('从这节课开始边学边练边调整')
     expect(screen.getByTestId('workspace-sidebar-collapse')).toBeTruthy()
 
@@ -502,5 +508,25 @@ describe('WorkspacePage scene cache reset', () => {
 
     await screen.findByText('有什么需要整理成学习笔记？')
     expect(screen.getByTestId('workspace-sidebar-collapse')).toBeTruthy()
+  })
+
+  it('shows two landing examples for each wen task type', async () => {
+    render(<WorkspacePage subject="wen" />)
+
+    await screen.findByText('有什么需要整理成学习笔记？')
+    expect(screen.getByRole('button', { name: /散文句子赏析/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /《茶馆》结构解读/ })).toBeTruthy()
+
+    fireEvent.change(screen.getAllByRole('combobox')[1]!, { target: { value: 'classical_chinese' } })
+    expect(screen.getByRole('button', { name: /《陋室铭》逐句讲解/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /《赤壁》情感赏析/ })).toBeTruthy()
+
+    fireEvent.change(screen.getAllByRole('combobox')[1]!, { target: { value: 'essay_coaching' } })
+    expect(screen.getByRole('button', { name: /命题作文审题立意/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /记叙文提纲与开头/ })).toBeTruthy()
+
+    fireEvent.change(screen.getAllByRole('combobox')[1]!, { target: { value: 'language_training' } })
+    expect(screen.getByRole('button', { name: /扩写句子训练/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /病句修改训练/ })).toBeTruthy()
   })
 })

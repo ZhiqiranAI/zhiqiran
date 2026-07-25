@@ -219,7 +219,13 @@ async function createRealResponse(
   logAgentDebugJson('Agent Output JSON', parsed ?? { raw })
   const normalizedPayload = normalizeModelPayload(parsed)
   if (!normalizedPayload?.items?.length) {
-    throw new Error('模型返回格式不正确。')
+    logAgentDebugJson('Agent Output Fallback JSON', {
+      responseId,
+      subject,
+      reason: 'malformed-model-payload',
+      raw,
+    })
+    return createMockResponse(subject, input, responseId)
   }
 
   const items = applyTeachingModeAdjustments(

@@ -50,7 +50,7 @@ export const DEFAULT_WORKSPACE_SETTINGS: WorkspaceSettings = {
   showPageNavigator: true,
   preferredModeBySubject: {
     shu: 'classroom',
-    wen: 'classroom',
+    wen: 'note',
   },
   preferredNoteComponentsBySubject: {
     shu: [

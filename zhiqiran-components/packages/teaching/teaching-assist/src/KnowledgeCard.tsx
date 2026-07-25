@@ -34,7 +34,7 @@ export function KnowledgeCard({
         <div style={{ display: "flex", gap: 8 }}>
           <span style={chipStyle}>{typeLabels[type]}</span>
           <span style={chipStyle}>{severityLabels[severity]}</span>
-          {pinned && <span style={chipStyle}>已固定</span>}
+          {pinned && <span style={chipStyle}>已保留</span>}
         </div>
       </div>
       {contentMarkup ? (
@@ -55,7 +55,7 @@ export function KnowledgeCard({
         <div style={footerStyle}>
           {onPin && (
             <button type="button" onClick={onPin} style={actionButtonStyle("secondary")}>
-              {pinned ? "取消固定" : "固定卡片"}
+              {pinned ? "取消保留" : "保留卡片"}
             </button>
           )}
           {onDismiss && (

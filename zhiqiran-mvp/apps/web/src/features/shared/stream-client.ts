@@ -155,7 +155,24 @@ export async function consumeStructuredResponse({
   })
 
   if (!response.ok) {
-    throw new Error('请求失败。')
+    let message = '请求失败。'
+
+    try {
+      const contentType = response.headers.get('Content-Type') ?? ''
+      if (contentType.includes('application/json')) {
+        const data = (await response.json()) as { message?: string; error?: string }
+        message = data.message || data.error || message
+      } else {
+        const text = await response.text()
+        if (text.trim()) {
+          message = text.trim()
+        }
+      }
+    } catch {
+      // Keep the default message when the error payload itself is malformed.
+    }
+
+    throw new Error(message)
   }
 
   return (await response.json()) as StructuredResponse

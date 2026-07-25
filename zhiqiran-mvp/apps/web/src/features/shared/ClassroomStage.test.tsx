@@ -400,4 +400,65 @@ describe('ClassroomStage', () => {
     expect(screen.getByText('先判断你是否已经建立顶点与对称轴的基本对应。')).toBeTruthy()
     expect(screen.queryByLabelText('课堂闭环进度')).toBeNull()
   })
+
+  it('renders a meaningful fallback lesson card instead of an empty wen visual placeholder', () => {
+    const response: StructuredResponse = {
+      responseId: 'resp-wen-empty-stage',
+      subject: 'wen',
+      title: '诗歌课堂',
+      summary: 'summary',
+      items: [
+        {
+          id: 'wen-session',
+          kind: 'classroom_session',
+          title: '课堂会话',
+          phase: 'teach',
+          phaseLabel: '讲解',
+          objective: '理解前三句的起兴手法。',
+          learnerState: 'unknown',
+          teacherDirective: '先回到文本依据，再说明起兴如何引出主旨。',
+          mastery: 'developing',
+          focusPoints: ['起兴手法', '文本依据', '表达效果'],
+          suggestedActions: [],
+          progressMode: 'sequential',
+          currentStageId: 'wen-stage-teach',
+          currentStageIndex: 2,
+          stages: [
+            {
+              id: 'wen-stage-teach',
+              title: '讲解起兴手法',
+              kind: 'teach',
+              order: 2,
+              objective: '理解前三句的起兴手法。',
+              teacherScript: '先回到前三句，再说明起兴怎样为后文蓄势。',
+              itemIds: [],
+            },
+          ],
+        },
+      ],
+    }
+
+    render(
+      <ClassroomStage
+        response={response}
+        subject="wen"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={() => undefined}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={async () => response}
+      />,
+    )
+
+    expect(screen.queryByText('课堂阅读区')).toBeNull()
+    expect(screen.getAllByText('讲解起兴手法').length).toBeGreaterThan(0)
+    expect(screen.getByText(/阶段目标：理解前三句的起兴手法/)).toBeTruthy()
+    expect(screen.getByText(/讲解抓手：先回到前三句，再说明起兴怎样为后文蓄势/)).toBeTruthy()
+    expect(screen.getByText(/当前重点：起兴手法；文本依据；表达效果/)).toBeTruthy()
+  })
 })
