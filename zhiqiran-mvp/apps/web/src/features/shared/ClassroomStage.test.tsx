@@ -54,7 +54,7 @@ function createClassroomResponse(): StructuredResponse {
   return {
     responseId: 'resp-classroom-stage',
     subject: 'shu',
-    title: '二次函数与顶点',
+    title: '二次函数顶点探究',
     summary: 'summary',
     items: [
       {
