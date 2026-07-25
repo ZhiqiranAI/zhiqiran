@@ -166,7 +166,7 @@ describe('WorkspacePage scene cache reset', () => {
     render(<WorkspacePage subject="shu" />)
 
     await screen.findByText('有什么需要整理成学习笔记？')
-    fireEvent.click(screen.getByRole('button', { name: /整理二次函数知识框架/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数知识提纲/ }))
 
     await waitFor(() => {
       const stored = JSON.parse(localStorage.getItem('zhiqiran-workspace-conversation:shu') ?? '[]')
@@ -202,7 +202,7 @@ describe('WorkspacePage scene cache reset', () => {
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classroom' } })
     await screen.findByText('从这节课开始边学边练边调整')
 
-    fireEvent.click(screen.getByRole('button', { name: /二次函数与顶点/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数顶点探究/ }))
 
     await screen.findByText(/课堂正在调整：/)
     expect(screen.queryByText('旧课堂内容')).toBeNull()
@@ -228,7 +228,7 @@ describe('WorkspacePage scene cache reset', () => {
     render(<WorkspacePage subject="shu" />)
 
     await screen.findByText('有什么需要整理成学习笔记？')
-    fireEvent.click(screen.getByRole('button', { name: /整理二次函数知识框架/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数知识提纲/ }))
 
     deferred.resolve({
       responseId: 'resp-note-switch',
@@ -255,7 +255,7 @@ describe('WorkspacePage scene cache reset', () => {
     await screen.findByText('有什么需要整理成学习笔记？')
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classroom' } })
     await screen.findByText('从这节课开始边学边练边调整')
-    fireEvent.click(screen.getByRole('button', { name: /二次函数与顶点/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数顶点探究/ }))
 
     deferred.resolve({
       responseId: 'resp-classroom-refresh',
@@ -317,7 +317,7 @@ describe('WorkspacePage scene cache reset', () => {
     await screen.findByText('有什么需要整理成学习笔记？')
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classroom' } })
     await screen.findByText('从这节课开始边学边练边调整')
-    fireEvent.click(screen.getByRole('button', { name: /二次函数与顶点/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数顶点探究/ }))
 
     classroomDeferred.resolve({
       responseId: 'resp-classroom-main',
@@ -397,7 +397,7 @@ describe('WorkspacePage scene cache reset', () => {
     await screen.findByText('有什么需要整理成学习笔记？')
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'classroom' } })
     await screen.findByText('从这节课开始边学边练边调整')
-    fireEvent.click(screen.getByRole('button', { name: /二次函数与顶点/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数顶点探究/ }))
 
     classroomDeferred.resolve({
       responseId: 'resp-classroom-layout',
@@ -464,7 +464,7 @@ describe('WorkspacePage scene cache reset', () => {
     render(<WorkspacePage subject="shu" />)
 
     await screen.findByText('有什么需要整理成学习笔记？')
-    fireEvent.click(screen.getByRole('button', { name: /整理二次函数知识框架/ }))
+    fireEvent.click(screen.getByRole('button', { name: /二次函数知识提纲/ }))
 
     noteDeferred.resolve({
       responseId: 'resp-note-layout',

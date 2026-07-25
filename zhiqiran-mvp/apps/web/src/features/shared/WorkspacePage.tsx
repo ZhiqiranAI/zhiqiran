@@ -213,13 +213,13 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       ? [
           {
             id: 'shu-note-equation-example',
-            title: '一元二次方程整理',
+            title: '一元二次方程解题笔记',
             question: '请把这道一元二次方程题整理成结构化学习笔记。',
             sourceText: '题目：解方程 x^2 - 5x + 6 = 0，并写出判断结构、求解步骤与代回验证。',
           },
           {
             id: 'shu-note-function-outline-example',
-            title: '整理二次函数知识框架',
+            title: '二次函数知识提纲',
             question: '请整理二次函数的核心知识框架，并生成复习提纲。',
             sourceText: '围绕顶点、对称轴、开口方向、最值与式图对应关系，生成一份便于复习的结构化提纲。',
             options: {
@@ -233,14 +233,14 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       ? [
           {
             id: 'shu-classroom-vertex-example',
-            title: '二次函数与顶点',
+            title: '二次函数顶点探究',
             question: '请分步讲解这道二次函数题，并说明顶点、对称轴和最值的关系。',
             sourceText: '题目：已知二次函数 y = x^2 - 4x + 3，求它的顶点坐标、对称轴，并判断当 x 取何值时函数值最小。',
             explainMode: 'interactive',
           },
           {
             id: 'shu-classroom-equation-example',
-            title: '分步讲解一元二次方程求解',
+            title: '一元二次方程分步求解',
             question: '请用课堂模式分步讲解一元二次方程的求解思路，并带我完成一轮诊断、讲解和练习。',
             sourceText: '围绕结构识别、因式分解、公式法与代回验证，先诊断基础，再系统讲解核心方法与易错点，并补充针对性练习。',
             options: {

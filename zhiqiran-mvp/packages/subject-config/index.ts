@@ -30,7 +30,7 @@ export const subjectConfigs: Record<Subject, SubjectConfig> = {
     examples: [
       {
         id: 'shu-example-1',
-        title: '二次函数与顶点',
+        title: '二次函数顶点最值',
         question: '请讲解这道函数题，并用图像说明顶点和对称轴。',
         sourceText:
           '已知二次函数 y = x^2 - 4x + 3，求它的顶点坐标、对称轴，并判断当 x 取何值时函数值最小。',
@@ -38,13 +38,13 @@ export const subjectConfigs: Record<Subject, SubjectConfig> = {
       },
       {
         id: 'shu-example-2',
-        title: '一元二次方程',
+        title: '一元二次方程求解',
         question: '请像老师一样分步讲解这道方程题。',
         sourceText: '解方程：x^2 - 5x + 6 = 0，并验证结果。',
       },
       {
         id: 'shu-example-3',
-        title: '几何辅助线',
+        title: '等腰三角形辅助线证明',
         question: '请分析思路，并告诉我为什么要作辅助线。',
         sourceText:
           '在等腰三角形 ABC 中，AB = AC，点 D 在 BC 上，求证：若 AD 平分∠BAC，则 BD = DC。',
