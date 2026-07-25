@@ -5,31 +5,40 @@ import type {
   ClassroomStage as ClassroomStageDefinition,
   ClassroomSessionContentItem,
   ContentItem,
+  FreeResponseQuestionContentItem,
   FormulaInputQuestionContentItem,
   FunctionPlotterContentItem,
   GeometryLabContentItem,
+  MultipleChoiceQuestionContentItem,
   ParameterSliderGroupContentItem,
   SingleChoiceQuestionContentItem,
   SourceReferenceContentItem,
+  StepwiseSolutionQuestionContentItem,
   StructuredResponse,
   TeachingAssistContentItem,
   TextContentItem,
 } from '@zhiqiran/mvp-protocol'
 import {
   isClassroomSessionItem,
+  isFreeResponseQuestionItem,
   isFormulaInputQuestionItem,
   isFunctionPlotterItem,
   isGeometryLabItem,
+  isMultipleChoiceQuestionItem,
   isParameterSliderGroupItem,
   isSingleChoiceQuestionItem,
   isSourceReferenceItem,
+  isStepwiseSolutionQuestionItem,
   isTeachingAssistItem,
 } from '@zhiqiran/mvp-protocol'
 import {
+  FreeResponseQuestionCard,
   FormulaInputQuestionCard,
   FunctionPlotterCard,
   GeometryLabCard,
+  MultipleChoiceQuestionCard,
   ParameterSliderGroupCard,
+  StepwiseSolutionQuestionCard,
   TeachingAssistCard,
 } from './RichStudyComponentCards'
 import { MarkdownBlock } from './MarkdownBlock'
@@ -72,7 +81,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
   const [voiceSupported, setVoiceSupported] = useState(false)
   const [activeSourceSegmentId, setActiveSourceSegmentId] = useState<string | null>(null)
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([])
-  const [currentSubtitleIndex, setCurrentSubtitleIndex] = useState(0)
   const [sliderValues, setSliderValues] = useState<Record<string, number>>({})
 
   useEffect(() => {
@@ -126,7 +134,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
     currentStageTeachingAssist?.knowledgeCard?.content,
     session?.teacherDirective,
   ])
-  const subtitleLines = useMemo(() => splitNarrativeIntoSubtitleLines(aiNarrative), [aiNarrative])
   const currentActions = useMemo(
     () =>
       normalizeClassroomActions(
@@ -152,17 +159,7 @@ export function ClassroomStage(props: ClassroomStageProps) {
     const stageOrder = currentStage?.order ?? session.currentStageIndex ?? 1
     return Math.min(100, Math.max(12, (stageOrder / session.stages.length) * 100))
   }, [currentStage?.order, session?.currentStageIndex, session?.stages.length])
-  const visibleSubtitleLines = useMemo(() => {
-    const lines = subtitleLines.length ? subtitleLines : ['先围绕当前重点继续讲清楚。']
-    return [lines[currentSubtitleIndex] ?? lines[0]]
-  }, [currentSubtitleIndex, subtitleLines])
   const conciseActions = useMemo(() => currentActions.slice(0, 2), [currentActions])
-
-  useEffect(() => {
-    // #region debug-point A:classroom-stage-render
-    fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"A",location:"ClassroomStage.tsx:render-state",msg:"[DEBUG] classroom stage render state",data:{responseId:props.response.responseId,sessionPhase:session?.phase ?? null,sessionPhaseLabel:session?.phaseLabel ?? null,currentStageId:session?.currentStageId ?? null,currentStageIndex:session?.currentStageIndex ?? null,resolvedStageId:currentStage?.id ?? null,resolvedStageKind:currentStage?.kind ?? null,resolvedStageOrder:currentStage?.order ?? null,resolvedItemTitles:currentStageItems.map((item)=>({id:item.id,kind:item.kind,title:'title' in item ? item.title : ''}))},ts:Date.now()})}).catch(()=>{});
-    // #endregion
-  }, [currentStage, currentStageItems, props.response.responseId, session])
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -183,29 +180,9 @@ export function ClassroomStage(props: ClassroomStageProps) {
   }, [])
 
   useEffect(() => {
-    setCurrentSubtitleIndex(0)
-  }, [props.response.responseId, aiNarrative])
-
-  useEffect(() => {
     const initialSliderValues = buildInitialSliderValues(currentStagePanels)
     setSliderValues(initialSliderValues)
   }, [currentStage?.id, currentStagePanels])
-
-  useEffect(() => {
-    if (subtitleLines.length <= 1) {
-      return
-    }
-
-    const line = subtitleLines[currentSubtitleIndex] ?? ''
-    const duration = Math.min(5200, Math.max(1800, line.length * 180))
-    const timer = window.setTimeout(() => {
-      setCurrentSubtitleIndex((index) => Math.min(index + 1, subtitleLines.length - 1))
-    }, duration)
-
-    return () => {
-      window.clearTimeout(timer)
-    }
-  }, [currentSubtitleIndex, subtitleLines])
 
   useEffect(() => {
     if (!props.voiceEnabled || !voiceSupported || !voiceScript.trim()) {
@@ -284,32 +261,6 @@ export function ClassroomStage(props: ClassroomStageProps) {
                 <p className="classroom-stage-sidebar-objective">{summarizeObjective(session?.objective ?? currentStage?.objective ?? '')}</p>
               </div>
 
-              <article className="classroom-stage-minimal-narrative" aria-live="polite">
-                <div className="classroom-stage-subtitle-stack">
-                  {visibleSubtitleLines.map((line, index) => {
-                    const isActive = index === visibleSubtitleLines.length - 1
-                    return (
-                      <p
-                        key={`${currentSubtitleIndex}-${index}-${line.slice(0, 12)}`}
-                        className={`classroom-stage-subtitle-bubble ${isActive ? 'is-active' : ''}`}
-                      >
-                        {line}
-                      </p>
-                    )
-                  })}
-                </div>
-                {subtitleLines.length > 1 ? (
-                  <div className="classroom-stage-subtitle-progress" aria-hidden="true">
-                    {subtitleLines.map((line, index) => (
-                      <span
-                        key={`${index}-${line.slice(0, 12)}`}
-                        className={index === currentSubtitleIndex ? 'is-active' : ''}
-                      />
-                    ))}
-                  </div>
-                ) : null}
-              </article>
-
               {conciseActions.length ? (
                 <section className="classroom-stage-action-strip" aria-label="课堂下一步动作">
                   {conciseActions.map((action) => (
@@ -381,6 +332,9 @@ export function ClassroomStage(props: ClassroomStageProps) {
 type ClassroomRenderableStageItem =
   | FunctionPlotterContentItem
   | GeometryLabContentItem
+  | MultipleChoiceQuestionContentItem
+  | FreeResponseQuestionContentItem
+  | StepwiseSolutionQuestionContentItem
   | SingleChoiceQuestionContentItem
   | FormulaInputQuestionContentItem
   | ParameterSliderGroupContentItem
@@ -392,6 +346,9 @@ function isRenderableClassroomStageItem(item: ContentItem): item is ClassroomRen
   return (
     item.kind === 'function_plotter' ||
     item.kind === 'geometry_lab' ||
+      item.kind === 'multiple_choice_question' ||
+      item.kind === 'free_response_question' ||
+      item.kind === 'stepwise_solution_question' ||
     item.kind === 'single_choice_question' ||
     item.kind === 'formula_input_question' ||
     item.kind === 'parameter_slider_group' ||
@@ -497,11 +454,19 @@ function selectPrimaryStageItem(
   const findItem = (
     matcher: (item: ClassroomRenderableStageItem) => boolean,
   ) => items.find(matcher) ?? null
+  const findQuestionItem = () =>
+    findItem(
+      (item) =>
+        isSingleChoiceQuestionItem(item) ||
+        isMultipleChoiceQuestionItem(item) ||
+        isFreeResponseQuestionItem(item) ||
+        isStepwiseSolutionQuestionItem(item) ||
+        isFormulaInputQuestionItem(item),
+    )
 
   if (stageKind === 'bridge') {
     return (
-      findItem(isSingleChoiceQuestionItem) ??
-      findItem(isFormulaInputQuestionItem) ??
+      findQuestionItem() ??
       findItem(
         (item) =>
           item.kind === 'text' &&
@@ -517,8 +482,7 @@ function selectPrimaryStageItem(
 
   if (stageKind === 'practice' || stageKind === 'assess') {
     return (
-      findItem(isSingleChoiceQuestionItem) ??
-      findItem(isFormulaInputQuestionItem) ??
+      findQuestionItem() ??
       findItem(isSourceReferenceItem) ??
       findItem(isFunctionPlotterItem) ??
       findItem(isGeometryLabItem) ??
@@ -584,6 +548,12 @@ function renderStageItemCard({
       )
     case 'geometry_lab':
       return <GeometryLabCard item={item} order={order} variant="embedded" />
+    case 'multiple_choice_question':
+      return <MultipleChoiceQuestionCard item={item} order={order} variant="embedded" />
+    case 'free_response_question':
+      return <FreeResponseQuestionCard item={item} order={order} variant="embedded" />
+    case 'stepwise_solution_question':
+      return <StepwiseSolutionQuestionCard item={item} order={order} variant="embedded" />
     case 'single_choice_question':
       return (
         <SingleChoiceQuestionCard
@@ -850,30 +820,6 @@ function selectPreferredChineseVoice(voices: SpeechSynthesisVoice[]) {
   }
 
   return candidates.find((voice) => /zh-cn/i.test(voice.lang)) ?? candidates[0] ?? null
-}
-
-function splitNarrativeIntoSubtitleLines(content: string) {
-  const cleaned = content
-    .replace(/\r/g, '\n')
-    .replace(/^#{1,6}\s*/gm, '')
-    .replace(/[*_~`>-]+/g, ' ')
-    .replace(/\[(.*?)\]\((.*?)\)/g, '$1')
-    .replace(/\n{2,}/g, '\n')
-    .trim()
-
-  if (!cleaned) {
-    return []
-  }
-
-  return cleaned
-    .split(/\n+/)
-    .flatMap((block) =>
-      block
-        .split(/(?<=[。！？；!?;])/)
-        .map((line) => line.replace(/\s+/g, ' ').trim())
-        .filter(Boolean),
-    )
-    .slice(0, 8)
 }
 
 function summarizeObjective(objective: string) {

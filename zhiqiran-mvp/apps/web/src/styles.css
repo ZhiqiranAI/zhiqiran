@@ -3087,51 +3087,6 @@ h3,
   color: var(--text-secondary);
 }
 
-.classroom-stage-minimal-narrative {
-  width: 100%;
-  margin: 0;
-}
-
-.classroom-stage-subtitle-stack {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.classroom-stage-subtitle-bubble {
-  margin: 0;
-  padding: 0.78rem 0.86rem;
-  border: 1px solid rgba(148, 163, 184, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.58);
-  font-size: 0.84rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  animation: classroomSubtitleFade 240ms ease;
-}
-
-.classroom-stage-subtitle-bubble.is-active {
-  background: rgba(248, 250, 252, 0.92);
-  color: var(--text-primary);
-}
-
-.classroom-stage-subtitle-progress {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
-}
-
-.classroom-stage-subtitle-progress span {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--line-soft) 75%, transparent 25%);
-}
-
-.classroom-stage-subtitle-progress span.is-active {
-  background: var(--accent-strong);
-}
 
 .classroom-stage-action-strip {
   display: grid;
@@ -3145,17 +3100,6 @@ h3,
   min-height: 100%;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.62);
-}
-
-@keyframes classroomSubtitleFade {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .mode-switcher-chip,
@@ -3537,11 +3481,6 @@ h3,
 
   .classroom-stage-scene {
     padding: 0.75rem;
-  }
-
-  .classroom-stage-subtitle-bubble {
-    font-size: 0.8rem;
-    padding: 0.72rem 0.8rem;
   }
 
   .classroom-plotter-panel-large {

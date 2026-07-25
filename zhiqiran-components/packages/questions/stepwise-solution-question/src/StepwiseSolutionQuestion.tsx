@@ -106,6 +106,11 @@ export function StepwiseSolutionQuestion({
     );
   }
 
+  function unlockNextStep() {
+    setUnlockedStepCount((current) => Math.min(steps.length, Math.max(current, currentStepIndex + 2)));
+    setCurrentStepIndex((current) => Math.min(steps.length - 1, current + 1));
+  }
+
   function resetQuestion() {
     controller.reset();
     setResponses(steps.map(() => ""));
@@ -207,9 +212,7 @@ export function StepwiseSolutionQuestion({
         </button>
         <button
           type="button"
-          onClick={() =>
-            setCurrentStepIndex((current) => Math.min(steps.length - 1, current + 1))
-          }
+          onClick={unlockNextStep}
           disabled={currentStepIndex >= steps.length - 1}
           style={actionButtonStyle("ghost", currentStepIndex >= steps.length - 1)}
         >

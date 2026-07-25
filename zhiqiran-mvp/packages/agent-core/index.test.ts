@@ -424,6 +424,13 @@ describe('agent-core', () => {
     expect(response.items.some((item) => item.kind === 'formula_input_question')).toBe(true)
     expect(response.items.some((item) => item.kind === 'single_choice_question')).toBe(true)
     expect(response.items.some((item) => item.kind === 'geogebra')).toBe(false)
+    const teachingAssist = response.items.find((item) => item.kind === 'teaching_assist')
+    expect(teachingAssist?.kind).toBe('teaching_assist')
+    if (teachingAssist?.kind === 'teaching_assist') {
+      expect(teachingAssist.knowledgeCard?.summary).toBeTruthy()
+      expect((teachingAssist.knowledgeCard?.bullets?.length ?? 0) > 0).toBe(true)
+      expect(teachingAssist.knowledgeCard?.answerTemplate).toBeTruthy()
+    }
 
     const session = response.items.find((item) => item.kind === 'classroom_session')
     expect(session?.kind).toBe('classroom_session')
@@ -498,6 +505,204 @@ describe('agent-core', () => {
         '先抓关键点',
       ])
     }
+  })
+
+  it('builds topic-specific wen knowledge cards for rhetoric, effect, and summary questions', async () => {
+    disableAiForTest()
+
+    const rhetoricResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解比喻赏析题，带我分析表达效果。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const effectResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解句段作用题，带我判断内容和结构作用。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const summaryResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解内容概括题，带我概括段意和主旨。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+
+    const rhetoricAssist = rhetoricResponse.items.find((item) => item.kind === 'teaching_assist')
+    const effectAssist = effectResponse.items.find((item) => item.kind === 'teaching_assist')
+    const summaryAssist = summaryResponse.items.find((item) => item.kind === 'teaching_assist')
+
+    expect(rhetoricAssist?.kind).toBe('teaching_assist')
+    expect(effectAssist?.kind).toBe('teaching_assist')
+    expect(summaryAssist?.kind).toBe('teaching_assist')
+
+    if (rhetoricAssist?.kind === 'teaching_assist') {
+      expect(rhetoricAssist.knowledgeCard?.title).toBe('修辞赏析四步法')
+      expect(rhetoricAssist.knowledgeCard?.answerTemplate).toContain('运用了……修辞')
+      expect(rhetoricAssist.knowledgeCard?.bullets?.[1]).toContain('本体和喻体')
+    }
+
+    if (effectAssist?.kind === 'teaching_assist') {
+      expect(effectAssist.knowledgeCard?.title).toBe('作用题分析路径')
+      expect(effectAssist.knowledgeCard?.answerTemplate).toContain('在内容上写出了')
+      expect(effectAssist.knowledgeCard?.pitfalls?.[0]).toContain('空泛')
+    }
+
+    if (summaryAssist?.kind === 'teaching_assist') {
+      expect(summaryAssist.knowledgeCard?.title).toBe('概括题作答路径')
+      expect(summaryAssist.knowledgeCard?.answerTemplate).toContain('文章（语段）主要写了')
+      expect(summaryAssist.knowledgeCard?.bullets?.[0]).toContain('按题干要求判断')
+    }
+  })
+
+  it('backfills a real practice question when a practice stage only carries explanatory text', () => {
+    const session: ClassroomSessionContentItem = {
+      id: 'wen-session-practice-fallback',
+      kind: 'classroom_session',
+      title: '课堂会话',
+      phase: 'practice',
+      phaseLabel: '练习阶段',
+      objective: '用练习题检查即时理解程度。',
+      learnerState: '正在专项练习。',
+      teacherDirective: '现在进入专项练习。',
+      mastery: 'developing',
+      focusPoints: ['比喻识别', '表达作用'],
+      suggestedActions: [],
+      progressMode: 'sequential',
+      currentStageId: 'wen-stage-practice',
+      currentStageIndex: 3,
+      stages: [
+        {
+          id: 'wen-stage-diagnose',
+          title: '诊断定位',
+          kind: 'bridge',
+          order: 1,
+          objective: '先做诊断。',
+          teacherScript: '先做诊断。',
+          itemIds: ['diagnose-question'],
+        },
+        {
+          id: 'wen-stage-teach',
+          title: '系统讲解',
+          kind: 'teach',
+          order: 2,
+          objective: '系统讲解。',
+          teacherScript: '先讲解。',
+          itemIds: ['teach-text'],
+        },
+        {
+          id: 'wen-stage-practice',
+          title: '专项练习',
+          kind: 'practice',
+          order: 3,
+          objective: '专项练习。',
+          teacherScript: '进入专项练习。',
+          itemIds: ['practice-text'],
+        },
+        {
+          id: 'wen-stage-assess',
+          title: '综合评估',
+          kind: 'assess',
+          order: 4,
+          objective: '综合评估。',
+          teacherScript: '进入综合评估。',
+          itemIds: ['assess-text'],
+        },
+        {
+          id: 'wen-stage-adjust',
+          title: '动态调整',
+          kind: 'review_choice',
+          order: 5,
+          objective: '动态调整。',
+          teacherScript: '进入动态调整。',
+          itemIds: ['adjust-text'],
+        },
+      ],
+    }
+
+    const items: ContentItem[] = [
+      session,
+      {
+        id: 'diagnose-question',
+        kind: 'single_choice_question',
+        title: '诊断题',
+        prompt: '先判断基础。',
+        definition: {
+          id: 'diagnose-question-definition',
+          type: 'single_choice_question',
+          stem: '哪一项是比喻？',
+          question: '哪一项是比喻？',
+          options: [
+            { id: 'a', label: 'A', text: '像火一样热烈' },
+            { id: 'b', label: 'B', text: '今天下雨了' },
+          ],
+          correctOptionId: 'a',
+          shuffleOptions: false,
+          displayMode: 'list',
+          feedback: '抓住喻词和相似点。',
+          maxAttempts: 2,
+        },
+      },
+      {
+        id: 'teach-text',
+        kind: 'text',
+        title: '系统讲解',
+        role: 'analysis_explanation',
+        content: '先讲清比喻的本体、喻体和相似点。',
+      },
+      {
+        id: 'practice-text',
+        kind: 'text',
+        title: '专项练习说明',
+        role: 'strategy_analysis',
+        content: '这一步用于检查即时理解程度。',
+      },
+      {
+        id: 'practice-question',
+        kind: 'free_response_question',
+        title: '练习题',
+        prompt: '请说明这处比喻的表达作用。',
+        definition: {
+          id: 'practice-question-definition',
+          type: 'free_response_question',
+          stem: '请说明这处比喻的表达作用。',
+          prompt: '请说明这处比喻的表达作用。',
+          placeholder: '先说本体和喻体，再说明表达效果。',
+          maxLength: 180,
+          useMathTokens: false,
+          expectedKeywords: ['本体', '喻体', '表达作用'],
+          rubric: ['说清相似点', '说明表达效果'],
+          autosave: true,
+          maxAttempts: 2,
+        },
+      },
+      {
+        id: 'assess-text',
+        kind: 'text',
+        title: '综合评估依据',
+        role: 'verification',
+        content: '综合评估当前掌握情况。',
+      },
+      {
+        id: 'adjust-text',
+        kind: 'text',
+        title: '动态调整策略',
+        role: 'method_summary',
+        content: '根据评估决定补讲或进阶。',
+      },
+    ]
+
+    const normalized = normalizeClassroomSessionItem('wen', items, session)
+    const practiceStage = normalized.stages.find((stage) => stage.kind === 'practice')
+
+    expect(practiceStage?.itemIds).toContain('practice-question')
   })
 
   it('routes different shu classroom prompts to topic-aware mock components', async () => {

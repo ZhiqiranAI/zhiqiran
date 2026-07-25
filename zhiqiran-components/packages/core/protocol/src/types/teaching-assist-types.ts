@@ -50,6 +50,11 @@ export interface StepsPanelRenderProps {
 export interface KnowledgeCardRenderProps {
   readonly title: string;
   readonly content: string;
+  readonly summary?: string;
+  readonly bullets?: readonly string[];
+  readonly pitfalls?: readonly string[];
+  readonly answerTemplate?: string;
+  readonly scenarios?: readonly string[];
   readonly type: "definition" | "theorem" | "formula" | "note";
   readonly severity: "low" | "medium" | "high";
   readonly example?: string;

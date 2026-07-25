@@ -4,8 +4,18 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { describe, expect, it, vi } from 'vitest'
 import type { StructuredResponse } from '@zhiqiran/mvp-protocol'
 import { ClassroomStage } from './ClassroomStage'
+import { buildCanonicalClassroomInstruction } from './classroom-action-copy'
 
 vi.mock('./RichStudyComponentCards', () => ({
+  MultipleChoiceQuestionCard: ({ item }: { item: { title: string } }) => (
+    <div data-testid="multiple-choice-card">{item.title}</div>
+  ),
+  FreeResponseQuestionCard: ({ item }: { item: { title: string } }) => (
+    <div data-testid="free-response-card">{item.title}</div>
+  ),
+  StepwiseSolutionQuestionCard: ({ item }: { item: { title: string } }) => (
+    <div data-testid="stepwise-solution-card">{item.title}</div>
+  ),
   FormulaInputQuestionCard: () => null,
   GeometryLabCard: () => null,
   TeachingAssistCard: () => null,
@@ -460,5 +470,166 @@ describe('ClassroomStage', () => {
     expect(screen.getByText(/阶段目标：理解前三句的起兴手法/)).toBeTruthy()
     expect(screen.getByText(/讲解抓手：先回到前三句，再说明起兴怎样为后文蓄势/)).toBeTruthy()
     expect(screen.getByText(/当前重点：起兴手法；文本依据；表达效果/)).toBeTruthy()
+  })
+
+  it('submits canonical classroom instructions even when raw action copy is ambiguous', () => {
+    const response: StructuredResponse = {
+      responseId: 'resp-wen-action-normalized',
+      subject: 'wen',
+      title: '比喻赏析课堂',
+      summary: 'summary',
+      items: [
+        {
+          id: 'wen-session',
+          kind: 'classroom_session',
+          title: '课堂会话',
+          phase: 'teach',
+          phaseLabel: '讲解',
+          objective: '理解比喻表达效果的三步分析法。',
+          learnerState: 'unknown',
+          teacherDirective: '先完成当前讲解，再进入练习。',
+          mastery: 'developing',
+          focusPoints: ['三步法', '相似点分析', '表达效果'],
+          suggestedActions: [],
+          progressMode: 'sequential',
+          currentStageId: 'wen-stage-teach',
+          currentStageIndex: 2,
+          stages: [
+            {
+              id: 'wen-stage-teach',
+              title: '系统讲解',
+              kind: 'teach',
+              order: 2,
+              objective: '理解比喻表达效果的三步分析法。',
+              teacherScript: '我们已经学习了三步法，现在来做一组练习。',
+              itemIds: ['wen-text'],
+              actions: [
+                {
+                  id: 'raw-practice',
+                  label: '进入下一题练习',
+                  instruction: '进入下一题练习。',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'wen-text',
+          kind: 'text',
+          title: '系统讲解',
+          role: 'analysis_explanation',
+          content: '先判断本体和喻体的相似点，再说明表达效果。',
+        },
+      ],
+    }
+    const onClassroomAction = vi.fn()
+
+    render(
+      <ClassroomStage
+        response={response}
+        subject="wen"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={onClassroomAction}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={async () => response}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: /开始练习/ }))
+
+    expect(onClassroomAction).toHaveBeenCalledWith(
+      buildCanonicalClassroomInstruction('开始练习', 'teach'),
+    )
+  })
+
+  it('renders practice questions on the classroom stage for wen question components beyond single choice', () => {
+    const response: StructuredResponse = {
+      responseId: 'resp-wen-practice-question',
+      subject: 'wen',
+      title: '比喻赏析专项练习',
+      summary: 'summary',
+      items: [
+        {
+          id: 'wen-session',
+          kind: 'classroom_session',
+          title: '课堂会话',
+          phase: 'practice',
+          phaseLabel: '练习',
+          objective: '用练习题检查即时理解程度。',
+          learnerState: 'developing',
+          teacherDirective: '现在进入专项练习，检查你是否已经能独立完成这一类题。',
+          mastery: 'developing',
+          focusPoints: ['多比喻识别', '比喻间关系', '综合表达作用'],
+          suggestedActions: [],
+          progressMode: 'sequential',
+          currentStageId: 'wen-stage-practice',
+          currentStageIndex: 3,
+          stages: [
+            {
+              id: 'wen-stage-practice',
+              title: '专项练习',
+              kind: 'practice',
+              order: 3,
+              objective: '用练习题检查即时理解程度。',
+              teacherScript: '现在进入专项练习，检查你是否已经能独立完成这一类题。',
+              itemIds: ['practice-text', 'practice-mcq'],
+            },
+          ],
+        },
+        {
+          id: 'practice-text',
+          kind: 'text',
+          title: '专项练习说明',
+          role: 'strategy_analysis',
+          content: '先审题，再判断多个比喻之间的关系。',
+        },
+        {
+          id: 'practice-mcq',
+          kind: 'multiple_choice_question',
+          title: '进阶练习题',
+          prompt: '请选择所有正确项。',
+          definition: {
+            id: 'practice-mcq-definition',
+            type: 'multiple_choice_question',
+            stem: '下列对多重比喻表达作用的分析，哪些是恰当的？',
+            question: '下列对多重比喻表达作用的分析，哪些是恰当的？',
+            options: [
+              { id: 'a', label: 'A', text: '层层推进人物情感' },
+              { id: 'b', label: 'B', text: '只是在重复同一个意思' },
+            ],
+            correctOptionIds: ['a'],
+            maxSelections: 2,
+            shuffleOptions: false,
+            feedback: '多重比喻需要看各喻体如何共同服务表达。',
+            maxAttempts: 2,
+          },
+        },
+      ],
+    }
+
+    render(
+      <ClassroomStage
+        response={response}
+        subject="wen"
+        busy={false}
+        voiceEnabled={false}
+        canSave={false}
+        isFullscreen={false}
+        onVoiceToggle={() => undefined}
+        onToggleFullscreen={() => undefined}
+        onSaveNotebook={() => undefined}
+        onClassroomAction={() => undefined}
+        onClassroomInteraction={() => undefined}
+        onClassroomQuestion={async () => response}
+      />,
+    )
+
+    expect(screen.getByTestId('multiple-choice-card').textContent).toBe('进阶练习题')
   })
 })

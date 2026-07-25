@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeClassroomActionLabel, normalizeClassroomActions } from './classroom-action-copy'
+import {
+  buildCanonicalClassroomInstruction,
+  normalizeClassroomActionLabel,
+  normalizeClassroomActions,
+} from './classroom-action-copy'
 
 describe('classroom-action-copy', () => {
   it('maps arbitrary teaching labels to the canonical classroom action copy', () => {
@@ -54,5 +58,21 @@ describe('classroom-action-copy', () => {
         },
       ], 'diagnose').map((action) => action.label),
     ).toEqual(['开始讲解', '开始练习'])
+  })
+
+  it('replaces unstable raw instructions with canonical classroom instructions', () => {
+    expect(
+      normalizeClassroomActions([
+        {
+          id: 'action-1',
+          label: '进入下一题练习',
+          instruction: '进入下一题练习。',
+        },
+      ], 'teach')[0],
+    ).toEqual({
+      id: 'action-1',
+      label: '开始练习',
+      instruction: buildCanonicalClassroomInstruction('开始练习', 'teach'),
+    })
   })
 })

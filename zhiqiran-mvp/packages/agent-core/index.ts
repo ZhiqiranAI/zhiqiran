@@ -369,7 +369,7 @@ function createSystemPrompt(
   "items": [
     {"id":"string","kind":"classroom_session","title":"string","phase":"diagnose|teach|practice|assess|adjust","phaseLabel":"string","objective":"string","learnerState":"string","teacherDirective":"string","mastery":"unknown|emerging|developing|secure","focusPoints":["string"],"suggestedActions":[{"id":"string","label":"string","instruction":"string"}],"progressMode":"sequential","currentStageId":"string","currentStageIndex":1,"stages":[{"id":"string","title":"string","kind":"bridge|teach|practice|review_choice|assess|summary","order":1,"objective":"string","teacherScript":"string","itemIds":["string"],"boardTitle":"string","checkpoint":"string","decisionPrompt":"string","actions":[{"id":"string","label":"string","instruction":"string"}],"onCorrectInstruction":"string","onIncorrectInstruction":"string","onProgressInstruction":"string"}]},
     {"id":"string","kind":"text","role":"problem_understanding","title":"string","content":"string"},
-    {"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","type":"definition","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}},
+    {"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","summary":"string","bullets":["string"],"pitfalls":["string"],"answerTemplate":"string","scenarios":["string"],"type":"definition","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}},
     {"id":"string","kind":"function_plotter","title":"string","prompt":"string","config":{"functions":[{"id":"f","expr":"a*(x-h)^2+k","color":"#2563eb","lineWidth":3,"lineStyle":"solid","visible":true,"label":"f(x)"}],"xRange":[-6,6],"yRange":[-6,8],"showGrid":true,"showLegend":true,"showIntercepts":true,"showVertex":true,"showVertexCoordinates":true,"showAxisOfSymmetry":true,"showRoots":true,"showSamplePoints":false,"sampleDensity":12,"showDomainMask":false,"showRangeHint":true,"interactivePoints":[],"linkedSliders":[{"sliderId":"a","targetId":"a"},{"sliderId":"h","targetId":"h"},{"sliderId":"k","targetId":"k"}],"referenceLines":[],"shadedRegions":[],"comparison":null}},
     {"id":"string","kind":"parameter_slider_group","title":"string","prompt":"string","config":{"sliders":[{"id":"a","label":"参数 a","value":1,"hint":"调节开口方向和伸缩","locked":false},{"id":"h","label":"参数 h","value":0,"hint":"调节顶点横向位置","locked":false},{"id":"k","label":"参数 k","value":0,"hint":"调节顶点纵向位置","locked":false}],"min":-5,"max":5,"step":0.5,"defaultValue":0,"showValue":true,"formatValue":"0.0","layout":"horizontal","bindTargets":["f"]}},
     {"id":"string","kind":"geometry_lab","title":"string","prompt":"string","variant":"polygon_lab","config":{"polygonType":"quadrilateral","vertices":[{"x":-4,"y":0},{"x":0,"y":3},{"x":4,"y":0},{"x":0,"y":-3}],"showInteriorAngles":true,"showExteriorAngles":false,"showDiagonals":true,"showArea":true,"allowVertexDrag":true,"title":"string"}},
@@ -414,7 +414,7 @@ ${classroomComponentSkillPrompt}
     {"id":"string","kind":"classroom_session","title":"string","phase":"diagnose|teach|practice|assess|adjust","phaseLabel":"string","objective":"string","learnerState":"string","teacherDirective":"string","mastery":"unknown|emerging|developing|secure","focusPoints":["string"],"suggestedActions":[{"id":"string","label":"string","instruction":"string"}],"progressMode":"sequential","currentStageId":"string","currentStageIndex":1,"stages":[{"id":"string","title":"string","kind":"bridge|teach|practice|review_choice|assess|summary","order":1,"objective":"string","teacherScript":"string","itemIds":["string"],"boardTitle":"string","checkpoint":"string","decisionPrompt":"string","actions":[{"id":"string","label":"string","instruction":"string"}],"onCorrectInstruction":"string","onIncorrectInstruction":"string","onProgressInstruction":"string"}]},
     {"id":"string","kind":"text","role":"task_understanding","title":"string","content":"string"},
     {"id":"string","kind":"source_reference","title":"string","segments":[{"id":"string","text":"string"}],"citations":[{"id":"string","label":"string","segmentId":"string","quote":"string","analysis":"string"}]},
-    {"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","type":"note","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}},
+    {"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","summary":"string","bullets":["string"],"pitfalls":["string"],"answerTemplate":"string","scenarios":["string"],"type":"note","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}},
     {"id":"string","kind":"single_choice_question","title":"string","prompt":"string","definition":{"id":"string","type":"single_choice_question","stem":"string","question":"string","options":[{"id":"string","label":"A","text":"string"}],"correctOptionId":"string","shuffleOptions":false,"displayMode":"list","feedback":"string","maxAttempts":2}},
     {"id":"string","kind":"text","role":"analysis_explanation","title":"string","content":"string"},
     {"id":"string","kind":"text","role":"standard_answer","title":"string","content":"string"},
@@ -1854,10 +1854,11 @@ function createMockWenClassroomItems(
 ): ContentItem[] {
   const taskType = resolveMockWenTaskType(input)
   const scenario = buildMockWenScenario(taskType, seed)
+  const wenKnowledgeCardVariant = resolveMockWenKnowledgeCardVariant(seed, taskType)
   const taskTextId = crypto.randomUUID()
   const sourceReferenceId = crypto.randomUUID()
   const citationId = crypto.randomUUID()
-  const teachingAssist = createMockTeachingAssistItem('wen')
+  const teachingAssist = createMockTeachingAssistItem('wen', wenKnowledgeCardVariant)
   const choiceQuestion = createMockSingleChoiceItem(
     'wen-classroom-check',
     '课堂快测',
@@ -2052,6 +2053,31 @@ function getMockWenTaskLabel(taskType: WenTaskType) {
     default:
       return '现代文阅读'
   }
+}
+
+function resolveMockWenKnowledgeCardVariant(
+  seed: string,
+  taskType: WenTaskType,
+): 'default' | 'wen_rhetoric_appreciation' | 'wen_effect_analysis' | 'wen_summary_question' {
+  if (taskType !== 'modern_reading' && taskType !== 'language_training') {
+    return 'default'
+  }
+
+  const text = seed.toLowerCase()
+
+  if (/比喻|拟人|排比|夸张|对偶|反问|设问|修辞|赏析|手法/.test(text)) {
+    return 'wen_rhetoric_appreciation'
+  }
+
+  if (/概括|概述|归纳|压缩|主旨|段意|层意|要点/.test(text)) {
+    return 'wen_summary_question'
+  }
+
+  if (/作用|表达效果|好处|妙处|意义|结构作用|句段作用/.test(text)) {
+    return 'wen_effect_analysis'
+  }
+
+  return 'default'
 }
 
 function buildMockWenScenario(taskType: WenTaskType, seed: string): MockWenScenario {
@@ -3835,6 +3861,11 @@ function extractTeachingKnowledgeCard(
   return {
     title: pickFirstString(cardSource.title, source.title) || '知识卡',
     content: pickFirstString(cardSource.content, cardSource.summary) || '',
+    summary: pickFirstString(cardSource.summary, cardSource.coreTakeaway, cardSource.overview),
+    bullets: pickStringList(cardSource.bullets, cardSource.keyPoints, cardSource.steps),
+    pitfalls: pickStringList(cardSource.pitfalls, cardSource.commonMistakes, cardSource.warnings),
+    answerTemplate: pickFirstString(cardSource.answerTemplate, cardSource.template),
+    scenarios: pickStringList(cardSource.scenarios, cardSource.applicableScenarios, cardSource.tags),
     type:
       cardSource.type === 'definition' ||
       cardSource.type === 'theorem' ||
@@ -4045,6 +4076,10 @@ function createMockSelectedNoteComponents(
 
   const selectedComponents = getEnabledNoteComponents(subject, extractPreferredComponents(input))
   const mathScenario = subject === 'shu' ? analyzeMockShuScenario(extractMockSeed(input)) : null
+  const wenKnowledgeCardVariant =
+    subject === 'wen'
+      ? resolveMockWenKnowledgeCardVariant(extractMockSeed(input), resolveMockWenTaskType(input))
+      : 'default'
 
   return selectedComponents.flatMap<ContentItem>((component) => {
     switch (component) {
@@ -4127,7 +4162,7 @@ function createMockSelectedNoteComponents(
         return [
           createMockTeachingAssistItem(
             subject,
-            subject === 'shu' ? mathScenario?.topic ?? 'default' : 'default',
+            subject === 'shu' ? mathScenario?.topic ?? 'default' : wenKnowledgeCardVariant,
           ),
         ]
       default:
@@ -4494,6 +4529,49 @@ function isItemCompatibleWithStageKind(
   )
 }
 
+function ensureRequiredStageItemIds(
+  stageKind: ClassroomStage['kind'],
+  itemIds: string[],
+  fallbackItemIds: string[],
+  itemMap: Map<string, ContentItem>,
+) {
+  const nextItemIds = Array.from(new Set(itemIds))
+  const requiresQuestion =
+    stageKind === 'bridge' || stageKind === 'practice' || stageKind === 'assess'
+
+  if (!requiresQuestion) {
+    return nextItemIds
+  }
+
+  const hasQuestion = nextItemIds.some((itemId) => {
+    const item = itemMap.get(itemId)
+    return item ? isQuestionLikeItem(item) : false
+  })
+
+  if (hasQuestion) {
+    return nextItemIds
+  }
+
+  const fallbackQuestionIds = fallbackItemIds.filter((itemId) => {
+    const item = itemMap.get(itemId)
+    return item ? isQuestionLikeItem(item) : false
+  })
+
+  if (fallbackQuestionIds.length > 0) {
+    return Array.from(new Set([...fallbackQuestionIds, ...nextItemIds]))
+  }
+
+  const compatibleQuestionIds = Array.from(itemMap.values())
+    .filter((item) => isItemCompatibleWithStageKind(stageKind, item) && isQuestionLikeItem(item))
+    .map((item) => item.id)
+
+  if (compatibleQuestionIds.length > 0) {
+    return Array.from(new Set([...compatibleQuestionIds.slice(0, 1), ...nextItemIds]))
+  }
+
+  return nextItemIds
+}
+
 function normalizeClassroomStages(
   items: ContentItem[],
   session: ClassroomSessionContentItem,
@@ -4519,6 +4597,13 @@ function normalizeClassroomStages(
           const item = itemMap.get(itemId)
           return item ? isItemCompatibleWithStageKind(kind, item) : false
         })
+      const preferredItemIds = canReuseSourceItems ? sourceItemIds : (fallbackStage?.itemIds ?? [])
+      const normalizedItemIds = ensureRequiredStageItemIds(
+        kind,
+        preferredItemIds,
+        fallbackStage?.itemIds ?? [],
+        itemMap,
+      )
 
       return {
         ...(fallbackStage ?? {
@@ -4536,7 +4621,7 @@ function normalizeClassroomStages(
         title: sourceStage?.title || fallbackStage?.title || `课堂阶段 ${index + 1}`,
         objective: sourceStage?.objective || fallbackStage?.objective || '继续推进当前课堂。',
         teacherScript: sourceStage?.teacherScript || fallbackStage?.teacherScript || session.teacherDirective,
-        itemIds: Array.from(new Set(canReuseSourceItems ? sourceItemIds : (fallbackStage?.itemIds ?? []))),
+        itemIds: normalizedItemIds,
         actions: sourceStage?.actions?.length ? sourceStage.actions : fallbackStage?.actions,
       }
     })
@@ -4766,10 +4851,23 @@ function createMockGeometryLabItem(): GeometryLabContentItem {
 
 function createMockTeachingAssistItem(
   subject: Subject,
-  variant: 'default' | 'linear_intro' | MockShuTopic = 'default',
+  variant:
+    | 'default'
+    | 'linear_intro'
+    | MockShuTopic
+    | 'wen_rhetoric_appreciation'
+    | 'wen_effect_analysis'
+    | 'wen_summary_question' = 'default',
 ): TeachingAssistContentItem {
   const isLinearIntro = subject === 'shu' && variant === 'linear_intro'
   const mathTopic = subject === 'shu' && variant !== 'default' && variant !== 'linear_intro' ? variant : 'quadratic'
+  const wenVariant =
+    subject === 'wen' &&
+    (variant === 'wen_rhetoric_appreciation' ||
+      variant === 'wen_effect_analysis' ||
+      variant === 'wen_summary_question')
+      ? variant
+      : 'default'
   const mathPrompt =
     isLinearIntro
       ? '先用一次函数回忆图像和解析式的对应关系，再过渡到二次函数。'
@@ -4785,7 +4883,16 @@ function createMockTeachingAssistItem(
     id: `teaching-assist-${crypto.randomUUID()}`,
     kind: 'teaching_assist',
     title: '教学提示',
-    prompt: subject === 'shu' ? mathPrompt : '把阅读题最关键的依据、步骤和答题提醒抽出来，方便复盘。',
+    prompt:
+      subject === 'shu'
+        ? mathPrompt
+        : wenVariant === 'wen_rhetoric_appreciation'
+          ? '把修辞赏析题最关键的判断步骤、易错点和答题模板抽出来，方便复盘。'
+          : wenVariant === 'wen_effect_analysis'
+            ? '把作用题最关键的分析路径、易错点和答题模板抽出来，方便复盘。'
+            : wenVariant === 'wen_summary_question'
+              ? '把概括题最关键的信息筛选路径、易错点和答题模板抽出来，方便复盘。'
+              : '把阅读题最关键的依据、步骤和答题提醒抽出来，方便复盘。',
     knowledgeCard: {
       title:
         subject === 'shu'
@@ -4796,7 +4903,31 @@ function createMockTeachingAssistItem(
               : mathTopic === 'equation'
                 ? '本题最重要的求解抓手'
                 : '本题最重要的关系'
-          : '本题最重要的答题路径',
+          : wenVariant === 'wen_rhetoric_appreciation'
+            ? '修辞赏析四步法'
+            : wenVariant === 'wen_effect_analysis'
+              ? '作用题分析路径'
+              : wenVariant === 'wen_summary_question'
+                ? '概括题作答路径'
+                : '本题最重要的答题路径',
+      summary:
+        subject === 'shu'
+          ? isLinearIntro
+            ? '先把“图像特征”和“解析式参数”对应起来，后面所有图像题都会反复用到。'
+            : mathTopic === 'geometry'
+              ? '几何题先抓稳定关系，再决定要不要作辅助线，比直接套结论更稳。'
+              : mathTopic === 'equation'
+                ? '方程题最重要的是先判断结构，再选方法，最后回代验证。'
+                : mathTopic === 'linear'
+                  ? '一次函数核心就是把斜率、截距和图像位置一一对上。'
+                  : '函数题先看图像关键信息，再回到解析式确认参数关系。'
+          : wenVariant === 'wen_rhetoric_appreciation'
+            ? '修辞赏析题要把“手法判断、本体喻体、表达效果、情感主旨”答完整。'
+            : wenVariant === 'wen_effect_analysis'
+              ? '作用题要先贴住原文依据，再说明内容、结构或情感上的作用，不能空泛作答。'
+              : wenVariant === 'wen_summary_question'
+                ? '概括题要先筛选关键信息，再按题干要求压缩整合成规范表达。'
+                : '语文题先定位依据，再说明写法和效果，最后组织成规范表达。',
       content:
         subject === 'shu'
           ? isLinearIntro
@@ -4808,7 +4939,140 @@ function createMockTeachingAssistItem(
                 : mathTopic === 'linear'
                   ? '斜率决定倾斜方向和变化快慢，截距决定和 y 轴的交点。'
                   : '顶点横坐标、对称轴和顶点式里的 h 是同一组关系。先看图，再回到式子。'
-          : '先回到原文找依据，再分析写法和效果，最后组织规范表达。',
+          : wenVariant === 'wen_rhetoric_appreciation'
+            ? '遇到比喻、拟人、排比等修辞赏析题，不能只写“生动形象”，要把写法、对象特点和情感指向一起说清。'
+            : wenVariant === 'wen_effect_analysis'
+              ? '作用题不能只答一个抽象结论，要把这句话或段落在内容、结构、情感上的具体作用说完整。'
+              : wenVariant === 'wen_summary_question'
+                ? '概括题不能原句照抄，也不能漏关键信息，要先筛选要点，再按题干要求压缩重组。'
+                : '先回到原文找依据，再分析写法和效果，最后组织规范表达。',
+      bullets:
+        subject === 'shu'
+          ? isLinearIntro
+            ? [
+                '先看图像向右走一格时，y 如何变化。',
+                '再确认图像与 y 轴的交点位置。',
+                '最后把图像观察和解析式中的斜率、截距对应起来。',
+              ]
+            : mathTopic === 'geometry'
+              ? [
+                  '先把已知条件和目标量对齐，判断最稳定的边角关系。',
+                  '再决定是否需要作辅助线、构造全等或相似。',
+                  '最后回到结论，检查每一步依据是否完整。',
+                ]
+              : mathTopic === 'equation'
+                ? [
+                    '先识别方程结构，判断能否因式分解、配方或公式法。',
+                    '再按步骤变形求解，不要跳步。',
+                    '最后把结果代回原式，检查是否漏根或增根。',
+                  ]
+                : mathTopic === 'linear'
+                  ? [
+                      '先看斜率决定的倾斜方向和变化快慢。',
+                      '再看截距决定的起点位置。',
+                      '最后把图像位置和解析式参数对应起来。',
+                    ]
+                  : [
+                      '先看顶点、对称轴和开口方向。',
+                      '再把这些图像信息回到顶点式或一般式参数上。',
+                      '最后用代入或图像验证结论是否一致。',
+                    ]
+          : [
+              ...(wenVariant === 'wen_rhetoric_appreciation'
+                ? [
+                    '先明确指出用了什么修辞手法，不要含糊表述。',
+                    '再说明本体和喻体，或修辞具体落在什么对象上。',
+                    '接着结合语境说明写出了什么特点、画面或状态。',
+                    '最后点出情感、氛围或主旨指向。',
+                  ]
+                : wenVariant === 'wen_effect_analysis'
+                  ? [
+                      '先回到原文，明确这句话、段落或细节具体写了什么。',
+                      '再分析它在内容表达上的作用，比如突出人物、营造氛围、推动情节。',
+                      '如果题目涉及结构作用，再补充承上启下、照应、铺垫等层面。',
+                      '最后回扣题干，把作用写成规范完整的一句话或两句话。',
+                    ]
+                  : wenVariant === 'wen_summary_question'
+                    ? [
+                        '先按题干要求判断要概括的是内容、特点、原因还是层意。',
+                        '再筛选原文中的关键信息，删除重复和枝节内容。',
+                        '把同类信息合并压缩，换成自己的概括表达。',
+                        '最后检查答案是否完整覆盖题干要求，且字数与口径都合适。',
+                      ]
+                  : [
+                      '先判断题干到底在问手法、作用、情感还是结构。',
+                      '再回到原文定位真正支撑答案的词句。',
+                      '最后按“依据 + 分析 + 表达效果”组织成规范答案。',
+                    ]),
+            ],
+      pitfalls:
+        subject === 'shu'
+          ? isLinearIntro
+            ? ['只记公式，不把图像变化和参数关系对应起来。']
+            : mathTopic === 'geometry'
+              ? ['一上来就套结论，没有先确认图形中的稳定关系。']
+              : mathTopic === 'equation'
+                ? ['只顾着变形求解，没有回代验证，容易漏根或增根。']
+                : mathTopic === 'linear'
+                  ? ['只会看图，不会把斜率和截距翻译回解析式。']
+                  : ['只记参数名称，没有把图像特征和参数作用连起来。']
+          : [
+              ...(wenVariant === 'wen_rhetoric_appreciation'
+                ? [
+                    '只写“生动形象”这类空话，没有说明写出了什么特点。',
+                    '只指出修辞名称，没有结合原文语境分析效果。',
+                  ]
+                : wenVariant === 'wen_effect_analysis'
+                  ? [
+                      '只写“有作用、很重要”这类空泛结论，没有说明具体作用是什么。',
+                      '脱离原文空谈情感，没有贴住关键词句和上下文。',
+                    ]
+                  : wenVariant === 'wen_summary_question'
+                    ? [
+                        '直接照抄原文句子，没有完成信息整合和概括。',
+                        '只答到一半，遗漏题干要求的对象、原因或结果。',
+                      ]
+                  : [
+                      '只写“生动形象”这类空泛结论，没有贴回原文依据。',
+                      '只答作用，不交代写法和情感指向。',
+                    ]),
+            ],
+      answerTemplate:
+        subject === 'shu'
+          ? isLinearIntro
+            ? '先说明图像如何变化，再对应到斜率和截距，最后写出解析式或性质结论。'
+            : mathTopic === 'geometry'
+              ? '先根据……确定……关系，再由……推出……，最后得到……。'
+              : mathTopic === 'equation'
+                ? '先判断这是……类型方程，再用……方法求得……，最后代回验证……。'
+                : mathTopic === 'linear'
+                  ? '由图像可知斜率为……、截距为……，所以解析式/性质为……。'
+                  : '由图像可知顶点/对称轴为……，所以参数……，进一步得到……。'
+          : wenVariant === 'wen_rhetoric_appreciation'
+            ? '运用了……修辞，把……比作/写成……，生动形象地写出了……的特点，表达了……的情感（或营造了……的氛围）。'
+            : wenVariant === 'wen_effect_analysis'
+              ? '这句话（段）通过“……”这一内容，在内容上写出了……，在结构上起到了……作用，从而表达了……。'
+              : wenVariant === 'wen_summary_question'
+                ? '文章（语段）主要写了……，概括表现出……（或概括为：……、……、……）。'
+                : '运用了……写法/修辞，通过“……”这一依据，写出了……的特点，表达了……的情感或主旨。',
+      scenarios:
+        subject === 'shu'
+          ? isLinearIntro
+            ? ['一次函数图像识别', '图像与解析式互推']
+            : mathTopic === 'geometry'
+              ? ['几何证明', '图形关系判断']
+              : mathTopic === 'equation'
+                ? ['一元二次方程求解', '根与结构判断']
+                : mathTopic === 'linear'
+                  ? ['一次函数图像分析', '斜率截距判断']
+                  : ['二次函数图像分析', '参数与顶点关系']
+          : wenVariant === 'wen_rhetoric_appreciation'
+            ? ['比喻赏析题', '拟人赏析题', '修辞表达效果题']
+            : wenVariant === 'wen_effect_analysis'
+              ? ['句段作用题', '表达效果作用题', '结构作用题']
+              : wenVariant === 'wen_summary_question'
+                ? ['内容概括题', '层意概括题', '主旨概括题']
+                : ['阅读理解作用题', '修辞赏析题', '表达效果分析题'],
       type:
         subject === 'shu'
           ? isLinearIntro || mathTopic === 'geometry'
@@ -4829,7 +5093,13 @@ function createMockTeachingAssistItem(
                 : mathTopic === 'linear'
                   ? '例如 y = 2x + 1，斜率是 2，说明 x 每增加 1，y 增加 2。'
                   : '看到 f(x)=a(x-h)^2+k，要同时想到顶点(h,k)和对称轴 x=h。'
-          : '写答案时不要只写感受，要写“依据 + 作用 + 情感/主旨”。',
+          : wenVariant === 'wen_rhetoric_appreciation'
+            ? '如“月光如流水一般”，可答：运用了比喻，把月光比作流水，生动写出了月光的柔和流动感，营造了荷塘宁静的氛围。'
+            : wenVariant === 'wen_effect_analysis'
+              ? '如开头写“天色阴沉，风越刮越紧”，可答：内容上渲染压抑氛围，结构上为后文冲突作铺垫，也烘托人物紧张心情。'
+              : wenVariant === 'wen_summary_question'
+                ? '如概括人物形象，可先合并原文信息，再答“人物具有……、……的特点”。'
+                : '写答案时不要只写感受，要写“依据 + 作用 + 情感/主旨”。',
       showIcon: true,
     },
     stepsPanel: {
@@ -5128,7 +5398,7 @@ function buildNoteModeComponentSchemas(
           : []
       case 'teaching_assist':
         return [
-          `{"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","type":"definition","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}}`,
+          `{"id":"string","kind":"teaching_assist","title":"string","prompt":"string","knowledgeCard":{"title":"string","content":"string","summary":"string","bullets":["string"],"pitfalls":["string"],"answerTemplate":"string","scenarios":["string"],"type":"definition","severity":"medium","example":"string","showIcon":true},"stepsPanel":{"steps":[{"id":"string","content":"string","status":"current"}],"showNumbers":true,"collapsible":false,"highlightCurrentStep":true,"allowReplay":false}}`,
         ]
       default:
         return []
@@ -5240,6 +5510,25 @@ function pickFirstString(...values: unknown[]): string | undefined {
   for (const value of values) {
     if (typeof value === 'string' && value.trim()) {
       return value.trim()
+    }
+  }
+
+  return undefined
+}
+
+function pickStringList(...values: unknown[]): string[] | undefined {
+  for (const value of values) {
+    if (!Array.isArray(value)) {
+      continue
+    }
+
+    const normalized = value
+      .filter((item): item is string => typeof item === 'string')
+      .map((item) => item.trim())
+      .filter(Boolean)
+
+    if (normalized.length > 0) {
+      return normalized
     }
   }
 

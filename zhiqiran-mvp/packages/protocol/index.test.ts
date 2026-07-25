@@ -302,6 +302,31 @@ describe('protocol helpers', () => {
         showRangeHint: true,
       },
     }
+    const teachingAssistItem: ContentItem = {
+      id: 'assist-1',
+      kind: 'teaching_assist',
+      title: '教学提示',
+      prompt: '把当前题最关键的答题方法抽出来。',
+      knowledgeCard: {
+        title: '比喻赏析四步法',
+        summary: '先定位依据，再说明写法和表达效果。',
+        content: '这张方法卡用来帮助你把答案组织完整。',
+        bullets: ['先指出修辞手法', '再说明本体和喻体'],
+        pitfalls: ['不要只写“生动形象”而不回到原文。'],
+        answerTemplate: '运用了……，把……比作……，写出了……，表达了……。',
+        scenarios: ['修辞赏析题'],
+        type: 'note',
+        severity: 'medium',
+        showIcon: true,
+      },
+      stepsPanel: {
+        steps: [{ id: 'step-1', content: '先找依据', status: 'current' }],
+        showNumbers: true,
+        collapsible: false,
+        highlightCurrentStep: true,
+        allowReplay: false,
+      },
+    }
     const classroomSessionItem: ContentItem = {
       id: 'classroom-1',
       kind: 'classroom_session',
@@ -339,6 +364,8 @@ describe('protocol helpers', () => {
     expect(itemTextPreview(singleChoiceItem)).toContain('顶点横坐标和哪条线重合？')
     expect(itemTextPreview(singleChoiceItem)).toContain('B. 对称轴')
     expect(itemTextPreview(functionPlotterItem)).toContain('f(x): x^2 - 4*x + 3')
+    expect(itemTextPreview(teachingAssistItem)).toContain('比喻赏析四步法')
+    expect(itemTextPreview(teachingAssistItem)).toContain('运用了……，把……比作……')
     expect(itemTextPreview(classroomSessionItem)).toContain('讲解阶段')
     expect(itemTextPreview(classroomSessionItem)).toContain('引入观察')
     expect(itemTextPreview(classroomSessionItem)).toContain('先来一道练习')

@@ -98,6 +98,11 @@ describe("TeachingAssist", () => {
       params: {
         title: "二次函数顶点式",
         content: "顶点式有助于快速识别顶点坐标。",
+        summary: "先看顶点，再把顶点坐标和解析式参数对应起来。",
+        bullets: ["先识别顶点", "再确认对称轴", "最后回到解析式参数"],
+        pitfalls: ["不要只记结论，不回到图像验证。"],
+        answerTemplate: "由图像可知顶点为……，所以解析式可写成……。",
+        scenarios: ["二次函数图像分析"],
         type: "formula",
         severity: "medium",
       },
@@ -116,6 +121,8 @@ describe("TeachingAssist", () => {
       status: "current",
     });
     expect(state.aiHintBubble?.content).toBe("先看图像上升区间");
+    expect(state.knowledgeCard?.bullets?.[0]).toBe("先识别顶点");
+    expect(state.knowledgeCard?.answerTemplate).toContain("顶点");
   });
 
   it("renders standalone assist components", async () => {
@@ -157,6 +164,11 @@ describe("TeachingAssist", () => {
           key: "card",
           title: "平方差公式",
           content: "(a+b)(a-b)=a^2-b^2",
+          summary: "先识别结构，再快速对应到公式展开或因式分解。",
+          bullets: ["先看是否是一和一差", "再确认平方项结构"],
+          pitfalls: ["不要把平方差和完全平方公式混淆。"],
+          answerTemplate: "(a+b)(a-b)=a^2-b^2",
+          scenarios: ["整式乘法", "因式分解"],
           type: "formula",
           severity: "high",
           showIcon: true,
@@ -177,6 +189,9 @@ describe("TeachingAssist", () => {
     expect(screen.getByText("先标出截距")).toBeTruthy();
     expect(screen.getAllByText("segment-ab").length).toBeGreaterThan(0);
     expect(screen.getByText("平方差公式")).toBeTruthy();
+    expect(screen.getByText("关键要点")).toBeTruthy();
+    expect(screen.getByText("答题模板")).toBeTruthy();
+    expect(screen.getByText("适用场景")).toBeTruthy();
   });
 
   it("dismisses hint bubble through timeout and action button", async () => {

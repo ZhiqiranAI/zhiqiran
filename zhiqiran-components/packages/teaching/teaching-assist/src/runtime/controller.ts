@@ -205,6 +205,11 @@ export function createTeachingAssistController(
           const params = command.params as {
             title: string;
             content: string;
+            summary?: string;
+            bullets?: string[];
+            pitfalls?: string[];
+            answerTemplate?: string;
+            scenarios?: string[];
             type?: KnowledgeCardProps["type"];
             severity?: KnowledgeCardProps["severity"];
             example?: string;
@@ -214,6 +219,11 @@ export function createTeachingAssistController(
             titleLabel: "knowledge_card",
             title: params.title,
             content: params.content,
+            summary: params.summary,
+            bullets: params.bullets,
+            pitfalls: params.pitfalls,
+            answerTemplate: params.answerTemplate,
+            scenarios: params.scenarios,
             type: params.type ?? "note",
             severity: params.severity ?? "medium",
             example: params.example,

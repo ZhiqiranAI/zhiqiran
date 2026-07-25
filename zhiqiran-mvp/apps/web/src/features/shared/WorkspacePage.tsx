@@ -668,10 +668,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       if (!isActiveRequest(request.id)) {
         return
       }
-      // #region debug-point D:workspace-ask-response
-      const classroomSession = response.items.find((item) => item.kind === 'classroom_session')
-      fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"D",location:"WorkspacePage.tsx:submitPrompt",msg:"[DEBUG] workspace received ask response",data:{responseId:response.responseId,classroomSession:classroomSession && classroomSession.kind === 'classroom_session' ? {phase:classroomSession.phase,phaseLabel:classroomSession.phaseLabel,currentStageId:classroomSession.currentStageId,currentStageIndex:classroomSession.currentStageIndex,stageKinds:classroomSession.stages.map((stage)=>({id:stage.id,kind:stage.kind,order:stage.order,itemIds:stage.itemIds}))} : null},ts:Date.now()})}).catch(()=>{});
-      // #endregion
       store.setResponse(response)
       setConversation((current) =>
         current.map((turn) =>
@@ -750,10 +746,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       if (!isActiveRequest(request.id)) {
         return
       }
-      // #region debug-point D:workspace-followup-response
-      const classroomSession = response.items.find((item) => item.kind === 'classroom_session')
-      fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"D",location:"WorkspacePage.tsx:submitStructuredFollowup",msg:"[DEBUG] workspace received followup response",data:{responseId:response.responseId,classroomSession:classroomSession && classroomSession.kind === 'classroom_session' ? {phase:classroomSession.phase,phaseLabel:classroomSession.phaseLabel,currentStageId:classroomSession.currentStageId,currentStageIndex:classroomSession.currentStageIndex,stageKinds:classroomSession.stages.map((stage)=>({id:stage.id,kind:stage.kind,order:stage.order,itemIds:stage.itemIds}))} : null},ts:Date.now()})}).catch(()=>{});
-      // #endregion
       store.setResponse(response)
       setConversation((current) => {
         const nextConversation: ConversationTurn[] = current.map((turn) =>

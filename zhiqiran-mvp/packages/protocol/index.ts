@@ -357,6 +357,11 @@ export type TeachingAssistContentItem = {
   knowledgeCard?: {
     title: string
     content: string
+    summary?: string
+    bullets?: string[]
+    pitfalls?: string[]
+    answerTemplate?: string
+    scenarios?: string[]
     type: 'definition' | 'theorem' | 'formula' | 'note'
     severity: 'low' | 'medium' | 'high'
     example?: string
@@ -772,7 +777,12 @@ export function itemTextPreview(item: ContentItem): string {
     return [
       item.prompt,
       item.knowledgeCard?.title,
+      item.knowledgeCard?.summary,
       item.knowledgeCard?.content,
+      item.knowledgeCard?.answerTemplate,
+      ...(item.knowledgeCard?.bullets ?? []),
+      ...(item.knowledgeCard?.pitfalls ?? []),
+      ...(item.knowledgeCard?.scenarios ?? []),
       ...(item.stepsPanel?.steps.map((step) => step.content) ?? []),
     ]
       .filter(Boolean)
