@@ -24,8 +24,9 @@ renderer.image = ({ href, title, text }) => {
   return `<img src="${escapeHtml(safeHref)}" alt="${escapeHtml(text)}"${safeTitle}>`
 }
 
-export function renderSafeMarkdown(content: string) {
-  const raw = marked.parse(content, {
+export function renderSafeMarkdown(content?: string | null) {
+  const normalizedContent = typeof content === 'string' ? content : ''
+  const raw = marked.parse(normalizedContent, {
     breaks: true,
     gfm: true,
     renderer,
@@ -38,7 +39,7 @@ export function MarkdownBlock({
   content,
   className = '',
 }: {
-  content: string
+  content?: string | null
   className?: string
 }) {
   const html = useMemo(() => renderSafeMarkdown(content), [content])

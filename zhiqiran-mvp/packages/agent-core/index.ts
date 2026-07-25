@@ -3891,9 +3891,6 @@ function ensureClassroomSessionItem(
     ] ??
     stages[0]
   const currentPhase = mapStageKindToPhase(currentStage?.kind)
-  // #region debug-point C:ensure-session
-  fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"C",location:"agent-core/index.ts:ensureClassroomSessionItem",msg:"[DEBUG] ensured classroom session item",data:{responseSessionId:item.id,inputPhase:item.phase,currentPhase,currentStageId:item.currentStageId,currentStageIndex:item.currentStageIndex,resolvedStageId:currentStage?.id ?? null,resolvedStageKind:currentStage?.kind ?? null,resolvedStageOrder:currentStage?.order ?? null,resolvedItemIds:currentStage?.itemIds ?? []},ts:Date.now()})}).catch(()=>{});
-  // #endregion
 
   return {
     ...item,
@@ -4236,9 +4233,6 @@ function finalizeClassroomSessionFlow(
     stages[0]
   const currentStage = pickStageForTransition(stages, transitionPlan, sessionFallbackStage) ?? stages[0]
   const phase = transitionPlan?.phase ?? mapStageKindToPhase(currentStage?.kind) ?? normalizedSession.phase
-  // #region debug-point C:finalize-session
-  fetch("http://127.0.0.1:7777/event",{method:"POST",body:JSON.stringify({sessionId:"classroom-phase-desync",runId:"pre-fix",hypothesisId:"C",location:"agent-core/index.ts:finalizeClassroomSessionFlow",msg:"[DEBUG] finalized classroom session flow",data:{previousPhase:session.phase,nextPhase:phase,sessionCurrentStageId:session.currentStageId,sessionCurrentStageIndex:session.currentStageIndex,resolvedStageId:currentStage?.id ?? null,resolvedStageKind:currentStage?.kind ?? null,resolvedStageOrder:currentStage?.order ?? null,resolvedItemIds:currentStage?.itemIds ?? [],transitionPlan},ts:Date.now()})}).catch(()=>{});
-  // #endregion
 
   const nextSession: ClassroomSessionContentItem = {
     ...normalizedSession,

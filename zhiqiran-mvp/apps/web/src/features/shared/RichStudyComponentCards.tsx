@@ -31,6 +31,7 @@ import type {
   TeachingAssistContentItem,
 } from '@zhiqiran/mvp-protocol'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
+import { resolveTeachingStepsPanel } from './teaching-assist'
 
 export function FormulaInputQuestionCard({
   item,
@@ -297,6 +298,7 @@ export function TeachingAssistCard({
 }) {
   const [KnowledgeCardComponent, setKnowledgeCardComponent] = useState<ComponentType<any> | null>(null)
   const [StepsPanelComponent, setStepsPanelComponent] = useState<ComponentType<any> | null>(null)
+  const resolvedStepsPanel = resolveTeachingStepsPanel(item)
 
   useEffect(() => {
     let active = true
@@ -343,9 +345,9 @@ export function TeachingAssistCard({
             )}
           </div>
           <div>
-            {StepsPanelComponent && item.stepsPanel ? (
+            {StepsPanelComponent ? (
               <StepsPanelComponent
-                {...item.stepsPanel}
+                {...resolvedStepsPanel}
                 onReplay={() =>
                   onInteraction?.({
                     id: `${item.id}:replay`,
