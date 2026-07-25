@@ -336,7 +336,7 @@ export function TeachingAssistCard({
                     itemTitle: item.title,
                     kind: 'teaching_assist',
                     outcome: 'progress',
-                    detail: '学生固定了当前知识提示卡。',
+                    detail: '学生保留了当前知识提示卡，准备继续后续学习。',
                   })
                 }
               />
@@ -355,7 +355,7 @@ export function TeachingAssistCard({
                     itemTitle: item.title,
                     kind: 'teaching_assist',
                     outcome: 'progress',
-                    detail: '学生主动回放了步骤讲解。',
+                    detail: '学生主动回看了讲解步骤。',
                   })
                 }
               />

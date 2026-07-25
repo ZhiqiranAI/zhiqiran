@@ -459,6 +459,11 @@ describe('agent-core', () => {
       ])
       expect(session.phase).toBe('diagnose')
       expect(session.currentStageIndex).toBe(1)
+      expect(session.suggestedActions.map((action) => action.label)).toEqual([
+        '开始讲解',
+        '先做诊断小测',
+        '先抓关键点',
+      ])
     }
   })
 
@@ -487,6 +492,11 @@ describe('agent-core', () => {
       ])
       expect(session.phase).toBe('diagnose')
       expect(session.currentStageIndex).toBe(1)
+      expect(session.suggestedActions.map((action) => action.label)).toEqual([
+        '开始讲解',
+        '先做诊断小测',
+        '先抓关键点',
+      ])
     }
   })
 

@@ -30,7 +30,7 @@ export function StepsPanel({
         <div style={{ display: "flex", gap: 8 }}>
           {allowReplay && onReplay && (
             <button type="button" onClick={onReplay} style={actionButtonStyle("secondary")}>
-              回放
+              回看讲解步骤
             </button>
           )}
           {collapsible && (
@@ -40,7 +40,7 @@ export function StepsPanel({
               style={actionButtonStyle(panelCollapsed ? "ghost" : "secondary")}
               aria-expanded={!panelCollapsed}
             >
-              {panelCollapsed ? "展开" : "折叠"}
+              {panelCollapsed ? "展开步骤" : "收起步骤"}
             </button>
           )}
         </div>

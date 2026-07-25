@@ -53,14 +53,14 @@ export function KnowledgeCard({
         ))}
       {(onPin || onDismiss) && (
         <div style={footerStyle}>
-          {onPin && (
+          {onPin && !pinned && (
             <button type="button" onClick={onPin} style={actionButtonStyle("secondary")}>
-              {pinned ? "取消保留" : "保留卡片"}
+              保留卡片，继续学习
             </button>
           )}
           {onDismiss && (
             <button type="button" onClick={onDismiss} style={actionButtonStyle("ghost")}>
-              关闭卡片
+              收起卡片
             </button>
           )}
         </div>

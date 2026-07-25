@@ -167,9 +167,9 @@ describe("TeachingAssist", () => {
       ]),
     );
 
-    await user.click(screen.getByRole("button", { name: "回放" }));
-    await user.click(screen.getByRole("button", { name: "保留卡片" }));
-    await user.click(screen.getByRole("button", { name: "关闭卡片" }));
+    await user.click(screen.getByRole("button", { name: "回看讲解步骤" }));
+    await user.click(screen.getByRole("button", { name: "保留卡片，继续学习" }));
+    await user.click(screen.getByRole("button", { name: "收起卡片" }));
 
     expect(onReplay).toHaveBeenCalledTimes(1);
     expect(onPin).toHaveBeenCalledTimes(1);

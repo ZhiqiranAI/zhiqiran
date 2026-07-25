@@ -1,5 +1,6 @@
 import { Activity, ArrowRight, BrainCircuit, GraduationCap, Target } from 'lucide-react'
 import type { ClassroomSessionContentItem } from '@zhiqiran/mvp-protocol'
+import { normalizeClassroomActions } from './classroom-action-copy'
 
 type ClassroomSessionPanelProps = {
   item: ClassroomSessionContentItem
@@ -19,6 +20,7 @@ const phaseLabelMap: Record<ClassroomSessionContentItem['phase'], string> = {
 
 export function ClassroomSessionPanel({ item, onAction, busy = false }: ClassroomSessionPanelProps) {
   const activeIndex = phaseOrder.indexOf(item.phase)
+  const normalizedActions = normalizeClassroomActions(item.suggestedActions, item.phase)
 
   return (
     <section className="app-shell-surface classroom-session-shell rounded-[20px] p-5">
@@ -60,7 +62,7 @@ export function ClassroomSessionPanel({ item, onAction, busy = false }: Classroo
             推荐下一步
           </p>
           <div className="mt-3 space-y-2">
-            {item.suggestedActions.map((action) => (
+            {normalizedActions.map((action) => (
               <button
                 key={action.id}
                 type="button"

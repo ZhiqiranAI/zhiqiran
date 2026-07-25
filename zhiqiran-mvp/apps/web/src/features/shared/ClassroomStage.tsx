@@ -35,6 +35,7 @@ import {
 import { MarkdownBlock } from './MarkdownBlock'
 import { SingleChoiceQuestionCard } from './SingleChoiceQuestionCard'
 import { ClassroomQuestionDialog } from './ClassroomQuestionDialog'
+import { normalizeClassroomActions } from './classroom-action-copy'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 import { WenSourcePanel } from '../wen/WenSourcePanel'
 
@@ -127,8 +128,12 @@ export function ClassroomStage(props: ClassroomStageProps) {
   ])
   const subtitleLines = useMemo(() => splitNarrativeIntoSubtitleLines(aiNarrative), [aiNarrative])
   const currentActions = useMemo(
-    () => (currentStage?.actions?.length ? currentStage.actions : session?.suggestedActions ?? []),
-    [currentStage?.actions, session?.suggestedActions],
+    () =>
+      normalizeClassroomActions(
+        currentStage?.actions?.length ? currentStage.actions : session?.suggestedActions ?? [],
+        deriveStagePhase(currentStage?.kind, session?.phase),
+      ),
+    [currentStage?.actions, currentStage?.kind, session?.phase, session?.suggestedActions],
   )
   const stageFallbackItem = useMemo(
     () =>

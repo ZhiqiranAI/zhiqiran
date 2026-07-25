@@ -1422,33 +1422,33 @@ function createClassroomSuggestedActions(phase: ClassroomPhase, subject: Subject
     switch (phase) {
       case 'teach':
         return [
-          { id: 'practice-now', label: '先来一道练习', instruction: '请基于这一步马上给我一道课堂练习，并提示我先独立作答。' },
-          { id: 'explain-slower', label: '讲慢一点', instruction: '请把刚才这一步拆得更细，再讲一遍。' },
+          { id: 'practice-now', label: '开始练习', instruction: '请基于这一步马上给我一道课堂练习，并提示我先独立作答。' },
+          { id: 'explain-slower', label: '继续讲解', instruction: '请把刚才这一步拆得更细，再讲一遍。' },
           { id: 'assess-now', label: '进入评估', instruction: '请根据刚才的讲解，开始评估我对这个知识点的掌握情况。' },
         ]
       case 'practice':
         return [
-          { id: 'assess-practice', label: '开始评估', instruction: '请根据这道练习开始评估我的掌握情况，并指出薄弱点。' },
-          { id: 'one-more-practice', label: '再来一题', instruction: '请围绕同一知识点再出一道课堂练习，难度略高一点。' },
+          { id: 'assess-practice', label: '进入评估', instruction: '请根据这道练习开始评估我的掌握情况，并指出薄弱点。' },
+          { id: 'one-more-practice', label: '再练一题', instruction: '请围绕同一知识点再出一道课堂练习，难度略高一点。' },
           { id: 'teach-back', label: '回到讲解', instruction: '请根据这道练习暴露的问题，回到讲解阶段重新解释。' },
         ]
       case 'assess':
         return [
-          { id: 'adjust-teach', label: '针对性补讲', instruction: '请根据评估结果针对我的薄弱点进行补讲。' },
-          { id: 'targeted-practice', label: '定向练习', instruction: '请根据评估结果给我一道定向练习，只练最薄弱的点。' },
+          { id: 'adjust-teach', label: '开始补讲', instruction: '请根据评估结果针对我的薄弱点进行补讲。' },
+          { id: 'targeted-practice', label: '开始定向练习', instruction: '请根据评估结果给我一道定向练习，只练最薄弱的点。' },
           { id: 'note-export', label: '整理课堂笔记', instruction: '请把这节课的重点、错因和建议整理成课堂总结。' },
         ]
       case 'adjust':
         return [
-          { id: 'practice-after-adjust', label: '补讲后练习', instruction: '请基于刚才的补讲给我一道新的课堂练习。' },
-          { id: 'assess-again', label: '重新评估', instruction: '请基于补讲后的状态重新评估我的掌握情况。' },
+          { id: 'practice-after-adjust', label: '开始补讲后练习', instruction: '请基于刚才的补讲给我一道新的课堂练习。' },
+          { id: 'assess-again', label: '进入重新评估', instruction: '请基于补讲后的状态重新评估我的掌握情况。' },
           { id: 'continue-teach', label: '继续讲解', instruction: '请沿着当前思路继续推进下一步讲解。' },
         ]
       default:
         return [
-          { id: 'start-teach', label: '进入讲解', instruction: '请根据这次诊断结果开始正式讲解。' },
-          { id: 'quick-practice', label: '先做小测', instruction: '请先出一道小测，帮我判断当前理解状态。' },
-          { id: 'key-point', label: '抓关键点', instruction: '请先告诉我这节课最关键的一点是什么。' },
+          { id: 'start-teach', label: '开始讲解', instruction: '请根据这次诊断结果开始正式讲解。' },
+          { id: 'quick-practice', label: '先做诊断小测', instruction: '请先出一道小测，帮我判断当前理解状态。' },
+          { id: 'key-point', label: '先抓关键点', instruction: '请先告诉我这节课最关键的一点是什么。' },
         ]
     }
   }
@@ -1456,33 +1456,33 @@ function createClassroomSuggestedActions(phase: ClassroomPhase, subject: Subject
   switch (phase) {
     case 'teach':
       return [
-        { id: 'practice-reading', label: '做一道小测', instruction: '请基于刚才的讲解给我一道课堂小测，检查我是否真的抓住依据和表达作用。' },
+        { id: 'practice-reading', label: '开始练习', instruction: '请基于刚才的讲解给我一道课堂小测，检查我是否真的抓住依据和表达作用。' },
         { id: 'explain-evidence', label: '继续讲依据', instruction: '请继续围绕原文依据展开讲解，把定位思路讲清楚。' },
         { id: 'assess-reading', label: '进入评估', instruction: '请根据刚才的讲解，开始评估我对这道题的掌握情况。' },
       ]
     case 'practice':
       return [
-        { id: 'assess-answer', label: '开始评估', instruction: '请根据这道课堂小测开始评估我的掌握情况，并指出薄弱点。' },
-        { id: 'one-more-reading', label: '再来一题', instruction: '请围绕同一题型再给我一道课堂小测。' },
+        { id: 'assess-answer', label: '进入评估', instruction: '请根据这道课堂小测开始评估我的掌握情况，并指出薄弱点。' },
+        { id: 'one-more-reading', label: '再练一题', instruction: '请围绕同一题型再给我一道课堂小测。' },
         { id: 'teach-again', label: '回到讲解', instruction: '请根据这道小测暴露的问题回到讲解阶段重新解释。' },
       ]
     case 'assess':
       return [
-        { id: 'adjust-reading', label: '针对性补讲', instruction: '请根据评估结果针对我的薄弱点重新讲解。' },
-        { id: 'rewrite-answer', label: '重写答案', instruction: '请根据评估结果带我重写一版更规范的答案。' },
-        { id: 'summary-reading', label: '整理总结', instruction: '请把这节语文课的依据、方法和错点整理成课堂总结。' },
+        { id: 'adjust-reading', label: '开始补讲', instruction: '请根据评估结果针对我的薄弱点重新讲解。' },
+        { id: 'rewrite-answer', label: '开始重写答案', instruction: '请根据评估结果带我重写一版更规范的答案。' },
+        { id: 'summary-reading', label: '整理课堂总结', instruction: '请把这节语文课的依据、方法和错点整理成课堂总结。' },
       ]
     case 'adjust':
       return [
-        { id: 'practice-after-adjust', label: '补讲后再测', instruction: '请基于刚才的补讲给我一道新的课堂小测。' },
-        { id: 'assess-again', label: '重新评估', instruction: '请基于补讲后的状态重新评估我的掌握情况。' },
+        { id: 'practice-after-adjust', label: '开始补讲后练习', instruction: '请基于刚才的补讲给我一道新的课堂小测。' },
+        { id: 'assess-again', label: '进入重新评估', instruction: '请基于补讲后的状态重新评估我的掌握情况。' },
         { id: 'continue-teach', label: '继续讲解', instruction: '请沿着当前思路继续推进下一步讲解。' },
       ]
     default:
       return [
-        { id: 'start-teach', label: '进入讲解', instruction: '请根据这次诊断结果开始正式讲解。' },
-        { id: 'quick-practice', label: '先做小测', instruction: '请先出一道小测，帮我判断当前理解状态。' },
-        { id: 'key-point', label: '抓关键点', instruction: '请先告诉我这节课最关键的一点是什么。' },
+        { id: 'start-teach', label: '开始讲解', instruction: '请根据这次诊断结果开始正式讲解。' },
+        { id: 'quick-practice', label: '先做诊断小测', instruction: '请先出一道小测，帮我判断当前理解状态。' },
+        { id: 'key-point', label: '先抓关键点', instruction: '请先告诉我这节课最关键的一点是什么。' },
       ]
   }
 }
@@ -1710,12 +1710,12 @@ function createMockShuClassroomItems(
       actions: [
         {
           id: 'teach-to-practice',
-          label: '进入练习',
+          label: '开始练习',
           instruction: `请基于“${scenario.displayName}”当前讲解内容进入专项练习阶段。`,
         },
         {
           id: 'teach-slower',
-          label: '拆细讲解',
+          label: '继续讲解',
           instruction: `请把“${scenario.displayName}”当前讲解拆得更细，重点补充易错点。`,
         },
       ],
@@ -1762,12 +1762,12 @@ function createMockShuClassroomItems(
       actions: [
         {
           id: 'adjust-advance',
-          label: '进入进阶内容',
+          label: '进入进阶学习',
           instruction: `如果评估显示我已掌握“${scenario.displayName}”，请推送更高难度的进阶学习内容。`,
         },
         {
           id: 'adjust-remediate',
-          label: '补讲并强化',
+          label: '开始补讲强化',
           instruction: `如果评估显示我尚未掌握“${scenario.displayName}”，请重新拆解讲解并补充梯度强化练习。`,
         },
       ],
@@ -1894,8 +1894,8 @@ function createMockWenClassroomItems(
       teacherScript: `现在进入${scenario.label}系统讲解，我会把题意判断、原文依据和表达逻辑完整串起来。`,
       itemIds: [teachId, sourceReferenceId, teachingAssist.id],
       actions: [
-        { id: 'teach-to-practice', label: '进入练习', instruction: '请基于当前讲解进入专项练习阶段。' },
-        { id: 'teach-slower', label: '拆细讲解', instruction: '请把当前讲解拆得更细，并补充易错表达。' },
+        { id: 'teach-to-practice', label: '开始练习', instruction: '请基于当前讲解进入专项练习阶段。' },
+        { id: 'teach-slower', label: '继续讲解', instruction: '请把当前讲解拆得更细，并补充易错表达。' },
       ],
       onCorrectInstruction: '学生已完成讲解理解确认，请进入专项练习阶段。',
       onIncorrectInstruction: '学生对讲解仍有疑惑，请继续讲解并补充拆解说明，再进入练习。',
@@ -1931,8 +1931,8 @@ function createMockWenClassroomItems(
       teacherScript: '现在进入动态调整：掌握则进阶，未掌握则补讲并继续强化。',
       itemIds: [adjustId, summaryId, teachingAssist.id],
       actions: [
-        { id: 'adjust-advance', label: '进入进阶内容', instruction: '如果我已掌握当前知识点，请推送更高难度的进阶任务。' },
-        { id: 'adjust-remediate', label: '补讲并强化', instruction: '如果我尚未掌握当前知识点，请重新拆解讲解并补充梯度强化练习。' },
+        { id: 'adjust-advance', label: '进入进阶学习', instruction: '如果我已掌握当前知识点，请推送更高难度的进阶任务。' },
+        { id: 'adjust-remediate', label: '开始补讲强化', instruction: '如果我尚未掌握当前知识点，请重新拆解讲解并补充梯度强化练习。' },
       ],
     },
   ]
