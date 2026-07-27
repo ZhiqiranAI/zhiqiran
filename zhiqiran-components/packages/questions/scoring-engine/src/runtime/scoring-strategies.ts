@@ -959,6 +959,12 @@ export class FreeResponseScoringStrategy extends AbstractScoringStrategy<
     const isCorrect = breakdown.length > 0
       ? breakdown.every((item) => item.matched)
       : response.length > 0;
+    const normalizedScore =
+      breakdown.length === 0
+        ? isCorrect
+          ? 1
+          : 0
+        : awardedPoints / maxPoints;
 
     return createScoreResult(
       isCorrect,
@@ -966,7 +972,7 @@ export class FreeResponseScoringStrategy extends AbstractScoringStrategy<
       isCorrect ? "none" : "guided",
       isCorrect ? "开放作答已覆盖目标要点。" : "补充缺失关键词并对照 rubric 完善答案。",
       {
-        score: awardedPoints / maxPoints,
+        score: normalizedScore,
         awardedPoints,
         maxPoints,
         breakdown,

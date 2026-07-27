@@ -507,7 +507,7 @@ describe('agent-core', () => {
     }
   })
 
-  it('builds topic-specific wen knowledge cards for rhetoric, effect, and summary questions', async () => {
+  it('builds topic-specific wen knowledge cards for high-frequency reading question types', async () => {
     disableAiForTest()
 
     const rhetoricResponse = await generateStructuredResponse('wen', {
@@ -526,8 +526,176 @@ describe('agent-core', () => {
         teachingMode: 'classroom',
       },
     })
+    const rhetoricEffectResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解修辞作用题，带我分析修辞怎样增强表达效果。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const openingFunctionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解开头作用题，带我分析首段怎样引出下文并奠定基调。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const midParagraphFunctionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解中间段作用题，带我分析这段怎样承上启下并推动内容展开。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
     const summaryResponse = await generateStructuredResponse('wen', {
-      question: '请用课堂模式讲解内容概括题，带我概括段意和主旨。',
+      question: '请用课堂模式讲解内容概括题，带我概括段意和层意。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const characterResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解人物形象分析题，带我概括人物特点和品质。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const characterEmotionChangeResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解人物情感变化题，带我梳理人物情绪变化过程和原因。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const environmentEffectResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解环境描写作用题，带我分析景物氛围以及对人物和情节的影响。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const keywordMeaningResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解词语含义题，带我分析加点词在语境中的具体含义。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const flashbackFunctionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解插叙作用题，带我分析插入往事对人物和情节的作用。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const characterImageChangeResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解人物形象变化题，带我分析人物前后变化和变化原因。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const minorCharacterFunctionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解次要人物作用题，带我分析配角怎样衬托人物并推动情节。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const sentenceAppreciationResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解句子赏析题，带我分析这句话的写法和表达效果。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const sentenceMeaningResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解句段含义题，带我理解这句话的深层含义。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const themeEmotionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解主旨情感题，带我归纳文章主旨和思想感情。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const sceneryResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解写景句赏析题，带我分析景物特点和氛围作用。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const titleMeaningResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解标题含义题，带我分析标题的表层义、深层义和作用。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const titleFunctionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解标题作用题，带我分析题目怎样概括内容并吸引读者。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const clueFunctionResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解线索作用题，带我判断线索怎样贯穿全文并服务主题。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const writingTechniqueResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解写作手法赏析题，带我分析表现手法和表达效果。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const paragraphStructureResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解段落结构作用题，带我判断中间段在结构上的作用。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const contrastTechniqueResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解对比手法作用题，带我分析对照双方和表达效果。',
+      options: {
+        audience: 'student',
+        explainMode: 'interactive',
+        teachingMode: 'classroom',
+      },
+    })
+    const endingMeaningResponse = await generateStructuredResponse('wen', {
+      question: '请用课堂模式讲解结尾含义与作用题，带我分析结尾段的深层含义和作用。',
       options: {
         audience: 'student',
         explainMode: 'interactive',
@@ -537,11 +705,53 @@ describe('agent-core', () => {
 
     const rhetoricAssist = rhetoricResponse.items.find((item) => item.kind === 'teaching_assist')
     const effectAssist = effectResponse.items.find((item) => item.kind === 'teaching_assist')
+    const rhetoricEffectAssist = rhetoricEffectResponse.items.find((item) => item.kind === 'teaching_assist')
+    const openingFunctionAssist = openingFunctionResponse.items.find((item) => item.kind === 'teaching_assist')
+    const midParagraphFunctionAssist = midParagraphFunctionResponse.items.find((item) => item.kind === 'teaching_assist')
     const summaryAssist = summaryResponse.items.find((item) => item.kind === 'teaching_assist')
+    const characterAssist = characterResponse.items.find((item) => item.kind === 'teaching_assist')
+    const characterEmotionChangeAssist = characterEmotionChangeResponse.items.find((item) => item.kind === 'teaching_assist')
+    const environmentEffectAssist = environmentEffectResponse.items.find((item) => item.kind === 'teaching_assist')
+    const keywordMeaningAssist = keywordMeaningResponse.items.find((item) => item.kind === 'teaching_assist')
+    const flashbackFunctionAssist = flashbackFunctionResponse.items.find((item) => item.kind === 'teaching_assist')
+    const characterImageChangeAssist = characterImageChangeResponse.items.find((item) => item.kind === 'teaching_assist')
+    const minorCharacterFunctionAssist = minorCharacterFunctionResponse.items.find((item) => item.kind === 'teaching_assist')
+    const sentenceAppreciationAssist = sentenceAppreciationResponse.items.find((item) => item.kind === 'teaching_assist')
+    const sentenceMeaningAssist = sentenceMeaningResponse.items.find((item) => item.kind === 'teaching_assist')
+    const themeEmotionAssist = themeEmotionResponse.items.find((item) => item.kind === 'teaching_assist')
+    const sceneryAssist = sceneryResponse.items.find((item) => item.kind === 'teaching_assist')
+    const titleMeaningAssist = titleMeaningResponse.items.find((item) => item.kind === 'teaching_assist')
+    const titleFunctionAssist = titleFunctionResponse.items.find((item) => item.kind === 'teaching_assist')
+    const clueFunctionAssist = clueFunctionResponse.items.find((item) => item.kind === 'teaching_assist')
+    const writingTechniqueAssist = writingTechniqueResponse.items.find((item) => item.kind === 'teaching_assist')
+    const paragraphStructureAssist = paragraphStructureResponse.items.find((item) => item.kind === 'teaching_assist')
+    const contrastTechniqueAssist = contrastTechniqueResponse.items.find((item) => item.kind === 'teaching_assist')
+    const endingMeaningAssist = endingMeaningResponse.items.find((item) => item.kind === 'teaching_assist')
 
     expect(rhetoricAssist?.kind).toBe('teaching_assist')
     expect(effectAssist?.kind).toBe('teaching_assist')
+    expect(rhetoricEffectAssist?.kind).toBe('teaching_assist')
+    expect(openingFunctionAssist?.kind).toBe('teaching_assist')
+    expect(midParagraphFunctionAssist?.kind).toBe('teaching_assist')
     expect(summaryAssist?.kind).toBe('teaching_assist')
+    expect(characterAssist?.kind).toBe('teaching_assist')
+    expect(characterEmotionChangeAssist?.kind).toBe('teaching_assist')
+    expect(environmentEffectAssist?.kind).toBe('teaching_assist')
+    expect(keywordMeaningAssist?.kind).toBe('teaching_assist')
+    expect(flashbackFunctionAssist?.kind).toBe('teaching_assist')
+    expect(characterImageChangeAssist?.kind).toBe('teaching_assist')
+    expect(minorCharacterFunctionAssist?.kind).toBe('teaching_assist')
+    expect(sentenceAppreciationAssist?.kind).toBe('teaching_assist')
+    expect(sentenceMeaningAssist?.kind).toBe('teaching_assist')
+    expect(themeEmotionAssist?.kind).toBe('teaching_assist')
+    expect(sceneryAssist?.kind).toBe('teaching_assist')
+    expect(titleMeaningAssist?.kind).toBe('teaching_assist')
+    expect(titleFunctionAssist?.kind).toBe('teaching_assist')
+    expect(clueFunctionAssist?.kind).toBe('teaching_assist')
+    expect(writingTechniqueAssist?.kind).toBe('teaching_assist')
+    expect(paragraphStructureAssist?.kind).toBe('teaching_assist')
+    expect(contrastTechniqueAssist?.kind).toBe('teaching_assist')
+    expect(endingMeaningAssist?.kind).toBe('teaching_assist')
 
     if (rhetoricAssist?.kind === 'teaching_assist') {
       expect(rhetoricAssist.knowledgeCard?.title).toBe('修辞赏析四步法')
@@ -555,10 +765,136 @@ describe('agent-core', () => {
       expect(effectAssist.knowledgeCard?.pitfalls?.[0]).toContain('空泛')
     }
 
+    if (rhetoricEffectAssist?.kind === 'teaching_assist') {
+      expect(rhetoricEffectAssist.knowledgeCard?.title).toBe('修辞作用分析路径')
+      expect(rhetoricEffectAssist.knowledgeCard?.answerTemplate).toContain('运用了……修辞')
+      expect(rhetoricEffectAssist.knowledgeCard?.pitfalls?.[0]).toContain('修辞名称')
+    }
+
+    if (openingFunctionAssist?.kind === 'teaching_assist') {
+      expect(openingFunctionAssist.knowledgeCard?.title).toBe('开头作用分析路径')
+      expect(openingFunctionAssist.knowledgeCard?.answerTemplate).toContain('开头通过写')
+      expect(openingFunctionAssist.knowledgeCard?.bullets?.[1]).toContain('引出下文')
+    }
+
+    if (midParagraphFunctionAssist?.kind === 'teaching_assist') {
+      expect(midParagraphFunctionAssist.knowledgeCard?.title).toBe('中间段作用分析法')
+      expect(midParagraphFunctionAssist.knowledgeCard?.answerTemplate).toContain('中间这段既承接了上文')
+      expect(midParagraphFunctionAssist.knowledgeCard?.bullets?.[1]).toContain('承接上文')
+    }
+
     if (summaryAssist?.kind === 'teaching_assist') {
       expect(summaryAssist.knowledgeCard?.title).toBe('概括题作答路径')
       expect(summaryAssist.knowledgeCard?.answerTemplate).toContain('文章（语段）主要写了')
       expect(summaryAssist.knowledgeCard?.bullets?.[0]).toContain('按题干要求判断')
+    }
+
+    if (characterAssist?.kind === 'teaching_assist') {
+      expect(characterAssist.knowledgeCard?.title).toBe('人物形象分析路径')
+      expect(characterAssist.knowledgeCard?.answerTemplate).toContain('人物具有……的特点')
+      expect(characterAssist.knowledgeCard?.bullets?.[0]).toContain('言行、心理、细节')
+    }
+
+    if (characterEmotionChangeAssist?.kind === 'teaching_assist') {
+      expect(characterEmotionChangeAssist.knowledgeCard?.title).toBe('人物情感变化梳理法')
+      expect(characterEmotionChangeAssist.knowledgeCard?.answerTemplate).toContain('人物情感先是')
+      expect(characterEmotionChangeAssist.knowledgeCard?.pitfalls?.[0]).toContain('情绪词')
+    }
+
+    if (environmentEffectAssist?.kind === 'teaching_assist') {
+      expect(environmentEffectAssist.knowledgeCard?.title).toBe('环境描写作用分析法')
+      expect(environmentEffectAssist.knowledgeCard?.answerTemplate).toContain('环境描写通过写')
+      expect(environmentEffectAssist.knowledgeCard?.bullets?.[1]).toContain('营造出的氛围')
+    }
+
+    if (keywordMeaningAssist?.kind === 'teaching_assist') {
+      expect(keywordMeaningAssist.knowledgeCard?.title).toBe('词语含义拆解法')
+      expect(keywordMeaningAssist.knowledgeCard?.answerTemplate).toContain('本义是……')
+      expect(keywordMeaningAssist.knowledgeCard?.pitfalls?.[0]).toContain('词典义')
+    }
+
+    if (flashbackFunctionAssist?.kind === 'teaching_assist') {
+      expect(flashbackFunctionAssist.knowledgeCard?.title).toBe('插叙作用分析法')
+      expect(flashbackFunctionAssist.knowledgeCard?.answerTemplate).toContain('这里插叙了……内容')
+      expect(flashbackFunctionAssist.knowledgeCard?.bullets?.[0]).toContain('插叙部分插入了什么')
+    }
+
+    if (characterImageChangeAssist?.kind === 'teaching_assist') {
+      expect(characterImageChangeAssist.knowledgeCard?.title).toBe('人物形象变化分析法')
+      expect(characterImageChangeAssist.knowledgeCard?.answerTemplate).toContain('人物原来……，后来变得……')
+      expect(characterImageChangeAssist.knowledgeCard?.pitfalls?.[0]).toContain('前后差异')
+    }
+
+    if (minorCharacterFunctionAssist?.kind === 'teaching_assist') {
+      expect(minorCharacterFunctionAssist.knowledgeCard?.title).toBe('次要人物作用分析法')
+      expect(minorCharacterFunctionAssist.knowledgeCard?.answerTemplate).toContain('次要人物……，既从侧面突出了主要人物')
+      expect(minorCharacterFunctionAssist.knowledgeCard?.pitfalls?.[0]).toContain('衬托主要人物')
+    }
+
+    if (sentenceAppreciationAssist?.kind === 'teaching_assist') {
+      expect(sentenceAppreciationAssist.knowledgeCard?.title).toBe('句子赏析切入法')
+      expect(sentenceAppreciationAssist.knowledgeCard?.answerTemplate).toContain('这句话运用了')
+      expect(sentenceAppreciationAssist.knowledgeCard?.pitfalls?.[0]).toContain('生动形象')
+    }
+
+    if (sentenceMeaningAssist?.kind === 'teaching_assist') {
+      expect(sentenceMeaningAssist.knowledgeCard?.title).toBe('句段含义拆解法')
+      expect(sentenceMeaningAssist.knowledgeCard?.answerTemplate).toContain('表面写……，实际写出了……')
+      expect(sentenceMeaningAssist.knowledgeCard?.pitfalls?.[0]).toContain('字面意思')
+    }
+
+    if (themeEmotionAssist?.kind === 'teaching_assist') {
+      expect(themeEmotionAssist.knowledgeCard?.title).toBe('主旨情感归纳路径')
+      expect(themeEmotionAssist.knowledgeCard?.answerTemplate).toContain('表达了……的情感')
+      expect(themeEmotionAssist.knowledgeCard?.bullets?.[1]).toContain('情感线索')
+    }
+
+    if (sceneryAssist?.kind === 'teaching_assist') {
+      expect(sceneryAssist.knowledgeCard?.title).toBe('写景句赏析路径')
+      expect(sceneryAssist.knowledgeCard?.answerTemplate).toContain('景物描写写出了')
+      expect(sceneryAssist.knowledgeCard?.bullets?.[1]).toContain('氛围')
+    }
+
+    if (titleMeaningAssist?.kind === 'teaching_assist') {
+      expect(titleMeaningAssist.knowledgeCard?.title).toBe('标题含义分析法')
+      expect(titleMeaningAssist.knowledgeCard?.answerTemplate).toContain('标题表面指')
+      expect(titleMeaningAssist.knowledgeCard?.pitfalls?.[0]).toContain('字面意思')
+    }
+
+    if (titleFunctionAssist?.kind === 'teaching_assist') {
+      expect(titleFunctionAssist.knowledgeCard?.title).toBe('标题作用分析路径')
+      expect(titleFunctionAssist.knowledgeCard?.answerTemplate).toContain('标题点出')
+      expect(titleFunctionAssist.knowledgeCard?.bullets?.[1]).toContain('吸引读者')
+    }
+
+    if (clueFunctionAssist?.kind === 'teaching_assist') {
+      expect(clueFunctionAssist.knowledgeCard?.title).toBe('线索作用分析路径')
+      expect(clueFunctionAssist.knowledgeCard?.answerTemplate).toContain('作为线索')
+      expect(clueFunctionAssist.knowledgeCard?.bullets?.[1]).toContain('串联全文')
+    }
+
+    if (writingTechniqueAssist?.kind === 'teaching_assist') {
+      expect(writingTechniqueAssist.knowledgeCard?.title).toBe('写作手法赏析路径')
+      expect(writingTechniqueAssist.knowledgeCard?.answerTemplate).toContain('运用了……写作手法')
+      expect(writingTechniqueAssist.knowledgeCard?.pitfalls?.[1]).toContain('修辞手法')
+    }
+
+    if (paragraphStructureAssist?.kind === 'teaching_assist') {
+      expect(paragraphStructureAssist.knowledgeCard?.title).toBe('段落结构作用分析法')
+      expect(paragraphStructureAssist.knowledgeCard?.answerTemplate).toContain('该段位于……位置')
+      expect(paragraphStructureAssist.knowledgeCard?.bullets?.[0]).toContain('开头、中间还是结尾')
+    }
+
+    if (contrastTechniqueAssist?.kind === 'teaching_assist') {
+      expect(contrastTechniqueAssist.knowledgeCard?.title).toBe('对比手法作用路径')
+      expect(contrastTechniqueAssist.knowledgeCard?.answerTemplate).toContain('作者把……与……进行对比')
+      expect(contrastTechniqueAssist.knowledgeCard?.bullets?.[0]).toContain('形成对比的双方')
+    }
+
+    if (endingMeaningAssist?.kind === 'teaching_assist') {
+      expect(endingMeaningAssist.knowledgeCard?.title).toBe('结尾含义与作用路径')
+      expect(endingMeaningAssist.knowledgeCard?.answerTemplate).toContain('结尾表面写……')
+      expect(endingMeaningAssist.knowledgeCard?.pitfalls?.[1]).toContain('升华主旨')
     }
   })
 

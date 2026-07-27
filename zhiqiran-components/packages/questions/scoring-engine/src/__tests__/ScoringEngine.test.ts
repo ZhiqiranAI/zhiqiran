@@ -325,4 +325,31 @@ describe("ScoringEngine", () => {
       breakdown: [{ criterionId: "s1" }, { criterionId: "s2" }],
     });
   });
+
+  it("treats non-empty free response answers without scoring criteria as full score when correct", async () => {
+    const freeResponse = new FreeResponseScoringStrategy();
+
+    await expect(
+      freeResponse.evaluate({
+        definition: {
+          id: "q10",
+          type: "free_response_question",
+          stem: "开放题",
+          prompt: "写出你的立意。",
+          useMathTokens: false,
+          expectedKeywords: [],
+          rubric: [],
+          autosave: true,
+        },
+        payload: "我准备写父亲，通过送伞这件事，表现默默的关爱。",
+        attemptCount: 1,
+      }),
+    ).resolves.toMatchObject({
+      isCorrect: true,
+      score: 1,
+      awardedPoints: 0,
+      maxPoints: 1,
+      breakdown: [],
+    });
+  });
 });

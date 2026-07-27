@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 
 import { createFreeResponseQuestionController } from "./runtime/create-free-response-question";
@@ -15,6 +15,33 @@ export function FreeResponseQuestion({
   onEvaluationChange,
   ...definition
 }: FreeResponseQuestionProps) {
+  const questionIdentity = useMemo(
+    () =>
+      [
+        definition.id,
+        definition.stem,
+        definition.prompt,
+        definition.placeholder ?? "",
+        String(definition.maxLength ?? ""),
+        definition.useMathTokens ? "math" : "text",
+        definition.expectedKeywords.join("|"),
+        JSON.stringify(definition.rubric),
+        definition.autosave ? "autosave" : "manual",
+        String(definition.maxAttempts ?? ""),
+      ].join("::"),
+    [
+      definition.id,
+      definition.stem,
+      definition.prompt,
+      definition.placeholder,
+      definition.maxLength,
+      definition.useMathTokens,
+      definition.expectedKeywords,
+      definition.rubric,
+      definition.autosave,
+      definition.maxAttempts,
+    ],
+  );
   const controller = useMemo(
     () => createFreeResponseQuestionController(definition),
     [
@@ -44,6 +71,17 @@ export function FreeResponseQuestion({
       ? Math.round(evaluation.scoreResult.score * 100)
       : null;
 
+  useEffect(() => {
+    controller.reset();
+    setResponse("");
+    setRevision(0);
+    setShowPromptHint(false);
+    setShowKeywordHint(false);
+    setShowRubric(false);
+    setLocked(false);
+    setAutosaveLabel("未暂存");
+  }, [controller, questionIdentity]);
+
   function forceRefresh() {
     setRevision((current) => current + 1);
   }
@@ -62,6 +100,9 @@ export function FreeResponseQuestion({
     controller.reset();
     setResponse("");
     setLocked(false);
+    setShowPromptHint(false);
+    setShowKeywordHint(false);
+    setShowRubric(false);
     setAutosaveLabel("未暂存");
     forceRefresh();
   }
@@ -103,7 +144,7 @@ export function FreeResponseQuestion({
         value={response}
         onChange={(event) => updateResponse(event.target.value)}
         placeholder={definition.placeholder ?? "请输入你的解答"}
-        disabled={locked || sessionState.status === "revealed"}
+        disabled={locked}
         maxLength={definition.maxLength}
         style={editorStyle}
       />

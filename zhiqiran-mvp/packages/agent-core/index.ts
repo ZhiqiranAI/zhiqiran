@@ -946,6 +946,33 @@ type MockWenScenario = {
   classroomSummary: string
 }
 
+type MockWenKnowledgeCardVariant =
+  | 'default'
+  | 'wen_rhetoric_appreciation'
+  | 'wen_rhetoric_effect'
+  | 'wen_effect_analysis'
+  | 'wen_environment_effect'
+  | 'wen_keyword_meaning'
+  | 'wen_flashback_function'
+  | 'wen_opening_function'
+  | 'wen_mid_paragraph_function'
+  | 'wen_summary_question'
+  | 'wen_character_analysis'
+  | 'wen_character_emotion_change'
+  | 'wen_character_image_change'
+  | 'wen_minor_character_function'
+  | 'wen_sentence_appreciation'
+  | 'wen_sentence_meaning'
+  | 'wen_theme_emotion'
+  | 'wen_scenery_appreciation'
+  | 'wen_title_meaning'
+  | 'wen_title_function'
+  | 'wen_clue_function'
+  | 'wen_contrast_technique_effect'
+  | 'wen_writing_technique_appreciation'
+  | 'wen_paragraph_structure_function'
+  | 'wen_ending_meaning_and_function'
+
 function createMockWenItems(input: AskStreamRequest | FollowupRequest): ContentItem[] {
   const seed = extractMockSeed(input)
   const taskType = resolveMockWenTaskType(input)
@@ -2026,7 +2053,7 @@ function isWenTaskType(value: unknown): value is WenTaskType {
 function inferWenTaskTypeFromSeed(seed: string): WenTaskType {
   const text = seed.toLowerCase()
 
-  if (/作文|审题|立意|提纲|草稿|开头|结尾/.test(text)) {
+  if (/作文|审题|立意|提纲|草稿|作文开头|作文结尾|写作开头|写作结尾/.test(text)) {
     return 'essay_coaching'
   }
 
@@ -2058,12 +2085,96 @@ function getMockWenTaskLabel(taskType: WenTaskType) {
 function resolveMockWenKnowledgeCardVariant(
   seed: string,
   taskType: WenTaskType,
-): 'default' | 'wen_rhetoric_appreciation' | 'wen_effect_analysis' | 'wen_summary_question' {
-  if (taskType !== 'modern_reading' && taskType !== 'language_training') {
+): MockWenKnowledgeCardVariant {
+  if (taskType === 'essay_coaching') {
     return 'default'
   }
 
   const text = seed.toLowerCase()
+
+  if (/中间段作用题|中间段作用|文中段落作用|中段作用|中间段在文中的作用/.test(text)) {
+    return 'wen_mid_paragraph_function'
+  }
+
+  if (/修辞作用题|修辞效果题|修辞表达效果|修辞的作用/.test(text)) {
+    return 'wen_rhetoric_effect'
+  }
+
+  if (/环境描写作用题|环境描写作用|景物描写作用|环境描写的作用/.test(text)) {
+    return 'wen_environment_effect'
+  }
+
+  if (/词语含义题|词语理解题|关键词含义|加点词含义|词语的含义/.test(text)) {
+    return 'wen_keyword_meaning'
+  }
+
+  if (/插叙作用题|插叙的作用|插叙作用|插叙有什么作用/.test(text)) {
+    return 'wen_flashback_function'
+  }
+
+  if (/人物情感变化题|情感变化题|人物情感变化|情感变化过程|人物心理变化/.test(text)) {
+    return 'wen_character_emotion_change'
+  }
+
+  if (/人物形象变化题|人物变化题|人物形象变化|人物前后变化|人物成长变化/.test(text)) {
+    return 'wen_character_image_change'
+  }
+
+  if (/次要人物作用题|次要人物作用|次要人物形象作用|配角作用|次要人物的作用/.test(text)) {
+    return 'wen_minor_character_function'
+  }
+
+  if (/开头作用题|开头作用|开头段作用|首段作用|首段在文中的作用/.test(text)) {
+    return 'wen_opening_function'
+  }
+
+  if (/句子赏析题|赏析句子|句子赏析|赏析这句话|句子表达效果/.test(text)) {
+    return 'wen_sentence_appreciation'
+  }
+
+  if (/标题作用题|标题作用|题目作用|标题的作用|题目的作用/.test(text)) {
+    return 'wen_title_function'
+  }
+
+  if (/对比手法作用题|对比手法|对比作用|对比写法|对比的作用/.test(text)) {
+    return 'wen_contrast_technique_effect'
+  }
+
+  if (/写景句|景物描写|景物赏析|景物句|环境描写|景物作用/.test(text)) {
+    return 'wen_scenery_appreciation'
+  }
+
+  if (/标题含义|题目含义|标题妙处|题目妙处/.test(text)) {
+    return 'wen_title_meaning'
+  }
+
+  if (/线索|线索作用|文章线索|叙事线索|情感线索/.test(text)) {
+    return 'wen_clue_function'
+  }
+
+  if (/写作手法|表现手法|艺术手法|手法赏析|写法赏析/.test(text)) {
+    return 'wen_writing_technique_appreciation'
+  }
+
+  if (/段落结构作用|中间段作用|开头段作用|尾段作用|段落在结构上的作用|段落位置作用/.test(text)) {
+    return 'wen_paragraph_structure_function'
+  }
+
+  if (/结尾含义与作用|结尾含义|结尾作用|结尾妙处|结尾段|尾段含义|结尾部分/.test(text)) {
+    return 'wen_ending_meaning_and_function'
+  }
+
+  if (/人物形象|人物特点|人物性格|人物品质|人物分析|形象分析/.test(text)) {
+    return 'wen_character_analysis'
+  }
+
+  if (/句子含义|句段含义|含义题|理解句子|理解含义|这句话的含义/.test(text)) {
+    return 'wen_sentence_meaning'
+  }
+
+  if (/主旨|中心思想|情感|思想感情|主旨情感|情感主旨/.test(text)) {
+    return 'wen_theme_emotion'
+  }
 
   if (/比喻|拟人|排比|夸张|对偶|反问|设问|修辞|赏析|手法/.test(text)) {
     return 'wen_rhetoric_appreciation'
@@ -4851,21 +4962,36 @@ function createMockGeometryLabItem(): GeometryLabContentItem {
 
 function createMockTeachingAssistItem(
   subject: Subject,
-  variant:
-    | 'default'
-    | 'linear_intro'
-    | MockShuTopic
-    | 'wen_rhetoric_appreciation'
-    | 'wen_effect_analysis'
-    | 'wen_summary_question' = 'default',
+  variant: 'default' | 'linear_intro' | MockShuTopic | MockWenKnowledgeCardVariant = 'default',
 ): TeachingAssistContentItem {
   const isLinearIntro = subject === 'shu' && variant === 'linear_intro'
   const mathTopic = subject === 'shu' && variant !== 'default' && variant !== 'linear_intro' ? variant : 'quadratic'
   const wenVariant =
     subject === 'wen' &&
     (variant === 'wen_rhetoric_appreciation' ||
+      variant === 'wen_rhetoric_effect' ||
       variant === 'wen_effect_analysis' ||
-      variant === 'wen_summary_question')
+      variant === 'wen_environment_effect' ||
+      variant === 'wen_keyword_meaning' ||
+      variant === 'wen_flashback_function' ||
+      variant === 'wen_opening_function' ||
+      variant === 'wen_mid_paragraph_function' ||
+      variant === 'wen_summary_question' ||
+      variant === 'wen_character_analysis' ||
+      variant === 'wen_character_emotion_change' ||
+      variant === 'wen_character_image_change' ||
+      variant === 'wen_minor_character_function' ||
+      variant === 'wen_sentence_appreciation' ||
+      variant === 'wen_sentence_meaning' ||
+      variant === 'wen_theme_emotion' ||
+      variant === 'wen_scenery_appreciation' ||
+      variant === 'wen_title_meaning' ||
+      variant === 'wen_title_function' ||
+      variant === 'wen_clue_function' ||
+      variant === 'wen_contrast_technique_effect' ||
+      variant === 'wen_writing_technique_appreciation' ||
+      variant === 'wen_paragraph_structure_function' ||
+      variant === 'wen_ending_meaning_and_function')
       ? variant
       : 'default'
   const mathPrompt =
@@ -4888,10 +5014,52 @@ function createMockTeachingAssistItem(
         ? mathPrompt
         : wenVariant === 'wen_rhetoric_appreciation'
           ? '把修辞赏析题最关键的判断步骤、易错点和答题模板抽出来，方便复盘。'
+          : wenVariant === 'wen_rhetoric_effect'
+            ? '把修辞作用题最关键的写法落点、表达效果和答题模板抽出来，方便复盘。'
           : wenVariant === 'wen_effect_analysis'
             ? '把作用题最关键的分析路径、易错点和答题模板抽出来，方便复盘。'
+            : wenVariant === 'wen_environment_effect'
+              ? '把环境描写作用题最关键的景物特征、氛围作用和情节人物影响抽出来，方便复盘。'
+            : wenVariant === 'wen_keyword_meaning'
+              ? '把词语含义题最关键的语境定位、表层深层分析和答题模板抽出来，方便复盘。'
+            : wenVariant === 'wen_flashback_function'
+              ? '把插叙作用题最关键的补充内容、结构作用和答题模板抽出来，方便复盘。'
+            : wenVariant === 'wen_opening_function'
+              ? '把开头作用题最关键的入题方式、结构作用和答题模板抽出来，方便复盘。'
+            : wenVariant === 'wen_mid_paragraph_function'
+              ? '把中间段作用题最关键的承上启下、内容推进和答题模板抽出来，方便复盘。'
             : wenVariant === 'wen_summary_question'
               ? '把概括题最关键的信息筛选路径、易错点和答题模板抽出来，方便复盘。'
+              : wenVariant === 'wen_character_analysis'
+                ? '把人物形象分析题最关键的证据、概括路径和答题模板抽出来，方便复盘。'
+                : wenVariant === 'wen_character_emotion_change'
+                  ? '把人物情感变化题最关键的阶段划分、依据提取和答题模板抽出来，方便复盘。'
+                : wenVariant === 'wen_character_image_change'
+                  ? '把人物形象变化题最关键的前后对照、变化原因和答题模板抽出来，方便复盘。'
+                : wenVariant === 'wen_minor_character_function'
+                  ? '把次要人物作用题最关键的陪衬关系、情节作用和答题模板抽出来，方便复盘。'
+                : wenVariant === 'wen_sentence_appreciation'
+                  ? '把句子赏析题最关键的切入角度、表达效果和答题模板抽出来，方便复盘。'
+                : wenVariant === 'wen_sentence_meaning'
+                  ? '把句段含义题最关键的表层义、深层义和答题模板抽出来，方便复盘。'
+                  : wenVariant === 'wen_theme_emotion'
+                    ? '把主旨情感题最关键的线索、归纳路径和答题模板抽出来，方便复盘。'
+                    : wenVariant === 'wen_scenery_appreciation'
+                      ? '把写景句赏析题最关键的景物特点、氛围作用和答题模板抽出来，方便复盘。'
+                      : wenVariant === 'wen_title_meaning'
+                        ? '把标题含义题最关键的表层义、深层义和作用分析抽出来，方便复盘。'
+                        : wenVariant === 'wen_title_function'
+                          ? '把标题作用题最关键的概括内容、吸引读者和主旨提示作用抽出来，方便复盘。'
+                        : wenVariant === 'wen_clue_function'
+                          ? '把线索作用题最关键的贯串内容、结构作用和答题模板抽出来，方便复盘。'
+                          : wenVariant === 'wen_contrast_technique_effect'
+                            ? '把对比手法作用题最关键的对照对象、突出效果和答题模板抽出来，方便复盘。'
+                          : wenVariant === 'wen_writing_technique_appreciation'
+                            ? '把写作手法赏析题最关键的手法识别、表达效果和答题模板抽出来，方便复盘。'
+                            : wenVariant === 'wen_paragraph_structure_function'
+                              ? '把段落结构作用题最关键的位置判断、结构作用和答题模板抽出来，方便复盘。'
+                              : wenVariant === 'wen_ending_meaning_and_function'
+                                ? '把结尾含义与作用题最关键的收束意义、主旨作用和答题模板抽出来，方便复盘。'
               : '把阅读题最关键的依据、步骤和答题提醒抽出来，方便复盘。',
     knowledgeCard: {
       title:
@@ -4905,10 +5073,52 @@ function createMockTeachingAssistItem(
                 : '本题最重要的关系'
           : wenVariant === 'wen_rhetoric_appreciation'
             ? '修辞赏析四步法'
+            : wenVariant === 'wen_rhetoric_effect'
+              ? '修辞作用分析路径'
             : wenVariant === 'wen_effect_analysis'
               ? '作用题分析路径'
+              : wenVariant === 'wen_environment_effect'
+                ? '环境描写作用分析法'
+              : wenVariant === 'wen_keyword_meaning'
+                ? '词语含义拆解法'
+              : wenVariant === 'wen_flashback_function'
+                ? '插叙作用分析法'
+              : wenVariant === 'wen_opening_function'
+                ? '开头作用分析路径'
+              : wenVariant === 'wen_mid_paragraph_function'
+                ? '中间段作用分析法'
               : wenVariant === 'wen_summary_question'
                 ? '概括题作答路径'
+                : wenVariant === 'wen_character_analysis'
+                  ? '人物形象分析路径'
+                  : wenVariant === 'wen_character_emotion_change'
+                    ? '人物情感变化梳理法'
+                  : wenVariant === 'wen_character_image_change'
+                    ? '人物形象变化分析法'
+                  : wenVariant === 'wen_minor_character_function'
+                    ? '次要人物作用分析法'
+                  : wenVariant === 'wen_sentence_appreciation'
+                    ? '句子赏析切入法'
+                  : wenVariant === 'wen_sentence_meaning'
+                    ? '句段含义拆解法'
+                    : wenVariant === 'wen_theme_emotion'
+                      ? '主旨情感归纳路径'
+                      : wenVariant === 'wen_scenery_appreciation'
+                        ? '写景句赏析路径'
+                        : wenVariant === 'wen_title_meaning'
+                          ? '标题含义分析法'
+                          : wenVariant === 'wen_title_function'
+                            ? '标题作用分析路径'
+                          : wenVariant === 'wen_clue_function'
+                            ? '线索作用分析路径'
+                            : wenVariant === 'wen_contrast_technique_effect'
+                              ? '对比手法作用路径'
+                            : wenVariant === 'wen_writing_technique_appreciation'
+                              ? '写作手法赏析路径'
+                              : wenVariant === 'wen_paragraph_structure_function'
+                                ? '段落结构作用分析法'
+                                : wenVariant === 'wen_ending_meaning_and_function'
+                                  ? '结尾含义与作用路径'
                 : '本题最重要的答题路径',
       summary:
         subject === 'shu'
@@ -4923,10 +5133,52 @@ function createMockTeachingAssistItem(
                   : '函数题先看图像关键信息，再回到解析式确认参数关系。'
           : wenVariant === 'wen_rhetoric_appreciation'
             ? '修辞赏析题要把“手法判断、本体喻体、表达效果、情感主旨”答完整。'
+            : wenVariant === 'wen_rhetoric_effect'
+              ? '修辞作用题要先点明修辞落在什么对象上，再说明具体表达效果和情感指向。'
             : wenVariant === 'wen_effect_analysis'
               ? '作用题要先贴住原文依据，再说明内容、结构或情感上的作用，不能空泛作答。'
+              : wenVariant === 'wen_environment_effect'
+                ? '环境描写作用题要把景物特点、氛围营造以及对人物、情节、主题的作用一起答出来。'
+              : wenVariant === 'wen_keyword_meaning'
+                ? '词语含义题要把词语的本义、语境义和情感色彩或深层指向一起答出来。'
+              : wenVariant === 'wen_flashback_function'
+                ? '插叙作用题要说明插入了什么内容，以及它怎样补充人物背景、推动情节或丰富主题。'
+              : wenVariant === 'wen_opening_function'
+                ? '开头作用题要结合首段位置，说明引出下文、设置悬念、奠定基调等作用。'
+              : wenVariant === 'wen_mid_paragraph_function'
+                ? '中间段作用题要结合段落位置，说明它怎样承接上文、推动下文并服务内容表达。'
               : wenVariant === 'wen_summary_question'
                 ? '概括题要先筛选关键信息，再按题干要求压缩整合成规范表达。'
+                : wenVariant === 'wen_character_analysis'
+                  ? '人物形象题要用文本证据支撑性格或品质概括，不能脱离原文贴标签。'
+                  : wenVariant === 'wen_character_emotion_change'
+                    ? '人物情感变化题要梳理情绪发展的阶段和触发原因，不能只堆情感词。'
+                : wenVariant === 'wen_character_image_change'
+                  ? '人物形象变化题要对照前后表现，说明人物怎样变化以及变化背后的原因。'
+                  : wenVariant === 'wen_minor_character_function'
+                    ? '次要人物作用题要说明这个人物怎样陪衬主要人物、参与情节推进并服务主题表达。'
+                  : wenVariant === 'wen_sentence_appreciation'
+                    ? '句子赏析题要先抓写法和关键词，再分析句意、表达效果和情感指向。'
+                  : wenVariant === 'wen_sentence_meaning'
+                    ? '句段含义题要先解释表层内容，再挖深层指向和情感意味。'
+                    : wenVariant === 'wen_theme_emotion'
+                      ? '主旨情感题要抓全文线索，把内容概括、情感变化和中心思想连起来。'
+                      : wenVariant === 'wen_scenery_appreciation'
+                        ? '写景句赏析题要把景物特点、营造氛围和人物情感或主题作用一起答出来。'
+                        : wenVariant === 'wen_title_meaning'
+                          ? '标题含义题要先解释字面，再挖深层象征或主旨指向，并说明题目作用。'
+                          : wenVariant === 'wen_title_function'
+                            ? '标题作用题要说明它怎样概括内容、吸引读者、设置线索或暗示主旨。'
+                          : wenVariant === 'wen_clue_function'
+                            ? '线索作用题要说明它如何贯串全文、组织结构并服务人物情感或主题。'
+                            : wenVariant === 'wen_contrast_technique_effect'
+                              ? '对比手法作用题要说明对照双方分别是什么，以及对比怎样突出人物、情感或主题。'
+                            : wenVariant === 'wen_writing_technique_appreciation'
+                              ? '写作手法赏析题要先准确认出手法，再说明它怎样增强表达效果和主题呈现。'
+                              : wenVariant === 'wen_paragraph_structure_function'
+                                ? '段落结构作用题要结合段落位置，说明它对上下文衔接、情节推进和主旨表达的作用。'
+                                : wenVariant === 'wen_ending_meaning_and_function'
+                                  ? '结尾含义与作用题要把结尾句的深层指向、情感收束和主旨升华一起答出来。'
                 : '语文题先定位依据，再说明写法和效果，最后组织成规范表达。',
       content:
         subject === 'shu'
@@ -4941,10 +5193,52 @@ function createMockTeachingAssistItem(
                   : '顶点横坐标、对称轴和顶点式里的 h 是同一组关系。先看图，再回到式子。'
           : wenVariant === 'wen_rhetoric_appreciation'
             ? '遇到比喻、拟人、排比等修辞赏析题，不能只写“生动形象”，要把写法、对象特点和情感指向一起说清。'
+            : wenVariant === 'wen_rhetoric_effect'
+              ? '修辞作用题不能只报修辞名称，要具体说明这种修辞写出了什么、怎样增强了表达。'
             : wenVariant === 'wen_effect_analysis'
               ? '作用题不能只答一个抽象结论，要把这句话或段落在内容、结构、情感上的具体作用说完整。'
+              : wenVariant === 'wen_environment_effect'
+                ? '环境描写作用题不能只说景色优美，要落到氛围、人物心情、情节推动或主题表达上。'
+              : wenVariant === 'wen_keyword_meaning'
+                ? '词语含义题不能只查字典义，要结合所在句、上下文和人物情感判断语境义。'
+              : wenVariant === 'wen_flashback_function'
+                ? '插叙作用题不能只答“补充说明”，要说清补充了什么、对人物和情节有什么具体帮助。'
+              : wenVariant === 'wen_opening_function'
+                ? '开头作用题不能只答“开篇点题”，要结合开头具体内容分析它怎样引出下文、设置悬念或奠定基调。'
+              : wenVariant === 'wen_mid_paragraph_function'
+                ? '中间段作用题不能只套“承上启下”，要说明具体承接了什么、推动了什么。'
               : wenVariant === 'wen_summary_question'
                 ? '概括题不能原句照抄，也不能漏关键信息，要先筛选要点，再按题干要求压缩重组。'
+                : wenVariant === 'wen_character_analysis'
+                  ? '人物形象分析题不能只堆形容词，要从言行、细节、事件中提炼出稳定特点。'
+                  : wenVariant === 'wen_character_emotion_change'
+                    ? '人物情感变化题不能只罗列情绪词，要交代变化顺序和对应文本依据。'
+                  : wenVariant === 'wen_character_image_change'
+                    ? '人物形象变化题不能只写“成长了”，要说清前后差异和变化原因。'
+                  : wenVariant === 'wen_minor_character_function'
+                    ? '次要人物作用题不能只说“衬托主要人物”，要说明具体衬托了什么、怎样推动了内容。'
+                  : wenVariant === 'wen_sentence_appreciation'
+                    ? '句子赏析题不能只写一句“生动形象”，要说清具体写法、句意重点和表达效果。'
+                  : wenVariant === 'wen_sentence_meaning'
+                    ? '句段含义题不能只翻译字面，也不能空谈哲理，要把语境和深层意味一起说清。'
+                    : wenVariant === 'wen_theme_emotion'
+                      ? '主旨情感题不能只写一个情感词，要结合全文内容和关键线索归纳中心。'
+                      : wenVariant === 'wen_scenery_appreciation'
+                        ? '写景句赏析题不能只说景色优美，要结合具体景物分析氛围、情感和作用。'
+                        : wenVariant === 'wen_title_meaning'
+                          ? '标题含义题不能只解释字面，要把深层指向和题目作用一起说清。'
+                          : wenVariant === 'wen_title_function'
+                            ? '标题作用题不能只写“点题”，要说出它在内容概括、吸引读者和主题提示上的具体作用。'
+                          : wenVariant === 'wen_clue_function'
+                            ? '线索作用题不能只说“贯穿全文”，要落到情节组织、人物塑造或主题表达上。'
+                            : wenVariant === 'wen_contrast_technique_effect'
+                              ? '对比手法作用题不能只答“形成鲜明对比”，要说明究竟突出强调了什么。'
+                            : wenVariant === 'wen_writing_technique_appreciation'
+                              ? '写作手法赏析题不能只说“用了手法”，要落到具体表达效果和内容作用上。'
+                              : wenVariant === 'wen_paragraph_structure_function'
+                                ? '段落结构作用题不能脱离段落所在位置空谈作用，要结合上下文说清衔接关系。'
+                                : wenVariant === 'wen_ending_meaning_and_function'
+                                  ? '结尾含义与作用题不能只答“点题”，要说明它如何深化主题或收束情感。'
                 : '先回到原文找依据，再分析写法和效果，最后组织规范表达。',
       bullets:
         subject === 'shu'
@@ -4985,6 +5279,13 @@ function createMockTeachingAssistItem(
                     '接着结合语境说明写出了什么特点、画面或状态。',
                     '最后点出情感、氛围或主旨指向。',
                   ]
+                : wenVariant === 'wen_rhetoric_effect'
+                  ? [
+                      '先明确用了什么修辞，并说明它具体落在哪个对象、动作或画面上。',
+                      '再结合关键词句分析这种修辞写出了什么特点或状态。',
+                      '接着说明它如何增强语气、突出情感或营造氛围。',
+                      '最后把修辞效果写成“对象 + 效果 + 情感/主旨”的完整表达。',
+                    ]
                 : wenVariant === 'wen_effect_analysis'
                   ? [
                       '先回到原文，明确这句话、段落或细节具体写了什么。',
@@ -4992,6 +5293,41 @@ function createMockTeachingAssistItem(
                       '如果题目涉及结构作用，再补充承上启下、照应、铺垫等层面。',
                       '最后回扣题干，把作用写成规范完整的一句话或两句话。',
                     ]
+                  : wenVariant === 'wen_environment_effect'
+                    ? [
+                        '先找环境描写写了哪些景物、色彩、声音、天气或时空氛围。',
+                        '再概括这些描写共同营造出的氛围和人物所处的情境特点。',
+                        '联系上下文分析它对人物心情、情节推进或主题表达的作用。',
+                        '最后按“景物特点 + 氛围 + 作用”组织成完整答案。',
+                      ]
+                  : wenVariant === 'wen_keyword_meaning'
+                    ? [
+                        '先看加点词的本义或常见义，确定它在字面层面写了什么。',
+                        '再把词语放回原句和上下文，分析它在这里具体指向什么状态、情感或特点。',
+                        '如果词语带有感情色彩、比喻色彩或象征意味，要把深层含义补出来。',
+                        '最后按“本义/语境义 + 表达效果”组织成完整答案。',
+                      ]
+                  : wenVariant === 'wen_flashback_function'
+                    ? [
+                        '先明确插叙部分插入了什么往事、背景或补充信息。',
+                        '再分析这些内容怎样帮助交代人物经历、解释前文情节或制造对照。',
+                        '联系全文说明插叙对人物塑造、情节推进或主题表达的作用。',
+                        '最后按“补充内容 + 情节作用 + 表达作用”组织成完整答案。',
+                      ]
+                  : wenVariant === 'wen_opening_function'
+                    ? [
+                        '先看开头写了什么内容，是写景、叙事、议论还是引用材料。',
+                        '再结合开头位置分析它是否引出下文、设置悬念、奠定感情基调。',
+                        '如果开头还塑造了人物或营造了氛围，要补上内容表达作用。',
+                        '最后用“内容 + 结构 + 情感/主题”组织成完整答案。',
+                      ]
+                  : wenVariant === 'wen_mid_paragraph_function'
+                    ? [
+                        '先判断中间段前后分别写了什么，明确它夹在全文什么位置。',
+                        '再分析它是否承接上文、为下文作铺垫、推动情节或转折层次。',
+                        '如果这一段还有人物、氛围或主题上的表达作用，要一起补充。',
+                        '最后用“承上 + 启下 + 内容作用”组织成完整答案。',
+                      ]
                   : wenVariant === 'wen_summary_question'
                     ? [
                         '先按题干要求判断要概括的是内容、特点、原因还是层意。',
@@ -4999,6 +5335,111 @@ function createMockTeachingAssistItem(
                         '把同类信息合并压缩，换成自己的概括表达。',
                         '最后检查答案是否完整覆盖题干要求，且字数与口径都合适。',
                       ]
+                    : wenVariant === 'wen_character_analysis'
+                      ? [
+                          '先找人物的言行、心理、细节或他人评价等关键信息。',
+                          '再概括出人物的性格、品质或形象特点，避免空泛贴标签。',
+                          '用“依据 + 特点”方式把每个形象特点落稳。',
+                          '最后整合成完整答案，必要时概括人物形象的总体特征。',
+                        ]
+                      : wenVariant === 'wen_character_emotion_change'
+                        ? [
+                            '先按情节发展梳理人物情感变化经历了哪几个阶段。',
+                            '再回到原文找出每一阶段对应的词句、事件或心理描写依据。',
+                            '分析情感为什么会发生变化，变化背后和情节推进或主题有什么关系。',
+                            '最后按“先……再……最后……”组织成有依据的完整答案。',
+                          ]
+                        : wenVariant === 'wen_character_image_change'
+                          ? [
+                              '先对照人物前后言行、态度或处事方式的明显差异。',
+                              '再用原文事件、细节或经历解释人物为什么会发生变化。',
+                              '概括这种变化体现了人物怎样的成长、转变或认识深化。',
+                              '最后按“原来……后来……因为……所以……”组织成完整答案。',
+                            ]
+                        : wenVariant === 'wen_minor_character_function'
+                          ? [
+                              '先明确这个次要人物在文中出现了哪些言行、关系或事件。',
+                              '再分析他（她）怎样陪衬主要人物，或从侧面突出主要人物特点。',
+                              '结合情节判断这个人物是否起到推动情节、转换气氛或引发转折的作用。',
+                              '最后回扣主题，说明次要人物对文章表达有什么帮助。',
+                            ]
+                        : wenVariant === 'wen_sentence_appreciation'
+                          ? [
+                              '先抓住句中的关键词、修辞、描写角度或句式特点。',
+                              '再解释这句话具体写了什么，重点落在什么对象或画面上。',
+                              '分析它怎样增强表达效果，比如突出特点、营造氛围、传达情感。',
+                              '最后按“写法 + 内容 + 效果”组织成完整答案。',
+                            ]
+                      : wenVariant === 'wen_sentence_meaning'
+                        ? [
+                            '先解释句子在原文中的表层意思，避免脱离语境。',
+                            '再抓关键词、修辞或意象，分析它暗含的深层意味。',
+                            '联系上下文说明这句话与人物、情节或主旨的关系。',
+                            '最后把句子含义写成“表层义 + 深层义”的完整表达。',
+                          ]
+                        : wenVariant === 'wen_theme_emotion'
+                          ? [
+                              '先概括文章主要写了什么，明确内容主线。',
+                              '再抓反复出现的关键词、意象、事件或议论句，归纳情感线索。',
+                              '判断作者借这些内容表达了什么情感态度或中心思想。',
+                              '最后用“内容概括 + 情感/主旨”组织成完整答案。',
+                            ]
+                        : wenVariant === 'wen_scenery_appreciation'
+                          ? [
+                              '先找句中写了哪些景物、色彩、声音或动态变化。',
+                              '再概括这些景物共同营造出的氛围、境界或画面特点。',
+                              '联系上下文说明景物描写对人物心情、情节推进或主题表达的作用。',
+                              '最后按“景物特点 + 氛围/情感 + 作用”组织成完整答案。',
+                            ]
+                          : wenVariant === 'wen_title_meaning'
+                            ? [
+                                '先解释标题在字面上指什么内容或对象。',
+                                '再结合全文挖出标题的深层含义、象征意义或情感指向。',
+                                '分析标题在吸引读者、概括内容、暗示主旨等方面的作用。',
+                                '最后把“字面义 + 深层义 + 作用”整合成完整答案。',
+                              ]
+                            : wenVariant === 'wen_title_function'
+                              ? [
+                                  '先看标题点出了什么对象、事件或核心内容。',
+                                  '再分析它是否设置悬念、吸引读者、激发阅读兴趣。',
+                                  '结合全文判断它是否贯串线索、概括内容或暗示主题情感。',
+                                  '最后按“内容概括 + 阅读效果 + 主旨作用”组织成完整答案。',
+                                ]
+                            : wenVariant === 'wen_clue_function'
+                              ? [
+                                  '先明确文章的线索是什么，是事物、事件、情感还是人物活动。',
+                                  '再梳理这条线索怎样串联全文内容和情节层次。',
+                                  '分析它对人物塑造、情感推进或主题表达的作用。',
+                                  '最后用“贯串内容 + 结构作用 + 主题作用”组织成规范答案。',
+                                ]
+                              : wenVariant === 'wen_contrast_technique_effect'
+                                ? [
+                                    '先明确形成对比的双方分别是什么，不能只说“形成对比”。',
+                                    '再说明双方在哪些方面形成反差，比如处境、态度、景象或命运。',
+                                    '分析这种对比怎样突出人物特点、强化情感冲突或凸显主题。',
+                                    '最后按“对照对象 + 对比效果 + 主题作用”组织成完整答案。',
+                                  ]
+                              : wenVariant === 'wen_writing_technique_appreciation'
+                                ? [
+                                    '先准确指出使用了什么写作手法，如对比、衬托、象征、欲扬先抑等。',
+                                    '再结合原文说明这种手法具体落在什么内容或描写对象上。',
+                                    '分析它如何突出人物、强化情感、制造波澜或凸显主题。',
+                                    '最后用“手法 + 内容效果 + 主题作用”组织成完整答案。',
+                                  ]
+                                : wenVariant === 'wen_paragraph_structure_function'
+                                  ? [
+                                      '先判断这个段落在文章中的位置，是开头、中间还是结尾附近。',
+                                      '再结合上下文说明它在承上启下、照应铺垫、推动情节等方面的结构作用。',
+                                      '如果段落还有内容表达作用，要补充它对人物、情感或主题的影响。',
+                                      '最后把“位置 + 结构作用 + 内容作用”组织成规范答案。',
+                                    ]
+                                  : wenVariant === 'wen_ending_meaning_and_function'
+                                    ? [
+                                        '先解释结尾句或结尾段表面写了什么内容。',
+                                        '再结合全文挖出结尾的深层含义、象征意味或情感指向。',
+                                        '分析它在照应前文、点题、升华主旨、引发思考等方面的作用。',
+                                        '最后按“含义 + 作用 + 主旨情感”组织成完整答案。',
+                                      ]
                   : [
                       '先判断题干到底在问手法、作用、情感还是结构。',
                       '再回到原文定位真正支撑答案的词句。',
@@ -5022,16 +5463,121 @@ function createMockTeachingAssistItem(
                     '只写“生动形象”这类空话，没有说明写出了什么特点。',
                     '只指出修辞名称，没有结合原文语境分析效果。',
                   ]
+                : wenVariant === 'wen_rhetoric_effect'
+                  ? [
+                      '只答修辞名称，没有把效果落实到具体内容和表达作用上。',
+                      '只写“增强语气”，没有说明增强了什么情感或表达重点。',
+                    ]
                 : wenVariant === 'wen_effect_analysis'
                   ? [
                       '只写“有作用、很重要”这类空泛结论，没有说明具体作用是什么。',
                       '脱离原文空谈情感，没有贴住关键词句和上下文。',
                     ]
+                  : wenVariant === 'wen_environment_effect'
+                    ? [
+                        '只写“渲染气氛”，没有说明具体是什么氛围、怎样影响人物或情节。',
+                        '把环境描写当成单纯景色描写，没有联系上下文分析作用。',
+                      ]
+                  : wenVariant === 'wen_keyword_meaning'
+                    ? [
+                        '只写词典义，没有结合语境分析这个词在文中的具体意思。',
+                        '只解释意思，没有说明这个词传达了怎样的情感色彩或表达效果。',
+                      ]
+                  : wenVariant === 'wen_flashback_function'
+                    ? [
+                        '只答“插叙起补充作用”，没有说清补充了哪些具体内容。',
+                        '只看结构位置，没有联系人物塑造、情节发展或主题表达。',
+                      ]
+                  : wenVariant === 'wen_opening_function'
+                    ? [
+                        '只套“总领全文、开门见山”等术语，没有结合开头具体内容分析。',
+                        '只答结构作用，没有说明开头营造了什么氛围或引出了什么内容。',
+                      ]
+                  : wenVariant === 'wen_mid_paragraph_function'
+                    ? [
+                        '只答“承上启下”，没有说清上承什么、下启什么。',
+                        '忽略中间段本身的内容作用，只停留在结构术语层面。',
+                      ]
                   : wenVariant === 'wen_summary_question'
                     ? [
                         '直接照抄原文句子，没有完成信息整合和概括。',
                         '只答到一半，遗漏题干要求的对象、原因或结果。',
                       ]
+                    : wenVariant === 'wen_character_analysis'
+                      ? [
+                          '只写“善良、勇敢”这类标签，没有对应原文证据。',
+                          '把人物一时的行为当成稳定形象，概括过度或失真。',
+                        ]
+                      : wenVariant === 'wen_character_emotion_change'
+                        ? [
+                            '只堆“高兴、难过、感动”这类情绪词，没有写变化过程和依据。',
+                            '只写结果，不分析人物为何会产生这样的情感变化。',
+                          ]
+                        : wenVariant === 'wen_character_image_change'
+                          ? [
+                              '只答人物变好了或成熟了，没有写出前后差异和具体依据。',
+                              '只看人物表面变化，没有分析造成变化的事件和原因。',
+                            ]
+                        : wenVariant === 'wen_minor_character_function'
+                          ? [
+                              '只答“衬托主要人物”，没有说明具体从哪一方面形成了衬托。',
+                              '忽略次要人物自身承担的情节作用，只停留在人物关系层面。',
+                            ]
+                        : wenVariant === 'wen_sentence_appreciation'
+                          ? [
+                              '只说“生动形象”，没有分析具体写法和句子内容。',
+                              '只解释句意，没有说明这句话带来的表达效果和情感指向。',
+                            ]
+                      : wenVariant === 'wen_sentence_meaning'
+                        ? [
+                            '只解释字面意思，没有挖出语境中的深层含义。',
+                            '脱离上下文孤立分析句子，导致理解跑偏。',
+                          ]
+                        : wenVariant === 'wen_theme_emotion'
+                          ? [
+                              '只写一个情感词，没有概括文章围绕什么内容表达这种情感。',
+                              '把局部情绪当成全文主旨，归纳范围过窄。',
+                            ]
+                        : wenVariant === 'wen_scenery_appreciation'
+                          ? [
+                              '只说“景色优美”，没有分析景物具体特点和氛围。',
+                              '只写景不写作用，没有联系人物情感或主题表达。',
+                            ]
+                          : wenVariant === 'wen_title_meaning'
+                            ? [
+                                '只解释标题字面意思，没有挖出深层含义或象征意味。',
+                                '只答标题有作用，却没说具体作用体现在哪里。',
+                              ]
+                            : wenVariant === 'wen_title_function'
+                              ? [
+                                  '只答“吸引读者”这类空话，没有结合标题具体内容说明。',
+                                  '只说标题有作用，没有联系全文内容、线索或主旨。',
+                                ]
+                            : wenVariant === 'wen_clue_function'
+                              ? [
+                                  '只写“贯穿全文”，没有说明它怎样串联内容和结构。',
+                                  '只答结构作用，没有联系人物情感或主题表达。',
+                                ]
+                              : wenVariant === 'wen_contrast_technique_effect'
+                                ? [
+                                    '只答“形成鲜明对比”，没有说明对比双方分别写了什么。',
+                                    '只指出反差，没有说明这种反差服务了什么人物情感或主题。',
+                                  ]
+                              : wenVariant === 'wen_writing_technique_appreciation'
+                                ? [
+                                    '只报出手法名称，没有分析这种手法具体写出了什么。',
+                                    '把修辞手法和写作手法混在一起，导致答题口径跑偏。',
+                                  ]
+                                : wenVariant === 'wen_paragraph_structure_function'
+                                  ? [
+                                      '不先判断段落位置，直接套“承上启下”等空泛术语。',
+                                      '只答结构作用，没有结合段落具体内容说明作用落点。',
+                                    ]
+                                  : wenVariant === 'wen_ending_meaning_and_function'
+                                    ? [
+                                        '只解释字面内容，没有挖出结尾的深层含义和情感收束。',
+                                        '只写“点明中心”，没有说明怎样照应前文或升华主旨。',
+                                      ]
                   : [
                       '只写“生动形象”这类空泛结论，没有贴回原文依据。',
                       '只答作用，不交代写法和情感指向。',
@@ -5050,10 +5596,52 @@ function createMockTeachingAssistItem(
                   : '由图像可知顶点/对称轴为……，所以参数……，进一步得到……。'
           : wenVariant === 'wen_rhetoric_appreciation'
             ? '运用了……修辞，把……比作/写成……，生动形象地写出了……的特点，表达了……的情感（或营造了……的氛围）。'
+            : wenVariant === 'wen_rhetoric_effect'
+              ? '运用了……修辞，突出写出了……，增强了……的表达效果，表达了……。'
             : wenVariant === 'wen_effect_analysis'
               ? '这句话（段）通过“……”这一内容，在内容上写出了……，在结构上起到了……作用，从而表达了……。'
+              : wenVariant === 'wen_environment_effect'
+                ? '环境描写通过写……的景象，营造了……的氛围，烘托了……的心情，并为……作了铺垫（或推动了……）。'
+              : wenVariant === 'wen_keyword_meaning'
+                ? '“……”本义是……，在文中指……，生动写出了……，表达了……。'
+              : wenVariant === 'wen_flashback_function'
+                ? '这里插叙了……内容，既补充交代了……，又为下文……作了铺垫（或推动了……），也更好地表现了……。'
+              : wenVariant === 'wen_opening_function'
+                ? '开头通过写……，既……，又……，为下文……作了铺垫（或设置了悬念），奠定了……的基调。'
+              : wenVariant === 'wen_mid_paragraph_function'
+                ? '中间这段既承接了上文……，又引出了下文……，还通过写……起到了……的作用。'
               : wenVariant === 'wen_summary_question'
                 ? '文章（语段）主要写了……，概括表现出……（或概括为：……、……、……）。'
+                : wenVariant === 'wen_character_analysis'
+                  ? '从“……”这一言行/细节可以看出，人物具有……的特点（或塑造了……的人物形象）。'
+                  : wenVariant === 'wen_character_emotion_change'
+                    ? '人物情感先是……，后来变得……，最后……，这种变化是因为……。'
+                  : wenVariant === 'wen_character_image_change'
+                    ? '人物原来……，后来变得……，这一变化是因为……，体现了人物……。'
+                  : wenVariant === 'wen_minor_character_function'
+                    ? '次要人物……，既从侧面突出了主要人物……，又推动了……情节的发展，还表达了……。'
+                  : wenVariant === 'wen_sentence_appreciation'
+                    ? '这句话运用了……写法（或抓住“……”这一词句），写出了……，起到了……的表达效果。'
+                  : wenVariant === 'wen_sentence_meaning'
+                    ? '这句话表面写……，实际写出了……，表达了……（或暗示了……）。'
+                    : wenVariant === 'wen_theme_emotion'
+                      ? '文章通过写……，表达了……的情感（或揭示了……的主旨）。'
+                    : wenVariant === 'wen_scenery_appreciation'
+                      ? '这句景物描写写出了……的景象，营造了……的氛围，烘托了……的情感（或推动了……）。'
+                      : wenVariant === 'wen_title_meaning'
+                        ? '标题表面指……，深层含义是……，既概括了……，又暗示了……。'
+                        : wenVariant === 'wen_title_function'
+                          ? '标题点出……，既概括了……，又吸引读者关注……，还起到了……的作用。'
+                        : wenVariant === 'wen_clue_function'
+                          ? '……作为线索，贯串了全文内容，推动了……的发展，也更好地表现了……。'
+                        : wenVariant === 'wen_contrast_technique_effect'
+                          ? '作者把……与……进行对比，突出了……，更鲜明地表现了……。'
+                      : wenVariant === 'wen_writing_technique_appreciation'
+                        ? '运用了……写作手法，通过……内容，突出了……，更好地表现了……。'
+                        : wenVariant === 'wen_paragraph_structure_function'
+                          ? '该段位于……位置，结构上起到……作用，内容上写出了……，为下文……作了铺垫（或与上文……照应）。'
+                          : wenVariant === 'wen_ending_meaning_and_function'
+                            ? '结尾表面写……，实际表达了……，既照应了前文……，又起到了……的作用。'
                 : '运用了……写法/修辞，通过“……”这一依据，写出了……的特点，表达了……的情感或主旨。',
       scenarios:
         subject === 'shu'
@@ -5068,10 +5656,52 @@ function createMockTeachingAssistItem(
                   : ['二次函数图像分析', '参数与顶点关系']
           : wenVariant === 'wen_rhetoric_appreciation'
             ? ['比喻赏析题', '拟人赏析题', '修辞表达效果题']
+            : wenVariant === 'wen_rhetoric_effect'
+              ? ['修辞作用题', '修辞效果题', '修辞表达作用题']
             : wenVariant === 'wen_effect_analysis'
               ? ['句段作用题', '表达效果作用题', '结构作用题']
+              : wenVariant === 'wen_environment_effect'
+                ? ['环境描写作用题', '景物描写作用题', '环境描写效果题']
+              : wenVariant === 'wen_keyword_meaning'
+                ? ['词语含义题', '关键词含义题', '加点词理解题']
+              : wenVariant === 'wen_flashback_function'
+                ? ['插叙作用题', '插叙题', '插叙分析题']
+              : wenVariant === 'wen_opening_function'
+                ? ['开头作用题', '开头段作用题', '首段作用题']
+              : wenVariant === 'wen_mid_paragraph_function'
+                ? ['中间段作用题', '中段作用题', '文中段落作用题']
               : wenVariant === 'wen_summary_question'
                 ? ['内容概括题', '层意概括题', '主旨概括题']
+                : wenVariant === 'wen_character_analysis'
+                  ? ['人物形象分析题', '人物性格概括题', '人物品质分析题']
+                  : wenVariant === 'wen_character_emotion_change'
+                    ? ['人物情感变化题', '情感变化题', '人物心理变化题']
+                  : wenVariant === 'wen_character_image_change'
+                    ? ['人物形象变化题', '人物变化题', '人物成长变化题']
+                  : wenVariant === 'wen_minor_character_function'
+                    ? ['次要人物作用题', '配角作用题', '次要人物分析题']
+                  : wenVariant === 'wen_sentence_appreciation'
+                    ? ['句子赏析题', '赏析句子题', '句子表达效果题']
+                  : wenVariant === 'wen_sentence_meaning'
+                    ? ['句子含义题', '句段含义题', '重要句理解题']
+                    : wenVariant === 'wen_theme_emotion'
+                      ? ['主旨题', '情感题', '中心思想题']
+                  : wenVariant === 'wen_scenery_appreciation'
+                    ? ['写景句赏析题', '景物描写赏析题', '景物句赏析题']
+                    : wenVariant === 'wen_title_meaning'
+                      ? ['标题含义题', '题目含义题', '标题妙处题']
+                      : wenVariant === 'wen_title_function'
+                        ? ['标题作用题', '题目作用题', '标题作用分析题']
+                      : wenVariant === 'wen_clue_function'
+                        ? ['线索作用题', '文章线索题', '情感线索分析题']
+                        : wenVariant === 'wen_contrast_technique_effect'
+                          ? ['对比手法作用题', '对比写法题', '对比作用题']
+                        : wenVariant === 'wen_writing_technique_appreciation'
+                          ? ['写作手法赏析题', '表现手法赏析题', '艺术手法分析题']
+                          : wenVariant === 'wen_paragraph_structure_function'
+                            ? ['段落结构作用题', '段落作用题', '中间段作用题']
+                            : wenVariant === 'wen_ending_meaning_and_function'
+                              ? ['结尾含义题', '结尾作用题', '结尾妙处题']
                 : ['阅读理解作用题', '修辞赏析题', '表达效果分析题'],
       type:
         subject === 'shu'
@@ -5095,10 +5725,52 @@ function createMockTeachingAssistItem(
                   : '看到 f(x)=a(x-h)^2+k，要同时想到顶点(h,k)和对称轴 x=h。'
           : wenVariant === 'wen_rhetoric_appreciation'
             ? '如“月光如流水一般”，可答：运用了比喻，把月光比作流水，生动写出了月光的柔和流动感，营造了荷塘宁静的氛围。'
+            : wenVariant === 'wen_rhetoric_effect'
+              ? '如“风儿在耳边低语”，可答：运用了拟人修辞，写出了风的轻柔亲切，增强了画面的感染力。'
             : wenVariant === 'wen_effect_analysis'
               ? '如开头写“天色阴沉，风越刮越紧”，可答：内容上渲染压抑氛围，结构上为后文冲突作铺垫，也烘托人物紧张心情。'
+              : wenVariant === 'wen_environment_effect'
+                ? '如“北风卷着枯叶扑打窗棂”，可答：写出了环境的萧瑟冷清，营造压抑氛围，也烘托了人物不安的心情。'
+              : wenVariant === 'wen_keyword_meaning'
+                ? '如“他的心一下子沉了下去”，可答：“沉”本义是向下落，在文中写出人物心情骤然低落和沉重。'
+              : wenVariant === 'wen_flashback_function'
+                ? '如文中插叙童年旧事，可答：补充了人物成长经历，也为后文态度转变作铺垫，使人物形象更完整。'
+              : wenVariant === 'wen_opening_function'
+                ? '如开头先写暴雨将至，可答：既营造紧张压抑氛围，又为后文冲突爆发作铺垫，还能迅速引出故事。'
+              : wenVariant === 'wen_mid_paragraph_function'
+                ? '如中间段补写往事回忆，可答：既承接上文现实处境，又为下文情感转折作铺垫，还丰富了人物形象。'
               : wenVariant === 'wen_summary_question'
                 ? '如概括人物形象，可先合并原文信息，再答“人物具有……、……的特点”。'
+                : wenVariant === 'wen_character_analysis'
+                  ? '如人物在困境中仍先顾及他人，可答：从这一细节可以看出人物善良、负责，塑造了一个有担当的形象。'
+                  : wenVariant === 'wen_character_emotion_change'
+                    ? '如人物先冷漠后愧疚再释然，可答：情感先疏离，再因真相揭开而愧疚，最后在和解中释然。'
+                  : wenVariant === 'wen_character_image_change'
+                    ? '如人物从懦弱退缩到敢于担当，可答：人物原来畏缩犹豫，后来勇敢担当，这一变化源于经历磨炼和责任唤醒。'
+                  : wenVariant === 'wen_minor_character_function'
+                    ? '如邻居阿婆多次出手相助，可答：这一人物既从侧面表现主人公处境艰难，也推动了后文情节发展，传递了人情温暖。'
+                  : wenVariant === 'wen_sentence_appreciation'
+                    ? '如“树叶沙沙作响，像在低声诉说”，可答：运用了拟人手法，写出了夜色中的静谧，也传达了细腻柔和的感受。'
+                  : wenVariant === 'wen_sentence_meaning'
+                    ? '如“他站在风里，像一棵沉默的树”，可答：表面写人物站立不动，深层写其内心沉重、隐忍和坚守。'
+                    : wenVariant === 'wen_theme_emotion'
+                      ? '如全文围绕故乡旧事展开，可答：文章通过回忆故乡人事，表达了对故乡的怀念与对淳朴人情的赞美。'
+                    : wenVariant === 'wen_scenery_appreciation'
+                      ? '如“暮色四合，远山苍茫”，可答：写出了傍晚景色的沉静苍茫，营造了寂寥氛围，也烘托了人物惆怅心情。'
+                      : wenVariant === 'wen_title_meaning'
+                        ? '如标题“灯火”，可答：表面指夜晚灯光，深层象征温暖与希望，也暗示了文章主旨。'
+                        : wenVariant === 'wen_title_function'
+                          ? '如标题“风筝”，可答：它既点出叙事对象，又串联起全文回忆，还能激发读者阅读兴趣。'
+                        : wenVariant === 'wen_clue_function'
+                          ? '如“风筝”作为线索，可答：它串联起童年回忆和情感变化，使文章结构更完整，也寄托了作者情思。'
+                        : wenVariant === 'wen_contrast_technique_effect'
+                          ? '如把旧日故乡与今日故乡作对比，可答：通过鲜明对比，突出了故乡变迁之大，也强化了作者的复杂感受。'
+                        : wenVariant === 'wen_writing_technique_appreciation'
+                          ? '如用对比写今昔故乡，可答：运用了对比手法，突出故乡变化之大，也强化了作者复杂的情感。'
+                          : wenVariant === 'wen_paragraph_structure_function'
+                            ? '如中间段插入旧事回忆，可答：结构上承上启下，既照应上文现实处境，也为下文情感爆发作铺垫。'
+                            : wenVariant === 'wen_ending_meaning_and_function'
+                              ? '如结尾写“灯还亮着”，可答：表面写灯光未灭，深层写希望仍在，既照应前文，又升华了主题。'
                 : '写答案时不要只写感受，要写“依据 + 作用 + 情感/主旨”。',
       showIcon: true,
     },
