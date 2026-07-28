@@ -6,6 +6,8 @@
     ".": "./index.ts"
   },
   "scripts": {
+    "check": "pnpm --dir ../../.. exec tsc --noEmit -p zhiqiran-mvp/packages/agent-core/tsconfig.json",
+    "clean": "rm -rf dist coverage *.tsbuildinfo",
     "test": "pnpm --dir ../../.. exec vitest run zhiqiran-mvp/packages/agent-core/index.test.ts"
   },
   "dependencies": {

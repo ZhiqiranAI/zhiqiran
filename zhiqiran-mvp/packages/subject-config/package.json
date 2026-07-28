@@ -5,6 +5,10 @@
   "exports": {
     ".": "./index.ts"
   },
+  "scripts": {
+    "check": "pnpm --dir ../../.. exec tsc --noEmit -p zhiqiran-mvp/packages/subject-config/tsconfig.json",
+    "clean": "rm -rf dist coverage *.tsbuildinfo"
+  },
   "dependencies": {
     "@zhiqiran/mvp-protocol": "workspace:*"
   }

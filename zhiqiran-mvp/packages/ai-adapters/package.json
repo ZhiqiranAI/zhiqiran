@@ -6,6 +6,8 @@
     ".": "./index.ts"
   },
   "scripts": {
+    "check": "pnpm --dir ../../.. exec tsc --noEmit -p zhiqiran-mvp/packages/ai-adapters/tsconfig.json",
+    "clean": "rm -rf dist coverage *.tsbuildinfo",
     "test": "pnpm --dir ../../.. exec vitest run zhiqiran-mvp/packages/ai-adapters/index.test.ts"
   }
 }

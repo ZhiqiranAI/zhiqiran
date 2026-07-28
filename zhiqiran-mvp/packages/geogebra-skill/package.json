@@ -7,6 +7,8 @@
     "./runtime-shared": "./runtime-shared.ts"
   },
   "scripts": {
+    "check": "pnpm --dir ../../.. exec tsc --noEmit -p zhiqiran-mvp/packages/geogebra-skill/tsconfig.json",
+    "clean": "rm -rf dist coverage *.tsbuildinfo",
     "test": "pnpm --dir ../../.. exec vitest run zhiqiran-mvp/packages/geogebra-skill/index.test.ts zhiqiran-mvp/packages/geogebra-skill/runtime-shared.test.ts"
   },
   "dependencies": {
