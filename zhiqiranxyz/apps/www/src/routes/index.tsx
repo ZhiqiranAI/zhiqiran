@@ -1,13 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { HomePage } from "@/components/home-page";
-import { buildPageMeta } from "@/lib/site-meta";
+import { buildPageMeta } from "@/core/config/site-meta";
+import { HomePage } from "@/features/home/home-page";
+import { SiteShell } from "@/shared/layout/site-shell";
 
 export const Route = createFileRoute("/")({
   head: () =>
     buildPageMeta(
-      "zhiqiranxyz www | TanStack Start 应用入口",
-      "用于承接 zhiqiranxyz 的前端工程入口，展示当前 Monorepo 接入状态与后续扩展方向。",
+      "zhiqiran.xyz | Skill 服务主站",
+      "作为 zhiqiran.xyz 的前端主站，统一承接 Skill 服务入口、权限治理与终端用户访问路径。",
     ),
-  component: HomePage,
+  component: IndexRouteComponent,
 });
+
+function IndexRouteComponent() {
+  return (
+    <SiteShell>
+      <HomePage />
+    </SiteShell>
+  );
+}

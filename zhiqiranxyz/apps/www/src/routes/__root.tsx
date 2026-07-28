@@ -1,13 +1,10 @@
 import type { ReactNode } from "react";
-import {
-  HeadContent,
-  Scripts,
-  createRootRoute,
-} from "@tanstack/react-router";
+import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
-import { defaultSiteMeta } from "@/lib/site-meta";
+import { defaultSiteMeta } from "@/core/config/site-meta";
+import { AppBootstrap } from "@/core/providers/app-bootstrap";
 import appCss from "@/styles.css?url";
 
 export const Route = createRootRoute({
@@ -22,22 +19,26 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootDocument,
   notFoundComponent: () => (
-    <main className="workspace-page">
-      <section className="content-section">
-        <div className="section-heading">
-          <span>Not Found</span>
-          <h2>当前路由还没有配置页面。</h2>
+    <main className="page-main">
+      <section className="access-panel">
+        <div>
+          <h2>当前页面不存在。</h2>
+          <p>这个地址还没有配置到 zhiqiran.xyz 主站路由中。</p>
         </div>
-        <p className="not-found-copy">
-          `www` 已经接入 TanStack Router，但这个地址尚未绑定实际内容。
-        </p>
-        <a className="primary-action" href="/">
-          返回首页
-        </a>
       </section>
     </main>
   ),
+  component: RootOutlet,
 });
+
+function RootOutlet() {
+  return (
+    <>
+      <AppBootstrap />
+      <Outlet />
+    </>
+  );
+}
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
@@ -46,16 +47,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <div className="site-shell">
-          <header className="site-header">
-            <div>
-              <p className="site-kicker">zhiqiranxyz</p>
-              <p className="site-title">www</p>
-            </div>
-            <p className="site-summary">TanStack Start 前端工程入口</p>
-          </header>
-          {children}
-        </div>
+        {children}
         {import.meta.env.DEV ? (
           <TanStackDevtools
             config={{ position: "bottom-right" }}
