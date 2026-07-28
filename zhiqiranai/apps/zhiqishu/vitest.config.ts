@@ -1,7 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vitest/config'
 
-export default defineConfig({
+import { defineWorkspaceVitestConfig } from '../../../tooling/vitest/base'
+
+export default defineWorkspaceVitestConfig({
   resolve: {
     dedupe: ['react', 'react-dom'],
     alias: {
@@ -10,6 +11,5 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    passWithNoTests: true,
   },
 })

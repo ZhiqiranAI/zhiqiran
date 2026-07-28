@@ -1,10 +1,11 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+
+import { defineWorkspaceVitestConfig } from "../tooling/vitest/base";
 
 const workspaceRoot = fileURLToPath(new URL(".", import.meta.url));
 
-export default defineConfig({
+export default defineWorkspaceVitestConfig({
   resolve: {
     alias: [
       {

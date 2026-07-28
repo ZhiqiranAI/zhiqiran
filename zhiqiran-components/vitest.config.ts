@@ -1,10 +1,11 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "vitest/config";
+
+import { defineWorkspaceVitestConfig } from "../tooling/vitest/base";
 
 const workspaceRoot = fileURLToPath(new URL(".", import.meta.url));
 
-export default defineConfig({
+export default defineWorkspaceVitestConfig({
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {
@@ -16,10 +17,11 @@ export default defineConfig({
         workspaceRoot,
         "../zhiqiran-shared/packages/component-command-metadata/index.ts",
       ),
-      "@zhiqiran/db/repositories/ai-command-idempotency-repository": path.resolve(
-        workspaceRoot,
-        "../zhiqiran-shared/packages/db/repositories/ai-command-idempotency-repository.ts",
-      ),
+      "@zhiqiran/db/repositories/ai-command-idempotency-repository":
+        path.resolve(
+          workspaceRoot,
+          "../zhiqiran-shared/packages/db/repositories/ai-command-idempotency-repository.ts",
+        ),
       "@zhiqiran/db/repositories/audit-logs-repository": path.resolve(
         workspaceRoot,
         "../zhiqiran-shared/packages/db/repositories/audit-logs-repository.ts",
@@ -124,7 +126,10 @@ export default defineConfig({
         workspaceRoot,
         "demos/playground/src/index.ts",
       ),
-      "@zhiqiran/protocol": path.resolve(workspaceRoot, "packages/core/protocol/src/index.ts"),
+      "@zhiqiran/protocol": path.resolve(
+        workspaceRoot,
+        "packages/core/protocol/src/index.ts",
+      ),
       "@zhiqiran/question-playground": path.resolve(
         workspaceRoot,
         "demos/question-playground/src/index.ts",

@@ -1,17 +1,17 @@
-import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import { fileURLToPath, URL } from "node:url";
 
-export default defineConfig({
+import { defineWorkspaceVitestConfig } from "../../../tooling/vitest/base";
+
+export default defineWorkspaceVitestConfig({
   resolve: {
-    dedupe: ['react', 'react-dom'],
+    dedupe: ["react", "react-dom"],
     alias: {
-      '#': fileURLToPath(new URL('./src', import.meta.url)),
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+      "#": fileURLToPath(new URL("./src", import.meta.url)),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
   test: {
-    environment: 'jsdom',
-    passWithNoTests: true,
-    setupFiles: ['./src/test/setup.ts'],
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
   },
-})
+});

@@ -1,7 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig } from "vitest/config";
+import { defineWorkspaceVitestConfig } from "../../../tooling/vitest/base";
 
-export default defineConfig({
+export default defineWorkspaceVitestConfig({
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {

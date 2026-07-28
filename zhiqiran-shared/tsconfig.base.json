@@ -1,15 +1,7 @@
 {
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
-    "resolveJsonModule": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
-    "ignoreDeprecations": "6.0",
     "paths": {
       "@zhiqiran/ai": ["packages/ai/index.ts"],
       "@zhiqiran/ai/*": ["packages/ai/*"],
@@ -25,8 +17,12 @@
       "@zhiqiran/observability/*": ["packages/observability/*"],
       "@zhiqiran/skill-runtime": ["packages/skill-runtime/index.ts"],
       "@zhiqiran/skill-runtime/*": ["packages/skill-runtime/*"],
-      "@zhiqiran/protocol": ["../zhiqiran-components/packages/core/protocol/src/index.ts"],
-      "@zhiqiran/protocol/*": ["../zhiqiran-components/packages/core/protocol/src/*"],
+      "@zhiqiran/protocol": [
+        "../zhiqiran-components/packages/core/protocol/src/index.ts"
+      ],
+      "@zhiqiran/protocol/*": [
+        "../zhiqiran-components/packages/core/protocol/src/*"
+      ],
       "@zhiqiran/utils": ["packages/utils/index.ts"],
       "@zhiqiran/utils/*": ["packages/utils/*"],
       "@zhiqiran/validation": ["packages/validation/index.ts"],

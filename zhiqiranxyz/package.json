@@ -1,0 +1,32 @@
+{
+  "name": "zhiqiranxyz",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.17.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run build",
+    "check": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run check",
+    "test": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run test",
+    "lint": "eslint \"apps/**/*.{ts,tsx,mts,mjs}\" \"packages/**/*.{ts,tsx,mts,mjs}\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run clean"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "@types/node": "^24.13.1",
+    "@typescript-eslint/eslint-plugin": "^8.35.0",
+    "@typescript-eslint/parser": "^8.35.0",
+    "eslint": "^9.30.0",
+    "eslint-config-prettier": "^10.1.5",
+    "globals": "^16.3.0",
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.4",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.5"
+  }
+}

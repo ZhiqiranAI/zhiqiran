@@ -4,11 +4,11 @@
   "private": true,
   "packageManager": "pnpm@10.20.0",
   "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
-    "check": "turbo check",
-    "test": "turbo test",
-    "clean": "turbo clean"
+    "dev": "pnpm --filter './apps/*' --parallel --if-present run dev",
+    "build": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run build",
+    "check": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run check",
+    "test": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run test",
+    "clean": "pnpm -r --filter './packages/*' --filter './apps/*' --if-present run clean"
   },
   "devDependencies": {
     "@types/node": "^24.0.1",

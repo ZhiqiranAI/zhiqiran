@@ -1,68 +1,118 @@
 {
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
-    "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
     "jsx": "react-jsx",
-    "strict": true,
     "noImplicitOverride": true,
     "noUncheckedIndexedAccess": true,
     "noFallthroughCasesInSwitch": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
     "isolatedModules": true,
-    "resolveJsonModule": true,
     "useDefineForClassFields": true,
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "types": ["node"],
     "baseUrl": ".",
-    "ignoreDeprecations": "6.0",
     "paths": {
-      "@zhiqiran/ai-command-gateway": ["../zhiqiran-shared/packages/ai-command-gateway/index.ts"],
-      "@zhiqiran/component-command-metadata": ["../zhiqiran-shared/packages/component-command-metadata/index.ts"],
+      "@zhiqiran/ai-command-gateway": [
+        "../zhiqiran-shared/packages/ai-command-gateway/index.ts"
+      ],
+      "@zhiqiran/component-command-metadata": [
+        "../zhiqiran-shared/packages/component-command-metadata/index.ts"
+      ],
       "@zhiqiran/db": ["../zhiqiran-shared/packages/db/index.ts"],
       "@zhiqiran/db/*": ["../zhiqiran-shared/packages/db/*"],
-      "@zhiqiran/observability": ["../zhiqiran-shared/packages/observability/index.ts"],
-      "@zhiqiran/observability/*": ["../zhiqiran-shared/packages/observability/*"],
-      "@zhiqiran/runtime-session": ["../zhiqiran-shared/packages/runtime-session/index.ts"],
+      "@zhiqiran/observability": [
+        "../zhiqiran-shared/packages/observability/index.ts"
+      ],
+      "@zhiqiran/observability/*": [
+        "../zhiqiran-shared/packages/observability/*"
+      ],
+      "@zhiqiran/runtime-session": [
+        "../zhiqiran-shared/packages/runtime-session/index.ts"
+      ],
       "@zhiqiran/ai-gateway": ["packages/runtime/ai-gateway/src/index.ts"],
-      "@zhiqiran/annotation-engine": ["packages/teaching/annotation-engine/src/index.ts"],
-      "@zhiqiran/component-kit/memory": ["packages/teaching/component-kit/src/memory.ts"],
-      "@zhiqiran/component-kit": ["packages/teaching/component-kit/src/index.ts"],
-      "@zhiqiran/course-config": ["packages/teaching/course-config/src/index.ts"],
-      "@zhiqiran/drag-order-question": ["packages/questions/drag-order-question/src/index.ts"],
-      "@zhiqiran/equation-building-question": ["packages/questions/equation-building-question/src/index.ts"],
+      "@zhiqiran/annotation-engine": [
+        "packages/teaching/annotation-engine/src/index.ts"
+      ],
+      "@zhiqiran/component-kit/memory": [
+        "packages/teaching/component-kit/src/memory.ts"
+      ],
+      "@zhiqiran/component-kit": [
+        "packages/teaching/component-kit/src/index.ts"
+      ],
+      "@zhiqiran/course-config": [
+        "packages/teaching/course-config/src/index.ts"
+      ],
+      "@zhiqiran/drag-order-question": [
+        "packages/questions/drag-order-question/src/index.ts"
+      ],
+      "@zhiqiran/equation-building-question": [
+        "packages/questions/equation-building-question/src/index.ts"
+      ],
       "@zhiqiran/canvas-core": ["packages/rendering/canvas-core/src/index.ts"],
-      "@zhiqiran/free-response-question": ["packages/questions/free-response-question/src/index.ts"],
-      "@zhiqiran/formula-input-question": ["packages/questions/formula-input-question/src/index.ts"],
-      "@zhiqiran/function-algebra": ["packages/math/function-algebra/src/index.ts"],
-      "@zhiqiran/formula-editor-lite": ["packages/rendering/formula-editor-lite/src/index.ts"],
+      "@zhiqiran/free-response-question": [
+        "packages/questions/free-response-question/src/index.ts"
+      ],
+      "@zhiqiran/formula-input-question": [
+        "packages/questions/formula-input-question/src/index.ts"
+      ],
+      "@zhiqiran/function-algebra": [
+        "packages/math/function-algebra/src/index.ts"
+      ],
+      "@zhiqiran/formula-editor-lite": [
+        "packages/rendering/formula-editor-lite/src/index.ts"
+      ],
       "@zhiqiran/formula-engine": ["packages/math/formula-engine/src/index.ts"],
-      "@zhiqiran/formula-rendering": ["packages/rendering/formula-rendering/src/index.ts"],
-      "@zhiqiran/fraction-building-question": ["packages/questions/fraction-building-question/src/index.ts"],
+      "@zhiqiran/formula-rendering": [
+        "packages/rendering/formula-rendering/src/index.ts"
+      ],
+      "@zhiqiran/fraction-building-question": [
+        "packages/questions/fraction-building-question/src/index.ts"
+      ],
       "@zhiqiran/geometry-lab": ["packages/math/geometry-lab/src/index.ts"],
-      "@zhiqiran/geometry-construction-question": ["packages/questions/geometry-construction-question/src/index.ts"],
-      "@zhiqiran/graph-plotting-question": ["packages/questions/graph-plotting-question/src/index.ts"],
-      "@zhiqiran/multiple-choice-question": ["packages/questions/multiple-choice-question/src/index.ts"],
-      "@zhiqiran/numeric-input-question": ["packages/questions/numeric-input-question/src/index.ts"],
-      "@zhiqiran/number-line-question": ["packages/questions/number-line-question/src/index.ts"],
+      "@zhiqiran/geometry-construction-question": [
+        "packages/questions/geometry-construction-question/src/index.ts"
+      ],
+      "@zhiqiran/graph-plotting-question": [
+        "packages/questions/graph-plotting-question/src/index.ts"
+      ],
+      "@zhiqiran/multiple-choice-question": [
+        "packages/questions/multiple-choice-question/src/index.ts"
+      ],
+      "@zhiqiran/numeric-input-question": [
+        "packages/questions/numeric-input-question/src/index.ts"
+      ],
+      "@zhiqiran/number-line-question": [
+        "packages/questions/number-line-question/src/index.ts"
+      ],
       "@zhiqiran/demo-playground": ["demos/playground/src/index.ts"],
       "@zhiqiran/protocol": ["packages/core/protocol/src/index.ts"],
-      "@zhiqiran/question-playground": ["demos/question-playground/src/index.ts"],
-      "@zhiqiran/question-engine": ["packages/questions/question-engine/src/index.ts"],
+      "@zhiqiran/question-playground": [
+        "demos/question-playground/src/index.ts"
+      ],
+      "@zhiqiran/question-engine": [
+        "packages/questions/question-engine/src/index.ts"
+      ],
       "@zhiqiran/runtime-core": ["packages/runtime/runtime-core/src/index.ts"],
-      "@zhiqiran/renderer-svg": ["packages/rendering/renderer-svg/src/index.ts"],
-      "@zhiqiran/scoring-engine": ["packages/questions/scoring-engine/src/index.ts"],
+      "@zhiqiran/renderer-svg": [
+        "packages/rendering/renderer-svg/src/index.ts"
+      ],
+      "@zhiqiran/scoring-engine": [
+        "packages/questions/scoring-engine/src/index.ts"
+      ],
       "@zhiqiran/server-core": ["packages/runtime/server-core/src/index.ts"],
-      "@zhiqiran/single-choice-question": ["packages/questions/single-choice-question/src/index.ts"],
-      "@zhiqiran/stepwise-solution-question": ["packages/questions/stepwise-solution-question/src/index.ts"],
+      "@zhiqiran/single-choice-question": [
+        "packages/questions/single-choice-question/src/index.ts"
+      ],
+      "@zhiqiran/stepwise-solution-question": [
+        "packages/questions/stepwise-solution-question/src/index.ts"
+      ],
       "@zhiqiran/shared-types": ["packages/core/shared-types/src/index.ts"],
-      "@zhiqiran/teaching-assist": ["packages/teaching/teaching-assist/src/index.ts"]
+      "@zhiqiran/teaching-assist": [
+        "packages/teaching/teaching-assist/src/index.ts"
+      ]
     }
   }
 }

@@ -8,6 +8,9 @@ packages:
   - ideatone/packages/*
   - zhiqiran-mvp/packages/*
   - zhiqiran-mvp/apps/*
+  - zhiqiranxyz
+  - zhiqiranxyz/packages/*
+  - zhiqiranxyz/apps/*
   - zhiqiran-components/packages/*/*
   - zhiqiran-components/demos/*
 allowBuilds:

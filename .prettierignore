@@ -1,0 +1,12 @@
+.DS_Store
+.dbg
+.git
+.github
+.trae
+.turbo
+coverage
+dist
+node_modules
+.output
+.tanstack
+pnpm-lock.yaml

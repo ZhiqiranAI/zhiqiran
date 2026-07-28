@@ -1,17 +1,18 @@
-import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from "node:url";
 
-const srcDir = fileURLToPath(new URL('./src', import.meta.url))
+import { defineWorkspaceVitestConfig } from "../../../tooling/vitest/base";
 
-export default defineConfig({
+const srcDir = fileURLToPath(new URL("./src", import.meta.url));
+
+export default defineWorkspaceVitestConfig({
   resolve: {
     alias: {
-      '#': srcDir,
-      '@': srcDir,
+      "#": srcDir,
+      "@": srcDir,
     },
   },
   test: {
-    environment: 'node',
-    include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    environment: "node",
+    include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
-})
+});
