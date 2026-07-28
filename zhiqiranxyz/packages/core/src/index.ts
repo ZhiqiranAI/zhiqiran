@@ -11,7 +11,7 @@ export function createZhiqiranxyzBlueprint(
 
   return {
     name: normalizedName,
-    appDirs: ["apps/sandbox"],
+    appDirs: ["apps/www"],
     packageDirs: ["packages/core"],
   };
 }

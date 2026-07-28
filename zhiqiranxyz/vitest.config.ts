@@ -16,6 +16,11 @@ export default defineWorkspaceVitestConfig({
   },
   test: {
     environment: "node",
-    include: ["packages/**/src/**/*.test.ts", "apps/**/src/**/*.test.ts"],
+    include: [
+      "packages/**/src/**/*.test.ts",
+      "packages/**/src/**/*.test.tsx",
+      "apps/**/src/**/*.test.ts",
+      "apps/**/src/**/*.test.tsx",
+    ],
   },
 });

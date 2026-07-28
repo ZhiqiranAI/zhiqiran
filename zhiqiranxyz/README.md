@@ -8,7 +8,7 @@
 当前提供了一个最小接入闭环：
 
 - `@zhiqiranxyz/core`：基础模块包
-- `@zhiqiranxyz/sandbox`：依赖 `@zhiqiranxyz/core` 的示例应用
+- `@zhiqiranxyz/www`：基于 TanStack Start 的前端应用入口
 
 常用命令：
 
