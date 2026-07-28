@@ -1940,6 +1940,15 @@ importers:
 
   zhiqiranxyz/packages/core: {}
 
+  zhiqiranxyz/packages/skill-template:
+    dependencies:
+      '@zhiqiran/skill-runtime':
+        specifier: workspace:*
+        version: link:../../../zhiqiran-shared/packages/skill-runtime
+      zod:
+        specifier: ^4.4.3
+        version: 4.4.3
+
 packages:
 
   '@acemir/cssom@0.9.31':

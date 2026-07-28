@@ -12,6 +12,6 @@ export function createZhiqiranxyzBlueprint(
   return {
     name: normalizedName,
     appDirs: ["apps/www"],
-    packageDirs: ["packages/core"],
+    packageDirs: ["packages/core", "packages/skill-template"],
   };
 }

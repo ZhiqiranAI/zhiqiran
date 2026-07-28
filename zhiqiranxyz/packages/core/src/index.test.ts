@@ -7,7 +7,7 @@ describe("createZhiqiranxyzBlueprint", () => {
     expect(createZhiqiranxyzBlueprint(" zhiqiranxyz ")).toEqual({
       name: "zhiqiranxyz",
       appDirs: ["apps/www"],
-      packageDirs: ["packages/core"],
+      packageDirs: ["packages/core", "packages/skill-template"],
     });
   });
 });
