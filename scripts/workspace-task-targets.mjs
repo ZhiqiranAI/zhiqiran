@@ -1,5 +1,11 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  getRootTaskTargets as getZhiqiranaiRootTaskTargets,
+} from "../zhiqiranai/scripts/app-script-targets.mjs";
+import {
+  getRootTaskTargets as getZhiqirancomRootTaskTargets,
+} from "../zhiqirancom/scripts/app-script-targets.mjs";
 
 export const workspaceRoot = fileURLToPath(new URL("../", import.meta.url));
 
@@ -13,10 +19,16 @@ function target(name, relativePath) {
 export const rootTaskTargets = [
   target("zhiqiran-shared", "zhiqiran-shared"),
   target("zhiqiran-components", "zhiqiran-components"),
-  target("zhiqiranai", "zhiqiranai"),
-  target("zhiqirancom", "zhiqirancom"),
   target("ideatone", "ideatone"),
   target("zhiqiranxyz", "zhiqiranxyz"),
+  ...getZhiqiranaiRootTaskTargets().map((entry) => ({
+    name: `zhiqiranai/${entry.key}`,
+    cwd: entry.cwd,
+  })),
+  ...getZhiqirancomRootTaskTargets().map((entry) => ({
+    name: `zhiqirancom/${entry.key}`,
+    cwd: entry.cwd,
+  })),
   target("zhiqiran-mvp/ai-adapters", "zhiqiran-mvp/packages/ai-adapters"),
   target("zhiqiran-mvp/protocol", "zhiqiran-mvp/packages/protocol"),
   target("zhiqiran-mvp/geogebra-skill", "zhiqiran-mvp/packages/geogebra-skill"),

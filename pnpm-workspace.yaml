@@ -1,11 +1,16 @@
 packages:
+  - zhiqiran-shared
   - zhiqiran-shared/packages/*
+  - zhiqiranai
   - zhiqiranai/apps/*
   - zhiqiranai/packages/*
+  - zhiqirancom
   - zhiqirancom/apps/*
   - zhiqirancom/packages/*
+  - ideatone
   - ideatone/apps/*
   - ideatone/packages/*
+  - zhiqiran-components
   - zhiqiran-mvp/packages/*
   - zhiqiran-mvp/apps/*
   - zhiqiranxyz
