@@ -4,6 +4,11 @@ export interface ZhiqiranxyzBlueprint {
   readonly packageDirs: readonly string[];
 }
 
+export * from "./auth/constants";
+export * from "./auth/contracts";
+export * from "./auth/schemas";
+export * from "./auth/session";
+
 export function createZhiqiranxyzBlueprint(
   name: string,
 ): ZhiqiranxyzBlueprint {
@@ -11,7 +16,7 @@ export function createZhiqiranxyzBlueprint(
 
   return {
     name: normalizedName,
-    appDirs: ["apps/www"],
+    appDirs: ["apps/api", "apps/www"],
     packageDirs: ["packages/core", "packages/skill-template"],
   };
 }

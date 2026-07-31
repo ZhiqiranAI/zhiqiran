@@ -2,8 +2,8 @@ import type { GatewayValidationIssue } from "@zhiqiran/ai-command-gateway";
 
 import { canAccessLevel } from "@/core/auth/permissions";
 import { runtimeEnv } from "@/core/config/runtime-env";
+import { useAppStore } from "@/core/state/app-store";
 
-import { skillCatalog } from "./catalog";
 import type {
   SkillAccessDecision,
   SkillClientContext,
@@ -25,7 +25,7 @@ function createRequestId() {
 }
 
 function getSkillManifest(skillId: string): SkillManifest | null {
-  return skillCatalog.find((item) => item.id === skillId) ?? null;
+  return useAppStore.getState().availableSkills.find((item) => item.id === skillId) ?? null;
 }
 
 function createDeniedDecision(
@@ -155,7 +155,25 @@ export class SkillClient {
     try {
       let data: SkillExecutionResult<SkillLaunchPayload>;
 
-      if (runtimeEnv.skillApiBaseUrl) {
+      if (manifest.sourceFormat === "agent-skill") {
+        const response = await fetch("/api/skills/launch", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            skillId: manifest.id,
+            input: request.input,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("兼容 Skill 调用失败。");
+        }
+
+        data = (await response.json()) as SkillExecutionResult<SkillLaunchPayload>;
+      } else if (runtimeEnv.skillApiBaseUrl) {
         const response = await fetch(`${runtimeEnv.skillApiBaseUrl}/${manifest.skillName}`, {
           method: "POST",
           headers: {

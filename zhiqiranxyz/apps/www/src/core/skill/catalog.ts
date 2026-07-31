@@ -1,6 +1,6 @@
 import type { SkillManifest } from "./types";
 
-export const skillCatalog: readonly SkillManifest[] = [
+export const fallbackSkillCatalog: readonly SkillManifest[] = [
   {
     id: "skill-writing-mentor",
     skillName: "writing-mentor",
@@ -10,6 +10,7 @@ export const skillCatalog: readonly SkillManifest[] = [
     accessLevel: "public",
     status: "ready",
     highlights: ["公开演示", "结构化反馈", "适合首次体验"],
+    sourceFormat: "builtin",
   },
   {
     id: "skill-reading-coach",
@@ -20,6 +21,7 @@ export const skillCatalog: readonly SkillManifest[] = [
     accessLevel: "authenticated",
     status: "ready",
     highlights: ["登录可用", "课堂式讲解", "支持继续追问"],
+    sourceFormat: "builtin",
   },
   {
     id: "skill-study-planner",
@@ -30,6 +32,7 @@ export const skillCatalog: readonly SkillManifest[] = [
     accessLevel: "authenticated",
     status: "preview",
     highlights: ["登录可用", "任务拆解", "适合阶段性规划"],
+    sourceFormat: "builtin",
   },
   {
     id: "skill-ops-console",
@@ -40,5 +43,20 @@ export const skillCatalog: readonly SkillManifest[] = [
     accessLevel: "admin",
     status: "restricted",
     highlights: ["管理员可见", "治理视角", "策略校验"],
+    sourceFormat: "builtin",
   },
 ];
+
+export function mergeSkillCatalogs(
+  ...catalogs: ReadonlyArray<readonly SkillManifest[]>
+) {
+  const registry = new Map<string, SkillManifest>();
+
+  for (const catalog of catalogs) {
+    for (const manifest of catalog) {
+      registry.set(manifest.id, manifest);
+    }
+  }
+
+  return [...registry.values()];
+}

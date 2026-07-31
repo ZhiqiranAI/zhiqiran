@@ -1,23 +1,17 @@
 import type { AuthUserRole, RequestIdentity } from "@zhiqiran/auth/types";
+import type { SharedAuthSessionSummary } from "@zhiqiranxyz/core";
 
-import { getPlatformBrowserConfig, runtimeEnv } from "@/core/config/runtime-env";
+import { fetchRouteAuthSession } from "@/core/auth/auth-queries";
 
-import { createDemoIdentity, getStoredDemoRole, type DemoRole } from "./demo-session";
-
-interface PlatformAuthSessionPayload {
-  readonly authenticated: boolean;
-  readonly userId: string | null;
-  readonly username: string | null;
-  readonly email?: string | null;
-  readonly role?: string | null;
-  readonly displayName?: string | null;
-  readonly expiresAt?: string | null;
-  readonly authProvider?: string | null;
-  readonly isAdmin?: boolean;
-}
+import {
+  createDemoIdentity,
+  getStoredDemoRole,
+  isDemoSessionEnabled,
+  type DemoRole,
+} from "./demo-session";
 
 function mapPlatformSessionToIdentity(
-  session: PlatformAuthSessionPayload | null | undefined,
+  session: SharedAuthSessionSummary | null | undefined,
 ): RequestIdentity {
   const role =
     session?.role === "student" ||
@@ -28,7 +22,7 @@ function mapPlatformSessionToIdentity(
       : null;
 
   return {
-    sessionId: session?.authenticated ? session.userId : null,
+    sessionId: session?.authenticated ? session.sessionId ?? null : null,
     userId: session?.authenticated ? session.userId : null,
     username: session?.username ?? null,
     email: session?.email ?? null,
@@ -41,41 +35,30 @@ function mapPlatformSessionToIdentity(
   };
 }
 
-async function fetchPlatformSession(
-  endpoint: string,
-): Promise<PlatformAuthSessionPayload> {
-  const response = await fetch(endpoint, {
-    cache: "no-store",
-    credentials: "include",
-  });
-
-  if (!response.ok) {
-    throw new Error("读取统一认证会话失败。");
-  }
-
-  return (await response.json()) as PlatformAuthSessionPayload;
-}
-
 export async function resolveIdentity(): Promise<RequestIdentity> {
-  const demoRole = getStoredDemoRole();
-  if (demoRole !== "guest") {
-    return createDemoIdentity(demoRole);
-  }
-
-  const platformConfig = getPlatformBrowserConfig();
-  if (!platformConfig) {
-    return createDemoIdentity("guest");
-  }
-
   try {
-    const session = await fetchPlatformSession(runtimeEnv.authSessionEndpoint);
-    return mapPlatformSessionToIdentity(session);
+    const session = (await fetchRouteAuthSession()) as SharedAuthSessionSummary | null;
+    if (session?.authenticated && session.userId) {
+      return mapPlatformSessionToIdentity(session);
+    }
   } catch {
-    return createDemoIdentity("guest");
+    if (!isDemoSessionEnabled()) {
+      return createDemoIdentity("guest");
+    }
   }
+
+  if (isDemoSessionEnabled()) {
+    return createDemoIdentity(getStoredDemoRole());
+  }
+
+  return createDemoIdentity("guest");
 }
 
 export async function switchIdentity(role: DemoRole) {
+  if (!isDemoSessionEnabled()) {
+    return resolveIdentity();
+  }
+
   if (role === "guest") {
     return createDemoIdentity("guest");
   }

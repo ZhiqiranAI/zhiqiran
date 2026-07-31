@@ -2,10 +2,14 @@ import type { AuthUserRole, RequestIdentity } from "@zhiqiran/auth/types";
 
 export type DemoRole = "guest" | AuthUserRole;
 
-const DEMO_ROLE_STORAGE_KEY = "zhiqiranxyz.www.demo-role";
+export const DEMO_ROLE_STORAGE_KEY = "zhiqiranxyz.www.demo-role";
+
+export function isDemoSessionEnabled() {
+  return import.meta.env.DEV;
+}
 
 export function getStoredDemoRole(): DemoRole {
-  if (typeof window === "undefined") {
+  if (!isDemoSessionEnabled() || typeof window === "undefined") {
     return "guest";
   }
 
@@ -23,7 +27,7 @@ export function getStoredDemoRole(): DemoRole {
 }
 
 export function setStoredDemoRole(role: DemoRole) {
-  if (typeof window === "undefined") {
+  if (!isDemoSessionEnabled() || typeof window === "undefined") {
     return;
   }
 
@@ -38,6 +42,7 @@ export function setStoredDemoRole(role: DemoRole) {
 export function createDemoIdentity(role: DemoRole): RequestIdentity {
   if (role === "guest") {
     return {
+      sessionId: null,
       userId: null,
       username: null,
       email: null,
@@ -51,6 +56,7 @@ export function createDemoIdentity(role: DemoRole): RequestIdentity {
   }
 
   return {
+    sessionId: `demo-session-${role}`,
     userId: `demo-${role}`,
     username: `${role}_demo`,
     email: `${role}@demo.zhiqiran.xyz`,

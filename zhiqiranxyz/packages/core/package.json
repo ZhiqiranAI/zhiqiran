@@ -8,10 +8,13 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc --noEmit -p tsconfig.json",
-    "test": "pnpm --dir ../.. exec vitest run packages/core/src/index.test.ts --config vitest.config.ts",
+    "test": "pnpm --dir ../.. exec vitest run packages/core/src --config vitest.config.ts",
     "clean": "rm -rf dist coverage"
   }
 }

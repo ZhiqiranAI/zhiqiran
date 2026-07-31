@@ -1,21 +1,40 @@
-export interface BrowserPlatformRuntimeConfig {
-  readonly provider: string;
-  readonly authBaseUrl: string;
-  readonly storageBucket: string;
-  readonly authSessionEndpoint: string;
-}
+import {
+  AUTH_DEFAULT_FORGOT_PASSWORD_PATH,
+  AUTH_DEFAULT_LOGIN_PATH,
+  AUTH_DEFAULT_REGISTER_PATH,
+  resolveAuthEntryUrl,
+} from "@zhiqiranxyz/core";
 
 export interface WwwRuntimeEnv {
   readonly siteTitle: string;
-  readonly authProvider: string;
-  readonly authApiBaseUrl: string | null;
-  readonly authSessionEndpoint: string;
+  readonly loginAccessControlEnabled: boolean;
+  readonly authBaseUrl: string | null;
+  readonly authLoginUrl: string;
+  readonly authRegisterUrl: string;
+  readonly authForgotPasswordUrl: string;
   readonly storageBucket: string;
   readonly dbProvider: string | null;
   readonly platformEnvId: string | null;
   readonly platformRegion: string | null;
   readonly platformPublishableKey: string | null;
   readonly skillApiBaseUrl: string | null;
+}
+
+function normalizeBoolean(value: string | undefined, fallback: boolean) {
+  if (!value) {
+    return fallback;
+  }
+
+  const normalized = value.trim().toLowerCase();
+  if (normalized === "true" || normalized === "1" || normalized === "on") {
+    return true;
+  }
+
+  if (normalized === "false" || normalized === "0" || normalized === "off") {
+    return false;
+  }
+
+  return fallback;
 }
 
 function normalizeOptional(value: string | undefined): string | null {
@@ -29,10 +48,26 @@ function normalizeOptional(value: string | undefined): string | null {
 
 export const runtimeEnv: WwwRuntimeEnv = {
   siteTitle: import.meta.env.VITE_SITE_TITLE?.trim() || "zhiqiran.xyz",
-  authProvider: import.meta.env.VITE_AUTH_PROVIDER?.trim() || "zhiqiran_auth",
-  authApiBaseUrl: normalizeOptional(import.meta.env.VITE_AUTH_API_BASE_URL),
-  authSessionEndpoint:
-    import.meta.env.VITE_AUTH_SESSION_ENDPOINT?.trim() || "/api/auth/session",
+  loginAccessControlEnabled: normalizeBoolean(
+    import.meta.env.VITE_LOGIN_ACCESS_CONTROL_ENABLED,
+    true,
+  ),
+  authBaseUrl: normalizeOptional(import.meta.env.VITE_AUTH_BASE_URL),
+  authLoginUrl: resolveAuthEntryUrl(
+    import.meta.env.VITE_AUTH_LOGIN_URL,
+    import.meta.env.VITE_AUTH_BASE_URL,
+    AUTH_DEFAULT_LOGIN_PATH,
+  ),
+  authRegisterUrl: resolveAuthEntryUrl(
+    import.meta.env.VITE_AUTH_REGISTER_URL,
+    import.meta.env.VITE_AUTH_BASE_URL,
+    AUTH_DEFAULT_REGISTER_PATH,
+  ),
+  authForgotPasswordUrl: resolveAuthEntryUrl(
+    import.meta.env.VITE_AUTH_FORGOT_PASSWORD_URL,
+    import.meta.env.VITE_AUTH_BASE_URL,
+    AUTH_DEFAULT_FORGOT_PASSWORD_PATH,
+  ),
   storageBucket:
     import.meta.env.VITE_STORAGE_BUCKET?.trim() || "readabook-source-files",
   dbProvider: normalizeOptional(import.meta.env.VITE_DB_PROVIDER),
@@ -43,16 +78,3 @@ export const runtimeEnv: WwwRuntimeEnv = {
   ),
   skillApiBaseUrl: normalizeOptional(import.meta.env.VITE_SKILL_API_BASE_URL),
 };
-
-export function getPlatformBrowserConfig(): BrowserPlatformRuntimeConfig | null {
-  if (!runtimeEnv.authApiBaseUrl) {
-    return null;
-  }
-
-  return {
-    provider: runtimeEnv.authProvider,
-    authBaseUrl: runtimeEnv.authApiBaseUrl,
-    storageBucket: runtimeEnv.storageBucket,
-    authSessionEndpoint: runtimeEnv.authSessionEndpoint,
-  };
-}

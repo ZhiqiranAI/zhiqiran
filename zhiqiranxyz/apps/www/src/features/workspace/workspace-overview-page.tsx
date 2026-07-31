@@ -1,22 +1,22 @@
 import { canAccessLevel } from "@/core/auth/permissions";
-import { skillCatalog } from "@/core/skill/catalog";
 import { useAppStore } from "@/core/state/app-store";
 
 import { AccessPanel } from "./access-panel";
 
 export function WorkspaceOverviewPage() {
   const identity = useAppStore((state) => state.identity);
+  const availableSkillCatalog = useAppStore((state) => state.availableSkills);
 
-  if (!identity.isAuthenticated) {
+  if (!canAccessLevel(identity, "authenticated")) {
     return (
       <AccessPanel
-        description="工作台总览需要登录态才能继续访问。你可以在顶部切换演示身份，预览不同角色的访问结果。"
+        description="工作台总览需要登录态才能继续访问。请先前往统一认证中心完成登录，或先注册账号后再返回主站。"
         title="当前为访客态，暂不可进入工作台总览。"
       />
     );
   }
 
-  const availableSkills = skillCatalog.filter((item) =>
+  const availableSkills = availableSkillCatalog.filter((item) =>
     canAccessLevel(identity, item.accessLevel),
   );
 

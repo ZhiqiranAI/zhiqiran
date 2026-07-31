@@ -1,11 +1,16 @@
 import { Menu, Orbit } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
+import { isDemoSessionEnabled } from "@/core/auth/demo-session";
+import { runtimeEnv } from "@/core/config/runtime-env";
 import { useAppStore } from "@/core/state/app-store";
+import { ActionButton } from "@/shared/ui/action-button";
 import { DemoRoleSwitcher } from "@/shared/ui/demo-role-switcher";
 
 export function SiteHeader() {
   const toggleSidebar = useAppStore((state) => state.toggleSidebar);
+  const identity = useAppStore((state) => state.identity);
+  const authStatus = useAppStore((state) => state.authStatus);
 
   return (
     <header className="site-header">
@@ -44,7 +49,29 @@ export function SiteHeader() {
         </Link>
       </nav>
 
-      <DemoRoleSwitcher />
+      <div className="header-actions">
+        {identity.isAuthenticated ? (
+          <>
+            <span className="identity-pill">
+              {authStatus === "ready" ? `${identity.displayName} 已登录` : "正在同步登录态"}
+            </span>
+            <ActionButton href="/workspace/overview" tone="secondary">
+              进入工作台
+            </ActionButton>
+          </>
+        ) : (
+          <>
+            <ActionButton href={runtimeEnv.authLoginUrl}>登录</ActionButton>
+            <ActionButton href={runtimeEnv.authRegisterUrl} tone="secondary">
+              注册
+            </ActionButton>
+            <ActionButton href={runtimeEnv.authForgotPasswordUrl} tone="secondary">
+              找回密码
+            </ActionButton>
+          </>
+        )}
+        {isDemoSessionEnabled() ? <DemoRoleSwitcher /> : null}
+      </div>
     </header>
   );
 }

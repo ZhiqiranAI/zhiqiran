@@ -47,6 +47,16 @@ export function SkillDetailPanel({
           <dt>Skill 名称</dt>
           <dd>{manifest.skillName}</dd>
         </div>
+        <div>
+          <dt>目录格式</dt>
+          <dd>{manifest.sourceFormat === "agent-skill" ? "SKILL.md bundle" : "builtin"}</dd>
+        </div>
+        {manifest.compatibility?.length ? (
+          <div>
+            <dt>兼容格式</dt>
+            <dd>{manifest.compatibility.join(" / ")}</dd>
+          </div>
+        ) : null}
       </dl>
 
       <div className="detail-actions">

@@ -1,22 +1,30 @@
 import { describe, expect, it } from "vitest";
 
 import { createDemoIdentity } from "./demo-session";
-import { canAccessLevel } from "./permissions";
+import { canAccessLevelForPolicy } from "./permissions";
 
-describe("canAccessLevel", () => {
-  it("allows guests to access public skills only", () => {
+describe("canAccessLevelForPolicy", () => {
+  it("requires login for all core skill access when login control is enabled", () => {
     const guest = createDemoIdentity("guest");
 
-    expect(canAccessLevel(guest, "public")).toBe(true);
-    expect(canAccessLevel(guest, "authenticated")).toBe(false);
-    expect(canAccessLevel(guest, "admin")).toBe(false);
+    expect(canAccessLevelForPolicy(guest, "public", true)).toBe(false);
+    expect(canAccessLevelForPolicy(guest, "authenticated", true)).toBe(false);
+    expect(canAccessLevelForPolicy(guest, "admin", true)).toBe(false);
   });
 
-  it("allows admin to access all levels", () => {
+  it("allows admin to access all levels when login control is enabled", () => {
     const admin = createDemoIdentity("admin");
 
-    expect(canAccessLevel(admin, "public")).toBe(true);
-    expect(canAccessLevel(admin, "authenticated")).toBe(true);
-    expect(canAccessLevel(admin, "admin")).toBe(true);
+    expect(canAccessLevelForPolicy(admin, "public", true)).toBe(true);
+    expect(canAccessLevelForPolicy(admin, "authenticated", true)).toBe(true);
+    expect(canAccessLevelForPolicy(admin, "admin", true)).toBe(true);
+  });
+
+  it("bypasses all access checks when login control is disabled", () => {
+    const guest = createDemoIdentity("guest");
+
+    expect(canAccessLevelForPolicy(guest, "public", false)).toBe(true);
+    expect(canAccessLevelForPolicy(guest, "authenticated", false)).toBe(true);
+    expect(canAccessLevelForPolicy(guest, "admin", false)).toBe(true);
   });
 });

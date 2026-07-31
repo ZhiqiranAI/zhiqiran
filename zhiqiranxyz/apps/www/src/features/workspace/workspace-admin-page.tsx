@@ -1,3 +1,4 @@
+import { canAccessLevel } from "@/core/auth/permissions";
 import { useAppStore } from "@/core/state/app-store";
 
 import { AccessPanel } from "./access-panel";
@@ -20,10 +21,10 @@ const adminModules = [
 export function WorkspaceAdminPage() {
   const identity = useAppStore((state) => state.identity);
 
-  if (!identity.isAdmin) {
+  if (!canAccessLevel(identity, "admin")) {
     return (
       <AccessPanel
-        description="管理员入口只对具备 admin 权限的身份开放。你可以把顶部演示身份切换为管理员，查看高权限页面骨架。"
+        description="管理员入口只对具备 admin 权限的身份开放。请使用具备管理员角色的真实账号登录后再访问。"
         title="当前身份不是管理员。"
       />
     );

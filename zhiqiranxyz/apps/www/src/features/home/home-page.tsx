@@ -1,11 +1,14 @@
 import { ArrowRight, Layers3, Shield, Workflow } from "lucide-react";
 
-import { skillCatalog } from "@/core/skill/catalog";
+import { runtimeEnv } from "@/core/config/runtime-env";
+import { useAppStore } from "@/core/state/app-store";
 import { ActionButton } from "@/shared/ui/action-button";
 import { SectionCard } from "@/shared/ui/section-card";
 import { StatusBadge } from "@/shared/ui/status-badge";
 
 export function HomePage() {
+  const availableSkills = useAppStore((state) => state.availableSkills);
+
   return (
     <div className="stack-layout">
       <section className="hero-grid">
@@ -23,13 +26,22 @@ export function HomePage() {
             <ActionButton href="/workspace/overview" tone="secondary">
               查看权限总览
             </ActionButton>
+            <ActionButton href={runtimeEnv.authLoginUrl} tone="secondary">
+              去认证中心登录
+            </ActionButton>
+            <ActionButton href={runtimeEnv.authRegisterUrl} tone="secondary">
+              手机号注册
+            </ActionButton>
+            <ActionButton href={runtimeEnv.authForgotPasswordUrl} tone="secondary">
+              找回密码
+            </ActionButton>
           </div>
         </div>
 
         <div className="hero-card hero-status">
           <div className="metric-block">
             <span>当前可编排 Skill</span>
-            <strong>{skillCatalog.length}</strong>
+            <strong>{availableSkills.length}</strong>
           </div>
           <div className="metric-block">
             <span>权限层级</span>

@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 
-import { skillCatalog } from "@/core/skill/catalog";
 import { useAppStore } from "@/core/state/app-store";
 import { SectionCard } from "@/shared/ui/section-card";
 
@@ -16,6 +15,7 @@ const filters = [
 ] as const;
 
 export function SkillsPage() {
+  const availableSkills = useAppStore((state) => state.availableSkills);
   const selectedSkillId = useAppStore((state) => state.selectedSkillId);
   const skillFilter = useAppStore((state) => state.skillFilter);
   const latestLaunchResult = useAppStore((state) => state.latestLaunchResult);
@@ -24,23 +24,23 @@ export function SkillsPage() {
 
   const visibleSkills = useMemo(() => {
     if (skillFilter === "all") {
-      return skillCatalog;
+      return availableSkills;
     }
 
-    return skillCatalog.filter((item) => item.category === skillFilter);
-  }, [skillFilter]);
+    return availableSkills.filter((item) => item.category === skillFilter);
+  }, [availableSkills, skillFilter]);
 
   const selectedSkill =
     visibleSkills.find((item) => item.id === selectedSkillId) ??
-    skillCatalog.find((item) => item.id === selectedSkillId) ??
+    availableSkills.find((item) => item.id === selectedSkillId) ??
     null;
 
   return (
     <div className="stack-layout">
       <SectionCard eyebrow="Skill 工作台" title="在统一的服务矩阵里启动、查看并管理各类 Skill。">
         <p>
-          这里承接了 Skill 列表、访问权限提示、统一调用入口和最近一次运行结果，后续新增 Skill
-          时只需要扩展目录、清单和真实服务接入即可。
+          这里承接了 Skill 列表、访问权限提示、统一调用入口和最近一次运行结果，后续新增
+          Skill 时只需要按标准目录补充 bundle 或服务接入即可。
         </p>
       </SectionCard>
 

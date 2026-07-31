@@ -16,5 +16,7 @@ describe("HomePage", () => {
 
     expect(screen.getByText(/当前可编排 Skill/i)).toBeInTheDocument();
     expect(screen.getByText(/模块化目录/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /去认证中心登录/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /手机号注册/i })).toBeInTheDocument();
   });
 });

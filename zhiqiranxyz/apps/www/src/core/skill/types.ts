@@ -23,6 +23,10 @@ export interface SkillManifest {
   readonly accessLevel: SkillAccessLevel;
   readonly status: "ready" | "preview" | "restricted";
   readonly highlights: readonly string[];
+  readonly tags?: readonly string[];
+  readonly sourceFormat?: "builtin" | "agent-skill";
+  readonly compatibility?: readonly ("claude-code" | "codex")[];
+  readonly inputExample?: Record<string, unknown>;
 }
 
 export interface SkillLaunchRequest {
@@ -36,6 +40,10 @@ export interface SkillLaunchPayload {
   readonly manifest: SkillManifest;
   readonly content: string;
   readonly metadata: SkillRuntimeMetadata;
+}
+
+export interface SkillCatalogResponse {
+  readonly skills: readonly SkillManifest[];
 }
 
 export interface SkillLaunchResult {

@@ -1,5 +1,7 @@
 import type { RequestIdentity } from "@zhiqiran/auth/types";
 
+import { runtimeEnv } from "@/core/config/runtime-env";
+
 export type SkillAccessLevel = "public" | "authenticated" | "admin";
 
 function hasSessionReadPermission(identity: RequestIdentity) {
@@ -10,12 +12,17 @@ function hasAdminReadPermission(identity: RequestIdentity) {
   return identity.role === "admin" && Boolean(identity.isAdmin);
 }
 
-export function canAccessLevel(
+export function canAccessLevelForPolicy(
   identity: RequestIdentity,
   accessLevel: SkillAccessLevel,
+  loginAccessControlEnabled: boolean,
 ) {
-  if (accessLevel === "public") {
+  if (!loginAccessControlEnabled) {
     return true;
+  }
+
+  if (accessLevel === "public") {
+    return identity.isAuthenticated;
   }
 
   if (accessLevel === "authenticated") {
@@ -25,13 +32,30 @@ export function canAccessLevel(
   return hasAdminReadPermission(identity);
 }
 
+export function canAccessLevel(
+  identity: RequestIdentity,
+  accessLevel: SkillAccessLevel,
+) {
+  return canAccessLevelForPolicy(
+    identity,
+    accessLevel,
+    runtimeEnv.loginAccessControlEnabled,
+  );
+}
+
 export function describeAccessLevel(accessLevel: SkillAccessLevel) {
+  if (!runtimeEnv.loginAccessControlEnabled) {
+    return "已关闭登录校验";
+  }
+
   switch (accessLevel) {
+    case "public":
+      return "登录后可用";
     case "authenticated":
       return "登录后可用";
     case "admin":
       return "管理员可用";
     default:
-      return "公开可访问";
+      return "登录后可用";
   }
 }

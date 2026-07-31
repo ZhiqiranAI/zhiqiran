@@ -1,0 +1,49 @@
+{
+  "name": "@zhiqiranxyz/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev --port 3020",
+    "generate-routes": "tsr generate",
+    "db:apply-auth-foundation": "tsx ./scripts/auth/apply-auth-foundation.ts",
+    "build": "pnpm run generate-routes && vite build",
+    "preview": "vite preview --port 3020",
+    "start": "node .output/server/index.mjs",
+    "test": "pnpm run generate-routes && vitest run --config vitest.config.ts",
+    "typecheck": "pnpm run generate-routes && tsc --noEmit -p tsconfig.json",
+    "check": "pnpm run typecheck",
+    "clean": "rm -rf dist .output .tanstack"
+  },
+  "dependencies": {
+    "@alicloud/dysmsapi20170525": "^4.1.1",
+    "@alicloud/openapi-client": "^0.4.13",
+    "@alicloud/tea-util": "^1.4.9",
+    "@tanstack/react-router": "latest",
+    "@tanstack/react-start": "latest",
+    "@tanstack/router-plugin": "^1.132.0",
+    "@zhiqiran/auth": "workspace:*",
+    "@zhiqiran/db": "workspace:*",
+    "@zhiqiran/platform": "workspace:*",
+    "@zhiqiranxyz/core": "workspace:*",
+    "nitro": "npm:nitro-nightly@latest",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tanstack/router-cli": "^1.132.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "jsdom": "^28.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.5"
+  }
+}

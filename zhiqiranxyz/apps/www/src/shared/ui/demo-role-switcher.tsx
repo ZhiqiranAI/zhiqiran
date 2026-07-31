@@ -1,3 +1,4 @@
+import { isDemoSessionEnabled } from "@/core/auth/demo-session";
 import { useAppStore } from "@/core/state/app-store";
 
 const roleOptions = [
@@ -8,6 +9,10 @@ const roleOptions = [
 ] as const;
 
 export function DemoRoleSwitcher() {
+  if (!isDemoSessionEnabled()) {
+    return null;
+  }
+
   const demoRole = useAppStore((state) => state.demoRole);
   const setDemoRole = useAppStore((state) => state.setDemoRole);
 
