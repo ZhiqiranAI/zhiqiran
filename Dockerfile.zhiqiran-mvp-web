@@ -7,7 +7,7 @@ WORKDIR /app
 
 RUN corepack enable
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
 COPY zhiqiran-mvp ./zhiqiran-mvp
 COPY zhiqiran-components ./zhiqiran-components
 
