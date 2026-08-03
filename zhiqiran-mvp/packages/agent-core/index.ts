@@ -82,16 +82,17 @@ export async function generateStructuredResponse(
   return createRealResponse(subject, input, responseId)
 }
 
-export async function createSseResponse(
+export function createSseResponse(
   subject: Subject,
   input: AskStreamRequest | FollowupRequest,
-): Promise<Response> {
-  const events = await generateSseEvents(subject, input)
-  return new Response(streamSse(events), {
+): Response {
+  return new Response(streamSse(() => generateSseEvents(subject, input)), {
     headers: {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache, no-transform',
       Connection: 'keep-alive',
+      // 提示 nginx 类网关（CloudBase 云托管 ingress）不要缓冲 SSE 响应
+      'X-Accel-Buffering': 'no',
     },
   })
 }
@@ -2789,17 +2790,37 @@ function isOutlineDraftRequest(input: AskStreamRequest | FollowupRequest) {
   return input.options?.outlineMode !== 'direct'
 }
 
-function streamSse(events: StreamEvent[]): ReadableStream<Uint8Array> {
+const SSE_HEARTBEAT_INTERVAL_MS = 10_000
+
+function streamSse(loadEvents: () => Promise<StreamEvent[]>): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder()
   return new ReadableStream({
     async start(controller) {
-      for (const event of events) {
-        controller.enqueue(
-          encoder.encode(`event: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`),
-        )
-        await new Promise((resolve) => setTimeout(resolve, event.event === 'item.delta' ? 20 : 80))
+      // 立即建立流并在生成期间发送心跳注释，避免网关 60s 无数据超时（504）
+      const heartbeat = setInterval(() => {
+        try {
+          controller.enqueue(encoder.encode(`: heartbeat\n\n`))
+        } catch {
+          // 流已关闭时忽略心跳写入失败
+        }
+      }, SSE_HEARTBEAT_INTERVAL_MS)
+
+      try {
+        const events = await loadEvents()
+        for (const event of events) {
+          controller.enqueue(
+            encoder.encode(`event: ${event.event}\ndata: ${JSON.stringify(event.data)}\n\n`),
+          )
+          await new Promise((resolve) =>
+            setTimeout(resolve, event.event === 'item.delta' ? 20 : 80),
+          )
+        }
+        controller.close()
+      } catch (error) {
+        controller.error(error)
+      } finally {
+        clearInterval(heartbeat)
       }
-      controller.close()
     },
   })
 }
