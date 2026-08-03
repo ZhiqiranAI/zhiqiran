@@ -46,7 +46,7 @@ import {
 } from './knowledge-base'
 import { NotebookLibrary } from './NotebookLibrary'
 import { ResultFeed } from './ResultFeed'
-import { consumeStructuredResponse, consumeStructuredStream, consumeSubjectStream } from './stream-client'
+import { consumeStructuredStream, consumeSubjectStream } from './stream-client'
 import type { ClassroomInteractionEvent } from './classroom-interactions'
 import {
   clearStoredConversation,
@@ -733,8 +733,9 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     store.clearStreamLog()
 
     try {
-      const response = await consumeStructuredResponse({
-        url: `/api/${subject}/followup`,
+      // 使用流式端点：非流式 /followup 需等待模型完整生成，会触发网关 60s 超时（504）
+      const response = await consumeStructuredStream({
+        url: `/api/${subject}/followup/stream`,
         payload: {
           ...payload,
           taskType: subject === 'wen' ? wenTaskType : undefined,
