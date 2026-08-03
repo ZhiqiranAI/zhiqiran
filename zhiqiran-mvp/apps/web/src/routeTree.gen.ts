@@ -13,8 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as WorkspaceShuRouteImport } from './routes/workspace.shu'
 import { Route as WorkspaceWenRouteImport } from './routes/workspace.wen'
-import { Route as ApiShuFollowupRouteImport } from './routes/api.shu.followup'
-import { Route as ApiWenFollowupRouteImport } from './routes/api.wen.followup'
 import { Route as ApiShuAskStreamRouteImport } from './routes/api.shu.ask.stream'
 import { Route as ApiShuFollowupStreamRouteImport } from './routes/api.shu.followup.stream'
 import { Route as ApiShuGeogebraRepairRouteImport } from './routes/api.shu.geogebra.repair'
@@ -39,16 +37,6 @@ const WorkspaceShuRoute = WorkspaceShuRouteImport.update({
 const WorkspaceWenRoute = WorkspaceWenRouteImport.update({
   id: '/workspace/wen',
   path: '/workspace/wen',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiShuFollowupRoute = ApiShuFollowupRouteImport.update({
-  id: '/api/shu/followup',
-  path: '/api/shu/followup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWenFollowupRoute = ApiWenFollowupRouteImport.update({
-  id: '/api/wen/followup',
-  path: '/api/wen/followup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiShuAskStreamRoute = ApiShuAskStreamRouteImport.update({
@@ -82,8 +70,6 @@ export interface FileRoutesByFullPath {
   '/api/health': typeof ApiHealthRoute
   '/workspace/shu': typeof WorkspaceShuRoute
   '/workspace/wen': typeof WorkspaceWenRoute
-  '/api/shu/followup': typeof ApiShuFollowupRouteWithChildren
-  '/api/wen/followup': typeof ApiWenFollowupRouteWithChildren
   '/api/shu/ask/stream': typeof ApiShuAskStreamRoute
   '/api/shu/followup/stream': typeof ApiShuFollowupStreamRoute
   '/api/shu/geogebra/repair': typeof ApiShuGeogebraRepairRoute
@@ -95,8 +81,6 @@ export interface FileRoutesByTo {
   '/api/health': typeof ApiHealthRoute
   '/workspace/shu': typeof WorkspaceShuRoute
   '/workspace/wen': typeof WorkspaceWenRoute
-  '/api/shu/followup': typeof ApiShuFollowupRouteWithChildren
-  '/api/wen/followup': typeof ApiWenFollowupRouteWithChildren
   '/api/shu/ask/stream': typeof ApiShuAskStreamRoute
   '/api/shu/followup/stream': typeof ApiShuFollowupStreamRoute
   '/api/shu/geogebra/repair': typeof ApiShuGeogebraRepairRoute
@@ -109,8 +93,6 @@ export interface FileRoutesById {
   '/api/health': typeof ApiHealthRoute
   '/workspace/shu': typeof WorkspaceShuRoute
   '/workspace/wen': typeof WorkspaceWenRoute
-  '/api/shu/followup': typeof ApiShuFollowupRouteWithChildren
-  '/api/wen/followup': typeof ApiWenFollowupRouteWithChildren
   '/api/shu/ask/stream': typeof ApiShuAskStreamRoute
   '/api/shu/followup/stream': typeof ApiShuFollowupStreamRoute
   '/api/shu/geogebra/repair': typeof ApiShuGeogebraRepairRoute
@@ -124,8 +106,6 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/workspace/shu'
     | '/workspace/wen'
-    | '/api/shu/followup'
-    | '/api/wen/followup'
     | '/api/shu/ask/stream'
     | '/api/shu/followup/stream'
     | '/api/shu/geogebra/repair'
@@ -137,8 +117,6 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/workspace/shu'
     | '/workspace/wen'
-    | '/api/shu/followup'
-    | '/api/wen/followup'
     | '/api/shu/ask/stream'
     | '/api/shu/followup/stream'
     | '/api/shu/geogebra/repair'
@@ -150,8 +128,6 @@ export interface FileRouteTypes {
     | '/api/health'
     | '/workspace/shu'
     | '/workspace/wen'
-    | '/api/shu/followup'
-    | '/api/wen/followup'
     | '/api/shu/ask/stream'
     | '/api/shu/followup/stream'
     | '/api/shu/geogebra/repair'
@@ -164,8 +140,6 @@ export interface RootRouteChildren {
   ApiHealthRoute: typeof ApiHealthRoute
   WorkspaceShuRoute: typeof WorkspaceShuRoute
   WorkspaceWenRoute: typeof WorkspaceWenRoute
-  ApiShuFollowupRoute: typeof ApiShuFollowupRouteWithChildren
-  ApiWenFollowupRoute: typeof ApiWenFollowupRouteWithChildren
   ApiShuAskStreamRoute: typeof ApiShuAskStreamRoute
   ApiShuGeogebraRepairRoute: typeof ApiShuGeogebraRepairRoute
   ApiWenAskStreamRoute: typeof ApiWenAskStreamRoute
@@ -199,20 +173,6 @@ declare module '@tanstack/react-router' {
       path: '/workspace/wen'
       fullPath: '/workspace/wen'
       preLoaderRoute: typeof WorkspaceWenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/shu/followup': {
-      id: '/api/shu/followup'
-      path: '/api/shu/followup'
-      fullPath: '/api/shu/followup'
-      preLoaderRoute: typeof ApiShuFollowupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/wen/followup': {
-      id: '/api/wen/followup'
-      path: '/api/wen/followup'
-      fullPath: '/api/wen/followup'
-      preLoaderRoute: typeof ApiWenFollowupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/shu/ask/stream': {
@@ -253,37 +213,11 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface ApiShuFollowupRouteChildren {
-  ApiShuFollowupStreamRoute: typeof ApiShuFollowupStreamRoute
-}
-
-const ApiShuFollowupRouteChildren: ApiShuFollowupRouteChildren = {
-  ApiShuFollowupStreamRoute: ApiShuFollowupStreamRoute,
-}
-
-const ApiShuFollowupRouteWithChildren = ApiShuFollowupRoute._addFileChildren(
-  ApiShuFollowupRouteChildren,
-)
-
-interface ApiWenFollowupRouteChildren {
-  ApiWenFollowupStreamRoute: typeof ApiWenFollowupStreamRoute
-}
-
-const ApiWenFollowupRouteChildren: ApiWenFollowupRouteChildren = {
-  ApiWenFollowupStreamRoute: ApiWenFollowupStreamRoute,
-}
-
-const ApiWenFollowupRouteWithChildren = ApiWenFollowupRoute._addFileChildren(
-  ApiWenFollowupRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiHealthRoute: ApiHealthRoute,
   WorkspaceShuRoute: WorkspaceShuRoute,
   WorkspaceWenRoute: WorkspaceWenRoute,
-  ApiShuFollowupRoute: ApiShuFollowupRouteWithChildren,
-  ApiWenFollowupRoute: ApiWenFollowupRouteWithChildren,
   ApiShuAskStreamRoute: ApiShuAskStreamRoute,
   ApiShuGeogebraRepairRoute: ApiShuGeogebraRepairRoute,
   ApiWenAskStreamRoute: ApiWenAskStreamRoute,
