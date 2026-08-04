@@ -13,10 +13,16 @@ const navItems = [
   { label: '合作', to: '/contact' },
 ] as const;
 
+// 顶部为深色 Hero 的页面：页头初始透明，滚动后切换为深色背景；
+// 其余页面顶部为浅色背景，页头初始即为深色背景，保证内容可辨。
+const darkHeroRoutes: readonly string[] = ['/', '/about'];
+
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const hasDarkHero = darkHeroRoutes.includes(pathname);
+  const solid = scrolled || !hasDarkHero;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -32,7 +38,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 h-20 flex items-center justify-between section-padding border-b transition-colors duration-500 ${
-        scrolled
+        solid
           ? 'bg-brand-primary/90 backdrop-blur-md border-white/10'
           : 'bg-transparent border-transparent'
       }`}
