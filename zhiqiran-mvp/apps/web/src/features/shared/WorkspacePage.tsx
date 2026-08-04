@@ -26,13 +26,19 @@ import type {
   Subject,
   WenTaskType,
 } from '@zhiqiran/mvp-protocol'
-import { isGeoGebraItem, isOutlineItem } from '@zhiqiran/mvp-protocol'
+import {
+  isClassroomSessionItem,
+  isFormulaInputQuestionItem,
+  isGeoGebraItem,
+  isOutlineItem,
+  isSingleChoiceQuestionItem,
+} from '@zhiqiran/mvp-protocol'
 import { subjectConfigs } from '@zhiqiran/mvp-subject-config'
 import type { ExampleTask } from '@zhiqiran/mvp-subject-config'
 import { applyThemeMode } from '../../components/theme-mode'
 import { Composer } from './Composer'
 import { writeBrowserStorage } from './browser-storage'
-import { ClassroomStage } from './ClassroomStage'
+import { ClassroomStage, getCurrentStage, getStageItems } from './ClassroomStage'
 import {
   createKnowledgeId,
   ensureKnowledgePath,
@@ -280,6 +286,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       classroomQuestionRequestRef.current?.abort()
       classroomQuestionRequestRef.current = null
       handledClassroomInteractionsRef.current.clear()
+      pendingClassroomInteractionsRef.current = []
       setWorkspaceSidebarCollapsed(false)
       setConversation([])
       setFollowup('')
@@ -431,6 +438,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const isFixedClassroomViewport = isWorkspaceStudyViewport && activeMode === 'classroom'
   const isImmersiveWorkspace = isWorkspaceStudyViewport && workspaceSidebarCollapsed
   const handledClassroomInteractionsRef = useRef<Set<string>>(new Set())
+  const pendingClassroomInteractionsRef = useRef<ClassroomInteractionEvent[]>([])
   const classroomFullscreenRef = useRef<HTMLDivElement | null>(null)
   const noteTurnCount = useMemo(
     () => conversation.filter((turn) => turn.status === 'done' || turn.status === 'loading').length,
@@ -474,6 +482,15 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     workspaceView,
   ])
   const compactSidebar = settings.sidebarDensity === 'compact'
+
+  // 当前课堂阶段变化时，清空已收集的课堂交互，避免上一阶段的待提交事件混入下一阶段
+  useEffect(() => {
+    pendingClassroomInteractionsRef.current = []
+  }, [
+    store.response?.responseId,
+    (store.response?.items.find(isClassroomSessionItem) as { currentStageId?: string } | undefined)
+      ?.currentStageId,
+  ])
 
   useEffect(() => {
     if (workspaceView !== 'workspace') {
@@ -896,20 +913,63 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       }
 
       handledClassroomInteractionsRef.current.add(event.id)
+      pendingClassroomInteractionsRef.current.push(event)
 
-      void submitStructuredFollowup(event.itemTitle, {
+      // 收集当前课堂阶段的所有「需作答题目」组件。当页面存在多道题目时，
+      // 必须等全部题目都提交答案后，再一次性向大模型发送 followup，避免每答一题就请求一次。
+      const session = store.response.items.find(isClassroomSessionItem)
+      const stage = getCurrentStage(session ?? null)
+      const stageItems = getStageItems(store.response.items, stage ?? null)
+      const questionItemIds = new Set(
+        stageItems
+          .filter(
+            (item) => isSingleChoiceQuestionItem(item) || isFormulaInputQuestionItem(item),
+          )
+          .map((item) => item.id),
+      )
+
+      if (questionItemIds.size === 0) {
+        // 当前阶段没有需要等待的题目，立即提交已收集的交互
+        const events = pendingClassroomInteractionsRef.current
+        pendingClassroomInteractionsRef.current = []
+        submitClassroomInteractionBatch(events)
+        return
+      }
+
+      const answeredQuestionIds = new Set(
+        pendingClassroomInteractionsRef.current
+          .filter((e) => questionItemIds.has(e.itemId))
+          .map((e) => e.itemId),
+      )
+
+      if (answeredQuestionIds.size === questionItemIds.size) {
+        const events = pendingClassroomInteractionsRef.current
+        pendingClassroomInteractionsRef.current = []
+        submitClassroomInteractionBatch(events)
+      }
+    },
+    [activeMode, store.loading, store.response],
+  )
+
+  function submitClassroomInteractionBatch(events: ClassroomInteractionEvent[]) {
+    if (events.length === 0 || !store.response) {
+      return
+    }
+
+    void submitStructuredFollowup(
+      events.map((event) => event.itemTitle).join('、'),
+      {
         responseId: store.response.responseId,
         instruction: '',
         mode: 'followup',
-        classroomInteraction: event,
+        classroomInteractions: events,
         context: {
           subject,
           items: store.response.items,
         },
-      })
-    },
-    [activeMode, store.loading, store.response],
-  )
+      },
+    )
+  }
 
   async function submitOutlineAction(
     sourceTurnId: string,

@@ -299,12 +299,14 @@ function buildPrompt(
         `这是一次基于已有回答的继续追问。`,
         input.classroomQuestion
           ? buildClassroomQuestionPrompt(input.classroomQuestion)
-          : input.classroomInteraction
-            ? `课堂交互事件：\n${JSON.stringify(input.classroomInteraction)}`
-            : `追问指令：${input.instruction ?? ''}`,
+          : input.classroomInteractions?.length
+            ? `课堂交互事件：\n${input.classroomInteractions.map((event) => JSON.stringify(event)).join('\n')}`
+            : input.classroomInteraction
+              ? `课堂交互事件：\n${JSON.stringify(input.classroomInteraction)}`
+              : `追问指令：${input.instruction ?? ''}`,
         classroomContext,
         `已有内容：\n${itemSummary}`,
-        input.classroomInteraction
+        input.classroomInteraction || input.classroomInteractions?.length
           ? `请根据课堂交互事件和 classroom_session 的当前阶段、掌握度与阶段分支，自主决定维持、推进或调整阶段。不要依赖前端自然语言模板推断事件。`
           : '',
         input.classroomQuestion
@@ -629,11 +631,12 @@ type MockShuScenario = {
 }
 
 function extractMockSeed(input: AskStreamRequest | FollowupRequest): string {
+  const interactions = getClassroomInteractions(input)
   const primary = 'instruction' in input
     ? [
         input.instruction,
-        input.classroomInteraction?.itemTitle,
-        input.classroomInteraction?.feedback,
+        ...interactions.map((interaction) => interaction.itemTitle),
+        ...interactions.map((interaction) => interaction.feedback),
         input.classroomQuestion?.question,
         input.classroomQuestion?.stageTitle,
         input.classroomQuestion?.teacherDirective,
@@ -1108,11 +1111,12 @@ function deriveClassroomPhase(input: AskStreamRequest | FollowupRequest): Classr
     return transitionPlan.phase
   }
 
-  if ('classroomInteraction' in input && input.classroomInteraction) {
-    if (input.classroomInteraction.outcome === 'incorrect') {
+  const interactions = getClassroomInteractions(input)
+  if (interactions.length > 0) {
+    if (interactions.some((interaction) => interaction.outcome === 'incorrect')) {
       return 'adjust'
     }
-    if (input.classroomInteraction.outcome === 'correct') {
+    if (interactions.every((interaction) => interaction.outcome === 'correct')) {
       return 'practice'
     }
     return existingSession?.phase ?? 'diagnose'
@@ -1209,8 +1213,27 @@ function isForwardOnlyInstruction(instruction: string) {
   return /进入|开始|继续|推进|下一步/.test(instruction)
 }
 
-function getClassroomInteraction(input: AskStreamRequest | FollowupRequest): ClassroomInteraction | undefined {
-  return 'classroomInteraction' in input ? input.classroomInteraction : undefined
+function getClassroomInteractions(
+  input: AskStreamRequest | FollowupRequest,
+): ClassroomInteraction[] {
+  if ('classroomInteractions' in input && input.classroomInteractions?.length) {
+    return input.classroomInteractions
+  }
+  if ('classroomInteraction' in input && input.classroomInteraction) {
+    return [input.classroomInteraction]
+  }
+  return []
+}
+
+function getRepresentativeClassroomInteraction(
+  input: AskStreamRequest | FollowupRequest,
+): ClassroomInteraction | undefined {
+  const interactions = getClassroomInteractions(input)
+  if (interactions.length === 0) {
+    return undefined
+  }
+  // 优先返回错误答案作为代表；若全部正确，返回任意一个即可
+  return interactions.find((interaction) => interaction.outcome === 'incorrect') ?? interactions[0]
 }
 
 function getCurrentSessionStage(session: ClassroomSessionContentItem | undefined) {
@@ -1326,7 +1349,7 @@ function resolveClassroomTransitionPlan(
 
   const currentStage = getCurrentSessionStage(session)
   const currentPhase = mapStageKindToPhase(currentStage?.kind ?? session.stages[0]?.kind)
-  const interaction = getClassroomInteraction(input)
+  const interaction = getRepresentativeClassroomInteraction(input)
   if ('classroomQuestion' in input && input.classroomQuestion) {
     return {
       phase: currentPhase,
@@ -1526,7 +1549,7 @@ function createMockClassroomSessionItem(
   const previousStage = previousSession
     ? previousSession.stages.find((stage) => stage.id === previousSession.currentStageId)
     : undefined
-  const interaction = getClassroomInteraction(input)
+  const interaction = getRepresentativeClassroomInteraction(input)
   const currentStage =
     pickStageForTransition(
       stages,

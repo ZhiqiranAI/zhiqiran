@@ -832,7 +832,7 @@ function summarizeObjective(objective: string) {
   return firstLine || '等待课堂组件进入主舞台。'
 }
 
-function getCurrentStage(session: ClassroomSessionContentItem | null) {
+export function getCurrentStage(session: ClassroomSessionContentItem | null) {
   if (!session) {
     return null
   }
@@ -883,7 +883,7 @@ function getPhaseLabel(phase: ClassroomSessionContentItem['phase']) {
   }
 }
 
-function getStageItems(items: ContentItem[], stage: ClassroomStageDefinition | null) {
+export function getStageItems(items: ContentItem[], stage: ClassroomStageDefinition | null) {
   if (!stage) {
     return []
   }

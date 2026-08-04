@@ -68,6 +68,7 @@ export type FollowupRequest = {
   teachingMode?: TeachingMode
   preferredComponents?: NoteComponentType[]
   classroomInteraction?: ClassroomInteraction
+  classroomInteractions?: ClassroomInteraction[]
   classroomQuestion?: ClassroomQuestionContext
   outlineAction?: {
     outlineItemId: string
