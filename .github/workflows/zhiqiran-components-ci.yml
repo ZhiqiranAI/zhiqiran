@@ -35,6 +35,10 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install root workspace dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
