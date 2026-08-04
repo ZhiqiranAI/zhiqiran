@@ -287,6 +287,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
       classroomQuestionRequestRef.current = null
       handledClassroomInteractionsRef.current.clear()
       pendingClassroomInteractionsRef.current = []
+      classroomStageKeyRef.current = ''
       setWorkspaceSidebarCollapsed(false)
       setConversation([])
       setFollowup('')
@@ -439,6 +440,7 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
   const isImmersiveWorkspace = isWorkspaceStudyViewport && workspaceSidebarCollapsed
   const handledClassroomInteractionsRef = useRef<Set<string>>(new Set())
   const pendingClassroomInteractionsRef = useRef<ClassroomInteractionEvent[]>([])
+  const classroomStageKeyRef = useRef<string>('')
   const classroomFullscreenRef = useRef<HTMLDivElement | null>(null)
   const noteTurnCount = useMemo(
     () => conversation.filter((turn) => turn.status === 'done' || turn.status === 'loading').length,
@@ -482,15 +484,6 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
     workspaceView,
   ])
   const compactSidebar = settings.sidebarDensity === 'compact'
-
-  // 当前课堂阶段变化时，清空已收集的课堂交互，避免上一阶段的待提交事件混入下一阶段
-  useEffect(() => {
-    pendingClassroomInteractionsRef.current = []
-  }, [
-    store.response?.responseId,
-    (store.response?.items.find(isClassroomSessionItem) as { currentStageId?: string } | undefined)
-      ?.currentStageId,
-  ])
 
   useEffect(() => {
     if (workspaceView !== 'workspace') {
@@ -912,13 +905,21 @@ export function WorkspacePage({ subject }: { subject: Subject }) {
         return
       }
 
+      const session = store.response.items.find(isClassroomSessionItem)
+      const stage = getCurrentStage(session ?? null)
+      const currentStageKey = `${store.response.responseId}:${stage?.id ?? 'none'}`
+
+      // 如果课堂阶段已变化，丢弃上一阶段未提交的交互，重新收集
+      if (classroomStageKeyRef.current !== currentStageKey) {
+        classroomStageKeyRef.current = currentStageKey
+        pendingClassroomInteractionsRef.current = []
+      }
+
       handledClassroomInteractionsRef.current.add(event.id)
       pendingClassroomInteractionsRef.current.push(event)
 
       // 收集当前课堂阶段的所有「需作答题目」组件。当页面存在多道题目时，
       // 必须等全部题目都提交答案后，再一次性向大模型发送 followup，避免每答一题就请求一次。
-      const session = store.response.items.find(isClassroomSessionItem)
-      const stage = getCurrentStage(session ?? null)
       const stageItems = getStageItems(store.response.items, stage ?? null)
       const questionItemIds = new Set(
         stageItems

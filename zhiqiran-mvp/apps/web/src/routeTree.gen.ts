@@ -45,9 +45,9 @@ const ApiShuAskStreamRoute = ApiShuAskStreamRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiShuFollowupStreamRoute = ApiShuFollowupStreamRouteImport.update({
-  id: '/stream',
-  path: '/stream',
-  getParentRoute: () => ApiShuFollowupRoute,
+  id: '/api/shu/followup/stream',
+  path: '/api/shu/followup/stream',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiShuGeogebraRepairRoute = ApiShuGeogebraRepairRouteImport.update({
   id: '/api/shu/geogebra/repair',
@@ -60,9 +60,9 @@ const ApiWenAskStreamRoute = ApiWenAskStreamRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWenFollowupStreamRoute = ApiWenFollowupStreamRouteImport.update({
-  id: '/stream',
-  path: '/stream',
-  getParentRoute: () => ApiWenFollowupRoute,
+  id: '/api/wen/followup/stream',
+  path: '/api/wen/followup/stream',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -141,8 +141,10 @@ export interface RootRouteChildren {
   WorkspaceShuRoute: typeof WorkspaceShuRoute
   WorkspaceWenRoute: typeof WorkspaceWenRoute
   ApiShuAskStreamRoute: typeof ApiShuAskStreamRoute
+  ApiShuFollowupStreamRoute: typeof ApiShuFollowupStreamRoute
   ApiShuGeogebraRepairRoute: typeof ApiShuGeogebraRepairRoute
   ApiWenAskStreamRoute: typeof ApiWenAskStreamRoute
+  ApiWenFollowupStreamRoute: typeof ApiWenFollowupStreamRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -184,10 +186,10 @@ declare module '@tanstack/react-router' {
     }
     '/api/shu/followup/stream': {
       id: '/api/shu/followup/stream'
-      path: '/stream'
+      path: '/api/shu/followup/stream'
       fullPath: '/api/shu/followup/stream'
       preLoaderRoute: typeof ApiShuFollowupStreamRouteImport
-      parentRoute: typeof ApiShuFollowupRoute
+      parentRoute: typeof rootRouteImport
     }
     '/api/shu/geogebra/repair': {
       id: '/api/shu/geogebra/repair'
@@ -205,10 +207,10 @@ declare module '@tanstack/react-router' {
     }
     '/api/wen/followup/stream': {
       id: '/api/wen/followup/stream'
-      path: '/stream'
+      path: '/api/wen/followup/stream'
       fullPath: '/api/wen/followup/stream'
       preLoaderRoute: typeof ApiWenFollowupStreamRouteImport
-      parentRoute: typeof ApiWenFollowupRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -219,8 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   WorkspaceShuRoute: WorkspaceShuRoute,
   WorkspaceWenRoute: WorkspaceWenRoute,
   ApiShuAskStreamRoute: ApiShuAskStreamRoute,
+  ApiShuFollowupStreamRoute: ApiShuFollowupStreamRoute,
   ApiShuGeogebraRepairRoute: ApiShuGeogebraRepairRoute,
   ApiWenAskStreamRoute: ApiWenAskStreamRoute,
+  ApiWenFollowupStreamRoute: ApiWenFollowupStreamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
