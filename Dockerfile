@@ -7,7 +7,7 @@ WORKDIR /app
 
 RUN corepack enable
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
 COPY zhiqiranai ./zhiqiranai
 COPY zhiqiran-shared ./zhiqiran-shared
 
@@ -15,18 +15,15 @@ COPY zhiqiran-shared ./zhiqiran-shared
 RUN cp zhiqiranai/.env.example zhiqiranai/.env.local \
   && pnpm install --frozen-lockfile \
   && pnpm --dir zhiqiranai build:www \
-  && test -f zhiqiranai/apps/www/.output/server/index.mjs
+  && test -f zhiqiranai/apps/www/dist/index.html
 
-FROM node:22-bookworm-slim AS runner
+FROM nginx:1.27-alpine AS runner
 
-WORKDIR /app
+COPY --from=builder /app/zhiqiranai/apps/www/dist /usr/share/nginx/html
 
-ENV NODE_ENV=production
-ENV HOST=0.0.0.0
-ENV PORT=3000
-
-COPY --from=builder /app/zhiqiranai/apps/www/.output /app/zhiqiranai/apps/www/.output
+# SPA 路由回退到 index.html，监听 3000 与 CloudBase 服务端口对齐。
+RUN printf 'server {\n  listen 3000;\n  server_name _;\n  root /usr/share/nginx/html;\n  index index.html;\n  location / {\n    try_files $uri $uri/ /index.html;\n  }\n}\n' > /etc/nginx/conf.d/default.conf
 
 EXPOSE 3000
 
-CMD ["node", "zhiqiranai/apps/www/.output/server/index.mjs"]
+CMD ["nginx", "-g", "daemon off;"]
