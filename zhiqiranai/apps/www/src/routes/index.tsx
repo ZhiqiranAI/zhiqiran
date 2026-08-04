@@ -1,13 +1,36 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import Hero from '../sections/Hero';
+import BrandValue from '../sections/BrandValue';
+import LessonSnippet from '../sections/LessonSnippet';
+import TeachingProcess from '../sections/TeachingProcess';
+import Stats from '../sections/Stats';
+import Multimodal from '../sections/Multimodal';
+import SubjectMatrix from '../sections/SubjectMatrix';
+import Comparison from '../sections/Comparison';
+import KnowledgeAssets from '../sections/KnowledgeAssets';
+import QuoteWall from '../sections/QuoteWall';
+import About from '../sections/About';
+import CTA from '../sections/CTA';
 
-import { HomePage } from "@/components/home-page";
-import { buildPageMeta } from "@/lib/site-meta";
+function HomePage() {
+  return (
+    <main className="relative">
+      <Hero />
+      <BrandValue />
+      <LessonSnippet />
+      <TeachingProcess />
+      <Stats />
+      <Multimodal />
+      <SubjectMatrix />
+      <Comparison />
+      <KnowledgeAssets />
+      <QuoteWall />
+      <About />
+      <CTA />
+    </main>
+  );
+}
 
-export const Route = createFileRoute("/")({
-  head: () =>
-    buildPageMeta(
-      "把答案讲明白的多模态 AI 教育助手",
-      "知其然官网首页展示品牌定位、多模态能力、教学流程、学科矩阵、演示案例与合作入口。",
-    ),
+export const Route = createFileRoute('/')({
   component: HomePage,
 });
