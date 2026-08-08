@@ -9,20 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
-import { Route as ApiSkillsRouteImport } from './routes/api.skills'
-import { Route as AuthFrontchannelLogoutRouteImport } from './routes/auth.frontchannel-logout'
+import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceIndexRouteImport } from './routes/workspace.index'
-import { Route as WorkspaceAdminRouteImport } from './routes/workspace.admin'
 import { Route as WorkspaceOverviewRouteImport } from './routes/workspace.overview'
-import { Route as ApiAuthFrontchannelLogoutRouteImport } from './routes/api.auth.frontchannel-logout'
+import { Route as WorkspaceAdminRouteImport } from './routes/workspace.admin'
+import { Route as AuthFrontchannelLogoutRouteImport } from './routes/auth.frontchannel-logout'
+import { Route as ApiSkillsRouteImport } from './routes/api.skills'
 import { Route as ApiSkillsLaunchRouteImport } from './routes/api.skills.launch'
+import { Route as ApiAuthFrontchannelLogoutRouteImport } from './routes/api.auth.frontchannel-logout'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const WorkspaceRoute = WorkspaceRouteImport.update({
+  id: '/workspace',
+  path: '/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkillsRoute = SkillsRouteImport.update({
@@ -30,19 +30,9 @@ const SkillsRoute = SkillsRouteImport.update({
   path: '/skills',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkspaceRoute = WorkspaceRouteImport.update({
-  id: '/workspace',
-  path: '/workspace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSkillsRoute = ApiSkillsRouteImport.update({
-  id: '/api/skills',
-  path: '/api/skills',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthFrontchannelLogoutRoute = AuthFrontchannelLogoutRouteImport.update({
-  id: '/auth/frontchannel-logout',
-  path: '/auth/frontchannel-logout',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceIndexRoute = WorkspaceIndexRouteImport.update({
@@ -50,15 +40,30 @@ const WorkspaceIndexRoute = WorkspaceIndexRouteImport.update({
   path: '/',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const WorkspaceOverviewRoute = WorkspaceOverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => WorkspaceRoute,
+} as any)
 const WorkspaceAdminRoute = WorkspaceAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => WorkspaceRoute,
 } as any)
-const WorkspaceOverviewRoute = WorkspaceOverviewRouteImport.update({
-  id: '/overview',
-  path: '/overview',
-  getParentRoute: () => WorkspaceRoute,
+const AuthFrontchannelLogoutRoute = AuthFrontchannelLogoutRouteImport.update({
+  id: '/auth/frontchannel-logout',
+  path: '/auth/frontchannel-logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSkillsRoute = ApiSkillsRouteImport.update({
+  id: '/api/skills',
+  path: '/api/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSkillsLaunchRoute = ApiSkillsLaunchRouteImport.update({
+  id: '/launch',
+  path: '/launch',
+  getParentRoute: () => ApiSkillsRoute,
 } as any)
 const ApiAuthFrontchannelLogoutRoute =
   ApiAuthFrontchannelLogoutRouteImport.update({
@@ -66,11 +71,6 @@ const ApiAuthFrontchannelLogoutRoute =
     path: '/api/auth/frontchannel-logout',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiSkillsLaunchRoute = ApiSkillsLaunchRouteImport.update({
-  id: '/launch',
-  path: '/launch',
-  getParentRoute: () => ApiSkillsRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -157,11 +157,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/workspace': {
+      id: '/workspace'
+      path: '/workspace'
+      fullPath: '/workspace'
+      preLoaderRoute: typeof WorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skills': {
@@ -171,25 +171,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/workspace': {
-      id: '/workspace'
-      path: '/workspace'
-      fullPath: '/workspace'
-      preLoaderRoute: typeof WorkspaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/skills': {
-      id: '/api/skills'
-      path: '/api/skills'
-      fullPath: '/api/skills'
-      preLoaderRoute: typeof ApiSkillsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/frontchannel-logout': {
-      id: '/auth/frontchannel-logout'
-      path: '/auth/frontchannel-logout'
-      fullPath: '/auth/frontchannel-logout'
-      preLoaderRoute: typeof AuthFrontchannelLogoutRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace/': {
@@ -199,13 +185,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceIndexRouteImport
       parentRoute: typeof WorkspaceRoute
     }
-    '/workspace/admin': {
-      id: '/workspace/admin'
-      path: '/admin'
-      fullPath: '/workspace/admin'
-      preLoaderRoute: typeof WorkspaceAdminRouteImport
-      parentRoute: typeof WorkspaceRoute
-    }
     '/workspace/overview': {
       id: '/workspace/overview'
       path: '/overview'
@@ -213,11 +192,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceOverviewRouteImport
       parentRoute: typeof WorkspaceRoute
     }
-    '/api/auth/frontchannel-logout': {
-      id: '/api/auth/frontchannel-logout'
-      path: '/api/auth/frontchannel-logout'
-      fullPath: '/api/auth/frontchannel-logout'
-      preLoaderRoute: typeof ApiAuthFrontchannelLogoutRouteImport
+    '/workspace/admin': {
+      id: '/workspace/admin'
+      path: '/admin'
+      fullPath: '/workspace/admin'
+      preLoaderRoute: typeof WorkspaceAdminRouteImport
+      parentRoute: typeof WorkspaceRoute
+    }
+    '/auth/frontchannel-logout': {
+      id: '/auth/frontchannel-logout'
+      path: '/auth/frontchannel-logout'
+      fullPath: '/auth/frontchannel-logout'
+      preLoaderRoute: typeof AuthFrontchannelLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/skills': {
+      id: '/api/skills'
+      path: '/api/skills'
+      fullPath: '/api/skills'
+      preLoaderRoute: typeof ApiSkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/skills/launch': {
@@ -226,6 +219,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/skills/launch'
       preLoaderRoute: typeof ApiSkillsLaunchRouteImport
       parentRoute: typeof ApiSkillsRoute
+    }
+    '/api/auth/frontchannel-logout': {
+      id: '/api/auth/frontchannel-logout'
+      path: '/api/auth/frontchannel-logout'
+      fullPath: '/api/auth/frontchannel-logout'
+      preLoaderRoute: typeof ApiAuthFrontchannelLogoutRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -269,12 +269,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

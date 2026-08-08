@@ -3,6 +3,7 @@ import {
   callVisionModel,
   getAiRuntimeConfig,
   isAiConfigured,
+  isVisionConfigured,
   safeJsonParse,
 } from '@zhiqiran/mvp-ai-adapters'
 import { streamEventsFromResponse } from '@zhiqiran/mvp-renderer-core'
@@ -190,19 +191,7 @@ async function createRealResponse(
   input: AskStreamRequest | FollowupRequest,
   responseId: string,
 ): Promise<StructuredResponse> {
-  const visionSummary =
-    'imageDataUrls' in input && input.imageDataUrls?.length
-      ? await callVisionModel({
-          system:
-            '你是知其然的多模态预处理助手。请只输出 JSON：{"imageSummary":"...","ocrText":"...","keyPoints":["..."]}。',
-          user:
-            `请提取图片中的题干、关键信息、图形关系和可能的 OCR 文本。\n${createTaskHint(
-              input,
-              subject,
-            )}`,
-          imageDataUrls: input.imageDataUrls,
-        })
-      : null
+  const visionSummary = await createVisionSummary(subject, input)
 
   const prompt = buildPrompt(subject, input, visionSummary)
   logAgentDebugJson('Prompt JSON', {
@@ -246,6 +235,31 @@ async function createRealResponse(
   logAgentDebugJson('Structured Response JSON', structuredResponse)
 
   return structuredResponse
+}
+
+async function createVisionSummary(
+  subject: Subject,
+  input: AskStreamRequest | FollowupRequest,
+): Promise<string | null> {
+  if (!('imageDataUrls' in input) || !input.imageDataUrls?.length) {
+    return null
+  }
+
+  if (!isVisionConfigured(getAiRuntimeConfig())) {
+    throw new Error(
+      '当前服务端未配置阿里 Qwen 多模态模型（缺少 QWEN_API_KEY），暂时无法识别图片中的题目。请在环境变量中配置 QWEN_API_KEY 后重试，或移除图片改用文字描述题目。',
+    )
+  }
+
+  return callVisionModel({
+    system:
+      '你是知其然的多模态预处理助手。请只输出 JSON：{"imageSummary":"...","ocrText":"...","keyPoints":["..."]}。',
+    user: `请提取图片中的题干、关键信息、图形关系和可能的 OCR 文本。\n${createTaskHint(
+      input,
+      subject,
+    )}`,
+    imageDataUrls: input.imageDataUrls,
+  })
 }
 
 function buildPrompt(

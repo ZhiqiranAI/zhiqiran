@@ -9,49 +9,29 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as FrontchannelLogoutRouteImport } from './routes/frontchannel-logout'
-import { Route as LoggedOutRouteImport } from './routes/logged-out'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as LogoutRouteImport } from './routes/logout'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as LogoutRouteImport } from './routes/logout'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LoggedOutRouteImport } from './routes/logged-out'
+import { Route as FrontchannelLogoutRouteImport } from './routes/frontchannel-logout'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiAuthFrontchannelLogoutRouteImport } from './routes/api.auth.frontchannel-logout'
-import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
-import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
-import { Route as ApiAuthRegisterRouteImport } from './routes/api.auth.register'
 import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
-import { Route as ApiAuthAdminAuditRouteImport } from './routes/api.auth.admin.audit'
-import { Route as ApiAuthAdminSessionsRouteImport } from './routes/api.auth.admin.sessions'
-import { Route as ApiAuthLoginPasswordRouteImport } from './routes/api.auth.login.password'
-import { Route as ApiAuthPasswordResetRouteImport } from './routes/api.auth.password.reset'
+import { Route as ApiAuthRegisterRouteImport } from './routes/api.auth.register'
+import { Route as ApiAuthRefreshRouteImport } from './routes/api.auth.refresh'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAuthFrontchannelLogoutRouteImport } from './routes/api.auth.frontchannel-logout'
 import { Route as ApiAuthSmsSendCodeRouteImport } from './routes/api.auth.sms.send-code'
+import { Route as ApiAuthPasswordResetRouteImport } from './routes/api.auth.password.reset'
+import { Route as ApiAuthLoginPasswordRouteImport } from './routes/api.auth.login.password'
+import { Route as ApiAuthAdminSessionsRouteImport } from './routes/api.auth.admin.sessions'
+import { Route as ApiAuthAdminAuditRouteImport } from './routes/api.auth.admin.audit'
 import { Route as ApiAuthAdminSessionsRevokeRouteImport } from './routes/api.auth.admin.sessions.revoke'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
-  id: '/forgot-password',
-  path: '/forgot-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrontchannelLogoutRoute = FrontchannelLogoutRouteImport.update({
-  id: '/frontchannel-logout',
-  path: '/frontchannel-logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoggedOutRoute = LoggedOutRouteImport.update({
-  id: '/logged-out',
-  path: '/logged-out',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LogoutRoute = LogoutRouteImport.update({
@@ -59,14 +39,54 @@ const LogoutRoute = LogoutRouteImport.update({
   path: '/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoggedOutRoute = LoggedOutRouteImport.update({
+  id: '/logged-out',
+  path: '/logged-out',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrontchannelLogoutRoute = FrontchannelLogoutRouteImport.update({
+  id: '/frontchannel-logout',
+  path: '/frontchannel-logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRegisterRoute = ApiAuthRegisterRouteImport.update({
+  id: '/api/auth/register',
+  path: '/api/auth/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
+  id: '/api/auth/refresh',
+  path: '/api/auth/refresh',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthFrontchannelLogoutRoute =
@@ -75,39 +95,9 @@ const ApiAuthFrontchannelLogoutRoute =
     path: '/api/auth/frontchannel-logout',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
-  id: '/api/auth/logout',
-  path: '/api/auth/logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthRefreshRoute = ApiAuthRefreshRouteImport.update({
-  id: '/api/auth/refresh',
-  path: '/api/auth/refresh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthRegisterRoute = ApiAuthRegisterRouteImport.update({
-  id: '/api/auth/register',
-  path: '/api/auth/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
-  id: '/api/auth/session',
-  path: '/api/auth/session',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthAdminAuditRoute = ApiAuthAdminAuditRouteImport.update({
-  id: '/api/auth/admin/audit',
-  path: '/api/auth/admin/audit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthAdminSessionsRoute = ApiAuthAdminSessionsRouteImport.update({
-  id: '/api/auth/admin/sessions',
-  path: '/api/auth/admin/sessions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiAuthLoginPasswordRoute = ApiAuthLoginPasswordRouteImport.update({
-  id: '/api/auth/login/password',
-  path: '/api/auth/login/password',
+const ApiAuthSmsSendCodeRoute = ApiAuthSmsSendCodeRouteImport.update({
+  id: '/api/auth/sms/send-code',
+  path: '/api/auth/sms/send-code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthPasswordResetRoute = ApiAuthPasswordResetRouteImport.update({
@@ -115,9 +105,19 @@ const ApiAuthPasswordResetRoute = ApiAuthPasswordResetRouteImport.update({
   path: '/api/auth/password/reset',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSmsSendCodeRoute = ApiAuthSmsSendCodeRouteImport.update({
-  id: '/api/auth/sms/send-code',
-  path: '/api/auth/sms/send-code',
+const ApiAuthLoginPasswordRoute = ApiAuthLoginPasswordRouteImport.update({
+  id: '/api/auth/login/password',
+  path: '/api/auth/login/password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthAdminSessionsRoute = ApiAuthAdminSessionsRouteImport.update({
+  id: '/api/auth/admin/sessions',
+  path: '/api/auth/admin/sessions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthAdminAuditRoute = ApiAuthAdminAuditRouteImport.update({
+  id: '/api/auth/admin/audit',
+  path: '/api/auth/admin/audit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthAdminSessionsRevokeRoute =
@@ -280,39 +280,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/forgot-password': {
-      id: '/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/forgot-password'
-      preLoaderRoute: typeof ForgotPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/frontchannel-logout': {
-      id: '/frontchannel-logout'
-      path: '/frontchannel-logout'
-      fullPath: '/frontchannel-logout'
-      preLoaderRoute: typeof FrontchannelLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logged-out': {
-      id: '/logged-out'
-      path: '/logged-out'
-      fullPath: '/logged-out'
-      preLoaderRoute: typeof LoggedOutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/logout': {
@@ -322,11 +294,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logged-out': {
+      id: '/logged-out'
+      path: '/logged-out'
+      fullPath: '/logged-out'
+      preLoaderRoute: typeof LoggedOutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frontchannel-logout': {
+      id: '/frontchannel-logout'
+      path: '/frontchannel-logout'
+      fullPath: '/frontchannel-logout'
+      preLoaderRoute: typeof FrontchannelLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/health': {
@@ -336,25 +336,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/frontchannel-logout': {
-      id: '/api/auth/frontchannel-logout'
-      path: '/api/auth/frontchannel-logout'
-      fullPath: '/api/auth/frontchannel-logout'
-      preLoaderRoute: typeof ApiAuthFrontchannelLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/logout': {
-      id: '/api/auth/logout'
-      path: '/api/auth/logout'
-      fullPath: '/api/auth/logout'
-      preLoaderRoute: typeof ApiAuthLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/auth/refresh': {
-      id: '/api/auth/refresh'
-      path: '/api/auth/refresh'
-      fullPath: '/api/auth/refresh'
-      preLoaderRoute: typeof ApiAuthRefreshRouteImport
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/register': {
@@ -364,32 +350,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthRegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/session': {
-      id: '/api/auth/session'
-      path: '/api/auth/session'
-      fullPath: '/api/auth/session'
-      preLoaderRoute: typeof ApiAuthSessionRouteImport
+    '/api/auth/refresh': {
+      id: '/api/auth/refresh'
+      path: '/api/auth/refresh'
+      fullPath: '/api/auth/refresh'
+      preLoaderRoute: typeof ApiAuthRefreshRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/admin/audit': {
-      id: '/api/auth/admin/audit'
-      path: '/api/auth/admin/audit'
-      fullPath: '/api/auth/admin/audit'
-      preLoaderRoute: typeof ApiAuthAdminAuditRouteImport
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/admin/sessions': {
-      id: '/api/auth/admin/sessions'
-      path: '/api/auth/admin/sessions'
-      fullPath: '/api/auth/admin/sessions'
-      preLoaderRoute: typeof ApiAuthAdminSessionsRouteImport
+    '/api/auth/frontchannel-logout': {
+      id: '/api/auth/frontchannel-logout'
+      path: '/api/auth/frontchannel-logout'
+      fullPath: '/api/auth/frontchannel-logout'
+      preLoaderRoute: typeof ApiAuthFrontchannelLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/login/password': {
-      id: '/api/auth/login/password'
-      path: '/api/auth/login/password'
-      fullPath: '/api/auth/login/password'
-      preLoaderRoute: typeof ApiAuthLoginPasswordRouteImport
+    '/api/auth/sms/send-code': {
+      id: '/api/auth/sms/send-code'
+      path: '/api/auth/sms/send-code'
+      fullPath: '/api/auth/sms/send-code'
+      preLoaderRoute: typeof ApiAuthSmsSendCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/password/reset': {
@@ -399,11 +385,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthPasswordResetRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/sms/send-code': {
-      id: '/api/auth/sms/send-code'
-      path: '/api/auth/sms/send-code'
-      fullPath: '/api/auth/sms/send-code'
-      preLoaderRoute: typeof ApiAuthSmsSendCodeRouteImport
+    '/api/auth/login/password': {
+      id: '/api/auth/login/password'
+      path: '/api/auth/login/password'
+      fullPath: '/api/auth/login/password'
+      preLoaderRoute: typeof ApiAuthLoginPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/admin/sessions': {
+      id: '/api/auth/admin/sessions'
+      path: '/api/auth/admin/sessions'
+      fullPath: '/api/auth/admin/sessions'
+      preLoaderRoute: typeof ApiAuthAdminSessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/admin/audit': {
+      id: '/api/auth/admin/audit'
+      path: '/api/auth/admin/audit'
+      fullPath: '/api/auth/admin/audit'
+      preLoaderRoute: typeof ApiAuthAdminAuditRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/admin/sessions/revoke': {
@@ -450,12 +450,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

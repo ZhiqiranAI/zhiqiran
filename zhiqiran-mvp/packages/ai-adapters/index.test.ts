@@ -1,5 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { safeJsonParse } from './index'
+import { isVisionConfigured, safeJsonParse } from './index'
+
+describe('isVisionConfigured', () => {
+  it('requires qwen api key, base url and vision model together', () => {
+    expect(
+      isVisionConfigured({
+        qwenApiKey: 'test-key',
+        qwenBaseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+        qwenVisionModel: 'qwen-vl-max',
+      }),
+    ).toBe(true)
+    expect(
+      isVisionConfigured({
+        qwenBaseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+        qwenVisionModel: 'qwen-vl-max',
+      }),
+    ).toBe(false)
+  })
+})
 
 describe('safeJsonParse', () => {
   it('parses fenced JSON payloads', () => {

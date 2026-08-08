@@ -272,6 +272,38 @@ describe('agent-core', () => {
     expect(response.items.some((item) => item.kind === 'classroom_session')).toBe(true)
   })
 
+  it('rejects image submissions with a clear message when Qwen vision is not configured', async () => {
+    process.env.DEEPSEEK_API_KEY = 'test-key'
+    vi.spyOn(aiAdapters, 'isAiConfigured').mockReturnValue(true)
+    vi.spyOn(aiAdapters, 'isVisionConfigured').mockReturnValue(false)
+    const visionSpy = vi.spyOn(aiAdapters, 'callVisionModel')
+
+    await expect(
+      generateStructuredResponse('shu', {
+        question: '',
+        imageDataUrls: ['data:image/png;base64,ZmFrZS1pbWFnZQ=='],
+      }),
+    ).rejects.toThrow('QWEN_API_KEY')
+
+    expect(visionSpy).not.toHaveBeenCalled()
+  })
+
+  it('surfaces the missing-Qwen hint through the SSE failure event', async () => {
+    process.env.DEEPSEEK_API_KEY = 'test-key'
+    vi.spyOn(aiAdapters, 'isAiConfigured').mockReturnValue(true)
+    vi.spyOn(aiAdapters, 'isVisionConfigured').mockReturnValue(false)
+
+    const response = createSseResponse('shu', {
+      question: '',
+      imageDataUrls: ['data:image/png;base64,ZmFrZS1pbWFnZQ=='],
+    })
+    const output = await readResponseText(response)
+
+    expect(output).toContain('response.failed')
+    expect(output).toContain('QWEN_API_KEY')
+    expect(output).toContain('暂时无法识别图片')
+  })
+
   it('repairs static function expressions when linked sliders target quadratic parameters', () => {
     const repaired = repairFunctionPlotterExpressionsForLinkedSliders(
       [

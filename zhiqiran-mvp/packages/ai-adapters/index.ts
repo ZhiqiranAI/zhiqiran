@@ -123,6 +123,10 @@ export function isAiConfigured(config = getAiRuntimeConfig()): boolean {
   return Boolean(config.deepseekApiKey)
 }
 
+export function isVisionConfigured(config = getAiRuntimeConfig()): boolean {
+  return Boolean(config.qwenApiKey && config.qwenBaseUrl && config.qwenVisionModel)
+}
+
 export async function callTextModel(prompt: {
   system: string
   user: string

@@ -13,9 +13,15 @@ type ComposerProps = {
   onSubmit: (payload: AskStreamRequest) => Promise<void>
 }
 
+const IMAGE_ONLY_FALLBACK_QUESTION = '请识别图片中的题目，并生成完整的题解、步骤与验证。'
+const EMPTY_INPUT_ERROR = '请先输入问题，或上传包含题目的图片后再提交。'
+const INVALID_IMAGE_ERROR = '已上传的图片无法解析，请移除后重新上传有效的图片文件。'
+const UPLOAD_TYPE_ERROR = '仅支持上传图片文件，请重新选择。'
+
 export function Composer(props: ComposerProps) {
   const [question, setQuestion] = useState('')
   const [images, setImages] = useState<string[]>([])
+  const [error, setError] = useState('')
   const inputRef = useRef<HTMLInputElement | null>(null)
   const sendShortcut = props.sendShortcut ?? 'enter'
   const title = props.title ?? '直接提问就行'
@@ -28,18 +34,39 @@ export function Composer(props: ComposerProps) {
       return
     }
 
-    const nextImages = await Promise.all(Array.from(fileList).map(fileToDataUrl))
-    setImages((current) => [...current, ...nextImages])
-  }
-
-  async function handleSubmit() {
-    if (!question.trim()) {
+    const files = Array.from(fileList)
+    if (files.some((file) => !file.type.startsWith('image/'))) {
+      setError(UPLOAD_TYPE_ERROR)
       return
     }
 
+    try {
+      const nextImages = await Promise.all(files.map(fileToDataUrl))
+      setImages((current) => [...current, ...nextImages])
+      setError('')
+    } catch {
+      setError(INVALID_IMAGE_ERROR)
+    }
+  }
+
+  async function handleSubmit() {
+    const trimmedQuestion = question.trim()
+    const validImages = images.filter(isValidImageDataUrl)
+
+    if (!trimmedQuestion && validImages.length === 0) {
+      setError(images.length > 0 ? INVALID_IMAGE_ERROR : EMPTY_INPUT_ERROR)
+      return
+    }
+
+    if (images.length > 0 && validImages.length !== images.length) {
+      setError(INVALID_IMAGE_ERROR)
+      return
+    }
+
+    setError('')
     await props.onSubmit({
-      question: question.trim(),
-      imageDataUrls: images,
+      question: trimmedQuestion || IMAGE_ONLY_FALLBACK_QUESTION,
+      imageDataUrls: validImages,
       options: {
         audience: 'student',
       },
@@ -85,7 +112,12 @@ export function Composer(props: ComposerProps) {
         <textarea
           rows={5}
           value={question}
-          onChange={(event) => setQuestion(event.target.value)}
+          onChange={(event) => {
+            setQuestion(event.target.value)
+            if (error) {
+              setError('')
+            }
+          }}
           onKeyDown={handleKeyDown}
           className="workspace-composer-textarea w-full rounded-[14px] px-4 py-3 text-sm leading-7 outline-none transition"
           placeholder={`${props.placeholder}\n\n也可以直接粘贴题目、原文、作文题或需要讲解的内容。`}
@@ -106,6 +138,7 @@ export function Composer(props: ComposerProps) {
           onClick={() => {
             setQuestion('')
             setImages([])
+            setError('')
           }}
           className="workspace-secondary-button workspace-command-button inline-flex items-center gap-2 rounded-[12px] px-4 py-2 text-sm font-medium"
         >
@@ -137,13 +170,22 @@ export function Composer(props: ComposerProps) {
                 type="button"
                 aria-label="移除已上传图片"
                 className="workspace-image-preview-remove absolute right-2 top-2 rounded-[10px] bg-[rgba(21,34,50,0.76)] p-1 text-white shadow-[var(--shadow-soft)]"
-                onClick={() => setImages((current) => current.filter((item) => item !== image))}
+                onClick={() => {
+                  setImages((current) => current.filter((item) => item !== image))
+                  setError('')
+                }}
               >
                 <X size={14} />
               </button>
             </div>
           ))}
         </div>
+      ) : null}
+
+      {error ? (
+        <p role="alert" className="mb-3 text-sm text-[var(--text-danger,#c2410c)]">
+          {error}
+        </p>
       ) : null}
 
       <button
@@ -157,6 +199,19 @@ export function Composer(props: ComposerProps) {
       </button>
     </section>
   )
+}
+
+function isValidImageDataUrl(value: string) {
+  const match = /^data:image\/[a-zA-Z0-9.+-]+;base64,(.+)$/.exec(value)
+  if (!match) {
+    return false
+  }
+
+  try {
+    return atob(match[1]).length > 0
+  } catch {
+    return false
+  }
 }
 
 function fileToDataUrl(file: File): Promise<string> {
