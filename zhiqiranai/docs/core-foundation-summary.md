@@ -1,5 +1,7 @@
 # zhiqiranai 核心业务基座总结
 
+> 2026-10-21 数据库基线：统一使用阿里云 RDS PostgreSQL，开发阶段从新库初始化，不登记迁移历史。当前仅调整代码与文档，未购买实例；下述真实数据库测试和产品验收属于后续工作。配置见仓库 `docs/阿里云RDS-PostgreSQL环境配置指南.md`。
+
 ## 1. 建设目标
 
 本次已将历史 `core` 目录中具备跨业务复用价值的通用能力迁移至 `@zhiqiran/*` 共享仓库，并完成该兼容层退场。
@@ -8,7 +10,7 @@
 
 - 统一由 `@zhiqiran/*` 承载可共享底层能力
 - 让业务层直接依赖共享包，减少 `core` 中转
-- 将数据库迁移入口收敛到 `@zhiqiran/db-schema`
+- 将数据库初始化入口收敛到 `@zhiqiran/db-schema`
 - 降低历史兼容层维护成本
 
 ## 2. 当前包结构
@@ -51,9 +53,9 @@ packages/ui/
   - `credit_transactions`
   - `audit_logs`
   - `background_jobs`
-- 已同步迁移共享迁移脚本与共享 seed 数据
+- 已同步迁移共享初始化SQL与共享 seed 数据
 
-> 基座侧统一通过 `DATABASE_URL / DIRECT_DATABASE_URL` 和共享迁移脚本接入，以保证各业务线数据库结构与权限口径一致。这里的 `DATABASE_URL / DIRECT_DATABASE_URL` 指向 PostgreSQL 兼容连接串，用于共享仓储与迁移 CLI；底层数据库可按环境使用 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，但这不等同于 CloudBase PostgreSQL SDK 的 `cloudbase.init(...).rdb()` 访问参数体系，业务层只依赖 PostgreSQL 通用能力。
+关系型数据统一通过服务端 `DATABASE_URL` 访问阿里云 RDS PostgreSQL；初始化工具使用 `DIRECT_DATABASE_URL`，不使用公开数据库密钥或数据库 SDK。
 
 ## 4. 统一观测能力
 
@@ -82,7 +84,7 @@ packages/ui/
 
 ### Auth / PostgreSQL / Storage
 
-- `DATABASE_URL` / `DIRECT_DATABASE_URL` 仅表示 PostgreSQL 兼容连接串，主要供共享仓储与迁移脚本使用；如走 CloudBase PostgreSQL SDK，则另有独立的 `PLATFORM_*` 配置口径
+关系型数据统一通过服务端 `DATABASE_URL` 访问阿里云 RDS PostgreSQL；初始化工具使用 `DIRECT_DATABASE_URL`，不使用公开数据库密钥或数据库 SDK。
 - `AUTH_PROVIDER`
 - `AUTH_BASE_URL`
 - `AUTH_API_BASE_URL`
@@ -119,8 +121,7 @@ packages/ui/
 
 为降低多业务工程使用门槛，根仓库已补充以下统一命令：
 
-- `pnpm db-schema:migrations:status`
-- `pnpm db-schema:migrations:apply -- --dry-run`
+- 数据库初始化：`pnpm --dir apps/api db:init --plan`；配置 RDS 后显式 `--execute`。
 
 同时已新增根目录 `.env.example`，用于统一提供 AI、统一认证、PostgreSQL、对象存储 / 分发层与告警相关环境变量模板，并作为 `apps/api`、`apps/zhiqishu`、`apps/www` 的统一环境真相源。
 

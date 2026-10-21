@@ -85,20 +85,17 @@ AUTH_WECHAT_CLIENT_SECRET=
 AUTH_WECHAT_REDIRECT_URI=http://auth.zhiqiranai.com:3020/api/auth/callback
 
 # ------------------------------
-# CloudBase PostgreSQL
-# 按项目规则，运行态优先走 CloudBase
-# ------------------------------
-DB_PROVIDER=cloudbase_pg
-DB_SCHEMA=public
-
-PLATFORM_SECRET_ID=your-cloudbase-secret-id
-PLATFORM_SECRET_KEY=your-cloudbase-secret-key
-PLATFORM_ENV_ID=your-cloudbase-env-id
-PLATFORM_REGION=ap-shanghai
-PLATFORM_API_KEY=your-cloudbase-server-api-key
-PLATFORM_PUBLISHABLE_KEY=your-cloudbase-publishable-key
-PLATFORM_REQUEST_TIMEOUT_MS=15000
-PLATFORM_PROXY=
+# 阿里云 RDS PostgreSQL（购买后填写）
+DB_PROVIDER=aliyun_pg
+DATABASE_URL=
+DIRECT_DATABASE_URL=
+DB_SSL_MODE=verify-full
+DB_SSL_CA_FILE=
+DB_POOL_MAX=5
+DB_IDLE_TIMEOUT_MS=20000
+DB_CONNECT_TIMEOUT_MS=10000
+DB_QUERY_TIMEOUT_MS=30000
+DB_PREPARE=false
 
 # ------------------------------
 # Storage / Delivery
@@ -182,20 +179,17 @@ AUTH_DEMO_USER_ROLE=teacher
 AUTH_DEMO_USER_DISPLAY_NAME=知其然演示用户
 
 # ------------------------------
-# CloudBase PostgreSQL
-# 按项目规则，运行态优先走 CloudBase
-# ------------------------------
-DB_PROVIDER=cloudbase_pg
-DB_SCHEMA=public
-
-PLATFORM_SECRET_ID=your-cloudbase-secret-id
-PLATFORM_SECRET_KEY=your-cloudbase-secret-key
-PLATFORM_ENV_ID=your-cloudbase-env-id
-PLATFORM_REGION=ap-shanghai
-PLATFORM_API_KEY=your-cloudbase-server-api-key
-PLATFORM_PUBLISHABLE_KEY=your-cloudbase-publishable-key
-PLATFORM_REQUEST_TIMEOUT_MS=15000
-PLATFORM_PROXY=
+# 阿里云 RDS PostgreSQL（购买后填写）
+DB_PROVIDER=aliyun_pg
+DATABASE_URL=
+DIRECT_DATABASE_URL=
+DB_SSL_MODE=verify-full
+DB_SSL_CA_FILE=
+DB_POOL_MAX=5
+DB_IDLE_TIMEOUT_MS=20000
+DB_CONNECT_TIMEOUT_MS=10000
+DB_QUERY_TIMEOUT_MS=30000
+DB_PREPARE=false
 
 # ------------------------------
 # Storage / Delivery

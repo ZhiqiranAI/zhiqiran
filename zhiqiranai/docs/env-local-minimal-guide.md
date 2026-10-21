@@ -2,14 +2,14 @@
 
 本文档说明如何在 `zhiqiranai` 根目录创建一份“最小可运行”的 `.env.local`，用于本地启动和验证共享基座能力。
 
-`apps/api`、`apps/zhiqishu`、`apps/www` 以及根目录数据库迁移命令统一读取这份根目录环境文件，不再在各自子目录维护独立环境模板。
+`apps/api`、`apps/zhiqishu`、`apps/www` 读取这份根目录环境文件；初始化 CLI 显式通过 `--env-file` 指定同一文件，不再在各自子目录维护独立环境模板。
 
 本文已按当前统一口径更新为：
 
 - 自主统一认证中心
 - PostgreSQL 兼容数据底座
 - 对象存储 / 资源分发适配层
-- 可选 `Aliyun PostgreSQL` / `CloudBase PostgreSQL`
+- 可选 `阿里云 RDS PostgreSQL`
 
 ---
 
@@ -78,18 +78,19 @@ AUTH_ALLOWED_RETURN_TO_ORIGINS=http://localhost:3000,http://localhost:3001,http:
 
 ### 2.3 PostgreSQL
 
-关系型数据库统一使用 PostgreSQL 兼容能力，允许按环境选择 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`。
+关系型数据库统一使用 PostgreSQL 兼容能力，统一使用 `阿里云 RDS PostgreSQL`。
 
-这里的 `DATABASE_URL` / `DIRECT_DATABASE_URL` 是 PostgreSQL 兼容连接串，供仓库内共享仓储、迁移脚本和直连 PostgreSQL 工具链使用；如果当前场景采用 CloudBase PostgreSQL SDK，则需改用独立的 CloudBase / `PLATFORM_*` 配置，不把两条链路混写。
+关系型数据统一通过服务端 `DATABASE_URL` 访问阿里云 RDS PostgreSQL；初始化工具使用 `DIRECT_DATABASE_URL`，不使用公开数据库密钥或数据库 SDK。
 
 ```env
 DB_PROVIDER=aliyun_pg
-DB_SCHEMA=public
-DATABASE_URL=postgresql://postgres:password@host:5432/postgres
-DIRECT_DATABASE_URL=postgresql://postgres:password@host:5432/postgres
+DATABASE_URL=
+# 购买 RDS 后填写业务账号 URL
+DIRECT_DATABASE_URL=
+# 购买 RDS 后填写独立初始化账号 URL
 ```
 
-> 如果当前环境暂时只有一个连接串，可以先让 `DIRECT_DATABASE_URL` 与 `DATABASE_URL` 保持一致。
+> 当前未购买 RDS，连接值可以暂留空；真实数据库调用会明确报错。后续按仓库 `docs/阿里云RDS-PostgreSQL环境配置指南.md` 配置，`public` schema 在 SQL 中显式指定。
 
 ### 2.4 对象存储与资源分发
 
@@ -113,12 +114,8 @@ ASSET_PUBLIC_BASE_URL=http://localhost:3000/assets
 ### 3.1 数据库补充配置
 
 ```env
-DB_HOST=127.0.0.1
-DB_PORT=5432
-DB_NAME=postgres
-DB_USER=postgres
-DB_PASSWORD=password
-DB_SSL_MODE=disable
+DB_SSL_MODE=verify-full
+DB_SSL_CA_FILE=
 ```
 
 ### 3.2 分发层 / CDN
@@ -169,9 +166,10 @@ AUTH_JWT_AUDIENCE=zhiqiran-web
 AUTH_ALLOWED_RETURN_TO_ORIGINS=http://localhost:3000,http://localhost:3001,http://localhost:3002
 
 DB_PROVIDER=aliyun_pg
-DB_SCHEMA=public
-DATABASE_URL=postgresql://postgres:password@host:5432/postgres
-DIRECT_DATABASE_URL=postgresql://postgres:password@host:5432/postgres
+DATABASE_URL=
+# 购买 RDS 后填写业务账号 URL
+DIRECT_DATABASE_URL=
+# 购买 RDS 后填写独立初始化账号 URL
 
 STORAGE_PROVIDER=local
 STORAGE_BUCKET=local-dev

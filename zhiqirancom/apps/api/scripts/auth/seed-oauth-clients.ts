@@ -30,8 +30,9 @@ async function main() {
   const clients = oauthClientsModule.parseOAuthClientSeedInputs();
   const results = [];
 
-  for (const client of clients) {
-    await executor.execute(`
+  try {
+    for (const client of clients) {
+      await executor.execute(`
         insert into public.sso_oauth_clients (
           client_id,
           client_secret_hash,
@@ -66,13 +67,16 @@ async function main() {
           first_party
       `);
 
-    results.push({
-      clientId: client.clientId,
-      displayName: client.displayName,
-      redirectUris: client.redirectUris,
-      allowedScopes: client.allowedScopes,
-      firstParty: client.firstParty,
-    });
+      results.push({
+        clientId: client.clientId,
+        displayName: client.displayName,
+        redirectUris: client.redirectUris,
+        allowedScopes: client.allowedScopes,
+        firstParty: client.firstParty,
+      });
+    }
+  } finally {
+    await executor.close();
   }
 
   console.log(

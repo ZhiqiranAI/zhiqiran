@@ -17,13 +17,8 @@
     "test": "pnpm env:check && node ./scripts/run-workspace-task.mjs test",
     "test:api": "pnpm env:check && node ./scripts/run-workspace-task.mjs test api",
     "test:www": "pnpm env:check && node ./scripts/run-workspace-task.mjs test www",
-    "db-schema:migrations:status": "pnpm --filter @zhiqiran/db-schema migrations:status",
-    "db-schema:migrations:apply": "pnpm --filter @zhiqiran/db-schema migrations:apply",
-    "db:migrations:status:api": "pnpm env:check && pnpm --filter @zhiqiran/api db:migrations:status",
-    "db:migrations:apply:api": "pnpm env:check && pnpm --filter @zhiqiran/api db:migrations:apply",
-    "db:migrations:compensate:api": "pnpm env:check && pnpm --filter @zhiqiran/api db:migrations:compensate",
-    "db:migrations:drill:api": "pnpm env:check && pnpm --filter @zhiqiran/api db:migrations:drill",
-    "clean": "node ./scripts/run-workspace-task.mjs clean"
+    "clean": "node ./scripts/run-workspace-task.mjs clean",
+    "db:init:api": "pnpm --dir apps/api db:init"
   },
   "devDependencies": {
     "turbo": "^2.5.4",

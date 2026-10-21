@@ -24,21 +24,18 @@ pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api install
 pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api dev
 ```
 
-## 数据库迁移
+## 数据库初始化
 
-当前 `apps/api` 已移除历史业务域的应用层迁移目录，暂不承载私有业务 SQL。
-
-共享底座迁移仍保留在 `../zhiqiran-shared/packages/db-schema/migrations`。
-
-推荐从 `zhiqirancom` 根目录执行：
+数据库统一使用阿里云 RDS PostgreSQL。共享和应用 SQL 由 API 工具按顺序初始化，不登记迁移历史。
 
 ```bash
-pnpm db-schema:migrations:status
-pnpm db-schema:migrations:apply -- --dry-run
-pnpm db:migrations:status:api
-pnpm db:migrations:apply:api -- --dry-run
-pnpm db:migrations:drill:api
+# 从本应用目录执行；默认不连接数据库
+pnpm db:init --plan
+# 购买 RDS、配置项目根 .env.local 后才执行
+pnpm db:init --env-file ../../.env.local --execute
 ```
+
+详细配置见[环境配置指南](../../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
 ## 关键文档
 

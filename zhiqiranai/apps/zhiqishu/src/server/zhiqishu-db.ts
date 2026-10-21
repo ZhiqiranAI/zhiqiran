@@ -1,4 +1,4 @@
-import { getSql, withTransaction } from '@zhiqiran/db/client'
+import { getSql, withTransaction, type SqlExecutor } from '@zhiqiran/db/client'
 import {
   attachResourceFile,
   detachResourceFile,
@@ -108,7 +108,7 @@ export interface AskPersistenceState {
   responseId: string
 }
 
-type QueryExecutor = ReturnType<typeof getSql>
+type QueryExecutor = SqlExecutor
 
 function mapMessage(row: MessageRow): SessionMessage {
   return {
@@ -499,7 +499,7 @@ export async function createAskPersistence(input: {
   }
 
   return withTransaction(async (tx) => {
-    const sql = tx as QueryExecutor
+    const sql = tx
 
     await createSessionRecord({
       sessionId: input.sessionId,
@@ -631,7 +631,7 @@ export async function completeResponsePersistence(input: {
   }
 
   return withTransaction(async (tx) => {
-    const sql = tx as QueryExecutor
+    const sql = tx
     const assistantMessage = buildAssistantMessageFromBlocks(
       input.blocks,
       '已完成本次讲解。',

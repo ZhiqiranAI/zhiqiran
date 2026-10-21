@@ -1,0 +1,85 @@
+[
+  {
+    "entry": "zhiqiran-shared/packages/db-schema/scripts/initialize.ts",
+    "mode": "plan-only",
+    "files": [
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0001_core_extensions_and_functions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0003_core_file_assets.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0004_core_resource_attachments.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0005_core_export_products_generalization.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0006_core_credit_accounts.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0007_core_credit_transactions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0008_core_audit_logs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0009_core_background_jobs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0010_core_rls_and_indexes.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0011_ai_command_idempotency.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_gateway_sessions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_sso_foundation.sql"
+    ],
+    "databaseVerified": false
+  },
+  {
+    "entry": "zhiqiranai/apps/api/scripts/db/initialize.ts",
+    "mode": "plan-only",
+    "files": [
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0001_core_extensions_and_functions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0003_core_file_assets.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0004_core_resource_attachments.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0005_core_export_products_generalization.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0006_core_credit_accounts.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0007_core_credit_transactions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0008_core_audit_logs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0009_core_background_jobs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0010_core_rls_and_indexes.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0011_ai_command_idempotency.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_gateway_sessions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_sso_foundation.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/initialization/apps/zhiqishu/001_zhiqishu_conversation_core.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/initialization/apps/zhiqishu/002_zhiqishu_validation_reports.sql"
+    ],
+    "databaseVerified": false
+  },
+  {
+    "entry": "zhiqirancom/apps/api/scripts/db/initialize.ts",
+    "mode": "plan-only",
+    "files": [
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0001_core_extensions_and_functions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0003_core_file_assets.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0004_core_resource_attachments.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0005_core_export_products_generalization.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0006_core_credit_accounts.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0007_core_credit_transactions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0008_core_audit_logs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0009_core_background_jobs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0010_core_rls_and_indexes.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0011_ai_command_idempotency.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_gateway_sessions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_sso_foundation.sql"
+    ],
+    "databaseVerified": false
+  },
+  {
+    "entry": "zhiqiranxyz/apps/api/scripts/auth/apply-auth-foundation.ts",
+    "mode": "plan-only",
+    "files": [
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0001_core_extensions_and_functions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0003_core_file_assets.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0004_core_resource_attachments.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0005_core_export_products_generalization.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0006_core_credit_accounts.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0007_core_credit_transactions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0008_core_audit_logs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0009_core_background_jobs.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0010_core_rls_and_indexes.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0011_ai_command_idempotency.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_gateway_sessions.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_sso_foundation.sql",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/api/scripts/auth/sql/001_auth_audit_events.sql"
+    ],
+    "databaseVerified": false
+  }
+]

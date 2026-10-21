@@ -109,7 +109,7 @@
 | 统一认证中心 | `auth.zhiqiran.xyz` / `apps/api` | 登录、登出、会话校验、Cookie 签发、风控、审计 |
 | 主站客户端 | `www.zhiqiran.xyz` / `apps/www` | 展示主站内容、发起登录、消费统一会话 |
 | 业务子域客户端 | `*.zhiqiran.xyz` | 受保护页面、业务 API、依赖统一认证 |
-| 会话存储 | CloudBase PostgreSQL | 存储会话、注销事件、审计与子域注册信息 |
+| 会话存储 | 阿里云 RDS PostgreSQL | 存储会话、注销事件、审计与子域注册信息 |
 | 共享认证契约 | `packages/core` 或后续共享认证包 | 承接类型、校验规则、服务端工具 |
 
 ### 5.2 逻辑架构
@@ -580,10 +580,10 @@ sequenceDiagram
 
 | 组件 | 建议 |
 | ---- | ---- |
-| 用户表 / 账号表 | CloudBase PostgreSQL |
-| 密码凭据表 | CloudBase PostgreSQL |
-| 验证码事务表 | CloudBase PostgreSQL |
-| 会话表 | CloudBase PostgreSQL |
+| 用户表 / 账号表 | 阿里云 RDS PostgreSQL |
+| 密码凭据表 | 阿里云 RDS PostgreSQL |
+| 验证码事务表 | 阿里云 RDS PostgreSQL |
+| 会话表 | 阿里云 RDS PostgreSQL |
 | 审计日志 | PostgreSQL + 日志平台 |
 
 ### 11.4 灰度策略
@@ -715,7 +715,7 @@ VITE_PUBLIC_AUTH_ORIGIN=https://auth.zhiqiran.xyz
 1. 在 `apps` 下新建 `api` 工程，框架参考 `zhiqirancom/apps/api`。
 2. 在 `apps/api` 中实现注册、手机号密码登录、找回密码、会话查询、登出、Cookie 签发与撤销。
 3. 接入阿里云短信服务，落地 `register` 与 `reset_password` 两类验证码发送能力。
-4. 建立 CloudBase PostgreSQL 的账号表、密码凭据表、验证码事务表、会话表与审计表。
+4. 建立 阿里云 RDS PostgreSQL 的账号表、密码凭据表、验证码事务表、会话表与审计表。
 
 ### 14.2 第二阶段：主站接入真实认证
 

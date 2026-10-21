@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { AuthPageShell, LinkRow, mutedTextStyle } from "@/features/auth/auth-page-shell";
+import {
+  AuthPageShell,
+  LinkRow,
+  mutedTextStyle,
+} from "@/features/auth/auth-page-shell";
 
 export const Route = createFileRoute("/")({
   component: AuthHomePage,
@@ -14,7 +18,9 @@ function AuthHomePage() {
       aside={
         <>
           <h2 style={{ margin: 0, fontSize: "18px" }}>当前可用入口</h2>
-          <ul style={{ margin: "14px 0 0", paddingLeft: "20px", lineHeight: 1.8 }}>
+          <ul
+            style={{ margin: "14px 0 0", paddingLeft: "20px", lineHeight: 1.8 }}
+          >
             <li>
               <a href="/login">/login</a>
             </li>
@@ -38,8 +44,8 @@ function AuthHomePage() {
       }
     >
       <p style={mutedTextStyle}>
-        生产接入时，请先执行 `apps/api/scripts/auth/apply-auth-foundation.ts`
-        对 CloudBase PostgreSQL 建表，再配置短信与会话密钥。
+        生产接入时，请先执行 `apps/api/scripts/auth/apply-auth-foundation.ts` 对
+        阿里云 RDS PostgreSQL 建表，再配置短信与会话密钥。
       </p>
       <LinkRow>
         业务主站消费统一认证会话时，直接读取 <code>/api/auth/session</code>{" "}

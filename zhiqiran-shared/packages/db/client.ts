@@ -5,7 +5,6 @@ import type postgres from "postgres";
 import {
   getPlatformPgPool,
   withPlatformTransaction,
-  type PlatformPgPool,
   type PlatformPgTransaction,
 } from "@zhiqiran/platform/database";
 
@@ -52,4 +51,4 @@ export function createAuditStamp(access?: RepositoryAccessContext | null) {
   } satisfies Record<string, unknown>;
 }
 
-export type SqlExecutor = postgres.Sql<any> | PlatformPgPool | PlatformPgTransaction;
+export type SqlExecutor = postgres.ISql;

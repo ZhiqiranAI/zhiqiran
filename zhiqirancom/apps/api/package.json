@@ -15,14 +15,8 @@
     "typecheck": "tsc --noEmit",
     "check": "prettier --check . && pnpm lint && pnpm typecheck",
     "format": "prettier --write . && eslint --fix",
-    "auth:migrate:cloudbase:sso-foundation": "tsx scripts/auth/apply-cloudbase-sso-foundation.ts",
     "auth:seed:oauth-clients": "tsx scripts/auth/seed-oauth-clients.ts",
-    "auth:verify:cloudbase:sso-bootstrap": "tsx scripts/auth/verify-cloudbase-sso-bootstrap.ts",
-    "db:migrations": "pnpm db:migrations:status -- --scope all",
-    "db:migrations:status": "tsx scripts/migrations/status.ts",
-    "db:migrations:apply": "tsx scripts/migrations/apply.ts",
-    "db:migrations:compensate": "tsx scripts/migrations/compensate.ts",
-    "db:migrations:drill": "tsx scripts/migrations/drill.ts"
+    "db:init": "tsx scripts/db/initialize.ts"
   },
   "dependencies": {
     "@auth/core": "^0.40.0",

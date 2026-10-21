@@ -26,11 +26,11 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-所有应用与脚本统一读取 `zhiqirancom` 根目录环境文件，不再在 `apps/*` 下维护独立 `.env.example` 模板。
+应用统一读取 `zhiqirancom` 根目录环境文件，不再在 `apps/*` 下维护独立 `.env.example` 模板。
 
 `pnpm dev` 在启动前会自动执行根环境检查；如果缺少根目录 `.env.local`，命令会直接提示并中止。
 
-根级 `dev / build / check / test / clean` 统一通过仓库根命令协调执行；数据库迁移统一收口为 shared 层 `db-schema:migrations:*` 与应用层 `db:migrations:*:api` 两套入口。
+数据库使用 `apps/api` 的 `db:init` 初始化入口，默认只列出文件，不登记迁移历史。
 
 ## Monorepo 开发启动
 
@@ -59,9 +59,7 @@ pnpm test:api
 - `pnpm test`：按顺序执行定义了 `test` 脚本的工作区测试
 - `pnpm test:api` / `pnpm test:www`：只执行对应 app 的 `test`
 - `pnpm clean`：统一清理根目录 `.turbo`、各 app 的 `.output` / `.turbo` / `node_modules/.nitro` / `node_modules/.vite`，以及 `packages/ui/dist`
-- `pnpm db-schema:migrations:status` / `pnpm db-schema:migrations:apply`：执行 shared 底座迁移
-- `pnpm db:migrations:status:api` / `pnpm db:migrations:apply:api`：检查 `apps/api` 当前应用层迁移状态
-- `pnpm db:migrations:drill:api`：输出当前迁移演练建议
+- 数据库初始化：`pnpm --dir apps/api db:init --plan`；配置 RDS 后显式 `--execute`。
 
 ## 常用命令
 
@@ -77,15 +75,10 @@ pnpm check:api
 pnpm test
 pnpm test:api
 pnpm clean
-pnpm db:migrations:status:api
-pnpm db:migrations:apply:api -- --dry-run
-pnpm db:migrations:drill:api
-pnpm db-schema:migrations:status
-pnpm db-schema:migrations:apply -- --dry-run
 ```
 
 ## 文档
 
 - 核心业务基座总结：`docs/core-foundation-summary.md`
-- 迁移脚本操作手册：`docs/core-migrations.md`
-- 迁移治理规范：`docs/database-migration-governance.md`
+- 数据库初始化说明：`docs/core-migrations.md`
+- 开发阶段结构管理规范：`docs/database-migration-governance.md`

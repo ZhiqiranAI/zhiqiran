@@ -22,30 +22,23 @@
 
 - `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/zhiqiwen`
 - `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared`
-- `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`
+- `阿里云 RDS PostgreSQL`
 - 按部署环境接入的对象存储服务
 
 ### 2.2 数据库部署选项
 
-关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
+关系型数据库统一采用 PostgreSQL 兼容能力，统一使用以下部署方案：
 
 | 选项 | 说明 | 使用要求 |
 | --- | --- | --- |
-| `Aliyun PostgreSQL` | 自主管理或云数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
-| `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
+| `阿里云 RDS PostgreSQL` | 阿里云托管数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
 
 统一配置项如下：
 
 | 配置项 | 说明 |
 | --- | --- |
-| `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST` | 数据库地址 |
-| `DB_PORT` | 数据库端口 |
-| `DB_NAME` | 逻辑库名 |
-| `DB_USER` | 连接账号 |
-| `DB_PASSWORD` | 连接密码 |
-| `DB_SSL_MODE` | SSL 模式，如 `require` |
-| `DB_SCHEMA` | 默认 schema，通常为 `public` |
+| `DB_PROVIDER` | `aliyun_pg` |
+| `DB_SSL_MODE` | SSL 模式，RDS 使用 `verify-full` |
 
 ### 2.3 冻结原则
 
@@ -721,7 +714,7 @@ CREATE TABLE zhiqiwen_quality_reports (
 
 ---
 
-## 11. 迁移顺序冻结
+## 11. 初始化顺序冻结
 
 ### 11.1 执行顺序
 
@@ -787,4 +780,4 @@ CREATE TABLE zhiqiwen_quality_reports (
 
 - 共享表与 `zhiqiwen_*` 业务表边界已冻结。
 - 枚举值、字段口径、对象存储目录、生命周期和迁移顺序已冻结。
-- 第二阶段可直接据此编写 `zhiqiwen` 业务迁移脚本、仓储层 schema 和对象存储接入代码。
+- 第二阶段可直接据此编写 `zhiqiwen` 业务初始化SQL、仓储层 schema 和对象存储接入代码。

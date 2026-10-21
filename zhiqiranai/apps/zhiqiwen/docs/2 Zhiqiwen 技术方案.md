@@ -33,7 +33,7 @@
 2. **Web 技术底座统一**：采用 `TanStack Start + TanStack Router + Nitro + Vite` 作为 Web / SSR 技术底座，与现有 `Zhiqishu` 保持一致。
 3. **共享能力统一复用**：认证、数据库仓储、AI 工厂、导出、上传、校验和可观测能力优先复用 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared` 中的 `@zhiqiran/*` 共享包。
 4. **认证体系自主可控**：统一用户体系由知其然系统内自建的统一认证方案承载，业务侧只消费统一身份上下文、会话和角色信息。
-5. **数据库部署双选项**：关系型数据库统一采用 PostgreSQL 兼容能力，可按环境自由选择 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`，业务表结构、仓储接口和迁移规则保持一致。
+5. **数据库部署规范**：关系型数据库统一采用 PostgreSQL 兼容能力，统一使用 `阿里云 RDS PostgreSQL`，业务表结构、仓储接口和迁移规则保持一致。
 6. **语文内容块协议独立设计**：阅读理解、古诗文、作文与语言运用采用统一响应协议，但保留各任务类型的专属 block 类型。
 7. **文本类与图片类任务分流编排**：纯文本任务优先走文本模型，图片任务先走视觉理解，再进入语文教学生成链路。
 8. **接口真相源统一收口**：所有 API 接口定义、请求响应格式、SSE 事件和错误码统一收口到 `/Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api/docs/2 Zhiqiwen 接口与流式协议.md`。
@@ -62,7 +62,7 @@
 - **全局统一认证中心**：`/Users/anray/Documents/project/zhiqiran/zhiqirancom/apps/api`
 - **共享能力仓库**：`/Users/anray/Documents/project/zhiqiran/zhiqiran-shared`
 - **认证体系**：`auth.zhiqiranai.com` 统一认证中心 + `auth.zhiqiran.ai` AI 域会话网关
-- **关系型数据库**：`Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`
+- **关系型数据库**：`阿里云 RDS PostgreSQL`
 - **对象存储**：按部署环境接入兼容的对象存储服务
 - **站点与资源分发**：站点接入、HTTPS、缓存、灰度与静态资源分发层
 - **长任务执行**：作文导出任务、批量摘要任务、后台内容审核任务
@@ -132,7 +132,7 @@
 | ------------------------------------- | ------------------------------------------------------------------- |
 | `@zhiqiran/auth`                      | 登录态解析、守卫、跨主域 SSO 接入辅助、本地会话消费与统一身份上下文 |
 | `@zhiqiran/db`                        | 共享查询、仓储、权限过滤与公共数据访问模式                          |
-| `@zhiqiran/db-schema`                 | 共享表结构与迁移定义                                                |
+| `@zhiqiran/db-schema`                 | 共享表结构与初始化定义                                                |
 | `@zhiqiran/ai`                        | 模型工厂、重试、流式文本与结构化生成辅助                            |
 | `@zhiqiran/export`                    | Markdown / PDF / DOCX 等导出能力                                    |
 | `@zhiqiran/upload`                    | 文件上传、去重、元数据处理                                          |
@@ -168,27 +168,20 @@
 6. 未登录访问知其文受保护路由时，统一跳转 `https://auth.zhiqiran.ai/login?returnTo=当前URL`，再由 AI 域会话网关跳转到 `auth.zhiqiranai.com` 完成 OAuth 2.0 / OIDC 授权。
 7. 业务工程不直接对接阿里云短信服务或微信开放平台，只消费统一认证中心签发的会话与共享层输出的认证能力。
 
-### 3.4 数据库双部署选项与配置口径
+### 3.4 数据库统一部署规范与配置口径
 
-关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
+关系型数据库统一采用 PostgreSQL 兼容能力，统一使用以下部署方案：
 
 | 选项                   | 说明                   | 适用场景                            |
 | ---------------------- | ---------------------- | ----------------------------------- |
-| `Aliyun PostgreSQL`    | 自主管理或云数据库实例 | 优先用于更独立的生产环境治理        |
-| `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 适用于已有 CloudBase 资源体系的环境 |
+| `阿里云 RDS PostgreSQL`    | 阿里云托管数据库实例 | 优先用于更独立的生产环境治理        |
 
 统一配置项建议如下：
 
 | 配置项        | 说明                          |
 | ------------- | ----------------------------- |
-| `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST`     | 数据库地址                    |
-| `DB_PORT`     | 数据库端口                    |
-| `DB_NAME`     | 逻辑库名                      |
-| `DB_USER`     | 连接账号                      |
-| `DB_PASSWORD` | 连接密码                      |
-| `DB_SSL_MODE` | SSL 模式，如 `require`        |
-| `DB_SCHEMA`   | 默认 schema，通常为 `public`  |
+| `DB_PROVIDER` | `aliyun_pg` |
+| `DB_SSL_MODE` | SSL 模式，RDS 使用 `verify-full`        |
 
 兼容要求：
 
@@ -394,7 +387,7 @@ type CitationRef = {
 
 | 原语义                 | 统一替代策略                                                             |
 | ---------------------- | ------------------------------------------------------------------------ |
-| `auth.uid() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件     |
+| `public.current_actor_id() = user_id` | 服务端从统一认证会话解析身份，并在 SQL 查询中强制追加 `user_id` 条件     |
 | 表级策略控制           | 业务侧不直连敏感表，核心读写统一走共享仓储与事务封装                     |
 | 管理态旁路访问         | 仅 BFF、Worker、迁移脚本使用管理员连接串或受控高权限账号                 |
 | 审计追踪               | 统一写入 `audit_logs`，记录 `requestId`、`userId`、`bizModule`、`action` |
@@ -469,7 +462,7 @@ type CitationRef = {
 ### 8.1 本文件负责
 
 1. 冻结知其文的技术架构、模块分层和基础设施抽象方式。
-2. 明确自主认证、数据库双部署选项和对象存储规范。
+2. 明确自主认证、数据库统一部署规范和对象存储规范。
 3. 冻结领域模型、block 协议和权限边界。
 
 ### 8.2 本文件不再承载
@@ -491,6 +484,6 @@ type CitationRef = {
 
 1. 知其文正式版继续沿用现有 TanStack SSR 技术体系。
 2. 用户体系统一切换为知其然系统内自建的统一认证方案，不再依赖云厂商专属用户体系。
-3. 数据库明确支持 `Aliyun PostgreSQL` 与 `CloudBase PostgreSQL` 双部署选项，并通过统一配置与仓储实现切换。
+3. 数据库明确支持 `阿里云 RDS PostgreSQL` 统一方案，并通过统一配置与仓储实现切换。
 4. 业务工程只保留业务与架构文档，API 协议统一沉淀到 `apps/api/docs`，避免接口口径重复维护。
 5. `wen.zhiqiran.ai` 通过 `auth.zhiqiran.ai` 会话网关接入 `auth.zhiqiranai.com` 全局统一认证中心，按 OAuth 2.0 / OIDC 跨主域 SSO 方案消费统一登录态，不在业务工程内重复实现短信、微信或密码认证能力。

@@ -24,29 +24,18 @@ pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api install
 pnpm --dir /Users/anray/Documents/project/zhiqiran/zhiqiranai/apps/api dev
 ```
 
-## 数据库迁移
+## 数据库初始化
 
-`apps/api` 统一承载应用层私有数据库迁移：
-
-- `apps/api/migrations/apps/zhiqishu`
-- `apps/api/migrations/apps/zhiqiwen`
-- `apps/api/migrations/compensations/zhiqishu`
-- `apps/api/migrations/compensations/zhiqiwen`
-
-共享底座迁移仍保留在 `../zhiqiran-shared/packages/db-schema/migrations`。
-
-推荐从 `zhiqiranai` 根目录执行：
+数据库统一使用阿里云 RDS PostgreSQL。共享和应用 SQL 由 API 工具按顺序初始化，不登记迁移历史。
 
 ```bash
-pnpm db-schema:migrations:status
-pnpm db-schema:migrations:apply -- --dry-run
-pnpm db:migrations:status:api -- --scope zhiqishu
-pnpm db:migrations:apply:api -- --scope zhiqishu --dry-run
-pnpm db:migrations:status:api -- --scope zhiqiwen
-pnpm db:migrations:drill:api -- --scope all
+# 从本应用目录执行；默认不连接数据库
+pnpm db:init --plan
+# 购买 RDS、配置项目根 .env.local 后才执行
+pnpm db:init --env-file ../../.env.local --execute
 ```
 
-`apps/zhiqishu` 与其他前端应用不再保留本地迁移脚本，应用层迁移统一由 `apps/api` 持有。
+详细配置见[环境配置指南](../../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
 ## 关键文档
 

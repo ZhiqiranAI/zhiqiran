@@ -25,6 +25,8 @@ shared 层的数据库访问与 repository 集合。
 - `@zhiqiran/db/repositories/audit-logs-repository`
 - `@zhiqiran/db/repositories`
 
-## 迁移要求
+## 初始化要求
 
-启用复合主键语义前，需要先应用 `@zhiqiran/db-schema` 中的 `0012_ai_command_idempotency_scope_pk.sql`。
+`@zhiqiran/db-schema/initialization/0011_ai_command_idempotency.sql` 直接定义 `(scope, idempotency_key)` 复合主键。开发阶段使用 RDS 新库初始化工具，不读取旧数据或登记迁移历史。
+
+连接配置见仓库 `docs/阿里云RDS-PostgreSQL环境配置指南.md`。

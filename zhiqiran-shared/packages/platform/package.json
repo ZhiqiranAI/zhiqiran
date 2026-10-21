@@ -16,8 +16,6 @@
     "./delivery": "./delivery.ts",
     "./node-entry": "./node-entry.ts",
     "./relational-bootstrap": "./relational-bootstrap.ts",
-    "./relational-browser": "./relational-browser.ts",
-    "./relational-repository": "./relational-repository.ts",
     "./relational-server": "./relational-server.ts",
     "./relational-types": "./relational-types.ts",
     "./runtime-config": "./runtime-config.ts",
@@ -30,7 +28,6 @@
     "build": "tsc -p tsconfig.json",
     "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
-    "verify:cloudbase-pg-sdk": "tsx ./scripts/verify-cloudbase-pg-sdk.ts",
     "clean": "rm -rf dist coverage"
   },
   "peerDependencies": {
@@ -42,9 +39,6 @@
     }
   },
   "dependencies": {
-    "@cloudbase/js-sdk": "3.6.2",
-    "@cloudbase/manager-node": "5.5.7",
-    "@cloudbase/signature-nodejs": "2.0.0",
     "@zhiqiran/types": "workspace:*",
     "jsonwebtoken": "^9.0.3",
     "postgres": "^3.4.9",

@@ -329,14 +329,14 @@ src/
 
 现有共享层物理结构以以下迁移为准：
 
-1. `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/migrations/0002_core_user_profiles.sql`
-2. `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/migrations/0014_core_user_profiles_identity_snapshot.sql`
+1. `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql`
+2. `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql`
 
 当前 `public.user_profiles` 已实际具备字段如下：
 
 | 物理字段           | 类型          | 当前约束 / 现状                        | 对应逻辑字段                      |
 | ------------------ | ------------- | -------------------------------------- | --------------------------------- |
-| `id`               | `uuid`        | 主键，引用 `auth.users(id)`            | `id`                              |
+| `id`               | `uuid`        | 主键，项目自主管理 UUID            | `id`                              |
 | `username`         | `text`        | 已由 `0014` 增加，当前可空，未声明唯一 | `username`                        |
 | `email`            | `text`        | 已由 `0014` 增加，当前可空，未声明唯一 | `email`                           |
 | `display_name`     | `text`        | `not null default ''`                  | `displayName`                     |
@@ -388,9 +388,9 @@ src/
 2. 密码哈希、验证码事务、微信身份绑定都属于认证敏感数据，应具备更严格的权限和生命周期控制。
 3. `auth_accounts` 可统一承接 `username`、`phone`、状态、注册来源与登录时间等“认证主语义”。
 
-#### 7.2.5 数据库迁移脚本调整建议
+#### 7.2.5 数据库初始化脚本调整建议
 
-建议在 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/migrations` 中新增以下迁移：
+建议在 `/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/db-schema/initialization` 中新增以下迁移：
 
 1. `0015_core_auth_accounts.sql`
    - 创建 `public.auth_accounts`
@@ -1392,7 +1392,7 @@ AUTH_LOGIN_ENTRY_URL=https://auth.zhiqiranai.com/login
 
 #### 17.1.2 本地数据库与共享表准备
 
-1. 按项目规则，运行态数据库优先使用 CloudBase PostgreSQL，不回退到本地 PostgreSQL 直连。
+1. 运行态数据库统一使用阿里云 RDS PostgreSQL；当前未购买实例，联调要求留待后续验证。
 2. 在统一认证中心联调前，必须确认以下共享认证基础设施已存在：
    - `auth_accounts`
    - `auth_password_credentials`
@@ -1402,9 +1402,9 @@ AUTH_LOGIN_ENTRY_URL=https://auth.zhiqiranai.com/login
    - `sso_authorization_codes`
    - `sso_refresh_tokens`
 3. 统一认证中心应先执行认证基础设施迁移与客户端初始化脚本：
-   - `pnpm auth:migrate:cloudbase:sso-foundation`
+   - `pnpm db:init --env-file ../../.env.local --execute`
    - `pnpm auth:seed:oauth-clients`
-4. 若联调仅验证 OAuth 跳转与 AI 域会话建立，可先使用演示账号完成最小闭环；若验证注册、手机号密码登录、短信验证码、微信扫码，则必须先确保 CloudBase 表结构与初始化数据齐备。
+4. 若联调仅验证 OAuth 跳转与 AI 域会话建立，可先使用演示账号完成最小闭环；若验证注册、手机号密码登录、短信验证码、微信扫码，则必须先确保 RDS PostgreSQL 表结构与初始化数据齐备。
 
 #### 17.1.3 本地服务启动顺序
 
@@ -1521,7 +1521,7 @@ pnpm dev
 4. 回跳被拒绝：
    - 检查 `AUTH_ALLOWED_RETURN_TO_ORIGINS` 是否包含本地带端口地址
 5. 注册或短信接口异常：
-   - 检查 CloudBase 表结构是否已补齐
+   - 检查 RDS PostgreSQL 表结构是否已补齐
    - 检查短信配置是否为空或被限流
 
 ### 17.2 线上联调检查清单
@@ -1539,7 +1539,7 @@ pnpm dev
    - `wen.zhiqiran.ai`
      均已完成 DNS 指向与 HTTPS 证书部署。
 2. 统一认证中心客户端注册表中必须预先登记所有正式环境、预发环境、灰度环境 `redirect_uri` 与 `post_logout_redirect_uri`。
-3. CloudBase PostgreSQL 中认证域表结构、索引、初始化客户端记录、权限策略均已完成部署。
+3. 阿里云 RDS PostgreSQL 中认证域表结构、索引、初始化客户端记录、权限策略均已完成部署。
 4. 阿里云短信服务与微信开放平台正式配置已在服务端环境变量中注入，且密钥不暴露给前端。
 5. 日志、审计、告警、回滚方案已准备完毕。
 

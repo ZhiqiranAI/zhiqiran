@@ -1,5 +1,7 @@
 # ZhiqiranAI 统一开发规范
 
+> 2026-10-21 数据库基线：统一使用阿里云 RDS PostgreSQL，开发阶段从新库初始化，不登记迁移历史。当前仅调整代码与文档，未购买实例；下述真实数据库测试和产品验收属于后续工作。配置见仓库 `docs/阿里云RDS-PostgreSQL环境配置指南.md`。
+
 ## 1. 文档目标
 
 本文件用于沉淀知其然全项目可跨业务线复用的通用技术方案，作为 `www`、`zhiqishu`、`zhiqiwen` 及后续新业务线的统一开发执行依据。
@@ -226,39 +228,32 @@ apps/api/
 
 ### 6.1 数据底座标准
 
-关系型数据库统一采用 PostgreSQL 兼容能力，支持以下双部署选项：
+关系型数据库统一使用阿里云 RDS PostgreSQL，部署规范如下：
 
-- `Aliyun PostgreSQL`
-- `CloudBase PostgreSQL`
+- `阿里云 RDS PostgreSQL`
 
 约束要求：
 
 1. 业务层只依赖 PostgreSQL 通用能力，如 `UUID`、`JSONB`、`TIMESTAMPTZ`、索引和标准事务。
 2. 仓储接口、SQL 语义、迁移脚本和分页规则不得绑定单一厂商专属能力。
-3. 数据库切换只能发生在配置层和连接层，业务代码和文档口径保持不变。
+3. 数据库统一配置为阿里云 RDS PostgreSQL，仓储保持通用 SQL 语义。
 
 ### 6.2 统一配置口径
 
 数据库配置默认采用以下变量：
 
-说明：以下 `DATABASE_URL` / `DIRECT_DATABASE_URL` 表示 PostgreSQL 兼容连接串，适用于共享仓储、仓库内迁移 CLI 与直连 PostgreSQL 的工具链；如果采用 CloudBase PostgreSQL SDK，则应使用独立的 `PLATFORM_*` / CloudBase 官方鉴权参数，不把这两套口径混用。
+关系型数据统一通过服务端 `DATABASE_URL` 访问阿里云 RDS PostgreSQL；初始化工具使用 `DIRECT_DATABASE_URL`，不使用公开数据库密钥或数据库 SDK。
 
 | 配置项 | 说明 |
 | --- | --- |
-| `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST` | 数据库地址 |
-| `DB_PORT` | 数据库端口 |
-| `DB_NAME` | 逻辑库名 |
-| `DB_USER` | 连接账号 |
-| `DB_PASSWORD` | 连接密码 |
+| `DB_PROVIDER` | `aliyun_pg` |
 | `DB_SSL_MODE` | SSL 模式 |
-| `DB_SCHEMA` | 默认 schema |
 | `DATABASE_URL` | 标准应用连接串 |
-| `DIRECT_DATABASE_URL` | 管理态或迁移直连连接串 |
+| `DIRECT_DATABASE_URL` | 独立初始化账号连接串 |
 
 约束要求：
 
-1. 根仓库与共享迁移脚本统一使用 `DATABASE_URL` / `DIRECT_DATABASE_URL`。
+1. 根仓库与共享初始化SQL统一使用 `DATABASE_URL` / `DIRECT_DATABASE_URL`。
 2. 应用代码不直接解析厂商专属环境变量作为数据库真相源。
 3. 正式环境必须显式配置 SSL 策略。
 
@@ -310,23 +305,18 @@ session -> messages -> responses -> response_blocks
 3. 公开分享资源必须使用受控 URL 或受控分发域名，不得直接暴露管理地址。
 4. 上传成功后必须记录 `ownerType`、`ownerId`、`bizModule` 等资产归属信息。
 
-### 6.6 迁移发布规范
+### 6.6 开发阶段初始化规范
 
-数据库迁移统一通过 `@zhiqiran/db-schema` 执行。
-
-推荐命令：
+共享结构放在 `@zhiqiran/db-schema/initialization`，业务 SQL 由 `apps/api` 持有。API 初始化工具先执行共享 SQL，再执行所选业务 SQL。
 
 ```bash
-pnpm db-schema:migrations:status
-pnpm db-schema:migrations:apply -- --dry-run
-pnpm db-schema:migrations:apply
+# 从当前域根目录执行，不连接数据库
+pnpm --dir apps/api db:init --plan
+# 购买 RDS 并配置根环境文件后再执行
+pnpm --dir apps/api db:init --env-file ../../.env.local --execute
 ```
 
-约束要求：
-
-1. 发版前必须先执行 `--dry-run`。
-2. 多业务工程共享同一底座时，必须保持统一迁移命名空间与迁移入口。
-3. 不允许各业务工程私自维护一套与共享迁移体系割裂的正式环境迁移流程。
+不转移旧数据，不创建迁移记录表，不登记文件执行历史。结构变更同步维护初始化 SQL 和仓储；未来上线后的数据库演进流程另行制定。Web 启动不自动执行 DDL。
 
 ---
 
@@ -584,21 +574,14 @@ pnpm db-schema:migrations:apply
 ```bash
 pnpm check
 pnpm test
-pnpm db-schema:migrations:apply -- --dry-run
 pnpm build
 ```
 
-正式环境发布前后建议执行：
-
-```bash
-pnpm db-schema:migrations:status
-pnpm db-schema:migrations:apply
-pnpm db-schema:migrations:status
-```
+当前未购买 RDS，数据库运行与权限验证不属于本次代码文档调整；后续购买实例后再验证。
 
 约束要求：
 
-1. 任何数据库变更上线前都必须先做 dry-run。
+1. 显式初始化前先检查 `--plan`，该输出仅列文件，不代表 SQL 已在数据库中验证。
 2. 发布前至少完成代码检查、测试和构建。
 3. 灰度与正式发布必须具备回滚预案。
 
@@ -671,7 +654,7 @@ pnpm db-schema:migrations:status
 1. `pnpm check`
 2. `pnpm test`
 3. `pnpm build`
-4. 数据库迁移 dry-run
+4. 数据库初始化 dry-run
 5. 关键权限与越权路径验证
 6. 关键 SSE / JSON 协议联调验证
 
@@ -684,7 +667,7 @@ pnpm db-schema:migrations:status
 1. `TanStack Start + TanStack Router + Nitro + Vite` 的统一 Web / SSR 基线
 2. `apps/api + zhiqiran-shared + 独立业务工程` 的总体架构模式
 3. `@zhiqiran/*` 共享包优先复用的技术组织方式
-4. `Aliyun PostgreSQL / CloudBase PostgreSQL` 双选项下的 PostgreSQL 兼容数据底座规范
+4. `阿里云 RDS PostgreSQL` 统一部署下的 PostgreSQL 兼容数据底座规范
 5. `auth.zhiqiran.ai` 统一认证中心与多子域 SSO 方案
 6. `schemas/service/repository` 的模块分层实现模式
 7. 统一 JSON 包络、统一 SSE 输出、统一异常与统一审计的接口标准

@@ -1,0 +1,2 @@
+# Preserve original whitespace in archived execution evidence.
+docs/history/database-migration-refactor-plan.md -whitespace

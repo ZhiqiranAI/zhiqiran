@@ -1,32 +1,15 @@
 # @zhiqiran/db-schema
 
-shared 层数据库 schema、迁移与种子数据入口。
-
-## 常用命令
+维护阿里云 RDS PostgreSQL 的开发阶段初始化 SQL 和种子数据。当前没有已上线数据，不读取旧环境，不创建迁移历史表。
 
 ```bash
-pnpm --filter @zhiqiran/db-schema migrations:status -- --dry-run
-pnpm --filter @zhiqiran/db-schema migrations:apply -- --database-url "$DATABASE_URL"
+pnpm --filter @zhiqiran/db-schema db:init --plan
+# 从仓库根目录提供绝对 env 路径；只有显式 execute 才连接
+pnpm --filter @zhiqiran/db-schema db:init --env-file /absolute/path/to/.env.local --execute
 ```
 
-也可以直接通过 `DATABASE_URL` 配合包脚本执行默认迁移目录中的 SQL 文件。
+`initialization/` 按文件名排序，单次事务执行。工具不登记文件历史，也不自动跳过已执行文件；只适用于新建开发数据库。文件中的 IF NOT EXISTS 不代表升级现有数据结构的保证。不提供隐式清空命令。
 
-## AI Command Idempotency Scope Migration
+业务 SQL 由各域 API 追加；xyz API 额外初始化认证审计表。幂等键最终主键为 `(scope, idempotency_key)`。
 
-`0012_ai_command_idempotency_scope_pk.sql` 将 `public.ai_command_idempotency_keys` 的唯一性语义从单列 `idempotency_key` 升级为复合主键 `(scope, idempotency_key)`：
-
-- 删除旧的单列主键约束
-- 新增 `(scope, idempotency_key)` 主键
-- 新增 `idx_ai_command_idempotency_keys_scope_expires_at`
-
-应用这条 migration 后：
-
-- 相同 `idempotencyKey` 可以在不同 `scope` 下并存
-- `scope` 成为真正的幂等隔离维度
-- 上层 `@zhiqiran/db` repository 与 `@zhiqiran/ai-command-gateway` 的 DB-backed store 才能与 schema 语义保持一致
-
-## 上线注意事项
-
-- 先执行 `migrations:status` 确认 `0012_ai_command_idempotency_scope_pk.sql` 处于 pending
-- 再执行 `migrations:apply` 把新主键语义落库
-- 若线上已经存在依赖“全局唯一 idempotencyKey”假设的调用方，需要在切换前确认其 `scope` 传递策略
+后续连接和配置见[环境指南](../../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。真实 RDS 初始化、连接、业务和权限验证均未执行。

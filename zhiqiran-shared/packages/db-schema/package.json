@@ -8,20 +8,25 @@
   "exports": {
     ".": "./index.ts",
     "./manifest": "./manifest.ts",
-    "./scripts/apply-migrations": "./scripts/apply-migrations.ts",
-    "./scripts/status-migrations": "./scripts/status-migrations.ts"
+    "./scripts/initialize": "./scripts/initialize.ts"
   },
-  "files": ["index.ts", "manifest.ts", "migrations", "scripts", "seed"],
+  "files": [
+    "index.ts",
+    "manifest.ts",
+    "initialization",
+    "scripts",
+    "seed"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc --noEmit --rootDir ../../.. -p tsconfig.json",
     "test": "vitest run --passWithNoTests",
-    "migrations:apply": "tsx scripts/apply-migrations.ts",
-    "migrations:status": "tsx scripts/status-migrations.ts",
-    "clean": "rm -rf dist coverage"
+    "clean": "rm -rf dist coverage",
+    "db:init": "tsx scripts/initialize.ts"
   },
   "dependencies": {
-    "postgres": "^3.4.9"
+    "postgres": "^3.4.9",
+    "@zhiqiran/platform": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^24.13.1",

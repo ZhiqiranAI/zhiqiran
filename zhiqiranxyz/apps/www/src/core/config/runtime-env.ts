@@ -13,10 +13,6 @@ export interface WwwRuntimeEnv {
   readonly authRegisterUrl: string;
   readonly authForgotPasswordUrl: string;
   readonly storageBucket: string;
-  readonly dbProvider: string | null;
-  readonly platformEnvId: string | null;
-  readonly platformRegion: string | null;
-  readonly platformPublishableKey: string | null;
   readonly skillApiBaseUrl: string | null;
 }
 
@@ -70,11 +66,5 @@ export const runtimeEnv: WwwRuntimeEnv = {
   ),
   storageBucket:
     import.meta.env.VITE_STORAGE_BUCKET?.trim() || "readabook-source-files",
-  dbProvider: normalizeOptional(import.meta.env.VITE_DB_PROVIDER),
-  platformEnvId: normalizeOptional(import.meta.env.VITE_PLATFORM_ENV_ID),
-  platformRegion: normalizeOptional(import.meta.env.VITE_PLATFORM_REGION),
-  platformPublishableKey: normalizeOptional(
-    import.meta.env.VITE_PLATFORM_PUBLISHABLE_KEY,
-  ),
   skillApiBaseUrl: normalizeOptional(import.meta.env.VITE_SKILL_API_BASE_URL),
 };

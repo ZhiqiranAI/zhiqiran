@@ -28,5 +28,5 @@ const lessonScopedStore = createDbIdempotencyStore({
 
 ## 注意事项
 
-- 该语义依赖 `@zhiqiran/db-schema` 的 `0012_ai_command_idempotency_scope_pk.sql`
+- 该语义由 `@zhiqiran/db-schema/initialization/0011_ai_command_idempotency.sql` 在新库直接定义，不依赖增量迁移或执行历史表
 - 若线上数据库尚未执行这条 migration，不能假设不同 `scope` 下的同名幂等键可并存

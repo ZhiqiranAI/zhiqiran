@@ -1,5 +1,7 @@
 # AI 指令治理迁移整改执行方案
 
+> 2026-10-21 数据库口径更新：以下历史整改记录保留原始文件名和当时结果。当前平台处于开发阶段，统一使用阿里云 RDS PostgreSQL 新库；幂等复合主键由 `zhiqiran-shared/packages/db-schema/initialization/0011_ai_command_idempotency.sql` 直接定义，不执行旧库增量迁移，不登记迁移历史。本次未购买或验证 RDS。
+
 ## 1. 文档目的
 
 本文档基于以下两项输入形成：
@@ -284,7 +286,7 @@
 - `@zhiqiran/ai-command-gateway` 的 `createDbIdempotencyStore({ scope })` 已按作用域执行 `remember / forget / hydrate / purgeExpired`
 - 已补充 repository 与 store 的 scope 隔离回归测试，确保相同 `idempotencyKey` 可在不同 `scope` 下并存
 - 已补充 `@zhiqiran/db`、`@zhiqiran/ai-command-gateway`、`@zhiqiran/db-schema` 的 README / 迁移说明
-- 上线前需实际执行 `@zhiqiran/db-schema` 中的 `0012_ai_command_idempotency_scope_pk.sql`，否则线上库仍停留在旧语义
+- 后续购买RDS后，在新库按当前初始化定义创建复合主键；旧增量文件不再作为执行入口
 
 ## 5. 推荐执行顺序
 
@@ -392,7 +394,7 @@
 - 本阶段收口期间，已额外完成 `DB idempotency scope` 语义升级：将 `scope` 从查询标签升级为真正隔离维度
 - 对应 schema 变更为 `public.ai_command_idempotency_keys` 使用复合主键 `(scope, idempotency_key)`，增量 migration 为 `0012_ai_command_idempotency_scope_pk.sql`
 - `@zhiqiran/db` repository、`@zhiqiran/ai-command-gateway` 的 `createDbIdempotencyStore({ scope })`、相关 README 与回归测试均已同步对齐
-- 线上环境需在迁移切换前实际执行 `0012_ai_command_idempotency_scope_pk.sql`，否则数据库仍保留旧语义
+- 当前无线上数据库；后续在RDS新库使用当前初始化定义，真实数据库效果尚未验证
 
 ## 7. 旧仓移除前置条件
 
@@ -418,5 +420,5 @@
 
 **附注**
 
-- 若最终移除旧仓前包含 DB-backed 幂等链路上线，需确认生产环境已应用 `0012_ai_command_idempotency_scope_pk.sql`
+- 若后续启用 DB-backed 幂等链路，需确认RDS新库具有 `(scope, idempotency_key)` 复合主键；该验证不属于本次静态调整
 - 只有在数据库主键语义、repository、store 与文档说明全部一致后，`scope` 维度隔离才视为真正完成闭环

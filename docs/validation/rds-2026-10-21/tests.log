@@ -1,0 +1,38 @@
+zhiqiran-shared
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiran-shared
+
+
+ Test Files  20 passed (20)
+      Tests  57 passed (57)
+   Start at  23:24:30
+   Duration  491ms (transform 924ms, setup 0ms, import 1.26s, tests 668ms, environment 1ms)
+
+
+exit=0
+
+zhiqiranxyz/apps/api
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/api
+
+
+ Test Files  7 passed (7)
+      Tests  19 passed (19)
+   Start at  23:24:30
+   Duration  206ms (transform 360ms, setup 61ms, import 231ms, tests 374ms, environment 0ms)
+
+
+exit=0
+
+zhiqiranxyz/apps/www
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www
+
+
+ Test Files  10 passed (10)
+      Tests  19 passed (19)
+   Start at  23:24:31
+   Duration  1.29s (transform 566ms, setup 1.62s, import 1.42s, tests 291ms, environment 6.70s)
+
+
+exit=0

@@ -199,7 +199,7 @@ apps/api/
 说明：
 
 1. 认证统一接入知其然自主认证体系，不依赖厂商专属用户体系 SDK。
-2. 数据层统一依赖 PostgreSQL 兼容能力，通过配置切换 `Aliyun PostgreSQL` 或 `CloudBase PostgreSQL`。
+2. 数据层统一依赖 PostgreSQL 兼容能力，通过配置切换 `阿里云 RDS PostgreSQL`。
 3. 对象存储能力通过上传与导出模块的统一适配层接入，不在 API 工程文档中写死单一云厂商依赖。
 
 共享层职责进一步冻结如下：

@@ -4,25 +4,18 @@
 
 冻结知其数正式版的数据边界、表归属、对象存储目录与迁移顺序，作为 P1-05 的唯一口径。
 
-关系型数据库统一采用 PostgreSQL 兼容能力，支持以下两种部署选项：
+关系型数据库统一采用 PostgreSQL 兼容能力，统一使用以下部署方案：
 
 | 选项                   | 说明                   | 使用要求                               |
 | ---------------------- | ---------------------- | -------------------------------------- |
-| `Aliyun PostgreSQL`    | 自主管理或云数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
-| `CloudBase PostgreSQL` | 托管型 PostgreSQL 实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
+| `阿里云 RDS PostgreSQL`    | 阿里云托管数据库实例 | 与共享仓储、迁移脚本和索引口径保持一致 |
 
 统一配置项如下：
 
 | 配置项        | 说明                          |
 | ------------- | ----------------------------- |
-| `DB_PROVIDER` | `aliyun_pg` 或 `cloudbase_pg` |
-| `DB_HOST`     | 数据库地址                    |
-| `DB_PORT`     | 数据库端口                    |
-| `DB_NAME`     | 逻辑库名                      |
-| `DB_USER`     | 连接账号                      |
-| `DB_PASSWORD` | 连接密码                      |
-| `DB_SSL_MODE` | SSL 模式，如 `require`        |
-| `DB_SCHEMA`   | 默认 schema，通常为 `public`  |
+| `DB_PROVIDER` | `aliyun_pg` |
+| `DB_SSL_MODE` | SSL 模式，RDS 使用 `verify-full`        |
 
 本文仅定义逻辑模型、索引口径与对象存储目录，不绑定具体云厂商实现。
 
@@ -103,7 +96,7 @@
 | `html-exports/`     | HTML 导出产物          | 按分享与导出策略保留 |
 | `temp/`             | 中间文件、临时渲染产物 | 开启自动回收         |
 
-## 7. 迁移顺序冻结
+## 7. 初始化顺序冻结
 
 1. 先准备共享表接入能力与连接串。
 2. 再创建 `zhiqishu_sessions`、`zhiqishu_messages`、`zhiqishu_responses`、`zhiqishu_response_blocks`。
@@ -125,4 +118,4 @@
 
 - 共享表与业务表边界已冻结。
 - block 类型与对象存储目录已冻结。
-- 第二阶段可直接开始编写 `apps/api/migrations/apps/zhiqishu` 下的业务迁移脚本。
+- 第二阶段可直接开始编写 `apps/api/initialization/apps/zhiqishu` 下的业务初始化SQL。

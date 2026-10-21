@@ -15,11 +15,7 @@
     "typecheck": "tsc --noEmit",
     "check": "prettier --check . && pnpm lint && pnpm typecheck",
     "format": "prettier --write . && eslint --fix",
-    "db:migrations": "pnpm db:migrations:status -- --scope all",
-    "db:migrations:status": "tsx scripts/migrations/status.ts",
-    "db:migrations:apply": "tsx scripts/migrations/apply.ts",
-    "db:migrations:compensate": "tsx scripts/migrations/compensate.ts",
-    "db:migrations:drill": "tsx scripts/migrations/drill.ts"
+    "db:init": "tsx scripts/db/initialize.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "latest",

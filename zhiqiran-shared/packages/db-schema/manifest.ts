@@ -18,7 +18,6 @@ export const SHARED_SCHEMA_TABLES = [
   "public.ai_command_idempotency_keys",
   "public.background_jobs",
   "public.export_products",
-  "public.platform_cloudbase_pg_sdk_checks",
 ] as const;
 
 export const SHARED_SCHEMA_RLS_TARGETS = [
@@ -32,8 +31,11 @@ export const SHARED_SCHEMA_RLS_TARGETS = [
 ] as const;
 
 export const SHARED_DB_ENV_KEYS = [
+  "DB_PROVIDER",
   "DATABASE_URL",
   "DIRECT_DATABASE_URL",
+  "DB_SSL_MODE",
+  "DB_SSL_CA_FILE",
   "DB_POOL_MAX",
   "DB_IDLE_TIMEOUT_MS",
   "DB_CONNECT_TIMEOUT_MS",

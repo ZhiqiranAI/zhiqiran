@@ -6,13 +6,7 @@ const scriptsDir = path.dirname(currentFilePath);
 
 export const workspaceRoot = path.resolve(scriptsDir, "..");
 
-const migrationScripts = [
-  "migrations",
-  "migrations:status",
-  "migrations:apply",
-  "migrations:compensate",
-  "migrations:drill",
-];
+const databaseScripts = []; // Database initialization belongs to apps/api.
 
 export const appTargets = {
   api: {
@@ -41,7 +35,7 @@ export const appTargets = {
       "node_modules/.nitro",
       "node_modules/.vite",
     ],
-    allowedScripts: new Set(migrationScripts),
+    allowedScripts: new Set(databaseScripts),
   },
   www: {
     key: "www",
@@ -69,7 +63,7 @@ export const appTargets = {
       "node_modules/.nitro",
       "node_modules/.vite",
     ],
-    allowedScripts: new Set(migrationScripts),
+    allowedScripts: new Set(databaseScripts),
   },
 };
 
