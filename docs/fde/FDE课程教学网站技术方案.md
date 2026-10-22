@@ -1,6 +1,6 @@
 # FDE课程教学网站技术方案
 
-> 文档版本：1.4｜制定日期：2026-10-19｜复核日期：2026-10-22\
+> 文档版本：1.5｜制定日期：2026-10-19｜复核日期：2026-10-22\
 > 需求基线：[FDE课程教学网站PRD v1.3](./FDE课程教学网站PRD.md)\
 > 开发目录：`/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/fde`\
 > 配套文件：[开发实施计划](./FDE课程教学网站开发实施计划.md)\
@@ -10,9 +10,11 @@
 
 > 2026-10-22 存储与文档基线：本目录的PRD、技术方案和开发实施计划是FDE的现行依据，不再同步仓库外副本。受限文件统一使用阿里云OSS私有存储，服务端通过RAM身份取流；现已补齐共享OSS适配器、xyz模板/服务端加载和本地模拟检查；FDE业务接入仍待实现，不创建云资源、不执行云环境验收。RDS新库初始化且不登记迁移历史的约束继续有效。
 
+> 2026-10-22 自动部署基线：采用**云效基础版 + ACR个人版 + SAE + RDS PostgreSQL + OSS**。GitHub发布分支更新后，由云效Flow执行检查、镜像构建和SAE发布，Web镜像同时承载SSR与同源后端接口；团队不承担ECS主机运维。本次仅同步设计与实施任务，未创建云资源、未配置GitHub Webhook或云效流水线、未执行真实部署；云环境验收均为 **NOT_RUN**。
+
 ## 一 方案结论与范围
 
-在现有 zhiqiran pnpm Workspace 中新增 `@zhiqiranxyz/fde` 应用，沿用 **TanStack Start + React + TypeScript + Vite + Nitro** 工程方式。FDE提供服务端渲染页面、同源业务接口和独立后台作业进程，身份认证接入现有统一认证中心，业务数据使用阿里云 RDS PostgreSQL；文件统一使用阿里云对象存储OSS的专用私有桶，通过FDE服务端适配层管理。
+在现有 zhiqiran pnpm Workspace 中新增 `@zhiqiranxyz/fde` 应用，沿用 **TanStack Start + React + TypeScript + Vite + Nitro** 工程方式。FDE提供服务端渲染页面、同源业务接口和独立后台作业进程，身份认证接入现有统一认证中心，业务数据使用阿里云 RDS PostgreSQL；文件统一使用阿里云对象存储OSS的专用私有桶，通过FDE服务端适配层管理。部署采用SAE托管容器，GitHub持续交付链路采用云效基础版和ACR个人版，具体流程见第十二章。
 
 讲义、审批、目录编排和内容发布的业务逻辑、数据库初始化、脚本及测试均放在 `apps/fde`。仓库外层仅做必要的锁文件、CI、认证回跳和部署登记；不把FDE业务塞入现有 `apps/www`、`apps/api`，不新增另一套认证中心或独立后端框架。
 
@@ -44,7 +46,7 @@
 | 存储与导出 | [存储描述](../../zhiqiran-shared/packages/platform/storage.ts)、[上传票据转出](../../zhiqiran-shared/packages/upload/storage-upload.ts)、[PDF描述器](../../zhiqiran-shared/packages/export/pdf.ts) | 只复用内部字段/描述契约；复用新增共享OSS服务端适配器，不向浏览器返回共享票据中的token或signedUrl；FDE鉴权取流网关及真实导出待实现 |
 | 样式与测试 | [www样式](../../zhiqiranxyz/apps/www/src/styles.css)、[Vitest配置](../../zhiqiranxyz/apps/www/vitest.config.ts) | 复用CSS变量、React及lucide方式，按课堂可读性另制版式；沿用Vitest和Testing Library |
 | 测试发现范围 | [xyz聚合测试配置](../../zhiqiranxyz/vitest.config.ts)默认Node环境且只扫描`src`中的测试，www配置默认jsdom | FDE单独划分Node策略测试、jsdom界面测试、云环境集成与Playwright；显式覆盖`src`及`tests`，不能照抄后漏跑或把集成测试放在jsdom |
-| CI与部署 | [现有根CI](../../.github/workflows/ci.yml)、[根任务分发](../../scripts/workspace-task-targets.mjs)、[根Dockerfile](../../Dockerfile) | 根任务可递归进入xyz；现有根CI路径过滤不足以覆盖FDE改动；根Dockerfile是另一应用的静态SPA部署，FDE需单独的Nitro服务容器 |
+| CI与部署 | [现有根CI](../../.github/workflows/ci.yml)、[根任务分发](../../scripts/workspace-task-targets.mjs)、[根Dockerfile](../../Dockerfile) | 根任务可递归进入xyz；现有根CI路径过滤不足以覆盖FDE改动；根Dockerfile是另一应用的静态SPA部署，FDE需单独的Nitro服务容器；新增云效Flow发布到SAE，GitHub现有根CI不自动代表FDE交付已覆盖 |
 
 现有www中有演示身份降级和可关闭登录控制的入口，FDE不得沿用到受限业务。现有共享包部分服务端入口使用`next/headers`，FDE只复用已确认适用于Start的请求转发、配置及关系数据库入口，不为导入这些入口引入Next.js运行时。
 
@@ -66,7 +68,7 @@ Markdown解析采用unified/remark/rehype及HTML白名单清理；禁用执行�
 zhiqiranxyz/apps/fde/
   package.json / vite.config.ts / tsconfig.json / tsr.config.json
   vitest.config.ts / vitest.integration.config.ts / playwright.config.ts
-  tsconfig.node.json / tsconfig.test.json / Dockerfile / .env.example
+  tsconfig.node.json / tsconfig.test.json / Dockerfile / Dockerfile.worker / Dockerfile.converter / .env.example
   src/
     routes/                 页面、Server Routes；只调用业务服务
     features/               learner / teacher / manage / presentation
@@ -83,27 +85,28 @@ zhiqiranxyz/apps/fde/
       audit/                requestId、幂等操作、审计
     shared/                 页面布局与无业务权限的展示组件
   db/initialization/            fde_表、索引、约束、数据库函数、权限
-  scripts/                  初始化、导入、作业进程、验证
+  scripts/                  初始化、导入、作业进程、验证、变更影响分析及发布检查
+  deploy/                   SAE部署参数模板、Flow配置导出与部署清单；不含密钥
   tests/                    policy / integration / e2e / fixtures
   docs/                     运行手册、接口契约、验收证据
 ```
 
 ```mermaid
 flowchart LR
-  B[师生与管理浏览器] --> N[FDE TanStack Start / Nitro]
+  B[师生与管理浏览器] --> N[SAE Web / TanStack Start / Nitro SSR与API]
   N --> A[现有统一认证中心]
   N --> P[AccessService与分角色DTO]
   P --> D[阿里云 RDS PostgreSQL / fde_数据与事务函数]
   N --> G[下载网关]
   G --> P
   G --> S[阿里云OSS专用私有桶]
-  W[FDE后台作业进程] --> D
+  W[SAE独立Worker / 后台作业进程] --> D
   W --> S
 ```
 
 FDE的页面、业务接口与下载位于同一Origin。建议部署为独立子域`fde.zhiqiran.xyz`，该域名属于待配置项；本地开发端口建议3030，实施前检查占用。页面启用SSR，业务跳转沿用TanStack Router，课堂翻页保留本地交互，不采用静态SPA容器承载受限内容。
 
-后台作业与Web使用同一FDE代码库、分别启动。数据库任务表负责任务领取、租约、重试及幂等，不在页面请求中运行Chromium或整包生成。生产临时盘不作为唯一持久存储，源文件及完成产物进入私有存储。
+后台作业与Web使用同一FDE代码库，在独立SAE应用中分别启动和扩缩容。有限时任务可按实现需要使用SAE Job，作业领取仍由RDS任务表统一控制；常驻Worker不随Web缩容为零而停摆。数据库任务表负责任务领取、租约、重试及幂等，不在页面请求中运行Chromium或整包生成。生产临时盘不作为唯一持久存储，源文件及完成产物进入私有存储。
 
 ## 四 身份、权限及讲义隔离
 
@@ -234,7 +237,7 @@ OSS存储采用专用私有Bucket，Bucket ACL为`private`，Object ACL继承私
 
 共享适配器已位于`zhiqiran-shared/packages/platform/oss-node.ts`，SSR经`@zhiqiran/platform/oss`使用，Node Worker经`node-entry`使用；采用固定版本`ali-oss@6.23.0`与`@alicloud/credentials@2.4.5`，根及components锁文件同步。FDE在`server/platform`接入该适配器并承担业务授权，当前仅完成共享层与本地模拟测试。接口至少包括`putObject`、`headObject`、`getObjectStream`、`deleteObject`和分片中止；业务层只保存`storage_provider=aliyun_oss`、Bucket、对象键、SHA-256及大小，不保存签名URL。共享票据描述器不用于OSS业务接入；适配器存在不代表FDE网关或真实OSS已经验收。
 
-Web及可信作业调度进程优先通过ECS实例RAM角色取得并自动刷新STS凭据，均不向浏览器发放OSS凭据。Web按所需前缀授予读取和受控上传权限，作业身份按输入/输出范围授权，删除权限仅交给执行引用重检的回收身份；不直接使用全量OSS管理权限。角色及临时凭据接入参考[OSS Node.js凭据配置](https://help.aliyun.com/en/oss/node-js-configure-access-credentials)。作业委托仍按任务记录限制输入与用途；PDF/DOCX转换容器只接收已核准的本地输入，不获得OSS凭据或实例元数据访问能力。
+Web及可信作业调度进程使用独立、最小权限的服务身份和可刷新的STS凭据，均不向浏览器发放OSS凭据。SAE生产身份来源及刷新适配须在FDE-004完成；现有共享适配器的ECS实例角色模式不能直接视为SAE工作负载身份已接入。Web按所需前缀授予读取和受控上传权限，作业身份按输入/输出范围授权，删除权限仅交给执行引用重检的回收身份；不直接使用全量OSS管理权限。角色及临时凭据接入参考[OSS Node.js凭据配置](https://help.aliyun.com/en/oss/node-js-configure-access-credentials)。作业委托仍按任务记录限制输入与用途；PDF/DOCX转换容器只接收已核准的本地输入，不获得OSS凭据或实例元数据访问能力。
 
 上传先经过FDE管理接口校验身份、用途、MIME和大小，再由服务器写OSS；首版不提供浏览器直传、下载签名URL或302跳转。Node SDK读取私有对象的流经同源下载网关返回，HEAD与单Range也先执行AccessService，再取对象元数据或范围流；取消请求同步关闭上游流。实现依据[OSS Node.js流式下载](https://help.aliyun.com/zh/oss/developer-reference/streaming-download-2)。RAM鉴权不替代课程下载审批。
 
@@ -356,33 +359,45 @@ OSS对象按`staging/`、`objects/`和`derived/`分区。上传/转换先写准�
 
 ### 12.1 配置和接入
 
-阿里云部署基线采用ECS上的独立Web与Worker容器，必要时置于HTTPS反向代理之后；RDS、OSS与ECS优先同地域，条件允许时使用私网连接。首版可同机部署但分别限制CPU、内存及临时盘，并为后续拆机保留配置边界。ECS与Docker部署能力见[官方部署说明](https://help.aliyun.com/zh/ecs/user-guide/deploy-applications)。OSS只保存对象，不能承担Nitro SSR、鉴权和后台作业。Web容器沿用仓库Node 22基线，安装依赖用根`pnpm-lock.yaml`，构建FDE及依赖包；运行`.output/server/index.mjs`。作业容器使用同一应用源码，安装固定Poppler依赖、按锁定Playwright版本安装匹配浏览器及中文字体，持久任务状态在数据库。不得复用根Dockerfile的Nginx静态SPA入口。
+部署基线固定为**云效基础版 + ACR个人版 + SAE + RDS PostgreSQL + OSS**。代码保留在GitHub，Flow负责检查、构建镜像并发布SAE；采用云效公共构建集群和基础版可视化编排配合仓库脚本，不依赖高级版私有构建集群或YAML template能力。SAE托管运行实例与应用生命周期，团队维护代码、镜像、配置和发布策略，无需运维ECS操作系统。接入依据：[云效构建镜像并部署SAE](https://help.aliyun.com/zh/sae/build-images-and-deploy-sae-applications-using-alibaba-cloud-devops-flow)。
+
+Web为独立SAE应用，一个镜像同时承载TanStack Start/Nitro SSR、同源Server Routes和下载网关，保持同一Origin与代码版本，不拆出另一套FDE后端框架。Web镜像沿用Node 22及根`packageManager`固定的pnpm版本，从Git根按`pnpm-lock.yaml`冻结安装并构建FDE及依赖包，启动`.output/server/index.mjs`；不能复用根Dockerfile的Nginx静态SPA入口。监听地址/端口、HTTPS域名、就绪/存活探针、优雅终止和资源上下限由SAE部署参数明确登记，实际费用按应用类型及配置核对。
+
+Worker为独立SAE应用，与Web采用同一源码SHA和兼容的作业契约，单独构建镜像、配置资源和更新。转换器使用独立隔离任务/容器，固定Poppler、匹配锁定Playwright的Chromium及中文字体；不假定SAE实例内存在Docker守护进程或允许特权嵌套容器。转换任务只接收核准输入，不注入RDS/OSS凭据，也不能访问元数据；FDE-025/FDE-021须实现并验证其隔离。若选用短时SAE Job，另登记触发与限时设置，不将任务表替换成Web进程内定时器。[SAE Job能力](https://help.aliyun.com/zh/sae/quick-start-with-job-tasks)。
+
+SAE、RDS和OSS优先同地域；为SAE绑定可达RDS的VPC/交换机、安全组及白名单，OSS内部endpoint仅在网络实际可达时使用。公网入口、认证中心访问、镜像拉取和必要出口分别核对网络及计费，不默认新增自管反向代理主机。OSS只持久保存对象，不承担SSR、鉴权或后台计算。
+
+首次资源准备留到FDE-004/FDE-021实施：建立云效组织与GitHub服务连接、ACR个人版私有仓库、SAE Web/Worker及必要转换任务配置、目标RDS/OSS网络和身份，登记域名、证书及环境。日常流水线仅发布到已登记目标，不创建RDS/OSS，不自动执行数据库初始化、内容导入、课程发布或下载批准。当前这些资源与服务连接均未创建或验证。
 
 | 配置组 | 配置内容与边界 |
 | --- | --- |
 | 中央认证 | 复用`AUTH_API_BASE_URL`、`AUTH_SESSION_ENDPOINT`及统一登录URL；核对认证Cookie域、Secure、SameSite、回跳Origin白名单、注销中继登记；不在FDE保管中央会话签名密钥 |
 | RDS PostgreSQL | 服务端`DB_PROVIDER=aliyun_pg`、`DATABASE_URL`、TLS/CA与连接池；初始化CLI单独配置`DIRECT_DATABASE_URL`；不使用数据库公开密钥 |
 | 新库初始化 | FDE初始化SQL留在应用目录，使用独立管理账号显式执行；不登记迁移历史，不在Web启动时自动DDL；本次没有真实RDS执行 |
-| FDE OSS | `FDE_STORAGE_PROVIDER=aliyun_oss`、专用私有Bucket、region、endpoint及固定前缀；运行时RAM角色与SDK凭据刷新；浏览器不获得对象URL/凭据，不复用www默认资源桶 |
+| FDE OSS | `FDE_STORAGE_PROVIDER=aliyun_oss`、专用私有Bucket、region、endpoint及固定前缀；SAE生产身份与STS刷新需适配验证，不能沿用ECS元数据假设；浏览器不获得对象URL/凭据，不复用www默认资源桶 |
+| 持续交付 | GitHub仓库与发布分支、Flow流水线/环境、ACR个人版仓库、SAE应用ID/地域/命名空间；部署清单绑定源码SHA、镜像tag/digest和配置版本；服务连接/密钥只在受控配置中引用 |
 | FDE运行项 | 公共Origin、端口、正文和文件限额、作业租约/重试、临时盘路径、日志保留策略；服务端项不使用`VITE_`前缀 |
 | 公开配置 | 仅站点标题、公开Origin和必要UI设置；不把数据库连接、RAM/STS凭据、对象临时URL或教师内容注入客户端 |
 
 #### 12.1.1 OSS环境配置契约
 
-以下变量已在共享OSS配置读取器和`zhiqiranxyz/.env.example`实现，现有xyz API/www经`scripts/server-env.ts`加载服务端白名单变量，空provider不启用OSS。FDE初始化时复用该加载器并明确`envDir`指向xyz根目录，开发模式从`zhiqiranxyz/.env.local`加载，构建后的Node服务通过进程环境或`node --env-file`注入；Web和Worker分别注入自身角色配置。本次不写入真实凭据。
+共享OSS读取器和`zhiqiranxyz/.env.example`已实现`ecs_ram_role`、手工`sts`两种模式，现有xyz API/www经`scripts/server-env.ts`加载服务端白名单变量，空provider不启用OSS。FDE初始化时复用开发加载器；生产由SAE按Web/Worker分别注入运行配置，真实`.env.local`不进入Git、构建上下文或镜像层。下例仅用于本地STS开发，不是已经可用的SAE生产身份配置：
 
 ```dotenv
 FDE_STORAGE_PROVIDER=aliyun_oss
 FDE_OSS_BUCKET=your-fde-private-bucket
 FDE_OSS_REGION=oss-cn-hangzhou
-# 示例endpoint，实际值以Bucket地域及服务器网络为准
-FDE_OSS_ENDPOINT=https://oss-cn-hangzhou-internal.aliyuncs.com
+FDE_OSS_ENDPOINT=https://oss-cn-hangzhou.aliyuncs.com
 FDE_OSS_ROOT_PREFIX=fde/dev/
-FDE_OSS_CREDENTIAL_MODE=ecs_ram_role
-ALIBABA_CLOUD_ECS_METADATA=fde-web-role
+FDE_OSS_CREDENTIAL_MODE=sts
+ALIBABA_CLOUD_ACCESS_KEY_ID=replace-with-sts-access-key-id
+ALIBABA_CLOUD_ACCESS_KEY_SECRET=replace-with-sts-access-key-secret
+ALIBABA_CLOUD_SECURITY_TOKEN=replace-with-sts-security-token
 ```
 
-生产优先使用实例RAM角色，内部endpoint只在目标网络确实可达时启用；开发机可使用同地域HTTPS公网endpoint及临时STS凭据。开发`sts`模式的`ALIBABA_CLOUD_ACCESS_KEY_ID`、`ALIBABA_CLOUD_ACCESS_KEY_SECRET`、`ALIBABA_CLOUD_SECURITY_TOKEN`仅进入服务端进程或未提交的环境文件；临时凭据到期明确报错并重新获取，不默认使用主账号长期AccessKey，不自动回退为公开URL。Bucket公共访问控制和角色授权属于控制面配置，不能仅靠环境变量设置成功来认定生效；应用启动只校验配置，不自动创建Bucket或修改策略。所有配置均无`VITE_`前缀。
+SAE生产凭据接入是FDE-004的待实现项：先确认目标地域/应用类型支持的工作负载身份或受控凭据注入能力；如需服务端AssumeRole，明确可信调用身份、最小授权、STS取得与自动刷新流程，扩展配置及提供器后再验收。不能仅设置`FDE_OSS_CREDENTIAL_MODE=ecs_ram_role`和角色名，就认为SAE具备ECS实例元数据；现有手工STS模式没有自动刷新能力，也不能以定期人工重启作为生产刷新实现。不默认使用主账号长期AccessKey，不静默切换凭据来源，不放宽桶权限。
+
+[RDS/OSS环境指南](../阿里云RDS-PostgreSQL环境配置指南.md)中的ECS示例仅适用于相应环境，不能作为SAE生产配置直接照抄；FDE-004完成SAE提供器时须同步该指南和环境模板。本次只调整设计，不修改适配器或真实凭据。运行参数和所有密钥均无`VITE_`前缀；构建/推送/发布身份与RDS/OSS运行身份分离，运行进程不注入`DIRECT_DATABASE_URL`，转换器不注入存储凭据。环境变量不会创建Bucket、设置ACL或授予RAM权限。
 
 #### 12.1.2 云能力替代检查
 
@@ -391,7 +406,7 @@ ALIBABA_CLOUD_ECS_METADATA=fde-web-role
 | 私有文件与存储SDK | 本轮替换项：OSS私有Bucket、官方Node SDK、服务端代理取流 |
 | 公开数据库/存储密钥式鉴权 | 移除残留的公开密钥验证用语；使用RDS账号及OSS RAM服务身份，业务操作者仍由SSO和AccessService校验 |
 | 关系数据库及数据库RPC | 已使用RDS PostgreSQL标准连接、同事务SQL或受限数据库函数，无供应商数据库HTTP RPC依赖 |
-| 平台托管或云函数 | 两份方案没有要求使用此类供应商运行时；现明确ECS容器运行Nitro SSR与Worker，不以OSS静态网站托管替代 |
+| 应用托管与持续交付 | SAE托管Nitro SSR/API及独立Worker；GitHub经云效基础版构建镜像，推送ACR个人版并自动发布；不依赖自管ECS或OSS静态托管 |
 | 身份认证 | 继续复用项目自主统一认证中心；FDE不引入供应商用户池，新增短信能力如有需求沿用现有阿里云短信链路 |
 | 作业、日志与分发 | 作业仍由RDS任务表/租约及Worker执行；日志保持现有结构化接口，部署时可接阿里云SLS；CDN仅作为公开资源的可选项，受限材料不走公共回源 |
 
@@ -399,9 +414,42 @@ ALIBABA_CLOUD_ECS_METADATA=fde-web-role
 
 中央认证可以继续承载其他应用的注册流程，FDE页面不提供自行加入班级的入口。部署先验证真实SSO及FDE邀请范围；不得用现有www演示身份或关闭鉴权标志让验收变绿。
 
-### 12.2 CI与恢复
+### 12.2 GitHub到SAE的自动构建与发布
 
-新增FDE专属CI，触发范围覆盖`zhiqiranxyz/apps/fde/**`、相关共享认证/平台/core、根锁文件及配置；执行类型检查、单元/接口测试、构建、客户端产物检查、E2E及需要凭证的测试环境回归。根CI成功不自动证明FDE路径已被执行。
+首版以`main`作为发布分支，首次接入时登记实际仓库与分支；合并PR导致该分支Push后，Flow自动执行。PR检查由GitHub现有检查链路补齐FDE覆盖，不向不可信分支/PR提供发布身份；Flow不依赖GitHub源的原生PR合并事件。配置GitHub服务连接、Push Webhook及匹配的签名Secret，并限制分支与目标环境；源码仍留在GitHub。依据：[代码源触发](https://help.aliyun.com/zh/yunxiao/user-guide/code-source-trigger)、[Webhook签名配置](https://help.aliyun.com/zh/yunxiao/user-guide/pipeline-sources)。
+
+```mermaid
+flowchart LR
+  G[GitHub发布分支Push] --> F[Flow固定源码SHA与变更范围]
+  F --> C[检查、测试、构建与产物检查]
+  C --> I[构建Web与Worker镜像]
+  I --> A[ACR个人版 / 唯一tag与digest]
+  A --> T[SAE测试环境发布与集成检查]
+  T --> P[同一候选镜像 / SAE目标环境发布]
+  P --> H[SSR与API健康检查及发布记录]
+```
+
+#### 12.2.1 触发范围与检查门禁
+
+Flow由发布分支Push触发，仓库内脚本判定FDE影响范围，不依赖GitHub源原生路径过滤。范围包括`zhiqiranxyz/apps/fde/**`、`zhiqiran-shared/**`、`zhiqiranxyz/packages/core/**`、根`package.json`/`pnpm-lock.yaml`/`pnpm-workspace.yaml`、相关`tooling/**`、`scripts/**`以及发布配置。与目标环境最近成功发布的SHA比较，覆盖一次Push的全部提交；首次部署、基准缺失、历史不可取或判断失败时执行完整FDE检查和构建。只有证实无关时才记录理由并结束，不因未识别共享依赖而静默漏部署。
+
+固定候选SHA后，从Git根按锁文件安装，明确执行FDE的`check`、`test`、`build`、`test:bundle`，并按依赖变更补跑共享包与xyz消费端回归；执行范围与命令见实施计划第六章。云环境准备后，候选还须通过专用RDS/OSS集成、SSO和浏览器E2E，凭据仅进入受控测试任务，不进入Docker构建。所需脚本缺失、空套件、失败、超时、取消或云凭据缺失均停止对应发布，不以跳过测试生成成功；根CI绿灯不能代替FDE结果。本次仅有文档检查，尚无Flow实际触发或流水线通过证据。
+
+#### 12.2.2 镜像、发布及回滚
+
+以Git根作为镜像构建上下文，按FDE专用Dockerfile构建Web、Worker与转换器，排除真实环境文件、密钥和受限教材原稿；公共静态资源与受限课程内容分别处理。镜像tag使用`<git-sha>-<flow-run-id>`等唯一标识，记录每个镜像digest、锁文件哈希、测试结果及构建记录，禁用`latest`和覆盖已有发布tag。不依赖ACR个人版提供服务端tag不可变能力；发布前核对tag对应digest，测试与后续环境推广使用同一候选镜像，不重建另一个镜像冒充已测产物。
+
+Flow通过受限服务连接推送到ACR个人版私有仓库并更新已登记SAE应用；SAE配置镜像拉取身份。每个环境只允许一个发布流程运行，发布前重检候选SHA仍为允许发布的最新候选，陈旧/重复构建不得覆盖较新发布；普通Push由受保护分支规则控制，回滚使用独立、显式的受控操作。[Flow并发控制](https://help.aliyun.com/zh/yunxiao/user-guide/trigger-pipeline-operation-2/)。
+
+先发布SAE测试环境并验证实际SSR页面、同源API、SSO及私有文件链路，再推广到目标环境；环境参数独立注入，域名回跳等公开配置也应支持运行时注入。采用分批发布与健康检查，配置SAE存活/就绪探针并检查真实HTTP响应；最终状态须等SAE发布单和发布后探测成功，不能只以API请求被接受或`.output`目录存在判断成功。SSR与业务API随同一Web镜像更新；Worker独立更新，须验证Web/Worker混合版本兼容、任务租约、幂等及优雅停止，转换器仍无RDS/OSS凭据或元数据访问。
+
+发布失败即停止继续推广，保留失败记录；需要时回滚到已保留且与当前数据库/任务契约兼容的镜像，回滚后重新探测。部署清单记录源码SHA、Flow运行ID、Web/Worker/转换器tag与digest、SAE环境/应用/发布单、配置版本、实际检查结果及回滚目标。日常发布不自动DDL、不清库、不执行初始化或课程内容回退，不改变当前批准/撤销状态；保留旧镜像供应用代码回滚，不能用旧课程内容恢复访问。
+
+#### 12.2.3 成本与资源边界
+
+采用云效基础版公共构建集群与ACR个人版。2026-10-22核对的中国站规则：基础版构建额度为每组织每月3000核分，额度由组织内任务共享；ACR个人版限额免费且无SLA。首次实施核对目标账号/地域的可用性、私有仓库配额、构建额度和镜像拉取链路，不能把免费额度视为永久无限免费或包含SAE/RDS/OSS运行费用。镜像清理保留当前及明确回滚候选，不能删除正在运行或准备发布的digest；升级付费套餐不属于本次文档调整。[云效套餐](https://help.aliyun.com/zh/yunxiao/product-overview/billing-description/)、[ACR计费说明](https://help.aliyun.com/zh/acr/product-overview/billing-description)。
+
+### 12.3 验证与恢复边界
 
 `check`覆盖应用、Node作业/脚本和测试配置；`test`显式包含`src`与`tests`的纯策略及界面测试，Node与jsdom环境分开。云数据库/存储集成单独配置和命令，Playwright端到端另跑；禁止空套件、缺包或`--passWithNoTests`冒充通过。缺少云凭证时该项记录NOT_RUN/BLOCKED并阻断所需关口，不能用跳过集成测试换取网站Gate通过。
 
@@ -436,7 +484,7 @@ ALIBABA_CLOUD_ECS_METADATA=fde-web-role
 | V03 | RDS连接与通用CRUD已有平台代码，FDE事务函数仍未实现；当前无RDS实例 | 后续验证原子回滚、业务角色检查、越权拒绝及并发发布；本次文档调整不冒充运行通过 |
 | V04 | 共享OSS适配器与本地模拟检查已实现；FDE授权接入、RAM角色及私有Bucket策略未实现/配置，真实OSS为NOT_RUN | FDE-004验证匿名/未授权RAM身份拒绝、服务身份取流、凭据刷新、HEAD/Range/取消、哈希及回收；课程撤销后的新网关请求拒绝 |
 | V05 | 共享PDF能力仅是描述器，FDE真实导出未实现 | 内容与工程负责人用三样章验证中文字体、图片表格、教师备注隔离、Word编辑和原始字节 |
-| V06 | 当前CI与根容器不能直接证明FDE可交付，ECS/RAM配置未部署 | 工程与运维在阿里云测试环境验证HTTPS、ECS Web/Worker容器、RAM角色、RDS/OSS网络与资源隔离，补FDE触发路径和证据 |
+| V06 | 已确定GitHub→云效基础版→ACR个人版→SAE；Flow、仓库、SAE应用及生产身份尚未配置，真实部署NOT_RUN | FDE-021验证相关路径Push自动触发、固定SHA/digest、门禁失败阻断、串行发布、SAE SSR/API及Worker、身份/网络/隔离与兼容回滚；绑定实际发布单和证据 |
 | V07 | 现有共享包不提供待批PDF/DOCX原件的受控预览 | FDE-025先验证图片/清理HTML预览、转换限额及任务凭据，FDE-009再接审批；源文件不得提前下发 |
 
 这些验证点属于实施计划中的先决任务，不是要求另行选择技术框架。未指定的人名、生产域名/资源、访问保留期限和运营负责人在上线前登记；技术实现及测试环境工作可按计划推进。
@@ -450,3 +498,4 @@ ALIBABA_CLOUD_ECS_METADATA=fde-web-role
 | 1.2 | 2026-10-21 | 数据库统一为阿里云RDS PostgreSQL；改用服务端标准连接/事务及全新初始化；无旧数据转移、无迁移记录表；真实RDS验证留待购买实例后的开发阶段 |
 | 1.3 | 2026-10-22 | 以docs/fde为唯一文档源；存储改为OSS私有桶与RAM服务身份，补配置、取流、回收及云能力替代映射；同步任务/验证/估算，云资源与运行验收均未执行 |
 | 1.4 | 2026-10-22 | 同步已实现的共享OSS配置/适配器及xyz环境模板与加载器；明确本地模拟检查和FDE业务/真实OSS验收边界，未创建云资源 |
+| 1.5 | 2026-10-22 | 部署改为云效基础版+ACR个人版+SAE+RDS PostgreSQL+OSS；定义GitHub Push到SSR/API自动发布、镜像绑定、门禁/回滚及SAE凭据适配边界；仅文档同步，未创建云资源 |
