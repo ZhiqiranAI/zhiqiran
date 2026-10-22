@@ -1,12 +1,12 @@
-# 阿里云 RDS PostgreSQL 环境配置指南
+# 阿里云 RDS PostgreSQL 与 OSS 环境配置指南
 
-更新日期：2026-10-21。知其然平台当前处于开发阶段，尚未购买 RDS 实例。本次交付只覆盖代码、配置模板和文档去除旧数据库依赖；真实数据库初始化、网络连接、业务运行和权限验收均为 **NOT_RUN**，不作为本次完成条件。
+更新日期：2026-10-22。知其然平台当前处于开发阶段，尚未购买 RDS 实例。本次交付只覆盖代码、配置模板和文档去除旧数据库依赖；真实数据库初始化、网络连接、业务运行和权限验收均为 **NOT_RUN**，不作为本次完成条件。
 
 ## 1. 接入方式
 
 关系型数据库统一采用阿里云 RDS PostgreSQL，`DB_PROVIDER=aliyun_pg`。服务端通过 `@zhiqiran/platform/database` 中的 `postgres` 驱动连接；共享仓储使用同一连接池。认证仓储的链式查询接口是本项目的参数化 SQL 适配器，不是云数据库 SDK。
 
-浏览器只调用服务端 API，不连接数据库，不配置数据库公开密钥。对象存储和云托管按各自方案使用，不因数据库调整自动更换供应商。
+浏览器只调用服务端 API，不连接数据库，不配置数据库公开密钥。FDE私有文件采用阿里云OSS，环境配置见第6节；其他业务域的对象存储和托管仍按各自方案管理。
 
 不转移旧数据库数据，不创建、查询或写入 `schema_migrations` 等迁移记录表。Git 中的 SQL 定义是开发阶段初始化来源，不表示数据库中的执行历史。
 
@@ -17,7 +17,7 @@
 | AI 域 API、知其数 | `zhiqiranai/.env.example` | `zhiqiranai/.env.local` |
 | 统一认证中心 com | `zhiqirancom/.env.example` | `zhiqirancom/.env.local` |
 | xyz API | `zhiqiranxyz/.env.example` | `zhiqiranxyz/.env.local` |
-| FDE（后续实现） | 沿用 xyz 服务端数据库变量 | 由 FDE 的 Vite `envDir` 和部署注入明确指定，不另建浏览器数据库配置 |
+| FDE（后续实现） | 数据库沿用 xyz 服务端变量；OSS配置片段见第6节，当前模板尚未包含 | `zhiqiranxyz/.env.local`；FDE需显式实现对应的服务端加载，生产按进程注入 |
 
 在对应项目根目录执行 `cp .env.example .env.local`，合并填写真实值；已有文件只更新相关变量，不覆盖其他业务密钥。xyz 的 `apps/api/.env.example` 仅为 API 变量参考，实际 Vite `envDir` 指向 `zhiqiranxyz` 根目录。
 
@@ -105,3 +105,69 @@ com OAuth 客户端种子仍可由 `auth:seed:oauth-clients` 显式执行，其�
 现有认证服务及共享仓储仍执行各自的服务端鉴权/ACL；设置身份上下文不是授予账号数据库权限。表所有者可能绕过 RLS，普通账号的表/函数授权、后台任务身份和各路径事务上下文需要在真实 RDS 环境单独设计、验证。本次不声称已完成权限或业务验收，也不要求创建云资源。
 
 API 健康响应的数据库标志只表示连接变量存在，不表示已连通。后续购买实例后再验证 CA/网络、扩展、初始化 SQL、账号授权、业务行为和连接池。当前完成标准仅为代码和现行文档不依赖旧数据库，并能据本指南配置 RDS。
+
+## 6. FDE OSS 环境变量配置（后续实现契约）
+
+配置依据为[本仓库FDE技术方案第12.1.1节](./fde/FDE课程教学网站技术方案.md#1211-后续oss环境配置契约)及[实施计划FDE-004](./fde/FDE课程教学网站开发实施计划.md)。**OSS适配器和`FDE_OSS_*`配置读取尚未实现**；以下片段供后续部署配置使用，填写变量不代表当前项目已经能上传或下载OSS文件。
+
+开发环境将片段合并到 `zhiqiranxyz/.env.local`，不要覆盖其中的数据库、认证等其他配置。FDE-004需实现变量校验、显式凭据模式选择，以及Vite开发服务中的服务端加载；当前已有的数据库变量加载逻辑不会自动加载这些OSS变量。构建后由部署平台或Node `--env-file`向Web/Worker进程注入；转换沙箱不注入存储凭据。`zhiqiranxyz/.env.example`的OSS模板补齐也属于后续实现任务。
+
+### 6.1 ECS部署：实例RAM角色模式
+
+在ECS上为实例实际绑定RAM角色并授予指定Bucket/前缀所需权限，再配置：
+
+```dotenv
+FDE_STORAGE_PROVIDER=aliyun_oss
+FDE_OSS_BUCKET=your-fde-private-bucket
+FDE_OSS_REGION=oss-cn-hangzhou
+FDE_OSS_ENDPOINT=https://oss-cn-hangzhou-internal.aliyuncs.com
+FDE_OSS_ROOT_PREFIX=fde/prod/
+FDE_OSS_CREDENTIAL_MODE=ecs_ram_role
+# 必须与实例实际绑定的RAM角色名称一致
+ALIBABA_CLOUD_ECS_METADATA=fde-web-role
+```
+
+该模式不在环境文件中保存AccessKey或SecurityToken；后续适配器通过实例元数据取得临时凭据，并为OSS客户端实现刷新。`ALIBABA_CLOUD_ECS_METADATA`只是所绑定角色的名称，不会创建、授权或切换RAM角色。一台ECS同一时刻只能绑定一个实例RAM角色；Web与Worker需要独立身份时，应使用分别绑定角色的实例，或另行实现受控STS角色扮演，不能只在同机两个进程中填写不同角色名。[实例RAM角色说明](https://help.aliyun.com/zh/ecs/user-guide/attach-an-instance-ram-role-to-an-ecs-instance)
+
+### 6.2 本地开发：临时STS模式
+
+开发机无法使用ECS实例角色时，选择同地域HTTPS公网endpoint，并填写同一组STS临时凭据：
+
+```dotenv
+FDE_STORAGE_PROVIDER=aliyun_oss
+FDE_OSS_BUCKET=your-fde-private-test-bucket
+FDE_OSS_REGION=oss-cn-hangzhou
+FDE_OSS_ENDPOINT=https://oss-cn-hangzhou.aliyuncs.com
+FDE_OSS_ROOT_PREFIX=fde/dev/
+FDE_OSS_CREDENTIAL_MODE=sts
+ALIBABA_CLOUD_ACCESS_KEY_ID=replace-with-sts-access-key-id
+ALIBABA_CLOUD_ACCESS_KEY_SECRET=replace-with-sts-access-key-secret
+ALIBABA_CLOUD_SECURITY_TOKEN=replace-with-sts-security-token
+```
+
+两种模式按运行环境择一使用。STS的ID、Secret、SecurityToken必须配套且未到期；不能将长期AccessKey与临时Token混用。手工填入环境文件的STS凭据到期后需重新获取、更新并重启进程；环境文件本身不具备自动刷新能力。该模式应由适配器显式读取STS配置，缺失或失效时明确报错，不回退到主账号凭据、公开对象URL或其他模式。[OSS Node.js凭据配置说明](https://help.aliyun.com/en/oss/node-js-configure-access-credentials)
+
+### 6.3 变量含义与填写规则
+
+| 变量 | 内容与要求 |
+| --- | --- |
+| `FDE_STORAGE_PROVIDER` | 固定 `aliyun_oss`，是FDE服务端配置，不替换其他业务域的通用存储配置 |
+| `FDE_OSS_BUCKET` | 控制台中的专用私有Bucket名称，不填URL；开发与生产分别配置 |
+| `FDE_OSS_REGION` | 按拟采用的OSS Node.js SDK格式填写，例如 `oss-cn-hangzhou`，与Bucket实际地域一致 |
+| `FDE_OSS_ENDPOINT` | 与Bucket地域和服务器网络匹配的HTTPS endpoint；公网示例用于开发机，内网示例仅用于实际可达的ECS等网络 |
+| `FDE_OSS_ROOT_PREFIX` | 对象键的固定业务/环境前缀，例如 `fde/dev/`；不以 `/` 开头，以 `/` 结尾，不含 `..`；RAM授权资源范围须覆盖该前缀 |
+| `FDE_OSS_CREDENTIAL_MODE` | 显式选择 `ecs_ram_role` 或 `sts`；不能根据缺失凭据静默切换模式 |
+| `ALIBABA_CLOUD_ECS_METADATA` | 实例实际绑定的RAM角色名，仅实例角色模式使用 |
+| `ALIBABA_CLOUD_ACCESS_KEY_ID` | STS模式的临时AccessKey ID |
+| `ALIBABA_CLOUD_ACCESS_KEY_SECRET` | 与临时ID配套的AccessKey Secret |
+| `ALIBABA_CLOUD_SECURITY_TOKEN` | 同一组STS凭据的SecurityToken，STS模式不可省略 |
+
+上述Bucket、地域、endpoint、前缀和角色名均为占位示例，须按实际资源填写。生产Web/Worker分别注入各自所需配置和身份；FDE受限文件不使用现有 `VITE_STORAGE_BUCKET`、`STORAGE_PUBLIC_BASE_URL`或共享上传票据中的公开URL作为访问入口。
+
+### 6.4 资源配置与当前边界
+
+环境变量只描述连接参数，不会创建Bucket、设置私有ACL、开启阻止公共访问或配置RAM/Bucket Policy。这些设置需后续在阿里云控制面显式完成；运行身份不持有修改访问策略的管理权限。
+
+所有OSS变量仅供服务端使用，不加 `VITE_` 前缀；真实凭据不提交Git，不写入日志，不交给浏览器。应用通过FDE管理接口上传，下载由AccessService检查当前许可后取OSS流返回，不把签名URL作为用户下载入口。对象键仍按技术方案分为准备区和最终对象，生命周期不能误删仍有引用的文件。
+
+本次仅补充文档，未修改真实 `.env.local`、未添加SDK或实现加载器，也未创建或验证OSS资源。后续FDE-004、FDE-021再验证角色/STS、网络、上传、私有取流、Range和撤销行为。
