@@ -1,0 +1,8 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/api
+
+
+ Test Files  8 passed (8)
+      Tests  21 passed (21)
+   Start at  11:00:03
+   Duration  227ms (transform 442ms, setup 68ms, import 310ms, tests 425ms, environment 0ms)

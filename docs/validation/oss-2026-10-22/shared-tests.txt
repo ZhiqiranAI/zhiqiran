@@ -1,0 +1,8 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiran-shared
+
+
+ Test Files  21 passed (21)
+      Tests  112 passed (112)
+   Start at  11:01:23
+   Duration  461ms (transform 842ms, setup 0ms, import 1.24s, tests 682ms, environment 1ms)

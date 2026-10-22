@@ -4,19 +4,15 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 
+import { applyXyzServerEnv } from "../../scripts/server-env";
+
 export default defineConfig(({ mode }) => {
-  const databaseEnv = loadEnv(
+  const serverEnv = loadEnv(
     mode,
     fileURLToPath(new URL("../../", import.meta.url)),
     "",
   );
-  for (const [key, value] of Object.entries(databaseEnv)) {
-    if (
-      /^(DB_|DATABASE_URL$|DIRECT_DATABASE_URL$)/.test(key) &&
-      process.env[key] === undefined
-    )
-      process.env[key] = value;
-  }
+  applyXyzServerEnv(serverEnv);
   return {
     envDir: "../..",
     server: {

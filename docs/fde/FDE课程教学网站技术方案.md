@@ -1,6 +1,6 @@
 # FDE课程教学网站技术方案
 
-> 文档版本：1.3｜制定日期：2026-10-19｜复核日期：2026-10-22\
+> 文档版本：1.4｜制定日期：2026-10-19｜复核日期：2026-10-22\
 > 需求基线：[FDE课程教学网站PRD v1.3](./FDE课程教学网站PRD.md)\
 > 开发目录：`/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/fde`\
 > 配套文件：[开发实施计划](./FDE课程教学网站开发实施计划.md)\
@@ -8,7 +8,7 @@
 
 > 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当前未购买 RDS，本次只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为本次完成条件。后续 FDE 功能开发仍须完成各任务原有的真实环境验证。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
-> 2026-10-22 存储与文档基线：本目录的PRD、技术方案和开发实施计划是FDE的现行依据，不再同步仓库外副本。受限文件统一使用阿里云OSS私有存储，服务端通过RAM身份取流；本次只修订方案与任务，不创建云资源、不实现OSS适配器、不执行云环境验收。RDS新库初始化且不登记迁移历史的约束继续有效。
+> 2026-10-22 存储与文档基线：本目录的PRD、技术方案和开发实施计划是FDE的现行依据，不再同步仓库外副本。受限文件统一使用阿里云OSS私有存储，服务端通过RAM身份取流；现已补齐共享OSS适配器、xyz模板/服务端加载和本地模拟检查；FDE业务接入仍待实现，不创建云资源、不执行云环境验收。RDS新库初始化且不登记迁移历史的约束继续有效。
 
 ## 一 方案结论与范围
 
@@ -41,7 +41,7 @@
 | 统一认证 | [会话转发函数](../../zhiqiranxyz/packages/core/src/auth/session.ts)、[www接入示例](../../zhiqiranxyz/apps/www/src/core/auth/auth-queries.ts)、[认证会话路由](../../zhiqiranxyz/apps/api/src/routes/api.auth.session.ts) | 复用`@zhiqiranxyz/core`的请求转发与会话契约；FDE自己校验科目、班级和职责授权 |
 | 数据平台 | [RDS标准连接](../../zhiqiran-shared/packages/platform/database.ts)、[接入说明](../../zhiqiran-shared/docs/rds-postgresql-access.md) | 服务端使用`DATABASE_URL`；不向浏览器提供数据库客户端 |
 | 事务方式 | 共享`withPlatformTransaction`提供标准PostgreSQL事务；认证CRUD适配器不代表跨请求事务 | FDE多表操作使用同一事务连接或固定白名单数据库函数，不将多次独立请求当作原子操作 |
-| 存储与导出 | [存储描述](../../zhiqiran-shared/packages/platform/storage.ts)、[上传票据转出](../../zhiqiran-shared/packages/upload/storage-upload.ts)、[PDF描述器](../../zhiqiran-shared/packages/export/pdf.ts) | 只复用内部字段/描述契约；FDE服务端新增OSS适配器，不向浏览器返回共享票据中的token或signedUrl；私有取流及真实导出均待实现 |
+| 存储与导出 | [存储描述](../../zhiqiran-shared/packages/platform/storage.ts)、[上传票据转出](../../zhiqiran-shared/packages/upload/storage-upload.ts)、[PDF描述器](../../zhiqiran-shared/packages/export/pdf.ts) | 只复用内部字段/描述契约；复用新增共享OSS服务端适配器，不向浏览器返回共享票据中的token或signedUrl；FDE鉴权取流网关及真实导出待实现 |
 | 样式与测试 | [www样式](../../zhiqiranxyz/apps/www/src/styles.css)、[Vitest配置](../../zhiqiranxyz/apps/www/vitest.config.ts) | 复用CSS变量、React及lucide方式，按课堂可读性另制版式；沿用Vitest和Testing Library |
 | 测试发现范围 | [xyz聚合测试配置](../../zhiqiranxyz/vitest.config.ts)默认Node环境且只扫描`src`中的测试，www配置默认jsdom | FDE单独划分Node策略测试、jsdom界面测试、云环境集成与Playwright；显式覆盖`src`及`tests`，不能照抄后漏跑或把集成测试放在jsdom |
 | CI与部署 | [现有根CI](../../.github/workflows/ci.yml)、[根任务分发](../../scripts/workspace-task-targets.mjs)、[根Dockerfile](../../Dockerfile) | 根任务可递归进入xyz；现有根CI路径过滤不足以覆盖FDE改动；根Dockerfile是另一应用的静态SPA部署，FDE需单独的Nitro服务容器 |
@@ -232,7 +232,7 @@ nonce的当前值由`fde_download_targets`按文件、使用绑定及受众维�
 
 OSS存储采用专用私有Bucket，Bucket ACL为`private`，Object ACL继承私有权限，并在Bucket级开启“阻止公共访问”。RAM Policy与Bucket Policy仅授予指定服务身份及业务前缀，禁止匿名策略；运行身份不能修改桶ACL、公共访问阻止配置或Bucket Policy。权限配置依据[OSS访问控制](https://help.aliyun.com/zh/oss/user-guide/permissions-and-access-control-overview)与[阻止公共访问](https://help.aliyun.com/zh/oss/user-guide/block-public-access/)。
 
-FDE在`server/platform`实现OSS适配器，拟采用官方Node.js SDK `ali-oss`与`@alicloud/credentials`，依赖版本在FDE-004实现时固定到根锁文件。接口至少包括`putObject`、`headObject`、`getObjectStream`、`deleteObject`和分片中止；业务层只保存`storage_provider=aliyun_oss`、Bucket、对象键、SHA-256及大小，不保存签名URL。共享票据描述器尚不具备这些能力，不视为OSS已经接入。
+共享适配器已位于`zhiqiran-shared/packages/platform/oss-node.ts`，SSR经`@zhiqiran/platform/oss`使用，Node Worker经`node-entry`使用；采用固定版本`ali-oss@6.23.0`与`@alicloud/credentials@2.4.5`，根及components锁文件同步。FDE在`server/platform`接入该适配器并承担业务授权，当前仅完成共享层与本地模拟测试。接口至少包括`putObject`、`headObject`、`getObjectStream`、`deleteObject`和分片中止；业务层只保存`storage_provider=aliyun_oss`、Bucket、对象键、SHA-256及大小，不保存签名URL。共享票据描述器不用于OSS业务接入；适配器存在不代表FDE网关或真实OSS已经验收。
 
 Web及可信作业调度进程优先通过ECS实例RAM角色取得并自动刷新STS凭据，均不向浏览器发放OSS凭据。Web按所需前缀授予读取和受控上传权限，作业身份按输入/输出范围授权，删除权限仅交给执行引用重检的回收身份；不直接使用全量OSS管理权限。角色及临时凭据接入参考[OSS Node.js凭据配置](https://help.aliyun.com/en/oss/node-js-configure-access-credentials)。作业委托仍按任务记录限制输入与用途；PDF/DOCX转换容器只接收已核准的本地输入，不获得OSS凭据或实例元数据访问能力。
 
@@ -367,9 +367,9 @@ OSS对象按`staging/`、`objects/`和`derived/`分区。上传/转换先写准�
 | FDE运行项 | 公共Origin、端口、正文和文件限额、作业租约/重试、临时盘路径、日志保留策略；服务端项不使用`VITE_`前缀 |
 | 公开配置 | 仅站点标题、公开Origin和必要UI设置；不把数据库连接、RAM/STS凭据、对象临时URL或教师内容注入客户端 |
 
-#### 12.1.1 后续OSS环境配置契约
+#### 12.1.1 OSS环境配置契约
 
-以下变量是FDE-004应实现的服务端配置契约，当前共享层不会自动识别它们；本次不修改共享配置，也不写入真实凭据。后续FDE明确`envDir`指向xyz根目录，开发模式从`zhiqiranxyz/.env.local`加载，构建后的Node服务通过进程环境或`node --env-file`注入；Web和Worker分别注入自身角色配置。
+以下变量已在共享OSS配置读取器和`zhiqiranxyz/.env.example`实现，现有xyz API/www经`scripts/server-env.ts`加载服务端白名单变量，空provider不启用OSS。FDE初始化时复用该加载器并明确`envDir`指向xyz根目录，开发模式从`zhiqiranxyz/.env.local`加载，构建后的Node服务通过进程环境或`node --env-file`注入；Web和Worker分别注入自身角色配置。本次不写入真实凭据。
 
 ```dotenv
 FDE_STORAGE_PROVIDER=aliyun_oss
@@ -434,7 +434,7 @@ ALIBABA_CLOUD_ECS_METADATA=fde-web-role
 | V01 | 框架及空FDE目录已核实，FDE尚未初始化 | 工程负责人在锁定依赖下完成SSR、Node构建及工作区接入 |
 | V02 | 中央SSO接口和转发契约存在，FDE子域未验证 | 身份与运维负责人验证Cookie、回跳、过期、撤销和跨窗口，未通过不开放受限课件 |
 | V03 | RDS连接与通用CRUD已有平台代码，FDE事务函数仍未实现；当前无RDS实例 | 后续验证原子回滚、业务角色检查、越权拒绝及并发发布；本次文档调整不冒充运行通过 |
-| V04 | OSS适配器、RAM角色及私有Bucket策略尚未实现/配置 | FDE-004验证匿名/未授权RAM身份拒绝、服务身份取流、凭据刷新、HEAD/Range/取消、哈希及回收；课程撤销后的新网关请求拒绝 |
+| V04 | 共享OSS适配器与本地模拟检查已实现；FDE授权接入、RAM角色及私有Bucket策略未实现/配置，真实OSS为NOT_RUN | FDE-004验证匿名/未授权RAM身份拒绝、服务身份取流、凭据刷新、HEAD/Range/取消、哈希及回收；课程撤销后的新网关请求拒绝 |
 | V05 | 共享PDF能力仅是描述器，FDE真实导出未实现 | 内容与工程负责人用三样章验证中文字体、图片表格、教师备注隔离、Word编辑和原始字节 |
 | V06 | 当前CI与根容器不能直接证明FDE可交付，ECS/RAM配置未部署 | 工程与运维在阿里云测试环境验证HTTPS、ECS Web/Worker容器、RAM角色、RDS/OSS网络与资源隔离，补FDE触发路径和证据 |
 | V07 | 现有共享包不提供待批PDF/DOCX原件的受控预览 | FDE-025先验证图片/清理HTML预览、转换限额及任务凭据，FDE-009再接审批；源文件不得提前下发 |
@@ -449,3 +449,4 @@ ALIBABA_CLOUD_ECS_METADATA=fde-web-role
 | 1.1 | 2026-10-19 | 对照未变的PRD及仓库快照复核：补班级授课与试用边界、正文块阶段权限、函数直调及CSRF、审批/发放退役、派生失效、安全预览、任务委托、共享回收和迁移/测试边界；同步任务依赖及验收 |
 | 1.2 | 2026-10-21 | 数据库统一为阿里云RDS PostgreSQL；改用服务端标准连接/事务及全新初始化；无旧数据转移、无迁移记录表；真实RDS验证留待购买实例后的开发阶段 |
 | 1.3 | 2026-10-22 | 以docs/fde为唯一文档源；存储改为OSS私有桶与RAM服务身份，补配置、取流、回收及云能力替代映射；同步任务/验证/估算，云资源与运行验收均未执行 |
+| 1.4 | 2026-10-22 | 同步已实现的共享OSS配置/适配器及xyz环境模板与加载器；明确本地模拟检查和FDE业务/真实OSS验收边界，未创建云资源 |
