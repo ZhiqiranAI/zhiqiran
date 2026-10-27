@@ -1,7 +1,7 @@
 # ZhiqiranXYZ AI 学习与工具平台初步方案
 
 日期：2026年10月27日\
-阶段：方向已采纳，详细需求见[平台 PRD v1.1](./ZhiqiranXYZ平台PRD.md)\
+阶段：方向已采纳，详细需求见[平台 PRD v1.2](./ZhiqiranXYZ平台PRD.md)\
 建设范围：`zhiqiranxyz`\
 首批用户：FDE 学员与 AI 开发者
 
