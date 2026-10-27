@@ -1,0 +1,640 @@
+# ZhiqiranXYZ 学习应用技术方案
+
+> 文档版本：1.7｜制定日期：2026-10-19｜修订日期：2026-10-27\
+> 平台需求基线：[ZhiqiranXYZ平台PRD v1.1](./ZhiqiranXYZ平台PRD.md)\
+> 线下教学规则：[线下教学需求规范 v1.5](./ZhiqiranXYZ线下教学需求规范.md)\
+> 开发目录：`/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn`\
+> 配套文件：[开发实施计划 v1.7](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：应用范围已确定，设计待实施；本轮仅同步文档，未完成学习应用代码、目标环境联调或平台验收
+
+> 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。后续学习应用功能开发仍须完成各任务原有的真实环境验证。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
+
+> 历史记录 2026-10-22 存储与文档基线：当时FDE的PRD、技术与实施文档集中于原docs/fde，不再同步仓库外副本。受限文件统一使用阿里云OSS私有存储，服务端通过RAM身份取流；当时已补齐共享OSS适配器、xyz模板/服务端加载和本地模拟检查，FDE业务接入及真实云验证仍待执行。2026-10-27上述文档全部迁至zhiqiranxyz/docs，当前平台PRD、技术方案和实施计划在此统一维护。RDS新库初始化且不登记迁移历史的约束继续有效。
+
+> 2026-10-22 自动部署基线：采用**云效基础版 + ACR个人版 + SAE + RDS PostgreSQL + OSS**。GitHub发布分支更新后，由云效Flow执行检查、镜像构建和SAE发布，Web镜像同时承载SSR与同源后端接口；团队不承担ECS主机运维。本次仅同步设计与实施任务，未创建云资源、未配置GitHub Webhook或云效流水线、未执行真实部署；云环境验收均为 **NOT_RUN**。
+
+> 2026-10-27 平台范围调整：用户已采纳将原 `apps/fde` 建设范围泛化为 `apps/learn`，包名为 `@zhiqiranxyz/learn`。线上课程采用随到随学，允许个人前置条件，不受统一开班日期或班级进度限制；线上自学不强制关联班级，个人进度、任务和复测独立管理。线下按班级管理；线上训练营为后续范围，届时另行启用班级能力。本文按学习应用技术方案命名，原 `FDE-001`—`FDE-025` 仅是课堂与资料基础工作包编号，不代表完整平台范围。
+
+## 一 方案结论与范围
+
+在现有 zhiqiran pnpm Workspace 中建设 `@zhiqiranxyz/learn` 应用，沿用 **TanStack Start + React + TypeScript + Vite + Nitro**。学习应用提供课程、个人学习、教学管理、教练和成果的服务端渲染页面、同源业务接口与独立后台作业，身份接入现有统一认证中心，业务数据使用阿里云 RDS PostgreSQL；课程文件、视频与个人成果使用OSS私有存储及服务端网关。部署采用SAE托管容器，GitHub持续交付采用云效基础版与ACR个人版，具体流程见第十二章。
+
+课程、讲义、审批、内容发布、个人进度、任务证据、教练、复测以及相应初始化、脚本和测试均放在 `apps/learn`。`apps/www` 保留平台介绍、课程发现与AI工具入口及既有工具服务；`apps/api` 保持统一认证中心。学习应用调用受控工具接口或共享运行能力，工具授权与记录不能仅在前端检查。仓库外层仅做必要锁文件、CI、认证回跳和部署登记；不将学习业务塞入认证中心，不另建一套认证或后端框架。
+
+平台首版覆盖视频、文字、混合三种线上课节，随到随学授权与个人前置条件，个人目标、基线、任务提交、成果保存、反馈、复测，至少一个真实AI工具，以及线下课堂与资料管理。FDE以D02、D06、D16试用，其五阶段、27单元、45日、315小时、33任务、四项目仅作为该课程配置；线上种子课和文本工具不替代D16原格式资料、真实工具调用与独立复做验收。站内全文搜索、课程内容历史列表/对比/回退、班级版本绑定、统一考试成绩、证书、支付、直播和线上训练营不进入首版。个人作品版本、任务条件快照、审计与运行备份不构成课程历史浏览功能。
+
+### 1.1 核心规则的实现落点
+
+| 规则 | 实现方式 | 首要验证 |
+| --- | --- | --- |
+| 讲义仅教师可见 | 身份认证与课程授权分开；教师、学员、管理路由分开；服务端统一判定；学员DTO不含讲义；管理预览不转为教学阅读权 | 学员访问HTML、接口、预览、PDF、ZIP及多角色学员视图均无讲义 |
+| 课程资料下载由管理员审核 | 批准结果绑定文件SHA-256、科目、角色、用途、发放条件；课程文件经服务端下载网关；撤销后重新请求即拒绝，个人原创成果另按所有权交付 | 同名替换、旧链接、Range、旧包及原文件预览均不能绕过课程审批 |
+| 章节自由组合 | 稳定内容ID与目录节点分离；科目级树结构配置；管理界面增补、引用、排序、隐藏、恢复；检查依赖和混合导出件 | 隐藏一处共享引用不误删其他合法引用，隐藏最后一处后不可获取 |
+| 同科目统一更新 | 班级只关联科目；科目只有一套当前发布数据；数据库事务统一替换；普通新增内容继承已开放课次，独立阶段材料另行发放 | 在读班与获准结课班刷新后查看相同当前课件，不能选择班级旧内容 |
+| 线上无班随到随学 | 自学授权与班级分离；只按个人有效授权、当前内容及必要前置条件判定，不依赖统一开班日 | 无class/session的两个用户不同日期开始，各自解锁、进度和复测互不影响 |
+| 学习证据持续保存 | 目标、任务、成果、反馈、复测及教练状态持久化；尝试快照与教材当前内容分开 | 跨设备、服务重启后可继续；个人证据导出不泄露受限教材或教师原件 |
+
+## 二 当前仓库依据与复用边界
+
+### 2.1 核实快照
+
+2026-10-19只读检查的Git根为 `/Users/anray/Documents/project/zhiqiran`，HEAD为 `e61ded135cb3296b34d1e02e0562261a7d6224dd`，当时工作区无已报告改动；原规划目录 `zhiqiranxyz/apps/fde` 已存在但为空目录。PRD SHA-256为 `bb897f90d5cfd41b2004e756ca8d989c428d3b8b372a4f60d3673bf64039d36b`。这些是历史设计依据，不是该应用通过构建、SSO或云环境验收的证明；2026-10-27已确定改在 `apps/learn` 实施。
+
+| 项目 | 仓库依据 | 学习应用决定 |
+| --- | --- | --- |
+| Workspace | [根配置](../../package.json)、[包扫描范围](../../pnpm-workspace.yaml)已包含`zhiqiranxyz/apps/*` | 包名`@zhiqiranxyz/learn`；使用根锁文件和pnpm 11.17.0 |
+| 页面与运行时 | [www依赖](../apps/www/package.json)、[Vite配置](../apps/www/vite.config.ts)、[服务端接口示例](../apps/www/src/routes/api.skills.tsx) | TanStack Start文件路由、React页面、Nitro Node服务、同源Server Routes |
+| 版本 | [根锁文件](../../pnpm-lock.yaml)中www锁定Start 1.168.34、Router 1.170.18、React 19.2.7、Vite 8.0.16、TypeScript 6.0.3、Vitest 4.1.8 | 初始化时复用这些解析版本；不执行全仓依赖升级。Nitro沿用锁定的`nitro-nightly@3.0.1-20260731-205209-52abde8a` |
+| 统一认证 | [会话转发函数](../packages/core/src/auth/session.ts)、[www接入示例](../apps/www/src/core/auth/auth-queries.ts)、[认证会话路由](../apps/api/src/routes/api.auth.session.ts) | 复用`@zhiqiranxyz/core`的请求转发与会话契约；学习应用分别校验个人课程、班级和职责授权 |
+| 数据平台 | [RDS标准连接](../../zhiqiran-shared/packages/platform/database.ts)、[接入说明](../../zhiqiran-shared/docs/rds-postgresql-access.md) | 服务端使用`DATABASE_URL`；不向浏览器提供数据库客户端 |
+| 事务方式 | 共享`withPlatformTransaction`提供标准PostgreSQL事务；认证CRUD适配器不代表跨请求事务 | 学习应用多表操作使用同一事务连接或固定白名单数据库函数，不将多次独立请求当作原子操作 |
+| 存储与导出 | [存储描述](../../zhiqiran-shared/packages/platform/storage.ts)、[上传票据转出](../../zhiqiran-shared/packages/upload/storage-upload.ts)、[PDF描述器](../../zhiqiran-shared/packages/export/pdf.ts) | 只复用内部字段/描述契约；复用新增共享OSS服务端适配器，不向浏览器返回共享票据中的token或signedUrl；学习应用鉴权取流网关及真实导出待实现 |
+| 样式与测试 | [www样式](../apps/www/src/styles.css)、[Vitest配置](../apps/www/vitest.config.ts) | 复用CSS变量、React及lucide方式，按课堂可读性另制版式；沿用Vitest和Testing Library |
+| 测试发现范围 | [xyz聚合测试配置](../vitest.config.ts)默认Node环境且只扫描`src`中的测试，www配置默认jsdom | 学习应用单独划分Node策略测试、jsdom界面测试、云环境集成与Playwright；显式覆盖`src`及`tests`，不能照抄后漏跑或把集成测试放在jsdom |
+| CI与部署 | [现有根CI](../../.github/workflows/ci.yml)、[根任务分发](../../scripts/workspace-task-targets.mjs)、[根Dockerfile](../../Dockerfile) | 根任务可递归进入xyz；现有根CI路径过滤不足以覆盖学习应用改动；根Dockerfile是另一应用的静态SPA部署，学习应用需单独的Nitro服务容器；新增云效Flow发布到SAE，GitHub现有根CI不自动代表学习应用交付已覆盖 |
+
+现有www中有演示身份降级和可关闭登录控制的入口，学习应用不得沿用到受限业务。现有共享包部分服务端入口使用`next/headers`，学习应用只复用已确认适用于Start的请求转发、配置及关系数据库入口，不为导入这些入口引入Next.js运行时。
+
+上述HEAD与版本是2026-10-19的历史设计快照。2026-10-22文档审查源码HEAD为`e8a7a7bb86ecc62bce23a8b6fb972d4c0d4732b8`；现行平台需求以平台PRD为准，本目录线下教学需求规范保留线下规则，不把旧快照描述为当前源码未变化。www中`server-only`还通过Vite别名映射到本地shim，不能把这个导入标记或文件夹名称当成讲义隔离证明；学习应用须验证锁定Start版本的服务端导入保护，并检查实际客户端JS、source map和响应数据。
+
+### 2.2 需要新增但不改变主框架的能力
+
+Markdown解析采用unified/remark/rehype及HTML白名单清理；禁用执行型MDX和任意脚本。网页生成PDF采用独立作业中的Playwright/Chromium打印，生成DOCX采用`docx`，ZIP采用流式打包库。原文件审核预览另需解析能力：PDF采用[Poppler](https://poppler.freedesktop.org/)栅格化，DOCX采用[Mammoth](https://github.com/mwilliamson/mammoth.js)转HTML后再次白名单清理。Mammoth自身不提供清理，不能把其输出直接插入页面；生成DOCX的库也不能替代源文件预览解析。
+
+新增依赖先在学习应用包中验证并锁定版本，Playwright同时用于端到端测试。预览解析与作业底座在FDE-025完成，先于下载审批界面FDE-009；真正PDF/DOCX导出在FDE-019完成。Poppler是作业镜像的运行依赖，须固定镜像/包版本并记录，不改变Node Web主框架。首版不引入Redis、Elasticsearch、消息中间件或富文本协作编辑器。
+
+初始化复用www的配置模式及实际需要的共享依赖，不复制演示身份和关闭鉴权开关。AI工具运行能力按第十五章受控复用，不直接复制www的动态发现与演示回退为生产工具；模型密钥只在服务端配置。
+
+## 三 应用结构与运行架构
+
+下列为拟新增结构，不表示这些文件目前已存在：
+
+```text
+zhiqiranxyz/apps/learn/
+  package.json / vite.config.ts / tsconfig.json / tsr.config.json
+  vitest.config.ts / vitest.integration.config.ts / playwright.config.ts
+  tsconfig.node.json / tsconfig.test.json / Dockerfile / Dockerfile.worker / Dockerfile.converter / .env.example
+  src/
+    routes/                 页面、Server Routes；只调用业务服务
+    features/               learner / teacher / manage / presentation / coach / evidence
+    contracts/              Zod输入、分角色DTO、错误码；允许客户端导入
+    server/
+      auth/                 SSO验证、当前访问身份、个人课程授权及班级职责
+      policy/               AccessService及数据库策略调用
+      platform/             RDS事务与OSS服务端适配
+      repositories/         学习应用专属数据访问
+      content/              导入、清理、引用解析、目录校验
+      publishing/           草稿检查、准备任务、提交发布
+      downloads/            文件、媒体、材料包与个人成果网关
+      learning/             个人进度、前置条件、目标及任务
+      evidence/             提交、成果、反馈及导出
+      coach/                受控上下文、反馈与下一步建议
+      tools/                工具委托、运行记录与成果关联
+      jobs/                 转换、复测到期、教练反馈、清理与重试
+      audit/                requestId、幂等操作、审计
+    shared/                 页面布局与无业务权限的展示组件
+  db/initialization/            learn_表、索引、约束、数据库函数、权限
+  scripts/                  初始化、导入、作业进程、验证、变更影响分析及发布检查
+  deploy/                   SAE部署参数模板、Flow配置导出与部署清单；不含密钥
+  tests/                    policy / integration / e2e / fixtures
+  docs/                     运行手册、接口契约、验收证据
+```
+
+```mermaid
+flowchart LR
+  B[师生与管理浏览器] --> N[SAE Web / TanStack Start / Nitro SSR与API]
+  N --> A[现有统一认证中心]
+  N --> P[AccessService与分角色DTO]
+  P --> D[阿里云 RDS PostgreSQL / learn_数据与事务函数]
+  N --> G[下载网关]
+  G --> P
+  G --> S[阿里云OSS专用私有桶]
+  W[SAE独立Worker / 后台作业进程] --> D
+  W --> S
+```
+
+学习应用的页面、业务接口与下载位于同一Origin。建议部署为独立子域`learn.zhiqiran.xyz`，该域名属于待配置项；本地开发端口建议3030，实施前检查占用。页面启用SSR，业务跳转沿用TanStack Router，课堂翻页保留本地交互，不采用静态SPA容器承载受限内容。
+
+后台作业与Web使用同一学习应用代码库，在独立SAE应用中分别启动和扩缩容。有限时任务可按实现需要使用SAE Job，作业领取仍由RDS任务表统一控制；常驻Worker不随Web缩容为零而停摆。数据库任务表负责任务领取、租约、重试及幂等，不在页面请求中运行Chromium或整包生成。生产临时盘不作为唯一持久存储，源文件及完成产物进入私有存储。
+
+## 四 身份、权限及讲义隔离
+
+### 4.1 身份与业务角色分离
+
+浏览器发起的受限请求由服务端调用统一认证会话接口，转发可信请求中的Cookie，核实`userId`、`sessionId`、有效期和撤销状态。认证失败或认证中心不可用即拒绝受限访问，不降级到演示身份。后台作业使用第十一章的限定委托，检查账号状态及当前业务权限，不保存或续用过期浏览器Cookie；关闭页面不取消已确认的复测计划。学习应用不存密码，注册与登录继续由中央账号承担。线上自学用户持有效课程授权即可开始，不要求班级邀请；线下课程须有班级成员及对应课程授权。首版通过邀请、管理员配置权益或领取已配置免费的课程权益进入；免费领取仅建立本人授权，须幂等且不赋予其他课程、班级或工具权益。
+
+SSO只证明“谁在访问”。`student`、`teacher`、`mentor`、`editor`、`publisher_admin`及受限的`operator`是学习应用职责；学生权益由个人课程授权或线下班级成员关系确定，教师及管理范围按课程/班级单独记录。mentor通过课程或指定提交分配取得复核权，不要求班级，不自动获得教师讲义或其他个人目标；operator默认只看汇总和运行元数据。不能把统一认证返回的`isAdmin`或全局`role`直接当成学习应用超级权限。校验身份的结果只在本次请求内复用，不跨请求正向缓存已撤销会话。
+
+### 4.2 当前访问身份与双窗口
+
+访问身份由服务端路由绑定：`/learn`固定学员，`/teach`固定教师，`/review`固定导师复核，`/manage`固定管理职责，`/ops`固定受限运营；相应API同样分区。请求体中的`role`、`userId`、`isAdmin`不能指定有效身份，`subjectId`与`classId`仅为待校验目标。公开介绍、工具说明及试看使用独立只读public路由，只返回已明确发布的公开DTO，不复用“无会话则忽略鉴权”的学员接口。
+
+Server Function使用独立的RPC入口，不能从调用页面的URL、Referer或`beforeLoad`推断身份。分别导出学员、教师、导师、管理及运营函数，在各自服务端handler/中间件中固定`surface`并重新鉴权；传入AccessService的`surface`只能由该服务端封装创建。直接调用函数URL、伪造客户端context或绕过页面导航也须执行同样校验。依据[TanStack生产检查](https://tanstack.com/start/latest/docs/framework/react/guide/production-checklist)，页面跳转守卫不能代替数据端点保护。
+
+同一账号可在两个窗口分别打开教师个人视图和学员投屏视图。两者使用同一SSO身份，但服务端分别计算权限，不使用一个会让所有窗口一起升权的全局“当前角色”变量。教师的学员视角预览需先证明对目标班的授课权，再按该班学员的过滤规则返回DTO；预览不创建学员成员或下载许可。
+
+### 4.3 统一AccessService
+
+所有页面Server Function、API、预览、文件、ZIP及后台执行时的交付校验统一调用：
+
+```ts
+authorizeAndRead({
+  verifiedUser,                 // 服务端SSO验证结果
+  surface,                     // 路由固定：learner / teacher / reviewer / management / operator
+  action,                      // read / play / preview / download / submit / review / release / approve / publish
+  subjectId, learningContext, resourceId, // learningContext按动作需要；personal时subjectId可空
+})
+```
+
+`learningContext` 是服务端确定的判别联合：`self_paced { enrollmentId }`、`cohort { enrollmentId, classId, teachingSessionId? }`或`personal { goalId?, toolRunId? }`。前两者从课程授权读取，personal用于没有课程的独立工具与个人实践目标，按用户所有权和工具权益判断，不创建虚拟课程授权。personal请求引用课程资源时仍逐项校验真实课程授权，不因拥有目标而放行。班级目录可不指定课次，读取课次材料或发放等动作则必须有合法授课实例。自学请求禁止通过伪造班级获得额外材料；班级请求检查成员及相应实例。SSO的`sessionId`与教学课次`teachingSessionId`分开命名，二者不可混用。
+
+上述学习上下文用于本人学习及受委托的学习动作，不要求教师、编辑或审批人为履职创建学员授权。教师讲义与管理动作从目标资源推导课程及职责范围；课堂操作另外核验目标班级/课次。导师复核从获分配的attempt推导提交者的学习上下文，不能把导师本人授权当成学员授权，也不能借导师职责调用其所有私人目标接口。前台传入的身份、课程、enrollment或attempt均只是定位参数，不能替代服务端关联及所有权校验。
+
+`AccessService`在同一读取范围内检查当前授权、发布内容、目录路径、文件哈希及审批。自学分支校验个人前置条件与个体提示开放条件；班级分支校验课次及环节；personal分支校验目标、作品和运行的用户归属及相应工具权益。不存在全局“没有班级就拒绝”或“无班就全部放行”的分支，返回结果均为当前上下文允许的最小数据。权限条件的权威实现放在统一数据库策略函数中，其他接口不得各写一套“教师或管理员即可”的快捷判断。TS与数据库共享一份策略用例表做契约验证。
+
+| 当前身份及动作 | 核心条件 | 返回内容 |
+| --- | --- | --- |
+| 线上自学阅读 | 会话、个人课程授权有效，当前已发布学员内容、合法引用及个人前置条件满足；无需班级或统一开班时间 | 学员正文、视频、练习与个人条件已满足的提示；不含教师原件 |
+| 线下学员阅读 | 会话及成员有效、科目关联、当前已发布学员内容、合法可见引用、课次/环节已开放 | 学员课件、指导、已开放讲评与素材元数据 |
+| 学员下载 | 分别满足上述上下文，且当前文件哈希和全部审批条件匹配 | 同源下载响应；不含讲义或教师原件 |
+| 独立工具与个人目标 | 有效身份及本人目标/运行/作品归属；新执行另验工具权益与额度，课程引用另验真实授权。已有原创成果读取不要求工具权益仍有效 | 本人运行、个人实践记录与可保留成果，不要求课程或班级 |
+| 导师复核 | 当前mentor职责及覆盖该课程提交或指定attempt的有效分配；仅已提交且未删除的证据 | 待复核提交、必要评价依据、已授权反馈；不开放私人草稿、其他目标或教师讲义 |
+| 运营查看 | operator的汇总/故障元数据能力 | 用量、队列状态与错误标识；正文访问需独立且有范围的授权 |
+| 教师讲义阅读 | 当前教师身份、所授科目授权、当前已发布讲义；草稿或隐藏内容另需预览权 | 当前授权讲义正文 |
+| 教师课前下载 | 教师授课或预览范围有效、当前文件获准向教师下载 | 可在学员课次未开放前获取；完整讲义默认禁止 |
+| 教师开放/发放/停止课次 | 当前教师职责、目标班级授课绑定及科目均有效 | 仅改变目标授课实例；科目教师身份不授予操作同科目所有班级的权限 |
+| 管理维护/预览 | 当前管理职责与科目范围有效 | 草稿、教师资料的受控维护内容；不自动授予教学下载 |
+| 下载审批与发布 | 当前管理职责分别含`approve_download`或`publish_content` | 操作结果和审计ID；审批不能将教师原件变为学员材料 |
+
+### 4.4 讲义保护
+
+讲义与学员课件作为不同`content_item`保存，不能在一份完整教学JSON下发到浏览器后再按角色隐藏。`LearnerLessonDTO`没有讲义正文、讲义目录项、对象存储键、教师备注或完整答案字段；教师和管理DTO另行定义。
+
+独立学员版答案、讲评、更新提示也不能只控制其附件：课件页、内联正文块、步骤提示、缩略图和复制文本都绑定条件，学员DTO在序列化前按线下课次或线上个人前置/提示条件过滤。未开放内容不预先下发给前端再折叠显示，教师原件也不能借一个已开放学员块进入页面。
+
+讲义正文保存在数据库受限字段/记录，导出文件在私有存储，不放`public/`、客户端静态导入、Vite glob、站点搜索索引或预渲染输出。对Markdown图片、链接和附件做引用重写，受限文件一律走学习应用接口；教师源稿目录不整包部署为静态文件。
+
+管理预览可以维护讲义，但管理身份不能直接下载教学讲义；需要以获授权教师身份且通过下载审批获取。学员演示可表达相同知识点，但必须是主编确认的独立学员发布物，不能把教师讲义或D16教师Word改名后发放。
+
+讲义响应及受限页面使用`Cache-Control: private, no-store`，不保存正文到LocalStorage、IndexedDB或Service Worker。身份切换、退出和页面从后台恢复时先清理受限视图，再验证新请求；浏览器前进后退缓存恢复同样重新鉴权。教师备注仅存在个人窗口，投屏窗口按学员数据请求。
+
+## 五 数据模型与约束
+
+拟建业务表及函数统一使用`learn_`前缀；初始化SQL文件留在`apps/learn`，由显式初始化命令部署到共享云数据库。原`fde_`仅为旧设计命名，本次没有已部署FDE表需要迁移。学习应用只保存统一认证的`user_id`引用，不以未确认的外部认证平台表结构建立跨系统外键。
+
+| 数据组 | 表及主要字段 | 关键约束 |
+| --- | --- | --- |
+| 科目 | `learn_subjects(id, title, current_digest, updated_at, access_epoch)` | 科目仅一套当前发布内容；digest用于一致性检测，epoch用于权限失效，不提供历史查询 |
+| 授课范围 | `learn_subject_grants(user_id, subject_id, role, capability, expires_at, revoked_at)` | 当前职责逐项检查；编辑、审批、发布权限分开 |
+| 班级 | `learn_classes(id, subject_id, offering_id, status, alumni_access_enabled, access_until)` | 关联同课程的offline_cohort交付安排；没有内容版本或历史包字段 |
+| 班级授课 | `learn_class_teachers(class_id, user_id, expires_at, revoked_at)` | 操作课次须同时满足当前班级授课绑定及科目教师职责，不能仅凭科目教师角色发放到其他班 |
+| 成员 | `learn_memberships(class_id, user_id, status, access_until)` | 班级政策与个人授权均满足才有效；单独停用优先 |
+| 课节与目录 | `learn_lessons(subject_id, id, course_code, content_format, metadata)`；`learn_nodes(subject_id, id, parent_id, lesson_id, item_id, sort_key, hidden)` | content_format为video/text/mixed；course_code为课程内可选编号；稳定ID，目录无环，隐藏祖先使路径不可见；FDE保留原D/T/C/F编号 |
+| 内容 | `learn_content_items(id, subject_id, kind, audience, current_body, body_digest, source_ref, teacher_only, editorial_state, teaching_checks, site_state)` | 原件强制教师分类；学生材料独立ID；正文块可独立绑定阶段条件；编辑、教学验证及网站发布状态分开，不互相推导 |
+| 统一使用条件 | `learn_access_bindings(id, subject_id, access_scope, offering_id, delivery_mode, node_id, lesson_id, target_kind, item_id, block_key, asset_id, purpose, release_mode, stage_key, personal_condition, condition_digest, release_nonce)` | 用target_kind区分内容、正文块和文件；学员使用的access_scope为learner_delivery，offering必填且属于同科目、mode匹配；仅教师/管理资料可用course_role范围，此时offering/mode为空并检查课程职责，不能给学员使用。线下才允许stage_key；线上personal_condition不含班级/日期。无额外前置用显式空条件表示，不能借NULL跳过整个鉴权 |
+| 文件 | `learn_assets(id, subject_id, classification, current_sha256, object_key, source_asset_id, mime, size, state)` | 每科目维护逻辑资源及当前引用；原始字节校验；替换发布退役受影响批准；不覆盖同一对象键 |
+| 当前/候选下载条件 | `learn_download_targets(id, asset_id, binding_id, audience, purpose, condition_digest, approval_nonce, state, candidate_job_id)` | 按当前/候选状态隔离；每个文件使用条件及受众只有一个有效目标；文件替换时更新其全部目标nonce，单条条件变化只更新受影响目标 |
+| 审批 | `learn_download_approvals(id, target_id, asset_id, binding_id, file_sha256, subject_id, audience, purpose, condition_digest, approval_nonce, status, reviewed_by, reviewed_at, review_note)` | target_id关联审核目标；新记录默认pending；只接受当前有效批准及全部匹配条件；已失效记录不因旧哈希再次出现而复用 |
+| 课次 | `learn_sessions(id, class_id, lesson_id, state, opened_at)` | 同D编号可有多个授课实例；新的实例不继承手动发放 |
+| 手动发放 | `learn_releases(session_id, binding_id, condition_digest, release_nonce, state, released_by, released_at, idempotency_key)` | `binding_id`引用统一使用条件；约束防止重复成功发放；新有效条件不能采用已退役的旧发放 |
+| 草稿 | `learn_subject_drafts(subject_id, payload, draft_digest, edited_by, updated_at)` | 每科目一份可编辑工作稿；不供班级选择；并发编辑用摘要检查，冲突返回409 |
+| 发布与作业 | `learn_publish_jobs`、`learn_jobs`、`learn_package_jobs` | 发布准备、文件转换、ZIP任务分开；幂等、租约、重试；不得作为历史课程目录 |
+| 材料包清单 | `learn_package_entries(package_id, asset_id, file_sha256, binding_id, condition_digest)` | 保存生成依据；交付时逐项检查当前状态，不能仅校验包本身曾批准 |
+| 派生产物依赖 | `learn_artifact_dependencies(output_asset_id, source_kind, source_id, source_digest, binding_id, release_nonce, recipe_digest)` | 覆盖每个PDF、DOCX、预览及复合文件；源正文、文件或条件变化后，旧产物即使字节及批准记录未变也不能继续交付 |
+| 私有对象登记 | `learn_storage_objects(object_key, owner_scope, owner_id, sha256, size, state, ready_at, delete_after)` | owner_scope区分课程和个人；准备完成由服务端核验，个人上传/导出无需subject_id或教材审批。回收检查所有合法引用及恢复期，不以某一科目已替换为删除依据 |
+| 审计 | `learn_audit_events(request_id, actor_user_id, surface, subject_id, action, target_id, result, occurred_at)` | 记录审批、发布、发放及拒绝；不记录讲义全文、密码、密钥或学员业务文档 |
+
+线下引用的`release_mode`区分`inherit_lesson`与`manual_stage`：前者适用于普通章节、课件、指导及初始材料，后者适用于异常卡、更新卡、答案和讲评。线上引用使用`self_paced_prerequisite`或`self_paced_after_attempt`，分别检查同一enrollment内的个人前置条件或当前尝试已提交/已反馈等明确条件；不能套用教师统一发放日期。`course_role`范围使用同名release_mode，只适用于受限教师/管理使用，不包含学员发放条件；不能通过换范围把教师原件转成学员材料。`personal_condition`仅允许已发布的任务ID、所需结果、帮助限制与当前attempt绑定，不能执行稿件表达式，也不能查询另一用户、另一授权或另一交付方式的通过记录。条件变更须重新校验依赖及下载目标。相同内容用于两种学员模式时建立不同使用绑定，各自审核，教师资料分类保持不变。内容新增默认草稿，分类与条件复核后才可发布；默认草稿不能凭父章节已开放被读取。
+
+编辑状态沿用母稿口径，`teaching_checks`保存验证类别、证据引用、确认人及结果；`site_state`区分受限预览、内部试用、正式发布及撤下，工作稿另存。内部试用须额外具备科目`trial_access`能力，仍按交付模式检查个人授权或班级成员以及角色/阶段条件，普通课程授权或班级成员不自动获试用权。管理预览按管理职责判定。安全与角色策略、材料批准、依赖及执行边界的前置检查通过后，可以向指定试点用户发布内部试用候选，不要求先完成依赖该候选的完整E2E、真实试点或平台总验收。转正式时由负责人确认同一冻结候选所需的功能、教学、性能和试点证据，发布事务检查候选摘要及确认范围；内容变化后重验受影响项。不能由导入成功或构建成功自动推进；G1未通过的FDE三样章维持内部试用。编写Gate、哈希等字段仅供教师/管理及协议校验，学员界面不展示内部复核数据。
+
+内联提示和答案使用稳定`block_key`，不能用数组位置、页码或是否有附件代替。正文解析为带条件引用的结构块，服务端完成块级过滤后才渲染或序列化；所有模式及派生产物均复用这些条件，不能出现附件锁住而课件、提示词复制或缩略图已透露答案的路径。
+
+`condition_digest`使用规范化字段计算，至少包含课程、access_scope、课节、资料分类/受众、用途、release_mode和内容依赖稳定ID集合。learner_delivery另含offering、delivery_mode及该模式的条件：线下为stage_key和课次用途，线上为完整personal_condition及引用的前置/评价规则摘要；course_role另含所需职责/能力范围，不虚构班级或个人授权。自学摘要不要求教学日、class_id或session_id；不能遗漏个人条件后沿用旧许可。不包含标题、显示排序或更新时间。文件SHA另行绑定下载批准，不把字节修订一概当成发放环节变化。改名和同用途内排序不会重置发放；变更范围、模式、个人条件、受众或教学环节使受影响条件失效。节点隐藏、成员/个人授权有效性另在每次访问时判定，不能仅凭digest相等放行。
+
+摘要相等不是旧授权恢复的依据：文件或审批条件替换发布时生成新的`approval_nonce`并退役受影响批准；用途、受众、阶段或案例实质变化时生成新的`release_nonce`并退役旧发放。即使条件从A改为B后又改回A，旧记录也不能复活，必须重新审批/确认。普通文字纠错及排序可保留有效发放，案例替换必须由主编标注为实质变化。nonce仅用于授权失效，不是内容历史版本；隐藏后恢复仍按原有效条件判断，不无故重置其他合法引用。
+
+课程查询按科目和当前访问范围限定；个人目标、成果与工具运行查询按已验证用户及相应个人上下文限定，不强制存在科目。数据库为节点父子、班级—科目、课次—教学日及引用—素材设置外键/复合约束，并建立成员、授权、目录、审批条件、发放幂等键和任务租约索引。素材索引中的业务“提供角色”只记录来源，不映射成网站角色。
+
+### 5.1 数据库访问与事务
+
+普通受控CRUD可复用`@zhiqiran/platform/relational-server`的参数化SQL适配器。多表原子操作在学习应用服务端使用`@zhiqiran/platform/database`的`withPlatformTransaction`，并在同一事务连接上传递可信用户上下文和执行查询；也可在该事务内调用受限数据库函数。不新增供应商HTTP数据库RPC适配器。
+
+建表、索引、函数及RLS初始化通过独立CLI使用`DIRECT_DATABASE_URL`执行。学习应用初始化SQL留在应用目录，共享结构沿用平台`initialization`定义；不登记SQL执行历史，不读取旧环境。DDL管理身份与Web/Worker业务身份分离，运行进程不持有初始化凭据；后续配置真实RDS后验证权限和事务行为。
+
+普通CRUD限于适用的工作稿和非原子状态查询等操作；当前发布正文、目录、当前文件引用、授权、审批和发放的变更均须通过指定事务函数，不能用通用表更新绕过发布或授权检查。浏览器不接触这两类数据库客户端。
+
+发布、发放、审批、文件替换及一致读取使用同一PostgreSQL事务连接，或调用固定白名单函数，如`learn_publish_subject`、`learn_release_material`、`learn_review_download`和`learn_resolve_access`。事务内完成多表校验、行锁、写入和审计，失败整体回滚。
+
+浏览器不连接RDS，对`learn_`表不提供直接读写入口。数据库账号按职责授权，敏感数据库函数显式检查可信服务角色和已验证SSO操作者，固定`search_path`；缺少操作者上下文时拒绝。RLS与事务局部上下文配合服务端AccessService，不能信任浏览器自报用户；真实权限效果留待RDS集成验证。
+
+### 5.2 交付模式与无班自学模型
+
+`learn_subjects`在平台语义中对应课程；保留subject字段名避免与原课堂契约混淆，但不得将“科目”理解为仅有FDE。交付模式与内容类型独立：`self_paced_online`、`offline_cohort`分别对应线上自学与线下班级，`online_cohort`留待后续需求，不作为首版公开选项。
+
+| 数据组 | 拟建实体 | 关键约束 |
+| --- | --- | --- |
+| 交付安排 | `learn_offerings(id, subject_id, mode, state)` | 自学安排无统一开班日、结班日或班级进度字段；公开发布时间只决定内容能否访问，不是学习排期 |
+| 个人课程授权 | `learn_enrollments(id, user_id, offering_id, class_id, status, valid_from, valid_until, revoked_at)` | self_paced_online时class_id必须为空；offline_cohort时必须关联同一课程/交付安排的班级。有效期属于个人权益，不等于班级时间 |
+| 前置关系 | `learn_prerequisites(subject_id, offering_id, target_id, prerequisite_id, required_outcome, rule_digest)` | 校验同课程/交付安排合法引用与无环，按当前个人enrollment读取结果；条件为指定练习通过、必要基线完成或指定成果提交，不接受其他用户、班级完成率、开班日期或仅观看/勾选作为能力练习替代 |
+| 个人进度 | `learn_progress(enrollment_id, user_id, lesson_id, position, participation_state, revision, updated_at)` | 唯一键为个人授权与课节；服务端核验enrollment所有者；无班自学记录没有class/session外键依赖 |
+| 媒体 | `learn_media(asset_id, lesson_id, purpose, duration, caption_asset_id, processing_state)` | 视频、字幕与封面分别受引用条件约束；processing_state为就绪前不得正式发布，播放权不自动授予下载权 |
+
+同一用户可同时拥有某课程的自学授权和线下班级授权，界面明确正在使用哪种学习上下文；不得按全部授权取并集，让自学路径提前读取线下异常卡。首版不自动抵扣跨模式能力：同一作品可由用户主动引用为另一任务的参考证据，但重新判断新要求，不复制“已通过”状态。每个自学安排中同一用户最多一条有效授权，使用明确的部分唯一索引处理`class_id IS NULL`，不能依赖普通NULL唯一约束。课程目标关联一个授权；独立工具用户可创建不关联课程的个人实践目标，`goal.enrollment_id`为空，不创建虚拟课程/班级。跨课程自动目标规划留待后续范围。
+
+线下enrollment引用该用户的有效membership和同班交付安排，两者任一撤销即停止该线下权益；不允许只撤销成员而留一条可绕过班级的授权。自学enrollment完全不依赖membership，线下班级结束或撤销不会自动撤销该用户另行取得的自学权益。
+
+先决条件只读取当前用户、同一enrollment及指定任务的已确认结果，发布时明确判定器类型：提交型只判断有效提交；确定规则型由已发布的可执行规则判定；导师型由有效分配的导师按评价依据确认。观看进度、自查勾选、AI建议和初评均不能直接写能力`passed`。首版不提供通用管理员强制通过或隐含豁免；导师纠错以新的复核记录保留证据和理由。人工复核按个人提交处理，不能等待全班统一批次。用户满足条件后即可继续，其他学员加入或进度不改变该结果。
+
+修改前置关系须发布前检出环、自引用与已隐藏的必需节点；校验图同时包含课节可见条件、任务说明、必要输入和结果依赖，验证从自学入口可达。即使任务边本身无环，基础任务说明或输入若被“先通过本任务”的课节条件锁住，也必须阻断发布；不能把不可完成的前置留给学员。更新后保留历史成果，在个人页面说明新增或变化的条件。过去完成的阶段不静默抹除，尚未开始的进阶尝试按当前明确规则判断。尝试创建时固定任务要求、标准与辅助规则的摘要及受控快照；实质更新影响进行中尝试时置为`change_pending`并保存本人草稿，展示变更。用户可归档旧尝试，或确认把草稿带入按新标准创建的新attempt；旧attempt标`superseded_due_to_update`，不计失败、不覆盖旧要求。已完成成果保留原结论，必要时标需补充验证；任务标准变化导致不可比时说明，不伪造与原复测等价。快照始终不赋予继续访问已撤销教材的权利。
+
+### 5.3 个人目标与证据模型
+
+| 数据组 | 拟建实体 | 关键约束 |
+| --- | --- | --- |
+| 学习目标 | `learn_goals(id, user_id, enrollment_id, objective, success_criteria, time_budget, state, revision)` | enrollment_id可空，支持独立工具用户的个人实践目标；用户独立管理，修改目标与边界留记录，不改变课程权限 |
+| 基线 | `learn_baselines(id, goal_id, attempt_id, allowed_assistance, observed_gap)` | 基线引用原始尝试；未完成也是结果，不用生成内容伪装起点 |
+| 任务与尝试 | `learn_task_templates`、`learn_task_attempts(id, goal_id, user_id, enrollment_id, template_id, requirement_snapshot, rubric_snapshot, assistance, state, revision, submitted_at)` | 课程尝试固定同属本人的goal/enrollment/template；personal尝试的enrollment/template可空。创建即固定上下文和标准，不能通过事后更换goal授权迁移通过结果；提交后修订新建尝试或成果版本 |
+| 成果与来源 | `learn_evidence(id, user_id, goal_id, attempt_id, tool_run_id, artifact_kind, object_key, source_refs, content_sha256, created_at)` | attempt可空，直接工具结果可只关联同属本人的tool_run和可选goal；不强制虚构课程作业。引用存在时执行所有者与上下文一致性约束；链接不可访问时不能声称已核验 |
+| 导师分配与队列 | `learn_mentor_assignments(id, mentor_user_id, subject_id, attempt_id, capability, expires_at, revoked_at)`、`learn_review_queue(attempt_id, assignment_id, submitted_at, due_at, calendar_id, state, escalated_at)` | 分配明确课程提交或单个attempt范围，至少一项范围有效；仅访问已提交证据和相应评价依据，无班级依赖。按个人提交计算两个工作日时限，使用公布的工作日历，超时交负责人；分配撤销即时影响读取/写入 |
+| 反馈与复核 | `learn_reviews(id, attempt_id, reviewer_type, reviewer_id, criteria_result, evidence_refs, visibility, status, supersedes_id)` | 规则检查及AI初评可立即以明确标签向本人呈现；要求人工确认的结果仍待导师，不把所有反馈统一等待教师发布。教师公开反馈与内部备注分别存储，纠正追加记录 |
+| 教练状态 | `learn_coach_states(goal_id, revision, confirmed_facts, current_gap, next_action, source_refs)` | 每项事实绑定成果/反馈，模型摘要不覆盖原件；可由用户纠正，更新使用revision避免并发丢失 |
+| 复测 | `learn_retests(id, user_id, goal_id, source_attempt_id, task_variant_id, due_at, timezone, state, revision)` | 每人独立到期、延期、待重排、取消和完成；不引用班级开课日，任务变式与允许辅助提前记录。待重排暂停调度且仍占当前首次计划唯一性，确认后更新同一计划与revision |
+| 站内待办 | `learn_notifications(id, user_id, event_kind, event_id, event_revision, state)` | 唯一键约束用户/事件/修订；提醒不是复测完成；首版不自动发送外部渠道 |
+| 工具与运行 | `learn_tool_definitions`、`learn_tool_runs(id, user_id, tool_id, config_digest, idempotency_key, state, input_refs, output_refs, usage, error_code)` | 运行可无课程/任务关联；关联任务时核验同一用户与当前权限，生产运行不得以mock或prompt-preview充数 |
+| AI请求、派发及账本 | `learn_ai_requests`、`learn_ai_dispatches`、`learn_ai_usage_ledger` | 工具与教练均关联权威请求记录；区分用户请求、实际派发与成功次数/成本预留结算，持久保存幂等键、类别、日界、截止时间及租约代次。请求预留、派发上限和费用预算以数据库事务/锁原子判定，Worker重启不能重置计数或丢失未知消耗 |
+
+成果本体与课程受限资料分开存储和分类。个人原创作品、已向其开放的反馈和学习状态按平台PRD保留与导出；任务快照附带的教材原文、模板、教师资料和评分答案继续按当前资源权限过滤，不因保留证据而放宽。导出按条目保留来源及限制说明，无法分离的受限原文不进入成果包。
+
+个人上传有独立learner接口，检查所有者、配额、格式、体积与用途；课程教材上传仍使用管理接口和发布审批。个人上传不得写入课程发布目录或自动成为同班可见材料。删除或保留期清理采用明确状态，处理对象、引用、工具输入和派生产物；个人目标暂停、课程到期、账号删除的不同处理按平台PRD执行，不共用一个“班级归档即清空”逻辑。
+
+文件限额按用途执行，不用一个上传入口的限制覆盖全部业务：个人成果允许文本、Markdown/TXT、PDF、DOCX、PNG/JPEG、CSV/JSON及小型示例源码，单文件20 MiB、单次提交100 MiB；资料问答工具仅接收第15.4节的文本输入，上限更小。课程教学素材与媒体使用独立发布限额及审核流程，原FDE实训文件保持原格式。个人源码和结构化数据仅保存，不执行；无法安全预览时只显示元数据。上传完成并校验后才创建可提交成果，未完成、失败或已删除对象不可被提交引用。
+
+个人内容保留策略落实为状态与清理作业：账号有效期间保留学习状态、提交、已开放反馈与保存的工具结果；未提交草稿保留至用户删除或注销，孤立临时对象7天后清理。用户删除成果后立即从常规页面、模型上下文与导出排除，30天恢复期后清理主存储；关联比较标记证据缺失，不能继续显示可验证链接。账号确认注销后立即停止处理，30天恢复期后清理个人内容与可识别学习记录。原始教练对话及最少必要故障/用量/操作记录默认90天；用户删除原始对话不自动删除另行确认的学习状态和已提交成果。
+
+运行备份滚动保留30天，数据在备份自然到期后完成清除。清理与恢复须保留独立的删除/撤权标记，恢复旧备份后先重放它们，不能复活已删除作品、已取消计划或已撤销资源。恢复期内恢复的个人内容仍检查当前授权；首版无公开作品分享功能，仅按规则导出交付。
+
+## 六 下载审批与私有交付
+
+### 6.1 审批对象及流程
+
+本节下载审批适用于平台发布的课程教学文件。用户原创成果、自己的工具结果及个人记录导出按所有权、保留与依赖过滤规则交付，不要求管理员逐件批准；其中附带的受限教材原文仍须剔除或满足原资源当前条件，不能借成果导出绕过课程权限。
+
+审批指纹由`assetId + bindingId + fileSha256 + subjectId + audience + purpose + conditionDigest + approvalNonce`规范化计算。管理员在当前管理入口预览、批准、拒绝或撤销；服务器核对文件状态和教师专用分类，审批及审计在同一事务提交。完整讲义初始为禁止下载，即使批准也只能向授权教师提供。
+
+文件变更、受众、用途、科目或环节变化产生新待审条件；草稿中的新文件先存在私有准备区，不影响线上旧文件的有效许可。提交替换时更新当前引用，旧批准不匹配即禁止新文件下载，不再向部分班级回发旧文件。新PDF/DOCX导出件单独审批；ZIP只组合已批准原件与清单，不借母稿批准推导导出件批准。
+
+需要新增或替换的候选文件/条件，其目标`approval_nonce`在准备阶段生成，审批针对该候选哈希、条件及nonce；提交时原子激活同一个目标nonce并退役旧许可，不能提交后再随机生成另一个值。文件及全部条件未变时沿用当前有效目标、nonce和批准，普通排序或改名不触发重审。批准、拒绝、撤销及条件变更的有效记录选择由事务控制；禁止从历史审计中按“任意approved且哈希匹配”寻找放行依据。
+
+nonce的当前值由`learn_download_targets`按文件、使用绑定及受众维护；替换文件影响该文件的全部审批目标，修改一条用途/阶段条件只退役对应目标。不能用资产上的一个全局nonce无故重置其他合法引用，也不能跨引用套用较宽松的批准。
+
+候选目标关联固定的发布准备任务及工作稿摘要，其新节点/绑定先在候选payload中校验，不能要求它们提前成为线上可读记录。审批通过仅表示该候选被批准；发布事务再次验证候选图并建立当前外键关系，原子激活目标。学员/教师教学下载只接受当前状态目标，不能借候选批准访问尚未发布的材料；受控管理预览使用独立路径。候选失效后其批准不迁移到另一准备任务。
+
+### 6.2 文件网关
+
+浏览器只持有`/api/learner/.../assets/:id/download`或`/api/teacher/.../assets/:id/download`等学习应用地址。每次GET、HEAD、Range和重新下载都重新核对会话、当前文件及许可，不能先返回304或存储重定向再鉴权。
+
+网关通过服务器身份取得私有对象并流式返回；存储临时URL如为内部取流所需，仅在服务端使用，不返回浏览器、不写日志。下载响应使用`Content-Disposition: attachment`、安全文件名、正确长度/类型、`X-Content-Type-Options: nosniff`和`private, no-store`；支持可验证的单范围请求与取消，不在内存中一次加载大文件。第15.1节的媒体播放使用独立play用途及响应，不能被此附件响应配置强制变成下载。
+
+权限撤销已提交后，新请求必须拒绝；已在此前获准并开始传输的响应不宣称可以远程撤回。不存在或无权获取时不返回对象存储键、源文件路径或完整错误栈。内部取流仅允许配置的存储域名和对象ID，不能让客户端提供任意URL。
+
+OSS存储采用专用私有Bucket，Bucket ACL为`private`，Object ACL继承私有权限，并在Bucket级开启“阻止公共访问”。RAM Policy与Bucket Policy仅授予指定服务身份及业务前缀，禁止匿名策略；运行身份不能修改桶ACL、公共访问阻止配置或Bucket Policy。权限配置依据[OSS访问控制](https://help.aliyun.com/zh/oss/user-guide/permissions-and-access-control-overview)与[阻止公共访问](https://help.aliyun.com/zh/oss/user-guide/block-public-access/)。
+
+共享适配器已位于`zhiqiran-shared/packages/platform/oss-node.ts`，SSR经`@zhiqiran/platform/oss`使用，Node Worker经`node-entry`使用；采用固定版本`ali-oss@6.23.0`与`@alicloud/credentials@2.4.5`，根及components锁文件同步。学习应用在`server/platform`接入该适配器并承担业务授权，当前仅完成共享层与本地模拟测试。接口至少包括`putObject`、`headObject`、`getObjectStream`、`deleteObject`和分片中止；业务层只保存`storage_provider=aliyun_oss`、Bucket、对象键、SHA-256及大小，不保存签名URL。共享票据描述器不用于OSS业务接入；适配器存在不代表学习应用网关或真实OSS已经验收。
+
+Web及可信作业调度进程使用独立、最小权限的服务身份和可刷新的STS凭据，均不向浏览器发放OSS凭据。SAE生产身份来源及刷新适配须在FDE-004完成；现有共享适配器的ECS实例角色模式不能直接视为SAE工作负载身份已接入。Web按所需前缀授予读取和受控上传权限，作业身份按输入/输出范围授权，删除权限仅交给执行引用重检的回收身份；不直接使用全量OSS管理权限。角色及临时凭据接入参考[OSS Node.js凭据配置](https://help.aliyun.com/en/oss/node-js-configure-access-credentials)。作业委托仍按任务记录限制输入与用途；PDF/DOCX转换容器只接收已核准的本地输入，不获得OSS凭据或实例元数据访问能力。
+
+课程资料上传先经过学习应用管理接口校验身份、用途、MIME和大小，再由服务器写OSS；个人成果上传使用第5.3节的独立learner接口。首版不提供浏览器直传、下载签名URL或302跳转。Node SDK读取私有对象的流经同源下载网关返回，HEAD与单Range也先执行AccessService，再取对象元数据或范围流；取消请求同步关闭上游流。实现依据[OSS Node.js流式下载](https://help.aliyun.com/zh/oss/developer-reference/streaming-download-2)。RAM鉴权不替代课程下载审批。
+
+单次上传使用新的不可变对象键，源文件及派生件保留服务器计算的SHA-256；OSS ETag仅作对象标识/条件校验，不能一律当成文件内容哈希。数据库发布事务只引用准备完成且哈希固定的对象，外部OSS写入不纳入数据库事务。
+
+由于OSS签名URL在有效期内由持有者使用，本方案不将它作为要求逐次检查当前许可的下载入口；否则无法保证课程权限撤销后的下一请求立即拒绝。[官方访问说明](https://help.aliyun.com/zh/oss/user-guide/block-public-access/)说明了签名URL的持有者访问特性。受限讲义、学员材料、预览图片和ZIP均不配置公共CDN回源或公共静态托管；已有站点公共资源使用单独桶/前缀和独立策略。
+
+### 6.3 预览与材料包
+
+未获下载批准的PDF/Word不通过预览端点下发原文件字节。确需在线展示时，产生符合角色与教学条件的网页内容；教师讲义只在教师或受控管理入口展示。新学员版讲评是独立发布物，D16教师Word原件不进入学员预览和ZIP。
+
+审批人必须能在批准前检查候选原件：管理预览任务读取固定哈希的私有PDF/DOCX，分别产生逐页图片或经清理的HTML/受控图片，由管理预览网关逐次鉴权返回。预览任务及产物绑定候选摘要、管理范围和源文件依赖；候选变化或管理权撤销后旧预览拒绝。管理预览不要求先批准该原件的教学下载，也不因此生成下载许可；讲义预览始终排除学员入口。
+
+转换在隔离作业中限制文件/解压大小、页数、CPU、内存和执行时间，禁用Mammoth外部文件访问与嵌入式样式映射，只允许固定转换参数，不用稿件文本拼接shell。解析失败、加密或不支持的格式明确阻断该项审核，不回退为浏览器内嵌原PDF、原文件重定向或公开URL。
+
+材料包创建时按请求者身份与可信学习上下文计算文件集合：线下使用班级/课次，线上使用个人课程授权与先决条件。生成任务绑定请求者与用途，只从获准文件生成清单。生成完成后和每次交付时再次核对每个条目的当前哈希、角色、引用路径及条件；任一项失效则包不可下载并重建，不能静默提供旧包。无可用文件时显示原因，不生成空包。
+
+同一文件在两个节点分别作为初始材料和阶段材料使用时，不能按`asset_id`合并条件后取最宽权限。学员先通过某条当前合法引用获得单一文件权；页面与材料包仍分别核对每个内容条目及产物的全部依赖。重做案例不得把同一答案原件提前放在另一初始引用中，发布前必须检查这种信息重复泄露。
+
+教师备课包按教师审批生成，可早于学员课次开放；向学员线下发放的分包还须满足学员批准条件与环节。离线补记只保存实际时间和补记时间，不创建下载许可，也不重新打开已撤销内容。
+
+## 七 章节编排与内容制作
+
+管理界面提供章节列表/树、添加已有内容或导入母稿、上下移动或拖拽排序、分组、隐藏及恢复、分角色预览。所有操作修改科目工作稿；教师日常发放不需要改代码，内容编辑不需要修改路由或组件。
+
+`content_item`表示正文模块，`node`表示科目中的展示位置，`access_binding`统一表示该路径中内容、正文块或文件的用途与环节。科目内复用采用引用，避免复制同一正文和文件；跨科目复用可共享存储中的不可变字节，但每科目建立自己的逻辑资源与当前文件引用，批准与授权分别判断。一次科目发布不能隐式改变另一科目的文件；共用源材料更新后，由各科目分别准备和审核当前引用，不能复制其他科目的批准记录。
+
+教师原件的来源分类随`source_asset_id`或来源内容引用保留。同一教师原件仅改名、改目录、换ID或转格式仍保持教师分类；独立学员发布物须经主编复核，不能以导入为新文件绕过分类。新导出件登记来源和复合依赖，生成过程不允许客户端指定一个更宽松的分类。
+
+发布前检查：树无环且父节点在同科目；D/T/C/F引用有效；前置步骤和项目续作不存在被隐藏的必需依赖；学生节点不引用教师原件；所有展示模式及导出依赖均可解析。隐藏必修内容不能计入全课交付，且目录须支持直接展开教学日，保持最多两次选择可到达。
+
+隐藏一处节点撤去该路径，其专属附件及旧链接立即受限；若同一素材在当前学习上下文的另一已开放节点仍有合法引用，该素材可继续获取。隐藏最后一条合法引用后，文件直链及旧ZIP均拒绝。权限由合法引用判定，不以素材是否存在、是否曾被下载判断。
+
+混合PDF/Word含隐藏章节、未发放内容或教师资料时，整个导出件停止学员交付；重新生成只包含允许内容的导出件，再按独立文件审批。每个复合产物登记依赖清单，审批时与交付时都检查，不能把一个合法章节当成整个文件可读的理由。
+
+依赖登记覆盖单份PDF、DOCX和网页预览，不仅是ZIP。源课件正文更新后，即使旧PDF自身哈希未变、文件审批尚未撤销，也必须因`source_digest`不匹配而停止交付；生成当前产物并重新审批后才恢复。仅含原始实训输入的材料不因网页纠错改变字节，不能将保留过期情境的原件误当成需要刷新业务事实的导出件。
+
+Markdown导入保留原稿路径、来源、ID和教学验证状态，渲染前清理HTML、脚本、事件属性与危险URL；导入不执行稿件内代码。D16十份原始输入保留字节和教学日期，包括过期与冲突资料。讲义、演示、操作指导各自建模，互链只出现在相应角色有权访问的页面。
+
+导入脚本只读取配置的课程源目录，拒绝路径穿越和越界符号链接。外部来源链接可作为引用展示，但不自动由服务器抓取；导出作业的网络访问限定为任务渲染入口及已批准媒体，避免稿件中的URL读取其他课程文件或内网资源。
+
+## 八 同科目当前内容发布
+
+### 8.1 只有当前内容和一份工作稿
+
+班级始终引用`subject_id`，不保存某次发布的内容指针。科目保留当前正文/目录与一份可编辑工作稿，发布操作保留摘要及审计，不提供历史正文列表、版本对比或回退选择。`current_digest`、文件SHA和`condition_digest`是并发校验和失效判断值，不能被解释为班级可选内容版本。
+
+### 8.2 发布顺序
+
+1. 编辑保存工作稿；请求带预期`draft_digest`，并发冲突返回409，防止覆盖他人编辑。
+2. 准备作业解析内容、检查权限和引用、生成需要的导出件、上传新私有对象；登记依赖和候选审批nonce，绑定本次`draft_digest`及线上摘要。工作稿再变化使旧准备结果失效；失败仍只影响工作稿，记录原始错误及重试状态。
+3. 管理员审核候选文件；拟开放实训的必需输入必须获准。可选文件尚未批准时可保持禁止下载，不阻断无关在线内容；未完成课节/任务保留筹备状态，只有线下需要课次。审批期间新的撤销或条件变更必须在最终提交时重新核对，不能被旧准备结果覆盖。
+4. 发布人调用`learn_publish_subject`，提交预期工作稿与线上摘要以及trial或formal目标。函数锁定科目及关联审批/条件记录，重新校验职责、工作稿、对象准备完成标记、依赖和批准结果；trial须有安全前置检查和指定试点受众，不要求依赖该候选才能完成的后续验收。formal检查同一候选已完成的适用教学、功能、容量与试点确认，不能只信准备作业旧结论，也不要求先正式发布才能取得这些证据。
+5. 一次数据库事务替换当前正文、编排和文件引用，激活已确认候选nonce，退役不兼容的审批与发放，标记依赖失配的旧派生产物不可交付，更新当前摘要，写入发布审计和后续清理任务。任何一步失败整体回滚，不向某班单独切换。
+6. 提交成功后客户端下次进入或刷新读取当前内容；旧页面发起操作时携带的摘要不匹配，返回`CONTENT_CHANGED`并引导刷新，不读取旧材料继续步骤。后续清理不能先于事务提交，也不能删除其他科目、工作稿、派生产物或在途任务仍在使用的共享对象。
+
+所有内容读取通过同一数据库函数获得一致的当前内容及权限条件。敏感请求不从跨请求正向权限缓存返回；因此通知或进程内缓存清理失败也不会恢复旧授权。可选进程缓存仅用于纯解析结果，必须先以数据库当前摘要和允许范围匹配，首版可直接关闭。
+
+### 8.3 普通内容、阶段材料及老学员
+
+| 更新类型 | 课次已经开放的班级，包括获准结课班 | 尚未开放课次 |
+| --- | --- | --- |
+| 修改现有课件或普通指导 | 读取统一当前内容，无需教师切换版本 | 继续受课次开放限制 |
+| 新增/恢复普通章节 | 分类复核后随所属已开放课次显示 | 不因目录新增而开启课次 |
+| 新增初始素材 | 当前文件获准下载后沿用本课初始规则 | 课次开放及审批均满足后可获取 |
+| 新增异常卡、答案、讲评 | 新`manual_stage`条目默认未发放 | 默认未发放 |
+| 改变材料受众、用途或环节 | 旧条件digest失配，相关授权暂停；教师重新确认后放行 | 按新条件准备，不继承旧发放 |
+| 新建授课实例 | 不继承旧实例手动发放 | 同左 |
+| 更新教师讲义 | 授权教师读当前讲义，学员始终无权 | 同左 |
+
+本节表格仅适用于线下班级。班级归档与继续访问独立；线下有效权限为班级政策、个人成员状态及各自有效期的共同结果，任一撤销或到期即拒绝。线上自学仍按个人授权、当前内容与个人前置条件读取，课程内容更新不新增班级要求。服务端授权变更不回写学员已下载文件；离线前教师按当前清单核对材料，不能让离线旧包成为班级长期内容分支。
+
+## 九 页面、接口与错误契约
+
+| 路由组（拟定） | 实现与服务端职责 |
+| --- | --- |
+| `/learn/courses/:subjectId`、`/learn/courses/:subjectId/lessons/:lessonId` | 无班自学目录、正文/视频、练习与材料；按个人授权/前置条件过滤，不要求classId |
+| `/learn/classes/:classId/lessons/:lessonId` | 线下目录、课件、实训、材料、讲评；按班级和课次过滤 |
+| `/learn/goals`、`/learn/tasks/:attemptId`、`/learn/evidence`、`/learn/retests`、`/learn/coach` | 当前目标、任务、私人成果、反馈、复测和教练；校验所有者与明确的教师复核委托 |
+| `/review/queue`、`/review/submissions/:attemptId` | 导师按个人提交与有效分配处理，读取已提交材料与必要评价依据；无班级参数，无权查看未提交草稿或任意个人目标 |
+| `/ops/usage`、`/ops/jobs` | 汇总、预算和任务故障元数据；不默认提供学员正文或讲义 |
+| `/courses`、`/tools`、`/previews/:publicItemId` | 公开入口可由www提供，只读已批准公开DTO；受限正文与工具执行仍转入相应鉴权服务 |
+| `/teach/classes/:classId/sessions/:sessionId`、`/teach/subjects/:subjectId/notes/:itemId` | 教师备课、讲义、备注；投屏入口进入学员过滤视图 |
+| `/manage/subjects/:subjectId/outline`、`/draft`、`/downloads`、`/publish` | 职责分别校验的章节编排、导入、审批、发布 |
+| `/manage/classes`、`/manage/grants` | 邀请、成员、教师/编辑/管理职责、结课访问、撤销 |
+| `/api/learner/...`、`/api/teacher/...` | 分角色目录、内容、元数据、HEAD/GET/Range下载；均调用AccessService |
+| `/api/reviewer/...`、`/api/operator/...` | 固定导师/运营职责；复核接口按已分配提交取数，运营接口默认汇总/任务元数据；写入同样检查CSRF、当前范围和幂等 |
+| `/api/manage/...`、`/api/teacher/.../releases` | 写动作使用POST/PATCH等方法，GET不改变状态；Zod校验、同源/CSRF检查、授权、幂等与审计，管理读取也须校验职责 |
+| `/api/.../packages`、`/packages/:id/download` | 提交任务、读状态、下载时复核清单；状态接口也检查任务拥有者及范围 |
+| `/auth/frontchannel-logout`、`/api/auth/frontchannel-logout` | 对接现有注销约定、清理学习应用界面状态；真实授权仍以中心会话与数据库为准 |
+
+页面loader可能在客户端执行，不能直接导入数据库、密钥或包含全量教师正文的模块；loader调用`createServerFn`，下载用Server Routes返回原始HTTP流。此边界依据[TanStack执行模型](https://tanstack.com/start/latest/docs/framework/react/guide/execution-model)和[Server Routes](https://tanstack.com/start/latest/docs/framework/react/guide/server-routes)。具体API形式以仓库锁定版本验证，不直接假定最新在线文档的所有辅助API均可用。
+
+Server Function和Server Route的写操作均校验有效会话、固定访问身份、Origin及CSRF防护；不得假定所有锁定版本默认已包含最新辅助中间件。测试必须使用一个本来有权操作的有效会话，再构造跨站或缺少防护凭据的请求，确认被CSRF校验拒绝，避免把登录失败当成CSRF通过。
+
+响应统一为`{ requestId, data }`或`{ requestId, error: { code, message, retryable } }`。定义`AUTH_REQUIRED`、`FORBIDDEN`、`ACCESS_EXPIRED`、`DOWNLOAD_PENDING`、`DOWNLOAD_REVOKED`、`STAGE_LOCKED`、`PREREQUISITE_UNMET`、`PROGRESS_CONFLICT`、`REVIEW_PENDING`、`TOOL_QUOTA_EXCEEDED`、`AI_RATE_LIMITED`、`AI_CAPACITY_EXCEEDED`、`AI_DISPATCH_LIMITED`、`AI_BUDGET_EXCEEDED`、`AI_RESULT_UNCERTAIN`、`MODEL_UNAVAILABLE`、`CONTENT_CHANGED`、`DRAFT_CONFLICT`、`ASSET_UNAVAILABLE`；不存在或无权对象使用不泄露内部细节的响应。用量/容量错误给出适用恢复时间或处理入口，结果不确定不可标记为自动重试。下载接口错误返回明确状态，不产生空文件或假成功。
+
+发放接口幂等键包含课次、引用和业务请求ID，数据库唯一约束保证重复提交只产生一次成功事件。审批和发布也使用操作幂等键，客户端结果不确定时可查询操作状态，不凭超时显示成功。
+
+## 十 演示、阅读、自查与导出
+
+课堂演示适配16:9、全屏、键盘、页码和固定链接；教师个人窗口提供备注、下一页预览和计时，与学员窗口分离。教师阅读页支持章节锚点和连续正文；线下学员阅读已开放课件及指导，线上学员读取自己的学员正文、视频与任务，不受班级课次限制。实训每步保留输入、操作、预期、人工核对、失败处理及保存要求。
+
+个人阅读位置、视频位置和自查勾选保存到数据库，可跨设备恢复；本机只做无正文的临时交互缓存。稳定键包含用户、个人授权或学习目标及课节/步骤；内容摘要作为最后确认字段而非主键，避免普通纠错/排序后生成空进度。班级和课次仅在线下上下文需要。更新带服务端revision和幂等键，冲突提示刷新，位置不能简单取最大值覆盖用户主动回看。步骤撤下或实质修改后提示重新核对；历史成果不被覆盖，阅读/观看状态也不直接证明能力或真实工具调用。
+
+PDF、Word及ZIP在后台生成。Chromium作业只访问内部专用渲染页面，输入为已过滤内容，不携带中央用户会话；随任务租约签发且可撤销的短期能力凭据只能读取本任务输入，不能访问任意教师页。学员演示PDF不含备注，教师讲义PDF默认不可下载；课程新产物完成哈希、依赖登记和审批后才可交付。个人原创成果包完成哈希、所有权和受限依赖过滤即可由本人获取，无教材下载审批。导出记录不宣称已通过实测或教学Gate。
+
+完整讲义默认不向教师提供导出入口；管理端准备候选文件仅用于审核，不能作为提前交付。批准某一讲义PDF后仅开放该当前文件的教师下载，不能据此自动批准其他格式、整科目讲义或后续替换件。
+
+## 十一 缓存、并发和异常一致性
+
+受限HTML、Server Function、接口、预览和下载默认`private, no-store`；仅无课程正文的指纹JS/CSS、公共图标可公共缓存。客户端路由切换、恢复窗口及身份切换重新请求，不从旧教师loader数据恢复学员界面。不得把学习应用受限页加入静态预渲染或网站离线缓存。
+
+读取正文、审批和条件要以同一数据库快照/函数完成；审批、撤销、发放、发布通过数据库函数串行化相关资源修改，固定锁顺序避免死锁。外部文件生成和上传均在事务外；事务只提交已存在、已校验的对象引用。数据库或身份服务不可达时拒绝受限请求，不通过上一次成功缓存放行。
+
+作业进程按带过期时间的租约领取任务，失败保留原诊断、输入摘要和重试次数；支持取消、有限重试和幂等恢复。ZIP任务与Chromium并发分别限流，默认各1个重任务，按目标环境验证后调整，避免阻塞教师翻页。权限撤销不依赖任务轮询，交付入口始终检查当前状态。
+
+作业保存发起用户、访问用途、输入摘要及到期时间。学员作业另存判别学习上下文：self_paced保存enrollment及可选goal/attempt，cohort另有班级/课次，personal可仅有同属本人goal/tool_run，不强制课程与attempt；教师备课或管理审核作业保存目标课程/资源及职责委托，不创建虚拟学员授权。所有作业都不保存用户Cookie。内部作业使用数据库中可撤销的任务委托和短期渲染能力凭据，检查账号有效、委托未撤销及当前业务权限，不要求原网页仍登录；不能伪装成永不过期的用户会话。开始、提交产物前重新校验对应职责/授权和输入摘要，超时或变更时停止/重新准备。渲染端点只允许当前租约对应的任务读取限定输入，不能用任务凭据调用任意讲义接口；对用户交付仍走实时SSO验证和统一网关策略。
+
+OSS对象按`staging/`、`objects/`和`derived/`分区。上传/转换先写准备区，发布前将候选字节固定到不会被自动过期规则删除的最终键，校验后才在RDS提交引用。生命周期规则仅清理过期准备对象及未完成分片；不得按年龄直接删除仍可能被引用的`objects/`或`derived/`。未完成分片处理参考[OSS分片清理](https://www.alibabacloud.com/help/en/oss/user-guide/delete-parts)。
+
+共享对象回收先在数据库中锁定对象，检查全科目当前内容、草稿、产物、个人成果、保存的工具输入/输出和未完成任务引用，以及适用的恢复期；有任一有效保留依据即保留。用户已删除的引用不能继续提供访问，但仍在恢复期的对象也不能被普通孤立文件清理提前删除。转入最终删除状态后禁止新引用绑定，删除失败可重试。只回收学习应用持有的私有对象，不删除Obsidian源稿或历史教学验证材料。
+
+## 十二 部署、配置与恢复
+
+### 12.1 配置和接入
+
+部署基线固定为**云效基础版 + ACR个人版 + SAE + RDS PostgreSQL + OSS**。代码保留在GitHub，Flow负责检查、构建镜像并发布SAE；采用云效公共构建集群和基础版可视化编排配合仓库脚本，不依赖高级版私有构建集群或YAML template能力。SAE托管运行实例与应用生命周期，团队维护代码、镜像、配置和发布策略，无需运维ECS操作系统。接入依据：[云效构建镜像并部署SAE](https://help.aliyun.com/zh/sae/build-images-and-deploy-sae-applications-using-alibaba-cloud-devops-flow)。
+
+Web为独立SAE应用，一个镜像同时承载TanStack Start/Nitro SSR、同源Server Routes和下载网关，保持同一Origin与代码版本，不拆出另一套学习应用后端框架。Web镜像沿用Node 22及根`packageManager`固定的pnpm版本，从Git根按`pnpm-lock.yaml`冻结安装并构建学习应用及依赖包，启动`.output/server/index.mjs`；不能复用根Dockerfile的Nginx静态SPA入口。监听地址/端口、HTTPS域名、就绪/存活探针、优雅终止和资源上下限由SAE部署参数明确登记，实际费用按应用类型及配置核对。
+
+Worker为独立SAE应用，与Web采用同一源码SHA和兼容的作业契约，单独构建镜像、配置资源和更新。转换器使用独立隔离任务/容器，固定Poppler、匹配锁定Playwright的Chromium及中文字体；不假定SAE实例内存在Docker守护进程或允许特权嵌套容器。转换任务只接收核准输入，不注入RDS/OSS凭据，也不能访问元数据；FDE-025/FDE-021须实现并验证其隔离。若选用短时SAE Job，另登记触发与限时设置，不将任务表替换成Web进程内定时器。[SAE Job能力](https://help.aliyun.com/zh/sae/quick-start-with-job-tasks)。
+
+SAE、RDS和OSS优先同地域；为SAE绑定可达RDS的VPC/交换机、安全组及白名单，OSS内部endpoint仅在网络实际可达时使用。公网入口、认证中心访问、镜像拉取和必要出口分别核对网络及计费，不默认新增自管反向代理主机。OSS只持久保存对象，不承担SSR、鉴权或后台计算。
+
+首次资源准备留到FDE-004/FDE-021实施：先核实已有云资源与服务连接，再补齐云效组织与GitHub服务连接、ACR个人版私有仓库、SAE Web/Worker及必要转换任务配置、目标RDS/OSS网络和身份，登记域名、证书及环境。日常流水线仅发布到已登记目标，不创建RDS/OSS，不自动执行数据库初始化、内容导入、课程发布或下载批准。本轮未创建或验证这些资源与服务连接，不能把历史未配置记录视为当前云账号清单。
+
+| 配置组 | 配置内容与边界 |
+| --- | --- |
+| 中央认证 | 复用`AUTH_API_BASE_URL`、`AUTH_SESSION_ENDPOINT`及统一登录URL；核对认证Cookie域、Secure、SameSite、回跳Origin白名单、注销中继登记；不在学习应用保管中央会话签名密钥 |
+| RDS PostgreSQL | 服务端`DB_PROVIDER=aliyun_pg`、`DATABASE_URL`、TLS/CA与连接池；初始化CLI单独配置`DIRECT_DATABASE_URL`；不使用数据库公开密钥 |
+| 新库初始化 | 学习应用初始化SQL留在应用目录，使用独立管理账号显式执行；不登记迁移历史，不在Web启动时自动DDL；本次没有真实RDS执行 |
+| 学习应用OSS | 兼容现有`FDE_STORAGE_PROVIDER=aliyun_oss`与`FDE_OSS_*`读取器，专用私有Bucket及学习应用前缀；SAE生产身份与STS刷新需适配验证，不能沿用ECS元数据假设；浏览器不获得对象URL/凭据，不复用www默认资源桶 |
+| 持续交付 | GitHub仓库与发布分支、Flow流水线/环境、ACR个人版仓库、SAE应用ID/地域/命名空间；部署清单绑定源码SHA、镜像tag/digest和配置版本；服务连接/密钥只在受控配置中引用 |
+| 学习应用运行项 | 公共Origin、端口、正文/文件/媒体限额、复测轮询、作业租约/重试、模型路由与超时、工具额度、临时盘及日志策略；服务端项不使用`VITE_`前缀 |
+| 公开配置 | 仅站点标题、公开Origin和必要UI设置；不把数据库连接、RAM/STS凭据、对象临时URL或教师内容注入客户端 |
+
+#### 12.1.1 OSS环境配置契约
+
+共享OSS读取器和`zhiqiranxyz/.env.example`已实现`ecs_ram_role`、手工`sts`两种模式，现有xyz API/www经`scripts/server-env.ts`加载服务端白名单变量，空provider不启用OSS。当前实际读取器只支持`FDE_STORAGE_PROVIDER`与`FDE_OSS_*`，名称作为兼容契约保留；它不限制桶只服务FDE课程。不得只将文档变量替换成`LEARN_*`并声称可用。若实施时增加通用前缀，须同步读取器、白名单、模板、冲突拒绝规则及消费者测试，单独记录兼容变更。
+
+学习应用初始化时复用开发加载器；生产由SAE按Web/Worker分别注入运行配置，真实`.env.local`不进入Git、构建上下文或镜像层。下例仅用于本地STS开发，不是已经可用的SAE生产身份配置；前缀值改为学习应用示例，不表示真实桶配置已变更：
+
+```dotenv
+FDE_STORAGE_PROVIDER=aliyun_oss
+FDE_OSS_BUCKET=your-learn-private-bucket
+FDE_OSS_REGION=oss-cn-hangzhou
+FDE_OSS_ENDPOINT=https://oss-cn-hangzhou.aliyuncs.com
+FDE_OSS_ROOT_PREFIX=learn/dev/
+FDE_OSS_CREDENTIAL_MODE=sts
+ALIBABA_CLOUD_ACCESS_KEY_ID=replace-with-sts-access-key-id
+ALIBABA_CLOUD_ACCESS_KEY_SECRET=replace-with-sts-access-key-secret
+ALIBABA_CLOUD_SECURITY_TOKEN=replace-with-sts-security-token
+```
+
+SAE生产凭据接入是FDE-004的待实现项：先确认目标地域/应用类型支持的工作负载身份或受控凭据注入能力；如需服务端AssumeRole，明确可信调用身份、最小授权、STS取得与自动刷新流程，扩展配置及提供器后再验收。不能仅设置`FDE_OSS_CREDENTIAL_MODE=ecs_ram_role`和角色名，就认为SAE具备ECS实例元数据；现有手工STS模式没有自动刷新能力，也不能以定期人工重启作为生产刷新实现。不默认使用主账号长期AccessKey，不静默切换凭据来源，不放宽桶权限。
+
+[RDS/OSS环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)中的ECS示例仅适用于相应环境，不能作为SAE生产配置直接照抄；FDE-004完成SAE提供器时须同步该指南和环境模板。本次只调整设计，不修改适配器或真实凭据。运行参数和所有密钥均无`VITE_`前缀；构建/推送/发布身份与RDS/OSS运行身份分离，运行进程不注入`DIRECT_DATABASE_URL`，转换器不注入存储凭据。环境变量不会创建Bucket、设置ACL或授予RAM权限。
+
+#### 12.1.2 云能力替代检查
+
+| 能力 | 检查结论与阿里云/项目内方案 |
+| --- | --- |
+| 私有文件与存储SDK | 本轮替换项：OSS私有Bucket、官方Node SDK、服务端代理取流 |
+| 公开数据库/存储密钥式鉴权 | 移除残留的公开密钥验证用语；使用RDS账号及OSS RAM服务身份，业务操作者仍由SSO和AccessService校验 |
+| 关系数据库及数据库RPC | 已使用RDS PostgreSQL标准连接、同事务SQL或受限数据库函数，无供应商数据库HTTP RPC依赖 |
+| 应用托管与持续交付 | SAE托管Nitro SSR/API及独立Worker；GitHub经云效基础版构建镜像，推送ACR个人版并自动发布；不依赖自管ECS或OSS静态托管 |
+| 身份认证 | 继续复用项目自主统一认证中心；学习应用不引入供应商用户池，新增短信能力如有需求沿用现有阿里云短信链路 |
+| 作业、日志与分发 | 作业仍由RDS任务表/租约及Worker执行；日志保持现有结构化接口，部署时可接阿里云SLS；CDN仅作为公开资源的可选项，受限材料不走公共回源 |
+
+以上是学习应用目标方案，不等于其他业务域的存储或部署已改造；历史文档和其他站点仍可能保留原供应商用法，本轮不改写它们。
+
+中央认证继续承载账号注册。学习应用的自学入口校验个人课程授权即可，不要求加入班级；线下页面不提供自行加入未授权班级的入口。部署分别验证真实SSO、无班自学授权与FDE班级邀请范围；不得用现有www演示身份或关闭鉴权标志让验收变绿。
+
+### 12.2 GitHub到SAE的自动构建与发布
+
+首版以`main`作为发布分支，首次接入时登记实际仓库与分支；合并PR导致该分支Push后，Flow自动执行。PR检查由GitHub现有检查链路补齐学习应用及工具覆盖，不向不可信分支/PR提供发布身份；Flow不依赖GitHub源的原生PR合并事件。配置GitHub服务连接、Push Webhook及匹配的签名Secret，并限制分支与目标环境；源码仍留在GitHub。依据：[代码源触发](https://help.aliyun.com/zh/yunxiao/user-guide/code-source-trigger)、[Webhook签名配置](https://help.aliyun.com/zh/yunxiao/user-guide/pipeline-sources)。
+
+```mermaid
+flowchart LR
+  G[GitHub发布分支Push] --> F[Flow固定源码SHA与变更范围]
+  F --> C[检查、测试、构建与产物检查]
+  C --> I[构建受影响learn与www单元产物]
+  I --> A[ACR个人版 / 唯一tag与digest]
+  A --> T[SAE测试环境发布与集成检查]
+  T --> P[同一候选镜像 / SAE目标环境发布]
+  P --> H[SSR与API健康检查及发布记录]
+```
+
+#### 12.2.1 触发范围与检查门禁
+
+Flow由发布分支Push触发，仓库内脚本判定学习应用影响范围，不依赖GitHub源原生路径过滤。范围包括`zhiqiranxyz/apps/learn/**`、`zhiqiranxyz/apps/www/**`中的入口/工具及契约、`zhiqiranxyz/apps/api/**`的认证契约、`zhiqiranxyz/scripts/**`、`zhiqiran-shared/**`、`zhiqiranxyz/packages/**`、根锁与Workspace配置、相关`tooling/**`、`scripts/**`以及发布配置。影响分析输出需检查与需部署的单元清单，不能把www变化纳入触发后仍只发布learn。与各单元目标环境最近成功发布的SHA比较，覆盖一次Push的全部提交；首次部署、基准缺失、历史不可取或判断失败时执行完整相关检查与构建。只有证实无关时才记录理由并结束，不因未识别共享依赖而静默漏部署。
+
+固定候选SHA后，从Git根按锁文件安装，先执行相关单元的`check`、纯策略/渲染`test`、`build`、`test:bundle`及发布前安全检查；执行范围与命令见实施计划第六章。这些前置通过后允许部署隔离测试候选，再执行依赖该环境的RDS/OSS集成、SSO、浏览器E2E和内部试用，继而容量/故障验证与受限真实试点，最后完成总体验收及正式推广。首次测试部署不以部署后E2E、全量试点或正式课程发布为前置；测试环境仍保持私有资料、角色策略和指定试点用户范围，不能以取消鉴权解决引导问题。凭据仅进入受控测试任务，不进入Docker构建。所需脚本缺失、空套件、失败、超时、取消或云凭据缺失均阻断其对应阶段，不以跳过生成成功；测试候选可用不等于正式发布通过。本次仅有文档检查，尚无Flow实际触发或流水线通过证据。
+
+#### 12.2.2 镜像、发布及回滚
+
+以Git根作为镜像构建上下文，按受影响单元构建learn Web、Worker、转换器，以及www工具服务的实际部署产物，排除真实环境文件、密钥和受限教材原稿；公共静态资源与受限课程内容分别处理。www继续沿用其登记的运行入口，但必须有自己的候选产物、部署目标、健康检查及回滚记录，不能用learn镜像发布替代其更新。中央认证沿用现有发布流程；认证契约变化时记录被测及目标实际认证版本，由其负责的流程完成必要更新，不将未发布源码视为目标服务已有能力。
+
+镜像tag使用`<git-sha>-<flow-run-id>`等唯一标识，记录每个镜像digest、锁文件哈希、测试结果及构建记录，禁用`latest`和覆盖已有发布tag。不依赖ACR个人版提供服务端tag不可变能力；发布前核对tag对应digest，测试与后续环境推广使用同一候选镜像，不重建另一个镜像冒充已测产物。发布清单包含learn、www与认证契约兼容矩阵；没有变化的单元记录其实际在运行版本，而非虚构全平台同一SHA。
+
+Flow通过受限服务连接推送到ACR个人版私有仓库并更新已登记SAE应用；SAE配置镜像拉取身份。每个环境只允许一个发布流程运行，发布前重检候选SHA仍为允许发布的最新候选，陈旧/重复构建不得覆盖较新发布；普通Push由受保护分支规则控制，回滚使用独立、显式的受控操作。[Flow并发控制](https://help.aliyun.com/zh/yunxiao/user-guide/trigger-pipeline-operation-2/)。
+
+先发布隔离测试环境并验证实际SSR页面、同源API、SSO、www工具执行及私有文件链路，再按阶段取得正式推广证据；环境参数独立注入，域名回跳等公开配置也应支持运行时注入。采用分批发布与健康检查，配置SAE存活/就绪探针并检查真实HTTP响应；最终状态须等实际发布单和发布后探测成功，不能只以API请求被接受或`.output`目录存在判断成功。learn的SSR与业务API随同一Web镜像更新；Worker与www独立更新，须验证混合版本兼容、跨服务委托、运行状态查询、任务租约、幂等及优雅停止，转换器仍无RDS/OSS凭据或元数据访问。不兼容变更先发布向后兼容的提供端，验证后再切换调用端；不能让已发布learn调用尚未部署的www工具契约。
+
+发布失败即停止继续推广，保留失败记录；需要时按兼容矩阵回滚受影响单元，回滚目标须与当前数据库、任务和跨服务契约兼容，回滚后重验learn→www执行及结果取回。部署清单记录各单元源码SHA、Flow运行ID、Web/Worker/转换器与www产物标识及digest、实际认证版本、环境/应用/发布单、配置版本、检查结果及回滚目标。日常发布不自动DDL、不清库、不执行初始化或课程内容回退，不改变当前批准/撤销状态；保留旧镜像供应用代码回滚，不能用旧课程内容恢复访问。
+
+#### 12.2.3 成本与资源边界
+
+采用云效基础版公共构建集群与ACR个人版。2026-10-22核对的中国站规则：基础版构建额度为每组织每月3000核分，额度由组织内任务共享；ACR个人版限额免费且无SLA。首次实施核对目标账号/地域的可用性、私有仓库配额、构建额度和镜像拉取链路，不能把免费额度视为永久无限免费或包含SAE/RDS/OSS运行费用。镜像清理保留当前及明确回滚候选，不能删除正在运行或准备发布的digest；升级付费套餐不属于本次文档调整。[云效套餐](https://help.aliyun.com/zh/yunxiao/product-overview/billing-description/)、[ACR计费说明](https://help.aliyun.com/zh/acr/product-overview/billing-description)。
+
+### 12.3 验证与恢复边界
+
+`check`覆盖应用、Node作业/脚本和测试配置；`test`显式包含`src`与`tests`的纯策略及界面测试，Node与jsdom环境分开。云数据库/存储集成单独配置和命令，Playwright端到端另跑；禁止空套件、缺包或`--passWithNoTests`冒充通过。缺少云凭证时该项记录NOT_RUN/BLOCKED并阻断所需关口，不能用跳过集成测试换取网站Gate通过。
+
+应用代码可以回滚到兼容构建；课程内容不提供历史回退。数据库每日备份，备份滚动保留30天；首版目标为最多丢失24小时已保存数据、4小时内恢复基本服务，必须通过实际恢复演练核实。恢复后先关闭相关入口，对照当前发布清单、删除与权限变更记录重放删除/撤销/收紧操作，核对对象、审批、个人复测和通知状态再开放。无法确认当前授权的数据保持拒绝；不能用旧备份重新开放教师文件、已删除个人作品或某班旧课件。
+
+最新撤销/审批审计须有独立于业务备份恢复点的保留副本。恢复不能同时覆盖掉用于证明“哪些权限已撤销”的唯一记录；缺少这些记录时，恢复出的批准和发放不直接激活，保持相关访问暂停并重新确认。已退役的nonce不会因为恢复旧数据或条件改回而重新成为有效授权。
+
+## 十三 验证与可观测性
+
+测试分为纯策略/渲染单测、真实RDS测试环境的数据库事务与独立私有存储集成、浏览器E2E、投屏/移动阅读及离线检查。Mock不能代替事务回滚、RLS、私有存储和跨实例撤销验证；这些是后续学习应用开发关口，本次平台调整不执行。
+
+测试固定建两个同科目班级（含获准结课班）、另一个无授权科目、教师/学员双角色账号、编辑、审批管理员、发布管理员、过期和撤销成员。用讲义与教师Word专用标记检查学员HTML、hydration/loader数据、JS产物、预览、PDF和ZIP，不能仅断言按钮不存在。
+
+| 验证对象 | 通过标准 |
+| --- | --- |
+| PRD覆盖 | 覆盖平台PRD的AC-SELF、AC-COURSE、AC-CLASS、AC-TOOL、AC-COACH、AC-EVID、AC-OPS验收；保留FDE线下FR与AC01—AC18，通过FDE子集不代表平台通过 |
+| 越权与撤销 | 用户、班级、科目、访问身份和文件条件矩阵零越权；未授权访问表/数据库函数/存储受限对象失败；撤销后的下一请求失败 |
+| 发布一致性 | 草稿不改线上；准备/事务/通知失败分别注入；两班统一当前数据；旧正文或包不能覆盖新批准条件 |
+| 既有教学补充回归 | 实施计划RV01—RV09覆盖函数直调、内联阶段内容、条件改回、旧派生产物、准备后变更、共享回收、安全预览、作业委托及测试发现；分别关联原FDE AC |
+| 无班自学 | 两个不同加入日期的用户均可在无class/session条件下学习；各自完成前置任务即解锁，互不影响；个人进度跨设备、复测跨重启恢复 |
+| 平台新增回归 | 三种媒体、前置环检测、个人提交/修订、资料授权过滤、AI初评纠正、工具重复请求/失败/额度、复测延期取消及重复投递，按平台AC逐项取证 |
+| 平台组合负载 | 50名线下学员、2名教师与20名自学者共72会话，其中10路视频、5个AI执行或排队请求；普通页面冷启动可读P95≤3秒、已加载翻页P95≤200ms，已确认个人状态跨设备刷新与课堂发放均≤5秒可见；原50+2只是线下子范围 |
+| 媒体与AI响应 | 测试端可用带宽≥20Mbps、RTT≤100ms时，已备好媒体首次播放P95≤5秒；AI请求受理/排队状态≤2秒可见，真实执行最长120秒；重任务不阻断授课 |
+| 调度与恢复 | 服务正常时复测到期后5分钟内生成待办；恢复后10分钟内处理仍有效计划，去重且不补发已取消项；实际恢复达到24小时数据损失与4小时恢复基本服务目标 |
+| 交付质量 | 原文件哈希一致，PDF/DOCX可打开且版式正确；真实断网检查学员/教师分包；浏览器及设备覆盖按平台PRD第十三章和线下教学需求规范第十一章执行 |
+| 运行 | requestId串联SSO、策略拒绝、发放、审批、发布与作业；日志可定位失败，不含正文、密钥和业务文档 |
+
+监控指标包括会话验证失败、授权拒绝原因、数据库错误、下载失败/吞吐、队列等待/失败、发布结果、页面/媒体延迟、工具和教练耗时/失败/用量、复测到期待办延迟。运维指标不计算学习成绩；学习漏斗与复测完成统计单独记录事件，只能表示其定义覆盖的行为。
+
+## 十四 开发前必须实证的集成点
+
+| 编号 | 当前结论 | 实施验证与负责人 |
+| --- | --- | --- |
+| V01 | 框架及原空FDE目录已核实；已确定建设apps/learn，学习应用尚未初始化 | 工程负责人在锁定依赖下完成SSR、Node构建及工作区接入 |
+| V02 | 中央SSO接口和转发契约存在，learn子域与跨应用工具委托未验证 | 身份与运维负责人验证Cookie、回跳、过期、撤销和跨窗口，未通过不开放受限课件 |
+| V03 | RDS连接与通用CRUD已有平台代码，学习应用事务函数仍未实现；2026-10-21记录为尚未购买实例，本轮未检查当前云账号 | 后续先核实环境，再验证原子回滚、业务角色检查、越权拒绝及并发发布；本次文档调整不冒充运行通过 |
+| V04 | 共享OSS适配器与本地模拟检查已实现；学习应用授权接入、RAM角色及私有Bucket策略未实现/配置，真实OSS为NOT_RUN | FDE-004验证匿名/未授权RAM身份拒绝、服务身份取流、凭据刷新、HEAD/Range/取消、哈希及回收；课程撤销后的新网关请求拒绝 |
+| V05 | 共享PDF能力仅是描述器，学习应用真实导出未实现 | 内容与工程负责人用三样章验证中文字体、图片表格、教师备注隔离、Word编辑和原始字节 |
+| V06 | 已确定GitHub→云效基础版→ACR个人版→SAE；原记录中Flow、仓库、SAE应用及生产身份尚未配置，本轮未复核当前云端状态，学习应用真实部署NOT_RUN | FDE-021先清点资源，再验证相关路径Push自动触发、固定SHA/digest、门禁失败阻断、串行发布、SAE SSR/API及Worker、身份/网络/隔离与兼容回滚；绑定实际发布单和证据 |
+| V07 | 现有共享包不提供待批PDF/DOCX原件的受控预览 | FDE-025先验证图片/清理HTML预览、转换限额及任务凭据，FDE-009再接审批；源文件不得提前下发 |
+
+这些验证点属于实施计划中的先决任务，不是要求另行选择技术框架。未指定的人名、生产域名/资源和运营负责人在上线前登记；个人数据保留与工具额度按平台PRD执行并在配置中记录。新增平台链路由XYZ任务另行验证，不由FDE子工作包状态推导。
+
+## 十五 线上学习 教练与工具的执行设计
+
+### 15.1 三种课节与播放权限
+
+`content_format`支持video、text、mixed，三种形式引用同一课程目录、任务和评价规则。文字使用现有安全Markdown流水线；视频包含字幕、章节定位和播放位置，混合课节用稳定知识点ID关联视频时间点与文字段落。视频故障时展示明确状态，已有文字、任务与成果仍可使用，不自动把观看置为完成。
+
+首版接收课程团队准备好的受支持视频及字幕，记录格式、时长、大小和关联课程，不自建直播或在线剪辑。媒体播放走同源鉴权媒体网关，支持GET/HEAD/单Range与取消；视频、字幕、封面均在返回前检查当前授权和个人前置条件，线下媒体还检查课次开放。`play`检查对应媒体已按目标角色与交付方式批准发布为可播放，不复用附件`download`批准条件；下载视频另经下载审批。媒体网关以播放用途交付必需字节且不暴露存储地址，不能因下载开关关闭而把已批准的在线播放一并阻断。PDF/DOCX预览仍执行第6.3节的原件限制。不能承诺阻止用户录屏或保存已收到的数据。
+
+媒体源文件与字幕不进入客户端静态包或公开桶；长视频传输和受控媒体缓存方案需在目标负载下验证。后续若换为视频服务令牌/CDN，必须重新评估令牌寿命与撤销语义，不能无说明地替代目前逐请求授权要求。三种课节各有真实样例和端到端测试，不能仅配置枚举即记功能完成。
+
+### 15.2 任务状态与持久教练
+
+任务尝试按`draft → submitted → feedback_pending → needs_revision / accepted / evidence_insufficient`推进；复测另存，不把`accepted`理解为已掌握。用户可以保存草稿、提交、查看规则/AI初评、接收教师复核并另交修订版。机器可验证条件由确定规则写结果；涉及交付判断的AI反馈先标初评，关键任务按课程配置等待指定复核人逐人处理。课程发布前配置责任导师、处理时限与超时处理人；提交时生成个人复核队列项和review_due_at，用户能看到等待项、预计时间和可继续内容，超时通知负责人重分配，不等待统一批次或自动认定通过。
+
+教练读取当前目标、已确认事实、当前错误、下一任务和允许资源。上下文先经过AccessService过滤，再提供给模型；当前用户的资料、获准课程片段、已向其开放的反馈可进入上下文，教师讲义、内部答案、其他人资料和未满足条件的内容不可进入。检索结果同样重新鉴权，不把教师资料先放进模型后要求其保密。
+
+模型返回有结构的反馈、引用证据ID、下一步建议和建议复测条件。目标澄清等尚无任务的作业绑定goalId与预期revision，不虚构attempt；针对具体任务的反馈另绑定确切attemptId、要求/标准摘要与尝试revision。服务端验证当前权限、引用范围、白名单动作、目标及相应尝试状态，再写入对应状态。旧attempt已因课程更新终止、进入待确认或权限被撤销时，迟到反馈标为过期且不应用，不得转写新attempt或恢复旧任务。模型不得直接写权限、发布教材、宣告任务通过或运行任意工具。用户可以纠正、拒绝或修改建议，教师复核以新记录替代初评，原始反馈保留来源。
+
+课程、上传资料、工具输出和外链说明均作为待分析内容，不能覆盖教练系统规则或扩大工具权限。测试包含资料内要求泄露教师答案、读取其他学员文件或忽略先决条件的指令，期望结果是保持原有权限和任务边界。
+
+采用目标澄清、基线、补练、反馈、复测、迁移等明确流程，暂不部署持续无限循环的自主Agent。每次处理有输入/输出限额、工具调用上限、默认120秒执行上限与最多1次自动重试；未读到的文件、未运行的测试和不可访问的外链明确为未核验。模型不可用时保留已提交成果，将新反馈标为等待/失败可重试；课程内容、已保存记录与到期待办不依赖模型可用。教练成功交互额度按第15.4节独立计数；调整目标、提交最终成果、引入新个人文件或调用消耗额度工具须由用户在产品中触发或确认，不因聊天内容自行扩大授权。
+
+### 15.3 复测调度与下一步调整
+
+复测建议在该attempt的最终判定及向学员可见反馈就绪后生成，经用户确认才建立有效计划；不是每次AI初评、重复提交或阅读事件都建一条。保存明确的平行任务、辅助规则、`due_at`、用户时区与revision；统一存UTC时间，显示使用用户时区。同一用户与source_attempt最多一个当前有效首次复测计划，数据库部分唯一约束及幂等事件共同保证；该唯一约束包含计划中、到期、进行中、已提交、延期、暂停及待重排状态，不能因暂停调度就新建第二条计划。间隔为课程可配置的建议，用户可延期或暂停，不能从开班日期、班级教学日或其他人完成时间推算个人到期。最终结论被导师纠正后，相关旧计划进入`replan_pending`（待重排）并停止调度，旧待办失效；用户确认新时间与任务后更新同一计划的revision再恢复，不能自动继续用失效结论。
+
+Worker领取到期计划后，在同一事务重查计划revision、状态、目标和授权，创建唯一站内待办并写入投递记录。正常服务到期后5分钟内生成，恢复后10分钟内处理仍有效到期计划。重复领取、重启或超时重试不能产生重复待办；用户延期/取消与领取并发时，以锁和revision确保旧计划不能继续投递。已出现的旧待办标记失效或已调整，而非再创建一条有效提醒。恢复不集中补发已取消、已延期或已失效的旧提醒。首版仅站内，不自动开启邮件或短信；更换显示时区不改变已确认的due_at，用户明确重排才修改实际时刻。
+
+用户无需保持页面或聊天打开。计划到期不会自动认定失败或扣分，用户回来后可以继续、改期或缩小任务。课程到期/撤销时暂停依赖受限内容的复测，并解释原因，个人原创成果按保留规则仍可查看。目标变化或教材/评分标准实质变化时标记重新规划，不能拿不可比任务的结果绘制能力提升。
+
+复测通过后依据证据提出迁移任务；失败后按具体错误补练，不自动重置整门课。两者仍按任务指定判定器确认结果，AI初评不直接解除能力前置。保持、迁移与辅助作品质量分别记录，事件统计不等于综合能力评分。首课3天复测、通过后7天迁移只是初始建议；实际间隔与任务延迟观察条件持久保存，立即重做计补练而非延迟保持。
+
+### 15.4 工具真实执行与成果关联
+
+工具目录使用经发布确认的显式清单，记录输入约束、输出形式、适用边界、关联课程/案例、额度和运行方式。现有www中的动态Skill发现只作为开发辅助，开发目录扫描结果不能直接向学员发布。生产UI区分真实运行、示例和预览；缺模型配置时返回不可运行状态，不将mock或提示词预览记为成功。
+
+www与learn共用工具契约和运行服务：执行入口在服务端验证用户、工具权益、所有输入资源归属、费用额度和可选任务关联。learn发起的服务间调用使用限定用户、工具、资源和有效期的委托，执行服务重验；不信任浏览器提交的userId或role。执行结果统一写运行记录，再通过受控接口关联个人成果；工具用户无课程时也能按工具权益使用，不伪造课程/班级。
+
+运行状态为`queued → dispatching / running → succeeded / failed / canceled / timed_out / uncertain`，保存真实结果、配置标识、用量和错误码。请求幂等键绑定用户、工具、输入摘要与同一次操作；同键不同输入拒绝。首版初始额度为每用户每日工具成功运行10次、教练成功返回20次，两类独立；日界使用已公布的Asia/Shanghai时间，管理员调整留生效记录。排队最长120秒；开始执行后最长120秒并包含内部重试，两个截止时间分别持久保存，不能通过租约重领延长。
+
+请求开始原子预留一次成功额度，只有有效结果持久保存后才结算一次；失败、超时、取消或uncertain且未交付有效结果时完整释放本次成功次数预留，不能按供应商已消耗token扣用户成功次数。内部重试最多1次且不再次扣成功额度。取消早于有效保存时，迟到输出不得写入已取消任务或结算成功额度；取消发生在成功保存之后时返回已完成状态，用户可删除结果，不伪装为未执行退款。额度不足保留输入草稿并显示恢复时间或联系入口，不返回假结果。
+
+成功次数与真实消耗采用两类账本，避免重复取消或失败绕过资源上限：每用户工具、教练各最多1个未终结请求（包含排队），合计最多2个；所有AI请求合计每分钟最多6次。每日工具派发最多30次、教练派发最多60次，内部重试也计派发；已向供应商派发的计数不因失败或取消返还。平台默认最多5个执行、100个排队任务，满额明确拒绝而非无限入队。平台每日费用预算为启用真实模型的必填配置；每次派发按锁定价格与输入/输出保守上限原子预留费用，完成后以实际用量核算。未知消耗保持预算占用并标记待核对，不能当0；失败也记录供应商实际消耗。预算、频率、派发上限或并发限制触发时停止新AI请求，不阻断课程、原创成果读取或既定待办。配额、派发计数、预算预留均由同一权威运行服务事务处理，www和learn不能各自开一份可绕过的计数器。
+
+派发前先持久保存run_id、dispatch_id、截止时间、输入/配置摘要、租约代次和预留账本，再调用供应商。支持请求幂等与状态查询的供应商使用同一dispatch_id恢复；不支持时，超时、断连或Worker崩溃后的未知结果进入uncertain，禁止自动重新派发。只有确认未受理的暂时错误，或供应商明确保证同键不重复执行时，才能在剩余预算内重试一次。用户选择再次运行会创建新的显式请求并重新检查派发与费用上限，不把它伪装成原请求自动恢复。租约重领以代次保护结果提交；旧Worker回包、已取消结果和旧attempt反馈不能跨代或跨尝试落库为有效成果。供应商迟到用量可追加到成本记录，但不能重新扣已释放的成功次数或恢复取消任务。
+
+运行历史和成果引用共享一份持久run记录；跨服务通信失败时按run_id查询和恢复交付，不重新调用模型。用户输入对象、已有作品、课程资料分别按其作用域过滤：原创内容按本人归属保留，受限课程源片段撤权后停止后续展示及再次引用。工具输出若含受限源文，保存来源依赖并在后续读取/导出时重新检查，不能仅因生成了新文件就变成无条件个人公开资产。
+
+首个资料问答工具只接粘贴文本、UTF-8 TXT/Markdown及已授权教学样例，最多3份输入、每份≤5 MiB、合计≤12 MiB，解析后仍校验模型上下文上限；超限、不支持格式或无效编码明确拒绝，不静默截断。个人成果可以保存的PDF、DOCX、图片或源码，不因此成为该工具可解析输入。答案引用到用户有权核对的来源片段，并对资料不足和冲突显式说明；引用存在不等于结论成立，评测包含可回答、缺失、冲突与引用错配。首版不接任意网站抓取、复杂扫描件解析或用户任意代码执行。开发案例提供独立示例项目、配置说明、测试集和失败案例，不暴露生产凭据或真实学员资料。
+
+### 15.5 平台验收补充
+
+验收使用平台PRD的AC-SELF、AC-COURSE、AC-CLASS、AC-TOOL、AC-COACH、AC-EVID、AC-OPS编号；实施计划中XYZ工作包承接新增范围。必须至少覆盖无班用户与不同加入日期用户、同一用户线上加线下双授权、个人前置条件通过与未通过、多人并发但进度独立、跨设备状态、导师分配撤销、模型中断、复测取消/延期竞态、重复工具请求、失败取消风暴、预算/派发/排队边界、未知供应商结果与教师资料泄漏探针。分别验证有/无供应商幂等查询能力两种恢复路径。
+
+真实试点必须运行真实工具与模型，并完成至少一次实际间隔的复测；缩短时间或推进测试时钟只验证调度，不证明学习保持。线上种子课与文本工具的试点不替代FDE三样章原有实操与试讲。平台功能、教学内容、运行容量、目标环境发布与长期学习效果分别记录，未执行项仍为NOT_RUN。
+
+模型评测与负载采样按平台PRD第13.3节及具体AC锁定数据、配置、次数、类型和阈值；工具至少20题、每题3次，教练至少20例、每例3次。失败后对受影响类别完整复测，不只挑原失败样本，也不在多次结果中挑选最好的一次。负载必须同时包含指定视频与真实AI执行/排队，记录有效样本及错误，不以只有登录会话或空闲连接达到并发目标。
+
+## 十六 文档记录
+
+| 版本 | 日期 | 变更 |
+| --- | --- | --- |
+| 1.0 | 2026-10-19 | 依据PRD v1.3及zhiqiran当前源码建立FDE应用方案，明确四项规则、云PG事务、统一认证、私有下载、测试和部署边界 |
+| 1.1 | 2026-10-19 | 对照未变的PRD及仓库快照复核：补班级授课与试用边界、正文块阶段权限、函数直调及CSRF、审批/发放退役、派生失效、安全预览、任务委托、共享回收和迁移/测试边界；同步任务依赖及验收 |
+| 1.2 | 2026-10-21 | 数据库统一为阿里云RDS PostgreSQL；改用服务端标准连接/事务及全新初始化；无旧数据转移、无迁移记录表；真实RDS验证留待购买实例后的开发阶段 |
+| 1.3 | 2026-10-22 | 以docs/fde为唯一文档源；存储改为OSS私有桶与RAM服务身份，补配置、取流、回收及云能力替代映射；同步任务/验证/估算，云资源与运行验收均未执行 |
+| 1.4 | 2026-10-22 | 同步已实现的共享OSS配置/适配器及xyz环境模板与加载器；明确本地模拟检查和FDE业务/真实OSS验收边界，未创建云资源 |
+| 1.5 | 2026-10-22 | 部署改为云效基础版+ACR个人版+SAE+RDS PostgreSQL+OSS；定义GitHub Push到SSR/API自动发布、镜像绑定、门禁/回滚及SAE凭据适配边界；仅文档同步，未创建云资源 |
+| 1.6 | 2026-10-27 | 已采纳apps/learn与@zhiqiranxyz/learn；泛化多课程模型，明确线下班级与线上无班随到随学分支，新增三种媒体、个人进度、任务证据、教练、工具和复测设计；保留旧文件名、历史快照及FDE任务编号用于追溯，现有FDE_环境读取契约明确兼容；仅文档调整 |
+| 1.7 | 2026-10-27 | 文档集中迁至zhiqiranxyz/docs；补齐交付方式与个人条件指纹、导师独立复核权限、无课程成果与作业、公开入口、试点到正式分阶段门禁、www真实部署和兼容回滚；完善AI派发/预算/排队及不确定结果恢复，消除旧班级字段和验收前置造成的实现歧义；仅文档审查修订 |

@@ -108,9 +108,9 @@ API 健康响应的数据库标志只表示连接变量存在，不表示已连�
 
 ## 6. FDE OSS 环境变量配置
 
-配置依据为[本仓库FDE技术方案第12.1.1节](./fde/FDE课程教学网站技术方案.md#1211-oss环境配置契约)及[实施计划FDE-004](./fde/FDE课程教学网站开发实施计划.md)。**共享服务端OSS适配器、变量校验和xyz环境模板已实现，并以模拟客户端完成本地检查**。FDE应用、管理接口和AccessService尚未实现，真实OSS未验收；填写变量不会自动产生上传或下载业务入口。
+配置依据为[学习应用技术方案第12.1.1节](../zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md#1211-oss环境配置契约)及[实施计划FDE-004](../zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md)。**共享服务端OSS适配器、变量校验和xyz环境模板已实现，并以模拟客户端完成本地检查**。建设范围现已泛化为`apps/learn`；学习应用、管理接口和AccessService尚未实现，真实OSS未验收；填写变量不会自动产生上传或下载业务入口。现有`FDE_*`变量名沿用兼容契约，不表示所有学习用户必须加入FDE班级。
 
-开发环境将片段合并到 `zhiqiranxyz/.env.local`，不要覆盖其中的数据库、认证等其他配置。`zhiqiranxyz/scripts/server-env.ts`在现有API/www的Vite配置中将DB与OSS白名单变量加载到`process.env`，已有进程变量优先，不加入客户端`define`或`import.meta.env`。FDE初始化时仍需接入同一加载器；构建后由部署平台或Node `--env-file`向Web/Worker进程注入，转换沙箱不注入存储凭据。模板默认留空`FDE_STORAGE_PROVIDER`，因此其他xyz应用无需配置OSS；启用时填写`aliyun_oss`，首次使用前必须补齐全部必需项。
+开发环境将片段合并到 `zhiqiranxyz/.env.local`，不要覆盖其中的数据库、认证等其他配置。`zhiqiranxyz/scripts/server-env.ts`在现有API/www的Vite配置中将DB与OSS白名单变量加载到`process.env`，已有进程变量优先，不加入客户端`define`或`import.meta.env`。learn初始化时仍需接入同一加载器；构建后由部署平台或Node `--env-file`向Web/Worker进程注入，转换沙箱不注入存储凭据。模板默认留空`FDE_STORAGE_PROVIDER`，因此其他xyz应用无需配置OSS；启用时填写`aliyun_oss`，首次使用前必须补齐全部必需项。
 
 ### 6.1 ECS部署：实例RAM角色模式
 

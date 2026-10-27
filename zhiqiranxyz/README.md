@@ -1,5 +1,7 @@
 # zhiqiranxyz
 
+平台需求、技术方案、实施计划及 FDE 线下教学规则统一见[文档导航](./docs/README.md)。
+
 `zhiqiranxyz` 是接入当前 Workspace 的二级 Monorepo 工程，目录结构与现有子工程保持一致：
 
 - `packages/*` 放置可复用基础能力包
