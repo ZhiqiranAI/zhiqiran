@@ -1,6 +1,6 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.4｜制定日期：2026-10-19｜修订日期：2026-10-29\
+> 文档版本：2.1.5｜制定日期：2026-10-19｜修订日期：2026-10-29\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
@@ -78,7 +78,7 @@ F允许内存端口、确定性供应商模拟器、回环服务以及本地Post
 
 ### 2.2 需要新增但不改变主框架的能力
 
-Markdown解析采用unified/remark/rehype及HTML白名单清理；禁用执行型MDX和任意脚本。网页生成PDF采用独立作业中的Playwright/Chromium打印，生成DOCX采用`docx`，ZIP采用流式打包库。原文件审核预览另需解析能力：PDF采用[Poppler](https://poppler.freedesktop.org/)栅格化，DOCX采用[Mammoth](https://github.com/mwilliamson/mammoth.js)转HTML后再次白名单清理。Mammoth自身不提供清理，不能把其输出直接插入页面；生成DOCX的库也不能替代源文件预览解析。
+L1-F03-01母稿导入采用保守的安全文本Markdown子集：支持标题、段落与围栏代码，统一换行/移除控制字符，非代码区域拒绝原始HTML/MDX标签，所有片段以React文本子节点渲染；链接/图片语法保持文本，不创建URL或嵌入对象。当前不调用HTML解析器或dangerouslySetInnerHTML，不执行源码或稿件表达式。完整Markdown表格/富图文若后续采用unified/remark/rehype，须另经HTML白名单与依赖锁验证；当前不宣称完整GFM兼容。网页生成PDF采用独立作业中的Playwright/Chromium打印，生成DOCX采用`docx`，ZIP采用流式打包库。原文件审核预览另需解析能力：PDF采用[Poppler](https://poppler.freedesktop.org/)栅格化，DOCX采用[Mammoth](https://github.com/mwilliamson/mammoth.js)转HTML后再次白名单清理。Mammoth自身不提供清理，不能把其输出直接插入页面；生成DOCX的库也不能替代源文件预览解析。
 
 新增依赖先在学习应用包中验证并锁定版本，Playwright同时用于端到端测试。L1功能阶段先完成预览解析与作业底座，再接下载审批界面，并实现实际PDF/DOCX导出；对应旧FDE-025、FDE-009、FDE-019仅用于迁移追踪。Poppler是作业镜像的运行依赖，须固定镜像/包版本并记录，不改变Node Web主框架。首版不引入Redis、Elasticsearch、消息中间件或富文本协作编辑器。
 
@@ -734,3 +734,12 @@ L2-F09建立tool与共同运行控制，F10接引擎及升级契约，F11交付�
 | 2.1.2 | 2026-10-29 | 将tool最小本地检查、fixture/凭据隔离及零云出站明确到F09-01，阶段runner在F09-03补齐；同步启动与验收引用，不开发代码 |
 | 2.1.3 | 2026-10-29 | 同步L1-F02-02公共SQL/事务、AccessService、SAE OIDC角色凭据与对象桥接、持久作业端口的受控实现；真实云、完整业务和阶段runner仍按计划接续 |
 | 2.1.4 | 2026-10-29 | 同步F02-03及整包：runner/模式与集合门禁、开发工作台持久SQL、生产real入口与Docker/关闭的Flow契约静态检查；真实环境和领域业务待执行 |
+| 2.1.5 | 2026-10-29 | 同步F03-01课程配置/稳定ID注册、SQL工作稿与角色DTO、www独立合成公开数据及安全文本Markdown子集；媒体与发布协议待后续任务 |
+
+### L1-F03-01当前实现映射
+
+`packages/core/courses`定义严格输入与分角色类型；`courses/public`为独立公开契约，不导入受限课程类型。课程配置容纳课程/科目元数据、三种课节、九项教学单元字段、显式稳定节点/块ID及D/T/C/F等原编号字段。两份`apps/learn/content/fixtures/*.json`为合成工作稿，视频/字幕仅逻辑资源引用，不冒充实际媒体或正式教材。
+
+`apps/learn/src/server/courses.server.ts`与`db/initialization/003-courses.sql`提供工作稿导入/读取、ID身份注册、摘要冲突、审计及当前内容分角色读取。创建职责和逐科目编辑职责独立配置，中央isAdmin不授予它们；已有management/preview也不自动产生编辑权。导入不改当前内容表、不批准下载、不自动推进教学验证或发布。`/manage/courses`为受控管理页，API角色由固定路径决定，学员逐块复用AccessService，未开放块不返回正文/标题/源路径/媒体键；管理视图恢复或登出信号先清空再校验。稳定ID注册不保存旧正文，移除后仍保留身份以防将受限ID降级为学员内容。
+
+www的`/courses`与`/previews/:publicItemId`仅读取独立`public-catalog.json`；公开样例是本地自检准许展示的合成文本，不引用受限正文，不代表外部发布或正式教材批准。默认www构建为fixture且不读.env；`verify:local`白名单环境/出站拒绝并验证类型、21测试、构建、公开SSR/未知ID404与产物标记扫描，显式real才使用原基础设施加载。现有www旧Skill接口迁移和构建兼容警告仍由F09/F08接续。本轮只有F03-01本地功能证据，审核发布/完整编排由02/03接续；真实跨应用、RDS/SSO/媒体、安全与教学、性能/发布保持NOT_RUN。

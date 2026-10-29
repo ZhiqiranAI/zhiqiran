@@ -1,3 +1,10 @@
+import {
+  importCourse,
+  draftCourse,
+  currentCourse,
+  managementIndex,
+} from "./courses.server";
+import type { LearningContext } from "./access.server";
 import { randomBytes } from "node:crypto";
 import { runtimeDatabase, workspaceSummary } from "./workspace.server";
 import { DataError, type LearnDatabase } from "./platform/database.server";
@@ -29,15 +36,38 @@ export function createRuntime(
   async function workspace(request: Request) {
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    const db = await database();
+    let canManage = false;
+    try {
+      await managementIndex(db, principal);
+      canManage = true;
+    } catch (error) {
+      if (!(error instanceof DataError) || error.code !== "ACCESS_DENIED")
+        throw error;
+    }
     return {
       user: { userId: principal.userId, displayName: principal.displayName },
       csrfToken: csrfToken(principal.sessionId, config),
-      summary: await workspaceSummary(await database(), principal),
+      summary: await workspaceSummary(db, principal),
       entries: [
         { title: "课程学习", state: "尚未开放" },
         { title: "教师工作入口", state: "尚未开放" },
-        { title: "内容与授权管理", state: "尚未开放" },
+        canManage
+          ? {
+              title: "课程工作稿",
+              state: "可导入工作稿",
+              href: "/manage/courses",
+            }
+          : { title: "内容与授权管理", state: "尚未开放" },
       ],
+    };
+  }
+  async function courseManagement(request: Request) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await managementIndex(await database(), principal)),
+      csrfToken: csrfToken(principal.sessionId, config),
     };
   }
   async function api(request: Request): Promise<Response> {
@@ -67,6 +97,63 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      if (path === "/api/manage/courses" && request.method === "GET")
+        return json(await courseManagement(request));
+      if (path === "/api/manage/courses" && request.method === "POST") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        checkWrite(
+          request,
+          request.headers.get("X-CSRF-Token") ?? "",
+          principal.sessionId,
+          config,
+        );
+        // Refuse readers without edit/create scope before parsing their input.
+        const db = await database();
+        await managementIndex(db, principal);
+        const raw = await request.text();
+        if (raw.length > 2_000_000)
+          return json({ error: "IMPORT_TOO_LARGE" }, 413);
+        const input = JSON.parse(raw);
+        if (
+          !input ||
+          typeof input !== "object" ||
+          Object.keys(input).some(
+            (k) => !["course", "expectedDigest"].includes(k),
+          ) ||
+          !(
+            input.expectedDigest === null ||
+            (typeof input.expectedDigest === "string" &&
+              /^[a-f0-9]{64}$/.test(input.expectedDigest))
+          )
+        )
+          throw new DataError("INVALID_COURSE");
+        return json(
+          await importCourse(db, principal, input.course, input.expectedDigest),
+        );
+      }
+      const coursePath = path.match(
+        /^\/api\/(manage|learner|teacher)\/courses\/([a-zA-Z0-9._-]+)$/,
+      );
+      if (coursePath && request.method === "GET") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        const db = await database();
+        if (coursePath[1] === "manage")
+          return json(await draftCourse(db, principal, coursePath[2]));
+        const context = JSON.parse(
+          new URL(request.url).searchParams.get("context") ?? "null",
+        ) as LearningContext | undefined;
+        return json(
+          await currentCourse(
+            db,
+            principal,
+            coursePath[1] as "learner" | "teacher",
+            coursePath[2],
+            context ?? undefined,
+          ),
+        );
+      }
       if (path === "/auth/login" && request.method === "GET") {
         const returnTo = safeReturnTo(
           new URL(request.url).searchParams.get("returnTo"),
@@ -152,7 +239,13 @@ export function createRuntime(
             ? 401
             : error.code === "ACCESS_DENIED"
               ? 403
-              : 503
+              : error.code === "DATA_CONFLICT"
+                ? 409
+                : error.code === "COURSE_NOT_FOUND"
+                  ? 404
+                  : ["INVALID_COURSE", "UNSAFE_MANUSCRIPT"].includes(error.code)
+                    ? 400
+                    : 503
           : 400;
       return Response.json(
         {
@@ -170,7 +263,7 @@ export function createRuntime(
       );
     }
   }
-  return { api, workspace, authority };
+  return { api, workspace, courseManagement, authority };
 }
 // Explicit singleton for the local fixture authority, not a business store.
 export const runtime = createRuntime();

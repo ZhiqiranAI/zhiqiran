@@ -30,7 +30,14 @@ export function SiteHeader() {
       </div>
 
       <nav className="site-nav" aria-label="主导航">
-        <Link activeProps={{ className: "nav-link nav-link-active" }} className="nav-link" to="/">
+        <Link className="nav-link" to="/courses">
+          课程目录
+        </Link>
+        <Link
+          activeProps={{ className: "nav-link nav-link-active" }}
+          className="nav-link"
+          to="/"
+        >
           主站首页
         </Link>
         <Link
@@ -53,7 +60,9 @@ export function SiteHeader() {
         {identity.isAuthenticated ? (
           <>
             <span className="identity-pill">
-              {authStatus === "ready" ? `${identity.displayName} 已登录` : "正在同步登录态"}
+              {authStatus === "ready"
+                ? `${identity.displayName} 已登录`
+                : "正在同步登录态"}
             </span>
             <ActionButton href="/workspace/overview" tone="secondary">
               进入工作台
@@ -65,7 +74,10 @@ export function SiteHeader() {
             <ActionButton href={runtimeEnv.authRegisterUrl} tone="secondary">
               注册
             </ActionButton>
-            <ActionButton href={runtimeEnv.authForgotPasswordUrl} tone="secondary">
+            <ActionButton
+              href={runtimeEnv.authForgotPasswordUrl}
+              tone="secondary"
+            >
               找回密码
             </ActionButton>
           </>

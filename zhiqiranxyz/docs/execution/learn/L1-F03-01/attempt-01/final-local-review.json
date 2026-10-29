@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-29",
+  "timezone": "Asia/Shanghai",
+  "task": "L1-F03-01",
+  "result": "PASS_F_CONTROLLED",
+  "sourceDigestMatchesReceipt": true,
+  "configDigestsMatchReceipt": true,
+  "lockUnchanged": true,
+  "learnTests": 81,
+  "wwwTests": 21,
+  "tasks": 114,
+  "doneSubtasks": 7,
+  "notStartedSubtasks": 107,
+  "packageStatus": "IN_PROGRESS",
+  "gates": "NOT_RUN",
+  "nextTask": "L1-F03-02",
+  "nextTaskRunnerRefusesBeforeImplementation": {
+    "exit": 1,
+    "code": "MISSING_STAGE_ASSERTIONS:L1-F03-02"
+  },
+  "independentHumanApproval": false,
+  "realCloudCalls": 0,
+  "imageBuilt": false,
+  "pushOrDeploy": false
+}

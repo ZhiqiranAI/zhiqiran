@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；课程、授课与工具页面尚未开放，由后续任务接续。
+L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03-01已补课程工作稿管理和独立公开合成数据；授课、实际媒体与完整发布流程尚未开放。
 
 在本目录执行：
 
@@ -11,6 +11,7 @@ node scripts/run.mjs build
 node scripts/run.mjs test:smoke
 node scripts/run.mjs dev
 node scripts/verify.mjs F --task L1-F02
+node scripts/verify.mjs F --task L1-F03-01
 ```
 
 dev/start绑定127.0.0.1:3020，smoke临时启动/关闭服务并清理数据库。F启动器白名单继承环境、剔除真实云/认证凭据，预载远端TCP/fetch、DNS与UDP拒绝，localhost固定为回环地址；本机IPC保留给工具链。Vite/Vitest关闭.env读取，Nitro以dotenv:false创建。此为受控进程保护，不冒充真实容器网络/转换器隔离验收。
@@ -25,6 +26,15 @@ real认证适配器固定HTTPS Origin和中央会话/注销路径，每请求复
 
 对象端口复用共享OSS私有流/哈希/刷新逻辑，显式桥接SAE OIDC角色提供者；共享钩子名ecs_ram_role已被覆盖，不假定存在ECS元数据。fixture必须注入凭据/客户端，无默认链或env/static回退；实际SAE令牌挂载、RAM/STS、ACL和网络留I验证。持久作业已有幂等、限3次领取、租约/代数、限定输入、取消/撤权/来源重检和产物依赖原子提交；常驻执行、转换器和领域HTTP入口由F03—F06/F08接续。
 
-阶段runner、测试收集、生产配置及关闭的Flow契约见[deploy/README](./deploy/README.md)。当前F仅注册L1-F02及其01—03选择；I/P/RELEASE具备执行框架，尚未注册真实业务集合，明确非零退出。receipt不自动签发Gate。
+阶段runner、测试收集、生产配置及关闭的Flow契约见[deploy/README](./deploy/README.md)。当前F注册L1-F02及其01—03选择、精确L1-F03-01选择；F03整包与02/03未实现集合明确拒绝；I/P/RELEASE具备执行框架，尚未注册真实业务集合，明确非零退出。receipt不自动签发Gate。
 
 本地测试使用PGlite0.3.14实际执行SQL、回滚与文件目录重开，不证明RDS多连接、连接池、生产角色、云网络或性能。依赖与根锁未新增/升级，本轮Node24.12.0；完整干净安装、目标Node22、Docker构建、远端CI和真实I/P/发布仍未验收。
+
+
+F03-01入口：获独立`learn_course_creators`或逐科目`learn_course_editors`有效职责者在工作台看到`/manage/courses`，可上传/编辑课程JSON并保存工作稿，随后查看稳定ID、分类及清理后的正文。普通本地fixture账号默认没有创建/编辑职责；HTTP用例在独立本地数据库显式登记合成职责后验证管理入口，中央账号isAdmin标记本身无效。职责由独立管理身份配置，不由Web授权自己。新增课程不改路由、模板或页面代码；配置示例见[第一样课](./content/fixtures/sample-inquiry.json)及[第二样课](./content/fixtures/sample-planning.json)。原编号与ID分开，改标题和顺序不改ID。
+
+API：GET `/api/manage/courses`列本人职责内工作稿；POST同路径接收`{course,expectedDigest}`且校验Origin/会话CSRF（X-CSRF-Token），新稿expectedDigest=null，已有稿使用GET的draftDigest，冲突409且不覆盖。GET `/api/manage/courses/:subjectId`只供管理预览；GET `/api/learner/courses/:subjectId?context=<JSON>`与`/api/teacher/courses/:subjectId`固定角色并逐块鉴权，learner的context复用AccessService的授权/班级/课次结构；当前正式数据由后续发布任务写入，本轮不提供发布入口。角色请求参数不升权，响应private/no-store。管理页恢复/登出重验时清空编辑区，重验完成后须重新读取工作稿，不在浏览器存储正文。
+
+母稿采用安全文本Markdown子集，支持标题/段落/围栏代码；原始HTML/MDX标签拒绝，所有代码与链接语法仅作为文本。当前不支持完整GFM表格、图像嵌入及媒体播放；视频/字幕仅逻辑资源ID。讲义和内部答案不能用学员分类导入，受限ID删除再导入也不能降级；本任务仅保存工作稿、不改当前课程、不批准资源、不自动推进教学状态。真实母稿转换/角色复核在F06/F07及后续I/P执行。
+
+www公开`/courses`及`/previews/:publicItemId`单独读取www自身公开清单，不导入learn配置。只有独立、明确标为公开的合成说明用于本地演示；所有课程显示筹备，合成材料不当正式教材。www默认fixture构建不读.env，`node ../www/scripts/verify-local.mjs`白名单环境与出站拒绝；F03-01 runner已包含它的类型/测试/构建/HTTP与产物检查。受控验收详见[回执](../../docs/execution/learn/L1-F03-01/attempt-01/review.md)。

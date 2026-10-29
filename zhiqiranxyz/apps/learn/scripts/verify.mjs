@@ -137,7 +137,7 @@ try {
     suiteDigest: digest(JSON.stringify(suite)),
     releaseScope:
       stage === "F"
-        ? "L1-learn-foundation"
+        ? (suite.releaseScope ?? "L1-learn-foundation")
         : JSON.parse(readFileSync(options["--admission"], "utf8")).releaseScope,
   };
   function sourceFiles(dir) {
@@ -147,7 +147,16 @@ try {
         : [path.join(dir, e.name)],
     );
   }
-  const sourceRoots = ["src", "tests", "scripts", "db", "deploy"];
+  const sourceRoots = [
+    "src",
+    "tests",
+    "scripts",
+    "db",
+    "deploy",
+    "content",
+    "../../packages/core/src/courses",
+  ];
+  if (suite.publicConsumer) sourceRoots.push("../www/src", "../www/scripts");
   const sourceDigest = () =>
     digest(
       sourceRoots
@@ -162,6 +171,32 @@ try {
         .join("\n"),
     );
   receipt.sourceDigest = sourceDigest();
+  const configFiles = [
+    "package.json",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "tsconfig.json",
+    "../../packages/core/package.json",
+  ];
+  if (suite.publicConsumer)
+    configFiles.push(
+      "../www/package.json",
+      "../www/vite.config.ts",
+      "../www/vitest.config.ts",
+      "../www/tsconfig.json",
+    );
+  receipt.configDigests = Object.fromEntries(
+    configFiles.map((file) => [
+      file,
+      digest(readFileSync(path.join(app, file))),
+    ]),
+  );
+  receipt.fixtureDigest = digest(
+    sourceFiles(path.join(app, "content"))
+      .sort()
+      .map((file) => digest(readFileSync(file)))
+      .join("\n"),
+  );
   const save = () =>
     writeFileSync(
       path.join(output, "receipt.json"),
@@ -222,6 +257,7 @@ try {
       );
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
+      if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
       receipt.result = "PASS_F_CONTROLLED";
       receipt.realCloudCalls = 0;
       receipt.gateResult = "NOT_RUN";

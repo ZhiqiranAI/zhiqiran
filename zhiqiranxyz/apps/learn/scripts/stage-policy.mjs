@@ -12,6 +12,29 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F03-01": {
+      files: [
+        "tests/courses.test.ts",
+        "tests/ui/courses.test.tsx",
+        "tests/network.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0301-CONFIG",
+        "F0301-ID",
+        "F0301-CLEAN",
+        "F0301-DRAFT",
+        "F0301-AUTH",
+        "F0301-SQL",
+        "F0301-DTO",
+        "F0301-CURRENT",
+        "F0301-API",
+        "F0301-UI",
+        "F0301-PUBLIC",
+      ],
+      releaseScope: "L1-course-configuration-draft-public-synthetic",
+      publicConsumer: true,
+    },
     "L1-F02": {
       files: foundationFiles,
       assertions: [
@@ -122,7 +145,7 @@ export function selectSuite(stage, task, registry = suites) {
   if (!valid.test(task ?? "")) throw new Error("UNKNOWN_TASK");
   const canonical =
     stage === "F" ? task.replace(/^(L[123]-F\d{2})-0[123]$/, "$1") : task;
-  const suite = registry[stage]?.[canonical];
+  const suite = registry[stage]?.[task] ?? registry[stage]?.[canonical];
   if (!suite?.files?.length || !suite.assertions?.length)
     throw new Error("MISSING_STAGE_ASSERTIONS:" + task);
   const prefix =

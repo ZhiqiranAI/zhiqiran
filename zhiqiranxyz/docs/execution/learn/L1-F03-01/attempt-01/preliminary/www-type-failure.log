@@ -1,0 +1,16 @@
+vite.config.ts(11,29): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '({ mode, command }: ConfigEnv) => Promise<{ envDir: string | boolean; server: { fs: { allow: string[]; }; }; resolve: { tsconfigPaths: boolean; dedupe: string[]; alias: { "@": string; "server-only": string; }; }; plugins: PluginOption[][]; }>' is not assignable to parameter of type 'UserConfigExport'.
+      Type '({ mode, command }: ConfigEnv) => Promise<{ envDir: string | boolean; server: { fs: { allow: string[]; }; }; resolve: { tsconfigPaths: boolean; dedupe: string[]; alias: { "@": string; "server-only": string; }; }; plugins: PluginOption[][]; }>' is not assignable to type 'UserConfigFnObject'.
+        Type 'Promise<{ envDir: string | boolean; server: { fs: { allow: string[]; }; }; resolve: { tsconfigPaths: boolean; dedupe: string[]; alias: { "@": string; "server-only": string; }; }; plugins: PluginOption[][]; }>' has no properties in common with type 'UserConfig'.
+file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www/scripts/verify-local.mjs:25
+  if (result.error || result.status !== 0) throw new Error("WWW_COMMAND_FAILED:" + rel);
+                                                 ^
+
+Error: WWW_COMMAND_FAILED:bin/tsc
+    at file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www/scripts/verify-local.mjs:25:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:413:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:660:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.12.0

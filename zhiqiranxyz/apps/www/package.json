@@ -15,7 +15,8 @@
     "test": "pnpm run generate-routes && vitest run --config vitest.config.ts",
     "typecheck": "pnpm run generate-routes && tsc --noEmit -p tsconfig.json",
     "check": "pnpm run typecheck",
-    "clean": "rm -rf dist .output .tanstack"
+    "clean": "rm -rf dist .output .tanstack",
+    "verify:local": "node scripts/verify-local.mjs"
   },
   "dependencies": {
     "@zhiqiran/ai-command-gateway": "workspace:*",

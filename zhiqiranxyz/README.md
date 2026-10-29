@@ -12,7 +12,7 @@
 - `@zhiqiranxyz/core`：基础模块包
 - `@zhiqiranxyz/www`：基于 TanStack Start 的前端应用入口
 
-规划新增`apps/learn`（学习应用）及`apps/tool`（统一AI工具应用）。提示词工作坊优先于资料问答；工具页面和执行由tool承担，www调整为平台/课程入口与导航。此项目前仅完成[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)，未创建应用或改变现有运行入口。
+`apps/learn`已完成L1-F02公共框架及L1-F03-01课程工作稿/角色DTO；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，审核发布、实际媒体及真实教材仍未开放。`apps/tool`（统一AI工具应用）尚未创建，提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。下一任务L1-F03-02，全部Gate仍NOT_RUN。
 
 常用命令：
 

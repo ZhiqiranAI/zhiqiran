@@ -98,7 +98,7 @@ try {
   const pg = new PGlite(directory);
   await pg.waitReady;
   await pg.exec(
-    "INSERT INTO public.learn_goals(id,user_id,objective) VALUES('after-restart','fixture-learner','重启恢复的目标');INSERT INTO public.learn_goals(id,user_id,objective) VALUES('unrelated','fixture-other','其他人的目标')",
+    "INSERT INTO public.learn_goals(id,user_id,objective) VALUES('after-restart','fixture-learner','重启恢复的目标');INSERT INTO public.learn_goals(id,user_id,objective) VALUES('unrelated','fixture-other','其他人的目标');INSERT INTO learn_course_creators VALUES('fixture-learner','2099-01-01',false)",
   );
   await pg.close();
   server = start();
@@ -130,6 +130,64 @@ try {
     await (await call("/workspace", { headers: { cookie: cookie2 } })).text(),
     /我的学习概况/,
   );
+  // Actual management SSR/API with an explicitly provisioned local grant.
+  const managerPage = await call("/manage/courses", {
+    headers: { cookie: cookie2 },
+  });
+  assert.equal(managerPage.status, 200);
+  assert.equal(managerPage.headers.get("cache-control"), "private, no-store");
+  assert.match(await managerPage.text(), /课程工作稿/);
+  const manageSession = await (
+    await call("/api/manage/courses", { headers: { cookie: cookie2 } })
+  ).json();
+  const configuredCourse = JSON.parse(
+    await readFile("content/fixtures/sample-planning.json", "utf8"),
+  );
+  const importInit = {
+    method: "POST",
+    headers: {
+      origin,
+      cookie: cookie2,
+      "content-type": "application/json",
+      "x-csrf-token": manageSession.data.csrfToken,
+    },
+    body: JSON.stringify({ course: configuredCourse, expectedDigest: null }),
+  };
+  assert.equal((await call("/api/manage/courses", importInit)).status, 200);
+  assert.equal((await call("/api/manage/courses", importInit)).status, 409);
+  assert.equal((await call("/api/manage/courses/sample-planning")).status, 401);
+  const importedDraft = await call("/api/manage/courses/sample-planning", {
+    headers: { cookie: cookie2 },
+  });
+  assert.equal(importedDraft.headers.get("cache-control"), "private, no-store");
+  assert.equal(
+    (await importedDraft.json()).data.course.subject.id,
+    "sample-planning",
+  );
+  assert.equal(
+    (
+      await call("/api/learner/courses/sample-planning?role=teacher", {
+        headers: { cookie: cookie2 },
+      })
+    ).status,
+    403,
+  );
+  await stop();
+  const stored = new PGlite(directory);
+  await stored.waitReady;
+  assert.equal(
+    (
+      await stored.query(
+        "SELECT payload->'subject'->>'id' AS id FROM learn_subject_drafts WHERE subject_id='sample-planning'",
+      )
+    ).rows[0].id,
+    "sample-planning",
+  );
+  assert.equal(
+    (await stored.query("SELECT * FROM learn_current_courses")).rows.length,
+    0,
+  );
+  await stored.close();
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
       const full = path.join(dir, item.name);
@@ -148,6 +206,11 @@ try {
           "fixture-secret",
           "__learnFixtureDriver",
           "learn_workspace_summary",
+          "learn_import_course",
+          "learn_read_course_draft",
+          "TEACHER_ONLY_SENTINEL",
+          "INTERNAL_ANSWER_SENTINEL",
+          "STAGED_ANSWER_SENTINEL",
         ])
           assert.ok(
             !text.includes(marker),
@@ -172,6 +235,8 @@ try {
         "frontchannel relay",
         "persistent SQL workspace after server restart, owner isolation",
         "client bundle excludes auth/SQL/STS and test database code",
+        "management SSR, guarded import, conflict 409, fixed DTO and anonymous refusal",
+        "HTTP-imported draft persists after SQL reopen without publication",
       ],
       realCloudCalls: 0,
       realAuthOrModel: false,

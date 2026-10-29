@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "subject": {
+    "id": "sample-planning",
+    "title": "项目计划合成样课",
+    "introduction": "仅用于本地功能验收，不是正式教材。",
+    "objectives": ["验证课程配置与角色隔离"],
+    "audience": "受控测试账号",
+    "prerequisites": "无需真实云服务",
+    "owner": "合成内容维护席位",
+    "deliveryModes": ["cohort", "self_paced"],
+    "contentStatus": "synthetic"
+  },
+  "editorialState": "draft",
+  "teachingCheck": {
+    "state": "NOT_RUN",
+    "evidence": []
+  },
+  "lessons": [
+    {
+      "id": "sample-planning.lesson-1",
+      "code": "S01",
+      "title": "合成课节 1",
+      "format": "text",
+      "unit": {
+        "problem": "如何核对资料中的结论",
+        "baseline": "独立记录初始判断",
+        "knowledge": "区分事实与推断",
+        "task": "提交有引用的判断表",
+        "aiAssistance": "允许解释，不代替独立判断",
+        "deliverable": "一份证据表",
+        "rubric": "引用准确且结论可复核",
+        "retest": "替换资料后独立再做",
+        "transfer": "在新主题中复用核对方法"
+      },
+      "blocks": [
+        {
+          "id": "sample-planning.lesson-1.intro",
+          "title": "学员独立正文",
+          "kind": "text",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/learner-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "# 项目计划合成样课\n\n这是一段为配置验收独立编写的学员正文。\n\n```text\n示例输入，不执行代码\n```"
+        },
+        {
+          "id": "sample-planning.lesson-1.teacher",
+          "title": "教师讲义",
+          "kind": "text",
+          "audience": "teacher",
+          "release": "lesson",
+          "source": {
+            "ref": "private/sample-planning/teacher-1.md",
+            "kind": "teacher_manuscript"
+          },
+          "markdown": "TEACHER_ONLY_SENTINEL 教师原稿不得向学员或公开目录交付。"
+        },
+        {
+          "id": "sample-planning.lesson-1.answer",
+          "title": "内部答案",
+          "kind": "text",
+          "audience": "internal_answer",
+          "release": "manual_stage",
+          "source": {
+            "ref": "private/sample-planning/answer-1.md",
+            "kind": "internal_answer"
+          },
+          "markdown": "INTERNAL_ANSWER_SENTINEL 内部参考判断。"
+        },
+        {
+          "id": "sample-planning.lesson-1.staged",
+          "title": "学员阶段讲评",
+          "kind": "text",
+          "audience": "learner",
+          "release": "manual_stage",
+          "source": {
+            "ref": "synthetic/sample-planning/stage-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "STAGED_ANSWER_SENTINEL 尚未发放时不返回该块。"
+        }
+      ]
+    },
+    {
+      "id": "sample-planning.lesson-2",
+      "code": "S02",
+      "title": "合成课节 2",
+      "format": "video",
+      "unit": {
+        "problem": "如何核对资料中的结论",
+        "baseline": "独立记录初始判断",
+        "knowledge": "区分事实与推断",
+        "task": "提交有引用的判断表",
+        "aiAssistance": "允许解释，不代替独立判断",
+        "deliverable": "一份证据表",
+        "rubric": "引用准确且结论可复核",
+        "retest": "替换资料后独立再做",
+        "transfer": "在新主题中复用核对方法"
+      },
+      "blocks": [
+        {
+          "id": "sample-planning.lesson-2.intro",
+          "title": "学员独立正文",
+          "kind": "text",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/learner-2.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "# 项目计划合成样课\n\n这是一段为配置验收独立编写的学员正文。\n\n```text\n示例输入，不执行代码\n```"
+        },
+        {
+          "id": "sample-planning.lesson-2.video",
+          "title": "媒体占位（尚未开放播放）",
+          "kind": "video",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/video-2",
+            "kind": "learner_authored"
+          },
+          "markdown": "合成资源引用，尚未发布媒体。",
+          "assetId": "sample-planning.lesson-2.asset-video"
+        },
+        {
+          "id": "sample-planning.lesson-2.caption",
+          "title": "媒体占位（尚未开放播放）",
+          "kind": "caption",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/caption-2",
+            "kind": "learner_authored"
+          },
+          "markdown": "合成资源引用，尚未发布媒体。",
+          "assetId": "sample-planning.lesson-2.asset-caption"
+        },
+        {
+          "id": "sample-planning.lesson-2.teacher",
+          "title": "教师讲义",
+          "kind": "text",
+          "audience": "teacher",
+          "release": "lesson",
+          "source": {
+            "ref": "private/sample-planning/teacher-2.md",
+            "kind": "teacher_manuscript"
+          },
+          "markdown": "TEACHER_ONLY_SENTINEL 教师原稿不得向学员或公开目录交付。"
+        },
+        {
+          "id": "sample-planning.lesson-2.answer",
+          "title": "内部答案",
+          "kind": "text",
+          "audience": "internal_answer",
+          "release": "manual_stage",
+          "source": {
+            "ref": "private/sample-planning/answer-2.md",
+            "kind": "internal_answer"
+          },
+          "markdown": "INTERNAL_ANSWER_SENTINEL 内部参考判断。"
+        },
+        {
+          "id": "sample-planning.lesson-2.staged",
+          "title": "学员阶段讲评",
+          "kind": "text",
+          "audience": "learner",
+          "release": "manual_stage",
+          "source": {
+            "ref": "synthetic/sample-planning/stage-2.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "STAGED_ANSWER_SENTINEL 尚未发放时不返回该块。"
+        }
+      ]
+    },
+    {
+      "id": "sample-planning.lesson-3",
+      "code": "S03",
+      "title": "合成课节 3",
+      "format": "mixed",
+      "unit": {
+        "problem": "如何核对资料中的结论",
+        "baseline": "独立记录初始判断",
+        "knowledge": "区分事实与推断",
+        "task": "提交有引用的判断表",
+        "aiAssistance": "允许解释，不代替独立判断",
+        "deliverable": "一份证据表",
+        "rubric": "引用准确且结论可复核",
+        "retest": "替换资料后独立再做",
+        "transfer": "在新主题中复用核对方法"
+      },
+      "blocks": [
+        {
+          "id": "sample-planning.lesson-3.intro",
+          "title": "学员独立正文",
+          "kind": "text",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/learner-3.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "# 项目计划合成样课\n\n这是一段为配置验收独立编写的学员正文。\n\n```text\n示例输入，不执行代码\n```"
+        },
+        {
+          "id": "sample-planning.lesson-3.video",
+          "title": "媒体占位（尚未开放播放）",
+          "kind": "video",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/video-3",
+            "kind": "learner_authored"
+          },
+          "markdown": "合成资源引用，尚未发布媒体。",
+          "assetId": "sample-planning.lesson-3.asset-video"
+        },
+        {
+          "id": "sample-planning.lesson-3.caption",
+          "title": "媒体占位（尚未开放播放）",
+          "kind": "caption",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-planning/caption-3",
+            "kind": "learner_authored"
+          },
+          "markdown": "合成资源引用，尚未发布媒体。",
+          "assetId": "sample-planning.lesson-3.asset-caption"
+        },
+        {
+          "id": "sample-planning.lesson-3.teacher",
+          "title": "教师讲义",
+          "kind": "text",
+          "audience": "teacher",
+          "release": "lesson",
+          "source": {
+            "ref": "private/sample-planning/teacher-3.md",
+            "kind": "teacher_manuscript"
+          },
+          "markdown": "TEACHER_ONLY_SENTINEL 教师原稿不得向学员或公开目录交付。"
+        },
+        {
+          "id": "sample-planning.lesson-3.answer",
+          "title": "内部答案",
+          "kind": "text",
+          "audience": "internal_answer",
+          "release": "manual_stage",
+          "source": {
+            "ref": "private/sample-planning/answer-3.md",
+            "kind": "internal_answer"
+          },
+          "markdown": "INTERNAL_ANSWER_SENTINEL 内部参考判断。"
+        },
+        {
+          "id": "sample-planning.lesson-3.staged",
+          "title": "学员阶段讲评",
+          "kind": "text",
+          "audience": "learner",
+          "release": "manual_stage",
+          "source": {
+            "ref": "synthetic/sample-planning/stage-3.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "STAGED_ANSWER_SENTINEL 尚未发放时不返回该块。"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sample-planning.chapter-1",
+      "code": "S01",
+      "title": "合成章节 1",
+      "audience": "learner",
+      "parentId": null,
+      "lessonId": "sample-planning.lesson-1",
+      "order": 10,
+      "hidden": false
+    },
+    {
+      "id": "sample-planning.chapter-2",
+      "code": "S02",
+      "title": "合成章节 2",
+      "audience": "learner",
+      "parentId": null,
+      "lessonId": "sample-planning.lesson-2",
+      "order": 20,
+      "hidden": false
+    },
+    {
+      "id": "sample-planning.chapter-3",
+      "code": "S03",
+      "title": "合成章节 3",
+      "audience": "learner",
+      "parentId": null,
+      "lessonId": "sample-planning.lesson-3",
+      "order": 30,
+      "hidden": false
+    }
+  ]
+}

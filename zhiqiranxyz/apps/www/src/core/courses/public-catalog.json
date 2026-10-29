@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sample-inquiry",
+    "title": "资料核对合成样课",
+    "introduction": "公开的合成样课说明，课程正文仍未开放。",
+    "objectives": ["了解如何练习核对与复核"],
+    "audience": "希望了解学习方式的人",
+    "prerequisites": "无需课程权限即可阅读本页独立说明",
+    "state": "preparing",
+    "synthetic": true,
+    "preview": {
+      "id": "sample-inquiry-welcome",
+      "title": "公开独立样例",
+      "paragraphs": [
+        "这段文字为公开试看单独编写，不引用或截取教师讲义、内部答案及受限学员正文。",
+        "试着列出一个判断所需的证据，再比较两条来源的异同。"
+      ],
+      "publication": "approved_public",
+      "approvalRef": "F0301-SYNTHETIC-PUBLIC-SELF-REVIEW-20261029"
+    }
+  },
+  {
+    "id": "sample-planning",
+    "title": "项目计划合成样课",
+    "introduction": "公开的合成样课说明，课程正文仍未开放。",
+    "objectives": ["了解如何练习核对与复核"],
+    "audience": "希望了解学习方式的人",
+    "prerequisites": "无需课程权限即可阅读本页独立说明",
+    "state": "preparing",
+    "synthetic": true,
+    "preview": {
+      "id": "sample-planning-welcome",
+      "title": "公开独立样例",
+      "paragraphs": [
+        "这段文字为公开试看单独编写，不引用或截取教师讲义、内部答案及受限学员正文。",
+        "试着列出一个判断所需的证据，再比较两条来源的异同。"
+      ],
+      "publication": "approved_public",
+      "approvalRef": "F0301-SYNTHETIC-PUBLIC-SELF-REVIEW-20261029"
+    }
+  }
+]

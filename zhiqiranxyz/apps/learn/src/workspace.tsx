@@ -3,7 +3,7 @@ import { useRouter } from "@tanstack/react-router";
 export type WorkspaceData = {
   user: { userId: string; displayName: string };
   csrfToken: string;
-  entries: { title: string; state: string }[];
+  entries: { title: string; state: string; href?: string }[];
   summary?: { selfPaced: number; cohort: number; personalGoals: number };
 };
 export function Workspace({ data }: { data: WorkspaceData }) {
@@ -54,7 +54,7 @@ export function Workspace({ data }: { data: WorkspaceData }) {
       <div className="cards">
         {data.entries.map((e) => (
           <section key={e.title}>
-            <h2>{e.title}</h2>
+            <h2>{e.href ? <a href={e.href}>{e.title}</a> : e.title}</h2>
             <p>{e.state}</p>
           </section>
         ))}

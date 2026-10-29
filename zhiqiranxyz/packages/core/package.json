@@ -6,7 +6,9 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./courses": "./src/courses/contracts.ts",
+    "./courses/public": "./src/courses/public.ts"
   },
   "dependencies": {
     "zod": "^4.4.3"

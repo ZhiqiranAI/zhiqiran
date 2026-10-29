@@ -1,10 +1,10 @@
 # learn公共SQL与端口边界
 
-L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql和独立管理步骤initialization/permissions.sql，按此顺序显式执行，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
+L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql；F03-01补充initialization/003-courses.sql，然后执行独立管理步骤initialization/permissions.sql，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
 
 初始化包含课程/开课安排、可空班级权益、班级/课次、当前内容与资料使用条件、审批/发放nonce、对象登记、个人目标及作业公共模型。self_paced_online必须无class_id；offline_cohort必须关联同课程/开课安排与成员；personal没有课程或班级必填。NULL安全的活动自学唯一约束不允许借NULL重复授权。
 
-运行角色须预先独立配置为非owner、非超级用户、无管理角色继承/建表权限。管理身份先在确认的空库执行001，再按权限SQL显式授权：Web仅能解析访问、入队和取消；Worker仅能领取、按有效租约读取输入及提交结果。所有learn表启用RLS并撤销PUBLIC，内部检查函数不授予运行角色；策略函数固定search_path并使用限定表名。F内SET ROLE测试不是生产角色部署回执。生产连接不使用初始化身份。
+运行角色须预先独立配置为非owner、非超级用户、无管理角色继承/建表权限。管理身份先在确认的空库执行001，再按权限SQL显式授权：Web仅能解析访问、入队、取消、工作台摘要及具名课程函数；Worker仅能领取、按有效租约读取输入及提交结果。所有learn表启用RLS并撤销PUBLIC，内部检查函数不授予运行角色；策略函数固定search_path并使用限定表名。F内SET ROLE测试不是生产角色部署回执。生产连接不使用初始化身份。
 
 `createDatabase`要求驱动在同一连接中提供真实事务、回滚及参数绑定。每次事务显式REPEATABLE READ；身份事务设置事务局部actor/surface，结束不泄漏到连接池。会话每请求由统一认证适配器验证，课程/班级/个人权利由数据库当前事实决定。自学不查询班级发放或他人成绩；cohort核对当前课次/成员/nonce；教师无需学员权益，管理预览不转为教师阅读或下载。无有效身份、未支持上下文及未接入的导师/operator权限均拒绝。
 
@@ -15,3 +15,12 @@ L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数in
 以上SQL只拥有`learn_*`；`tool_*`和`xyz_ai_*`不在此初始化。L1发布后新增领域表时，按技术方案准备兼容且可重复执行的前向SQL，不重跑001、不清库、不创建迁移历史表。本机测试不证明真实RDS并发/池连接隔离、生产RLS部署或时限/恢复指标，这些分别移交I和P。
 
 F02-03工作台函数仅返回本人有效权益和个人目标数量，固定learner入口、同事务身份/快照及停用账号拒绝。该查询由正式SSR/API调用；本地HTTP测试关闭服务、变更本地持久目录后重开并重新登录，验证数量变化和跨用户隔离。它不提前实现L2个人目标编辑或课程页面。
+
+
+F03-01新增003空库初始化：`learn_course_creators`为创建职责，`learn_course_editors`为逐科目编辑职责，独立于中央账号标记、teacher/read及management/preview。新课程由有效创建职责在同一导入事务创建科目并登记本人该科目编辑职责，期限继承创建职责的当前有效期限；撤销某科目编辑权须撤销对应editor行，不能假定撤销创建权会删除已登记职责。所有新表启用RLS且不授予Web/Worker表访问。管理身份显式应用permissions后，Web仅能执行具名函数，内部角色/账号/期限检查仍有效。
+
+`learn_subject_drafts`每科目一工作稿，以expectedDigest比较及科目行锁处理覆盖冲突，失败整事务回滚，写入无正文审计。`learn_course_ids`仅保留稳定身份种类与受限分类，避免删除/重加将受限ID转为学员内容；不保存旧教材。`learn_current_courses`暂为空，由F03-02后续发布流程维护。导入不会写入当前课程/已发布块/绑定/审批/发放。
+
+当前读取函数校验在读或获准结课成员/期限、教师逐科目职责，逐正文块再调用已有AccessService；个别块拒绝在SQL子事务内转为NULL，其他数据库错误仍传递而非吞掉。管理工作稿返回源路径等必要字段；learner/teacher按白名单构造DTO，learner不含讲义目录、内部答案、未发放讲评、路径或对象键。功能测试仅以独立管理员SQL布置当前内容来验证该读取契约，不冒充F03-02发布协议已完成。
+
+真实目标尚无已发布L1数据；001→002→003→permissions只适用于确认的新空库初始化。003不在真实Web启动/Push自动执行；本地fixture仅按独立表存在性执行003。后续若已有数据须按前向兼容变更规则另行准备，不重跑空库脚本或清库。
