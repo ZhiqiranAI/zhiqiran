@@ -1,8 +1,8 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.2<br>
+**版本：** v2.3.3<br>
 **日期：** 2026-10-29（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；全部任务为NOT_STARTED，Gate为NOT_RUN，阶段准入为NOT_ASSESSED<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；1个子任务DONE、113个子任务NOT_STARTED；L1-F01包IN_PROGRESS、其余37包NOT_STARTED；Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
 依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.2](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
@@ -46,9 +46,9 @@
 
 每卡包含责任岗位、依赖、需求、实施路径、交付及验收、验证入口和移交。PM为产品，BE为后端，FE为前端，CE为内容工程，TE为教学，AI为模型工程，QA为测试，OPS为运维；具体人员在L1-F01登记，不虚构已有人手。评审按本项目职责进行，不继承参考文件的签字流程。
 
-任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前全部未开始，不能因本次文档重构标记业务完成。
+任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前仅L1-F01-01规范交付DONE，L1-F01包IN_PROGRESS；其余子任务未开始，不能以规范完成标记业务完成。
 
-回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；目录和runner尚未创建。
+回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；本次已建立L1-F01-01的规范证据目录，runner仍待L1-F02建立。
 
 未到阶段的I/P断言为NOT_RUN，不计F失败，也不计F通过。仅到执行时实际受阻才记BLOCKED。每条移交记录`assertionId / sourceTask / targetStage / targetTask / status / missingPrerequisite`，禁止用“后续测试”没有责任任务地丢弃要求。组合AC可拆子断言，只有全部必需子断言有适用证据才将整条AC记PASS。
 
@@ -126,12 +126,12 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。基于`009798a`后的文档状态，L1-G-F仍为NOT_RUN，apps/tool及其runner未创建，因此**当前下一项是L1-F01-01；工具开发的首项L2-F09-01须在L1-G-F通过后启动**。工具优先级是在L2工具线内部优先，不意味着跳过L1，也不要求先等L1真实联调或正式发布。当前仅梳理文档，不把任何任务记为已启动、READY或DONE。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。本节初次梳理基于`009798a`，当前状态已按本轮L1-F01-01回执更新。L1-G-F仍为NOT_RUN，apps/tool及其runner未创建，**L1-F01-01已完成，当前下一项是L1-F01-02；工具开发的首项L2-F09-01须在L1-G-F通过后启动**。工具优先级是在L2工具线内部优先，不意味着跳过L1，也不要求先等L1真实联调或正式发布。本轮仅推进规范子任务，工具业务任务仍未启动。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
-| 当前可启动的首项 | L1-F01-01，无任务前置 | 三期releaseScope、页面/API/数据归属及来源版本可追踪；67项需求、50项平台AC、18项线下AC均纳入基线，组合AC拆出适用F/I/P断言；没有运行PASS声明 |
-| 首项完成后 | L1-F01-02，等待01完成 | 身份/权益、无班及个人上下文、工具运行/资产/额度、授权core与升级契约有明确责任域；旧39包映射和真实云/质量/性能移交均有目标任务，不把课程或班级设为独立工具必填 |
+| 已完成的首项 | L1-F01-01，DONE；无任务前置 | 三期releaseScope、页面/API/数据归属及来源版本可追踪；67项需求、50项平台AC、18项线下AC均纳入基线，组合AC拆出适用F/I/P断言；没有运行PASS声明 |
+| 当前可启动项 | L1-F01-02，01已完成；本项NOT_STARTED | 身份/权益、无班及个人上下文、工具运行/资产/额度、授权core与升级契约有明确责任域；旧39包映射和真实云/质量/性能移交均有目标任务，不把课程或班级设为独立工具必填 |
 | 规范包收口 | L1-F01-03，等待02完成 | 岗位与复核责任、内容缺项、模型/预算配置待办、估算依据及证据规则已登记；未具备输入明确责任与处理点，本地规范检查通过；不等待云账号或后续runner |
 | 工具开发前置 | L1-F01完成→L1-F02—F08按各卡依赖完成→L1-G-F | L1全部F适用断言100%通过且有Gate回执；仅L1-F02公共框架完成不能代替L1-G-F，L1内容缺项按F07处理 |
 | 工具首批开发 | L1-G-F通过后，L2-F09-01→02→03 | 按第3.2节完成应用/鉴权、运行账本、受控闭环；整包DONE后才启动F10。此时L2-F01—F03学习线可按自身依赖并行 |
@@ -187,12 +187,13 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L1-F01 / L1 / F`
 - owner / reviewer：PM+BE+QA+TE / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`[]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`NOT_ASSESSED`；evidence：`[]`
+- task_status：`IN_PROGRESS`；stage_admission：`READY`（仅规范任务无依赖启动）；evidence：[L1-F01-01回执](./execution/learn/L1-F01-01/attempt-01/review.md)
+- subtask_status：`{"L1-F01-01":"DONE","L1-F01-02":"NOT_STARTED","L1-F01-03":"NOT_STARTED"}`
 - 需求依据：全部67项需求、50项平台AC、18项线下AC及RV01—RV09。
-- 实施路径（相对zhiqiranxyz）：docs/execution/learn/baseline（拟建）；现行三份需求/技术文档。
+- 实施路径（相对zhiqiranxyz）：docs/execution/learn/L1-F01-01/attempt-01（已建规范基线）；现行三份需求/技术文档。
 - 工作量：TBD，按第9章逐包登记，不与旧任务重复计数。
 
-- [ ] <a id="task-l1-f01-01"></a>**L1-F01-01** 冻结三期releaseScope、页面/API/数据职责和来源版本，拆分组合AC的F/I/P原子断言；前期未开放能力保持待验，不删原需求。
+- [x] <a id="task-l1-f01-01"></a>**L1-F01-01** 冻结三期releaseScope、页面/API/数据职责和来源版本，拆分组合AC的F/I/P原子断言；前期未开放能力保持待验，不删原需求。
 - [ ] <a id="task-l1-f01-02"></a>**L1-F01-02** 固定self_paced/cohort/personal授权、资料用途、任务/证据、模型/额度和内容更新契约；登记旧39包映射与真实云/性能移交清单。
 - [ ] <a id="task-l1-f01-03"></a>**L1-F01-03** 登记岗位、内容清单、样章源稿缺项、模型与费用配置待办、估算及候选/证据规则；完成本地规范检查，不要求云账号或后续runner已存在。
 
@@ -1154,9 +1155,9 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**38包、114子任务均NOT_STARTED；9个Gate均NOT_RUN；阶段准入均NOT_ASSESSED；3次RELEASE均未执行**。共享OSS等已有代码只是可复用输入，不使新工作包自动DONE。当前没有云环境、模型、性能、教学或发布的新通过结论。
+当前**L1-F01包IN_PROGRESS；L1-F01-01 DONE，其余113子任务及37包NOT_STARTED；9个Gate均NOT_RUN；仅L1-F01规范启动准入READY，其余准入NOT_ASSESSED；3次RELEASE均未执行**。共享OSS等已有代码只是可复用输入，不使新工作包自动DONE。当前没有云环境、模型、性能、教学或发布的新通过结论。
 
-下一项为 **L1-F01-01：登记三期范围和逐条阶段断言**，随后完成L1-F01契约/移交与估算，再启动L1-F02。第一项真实阿里云操作只能在L1-G-F通过后的L1-I01发生；第一项性能测试只能在L1-G-I通过后的L1-P01发生。L2/L3真实联调还需前一期RELEASE。L1-G-F后，工具开发首项是L2-F09-01，不先启动资料问答F04。首批任务、9个工具子任务的直接前置与通过标准见[第3.1—3.3节](#tool-startup)；本次文档梳理未执行L1-F01或任何开发任务。
+下一项为 **L1-F01-02：授权/资料/证据/模型额度/内容更新契约及映射移交**；L1-F01-01已完成并留存[基线与复核](./execution/learn/L1-F01-01/attempt-01/review.md)，仍须完成02/03后才能启动L1-F02。第一项真实阿里云操作只能在L1-G-F通过后的L1-I01发生；第一项性能测试只能在L1-G-I通过后的L1-P01发生。L2/L3真实联调还需前一期RELEASE。L1-G-F后，工具开发首项是L2-F09-01，不先启动资料问答F04。首批任务、9个工具子任务的直接前置与通过标准见[第3.1—3.3节](#tool-startup)；本次仅执行L1-F01-01规范任务，未开发应用代码。
 
 ## 11. 修订记录
 
@@ -1170,5 +1171,6 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | v2.3 | 2026-10-29 | 消除F10依赖F11资产的隐藏前置，补F04附件归属、F05导师只读及跨域清理、F09/F10计费与传输、F11消息组装、I02最终候选质量；保留38包/114子任务/9Gate与原优先链 |
 | v2.3.1 | 2026-10-29 | 按用户建议以工具顶层路径组织子页，提示词历史/资产归/prompt-optimizer，问答历史归/document-qa；同步归属校验、任务与验收，公共执行能力及阶段范围不变，仅文档 |
 | v2.3.2 | 2026-10-29 | 补启动条件、首批规范任务及9个工具子任务逐项验收；提前F09-01最小检查/fixture/零云出站，明确公共端口、F11分步闭环及F04双前置；依赖、任务数量和状态不变，仅文档 |
+| v2.3.3 | 2026-10-29 | 执行L1-F01-01，冻结三期范围、页面/API/数据及来源版本，建立67需求与77验收来源的分阶段断言和复核；仅本子任务DONE，包IN_PROGRESS，下一项02，不开发代码 |
 
-本次仅修订文档，没有初始化apps/tool、实现代码、调用真实服务/模型、执行性能测试或发布。设计全面复核见[覆盖与阶段复核记录第7节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-design-audit)，本次启动顺序检查见[第9节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-startup-review)；全部任务仍NOT_STARTED、Gate为NOT_RUN、准入为NOT_ASSESSED，文档检查不授予业务Gate。
+本次仅修订文档，没有初始化apps/tool、实现代码、调用真实服务/模型、执行性能测试或发布。设计全面复核见[覆盖与阶段复核记录第7节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-design-audit)，本次启动顺序检查见[第9节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-startup-review)；L1-F01-01规范交付DONE、所属包IN_PROGRESS，其余任务未开始；Gate仍NOT_RUN，文档检查不授予业务Gate。
