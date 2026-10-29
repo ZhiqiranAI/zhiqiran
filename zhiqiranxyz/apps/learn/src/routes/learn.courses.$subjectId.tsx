@@ -71,7 +71,7 @@ function ReaderRoute() {
   const recheck = useCallback(() => router.invalidate(), [router]);
   return (
     <CourseAccessBoundary recheck={recheck} label="正在重新确认课程访问权限…">
-      <CourseReader data={data} teacher={false} />
+      <CourseReader data={data} delivery={data.delivery} teacher={false} />
     </CourseAccessBoundary>
   );
 }

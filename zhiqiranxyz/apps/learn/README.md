@@ -93,3 +93,14 @@ F04-03/整包：教师课次页新增线下发放补记，记录真实发生时�
 本机转换要求macOS sandbox-exec、`~/.cache/codex-runtimes/codex-primary-runtime/dependencies`下Python/Poppler/LibreOffice和系统Heiti TC字体，无需安装或云凭据；工具缺失/沙箱不可用即失败。PDF直接Poppler，DOCX经LibreOffice PDF再栅格；5MiB输入/12页/8MiB PNG、每命令25秒，CPU/文件/FD限制。环境清理并拒绝网络、限制私有文件内容/任务目录写入；尚无硬RSS/进程数容器限制，不能当生产隔离验收。测试使用固定manifest的合成源文件，重建命令`<bundled-python> scripts/generate-review-fixtures.py pdf`及`... docx`会更新对象SHA，需重新登记fixture并完整验收。四张真实输出已逐页视检。real默认受信输入/登记端口未配置，明确503，不连接云或退回fixture；生产worker/元数据隔离留F05-03/I。
 
 空库完整001—009→permissions由独立管理身份执行；旧fixture鉴权函数不匹配时拒绝启动、保留数据并另选新目录，不能仅补009沿用旧001/005。真实已用数据库另备前向SQL，不清库。F03旧固定产物审批不是实际图片审阅证据，真实准入前须盘点/重批。
+
+
+## L1-F05-02 单文件与ZIP
+
+师生课程阅读页及学员课次材料页展示当前获准文件、创建ZIP/手动刷新/取消/下载入口，挂载不创建任务。原件路由`/api/learner|teacher/assets/:assetId/download`必须带bindingId及学员context（教师为{}），每次HEAD/GET/Range先中央SSO和AccessService；附件/no-store、不302/304绕过。HEAD不取正文/忽略Range；GET只支持单Range，非法/多Range416，If-Range失配取当前全文。取消请求或响应流关闭会上游取消。
+
+`/api/learner|teacher/packages` POST严格requestId/inputs/context/delegateSeconds并校验CSRF；GET `/:id`状态、DELETE取消、GET/HEAD `/:id/download`取已完成包。任务限16原件/64MiB，同科目确切binding、当前全部批准；租约/代次/最多3次尝试及最长900秒委托（不超原会话期限），无Cookie。Worker每文件/流块/提交重检，ZIP真实流式STORE/CRC+manifest，独立zipfile已打开校验。旧包每次重检全部源，取消/撤权后恢复旧事实不复活；学员课次变化不取消独立教师备课。
+
+仓库根`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F05-02`：214测试、Web/独立Worker构建、34组回环HTTP/私有ZIP服务重启通过，[证据](../../docs/execution/learn/L1-F05-02/attempt-01/review.md)。F05-01/02 DONE，F05 IN_PROGRESS，下一项03，Gate全NOT_RUN；www未消费新增独立契约，未重跑。
+
+本地对象只读固定file-review manifest和自己生成的受限包目录，fixture异步驱动同一Worker；real只入队，另由`node scripts/production-worker.mjs`（已打包.output/package-worker）常驻处理。生产Web/Worker分别注入最小SQL身份及显式OIDC角色；`LEARN_OSS_BUCKET/REGION/ENDPOINT/ROOT_PREFIX=learn/`、`LEARN_OSS_ROLE_ARN/OIDC_PROVIDER_ARN/OIDC_TOKEN_FILE`和可选`LEARN_WORKER_ID`，无默认凭据链或环境静态密钥回退。此次未读取生产配置/凭据或连接云。010及permissions由独立管理身份初始化，Web不DDL；已有数据前向兼容、Node22/镜像/CI/云传输/并发在I。失败或取消输出仅私有且不可交付，物理引用回收在03/F08，生产预览转换隔离仍待03/I，性能/教学在P。

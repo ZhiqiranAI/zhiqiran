@@ -81,3 +81,11 @@ if (extra.length) {
 }
 if (["check", "build", "test"].includes(name)) run(commands["generate-routes"]);
 run(commands[name]);
+if (name === "build")
+  run([
+    "vite/package.json",
+    "bin/vite.js",
+    "build",
+    "--config",
+    "scripts/worker.config.mjs",
+  ]);

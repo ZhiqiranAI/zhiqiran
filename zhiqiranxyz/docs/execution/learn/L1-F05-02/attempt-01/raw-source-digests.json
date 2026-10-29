@@ -1,0 +1,62 @@
+[
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05-02/2026-10-29T16-38-01.489Z-54bff1c6-cd9a-41ba-98e7-c98cb6866049/vitest.json",
+    "sha256": "ff17d47e7619603035b161d293f4a39940a7aaba69c5d95c637e34908b4cee0d",
+    "archived": "runner/vitest.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05-02/2026-10-29T16-38-01.489Z-54bff1c6-cd9a-41ba-98e7-c98cb6866049/test.log",
+    "sha256": "eb1dd6c0466d0579e64086c0d545fe22e3d96aa62cf46cccb0e6b4d43f5e9009",
+    "archived": "runner/test.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05-02/2026-10-29T16-38-01.489Z-54bff1c6-cd9a-41ba-98e7-c98cb6866049/http.log",
+    "sha256": "32b822cb1059cbebaa436d722f7f09b0f62a42bba1ebec053676950733d22fa3",
+    "archived": "runner/http.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05-02/2026-10-29T16-38-01.489Z-54bff1c6-cd9a-41ba-98e7-c98cb6866049/check.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archived": "runner/check.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05-02/2026-10-29T16-38-01.489Z-54bff1c6-cd9a-41ba-98e7-c98cb6866049/receipt.json",
+    "sha256": "d2ee262c9054cfdf66eae8e49ce05af4e71fffa60aa50eeaf2860acf11fa4f10",
+    "archived": "runner/receipt.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05-02/2026-10-29T16-38-01.489Z-54bff1c6-cd9a-41ba-98e7-c98cb6866049/build.log",
+    "sha256": "5587fe47adc868ddd8f158a72fd10057eedd9e6af3e8f8cfc64eadfa602bc67f",
+    "archived": "runner/build.log"
+  },
+  {
+    "source": "/tmp/f0502-check1.log",
+    "sha256": "6f5962e6a7073817c47c0ec394c98ce7282ed78de362c84e0fcd3a6b56ad6567",
+    "archived": "preliminary/initial-lease-narrowing.log"
+  },
+  {
+    "source": "/tmp/f0502-check3.log",
+    "sha256": "791ce8b7055d38d54658a06103f97fe1a4e528ee3e0a099bfdc9e25fdb0ea15b",
+    "archived": "preliminary/unused-imports.log"
+  },
+  {
+    "source": "/tmp/f0502-test1.log",
+    "sha256": "5000a1d9a37440a816d45f6d3addfceb8463572653f9ae805780bb412956875a",
+    "archived": "preliminary/late-submit-assertion.log"
+  },
+  {
+    "source": "/tmp/f0502-build1.log",
+    "sha256": "4bfdb6070ebb5a557a3949b5b188bafb6873e28b2a811362ec492e9b0aa3a4f7",
+    "archived": "preliminary/credentials-resolution.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/download-packages/actual.zip",
+    "sha256": "3514e33dc5061fd36ed0791d91880e0c600ce92230c6105be302833ab98a7132",
+    "archived": "archive/actual.zip"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/download-packages/zip-inspection.json",
+    "sha256": "2ad3a2dc01a1ff25a3128080a19abf4c330e78d5b8e4bf26892b904e28c00951",
+    "archived": "archive/test-inspection.json"
+  }
+]

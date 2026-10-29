@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as pause } from "node:timers/promises";
-import { readFile, readdir, mkdtemp, rm } from "node:fs/promises";
+import { readFile, readdir, mkdtemp, rm, cp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 const origin = "http://127.0.0.1:3020";
@@ -1223,6 +1223,182 @@ try {
       JSON.stringify(await reviewsState()),
     ),
   );
+  const available = await readFlow(flowAUrl, cookie3);
+  const docxMaterial = available.materials.find(
+    (m) => m.targetId === "review-docx",
+  );
+  assert.ok(docxMaterial);
+  const downloadContext = {
+    kind: "cohort",
+    enrollmentId: "smoke-e",
+    classId: "smoke-class",
+    teachingSessionId: flowA,
+  };
+  const fileUrl =
+    "/api/learner/assets/review-docx/download?bindingId=" +
+    encodeURIComponent(docxMaterial.bindingId) +
+    "&context=" +
+    encodeURIComponent(JSON.stringify(downloadContext));
+  assert.equal((await call(fileUrl, { method: "HEAD" })).status, 401);
+  const head = await call(fileUrl, {
+    method: "HEAD",
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+  assert.equal(head.headers.get("cache-control"), "private, no-store");
+  const original = await readFile("content/fixtures/file-review/source.docx");
+  assert.equal(Number(head.headers.get("content-length")), original.length);
+  const ranged = await call(fileUrl, {
+    headers: { cookie: cookie3, Range: "bytes=0-7" },
+  });
+  assert.equal(ranged.status, 206);
+  assert.deepEqual(
+    Buffer.from(await ranged.arrayBuffer()),
+    original.subarray(0, 8),
+  );
+  assert.equal(
+    (
+      await call(fileUrl, {
+        headers: { cookie: cookie3, Range: "bytes=0-1,4-5" },
+      })
+    ).status,
+    416,
+  );
+  assert.equal(
+    (
+      await call(fileUrl.replace("/learner/", "/teacher/"), {
+        headers: { cookie: cookie3 },
+      })
+    ).status,
+    403,
+  );
+  const downloadCsrf = (await reviewsState()).csrfToken;
+  const packageBody = {
+    requestId: crypto.randomUUID(),
+    inputs: [{ assetId: "review-docx", bindingId: docxMaterial.bindingId }],
+    context: downloadContext,
+    delegateSeconds: 600,
+  };
+  const packageHeaders = {
+    cookie: cookie3,
+    origin,
+    "content-type": "application/json",
+    "x-csrf-token": downloadCsrf,
+  };
+  assert.equal(
+    (
+      await call("/api/learner/packages", {
+        method: "POST",
+        headers: { cookie: cookie3 },
+        body: JSON.stringify(packageBody),
+      })
+    ).status,
+    403,
+  );
+  const queued = await call("/api/learner/packages", {
+    method: "POST",
+    headers: packageHeaders,
+    body: JSON.stringify(packageBody),
+  });
+  assert.equal(queued.status, 202);
+  const packageJob = (await queued.json()).data;
+  const packageUrl = "/api/learner/packages/" + packageJob.id;
+  let packageStatus;
+  for (let i = 0; i < 100; i++) {
+    const r = await call(packageUrl, { headers: { cookie: cookie3 } });
+    assert.equal(r.status, 200);
+    packageStatus = (await r.json()).data;
+    if (["failed", "canceled", "succeeded"].includes(packageStatus.state))
+      break;
+    await pause(50);
+  }
+  assert.equal(packageStatus.state, "succeeded");
+  assert.equal(packageStatus.canDownload, true);
+  assert.ok(!/objectKey|learn\/packages/.test(JSON.stringify(packageStatus)));
+  assert.equal(
+    (await call(packageUrl, { headers: { cookie: otherCookie } })).status,
+    403,
+  );
+  const zipResponse = await call(packageUrl + "/download", {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(zipResponse.status, 200);
+  const zipBytes = Buffer.from(await zipResponse.arrayBuffer());
+  assert.equal(zipBytes.readUInt32LE(0), 0x04034b50);
+  assert.ok(zipBytes.includes(original));
+  assert.ok(zipBytes.includes(Buffer.from("manifest.json")));
+  assert.equal(
+    (
+      await call(packageUrl + "/download", {
+        method: "HEAD",
+        headers: { cookie: cookie3 },
+      })
+    ).status,
+    200,
+  );
+  // Persist both SQL and private package bytes across a real server stop/restart.
+  await stop();
+  server = start();
+  for (let i = 0; i < 100; i++) {
+    try {
+      if ((await call("/api/health")).status === 200) break;
+    } catch {}
+    await pause(50);
+  }
+  const restartForm = await call("/auth/fixture-login"),
+    restartHtml = await restartForm.text();
+  const restartLogin = await call("/auth/fixture-login", {
+    method: "POST",
+    headers: {
+      origin,
+      cookie: restartForm.headers.getSetCookie()[0].split(";")[0],
+    },
+    body: new URLSearchParams({
+      csrfToken: restartHtml.match(/name="csrfToken" value="([^"]+)"/)[1],
+      returnTo: "/workspace",
+    }),
+  });
+  assert.equal(restartLogin.status, 303);
+  const freshCookie = restartLogin.headers.getSetCookie()[0].split(";")[0];
+  const persisted = await call(packageUrl + "/download", {
+    headers: { cookie: freshCookie, Range: "bytes=0-3" },
+  });
+  assert.equal(persisted.status, 206);
+  assert.equal(
+    Buffer.from(await persisted.arrayBuffer()).toString("hex"),
+    "504b0304",
+  );
+  const newSession = await call("/api/auth/session", {
+    headers: { cookie: freshCookie },
+  });
+  const freshCsrf = (await newSession.json()).data.csrfToken;
+  assert.equal(
+    (
+      await call(packageUrl, {
+        method: "DELETE",
+        headers: { cookie: freshCookie, origin, "x-csrf-token": freshCsrf },
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (
+      await call(packageUrl + "/download", {
+        method: "HEAD",
+        headers: { cookie: freshCookie },
+      })
+    ).status,
+    403,
+  );
+  assert.equal(
+    (
+      await call(packageUrl + "/download", {
+        headers: { cookie: freshCookie, Range: "bytes=0-3" },
+      })
+    ).status,
+    403,
+  );
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -1364,6 +1540,9 @@ try {
           "learn_record_offline_delivery",
           "learn_offline_delivery_notes",
           "OFFLINE_FACT_SENTINEL",
+          "learn_claim_package",
+          "learn_complete_package",
+          "learn_package_input",
           "learn_register_file_review",
           "learn_file_review_input",
           "ORIGINAL_PDF_SENTINEL",
@@ -1380,10 +1559,44 @@ try {
     }
   }
   await scan(".output/public");
+  const workerStandalone = await mkdtemp(
+    path.join(tmpdir(), "learn-worker-build-"),
+  );
+  try {
+    await cp(".output/package-worker", workerStandalone, { recursive: true });
+    const refused = spawnSync(
+      process.execPath,
+      [path.join(workerStandalone, "index.mjs")],
+      {
+        env: { PATH: process.env.PATH, LEARN_ADAPTER_MODE: "fixture" },
+        encoding: "utf8",
+        timeout: 10000,
+      },
+    );
+    assert.notEqual(refused.status, 0);
+    assert.match(refused.stderr, /WORKER_REQUIRES_EXPLICIT_REAL/);
+    const launcher = spawnSync(
+      process.execPath,
+      ["scripts/production-worker.mjs"],
+      {
+        env: { PATH: process.env.PATH, LEARN_ADAPTER_MODE: "fixture" },
+        encoding: "utf8",
+        timeout: 10000,
+      },
+    );
+    assert.notEqual(launcher.status, 0);
+    assert.match(launcher.stderr, /PRODUCTION_REQUIRES_REAL_WITHOUT_FIXTURE/);
+  } finally {
+    await rm(workerStandalone, { recursive: true, force: true });
+  }
   console.log(
     JSON.stringify({
       result: "PASS_FIXTURE_HTTP_ONLY",
+      workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
+        "F0502-HTTP single-file HEAD/exact Range/current binding and role, 416 and CSRF refusal",
+        "F0502-HTTP actual background ZIP with approved original/manifest, owner-only status and byte gateway",
+        "F0502-HTTP SQL plus private ZIP survive server restart, cancellation stops subsequent HEAD/Range",
         "F0501-HTTP current-file review SSR, independent role and actual PDF/DOCX page conversion",
         "F0501-HTTP all-page receipts required; PNG-only gateway denies wrong role/raw-original bypass before approval",
         "F0501-HTTP live approval/nonces/current material filtering, revoke and old-command replay denial; pages persist after SQL reopen",

@@ -12,6 +12,34 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F05-02": {
+      files: [
+        "tests/downloads.test.ts",
+        "tests/ui/downloads.test.tsx",
+        "tests/objects.test.ts",
+        "tests/jobs.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0502-HEAD",
+        "F0502-RANGE",
+        "F0502-AUTH",
+        "F0502-TEACHER",
+        "F0502-CANCEL-STREAM",
+        "F0502-ZIP",
+        "F0502-LEASE",
+        "F0502-DELEGATE",
+        "F0502-INPUT",
+        "F0502-REVOKE",
+        "F0502-OUTPUT",
+        "F0502-PERSIST",
+        "F0502-SQL",
+        "F0502-UI",
+        "F0502-HTTP",
+      ],
+      releaseScope: "L1-single-file-gateway-and-delegated-ZIP-jobs",
+      publicConsumer: false,
+    },
     "L1-F05-01": {
       files: [
         "tests/file-review.test.ts",

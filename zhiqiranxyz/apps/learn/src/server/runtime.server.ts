@@ -1,3 +1,9 @@
+import { createDownloads } from "./downloads.server";
+import {
+  deliveryObjects,
+  type DeliveryObjects,
+} from "./delivery-objects.server";
+import { createPackageWorker } from "./package-worker.server";
 import {
   createFileReviewService,
   type FileReviewDependencies,
@@ -46,6 +52,7 @@ export function createRuntime(
   transport = globalThis.fetch,
   database: () => Promise<LearnDatabase> = () => runtimeDatabase(config.mode),
   reviewDependencies?: FileReviewDependencies,
+  downloadObjects?: () => Promise<DeliveryObjects>,
 ) {
   const adapter = createAuthAdapter(
     config,
@@ -56,6 +63,24 @@ export function createRuntime(
     config.mode,
     reviewDependencies,
   );
+  const objects = downloadObjects ?? deliveryObjects(config.mode);
+  const downloads = createDownloads(database, objects);
+  const packageWorker = createPackageWorker(database, objects);
+  let fixtureWorkerRunning = false;
+  function wakeFixtureWorker() {
+    if (config.mode !== "fixture" || fixtureWorkerRunning) return;
+    fixtureWorkerRunning = true;
+    setTimeout(() => {
+      void (async () => {
+        try {
+          while (await packageWorker.tick("fixture-package-worker")) {}
+        } catch {
+        } finally {
+          fixtureWorkerRunning = false;
+        }
+      })();
+    }, 0);
+  }
   const headers = {
     "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff",
@@ -165,7 +190,27 @@ export function createRuntime(
   async function materials(request: Request, input: unknown) {
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    return sessionMaterials(await database(), principal, input);
+    const data = await sessionMaterials(await database(), principal, input);
+    const value = input as { enrollmentId: string };
+    return {
+      ...data,
+      delivery: {
+        items: data.materials
+          .filter((m) => m.kind === "object" && m.purpose === "download")
+          .map((m) => ({
+            assetId: m.targetId,
+            bindingId: m.bindingId,
+            title: m.title,
+          })),
+        context: {
+          kind: "cohort" as const,
+          enrollmentId: value.enrollmentId,
+          classId: data.classId,
+          teachingSessionId: data.sessionId,
+        },
+        csrfToken: csrfToken(principal.sessionId, config),
+      },
+    };
   }
   async function course(
     request: Request,
@@ -186,7 +231,20 @@ export function createRuntime(
     );
     if (nodeId && !data.nodes.some((n) => n.id === nodeId))
       throw new DataError("COURSE_NOT_FOUND");
-    return data;
+    return {
+      ...data,
+      delivery: {
+        items: await downloads.index(
+          principal,
+          surface,
+          subjectId,
+          context ?? {},
+        ),
+        context: (context ??
+          {}) as import("@zhiqiranxyz/core/courses/downloads").DownloadPanelData["context"],
+        csrfToken: csrfToken(principal.sessionId, config),
+      },
+    };
   }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
@@ -215,6 +273,76 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      const filePath = path.match(
+        /^\/api\/(learner|teacher)\/assets\/([a-zA-Z0-9._-]+)\/download$/,
+      );
+      const packagePath = path.match(
+        /^\/api\/(learner|teacher)\/packages(?:\/([a-zA-Z0-9._-]+)(?:\/(download))?)?$/,
+      );
+      if (filePath || packagePath) {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        const surface = (filePath?.[1] ?? packagePath![1]) as
+          | "learner"
+          | "teacher";
+        if (filePath && ["GET", "HEAD"].includes(request.method)) {
+          const u = new URL(request.url);
+          if (
+            [...u.searchParams.keys()].some(
+              (k) => !["bindingId", "context"].includes(k),
+            ) ||
+            u.searchParams.getAll("bindingId").length !== 1 ||
+            u.searchParams.getAll("context").length > 1
+          )
+            throw new DataError("INVALID_DOWNLOAD");
+          const resource = await downloads.resource(
+            principal,
+            surface,
+            filePath[2],
+            u.searchParams.get("bindingId")!,
+            JSON.parse(u.searchParams.get("context") ?? "{}"),
+          );
+          return await downloads.respond(request, resource);
+        }
+        if (packagePath) {
+          if (new URL(request.url).search)
+            throw new DataError("INVALID_PACKAGE");
+          const job = packagePath[2];
+          if (job && packagePath[3] && ["GET", "HEAD"].includes(request.method))
+            return await downloads.respond(
+              request,
+              await downloads.packageResource(principal, surface, job),
+            );
+          if (job && !packagePath[3] && request.method === "GET") {
+            const status = await downloads.status(principal, surface, job);
+            if (status.state === "queued") wakeFixtureWorker();
+            return json(status);
+          }
+          if (
+            (!job && request.method === "POST") ||
+            (job && !packagePath[3] && request.method === "DELETE")
+          ) {
+            checkWrite(
+              request,
+              request.headers.get("X-CSRF-Token") ?? "",
+              principal.sessionId,
+              config,
+            );
+            if (job)
+              return json(await downloads.cancel(principal, surface, job));
+            const raw = await request.text();
+            if (raw.length > 10000) throw new DataError("INVALID_PACKAGE");
+            const result = await downloads.enqueue(
+              principal,
+              surface,
+              JSON.parse(raw),
+            );
+            wakeFixtureWorker();
+            return json(result, 202);
+          }
+        }
+        return json({ error: "METHOD_NOT_ALLOWED" }, 405);
+      }
       const reviewPage = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews\/([a-zA-Z0-9._-]+)\/pages\/([0-9]+)$/,
       );
@@ -566,6 +694,8 @@ export function createRuntime(
                     ? 404
                     : [
                           "INVALID_FILE_REVIEW",
+                          "INVALID_DOWNLOAD",
+                          "INVALID_PACKAGE",
                           "INVALID_CLASSROOM",
                           "INVALID_PEOPLE",
                           "INVALID_COURSE",

@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.11｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.12｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.15](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01/F02/F03/F04整包DONE；F05-01受控DONE、F05 IN_PROGRESS，下一项F05-02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.16](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01/F02/F03/F04整包DONE；F05-01/02受控DONE、F05 IN_PROGRESS，下一项F05-03；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -829,3 +829,20 @@ PDF使用Poppler pdfinfo+pdftoppm；DOCX经LibreOffice headless转PDF再栅格�
 当前实现为macOS本机受控原生转换器，依赖工作区bundled Python、Poppler26.05.0、LibreOffice26.8及系统Heiti TC字体。fresh短路径任务目录、清理环境、25秒每命令超时、CPU20秒/文件64MiB/FD128限制、sandbox-exec拒绝网络/限制私有文件内容和写入目录；工具缺失或sandbox不可用即失败，不无沙箱重试。此策略不是生产容器或硬RSS/进程数隔离。F05-03/I须配置生产受信worker、DB/OSS最小端口和元数据/内存/进程隔离，并实测限额、共享回收及完整重新批准。real模式默认端口未配置返回PREVIEW_WORKER_NOT_CONFIGURED，无云连接或本地源回退。
 
 空L1库独立身份完整001—009→permissions；真实Web/Push不DDL，真实已有数据另备前向SQL。旧fixture缺少新版下载鉴权函数即拒绝启动，保留目录并显式换新LEARN_FIXTURE_DIRECTORY，不自动清库。F05-02接HEAD/Range、逐请求原件取流与ZIP作业，F05-03包级贯通；真实SSO/RDS/角色/OSS/SAE、Node22/镜像/远端CI、性能/教学/发布分别留I/P/RELEASE。
+
+
+## L1-F05-02实施补充：单文件网关与委托ZIP
+
+2026-10-30，[02回执](./execution/learn/L1-F05-02/attempt-01/review.md)为214测试、Web及独立ZIP Worker构建、34组本地HTTP通过；F05仍IN_PROGRESS、下一项03，所有Gate NOT_RUN。新增core/courses/downloads独立契约，www不消费该子路径，既有公开消费者未重跑。
+
+`/api/learner|teacher/assets/:assetId/download?bindingId=...&context=...`固定角色；每次GET/HEAD/Range先中央会话、同事务AccessService/精确binding、当前SHA/对象登记/受众用途/课堂发放/批准及派生依赖，再取私有对象。HEAD只读元数据且忽略Range；GET支持闭区间/开放结尾/后缀单范围、越界截上限，无效/多范围416。If-Range不匹配返回当前完整200，If-None-Match不产生先行304；失权先拒绝。attachment安全ID文件名、正确长度/类型、nosniff/private no-store，不返回存储地址/302。流式长度计量/取消关闭上游，不整文件缓存内存；传输已开始的获准字节不宣称可远程撤回。
+
+010增加learn_package_jobs。Web只可具名enqueue/status/cancel/download，Worker只可claim/input/complete/fail；无表权限/浏览器领取入口。ZIP输入限同一科目1—16个确切asset/binding、总原件64MiB，严格拒绝Cookie/额外URL或对象键。每个输入调用同一download授权，指纹含SHA、条件/来源依赖、审批nonce、单调delivery generation；排序和安全文件名由受信端处理，不信前端源位置。幂等键绑定本人/固定角色/参数和输入摘要，不延长委托或复活终态；委托最长900秒且不超过创建时会话期限，后续不保存Cookie或要求原网页仍在线。
+
+Worker独立进程默认1个重ZIP槽、租约<=300秒且不超委托、最多3次领取，新领取增加generation；旧worker不能读输入/提交。每个原件前及每个流块重检租约/当前权限和固定输入；原件大小/流式SHA一致才进入提交，提交再检。STORE格式ZIP32流式data descriptor/CRC，输出<=65MiB；包含原件和无对象键的manifest.json，独立Python zipfile已实际打开校验。输出不可变键固定learn/packages/<job>/<generation>.zip，由可信Worker计算SHA后同事务登记对象/完成/审计；不建立普通personal asset，不能借个人原件接口绕过全部来源重检。
+
+成功后的HEAD/GET/Range逐次中央SSO、本人/固定角色、当前全部源授权及原指纹、输出登记状态重检；作业委托仅限制处理，完成包后用户的新下载走当次SSO，不能把原Cookie长期持久化。账号/权益/成员/职责/审批/课次撤销使相关旧作业永久canceled，恢复旧事实也不复活。撤销按用户/科目/绑定/班级/课次/权益定位；学员课次关闭不取消独立教师备课包。取消可覆盖成功包，此后旧链接拒绝。源变化后旧包拒绝，物理字节不自动删除；失败/取消留下的私有未登记输出留03/F08引用重检回收。
+
+F使用固定合成原件manifest及受限本地对象目录，fixture异步执行同一Worker业务代码，非HTTP内同步打包。real Web只入队，独立`node scripts/production-worker.mjs`先验证生产模式再装载`.output/package-worker/index.mjs`；build生成Web和无根node_modules依赖的Worker包，实际复制到独立临时目录后验证其拒绝fixture，未启动real。两应用各自注入不同最小权限DATABASE_URL/角色及LEARN_OSS_ROLE_ARN/OIDC provider/token file；私有对象显式Bucket/region/endpoint/rootPrefix=learn/，不采用默认凭据链或签名URL。SDK桥接已有共享适配器，不新增根锁或依赖；Vite明确定位credentials模块以避免工作区SSR解析漂移。
+
+当前空L1初始化001—010→permissions独立执行；真实已有数据前向兼容与角色部署、RDS多连接/锁序/重试、STS刷新/OSS回环外传输、Node22干净安装/镜像/远端CI留I，容量/并发性能/恢复和实际教学留P。独立Worker构建及启动拒绝只为本地证据，不证明生产部署/转换容器隔离；03及F08/I/P继续承担共享回收、恶意转换与元数据/硬资源隔离及整包验收。

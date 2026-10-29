@@ -14,6 +14,7 @@ WORKDIR /app
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/.output ./.output
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production.mjs ./scripts/production.mjs
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-policy.mjs ./scripts/production-policy.mjs
+COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-worker.mjs ./scripts/production-worker.mjs
 USER node
 EXPOSE 3020
 CMD ["node", "scripts/production.mjs"]

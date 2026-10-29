@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "task": "L1-F05-02",
+  "package": "L1-F05",
+  "stage": "F",
+  "result": "DONE",
+  "validation": "PASS_F_CONTROLLED",
+  "owner": "Codex",
+  "reviewer": "Codex local self-review; no independent human/teaching acceptance",
+  "parentSha": "15cec2e286b86861dc4fe713dd7962bc8775ef66",
+  "sourceDigest": "07e23b61ac70d7f3f2185f939de5bbf94a9e49fe289d179c35cc45144e56a152",
+  "releaseScope": "L1-single-file-gateway-and-delegated-ZIP-jobs",
+  "learnTests": 214,
+  "learnTestFiles": 25,
+  "www": "NOT_RUN: no consumer of new core subpath",
+  "httpCheckGroups": 34,
+  "workerBuildAndRefusal": "PASS_LOCAL_ONLY",
+  "zipIndependentInspection": "archive/acceptance.json",
+  "packageStatus": "IN_PROGRESS",
+  "subtasks": {
+    "L1-F05-01": "DONE",
+    "L1-F05-02": "DONE",
+    "L1-F05-03": "NOT_STARTED"
+  },
+  "stageAdmission": "READY",
+  "gateResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "push": false,
+  "nextExecutableTask": "L1-F05-03",
+  "unresolvedTaskBlockers": [],
+  "evidence": "runner/receipt.json",
+  "notRun": [
+    "whole F05 / full reapproval, shared cleanup, cross-subject flow (F05-03)",
+    "physical private orphan/output collection (F05-03/F08)",
+    "production preview converter / hard RSS and process-count / cloud metadata isolation",
+    "real existing-data forward SQL / independent SSO/RDS/RAM/OIDC/OSS/SAE / multi-connection correctness",
+    "Node22 clean install / container / remote CI / real worker startup",
+    "performance / real teaching / all Gates / RELEASE"
+  ]
+}

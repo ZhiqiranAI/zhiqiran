@@ -341,3 +341,10 @@ learn105/www21测试、双类型/构建、learn16组HTTP及www公开SSR/404/产�
 依据计划v2.3.14执行01，输出计划v2.3.15、技术2.1.11。[01证据](./execution/learn/L1-F05-01/attempt-01/review.md)：195/195测试、构建、31组本地HTTP通过。当前PDF/DOCX用途/受众/原文件交付条件和代数指纹审批、独立artifact_review职责、真实双页图片转换/逐页取回+人工确认、nonce/撤销及A→B→A防复活、PNG逐请求鉴权/私有源隔离、SQL权限与目录重开已验证；4页中英文与表格均已视检。首轮字体/边框、沙箱原生工具异常和HTTP夹具目标顺序问题均已修正，失败记录保留。
 
 当前13子任务DONE、101 NOT_STARTED；F01—F04四包DONE，F05 IN_PROGRESS，其余33包NOT_STARTED。下一可执行F05-02；整包/02/03未登记或验收，9Gate全NOT_RUN。真实worker端口、硬RSS/进程/云元数据隔离、既有数据前向SQL与遗留审批盘点、RDS/SSO/云角色、Node22/镜像/CI、性能/教学和外部发布留F05-03/I/P/RELEASE。本轮零真实云，不推送/部署/发布。
+
+
+## L1-F05-02单文件与委托ZIP受控复核（2026-10-30）
+
+依据计划v2.3.15执行02，输出v2.3.16/技术2.1.12。[02证据](./execution/learn/L1-F05-02/attempt-01/review.md)记录214/214测试、Web和独立Worker构建、34组本地HTTP、真实ZIP独立CRC/清单/原件SHA校验；源审批/角色/发放每次HEAD/GET/Range重检、取消关闭上游、固定输入/委托期限/租约代次/旧包失效、教师备课独立于学员课次、SQL最小Web/Worker角色及服务重启持久包已验证。首轮类型未用导入、撤销后的晚提交断言及SSR依赖解析失败已修正并保留记录；复核补足撤销定位与独立Worker拒绝错误模式。
+
+当前14子任务DONE、100 NOT_STARTED；F01—F04四包DONE，F05 IN_PROGRESS，其余33包未开始。下一可执行F05-03，包级未验收，9Gate均NOT_RUN。共享回收/跨科目完整流程、生产转换器与元数据/硬资源隔离、真实RDS/SSO/OIDC/OSS/SAE和Node22/镜像/CI、全部性能/教学及外部发布待03/F08/I/P/RELEASE。本轮零真实云，不推送/部署。

@@ -46,3 +46,8 @@ F04整包受控完成：178个learn/21个www测试、双构建及28组learn HTTP
 
 
 F05-01受控完成：195测试、构建、31组本地HTTP，实际macOS Poppler/LibreOffice转换图片，所有Gate NOT_RUN，下一项F05-02。当前原生转换器是本机F实现，未打包或部署到SAE；real默认受信源/登记端口未配置时拒绝，无fixture/无沙箱回退。生产worker、无DB/OSS凭据的转换子进程、云元数据封锁、硬RSS/进程数隔离和实际限额留F05-03/I/P。空库需完整001—009→permissions，真实已有数据另备前向SQL/独立角色，不能重跑清库或Web自动DDL。本轮未连接真实服务、构建镜像、执行Flow/远端CI、推送或外部发布。
+
+
+F05-02受控完成：214测试、Web/独立ZIP Worker构建、34组本地HTTP，实际私有ZIP及重启/取消重检；全部Gate NOT_RUN，下一项F05-03。build额外产出.output/package-worker（依赖已打包、chunk为.mjs）；镜像按现有COPY .output携带，并新增production-worker.mjs。独立Worker应用入口为`node scripts/production-worker.mjs`，先经同一生产配置拒绝fixture，再运行常驻领取；Web real只入队，不在页面请求中打包。Web/Worker的DATABASE_URL分别对应具名Web/Worker角色，分别配置OIDC Role/Provider/TokenFile及私有Bucket/region/endpoint、rootPrefix=learn/；不自动DDL，不使用初始化身份。010/permissions由独立管理步骤执行；真实已有数据前向SQL/角色与云环境验收留I。
+
+已在无node_modules的独立临时目录验证Worker产物能够启动到明确fixture拒绝，生产启动器错误模式也拒绝；无real启动、镜像构建、Flow、远端CI或SAE部署。真实私有传输/STS刷新/取消/并发、Node22干净安装、资源/恢复在I/P；失败/取消的不可交付私有孤儿由03/F08回收。F05-01本机预览转换器的生产容器/硬RSS/进程及元数据隔离仍未验，不能借ZIP Worker打包通过宣称隔离完成。

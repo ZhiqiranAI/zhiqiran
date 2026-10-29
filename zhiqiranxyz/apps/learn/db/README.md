@@ -64,3 +64,8 @@ learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当�
 009（F05-01）增加文件审阅请求/PNG页/逐人逐页取回/幂等决定/file_approval_uses，全RLS/PUBLIC撤权。Web仅具名管理索引、准备、元数据、PNG页、决定，不能登记成功或读源表；可选learn_preview_runtime只有input/register/fail三函数，无审批权。固定management及逐科目artifact_review，每次再验账号/职责。全页取回+明确确认、固定文件/用途/受众/交付条件/单调generation指纹和nonce后，审批/目标/审计/决定人时间同事务；旧命令不复活，撤销/拒绝和源/路径/条件ABA使旧页拒绝。001/005下载鉴权追加file_approval_current；F03 legacy审批不被追认为图片审阅，I前盘点。
 
 当前空库完整001—009及permissions独立执行；旧fixture函数兼容性不符拒绝启动并保留数据，显式换新目录，不仅补009或自动清库。真实现有数据另备前向SQL/角色配置，Web/Push不DDL。受信父端持私有输入/登记端口，原生子进程不持DB/OSS环境，real默认未配置即503；生产worker/元数据/资源隔离留F05-03/I，原件HEAD/Range/ZIP由02接续。195测试和持久目录重开/最小Web及preview角色通过，非真实RDS部署/并发验收。
+
+
+010（F05-02）增加package_jobs，Web具名download_resource/index、enqueue/status/cancel/package_download，Worker具名claim/input/complete/fail，表全RLS/PUBLIC撤权。download_resource按确切binding调用既有AccessService，再返回仅服务端objectKey/size/SHA和用途指纹；客户端索引只有asset/binding/title。包输入1—16个同科目当前获准原件，64MiB；request hash/source digest/短期委托、单槽领取/3次尝试/单调generation/有效租约，逐块和提交重检。完成同事务登记不可变私有对象/状态/审计，不建普通personal asset；取包按本人/固定角色及全部源当前指纹重新鉴权，状态不暴露源键。
+
+撤销触发器按账号/科目/权益/班级/课次/绑定/角色定位，取消queued/running/succeeded旧包且不可因旧事实恢复而复活；独立教师包不依赖学员开放。委托仅约束生成，完成后用户每次新中央SSO及来源重检；旧登录Cookie不保存。取消成功包使旧链接失败，输出物理回收留F05-03/F08。空库完整001—010→permissions独立执行，真实现有数据另备前向兼容/角色配置；本轮实际PGlite和最小Web/Worker正负权限/目录重开通过，不证明RDS多连接锁序、死锁重试或生产部署。

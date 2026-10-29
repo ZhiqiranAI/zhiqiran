@@ -11,9 +11,10 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 , public.learn_classroom_context(text), public.learn_classroom_command(text,jsonb,text), public.learn_session_materials(jsonb)
 , public.learn_record_offline_delivery(text,jsonb,text)
 , public.learn_file_review_index(text),public.learn_prepare_file_review(text,jsonb,text,text),public.learn_file_review_metadata(text,text),public.learn_read_file_review_page(text,text,integer),public.learn_decide_file_review(text,jsonb)
+ ,public.learn_download_resource(text,text,jsonb),public.learn_download_index(text,jsonb),public.learn_enqueue_package(text,text,jsonb,jsonb,integer,timestamptz),public.learn_package_status(text),public.learn_cancel_package(text),public.learn_package_download(text)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
- public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) TO learn_worker_runtime;
+ public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint) TO learn_worker_runtime;
 -- Separate trusted preview publisher: no approval/table privilege. Never injected into converter.
 DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_preview_runtime') THEN
  GRANT USAGE ON SCHEMA public TO learn_preview_runtime;

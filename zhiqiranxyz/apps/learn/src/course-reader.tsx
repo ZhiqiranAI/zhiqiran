@@ -1,12 +1,16 @@
+import { DownloadPanel } from "./download-panel";
+import type { DownloadPanelData } from "@zhiqiranxyz/core/courses/downloads";
 import { useEffect, useState } from "react";
 import type { LearnerCourseDTO } from "@zhiqiranxyz/core/courses";
 import { SafeMarkdown } from "./content/safe-markdown";
 export function CourseReader({
   data,
   teacher = false,
+  delivery,
 }: {
   data: LearnerCourseDTO;
   teacher?: boolean;
+  delivery?: DownloadPanelData;
 }) {
   const [missingLink, setMissingLink] = useState(false);
   useEffect(() => {
@@ -78,6 +82,12 @@ export function CourseReader({
           </article>
         );
       })}
+      {delivery && (
+        <DownloadPanel
+          data={delivery}
+          surface={teacher ? "teacher" : "learner"}
+        />
+      )}
       <p>页面只展示当前授权内容；无教材历史选择或回退入口。</p>
     </main>
   );

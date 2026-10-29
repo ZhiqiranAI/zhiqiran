@@ -1,3 +1,5 @@
+import { DownloadPanel } from "./download-panel";
+import type { DownloadPanelData } from "@zhiqiranxyz/core/courses/downloads";
 import { useState, type FormEvent } from "react";
 import type {
   ClassroomContext,
@@ -318,7 +320,7 @@ export function SessionMaterialList({
   data,
   refresh,
 }: {
-  data: SessionMaterials;
+  data: SessionMaterials & { delivery?: DownloadPanelData };
   refresh?: () => Promise<unknown>;
 }) {
   const [checking, setChecking] = useState(false),
@@ -358,11 +360,14 @@ export function SessionMaterialList({
           ) : (
             <p>
               {m.mime} · 用途 {m.purpose} ·
-              下载许可已确认；文件获取入口尚未开放。
+              下载许可已确认；文件入口见当前材料下载清单。
             </p>
           )}
         </section>
       ))}
+      {data.delivery && (
+        <DownloadPanel data={data.delivery} surface="learner" />
+      )}
       {!data.materials.length && <p>当前没有可获取的材料。</p>}
       <a href="/workspace/classes">返回学习班级</a>
     </main>

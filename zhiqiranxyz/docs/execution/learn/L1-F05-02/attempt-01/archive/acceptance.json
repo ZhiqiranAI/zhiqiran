@@ -1,0 +1,22 @@
+{
+  "result": "PASS_ZIP_CRC_MANIFEST_BYTES",
+  "zipSha256": "3514e33dc5061fd36ed0791d91880e0c600ce92230c6105be302833ab98a7132",
+  "zipSize": 466,
+  "names": [
+    "1-course-file.txt",
+    "manifest.json"
+  ],
+  "files": [
+    {
+      "assetId": "course-file",
+      "name": "1-course-file.txt",
+      "sha256": "9e3736bdd43a89c3f9428567216c5911b850fdffb0e17acb32f9057b2430c14d",
+      "size": 37,
+      "verifiedSha256": "9e3736bdd43a89c3f9428567216c5911b850fdffb0e17acb32f9057b2430c14d",
+      "crc32": "9d819b16"
+    }
+  ],
+  "parser": "Python stdlib zipfile, independent of application ZIP32 writer",
+  "containsObjectKeys": false,
+  "syntheticOnly": true
+}
