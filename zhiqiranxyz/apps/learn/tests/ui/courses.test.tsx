@@ -58,7 +58,9 @@ it("F0301-UI imports a second course configuration through the API and shows sep
   });
   fireEvent.click(screen.getByText("保存工作稿"));
   await waitFor(() =>
-    expect(screen.getByRole("status").textContent).toContain("尚未审核或发布"),
+    expect(
+      screen.getByRole("status", { name: "工作稿操作状态" }).textContent,
+    ).toContain("尚未审核或发布"),
   );
   const sent = JSON.parse(String(calls[0].init?.body));
   expect(sent.course.subject.id).toBe("sample-planning");

@@ -1,6 +1,6 @@
 # learn公共SQL与端口边界
 
-L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql；F03-01补充initialization/003-courses.sql，然后执行独立管理步骤initialization/permissions.sql，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
+L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql；F03-01补充initialization/003-courses.sql、02补充004-publishing.sql，然后执行独立管理步骤initialization/permissions.sql，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
 
 初始化包含课程/开课安排、可空班级权益、班级/课次、当前内容与资料使用条件、审批/发放nonce、对象登记、个人目标及作业公共模型。self_paced_online必须无class_id；offline_cohort必须关联同课程/开课安排与成员；personal没有课程或班级必填。NULL安全的活动自学唯一约束不允许借NULL重复授权。
 
@@ -19,8 +19,17 @@ F02-03工作台函数仅返回本人有效权益和个人目标数量，固定le
 
 F03-01新增003空库初始化：`learn_course_creators`为创建职责，`learn_course_editors`为逐科目编辑职责，独立于中央账号标记、teacher/read及management/preview。新课程由有效创建职责在同一导入事务创建科目并登记本人该科目编辑职责，期限继承创建职责的当前有效期限；撤销某科目编辑权须撤销对应editor行，不能假定撤销创建权会删除已登记职责。所有新表启用RLS且不授予Web/Worker表访问。管理身份显式应用permissions后，Web仅能执行具名函数，内部角色/账号/期限检查仍有效。
 
-`learn_subject_drafts`每科目一工作稿，以expectedDigest比较及科目行锁处理覆盖冲突，失败整事务回滚，写入无正文审计。`learn_course_ids`仅保留稳定身份种类与受限分类，避免删除/重加将受限ID转为学员内容；不保存旧教材。`learn_current_courses`暂为空，由F03-02后续发布流程维护。导入不会写入当前课程/已发布块/绑定/审批/发放。
+`learn_subject_drafts`每科目一工作稿，以expectedDigest比较及科目行锁处理覆盖冲突，失败整事务回滚，写入无正文审计。`learn_course_ids`仅保留稳定身份种类与受限分类，避免删除/重加将受限ID转为学员内容；不保存旧教材。`learn_current_courses`由004中的受控发布事务维护。导入不会写入当前课程/已发布块/绑定/审批/发放。
 
-当前读取函数校验在读或获准结课成员/期限、教师逐科目职责，逐正文块再调用已有AccessService；个别块拒绝在SQL子事务内转为NULL，其他数据库错误仍传递而非吞掉。管理工作稿返回源路径等必要字段；learner/teacher按白名单构造DTO，learner不含讲义目录、内部答案、未发放讲评、路径或对象键。功能测试仅以独立管理员SQL布置当前内容来验证该读取契约，不冒充F03-02发布协议已完成。
+当前读取函数校验在读或获准结课成员/期限、教师逐科目职责，逐正文块再调用已有AccessService；个别块拒绝在SQL子事务内转为NULL，其他数据库错误仍传递而非吞掉。管理工作稿返回源路径等必要字段；learner/teacher按白名单构造DTO，learner不含讲义目录、内部答案、未发放讲评、路径或对象键。F03-01功能测试仅以独立管理员SQL布置当前内容来验证读取契约；02已另行贯通实际发布操作及其回执。
 
 真实目标尚无已发布L1数据；001→002→003→permissions只适用于确认的新空库初始化。003不在真实Web启动/Push自动执行；本地fixture仅按独立表存在性执行003。后续若已有数据须按前向兼容变更规则另行准备，不重跑空库脚本或清库。
+
+
+004新增独立publish_grants（content_review/safety_review/teaching_review/artifact_review/publish）、内部测试账号登记、单调代数、固定候选/预览取回/审核/产物目标、独立formal准入、当前发布状态及outbox。新表RLS且无Web表DML权限，仅具名函数；准入记录只能独立管理身份维护。已有编辑/创建/preview或中央isAdmin不产生审核和发布权；管理工作台按职责显示只读/可编辑内容，教学权仍由固定learner/teacher入口检查。
+
+代数触发器覆盖工作稿、注册文件/对象/来源依赖、当前正文/目录/条件/批准、账号/权益及职责变化。账号只使其相关课程准备失效，不触及其他课程；文件/绑定撤销使对应下载目标inactive，恢复旧布尔/字节/条件不自动激活。内部测试标记撤销或期限缩短只收紧trial_access，恢复标记也须重新准备/审核/发布。
+
+learn_prepare_publish只读已登记固定产物并创建候选目标；learn_review_publish必须匹配当前候选代数和取回记录/独立职责/指纹；learn_publish_subject锁定科目、候选、代数和正式准入后重验并在一事务安装正文/目录/条件与审批、退役失配授权、切换摘要/状态、记录审计及两类outbox。当前目标的approval_nonce沿用候选，publish_nonce也同准备值；成功候选payload清空，不形成教材历史列表。正文/媒体派生完整失效与共享回收由F03-03/F05/F08继续收口，outbox目前只登记待办而不执行通知或对象删除。
+
+本地PGlite执行实际事务、SQL角色、回滚及关闭/重开持久目录；单进程结果不代表RDS多连接锁争用、死锁/序列化重试、云角色或性能通过。real适配器复用同样SQL端口，序列化/死锁交现有错误映射返回可重试503，不隐藏重试或自动回退。发布响应不确定时先查当前摘要/候选状态，不能假定回滚或盲目重复覆盖。

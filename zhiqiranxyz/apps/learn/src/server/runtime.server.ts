@@ -1,4 +1,9 @@
 import {
+  publicationContext,
+  publicationAction,
+  candidatePreview,
+} from "./publishing.server";
+import {
   importCourse,
   draftCourse,
   currentCourse,
@@ -132,6 +137,45 @@ export function createRuntime(
           await importCourse(db, principal, input.course, input.expectedDigest),
         );
       }
+      const publicationPath = path.match(
+        /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/publication$/,
+      );
+      if (publicationPath && ["GET", "POST"].includes(request.method)) {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        const db = await database(),
+          subjectId = publicationPath[1];
+        if (request.method === "POST") {
+          checkWrite(
+            request,
+            request.headers.get("X-CSRF-Token") ?? "",
+            principal.sessionId,
+            config,
+          );
+          const raw = await request.text();
+          if (raw.length > 100000) throw new DataError("INVALID_PUBLICATION");
+          return json(
+            await publicationAction(db, principal, subjectId, JSON.parse(raw)),
+          );
+        }
+        const params = new URL(request.url).searchParams;
+        if (params.has("candidateId")) {
+          const view = params.get("view") ?? "management";
+          if (!["management", "learner", "teacher"].includes(view))
+            throw new DataError("INVALID_PUBLICATION");
+          return json(
+            await candidatePreview(
+              db,
+              principal,
+              subjectId,
+              params.get("candidateId")!,
+              params.get("candidateDigest") ?? "",
+              view as "management" | "learner" | "teacher",
+            ),
+          );
+        }
+        return json(await publicationContext(db, principal, subjectId));
+      }
       const coursePath = path.match(
         /^\/api\/(manage|learner|teacher)\/courses\/([a-zA-Z0-9._-]+)$/,
       );
@@ -243,7 +287,11 @@ export function createRuntime(
                 ? 409
                 : error.code === "COURSE_NOT_FOUND"
                   ? 404
-                  : ["INVALID_COURSE", "UNSAFE_MANUSCRIPT"].includes(error.code)
+                  : [
+                        "INVALID_COURSE",
+                        "UNSAFE_MANUSCRIPT",
+                        "INVALID_PUBLICATION",
+                      ].includes(error.code)
                     ? 400
                     : 503
           : 400;

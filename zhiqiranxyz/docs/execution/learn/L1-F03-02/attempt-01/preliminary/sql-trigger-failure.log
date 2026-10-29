@@ -1,0 +1,169 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| src/server/workspace.test.ts (1 test) 3ms
+ ✓ |server| tests/network.test.ts (5 tests) 92ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 185ms
+ ✓ |ui| tests/ui/courses.test.tsx (4 tests) 188ms
+ ❯ |server| tests/objects.test.ts (8 tests | 8 failed) 1532ms
+   × constructs without SDK I/O and refreshes only from the explicitly selected role provider 34ms
+   × does not fall back to env/static credentials after role provider failure and can recover on a later request 45ms
+   × maps SDK errors without exposing storage URLs or STS material 19ms
+   × hashes uploads, forces private immutable writes and does not confuse ETag with content SHA-256 26ms
+   × composes current central identity, authoritative SQL and private object transport; revocation stops the next read before SDK I/O 18ms
+   × denies deleted/wrong-owner/hash-mismatched private objects before obtaining credentials 19ms
+   × rejects unapproved original-file preview/read and multi-range requests 25ms
+   × propagates cancellation to the upstream private object stream 18ms
+ ❯ |server| tests/courses.test.ts (10 tests | 10 failed) 1568ms
+   × F0301-CONFIG imports two complete synthetic configurations with three media formats and stable explicit IDs 47ms
+   × F0301-ID preserves IDs across renaming and ordering, rejects duplicates, cycles and missing references 20ms
+   × F0301-CLEAN normalizes manuscripts, rejects executable markup, teacher originals and unreviewed extra fields 23ms
+   × F0301-DRAFT uses SQL compare-and-swap, rolls back failures and never relabels a stable teacher block as learner content 18ms
+   × F0301-ID reserves removed restricted IDs and prevents reuse as another kind 19ms
+   × F0301-AUTH checks editor/create scope independently from teacher, management preview and central auth role claims 20ms
+   × F0301-DTO serializes only authorized current blocks and excludes original paths, teacher/internal/staged answers even for a dual-role account 19ms
+   × F0301-CURRENT ignores draft edits, authorizes manual-stage content, removes hidden and revoked content on the next read 18ms
+   × F0301-API enforces auth, CSRF, route-fixed surfaces, 409 conflicts and non-cacheable responses 18ms
+   × F0301-SQL grants only named operations to Web and prevents direct table access 18ms
+ ✓ |server| tests/auth.test.ts (19 tests) 1446ms
+ ❯ |server| tests/runtime.test.ts (4 tests | 4 failed) 1533ms
+   × uses the same authenticated SQL summary for loader and API, isolating other owners 26ms
+   × denies stopped accounts rather than returning an invented empty or teacher workspace 22ms
+   × keeps persistence outage distinct from authentication and never falls back to memory 23ms
+   × does not silently substitute an in-memory fixture if its controlled driver is absent 18ms
+ ❯ |server| tests/foundation.test.ts (12 tests | 12 failed) 1678ms
+     × executes SQL transactions and rolls all writes back on a constraint error 82ms
+     × requires actor context and does not leak transaction-local identity to the next transaction 34ms
+     × enforces no-class enrollment shape and NULL-safe unique active self enrollment 19ms
+     × allows a real SQL no-class/personal read while denying cross-owner references 23ms
+     × revalidates revocation/deletion/account state on every request 26ms
+     × separates learner/teacher/management surfaces without requiring teacher enrollment 20ms
+     × does not use another enrollment outcome or a class release to unlock self-paced prerequisites 20ms
+     × checks exact cohort instance, new nonce, member and archive access instead of taking the most permissive path 19ms
+     × fails closed for hidden/cyclic directories and draft/trial content without explicit rights 20ms
+     × checks current object hash/approval nonce/condition and never returns an object key in learner DTO 19ms
+     × rejects anonymous principal, and fixture construction never enables real RDS 19ms
+     × sanitizes connection/transaction errors with no hidden retry 17ms
+ ❯ |server| tests/jobs.test.ts (9 tests | 9 failed) 1589ms
+   × idempotently enqueues authorized inputs and conflicts instead of changing an existing request 26ms
+   × fences stale leases and only completes with a registered ready output and matching source dependency 20ms
+   × rechecks source and account/delegation before both claim and completion 34ms
+   × cancellation prevents late completion and another owner cannot cancel 40ms
+   × limits retries and authorizes only the current leased source, never arbitrary worker input 19ms
+   × rejects an attempt to persist browser cookies/extra payloads and invalid delegation/worker bounds 30ms
+   × rechecks course preview grants and registers a ready derivative with the exact source digest 29ms
+   × survives reopening the embedded PostgreSQL data directory, retaining source and lease generation 21ms
+   × default privileges deny direct table reads and anonymous execution; explicit roles receive only approved functions 20ms
+ ❯ |server| tests/runner.test.ts (7 tests | 1 failed) 1962ms
+   ✓ isolates F/I/P modes and rejects unknown, unimplemented or cross-stage assertions 13ms
+   ✓ refuses empty, skipped, failed and uncollected files instead of passing a stage 2ms
+   × actually collects src/tests while excluding poisonous integration and performance modules in default F 1519ms
+   ✓ checks exact candidates, prerequisite evidence and P isolation without running real tests 199ms
+   ✓ fails CLI selection and production startup before importing SSR or opening any transport 140ms
+   ✓ validates a real production configuration locally and refuses unsafe overrides without probing services 33ms
+   ✓ rejects unsafe Docker/Flow mutations as a static check, with no image build or deployment 56ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 44 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |server| tests/courses.test.ts > F0301-CONFIG imports two complete synthetic configurations with three media formats and stable explicit IDs
+ FAIL  |server| tests/courses.test.ts > F0301-ID preserves IDs across renaming and ordering, rejects duplicates, cycles and missing references
+ FAIL  |server| tests/courses.test.ts > F0301-CLEAN normalizes manuscripts, rejects executable markup, teacher originals and unreviewed extra fields
+ FAIL  |server| tests/courses.test.ts > F0301-DRAFT uses SQL compare-and-swap, rolls back failures and never relabels a stable teacher block as learner content
+ FAIL  |server| tests/courses.test.ts > F0301-ID reserves removed restricted IDs and prevents reuse as another kind
+ FAIL  |server| tests/courses.test.ts > F0301-AUTH checks editor/create scope independently from teacher, management preview and central auth role claims
+ FAIL  |server| tests/courses.test.ts > F0301-DTO serializes only authorized current blocks and excludes original paths, teacher/internal/staged answers even for a dual-role account
+ FAIL  |server| tests/courses.test.ts > F0301-CURRENT ignores draft edits, authorizes manual-stage content, removes hidden and revoked content on the next read
+ FAIL  |server| tests/courses.test.ts > F0301-API enforces auth, CSRF, route-fixed surfaces, 409 conflicts and non-cacheable responses
+ FAIL  |server| tests/courses.test.ts > F0301-SQL grants only named operations to Web and prevents direct table access
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > executes SQL transactions and rolls all writes back on a constraint error
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > requires actor context and does not leak transaction-local identity to the next transaction
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > enforces no-class enrollment shape and NULL-safe unique active self enrollment
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > allows a real SQL no-class/personal read while denying cross-owner references
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > revalidates revocation/deletion/account state on every request
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > separates learner/teacher/management surfaces without requiring teacher enrollment
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > does not use another enrollment outcome or a class release to unlock self-paced prerequisites
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > checks exact cohort instance, new nonce, member and archive access instead of taking the most permissive path
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > fails closed for hidden/cyclic directories and draft/trial content without explicit rights
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > checks current object hash/approval nonce/condition and never returns an object key in learner DTO
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > rejects anonymous principal, and fixture construction never enables real RDS
+ FAIL  |server| tests/foundation.test.ts > actual PostgreSQL foundation and shared access policy > sanitizes connection/transaction errors with no hidden retry
+ FAIL  |server| tests/jobs.test.ts > idempotently enqueues authorized inputs and conflicts instead of changing an existing request
+ FAIL  |server| tests/jobs.test.ts > fences stale leases and only completes with a registered ready output and matching source dependency
+ FAIL  |server| tests/jobs.test.ts > rechecks source and account/delegation before both claim and completion
+ FAIL  |server| tests/jobs.test.ts > cancellation prevents late completion and another owner cannot cancel
+ FAIL  |server| tests/jobs.test.ts > limits retries and authorizes only the current leased source, never arbitrary worker input
+ FAIL  |server| tests/jobs.test.ts > rejects an attempt to persist browser cookies/extra payloads and invalid delegation/worker bounds
+ FAIL  |server| tests/jobs.test.ts > rechecks course preview grants and registers a ready derivative with the exact source digest
+ FAIL  |server| tests/jobs.test.ts > survives reopening the embedded PostgreSQL data directory, retaining source and lease generation
+ FAIL  |server| tests/jobs.test.ts > default privileges deny direct table reads and anonymous execution; explicit roles receive only approved functions
+ FAIL  |server| tests/objects.test.ts > constructs without SDK I/O and refreshes only from the explicitly selected role provider
+ FAIL  |server| tests/objects.test.ts > does not fall back to env/static credentials after role provider failure and can recover on a later request
+ FAIL  |server| tests/objects.test.ts > maps SDK errors without exposing storage URLs or STS material
+ FAIL  |server| tests/objects.test.ts > hashes uploads, forces private immutable writes and does not confuse ETag with content SHA-256
+ FAIL  |server| tests/objects.test.ts > composes current central identity, authoritative SQL and private object transport; revocation stops the next read before SDK I/O
+ FAIL  |server| tests/objects.test.ts > denies deleted/wrong-owner/hash-mismatched private objects before obtaining credentials
+ FAIL  |server| tests/objects.test.ts > rejects unapproved original-file preview/read and multi-range requests
+ FAIL  |server| tests/objects.test.ts > propagates cancellation to the upstream private object stream
+ FAIL  |server| tests/runtime.test.ts > uses the same authenticated SQL summary for loader and API, isolating other owners
+ FAIL  |server| tests/runtime.test.ts > denies stopped accounts rather than returning an invented empty or teacher workspace
+ FAIL  |server| tests/runtime.test.ts > keeps persistence outage distinct from authentication and never falls back to memory
+ FAIL  |server| tests/runtime.test.ts > does not silently substitute an in-memory fixture if its controlled driver is absent
+error: record "new" has no field "current_sha256"
+ ❯ ye.Ve ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pg-protocol/src/parser.ts:432:10
+ ❯ ye.nt ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pg-protocol/src/parser.ts:210:15
+ ❯ ye.parse ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pg-protocol/src/parser.ts:102:24
+ ❯ ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pglite/src/pglite.ts:398:27
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:2608882
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:2609769
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:5283187
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:366756
+ ❯ invoke_v ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pglite/release/pglite.js:9:389209
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:368873
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/44]⎯
+
+ FAIL  |server| tests/runner.test.ts > actually collects src/tests while excluding poisonous integration and performance modules in default F
+AssertionError: Error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] [0mExpected `}` but found `EOF`
+     [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/server/courses.server.ts:154:19 [38;5;246m][0m
+     [38;5;246m│[0m
+ [38;5;246m149 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249md[0m[38;5;249mb[0m[38;5;249m.[0m[38;5;249mw[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mh[0m[38;5;249mI[0m[38;5;249md[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249my[0m[38;5;249m([0m[38;5;249mp[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249mi[0m[38;5;249mp[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mm[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ma[0m[38;5;249mg[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m,[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249my[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249m [0m[38;5;249m([0m[38;5;249mc[0m[38;5;249m)[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m>[0m[38;5;249m [0m{
+ [38;5;240m    │[0m                                                                ┬
+ [38;5;240m    │[0m                                                                ╰── Opened here
+ [38;5;240m    │[0m
+ [38;5;246m154 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mr[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249m.[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mw[0m
+ [38;5;240m    │[0m                   │
+ [38;5;240m    │[0m                   ╰─ `}` expected
+[38;5;246m─────╯[0m
+
+  Plugin: vite:oxc
+  File: /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/src/server/courses.server.ts
+ ❯ transformWithOxc ../../../node_modules/.pnpm/vite@8.0.16_@types+node@22.19.20_esbuild@0.28.0_jiti@2.7.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:3344:19
+ ❯ TransformPluginContext.transform ../../../node_modules/.pnpm/vite@8.0.16_@types+node@22.19.20_esbuild@0.28.0_jiti@2.7.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:3415:26
+ ❯ EnvironmentPluginContainer.transform ../../../node_modules/.pnpm/vite@8.0.16_@types+node@22.19.20_esbuild@0.28.0_jiti@2.7.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:30387:51
+ ❯ loadAndTransform ../../../node_modules/.pnpm/vite@8.0.16_@types+node@22.19.20_esbuild@0.28.0_jiti@2.7.0_tsx@4.22.4_yaml@2.9.0/node_modules/vite/dist/node/chunks/node.js:24646:26
+
+: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/runner.test.ts:105:42
+    103|       { cwd: app, encoding: "utf8", env: process.env },
+    104|     );
+    105|     expect(result.status, result.stderr).toBe(0);
+       |                                          ^
+    106|     expect(result.stdout).toContain("src/server/workspace.test.ts");
+    107|     expect(result.stdout).toContain("tests/runtime.test.ts");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/44]⎯
+
+
+ Test Files  6 failed | 5 passed (11)
+      Tests  44 failed | 37 passed (81)
+   Start at  20:29:51
+   Duration  2.12s (transform 786ms, setup 235ms, import 1.20s, tests 11.78s, environment 1.79s)

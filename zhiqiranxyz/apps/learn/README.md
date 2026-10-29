@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03-01已补课程工作稿管理和独立公开合成数据；授课、实际媒体与完整发布流程尚未开放。
+L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03-01已补课程工作稿管理和独立公开合成数据，02已完成固定候选审核与原子发布；授课、实际媒体和正式教材仍未开放。
 
 在本目录执行：
 
@@ -12,6 +12,7 @@ node scripts/run.mjs test:smoke
 node scripts/run.mjs dev
 node scripts/verify.mjs F --task L1-F02
 node scripts/verify.mjs F --task L1-F03-01
+node scripts/verify.mjs F --task L1-F03-02
 ```
 
 dev/start绑定127.0.0.1:3020，smoke临时启动/关闭服务并清理数据库。F启动器白名单继承环境、剔除真实云/认证凭据，预载远端TCP/fetch、DNS与UDP拒绝，localhost固定为回环地址；本机IPC保留给工具链。Vite/Vitest关闭.env读取，Nitro以dotenv:false创建。此为受控进程保护，不冒充真实容器网络/转换器隔离验收。
@@ -26,15 +27,24 @@ real认证适配器固定HTTPS Origin和中央会话/注销路径，每请求复
 
 对象端口复用共享OSS私有流/哈希/刷新逻辑，显式桥接SAE OIDC角色提供者；共享钩子名ecs_ram_role已被覆盖，不假定存在ECS元数据。fixture必须注入凭据/客户端，无默认链或env/static回退；实际SAE令牌挂载、RAM/STS、ACL和网络留I验证。持久作业已有幂等、限3次领取、租约/代数、限定输入、取消/撤权/来源重检和产物依赖原子提交；常驻执行、转换器和领域HTTP入口由F03—F06/F08接续。
 
-阶段runner、测试收集、生产配置及关闭的Flow契约见[deploy/README](./deploy/README.md)。当前F注册L1-F02及其01—03选择、精确L1-F03-01选择；F03整包与02/03未实现集合明确拒绝；I/P/RELEASE具备执行框架，尚未注册真实业务集合，明确非零退出。receipt不自动签发Gate。
+阶段runner、测试收集、生产配置及关闭的Flow契约见[deploy/README](./deploy/README.md)。当前F注册L1-F02及其01—03选择、精确L1-F03-01/02选择；F03整包与03未实现集合明确拒绝；I/P/RELEASE具备执行框架，尚未注册真实业务集合，明确非零退出。receipt不自动签发Gate。
 
 本地测试使用PGlite0.3.14实际执行SQL、回滚与文件目录重开，不证明RDS多连接、连接池、生产角色、云网络或性能。依赖与根锁未新增/升级，本轮Node24.12.0；完整干净安装、目标Node22、Docker构建、远端CI和真实I/P/发布仍未验收。
 
 
 F03-01入口：获独立`learn_course_creators`或逐科目`learn_course_editors`有效职责者在工作台看到`/manage/courses`，可上传/编辑课程JSON并保存工作稿，随后查看稳定ID、分类及清理后的正文。普通本地fixture账号默认没有创建/编辑职责；HTTP用例在独立本地数据库显式登记合成职责后验证管理入口，中央账号isAdmin标记本身无效。职责由独立管理身份配置，不由Web授权自己。新增课程不改路由、模板或页面代码；配置示例见[第一样课](./content/fixtures/sample-inquiry.json)及[第二样课](./content/fixtures/sample-planning.json)。原编号与ID分开，改标题和顺序不改ID。
 
-API：GET `/api/manage/courses`列本人职责内工作稿；POST同路径接收`{course,expectedDigest}`且校验Origin/会话CSRF（X-CSRF-Token），新稿expectedDigest=null，已有稿使用GET的draftDigest，冲突409且不覆盖。GET `/api/manage/courses/:subjectId`只供管理预览；GET `/api/learner/courses/:subjectId?context=<JSON>`与`/api/teacher/courses/:subjectId`固定角色并逐块鉴权，learner的context复用AccessService的授权/班级/课次结构；当前正式数据由后续发布任务写入，本轮不提供发布入口。角色请求参数不升权，响应private/no-store。管理页恢复/登出重验时清空编辑区，重验完成后须重新读取工作稿，不在浏览器存储正文。
+API：GET `/api/manage/courses`列本人职责内工作稿；POST同路径接收`{course,expectedDigest}`且校验Origin/会话CSRF（X-CSRF-Token），新稿expectedDigest=null，已有稿使用GET的draftDigest，冲突409且不覆盖。GET `/api/manage/courses/:subjectId`只供管理预览；GET `/api/learner/courses/:subjectId?context=<JSON>`与`/api/teacher/courses/:subjectId`固定角色并逐块鉴权，learner的context复用AccessService的授权/班级/课次结构；当前正式数据由后续发布任务写入，01切片未提供发布入口，02当前实现见下。角色请求参数不升权，响应private/no-store。管理页恢复/登出重验时清空编辑区，重验完成后须重新读取工作稿，不在浏览器存储正文。
 
-母稿采用安全文本Markdown子集，支持标题/段落/围栏代码；原始HTML/MDX标签拒绝，所有代码与链接语法仅作为文本。当前不支持完整GFM表格、图像嵌入及媒体播放；视频/字幕仅逻辑资源ID。讲义和内部答案不能用学员分类导入，受限ID删除再导入也不能降级；本任务仅保存工作稿、不改当前课程、不批准资源、不自动推进教学状态。真实母稿转换/角色复核在F06/F07及后续I/P执行。
+母稿采用安全文本Markdown子集，支持标题/段落/围栏代码；原始HTML/MDX标签拒绝，所有代码与链接语法仅作为文本。当前不支持完整GFM表格、图像嵌入及媒体播放；视频/字幕仅逻辑资源ID。讲义和内部答案不能用学员分类导入，受限ID删除再导入也不能降级；导入操作仅保存工作稿、不改当前课程、不批准资源、不自动推进教学状态。真实母稿转换/角色复核在F06/F07及后续I/P执行。
 
 www公开`/courses`及`/previews/:publicItemId`单独读取www自身公开清单，不导入learn配置。只有独立、明确标为公开的合成说明用于本地演示；所有课程显示筹备，合成材料不当正式教材。www默认fixture构建不读.env，`node ../www/scripts/verify-local.mjs`白名单环境与出站拒绝；F03-01 runner已包含它的类型/测试/构建/HTTP与产物检查。受控验收详见[回执](../../docs/execution/learn/L1-F03-01/attempt-01/review.md)。
+
+
+F03-02在同一工作稿页提供审核与发布：先把编辑状态保存为review_ready，填写发布配置（已登记offline_cohort开课ID、trial受众与截止、固定产物使用条件），再准备固定候选。管理职责者分别取回同一候选的管理/师生视角；内容、安全、教学、产物审核及发布由独立逐科目职责控制，编辑不能自行审批。预览取回记录绑定账号/候选摘要，审核须有管理候选取回及证据引用；它不证明人工完成教学或文件审阅。语义/实际原件预览由内容复核及F05/F06接续。
+
+GET/POST `/api/manage/courses/:subjectId/publication`分别读取上下文/执行严格命令；POST同源CSRF。prepare固定工作稿摘要、currentDigest、单调代数、字节/条件及nonce；review、artifact-review引用同一候选digest和独立产物fingerprint；publish还带publishNonce、expectedDraftDigest/CurrentDigest、expectedReviewRevision。冲突409、无职责403、无会话401。GET附candidateId/candidateDigest/view=management|learner|teacher取得固定管理预览；该接口仍是management入口，不能借view转换身份或教学下载权。
+
+候选文件必须已在私有对象/资源登记中ready，输入与派生输出各自审批，发布原子激活准备时的同一nonce；可选未批准文件保持不能下载。title/排序及不变条件复用当前合法批准；撤销、文件/条件/源依赖变化与A→B→A使旧准备失效，旧批准不会自动复活。晚期事务失败整包回滚；提交后通知outbox未处理不影响按当前SQL鉴权。HTTP响应丢失可能发生在提交后，界面只报告结果未知并要求重读状态。
+
+trial受众须预先具备有效权益/教师职责及独立内部测试登记，不新增真实学员或公开受众；formal要求authored、教学审核及独立DB管理身份登记的同candidateDigest/nonce/releaseScope教学、功能、容量、试点确认。Web无此登记权限，本轮只用合成本地记录验证formal拒绝与正确匹配分支，未正式启用教材、生成Gate或外部发布。SQL部署顺序001→002→003→004→permissions仅适用已确认空库，真实启动不执行DDL。详见[F03-02回执](../../docs/execution/learn/L1-F03-02/attempt-01/review.md)。

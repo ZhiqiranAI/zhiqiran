@@ -1,6 +1,6 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.5｜制定日期：2026-10-19｜修订日期：2026-10-29\
+> 文档版本：2.1.6｜制定日期：2026-10-19｜修订日期：2026-10-29\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
@@ -735,6 +735,7 @@ L2-F09建立tool与共同运行控制，F10接引擎及升级契约，F11交付�
 | 2.1.3 | 2026-10-29 | 同步L1-F02-02公共SQL/事务、AccessService、SAE OIDC角色凭据与对象桥接、持久作业端口的受控实现；真实云、完整业务和阶段runner仍按计划接续 |
 | 2.1.4 | 2026-10-29 | 同步F02-03及整包：runner/模式与集合门禁、开发工作台持久SQL、生产real入口与Docker/关闭的Flow契约静态检查；真实环境和领域业务待执行 |
 | 2.1.5 | 2026-10-29 | 同步F03-01课程配置/稳定ID注册、SQL工作稿与角色DTO、www独立合成公开数据及安全文本Markdown子集；媒体与发布协议待后续任务 |
+| 2.1.6 | 2026-10-29 | 同步F03-02固定候选与预览取回记录、独立审核/准入、产物指纹和同nonce激活、单调工作稿/策略代数及当前内容原子发布；真实环境及完整编排待验 |
 
 ### L1-F03-01当前实现映射
 
@@ -742,4 +743,17 @@ L2-F09建立tool与共同运行控制，F10接引擎及升级契约，F11交付�
 
 `apps/learn/src/server/courses.server.ts`与`db/initialization/003-courses.sql`提供工作稿导入/读取、ID身份注册、摘要冲突、审计及当前内容分角色读取。创建职责和逐科目编辑职责独立配置，中央isAdmin不授予它们；已有management/preview也不自动产生编辑权。导入不改当前内容表、不批准下载、不自动推进教学验证或发布。`/manage/courses`为受控管理页，API角色由固定路径决定，学员逐块复用AccessService，未开放块不返回正文/标题/源路径/媒体键；管理视图恢复或登出信号先清空再校验。稳定ID注册不保存旧正文，移除后仍保留身份以防将受限ID降级为学员内容。
 
-www的`/courses`与`/previews/:publicItemId`仅读取独立`public-catalog.json`；公开样例是本地自检准许展示的合成文本，不引用受限正文，不代表外部发布或正式教材批准。默认www构建为fixture且不读.env；`verify:local`白名单环境/出站拒绝并验证类型、21测试、构建、公开SSR/未知ID404与产物标记扫描，显式real才使用原基础设施加载。现有www旧Skill接口迁移和构建兼容警告仍由F09/F08接续。本轮只有F03-01本地功能证据，审核发布/完整编排由02/03接续；真实跨应用、RDS/SSO/媒体、安全与教学、性能/发布保持NOT_RUN。
+www的`/courses`与`/previews/:publicItemId`仅读取独立`public-catalog.json`；公开样例是本地自检准许展示的合成文本，不引用受限正文，不代表外部发布或正式教材批准。默认www构建为fixture且不读.env；`verify:local`白名单环境/出站拒绝并验证类型、21测试、构建、公开SSR/未知ID404与产物标记扫描，显式real才使用原基础设施加载。现有www旧Skill接口迁移和构建兼容警告仍由F09/F08接续。以上为F03-01历史切片；F03-02当前实现见下，完整编排仍由03接续。真实跨应用、RDS/SSO/媒体、安全与教学、性能/外部发布保持NOT_RUN。
+
+
+### L1-F03-02当前实现映射
+
+`courses/publishing`严格约束L1线下发布计划及prepare/review/artifact-review/publish命令；`publishing.server.ts`固定management身份并检查路由科目和候选归属；`004-publishing.sql`提供具名SQL操作。`/manage/courses`增加固定候选、管理/学员/教师预览、证据引用、分项审核、产物指纹与发布状态。候选切换忽略旧异步预览；后台恢复/登出沿用先清空再复验。角色预览只供管理职责，既不创建学员权限也不提供候选教学下载；取回记录不证明独立人工签收或原件已完整审阅。
+
+准备绑定工作稿/当前摘要、单调draft_revision/policy_revision、payload、计划、正文/文件使用绑定、各文件SHA、审批指纹及publish_nonce。文件仅使用预先独立登记且ready的固定产物；本任务不生成PDF/DOCX、不上传OSS。每个产物按asset+binding+SHA+subject+audience+purpose+condition+approvalNonce独立审核，衍生件不沿用原件批准。媒体要求类型/ready与相同或更严格的环节、全部指定开课引用，拒绝用较宽松文件绑定绕过阶段。
+
+创建/编辑、content_review、safety_review、teaching_review、artifact_review、publish逐科目独立授权；保存教学verified标记不产生教学审核。内部trial必须有content/safety审核和必需产物批准，受众须为未过期/未撤销内部测试登记且已有有效权益/教师职责者；试用不会创建enrollment或授课职责。撤销测试登记只收紧已有trial_access，不因登记恢复而自动复活。formal另要求教学审核、authored内容及只允许独立DB管理身份登记的同候选digest/nonce/releaseScope教学、功能、容量和试点确认，Web不能创建准入。F中正例均为纯合成本地记录，不代表上述真实验收或发布授权。
+
+发布锁定科目、候选、代数及正式准入记录，重核职责、摘要、策略代数、审核序号、必需批准及试用受众；同一事务替换当前正文/目录/绑定和网站状态，激活准备时的同一审批nonce及publish_nonce，退役失配许可/发放，更新当前摘要、审计和通知/清理检查outbox。任何事务步骤失败整体回滚；提交后通知尚未处理仍按当前SQL事实鉴权，不依赖缓存。无历史正文恢复接口；成功或被新工作稿/候选替代的payload清空，旧候选只保留协议摘要和审计。当前work稿仍可继续编辑。
+
+工作稿A→B→A通过单调代数保持旧候选失效；审批撤销、文件/源依赖/条件/职责变化在最终提交时拒绝旧准备。当前资产/绑定收紧及撤销将相关下载目标置inactive，旧字节/条件或approved布尔恢复不会复活旧许可；新准备生成新nonce。普通标题/排序及未变条件复用当前有效nonce，单引用条件变化只更换该引用目标，其他有效引用保留。RDS真实多连接/死锁/重试、当前源更新的完整派生失效和共享对象回收分别留I及F03-03/F05/F08；本地PG只证明受控结果正确性。www继续独立公开数据，当前教材trial/formal状态不自动把受限正文或清单对外发布。

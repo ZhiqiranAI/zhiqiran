@@ -140,7 +140,12 @@ export async function currentCourse(
 
 export type ManagementIndex = {
   canCreate: boolean;
-  subjects: { id: string; title: string; draftDigest: string | null }[];
+  subjects: {
+    id: string;
+    title: string;
+    draftDigest: string | null;
+    canEdit?: boolean;
+  }[];
 };
 export async function managementIndex(
   db: LearnDatabase,

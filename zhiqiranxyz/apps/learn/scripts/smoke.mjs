@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
 import { setTimeout as pause } from "node:timers/promises";
 import { readFile, readdir, mkdtemp, rm } from "node:fs/promises";
@@ -143,6 +144,9 @@ try {
   const configuredCourse = JSON.parse(
     await readFile("content/fixtures/sample-planning.json", "utf8"),
   );
+  configuredCourse.lessons = [configuredCourse.lessons[0]];
+  configuredCourse.nodes = [configuredCourse.nodes[0]];
+  configuredCourse.editorialState = "review_ready";
   const importInit = {
     method: "POST",
     headers: {
@@ -187,7 +191,202 @@ try {
     (await stored.query("SELECT * FROM learn_current_courses")).rows.length,
     0,
   );
+  await stored.exec(`
+    INSERT INTO learn_publish_grants SELECT 'fixture-learner','sample-planning',cap,'2099-01-01',false FROM unnest(ARRAY['content_review','safety_review','artifact_review','publish']) cap;
+    INSERT INTO learn_offerings VALUES('smoke-offline','sample-planning','offline_cohort');
+    INSERT INTO learn_classes(id,subject_id,offering_id,access_until) VALUES('smoke-class','sample-planning','smoke-offline','2099-01-01');
+    INSERT INTO learn_memberships(class_id,user_id,access_until) VALUES('smoke-class','fixture-learner','2099-01-01');
+    INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,class_id,valid_until) VALUES('smoke-e','fixture-learner','sample-planning','smoke-offline','offline_cohort','smoke-class','2099-01-01');
+    INSERT INTO learn_trial_test_accounts VALUES('fixture-learner','2099-01-01',false);
+    INSERT INTO learn_lessons VALUES('sample-planning.lesson-1','sample-planning');
+    INSERT INTO learn_sessions(id,class_id,subject_id,offering_id,lesson_id,opened) VALUES('smoke-session','smoke-class','sample-planning','smoke-offline','sample-planning.lesson-1',true);
+  `);
+  const bytes = await readFile("content/fixtures/publishing/input.txt");
+  const fileSha = createHash("sha256").update(bytes).digest("hex");
+  await stored.query(
+    "INSERT INTO learn_storage_objects VALUES('learn/local/smoke-input','course','sample-planning',$1,$2,'ready')",
+    [fileSha, bytes.length],
+  );
+  await stored.query(
+    "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES('smoke-input','sample-planning','learn/local/smoke-input',$1,'text/plain','learner')",
+    [fileSha],
+  );
   await stored.close();
+  server = start();
+  for (let i = 0; i < 80; i++) {
+    try {
+      if ((await call("/api/health")).status === 200) break;
+    } catch {}
+    await pause(100);
+  }
+  const thirdForm = await call("/auth/fixture-login"),
+    thirdHtml = await thirdForm.text();
+  const thirdCsrf = thirdHtml.match(/name="csrfToken" value="([^"]+)"/)[1];
+  const thirdLogin = await call("/auth/fixture-login", {
+    method: "POST",
+    headers: {
+      origin,
+      cookie: thirdForm.headers.getSetCookie()[0].split(";")[0],
+    },
+    body: new URLSearchParams({
+      csrfToken: thirdCsrf,
+      returnTo: "/manage/courses",
+    }),
+  });
+  assert.equal(thirdLogin.status, 303);
+  const cookie3 = thirdLogin.headers.getSetCookie()[0].split(";")[0];
+  const manage3 = await (
+    await call("/api/manage/courses", { headers: { cookie: cookie3 } })
+  ).json();
+  const draft3 = await (
+    await call("/api/manage/courses/sample-planning", {
+      headers: { cookie: cookie3 },
+    })
+  ).json();
+  const publicationUrl = "/api/manage/courses/sample-planning/publication";
+  const pubCall = async (data) =>
+    call(publicationUrl, {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: cookie3,
+        "content-type": "application/json",
+        "x-csrf-token": manage3.data.csrfToken,
+      },
+      body: JSON.stringify(data),
+    });
+  const preparedResponse = await pubCall({
+    action: "prepare",
+    expectedDraftDigest: draft3.data.draftDigest,
+    expectedCurrentDigest: "unpublished",
+    plan: {
+      target: "trial",
+      releaseScope: "L1-offline-teaching",
+      offeringIds: ["smoke-offline"],
+      trialUsers: [{ userId: "fixture-learner", surface: "learner" }],
+      trialUntil: "2098-01-01T00:00:00Z",
+      artifacts: [
+        {
+          assetId: "smoke-input",
+          nodeId: "sample-planning.chapter-1",
+          audience: "learner",
+          purpose: "download",
+          offeringId: "smoke-offline",
+          release: "lesson",
+          required: true,
+        },
+      ],
+    },
+  });
+  assert.equal(preparedResponse.status, 200);
+  const prepared = (await preparedResponse.json()).data;
+  const fixedUrl =
+    publicationUrl +
+    "?" +
+    new URLSearchParams({
+      candidateId: prepared.candidateId,
+      candidateDigest: prepared.candidateDigest,
+      view: "management",
+    });
+  assert.equal(
+    (await call(fixedUrl, { headers: { cookie: cookie3 } })).status,
+    200,
+  );
+  for (const kind of ["content", "safety"])
+    assert.equal(
+      (
+        await pubCall({
+          action: "review",
+          ...prepared,
+          kind,
+          approved: true,
+          evidence: "LOCAL_HTTP_SYNTHETIC_REVIEW",
+        })
+      ).status,
+      200,
+    );
+  let pubContext = await (
+    await call(publicationUrl, { headers: { cookie: cookie3 } })
+  ).json();
+  const candidate = pubContext.data.candidates[0],
+    target = candidate.targets[0];
+  assert.equal(target.fileSha256, fileSha);
+  assert.equal(
+    (
+      await pubCall({
+        action: "artifact-review",
+        ...prepared,
+        targetId: target.id,
+        fingerprint: target.fingerprint,
+        approved: true,
+        evidence: "LOCAL_FIXED_BYTES:" + fileSha,
+      })
+    ).status,
+    200,
+  );
+  pubContext = await (
+    await call(publicationUrl, { headers: { cookie: cookie3 } })
+  ).json();
+  const publishRequest = {
+    action: "publish",
+    ...prepared,
+    publishNonce: candidate.publishNonce,
+    expectedDraftDigest: candidate.draftDigest,
+    expectedCurrentDigest: candidate.baseDigest,
+    expectedReviewRevision: pubContext.data.candidates[0].reviewRevision,
+  };
+  assert.equal((await pubCall(publishRequest)).status, 200);
+  assert.equal((await pubCall(publishRequest)).status, 409);
+  const learnerUrl =
+    "/api/learner/courses/sample-planning?" +
+    new URLSearchParams({
+      context: JSON.stringify({
+        kind: "cohort",
+        enrollmentId: "smoke-e",
+        classId: "smoke-class",
+        teachingSessionId: "smoke-session",
+      }),
+    });
+  const currentResponse = await call(learnerUrl, {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(currentResponse.status, 200);
+  const currentBody = await currentResponse.text();
+  assert.match(currentBody, /独立编写的学员正文/);
+  assert.doesNotMatch(
+    currentBody,
+    /TEACHER_ONLY|INTERNAL_ANSWER|STAGED_ANSWER|objectKey|private\//,
+  );
+  assert.equal((await call(fixedUrl)).status, 401);
+  await stop();
+  const finalStore = new PGlite(directory);
+  await finalStore.waitReady;
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT publish_nonce FROM learn_course_publications",
+      )
+    ).rows[0].publish_nonce,
+    candidate.publishNonce,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT approval_nonce FROM learn_download_targets WHERE id=$1",
+        [target.id],
+      )
+    ).rows[0].approval_nonce,
+    target.approvalNonce,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT * FROM learn_publication_outbox WHERE NOT delivered",
+      )
+    ).rows.length,
+    2,
+  );
+  await finalStore.close();
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
       const full = path.join(dir, item.name);
@@ -208,6 +407,8 @@ try {
           "learn_workspace_summary",
           "learn_import_course",
           "learn_read_course_draft",
+          "learn_publish_subject",
+          "learn_prepare_publish",
           "TEACHER_ONLY_SENTINEL",
           "INTERNAL_ANSWER_SENTINEL",
           "STAGED_ANSWER_SENTINEL",
@@ -237,6 +438,9 @@ try {
         "client bundle excludes auth/SQL/STS and test database code",
         "management SSR, guarded import, conflict 409, fixed DTO and anonymous refusal",
         "HTTP-imported draft persists after SQL reopen without publication",
+        "fixed candidate HTTP preview, content/safety and registered-file review",
+        "atomic internal-trial publication, same approval nonce and replay 409",
+        "authorized learner DTO excludes restricted body; undelivered outbox does not govern access",
       ],
       realCloudCalls: 0,
       realAuthOrModel: false,

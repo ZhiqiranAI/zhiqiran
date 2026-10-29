@@ -333,6 +333,15 @@ describe("actual PostgreSQL foundation and shared access policy", () => {
     await f.pg.exec(
       "UPDATE learn_access_bindings SET site_state='published' WHERE id='file-download'",
     );
+    await expect(
+      learner().authorizeAndRead(request, input),
+    ).rejects.toMatchObject({ code: "ACCESS_DENIED" });
+    await f.pg.exec(
+      "UPDATE learn_download_targets SET approval_nonce='fresh',active=true WHERE id='target'; INSERT INTO learn_download_approvals VALUES('target','fresh',true)",
+    );
+    expect(await learner().authorizeAndRead(request, input)).not.toHaveProperty(
+      "objectKey",
+    );
     await f.pg.exec(
       "UPDATE learn_download_targets SET approval_nonce='a2' WHERE id='target'",
     );

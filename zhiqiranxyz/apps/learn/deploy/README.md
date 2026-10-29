@@ -9,6 +9,7 @@ F02-03建立learn Web的本地运行和验证基础，未构建镜像、未创�
 | 命令 | 当前行为 |
 | --- | --- |
 | `node scripts/verify.mjs F --task L1-F02` | 完整F02回归：部署静态检查→类型→Node/jsdom功能集→构建→本机HTTP；可选择F02-01/02/03但仍回归本包全部切片 |
+| `node scripts/verify.mjs F --task L1-F03-02` | 候选预览/审核/原子发布F切片，含learn全F回归和www独立本地验证；不签发Gate，整包/03尚未登记 |
 | `node scripts/verify.mjs I --task L1-I01 --admission <file>` | 显式real、干净候选、GF/前期发布等准入、配置与I目录断言；当前未注册真实I用例，非零退出 |
 | `node scripts/verify.mjs P --task L1-P01 --admission <file>` | 显式real、GI和冻结镜像/配置/环境、P目录断言；当前未注册P用例，非零退出 |
 | `node scripts/verify.mjs RELEASE --phase L1 --admission <file>` | GP和候选检查框架，尚无RELEASE检查集合，非零退出；不执行部署 |
@@ -32,3 +33,5 @@ GF冻结源码，不要求F拥有真实环境/镜像。I01的validate-only可用
 生产入口拒绝缺失模式、fixture、本地fixture目录/标记、NODE_OPTIONS、DIRECT_DATABASE_URL、非HTTPS Origin、不足的CSRF密钥和不完整RDS/TLS配置；Web使用独立运行角色。验证本身不读取CA内容、不连接数据库/SSO。数据库角色是否非owner/非超级用户、实际TLS/网络及SAE身份由I验证，不能仅凭用户名通过配置检查推断。
 
 Docker使用Node22构建/运行、根锁及非root用户，只复制Nitro产物和生产入口；真实环境文件、私钥、受限教材、构建/测试目录不进入上下文或运行层。当前基础镜像标签尚未冻结digest，实际Node22/镜像构建与扫描、Flow原生配置及候选digest/目标验证留F08/I01，不以静态文字检查证明镜像可部署。新增GitHub workflow只执行fixture checks，无发布身份/动作；未推送，因此远端CI尚未运行。
+
+F03精确集合已登记01与02，尚未登记整包或03。02包含独立审核、固定产物、nonce、原子发布与角色/HTTP验证，受影响www作为独立消费者回归；sourceDigest现包含content、core课程契约和www源码/脚本，并记录各配置摘要。F结果不创建正式课程准入或外部部署回执。

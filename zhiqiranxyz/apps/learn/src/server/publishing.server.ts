@@ -1,0 +1,180 @@
+import { randomUUID } from "node:crypto";
+import {
+  publicationActionSchema,
+  type PublicationAction,
+  type PublicationContext,
+} from "@zhiqiranxyz/core/courses/publishing";
+import type { Course, LearnerCourseDTO } from "@zhiqiranxyz/core/courses";
+import { parseCourse } from "./courses.server";
+import type { Principal } from "./auth.server";
+import { DataError, type LearnDatabase } from "./platform/database.server";
+
+export async function publicationContext(
+  db: LearnDatabase,
+  principal: Principal,
+  subjectId: string,
+): Promise<PublicationContext> {
+  return db.withIdentity(principal, "management", async (c) => {
+    const rows = await c.query<{ data: PublicationContext }>(
+      "SELECT public.learn_publication_context($1) AS data",
+      [subjectId],
+    );
+    if (!rows.rows[0]?.data) throw new DataError("ACCESS_DENIED");
+    return rows.rows[0].data;
+  });
+}
+export async function publicationAction(
+  db: LearnDatabase,
+  principal: Principal,
+  subjectId: string,
+  input: unknown,
+) {
+  const parsed = publicationActionSchema.safeParse(input);
+  if (!parsed.success) throw new DataError("INVALID_PUBLICATION");
+  const action: PublicationAction = parsed.data;
+  return db.withIdentity(principal, "management", async (c) => {
+    if (action.action === "prepare") {
+      // Re-validate the stored document at the trust boundary, in the same SQL
+      // snapshot used to prepare the immutable candidate. No file/network I/O.
+      const draft = await c.query<{ data: { payload: Course } }>(
+        "SELECT public.learn_read_course_draft($1) AS data",
+        [subjectId],
+      );
+      const course = parseCourse(draft.rows[0]?.data?.payload);
+      if (
+        course.lessons.some(
+          (l) =>
+            (l.format !== "text" &&
+              !l.blocks.some((b) => b.kind === "video")) ||
+            (l.format === "mixed" && !l.blocks.some((b) => b.kind === "text")),
+        )
+      )
+        throw new DataError("INVALID_PUBLICATION");
+      const id = randomUUID(),
+        nonce = randomUUID();
+      const row = await c.query<{ digest: string }>(
+        "SELECT public.learn_prepare_publish($1,$2,$3,$4::jsonb,$5,$6) AS digest",
+        [
+          subjectId,
+          action.expectedDraftDigest,
+          action.expectedCurrentDigest,
+          JSON.stringify(action.plan),
+          id,
+          nonce,
+        ],
+      );
+      return { candidateId: id, candidateDigest: row.rows[0].digest };
+    }
+    // A candidate ID cannot be moved between route subjects, even by someone
+    // who holds duties in both courses. The SQL context returns no private keys.
+    const scope = await c.query<{ data: PublicationContext }>(
+      "SELECT public.learn_publication_context($1) AS data",
+      [subjectId],
+    );
+    if (
+      !scope.rows[0]?.data?.candidates.some(
+        (candidate) => candidate.id === action.candidateId,
+      )
+    )
+      throw new DataError("ACCESS_DENIED");
+    if (action.action === "review" || action.action === "artifact-review") {
+      await c.query(
+        "SELECT public.learn_review_publish($1,$2,$3,$4,$5,$6,$7)",
+        [
+          action.candidateId,
+          action.candidateDigest,
+          action.action === "review" ? action.kind : "artifact",
+          action.action === "artifact-review" ? action.targetId : null,
+          action.action === "artifact-review" ? action.fingerprint : null,
+          action.approved,
+          action.evidence,
+        ],
+      );
+      return { candidateId: action.candidateId, reviewed: true };
+    }
+    const row = await c.query<{
+      data: {
+        subjectId: string;
+        currentDigest: string;
+        siteState: string;
+        publishNonce: string;
+      };
+    }>("SELECT public.learn_publish_subject($1,$2,$3,$4,$5,$6) AS data", [
+      action.candidateId,
+      action.candidateDigest,
+      action.publishNonce,
+      action.expectedDraftDigest,
+      action.expectedCurrentDigest,
+      action.expectedReviewRevision,
+    ]);
+    return row.rows[0].data;
+  });
+}
+export async function candidatePreview(
+  db: LearnDatabase,
+  principal: Principal,
+  subjectId: string,
+  candidateId: string,
+  candidateDigest: string,
+  view: "management" | "learner" | "teacher",
+) {
+  return db.withIdentity(principal, "management", async (c) => {
+    const scope = await c.query<{ data: PublicationContext }>(
+      "SELECT public.learn_publication_context($1) AS data",
+      [subjectId],
+    );
+    if (
+      !scope.rows[0]?.data?.candidates.some(
+        (candidate) => candidate.id === candidateId,
+      )
+    )
+      throw new DataError("ACCESS_DENIED");
+    const row = await c.query<{ data: Course }>(
+      "SELECT public.learn_preview_publish_candidate($1,$2,$3) AS data",
+      [candidateId, candidateDigest, view],
+    );
+    const course = parseCourse(row.rows[0]?.data);
+    if (view === "management") return { view, course };
+    const nodes = course.nodes.filter((node) => {
+      let current: typeof node | undefined = node;
+      while (current) {
+        if (
+          current.hidden ||
+          (view === "learner" && current.audience !== "learner")
+        )
+          return false;
+        current = course.nodes.find((n) => n.id === current!.parentId);
+      }
+      return true;
+    });
+    const lessons = course.lessons
+      .filter((l) => nodes.some((n) => n.lessonId === l.id))
+      .map((lesson) => ({
+        id: lesson.id,
+        code: lesson.code,
+        title: lesson.title,
+        format: lesson.format,
+        blocks: lesson.blocks
+          .filter(
+            (b) =>
+              view === "teacher" ||
+              (b.audience === "learner" && b.release !== "manual_stage"),
+          )
+          .map(({ id, title, kind, markdown }) => ({
+            id,
+            title,
+            kind,
+            markdown,
+          })),
+      }))
+      .filter((l) => view === "teacher" || l.blocks.length);
+    const dto: LearnerCourseDTO = {
+      subject: course.subject,
+      nodes: nodes.filter(
+        (n) => !n.lessonId || lessons.some((l) => l.id === n.lessonId),
+      ),
+      lessons,
+    };
+    return { view, preview: dto };
+  });
+}

@@ -12,6 +12,39 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F03-02": {
+      files: [
+        "tests/publishing.test.ts",
+        "tests/ui/publishing.test.tsx",
+        "tests/courses.test.ts",
+        "tests/foundation.test.ts",
+        "tests/network.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0302-ATOMIC",
+        "F0302-AUDIENCE",
+        "F0302-PREVIEW",
+        "F0302-REVIEW",
+        "F0302-FINGERPRINT",
+        "F0302-CONFLICT",
+        "F0302-NONCE",
+        "F0302-POLICY",
+        "F0302-REUSE",
+        "F0302-ROLLBACK",
+        "F0302-FORMAL",
+        "F0302-AUTH",
+        "F0302-PREPARE",
+        "F0302-PERSIST",
+        "F0302-API",
+        "F0302-UI",
+        "F0302-OUTPUT",
+        "F0302-REVOKE",
+        "F0302-MEDIA",
+      ],
+      releaseScope: "L1-course-review-atomic-publish-controlled",
+      publicConsumer: true,
+    },
     "L1-F03-01": {
       files: [
         "tests/courses.test.ts",

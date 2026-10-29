@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./courses": "./src/courses/contracts.ts",
-    "./courses/public": "./src/courses/public.ts"
+    "./courses/public": "./src/courses/public.ts",
+    "./courses/publishing": "./src/courses/publishing.ts"
   },
   "dependencies": {
     "zod": "^4.4.3"

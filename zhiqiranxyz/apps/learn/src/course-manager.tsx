@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ManagementCourseDTO } from "@zhiqiranxyz/core/courses";
 import type { ManagementIndex } from "./server/courses.server";
+import { PublicationPanel } from "./publication-panel";
 import { SafeMarkdown } from "./content/safe-markdown";
 export function CourseManager({
   data,
@@ -64,10 +65,14 @@ export function CourseManager({
       setBusy(false);
     }
   }
+  const canEdit = draft
+    ? (data.subjects.find((s) => s.id === draft.course.subject.id)?.canEdit ??
+      data.canCreate)
+    : data.canCreate;
   return (
     <main>
       <h1>课程工作稿</h1>
-      <p>导入仅保存工作稿。教学验证与网站发布独立记录，当前不提供发布操作。</p>
+      <p>编辑仅保存工作稿。候选预览、审核和当前内容发布在下方分别执行。</p>
       <nav>
         {data.subjects.map((s) => (
           <button key={s.id} type="button" onClick={() => void load(s.id)}>
@@ -80,6 +85,7 @@ export function CourseManager({
         导入课程 JSON 文件
         <input
           type="file"
+          disabled={!canEdit}
           accept=".json,application/json"
           onChange={async (e) => {
             const file = e.target.files?.[0];
@@ -97,6 +103,7 @@ export function CourseManager({
         课程配置
         <textarea
           aria-label="课程配置"
+          readOnly={!canEdit}
           rows={16}
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -105,18 +112,26 @@ export function CourseManager({
       </label>
       <button
         type="button"
-        disabled={busy || !input}
+        disabled={busy || !input || !canEdit}
         onClick={() => void save()}
       >
         保存工作稿
       </button>
-      <p role="status">{message}</p>
+      <p role="status" aria-label="工作稿操作状态">
+        {message}
+      </p>
       {draft && (
         <section>
+          <PublicationPanel
+            key={draft.draftDigest}
+            draft={draft}
+            csrfToken={data.csrfToken}
+            unsaved={input !== JSON.stringify(draft.course, null, 2)}
+          />
           <h2>{draft.course.subject.title} · 管理预览</h2>
           <p>
             编辑：{draft.course.editorialState}；教学验证：
-            {draft.course.teachingCheck.state}；网站：草稿
+            {draft.course.teachingCheck.state}（工作稿标记）；工作稿：draft
           </p>
           {draft.course.nodes.map((node) => (
             <article key={node.id} id={node.id}>

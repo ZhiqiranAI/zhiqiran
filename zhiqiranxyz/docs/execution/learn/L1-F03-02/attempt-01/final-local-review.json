@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-29",
+  "timezone": "Asia/Shanghai",
+  "task": "L1-F03-02",
+  "result": "PASS_F_CONTROLLED",
+  "sourceDigestMatchesReceipt": true,
+  "configDigestsMatchReceipt": true,
+  "rootLockUnchanged": true,
+  "learnTests": 105,
+  "wwwTests": 21,
+  "learnHttpGroups": 16,
+  "tasks": 114,
+  "doneSubtasks": 8,
+  "notStartedSubtasks": 106,
+  "packageStatus": "IN_PROGRESS",
+  "Gate": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublish": false,
+  "independentHumanApproval": false,
+  "formalAdmissionTest": "LOCAL_SYNTHETIC_ONLY",
+  "nextTask": "L1-F03-03",
+  "nextTaskRefusal": {
+    "exit": 1,
+    "code": "MISSING_STAGE_ASSERTIONS:L1-F03-03"
+  }
+}

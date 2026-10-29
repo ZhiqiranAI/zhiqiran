@@ -46,6 +46,13 @@ export async function fixture(path?: string, initialize = true) {
         "utf8",
       ),
     );
+  if (initialize)
+    await pg.exec(
+      await readFile(
+        new URL("../db/initialization/004-publishing.sql", import.meta.url),
+        "utf8",
+      ),
+    );
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });
@@ -92,8 +99,8 @@ export async function reset(pg: PGlite) {
  INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES('course-file','s1','learn/dev/objects/course.txt',repeat('b',64),'text/plain','learner');
  INSERT INTO learn_access_bindings(id,subject_id,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce) VALUES
  ('file-download','s1','course-file','node','lesson','learner_delivery','online','self_paced_online','learner','download','self_paced_prerequisite','cd','r1');
+ UPDATE learn_access_bindings SET site_state='published';
  INSERT INTO learn_download_targets VALUES('target','file-download','course-file',repeat('b',64),'cd','a1',true);
  INSERT INTO learn_download_approvals VALUES('target','a1',true);
- UPDATE learn_access_bindings SET site_state='published';
  `);
 }
