@@ -1,3 +1,4 @@
+import { editArrangement } from "./arrangement.server";
 import {
   publicationContext,
   publicationAction,
@@ -75,6 +76,27 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
+  async function course(
+    request: Request,
+    surface: "learner" | "teacher",
+    subjectId: string,
+    context?: import("./access.server").LearningContext,
+    nodeId?: string,
+  ) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    const data = await currentCourse(
+      await database(),
+      principal,
+      surface,
+      subjectId,
+      context,
+      request.headers.get("If-Match") ?? undefined,
+    );
+    if (nodeId && !data.nodes.some((n) => n.id === nodeId))
+      throw new DataError("COURSE_NOT_FOUND");
+    return data;
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -137,6 +159,29 @@ export function createRuntime(
           await importCourse(db, principal, input.course, input.expectedDigest),
         );
       }
+      const arrangementPath = path.match(
+        /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/arrangement$/,
+      );
+      if (arrangementPath && request.method === "POST") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        checkWrite(
+          request,
+          request.headers.get("X-CSRF-Token") ?? "",
+          principal.sessionId,
+          config,
+        );
+        const raw = await request.text();
+        if (raw.length > 100000) throw new DataError("INVALID_ARRANGEMENT");
+        return json(
+          await editArrangement(
+            await database(),
+            principal,
+            arrangementPath[1],
+            JSON.parse(raw),
+          ),
+        );
+      }
       const publicationPath = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/publication$/,
       );
@@ -185,18 +230,28 @@ export function createRuntime(
         const db = await database();
         if (coursePath[1] === "manage")
           return json(await draftCourse(db, principal, coursePath[2]));
+        const courseParams = new URL(request.url).searchParams;
+        if (
+          ["version", "candidateId", "digest", "asOf", "rollback"].some((key) =>
+            courseParams.has(key),
+          )
+        )
+          throw new DataError("CONTENT_HISTORY_UNAVAILABLE");
         const context = JSON.parse(
           new URL(request.url).searchParams.get("context") ?? "null",
         ) as LearningContext | undefined;
-        return json(
-          await currentCourse(
-            db,
-            principal,
-            coursePath[1] as "learner" | "teacher",
-            coursePath[2],
-            context ?? undefined,
-          ),
+        const data = await currentCourse(
+          db,
+          principal,
+          coursePath[1] as "learner" | "teacher",
+          coursePath[2],
+          context ?? undefined,
+          request.headers.get("If-Match") ?? undefined,
         );
+        const nodeId = courseParams.get("nodeId");
+        if (nodeId && !data.nodes.some((n) => n.id === nodeId))
+          throw new DataError("COURSE_NOT_FOUND");
+        return json(data);
       }
       if (path === "/auth/login" && request.method === "GET") {
         const returnTo = safeReturnTo(
@@ -283,7 +338,11 @@ export function createRuntime(
             ? 401
             : error.code === "ACCESS_DENIED"
               ? 403
-              : error.code === "DATA_CONFLICT"
+              : [
+                    "DATA_CONFLICT",
+                    "CONTENT_CHANGED",
+                    "PUBLICATION_DEPENDENCY_BLOCKED",
+                  ].includes(error.code)
                 ? 409
                 : error.code === "COURSE_NOT_FOUND"
                   ? 404
@@ -291,6 +350,8 @@ export function createRuntime(
                         "INVALID_COURSE",
                         "UNSAFE_MANUSCRIPT",
                         "INVALID_PUBLICATION",
+                        "INVALID_ARRANGEMENT",
+                        "CONTENT_HISTORY_UNAVAILABLE",
                       ].includes(error.code)
                     ? 400
                     : 503
@@ -311,7 +372,7 @@ export function createRuntime(
       );
     }
   }
-  return { api, workspace, courseManagement, authority };
+  return { api, workspace, courseManagement, course, authority };
 }
 // Explicit singleton for the local fixture authority, not a business store.
 export const runtime = createRuntime();

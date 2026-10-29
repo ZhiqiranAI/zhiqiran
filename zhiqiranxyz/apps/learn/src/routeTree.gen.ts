@@ -20,9 +20,12 @@ import { Route as ManageCoursesRouteImport } from './routes/manage.courses'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
 import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
 import { Route as ApiManageCoursesRouteImport } from './routes/api.manage.courses'
+import { Route as LearnCoursesSubjectIdRouteImport } from './routes/learn.courses.$subjectId'
+import { Route as TeachCoursesSubjectIdRouteImport } from './routes/teach.courses.$subjectId'
 import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
 import { Route as ApiManageCoursesSubjectIdRouteImport } from './routes/api.manage.courses.$subjectId'
 import { Route as ApiTeacherCoursesSubjectIdRouteImport } from './routes/api.teacher.courses.$subjectId'
+import { Route as ApiManageCoursesSubjectIdArrangementRouteImport } from './routes/api.manage.courses.$subjectId.arrangement'
 import { Route as ApiManageCoursesSubjectIdPublicationRouteImport } from './routes/api.manage.courses.$subjectId.publication'
 
 const IndexRoute = IndexRouteImport.update({
@@ -80,6 +83,16 @@ const ApiManageCoursesRoute = ApiManageCoursesRouteImport.update({
   path: '/api/manage/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnCoursesSubjectIdRoute = LearnCoursesSubjectIdRouteImport.update({
+  id: '/learn/courses/$subjectId',
+  path: '/learn/courses/$subjectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeachCoursesSubjectIdRoute = TeachCoursesSubjectIdRouteImport.update({
+  id: '/teach/courses/$subjectId',
+  path: '/teach/courses/$subjectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiLearnerCoursesSubjectIdRoute =
   ApiLearnerCoursesSubjectIdRouteImport.update({
     id: '/api/learner/courses/$subjectId',
@@ -97,6 +110,12 @@ const ApiTeacherCoursesSubjectIdRoute =
     id: '/api/teacher/courses/$subjectId',
     path: '/api/teacher/courses/$subjectId',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiManageCoursesSubjectIdArrangementRoute =
+  ApiManageCoursesSubjectIdArrangementRouteImport.update({
+    id: '/arrangement',
+    path: '/arrangement',
+    getParentRoute: () => ApiManageCoursesSubjectIdRoute,
   } as any)
 const ApiManageCoursesSubjectIdPublicationRoute =
   ApiManageCoursesSubjectIdPublicationRouteImport.update({
@@ -117,9 +136,12 @@ export interface FileRoutesByFullPath {
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/session': typeof ApiAuthSessionRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
+  '/teach/courses/$subjectId': typeof TeachCoursesSubjectIdRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
+  '/api/manage/courses/$subjectId/arrangement': typeof ApiManageCoursesSubjectIdArrangementRoute
   '/api/manage/courses/$subjectId/publication': typeof ApiManageCoursesSubjectIdPublicationRoute
 }
 export interface FileRoutesByTo {
@@ -134,9 +156,12 @@ export interface FileRoutesByTo {
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/session': typeof ApiAuthSessionRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
+  '/teach/courses/$subjectId': typeof TeachCoursesSubjectIdRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
+  '/api/manage/courses/$subjectId/arrangement': typeof ApiManageCoursesSubjectIdArrangementRoute
   '/api/manage/courses/$subjectId/publication': typeof ApiManageCoursesSubjectIdPublicationRoute
 }
 export interface FileRoutesById {
@@ -152,9 +177,12 @@ export interface FileRoutesById {
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/session': typeof ApiAuthSessionRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
+  '/teach/courses/$subjectId': typeof TeachCoursesSubjectIdRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
+  '/api/manage/courses/$subjectId/arrangement': typeof ApiManageCoursesSubjectIdArrangementRoute
   '/api/manage/courses/$subjectId/publication': typeof ApiManageCoursesSubjectIdPublicationRoute
 }
 export interface FileRouteTypes {
@@ -171,9 +199,12 @@ export interface FileRouteTypes {
     | '/api/auth/logout'
     | '/api/auth/session'
     | '/api/manage/courses'
+    | '/learn/courses/$subjectId'
+    | '/teach/courses/$subjectId'
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
     | '/api/teacher/courses/$subjectId'
+    | '/api/manage/courses/$subjectId/arrangement'
     | '/api/manage/courses/$subjectId/publication'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -188,9 +219,12 @@ export interface FileRouteTypes {
     | '/api/auth/logout'
     | '/api/auth/session'
     | '/api/manage/courses'
+    | '/learn/courses/$subjectId'
+    | '/teach/courses/$subjectId'
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
     | '/api/teacher/courses/$subjectId'
+    | '/api/manage/courses/$subjectId/arrangement'
     | '/api/manage/courses/$subjectId/publication'
   id:
     | '__root__'
@@ -205,9 +239,12 @@ export interface FileRouteTypes {
     | '/api/auth/logout'
     | '/api/auth/session'
     | '/api/manage/courses'
+    | '/learn/courses/$subjectId'
+    | '/teach/courses/$subjectId'
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
     | '/api/teacher/courses/$subjectId'
+    | '/api/manage/courses/$subjectId/arrangement'
     | '/api/manage/courses/$subjectId/publication'
   fileRoutesById: FileRoutesById
 }
@@ -223,6 +260,8 @@ export interface RootRouteChildren {
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
   ApiAuthSessionRoute: typeof ApiAuthSessionRoute
   ApiManageCoursesRoute: typeof ApiManageCoursesRouteWithChildren
+  LearnCoursesSubjectIdRoute: typeof LearnCoursesSubjectIdRoute
+  TeachCoursesSubjectIdRoute: typeof TeachCoursesSubjectIdRoute
   ApiLearnerCoursesSubjectIdRoute: typeof ApiLearnerCoursesSubjectIdRoute
   ApiTeacherCoursesSubjectIdRoute: typeof ApiTeacherCoursesSubjectIdRoute
 }
@@ -306,6 +345,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiManageCoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn/courses/$subjectId': {
+      id: '/learn/courses/$subjectId'
+      path: '/learn/courses/$subjectId'
+      fullPath: '/learn/courses/$subjectId'
+      preLoaderRoute: typeof LearnCoursesSubjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teach/courses/$subjectId': {
+      id: '/teach/courses/$subjectId'
+      path: '/teach/courses/$subjectId'
+      fullPath: '/teach/courses/$subjectId'
+      preLoaderRoute: typeof TeachCoursesSubjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/learner/courses/$subjectId': {
       id: '/api/learner/courses/$subjectId'
       path: '/api/learner/courses/$subjectId'
@@ -327,6 +380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTeacherCoursesSubjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/manage/courses/$subjectId/arrangement': {
+      id: '/api/manage/courses/$subjectId/arrangement'
+      path: '/arrangement'
+      fullPath: '/api/manage/courses/$subjectId/arrangement'
+      preLoaderRoute: typeof ApiManageCoursesSubjectIdArrangementRouteImport
+      parentRoute: typeof ApiManageCoursesSubjectIdRoute
+    }
     '/api/manage/courses/$subjectId/publication': {
       id: '/api/manage/courses/$subjectId/publication'
       path: '/publication'
@@ -338,11 +398,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface ApiManageCoursesSubjectIdRouteChildren {
+  ApiManageCoursesSubjectIdArrangementRoute: typeof ApiManageCoursesSubjectIdArrangementRoute
   ApiManageCoursesSubjectIdPublicationRoute: typeof ApiManageCoursesSubjectIdPublicationRoute
 }
 
 const ApiManageCoursesSubjectIdRouteChildren: ApiManageCoursesSubjectIdRouteChildren =
   {
+    ApiManageCoursesSubjectIdArrangementRoute:
+      ApiManageCoursesSubjectIdArrangementRoute,
     ApiManageCoursesSubjectIdPublicationRoute:
       ApiManageCoursesSubjectIdPublicationRoute,
   }
@@ -375,6 +438,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthSessionRoute: ApiAuthSessionRoute,
   ApiManageCoursesRoute: ApiManageCoursesRouteWithChildren,
+  LearnCoursesSubjectIdRoute: LearnCoursesSubjectIdRoute,
+  TeachCoursesSubjectIdRoute: TeachCoursesSubjectIdRoute,
   ApiLearnerCoursesSubjectIdRoute: ApiLearnerCoursesSubjectIdRoute,
   ApiTeacherCoursesSubjectIdRoute: ApiTeacherCoursesSubjectIdRoute,
 }

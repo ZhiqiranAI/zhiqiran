@@ -1,3 +1,4 @@
+import { ArrangementPanel } from "./arrangement-panel";
 import { useState } from "react";
 import type { ManagementCourseDTO } from "@zhiqiranxyz/core/courses";
 import type { ManagementIndex } from "./server/courses.server";
@@ -122,6 +123,14 @@ export function CourseManager({
       </p>
       {draft && (
         <section>
+          <ArrangementPanel
+            key={"arrangement-" + draft.draftDigest}
+            draft={draft}
+            csrfToken={data.csrfToken}
+            canEdit={canEdit}
+            unsaved={input !== JSON.stringify(draft.course, null, 2)}
+            onSaved={() => load(draft.course.subject.id)}
+          />
           <PublicationPanel
             key={draft.draftDigest}
             draft={draft}

@@ -66,6 +66,19 @@ globalThis.__learnFixtureDriver = async () => {
         ),
       );
     }
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regclass('public.learn_artifact_versions') AS name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL("../db/initialization/005-arrangement.sql", import.meta.url),
+          "utf8",
+        ),
+      );
     const close = async () => {
       await pg.close();
       process.exit(0);

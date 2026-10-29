@@ -1,3 +1,7 @@
+import {
+  publicationIssues,
+  visibleNodes,
+} from "@zhiqiranxyz/core/courses/arrangement";
 import { randomUUID } from "node:crypto";
 import {
   publicationActionSchema,
@@ -42,14 +46,21 @@ export async function publicationAction(
       );
       const course = parseCourse(draft.rows[0]?.data?.payload);
       if (
-        course.lessons.some(
-          (l) =>
-            (l.format !== "text" &&
-              !l.blocks.some((b) => b.kind === "video")) ||
-            (l.format === "mixed" && !l.blocks.some((b) => b.kind === "text")),
-        )
+        course.lessons
+          .filter((l) =>
+            visibleNodes(course, "teacher").some((n) => n.lessonId === l.id),
+          )
+          .some(
+            (l) =>
+              (l.format !== "text" &&
+                !l.blocks.some((b) => b.kind === "video")) ||
+              (l.format === "mixed" &&
+                !l.blocks.some((b) => b.kind === "text")),
+          )
       )
         throw new DataError("INVALID_PUBLICATION");
+      if (publicationIssues(course, action.plan).length)
+        throw new DataError("PUBLICATION_DEPENDENCY_BLOCKED");
       const id = randomUUID(),
         nonce = randomUUID();
       const row = await c.query<{ digest: string }>(
@@ -135,18 +146,7 @@ export async function candidatePreview(
     );
     const course = parseCourse(row.rows[0]?.data);
     if (view === "management") return { view, course };
-    const nodes = course.nodes.filter((node) => {
-      let current: typeof node | undefined = node;
-      while (current) {
-        if (
-          current.hidden ||
-          (view === "learner" && current.audience !== "learner")
-        )
-          return false;
-        current = course.nodes.find((n) => n.id === current!.parentId);
-      }
-      return true;
-    });
+    const nodes = visibleNodes(course, view);
     const lessons = course.lessons
       .filter((l) => nodes.some((n) => n.lessonId === l.id))
       .map((lesson) => ({

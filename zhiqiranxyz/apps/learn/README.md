@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03-01已补课程工作稿管理和独立公开合成数据，02已完成固定候选审核与原子发布；授课、实际媒体和正式教材仍未开放。
+L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；授课、实际媒体和正式教材仍未开放。
 
 在本目录执行：
 
@@ -13,6 +13,7 @@ node scripts/run.mjs dev
 node scripts/verify.mjs F --task L1-F02
 node scripts/verify.mjs F --task L1-F03-01
 node scripts/verify.mjs F --task L1-F03-02
+node scripts/verify.mjs F --task L1-F03
 ```
 
 dev/start绑定127.0.0.1:3020，smoke临时启动/关闭服务并清理数据库。F启动器白名单继承环境、剔除真实云/认证凭据，预载远端TCP/fetch、DNS与UDP拒绝，localhost固定为回环地址；本机IPC保留给工具链。Vite/Vitest关闭.env读取，Nitro以dotenv:false创建。此为受控进程保护，不冒充真实容器网络/转换器隔离验收。
@@ -27,7 +28,7 @@ real认证适配器固定HTTPS Origin和中央会话/注销路径，每请求复
 
 对象端口复用共享OSS私有流/哈希/刷新逻辑，显式桥接SAE OIDC角色提供者；共享钩子名ecs_ram_role已被覆盖，不假定存在ECS元数据。fixture必须注入凭据/客户端，无默认链或env/static回退；实际SAE令牌挂载、RAM/STS、ACL和网络留I验证。持久作业已有幂等、限3次领取、租约/代数、限定输入、取消/撤权/来源重检和产物依赖原子提交；常驻执行、转换器和领域HTTP入口由F03—F06/F08接续。
 
-阶段runner、测试收集、生产配置及关闭的Flow契约见[deploy/README](./deploy/README.md)。当前F注册L1-F02及其01—03选择、精确L1-F03-01/02选择；F03整包与03未实现集合明确拒绝；I/P/RELEASE具备执行框架，尚未注册真实业务集合，明确非零退出。receipt不自动签发Gate。
+阶段runner、测试收集、生产配置及关闭的Flow契约见[deploy/README](./deploy/README.md)。当前F注册L1-F02及其01—03选择、精确L1-F03-01/02/03及整包选择；其余未实现任务明确拒绝；I/P/RELEASE具备执行框架，尚未注册真实业务集合，明确非零退出。receipt不自动签发Gate。
 
 本地测试使用PGlite0.3.14实际执行SQL、回滚与文件目录重开，不证明RDS多连接、连接池、生产角色、云网络或性能。依赖与根锁未新增/升级，本轮Node24.12.0；完整干净安装、目标Node22、Docker构建、远端CI和真实I/P/发布仍未验收。
 
@@ -48,3 +49,12 @@ GET/POST `/api/manage/courses/:subjectId/publication`分别读取上下文/执�
 候选文件必须已在私有对象/资源登记中ready，输入与派生输出各自审批，发布原子激活准备时的同一nonce；可选未批准文件保持不能下载。title/排序及不变条件复用当前合法批准；撤销、文件/条件/源依赖变化与A→B→A使旧准备失效，旧批准不会自动复活。晚期事务失败整包回滚；提交后通知outbox未处理不影响按当前SQL鉴权。HTTP响应丢失可能发生在提交后，界面只报告结果未知并要求重读状态。
 
 trial受众须预先具备有效权益/教师职责及独立内部测试登记，不新增真实学员或公开受众；formal要求authored、教学审核及独立DB管理身份登记的同candidateDigest/nonce/releaseScope教学、功能、容量、试点确认。Web无此登记权限，本轮只用合成本地记录验证formal拒绝与正确匹配分支，未正式启用教材、生成Gate或外部发布。SQL部署顺序001→002→003→004→permissions仅适用已确认空库，真实启动不执行DDL。详见[F03-02回执](../../docs/execution/learn/L1-F03-02/attempt-01/review.md)。
+
+
+F03-03增加章节编排面板：添加/组合已有课节或分组、改名/编号、同级排序、换分组、隐藏恢复、移除目录引用，均通过POST `/api/manage/courses/:subjectId/arrangement`的expectedDigest/CSRF保存工作稿。课节母稿与稳定块ID保留，引用变动不复制正文或回收字节；仍可从JSON导入新课节。未保存JSON时禁用编排操作，避免覆盖；空目录可留工作稿但拒绝发布。
+
+必需依赖表单记录requirements.lessons/assets，准备时JS与SQL检查缺失/隐藏/循环及必需输入的合法可见下载绑定和批准。未完成的隐藏媒体只留筹备母稿，不阻断无关可见内容；恢复显示须满足媒体完整性。运行时输入撤销/到期或依赖不可用会阻断课节并停止正文直连接口，不回发旧文件或提供空输入替代。
+
+当前课程页为`/learn/courses/:subjectId?context=<JSON>`与固定教师`/teach/courses/:subjectId`，同源API沿用/api/learner或teacher/courses。班级context包含kind=cohort、本人enrollmentId/classId/teachingSessionId，最终由SQL重新核验。SSR/DTO仅读同一当前快照与可用性，private/no-store；stable节点/块锚点不随改名/排序改变。旧节点请求nodeId不存在则404，历史参数version/candidateId/digest/asOf/rollback拒绝；API If-Match过期409/CONTENT_CHANGED并引导重读，无历史目录或内容回退操作。两班/获准结课同一内容更新，归档不延权。
+
+005在原AccessService后检查派生来源/使用条件和传递图：旧PDF/含它的ZIP即使自身字节没变也会因源变更停止交付；hidden/未发放/教师源不能借合法外壳泄漏。源A→B→A不复活失效标记，只有受信管理/未来作业端显式新generation及独立新批准才能恢复；Web无登记代数、写依赖或调用base授权函数权限。固定PDF/ZIP只是协议夹具，不是实际转换器输出，清单须由可信生产者完整登记；F05/F06接真实生成、原件预览与文件/媒体交付。整包F03回执见[03及整包复核](../../docs/execution/learn/L1-F03-03/attempt-01/review.md)，全部Gate仍NOT_RUN，下一项F04-01。

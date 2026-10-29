@@ -1,0 +1,3 @@
+# Fixed protocol fixtures, never teaching conversion output.
+*.pdf binary
+*.zip binary

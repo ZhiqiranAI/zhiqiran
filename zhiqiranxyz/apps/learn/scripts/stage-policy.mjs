@@ -12,6 +12,37 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F03-03": {
+      files: [
+        "tests/arrangement.test.ts",
+        "tests/ui/arrangement.test.tsx",
+        "tests/publishing.test.ts",
+        "tests/courses.test.ts",
+        "tests/network.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0303-EDIT",
+        "F0303-SQL",
+        "F0303-INPUT",
+        "F0303-SHARED",
+        "F0303-CURRENT",
+        "F0303-DERIVED",
+        "F0303-COMPOSITE",
+        "F0303-REFERENCE",
+        "F0303-HISTORY",
+        "F0303-AUTH",
+        "F0303-REGENERATE",
+        "F0303-PROVENANCE",
+        "F0303-TRIAL",
+        "F0303-UI",
+        "F0303-READER",
+        "F0303-HIDDEN",
+      ],
+      releaseScope: "L1-course-arrangement-current-dependency-controlled",
+      publicConsumer: true,
+    },
+
     "L1-F03-02": {
       files: [
         "tests/publishing.test.ts",
@@ -96,6 +127,25 @@ export const suites = {
   I: {},
   P: {},
   RELEASE: {},
+};
+// Package receipt includes every registered F03 assertion, not just 03's checks.
+suites.F["L1-F03"] = {
+  files: [
+    ...new Set(
+      ["L1-F03-01", "L1-F03-02", "L1-F03-03"].flatMap(
+        (id) => suites.F[id].files,
+      ),
+    ),
+  ],
+  assertions: [
+    ...new Set(
+      ["L1-F03-01", "L1-F03-02", "L1-F03-03"].flatMap(
+        (id) => suites.F[id].assertions,
+      ),
+    ),
+  ],
+  releaseScope: "L1-course-configuration-review-arrangement-current",
+  publicConsumer: true,
 };
 export function requireMode(stage, env) {
   if (stage === "F") {

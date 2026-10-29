@@ -9,7 +9,8 @@
     ".": "./src/index.ts",
     "./courses": "./src/courses/contracts.ts",
     "./courses/public": "./src/courses/public.ts",
-    "./courses/publishing": "./src/courses/publishing.ts"
+    "./courses/publishing": "./src/courses/publishing.ts",
+    "./courses/arrangement": "./src/courses/arrangement.ts"
   },
   "dependencies": {
     "zod": "^4.4.3"

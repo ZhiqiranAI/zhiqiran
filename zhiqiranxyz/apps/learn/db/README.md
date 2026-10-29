@@ -1,6 +1,6 @@
 # learn公共SQL与端口边界
 
-L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql；F03-01补充initialization/003-courses.sql、02补充004-publishing.sql，然后执行独立管理步骤initialization/permissions.sql，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
+L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql；F03-01补充initialization/003-courses.sql、02补充004-publishing.sql、03补充005-arrangement.sql，然后执行独立管理步骤initialization/permissions.sql，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
 
 初始化包含课程/开课安排、可空班级权益、班级/课次、当前内容与资料使用条件、审批/发放nonce、对象登记、个人目标及作业公共模型。self_paced_online必须无class_id；offline_cohort必须关联同课程/开课安排与成员；personal没有课程或班级必填。NULL安全的活动自学唯一约束不允许借NULL重复授权。
 
@@ -33,3 +33,10 @@ F03-01新增003空库初始化：`learn_course_creators`为创建职责，`learn
 learn_prepare_publish只读已登记固定产物并创建候选目标；learn_review_publish必须匹配当前候选代数和取回记录/独立职责/指纹；learn_publish_subject锁定科目、候选、代数和正式准入后重验并在一事务安装正文/目录/条件与审批、退役失配授权、切换摘要/状态、记录审计及两类outbox。当前目标的approval_nonce沿用候选，publish_nonce也同准备值；成功候选payload清空，不形成教材历史列表。正文/媒体派生完整失效与共享回收由F03-03/F05/F08继续收口，outbox目前只登记待办而不执行通知或对象删除。
 
 本地PGlite执行实际事务、SQL角色、回滚及关闭/重开持久目录；单进程结果不代表RDS多连接锁争用、死锁/序列化重试、云角色或性能通过。real适配器复用同样SQL端口，序列化/死锁交现有错误映射返回可重试503，不隐藏重试或自动回退。发布响应不确定时先查当前摘要/候选状态，不能假定回滚或盲目重复覆盖。
+
+
+005增加learn_artifact_versions和learn_artifact_use_dependencies，全部RLS/撤销PUBLIC，仅受信管理端可登记完整来源和新generation，未授Web或通用Worker登记权。内容/对象/使用条件变化递归标记受影响输出invalid，并退役下载目标；依赖元数据变动也使旧准备失效。失效代数持久保存，不因旧摘要恢复而变回有效；新generation本身仍不产生下载许可。使用依赖绑定确切binding、conditionDigest、releaseNonce，防止共享的另一合法路径替整个混合件授权。
+
+learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当前可见节点参与准备，隐藏媒体可留筹备母稿；无可见学员课节、必需课节缺失/隐藏/循环和必需输入缺失拒绝。learn_resolve_access封装原基础策略后，再验trial受众、课节输入与派生来源/全体包含项，缺项拒绝；原base函数不授Web/Worker。learn_current_course_snapshot在同一身份/快照取得当前正文、digest和readiness。物理共享对象保持ready，隐藏/移除只撤路径，不直接删除字节。
+
+信任边界：本期只验证预先登记的固定产物及可信来源清单，不自动识别任意PDF/ZIP实际包含内容；完整生成/解析与来源登记由F05/F06对接，受信端须在ready前完整列出来源与必要使用绑定。多来源/复合更新后应显式完成新generation，不能直接翻valid=true沿用旧批准。真实目标仍按确认空库001→002→003→004→005→permissions独立执行，Web/Push不DDL；已上线后变更另走兼容前向SQL，不重跑清库初始化或建立迁移历史。

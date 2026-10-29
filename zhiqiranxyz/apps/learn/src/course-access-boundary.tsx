@@ -4,9 +4,11 @@ import { useEffect, useState, type ReactNode } from "react";
 export function CourseAccessBoundary({
   recheck,
   children,
+  label = "正在重新确认内容管理权限…",
 }: {
   recheck: () => Promise<unknown>;
   children: ReactNode;
+  label?: string;
 }) {
   const [checking, setChecking] = useState(false);
   useEffect(() => {
@@ -44,9 +46,5 @@ export function CourseAccessBoundary({
       window.removeEventListener("storage", storage);
     };
   }, [recheck]);
-  return checking ? (
-    <main role="status">正在重新确认内容管理权限…</main>
-  ) : (
-    children
-  );
+  return checking ? <main role="status">{label}</main> : children;
 }

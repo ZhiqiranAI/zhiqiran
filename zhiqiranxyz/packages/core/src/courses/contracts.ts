@@ -43,6 +43,12 @@ export const courseSchema = z
           title: text,
           format: z.enum(["text", "video", "mixed"]),
           unit,
+          requirements: z
+            .strictObject({
+              lessons: z.array(id).max(100),
+              assets: z.array(id).max(100),
+            })
+            .optional(),
           blocks: z
             .array(
               z.strictObject({
@@ -83,7 +89,6 @@ export const courseSchema = z
           hidden: z.boolean(),
         }),
       )
-      .min(1)
       .max(500),
   })
   .superRefine((course, ctx) => {
@@ -98,6 +103,20 @@ export const courseSchema = z
     };
     for (const lesson of course.lessons) {
       claim(lesson.id);
+      if (
+        lesson.requirements &&
+        (new Set(lesson.requirements.lessons).size !==
+          lesson.requirements.lessons.length ||
+          new Set(lesson.requirements.assets).size !==
+            lesson.requirements.assets.length ||
+          lesson.requirements.lessons.some(
+            (value) => !value.startsWith(course.subject.id + "."),
+          ))
+      )
+        ctx.addIssue({
+          code: "custom",
+          message: "Invalid required references",
+        });
       for (const block of lesson.blocks) {
         claim(block.id);
         if (
@@ -148,6 +167,7 @@ export type ReadableBlock = Pick<
 >;
 export type LearnerCourseDTO = {
   subject: Course["subject"];
+  currentDigest?: string;
   nodes: Course["nodes"];
   lessons: {
     id: string;
@@ -155,6 +175,7 @@ export type LearnerCourseDTO = {
     title: string;
     format: "text" | "video" | "mixed";
     blocks: ReadableBlock[];
+    availability?: "ready" | "not_open" | "blocked";
   }[];
 };
 export type TeacherCourseDTO = LearnerCourseDTO & { surface: "teacher" };

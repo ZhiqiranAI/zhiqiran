@@ -198,6 +198,7 @@ try {
     INSERT INTO learn_memberships(class_id,user_id,access_until) VALUES('smoke-class','fixture-learner','2099-01-01');
     INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,class_id,valid_until) VALUES('smoke-e','fixture-learner','sample-planning','smoke-offline','offline_cohort','smoke-class','2099-01-01');
     INSERT INTO learn_trial_test_accounts VALUES('fixture-learner','2099-01-01',false);
+    INSERT INTO learn_subject_grants VALUES('fixture-learner','sample-planning','teacher','read',false,'2099-01-01');
     INSERT INTO learn_lessons VALUES('sample-planning.lesson-1','sample-planning');
     INSERT INTO learn_sessions(id,class_id,subject_id,offering_id,lesson_id,opened) VALUES('smoke-session','smoke-class','sample-planning','smoke-offline','sample-planning.lesson-1',true);
   `);
@@ -263,7 +264,10 @@ try {
       target: "trial",
       releaseScope: "L1-offline-teaching",
       offeringIds: ["smoke-offline"],
-      trialUsers: [{ userId: "fixture-learner", surface: "learner" }],
+      trialUsers: [
+        { userId: "fixture-learner", surface: "learner" },
+        { userId: "fixture-learner", surface: "teacher" },
+      ],
       trialUntil: "2098-01-01T00:00:00Z",
       artifacts: [
         {
@@ -358,6 +362,134 @@ try {
     /TEACHER_ONLY|INTERNAL_ANSWER|STAGED_ANSWER|objectKey|private\//,
   );
   assert.equal((await call(fixedUrl)).status, 401);
+  const readerSearch = new URL(learnerUrl, "http://127.0.0.1").search;
+  const studentPage = await call(
+    "/learn/courses/sample-planning" + readerSearch,
+    { headers: { cookie: cookie3 }, redirect: "follow" },
+  );
+  assert.equal(studentPage.status, 200);
+  assert.equal(studentPage.headers.get("cache-control"), "private, no-store");
+  const studentHtml = await studentPage.text();
+  assert.match(studentHtml, /学员当前内容/);
+  assert.doesNotMatch(
+    studentHtml,
+    /TEACHER_ONLY_SENTINEL|INTERNAL_ANSWER_SENTINEL|STAGED_ANSWER_SENTINEL/,
+  );
+  const teacherPage = await call("/teach/courses/sample-planning", {
+    headers: { cookie: cookie3 },
+    redirect: "follow",
+  });
+  assert.equal(teacherPage.status, 200);
+  assert.match(await teacherPage.text(), /TEACHER_ONLY_SENTINEL/);
+  const beforeArrange = await (
+    await call("/api/manage/courses/sample-planning", {
+      headers: { cookie: cookie3 },
+    })
+  ).json();
+  const arrangeUrl = "/api/manage/courses/sample-planning/arrangement";
+  const arrange = await call(arrangeUrl, {
+    method: "POST",
+    headers: {
+      origin,
+      cookie: cookie3,
+      "content-type": "application/json",
+      "x-csrf-token": manage3.data.csrfToken,
+    },
+    body: JSON.stringify({
+      expectedDigest: beforeArrange.data.draftDigest,
+      operation: {
+        action: "rename",
+        nodeId: "sample-planning.chapter-1",
+        code: "S01",
+        title: "HTTP编排更新标题",
+      },
+    }),
+  });
+  assert.equal(arrange.status, 200);
+  const arranged = (await arrange.json()).data;
+  assert.doesNotMatch(
+    await (await call(learnerUrl, { headers: { cookie: cookie3 } })).text(),
+    /HTTP编排更新标题/,
+  );
+  const prepared2Response = await pubCall({
+    action: "prepare",
+    expectedDraftDigest: arranged.draftDigest,
+    expectedCurrentDigest: candidate.candidateDigest,
+    plan: candidate.plan,
+  });
+  assert.equal(prepared2Response.status, 200);
+  const prepared2 = (await prepared2Response.json()).data;
+  assert.equal(
+    (
+      await call(
+        publicationUrl +
+          "?" +
+          new URLSearchParams({ ...prepared2, view: "management" }),
+        { headers: { cookie: cookie3 } },
+      )
+    ).status,
+    200,
+  );
+  for (const kind of ["content", "safety"])
+    assert.equal(
+      (
+        await pubCall({
+          action: "review",
+          ...prepared2,
+          kind,
+          approved: true,
+          evidence: "LOCAL_HTTP_ARRANGEMENT_REVIEW",
+        })
+      ).status,
+      200,
+    );
+  const context2 = await (
+    await call(publicationUrl, { headers: { cookie: cookie3 } })
+  ).json();
+  const candidate2 = context2.data.candidates.find(
+    (c) => c.id === prepared2.candidateId,
+  );
+  assert.equal(candidate2.targets[0].approvalNonce, target.approvalNonce);
+  assert.equal(
+    (
+      await pubCall({
+        action: "publish",
+        ...prepared2,
+        publishNonce: candidate2.publishNonce,
+        expectedDraftDigest: candidate2.draftDigest,
+        expectedCurrentDigest: candidate2.baseDigest,
+        expectedReviewRevision: candidate2.reviewRevision,
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (
+      await call(learnerUrl, {
+        headers: { cookie: cookie3, "If-Match": candidate.candidateDigest },
+      })
+    ).status,
+    409,
+  );
+  assert.equal(
+    (await call(learnerUrl + "&version=old", { headers: { cookie: cookie3 } }))
+      .status,
+    400,
+  );
+  assert.equal(
+    (
+      await call(learnerUrl + "&nodeId=removed", {
+        headers: { cookie: cookie3 },
+      })
+    ).status,
+    404,
+  );
+  const updatedPage = await call(
+    "/learn/courses/sample-planning" + readerSearch,
+    { headers: { cookie: cookie3 }, redirect: "follow" },
+  );
+  assert.equal(updatedPage.status, 200);
+  assert.match(await updatedPage.text(), /HTTP编排更新标题/);
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -367,7 +499,7 @@ try {
         "SELECT publish_nonce FROM learn_course_publications",
       )
     ).rows[0].publish_nonce,
-    candidate.publishNonce,
+    candidate2.publishNonce,
   );
   assert.equal(
     (
@@ -384,7 +516,7 @@ try {
         "SELECT * FROM learn_publication_outbox WHERE NOT delivered",
       )
     ).rows.length,
-    2,
+    4,
   );
   await finalStore.close();
   async function scan(dir) {
@@ -409,6 +541,8 @@ try {
           "learn_read_course_draft",
           "learn_publish_subject",
           "learn_prepare_publish",
+          "learn_resolve_current_access",
+          "learn_artifact_versions",
           "TEACHER_ONLY_SENTINEL",
           "INTERNAL_ANSWER_SENTINEL",
           "STAGED_ANSWER_SENTINEL",
@@ -441,6 +575,9 @@ try {
         "fixed candidate HTTP preview, content/safety and registered-file review",
         "atomic internal-trial publication, same approval nonce and replay 409",
         "authorized learner DTO excludes restricted body; undelivered outbox does not govern access",
+        "learner/teacher SSR enforce separate DTOs with no-store",
+        "HTTP arrangement CAS stays draft-only then reviewed publish preserves stable IDs and valid approval",
+        "current SSR refresh, stale digest 409, history selector 400 and removed link 404",
       ],
       realCloudCalls: 0,
       realAuthOrModel: false,
