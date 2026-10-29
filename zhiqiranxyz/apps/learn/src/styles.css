@@ -96,3 +96,125 @@ footer {
     display: block;
   }
 }
+.course-reader article {
+  scroll-margin-top: 24px;
+}
+.course-reader pre,
+.practice-prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+.learning-workspace dl div {
+  margin-bottom: 12px;
+}
+.learning-workspace dt {
+  font-weight: 650;
+}
+.learning-workspace dd {
+  margin-left: 0;
+  white-space: pre-wrap;
+}
+.slide-canvas {
+  aspect-ratio: 16/9;
+  background: #fffef9;
+  border: 1px solid #dcded3;
+  border-radius: 12px;
+  padding: clamp(20px, 4vw, 56px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.slide-canvas h1 {
+  font-size: clamp(24px, 3.5vw, 48px);
+}
+.slide-canvas pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.slide-canvas:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  font-size: clamp(20px, 2vw, 34px);
+}
+.slide-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+.slide-controls select {
+  max-width: 220px;
+  font: inherit;
+  padding: 8px;
+}
+.presenter-layout {
+  max-width: 1600px;
+  margin: 24px auto;
+}
+.presenter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 24px;
+}
+.speaker-panel {
+  min-width: 0;
+  padding: 20px;
+  background: #e8eee6;
+  border-radius: 12px;
+}
+.speaker-panel section {
+  padding: 16px;
+}
+.speaker-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.projection-layout {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.presentation-context {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.projection-layout .presenter-grid {
+  display: block;
+}
+.projection-layout .slide-canvas {
+  font-size: clamp(18px, 2vw, 30px);
+}
+@media (max-width: 800px) {
+  .presenter-grid {
+    display: block;
+  }
+  .speaker-panel {
+    margin-top: 20px;
+  }
+  .slide-canvas {
+    min-height: 260px;
+    aspect-ratio: auto;
+  }
+  .slide-controls select {
+    max-width: 180px;
+  }
+  .projection-layout {
+    padding: 12px;
+  }
+  .course-reader {
+    padding: 0 16px;
+  }
+}
+@media (min-width: 801px) {
+  .projection-layout .slide-canvas {
+    width: min(100%, calc((100dvh - 150px) * 16 / 9));
+    margin-inline: auto;
+    max-height: calc(100dvh - 150px);
+  }
+}
+.projection-layout .slide-canvas:fullscreen {
+  width: 100vw;
+  max-height: none;
+}

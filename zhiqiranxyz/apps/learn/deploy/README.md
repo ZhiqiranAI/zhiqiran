@@ -58,3 +58,6 @@ F05整包受控完成：230测试、Web及ZIP/preview/collector独立入口构�
 Linux执行要求固定本地LEARN_CONVERTER_IMAGE_DIGEST、非root UID、受控本地OCI端，执行命令包含pull=never/network=none/read-only/cap-drop/no-new-privileges/memory/swap/pids/ulimit及任务目录挂载，结束强制清理。Converter.Dockerfile仅解析器/字体，构建时须提供审核的CONVERTER_BASE并记录产物摘要。本机无容器运行时，镜像、OCI隔离、SAE兼容执行端及宿主权限边界全NOT_RUN；Web/Worker现有镜像不因此自动具备执行条件。I须在既定SAE架构内验证兼容适配；条件不满足保持阻断，不放宽隔离、不自行引入新云服务。
 
 001—011及permissions独立身份初始化，已有数据前向SQL/独立角色/RDS多连接与恢复另验；真实OSS删除/STS刷新/元数据策略、回收保留和定时运维、Node22/镜像/Flow/远端CI在I/F08，性能/恢复/教学在P，对外发布留RELEASE。本轮零真实云、无镜像构建/推送/部署。
+
+
+F06-01受控完成：[证据](../../../docs/execution/learn/L1-F06-01/attempt-01/review.md)，246测试、38组HTTP/Chromium、www21测试及双应用构建。仅01 DONE/F06 IN_PROGRESS，下一项02，Gate均NOT_RUN。新增固定projection及只读012，同步001/003/004/005；已有真实库须独立前向兼容/角色验收，Web不DDL。浏览器仅本机已装运行时，工具route.fulfill，零真实出站；无镜像/real启动/Flow/推送/部署或外部发布。

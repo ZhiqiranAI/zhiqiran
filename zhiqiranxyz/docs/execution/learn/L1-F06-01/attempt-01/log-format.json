@@ -1,0 +1,53 @@
+{
+  "result": "PASS_RAW_LOG_ARCHIVE_VERIFIED",
+  "archive": "raw-logs.tar.gz",
+  "archiveSha256": "de8a7aa9806c6c892949c67f7c567264e7cb69cfef5e0d6244c93ba2c00e85ab",
+  "readableNormalization": "trailing whitespace and extra EOF blank lines only",
+  "logs": [
+    {
+      "file": "preliminary/first-http.log",
+      "originalSha256": "5635e6d88c24087bc045334c9891e4a54c2721d489553d8e45efc2537476f2b1",
+      "readableSha256": "5635e6d88c24087bc045334c9891e4a54c2721d489553d8e45efc2537476f2b1"
+    },
+    {
+      "file": "preliminary/unit-01.log",
+      "originalSha256": "05100dfd7419566c373681f9f2a6f78eda7d16127148aaa7d122033b0d0cf9e6",
+      "readableSha256": "e394c770c77f17380aec15d2b93a7f5d7689e6757e8efb1c712d8ea2c5c1e46c"
+    },
+    {
+      "file": "preliminary/unit-02.log",
+      "originalSha256": "3bd10736740a551edf523d9b1f05f1803c678ec51c40ce2100d4bdb5dad472ba",
+      "readableSha256": "c0b8dca939750034269b6b7ca5fd0318266da80cd398d3d1d6bfc3c9d916e597"
+    },
+    {
+      "file": "preliminary/unit-03.log",
+      "originalSha256": "c4dd05cfb0c672b70362685a87203f42a9fdcf77820a8a59b4af8edb2f4e5b43",
+      "readableSha256": "a0979464904c51d72e11ea10025db64c32100c81166b0bc1909f8c60a61db5ac"
+    },
+    {
+      "file": "runner/build.log",
+      "originalSha256": "c35531682c9bfda14f4dfd8c9d011837b71bc1a9f6f18b7c6bfd3701904d2f35",
+      "readableSha256": "96a2302d1b9f0f35ee5914cf5da5128c3412d2434d86a059996a1dd8ceb7a066"
+    },
+    {
+      "file": "runner/check.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readableSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "runner/http.log",
+      "originalSha256": "97bf49f9a1f2e554c96ce695ffb374fb1fc73869a44b4b3e3902509b876ef4c4",
+      "readableSha256": "97bf49f9a1f2e554c96ce695ffb374fb1fc73869a44b4b3e3902509b876ef4c4"
+    },
+    {
+      "file": "runner/test.log",
+      "originalSha256": "447404c29070619e3f397abf779dd03c2c600486030c8c22737fc0782626fbb2",
+      "readableSha256": "447404c29070619e3f397abf779dd03c2c600486030c8c22737fc0782626fbb2"
+    },
+    {
+      "file": "runner/www.log",
+      "originalSha256": "b0c483af080ceac2542e124b325d9d0ca11fa1c5ed471d4d4db62e32b70ccfd9",
+      "readableSha256": "b69de1590a719220d3baa682663ba2a1d5202e021dde37896f7fe56c2d47b9a6"
+    }
+  ]
+}

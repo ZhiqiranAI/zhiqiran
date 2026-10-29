@@ -1,0 +1,260 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ❯ |server| tests/jobs.test.ts (9 tests | 9 skipped) 1937ms
+   ↓ idempotently enqueues authorized inputs and conflicts instead of changing an existing request
+   ↓ fences stale leases and only completes with a registered ready output and matching source dependency
+   ↓ rechecks source and account/delegation before both claim and completion
+   ↓ cancellation prevents late completion and another owner cannot cancel
+   ↓ limits retries and authorizes only the current leased source, never arbitrary worker input
+   ↓ rejects an attempt to persist browser cookies/extra payloads and invalid delegation/worker bounds
+   ↓ rechecks course preview grants and registers a ready derivative with the exact source digest
+   ↓ survives reopening the embedded PostgreSQL data directory, retaining source and lease generation
+   ↓ default privileges deny direct table reads and anonymous execution; explicit roles receive only approved functions
+ ❯ |server| tests/reading.test.ts (8 tests | 8 skipped) 1804ms
+   ↓ F0601-LECTURE current authorized teacher gets continuous handout while learner/editor/global flags cannot obtain private blocks
+   ↓ F0601-PROJECTION teacher-only actor without enrollment gets exact class learner rules; no notes/answers/stage in serialized projector DTO
+   ↓ F0601-RELEASE projection and learner practice recheck exact staged permission; reading/flipping never creates release/approval/events or enrollment
+   ↓ F0601-PRACTICE step fields/prompt and project continuation come from current published authorized block; missing inputs omit instructions
+   ↓ F0601-CURRENT working draft never changes current practice, then reviewed current publication replaces it without body snapshots
+   ↓ F0601-REVOKE closed/wrong class/session, withdrawn teacher duty, inactive account and cross-course reject both presenter and projection
+   ↓ F0601-CONFIG experience rejects teacher-original learner step links, broken references, credential-bearing tool URLs and duplicate stable IDs
+   ↓ F0601-API fixed presenter/projection routes authorize current session with no client role switch, history selector or raw private data
+ ❯ |server| tests/publishing.test.ts (19 tests | 19 skipped) 1779ms
+   ↓ F0302-ATOMIC prepares/inspects/reviews immutable candidates and atomically activates the same approved nonce
+   ↓ F0302-AUDIENCE limits internal trial to registered explicit users with existing rights and preserves teacher/learner separation
+   ↓ F0302-PREVIEW returns role-specific fixed candidate projections and requires management inspection before approval
+   ↓ F0302-REVIEW blocks required unapproved inputs but leaves optional downloads unavailable without blocking unrelated text
+   ↓ F0302-FINGERPRINT rejects a stale artifact fingerprint, wrong nonce, stale review sequence and replay after success
+   ↓ F0302-CONFLICT never revives a prepared candidate when the work draft changes A -> B -> A
+   ↓ F0302-NONCE retires old download permission for file A -> B -> A and requires a fresh explicitly approved nonce
+   ↓ F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state
+   ↓ F0302-REUSE preserves unchanged approved references through sorting while a single usage condition gets a new nonce
+   ↓ F0302-ROLLBACK rolls back current body, graph, permissions, audit and outbox together on a late commit failure
+   ↓ F0302-FORMAL ignores editable teaching flags and requires teaching review plus independently registered matching admission
+   ↓ F0302-AUTH separates editor, reviewer and publisher duties and denies live table access to the Web role
+   ↓ F0302-PREPARE rejects malformed scope, missing media, stale fixed outputs and source dependency mismatch before current writes
+   ↓ F0302-PERSIST survives an actual local SQL close/reopen without losing the fixed candidate, review or publish nonce
+   ↓ F0302-API uses same-origin CSRF, fixed management routes, candidate-bound previews and no-store errors
+   ↓ F0302-OUTPUT requires a derived output's own fingerprint and approval, not its input's permission
+   ↓ F0302-REVOKE retires current approvals without resurrection and invalidates an already reviewed candidate
+   ↓ F0302-MEDIA refuses wider-stage media references and mismatched resource types
+   ↓ F0302-POLICY fences a changed source-dependency snapshot and does not invalidate other courses for an unrelated account
+ ❯ |server| tests/foundation.test.ts (12 tests | 12 skipped) 1967ms
+     ↓ executes SQL transactions and rolls all writes back on a constraint error
+     ↓ requires actor context and does not leak transaction-local identity to the next transaction
+     ↓ enforces no-class enrollment shape and NULL-safe unique active self enrollment
+     ↓ allows a real SQL no-class/personal read while denying cross-owner references
+     ↓ revalidates revocation/deletion/account state on every request
+     ↓ separates learner/teacher/management surfaces without requiring teacher enrollment
+     ↓ does not use another enrollment outcome or a class release to unlock self-paced prerequisites
+     ↓ checks exact cohort instance, new nonce, member and archive access instead of taking the most permissive path
+     ↓ fails closed for hidden/cyclic directories and draft/trial content without explicit rights
+     ↓ checks current object hash/approval nonce/condition and never returns an object key in learner DTO
+     ↓ rejects anonymous principal, and fixture construction never enables real RDS
+     ↓ sanitizes connection/transaction errors with no hidden retry
+ ❯ |server| tests/classroom.test.ts (19 tests | 19 skipped) 1937ms
+   ↓ F0402-SESSION creates closed independent teaching instance, opens only initial material with course+class teacher authority
+   ↓ F0402-STAGE releases matching body and attachment together; same file other stage/use stays closed and teacher material never offered
+   ↓ F0402-BINDING exact binding access cannot borrow the same object's initial/other-stage approval or purpose
+   ↓ F0402-APPROVAL releasing never grants download approval; revoked approval removes only that file use next read
+   ↓ F0402-ABA condition A-B-A permanently retires old grants and stale requests; fresh explicit confirmation creates new fact
+   ↓ F0402-FILE file A-B-A retires every affected use while unrelated body remains, old approval is not revived
+   ↓ F0402-HIDE hiding parent, restoring visibility and changing lesson/offering cannot revive prior initial or stage grants
+   ↓ F0402-CURRENT new regular body inherits open lesson, new manual item stays closed; ordinary wording doesn't retire grants
+   ↓ F0402-CAS repeat command appends one fact, changed payload conflicts, close/reopen retires manual grants
+   ↓ F0402-ISOLATION cannot read other class/enrollment, self-paced and member expiry do not inherit teacher permissions
+   ↓ F0402-SQL Web cannot edit epochs/grants or call retirement/policy helpers, only named authorized endpoints
+   ↓ F0402-PUBLISH stages share stageKey from the actual reviewed course and publication manifest
+   ↓ F0402-TOMBSTONE deleting/reinserting a binding never resets its delivery generation
+   ↓ F0402-REQUIRED unavailable required initial input blocks opening atomically
+   ↓ F0402-API fixed routes reject anonymous, role/field forgery and cross-origin/CSRF writes
+   ↓ F0402-DURABLE actual file-backed SQL close/reopen retains events, grants and idempotent command receipt
+   ↓ F0402-PURPOSE same file preview and download have independent stage bindings
+   ↓ F0402-TRANSITION release mode, audience scope, lesson, offering, nonce and storage-state A-B-A retire old delivery
+   ↓ F0402-FIXTURE refuses outdated persistent fixture schemas without clearing or silently using old authorization
+ ❯ |server| tests/file-review.test.ts (13 tests | 13 skipped) 1910ms
+   ↓ F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML
+   ↓ F0501-APPROVE no original permission before review; all pages and explicit attestation required, approval uses exact nonce
+   ↓ F0501-SCOPE reviewers are independent of teacher/editor/preview/global admin; no cross-course, forged fields or delivery-mode changes
+   ↓ F0501-NONCE revoke/reject/old-command replay never restore old approval; fresh preview creates fresh approval
+   ↓ F0501-ABA source/use/visibility A-B-A invalidate preview and approval even if an old target is still active
+   ↓ F0501-ROLE-ABA revoked and restored reviewer cannot reuse a pending old preview
+   ↓ F0501-FAIL parsing/unsupported/encrypted/oversized files fail closed without an original fallback
+   ↓ F0501-SANDBOX native converter profile rejects credential-file reads and loopback network access
+   ↓ F0501-SQL Web cannot declare conversion success or access private input/pages tables
+   ↓ F0501-PARSER real encrypted and over-page-limit PDFs are blocked, not silently truncated or returned raw
+   ↓ F0501-DOCX rejects external relationships, DDE, traversal and expansion bombs before native conversion
+   ↓ F0501-API fixed management SSR/API and PNG gateway refuse raw-original bypass, wrong surface, CSRF and stale pages
+   ↓ F0501-PERSIST approved fingerprint and rendered pages survive actual local SQL reopen; trusted publisher has no decision privilege
+ ❯ |server| tests/courses.test.ts (10 tests | 10 skipped) 1875ms
+   ↓ F0301-CONFIG imports two complete synthetic configurations with three media formats and stable explicit IDs
+   ↓ F0301-ID preserves IDs across renaming and ordering, rejects duplicates, cycles and missing references
+   ↓ F0301-CLEAN normalizes manuscripts, rejects executable markup, teacher originals and unreviewed extra fields
+   ↓ F0301-DRAFT uses SQL compare-and-swap, rolls back failures and never relabels a stable teacher block as learner content
+   ↓ F0301-ID reserves removed restricted IDs and prevents reuse as another kind
+   ↓ F0301-AUTH checks editor/create scope independently from teacher, management preview and central auth role claims
+   ↓ F0301-DTO serializes only authorized current blocks and excludes original paths, teacher/internal/staged answers even for a dual-role account
+   ↓ F0301-CURRENT ignores draft edits, authorizes manual-stage content, removes hidden and revoked content on the next read
+   ↓ F0301-API enforces auth, CSRF, route-fixed surfaces, 409 conflicts and non-cacheable responses
+   ↓ F0301-SQL grants only named operations to Web and prevents direct table access
+ ❯ |server| tests/downloads.test.ts (16 tests | 16 skipped) 1859ms
+   ↓ F0502-HEAD authorized metadata, no bytes/304/redirect; HEAD ignores Range and uses fixed attachment headers
+   ↓ F0502-RANGE full/closed/open/suffix exact bytes, clamping, If-Range, invalid/multi/overflow/empty 416 without reading body
+   ↓ F0502-AUTH every HEAD/GET/Range reauthorizes exact binding, enrollment, current approval before any private transport
+   ↓ F0502-TEACHER approved teacher preparation precedes learner opening; management/learner cannot borrow teacher approval
+   ↓ F0502-TEACHER closing a learner session or unrelated enrollment never retires an independent preparation package
+   ↓ F0502-CANCEL-STREAM request abort and response-body cancellation close upstream, storage failures/length mismatch mask private details
+   ↓ F0502-ZIP worker creates actual bounded ZIP with manifest, original bytes, CRC and hashes verified by independent Python zipfile
+   ↓ F0502-LEASE single heavy slot, bounded retries and generation prevent old worker reads/completion after re-lease
+   ↓ F0502-DELEGATE expired delegation, cancellation and source replacement refuse read/submit; idempotency never renews expiry or resurrects
+   ↓ F0502-INPUT fixed input list rejects cookies/arbitrary keys/cross-owner/duplicates/limits/context or idempotency substitution
+   ↓ F0502-REVOKE old package refuses next HEAD/Range after approval/member/role revocation, even restored facts do not revive it
+   ↓ F0502-OUTPUT transport source hash/size mismatch and late submit cannot publish a readable package; no normal-asset bypass
+   ↓ F0502-PERSIST lease/generation and completed package permission survive actual SQL directory reopen, foreign owner stays denied
+   ↓ F0502-SQL Web cannot claim/read inputs/complete/register output and worker cannot enqueue or impersonate a browser
+   ↓ F0502-SQL a separately granted worker can execute the real package pipeline; browser can request/status but cannot register
+   ↓ F0502-AUTH HTTP route fixes surface, live central session, CSRF, raw URL/query and HEAD denial before object I/O
+ ❯ |server| tests/classroom-flow.test.ts (7 tests | 7 skipped) 1887ms
+   ↓ F0403-FLOW connects manager invite/teacher assignment, explicit release and learner refresh under unchanged SSO session
+   ↓ F0403-TWO-CLASSES independent classes and a new instance never inherit another session's manual release
+   ↓ F0403-REPLAY interleaved duplicates preserve one event; old accepted request never revives revocation or crosses classes
+   ↓ F0403-FACT offline notes preserve actual/recording times and do not change any permission, generation, revision or effective event
+   ↓ F0403-SCOPE rejects forged role, class/session/material, future/duplicate/empty note and conflicting request without partial facts
+   ↓ F0403-CURRENT both cohorts share current wording, archived learners retain only previous permissions and member removal stops refresh
+   ↓ F0403-PERSIST file-backed offline fact survives reopen and Web cannot bypass note/authority boundaries
+ ❯ |server| tests/objects.test.ts (8 tests | 8 skipped) 1998ms
+   ↓ constructs without SDK I/O and refreshes only from the explicitly selected role provider
+   ↓ does not fall back to env/static credentials after role provider failure and can recover on a later request
+   ↓ maps SDK errors without exposing storage URLs or STS material
+   ↓ hashes uploads, forces private immutable writes and does not confuse ETag with content SHA-256
+   ↓ composes current central identity, authoritative SQL and private object transport; revocation stops the next read before SDK I/O
+   ↓ denies deleted/wrong-owner/hash-mismatched private objects before obtaining credentials
+   ↓ rejects unapproved original-file preview/read and multi-range requests
+   ↓ propagates cancellation to the upstream private object stream
+ ❯ |server| tests/arrangement.test.ts (17 tests | 17 skipped) 1908ms
+   ↓ F0303-EDIT persists add/rename/move/reparent/hide/restore/remove as draft-only operations and retains source IDs
+   ↓ F0303-EDIT protects edit duty, stable classification, directory cycles and expected-digest conflicts
+   ↓ F0303-EDIT keeps an empty directory as a draft and refuses to publish an empty course
+   ↓ F0303-SQL validates hidden/missing/cyclic mandatory lessons in PostgreSQL as well as the service
+   ↓ F0303-INPUT requires a mandatory visible input binding/approval and blocks current content after revocation
+   ↓ F0303-SHARED removes one path without deleting shared bytes, then denies the last hidden reference and preserves teacher classification on restoration
+   ↓ F0303-CURRENT serves one current content to two classes including an authorized archived class without extending their rights
+   ↓ F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals
+   ↓ F0303-COMPOSITE denies an approved mixed export until every included stage is released in the requesting class
+   ↓ F0303-REFERENCE refuses a hidden included binding even when another reference to the same content remains visible
+   ↓ F0303-HISTORY rejects history selectors and old published candidates, supports stable current node links and stale-write detection
+   ↓ F0303-AUTH guards arrangement API CSRF and denies Web direct provenance writes or base-function bypass
+   ↓ F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval
+   ↓ F0303-PROVENANCE rejects cyclic file graphs and teacher originals embedded in learner outputs
+   ↓ F0303-TRIAL denies shared course assets to otherwise enrolled users outside the explicit internal-trial audience
+   ↓ F0303-READER preserves the router's parsed cohort query object without double-encoding or dropping identity context
+   ↓ F0303-HIDDEN keeps incomplete hidden media in the source library without blocking unrelated visible content
+ ❯ |server| tests/file-lifecycle.test.ts (12 tests | 12 skipped) 1939ms
+   ↓ F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/original/ZIP -> revoke -> new nonce; old decisions/pages/packages cannot revive
+   ↓ F0503-CROSS shared immutable bytes require explicit scope and each subject approval; revoking A never grants/withdraws B or permits a foreign binding
+   ↓ F0503-CLASS teacher source classification survives cross-subject alias/rename/MIME relabel and cannot be approved or ZIPped for learner
+   ↓ F0503-SHARED hiding/removing one path preserves another authorized reference and bytes; the last hidden path stops originals and old ZIP
+   ↓ F0503-GC cross-subject references/drafts/hidden bindings retain bytes, last explicit retirement permits actual local delete; frozen objects reject new references
+   ↓ F0503-GC failed delete remains frozen and resumes the same ticket; guessed/unregistered keys never invoke deletion
+   ↓ F0503-ORPHAN reserved failed/canceled package output is quarantined and live leases protect it; old completion cannot reattach collected bytes
+   ↓ F0503-PREVIEW separate leased parent fetches the bounded source and records actual PNG; Web real only queues and stale generations cannot register
+   ↓ F0503-FAIL actual failed conversion never registers pages or permits an original/ZIP fallback
+   ↓ F0503-SQL separate collector/conversion roles have only scoped functions; Web and ZIP Worker cannot share, retire, collect or register conversion
+   ↓ F0503-PERSIST deletion ticket and tombstone survive actual SQL restart and retry without re-exposing bytes
+   ↓ F0503-FENCE shared references and deletion preparation mutate a separate serialization fence without invalidating file approval fingerprints
+ ❯ |server| tests/people.test.ts (12 tests | 12 skipped) 1842ms
+   ↓ F0401-INVITE binds recipient, stores hash only and atomically creates cohort entitlement exactly once
+   ↓ F0401-AUTH denies global admin/preview/editor/teacher and cross-course mutation, stale CAS and forged fields
+   ↓ F0401-PROJECTION allows verified new SSO identity while stopped account stays stopped, never email registration
+   ↓ F0401-REVOKE expiry, revoked invites and retired invitation acceptance cannot resurrect removed membership
+   ↓ F0401-CLASS creates only offline class, denies reused online offering and rolls back all failed writes
+   ↓ F0401-ALUMNI uses explicit deadline and current entitlement, self-paced/personal/second class unaffected
+   ↓ F0401-TEACHER requires course AND class grants, revocation/expiry takes effect next read without student entitlement
+   ↓ F0401-DUTIES maps independent existing editor/preview/publish duties and invalidates revoked issuer invitations
+   ↓ F0401-ROLE-INVITE accepts one explicit duty without class or other rights, used role invite cannot revive revoked role
+   ↓ F0401-POLICY retirement survives A-B-A, account/issuer/class/member deadlines all deny next request
+   ↓ F0401-SQL Web has only named commands, no helper/table grants, SQL bypass cannot elevate
+   ↓ F0401-API SSR loader and APIs require SSO, ignore global admin, guard writes with CSRF and origin and redact tokens
+ ✓ |server| src/server/workspace.test.ts (1 test) 2ms
+ ✓ |server| tests/network.test.ts (5 tests) 112ms
+ ✓ |server| tests/converter-isolation.test.ts (3 tests) 835ms
+   ✓ F0503-LIMIT actual RSS, descendant process count and deadline violations kill the sandbox process group, never return a source fallback  698ms
+ ✓ |ui| tests/ui/downloads.test.tsx (3 tests) 111ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 216ms
+ ✓ |ui| tests/ui/publishing.test.tsx (5 tests) 503ms
+ ❯ |server| tests/runtime.test.ts (4 tests | 4 skipped) 1663ms
+   ↓ uses the same authenticated SQL summary for loader and API, isolating other owners
+   ↓ denies stopped accounts rather than returning an invented empty or teacher workspace
+   ↓ keeps persistence outage distinct from authentication and never falls back to memory
+   ↓ does not silently substitute an in-memory fixture if its controlled driver is absent
+ ✓ |ui| tests/ui/people.test.tsx (4 tests) 531ms
+   ✓ F0401-UI exposes actual invite/class/role/teacher/member/deadline forms and no mail or self-enrollment promise  402ms
+ ✓ |ui| tests/ui/classroom-flow.test.tsx (5 tests) 611ms
+   ✓ F0403-UI explicit offline form submits only a fact with original time, never calls release on mount or navigation  397ms
+ ✓ |ui| tests/ui/arrangement.test.tsx (5 tests) 443ms
+ ❯ |server| tests/auth.test.ts (19 tests | 19 skipped) 1734ms
+     ↓ starts anonymous, logs in, revokes and checks again without a positive cache
+     ↓ logs out at the authority and replays cannot restore the old session
+     ↓ uses the actual central session/logout paths with injected transport, fixed origin and cookie forwarding
+     ↓ fails closed without demonstration identity or leaking provider errors
+     ↓ fails closed without demonstration identity or leaking provider errors
+     ↓ fails closed without demonstration identity or leaking provider errors
+     ↓ fails closed without demonstration identity or leaking provider errors
+     ↓ fails closed without demonstration identity or leaking provider errors
+     ↓ does not return an expired identity even if central reports authenticated
+     ↓ does not let fixture configuration or secrets override the real adapter
+     ↓ rejects unsafe login returnTo https://evil.test/workspace
+     ↓ rejects unsafe login returnTo //evil.test/workspace
+     ↓ rejects unsafe login returnTo javascript:alert(1)
+     ↓ rejects unsafe login returnTo /manage
+     ↓ rejects unsafe login returnTo /workspace/../../manage
+     ↓ requires both Origin and a session-bound CSRF token for writes
+     ↓ protects direct API calls; login roundtrip, logout and revocation change the next read
+     ↓ never exposes the fixture login in a real runtime, and central outage has no fallback
+     ↓ rejects forged fixture login and supplies private/no-store headers
+ ✓ |ui| tests/ui/classroom.test.tsx (4 tests) 707ms
+   ✓ F0402-UI shows exact class/session/stage/materials and separate download approval, mounting never releases  350ms
+ ✓ |ui| tests/ui/courses.test.tsx (4 tests) 572ms
+   ✓ F0301-UI imports a second course configuration through the API and shows separate draft/teaching/site state  444ms
+ ✓ |ui| tests/ui/file-review.test.tsx (5 tests) 851ms
+   ✓ F0501-UI shows source fingerprint/use/audience/delivery and only converted image URLs, no raw PDF iframe  517ms
+ ✓ |server| tests/runner.test.ts (7 tests) 2408ms
+   ✓ actually collects src/tests while excluding poisonous integration and performance modules in default F  2186ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 15 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  |server| tests/arrangement.test.ts [ tests/arrangement.test.ts ]
+ FAIL  |server| tests/auth.test.ts [ tests/auth.test.ts ]
+ FAIL  |server| tests/classroom-flow.test.ts [ tests/classroom-flow.test.ts ]
+ FAIL  |server| tests/classroom.test.ts [ tests/classroom.test.ts ]
+ FAIL  |server| tests/courses.test.ts [ tests/courses.test.ts ]
+ FAIL  |server| tests/downloads.test.ts [ tests/downloads.test.ts ]
+ FAIL  |server| tests/file-lifecycle.test.ts [ tests/file-lifecycle.test.ts ]
+ FAIL  |server| tests/file-review.test.ts [ tests/file-review.test.ts ]
+ FAIL  |server| tests/foundation.test.ts [ tests/foundation.test.ts ]
+ FAIL  |server| tests/jobs.test.ts [ tests/jobs.test.ts ]
+ FAIL  |server| tests/objects.test.ts [ tests/objects.test.ts ]
+ FAIL  |server| tests/people.test.ts [ tests/people.test.ts ]
+ FAIL  |server| tests/publishing.test.ts [ tests/publishing.test.ts ]
+ FAIL  |server| tests/reading.test.ts [ tests/reading.test.ts ]
+ FAIL  |server| tests/runtime.test.ts [ tests/runtime.test.ts ]
+error: syntax error at end of input
+ ❯ ye.Ve ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pg-protocol/src/parser.ts:432:10
+ ❯ ye.nt ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pg-protocol/src/parser.ts:210:15
+ ❯ ye.parse ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pg-protocol/src/parser.ts:102:24
+ ❯ ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pglite/src/pglite.ts:398:27
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:2608882
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:2609769
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:5283187
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:366756
+ ❯ invoke_v ../../../../../../../../private/tmp/learn-f02-sdk/node_modules/@electric-sql/pglite/release/pglite.js:9:389209
+ ❯ null.<anonymous> wasm:/wasm/021cbcb2:1:368873
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+
+ Test Files  15 failed | 13 passed (28)
+      Tests  53 passed | 185 skipped (238)
+   Start at  01:31:50
+   Duration  4.89s (transform 2.69s, setup 1.06s, import 5.97s, tests 35.94s, environment 7.49s)

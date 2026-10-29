@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"requestId":"8301c7abc4ca6845","error":{"code":"INVALID_PEOPLE","message":"请求未完成，请重新确认状态","retryable":false}}
+
+400 !== 200
+
+    at revokeTeacher (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/smoke.mjs:1693:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async runReadingBrowser (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/reading-browser.mjs:254:5)
+    at async file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/smoke.mjs:1657:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 400,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.12.0

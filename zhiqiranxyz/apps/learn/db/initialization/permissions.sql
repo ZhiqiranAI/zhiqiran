@@ -12,6 +12,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 , public.learn_record_offline_delivery(text,jsonb,text)
 , public.learn_file_review_index(text),public.learn_prepare_file_review(text,jsonb,text,text),public.learn_file_review_metadata(text,text),public.learn_read_file_review_page(text,text,integer),public.learn_decide_file_review(text,jsonb)
  ,public.learn_download_resource(text,text,jsonb),public.learn_download_index(text,jsonb),public.learn_enqueue_package(text,text,jsonb,jsonb,integer,timestamptz),public.learn_package_status(text),public.learn_cancel_package(text),public.learn_package_download(text)
+,public.learn_projection_scope(text,text)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint),public.learn_reserve_package_output(text,text,bigint) TO learn_worker_runtime;

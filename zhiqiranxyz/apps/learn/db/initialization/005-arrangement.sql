@@ -205,9 +205,10 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE b public.learn_access_bindings; e public.learn_enrollments; actor text:=current_setting('learn.actor_id',true); surf text:=current_setting('learn.surface',true);
 BEGIN
  SELECT * INTO b FROM public.learn_access_bindings WHERE id=p_id AND site_state='published';
- IF NOT FOUND OR b.audience IS DISTINCT FROM surf THEN RETURN false; END IF;
+ IF NOT FOUND OR b.audience IS DISTINCT FROM (CASE WHEN surf='projection' THEN 'learner' ELSE surf END) THEN RETURN false; END IF;
  PERFORM public.learn_resolve_access_base(CASE WHEN b.asset_id IS NULL THEN 'content' ELSE 'object' END,coalesce(b.asset_id,b.content_id),b.purpose,jsonb_set(p_context,'{bindingId}',to_jsonb(b.id)));
  IF NOT EXISTS(WITH RECURSIVE path AS (SELECT n.*,ARRAY[n.id] seen,false cycle FROM public.learn_nodes n WHERE id=b.node_id UNION ALL SELECT n.*,p.seen||n.id,n.id=ANY(p.seen) FROM public.learn_nodes n JOIN path p ON p.parent_id=n.id WHERE NOT p.cycle) SELECT 1 FROM path HAVING bool_and(NOT hidden AND NOT cycle) AND bool_or(parent_id IS NULL)) THEN RETURN false; END IF;
+ IF surf='projection' THEN RETURN b.access_scope='learner_delivery' AND public.learn_delivery_binding_allowed(b.id,p_context);END IF;
  IF surf IN ('teacher','management') THEN RETURN b.access_scope='course_role'; END IF;
  SELECT * INTO e FROM public.learn_enrollments WHERE id=p_context->>'enrollmentId' AND user_id=actor AND subject_id=b.subject_id AND offering_id=b.offering_id AND mode=b.delivery_mode AND active AND valid_from<=statement_timestamp() AND valid_until>statement_timestamp();
  IF NOT FOUND OR b.access_scope<>'learner_delivery' THEN RETURN false; END IF;
@@ -259,9 +260,9 @@ BEGIN
   IF asset.classification='personal' THEN RETURN result; END IF;subject:=asset.subject_id;
  ELSIF p_kind='content' THEN SELECT subject_id INTO subject FROM public.learn_content_items WHERE id=p_id;
  ELSE RETURN result; END IF;
- IF EXISTS(SELECT 1 FROM public.learn_course_publications WHERE subject_id=subject AND site_state='trial') AND NOT EXISTS(SELECT 1 FROM public.learn_subject_grants WHERE user_id=current_setting('learn.actor_id',true) AND subject_id=subject AND surface=surf AND capability='trial_access' AND NOT revoked AND expires_at>statement_timestamp()) THEN RAISE EXCEPTION 'TRIAL_ACCESS_DENIED' USING ERRCODE='42501'; END IF;
+ IF EXISTS(SELECT 1 FROM public.learn_course_publications WHERE subject_id=subject AND site_state='trial') AND NOT EXISTS(SELECT 1 FROM public.learn_subject_grants WHERE user_id=current_setting('learn.actor_id',true) AND subject_id=subject AND surface=CASE WHEN surf='projection' THEN 'teacher' ELSE surf END AND capability='trial_access' AND NOT revoked AND expires_at>statement_timestamp()) THEN RAISE EXCEPTION 'TRIAL_ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  SELECT payload INTO course FROM public.learn_current_courses WHERE subject_id=subject;
- IF p_kind='content' AND surf='learner' AND course IS NOT NULL THEN
+ IF p_kind='content' AND surf IN('learner','projection') AND course IS NOT NULL THEN
   SELECT l INTO lesson FROM jsonb_array_elements(course->'lessons') l WHERE EXISTS(SELECT 1 FROM jsonb_array_elements(l->'blocks') b WHERE b->>'id'=p_id);
   IF lesson IS NOT NULL AND NOT public.learn_lesson_requirements_ready(subject,lesson->>'id',p_context-'bindingId','{}') THEN RAISE EXCEPTION 'REQUIRED_INPUT_UNAVAILABLE' USING ERRCODE='42501'; END IF;
  ELSIF p_kind='object' THEN
@@ -292,7 +293,7 @@ BEGIN
  IF course IS NULL THEN RETURN NULL; END IF;
  SELECT current_digest INTO digest FROM public.learn_subjects WHERE id=p_subject;
  FOR lesson IN SELECT value FROM jsonb_array_elements(course->'lessons') LOOP
-  readiness:=readiness||jsonb_build_object(lesson->>'id',CASE WHEN current_setting('learn.surface',true)='learner' THEN public.learn_lesson_requirements_ready(p_subject,lesson->>'id',p_context-'bindingId','{}') ELSE true END);
+  readiness:=readiness||jsonb_build_object(lesson->>'id',CASE WHEN current_setting('learn.surface',true) IN('learner','projection') THEN public.learn_lesson_requirements_ready(p_subject,lesson->>'id',p_context-'bindingId','{}') ELSE true END);
  END LOOP;
  RETURN jsonb_build_object('course',course,'digest',digest,'readiness',readiness);
 END $$;

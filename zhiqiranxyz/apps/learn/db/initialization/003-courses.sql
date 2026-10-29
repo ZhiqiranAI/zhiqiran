@@ -77,7 +77,9 @@ DECLARE actor text:=current_setting('learn.actor_id',true); surf text:=current_s
 BEGIN
  IF NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=actor AND active) THEN
  RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
- IF surf='teacher' THEN
+ IF surf='projection' THEN
+  IF p_context->>'kind' IS DISTINCT FROM 'cohort' OR NOT public.learn_class_teacher_allowed(p_context->>'classId',actor) OR NOT EXISTS(SELECT 1 FROM public.learn_sessions WHERE id=p_context->>'teachingSessionId' AND class_id=p_context->>'classId' AND subject_id=p_subject AND opened) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501';END IF;
+ ELSIF surf='teacher' THEN
   IF NOT EXISTS(SELECT 1 FROM public.learn_subject_grants WHERE user_id=actor AND subject_id=p_subject AND surface='teacher' AND capability='read' AND NOT revoked AND expires_at>statement_timestamp()) THEN
    RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  ELSIF surf='learner' THEN

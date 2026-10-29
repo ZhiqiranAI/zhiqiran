@@ -115,3 +115,14 @@ F05整包`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F05`实际�
 real审批prepare现在只排队；另用`node scripts/production-preview-worker.mjs`、专用learn_conversion_runtime和只读对象身份领取/转换/登记。界面明确刷新状态；子进程无父端DB/OSS凭据、Cookie或额外FD，强制沙箱拒绝网络/私有文件/父进程探测；CPU/文件/FD加RSS/进程/截止监控实际超限终止。macOS监控不是内核硬内存保证。Linux代码需固定LEARN_CONVERTER_IMAGE_DIGEST、本地OCI运行时，默认pull=never及无网络/只读/非root/cap/memory/pids限制；Converter.Dockerfile镜像和OCI/SAE适配实测仍NOT_RUN，不能无沙箱回退或增加云服务。
 
 回收独立入口`node scripts/production-collector.mjs`要求LEARN_COLLECTOR_ENABLED=true、learn_collector_runtime及独立删除对象身份；ZIP/preview/collector各自最小SQL/对象身份，未在本次运行real。空库001—011→permissions独立执行；001/004/005/009对象检查也变化，旧fixture保留数据并换新目录，不仅补011。真实已有数据前向SQL、并发/重试、角色/云传输与回收生产准入留I，性能/教学和发布留P/RELEASE。
+
+
+## L1-F06-01 阅读、投屏与实训续作
+
+[受控证据](../../docs/execution/learn/L1-F06-01/attempt-01/review.md)：246测试、38组HTTP/浏览器、受影响www21测试及构建通过。F06 IN_PROGRESS，01 DONE；下一项02，全部Gate NOT_RUN。仓库根执行 `node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F06-01`；整包/02/03仍拒绝。
+
+教师班级已开放课次进入 `/teach/classes/:classId/sessions/:sessionId/presenter`，含私人备注、下一学员页、计时及讲义定位。独立 `/present/classes/:classId/sessions/:sessionId` 只含当前课次学员正文；无需学员enrollment，逐次校验授课权、真实试用范围、开放/阶段与必需输入。窗口独立翻页，Arrow/PageUp/PageDown/Home/End/Space及全屏可用，不自动同步/发放/计成绩。切回先清旧视图再确认授权。
+
+学员材料页进入“阅读本课目录、实训与项目续作”。已发布experience每步包含输入/操作/预期/人工检查/失败/保存；获准提示词可复制，工具HTTPS且noopener。缺必需输入仅显示标题及原因。项目关联当前教学日/实训，沿用F03文件与既有交付渠道。位置、自查摘要、计时按设备账号/角色/科目/课次分区，无正文或权限缓存；自查非成绩，内容变更使旧自查失效。
+
+HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许127.0.0.1，合成工具由route.fulfill替代，其他出站拒绝。截图/记录在 `.artifacts/reading-browser`。真实版本矩阵/设备/课堂/性能留I/P。空库完整001—012再permissions；旧fixture拒绝并保留，已有真实库前向兼容留I。PDF/Word/角色备用包与断网留02/03。

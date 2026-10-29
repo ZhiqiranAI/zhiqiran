@@ -1,3 +1,6 @@
+import { Presentation } from "./presentation";
+import { LearningWorkspace } from "./learning-workspace";
+import { positionKey, readLocator, writeLocator } from "./reading-state";
 import { DownloadPanel } from "./download-panel";
 import type { DownloadPanelData } from "@zhiqiranxyz/core/courses/downloads";
 import { useEffect, useState } from "react";
@@ -7,36 +10,118 @@ export function CourseReader({
   data,
   teacher = false,
   delivery,
+  deviceScope,
 }: {
   data: LearnerCourseDTO;
   teacher?: boolean;
   delivery?: DownloadPanelData;
+  deviceScope?: string;
 }) {
-  const [missingLink, setMissingLink] = useState(false);
+  const [missingLink, setMissingLink] = useState(false),
+    [slidesView, setSlidesView] = useState(false);
   useEffect(() => {
+    const allowed = [
+      ...data.nodes.map((n) => n.id),
+      ...data.lessons.flatMap((l) => l.blocks.map((b) => b.id)),
+      ...data.lessons.map((l) => "lesson-" + l.id),
+      ...(data.experience?.practices.flatMap((p) => [
+        p.id,
+        ...p.steps.map((s) => s.id),
+      ]) ?? []),
+      ...(data.experience?.projects.map((p) => p.id) ?? []),
+    ];
+    const key = deviceScope ? positionKey(deviceScope, "reading") : null;
     const check = () => {
       let id = "";
       try {
         id = decodeURIComponent(window.location.hash.slice(1));
       } catch {}
-      setMissingLink(!!id && !document.getElementById(id));
+      const valid =
+        !!id && allowed.includes(id) && !!document.getElementById(id);
+      setMissingLink(!!id && !valid);
+      if (valid && key) {
+        try {
+          writeLocator(localStorage, key, id);
+        } catch {}
+      }
+      if (valid)
+        document.getElementById(id)?.scrollIntoView?.({ block: "start" });
     };
+    if (!location.hash && key) {
+      try {
+        const saved = readLocator(localStorage, key, allowed);
+        if (saved)
+          history.replaceState(
+            history.state,
+            "",
+            "#" + encodeURIComponent(saved),
+          );
+      } catch {}
+    }
     check();
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
-  }, [data]);
+  }, [data, deviceScope, slidesView]);
+  const slides =
+    data.experience?.slides ??
+    data.lessons.flatMap((l) =>
+      l.blocks
+        .filter((b) => b.kind === "text")
+        .map((b) => ({
+          id: b.id,
+          blockId: b.id,
+          lessonId: l.id,
+          title: b.title,
+          markdown: b.markdown,
+        })),
+    );
+  if (slidesView && !teacher)
+    return (
+      <Presentation
+        data={{
+          surface: "learner",
+          subjectId: data.subject.id,
+          subjectTitle: data.subject.title,
+          classId: "",
+          classTitle: data.subject.title,
+          sessionId: "",
+          sessionTitle: "当前获准页面",
+          currentDigest: data.currentDigest ?? "",
+          slides,
+          deviceScope: deviceScope ?? "volatile",
+        }}
+        onReturn={() => {
+          let id = "";
+          try {
+            id = decodeURIComponent(location.hash.slice(1));
+          } catch {}
+          const b = slides.find((s) => s.id === id);
+          if (b)
+            history.replaceState(
+              history.state,
+              "",
+              "#" + encodeURIComponent(b.blockId),
+            );
+          setSlidesView(false);
+        }}
+      />
+    );
   const seen = new Set<string>();
   return (
-    <main>
+    <main className="course-reader">
       <h1>{data.subject.title}</h1>
       <p>
-        {teacher ? "教师当前内容" : "学员当前内容"} · 刷新后读取统一当前发布内容
+        {teacher ? "教师当前内容 · 讲义连续阅读" : "学员当前内容"} ·
+        刷新后读取统一当前发布内容
       </p>
       {data.subject.contentStatus === "synthetic" && (
         <p>合成测试课程，不是正式教材。</p>
       )}
       {missingLink && (
         <p role="status">原链接已隐藏或移除，请从当前可见目录重新定位。</p>
+      )}
+      {!teacher && (
+        <button onClick={() => setSlidesView(true)}>查看本课演示</button>
       )}
       <nav aria-label="当前课程目录">
         <ul>
@@ -58,6 +143,7 @@ export function CourseReader({
             </h2>
             {lesson && (
               <>
+                <span id={"lesson-" + lesson.id} />
                 {lesson.availability === "blocked" ? (
                   <p role="status">
                     必需输入或依赖当前不可用，暂不能进入本课节。
@@ -82,6 +168,9 @@ export function CourseReader({
           </article>
         );
       })}
+      {data.experience && (
+        <LearningWorkspace data={data.experience} scope={deviceScope} />
+      )}
       {delivery && (
         <DownloadPanel
           data={delivery}

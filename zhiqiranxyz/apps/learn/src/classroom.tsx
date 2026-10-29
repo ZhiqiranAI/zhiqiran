@@ -176,6 +176,21 @@ export function Classroom({
               >
                 确认开放当前初始清单
               </button>
+              {s.opened && (
+                <p>
+                  <a
+                    href={
+                      "/teach/classes/" +
+                      current.classId +
+                      "/sessions/" +
+                      s.id +
+                      "/presenter"
+                    }
+                  >
+                    打开教师个人演示与投屏
+                  </a>
+                </p>
+              )}
               <button
                 disabled={!s.opened}
                 onClick={() =>
@@ -351,6 +366,22 @@ export function SessionMaterialList({
         当前内容 {data.currentDigest}
         ；刷新时重新检查课程、成员、课次、发放及下载许可。
       </p>
+      {data.delivery && (
+        <p>
+          <a
+            href={
+              "/learn/courses/" +
+              data.subjectId +
+              "?" +
+              new URLSearchParams({
+                context: JSON.stringify(data.delivery.context),
+              })
+            }
+          >
+            阅读本课目录、实训与项目续作
+          </a>
+        </p>
+      )}
       {refresh && <button onClick={() => void update()}>刷新当前材料</button>}
       {data.materials.map((m) => (
         <section key={m.bindingId}>

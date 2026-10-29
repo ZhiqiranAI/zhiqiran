@@ -1,0 +1,32 @@
+{
+  "result": "PASS_LOCAL_VISUAL_REVIEW",
+  "reviewer": "Codex visual inspection",
+  "scope": "synthetic fixture only; no teaching or performance acceptance",
+  "screenshots": [
+    {
+      "file": "browser/presenter-1366.png",
+      "sha256": "b84e329efe126b44ff5397a2c562ee4a30cbf6c23e6a0848f98adcbc3ccd463f",
+      "result": "PASS_READABLE_NO_HORIZONTAL_CLIPPING"
+    },
+    {
+      "file": "browser/projection-1366.png",
+      "sha256": "92f3548ccb63641c731d21faf24f490a82d5742675f174238c03f59a926bd095",
+      "result": "PASS_READABLE_NO_HORIZONTAL_CLIPPING"
+    },
+    {
+      "file": "browser/projection-1920.png",
+      "sha256": "dafdec81a20ebd3483eb19c7a6e350eb22d23c33c8a5631a0148d31a1a8f2cdb",
+      "result": "PASS_READABLE_NO_HORIZONTAL_CLIPPING"
+    },
+    {
+      "file": "browser/lecture-1366.png",
+      "sha256": "edc2912bd6a1d77e3c1d11ccece791b4be311a16ad89543fdb79b3a5d0e4ba32",
+      "result": "PASS_READABLE_NO_HORIZONTAL_CLIPPING"
+    },
+    {
+      "file": "browser/learner-390.png",
+      "sha256": "49a0a5144163880da1a6aaf2053a70737a3d4b10781037dc7553c9a1523e0dc6",
+      "result": "PASS_READABLE_NO_HORIZONTAL_CLIPPING"
+    }
+  ]
+}

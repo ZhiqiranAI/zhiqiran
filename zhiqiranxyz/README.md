@@ -12,7 +12,7 @@
 - `@zhiqiranxyz/core`：基础模块包
 - `@zhiqiranxyz/www`：基于 TanStack Start 的前端应用入口
 
-`apps/learn`已完成L1-F02公共框架及L1-F03整包课程配置、审核发布、编排/依赖与当前内容；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，当前内容发布协议已受控实现，实际媒体及真实教材仍未开放。`apps/tool`（统一AI工具应用）尚未创建，提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。下一任务L1-F04-01，全部Gate仍NOT_RUN。
+`apps/learn`已完成L1-F02公共框架及L1-F03整包课程配置、审核发布、编排/依赖与当前内容；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，当前内容发布协议已受控实现，实际媒体及真实教材仍未开放。`apps/tool`（统一AI工具应用）尚未创建，提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。当前F01—F05及F06-01已受控DONE，F06 IN_PROGRESS，下一任务L1-F06-02；全部Gate仍NOT_RUN。01含讲义/独立投屏和实训续作，[证据](./docs/execution/learn/L1-F06-01/attempt-01/review.md)。
 
 常用命令：
 

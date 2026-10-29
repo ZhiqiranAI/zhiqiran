@@ -1,3 +1,4 @@
+import { buildExperience } from "./experience.server";
 import { visibleNodes } from "@zhiqiranxyz/core/courses/arrangement";
 import { createHash } from "node:crypto";
 import {
@@ -9,7 +10,11 @@ import {
 } from "@zhiqiranxyz/core/courses";
 import { cleanMarkdown } from "../content/safe-markdown";
 import type { Principal } from "./auth.server";
-import { DataError, type LearnDatabase } from "./platform/database.server";
+import {
+  DataError,
+  type LearnDatabase,
+  type SqlConnection,
+} from "./platform/database.server";
 import { type LearningContext } from "./access.server";
 
 export const digestCourse = (course: Course) =>
@@ -76,69 +81,95 @@ export async function currentCourse(
   context?: LearningContext,
   expectedDigest?: string,
 ): Promise<LearnerCourseDTO | TeacherCourseDTO> {
-  return db.withIdentity(principal, surface, async (c) => {
-    const row = await c.query<{
-      data: {
-        course: Course;
-        digest: string;
-        readiness: Record<string, boolean>;
-      } | null;
-    }>("SELECT public.learn_current_course_snapshot($1,$2::jsonb) AS data", [
-      subjectId,
-      JSON.stringify(context ?? {}),
-    ]);
-    if (!row.rows[0]?.data) throw new DataError("COURSE_NOT_FOUND");
-    const snapshot = row.rows[0].data;
-    if (expectedDigest && expectedDigest !== snapshot.digest)
-      throw new DataError("CONTENT_CHANGED");
-    const course = parseCourse(snapshot.course);
-    const nodes = visibleNodes(course, surface);
-    const lessons: LearnerCourseDTO["lessons"] = [];
-    for (const lesson of course.lessons.filter(
-      (l) =>
-        nodes.some((n) => n.lessonId === l.id) &&
-        (surface === "teacher" ||
-          l.blocks.some((b) => b.audience === "learner")),
-    )) {
-      const blocks: LearnerCourseDTO["lessons"][number]["blocks"] = [];
-      for (const block of lesson.blocks) {
-        if (surface === "learner" && block.audience !== "learner") continue;
-        const result = await c.query<{ data: { body?: string } | null }>(
-          "SELECT public.learn_read_course_block($1,$2::jsonb) AS data",
-          [block.id, JSON.stringify(context ?? {})],
-        );
-        const allowed = result.rows[0]?.data;
-        if (allowed)
-          blocks.push({
-            id: block.id,
-            title: block.title,
-            kind: block.kind,
-            markdown: cleanMarkdown(allowed.body ?? ""),
-          });
-      }
-      const ready = snapshot.readiness[lesson.id] !== false;
-      lessons.push({
-        id: lesson.id,
-        code: lesson.code,
-        title: lesson.title,
-        format: lesson.format,
-        blocks: ready ? blocks : [],
-        availability: !ready ? "blocked" : blocks.length ? "ready" : "not_open",
-      });
+  return db.withIdentity(principal, surface, (c) =>
+    currentCourseInTransaction(c, surface, subjectId, context, expectedDigest),
+  );
+}
+export async function currentCourseInTransaction(
+  c: SqlConnection,
+  surface: "learner" | "teacher" | "projection",
+  subjectId: string,
+  context?: unknown,
+  expectedDigest?: string,
+): Promise<LearnerCourseDTO | TeacherCourseDTO> {
+  const row = await c.query<{
+    data: {
+      course: Course;
+      digest: string;
+      readiness: Record<string, boolean>;
+    } | null;
+  }>("SELECT public.learn_current_course_snapshot($1,$2::jsonb) AS data", [
+    subjectId,
+    JSON.stringify(context ?? {}),
+  ]);
+  if (!row.rows[0]?.data) throw new DataError("COURSE_NOT_FOUND");
+  const snapshot = row.rows[0].data;
+  if (expectedDigest && expectedDigest !== snapshot.digest)
+    throw new DataError("CONTENT_CHANGED");
+  const course = parseCourse(snapshot.course);
+  const nodes = visibleNodes(
+    course,
+    surface === "teacher" ? "teacher" : "learner",
+  );
+  const lessons: LearnerCourseDTO["lessons"] = [];
+  for (const lesson of course.lessons.filter(
+    (l) =>
+      nodes.some((n) => n.lessonId === l.id) &&
+      (surface === "teacher" || l.blocks.some((b) => b.audience === "learner")),
+  )) {
+    const blocks: LearnerCourseDTO["lessons"][number]["blocks"] = [];
+    for (const block of lesson.blocks) {
+      if (surface !== "teacher" && block.audience !== "learner") continue;
+      const result = await c.query<{ data: { body?: string } | null }>(
+        "SELECT public.learn_read_course_block($1,$2::jsonb) AS data",
+        [block.id, JSON.stringify(context ?? {})],
+      );
+      const allowed = result.rows[0]?.data;
+      if (allowed)
+        blocks.push({
+          id: block.id,
+          title: block.title,
+          kind: block.kind,
+          markdown: cleanMarkdown(allowed.body ?? ""),
+        });
     }
-    // Allowlisted projection: no source paths, media keys, verification records,
-    // internal answers or teacher-only directory entries enter learner DTOs.
-    const filteredNodes = nodes.filter(
-      (n) => !n.lessonId || lessons.some((l) => l.id === n.lessonId),
+    const ready = snapshot.readiness[lesson.id] !== false;
+    lessons.push({
+      id: lesson.id,
+      code: lesson.code,
+      title: lesson.title,
+      format: lesson.format,
+      blocks: ready ? blocks : [],
+      availability: !ready ? "blocked" : blocks.length ? "ready" : "not_open",
+    });
+  }
+  // Allowlisted projection: no source paths, media keys, verification records,
+  // internal answers or teacher-only directory entries enter learner DTOs.
+  const filteredNodes = nodes.filter(
+    (n) => !n.lessonId || lessons.some((l) => l.id === n.lessonId),
+  );
+  const dto: LearnerCourseDTO = {
+    subject: course.subject,
+    currentDigest: snapshot.digest,
+    nodes: filteredNodes,
+    lessons,
+  };
+  if (course.experience && surface !== "projection") {
+    const allowed = (
+      await c.query<{
+        data: import("@zhiqiranxyz/core/courses/downloads").DownloadItem[];
+      }>("SELECT public.learn_download_index($1,$2::jsonb) data", [
+        subjectId,
+        JSON.stringify(context ?? {}),
+      ])
+    ).rows[0].data;
+    dto.experience = buildExperience(
+      course,
+      dto,
+      allowed.map((x) => x.assetId),
     );
-    const dto: LearnerCourseDTO = {
-      subject: course.subject,
-      currentDigest: snapshot.digest,
-      nodes: filteredNodes,
-      lessons,
-    };
-    return surface === "teacher" ? { ...dto, surface: "teacher" } : dto;
-  });
+  }
+  return surface === "teacher" ? { ...dto, surface: "teacher" } : dto;
 }
 
 export type ManagementIndex = {

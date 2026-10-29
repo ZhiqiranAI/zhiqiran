@@ -1,3 +1,4 @@
+import { presentation } from "./presentation.server";
 import { createDownloads } from "./downloads.server";
 import {
   deliveryObjects,
@@ -233,6 +234,12 @@ export function createRuntime(
       throw new DataError("COURSE_NOT_FOUND");
     return {
       ...data,
+      deviceScope: JSON.stringify([
+        principal.userId,
+        surface,
+        subjectId,
+        context ?? {},
+      ]),
       delivery: {
         items: await downloads.index(
           principal,
@@ -245,6 +252,19 @@ export function createRuntime(
         csrfToken: csrfToken(principal.sessionId, config),
       },
     };
+  }
+  async function presentationView(
+    request: Request,
+    surface: "presenter" | "projection",
+    classId: string,
+    sessionId: string,
+  ) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return presentation(await database(), principal, surface, {
+      classId,
+      sessionId,
+    });
   }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
@@ -273,6 +293,21 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      const presentationPath = path.match(
+        /^\/api\/(presenter|projection)\/classes\/([a-zA-Z0-9._-]+)\/sessions\/([a-zA-Z0-9._-]+)$/,
+      );
+      if (presentationPath && request.method === "GET") {
+        if (new URL(request.url).search)
+          throw new DataError("INVALID_PRESENTATION");
+        return json(
+          await presentationView(
+            request,
+            presentationPath[1] as "presenter" | "projection",
+            presentationPath[2],
+            presentationPath[3],
+          ),
+        );
+      }
       const filePath = path.match(
         /^\/api\/(learner|teacher)\/assets\/([a-zA-Z0-9._-]+)\/download$/,
       );
@@ -694,6 +729,7 @@ export function createRuntime(
                     ? 404
                     : [
                           "INVALID_FILE_REVIEW",
+                          "INVALID_PRESENTATION",
                           "INVALID_DOWNLOAD",
                           "INVALID_PACKAGE",
                           "INVALID_CLASSROOM",
@@ -735,6 +771,7 @@ export function createRuntime(
     materials,
     authority,
     fileReviewManagement,
+    presentationView,
   };
 }
 // Explicit singleton for the local fixture authority, not a business store.

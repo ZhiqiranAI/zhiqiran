@@ -39,7 +39,8 @@ export type Surface =
   | "teacher"
   | "management"
   | "reviewer"
-  | "operator";
+  | "operator"
+  | "projection";
 export function createDatabase(driver: TransactionDriver) {
   return {
     async transaction<T>(

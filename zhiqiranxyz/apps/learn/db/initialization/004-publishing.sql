@@ -399,7 +399,7 @@ CREATE FUNCTION public.learn_read_current_course(p_subject text,p_context jsonb)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 BEGIN
  IF EXISTS(SELECT 1 FROM public.learn_course_publications WHERE subject_id=p_subject AND site_state='trial') AND NOT EXISTS(
- SELECT 1 FROM public.learn_subject_grants WHERE user_id=current_setting('learn.actor_id',true) AND subject_id=p_subject AND surface=current_setting('learn.surface',true) AND capability='trial_access' AND NOT revoked AND expires_at>statement_timestamp()) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
+ SELECT 1 FROM public.learn_subject_grants WHERE user_id=current_setting('learn.actor_id',true) AND subject_id=p_subject AND surface=CASE WHEN current_setting('learn.surface',true)='projection' THEN 'teacher' ELSE current_setting('learn.surface',true) END AND capability='trial_access' AND NOT revoked AND expires_at>statement_timestamp()) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  RETURN public.learn_read_current_course_base(p_subject,p_context);
 END $$;
 DO $$ DECLARE name text; f record; BEGIN

@@ -48,7 +48,11 @@ import { Route as ApiTeacherAssetsAssetIdDownloadRouteImport } from './routes/ap
 import { Route as ApiTeacherClassesClassIdClassroomRouteImport } from './routes/api.teacher.classes.$classId.classroom'
 import { Route as ApiTeacherPackagesJobIdDownloadRouteImport } from './routes/api.teacher.packages.$jobId.download'
 import { Route as LearnClassesClassIdSessionsSessionIdRouteImport } from './routes/learn.classes.$classId.sessions.$sessionId'
+import { Route as PresentClassesClassIdSessionsSessionIdRouteImport } from './routes/present.classes.$classId.sessions.$sessionId'
 import { Route as ApiLearnerClassesClassIdSessionsSessionIdRouteImport } from './routes/api.learner.classes.$classId.sessions.$sessionId'
+import { Route as ApiPresenterClassesClassIdSessionsSessionIdRouteImport } from './routes/api.presenter.classes.$classId.sessions.$sessionId'
+import { Route as ApiProjectionClassesClassIdSessionsSessionIdRouteImport } from './routes/api.projection.classes.$classId.sessions.$sessionId'
+import { Route as TeachClassesClassIdSessionsSessionIdPresenterRouteImport } from './routes/teach.classes.$classId_.sessions.$sessionId.presenter'
 import { Route as ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews.$reviewId.pages.$page'
 
 const IndexRoute = IndexRouteImport.update({
@@ -259,11 +263,35 @@ const LearnClassesClassIdSessionsSessionIdRoute =
     path: '/learn/classes/$classId/sessions/$sessionId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PresentClassesClassIdSessionsSessionIdRoute =
+  PresentClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/present/classes/$classId/sessions/$sessionId',
+    path: '/present/classes/$classId/sessions/$sessionId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiLearnerClassesClassIdSessionsSessionIdRoute =
   ApiLearnerClassesClassIdSessionsSessionIdRouteImport.update({
     id: '/$classId/sessions/$sessionId',
     path: '/$classId/sessions/$sessionId',
     getParentRoute: () => ApiLearnerClassesRoute,
+  } as any)
+const ApiPresenterClassesClassIdSessionsSessionIdRoute =
+  ApiPresenterClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/api/presenter/classes/$classId/sessions/$sessionId',
+    path: '/api/presenter/classes/$classId/sessions/$sessionId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiProjectionClassesClassIdSessionsSessionIdRoute =
+  ApiProjectionClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/api/projection/classes/$classId/sessions/$sessionId',
+    path: '/api/projection/classes/$classId/sessions/$sessionId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeachClassesClassIdSessionsSessionIdPresenterRoute =
+  TeachClassesClassIdSessionsSessionIdPresenterRouteImport.update({
+    id: '/teach/classes/$classId_/sessions/$sessionId/presenter',
+    path: '/teach/classes/$classId/sessions/$sessionId/presenter',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute =
   ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport.update({
@@ -312,7 +340,11 @@ export interface FileRoutesByFullPath {
   '/api/teacher/classes/$classId/classroom': typeof ApiTeacherClassesClassIdClassroomRoute
   '/api/teacher/packages/$jobId/download': typeof ApiTeacherPackagesJobIdDownloadRoute
   '/learn/classes/$classId/sessions/$sessionId': typeof LearnClassesClassIdSessionsSessionIdRoute
+  '/present/classes/$classId/sessions/$sessionId': typeof PresentClassesClassIdSessionsSessionIdRoute
   '/api/learner/classes/$classId/sessions/$sessionId': typeof ApiLearnerClassesClassIdSessionsSessionIdRoute
+  '/api/presenter/classes/$classId/sessions/$sessionId': typeof ApiPresenterClassesClassIdSessionsSessionIdRoute
+  '/api/projection/classes/$classId/sessions/$sessionId': typeof ApiProjectionClassesClassIdSessionsSessionIdRoute
+  '/teach/classes/$classId/sessions/$sessionId/presenter': typeof TeachClassesClassIdSessionsSessionIdPresenterRoute
   '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRoutesByTo {
@@ -355,7 +387,11 @@ export interface FileRoutesByTo {
   '/api/teacher/classes/$classId/classroom': typeof ApiTeacherClassesClassIdClassroomRoute
   '/api/teacher/packages/$jobId/download': typeof ApiTeacherPackagesJobIdDownloadRoute
   '/learn/classes/$classId/sessions/$sessionId': typeof LearnClassesClassIdSessionsSessionIdRoute
+  '/present/classes/$classId/sessions/$sessionId': typeof PresentClassesClassIdSessionsSessionIdRoute
   '/api/learner/classes/$classId/sessions/$sessionId': typeof ApiLearnerClassesClassIdSessionsSessionIdRoute
+  '/api/presenter/classes/$classId/sessions/$sessionId': typeof ApiPresenterClassesClassIdSessionsSessionIdRoute
+  '/api/projection/classes/$classId/sessions/$sessionId': typeof ApiProjectionClassesClassIdSessionsSessionIdRoute
+  '/teach/classes/$classId/sessions/$sessionId/presenter': typeof TeachClassesClassIdSessionsSessionIdPresenterRoute
   '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRoutesById {
@@ -399,7 +435,11 @@ export interface FileRoutesById {
   '/api/teacher/classes/$classId/classroom': typeof ApiTeacherClassesClassIdClassroomRoute
   '/api/teacher/packages/$jobId/download': typeof ApiTeacherPackagesJobIdDownloadRoute
   '/learn/classes/$classId/sessions/$sessionId': typeof LearnClassesClassIdSessionsSessionIdRoute
+  '/present/classes/$classId/sessions/$sessionId': typeof PresentClassesClassIdSessionsSessionIdRoute
   '/api/learner/classes/$classId/sessions/$sessionId': typeof ApiLearnerClassesClassIdSessionsSessionIdRoute
+  '/api/presenter/classes/$classId/sessions/$sessionId': typeof ApiPresenterClassesClassIdSessionsSessionIdRoute
+  '/api/projection/classes/$classId/sessions/$sessionId': typeof ApiProjectionClassesClassIdSessionsSessionIdRoute
+  '/teach/classes/$classId_/sessions/$sessionId/presenter': typeof TeachClassesClassIdSessionsSessionIdPresenterRoute
   '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRouteTypes {
@@ -444,7 +484,11 @@ export interface FileRouteTypes {
     | '/api/teacher/classes/$classId/classroom'
     | '/api/teacher/packages/$jobId/download'
     | '/learn/classes/$classId/sessions/$sessionId'
+    | '/present/classes/$classId/sessions/$sessionId'
     | '/api/learner/classes/$classId/sessions/$sessionId'
+    | '/api/presenter/classes/$classId/sessions/$sessionId'
+    | '/api/projection/classes/$classId/sessions/$sessionId'
+    | '/teach/classes/$classId/sessions/$sessionId/presenter'
     | '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -487,7 +531,11 @@ export interface FileRouteTypes {
     | '/api/teacher/classes/$classId/classroom'
     | '/api/teacher/packages/$jobId/download'
     | '/learn/classes/$classId/sessions/$sessionId'
+    | '/present/classes/$classId/sessions/$sessionId'
     | '/api/learner/classes/$classId/sessions/$sessionId'
+    | '/api/presenter/classes/$classId/sessions/$sessionId'
+    | '/api/projection/classes/$classId/sessions/$sessionId'
+    | '/teach/classes/$classId/sessions/$sessionId/presenter'
     | '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
   id:
     | '__root__'
@@ -530,7 +578,11 @@ export interface FileRouteTypes {
     | '/api/teacher/classes/$classId/classroom'
     | '/api/teacher/packages/$jobId/download'
     | '/learn/classes/$classId/sessions/$sessionId'
+    | '/present/classes/$classId/sessions/$sessionId'
     | '/api/learner/classes/$classId/sessions/$sessionId'
+    | '/api/presenter/classes/$classId/sessions/$sessionId'
+    | '/api/projection/classes/$classId/sessions/$sessionId'
+    | '/teach/classes/$classId_/sessions/$sessionId/presenter'
     | '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
   fileRoutesById: FileRoutesById
 }
@@ -565,6 +617,10 @@ export interface RootRouteChildren {
   ApiLearnerAssetsAssetIdDownloadRoute: typeof ApiLearnerAssetsAssetIdDownloadRoute
   ApiTeacherAssetsAssetIdDownloadRoute: typeof ApiTeacherAssetsAssetIdDownloadRoute
   LearnClassesClassIdSessionsSessionIdRoute: typeof LearnClassesClassIdSessionsSessionIdRoute
+  PresentClassesClassIdSessionsSessionIdRoute: typeof PresentClassesClassIdSessionsSessionIdRoute
+  ApiPresenterClassesClassIdSessionsSessionIdRoute: typeof ApiPresenterClassesClassIdSessionsSessionIdRoute
+  ApiProjectionClassesClassIdSessionsSessionIdRoute: typeof ApiProjectionClassesClassIdSessionsSessionIdRoute
+  TeachClassesClassIdSessionsSessionIdPresenterRoute: typeof TeachClassesClassIdSessionsSessionIdPresenterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -842,12 +898,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnClassesClassIdSessionsSessionIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/present/classes/$classId/sessions/$sessionId': {
+      id: '/present/classes/$classId/sessions/$sessionId'
+      path: '/present/classes/$classId/sessions/$sessionId'
+      fullPath: '/present/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof PresentClassesClassIdSessionsSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/learner/classes/$classId/sessions/$sessionId': {
       id: '/api/learner/classes/$classId/sessions/$sessionId'
       path: '/$classId/sessions/$sessionId'
       fullPath: '/api/learner/classes/$classId/sessions/$sessionId'
       preLoaderRoute: typeof ApiLearnerClassesClassIdSessionsSessionIdRouteImport
       parentRoute: typeof ApiLearnerClassesRoute
+    }
+    '/api/presenter/classes/$classId/sessions/$sessionId': {
+      id: '/api/presenter/classes/$classId/sessions/$sessionId'
+      path: '/api/presenter/classes/$classId/sessions/$sessionId'
+      fullPath: '/api/presenter/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof ApiPresenterClassesClassIdSessionsSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/projection/classes/$classId/sessions/$sessionId': {
+      id: '/api/projection/classes/$classId/sessions/$sessionId'
+      path: '/api/projection/classes/$classId/sessions/$sessionId'
+      fullPath: '/api/projection/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof ApiProjectionClassesClassIdSessionsSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teach/classes/$classId_/sessions/$sessionId/presenter': {
+      id: '/teach/classes/$classId_/sessions/$sessionId/presenter'
+      path: '/teach/classes/$classId/sessions/$sessionId/presenter'
+      fullPath: '/teach/classes/$classId/sessions/$sessionId/presenter'
+      preLoaderRoute: typeof TeachClassesClassIdSessionsSessionIdPresenterRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': {
       id: '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
@@ -1013,6 +1097,14 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTeacherAssetsAssetIdDownloadRoute: ApiTeacherAssetsAssetIdDownloadRoute,
   LearnClassesClassIdSessionsSessionIdRoute:
     LearnClassesClassIdSessionsSessionIdRoute,
+  PresentClassesClassIdSessionsSessionIdRoute:
+    PresentClassesClassIdSessionsSessionIdRoute,
+  ApiPresenterClassesClassIdSessionsSessionIdRoute:
+    ApiPresenterClassesClassIdSessionsSessionIdRoute,
+  ApiProjectionClassesClassIdSessionsSessionIdRoute:
+    ApiProjectionClassesClassIdSessionsSessionIdRoute,
+  TeachClassesClassIdSessionsSessionIdPresenterRoute:
+    TeachClassesClassIdSessionsSessionIdPresenterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -155,7 +155,7 @@ DECLARE actor text:=current_setting('learn.actor_id',true); surf text:=current_s
  item public.learn_content_items; goal public.learn_goals; b public.learn_access_bindings; e public.learn_enrollments;
  s public.learn_sessions; allowed boolean:=false; ctxkind text:=p_context->>'kind';
 BEGIN
- IF actor IS NULL OR actor='' OR surf IS NULL OR surf NOT IN ('learner','teacher','management') OR
+ IF actor IS NULL OR actor='' OR surf IS NULL OR surf NOT IN ('learner','teacher','management','projection') OR
     NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=actor AND active) THEN
   RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  IF jsonb_typeof(p_context) IS DISTINCT FROM 'object' OR p_kind IS NULL OR p_id IS NULL OR p_action IS NULL OR p_action NOT IN ('read','play','preview','download','export') THEN
@@ -174,7 +174,7 @@ BEGIN
   SELECT * INTO item FROM public.learn_content_items WHERE id=p_id AND NOT deleted;
   IF NOT FOUND OR item.site_state NOT IN ('published','trial') THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
   subject:=item.subject_id; classification:=item.classification; body:=item.body; digest:=item.body_digest;
-  IF item.site_state='trial' AND NOT EXISTS(SELECT 1 FROM public.learn_subject_grants g WHERE g.user_id=actor AND g.subject_id=subject AND g.surface=surf AND g.capability='trial_access' AND NOT g.revoked AND g.expires_at>statement_timestamp()) THEN
+  IF item.site_state='trial' AND NOT EXISTS(SELECT 1 FROM public.learn_subject_grants g WHERE g.user_id=actor AND g.subject_id=subject AND g.surface=CASE WHEN surf='projection' THEN 'teacher' ELSE surf END AND g.capability='trial_access' AND NOT g.revoked AND g.expires_at>statement_timestamp()) THEN
    RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  ELSIF p_kind='object' THEN
   SELECT * INTO asset FROM public.learn_assets WHERE id=p_id;
@@ -191,7 +191,7 @@ BEGIN
   IF p_action NOT IN ('download','preview','play') OR (p_action='preview' AND (NOT asset.preview_ready OR asset.mime NOT IN ('image/png','image/jpeg','text/html'))) OR (p_action='play' AND NOT asset.play_ready) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  ELSE RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
 
- IF (classification='teacher' AND surf='learner') OR p_action='export' THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
+ IF (classification='teacher' AND surf IN('learner','projection')) OR p_action='export' THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  FOR b IN SELECT * FROM public.learn_access_bindings WHERE subject_id=subject AND site_state='published' AND
     ((p_kind='content' AND content_id=p_id) OR (p_kind='object' AND asset_id=p_id)) AND purpose=p_action AND (NOT p_context?'bindingId' OR id=p_context->>'bindingId')
  LOOP
@@ -201,7 +201,10 @@ BEGIN
     UNION ALL SELECT n.*,p.seen||n.id,n.id=ANY(p.seen) FROM public.learn_nodes n JOIN path p ON p.parent_id=n.id WHERE NOT p.cycle
    ) SELECT 1 FROM path HAVING bool_and(NOT hidden AND NOT cycle) AND bool_or(parent_id IS NULL)) THEN CONTINUE; END IF;
   allowed:=false;
-  IF surf IN ('teacher','management') THEN
+  IF surf='projection' THEN
+   allowed:=b.access_scope='learner_delivery' AND b.audience='learner' AND b.delivery_mode='offline_cohort' AND ctxkind='cohort' AND
+    EXISTS(SELECT 1 FROM public.learn_sessions s0 JOIN public.learn_classes c ON c.id=s0.class_id WHERE s0.id=p_context->>'teachingSessionId' AND s0.class_id=p_context->>'classId' AND s0.subject_id=subject AND s0.lesson_id=b.lesson_id AND s0.offering_id=b.offering_id AND s0.opened AND public.learn_class_teacher_allowed(c.id,actor)) AND public.learn_delivery_binding_allowed(b.id,p_context);
+  ELSIF surf IN ('teacher','management') THEN
    -- Management preview never confers teaching download; no learner enrollment required.
    allowed:=b.access_scope='course_role' AND b.audience=surf AND
     ((surf='teacher' AND p_action IN ('read','download','play')) OR (surf='management' AND p_action='preview')) AND

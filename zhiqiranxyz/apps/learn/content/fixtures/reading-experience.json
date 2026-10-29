@@ -1,0 +1,120 @@
+{
+  "extraBlock": {
+    "id": "sample-inquiry.lesson-1.demo-2",
+    "title": "核对与保存",
+    "kind": "text",
+    "audience": "learner",
+    "release": "lesson",
+    "source": {
+      "ref": "synthetic/reading-demo-2.md",
+      "kind": "learner_authored"
+    },
+    "markdown": "# 核对与保存\n\n逐项核对来源，再保存到既有工作文件。\n\nSECOND_PUBLIC_SLIDE"
+  },
+  "experience": {
+    "slides": [
+      {
+        "id": "sample-inquiry.slide-1",
+        "blockId": "sample-inquiry.lesson-1.intro",
+        "notesBlockId": "sample-inquiry.lesson-1.teacher"
+      },
+      {
+        "id": "sample-inquiry.slide-2",
+        "blockId": "sample-inquiry.lesson-1.demo-2",
+        "notesBlockId": "sample-inquiry.lesson-1.answer"
+      },
+      {
+        "id": "sample-inquiry.slide-staged",
+        "blockId": "sample-inquiry.lesson-1.staged",
+        "notesBlockId": "sample-inquiry.lesson-1.teacher"
+      }
+    ],
+    "practices": [
+      {
+        "id": "sample-inquiry.practice-1",
+        "blockId": "sample-inquiry.lesson-1.intro",
+        "taskCode": "T01",
+        "dayScope": "本日只核对当前输入并保留证据。",
+        "resumeFrom": "从本地已有 F03 记录继续。",
+        "keepForNext": "保留同一工作文件、原始输入和引用。",
+        "steps": [
+          {
+            "id": "sample-inquiry.step-1",
+            "title": "核对本次输入",
+            "input": "当前获准原始输入 publish-input；先确认适用教学日。",
+            "action": "在实际工具中逐项核对，不以网站示范替代自己的操作。",
+            "expected": "得到可复核的资料核对结果。",
+            "check": "人工检查每条结论是否指向原始资料。",
+            "failure": "缺少来源时停止推断，补齐资料后再试。",
+            "save": "更新本地已有 F03 工作文件，保留资料来源。",
+            "prompt": "前提：已获得本课当前资料。仅依据 publish-input 逐项核对结论，缺失证据请标明，不虚构引用。",
+            "tool": {
+              "label": "合成实际工具入口",
+              "url": "https://tools.example.invalid/editor"
+            },
+            "requiredAssets": ["publish-input"]
+          },
+          {
+            "id": "sample-inquiry.step-blocked",
+            "title": "待材料的后续步骤",
+            "input": "当前获准原始输入 publish-input；先确认适用教学日。",
+            "action": "BLOCKED_STEP_ACTION_SENTINEL",
+            "expected": "得到可复核的资料核对结果。",
+            "check": "人工检查每条结论是否指向原始资料。",
+            "failure": "缺少来源时停止推断，补齐资料后再试。",
+            "save": "更新本地已有 F03 工作文件，保留资料来源。",
+            "prompt": "BLOCKED_PROMPT_SENTINEL",
+            "tool": {
+              "label": "合成实际工具入口",
+              "url": "https://tools.example.invalid/editor"
+            },
+            "requiredAssets": ["unreleased-input"]
+          }
+        ]
+      },
+      {
+        "id": "sample-inquiry.practice-staged",
+        "blockId": "sample-inquiry.lesson-1.staged",
+        "taskCode": "T01-后续",
+        "dayScope": "阶段发放后再继续。",
+        "resumeFrom": "复用 T01 工作文件。",
+        "keepForNext": "保留修改依据。",
+        "steps": [
+          {
+            "id": "sample-inquiry.step-staged",
+            "title": "阶段核对",
+            "input": "当前获准原始输入 publish-input；先确认适用教学日。",
+            "action": "在实际工具中逐项核对，不以网站示范替代自己的操作。",
+            "expected": "得到可复核的资料核对结果。",
+            "check": "人工检查每条结论是否指向原始资料。",
+            "failure": "缺少来源时停止推断，补齐资料后再试。",
+            "save": "更新本地已有 F03 工作文件，保留资料来源。",
+            "prompt": "STAGED_PRACTICE_SENTINEL",
+            "tool": {
+              "label": "合成实际工具入口",
+              "url": "https://tools.example.invalid/editor"
+            },
+            "requiredAssets": []
+          }
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "sample-inquiry.project-1",
+        "blockId": "sample-inquiry.lesson-1.intro",
+        "code": "C01",
+        "title": "资料核对续作",
+        "requirement": "围绕同一项目逐日补充可复核证据。",
+        "relatedLessonIds": ["sample-inquiry.lesson-1"],
+        "practiceIds": [
+          "sample-inquiry.practice-1",
+          "sample-inquiry.practice-staged"
+        ],
+        "continueFrom": "打开已有 F03 工作文件，从 T01 核对步骤继续。",
+        "keepFiles": "沿用当前原始输入与已有成果，不另建重复表。",
+        "updateRecord": "在既有 F03 记录追加变更原因和资料引用。"
+      }
+    ]
+  }
+}

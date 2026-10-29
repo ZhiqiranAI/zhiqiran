@@ -12,6 +12,37 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F06-01": {
+      files: [
+        "tests/reading.test.ts",
+        "tests/ui/reading.test.tsx",
+        "tests/courses.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0601-LECTURE",
+        "F0601-PROJECTION",
+        "F0601-RELEASE",
+        "F0601-PRACTICE",
+        "F0601-CURRENT",
+        "F0601-REQUIRED",
+        "F0601-REVOKE",
+        "F0601-CONFIG",
+        "F0601-API",
+        "F0601-KEYBOARD",
+        "F0601-WINDOW",
+        "F0601-POSITION",
+        "F0601-CLOCK",
+        "F0601-SELF",
+        "F0601-FOCUS",
+        "F0601-READER",
+        "F0601-HTTP",
+        "F0601-BROWSER",
+      ],
+      releaseScope:
+        "L1-teacher-reading-dual-window-projection-practice-continuation",
+      publicConsumer: true,
+    },
     "L1-F05-03": {
       files: [
         "tests/file-lifecycle.test.ts",

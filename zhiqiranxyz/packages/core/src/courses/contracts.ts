@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { experienceSchema, type ExperienceDTO } from "./experience";
 
 const id = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/);
 const text = z.string().trim().min(1).max(2000);
@@ -16,6 +17,7 @@ const unit = z.strictObject({
 export const courseSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
+    experience: experienceSchema.optional(),
     subject: z.strictObject({
       id,
       title: text,
@@ -136,6 +138,52 @@ export const courseSchema = z
           });
       }
     }
+    if (course.experience) {
+      const blocks = new Map(
+        course.lessons.flatMap((l) => l.blocks.map((b) => [b.id, b] as const)),
+      );
+      const learner = (value: string) => {
+        if (blocks.get(value)?.audience !== "learner")
+          ctx.addIssue({
+            code: "custom",
+            message: "Experience requires an independent learner block",
+          });
+      };
+      for (const slide of course.experience.slides) {
+        claim(slide.id);
+        learner(slide.blockId);
+        if (
+          slide.notesBlockId &&
+          !["teacher", "internal_answer"].includes(
+            blocks.get(slide.notesBlockId)?.audience ?? "",
+          )
+        )
+          ctx.addIssue({
+            code: "custom",
+            message: "Notes require a private source block",
+          });
+      }
+      for (const practice of course.experience.practices) {
+        claim(practice.id);
+        learner(practice.blockId);
+        for (const step of practice.steps) claim(step.id);
+      }
+      const practiceIds = new Set(course.experience.practices.map((p) => p.id));
+      for (const project of course.experience.projects) {
+        claim(project.id);
+        learner(project.blockId);
+        if (
+          project.relatedLessonIds.some(
+            (id) => !course.lessons.some((l) => l.id === id),
+          ) ||
+          project.practiceIds.some((id) => !practiceIds.has(id))
+        )
+          ctx.addIssue({
+            code: "custom",
+            message: "Missing project continuation reference",
+          });
+      }
+    }
     const nodes = new Map(course.nodes.map((node) => [node.id, node]));
     const lessons = new Set(course.lessons.map((lesson) => lesson.id));
     for (const node of course.nodes) {
@@ -169,6 +217,7 @@ export type ReadableBlock = Pick<
 export type LearnerCourseDTO = {
   subject: Course["subject"];
   currentDigest?: string;
+  experience?: ExperienceDTO;
   nodes: Course["nodes"];
   lessons: {
     id: string;

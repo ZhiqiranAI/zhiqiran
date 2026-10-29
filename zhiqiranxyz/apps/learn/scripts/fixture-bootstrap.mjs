@@ -166,6 +166,22 @@ globalThis.__learnFixtureDriver = async () => {
           "utf8",
         ),
       );
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regprocedure('public.learn_projection_scope(text,text)') name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL(
+            "../db/initialization/012-classroom-reading.sql",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
     const close = async () => {
       await pg.close();
       process.exit(0);

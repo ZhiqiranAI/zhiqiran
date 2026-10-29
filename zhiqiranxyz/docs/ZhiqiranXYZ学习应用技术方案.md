@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.13｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.14｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.17](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F05整包受控DONE，下一项F06-01；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.18](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F05整包及F06-01受控DONE，F06 IN_PROGRESS，下一项F06-02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -865,3 +865,18 @@ macOS本机使用强制sandbox-exec：全部network拒绝（包含元数据通�
 Linux转换代码只调用固定Poppler/LibreOffice二进制，在固定本地镜像摘要、pull=never、network=none、read-only、cap-drop=ALL、no-new-privileges、非root UID、memory/swap768MiB、pids12、CPU/ulimit及限定/job/tmp挂载下运行，命令后强制清理容器，不挂DB配置、对象凭据或Docker socket到转换容器。镜像定义Converter.Dockerfile无应用/数据库/OSS SDK，仅解析器/字体；实际构建须I输入审核过的基础镜像并固定产物摘要。本机没有容器运行时，以上只做配置断言；OCI运行、镜像质量/内核边界和SAE兼容执行端仍NOT_RUN。现有Web/Worker镜像没有因此自动具备容器执行条件；I若无法配置符合现有SAE架构的受控执行端，保持阻断并复核适配，不能无隔离回退或自行增加云服务。
 
 build同时输出.output/package-worker/index.mjs、preview.mjs、collector.mjs；各自production-*.mjs先做real配置校验再加载，collector额外要求LEARN_COLLECTOR_ENABLED=true。三服务分别注入专用SQL与对象身份，转换子进程不继承。独立复制产物后已验证三入口拒绝fixture，未启动real、构建镜像或部署。空库完整001—011→permissions；001/004/005/009对象检查也更新，旧fixture兼容性拒绝保留数据，不仅追加011沿用旧函数。真实已有库前向兼容/角色/RDS锁与云传输留I；F03旧固定审批不追认为实际图片审阅；性能/恢复/教学留P，推送/发布留RELEASE。
+
+
+## L1-F06-01实施补充：阅读、双窗口与实训续作
+
+2026-10-30，[01回执](./execution/learn/L1-F06-01/attempt-01/review.md)：246/246本地测试、38组HTTP/Chromium、受影响www21测试及双应用构建通过。仅01 DONE，F06 IN_PROGRESS；PDF/Word/角色备用包与完整断网复核分别留02/03。9个Gate NOT_RUN。
+
+教师从班级已开放课次进入`/teach/classes/:classId/sessions/:sessionId/presenter`，个人窗口展示当前页、仅获准教师备注、下一学员页及计时，可定位到当前教师连续讲义。独立`/present/classes/:classId/sessions/:sessionId`投屏窗口以noopener/noreferrer打开，页面无公共页头/页脚或教师备注；各自按稳定页ID独立翻页，无跨窗口强制同步。Arrow/Home/End/PageUp/PageDown/Space支持键盘，表单/链接编辑时忽略；16:9投屏及Fullscreen API，进入全屏后焦点归画布，失败明确提示但仍可翻页。没有通过翻页/计时推导完成或发放。
+
+固定API的presenter/projection角色不取URL role，中央会话及同事务SQL按当前授课权、班级/课次/科目、开放状态、学员受众/阶段/依赖逐块过滤。projection是内部授权surface，不创建学员enrollment或授予下载；试用仅匹配教师本人真实试用许可。教师原件分类和私有源依赖仍拒绝。投屏DTO仅学员独立正文及稳定标识，私有notes只在presenter的当前教师权限下追加；SSR/API private no-store。012只新增只读scope函数，Web仅具名执行权限；001/003/004/005同步projection语义，旧库不能只补012沿用旧鉴权。空库独立初始化001—012再permissions；已有真实数据前向SQL与角色/竞争验证留I，不由Web执行。
+
+课程experience为经既有草稿/审核/发布的结构化配置：slides引用学员正文，notes引用教师/内部块，practices/projects挂独立学员块。错误跨角色/未知引用及不安全工具URL拒绝。学员目录由本人当前课程DTO产生；必需输入不可下载时只回步骤标题与阻断原因，不回操作/提示词/工具。获准步骤包含输入、操作、预期结果、人工检查点、失败处理、成果保存；复制保留当前输入及必要条件。项目只关联当前可见教学日/实训，继续使用既有F03记录/本地文件或既有交付渠道，不另建重复成果收集表。
+
+设备存储按账号/角色/科目/班级/课次分区，只保存稳定位置、自查内容摘要及数字计时，不保存课程正文、提示词、权限或服务凭据；不是跨设备学习进度。步骤内容变化使旧自查失效，已隐藏位置不恢复正文；个人自查不是成绩或任务完成。外部工具noopener链接切走前记位置，返回focus/visibility/pageshow时清旧视图并重验中央授权后回位；失权保持关闭，两个仍可见窗口无需强制互相清空。已获准呈现/下载的内容不能声称可从用户设备远程撤回。
+
+真实Chrome/Edge当前与上一版本、Safari/投影设备、真实教材/课堂及容量性能仍交I/P。浏览器功能证据仅本机Chromium合成课，工具由路由拦截为本地替身，零外部服务调用；未测翻页耗时、并发或实际教学质量，不提前签发AC整体验收或Gate。

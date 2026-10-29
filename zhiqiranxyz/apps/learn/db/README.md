@@ -76,3 +76,6 @@ learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当�
 引用写入/退役/收集先写reference_epochs并锁对象；在REPEATABLE READ下并发新引用导致序列化冲突而非漏见，冻结后asset/binding/draft/current/依赖新引用拒绝。全科目保守检查逻辑ID/源依赖/作业，隐藏不等于可删；退役对象默认进入候选，collector只可next/prepare/finish，物理删成功才标deleted并记录service审计，失败保留ticket/frozen可重试。ZIP输出提前按确切job/generation登记并隔离1天，活跃租约保护，旧worker不能复活已删输出。
 
 conversion角色只有claim/read/finish/fail四个租约函数（15分钟窗口、120秒租约、最多3次/单槽），Web只准备待转换记录和明确刷新。旧可选preview publisher权限只作受信注入端口兼容，生产常驻端使用专用conversion角色，不把其SQL/对象配置传入解析子进程。新表全RLS/PUBLIC撤权；Web/普通ZIP Worker无共享/退休/回收/转换登记权。实际PGlite权限与目录重开已验证，不代表RDS多连接竞争/重试或生产身份部署。空库完整001—011及permissions；真实已有库另备前向SQL，Web/Push不DDL，旧fixture不自动升级/清库。
+
+
+012（F06-01）新增只读 `learn_projection_scope(class,session)`，Web具名执行，无新表/权益/发放写入。内部projection用当前class_teacher与确切开放课次，按learner_delivery、阶段、来源及必需输入过滤，不直接投出教师原件；trial匹配真实teacher许可，不插伪学员。presenter在同一快照切事务局部teacher追加获准备注。001/003/004/005同步修改，空库完整001—012再permissions；已有库独立前向SQL/角色验收，不能只补012或重跑清库。旧fixture缺projection定义时FIXTURE_SCHEMA_OUTDATED，保留目录。零学员教师/撤权/必需输入/阶段及读取无新增权益事件审批的本地测试通过，真实RDS仍NOT_RUN。

@@ -4,6 +4,7 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
+  useRouterState,
 } from "@tanstack/react-router";
 import css from "../styles.css?url";
 export const Route = createRootRoute({
@@ -26,18 +27,7 @@ export const Route = createRootRoute({
       </body>
     </html>
   ),
-  component: () => (
-    <>
-      <header>
-        <a href="/">知其然 · 学习</a>
-        <nav>
-          <a href="/workspace">我的工作台</a>
-        </nav>
-      </header>
-      <Outlet />
-      <footer>学习应用建设中 · 当前不开放课程内容</footer>
-    </>
-  ),
+  component: AppLayout,
   notFoundComponent: () => (
     <main>
       <h1>页面不存在</h1>
@@ -52,3 +42,20 @@ export const Route = createRootRoute({
     </main>
   ),
 });
+
+function AppLayout() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  if (path.startsWith("/present/classes/")) return <Outlet />;
+  return (
+    <>
+      <header>
+        <a href="/">知其然 · 学习</a>
+        <nav>
+          <a href="/workspace">我的工作台</a>
+        </nav>
+      </header>
+      <Outlet />
+      <footer>受限内容按当前账号与教学条件提供</footer>
+    </>
+  );
+}

@@ -158,6 +158,13 @@ try {
   configuredCourse.lessons[0].blocks.find((b) =>
     b.id.endsWith(".staged"),
   ).stageKey = "practice";
+  const readingFixture = JSON.parse(
+    (await readFile("content/fixtures/reading-experience.json", "utf8"))
+      .replaceAll("sample-inquiry", "sample-planning")
+      .replaceAll("publish-input", "smoke-input"),
+  );
+  configuredCourse.lessons[0].blocks.push(readingFixture.extraBlock);
+  configuredCourse.experience = readingFixture.experience;
   const importInit = {
     method: "POST",
     headers: {
@@ -1581,6 +1588,116 @@ try {
     ".artifacts/file-lifecycle/reapproved-inspection.json",
     opened.stdout,
   );
+  // F0601: real local SSR/API and hydrated Chromium; no external service requests.
+  const presenterPath = `/teach/classes/smoke-class/sessions/${flowA}/presenter`;
+  const projectionPath = `/present/classes/smoke-class/sessions/${flowA}`;
+  const projectionApi = `/api/projection/classes/smoke-class/sessions/${flowA}`;
+  assert.equal((await call(projectionApi)).status, 401);
+  assert.equal(
+    (
+      await call(projectionApi + "?role=teacher", {
+        headers: { cookie: freshCookie },
+      })
+    ).status,
+    400,
+  );
+  const projectedResponse = await call(projectionApi, {
+    headers: { cookie: freshCookie },
+  });
+  assert.equal(projectedResponse.status, 200);
+  assert.equal(
+    projectedResponse.headers.get("cache-control"),
+    "private, no-store",
+  );
+  const projected = (await projectedResponse.json()).data;
+  assert.equal(projected.slides.length, 2);
+  assert.equal(projected.notes, undefined);
+  assert.doesNotMatch(
+    JSON.stringify(projected),
+    /TEACHER_ONLY|INTERNAL_ANSWER|STAGED_ANSWER|BLOCKED_|notesBlockId|source|objectKey/,
+  );
+  const privateView = (
+    await (
+      await call(`/api/presenter/classes/smoke-class/sessions/${flowA}`, {
+        headers: { cookie: freshCookie },
+      })
+    ).json()
+  ).data;
+  assert.match(JSON.stringify(privateView.notes), /TEACHER_ONLY/);
+  const projectedSSR = await call(projectionPath, {
+    headers: { cookie: freshCookie },
+  });
+  assert.equal(projectedSSR.status, 200);
+  assert.doesNotMatch(
+    await projectedSSR.text(),
+    /TEACHER_ONLY|INTERNAL_ANSWER|STAGED_ANSWER|BLOCKED_PROMPT|notesBlockId/,
+  );
+  assert.equal(
+    (await call(presenterPath, { headers: { cookie: freshCookie } })).status,
+    200,
+  );
+  const readingPath =
+    "/learn/courses/sample-planning?" +
+    new URLSearchParams({ context: JSON.stringify(downloadContext) });
+  const reading = (
+    await (
+      await call(
+        "/api/learner/courses/sample-planning?" +
+          new URLSearchParams({ context: JSON.stringify(downloadContext) }),
+        { headers: { cookie: freshCookie } },
+      )
+    ).json()
+  ).data;
+  assert.equal(reading.experience.practices[0].steps[0].status, "ready");
+  assert.doesNotMatch(
+    JSON.stringify(reading),
+    /TEACHER_ONLY|INTERNAL_ANSWER|BLOCKED_PROMPT|BLOCKED_STEP_ACTION|STAGED_PRACTICE/,
+  );
+  const { runReadingBrowser } = await import("./reading-browser.mjs");
+  await runReadingBrowser({
+    origin,
+    cookie: freshCookie,
+    presenterPath,
+    projectionPath,
+    readingPath,
+    entryPath: `/learn/classes/smoke-class/sessions/${flowA}?enrollmentId=smoke-e`,
+    revokeTeacher: async () => {
+      const people = (
+        await (
+          await call("/api/manage/classes", {
+            headers: { cookie: freshCookie },
+          })
+        ).json()
+      ).data;
+      const subject = people.subjects.find(
+        (s) => s.id === "sample-planning" || s.subjectId === "sample-planning",
+      );
+      const revoked = await call("/api/manage/classes", {
+        method: "POST",
+        headers: {
+          cookie: freshCookie,
+          origin,
+          "content-type": "application/json",
+          "x-csrf-token": freshCsrf,
+        },
+        body: JSON.stringify({
+          action: "class_teacher",
+          subjectId: "sample-planning",
+          expectedRevision: subject.revision,
+          classId: "smoke-class",
+          userId: "fixture-learner",
+          active: false,
+          accessUntil: "2098-01-01T00:00:00Z",
+        }),
+      });
+      assert.equal(revoked.status, 200, await revoked.text());
+      assert.equal(
+        (await call(projectionApi, { headers: { cookie: freshCookie } }))
+          .status,
+        403,
+      );
+    },
+  });
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -1795,6 +1912,8 @@ try {
       result: "PASS_FIXTURE_HTTP_ONLY",
       workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
+        "F0601-HTTP fixed-role presenter/projection SSR, learner-safe hydration, input-blocked guidance and no-store",
+        "F0601-BROWSER two independent windows, keyboard/fullscreen, mobile reading, mocked tool return, local self-check and live revocation",
         "F0503-HTTP revoke blocks HEAD/Range/preview and old accepted command cannot revive",
         "F0503-HTTP reject and reapprove fresh pages/nonces, stale nonce denied, fresh original/ZIP succeeds while old package stays denied",
         "F0502-HTTP single-file HEAD/exact Range/current binding and role, 416 and CSRF refusal",

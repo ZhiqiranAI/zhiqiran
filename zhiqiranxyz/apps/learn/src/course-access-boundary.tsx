@@ -35,12 +35,14 @@ export function CourseAccessBoundary({
       if (e.key === "zhiqiranxyz.auth.frontchannel-logout") validate();
     };
     document.addEventListener("visibilitychange", visible);
+    window.addEventListener("focus", validate);
     window.addEventListener("pagehide", clear);
     window.addEventListener("pageshow", restored);
     window.addEventListener("storage", storage);
     return () => {
       active = false;
       document.removeEventListener("visibilitychange", visible);
+      window.removeEventListener("focus", validate);
       window.removeEventListener("pagehide", clear);
       window.removeEventListener("pageshow", restored);
       window.removeEventListener("storage", storage);
