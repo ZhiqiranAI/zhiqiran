@@ -12,6 +12,8 @@
 - `@zhiqiranxyz/core`：基础模块包
 - `@zhiqiranxyz/www`：基于 TanStack Start 的前端应用入口
 
+规划新增`apps/learn`（学习应用）及`apps/tool`（统一AI工具应用）。提示词工作坊优先于资料问答；工具页面和执行由tool承担，www调整为平台/课程入口与导航。此项目前仅完成[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)，未创建应用或改变现有运行入口。
+
 常用命令：
 
 ```bash
