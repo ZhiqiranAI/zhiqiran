@@ -1,10 +1,10 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1｜制定日期：2026-10-19｜修订日期：2026-10-29\
-> 平台需求基线：[ZhiqiranXYZ平台PRD v1.4](./ZhiqiranXYZ平台PRD.md)\
+> 文档版本：2.1.1｜制定日期：2026-10-19｜修订日期：2026-10-29\
+> 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具），均为待实施设计\
-> 配套文件：[开发实施计划 v2.3](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 配套文件：[开发实施计划 v2.3.1](./ZhiqiranXYZ学习应用开发实施计划.md)\
 > 状态：应用范围已确定，设计待实施；本轮仅同步文档，未完成学习应用代码、目标环境联调或平台验收
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
@@ -15,7 +15,7 @@
 
 > 2026-10-27 平台范围调整：用户已采纳将原 `apps/fde` 建设范围泛化为 `apps/learn`，包名为 `@zhiqiranxyz/learn`。线上课程采用随到随学，允许个人前置条件，不受统一开班日期或班级进度限制；线上自学不强制关联班级，个人进度、任务和复测独立管理。线下按班级管理；线上训练营为后续范围，届时另行启用班级能力。本文按学习应用技术方案命名，原 `FDE-001`—`FDE-025` 以及XYZ工作包只保留在新实施计划的历史迁移映射中，不再作为执行准入；现行任务按L1—L3及F/I/P阶段编排。
 
-> 2026-10-29工具扩展：依据用户确认的prompt-optimizer当前及未来版本闭源授权复用core，原创React页面；新增apps/tool作为工具唯一页面/执行应用，先提示词后资料问答。独立设计见[提示词工作坊与工具应用设计 v1.1](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)。本轮不创建应用或修改运行代码。
+> 2026-10-29工具扩展：依据用户确认的prompt-optimizer当前及未来版本闭源授权复用core，原创React页面；新增apps/tool作为工具唯一页面/执行应用，先提示词后资料问答。独立设计见[提示词工作坊与工具应用设计 v1.1.1](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)。本轮不创建应用或修改运行代码。
 
 ## 一 方案结论与范围
 
@@ -138,9 +138,11 @@ flowchart LR
 
 ### 3.1 工具应用与共享执行域（拟建）
 
-新增`apps/tool`，沿用相同Start/React/Nitro主框架，建议`tool.zhiqiran.xyz`及本地3040端口（均待配置）。工具Web提供同源页面/API；Tool Worker独立部署，代码同源，关闭网页不丢执行。工具目录、`/prompt-optimizer`、`/document-qa`、`/runs`、`/prompts`及`/manage/tools`均属于tool。www仅有普通链接，旧`/api/skills/launch`在迁移时停止生产执行，不能留下模型代理或第二份账本。
+新增`apps/tool`，沿用相同Start/React/Nitro主框架，建议`tool.zhiqiran.xyz`及本地3040端口（均待配置）。工具Web提供同源页面/API；Tool Worker独立部署，代码同源，关闭网页不丢执行。工具目录`/`、`/prompt-optimizer`及其`/runs`、`/prompts`子页、`/document-qa`及其`/runs`子页、`/manage/tools`均属于tool。各工具页面以唯一routeBase组织，历史详情和资产详情也在对应前缀内。www仅有普通链接，旧`/api/skills/launch`在迁移时停止生产执行，不能留下模型代理或第二份账本。
 
 拟新增`packages/tool-contracts`（公开DTO）、`packages/prompt-optimizer-adapter`（服务端core封装）及`packages/ai-execution`（共同派发/预算事务）。tool与learn分别执行工具/教练，但全部派发服从同一RDS `xyz_ai_*`账本与数据库函数；每个工具不另建配额计数器。优化引擎在Tool Worker内调用，无须另部署项目方MCP或仅为许可隔离增设服务。
+
+工具清单的routeBase唯一且不得占用`/api`、`/internal`、`/manage`等保留路径；页面loader从清单绑定toolId，列表/详情/SSE/取消统一校验owner与expectedToolId。跨工具ID返回不存在/不可访问，面包屑、SSO回跳、结果链接和课程入口保持所属工具前缀。公共`/api/...`运行接口及共享Worker/账本继续复用，页面分组不拆出第二套执行服务。
 
 `apps/tool/src/features`组织各工具原创页面，`src/server/tools`注册显式工具适配器，`src/server/runs`负责持久运行，`src/server/prompts`负责资产/版本，`src/server/jobs`负责领取/恢复，`db/initialization`管理tool数据定义。独立check/test/build、分阶段runner、Web/Worker镜像及部署清单在L2-F09创建；本轮这些路径均未建立。
 
@@ -425,7 +427,9 @@ Markdown导入保留原稿路径、来源、ID和教学验证状态，渲染前�
 | `/review/queue`、`/review/submissions/:attemptId` | 导师按个人提交与有效分配处理，读取已提交材料与必要评价依据；无班级参数，无权查看未提交草稿或任意个人目标 |
 | `/ops/usage`、`/ops/jobs` | 汇总、预算和任务故障元数据；不默认提供学员正文或讲义 |
 | `/courses`、`/previews/:publicItemId` | 公开课程入口可由www提供，只读已批准公开DTO；受限正文转入learn鉴权服务 |
-| tool Origin下的`/`、`/prompt-optimizer`、`/document-qa`、`/runs`、`/prompts` | 工具目录、工作页及私有记录均由apps/tool提供；www旧`/tools`或`/skills`仅导航/重定向，不再渲染工具页或代理执行 |
+| tool Origin下的`/`、`/prompt-optimizer`、`/document-qa` | 工具目录与各工具独立工作页由apps/tool提供；www旧`/tools`或`/skills`仅导航/重定向 |
+| `/prompt-optimizer/runs`、`/prompt-optimizer/runs/$runId`、`/prompt-optimizer/prompts`、`/prompt-optimizer/prompts/$assetId` | 提示词工作坊的历史与资产子页；本人及tool_id归属一致才可读写 |
+| `/document-qa/runs`、`/document-qa/runs/$runId` | 资料问答的历史与详情子页；按本人及document-qa过滤 |
 | `/teach/classes/:classId/sessions/:sessionId`、`/teach/subjects/:subjectId/notes/:itemId` | 教师备课、讲义、备注；投屏入口进入学员过滤视图 |
 | `/manage/subjects/:subjectId/outline`、`/draft`、`/downloads`、`/publish` | 职责分别校验的章节编排、导入、审批、发布 |
 | `/manage/classes`、`/manage/grants` | 邀请、成员、教师/编辑/管理职责、结课访问、撤销 |
@@ -702,7 +706,7 @@ L2-F09建立tool与共同运行控制，F10接引擎及升级契约，F11交付�
 
 ### 15.6 平台验收补充
 
-验收使用平台PRD的AC-SELF、AC-COURSE、AC-CLASS、AC-TOOL、AC-COACH、AC-EVID、AC-OPS编号；实施计划v2.3按L1线下、L2自学/工具/成果/复测、L3教练及累计平台首版承接；旧XYZ工作包只保留迁移映射。必须至少覆盖无班用户与不同加入日期用户、同一用户线上加线下双授权、个人前置条件通过与未通过、多人并发但进度独立、跨设备状态、导师分配撤销、模型中断、复测取消/延期竞态、重复工具请求、失败取消风暴、预算/派发/排队边界、未知供应商结果与教师资料泄漏探针。分别验证有/无供应商幂等查询能力两种恢复路径，以及A/B部分完成、跨toolId共同额度、旧www执行入口停用、项目方服务断开、引擎升级/回退及旧资产兼容。负载按PRD第13.3节分别记录15个父请求与正常18次派发，追加重试如实记成本。
+验收使用平台PRD的AC-SELF、AC-COURSE、AC-CLASS、AC-TOOL、AC-COACH、AC-EVID、AC-OPS编号；实施计划v2.3.1按L1线下、L2自学/工具/成果/复测、L3教练及累计平台首版承接；旧XYZ工作包只保留迁移映射。必须至少覆盖无班用户与不同加入日期用户、同一用户线上加线下双授权、个人前置条件通过与未通过、多人并发但进度独立、跨设备状态、导师分配撤销、模型中断、复测取消/延期竞态、重复工具请求、失败取消风暴、预算/派发/排队边界、未知供应商结果与教师资料泄漏探针。分别验证有/无供应商幂等查询能力两种恢复路径，以及A/B部分完成、跨toolId共同额度、旧www执行入口停用、项目方服务断开、引擎升级/回退及旧资产兼容。负载按PRD第13.3节分别记录15个父请求与正常18次派发，追加重试如实记成本。
 
 涉及工具与复测的真实试点在对应P阶段完成，须先满足本期性能及安全准入，再运行真实工具与模型并完成至少一次实际间隔的复测；缩短时间或推进测试时钟只验证调度，不证明学习保持。线上种子课与文本工具的试点不替代FDE三样章原有实操与试讲。平台功能、教学内容、运行容量、目标环境发布与长期学习效果分别记录，未执行项仍为NOT_RUN。
 
@@ -724,3 +728,4 @@ L2-F09建立tool与共同运行控制，F10接引擎及升级契约，F11交付�
 | 1.9 | 2026-10-27 | 对齐实施计划v2.1全面复核：补各期数据生命周期、成果比较及混合课节一致性；先判模式再加载凭据，明确RELEASE/生产注入；修正真实流水线与部署验证顺序、前期修复承接，以及正式schema/内容/审批准备，不改变产品要求或性能阈值 |
 | 2.0 | 2026-10-29 | 新增apps/tool及Tool Worker承载两工具，授权复用prompt-optimizer且优先交付原创提示词工作坊；www仅链接，tool_*资产/运行与xyz_ai_*共同账本明确归属，补A/B、SSO/旧入口迁移、受控上游升级、部署影响与质量/负载追踪；仅文档 |
 | 2.1 | 2026-10-29 | 修正learn/tool/共享执行域DDL及附件回收归属；具体化core传输桥接、导师读取契约、重试/格式修复、实际并发席位和版本队列/验收一致性 |
+| 2.1.1 | 2026-10-29 | 按用户建议以工具顶层路径组织子页，提示词历史/资产归/prompt-optimizer，问答历史归/document-qa；同步归属校验、任务与验收，公共执行能力及阶段范围不变，仅文档 |

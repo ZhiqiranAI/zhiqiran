@@ -1,9 +1,9 @@
 # ZhiqiranXYZ 提示词工作坊与工具应用设计
 
-> 版本：1.1｜日期：2026-10-29（Asia/Shanghai）\
+> 版本：1.1.1｜日期：2026-10-29（Asia/Shanghai）\
 > 类型：新增工具扩展设计；提示词工作坊优先于资料问答实验台\
 > 目标应用：`apps/tool`，包名 `@zhiqiranxyz/tool`；目录、包和接口均为拟建\
-> 依据：[平台PRD v1.4](./ZhiqiranXYZ平台PRD.md)、[技术方案 v2.1](./ZhiqiranXYZ学习应用技术方案.md)、[实施计划 v2.3](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[技术方案 v2.1.1](./ZhiqiranXYZ学习应用技术方案.md)、[实施计划 v2.3.1](./ZhiqiranXYZ学习应用开发实施计划.md)\
 > 状态：仅设计与文档同步；功能任务 NOT_STARTED，真实联调、性能、试点和发布 NOT_RUN
 
 ## 1. 已确定的决策
@@ -49,9 +49,14 @@
 | `/` | 明确发布的工具目录；先展示提示词工作坊，再展示资料问答，未开放项标为筹备 |
 | `/prompt-optimizer` | 工具说明、示例与原创工作页；访客可看公开样例，真实执行和私有记录需有效身份/权益 |
 | `/document-qa` | 第二个工具的资料输入、引用与问答工作页 |
-| `/runs`、`/runs/$runId` | 本人历史、状态、原输出、错误与用量；无权限不泄漏记录存在性 |
-| `/prompts`、`/prompts/$assetId` | 本人提示词资产、版本、变量表单、关联测试和导出 |
+| `/prompt-optimizer/runs`、`/prompt-optimizer/runs/$runId` | 本人的提示词工作坊运行历史、状态、原输出、错误与用量；仅返回该工具记录 |
+| `/prompt-optimizer/prompts`、`/prompt-optimizer/prompts/$assetId` | 本人提示词资产、版本、变量表单、关联测试和导出 |
+| `/document-qa/runs`、`/document-qa/runs/$runId` | 本人的资料问答运行历史与详情；仅返回该工具记录 |
 | `/manage/tools` | 工具发布清单、权益、额度、模型/模板与版本配置，按职责授权 |
+
+每个工具使用独立顶层路径`/<toolSlug>`，工作页、历史、资产及后续子功能均放在该前缀下。工具清单维护唯一且稳定的routeBase与toolId映射；预留`/api`、`/internal`、`/manage`等平台路径，注册时拒绝冲突。`/`保留工具目录，`/manage/tools`保留跨工具管理入口。页面标题、面包屑、登录回跳、运行完成链接和课程入口均指向所属工具路径。
+
+页面路由层级与公共执行能力分开：第5节的统一`/api/...`接口、Worker和账本继续复用。子页loader绑定清单中的toolId，列表按本人及该工具过滤；详情、事件和取消请求携带expectedToolId，由服务端校验记录所有者与实际tool_id一致。把问答runId放进提示词路径或反向替换时返回统一不存在/不可访问，不渲染其他工具记录。提示词资产同样校验所有者及工具归属，不能仅凭URL前缀授权。
 
 四步是可返回的同一工作流程，不强迫完成测试才能保存。首屏以需求输入为主体，场景与限制可逐步补充；默认称“日常任务/助手指令”，高级设置才显示角色与模型参数。优化后正文占主要空间，侧栏解释具体改动及待确认项，差异按需展开，复制只包含提示词正文。
 
@@ -99,9 +104,9 @@ core接入采用请求作用域的`ILLMService`桥接：模型/模板读取本�
 | --- | --- |
 | `GET /api/tools` | 仅返回已发布目录及安全能力元数据 |
 | `POST /api/tools/$toolId/runs` | 校验用户、权益和输入；`operation=optimize/iterate/compare`，资料问答使用其独立operation；幂等创建run并返回202 |
-| `GET /api/runs/$runId` | 返回本人运行及当前可交付内容；不是重新执行 |
-| `GET /api/runs/$runId/events` | SSE事件含序号，断线按run查询/续订；连接断开不自动取消任务 |
-| `POST /api/runs/$runId/cancel` | 持久取消与停止派发；有效保存后的取消返回已完成 |
+| `GET /api/runs/$runId` | 返回本人且与expectedToolId匹配的运行及当前可交付内容；不是重新执行 |
+| `GET /api/runs/$runId/events` | 按本人及expectedToolId校验后返回带序号SSE事件，断线按run查询/续订；连接断开不自动取消任务 |
+| `POST /api/runs/$runId/cancel` | 校验本人及expectedToolId后持久取消与停止派发；有效保存后的取消返回已完成 |
 | `POST /api/prompts`、`POST /api/prompts/$assetId/versions` | 幂等保存资产/版本，校验baseRevision和所有权 |
 | `GET /api/prompts/$assetId/export`、`DELETE /api/prompts/$assetId`、`POST /api/prompts/$assetId/restore` | 逐项过滤受限依赖，按当前权限和30天恢复期执行导出/删除/恢复 |
 | `POST /internal/evidence/read`（tool） | 仅接受learn的受限读取委托，逐次重验提交/导师分配/具体版本，不允许浏览器直接以userId调用 |
@@ -120,7 +125,7 @@ tool掌握工具运行和资产，learn仅保存成果关联及所需来源摘�
 | 实体 | 所有者与主要字段 |
 | --- | --- |
 | `tool_assets / tool_storage_objects` | tool；问答上传所有者、输入ID、格式/大小/SHA-256、私有对象键、状态、引用及恢复/清理时间；提示词首期仍不接附件 |
-| `tool_definitions / tool_entitlements` | tool；稳定工具ID、发布状态、输入输出契约、操作、模型/模板配置、权益 |
+| `tool_definitions / tool_entitlements` | tool；稳定工具ID、唯一routeBase、发布状态、输入输出契约、操作、模型/模板配置、权益 |
 | `tool_runs` | tool；user、tool、operation、幂等键、输入摘要、可选学习来源、配置快照、state、两个截止时间、revision |
 | `tool_run_steps` | tool；run、步骤A/B、追加式dispatch/attempt引用、状态、输入/输出引用及错误；唯一run+step约束，不覆盖先前尝试 |
 | `tool_run_events` | tool；run内递增序号与安全事件，支持状态恢复；不将推理过程或凭据发给前端 |
@@ -196,7 +201,7 @@ tool接入统一登录回跳、Origin白名单、Cookie适用域和注销中继�
 | L2-F09 | apps/tool框架、SSO、显式目录、关闭www执行入口、工具运行/共享费用底座 | R-TOOL-01—04/06/09/10/15；AC-TOOL-01/02/05/07/11 |
 | L2-F10 | 授权core接入、模型与结构化输出适配、取消/用量、固定构建与升级回退契约 | R-TOOL-11/15/16；AC-TOOL-08/11/12 |
 | L2-F11 | 原创四步页面、A/B、变量/资产/版本/历史、失败恢复、案例与质量管线 | R-TOOL-07/08/10—14；AC-TOOL-06/07/08/09/10 |
-| L2-F04 | 在上述公共能力上接入第二个资料问答工具，保留引用、输入和质量约束 | R-TOOL-05及通用需求；AC-TOOL-03/04 |
+| L2-F04 | 在上述公共能力上接入第二个资料问答工具及所属历史子页，保留引用、输入和质量约束 | R-TOOL-05/09及通用需求；AC-TOOL-03/04/07 |
 | L2-F05/F07/F08 | learn成果关联、两个工具案例、全部自学/工具闭环与运营 | 原个人成果/课程要求及两工具共同回归 |
 | L2-I01/I02 | tool实际部署、SSO/数据库/模型、自托管出站验证、两工具质量与真实账本/升级恢复 | 所有适用I断言，先提示词后资料问答 |
 | L2-P01/P02、L2-RELEASE | tool及共享负载/恢复、真实用户与教学、安全封板、同候选发布 | 按阶段顺序，优先验证/启用提示词，L2最终保留两个工具 |
@@ -209,3 +214,4 @@ tool接入统一登录回跳、Origin白名单、Cookie适用域和注销中继�
 | --- | --- | --- |
 | 1.0 | 2026-10-29 | 根据用户确认的当前及未来版本闭源授权，登记首个优先工具与apps/tool职责；定义原创交互、授权core复用、统一执行账本、A/B、资产、上游升级及分阶段验证，保留资料问答为第二工具 |
 | 1.1 | 2026-10-29 | 全面复核后明确三域DDL与附件归属、导师固定提交只读、传输证据、重试/修复与实际并发席位、A/B消息组装、旧队列升级排空；补资产验证阶段与验收覆盖，不开发代码 |
+| 1.1.1 | 2026-10-29 | 按用户建议以工具顶层路径组织子页，提示词历史/资产归/prompt-optimizer，问答历史归/document-qa；同步归属校验、任务与验收，公共执行能力及阶段范围不变，仅文档 |
