@@ -34,7 +34,7 @@
 
 原 FDE 文档中的“科目”对应本 PRD 的“课程”，“教学日”是 FDE 的课程内组织方式。“课次”表示某个班的一次实际授课；线上自学的个人任务与复测不是课次，不要求创建班级或授课实例。
 
-[学习应用技术方案 v2.1.2](./ZhiqiranXYZ学习应用技术方案.md)及[开发实施计划 v2.3.5](./ZhiqiranXYZ学习应用开发实施计划.md)落实本需求，按当前职责命名并同步维护引用。所有现行平台与线下子需求文档统一位于 `zhiqiranxyz/docs`，以[文档导航](./README.md)为入口，不再维护 `docs/fde` 副本。新增工具的独立设计见[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，细化授权复用、原创交互、apps/tool边界及升级策略。技术选择不得改变产品权限和学习规则；原 FDE 功能、教学及平台总体验收分别记录。
+[学习应用技术方案 v2.1.2](./ZhiqiranXYZ学习应用技术方案.md)及[开发实施计划 v2.3.6](./ZhiqiranXYZ学习应用开发实施计划.md)落实本需求，按当前职责命名并同步维护引用。所有现行平台与线下子需求文档统一位于 `zhiqiranxyz/docs`，以[文档导航](./README.md)为入口，不再维护 `docs/fde` 副本。新增工具的独立设计见[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，细化授权复用、原创交互、apps/tool边界及升级策略。技术选择不得改变产品权限和学习规则；原 FDE 功能、教学及平台总体验收分别记录。
 
 ## 2 用户与职责
 
@@ -531,7 +531,7 @@ FDE 线下内容首轮交付 D02、D06、D16，完整目录中其他未就绪内
 
 ## 16 发布门槛与交付物
 
-实施按[开发实施计划 v2.3.5](./ZhiqiranXYZ学习应用开发实施计划.md)的完整业务功能分三期推进：L1交付线下教学闭环；L2交付无班自学、个人成果与导师反馈、独立工具及复测；L3交付学习教练并完成累计平台首版。每期使用Lx-G-F、Lx-G-I、Lx-G-P三个阶段关口及独立Lx-RELEASE回执。原FDE/XYZ任务和旧工程关口只保留迁移映射，不再作为当前执行准入；FDE课程教学验证仍按自身证据保留。
+实施按[开发实施计划 v2.3.6](./ZhiqiranXYZ学习应用开发实施计划.md)的完整业务功能分三期推进：L1交付线下教学闭环；L2交付无班自学、个人成果与导师反馈、独立工具及复测；L3交付学习教练并完成累计平台首版。每期使用Lx-G-F、Lx-G-I、Lx-G-P三个阶段关口及独立Lx-RELEASE回执。原FDE/XYZ任务和旧工程关口只保留迁移映射，不再作为当前执行准入；FDE课程教学验证仍按自身证据保留。
 
 首版交付必须包含：
 
@@ -562,7 +562,7 @@ AC-OPS-07在P阶段核对真实测试和预发布部署证据、运行及发布�
 - [ZhiqiranXYZ 平台初步方案](./ZhiqiranXYZ平台初步方案.md)：已采纳的产品方向与首个实践主题。
 - [线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)：线下角色、资料、发放、三样章与原验收。
 - [学习应用技术方案 v2.1.2](./ZhiqiranXYZ学习应用技术方案.md)：`apps/learn`及`apps/tool`的职责、设计落实与分阶段验证。
-- [学习应用开发实施计划 v2.3.5](./ZhiqiranXYZ学习应用开发实施计划.md)：工作包、依赖与平台总关口。
+- [学习应用开发实施计划 v2.3.6](./ZhiqiranXYZ学习应用开发实施计划.md)：工作包、依赖与平台总关口。
 - [学习状态模板](/Users/anray/Documents/workshop/ZhiqiranRef/up/docs/templates/learning-state.md)、[证据链模板](/Users/anray/Documents/workshop/ZhiqiranRef/up/docs/templates/evidence-chain.md)、[AI 学习章节](/Users/anray/Documents/workshop/ZhiqiranRef/up/docs/threads/part-3/1-ai-learning.md)：基线、证据、独立复测、迁移与持续恢复。
 
 | 版本 | 日期 | 变更 |

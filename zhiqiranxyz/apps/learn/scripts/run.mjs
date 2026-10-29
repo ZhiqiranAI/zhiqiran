@@ -1,0 +1,64 @@
+import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+const require = createRequire(import.meta.url);
+const app = fileURLToPath(new URL("../", import.meta.url));
+process.chdir(app);
+if ((process.env.LEARN_ADAPTER_MODE ?? "fixture") !== "fixture")
+  throw new Error("This F-stage launcher only accepts fixture mode");
+const commands = {
+  "generate-routes": [
+    "@tanstack/router-cli/package.json",
+    "bin/tsr.cjs",
+    "generate",
+  ],
+  check: [
+    "typescript/package.json",
+    "bin/tsc",
+    "--noEmit",
+    "-p",
+    "tsconfig.json",
+  ],
+  test: [
+    "vitest/package.json",
+    "vitest.mjs",
+    "run",
+    "--config",
+    "vitest.config.ts",
+  ],
+  build: ["vite/package.json", "bin/vite.js", "build"],
+  dev: ["vite/package.json", "bin/vite.js"],
+  start: [null, ".output/server/index.mjs"],
+  "test:smoke": [null, "scripts/smoke.mjs"],
+};
+const name = process.argv[2];
+if (!Object.hasOwn(commands, name)) throw new Error("Unknown learn command");
+// An allowlist prevents inherited credentials/NODE_OPTIONS from entering children.
+const env = Object.fromEntries(
+  ["PATH", "HOME", "TMPDIR", "SYSTEMROOT", "LANG", "CI", "TERM"]
+    .filter((k) => process.env[k])
+    .map((k) => [k, process.env[k]]),
+);
+Object.assign(env, {
+  LEARN_ADAPTER_MODE: "fixture",
+  LEARN_LOCAL_FIXTURE: "1",
+  LEARN_ORIGIN: "http://127.0.0.1:3020",
+  HOST: "127.0.0.1",
+  PORT: "3020",
+  NODE_OPTIONS: `--import=${fileURLToPath(new URL("./fixture-guard.mjs", import.meta.url))}`,
+});
+function run(command) {
+  const [pkg, rel, ...args] = command;
+  const file = pkg
+    ? path.join(path.dirname(require.resolve(pkg)), rel)
+    : path.join(app, rel);
+  const result = spawnSync(process.execPath, [file, ...args], {
+    stdio: "inherit",
+    env,
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) process.exit(result.status ?? 1);
+}
+if (["check", "build", "test"].includes(name)) run(commands["generate-routes"]);
+run(commands[name]);

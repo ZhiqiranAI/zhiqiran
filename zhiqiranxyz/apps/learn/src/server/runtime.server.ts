@@ -1,0 +1,162 @@
+import { randomBytes } from "node:crypto";
+import {
+  AuthError,
+  checkWrite,
+  cookie,
+  createAuthAdapter,
+  createFixtureAuthority,
+  csrfToken,
+  readConfig,
+  safeReturnTo,
+} from "./auth.server";
+
+export function createRuntime(
+  config = readConfig(process.env),
+  authority = createFixtureAuthority(),
+  transport = globalThis.fetch,
+) {
+  const adapter = createAuthAdapter(
+    config,
+    config.mode === "fixture" ? authority.transport : transport,
+  );
+  const headers = {
+    "Cache-Control": "private, no-store",
+    "X-Content-Type-Options": "nosniff",
+  };
+  async function workspace(request: Request) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      user: { userId: principal.userId, displayName: principal.displayName },
+      csrfToken: csrfToken(principal.sessionId, config),
+      entries: [
+        { title: "课程学习", state: "尚未开放" },
+        { title: "教师工作入口", state: "尚未开放" },
+        { title: "内容与授权管理", state: "尚未开放" },
+      ],
+    };
+  }
+  async function api(request: Request): Promise<Response> {
+    const requestId = randomBytes(8).toString("hex");
+    const json = (data: unknown, status = 200) =>
+      Response.json({ requestId, data }, { status, headers });
+    const redirect = (to: string, cookies: string[] = []) => {
+      const h = new Headers({ ...headers, Location: to });
+      for (const c of cookies) h.append("Set-Cookie", c);
+      return new Response(null, { status: 303, headers: h });
+    };
+    try {
+      const path = new URL(request.url).pathname;
+      if (path === "/api/health" && request.method === "GET")
+        return json({ service: "learn", mode: config.mode });
+      if (path === "/api/auth/session" && request.method === "GET") {
+        const p = await adapter.session(request);
+        return json(
+          p
+            ? {
+                authenticated: true,
+                user: { userId: p.userId, displayName: p.displayName },
+                csrfToken: csrfToken(p.sessionId, config),
+              }
+            : { authenticated: false, user: null },
+        );
+      }
+      if (path === "/api/workspace" && request.method === "GET")
+        return json(await workspace(request));
+      if (path === "/auth/login" && request.method === "GET") {
+        const returnTo = safeReturnTo(
+          new URL(request.url).searchParams.get("returnTo"),
+          config,
+        );
+        return redirect(
+          config.mode === "fixture"
+            ? "/auth/fixture-login?returnTo=" + encodeURIComponent(returnTo)
+            : adapter.loginUrl(returnTo),
+        );
+      }
+      if (path === "/api/auth/logout" && request.method === "POST") {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const data = await request.formData();
+        checkWrite(
+          request,
+          String(data.get("csrfToken") ?? ""),
+          p.sessionId,
+          config,
+        );
+        const result = await adapter.logout(request);
+        return redirect(result.redirectTo, result.cookies);
+      }
+      if (path === "/auth/fixture-login" && config.mode === "fixture") {
+        if (request.method === "GET") {
+          const nonce = randomBytes(24).toString("hex");
+          const token = csrfToken(nonce, config);
+          const returnTo = safeReturnTo(
+            new URL(request.url).searchParams.get("returnTo"),
+            config,
+          );
+          // Escape hidden attribute data; this endpoint exists only on the loopback fixture runtime.
+          const escaped = returnTo
+            .replaceAll("&", "&amp;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("<", "&lt;");
+          return new Response(
+            `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本地受控登录</title><main><h1>本地受控登录</h1><p>此入口只验证登录流程，使用本地合成账号。</p><form method="post"><input type="hidden" name="returnTo" value="${escaped}"><input type="hidden" name="csrfToken" value="${token}"><button>使用本地学习账号登录</button></form><a href="/">返回</a></main></html>`,
+            {
+              headers: {
+                ...headers,
+                "content-type": "text/html; charset=utf-8",
+                "set-cookie": `learn_login_csrf=${nonce}; Path=/auth/fixture-login; HttpOnly; SameSite=Strict`,
+              },
+            },
+          );
+        }
+        if (request.method === "POST") {
+          const data = await request.formData();
+          const nonce = cookie(request, "learn_login_csrf");
+          if (!nonce) throw new AuthError("CSRF_REJECTED", 403);
+          checkWrite(
+            request,
+            String(data.get("csrfToken") ?? ""),
+            nonce,
+            config,
+          );
+          const returnTo = safeReturnTo(
+            String(data.get("returnTo") ?? "/workspace"),
+            config,
+          );
+          return redirect(returnTo, [
+            `zr_xyz_session=${authority.login()}; Path=/; HttpOnly; SameSite=Lax`,
+            "learn_login_csrf=; Path=/auth/fixture-login; HttpOnly; SameSite=Strict; Max-Age=0",
+          ]);
+        }
+      }
+      return Response.json(
+        {
+          requestId,
+          error: { code: "NOT_FOUND", message: "入口不存在", retryable: false },
+        },
+        { status: 404, headers },
+      );
+    } catch (error) {
+      const known = error instanceof AuthError;
+      return Response.json(
+        {
+          requestId,
+          error: {
+            code: known ? error.code : "INVALID_REQUEST",
+            message:
+              known && error.code === "AUTH_REQUIRED"
+                ? "请先登录"
+                : "请求未完成，请重新确认状态",
+            retryable: known && error.status === 503,
+          },
+        },
+        { status: known ? error.status : 400, headers },
+      );
+    }
+  }
+  return { api, workspace, authority };
+}
+// Explicit singleton for the local fixture authority, not a business store.
+export const runtime = createRuntime();

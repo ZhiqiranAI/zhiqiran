@@ -1,0 +1,39 @@
+{
+  "name": "@zhiqiranxyz/learn",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "node scripts/run.mjs dev",
+    "generate-routes": "node scripts/run.mjs generate-routes",
+    "check": "node scripts/run.mjs check",
+    "test": "node scripts/run.mjs test",
+    "build": "node scripts/run.mjs build",
+    "start": "node scripts/run.mjs start",
+    "test:smoke": "node scripts/run.mjs test:smoke"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.170.18",
+    "@tanstack/react-start": "1.168.34",
+    "@zhiqiranxyz/core": "workspace:*",
+    "nitro": "npm:nitro-nightly@3.0.1-20260731-205209-52abde8a",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@tanstack/router-cli": "1.167.18",
+    "@types/node": "22.19.20",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "typescript": "6.0.3",
+    "vite": "8.0.16",
+    "vitest": "4.1.8",
+    "jsdom": "28.1.0",
+    "@testing-library/react": "16.3.2",
+    "@testing-library/jest-dom": "6.9.1"
+  }
+}

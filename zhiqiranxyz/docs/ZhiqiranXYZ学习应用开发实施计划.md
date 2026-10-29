@@ -1,8 +1,8 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.5<br>
+**版本：** v2.3.6<br>
 **日期：** 2026-10-29（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；3个子任务DONE、111个子任务NOT_STARTED；L1-F01包DONE、其余37包NOT_STARTED；Gate为NOT_RUN<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；4个子任务DONE、110个子任务NOT_STARTED；L1-F01包DONE、L1-F02包IN_PROGRESS、其余36包NOT_STARTED；Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
 依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.2](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
@@ -46,7 +46,7 @@
 
 每卡包含责任岗位、依赖、需求、实施路径、交付及验收、验证入口和移交。PM为产品，BE为后端，FE为前端，CE为内容工程，TE为教学，AI为模型工程，QA为测试，OPS为运维；L1-F01已登记岗位席位、逐包责任及实名/容量未分配项和到期影响；后续执行回执据实填写人员，不虚构已有人手或独立签收。评审按本项目职责进行，不继承参考文件的签字流程。
 
-任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01三个规范子任务及整包DONE；其余子任务未开始，不能以规范完成标记业务完成。
+任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01整包及L1-F02-01已DONE，L1-F02包IN_PROGRESS；其余子任务未开始，不能以规范完成标记业务完成。
 
 回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；本次已建立L1-F01-01的规范证据目录，runner仍待L1-F02建立。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。本节初次梳理基于`009798a`，当前状态已按L1-F01整包复核更新。L1-G-F仍为NOT_RUN，apps/tool及其runner未创建，**L1-F01已完成，当前下一项是L1-F02-01；工具开发的首项L2-F09-01须在L1-G-F通过后启动**。工具优先级是在L2工具线内部优先，不意味着跳过L1，也不要求先等L1真实联调或正式发布。本轮仅推进规范子任务，工具业务任务仍未启动。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。本节初次梳理基于`009798a`，当前状态已按L1-F02-01受控复核更新。L1-G-F仍为NOT_RUN，apps/tool及其runner未创建，**L1-F01及L1-F02-01已完成，当前下一项是L1-F02-02；工具开发的首项L2-F09-01须在L1-G-F通过后启动**。工具优先级是在L2工具线内部优先，不意味着跳过L1，也不要求先等L1真实联调或正式发布。本轮完成learn入口与认证受控实现，工具业务任务仍未启动。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -206,12 +206,13 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L1-F02 / L1 / F`
 - owner / reviewer：BE+FE+OPS / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L1-F01"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`NOT_ASSESSED`；evidence：`[]`
+- task_status：`IN_PROGRESS`；stage_admission：`READY`（L1-F01已完成，仅F启动）；evidence：[L1-F02-01受控回执](./execution/learn/L1-F02-01/attempt-01/review.md)
+- subtask_status：`{"L1-F02-01":"DONE","L1-F02-02":"NOT_STARTED","L1-F02-03":"NOT_STARTED"}`
 - 需求依据：R-OPS-05/07；课程/班级/个人上下文公共契约。
 - 实施路径（相对zhiqiranxyz）：apps/learn；apps/www；apps/api受影响接点；共享OSS与auth适配（既有路径按实际确认）。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
-- [ ] <a id="task-l1-f02-01"></a>**L1-F02-01** 初始化@zhiqiranxyz/learn并复用根锁文件，交付SSR、路由、同源API、工作入口和统一认证真实适配器；以受控认证传输验证登录/注销/撤销，禁止演示身份混入real。
+- [x] <a id="task-l1-f02-01"></a>**L1-F02-01** 初始化@zhiqiranxyz/learn并复用根锁文件，交付SSR、路由、同源API、工作入口和统一认证真实适配器；以受控认证传输验证登录/注销/撤销，禁止演示身份混入real。
 - [ ] <a id="task-l1-f02-02"></a>**L1-F02-02** 实现通用SQL、事务/对象适配、AccessService及持久作业端口；初始化容纳无班与个人上下文，身份与业务权利分离；受控传输覆盖RAM/STS刷新、RDS错误与私有对象读取，不连真实服务。
 - [ ] <a id="task-l1-f02-03"></a>**L1-F02-03** 建立F/I/P runner、模式隔离、默认零云出站、测试收集和镜像/Flow配置静态检查；真实开发业务贯通受控持久层，生产显式real且拒绝fixture。
 
@@ -1148,7 +1149,7 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | --- | --- |
 | apps/tool及Tool Worker尚未创建 | L2-F09优先建设，F10/F11完成提示词后再做F04；不把设计路径当已实现 |
 | 上游核心/Node/模板变更 | L2-F10固定构建与最小补丁，内部升级分支按受影响范围回归，历史及在途兼容；已确认闭源授权不列许可阻断 |
-| learn尚未初始化，拟定runner不存在 | L1-F02创建；本计划不能当运行记录 |
+| learn入口/认证已受控实现，业务持久层及阶段runner仍未建 | F02-01回执仅证明SSR/API/认证与fixture；SQL/AccessService/作业端口交F02-02，完整F/I/P runner及交付配置交F02-03 |
 | 三样章10项母稿/索引已在外部定位，平台转换/导入及授权/实测仍未完成 | 见[内容缺项清单](./execution/learn/L1-F01-03/attempt-01/contents.md)，CE/TE在L1-F03/F05/F07转换、审核与导入；真实教学留I/P，不把已定位当已交付 |
 | 开发误加载现有真实云凭据/触发Flow | L1-F02默认fixture及出站拒绝；L1-F08隔离开发分支触发范围；I/P才显式real |
 | 多期数据/接口演进破坏前期服务 | L1-F01固定预置/增量策略，各期F交兼容SQL和接口；I验证已有数据；P/RELEASE按组合回退 |
@@ -1157,9 +1158,9 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01整包及3子任务DONE；其余111子任务及37包NOT_STARTED；9个Gate均NOT_RUN；仅L1-F01规范启动准入READY，其余准入NOT_ASSESSED；3次RELEASE均未执行**。共享OSS等已有代码只是可复用输入，不使新工作包自动DONE。当前没有云环境、模型、性能、教学或发布的新通过结论。
+当前**L1-F01整包及L1-F02-01共4子任务DONE；L1-F02包IN_PROGRESS，其余36包/110子任务NOT_STARTED；9个Gate均NOT_RUN；L1-F01规范与L1-F02功能启动准入READY，其余准入NOT_ASSESSED；3次RELEASE均未执行**。共享OSS等已有代码只是可复用输入，不使新工作包自动DONE。当前没有云环境、模型、性能、教学或发布的新通过结论。
 
-下一项为 **L1-F02-01：初始化学习应用及统一认证真实适配器的受控实现**；[L1-F01三个子任务与整包文档复核](./execution/learn/L1-F01-03/attempt-01/review.md)已完成，仅解锁开发输入。F02及其子任务仍NOT_STARTED，本轮不继续开发。第一项真实阿里云操作只能在L1-G-F通过后的L1-I01发生；第一项性能测试只能在L1-G-I通过后的L1-P01发生。L2/L3真实联调还需前一期RELEASE。L1-G-F后，工具开发首项是L2-F09-01，不先启动资料问答F04。首批任务、9个工具子任务的直接前置与通过标准见[第3.1—3.3节](#tool-startup)；本轮完成L1-F01-03及整包规范复核，未开发应用代码。
+下一项为 **L1-F02-02：通用SQL/事务与对象适配、AccessService及持久作业端口**；[F02-01受控复核](./execution/learn/L1-F02-01/attempt-01/review.md)已完成，02/03仍NOT_STARTED，F02包未收口。本轮不继续02或连接真实服务。第一项真实阿里云操作只能在L1-G-F通过后的L1-I01发生；第一项性能测试只能在L1-G-I通过后的L1-P01发生。L2/L3真实联调还需前一期RELEASE。L1-G-F后，工具开发首项是L2-F09-01，不先启动资料问答F04。首批任务、9个工具子任务的直接前置与通过标准见[第3.1—3.3节](#tool-startup)；本轮仅交付L1-F02-01的learn入口与认证受控实现。
 
 ## 11. 修订记录
 
@@ -1176,5 +1177,6 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | v2.3.3 | 2026-10-29 | 执行L1-F01-01，冻结三期范围、页面/API/数据及来源版本，建立67需求与77验收来源的分阶段断言和复核；仅本子任务DONE，包IN_PROGRESS，下一项02，不开发代码 |
 | v2.3.4 | 2026-10-29 | 执行L1-F01-02，固定34条业务契约、旧39包原义务/现行映射及48项真实云/质量/性能/试点/发布移交；02 DONE、包IN_PROGRESS，下一项03，未开发代码 |
 | v2.3.5 | 2026-10-29 | 执行L1-F01-03并完成整包文档复核，登记岗位/实名缺项、10项外部母稿与平台转换缺项、14项配置待办、38包估算及候选/证据规则；F01 DONE，下一项F02-01，未开发代码 |
+| v2.3.6 | 2026-10-29 | 完成L1-F02-01：learn SSR/路由/同源API/工作入口、中央认证协议适配与受控登录/注销/撤销；25测试/构建/本机HTTP通过，保持fixture与零真实云；F02 IN_PROGRESS，下一项02 |
 
-本次仅修订文档，没有初始化apps/tool、实现代码、调用真实服务/模型、执行性能测试或发布。设计全面复核见[覆盖与阶段复核记录第7节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-design-audit)，本次启动顺序检查见[第9节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-startup-review)；L1-F01整包规范交付DONE，其余任务未开始；Gate仍NOT_RUN，文档检查不授予业务Gate。
+本次实现apps/learn的L1-F02-01并同步文档，未创建apps/tool、连接真实云/模型、执行性能或发布。设计全面复核见[覆盖与阶段复核记录第7节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-design-audit)，本次启动顺序检查见[第9节](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#tool-startup-review)；L1-F01及L1-F02-01 DONE，F02包IN_PROGRESS，其余子任务未开始；Gate仍NOT_RUN，文档检查不授予业务Gate。
