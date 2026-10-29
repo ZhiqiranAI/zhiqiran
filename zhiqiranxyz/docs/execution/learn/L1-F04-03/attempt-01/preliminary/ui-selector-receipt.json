@@ -1,0 +1,10 @@
+{
+  "result": "FAIL",
+  "task": "L1-F04-03",
+  "stage": "F",
+  "command": "node zhiqiranxyz/apps/learn/scripts/run.mjs test",
+  "exit": 1,
+  "detail": "176/177 passed; new note checklist repeated material title, so old UI getByText selector matched two legitimate elements. Changed it to assert one-or-more visible material labels; authority and no-network assertions retained.",
+  "rawSHA256": "ee7387ced2baaf8ebdbd6af9ec53519a3d98dc1a769c41b3c198c044de279cdb",
+  "supersededBy": "../runner/receipt.json"
+}

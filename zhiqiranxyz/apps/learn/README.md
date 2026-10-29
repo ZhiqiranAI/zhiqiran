@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；F04-01已补班级/职责/邀请管理；F04-02已补课次和初始/手动环节发放；完整课堂流程/线下补记、实际媒体和正式教材待接续。
+L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；F04-01已补班级/职责/邀请管理；F04-02已补课次和初始/手动环节发放；F04整包现已完成受控课堂流程/线下事实补记；实际文件/媒体和正式教材待F05—F08。
 
 在本目录执行：
 
@@ -16,6 +16,7 @@ node scripts/verify.mjs F --task L1-F03-02
 node scripts/verify.mjs F --task L1-F03
 node scripts/verify.mjs F --task L1-F04-01
 node scripts/verify.mjs F --task L1-F04-02
+node scripts/verify.mjs F --task L1-F04
 ```
 
 dev/start绑定127.0.0.1:3020，smoke临时启动/关闭服务并清理数据库。F启动器白名单继承环境、剔除真实云/认证凭据，预载远端TCP/fetch、DNS与UDP拒绝，localhost固定为回环地址；本机IPC保留给工具链。Vite/Vitest关闭.env读取，Nitro以dotenv:false创建。此为受控进程保护，不冒充真实容器网络/转换器隔离验收。
@@ -74,3 +75,10 @@ F04-02：授课班级链接到`/teach/classes/:classId`，管理独立课次、�
 学员本人班级列表展示已开放课次，`/learn/classes/:classId/sessions/:sessionId?enrollmentId=...`仅返回当前获准材料；附件为已过滤元数据，实际文件入口留F05/F06。正文/附件逐绑定重验，相同文件其他用途、其他环节或下载批准不能替代本次发放。被退役的发放不会因旧条件/文件/节点恢复而复活；新常规内容和未改变权限条件的措辞修订沿用当前开放规则，新增手动材料仍关闭。
 
 初始化须当前空库完整001—007→permissions。旧fixture数据目录缺当前字段/函数时会抛FIXTURE_SCHEMA_OUTDATED并保留数据，选择新的LEARN_FIXTURE_DIRECTORY继续本地开发；不直接清库或重跑旧DDL。真实现有数据须另备前向兼容SQL。精确F04-02回执为learn166/www21测试、双构建、25组learn HTTP与公开SSR通过，见[02验收](../../docs/execution/learn/L1-F04-02/attempt-01/review.md)；F04包IN_PROGRESS，03及包级复核未完成，全部Gate NOT_RUN。
+
+
+F04-03/整包：教师课次页新增线下发放补记，记录真实发生时间、数据库补记时间、资料编号和过程说明；只保存自述事实，不产生线上开放、发放或下载许可。当前清单外可填写原清单编号，服务端仅接受本科目/班级课节的学员资料逻辑绑定；未知、跨班课次、讲义或未来时间拒绝。关闭的课次仍可补记，过期/撤销的授课权限不能写入。补记与有效操作分开，学员接口不会返回教师自述记录。
+
+学员“刷新当前材料”沿用原登录会话，等待/失败时隐藏旧数据；教师403也清除旧补记。挂载和翻页没有发放副作用。完整01/02/03并集使用`node scripts/verify.mjs F --task L1-F04`，learn178/www21测试、双构建、28组learn HTTP与公开SSR通过，见[03及包级证据](../../docs/execution/learn/L1-F04-03/attempt-01/review.md)。F04 DONE，下一项F05-01，Gate均NOT_RUN。
+
+当前空库独立顺序为001—008→permissions，fixture在已有兼容007上追加008，不清原数据；real启动不执行SQL。实际私有文件、预览、Range、ZIP/转换及离线备用包尚待F05/F06，材料元数据通过不代表字节交付或真实断网教学通过。

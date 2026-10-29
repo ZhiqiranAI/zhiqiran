@@ -63,8 +63,8 @@ it("F0402-UI shows exact class/session/stage/materials and separate download app
   const fetcher = vi.fn();
   vi.stubGlobal("fetch", fetcher);
   render(<Classroom data={data} />);
-  expect(screen.getByText(/Answer body/)).toBeTruthy();
-  expect(screen.getByText(/Worksheet/)).toBeTruthy();
+  expect(screen.getAllByText(/Answer body/).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/Worksheet/).length).toBeGreaterThan(0);
   expect(screen.getByText(/下载尚未获准/)).toBeTruthy();
   expect(
     screen.getByRole("button", { name: "确认向 One / D02 发放环节 practice" }),

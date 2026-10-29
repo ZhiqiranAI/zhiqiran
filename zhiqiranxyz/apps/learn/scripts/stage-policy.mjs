@@ -12,6 +12,29 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F04-03": {
+      files: [
+        "tests/classroom-flow.test.ts",
+        "tests/ui/classroom-flow.test.tsx",
+        "tests/people.test.ts",
+        "tests/classroom.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0403-FLOW",
+        "F0403-TWO-CLASSES",
+        "F0403-INSTANCE",
+        "F0403-REPLAY",
+        "F0403-FACT",
+        "F0403-SCOPE",
+        "F0403-CURRENT",
+        "F0403-PERSIST",
+        "F0403-UI",
+        "F0403-HTTP",
+      ],
+      releaseScope: "L1-classroom-flow-offline-facts-controlled",
+      publicConsumer: true,
+    },
     "L1-F04-02": {
       files: [
         "tests/classroom.test.ts",
@@ -207,6 +230,25 @@ suites.F["L1-F03"] = {
     ),
   ],
   releaseScope: "L1-course-configuration-review-arrangement-current",
+  publicConsumer: true,
+};
+// Package review is the union of all registered F04 slices.
+suites.F["L1-F04"] = {
+  files: [
+    ...new Set(
+      ["L1-F04-01", "L1-F04-02", "L1-F04-03"].flatMap(
+        (id) => suites.F[id].files,
+      ),
+    ),
+  ],
+  assertions: [
+    ...new Set(
+      ["L1-F04-01", "L1-F04-02", "L1-F04-03"].flatMap(
+        (id) => suites.F[id].assertions,
+      ),
+    ),
+  ],
+  releaseScope: "L1-classroom-invitations-delivery-offline-facts-controlled",
   publicConsumer: true,
 };
 export function requireMode(stage, env) {

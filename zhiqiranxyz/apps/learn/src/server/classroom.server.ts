@@ -50,11 +50,18 @@ export async function classroomCommand(
             requestId: string;
             bindingIds: string[];
           };
-        }>("SELECT public.learn_classroom_command($1,$2::jsonb,$3) AS data", [
-          classId,
-          JSON.stringify(parsed.data),
-          "session." + randomUUID(),
-        ])
+        }>(
+          parsed.data.action === "record_offline"
+            ? "SELECT public.learn_record_offline_delivery($1,$2::jsonb,$3) AS data"
+            : "SELECT public.learn_classroom_command($1,$2::jsonb,$3) AS data",
+          [
+            classId,
+            JSON.stringify(parsed.data),
+            (parsed.data.action === "record_offline"
+              ? "offline."
+              : "session.") + randomUUID(),
+          ],
+        )
       ).rows[0].data,
   );
 }

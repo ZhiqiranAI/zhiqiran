@@ -8,6 +8,19 @@ const base = {
 export const classroomCommandSchema = z.discriminatedUnion("action", [
   z.strictObject({
     ...base,
+    action: z.literal("record_offline"),
+    sessionId: id,
+    bindingIds: z
+      .array(id)
+      .min(1)
+      .max(100)
+      .refine((ids) => new Set(ids).size === ids.length, "Duplicate material"),
+    occurredAt: z.iso.datetime({ offset: true }),
+    note: z.string().trim().min(1).max(1000),
+    attested: z.literal(true),
+  }),
+  z.strictObject({
+    ...base,
     action: z.literal("create_session"),
     lessonId: id,
     title: z.string().trim().min(1).max(160),
@@ -54,6 +67,15 @@ export type ClassroomContext = {
     scheduledAt: string | null;
     opened: boolean;
     releasedBindingIds: string[];
+  }[];
+  offlineNotes?: {
+    id: string;
+    actorId: string;
+    sessionId: string;
+    bindingIds: string[];
+    occurredAt: string;
+    recordedAt: string;
+    note: string;
   }[];
   events: {
     id: string;

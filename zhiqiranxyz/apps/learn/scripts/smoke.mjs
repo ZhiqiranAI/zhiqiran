@@ -201,7 +201,7 @@ try {
     INSERT INTO learn_classes(id,subject_id,offering_id,access_until) VALUES('smoke-class','sample-planning','smoke-offline','2099-01-01');
     INSERT INTO learn_memberships(class_id,user_id,access_until) VALUES('smoke-class','fixture-learner','2099-01-01');
     INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,class_id,valid_until) VALUES('smoke-e','fixture-learner','sample-planning','smoke-offline','offline_cohort','smoke-class','2099-01-01');
-    INSERT INTO learn_trial_test_accounts VALUES('fixture-learner','2099-01-01',false);
+    INSERT INTO learn_trial_test_accounts VALUES('fixture-learner','2099-01-01',false),('fixture-other','2099-01-01',false);
     INSERT INTO learn_subject_grants VALUES('fixture-learner','sample-planning','teacher','read',false,'2099-01-01');
     INSERT INTO learn_lessons VALUES('sample-planning.lesson-1','sample-planning');
     INSERT INTO learn_sessions(id,class_id,subject_id,offering_id,lesson_id,opened) VALUES('smoke-session','smoke-class','sample-planning','smoke-offline','sample-planning.lesson-1',true);
@@ -786,6 +786,290 @@ try {
     ).status,
     409,
   );
+  // F04-03 full controlled flow: actual class/member commands and reviewed trial audience.
+  assert.equal(
+    (
+      await peopleWrite({
+        action: "member",
+        classId: "smoke-class-2",
+        userId: "fixture-other",
+        active: true,
+        accessUntil: "2098-01-01T00:00:00Z",
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (
+      await peopleWrite({
+        action: "class_teacher",
+        classId: "smoke-class-2",
+        userId: "fixture-learner",
+        active: true,
+        accessUntil: "2098-01-01T00:00:00Z",
+      })
+    ).status,
+    200,
+  );
+  const trialPlan = structuredClone(candidate2.plan);
+  trialPlan.trialUsers.push({ userId: "fixture-other", surface: "learner" });
+  const prepare3 = await pubCall({
+    action: "prepare",
+    expectedDraftDigest: candidate2.draftDigest,
+    expectedCurrentDigest: candidate2.candidateDigest,
+    plan: trialPlan,
+  });
+  assert.equal(prepare3.status, 200);
+  const prepared3 = (await prepare3.json()).data;
+  assert.equal(
+    (
+      await call(
+        publicationUrl +
+          "?candidateId=" +
+          prepared3.candidateId +
+          "&candidateDigest=" +
+          prepared3.candidateDigest +
+          "&view=management",
+        { headers: { cookie: cookie3 } },
+      )
+    ).status,
+    200,
+  );
+  for (const kind of ["content", "safety"])
+    assert.equal(
+      (
+        await pubCall({
+          action: "review",
+          ...prepared3,
+          kind,
+          approved: true,
+          evidence: "F0403_CONTROLLED_TWO_IDENTITIES",
+        })
+      ).status,
+      200,
+    );
+  const ctx3 = (
+    await (await call(publicationUrl, { headers: { cookie: cookie3 } })).json()
+  ).data;
+  const candidate3 = ctx3.candidates.find(
+    (x) => x.id === prepared3.candidateId,
+  );
+  assert.equal(
+    (
+      await pubCall({
+        action: "publish",
+        ...prepared3,
+        publishNonce: candidate3.publishNonce,
+        expectedDraftDigest: candidate3.draftDigest,
+        expectedCurrentDigest: candidate3.baseDigest,
+        expectedReviewRevision: candidate3.reviewRevision,
+      })
+    ).status,
+    200,
+  );
+  async function flowContext(cls) {
+    return (
+      await (
+        await call("/api/teacher/classes/" + cls + "/classroom", {
+          headers: { cookie: cookie3 },
+        })
+      ).json()
+    ).data;
+  }
+  async function flowWrite(cls, extra, override) {
+    const c = await flowContext(cls);
+    return call("/api/teacher/classes/" + cls + "/classroom", {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: cookie3,
+        "content-type": "application/json",
+        "x-csrf-token": c.csrfToken,
+      },
+      body: JSON.stringify(
+        override ?? {
+          requestId: crypto.randomUUID(),
+          expectedRevision: c.revision,
+          expectedPolicy: c.policyFingerprint,
+          ...extra,
+        },
+      ),
+    });
+  }
+  const makeFlow = async (cls, title) => {
+    const r = await flowWrite(cls, {
+      action: "create_session",
+      lessonId: "sample-planning.lesson-1",
+      title,
+      scheduledAt: "2090-01-01T09:00:00Z",
+    });
+    assert.equal(r.status, 200);
+    return (await r.json()).data.sessionId;
+  };
+  const flowA = await makeFlow("smoke-class", "D02 第一次"),
+    flowB = await makeFlow("smoke-class-2", "D02 第二班"),
+    flowNext = await makeFlow("smoke-class", "D02 重做新实例");
+  const bClasses = (
+    await (
+      await call("/api/learner/classes", { headers: { cookie: otherCookie } })
+    ).json()
+  ).data;
+  const bEnrollment = bClasses.learner.find(
+    (x) => x.id === "smoke-class-2",
+  ).enrollmentId;
+  const flowUrl = (cls, id, enrollment) =>
+    "/api/learner/classes/" +
+    cls +
+    "/sessions/" +
+    id +
+    "?enrollmentId=" +
+    enrollment;
+  const flowAUrl = flowUrl("smoke-class", flowA, "smoke-e"),
+    flowBUrl = flowUrl("smoke-class-2", flowB, bEnrollment),
+    flowNextUrl = flowUrl("smoke-class", flowNext, "smoke-e");
+  const bBefore = await flowContext("smoke-class-2"),
+    stageIds = bBefore.bindings
+      .filter((x) => x.stageKey === "practice")
+      .map((x) => x.id);
+  assert.ok(stageIds.length > 0);
+  const offline = {
+    action: "record_offline",
+    sessionId: flowB,
+    bindingIds: stageIds,
+    occurredAt: "2026-10-01T01:30:00Z",
+    note: "OFFLINE_FACT_SENTINEL 仅事实，不恢复许可",
+    attested: true,
+  };
+  assert.equal((await flowWrite("smoke-class-2", offline)).status, 200);
+  assert.equal(
+    (await flowContext("smoke-class-2")).policyFingerprint,
+    bBefore.policyFingerprint,
+  );
+  assert.equal(
+    (await call(flowBUrl, { headers: { cookie: otherCookie } })).status,
+    403,
+  );
+  for (const [cls, id] of [
+    ["smoke-class", flowA],
+    ["smoke-class-2", flowB],
+    ["smoke-class", flowNext],
+  ])
+    assert.equal(
+      (await flowWrite(cls, { action: "open_initial", sessionId: id })).status,
+      200,
+    );
+  const readFlow = async (url, cookie) => {
+    const r = await call(url, { headers: { cookie } });
+    assert.equal(r.status, 200);
+    return (await r.json()).data;
+  };
+  const releaseCtx = await flowContext("smoke-class"),
+    flowRelease = {
+      requestId: crypto.randomUUID(),
+      expectedRevision: releaseCtx.revision,
+      expectedPolicy: releaseCtx.policyFingerprint,
+      action: "release_stage",
+      sessionId: flowA,
+      stageKey: "practice",
+    };
+  assert.equal((await flowWrite("smoke-class", {}, flowRelease)).status, 200);
+  assert.equal((await flowWrite("smoke-class", {}, flowRelease)).status, 200);
+  assert.match(
+    JSON.stringify(await readFlow(flowAUrl, cookie3)),
+    /STAGED_ANSWER_SENTINEL/,
+  );
+  assert.doesNotMatch(
+    JSON.stringify(await readFlow(flowBUrl, otherCookie)),
+    /STAGED_ANSWER_SENTINEL|OFFLINE_FACT_SENTINEL/,
+  );
+  assert.doesNotMatch(
+    JSON.stringify(await readFlow(flowNextUrl, cookie3)),
+    /STAGED_ANSWER_SENTINEL/,
+  );
+  assert.equal(
+    (await call(flowAUrl, { headers: { cookie: otherCookie } })).status,
+    403,
+  );
+  assert.equal(
+    (await call(flowBUrl, { headers: { cookie: cookie3 } })).status,
+    403,
+  );
+  assert.equal(
+    (
+      await flowWrite("smoke-class-2", {
+        action: "release_stage",
+        sessionId: flowB,
+        stageKey: "practice",
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (
+      await flowWrite("smoke-class", {
+        action: "revoke_stage",
+        sessionId: flowA,
+        stageKey: "practice",
+      })
+    ).status,
+    200,
+  );
+  assert.equal((await flowWrite("smoke-class", {}, flowRelease)).status, 200);
+  assert.doesNotMatch(
+    JSON.stringify(await readFlow(flowAUrl, cookie3)),
+    /STAGED_ANSWER_SENTINEL/,
+  );
+  assert.match(
+    JSON.stringify(await readFlow(flowBUrl, otherCookie)),
+    /STAGED_ANSWER_SENTINEL/,
+  );
+  const noteCtx = await flowContext("smoke-class"),
+    noteRequest = {
+      ...offline,
+      sessionId: flowA,
+      requestId: crypto.randomUUID(),
+      expectedRevision: noteCtx.revision,
+      expectedPolicy: noteCtx.policyFingerprint,
+    };
+  assert.equal((await flowWrite("smoke-class", {}, noteRequest)).status, 200);
+  assert.equal((await flowWrite("smoke-class", {}, noteRequest)).status, 200);
+  assert.doesNotMatch(
+    JSON.stringify(await readFlow(flowAUrl, cookie3)),
+    /STAGED_ANSWER_SENTINEL/,
+  );
+  const teacherFacts = await call("/teach/classes/smoke-class", {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(teacherFacts.status, 200);
+  assert.match(await teacherFacts.text(), /OFFLINE_FACT_SENTINEL/);
+  const learnerFlowSSR = await call(
+    "/learn/classes/smoke-class-2/sessions/" +
+      flowB +
+      "?enrollmentId=" +
+      bEnrollment,
+    { headers: { cookie: otherCookie } },
+  );
+  assert.equal(learnerFlowSSR.status, 200);
+  assert.doesNotMatch(
+    await learnerFlowSSR.text(),
+    /OFFLINE_FACT_SENTINEL|TEACHER_ONLY_SENTINEL|INTERNAL_ANSWER_SENTINEL/,
+  );
+  assert.equal(
+    (
+      await peopleWrite({
+        action: "member",
+        classId: "smoke-class-2",
+        userId: "fixture-other",
+        active: false,
+        accessUntil: "2098-01-01T00:00:00Z",
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (await call(flowBUrl, { headers: { cookie: otherCookie } })).status,
+    403,
+  );
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -795,7 +1079,7 @@ try {
         "SELECT publish_nonce FROM learn_course_publications",
       )
     ).rows[0].publish_nonce,
-    candidate2.publishNonce,
+    candidate3.publishNonce,
   );
   assert.equal(
     (
@@ -812,7 +1096,7 @@ try {
         "SELECT * FROM learn_publication_outbox WHERE NOT delivered",
       )
     ).rows.length,
-    4,
+    6,
   );
   assert.equal(
     (
@@ -848,6 +1132,29 @@ try {
     ).rows.length,
     0,
   );
+  assert.equal(
+    (await finalStore.query("SELECT * FROM learn_offline_delivery_notes")).rows
+      .length,
+    2,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT * FROM learn_delivery_events WHERE session_id=$1 AND action='release_stage'",
+        [flowA],
+      )
+    ).rows.length,
+    1,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT * FROM learn_delivery_grants WHERE session_id=$1 AND active AND binding_id=ANY($2::text[])",
+        [flowA, stageIds],
+      )
+    ).rows.length,
+    0,
+  );
   await finalStore.close();
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -878,6 +1185,9 @@ try {
           "learn_set_course_duty",
           "learn_classroom_command",
           "learn_delivery_grants",
+          "learn_record_offline_delivery",
+          "learn_offline_delivery_notes",
+          "OFFLINE_FACT_SENTINEL",
           "TEACHER_ONLY_SENTINEL",
           "INTERNAL_ANSWER_SENTINEL",
           "STAGED_ANSWER_SENTINEL",
@@ -894,6 +1204,9 @@ try {
     JSON.stringify({
       result: "PASS_FIXTURE_HTTP_ONLY",
       checks: [
+        "F0403-HTTP class/member/teacher commands plus reviewed two-person trial audience, live same-session learner refresh",
+        "F0403-HTTP two classes and new instance isolation, duplicate/revoked request interleaving and cross-owner refusal",
+        "F0403-HTTP offline facts before opening/after revocation never grant rights; teacher-only facts persist across SQL reopen",
         "F0402-HTTP teacher SSR, authorized class/session creation and explicit initial opening",
         "F0402-HTTP exact current learner material/SSR filtering, staged body release/revoke and download approval separation",
         "F0402-HTTP idempotent command receipt, stale conflict and revoked-grant replay stays closed after SQL reopen",

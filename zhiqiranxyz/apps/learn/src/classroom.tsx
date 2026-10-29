@@ -38,8 +38,9 @@ export function Classroom({
             lessons: [],
             sessions: [],
             events: [],
+            offlineNotes: [],
           });
-        if (r.status === 409) setFailed(null);
+        if (r.status >= 400 && r.status < 500) setFailed(null);
         throw new Error(
           r.status === 409
             ? "内容或发放安排已改变，请刷新后重新确认。"
@@ -57,6 +58,7 @@ export function Classroom({
           lessons: [],
           sessions: [],
           events: [],
+          offlineNotes: [],
         });
         throw new Error("无法确认当前权限，请刷新。");
       }
@@ -226,11 +228,81 @@ export function Classroom({
                   </button>
                 </div>
               ))}
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const form = new FormData(event.currentTarget);
+                  const bindingIds = [
+                    ...new Set([
+                      ...form.getAll("bindingId").map(String),
+                      ...String(form.get("historicalIds") ?? "")
+                        .split(/[\s,，]+/)
+                        .filter(Boolean),
+                    ]),
+                  ];
+                  if (!bindingIds.length || form.get("attested") !== "on") {
+                    setError("请选择或填写资料编号，并确认仅补记事实。");
+                    return;
+                  }
+                  try {
+                    void send({
+                      ...base(),
+                      action: "record_offline",
+                      sessionId: s.id,
+                      bindingIds,
+                      occurredAt: new Date(
+                        String(form.get("occurredAt")),
+                      ).toISOString(),
+                      note: String(form.get("note")),
+                      attested: true,
+                    });
+                  } catch {
+                    setError("请填写实际发放时间、说明并选择资料。");
+                  }
+                }}
+              >
+                <h4>线下发放补记 · {s.title}</h4>
+                <p>
+                  仅保存教师自述事实，不证明当时许可，不创建或恢复线上开放、下载许可。
+                </p>
+                {bindings.map((b) => (
+                  <label key={b.id}>
+                    <input type="checkbox" name="bindingId" value={b.id} />
+                    {b.title}（{b.purpose}，编号 {b.id}）
+                  </label>
+                ))}
+                <label>
+                  原线下清单资料编号（当前列表无此项时填写，逗号分隔）
+                  <input name="historicalIds" maxLength={2000} />
+                </label>
+                <label>
+                  实际线下发放时间
+                  <input name="occurredAt" type="datetime-local" required />
+                </label>
+                <label>
+                  过程说明
+                  <textarea name="note" required maxLength={1000} />
+                </label>
+                <label>
+                  <input name="attested" type="checkbox" required />
+                  确认仅补记实际发生的线下发放，许可仍独立核验
+                </label>
+                <button>保存线下事实</button>
+              </form>
             </section>
           );
         })}
       </fieldset>
-      <h3>操作事实</h3>
+      <h3>线下发放事实（不产生许可）</h3>
+      <ul>
+        {(current.offlineNotes ?? []).map((n) => (
+          <li key={n.id}>
+            {n.actorId} · {n.sessionId} · 实际发放 {n.occurredAt} · 补记{" "}
+            {n.recordedAt} · 资料 {n.bindingIds.join("、")} · {n.note}
+          </li>
+        ))}
+      </ul>
+      <h3>线上操作记录</h3>
       <ul>
         {current.events.map((e) => (
           <li key={e.id}>
@@ -242,7 +314,32 @@ export function Classroom({
     </main>
   );
 }
-export function SessionMaterialList({ data }: { data: SessionMaterials }) {
+export function SessionMaterialList({
+  data,
+  refresh,
+}: {
+  data: SessionMaterials;
+  refresh?: () => Promise<unknown>;
+}) {
+  const [checking, setChecking] = useState(false),
+    [failed, setFailed] = useState(false);
+  async function update() {
+    setChecking(true);
+    setFailed(false);
+    try {
+      await refresh?.();
+      setChecking(false);
+    } catch {
+      setFailed(true);
+    }
+  }
+  if (checking)
+    return (
+      <main role="status">
+        {failed ? "无法确认当前许可，旧材料已隐藏。" : "正在重新核验当前材料…"}
+        {failed && <button onClick={() => void update()}>重试刷新</button>}
+      </main>
+    );
   return (
     <main>
       <h1>
@@ -252,6 +349,7 @@ export function SessionMaterialList({ data }: { data: SessionMaterials }) {
         当前内容 {data.currentDigest}
         ；刷新时重新检查课程、成员、课次、发放及下载许可。
       </p>
+      {refresh && <button onClick={() => void update()}>刷新当前材料</button>}
       {data.materials.map((m) => (
         <section key={m.bindingId}>
           <h2>{m.title}</h2>

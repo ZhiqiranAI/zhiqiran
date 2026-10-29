@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "task": "L1-F04-03",
+  "package": "L1-F04",
+  "result": "DONE",
+  "stage": "F",
+  "validation": "PASS_F_CONTROLLED",
+  "owner": "Codex",
+  "reviewer": "Codex local self-review; no independent human/teaching acceptance",
+  "parentSha": "085f911b899d881c0969501bd0e707e56cbe7fcb",
+  "sourceDigest": "08111f13b19407db5156262ea9e99c93d84ae076c67b07eb7d2dc3593f43944e",
+  "releaseScope": "L1-classroom-invitations-delivery-offline-facts-controlled",
+  "learnTests": 178,
+  "learnTestFiles": 21,
+  "wwwTests": 21,
+  "wwwTestFiles": 11,
+  "httpCheckGroups": 28,
+  "subtasks": {
+    "L1-F04-01": "DONE",
+    "L1-F04-02": "DONE",
+    "L1-F04-03": "DONE"
+  },
+  "packageStatus": "DONE",
+  "gateResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "push": false,
+  "nextExecutableTask": "L1-F05-01",
+  "unresolvedTaskBlockers": [],
+  "evidence": "runner/receipt.json",
+  "notRun": [
+    "actual private file/Range/converters/offline packages",
+    "real SSO/RDS/RAM/OSS/SAE / multi-connection correctness",
+    "Node22 clean install / container / remote CI",
+    "performance / real teaching",
+    "all Gates / RELEASE"
+  ]
+}

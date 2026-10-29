@@ -105,6 +105,22 @@ globalThis.__learnFixtureDriver = async () => {
           "utf8",
         ),
       );
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regclass('public.learn_offline_delivery_notes') AS name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL(
+            "../db/initialization/008-offline-facts.sql",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
     const close = async () => {
       await pg.close();
       process.exit(0);

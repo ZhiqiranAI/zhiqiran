@@ -54,3 +54,8 @@ learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当�
 统一delivery helper检查当前课次/课节/offering与binding generation；初始第一代继承开放，新手动项关闭，已退役项无论旧条件/文件/节点A→B→A或删除重加均不能继承。明确重发新增grant行，旧行不改回active；旧learn_releases只用于第一代可信初始化夹具且不授Web，退役后UPDATE active=true拒绝。文件/对象、用途/环节/分类/路径变化收紧发放；普通措辞不退役。Web仅可执行classroom_context/classroom_command/session_materials，不能直接写新表或调用retire/policy helper。
 
 命令锁科目并比较class revision/当前策略指纹，role始终固定teacher且同时验科目职责与本班指派；学员/编辑/管理不能发放。命令回执、事件、审计、发放/停止同事务，重复requestId同参数只回执，改参数409，撤权后拒绝。正文与附件按确切bindingId逐项执行公共AccessService及派生/审批检查；审批与发放独立。初始必需输入无当前下载批准时整命令回滚。真实竞争/锁序/重试和云角色在I；性能与教学在P；本轮没有网关字节交付、Range或线下补记。
+
+
+008（F04-03）为独立线下事实：occurred_at实际时间<=recorded_at补记时间，资料编号仅接受同班课次对应科目/课节/offering的学员绑定。只写learn_classroom_commands回执、learn_offline_delivery_notes和审计；不写发放/审批/成员权益、epoch、revision、策略指纹或有效事件。记录可描述当前未开放/已撤资料的既往自述，但不证明当时许可或创造当前访问，学员API永不返回这些事实。所有新表RLS，Web仅具名record_offline_delivery；context包装按当前教师权取本科目班级事实，base撤销Web/Worker执行权。
+
+补记和在线发放共享requestId命名空间；先验当前角色/班级/账号，再以科目行锁检查回执、CAS和时间/资料范围，重复同内容仅返回原回执、改内容冲突，撤权后连旧回执也拒绝。事实单独持久，不复制旧教材；未知或删除的绑定编号拒绝，不补建权限。关闭授课实例可补记，已归档班级不额外开放教师写权。当前空L1初始化001—008→permissions；真实现有数据另备前向SQL，真实Web/Push不DDL。实际RDS多连接/锁序和恢复在I/P，不以本地文件目录重开代替。

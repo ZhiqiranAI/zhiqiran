@@ -46,7 +46,7 @@ function Page() {
   const recheck = useCallback(() => router.invalidate(), [router]);
   return (
     <CourseAccessBoundary recheck={recheck} label="正在重新确认课次与材料许可…">
-      <SessionMaterialList data={data} />
+      <SessionMaterialList data={data} refresh={recheck} />
     </CourseAccessBoundary>
   );
 }

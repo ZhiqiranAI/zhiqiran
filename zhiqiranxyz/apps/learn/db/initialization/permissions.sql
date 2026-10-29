@@ -9,6 +9,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  public.learn_publish_subject(text,text,text,text,text,bigint), public.learn_publication_context(text), public.learn_preview_publish_candidate(text,text,text)
 , public.learn_people_index(), public.learn_people_command(jsonb,text,text), public.learn_invitation(text,boolean), public.learn_my_classes()
 , public.learn_classroom_context(text), public.learn_classroom_command(text,jsonb,text), public.learn_session_materials(jsonb)
+, public.learn_record_offline_delivery(text,jsonb,text)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) TO learn_worker_runtime;
