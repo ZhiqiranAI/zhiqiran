@@ -1,6 +1,6 @@
 # ZhiqiranXYZ 实施计划覆盖与阶段复核记录
 
-**现行基线：2026-10-29，PRD v1.4.1 / 技术方案 v2.1.2 / 实施计划 v2.3.3 / 工具设计 v1.1.2。第1—5节保留2026-10-27历史复核，第6节记录初次工具扩展；全面复核见[第7节](#tool-design-audit)，随后工具路径细化见第8节，启动顺序及逐任务验收梳理见[第9节](#tool-startup-review)。历史计数与检查结论不替代本轮复核。**
+**现行基线：2026-10-29，PRD v1.4.1 / 技术方案 v2.1.2 / 实施计划 v2.3.4 / 工具设计 v1.1.2。第1—5节保留2026-10-27历史复核，第6节记录初次工具扩展；全面复核见[第7节](#tool-design-audit)，随后工具路径细化见第8节，启动顺序及逐任务验收梳理见[第9节](#tool-startup-review)。历史计数与检查结论不替代本轮复核。**
 
 > 日期：2026-10-27\
 > 复核输入：平台PRD v1.2、实施计划v2.0、技术方案v1.8、线下教学需求规范v1.5及环境指南\
@@ -268,3 +268,7 @@ F10的A/B状态兼容采用冻结步骤契约样本，不以尚未实现的F11�
 ## 10. L1-F01-01规范任务执行
 
 2026-10-29执行L1-F01-01：[冻结范围、职责及来源](./execution/learn/L1-F01-01/attempt-01/baseline.md)、[67需求](./execution/learn/L1-F01-01/attempt-01/requirements.md)、[F/I/P断言](./execution/learn/L1-F01-01/attempt-01/assertions.md)及[复核回执](./execution/learn/L1-F01-01/attempt-01/review.md)。第1—9节为当时历史状态，本次仅L1-F01-01 DONE，L1-F01包IN_PROGRESS，02/03及其余任务未开始；9个Gate仍NOT_RUN，真实云/模型/性能/教学/部署均未运行。复核是Codex对文档产物的自检，不虚构人工签收。本次单独本地提交，不推送。
+
+## 11. L1-F01-02契约及迁移移交登记
+
+2026-10-29续执行L1-F01-02，形成[34条契约](./execution/learn/L1-F01-02/attempt-01/contracts.md)、[旧39包原义务与现行映射](./execution/learn/L1-F01-02/attempt-01/legacy-map.md)、[48项阶段移交](./execution/learn/L1-F01-02/attempt-01/handoffs.md)及[复核回执](./execution/learn/L1-F01-02/attempt-01/review.md)。源为6300291及旧计划2cc1695，01证据原样保留。仅02新增DONE，01已DONE，包仍IN_PROGRESS，03为下一项；所有业务执行/Gate/真实环境/质量/性能保持未运行。第1—10节为当时历史记录，不将历史状态当当前状态。此次仅文档交付，本地提交，不推送。
