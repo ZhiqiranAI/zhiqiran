@@ -216,6 +216,20 @@ try {
     "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES('smoke-input','sample-planning','learn/local/smoke-input',$1,'text/plain','learner')",
     [fileSha],
   );
+  const reviewFixtures = JSON.parse(
+    await readFile("content/fixtures/file-review/objects.json", "utf8"),
+  );
+  for (const [key, item] of Object.entries(reviewFixtures)) {
+    const id = item.file.endsWith(".pdf") ? "review-pdf" : "review-docx";
+    await stored.query(
+      "INSERT INTO learn_storage_objects VALUES($1,'course','sample-planning',$2,$3,'ready')",
+      [key, item.sha256, item.size],
+    );
+    await stored.query(
+      "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES($1,'sample-planning',$2,$3,$4,'learner')",
+      [id, key, item.sha256, item.mime],
+    );
+  }
   await stored.close();
   server = start();
   for (let i = 0; i < 80; i++) {
@@ -283,6 +297,15 @@ try {
           release: "lesson",
           required: true,
         },
+        ...["review-pdf", "review-docx"].map((assetId) => ({
+          assetId,
+          nodeId: "sample-planning.chapter-1",
+          audience: "learner",
+          purpose: "download",
+          offeringId: "smoke-offline",
+          release: "lesson",
+          required: false,
+        })),
       ],
     },
   });
@@ -317,7 +340,7 @@ try {
     await call(publicationUrl, { headers: { cookie: cookie3 } })
   ).json();
   const candidate = pubContext.data.candidates[0],
-    target = candidate.targets[0];
+    target = candidate.targets.find((t) => t.assetId === "smoke-input");
   assert.equal(target.fileSha256, fileSha);
   assert.equal(
     (
@@ -453,7 +476,10 @@ try {
   const candidate2 = context2.data.candidates.find(
     (c) => c.id === prepared2.candidateId,
   );
-  assert.equal(candidate2.targets[0].approvalNonce, target.approvalNonce);
+  assert.equal(
+    candidate2.targets.find((t) => t.assetId === "smoke-input").approvalNonce,
+    target.approvalNonce,
+  );
   assert.equal(
     (
       await pubCall({
@@ -1070,6 +1096,133 @@ try {
     (await call(flowBUrl, { headers: { cookie: otherCookie } })).status,
     403,
   );
+  // F05-01 actual current PDF/DOCX raster review: no raw-original HTTP endpoint.
+  const reviewsUrl = "/api/manage/courses/sample-planning/file-reviews";
+  const reviewsState = async () =>
+    (await (await call(reviewsUrl, { headers: { cookie: cookie3 } })).json())
+      .data;
+  const reviewSSR = await call("/manage/courses/sample-planning/file-reviews", {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(reviewSSR.status, 200);
+  assert.equal(reviewSSR.headers.get("cache-control"), "private, no-store");
+  assert.match(await reviewSSR.text(), /当前文件审批/);
+  assert.equal((await call(reviewsUrl)).status, 401);
+  const reviewWrite = async (body) => {
+    const state = await reviewsState();
+    return call(reviewsUrl, {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: cookie3,
+        "content-type": "application/json",
+        "x-csrf-token": state.csrfToken,
+      },
+      body: JSON.stringify(body),
+    });
+  };
+  const beforeReview = await readFlow(flowAUrl, cookie3);
+  assert.ok(
+    !beforeReview.materials.some((m) =>
+      ["review-pdf", "review-docx"].includes(m.targetId),
+    ),
+  );
+  const fileReviewResults = [];
+  for (const assetId of ["review-pdf", "review-docx"]) {
+    const state = await reviewsState(),
+      binding = state.bindings.find(
+        (b) => b.assetId === assetId && b.audience === "learner",
+      );
+    assert.ok(binding.canReview);
+    const preparedReview = await reviewWrite({
+      action: "prepare",
+      requestId: crypto.randomUUID(),
+      bindingId: binding.id,
+      expectedFingerprint: binding.fingerprint,
+      deliveryMethod: "original_file",
+    });
+    assert.equal(preparedReview.status, 200);
+    const r = (await preparedReview.json()).data;
+    assert.equal(r.pageCount, 2);
+    const approve = {
+      action: "approve",
+      requestId: crypto.randomUUID(),
+      reviewId: r.reviewId,
+      fingerprint: r.fingerprint,
+      previewDigest: r.previewDigest,
+      approvalNonce: r.approvalNonce,
+      attested: true,
+      note: "LOCAL_HTTP_CURRENT_FILE_REVIEW",
+    };
+    assert.equal((await reviewWrite(approve)).status, 409);
+    for (let page = 1; page <= r.pageCount; page++) {
+      const imageUrl =
+        reviewsUrl + "/" + r.reviewId + "/pages/" + page + "?raw=true";
+      assert.equal(
+        (await call(imageUrl, { headers: { cookie: otherCookie } })).status,
+        403,
+      );
+      const image = await call(imageUrl, {
+        headers: { cookie: cookie3, accept: "application/pdf" },
+      });
+      assert.equal(image.status, 200);
+      assert.equal(image.headers.get("content-type"), "image/png");
+      assert.equal(image.headers.get("cache-control"), "private, no-store");
+      assert.equal(
+        Buffer.from(await image.arrayBuffer())
+          .subarray(0, 8)
+          .toString("hex"),
+        "89504e470d0a1a0a",
+      );
+    }
+    approve.requestId = crypto.randomUUID();
+    assert.equal((await reviewWrite(approve)).status, 200);
+    assert.ok(
+      (await readFlow(flowAUrl, cookie3)).materials.some(
+        (m) => m.targetId === assetId,
+      ),
+    );
+    fileReviewResults.push({ r, approve });
+    assert.equal(
+      (
+        await call(reviewsUrl + "/" + r.reviewId + "/original", {
+          headers: { cookie: cookie3 },
+        })
+      ).status,
+      404,
+    );
+  }
+  const firstFile = fileReviewResults[0];
+  assert.equal(
+    (
+      await reviewWrite({
+        ...firstFile.approve,
+        action: "revoke",
+        requestId: crypto.randomUUID(),
+        note: "LOCAL_HTTP_REVOKE",
+      })
+    ).status,
+    200,
+  );
+  assert.equal(
+    (
+      await call(reviewsUrl + "/" + firstFile.r.reviewId + "/pages/1", {
+        headers: { cookie: cookie3 },
+      })
+    ).status,
+    403,
+  );
+  assert.equal((await reviewWrite(firstFile.approve)).status, 200);
+  assert.ok(
+    !(await readFlow(flowAUrl, cookie3)).materials.some(
+      (m) => m.targetId === "review-pdf",
+    ),
+  );
+  assert.ok(
+    !/objectKey|learn\/local\/review/.test(
+      JSON.stringify(await reviewsState()),
+    ),
+  );
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -1155,6 +1308,29 @@ try {
     ).rows.length,
     0,
   );
+  assert.equal(
+    (await finalStore.query("SELECT * FROM learn_file_review_pages")).rows
+      .length,
+    4,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT state FROM learn_file_review_requests WHERE id=$1",
+        [fileReviewResults[0].r.reviewId],
+      )
+    ).rows[0].state,
+    "revoked",
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT state FROM learn_file_review_requests WHERE id=$1",
+        [fileReviewResults[1].r.reviewId],
+      )
+    ).rows[0].state,
+    "approved",
+  );
   await finalStore.close();
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -1188,6 +1364,10 @@ try {
           "learn_record_offline_delivery",
           "learn_offline_delivery_notes",
           "OFFLINE_FACT_SENTINEL",
+          "learn_register_file_review",
+          "learn_file_review_input",
+          "ORIGINAL_PDF_SENTINEL",
+          "ORIGINAL_DOCX_SENTINEL",
           "TEACHER_ONLY_SENTINEL",
           "INTERNAL_ANSWER_SENTINEL",
           "STAGED_ANSWER_SENTINEL",
@@ -1204,6 +1384,9 @@ try {
     JSON.stringify({
       result: "PASS_FIXTURE_HTTP_ONLY",
       checks: [
+        "F0501-HTTP current-file review SSR, independent role and actual PDF/DOCX page conversion",
+        "F0501-HTTP all-page receipts required; PNG-only gateway denies wrong role/raw-original bypass before approval",
+        "F0501-HTTP live approval/nonces/current material filtering, revoke and old-command replay denial; pages persist after SQL reopen",
         "F0403-HTTP class/member/teacher commands plus reviewed two-person trial audience, live same-session learner refresh",
         "F0403-HTTP two classes and new instance isolation, duplicate/revoked request interleaving and cross-owner refusal",
         "F0403-HTTP offline facts before opening/after revocation never grant rights; teacher-only facts persist across SQL reopen",

@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.10｜制定日期：2026-10-19｜修订日期：2026-10-29\
+> 文档版本：2.1.11｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.14](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01/F02/F03/F04整包已完成受控复核；下一项F05-01；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.15](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01/F02/F03/F04整包DONE；F05-01受控DONE、F05 IN_PROGRESS，下一项F05-02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -814,3 +814,18 @@ learn_delivery_epochs保留绑定墓碑和单调generation；已发布绑定的�
 整包[03回执](./execution/learn/L1-F04-03/attempt-01/review.md)覆盖01/02/03并集：管理邀请/成员与教师指派→独立课次→初始及手动材料→师生当前SSR；两个实际合成身份、两个班和重做实例独立，重复请求/撤销交错不复活，结课继续访问同一当前正文，成员撤销后旧会话刷新拒绝。HTTP经过真实受控发布扩大已登记内部试用受众，未绕过trial_access；补记在未开放/撤销后均不授权，文件目录重开后只保留原事实。
 
 当前空L1库完整001—008→permissions由独立DB身份执行；008为增量本地fixture步骤，真实Web/Push不DDL，既有真实数据前向兼容与角色部署仍交I。learn178/www21测试、双构建、28组learn HTTP及公开SSR通过；F04整包DONE，所有Gate NOT_RUN。实际文件网关/HEAD/Range/预览/打包/转换/离线备用件继续F05/F06，教材及交付继续F07/F08；真实并发/身份/云及全部性能/教学/外部发布仍留I/P/RELEASE。下一项F05-01。
+
+
+## L1-F05-01实施补充：当前文件审批和真实本地图片审阅
+
+2026-10-30，[01回执](./execution/learn/L1-F05-01/attempt-01/review.md)为195测试、构建、31组本地HTTP通过。新增core/courses/file-review独立契约与管理SSR/API/PNG页网关，www不消费该子路径；未重跑www，也不登记F05整包或02/03。Gate全部NOT_RUN。
+
+审批绑定当前binding/asset/登记对象SHA、用途、受众、条件摘要、original_file交付方式及单调delivery generation，生成固定fingerprint和approvalNonce。当前切片支持download用途的PDF/DOCX；教师原件不能配置为学员受众，其他用途/格式/交付方式拒绝。独立逐科目artifact_review职责及账号每请求检查；teacher、editor、management preview或中央isAdmin不能替代。预览准备不批准原件；全部页由同一审批者逐页取回、页面加载、明确确认与说明后才可决定。HTTP取回回执只证明交付，加上人工确认形成审阅声明，不声称机器证明人读完。
+
+009增加请求、PNG页、逐人逐页回执、幂等命令及file_approval_uses。Web无表访问权，只执行具名索引/准备/取页/决定函数；可选独立learn_preview_runtime仅有私有输入、登记和失败3函数，无审批权。受信父端校验字节哈希/类型/长度并登记转换结果，原生转换进程只收任务目录中的文件，环境不含DB/OSS凭据。审批、目标/nonce/用途记录、审计及决定人/时间同事务。revoke/reject退役目标；旧命令只返原回执不重新授予。换源、隐藏或使用条件A→B→A及角色撤销恢复使旧预览永久失效。001/005的取用检查追加file_approval_current，以新审批记录捕获的generation/指纹核对当前，即便旧active布尔尚在也拒绝。F03遗留固定审批未回填为真实审阅证据，真实准入前须盘点/重新批准。
+
+PDF使用Poppler pdfinfo+pdftoppm；DOCX经LibreOffice headless转PDF再栅格。5MiB输入、12页、总PNG8MiB、每页最大1400边，数据库上限1600边。DOCX先检ZIP路径/重复项/加密/扩张比/总解压量及危险XML/外部关系，不执行输入字符串或shell；加密PDF、超页、解析失败一律拒绝，不回退原件/HTML。PNG网关每请求再授权及验哈希，no-store/nosniff/CSP sandbox；不存在原件预览地址。UI只有受控img，无PDF iframe/embed/object。已逐页检查两份双页中英文/表格样本。
+
+当前实现为macOS本机受控原生转换器，依赖工作区bundled Python、Poppler26.05.0、LibreOffice26.8及系统Heiti TC字体。fresh短路径任务目录、清理环境、25秒每命令超时、CPU20秒/文件64MiB/FD128限制、sandbox-exec拒绝网络/限制私有文件内容和写入目录；工具缺失或sandbox不可用即失败，不无沙箱重试。此策略不是生产容器或硬RSS/进程数隔离。F05-03/I须配置生产受信worker、DB/OSS最小端口和元数据/内存/进程隔离，并实测限额、共享回收及完整重新批准。real模式默认端口未配置返回PREVIEW_WORKER_NOT_CONFIGURED，无云连接或本地源回退。
+
+空L1库独立身份完整001—009→permissions；真实Web/Push不DDL，真实已有数据另备前向SQL。旧fixture缺少新版下载鉴权函数即拒绝启动，保留目录并显式换新LEARN_FIXTURE_DIRECTORY，不自动清库。F05-02接HEAD/Range、逐请求原件取流与ZIP作业，F05-03包级贯通；真实SSO/RDS/角色/OSS/SAE、Node22/镜像/远端CI、性能/教学/发布分别留I/P/RELEASE。

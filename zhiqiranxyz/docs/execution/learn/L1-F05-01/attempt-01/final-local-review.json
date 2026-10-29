@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "task": "L1-F05-01",
+  "package": "L1-F05",
+  "result": "DONE",
+  "stage": "F",
+  "validation": "PASS_F_CONTROLLED",
+  "owner": "Codex",
+  "reviewer": "Codex local self-review; no independent human/teaching acceptance",
+  "parentSha": "b0e5df719c88961dc38a7e95ac62e692e66cd5fe",
+  "sourceDigest": "a4b1c97c16b11c577ab72835c56a398667a815c74cd5834ff2a2595b7c96d126",
+  "releaseScope": "L1-current-file-approval-real-local-document-review",
+  "learnTests": 195,
+  "learnTestFiles": 23,
+  "www": "NOT_RUN: no consumer of new core subpath",
+  "httpCheckGroups": 31,
+  "visualPagesReviewed": 4,
+  "subtasks": {
+    "L1-F05-01": "DONE",
+    "L1-F05-02": "NOT_STARTED",
+    "L1-F05-03": "NOT_STARTED"
+  },
+  "packageStatus": "IN_PROGRESS",
+  "stageAdmission": "READY",
+  "gateResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "push": false,
+  "nextExecutableTask": "L1-F05-02",
+  "unresolvedTaskBlockers": [],
+  "evidence": "runner/receipt.json",
+  "notRun": [
+    "original-file HEAD/Range gateway and actual ZIP jobs (F05-02)",
+    "whole F05 and full delivery/reapproval/shared collection (F05-03)",
+    "production worker integration / hard RSS and process-count / cloud metadata isolation",
+    "real existing-data forward SQL / legacy approval inventory / SSO/RDS/RAM/OSS/SAE",
+    "Node22 clean install / container / remote CI",
+    "performance / real teaching / all Gates / RELEASE"
+  ]
+}

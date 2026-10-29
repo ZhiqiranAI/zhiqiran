@@ -1,4 +1,8 @@
 import {
+  createFileReviewService,
+  type FileReviewDependencies,
+} from "./file-review.server";
+import {
   classroomContext,
   classroomCommand,
   sessionMaterials,
@@ -41,10 +45,16 @@ export function createRuntime(
   authority = createFixtureAuthority(),
   transport = globalThis.fetch,
   database: () => Promise<LearnDatabase> = () => runtimeDatabase(config.mode),
+  reviewDependencies?: FileReviewDependencies,
 ) {
   const adapter = createAuthAdapter(
     config,
     config.mode === "fixture" ? authority.transport : transport,
+  );
+  const fileReviews = createFileReviewService(
+    database,
+    config.mode,
+    reviewDependencies,
   );
   const headers = {
     "Cache-Control": "private, no-store",
@@ -136,6 +146,14 @@ export function createRuntime(
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
     return myClasses(await database(), principal, surface);
   }
+  async function fileReviewManagement(request: Request, subject: string) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await fileReviews.index(principal, subject)),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
   async function classroom(request: Request, classId: string) {
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
@@ -197,6 +215,47 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      const reviewPage = path.match(
+        /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews\/([a-zA-Z0-9._-]+)\/pages\/([0-9]+)$/,
+      );
+      if (reviewPage && request.method === "GET") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        const bytes = await fileReviews.page(
+          principal,
+          reviewPage[1],
+          reviewPage[2],
+          Number(reviewPage[3]),
+        );
+        return new Response(new Uint8Array(bytes), {
+          headers: {
+            ...headers,
+            "Content-Type": "image/png",
+            "Content-Security-Policy": "default-src 'none'; sandbox",
+            "Content-Disposition": "inline; filename=review-page.png",
+          },
+        });
+      }
+      const reviewPath = path.match(
+        /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews$/,
+      );
+      if (reviewPath && request.method === "GET")
+        return json(await fileReviewManagement(request, reviewPath[1]));
+      if (reviewPath && request.method === "POST") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        checkWrite(
+          request,
+          request.headers.get("X-CSRF-Token") ?? "",
+          principal.sessionId,
+          config,
+        );
+        const raw = await request.text();
+        if (raw.length > 10000) throw new DataError("INVALID_FILE_REVIEW");
+        return json(
+          await fileReviews.action(principal, reviewPath[1], JSON.parse(raw)),
+        );
+      }
       const classroomPath = path.match(
         /^\/api\/teacher\/classes\/([a-zA-Z0-9._-]+)\/classroom$/,
       );
@@ -498,19 +557,25 @@ export function createRuntime(
                     "PUBLICATION_DEPENDENCY_BLOCKED",
                   ].includes(error.code)
                 ? 409
-                : error.code === "COURSE_NOT_FOUND"
-                  ? 404
-                  : [
-                        "INVALID_CLASSROOM",
-                        "INVALID_PEOPLE",
-                        "INVALID_COURSE",
-                        "UNSAFE_MANUSCRIPT",
-                        "INVALID_PUBLICATION",
-                        "INVALID_ARRANGEMENT",
-                        "CONTENT_HISTORY_UNAVAILABLE",
-                      ].includes(error.code)
-                    ? 400
-                    : 503
+                : [
+                      "DOCUMENT_CONVERSION_BLOCKED",
+                      "DOCUMENT_UNSUPPORTED",
+                    ].includes(error.code)
+                  ? 422
+                  : error.code === "COURSE_NOT_FOUND"
+                    ? 404
+                    : [
+                          "INVALID_FILE_REVIEW",
+                          "INVALID_CLASSROOM",
+                          "INVALID_PEOPLE",
+                          "INVALID_COURSE",
+                          "UNSAFE_MANUSCRIPT",
+                          "INVALID_PUBLICATION",
+                          "INVALID_ARRANGEMENT",
+                          "CONTENT_HISTORY_UNAVAILABLE",
+                        ].includes(error.code)
+                      ? 400
+                      : 503
           : 400;
       return Response.json(
         {
@@ -539,6 +604,7 @@ export function createRuntime(
     classroom,
     materials,
     authority,
+    fileReviewManagement,
   };
 }
 // Explicit singleton for the local fixture authority, not a business store.

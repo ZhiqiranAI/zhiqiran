@@ -1,0 +1,3 @@
+# Native document fixtures are binary; retain exact source bytes and PDF xref offsets.
+apps/learn/content/fixtures/file-review/*.pdf binary
+apps/learn/content/fixtures/file-review/*.docx binary

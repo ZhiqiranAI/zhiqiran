@@ -82,3 +82,14 @@ F04-03/整包：教师课次页新增线下发放补记，记录真实发生时�
 学员“刷新当前材料”沿用原登录会话，等待/失败时隐藏旧数据；教师403也清除旧补记。挂载和翻页没有发放副作用。完整01/02/03并集使用`node scripts/verify.mjs F --task L1-F04`，learn178/www21测试、双构建、28组learn HTTP与公开SSR通过，见[03及包级证据](../../docs/execution/learn/L1-F04-03/attempt-01/review.md)。F04 DONE，下一项F05-01，Gate均NOT_RUN。
 
 当前空库独立顺序为001—008→permissions，fixture在已有兼容007上追加008，不清原数据；real启动不执行SQL。实际私有文件、预览、Range、ZIP/转换及离线备用包尚待F05/F06，材料元数据通过不代表字节交付或真实断网教学通过。
+
+
+## L1-F05-01 当前文件审批和真实本地审阅
+
+管理入口`/manage/courses/$subjectId/file-reviews`只供本科目artifact_review职责；普通teacher/editor/preview/isAdmin无此权。当前PDF/DOCX的download/original_file用途、受众、条件摘要、文件SHA和单调代数组成固定审批指纹。准备→真实转换全部页→同一人逐页取回/加载→明确确认并写说明→批准；决定人/时间留存。页面仅img受控PNG，无原件预览/回退地址。审批与课堂发放独立；revoke/reject、源/条件/路径/角色撤销使旧预览失效，重放旧命令不重新授权。
+
+仓库根运行`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F05-01`；195测试、构建、31组本地HTTP通过，[完整证据](../../docs/execution/learn/L1-F05-01/attempt-01/review.md)。www未消费新core子路径，未重跑；F05包和02/03 runner拒绝提前通过。01 DONE，F05 IN_PROGRESS，下一项F05-02，所有Gate NOT_RUN。
+
+本机转换要求macOS sandbox-exec、`~/.cache/codex-runtimes/codex-primary-runtime/dependencies`下Python/Poppler/LibreOffice和系统Heiti TC字体，无需安装或云凭据；工具缺失/沙箱不可用即失败。PDF直接Poppler，DOCX经LibreOffice PDF再栅格；5MiB输入/12页/8MiB PNG、每命令25秒，CPU/文件/FD限制。环境清理并拒绝网络、限制私有文件内容/任务目录写入；尚无硬RSS/进程数容器限制，不能当生产隔离验收。测试使用固定manifest的合成源文件，重建命令`<bundled-python> scripts/generate-review-fixtures.py pdf`及`... docx`会更新对象SHA，需重新登记fixture并完整验收。四张真实输出已逐页视检。real默认受信输入/登记端口未配置，明确503，不连接云或退回fixture；生产worker/元数据隔离留F05-03/I。
+
+空库完整001—009→permissions由独立管理身份执行；旧fixture鉴权函数不匹配时拒绝启动、保留数据并另选新目录，不能仅补009沿用旧001/005。真实已用数据库另备前向SQL，不清库。F03旧固定产物审批不是实际图片审阅证据，真实准入前须盘点/重批。

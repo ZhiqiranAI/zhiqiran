@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02'
+- 'ca8f117440fd437b23dcd3eb6380ead5aff0a4bdb4352ff7dd851dd4c78d61a1'
+
+    at file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/smoke.mjs:344:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02',
+  expected: 'ca8f117440fd437b23dcd3eb6380ead5aff0a4bdb4352ff7dd851dd4c78d61a1',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.12.0

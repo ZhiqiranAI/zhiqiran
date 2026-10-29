@@ -76,9 +76,14 @@ export function CourseManager({
       <p>编辑仅保存工作稿。候选预览、审核和当前内容发布在下方分别执行。</p>
       <nav>
         {data.subjects.map((s) => (
-          <button key={s.id} type="button" onClick={() => void load(s.id)}>
-            {s.title} · 读取工作稿
-          </button>
+          <span key={s.id}>
+            <button type="button" onClick={() => void load(s.id)}>
+              {s.title} · 读取工作稿
+            </button>
+            <a href={"/manage/courses/" + s.id + "/file-reviews"}>
+              {s.title} · 当前文件审批
+            </a>
+          </span>
         ))}
       </nav>
       {data.canCreate && <p>你可通过配置创建新课程；新课程默认为未发布。</p>}

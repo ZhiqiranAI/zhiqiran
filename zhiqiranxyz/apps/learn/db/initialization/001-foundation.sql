@@ -214,7 +214,7 @@ BEGIN
    END IF;
   END IF;
   IF allowed AND p_action='download' THEN
-   allowed:=p_kind='object' AND EXISTS(SELECT 1 FROM public.learn_download_targets t JOIN public.learn_download_approvals a ON a.target_id=t.id AND a.approval_nonce=t.approval_nonce AND a.approved WHERE t.binding_id=b.id AND t.asset_id=p_id AND t.active AND t.file_sha256=digest AND t.condition_digest=b.condition_digest);
+   allowed:=p_kind='object' AND EXISTS(SELECT 1 FROM public.learn_download_targets t JOIN public.learn_download_approvals a ON a.target_id=t.id AND a.approval_nonce=t.approval_nonce AND a.approved WHERE t.binding_id=b.id AND t.asset_id=p_id AND t.active AND t.file_sha256=digest AND t.condition_digest=b.condition_digest AND public.learn_file_approval_current(t.id));
   END IF;
   IF allowed THEN
    IF p_kind='content' THEN RETURN jsonb_build_object('kind','content','id',p_id,'body',body,'digest',digest); END IF;

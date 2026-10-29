@@ -59,3 +59,8 @@ learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当�
 008（F04-03）为独立线下事实：occurred_at实际时间<=recorded_at补记时间，资料编号仅接受同班课次对应科目/课节/offering的学员绑定。只写learn_classroom_commands回执、learn_offline_delivery_notes和审计；不写发放/审批/成员权益、epoch、revision、策略指纹或有效事件。记录可描述当前未开放/已撤资料的既往自述，但不证明当时许可或创造当前访问，学员API永不返回这些事实。所有新表RLS，Web仅具名record_offline_delivery；context包装按当前教师权取本科目班级事实，base撤销Web/Worker执行权。
 
 补记和在线发放共享requestId命名空间；先验当前角色/班级/账号，再以科目行锁检查回执、CAS和时间/资料范围，重复同内容仅返回原回执、改内容冲突，撤权后连旧回执也拒绝。事实单独持久，不复制旧教材；未知或删除的绑定编号拒绝，不补建权限。关闭授课实例可补记，已归档班级不额外开放教师写权。当前空L1初始化001—008→permissions；真实现有数据另备前向SQL，真实Web/Push不DDL。实际RDS多连接/锁序和恢复在I/P，不以本地文件目录重开代替。
+
+
+009（F05-01）增加文件审阅请求/PNG页/逐人逐页取回/幂等决定/file_approval_uses，全RLS/PUBLIC撤权。Web仅具名管理索引、准备、元数据、PNG页、决定，不能登记成功或读源表；可选learn_preview_runtime只有input/register/fail三函数，无审批权。固定management及逐科目artifact_review，每次再验账号/职责。全页取回+明确确认、固定文件/用途/受众/交付条件/单调generation指纹和nonce后，审批/目标/审计/决定人时间同事务；旧命令不复活，撤销/拒绝和源/路径/条件ABA使旧页拒绝。001/005下载鉴权追加file_approval_current；F03 legacy审批不被追认为图片审阅，I前盘点。
+
+当前空库完整001—009及permissions独立执行；旧fixture函数兼容性不符拒绝启动并保留数据，显式换新目录，不仅补009或自动清库。真实现有数据另备前向SQL/角色配置，Web/Push不DDL。受信父端持私有输入/登记端口，原生子进程不持DB/OSS环境，real默认未配置即503；生产worker/元数据/资源隔离留F05-03/I，原件HEAD/Range/ZIP由02接续。195测试和持久目录重开/最小Web及preview角色通过，非真实RDS部署/并发验收。

@@ -1,0 +1,14 @@
+{
+  "learn/local/review/source.pdf": {
+    "file": "source.pdf",
+    "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+    "size": 16301,
+    "mime": "application/pdf"
+  },
+  "learn/local/review/source.docx": {
+    "file": "source.docx",
+    "sha256": "2df73dd09e4f8b3942f63096e90ac4ad96c5123f5095fba9a1bfec1bc4680449",
+    "size": 37037,
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  }
+}

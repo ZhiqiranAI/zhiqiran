@@ -12,6 +12,34 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F05-01": {
+      files: [
+        "tests/file-review.test.ts",
+        "tests/ui/file-review.test.tsx",
+        "tests/foundation.test.ts",
+        "tests/objects.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0501-CONVERT",
+        "F0501-APPROVE",
+        "F0501-SCOPE",
+        "F0501-NONCE",
+        "F0501-ABA",
+        "F0501-ROLE-ABA",
+        "F0501-FAIL",
+        "F0501-SANDBOX",
+        "F0501-SQL",
+        "F0501-PARSER",
+        "F0501-DOCX",
+        "F0501-API",
+        "F0501-PERSIST",
+        "F0501-UI",
+        "F0501-HTTP",
+      ],
+      releaseScope: "L1-current-file-approval-real-local-document-review",
+      publicConsumer: false,
+    },
     "L1-F04-03": {
       files: [
         "tests/classroom-flow.test.ts",

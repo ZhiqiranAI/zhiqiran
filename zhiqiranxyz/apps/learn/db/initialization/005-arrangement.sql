@@ -217,7 +217,7 @@ BEGIN
  ELSE
   IF EXISTS(SELECT 1 FROM jsonb_array_elements(b.personal_condition) c WHERE NOT EXISTS(SELECT 1 FROM public.learn_task_outcomes o JOIN public.learn_task_templates t ON t.id=o.task_id WHERE o.enrollment_id=e.id AND t.id=c->>'taskId' AND t.subject_id=b.subject_id AND t.offering_id=b.offering_id AND o.outcome=c->>'outcome')) THEN RETURN false; END IF;
  END IF;
- IF b.purpose='download' AND NOT EXISTS(SELECT 1 FROM public.learn_download_targets t JOIN public.learn_download_approvals a ON a.target_id=t.id AND a.approval_nonce=t.approval_nonce AND a.approved JOIN public.learn_assets asset ON asset.id=t.asset_id AND asset.current_sha256=t.file_sha256 WHERE t.binding_id=b.id AND t.active AND t.condition_digest=b.condition_digest) THEN RETURN false; END IF;
+ IF b.purpose='download' AND NOT EXISTS(SELECT 1 FROM public.learn_download_targets t JOIN public.learn_download_approvals a ON a.target_id=t.id AND a.approval_nonce=t.approval_nonce AND a.approved JOIN public.learn_assets asset ON asset.id=t.asset_id AND asset.current_sha256=t.file_sha256 WHERE t.binding_id=b.id AND t.active AND t.condition_digest=b.condition_digest AND public.learn_file_approval_current(t.id)) THEN RETURN false; END IF;
  RETURN true;
 EXCEPTION WHEN insufficient_privilege THEN RETURN false;
 END $$;

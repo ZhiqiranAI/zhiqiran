@@ -10,7 +10,13 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 , public.learn_people_index(), public.learn_people_command(jsonb,text,text), public.learn_invitation(text,boolean), public.learn_my_classes()
 , public.learn_classroom_context(text), public.learn_classroom_command(text,jsonb,text), public.learn_session_materials(jsonb)
 , public.learn_record_offline_delivery(text,jsonb,text)
+, public.learn_file_review_index(text),public.learn_prepare_file_review(text,jsonb,text,text),public.learn_file_review_metadata(text,text),public.learn_read_file_review_page(text,text,integer),public.learn_decide_file_review(text,jsonb)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) TO learn_worker_runtime;
+-- Separate trusted preview publisher: no approval/table privilege. Never injected into converter.
+DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_preview_runtime') THEN
+ GRANT USAGE ON SCHEMA public TO learn_preview_runtime;
+ GRANT EXECUTE ON FUNCTION public.learn_file_review_input(text),public.learn_register_file_review(text,text,jsonb,text),public.learn_fail_file_review(text) TO learn_preview_runtime;
+END IF;END $$;
 COMMIT;

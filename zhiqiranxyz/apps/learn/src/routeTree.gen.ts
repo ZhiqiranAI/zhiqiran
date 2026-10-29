@@ -34,11 +34,14 @@ import { Route as TeachCoursesSubjectIdRouteImport } from './routes/teach.course
 import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
 import { Route as ApiManageCoursesSubjectIdRouteImport } from './routes/api.manage.courses.$subjectId'
 import { Route as ApiTeacherCoursesSubjectIdRouteImport } from './routes/api.teacher.courses.$subjectId'
+import { Route as ManageCoursesSubjectIdFileReviewsRouteImport } from './routes/manage.courses_.$subjectId.file-reviews'
 import { Route as ApiManageCoursesSubjectIdArrangementRouteImport } from './routes/api.manage.courses.$subjectId.arrangement'
+import { Route as ApiManageCoursesSubjectIdFileReviewsRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews'
 import { Route as ApiManageCoursesSubjectIdPublicationRouteImport } from './routes/api.manage.courses.$subjectId.publication'
 import { Route as ApiTeacherClassesClassIdClassroomRouteImport } from './routes/api.teacher.classes.$classId.classroom'
 import { Route as LearnClassesClassIdSessionsSessionIdRouteImport } from './routes/learn.classes.$classId.sessions.$sessionId'
 import { Route as ApiLearnerClassesClassIdSessionsSessionIdRouteImport } from './routes/api.learner.classes.$classId.sessions.$sessionId'
+import { Route as ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews.$reviewId.pages.$page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -168,10 +171,22 @@ const ApiTeacherCoursesSubjectIdRoute =
     path: '/api/teacher/courses/$subjectId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ManageCoursesSubjectIdFileReviewsRoute =
+  ManageCoursesSubjectIdFileReviewsRouteImport.update({
+    id: '/manage/courses_/$subjectId/file-reviews',
+    path: '/manage/courses/$subjectId/file-reviews',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiManageCoursesSubjectIdArrangementRoute =
   ApiManageCoursesSubjectIdArrangementRouteImport.update({
     id: '/arrangement',
     path: '/arrangement',
+    getParentRoute: () => ApiManageCoursesSubjectIdRoute,
+  } as any)
+const ApiManageCoursesSubjectIdFileReviewsRoute =
+  ApiManageCoursesSubjectIdFileReviewsRouteImport.update({
+    id: '/file-reviews',
+    path: '/file-reviews',
     getParentRoute: () => ApiManageCoursesSubjectIdRoute,
   } as any)
 const ApiManageCoursesSubjectIdPublicationRoute =
@@ -197,6 +212,12 @@ const ApiLearnerClassesClassIdSessionsSessionIdRoute =
     id: '/$classId/sessions/$sessionId',
     path: '/$classId/sessions/$sessionId',
     getParentRoute: () => ApiLearnerClassesRoute,
+  } as any)
+const ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute =
+  ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport.update({
+    id: '/$reviewId/pages/$page',
+    path: '/$reviewId/pages/$page',
+    getParentRoute: () => ApiManageCoursesSubjectIdFileReviewsRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -225,11 +246,14 @@ export interface FileRoutesByFullPath {
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
+  '/manage/courses/$subjectId/file-reviews': typeof ManageCoursesSubjectIdFileReviewsRoute
   '/api/manage/courses/$subjectId/arrangement': typeof ApiManageCoursesSubjectIdArrangementRoute
+  '/api/manage/courses/$subjectId/file-reviews': typeof ApiManageCoursesSubjectIdFileReviewsRouteWithChildren
   '/api/manage/courses/$subjectId/publication': typeof ApiManageCoursesSubjectIdPublicationRoute
   '/api/teacher/classes/$classId/classroom': typeof ApiTeacherClassesClassIdClassroomRoute
   '/learn/classes/$classId/sessions/$sessionId': typeof LearnClassesClassIdSessionsSessionIdRoute
   '/api/learner/classes/$classId/sessions/$sessionId': typeof ApiLearnerClassesClassIdSessionsSessionIdRoute
+  '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -257,11 +281,14 @@ export interface FileRoutesByTo {
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
+  '/manage/courses/$subjectId/file-reviews': typeof ManageCoursesSubjectIdFileReviewsRoute
   '/api/manage/courses/$subjectId/arrangement': typeof ApiManageCoursesSubjectIdArrangementRoute
+  '/api/manage/courses/$subjectId/file-reviews': typeof ApiManageCoursesSubjectIdFileReviewsRouteWithChildren
   '/api/manage/courses/$subjectId/publication': typeof ApiManageCoursesSubjectIdPublicationRoute
   '/api/teacher/classes/$classId/classroom': typeof ApiTeacherClassesClassIdClassroomRoute
   '/learn/classes/$classId/sessions/$sessionId': typeof LearnClassesClassIdSessionsSessionIdRoute
   '/api/learner/classes/$classId/sessions/$sessionId': typeof ApiLearnerClassesClassIdSessionsSessionIdRoute
+  '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -290,11 +317,14 @@ export interface FileRoutesById {
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
+  '/manage/courses_/$subjectId/file-reviews': typeof ManageCoursesSubjectIdFileReviewsRoute
   '/api/manage/courses/$subjectId/arrangement': typeof ApiManageCoursesSubjectIdArrangementRoute
+  '/api/manage/courses/$subjectId/file-reviews': typeof ApiManageCoursesSubjectIdFileReviewsRouteWithChildren
   '/api/manage/courses/$subjectId/publication': typeof ApiManageCoursesSubjectIdPublicationRoute
   '/api/teacher/classes/$classId/classroom': typeof ApiTeacherClassesClassIdClassroomRoute
   '/learn/classes/$classId/sessions/$sessionId': typeof LearnClassesClassIdSessionsSessionIdRoute
   '/api/learner/classes/$classId/sessions/$sessionId': typeof ApiLearnerClassesClassIdSessionsSessionIdRoute
+  '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -324,11 +354,14 @@ export interface FileRouteTypes {
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
     | '/api/teacher/courses/$subjectId'
+    | '/manage/courses/$subjectId/file-reviews'
     | '/api/manage/courses/$subjectId/arrangement'
+    | '/api/manage/courses/$subjectId/file-reviews'
     | '/api/manage/courses/$subjectId/publication'
     | '/api/teacher/classes/$classId/classroom'
     | '/learn/classes/$classId/sessions/$sessionId'
     | '/api/learner/classes/$classId/sessions/$sessionId'
+    | '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -356,11 +389,14 @@ export interface FileRouteTypes {
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
     | '/api/teacher/courses/$subjectId'
+    | '/manage/courses/$subjectId/file-reviews'
     | '/api/manage/courses/$subjectId/arrangement'
+    | '/api/manage/courses/$subjectId/file-reviews'
     | '/api/manage/courses/$subjectId/publication'
     | '/api/teacher/classes/$classId/classroom'
     | '/learn/classes/$classId/sessions/$sessionId'
     | '/api/learner/classes/$classId/sessions/$sessionId'
+    | '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
   id:
     | '__root__'
     | '/'
@@ -388,11 +424,14 @@ export interface FileRouteTypes {
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
     | '/api/teacher/courses/$subjectId'
+    | '/manage/courses_/$subjectId/file-reviews'
     | '/api/manage/courses/$subjectId/arrangement'
+    | '/api/manage/courses/$subjectId/file-reviews'
     | '/api/manage/courses/$subjectId/publication'
     | '/api/teacher/classes/$classId/classroom'
     | '/learn/classes/$classId/sessions/$sessionId'
     | '/api/learner/classes/$classId/sessions/$sessionId'
+    | '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -420,6 +459,7 @@ export interface RootRouteChildren {
   TeachCoursesSubjectIdRoute: typeof TeachCoursesSubjectIdRoute
   ApiLearnerCoursesSubjectIdRoute: typeof ApiLearnerCoursesSubjectIdRoute
   ApiTeacherCoursesSubjectIdRoute: typeof ApiTeacherCoursesSubjectIdRoute
+  ManageCoursesSubjectIdFileReviewsRoute: typeof ManageCoursesSubjectIdFileReviewsRoute
   LearnClassesClassIdSessionsSessionIdRoute: typeof LearnClassesClassIdSessionsSessionIdRoute
 }
 
@@ -600,11 +640,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTeacherCoursesSubjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manage/courses_/$subjectId/file-reviews': {
+      id: '/manage/courses_/$subjectId/file-reviews'
+      path: '/manage/courses/$subjectId/file-reviews'
+      fullPath: '/manage/courses/$subjectId/file-reviews'
+      preLoaderRoute: typeof ManageCoursesSubjectIdFileReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/manage/courses/$subjectId/arrangement': {
       id: '/api/manage/courses/$subjectId/arrangement'
       path: '/arrangement'
       fullPath: '/api/manage/courses/$subjectId/arrangement'
       preLoaderRoute: typeof ApiManageCoursesSubjectIdArrangementRouteImport
+      parentRoute: typeof ApiManageCoursesSubjectIdRoute
+    }
+    '/api/manage/courses/$subjectId/file-reviews': {
+      id: '/api/manage/courses/$subjectId/file-reviews'
+      path: '/file-reviews'
+      fullPath: '/api/manage/courses/$subjectId/file-reviews'
+      preLoaderRoute: typeof ApiManageCoursesSubjectIdFileReviewsRouteImport
       parentRoute: typeof ApiManageCoursesSubjectIdRoute
     }
     '/api/manage/courses/$subjectId/publication': {
@@ -635,6 +689,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiLearnerClassesClassIdSessionsSessionIdRouteImport
       parentRoute: typeof ApiLearnerClassesRoute
     }
+    '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': {
+      id: '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
+      path: '/$reviewId/pages/$page'
+      fullPath: '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
+      preLoaderRoute: typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport
+      parentRoute: typeof ApiManageCoursesSubjectIdFileReviewsRoute
+    }
   }
 }
 
@@ -650,8 +711,24 @@ const ApiLearnerClassesRouteChildren: ApiLearnerClassesRouteChildren = {
 const ApiLearnerClassesRouteWithChildren =
   ApiLearnerClassesRoute._addFileChildren(ApiLearnerClassesRouteChildren)
 
+interface ApiManageCoursesSubjectIdFileReviewsRouteChildren {
+  ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute: typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
+}
+
+const ApiManageCoursesSubjectIdFileReviewsRouteChildren: ApiManageCoursesSubjectIdFileReviewsRouteChildren =
+  {
+    ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute:
+      ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute,
+  }
+
+const ApiManageCoursesSubjectIdFileReviewsRouteWithChildren =
+  ApiManageCoursesSubjectIdFileReviewsRoute._addFileChildren(
+    ApiManageCoursesSubjectIdFileReviewsRouteChildren,
+  )
+
 interface ApiManageCoursesSubjectIdRouteChildren {
   ApiManageCoursesSubjectIdArrangementRoute: typeof ApiManageCoursesSubjectIdArrangementRoute
+  ApiManageCoursesSubjectIdFileReviewsRoute: typeof ApiManageCoursesSubjectIdFileReviewsRouteWithChildren
   ApiManageCoursesSubjectIdPublicationRoute: typeof ApiManageCoursesSubjectIdPublicationRoute
 }
 
@@ -659,6 +736,8 @@ const ApiManageCoursesSubjectIdRouteChildren: ApiManageCoursesSubjectIdRouteChil
   {
     ApiManageCoursesSubjectIdArrangementRoute:
       ApiManageCoursesSubjectIdArrangementRoute,
+    ApiManageCoursesSubjectIdFileReviewsRoute:
+      ApiManageCoursesSubjectIdFileReviewsRouteWithChildren,
     ApiManageCoursesSubjectIdPublicationRoute:
       ApiManageCoursesSubjectIdPublicationRoute,
   }
@@ -716,6 +795,8 @@ const rootRouteChildren: RootRouteChildren = {
   TeachCoursesSubjectIdRoute: TeachCoursesSubjectIdRoute,
   ApiLearnerCoursesSubjectIdRoute: ApiLearnerCoursesSubjectIdRoute,
   ApiTeacherCoursesSubjectIdRoute: ApiTeacherCoursesSubjectIdRoute,
+  ManageCoursesSubjectIdFileReviewsRoute:
+    ManageCoursesSubjectIdFileReviewsRoute,
   LearnClassesClassIdSessionsSessionIdRoute:
     LearnClassesClassIdSessionsSessionIdRoute,
 }

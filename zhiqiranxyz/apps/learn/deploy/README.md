@@ -43,3 +43,6 @@ F04-02受控证据：learn166/www21测试、双构建、25组learn HTTP/公开SS
 
 
 F04整包受控完成：178个learn/21个www测试、双构建及28组learn HTTP/公开SSR，补记只保事实。新增008由独立身份初始化，real Web/Push不DDL；无镜像、Flow、云角色、真实数据库或外部发布新通过结论。下一项F05-01，所有Gate NOT_RUN，实际文件/离线包/教学不在本次通过范围。
+
+
+F05-01受控完成：195测试、构建、31组本地HTTP，实际macOS Poppler/LibreOffice转换图片，所有Gate NOT_RUN，下一项F05-02。当前原生转换器是本机F实现，未打包或部署到SAE；real默认受信源/登记端口未配置时拒绝，无fixture/无沙箱回退。生产worker、无DB/OSS凭据的转换子进程、云元数据封锁、硬RSS/进程数隔离和实际限额留F05-03/I/P。空库需完整001—009→permissions，真实已有数据另备前向SQL/独立角色，不能重跑清库或Web自动DDL。本轮未连接真实服务、构建镜像、执行Flow/远端CI、推送或外部发布。
