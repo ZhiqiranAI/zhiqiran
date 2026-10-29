@@ -1,0 +1,32 @@
+{
+  "result": "PASS_ACTUAL_LOCAL_LIMIT_FAILURES",
+  "probes": [
+    {
+      "limits": {
+        "seconds": 5,
+        "rssMiB": 32,
+        "processes": 12
+      },
+      "stderr": "CONVERTER_RSS_LIMIT",
+      "exitCode": 124
+    },
+    {
+      "limits": {
+        "seconds": 5,
+        "rssMiB": 768,
+        "processes": 2
+      },
+      "stderr": "CONVERTER_PROCESS_LIMIT\nTraceback (most recent call last):\n  File \"/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/preview-resource-exec.py\", line 32, in <module>\n    print(reason, file=sys.stderr); cleanup(); child.wait(); sys.exit(124)\n                                                             ^^^^^^^^^^^^^\nSystemExit: 124\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/preview-resource-exec.py\", line 36, in <module>\n    cleanup()\n  File \"/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/preview-resource-exec.py\", line 20, in cleanup\n    try: os.killpg(child.pid, signal.SIGKILL)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted",
+      "exitCode": 1
+    },
+    {
+      "limits": {
+        "seconds": 0.2,
+        "rssMiB": 768,
+        "processes": 12
+      },
+      "stderr": "CONVERTER_DEADLINE",
+      "exitCode": 124
+    }
+  ]
+}

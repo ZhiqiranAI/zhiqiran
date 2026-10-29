@@ -1,0 +1,102 @@
+[
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T17-07-28.392Z-13b86cf6-7608-48ba-b12f-bc32f65e1130/vitest.json",
+    "sha256": "661505b64fc27e9e8cda0eea446f648bfa5aadaf9aa07f773fa6f3d421554237",
+    "archived": "runner/vitest.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T17-07-28.392Z-13b86cf6-7608-48ba-b12f-bc32f65e1130/test.log",
+    "sha256": "289d4d4614255e2427427fcb9a17008c42a112f8bdf24ab795cb88e7f51c28e7",
+    "archived": "runner/test.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T17-07-28.392Z-13b86cf6-7608-48ba-b12f-bc32f65e1130/http.log",
+    "sha256": "ac89b29ca16e4e5d0b6b16e2c11df0629935aeec69299f8b78f223002f9666c3",
+    "archived": "runner/http.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T17-07-28.392Z-13b86cf6-7608-48ba-b12f-bc32f65e1130/check.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "archived": "runner/check.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T17-07-28.392Z-13b86cf6-7608-48ba-b12f-bc32f65e1130/receipt.json",
+    "sha256": "3a309eeb21b510569e6c2920b98aa8bb89171119319b0aa168b5f544b00f9342",
+    "archived": "runner/receipt.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T17-07-28.392Z-13b86cf6-7608-48ba-b12f-bc32f65e1130/build.log",
+    "sha256": "e4eadd49aa435b45ecdd456caee25a8155cdd672cb76ab26172920bbab2a1f02",
+    "archived": "runner/build.log"
+  },
+  {
+    "source": "/tmp/f0503-check3.log",
+    "sha256": "a0d07e5b431f928ca05cfbce41fa7f8290d47dbcd77ddf944adcf7a8b9311c1e",
+    "archived": "preliminary/type-results.log"
+  },
+  {
+    "source": "/tmp/f0503-test2.log",
+    "sha256": "c408aee94414eaafa48f6e74c44b6c3eefc8391c2ef773a9426a72f23768d20c",
+    "archived": "preliminary/initial-lifecycle.log"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/verify/L1-F05/2026-10-29T16-59-39.544Z-02448ac1-52f9-450d-8f3d-2b6fb3f19eb9/http.log",
+    "sha256": "dd60b63cdc9ba38aa1701a707e1ee70cb642b1b2cf9ed0bfeec9a09c2db7b395",
+    "archived": "preliminary/revoked-state-http.log"
+  },
+  {
+    "source": "/tmp/f0503-limit-preliminary.json",
+    "sha256": "39a45238c2c19c46a623a79ae7bae4cf0070e0beceac766b4ab12a32215634b9",
+    "archived": "preliminary/double-cleanup-limits.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-lifecycle/flow.zip",
+    "sha256": "874df02dc4fe3c78dcb0a65c1711f8377ce32e5e0117a057dcf4d32b2fcb2801",
+    "archived": "artifacts/flow.zip"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-lifecycle/zip-inspection.json",
+    "sha256": "49a659305fd6123ac2afa1efd0a6107e4cad8954602e31162fcc75cd5e87fec9",
+    "archived": "artifacts/zip-inspection.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-lifecycle/reapproved-http.zip",
+    "sha256": "5bd78d71fe4750a3701f6bc2864627ab7d86f169f7bc1d247fcce6adb806f7e6",
+    "archived": "artifacts/reapproved-http.zip"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-lifecycle/reapproved-inspection.json",
+    "sha256": "363a3c3f77937d918da6e83a31c30604fa2e3e3923a188bf6992a47c47469328",
+    "archived": "artifacts/reapproved-inspection.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-lifecycle/isolation.json",
+    "sha256": "92710941a38d358eac2821111d3c66ea7059b11a23b99aa44e0b644939d99aa4",
+    "archived": "artifacts/isolation.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-lifecycle/limit-probes.json",
+    "sha256": "a8d0983153605cccf7bdbe5bf3a14ea15ca36f264209b374299a61b7f7959ecc",
+    "archived": "artifacts/limit-probes.json"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-review-real/docx-page-1.png",
+    "sha256": "de42c92b6027325647f489d4072ba433bedf3b6d67e75096cffc1e80c2c7c36d",
+    "archived": "visuals/docx-page-1.png"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-review-real/docx-page-2.png",
+    "sha256": "c1cb80e241665b82dc84902fffff1f0250c90d8c3f2b704f653f887e9278426b",
+    "archived": "visuals/docx-page-2.png"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-review-real/pdf-page-1.png",
+    "sha256": "8250272cf38af2431c53d4f6bb20798f85ca59dd8ccc62533e78e028bc058e20",
+    "archived": "visuals/pdf-page-1.png"
+  },
+  {
+    "source": "zhiqiranxyz/apps/learn/.artifacts/file-review-real/pdf-page-2.png",
+    "sha256": "64f387d8fd51177d8eb7611a71afb98f71b3bf6af8bb8133bfc68ff9b45c2a87",
+    "archived": "visuals/pdf-page-2.png"
+  }
+]

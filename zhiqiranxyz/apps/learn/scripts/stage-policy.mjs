@@ -12,6 +12,35 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F05-03": {
+      files: [
+        "tests/file-lifecycle.test.ts",
+        "tests/converter-isolation.test.ts",
+        "tests/ui/file-review.test.tsx",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0503-FLOW",
+        "F0503-CROSS",
+        "F0503-CLASS",
+        "F0503-SHARED",
+        "F0503-GC",
+        "F0503-ORPHAN",
+        "F0503-PREVIEW",
+        "F0503-FAIL",
+        "F0503-SQL",
+        "F0503-ISOLATION",
+        "F0503-LIMIT",
+        "F0503-CONTAINER",
+        "F0503-UI",
+        "F0503-HTTP",
+        "F0503-PERSIST",
+        "F0503-FENCE",
+      ],
+      releaseScope:
+        "L1-file-lifecycle-sharing-collection-and-isolated-conversion",
+      publicConsumer: false,
+    },
     "L1-F05-02": {
       files: [
         "tests/downloads.test.ts",
@@ -306,6 +335,25 @@ suites.F["L1-F04"] = {
   ],
   releaseScope: "L1-classroom-invitations-delivery-offline-facts-controlled",
   publicConsumer: true,
+};
+suites.F["L1-F05"] = {
+  files: [
+    ...new Set(
+      ["L1-F05-01", "L1-F05-02", "L1-F05-03"].flatMap(
+        (id) => suites.F[id].files,
+      ),
+    ),
+  ],
+  assertions: [
+    ...new Set(
+      ["L1-F05-01", "L1-F05-02", "L1-F05-03"].flatMap(
+        (id) => suites.F[id].assertions,
+      ),
+    ),
+  ],
+  releaseScope:
+    "L1-file-review-download-ZIP-sharing-collection-isolation-controlled",
+  publicConsumer: false,
 };
 export function requireMode(stage, env) {
   if (stage === "F") {

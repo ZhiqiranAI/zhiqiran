@@ -69,6 +69,12 @@ CREATE TABLE public.learn_storage_objects (
  owner_id text NOT NULL, sha256 text NOT NULL CHECK(sha256 ~ '^[a-f0-9]{64}$'),
  size bigint NOT NULL CHECK(size>=0), state text NOT NULL CHECK(state IN ('ready','deleted','deleting'))
 );
+-- Replaced by 011 with explicit cross-subject sharing and retained source classification.
+CREATE FUNCTION public.learn_course_object_owned(p_key text,p_subject text,p_class text) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
+ SELECT EXISTS(SELECT 1 FROM public.learn_storage_objects WHERE object_key=p_key AND owner_scope='course' AND owner_id=p_subject AND state='ready')
+$$;
+REVOKE ALL ON FUNCTION public.learn_course_object_owned(text,text,text) FROM PUBLIC;
 CREATE TABLE public.learn_assets (
  id text PRIMARY KEY, subject_id text REFERENCES public.learn_subjects(id), user_id text REFERENCES public.learn_accounts(user_id),
  object_key text NOT NULL REFERENCES public.learn_storage_objects(object_key), current_sha256 text NOT NULL,
@@ -181,7 +187,7 @@ BEGIN
       (p_context?'goalId' AND NOT EXISTS(SELECT 1 FROM public.learn_goals g WHERE g.id=p_context->>'goalId' AND g.user_id=actor AND NOT g.deleted)) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
    RETURN jsonb_build_object('kind','object','id',p_id,'digest',digest,'sha256',digest,'objectKey',obj.object_key,'mime',asset.mime);
   END IF;
-  IF obj.owner_scope<>'course' OR obj.owner_id<>subject THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
+  IF NOT public.learn_course_object_owned(obj.object_key,subject,classification) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
   IF p_action NOT IN ('download','preview','play') OR (p_action='preview' AND (NOT asset.preview_ready OR asset.mime NOT IN ('image/png','image/jpeg','text/html'))) OR (p_action='play' AND NOT asset.play_ready) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  ELSE RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
 
@@ -285,7 +291,7 @@ BEGIN
   SELECT 1 FROM public.learn_assets a JOIN public.learn_storage_objects o ON o.object_key=a.object_key AND o.sha256=a.current_sha256 AND o.state='ready'
    JOIN public.learn_artifact_dependencies d ON d.output_asset_id=a.id AND d.source_kind=j.input->>'kind' AND d.source_id=j.input->>'resourceId' AND d.source_digest=j.source_digest
   WHERE a.id=p_output AND ((j.kind='export' AND a.classification='personal' AND a.user_id=j.user_id AND o.owner_scope='personal' AND o.owner_id=j.user_id) OR
-   (j.kind='preview' AND a.preview_ready AND a.mime IN ('image/png','image/jpeg','text/html') AND o.owner_scope='course' AND o.owner_id=a.subject_id AND a.subject_id=CASE WHEN j.input->>'kind'='content' THEN
+   (j.kind='preview' AND a.preview_ready AND a.mime IN ('image/png','image/jpeg','text/html') AND public.learn_course_object_owned(o.object_key,a.subject_id,a.classification) AND a.subject_id=CASE WHEN j.input->>'kind'='content' THEN
     (SELECT c.subject_id FROM public.learn_content_items c WHERE c.id=j.input->>'resourceId') ELSE (SELECT a0.subject_id FROM public.learn_assets a0 WHERE a0.id=j.input->>'resourceId') END)))
  THEN RAISE EXCEPTION 'OUTPUT_NOT_READY' USING ERRCODE='23505'; END IF;
  UPDATE public.learn_jobs SET state='succeeded',output_ref=p_output,lease_until=NULL WHERE id=j.id;

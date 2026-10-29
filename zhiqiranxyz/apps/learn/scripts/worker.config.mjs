@@ -10,12 +10,17 @@ export default defineConfig({
   },
   ssr: { noExternal: true },
   build: {
-    ssr: "src/server/package-worker-entry.ts",
+    ssr: true,
     outDir: ".output/package-worker",
     emptyOutDir: true,
     rollupOptions: {
+      input: {
+        index: "src/server/package-worker-entry.ts",
+        collector: "src/server/collector-entry.ts",
+        preview: "src/server/preview-worker-entry.ts",
+      },
       output: {
-        entryFileNames: "index.mjs",
+        entryFileNames: "[name].mjs",
         chunkFileNames: "assets/[name]-[hash].mjs",
       },
     },

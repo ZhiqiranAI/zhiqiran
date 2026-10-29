@@ -51,3 +51,10 @@ F05-01受控完成：195测试、构建、31组本地HTTP，实际macOS Poppler/
 F05-02受控完成：214测试、Web/独立ZIP Worker构建、34组本地HTTP，实际私有ZIP及重启/取消重检；全部Gate NOT_RUN，下一项F05-03。build额外产出.output/package-worker（依赖已打包、chunk为.mjs）；镜像按现有COPY .output携带，并新增production-worker.mjs。独立Worker应用入口为`node scripts/production-worker.mjs`，先经同一生产配置拒绝fixture，再运行常驻领取；Web real只入队，不在页面请求中打包。Web/Worker的DATABASE_URL分别对应具名Web/Worker角色，分别配置OIDC Role/Provider/TokenFile及私有Bucket/region/endpoint、rootPrefix=learn/；不自动DDL，不使用初始化身份。010/permissions由独立管理步骤执行；真实已有数据前向SQL/角色与云环境验收留I。
 
 已在无node_modules的独立临时目录验证Worker产物能够启动到明确fixture拒绝，生产启动器错误模式也拒绝；无real启动、镜像构建、Flow、远端CI或SAE部署。真实私有传输/STS刷新/取消/并发、Node22干净安装、资源/恢复在I/P；失败/取消的不可交付私有孤儿由03/F08回收。F05-01本机预览转换器的生产容器/硬RSS/进程及元数据隔离仍未验，不能借ZIP Worker打包通过宣称隔离完成。
+
+
+F05整包受控完成：230测试、Web及ZIP/preview/collector独立入口构建、36组HTTP，实际4页PNG/ZIP/本地物理回收/隔离限额通过；下一项F06-01，Gate全NOT_RUN。新增production-preview-worker.mjs与production-collector.mjs，三个入口共用已打包.output/package-worker且各有模式校验；collector还要求LEARN_COLLECTOR_ENABLED=true。各应用分别配置learn_worker_runtime/learn_conversion_runtime/learn_collector_runtime及不同最小对象身份，Web仅具名业务函数；转换容器内不挂DB/OSS配置或Docker socket。独立复制产物已验证三个入口拒绝fixture，未real启动或部署。
+
+Linux执行要求固定本地LEARN_CONVERTER_IMAGE_DIGEST、非root UID、受控本地OCI端，执行命令包含pull=never/network=none/read-only/cap-drop/no-new-privileges/memory/swap/pids/ulimit及任务目录挂载，结束强制清理。Converter.Dockerfile仅解析器/字体，构建时须提供审核的CONVERTER_BASE并记录产物摘要。本机无容器运行时，镜像、OCI隔离、SAE兼容执行端及宿主权限边界全NOT_RUN；Web/Worker现有镜像不因此自动具备执行条件。I须在既定SAE架构内验证兼容适配；条件不满足保持阻断，不放宽隔离、不自行引入新云服务。
+
+001—011及permissions独立身份初始化，已有数据前向SQL/独立角色/RDS多连接与恢复另验；真实OSS删除/STS刷新/元数据策略、回收保留和定时运维、Node22/镜像/Flow/远端CI在I/F08，性能/恢复/教学在P，对外发布留RELEASE。本轮零真实云、无镜像构建/推送/部署。

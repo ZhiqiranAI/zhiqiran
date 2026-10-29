@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.12｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.13｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.16](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01/F02/F03/F04整包DONE；F05-01/02受控DONE、F05 IN_PROGRESS，下一项F05-03；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.17](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F05整包受控DONE，下一项F06-01；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -846,3 +846,22 @@ Worker独立进程默认1个重ZIP槽、租约<=300秒且不超委托、最多3�
 F使用固定合成原件manifest及受限本地对象目录，fixture异步执行同一Worker业务代码，非HTTP内同步打包。real Web只入队，独立`node scripts/production-worker.mjs`先验证生产模式再装载`.output/package-worker/index.mjs`；build生成Web和无根node_modules依赖的Worker包，实际复制到独立临时目录后验证其拒绝fixture，未启动real。两应用各自注入不同最小权限DATABASE_URL/角色及LEARN_OSS_ROLE_ARN/OIDC provider/token file；私有对象显式Bucket/region/endpoint/rootPrefix=learn/，不采用默认凭据链或签名URL。SDK桥接已有共享适配器，不新增根锁或依赖；Vite明确定位credentials模块以避免工作区SSR解析漂移。
 
 当前空L1初始化001—010→permissions独立执行；真实已有数据前向兼容与角色部署、RDS多连接/锁序/重试、STS刷新/OSS回环外传输、Node22干净安装/镜像/远端CI留I，容量/并发性能/恢复和实际教学留P。独立Worker构建及启动拒绝只为本地证据，不证明生产部署/转换容器隔离；03及F08/I/P继续承担共享回收、恶意转换与元数据/硬资源隔离及整包验收。
+
+
+## L1-F05-03实施补充：文件生命周期、跨科目共享、冻结回收与转换隔离
+
+2026-10-30，[03及整包回执](./execution/learn/L1-F05-03/attempt-01/review.md)为230测试、Web与ZIP/转换父端/回收独立入口构建、36组本地HTTP通过；实际两份双页PNG已逐页视检，两份原件ZIP已独立解析CRC/清单/SHA。F05整包DONE、下一项F06-01；9个Gate全NOT_RUN。以下替代前两项关于“real默认未配置转换端口”及“物理回收尚无实现”的现状描述，旧回执历史不改。
+
+跨科目只共享存储中的不可变字节，仍各有asset/binding/条件/nonce/审批。011用显式object_subjects登记受信共享范围，owner-only share_course_object不授Web/普通Worker；统一course_object_owned用于授权、准备/审批和依赖检查，不能拿科目A的批准套用B。object_security及source_classifications保留对象与已知字节SHA的最高教师分类，即使复制到新键、换ID/MIME或源哈希替换也不自动变学员原件；不同字节的转换仍必须由可信生产者登记完整来源，不能据此声称自动识别任意文件全部内容。派生图和固定使用引用的当前权限继续逐项重检。
+
+回收前保守核对所有科目逻辑asset、draft/current payload中的同一逻辑ID、有效绑定（隐藏仍保留）、派生源、作业与输出尝试。逻辑asset默认保留字节；仅独立管理身份明确退役且无当前/工作稿/派生引用后可释放，个人成果不走此退休函数。011 reference_epochs为独立序列化围栏：新增asset/binding/draft/current/依赖与删除准备都写同一围栏，避免REPEATABLE READ旧快照在等待行锁后漏见新引用；围栏不进入文件语义审批指纹，添加合法共享引用不撤去另一科目批准。真实多连接竞争/锁序及重试仍交I。
+
+专用collector角色只有next/prepare/finish。prepare全域重检并持久标为deleting、生成幂等ticket；所有新引用拒绝冻结/已删或已退役源。随后仅独立删除端口物理删对象，finish再重检并标deleted/记service:object-collector审计；删除失败保留冻结、用同ticket恢复，不假报已删。原件退役后会进入collector候选，不能因只隐藏一个目录就物理删共享对象。ZIP上传前按job/generation登记output_attempt，失败/取消输出按1天隔离规则及有效租约重检后可清理；只处理已登记对象/确切输出键，不列桶或接受浏览器任意删除URL，旧worker不能将已回收输出提交成功。本机文件删除、失败恢复及SQL重开已实测，生产保留/引用回收配置仍须F08/I/P复核。
+
+real管理prepare只创建待转换记录；独立preview父端通过15分钟有效窗口、单重任务槽、最多3次/120秒租约及generation领取，按当前职责/固定源SHA/长度取私有原件，实际转换后再核当前租约和指纹登记PNG。Web没有私有源/成功登记函数权限；生产conversion角色仅4个租约函数、无任意审批/回收或表访问。父端可以有最小SQL/对象端口，原生子进程只接bytes对应本任务文件，环境只有FONTCONFIG_FILE/PATH/HOME/TMPDIR/LANG（系统可注入无凭据编码项），close_fds关闭额外描述符，不带Cookie/DB/OSS/STS。管理页可明确刷新待转换状态，无原件替代地址。
+
+macOS本机使用强制sandbox-exec：全部network拒绝（包含元数据通路；测试只探本地哨兵，未访问真实云元数据）、私有文件内容拒绝、进程信息/信号仅自身；实际探测无服务环境、FD3关闭、父进程探测拒绝。可信Python supervisor给整个子进程组施加CPU20秒/文件64MiB/FD128，并按聚合RSS768MiB、12进程及每命令25秒监控、超限/失败杀组清理。测试用受控更小阈值实际触发RSS/进程/截止失败，不把规则测试当性能达标；macOS监控不是内核硬RSS或容器逃逸证明，系统强制杀监控器后的恢复仍待I/P。
+
+Linux转换代码只调用固定Poppler/LibreOffice二进制，在固定本地镜像摘要、pull=never、network=none、read-only、cap-drop=ALL、no-new-privileges、非root UID、memory/swap768MiB、pids12、CPU/ulimit及限定/job/tmp挂载下运行，命令后强制清理容器，不挂DB配置、对象凭据或Docker socket到转换容器。镜像定义Converter.Dockerfile无应用/数据库/OSS SDK，仅解析器/字体；实际构建须I输入审核过的基础镜像并固定产物摘要。本机没有容器运行时，以上只做配置断言；OCI运行、镜像质量/内核边界和SAE兼容执行端仍NOT_RUN。现有Web/Worker镜像没有因此自动具备容器执行条件；I若无法配置符合现有SAE架构的受控执行端，保持阻断并复核适配，不能无隔离回退或自行增加云服务。
+
+build同时输出.output/package-worker/index.mjs、preview.mjs、collector.mjs；各自production-*.mjs先做real配置校验再加载，collector额外要求LEARN_COLLECTOR_ENABLED=true。三服务分别注入专用SQL与对象身份，转换子进程不继承。独立复制产物后已验证三入口拒绝fixture，未启动real、构建镜像或部署。空库完整001—011→permissions；001/004/005/009对象检查也更新，旧fixture兼容性拒绝保留数据，不仅追加011沿用旧函数。真实已有库前向兼容/角色/RDS锁与云传输留I；F03旧固定审批不追认为实际图片审阅；性能/恢复/教学留P，推送/发布留RELEASE。

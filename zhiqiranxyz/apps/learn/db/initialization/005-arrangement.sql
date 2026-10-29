@@ -66,7 +66,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE asset public.learn_assets; generation bigint;
 BEGIN
  SELECT * INTO asset FROM public.learn_assets WHERE id=p_asset AND classification<>'personal' FOR UPDATE;
- IF NOT FOUND OR asset.current_sha256 IS DISTINCT FROM p_sha OR NOT EXISTS(SELECT 1 FROM public.learn_storage_objects WHERE object_key=asset.object_key AND sha256=p_sha AND state='ready' AND owner_scope='course' AND owner_id=asset.subject_id) OR
+ IF NOT FOUND OR asset.current_sha256 IS DISTINCT FROM p_sha OR NOT EXISTS(SELECT 1 FROM public.learn_storage_objects WHERE object_key=asset.object_key AND sha256=p_sha AND state='ready' AND public.learn_course_object_owned(object_key,asset.subject_id,asset.classification)) OR
  NOT EXISTS(SELECT 1 FROM public.learn_artifact_dependencies WHERE output_asset_id=p_asset) THEN RAISE EXCEPTION 'INVALID_ARTIFACT_GENERATION' USING ERRCODE='23514'; END IF;
  PERFORM public.learn_invalidate_artifacts(ARRAY[p_asset]);
  INSERT INTO public.learn_artifact_versions(asset_id,byte_sha256,dependency_digest,valid) VALUES(p_asset,p_sha,public.learn_artifact_dependency_digest(p_asset),true)
@@ -91,7 +91,7 @@ BEGIN
  SELECT * INTO v FROM public.learn_artifact_versions WHERE asset_id=p_asset;
  IF FOUND AND (NOT v.valid OR v.byte_sha256<>a.current_sha256 OR v.dependency_digest<>public.learn_artifact_dependency_digest(p_asset)) THEN RETURN false; END IF;
  IF EXISTS(SELECT 1 FROM public.learn_artifact_use_dependencies WHERE output_asset_id=p_asset) AND NOT EXISTS(SELECT 1 FROM public.learn_artifact_dependencies WHERE output_asset_id=p_asset) THEN RETURN false; END IF;
- IF NOT EXISTS(SELECT 1 FROM public.learn_storage_objects WHERE object_key=a.object_key AND sha256=a.current_sha256 AND state='ready' AND owner_scope='course' AND owner_id=a.subject_id) THEN RETURN false; END IF;
+ IF NOT EXISTS(SELECT 1 FROM public.learn_storage_objects WHERE object_key=a.object_key AND sha256=a.current_sha256 AND state='ready' AND public.learn_course_object_owned(object_key,a.subject_id,a.classification)) THEN RETURN false; END IF;
  FOR d IN SELECT * FROM public.learn_artifact_dependencies WHERE output_asset_id=p_asset LOOP
   IF d.source_kind='content' THEN
    IF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p_course->'lessons') l CROSS JOIN LATERAL jsonb_array_elements(l->'blocks') b WHERE b->>'id'=d.source_id AND (a.classification<>'learner' OR b->>'audience'='learner') AND EXISTS(SELECT 1 FROM jsonb_array_elements(p_course->'nodes') n WHERE n->>'lessonId'=l->>'id' AND public.learn_candidate_node_visible(p_course,n->>'id',a.classification='learner')) AND encode(sha256(convert_to(b->>'markdown','UTF8')),'hex')=d.source_digest) THEN RETURN false; END IF;
@@ -171,7 +171,7 @@ BEGIN
   IF node IS NULL OR asset.id IS NULL OR (artifact->>'audience'='learner' AND (asset.classification<>'learner' OR node->>'audience'<>'learner')) OR
    (artifact->>'audience'='learner' AND NOT(p_plan->'offeringIds'? (artifact->>'offeringId'))) OR
    (artifact->>'audience'='teacher' AND artifact->>'offeringId' IS NOT NULL) THEN RAISE EXCEPTION 'INVALID_ARTIFACT_SCOPE' USING ERRCODE='23514'; END IF;
-  SELECT * INTO obj FROM public.learn_storage_objects WHERE object_key=asset.object_key AND owner_scope='course' AND owner_id=p_subject AND state='ready' AND sha256=asset.current_sha256 FOR UPDATE;
+  SELECT * INTO obj FROM public.learn_storage_objects WHERE object_key=asset.object_key AND public.learn_course_object_owned(object_key,p_subject,asset.classification) AND state='ready' AND sha256=asset.current_sha256 FOR UPDATE;
   IF NOT FOUND OR (artifact->>'purpose'='play' AND NOT asset.play_ready) THEN RAISE EXCEPTION 'ARTIFACT_NOT_READY' USING ERRCODE='23514'; END IF;
   IF NOT public.learn_artifact_matches(asset.id,d.payload,'{}') THEN RAISE EXCEPTION 'STALE_ARTIFACT_GENERATION' USING ERRCODE='23514'; END IF;
   binding:=public.learn_make_publish_binding(p_subject,node->>'id',node->>'lessonId',asset.id,true,artifact->>'audience',artifact->>'offeringId',artifact->>'release',artifact->>'purpose',artifact->>'stageKey');

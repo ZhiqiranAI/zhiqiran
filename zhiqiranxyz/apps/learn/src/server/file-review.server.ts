@@ -181,6 +181,13 @@ export function createFileReviewService(
     if (state === "rendered" || state === "approved")
       return metadata(principal, subject, prepared.reviewId);
     if (state !== "prepared") throw new DataError("DATA_CONFLICT");
+    if (mode === "real" && !dependencies)
+      return {
+        ...prepared,
+        state: "prepared",
+        pageCount: 0,
+        previewDigest: "",
+      };
     const registrar = await deps.registrar();
     try {
       const ref = await registrar.transaction(

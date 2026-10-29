@@ -1,0 +1,34 @@
+{
+  "result": "FIXED_AND_RETESTED",
+  "attempts": [
+    {
+      "file": "type-results.log",
+      "exit": 2,
+      "reason": "Two PGlite test result rows were unknown; explicit result type added."
+    },
+    {
+      "file": "initial-lifecycle.log",
+      "exit": 1,
+      "passedTests": 222,
+      "failedTests": 5,
+      "reason": "Synthetic grant positional column order incorrect; collection service audit actor NOT NULL omitted; sandbox denied spawning ps before probe could capture exit. Explicit grant columns, service:object-collector audit and caught PermissionError repaired."
+    },
+    {
+      "file": "revoked-state-http.log",
+      "exit": 1,
+      "reason": "Reapproval stales rendered/approved records, preserves historical revoked decision; expected original DOCX revoked, not stale."
+    },
+    {
+      "file": "double-cleanup-limits.json",
+      "testSuiteResult": "PASS before artifact review, resource command code 1 exposed diagnostic defect",
+      "reason": "Repeated killpg in finally after a controlled limit exit could raise PermissionError. Cleanup made idempotent and test now requires exit 124 for all three limit probes."
+    }
+  ],
+  "reviewCorrections": [
+    "Explicit cross-subject byte scopes plus independent per-subject asset/binding/approvals.",
+    "Teacher classification retained by both object key and known byte SHA including replacement hashes.",
+    "Independent reference serialization fence for new references/retirement/collection, kept outside semantic approval fingerprint.",
+    "Retired raw objects included in automatic collector candidates; failed package outputs registered before upload and quarantined."
+  ],
+  "finalEvidence": "../runner/receipt.json"
+}

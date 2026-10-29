@@ -10,6 +10,7 @@ import {
   createSaeOidcSource,
 } from "./platform/objects.server";
 export interface DeliveryObjects {
+  deleteObject?(key: string): Promise<unknown>;
   headObject(key: string): Promise<{ size: number; contentType?: string }>;
   getObjectStream(
     key: string,
@@ -47,6 +48,13 @@ export function fixtureDeliveryObjects(
     throw new DataError("OBJECT_UNAVAILABLE");
   }
   return {
+    async deleteObject(key) {
+      if (!/^learn\/packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip$/.test(key))
+        throw new DataError("OBJECT_UNAVAILABLE");
+      await unlink(await location(key, true)).catch((e) => {
+        if (e.code !== "ENOENT") throw e;
+      });
+    },
     async headObject(key) {
       return { size: (await stat(await location(key))).size };
     },

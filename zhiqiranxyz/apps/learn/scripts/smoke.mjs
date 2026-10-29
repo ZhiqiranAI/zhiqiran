@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as pause } from "node:timers/promises";
-import { readFile, readdir, mkdtemp, rm, cp } from "node:fs/promises";
+import {
+  readFile,
+  readdir,
+  mkdtemp,
+  rm,
+  cp,
+  writeFile,
+  mkdir,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 const origin = "http://127.0.0.1:3020";
@@ -1399,6 +1407,180 @@ try {
     ).status,
     403,
   );
+  // F05-03: reapproval must never revive an older nonce, page or package.
+  const reviewAfterRestart = async () =>
+    (
+      await (
+        await call(reviewsUrl, { headers: { cookie: freshCookie } })
+      ).json()
+    ).data;
+  const reviewAfterWrite = (body) =>
+    call(reviewsUrl, {
+      method: "POST",
+      headers: {
+        cookie: freshCookie,
+        origin,
+        "x-csrf-token": freshCsrf,
+        "content-type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+  const docxOld = fileReviewResults[1];
+  assert.equal(
+    (
+      await reviewAfterWrite({
+        ...docxOld.approve,
+        requestId: crypto.randomUUID(),
+        action: "revoke",
+        note: "F0503_REVOKE_CURRENT",
+      })
+    ).status,
+    200,
+  );
+  for (const method of ["HEAD", "GET"])
+    assert.equal(
+      (
+        await call(fileUrl, {
+          method,
+          headers: { cookie: freshCookie, Range: "bytes=0-3" },
+        })
+      ).status,
+      403,
+    );
+  assert.equal((await reviewAfterWrite(docxOld.approve)).status, 200);
+  assert.equal(
+    (await call(fileUrl, { method: "HEAD", headers: { cookie: freshCookie } }))
+      .status,
+    403,
+  );
+  assert.equal(
+    (
+      await call(reviewsUrl + "/" + docxOld.r.reviewId + "/pages/1", {
+        headers: { cookie: freshCookie },
+      })
+    ).status,
+    403,
+  );
+  async function freshPrepare() {
+    const state = await reviewAfterRestart();
+    const b = state.bindings.find((x) => x.id === docxMaterial.bindingId);
+    const r = await reviewAfterWrite({
+      action: "prepare",
+      requestId: crypto.randomUUID(),
+      bindingId: b.id,
+      expectedFingerprint: b.fingerprint,
+      deliveryMethod: "original_file",
+    });
+    assert.equal(r.status, 200);
+    const prepared = (await r.json()).data;
+    for (let page = 1; page <= prepared.pageCount; page++) {
+      const png = await call(
+        reviewsUrl + "/" + prepared.reviewId + "/pages/" + page,
+        { headers: { cookie: freshCookie } },
+      );
+      assert.equal(png.status, 200);
+      assert.equal(png.headers.get("content-type"), "image/png");
+    }
+    return prepared;
+  }
+  const rejected = await freshPrepare();
+  const actionFor = (r, action) => ({
+    action,
+    requestId: crypto.randomUUID(),
+    reviewId: r.reviewId,
+    fingerprint: r.fingerprint,
+    previewDigest: r.previewDigest,
+    approvalNonce: r.approvalNonce,
+    attested: true,
+    note: "F0503_CHECKED_CURRENT_ALL_PAGES",
+  });
+  assert.equal(
+    (await reviewAfterWrite(actionFor(rejected, "reject"))).status,
+    200,
+  );
+  assert.equal(
+    (await reviewAfterWrite(actionFor(rejected, "approve"))).status,
+    409,
+  );
+  assert.equal(
+    (await call(fileUrl, { method: "HEAD", headers: { cookie: freshCookie } }))
+      .status,
+    403,
+  );
+  const reapproved = await freshPrepare();
+  assert.notEqual(reapproved.approvalNonce, docxOld.r.approvalNonce);
+  assert.equal(
+    (
+      await reviewAfterWrite({
+        ...actionFor(reapproved, "approve"),
+        approvalNonce: docxOld.r.approvalNonce,
+      })
+    ).status,
+    409,
+  );
+  assert.equal(
+    (await reviewAfterWrite(actionFor(reapproved, "approve"))).status,
+    200,
+  );
+  const currentBytes = await call(fileUrl, {
+    headers: { cookie: freshCookie, Range: "bytes=0-3" },
+  });
+  assert.equal(currentBytes.status, 206);
+  assert.deepEqual(
+    Buffer.from(await currentBytes.arrayBuffer()),
+    original.subarray(0, 4),
+  );
+  assert.equal(
+    (await call(packageUrl + "/download", { headers: { cookie: freshCookie } }))
+      .status,
+    403,
+  );
+  const renewed = await call("/api/learner/packages", {
+    method: "POST",
+    headers: {
+      ...packageHeaders,
+      cookie: freshCookie,
+      "x-csrf-token": freshCsrf,
+    },
+    body: JSON.stringify({ ...packageBody, requestId: crypto.randomUUID() }),
+  });
+  assert.equal(renewed.status, 202);
+  const renewedJob = (await renewed.json()).data;
+  for (let i = 0; i < 100; i++) {
+    const state = (
+      await (
+        await call("/api/learner/packages/" + renewedJob.id, {
+          headers: { cookie: freshCookie },
+        })
+      ).json()
+    ).data;
+    if (state.state === "succeeded") break;
+    assert.ok(!["failed", "canceled"].includes(state.state));
+    await pause(50);
+  }
+  const renewedDownload = await call(
+    "/api/learner/packages/" + renewedJob.id + "/download",
+    { headers: { cookie: freshCookie } },
+  );
+  assert.equal(renewedDownload.status, 200);
+  const renewedZip = Buffer.from(await renewedDownload.arrayBuffer());
+  assert.ok(renewedZip.includes(original));
+  await mkdir(".artifacts/file-lifecycle", { recursive: true });
+  await writeFile(".artifacts/file-lifecycle/reapproved-http.zip", renewedZip);
+  const opened = spawnSync(
+    "/usr/bin/python3",
+    [
+      "-c",
+      "import zipfile,json,hashlib,sys;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;m=json.loads(z.read('manifest.json'));f=m['files'][0];assert hashlib.sha256(z.read(f['name'])).hexdigest()==f['sha256'];print(json.dumps({'result':'PASS_REAPPROVED_HTTP_ZIP','names':z.namelist()}))",
+      ".artifacts/file-lifecycle/reapproved-http.zip",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(opened.status, 0);
+  await writeFile(
+    ".artifacts/file-lifecycle/reapproved-inspection.json",
+    opened.stdout,
+  );
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -1487,7 +1669,7 @@ try {
   assert.equal(
     (await finalStore.query("SELECT * FROM learn_file_review_pages")).rows
       .length,
-    4,
+    8,
   );
   assert.equal(
     (
@@ -1505,7 +1687,7 @@ try {
         [fileReviewResults[1].r.reviewId],
       )
     ).rows[0].state,
-    "approved",
+    "revoked",
   );
   await finalStore.close();
   async function scan(dir) {
@@ -1540,6 +1722,9 @@ try {
           "learn_record_offline_delivery",
           "learn_offline_delivery_notes",
           "OFFLINE_FACT_SENTINEL",
+          "learn_share_course_object",
+          "learn_prepare_object_collection",
+          "learn_claim_file_conversion",
           "learn_claim_package",
           "learn_complete_package",
           "learn_package_input",
@@ -1575,6 +1760,22 @@ try {
     );
     assert.notEqual(refused.status, 0);
     assert.match(refused.stderr, /WORKER_REQUIRES_EXPLICIT_REAL/);
+    for (const [file, marker] of [
+      ["collector.mjs", /COLLECTOR_REQUIRES_EXPLICIT_REAL/],
+      ["preview.mjs", /PREVIEW_WORKER_REQUIRES_EXPLICIT_REAL/],
+    ]) {
+      const refused = spawnSync(
+        process.execPath,
+        [path.join(workerStandalone, file)],
+        {
+          env: { PATH: process.env.PATH, LEARN_ADAPTER_MODE: "fixture" },
+          encoding: "utf8",
+          timeout: 10000,
+        },
+      );
+      assert.notEqual(refused.status, 0);
+      assert.match(refused.stderr, marker);
+    }
     const launcher = spawnSync(
       process.execPath,
       ["scripts/production-worker.mjs"],
@@ -1594,6 +1795,8 @@ try {
       result: "PASS_FIXTURE_HTTP_ONLY",
       workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
+        "F0503-HTTP revoke blocks HEAD/Range/preview and old accepted command cannot revive",
+        "F0503-HTTP reject and reapprove fresh pages/nonces, stale nonce denied, fresh original/ZIP succeeds while old package stays denied",
         "F0502-HTTP single-file HEAD/exact Range/current binding and role, 416 and CSRF refusal",
         "F0502-HTTP actual background ZIP with approved original/manifest, owner-only status and byte gateway",
         "F0502-HTTP SQL plus private ZIP survive server restart, cancellation stops subsequent HEAD/Range",

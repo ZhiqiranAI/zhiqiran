@@ -1,0 +1,32 @@
+{
+  "result": "PASS_LOCAL_META",
+  "runtimeSourceMatchesFinalF": true,
+  "sourceDigest": "ec6f5094df2adc5099c4582c55353ff76976203fe51ef072ff43244c09d25bc0",
+  "configsAndRootLockMatch": true,
+  "learnTests": 230,
+  "learnTestFiles": 27,
+  "www": "NOT_RUN_NO_NEW_CONSUMER",
+  "httpChecks": 36,
+  "zipIndependentInspection": "PASS_2_ARCHIVES",
+  "visualPages": 4,
+  "localPhysicalDeletion": "PASS",
+  "nativeLimitExitCodes": [
+    124,
+    124,
+    124
+  ],
+  "linuxContainerRuntime": "NOT_RUN",
+  "packageCount": 38,
+  "donePackages": 5,
+  "taskCount": 114,
+  "doneCount": 15,
+  "packageStatus": "DONE",
+  "stageAdmission": "READY",
+  "scopeOnlyZhiqiranxyz": true,
+  "historicalEvidenceUnchanged": true,
+  "relativeLinks": "PASS",
+  "gitDiffCheck": "PASS",
+  "gate": "NOT_RUN",
+  "changedFileCount": 69,
+  "changesManifest": "changes.md"
+}

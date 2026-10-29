@@ -229,7 +229,7 @@ BEGIN
   IF node IS NULL OR asset.id IS NULL OR (artifact->>'audience'='learner' AND (asset.classification<>'learner' OR node->>'audience'<>'learner')) OR
    (artifact->>'audience'='learner' AND NOT(p_plan->'offeringIds'? (artifact->>'offeringId'))) OR
    (artifact->>'audience'='teacher' AND artifact->>'offeringId' IS NOT NULL) THEN RAISE EXCEPTION 'INVALID_ARTIFACT_SCOPE' USING ERRCODE='23514'; END IF;
-  SELECT * INTO obj FROM public.learn_storage_objects WHERE object_key=asset.object_key AND owner_scope='course' AND owner_id=p_subject AND state='ready' AND sha256=asset.current_sha256 FOR UPDATE;
+  SELECT * INTO obj FROM public.learn_storage_objects WHERE object_key=asset.object_key AND public.learn_course_object_owned(object_key,p_subject,asset.classification) AND state='ready' AND sha256=asset.current_sha256 FOR UPDATE;
   IF NOT FOUND OR (artifact->>'purpose'='play' AND NOT asset.play_ready) THEN RAISE EXCEPTION 'ARTIFACT_NOT_READY' USING ERRCODE='23514'; END IF;
   -- Fixed registered outputs must match candidate source dependencies too.
   IF EXISTS(SELECT 1 FROM public.learn_artifact_dependencies dep WHERE dep.output_asset_id=asset.id AND (dep.source_kind<>'content' OR NOT EXISTS(

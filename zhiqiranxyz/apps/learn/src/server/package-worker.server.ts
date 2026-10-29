@@ -170,7 +170,10 @@ export function createPackageWorker(
             yield chunk;
           }
         }
-        const key = `learn/packages/${l.id}/${l.generation}.zip`;
+        const key = await rpc<string>(
+          "SELECT public.learn_reserve_package_output($1,$2,$3) data",
+          [l.id, l.worker, l.generation],
+        );
         const written = await store.putObject(key, Readable.from(metered()), {
           contentType: "application/zip",
           maxBytes: 68157440,

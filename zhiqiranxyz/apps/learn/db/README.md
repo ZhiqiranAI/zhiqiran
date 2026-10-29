@@ -69,3 +69,10 @@ learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当�
 010（F05-02）增加package_jobs，Web具名download_resource/index、enqueue/status/cancel/package_download，Worker具名claim/input/complete/fail，表全RLS/PUBLIC撤权。download_resource按确切binding调用既有AccessService，再返回仅服务端objectKey/size/SHA和用途指纹；客户端索引只有asset/binding/title。包输入1—16个同科目当前获准原件，64MiB；request hash/source digest/短期委托、单槽领取/3次尝试/单调generation/有效租约，逐块和提交重检。完成同事务登记不可变私有对象/状态/审计，不建普通personal asset；取包按本人/固定角色及全部源当前指纹重新鉴权，状态不暴露源键。
 
 撤销触发器按账号/科目/权益/班级/课次/绑定/角色定位，取消queued/running/succeeded旧包且不可因旧事实恢复而复活；独立教师包不依赖学员开放。委托仅约束生成，完成后用户每次新中央SSO及来源重检；旧登录Cookie不保存。取消成功包使旧链接失败，输出物理回收留F05-03/F08。空库完整001—010→permissions独立执行，真实现有数据另备前向兼容/角色配置；本轮实际PGlite和最小Web/Worker正负权限/目录重开通过，不证明RDS多连接锁序、死锁重试或生产部署。
+
+
+011（F05-03）增加object_subjects、object_security/source_classifications、retired_asset_bytes、reference_epochs、package_output_attempts、object_collections及file_conversion_leases。统一course_object_owned替代原单owner检查（001/004/005/009一并更新），跨科目必须显式分享字节、创建本科目逻辑资源并独立批准；已知教师源SHA即使复制新键也不能作为学员原件。share/retire函数不授Web/Worker/collector，个人资产不可退役。
+
+引用写入/退役/收集先写reference_epochs并锁对象；在REPEATABLE READ下并发新引用导致序列化冲突而非漏见，冻结后asset/binding/draft/current/依赖新引用拒绝。全科目保守检查逻辑ID/源依赖/作业，隐藏不等于可删；退役对象默认进入候选，collector只可next/prepare/finish，物理删成功才标deleted并记录service审计，失败保留ticket/frozen可重试。ZIP输出提前按确切job/generation登记并隔离1天，活跃租约保护，旧worker不能复活已删输出。
+
+conversion角色只有claim/read/finish/fail四个租约函数（15分钟窗口、120秒租约、最多3次/单槽），Web只准备待转换记录和明确刷新。旧可选preview publisher权限只作受信注入端口兼容，生产常驻端使用专用conversion角色，不把其SQL/对象配置传入解析子进程。新表全RLS/PUBLIC撤权；Web/普通ZIP Worker无共享/退休/回收/转换登记权。实际PGlite权限与目录重开已验证，不代表RDS多连接竞争/重试或生产身份部署。空库完整001—011及permissions；真实已有库另备前向SQL，Web/Push不DDL，旧fixture不自动升级/清库。

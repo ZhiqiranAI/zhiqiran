@@ -1,0 +1,32 @@
+{
+  "result": "PASS_ACTUAL_LOCAL_LIMIT_FAILURES",
+  "probes": [
+    {
+      "limits": {
+        "seconds": 5,
+        "rssMiB": 32,
+        "processes": 12
+      },
+      "stderr": "CONVERTER_RSS_LIMIT",
+      "exitCode": 124
+    },
+    {
+      "limits": {
+        "seconds": 5,
+        "rssMiB": 768,
+        "processes": 2
+      },
+      "stderr": "CONVERTER_PROCESS_LIMIT",
+      "exitCode": 124
+    },
+    {
+      "limits": {
+        "seconds": 0.2,
+        "rssMiB": 768,
+        "processes": 12
+      },
+      "stderr": "CONVERTER_DEADLINE",
+      "exitCode": 124
+    }
+  ]
+}

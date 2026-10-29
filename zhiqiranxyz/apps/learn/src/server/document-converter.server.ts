@@ -1,5 +1,4 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
+import { runContainerNative } from "./converter-container.server";
 import {
   mkdtemp,
   writeFile,
@@ -14,7 +13,8 @@ import { tmpdir, homedir } from "node:os";
 import path from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { DataError } from "./platform/database.server";
-const run = promisify(execFile);
+import { runIsolatedNative } from "./converter-isolation.server";
+export { converterSandboxProfile } from "./converter-isolation.server";
 export const PDF = "application/pdf",
   DOCX =
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
@@ -153,20 +153,6 @@ export function pngPage(png: Buffer): PreviewPage {
     return fail();
   return { png, width, height };
 }
-export function converterSandboxProfile(dir: string, bundle: string) {
-  const allowed = [
-    "/System",
-    "/usr",
-    "/bin",
-    "/sbin",
-    "/Library/Fonts",
-    bundle,
-    dir,
-  ]
-    .map((p) => `(subpath ${JSON.stringify(p)})`)
-    .join(" ");
-  return `(version 1)(allow default)(deny network*)(deny file-read-data (subpath "/Users") (subpath "/Volumes") (subpath "/private") (subpath "/tmp"))(allow file-read-data ${allowed} (subpath "/private/etc") (subpath "/private/var/db/dyld"))(deny file-write*)(allow file-write* (subpath ${JSON.stringify(dir)}) (literal "/dev/null"))`;
-}
 export async function convertDocument(
   input: PreviewInput,
 ): Promise<PreviewOutput> {
@@ -183,7 +169,7 @@ export async function convertDocument(
       return fail();
     }
   } else if (input.bytes.toString("ascii", 0, 5) !== "%PDF-") return fail();
-  if (process.platform !== "darwin")
+  if (!["darwin", "linux"].includes(process.platform))
     throw new DataError("CONVERTER_NOT_CONFIGURED");
   const bundle = path.join(
     homedir(),
@@ -203,7 +189,8 @@ export async function convertDocument(
   );
   dir = await realpath(dir);
   try {
-    for (const tool of Object.values(tools)) await stat(tool);
+    if (process.platform === "darwin")
+      for (const tool of Object.values(tools)) await stat(tool);
     const home = path.join(dir, "home");
     await mkdir(home);
     const source = path.join(
@@ -211,40 +198,21 @@ export async function convertDocument(
       input.mime === PDF ? "source.pdf" : "source.docx",
     );
     await writeFile(source, input.bytes, { mode: 0o600 });
-    const profile = converterSandboxProfile(dir, bundle);
-    const profileFile = path.join(dir, "profile.sb");
-    await writeFile(profileFile, profile);
     const fonts = path.join(dir, "fonts.conf");
     await writeFile(
       fonts,
       `<?xml version="1.0"?><fontconfig><dir>/System/Library/Fonts</dir><dir>${bundle}/native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/Resources/fonts/truetype</dir><cachedir>${dir}/font-cache</cachedir></fontconfig>`,
     );
-    const env = {
-      FONTCONFIG_FILE: fonts,
-      PATH: "/usr/bin:/bin",
-      HOME: home,
-      TMPDIR: dir,
-      LANG: "en_US.UTF-8",
-    };
     async function command(binary: string, args: string[]) {
-      return run(
-        tools.python,
-        [
-          path.resolve("scripts/preview-resource-exec.py"),
-          "/usr/bin/sandbox-exec",
-          "-f",
-          profileFile,
-          binary,
-          ...args,
-        ],
-        {
-          cwd: dir,
-          env,
-          timeout: 25000,
-          maxBuffer: 1024 * 1024,
-          killSignal: "SIGKILL",
-        },
-      );
+      if (process.platform === "darwin")
+        return runIsolatedNative(dir, bundle, binary, args);
+      const mapped =
+        binary === tools.office
+          ? "/usr/bin/soffice"
+          : binary === tools.info
+            ? "/usr/bin/pdfinfo"
+            : "/usr/bin/pdftoppm";
+      return runContainerNative(dir, mapped, args);
     }
     let pdf = source;
     if (input.mime === DOCX) {
@@ -299,7 +267,8 @@ export async function convertDocument(
     }
     return {
       pages: output,
-      converter: "Poppler raster 96dpi; LibreOffice PDF export; policy v1",
+      converter:
+        "Poppler raster 96dpi; LibreOffice PDF export; isolated policy v2",
     };
   } catch (error) {
     if (error instanceof DataError) throw error;

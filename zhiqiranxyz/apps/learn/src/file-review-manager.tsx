@@ -51,6 +51,23 @@ export function FileReviewManager({
       setBusy(false);
     }
   }
+  async function refresh() {
+    setBusy(true);
+    setError("");
+    setSelected(null);
+    setLoaded([]);
+    setAttested(false);
+    try {
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw Error("无法确认当前管理权限。");
+      setCurrent((await r.json()).data);
+    } catch {
+      setCurrent({ ...current, bindings: [], reviews: [] });
+      setError("无法刷新审阅状态，请重新确认权限。");
+    } finally {
+      setBusy(false);
+    }
+  }
   const review = current.reviews.find((r) => r.id === selected);
   return (
     <main>
@@ -88,6 +105,8 @@ export function FileReviewManager({
             {!b.canReview && <p>此类型或当前使用条件不支持本次文档审阅。</p>}
           </section>
         ))}
+        <button onClick={() => void refresh()}>刷新审阅状态</button>
+        <p>等待转换时原件仍不开放；转换失败须重新准备。</p>
         <h3>审阅记录</h3>
         {current.reviews.map((r) => (
           <div key={r.id}>

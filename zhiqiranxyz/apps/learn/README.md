@@ -104,3 +104,14 @@ F04-03/整包：教师课次页新增线下发放补记，记录真实发生时�
 仓库根`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F05-02`：214测试、Web/独立Worker构建、34组回环HTTP/私有ZIP服务重启通过，[证据](../../docs/execution/learn/L1-F05-02/attempt-01/review.md)。F05-01/02 DONE，F05 IN_PROGRESS，下一项03，Gate全NOT_RUN；www未消费新增独立契约，未重跑。
 
 本地对象只读固定file-review manifest和自己生成的受限包目录，fixture异步驱动同一Worker；real只入队，另由`node scripts/production-worker.mjs`（已打包.output/package-worker）常驻处理。生产Web/Worker分别注入最小SQL身份及显式OIDC角色；`LEARN_OSS_BUCKET/REGION/ENDPOINT/ROOT_PREFIX=learn/`、`LEARN_OSS_ROLE_ARN/OIDC_PROVIDER_ARN/OIDC_TOKEN_FILE`和可选`LEARN_WORKER_ID`，无默认凭据链或环境静态密钥回退。此次未读取生产配置/凭据或连接云。010及permissions由独立管理身份初始化，Web不DDL；已有数据前向兼容、Node22/镜像/CI/云传输/并发在I。失败或取消输出仅私有且不可交付，物理引用回收在03/F08，生产预览转换隔离仍待03/I，性能/教学在P。
+
+
+## L1-F05-03及F05整包
+
+F05整包`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F05`实际执行01/02/03断言并集：230测试、Web/ZIP/preview/collector构建、36组本地HTTP通过，[证据](../../docs/execution/learn/L1-F05-03/attempt-01/review.md)。F05 DONE，累计15子任务，下一项F06-01；Gate均NOT_RUN，www未消费新契约故未重跑。
+
+011提供受信跨科目共享登记（各科目独立asset/binding/批准）、对象/已知源SHA教师分类、全域引用重检/明确退役/冻结回收及输出尝试登记。隐藏不是物理退休；另一科目、当前/工作稿或派生源还引用时保留字节。仅独立管理身份share/retire，专用collector按固定票据删对象后确认，失败保留冻结可恢复；无Web删除入口。reference_epochs为引用写入与回收的独立序列化围栏，不改审批语义指纹；真实多连接争用仍待I。失败/取消的ZIP输出先隔离1天并验当前租约，未知未登记键不删除；个人成果不走此退休函数。
+
+real审批prepare现在只排队；另用`node scripts/production-preview-worker.mjs`、专用learn_conversion_runtime和只读对象身份领取/转换/登记。界面明确刷新状态；子进程无父端DB/OSS凭据、Cookie或额外FD，强制沙箱拒绝网络/私有文件/父进程探测；CPU/文件/FD加RSS/进程/截止监控实际超限终止。macOS监控不是内核硬内存保证。Linux代码需固定LEARN_CONVERTER_IMAGE_DIGEST、本地OCI运行时，默认pull=never及无网络/只读/非root/cap/memory/pids限制；Converter.Dockerfile镜像和OCI/SAE适配实测仍NOT_RUN，不能无沙箱回退或增加云服务。
+
+回收独立入口`node scripts/production-collector.mjs`要求LEARN_COLLECTOR_ENABLED=true、learn_collector_runtime及独立删除对象身份；ZIP/preview/collector各自最小SQL/对象身份，未在本次运行real。空库001—011→permissions独立执行；001/004/005/009对象检查也变化，旧fixture保留数据并换新目录，不仅补011。真实已有数据前向SQL、并发/重试、角色/云传输与回收生产准入留I，性能/教学和发布留P/RELEASE。

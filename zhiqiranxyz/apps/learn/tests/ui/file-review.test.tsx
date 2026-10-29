@@ -120,3 +120,28 @@ it("F0501-UI failed conversion never offers original-file fallback", async () =>
   expect(document.querySelector("iframe,embed,object")).toBeNull();
   expect(screen.queryAllByRole("img")).toHaveLength(0);
 });
+it("F0503-UI queued conversion has no images/original fallback, explicit refresh exposes only converted pages and resets confirmation", async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json({ data }));
+  vi.stubGlobal("fetch", fetch);
+  const { container } = render(
+    <FileReviewManager
+      data={{
+        ...data,
+        reviews: [
+          { ...review, state: "prepared", pageCount: 0, previewDigest: null },
+        ],
+      }}
+    />,
+  );
+  expect(container.querySelectorAll("img")).toHaveLength(0);
+  expect(container.querySelector("iframe,embed,object")).toBeNull();
+  expect(fetch).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText("刷新审阅状态"));
+  await screen.findByText("查看本次页面 Worksheet");
+  fireEvent.click(screen.getByText("查看本次页面 Worksheet"));
+  expect(container.querySelectorAll("img")).toHaveLength(2);
+  expect(
+    (screen.getByText("批准本次原件用途") as HTMLButtonElement).disabled,
+  ).toBe(true);
+  expect(fetch.mock.calls[0][1]).toMatchObject({ cache: "no-store" });
+});
