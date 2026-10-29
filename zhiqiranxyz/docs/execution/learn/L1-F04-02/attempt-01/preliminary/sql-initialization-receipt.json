@@ -1,0 +1,10 @@
+{
+  "task": "L1-F04-02",
+  "stage": "F",
+  "result": "FAIL",
+  "command": "node zhiqiranxyz/apps/learn/scripts/run.mjs test",
+  "exit": 1,
+  "detail": "SQL unterminated quote in material DTO; 33 passed /110 hook-skipped, 9 failed suites; not accepted.",
+  "rawSHA256": "f9f0271017f424b42aecae5b97bbe0e26cb916b0b6ee0fd5f949826a2210dcce",
+  "supersededBy": "../runner/receipt.json"
+}

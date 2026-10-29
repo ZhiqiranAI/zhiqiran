@@ -1,3 +1,4 @@
+import { assertClassroomFixtureSchema } from "./fixture-schema.mjs";
 // Loaded only by the F launcher. Never copied into a production runtime image.
 import { readFile, mkdir } from "node:fs/promises";
 import path from "node:path";
@@ -87,6 +88,20 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(
         await readFile(
           new URL("../db/initialization/006-people.sql", import.meta.url),
+          "utf8",
+        ),
+      );
+    await assertClassroomFixtureSchema(pg);
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regclass('public.learn_delivery_epochs') AS name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL("../db/initialization/007-classroom.sql", import.meta.url),
           "utf8",
         ),
       );

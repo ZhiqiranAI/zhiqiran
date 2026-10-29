@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.8｜制定日期：2026-10-19｜修订日期：2026-10-29\
+> 文档版本：2.1.9｜制定日期：2026-10-19｜修订日期：2026-10-29\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.12](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01/F02/F03整包及L1-F04-01已完成受控复核；F04包IN_PROGRESS，下一项02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.13](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01/F02/F03整包及L1-F04-01/02已完成受控复核；F04包IN_PROGRESS，下一项03；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -784,3 +784,20 @@ www的`/courses`与`/previews/:publicItemId`仅读取独立`public-catalog.json`
 /workspace/classes与/api/learner/classes仅列本人有效成员+班级课程权益的班级；/workspace/teaching与/api/teacher/classes仅列课程教师+本班指派交集。有效期限取班级/成员/课程权益交集，归档须显式alumni_access_enabled及未到期；继续访问仍沿用当前已开放课次规则，不新增课次/手动发放、下载审批、internal_test标记或trial_access。自学权益不创建/要求班级；个人目标与他班保持独立。所有受限页面private/no-store，邀请另有no-referrer；切后台、BFCache和跨标签退出清除旧视图并重新鉴权。固定fixture登录仅可选两个合成账号，real模式无此入口。
 
 [01受控证据](./execution/learn/L1-F04-01/attempt-01/review.md)：143测试/22组本地HTTP，含实际PGlite事务、最小Web角色、SSR/双账号/重开持久目录。F04-02/03接课次/发放/线下补记，F05/F08接文件网关、通知和交付；RDS多连接竞争/真实SSO/真实RAM仍移交I，全部指标与教学验收留P。所有Gate NOT_RUN。
+
+
+## L1-F04-02课次与发放受控实现（2026-10-29）
+
+新增007空库步骤；确认空L1库由独立DB身份按001→002→003→004→005→006→007→permissions完整初始化，禁止Web/Push DDL。本轮同时修订001的stage_key/精确bindingId与统一课次鉴权、004/005发布manifest及派生依赖读取、006本人已开放课次列表。已有真实数据不重跑这些脚本，须在I前准备兼容前向SQL。旧本地fixture若仍保留旧字段/旧鉴权/旧发布函数，bootstrap明确拒绝并保留数据；选择新LEARN_FIXTURE_DIRECTORY建立当前本地空库，不清旧库或静默降级。
+
+固定teacher路由/teach/classes/:classId及同源/api/teacher/classes/:classId/classroom同时核验科目教师与本班指派，管理/编辑身份不能代行。命令支持create_session、open_initial、close、release_stage、revoke_stage；新课次默认关闭，时间/标题为教学安排而非自动发放计时器。各次操作带requestId、expectedRevision与expectedPolicy（课程当前摘要、绑定/代数/可见性/审批、课次和发放事实指纹），科目行锁/CAS内原子保存命令回执、事件、审计和有效发放。相同请求同参数只回原回执；不同参数409，重放不再写权限，失权后即使已有回执也拒绝。网络响应不确定时可明确用同一请求重试，不自动生成新请求重放。
+
+课程正文块与文件发布计划可配置stageKey；它参与绑定条件指纹，发布后持久为stage_key。无显式值的手动文本用目标ID独立成环节，媒体块及播放附件默认共用assetId，显式媒体环节必须一致；同环节发放在同事务处理当前课节内所有合法学员绑定。初始清单确认只开放inherit_lesson，手动环节不随初始开放或新课次继承。教师不能改课程内容/受众/绑定、授予下载审批或把讲义转为学员资料。必需初始输入无可见且当前批准的下载绑定时，开放命令拒绝且不写事件。
+
+learn_delivery_epochs保留绑定墓碑和单调generation；已发布绑定的目标/节点/课节/offering/模式/用途/环节/条件/nonce/状态改变，文件当前SHA/分类/对象变化、对象状态/所有权变化及祖先隐藏/重挂等均退役受影响发放，A→B→A或删除重加不能重置。learn_delivery_grants为每次明确操作的新事实；退役行只收紧，重新确认创建新行，绝不将旧行改回active。关闭课次退役全部初始/手动记录，重开仅确认当前初始清单。旧learn_releases只兼容第一代可信夹具记录，Web不能写，inactive→active拒绝，后续显式发放统一走新命令。
+
+新常规第一代绑定随已有开放课次引用当前内容；新增手动绑定未发放；普通正文措辞/改名/排序不退役。发布更新节点时避免临时清空既有parent_id，以免未变的父子关系被误认成教学条件变动。来源/用途变化后的初始绑定须教师逐课次重新确认，下载审批仍独立且不会被发放命令创建或恢复。
+
+/learn/classes/:classId/sessions/:sessionId及其同源API只返回本人有效cohort、成员、期限、课次和每个确切bindingId当前获准的正文/附件元数据；无对象键、原文件地址、讲义、内部答案或未发放材料。AccessService新增可选bindingId精确约束，并逐项用相同发放helper/既有下载审批/派生依赖规则核验；同文件另一节点/环节/用途不能替代本绑定。个人自学仍走独立权益，不查班级发放。师生SSR private/no-store并在页面恢复时清除旧视图、重验权限。实际私有字节/Range/预览网关由F05/F06接续，本次只交付统一授权端口和材料DTO，不返回假下载链接。
+
+[02证据](./execution/learn/L1-F04-02/attempt-01/review.md)：learn166/www21测试、双构建、25组learn HTTP及公开SSR通过；实际PGlite事务/最小Web角色/文件目录重开与本地HTTP，不代表RDS多连接、真实角色/SSO或性能。下一项03完整课堂流程/两班/新实例/线下补记及包级复核；I/P/RELEASE和所有Gate均NOT_RUN。

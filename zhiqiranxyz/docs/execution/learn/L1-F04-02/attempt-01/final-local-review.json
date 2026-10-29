@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "task": "L1-F04-02",
+  "result": "DONE",
+  "stage": "F",
+  "validation": "PASS_F_CONTROLLED",
+  "releaseScope": "L1-classroom-session-staged-materials-controlled",
+  "owner": "Codex",
+  "reviewer": "Codex local self-review; no independent human or teaching acceptance",
+  "parentSha": "fdcab421bb1190ec8fbb743a899047aaf310e99e",
+  "sourceDigest": "d3f5e0e5aca541266a5051bff696efc5a1665fc5ac7c738cc6f6ed3a1b80dba4",
+  "learnTests": 166,
+  "learnTestFiles": 19,
+  "wwwTests": 21,
+  "wwwTestFiles": 11,
+  "httpCheckGroups": 25,
+  "packageStatus": "IN_PROGRESS",
+  "subtasks": {
+    "L1-F04-01": "DONE",
+    "L1-F04-02": "DONE",
+    "L1-F04-03": "NOT_STARTED"
+  },
+  "gateResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "push": false,
+  "nextExecutableTask": "L1-F04-03",
+  "unresolvedTaskBlockers": [],
+  "evidence": "runner/receipt.json",
+  "failuresRetained": "preliminary/",
+  "notRun": [
+    "03/full package review/offline supplementation",
+    "actual private bytes/Range/converters/media gateway",
+    "real SSO/RDS/OSS/RAM/SAE / multi-connection correctness",
+    "Node22 clean install/container/remote CI",
+    "performance / real teaching",
+    "all Gates / RELEASE"
+  ]
+}

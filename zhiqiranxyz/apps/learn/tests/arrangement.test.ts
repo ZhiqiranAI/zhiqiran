@@ -9,6 +9,7 @@ import {
 import { fixture, person } from "./platform-fixture";
 import {
   setupPublishing,
+  confirmInitial,
   prepare,
   approve,
   publish,
@@ -329,6 +330,10 @@ it("F0303-SHARED removes one path without deleting shared bytes, then denies the
     hidden: false,
   });
   await publish(f, await approve(f, await prepare(f, plan)));
+  await expect(readAsset("publish-input")).rejects.toMatchObject({
+    code: "ACCESS_DENIED",
+  });
+  await confirmInitial(f);
   const dto = await currentCourse(
     f.db,
     person(),
@@ -468,6 +473,10 @@ it("F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A
     { code: "DATA_CONFLICT" },
   );
   await publish(f, await approve(f, next));
+  await expect(readAsset("derived-pdf")).rejects.toMatchObject({
+    code: "ACCESS_DENIED",
+  });
+  await confirmInitial(f);
   expect(await readAsset("derived-pdf")).toBeTruthy();
   expect(await readAsset("derived-zip")).toBeTruthy();
 });
@@ -725,6 +734,10 @@ it("F0303-REGENERATE leaves published artifacts usable during draft edits and ac
   const c = await prepare(f, plan);
   expect(c.targets.find((t) => t.assetId === "current-pdf")!.reuse).toBe(false);
   await publish(f, await approve(f, c));
+  await expect(readAsset("current-pdf")).rejects.toMatchObject({
+    code: "ACCESS_DENIED",
+  });
+  await confirmInitial(f);
   expect(await readAsset("current-pdf")).toBeTruthy();
 });
 it("F0303-PROVENANCE rejects cyclic file graphs and teacher originals embedded in learner outputs", async () => {

@@ -22,6 +22,7 @@ export const publishPlanSchema = z
           purpose: z.enum(["download", "play"]),
           offeringId: id.nullable(),
           release: z.enum(["lesson", "manual_stage"]),
+          stageKey: id.optional(),
           required: z.boolean(),
         }),
       )

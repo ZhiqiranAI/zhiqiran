@@ -147,6 +147,9 @@ try {
   configuredCourse.lessons = [configuredCourse.lessons[0]];
   configuredCourse.nodes = [configuredCourse.nodes[0]];
   configuredCourse.editorialState = "review_ready";
+  configuredCourse.lessons[0].blocks.find((b) =>
+    b.id.endsWith(".staged"),
+  ).stageKey = "practice";
   const importInit = {
     method: "POST",
     headers: {
@@ -657,6 +660,132 @@ try {
       issued.invitationPath.split("/").at(-1),
     ),
   );
+  // F04-02 concrete classroom operations; complete teaching rehearsal/offline supplement is F04-03/P.
+  const classroomUrl = "/api/teacher/classes/smoke-class/classroom";
+  const classroomState = async () =>
+    (await (await call(classroomUrl, { headers: { cookie: cookie3 } })).json())
+      .data;
+  async function classroomWrite(command, override) {
+    const c = await classroomState();
+    return call(classroomUrl, {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: cookie3,
+        "content-type": "application/json",
+        "x-csrf-token": c.csrfToken,
+      },
+      body: JSON.stringify(
+        override ?? {
+          requestId: crypto.randomUUID(),
+          expectedRevision: c.revision,
+          expectedPolicy: c.policyFingerprint,
+          ...command,
+        },
+      ),
+    });
+  }
+  const classroomSSR = await call("/teach/classes/smoke-class", {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(classroomSSR.status, 200);
+  assert.match(await classroomSSR.text(), /确认开放当前初始清单/);
+  assert.equal((await call(classroomUrl)).status, 401);
+  assert.equal(
+    (
+      await call("/api/teacher/classes/smoke-class-2/classroom", {
+        headers: { cookie: cookie3 },
+      })
+    ).status,
+    403,
+  );
+  const madeResponse = await classroomWrite({
+    action: "create_session",
+    lessonId: "sample-planning.lesson-1",
+    title: "D02 当前实训",
+    scheduledAt: "2090-01-01T09:00:00Z",
+  });
+  assert.equal(madeResponse.status, 200);
+  const teaching = (await madeResponse.json()).data;
+  const sessionUrl =
+    "/api/learner/classes/smoke-class/sessions/" +
+    teaching.sessionId +
+    "?enrollmentId=smoke-e";
+  assert.equal(
+    (await call(sessionUrl, { headers: { cookie: cookie3 } })).status,
+    403,
+  );
+  assert.equal(
+    (
+      await classroomWrite({
+        action: "open_initial",
+        sessionId: teaching.sessionId,
+      })
+    ).status,
+    200,
+  );
+  let allowed = (
+    await (await call(sessionUrl, { headers: { cookie: cookie3 } })).json()
+  ).data;
+  assert.ok(
+    allowed.materials.some(
+      (m) => m.kind === "object" && m.purpose === "download",
+    ),
+  );
+  assert.ok(!JSON.stringify(allowed).includes("STAGED_ANSWER_SENTINEL"));
+  const c = await classroomState(),
+    releaseRequest = {
+      requestId: crypto.randomUUID(),
+      expectedRevision: c.revision,
+      expectedPolicy: c.policyFingerprint,
+      action: "release_stage",
+      sessionId: teaching.sessionId,
+      stageKey: "practice",
+    };
+  assert.equal((await classroomWrite({}, releaseRequest)).status, 200);
+  assert.equal((await classroomWrite({}, releaseRequest)).status, 200);
+  allowed = (
+    await (await call(sessionUrl, { headers: { cookie: cookie3 } })).json()
+  ).data;
+  assert.ok(JSON.stringify(allowed).includes("STAGED_ANSWER_SENTINEL"));
+  assert.ok(
+    !/TEACHER_ONLY_SENTINEL|INTERNAL_ANSWER_SENTINEL|objectKey|learn\/local/.test(
+      JSON.stringify(allowed),
+    ),
+  );
+  const materialsSSR = await call(
+    "/learn/classes/smoke-class/sessions/" +
+      teaching.sessionId +
+      "?enrollmentId=smoke-e",
+    { headers: { cookie: cookie3 } },
+  );
+  assert.equal(materialsSSR.status, 200);
+  assert.equal(materialsSSR.headers.get("cache-control"), "private, no-store");
+  assert.match(await materialsSSR.text(), /STAGED_ANSWER_SENTINEL/);
+  assert.equal(
+    (
+      await classroomWrite({
+        action: "revoke_stage",
+        sessionId: teaching.sessionId,
+        stageKey: "practice",
+      })
+    ).status,
+    200,
+  );
+  assert.equal((await classroomWrite({}, releaseRequest)).status, 200);
+  allowed = (
+    await (await call(sessionUrl, { headers: { cookie: cookie3 } })).json()
+  ).data;
+  assert.ok(!JSON.stringify(allowed).includes("STAGED_ANSWER_SENTINEL"));
+  assert.equal(
+    (
+      await classroomWrite(
+        {},
+        { ...releaseRequest, requestId: crypto.randomUUID() },
+      )
+    ).status,
+    409,
+  );
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -701,6 +830,24 @@ try {
     ).rows.length,
     1,
   );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT * FROM learn_delivery_events WHERE action='release_stage' AND session_id=$1",
+        [teaching.sessionId],
+      )
+    ).rows.length,
+    1,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT * FROM learn_delivery_grants WHERE session_id=$1 AND active AND binding_id IN(SELECT id FROM learn_access_bindings WHERE stage_key='practice')",
+        [teaching.sessionId],
+      )
+    ).rows.length,
+    0,
+  );
   await finalStore.close();
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -729,6 +876,8 @@ try {
           "learn_people_command",
           "learn_invitations",
           "learn_set_course_duty",
+          "learn_classroom_command",
+          "learn_delivery_grants",
           "TEACHER_ONLY_SENTINEL",
           "INTERNAL_ANSWER_SENTINEL",
           "STAGED_ANSWER_SENTINEL",
@@ -745,6 +894,9 @@ try {
     JSON.stringify({
       result: "PASS_FIXTURE_HTTP_ONLY",
       checks: [
+        "F0402-HTTP teacher SSR, authorized class/session creation and explicit initial opening",
+        "F0402-HTTP exact current learner material/SSR filtering, staged body release/revoke and download approval separation",
+        "F0402-HTTP idempotent command receipt, stale conflict and revoked-grant replay stays closed after SQL reopen",
         "F0401-HTTP management SSR, offline class creation and recipient-bound single-use invitation",
         "F0401-HTTP explicit acceptance under second SSO identity, class/teacher SSR and immediate revocation without token resurrection",
         "F0401-HTTP membership and single enrollment persist after SQL reopen; no token in listing or SQL code in client",

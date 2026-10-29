@@ -150,7 +150,7 @@ BEGIN
   FOR block IN SELECT value FROM jsonb_array_elements(lesson->'blocks') LOOP
    IF node->>'audience'='learner' AND block->>'audience'='learner' THEN
     FOR offering IN SELECT jsonb_array_elements_text(p_plan->'offeringIds') LOOP
-     bindings:=bindings||jsonb_build_array(public.learn_make_publish_binding(p_subject,node->>'id',lesson->>'id',block->>'id',false,'learner',offering,block->>'release','read'));
+     bindings:=bindings||jsonb_build_array(public.learn_make_publish_binding(p_subject,node->>'id',lesson->>'id',block->>'id',false,'learner',offering,block->>'release','read',coalesce(block->>'stageKey',block->>'assetId',block->>'id')));
     END LOOP;
    END IF;
    bindings:=bindings||jsonb_build_array(public.learn_make_publish_binding(p_subject,node->>'id',lesson->>'id',block->>'id',false,'teacher',NULL,'lesson','read'));
@@ -158,7 +158,7 @@ BEGIN
     IF NOT EXISTS(SELECT 1 FROM public.learn_assets WHERE id=block->>'assetId' AND subject_id=p_subject AND
      ((block->>'kind'='video' AND mime LIKE 'video/%') OR (block->>'kind'='caption' AND mime='text/vtt'))) THEN RAISE EXCEPTION 'INVALID_MEDIA_TYPE' USING ERRCODE='23514'; END IF;
     IF node->>'audience'='learner' AND block->>'audience'='learner' THEN
-     IF EXISTS(SELECT 1 FROM jsonb_array_elements_text(p_plan->'offeringIds') o WHERE NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p_plan->'artifacts') a WHERE a->>'assetId'=block->>'assetId' AND a->>'nodeId'=node->>'id' AND a->>'purpose'='play' AND a->>'audience'='learner' AND a->>'offeringId'=o AND a->>'release'=block->>'release')) THEN RAISE EXCEPTION 'MISSING_OR_WIDER_MEDIA_BINDING' USING ERRCODE='23514'; END IF;
+     IF EXISTS(SELECT 1 FROM jsonb_array_elements_text(p_plan->'offeringIds') o WHERE NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p_plan->'artifacts') a WHERE a->>'assetId'=block->>'assetId' AND a->>'nodeId'=node->>'id' AND a->>'purpose'='play' AND a->>'audience'='learner' AND a->>'offeringId'=o AND a->>'release'=block->>'release' AND (block->>'release'<>'manual_stage' OR coalesce(a->>'stageKey',a->>'assetId')=coalesce(block->>'stageKey',block->>'assetId')))) THEN RAISE EXCEPTION 'MISSING_OR_WIDER_MEDIA_BINDING' USING ERRCODE='23514'; END IF;
     ELSIF NOT EXISTS(SELECT 1 FROM jsonb_array_elements(p_plan->'artifacts') a WHERE a->>'assetId'=block->>'assetId' AND a->>'nodeId'=node->>'id' AND a->>'purpose'='play' AND a->>'audience'='teacher' AND a->>'offeringId' IS NULL) THEN RAISE EXCEPTION 'MISSING_TEACHER_MEDIA' USING ERRCODE='23514'; END IF;
    END IF;
   END LOOP;
@@ -174,7 +174,7 @@ BEGIN
   SELECT * INTO obj FROM public.learn_storage_objects WHERE object_key=asset.object_key AND owner_scope='course' AND owner_id=p_subject AND state='ready' AND sha256=asset.current_sha256 FOR UPDATE;
   IF NOT FOUND OR (artifact->>'purpose'='play' AND NOT asset.play_ready) THEN RAISE EXCEPTION 'ARTIFACT_NOT_READY' USING ERRCODE='23514'; END IF;
   IF NOT public.learn_artifact_matches(asset.id,d.payload,'{}') THEN RAISE EXCEPTION 'STALE_ARTIFACT_GENERATION' USING ERRCODE='23514'; END IF;
-  binding:=public.learn_make_publish_binding(p_subject,node->>'id',node->>'lessonId',asset.id,true,artifact->>'audience',artifact->>'offeringId',artifact->>'release',artifact->>'purpose');
+  binding:=public.learn_make_publish_binding(p_subject,node->>'id',node->>'lessonId',asset.id,true,artifact->>'audience',artifact->>'offeringId',artifact->>'release',artifact->>'purpose',artifact->>'stageKey');
   IF EXISTS(SELECT 1 FROM jsonb_array_elements(bindings) b WHERE b->>'id'=binding->>'id') THEN RAISE EXCEPTION 'DUPLICATE_BINDING' USING ERRCODE='23514'; END IF;
   bindings:=bindings||jsonb_build_array(binding);
   condition:=binding->>'conditionDigest';
@@ -206,14 +206,14 @@ DECLARE b public.learn_access_bindings; e public.learn_enrollments; actor text:=
 BEGIN
  SELECT * INTO b FROM public.learn_access_bindings WHERE id=p_id AND site_state='published';
  IF NOT FOUND OR b.audience IS DISTINCT FROM surf THEN RETURN false; END IF;
- PERFORM public.learn_resolve_access_base(CASE WHEN b.asset_id IS NULL THEN 'content' ELSE 'object' END,coalesce(b.asset_id,b.content_id),b.purpose,p_context);
+ PERFORM public.learn_resolve_access_base(CASE WHEN b.asset_id IS NULL THEN 'content' ELSE 'object' END,coalesce(b.asset_id,b.content_id),b.purpose,jsonb_set(p_context,'{bindingId}',to_jsonb(b.id)));
  IF NOT EXISTS(WITH RECURSIVE path AS (SELECT n.*,ARRAY[n.id] seen,false cycle FROM public.learn_nodes n WHERE id=b.node_id UNION ALL SELECT n.*,p.seen||n.id,n.id=ANY(p.seen) FROM public.learn_nodes n JOIN path p ON p.parent_id=n.id WHERE NOT p.cycle) SELECT 1 FROM path HAVING bool_and(NOT hidden AND NOT cycle) AND bool_or(parent_id IS NULL)) THEN RETURN false; END IF;
  IF surf IN ('teacher','management') THEN RETURN b.access_scope='course_role'; END IF;
  SELECT * INTO e FROM public.learn_enrollments WHERE id=p_context->>'enrollmentId' AND user_id=actor AND subject_id=b.subject_id AND offering_id=b.offering_id AND mode=b.delivery_mode AND active AND valid_from<=statement_timestamp() AND valid_until>statement_timestamp();
  IF NOT FOUND OR b.access_scope<>'learner_delivery' THEN RETURN false; END IF;
  IF p_context->>'kind'='cohort' THEN
   IF NOT EXISTS(SELECT 1 FROM public.learn_sessions WHERE id=p_context->>'teachingSessionId' AND class_id=e.class_id AND lesson_id=b.lesson_id AND opened) OR e.class_id IS DISTINCT FROM p_context->>'classId' OR
-  (b.release_mode='manual_stage' AND NOT EXISTS(SELECT 1 FROM public.learn_releases WHERE session_id=p_context->>'teachingSessionId' AND binding_id=b.id AND release_nonce=b.release_nonce AND active)) THEN RETURN false; END IF;
+  NOT public.learn_delivery_binding_allowed(b.id,p_context) THEN RETURN false; END IF;
  ELSE
   IF EXISTS(SELECT 1 FROM jsonb_array_elements(b.personal_condition) c WHERE NOT EXISTS(SELECT 1 FROM public.learn_task_outcomes o JOIN public.learn_task_templates t ON t.id=o.task_id WHERE o.enrollment_id=e.id AND t.id=c->>'taskId' AND t.subject_id=b.subject_id AND t.offering_id=b.offering_id AND o.outcome=c->>'outcome')) THEN RETURN false; END IF;
  END IF;
@@ -239,12 +239,12 @@ BEGIN
   IF NOT public.learn_lesson_requirements_ready(p_subject,dep,source_context,p_seen||p_lesson) THEN RETURN false; END IF;
   readable:=false;
   FOR block IN SELECT b FROM jsonb_array_elements(course->'lessons') l CROSS JOIN LATERAL jsonb_array_elements(l->'blocks') b WHERE l->>'id'=dep AND b->>'audience'='learner' LOOP
-   BEGIN PERFORM public.learn_resolve_access_base('content',block->>'id','read',source_context);readable:=true;EXIT;EXCEPTION WHEN insufficient_privilege THEN CONTINUE;END;
+   BEGIN PERFORM public.learn_resolve_access_base('content',block->>'id','read',source_context-'bindingId');readable:=true;EXIT;EXCEPTION WHEN insufficient_privilege THEN CONTINUE;END;
   END LOOP;
   IF NOT readable THEN RETURN false; END IF;
  END LOOP;
  FOR dep IN SELECT jsonb_array_elements_text(coalesce(lesson->'requirements'->'assets','[]')) LOOP
-  BEGIN PERFORM public.learn_resolve_current_access('object',dep,'download',p_context,'{}');EXCEPTION WHEN insufficient_privilege THEN RETURN false;END;
+  BEGIN PERFORM public.learn_resolve_current_access('object',dep,'download',p_context-'bindingId','{}');EXCEPTION WHEN insufficient_privilege THEN RETURN false;END;
  END LOOP;
  RETURN true;
 END $$;
@@ -263,7 +263,7 @@ BEGIN
  SELECT payload INTO course FROM public.learn_current_courses WHERE subject_id=subject;
  IF p_kind='content' AND surf='learner' AND course IS NOT NULL THEN
   SELECT l INTO lesson FROM jsonb_array_elements(course->'lessons') l WHERE EXISTS(SELECT 1 FROM jsonb_array_elements(l->'blocks') b WHERE b->>'id'=p_id);
-  IF lesson IS NOT NULL AND NOT public.learn_lesson_requirements_ready(subject,lesson->>'id',p_context,'{}') THEN RAISE EXCEPTION 'REQUIRED_INPUT_UNAVAILABLE' USING ERRCODE='42501'; END IF;
+  IF lesson IS NOT NULL AND NOT public.learn_lesson_requirements_ready(subject,lesson->>'id',p_context-'bindingId','{}') THEN RAISE EXCEPTION 'REQUIRED_INPUT_UNAVAILABLE' USING ERRCODE='42501'; END IF;
  ELSIF p_kind='object' THEN
   IF NOT public.learn_artifact_matches(p_id,course,'{}') THEN RAISE EXCEPTION 'STALE_ARTIFACT' USING ERRCODE='42501'; END IF;
   FOR use_dep IN SELECT * FROM public.learn_artifact_use_dependencies WHERE output_asset_id=p_id LOOP
@@ -273,9 +273,9 @@ BEGIN
    IF dep.source_kind='content' THEN
     -- Constituent permission uses the original content rule, avoiding a false
     -- cycle when a lesson requires its own independently approved worksheet.
-    PERFORM public.learn_resolve_access_base('content',dep.source_id,'read',p_context);
+    PERFORM public.learn_resolve_access_base('content',dep.source_id,'read',p_context-'bindingId');
    ELSIF dep.source_kind='object' THEN
-    PERFORM public.learn_resolve_current_access('object',dep.source_id,'download',p_context,p_seen||(p_kind||':'||p_id));
+    PERFORM public.learn_resolve_current_access('object',dep.source_id,'download',p_context-'bindingId',p_seen||(p_kind||':'||p_id));
    ELSE RAISE EXCEPTION 'INVALID_COURSE_DEPENDENCY' USING ERRCODE='42501'; END IF;
   END LOOP;
  END IF;
@@ -292,7 +292,7 @@ BEGIN
  IF course IS NULL THEN RETURN NULL; END IF;
  SELECT current_digest INTO digest FROM public.learn_subjects WHERE id=p_subject;
  FOR lesson IN SELECT value FROM jsonb_array_elements(course->'lessons') LOOP
-  readiness:=readiness||jsonb_build_object(lesson->>'id',CASE WHEN current_setting('learn.surface',true)='learner' THEN public.learn_lesson_requirements_ready(p_subject,lesson->>'id',p_context,'{}') ELSE true END);
+  readiness:=readiness||jsonb_build_object(lesson->>'id',CASE WHEN current_setting('learn.surface',true)='learner' THEN public.learn_lesson_requirements_ready(p_subject,lesson->>'id',p_context-'bindingId','{}') ELSE true END);
  END LOOP;
  RETURN jsonb_build_object('course',course,'digest',digest,'readiness',readiness);
 END $$;

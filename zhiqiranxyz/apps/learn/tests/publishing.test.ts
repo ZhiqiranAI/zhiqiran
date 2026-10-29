@@ -5,6 +5,7 @@ import path from "node:path";
 import { fixture, person } from "./platform-fixture";
 import {
   setupPublishing,
+  confirmInitial,
   prepare,
   approve,
   publish,
@@ -294,6 +295,10 @@ it("F0302-NONCE retires old download permission for file A -> B -> A and require
   );
   const ready = await approve(f, next);
   await publish(f, ready);
+  await expect(download(ready)).rejects.toMatchObject({
+    code: "ACCESS_DENIED",
+  });
+  await confirmInitial(f);
   expect(await download(ready)).toBeTruthy();
 });
 it("F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state", async () => {
@@ -740,6 +745,11 @@ it("F0302-MEDIA refuses wider-stage media references and mismatched resource typ
   await f.pg.exec(
     "UPDATE learn_assets SET mime='video/mp4' WHERE id='publish-input'",
   );
+  await expect(prepare(f, plan)).rejects.toMatchObject({
+    code: "DATA_CONFLICT",
+  });
+  plan.artifacts[1].release = "manual_stage";
+  plan.artifacts[1].stageKey = "different-stage";
   await expect(prepare(f, plan)).rejects.toMatchObject({
     code: "DATA_CONFLICT",
   });

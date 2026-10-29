@@ -138,6 +138,7 @@ export type MyClasses = {
     subjectId: string;
     title: string;
     enrollmentId: string;
+    sessions?: { id: string; title: string }[];
     accessUntil: string;
   }[];
   teacher: {

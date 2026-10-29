@@ -32,13 +32,13 @@ it("isolates F/I/P modes and rejects unknown, unimplemented or cross-stage asser
   for (const [stage, task] of [
     ["F", "unknown"],
     ["F", "L1-F04"],
-    ["F", "L1-F04-02"],
     ["F", "L1-F04-03"],
     ["F", "L1-F02-99"],
     ["I", "L1-I01"],
     ["P", "L1-P01"],
   ])
     expect(() => p.selectSuite(stage, task)).toThrow();
+  expect(p.selectSuite("F", "L1-F04-02").assertions).toContain("F0402-ABA");
   expect(p.selectSuite("F", "L1-F04-01").assertions).toContain("F0401-INVITE");
   expect(p.selectSuite("F", "L1-F03").assertions).toContain("F0303-DERIVED");
   expect(p.selectSuite("F", "L1-F03").assertions).toContain("F0301-PUBLIC");

@@ -1,0 +1,71 @@
+# L1-F04-02变更文件
+
+仅修改zhiqiranxyz/，根pnpm-lock.yaml和既有历史验收证据未改。
+
+| 文件 | 状态 |
+| --- | --- |
+| [zhiqiranxyz/apps/learn/README.md](../../../../../apps/learn/README.md) | 修改 |
+| [zhiqiranxyz/apps/learn/db/README.md](../../../../../apps/learn/db/README.md) | 修改 |
+| [zhiqiranxyz/apps/learn/db/initialization/001-foundation.sql](../../../../../apps/learn/db/initialization/001-foundation.sql) | 修改 |
+| [zhiqiranxyz/apps/learn/db/initialization/004-publishing.sql](../../../../../apps/learn/db/initialization/004-publishing.sql) | 修改 |
+| [zhiqiranxyz/apps/learn/db/initialization/005-arrangement.sql](../../../../../apps/learn/db/initialization/005-arrangement.sql) | 修改 |
+| [zhiqiranxyz/apps/learn/db/initialization/006-people.sql](../../../../../apps/learn/db/initialization/006-people.sql) | 修改 |
+| [zhiqiranxyz/apps/learn/db/initialization/007-classroom.sql](../../../../../apps/learn/db/initialization/007-classroom.sql) | 新增 |
+| [zhiqiranxyz/apps/learn/db/initialization/permissions.sql](../../../../../apps/learn/db/initialization/permissions.sql) | 修改 |
+| [zhiqiranxyz/apps/learn/deploy/README.md](../../../../../apps/learn/deploy/README.md) | 修改 |
+| [zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs](../../../../../apps/learn/scripts/fixture-bootstrap.mjs) | 修改 |
+| [zhiqiranxyz/apps/learn/scripts/fixture-schema.mjs](../../../../../apps/learn/scripts/fixture-schema.mjs) | 新增 |
+| [zhiqiranxyz/apps/learn/scripts/smoke.mjs](../../../../../apps/learn/scripts/smoke.mjs) | 修改 |
+| [zhiqiranxyz/apps/learn/scripts/stage-policy.mjs](../../../../../apps/learn/scripts/stage-policy.mjs) | 修改 |
+| [zhiqiranxyz/apps/learn/src/classroom.tsx](../../../../../apps/learn/src/classroom.tsx) | 新增 |
+| [zhiqiranxyz/apps/learn/src/people-manager.tsx](../../../../../apps/learn/src/people-manager.tsx) | 修改 |
+| [zhiqiranxyz/apps/learn/src/routeTree.gen.ts](../../../../../apps/learn/src/routeTree.gen.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/src/routes/api.learner.classes.$classId.sessions.$sessionId.tsx](../../../../../apps/learn/src/routes/api.learner.classes.$classId.sessions.$sessionId.tsx) | 新增 |
+| [zhiqiranxyz/apps/learn/src/routes/api.teacher.classes.$classId.classroom.tsx](../../../../../apps/learn/src/routes/api.teacher.classes.$classId.classroom.tsx) | 新增 |
+| [zhiqiranxyz/apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx](../../../../../apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx) | 新增 |
+| [zhiqiranxyz/apps/learn/src/routes/teach.classes.$classId.tsx](../../../../../apps/learn/src/routes/teach.classes.$classId.tsx) | 新增 |
+| [zhiqiranxyz/apps/learn/src/server/access.server.ts](../../../../../apps/learn/src/server/access.server.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/src/server/auth.server.ts](../../../../../apps/learn/src/server/auth.server.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/src/server/classroom.server.ts](../../../../../apps/learn/src/server/classroom.server.ts) | 新增 |
+| [zhiqiranxyz/apps/learn/src/server/runtime.server.ts](../../../../../apps/learn/src/server/runtime.server.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/tests/arrangement.test.ts](../../../../../apps/learn/tests/arrangement.test.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/tests/classroom.test.ts](../../../../../apps/learn/tests/classroom.test.ts) | 新增 |
+| [zhiqiranxyz/apps/learn/tests/platform-fixture.ts](../../../../../apps/learn/tests/platform-fixture.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/tests/publishing-fixture.ts](../../../../../apps/learn/tests/publishing-fixture.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/tests/publishing.test.ts](../../../../../apps/learn/tests/publishing.test.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/tests/runner.test.ts](../../../../../apps/learn/tests/runner.test.ts) | 修改 |
+| [zhiqiranxyz/apps/learn/tests/ui/classroom.test.tsx](../../../../../apps/learn/tests/ui/classroom.test.tsx) | 新增 |
+| [zhiqiranxyz/docs/README.md](../../../../README.md) | 修改 |
+| [zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md](../../../../ZhiqiranXYZ学习应用开发实施计划.md) | 修改 |
+| [zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md](../../../../ZhiqiranXYZ学习应用技术方案.md) | 修改 |
+| [zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md](../../../../ZhiqiranXYZ实施计划覆盖与阶段复核记录.md) | 修改 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/changes.md](changes.md) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/final-local-review.json](final-local-review.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/fingerprints.md](fingerprints.md) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/handoffs.md](handoffs.md) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/meta-checks.json](meta-checks.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/fixture-expectations-receipt.json](preliminary/fixture-expectations-receipt.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/fixture-expectations.log](preliminary/fixture-expectations.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/policy-regression-excerpt.log](preliminary/policy-regression-excerpt.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/policy-regression-receipt.json](preliminary/policy-regression-receipt.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/pre-fixture-guard-pass-receipt.json](preliminary/pre-fixture-guard-pass-receipt.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/sql-columns-alias-receipt.json](preliminary/sql-columns-alias-receipt.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/sql-columns-alias.log](preliminary/sql-columns-alias.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/sql-initialization-receipt.json](preliminary/sql-initialization-receipt.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/preliminary/sql-initialization.log](preliminary/sql-initialization.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/review.md](review.md) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/build.log](runner/build.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/check.log](runner/check.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/http.log](runner/http.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/receipt.json](runner/receipt.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/test.log](runner/test.log) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/vitest.json](runner/vitest.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/www-vitest.json](runner/www-vitest.json) | 新增 |
+| [zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/runner/www.log](runner/www.log) | 新增 |
+| [zhiqiranxyz/packages/core/package.json](../../../../../packages/core/package.json) | 修改 |
+| [zhiqiranxyz/packages/core/src/courses/classroom.ts](../../../../../packages/core/src/courses/classroom.ts) | 新增 |
+| [zhiqiranxyz/packages/core/src/courses/contracts.ts](../../../../../packages/core/src/courses/contracts.ts) | 修改 |
+| [zhiqiranxyz/packages/core/src/courses/people.ts](../../../../../packages/core/src/courses/people.ts) | 修改 |
+| [zhiqiranxyz/packages/core/src/courses/publishing.ts](../../../../../packages/core/src/courses/publishing.ts) | 修改 |
+
+代码覆盖课程/发布stageKey契约、精确绑定及统一课次鉴权、课次与环节SQL/SSR/API、工作台导航和旧fixture拒绝；测试覆盖PostgreSQL/API/UI/持久目录重开及实际HTTP，文档同步计划/技术/运行/数据和本目录证据。

@@ -320,3 +320,10 @@ learn105/www21测试、双类型/构建、learn16组HTTP及www公开SSR/404/产�
 本轮依据实施计划v2.3.11执行01，输出v2.3.12及技术2.1.8。按科目people_admin管理职责，沿用既有editor/preview/teacher/审核/publish权利表；邀请、成员权益、授课教师、结课期限与撤销均具备实际SSR/API/SQL。实际PGlite事务与最小Web角色验证绑定收件人、单次接受、撤销不复活、过期/跨科目/双角色反例及无班自学不受影响；143测试、构建、22组本地HTTP通过。失败及最终指纹见[01回执](./execution/learn/L1-F04-01/attempt-01/review.md)。
 
 当前10子任务DONE、104 NOT_STARTED；F01/F02/F03整包DONE，F04 IN_PROGRESS，其余34包NOT_STARTED。F04-02/03、整包复核和9个Gate尚未运行，不把班级列表/邀请接受当课次发放、下载或真实教学通过。下一可执行L1-F04-02；真实RDS/SSO/角色/并发/Node22/镜像/CI在I，指标与教学在P，外部发布须RELEASE授权。本轮零真实云、无模型、无性能、无推送/部署。
+
+
+## L1-F04-02课次与分阶段发放受控复核（2026-10-29）
+
+依据计划v2.3.12执行02，输出计划v2.3.13、技术2.1.9。独立课次、初始清单确认、stageKey统一正文与附件、明确发放/停止、精确绑定/用途过滤、单调退役代数与墓碑、最小Web角色和旧fixture拒绝已实现；learn166/www21测试、双构建、25组learn HTTP/公开SSR通过。[02证据](./execution/learn/L1-F04-02/attempt-01/review.md)保留SQL语法/列映射/变量别名失败、旧测试新增教师重新确认义务、夹具修正及最终指纹。
+
+当前11子任务DONE、103 NOT_STARTED；F01/F02/F03整包DONE，F04 IN_PROGRESS，其余34包NOT_STARTED。下一项F04-03，完整双班/新课次/重复请求课堂流程、线下补记和包级复核尚未验收；局部幂等/隔离测试不授予03或整包通过。所有9个Gate NOT_RUN；真实SSO/RDS并发/云角色、Node22干净安装/镜像/CI、指标与真实教学、生产和外部发布仍分别留I/P/RELEASE。本轮不调用真实服务，不推送/部署。

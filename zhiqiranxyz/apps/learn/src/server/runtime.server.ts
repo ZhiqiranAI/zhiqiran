@@ -1,4 +1,9 @@
 import {
+  classroomContext,
+  classroomCommand,
+  sessionMaterials,
+} from "./classroom.server";
+import {
   peopleIndex,
   peopleCommand,
   invitation,
@@ -131,6 +136,19 @@ export function createRuntime(
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
     return myClasses(await database(), principal, surface);
   }
+  async function classroom(request: Request, classId: string) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await classroomContext(await database(), principal, classId)),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
+  async function materials(request: Request, input: unknown) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return sessionMaterials(await database(), principal, input);
+  }
   async function course(
     request: Request,
     surface: "learner" | "teacher",
@@ -179,6 +197,42 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      const classroomPath = path.match(
+        /^\/api\/teacher\/classes\/([a-zA-Z0-9._-]+)\/classroom$/,
+      );
+      if (classroomPath && request.method === "GET")
+        return json(await classroom(request, classroomPath[1]));
+      if (classroomPath && request.method === "POST") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        checkWrite(
+          request,
+          request.headers.get("X-CSRF-Token") ?? "",
+          principal.sessionId,
+          config,
+        );
+        const raw = await request.text();
+        if (raw.length > 10000) throw new DataError("INVALID_CLASSROOM");
+        return json(
+          await classroomCommand(
+            await database(),
+            principal,
+            classroomPath[1],
+            JSON.parse(raw),
+          ),
+        );
+      }
+      const materialPath = path.match(
+        /^\/api\/learner\/classes\/([a-zA-Z0-9._-]+)\/sessions\/([a-zA-Z0-9._-]+)$/,
+      );
+      if (materialPath && request.method === "GET")
+        return json(
+          await materials(request, {
+            classId: materialPath[1],
+            sessionId: materialPath[2],
+            enrollmentId: new URL(request.url).searchParams.get("enrollmentId"),
+          }),
+        );
       if (path === "/api/manage/classes" && request.method === "GET")
         return json(await people(request));
       if (path === "/api/manage/classes" && request.method === "POST") {
@@ -447,6 +501,7 @@ export function createRuntime(
                 : error.code === "COURSE_NOT_FOUND"
                   ? 404
                   : [
+                        "INVALID_CLASSROOM",
                         "INVALID_PEOPLE",
                         "INVALID_COURSE",
                         "UNSAFE_MANUSCRIPT",
@@ -481,6 +536,8 @@ export function createRuntime(
     people,
     invitationPage,
     classes,
+    classroom,
+    materials,
     authority,
   };
 }

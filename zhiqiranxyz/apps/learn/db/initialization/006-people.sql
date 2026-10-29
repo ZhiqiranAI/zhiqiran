@@ -176,7 +176,7 @@ DECLARE actor text:=current_setting('learn.actor_id',true); result jsonb;
 BEGIN
  IF current_setting('learn.surface',true) NOT IN('learner','teacher') OR NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=actor AND active) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  SELECT jsonb_build_object('learner',CASE WHEN current_setting('learn.surface',true)='learner' THEN
-  (SELECT coalesce(jsonb_agg(jsonb_build_object('id',c.id,'subjectId',c.subject_id,'title',coalesce(d.title,c.id),'enrollmentId',e.id,'accessUntil',least(c.access_until,m.access_until,e.valid_until)) ORDER BY c.id),'[]')
+  (SELECT coalesce(jsonb_agg(jsonb_build_object('id',c.id,'subjectId',c.subject_id,'title',coalesce(d.title,c.id),'enrollmentId',e.id,'sessions',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',x.id,'title',coalesce(sd.title,x.id)) ORDER BY x.id),'[]') FROM public.learn_sessions x LEFT JOIN public.learn_session_details sd ON sd.session_id=x.id WHERE x.class_id=c.id AND x.opened),'accessUntil',least(c.access_until,m.access_until,e.valid_until)) ORDER BY c.id),'[]')
    FROM public.learn_enrollments e JOIN public.learn_classes c ON c.id=e.class_id JOIN public.learn_memberships m ON m.class_id=c.id AND m.user_id=e.user_id LEFT JOIN public.learn_class_details d ON d.class_id=c.id
    WHERE e.user_id=actor AND e.active AND e.valid_from<=statement_timestamp() AND e.valid_until>statement_timestamp() AND m.active AND m.access_until>statement_timestamp() AND c.access_until>statement_timestamp() AND (c.state='active' OR c.alumni_access_enabled)) ELSE '[]'::jsonb END,
  'teacher',CASE WHEN current_setting('learn.surface',true)='teacher' THEN

@@ -1,3 +1,8 @@
+import { randomUUID } from "node:crypto";
+import {
+  classroomContext,
+  classroomCommand,
+} from "../src/server/classroom.server";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import type { Course } from "@zhiqiranxyz/core/courses";
@@ -163,3 +168,19 @@ export const publish = async (f: Store, c: PublishCandidate) => {
   if (!("currentDigest" in result)) throw new Error("PUBLISH_DID_NOT_COMMIT");
   return result;
 };
+
+// A new file/visibility policy retires classroom delivery independently of file review.
+// Tests must explicitly confirm the current initial list through the real teacher command.
+export async function confirmInitial(f: Store) {
+  await f.pg.exec(
+    "INSERT INTO learn_class_teachers VALUES('publish-class','teacher','2099-01-01',false) ON CONFLICT(class_id,user_id) DO NOTHING",
+  );
+  const c = await classroomContext(f.db, person("teacher"), "publish-class");
+  return classroomCommand(f.db, person("teacher"), "publish-class", {
+    action: "open_initial",
+    sessionId: "publish-session",
+    requestId: randomUUID(),
+    expectedRevision: c.revision,
+    expectedPolicy: c.policyFingerprint,
+  });
+}

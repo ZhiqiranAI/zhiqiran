@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；F04-01已补班级/职责/邀请管理；课次与材料发放、实际媒体和正式教材仍未开放。
+L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；F04-01已补班级/职责/邀请管理；F04-02已补课次和初始/手动环节发放；完整课堂流程/线下补记、实际媒体和正式教材待接续。
 
 在本目录执行：
 
@@ -15,6 +15,7 @@ node scripts/verify.mjs F --task L1-F03-01
 node scripts/verify.mjs F --task L1-F03-02
 node scripts/verify.mjs F --task L1-F03
 node scripts/verify.mjs F --task L1-F04-01
+node scripts/verify.mjs F --task L1-F04-02
 ```
 
 dev/start绑定127.0.0.1:3020，smoke临时启动/关闭服务并清理数据库。F启动器白名单继承环境、剔除真实云/认证凭据，预载远端TCP/fetch、DNS与UDP拒绝，localhost固定为回环地址；本机IPC保留给工具链。Vite/Vitest关闭.env读取，Nitro以dotenv:false创建。此为受控进程保护，不冒充真实容器网络/转换器隔离验收。
@@ -66,3 +67,10 @@ F04-01：`/manage/classes`管理班级、成员邀请、授课教师、课程职
 邀请链接仅创建时展示一次，持久层存摘要；复制后自行交付，过期/撤销不可用。重复接受幂等且不恢复撤销权益。所有修改携带expectedRevision；409时刷新确认，503为可重试数据库错误，请先重新查询再判断是否重试。成员/教师期限不能超过班级或相应教师职责期限；归档默认不续权，自学不加入班级。管理/邀请/师生班级SSR均无缓存，恢复页面重验身份。确认空库独立初始化新增006，permissions只授具名函数；生产启动和Flow不自动建表。
 
 精确F集合仅登记L1-F04-01，143测试/22组本地HTTP已通过。整个L1-F04和02/03尚未实现，runner拒绝提前签发。www未引用新增people子路径，本轮未重跑www。见[验收与风险](../../docs/execution/learn/L1-F04-01/attempt-01/review.md)，下一项L1-F04-02，全部Gate NOT_RUN。
+
+
+F04-02：授课班级链接到`/teach/classes/:classId`，管理独立课次、确认当前初始清单、发放/停止明确环节。每次操作显示班级、课次与材料，带revision/策略指纹和单次requestId；409后刷新重新确认，暂时失败可用同一请求明确重试。课次时间和翻页不自动开放，重新创建课次不继承手动状态。课程块及文件计划的stageKey把同环节正文和附件关联，改变该条件须重新审核/发布并重新确认发放。
+
+学员本人班级列表展示已开放课次，`/learn/classes/:classId/sessions/:sessionId?enrollmentId=...`仅返回当前获准材料；附件为已过滤元数据，实际文件入口留F05/F06。正文/附件逐绑定重验，相同文件其他用途、其他环节或下载批准不能替代本次发放。被退役的发放不会因旧条件/文件/节点恢复而复活；新常规内容和未改变权限条件的措辞修订沿用当前开放规则，新增手动材料仍关闭。
+
+初始化须当前空库完整001—007→permissions。旧fixture数据目录缺当前字段/函数时会抛FIXTURE_SCHEMA_OUTDATED并保留数据，选择新的LEARN_FIXTURE_DIRECTORY继续本地开发；不直接清库或重跑旧DDL。真实现有数据须另备前向兼容SQL。精确F04-02回执为learn166/www21测试、双构建、25组learn HTTP与公开SSR通过，见[02验收](../../docs/execution/learn/L1-F04-02/attempt-01/review.md)；F04包IN_PROGRESS，03及包级复核未完成，全部Gate NOT_RUN。

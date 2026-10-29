@@ -1,0 +1,10 @@
+{
+  "task": "L1-F04-02",
+  "stage": "F",
+  "result": "FAIL",
+  "command": "node zhiqiranxyz/apps/learn/scripts/run.mjs test",
+  "exit": 1,
+  "detail": "124/154 passed,30 failed: missing stage_key INSERT column and unassigned record shadowing SQL alias; both corrected.",
+  "rawSHA256": "a484320c786188645bbefcb52fa363e463a290f0d97300fb6a0f2fda5e179738",
+  "supersededBy": "../runner/receipt.json"
+}

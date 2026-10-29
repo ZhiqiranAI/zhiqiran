@@ -89,7 +89,7 @@ CREATE TABLE public.learn_access_bindings (
  purpose text NOT NULL CHECK(purpose IN ('read','play','preview','download')),
  release_mode text NOT NULL CHECK(release_mode IN ('inherit_lesson','manual_stage','self_paced_prerequisite','course_role')),
  personal_condition jsonb NOT NULL DEFAULT '[]'::jsonb CHECK(jsonb_typeof(personal_condition)='array'),
- condition_digest text NOT NULL, release_nonce text NOT NULL,
+ condition_digest text NOT NULL, release_nonce text NOT NULL, stage_key text,
  CHECK((content_id IS NOT NULL)::int+(asset_id IS NOT NULL)::int=1),
  CHECK((access_scope='course_role' AND offering_id IS NULL AND delivery_mode IS NULL AND audience<>'learner' AND release_mode='course_role') OR
        (access_scope='learner_delivery' AND offering_id IS NOT NULL AND delivery_mode IS NOT NULL AND audience='learner' AND release_mode<>'course_role')),
@@ -155,7 +155,7 @@ BEGIN
  IF jsonb_typeof(p_context) IS DISTINCT FROM 'object' OR p_kind IS NULL OR p_id IS NULL OR p_action IS NULL OR p_action NOT IN ('read','play','preview','download','export') THEN
   RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_each(p_context) v WHERE jsonb_typeof(v.value)<>'string') OR
-    EXISTS(SELECT 1 FROM jsonb_object_keys(p_context) k WHERE k NOT IN ('kind','enrollmentId','classId','teachingSessionId','goalId','toolRunId')) OR
+    EXISTS(SELECT 1 FROM jsonb_object_keys(p_context) k WHERE k NOT IN ('kind','enrollmentId','classId','teachingSessionId','goalId','toolRunId','bindingId')) OR
     (ctxkind='personal' AND (p_context?'enrollmentId' OR p_context?'classId' OR p_context?'teachingSessionId' OR p_context?'toolRunId')) OR
     (ctxkind='self_paced' AND (p_context?'goalId' OR p_context?'toolRunId')) OR
     (ctxkind='cohort' AND (p_context?'goalId' OR p_context?'toolRunId')) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
@@ -187,7 +187,7 @@ BEGIN
 
  IF (classification='teacher' AND surf='learner') OR p_action='export' THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501'; END IF;
  FOR b IN SELECT * FROM public.learn_access_bindings WHERE subject_id=subject AND site_state='published' AND
-    ((p_kind='content' AND content_id=p_id) OR (p_kind='object' AND asset_id=p_id)) AND purpose=p_action
+    ((p_kind='content' AND content_id=p_id) OR (p_kind='object' AND asset_id=p_id)) AND purpose=p_action AND (NOT p_context?'bindingId' OR id=p_context->>'bindingId')
  LOOP
   -- A legal visible path is required. Cyclic/broken directories fail closed.
   IF NOT EXISTS(WITH RECURSIVE path AS (
@@ -210,7 +210,7 @@ BEGIN
    ELSIF ctxkind='cohort' AND e.mode='offline_cohort' AND e.class_id=p_context->>'classId' THEN
     SELECT s0.* INTO s FROM public.learn_sessions s0 JOIN public.learn_classes c ON c.id=s0.class_id JOIN public.learn_memberships m ON m.class_id=c.id AND m.user_id=actor
      WHERE s0.id=p_context->>'teachingSessionId' AND s0.class_id=e.class_id AND s0.lesson_id=b.lesson_id AND s0.opened AND m.active AND m.access_until>statement_timestamp() AND c.access_until>statement_timestamp() AND (c.state='active' OR c.alumni_access_enabled);
-    allowed:=FOUND AND (b.release_mode='inherit_lesson' OR EXISTS(SELECT 1 FROM public.learn_releases r WHERE r.session_id=s.id AND r.binding_id=b.id AND r.release_nonce=b.release_nonce AND r.active));
+    allowed:=FOUND AND public.learn_delivery_binding_allowed(b.id,p_context);
    END IF;
   END IF;
   IF allowed AND p_action='download' THEN

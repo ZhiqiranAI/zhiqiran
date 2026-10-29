@@ -1,0 +1,521 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| src/server/workspace.test.ts (1 test) 2ms
+ ✓ |server| tests/network.test.ts (5 tests) 92ms
+ ✓ |ui| tests/ui/publishing.test.tsx (5 tests) 369ms
+ ✓ |server| tests/auth.test.ts (19 tests) 1952ms
+ ✓ |ui| tests/ui/courses.test.tsx (4 tests) 660ms
+   ✓ F0301-UI imports a second course configuration through the API and shows separate draft/teaching/site state  455ms
+ ✓ |server| tests/runtime.test.ts (4 tests) 2254ms
+ ✓ |server| tests/runner.test.ts (7 tests) 2615ms
+   ✓ actually collects src/tests while excluding poisonous integration and performance modules in default F  2374ms
+ ✓ |server| tests/foundation.test.ts (12 tests) 2595ms
+ ✓ |server| tests/objects.test.ts (8 tests) 2574ms
+   ✓ constructs without SDK I/O and refreshes only from the explicitly selected role provider  412ms
+ ❯ |server| tests/classroom.test.ts (11 tests | 9 failed) 2676ms
+   × F0402-SESSION creates closed independent teaching instance, opens only initial material with course+class teacher authority 189ms
+   × F0402-STAGE releases matching body and attachment together; same file other stage/use stays closed and teacher material never offered 184ms
+   × F0402-BINDING exact binding access cannot borrow the same object's initial/other-stage approval or purpose 85ms
+   × F0402-APPROVAL releasing never grants download approval; revoked approval removes only that file use next read 57ms
+   × F0402-ABA condition A-B-A permanently retires old grants and stale requests; fresh explicit confirmation creates new fact 73ms
+   × F0402-FILE file A-B-A retires every affected use while unrelated body remains, old approval is not revived 46ms
+   × F0402-HIDE hiding parent, restoring visibility and changing lesson/offering cannot revive prior initial or stage grants 37ms
+   × F0402-CURRENT new regular body inherits open lesson, new manual item stays closed; ordinary wording doesn't retire grants 35ms
+   × F0402-CAS repeat command appends one fact, changed payload conflicts, close/reopen retires manual grants 55ms
+   ✓ F0402-ISOLATION cannot read other class/enrollment, self-paced and member expiry do not inherit teacher permissions 65ms
+   ✓ F0402-SQL Web cannot edit epochs/grants or call retirement/policy helpers, only named authorized endpoints 60ms
+ ✓ |ui| tests/ui/arrangement.test.tsx (5 tests) 198ms
+ ✓ |server| tests/courses.test.ts (10 tests) 2702ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 76ms
+ ✓ |server| tests/people.test.ts (12 tests) 2772ms
+ ✓ |ui| tests/ui/people.test.tsx (4 tests) 172ms
+ ❯ |server| tests/arrangement.test.ts (17 tests | 10 failed) 3227ms
+   ✓ F0303-EDIT persists add/rename/move/reparent/hide/restore/remove as draft-only operations and retains source IDs  378ms
+   ✓ F0303-EDIT protects edit duty, stable classification, directory cycles and expected-digest conflicts 105ms
+   ✓ F0303-EDIT keeps an empty directory as a draft and refuses to publish an empty course 83ms
+   ✓ F0303-SQL validates hidden/missing/cyclic mandatory lessons in PostgreSQL as well as the service 90ms
+   × F0303-INPUT requires a mandatory visible input binding/approval and blocks current content after revocation 118ms
+   × F0303-SHARED removes one path without deleting shared bytes, then denies the last hidden reference and preserves teacher classification on restoration 89ms
+   × F0303-CURRENT serves one current content to two classes including an authorized archived class without extending their rights 64ms
+   × F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals 63ms
+   × F0303-COMPOSITE denies an approved mixed export until every included stage is released in the requesting class 58ms
+   × F0303-REFERENCE refuses a hidden included binding even when another reference to the same content remains visible 53ms
+   × F0303-HISTORY rejects history selectors and old published candidates, supports stable current node links and stale-write detection 50ms
+   ✓ F0303-AUTH guards arrangement API CSRF and denies Web direct provenance writes or base-function bypass 44ms
+   × F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval 60ms
+   ✓ F0303-PROVENANCE rejects cyclic file graphs and teacher originals embedded in learner outputs 52ms
+   × F0303-TRIAL denies shared course assets to otherwise enrolled users outside the explicit internal-trial audience 51ms
+   ✓ F0303-READER preserves the router's parsed cohort query object without double-encoding or dropping identity context 32ms
+   × F0303-HIDDEN keeps incomplete hidden media in the source library without blocking unrelated visible content 56ms
+ ✓ |server| tests/jobs.test.ts (9 tests) 3429ms
+   ✓ survives reopening the embedded PostgreSQL data directory, retaining source and lease generation  992ms
+ ❯ |server| tests/publishing.test.ts (19 tests | 11 failed) 4358ms
+   × F0302-ATOMIC prepares/inspects/reviews immutable candidates and atomically activates the same approved nonce 306ms
+   × F0302-AUDIENCE limits internal trial to registered explicit users with existing rights and preserves teacher/learner separation 83ms
+   ✓ F0302-PREVIEW returns role-specific fixed candidate projections and requires management inspection before approval 99ms
+   × F0302-REVIEW blocks required unapproved inputs but leaves optional downloads unavailable without blocking unrelated text 81ms
+   × F0302-FINGERPRINT rejects a stale artifact fingerprint, wrong nonce, stale review sequence and replay after success 101ms
+   ✓ F0302-CONFLICT never revives a prepared candidate when the work draft changes A -> B -> A 67ms
+   × F0302-NONCE retires old download permission for file A -> B -> A and requires a fresh explicitly approved nonce 55ms
+   ✓ F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state 181ms
+   × F0302-REUSE preserves unchanged approved references through sorting while a single usage condition gets a new nonce 57ms
+   × F0302-ROLLBACK rolls back current body, graph, permissions, audit and outbox together on a late commit failure 52ms
+   × F0302-FORMAL ignores editable teaching flags and requires teaching review plus independently registered matching admission 59ms
+   ✓ F0302-AUTH separates editor, reviewer and publisher duties and denies live table access to the Web role 56ms
+   ✓ F0302-PREPARE rejects malformed scope, missing media, stale fixed outputs and source dependency mismatch before current writes 46ms
+   × F0302-PERSIST survives an actual local SQL close/reopen without losing the fixed candidate, review or publish nonce 909ms
+   ✓ F0302-API uses same-origin CSRF, fixed management routes, candidate-bound previews and no-store errors 48ms
+   × F0302-OUTPUT requires a derived output's own fingerprint and approval, not its input's permission 62ms
+   × F0302-REVOKE retires current approvals without resurrection and invalidates an already reviewed candidate 51ms
+   ✓ F0302-MEDIA refuses wider-stage media references and mismatched resource types 44ms
+   ✓ F0302-POLICY fences a changed source-dependency snapshot and does not invalidate other courses for an unrelated account 62ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-INPUT requires a mandatory visible input binding/approval and blocks current content after revocation
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:252:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-SHARED removes one path without deleting shared bytes, then denies the last hidden reference and preserves teacher classification on restoration
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:300:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-CURRENT serves one current content to two classes including an authorized archived class without extending their rights
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:348:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:426:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-COMPOSITE denies an approved mixed export until every included stage is released in the requesting class
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:488:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-REFERENCE refuses a hidden included binding even when another reference to the same content remains visible
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:513:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-HISTORY rejects history selectors and old published candidates, supports stable current node links and stale-write detection
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:571:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:704:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-TRIAL denies shared course assets to otherwise enrolled users outside the explicit internal-trial audience
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:773:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  |server| tests/arrangement.test.ts > F0303-HIDDEN keeps incomplete hidden media in the source library without blocking unrelated visible content
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/arrangement.test.ts:806:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-SESSION creates closed independent teaching instance, opens only initial material with course+class teacher authority
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:29:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-STAGE releases matching body and attachment together; same file other stage/use stays closed and teacher material never offered
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:42:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-BINDING exact binding access cannot borrow the same object's initial/other-stage approval or purpose
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:55:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-APPROVAL releasing never grants download approval; revoked approval removes only that file use next read
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:61:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-ABA condition A-B-A permanently retires old grants and stale requests; fresh explicit confirmation creates new fact
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:70:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-FILE file A-B-A retires every affected use while unrelated body remains, old approval is not revived
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:81:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-HIDE hiding parent, restoring visibility and changing lesson/offering cannot revive prior initial or stage grants
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:89:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-CURRENT new regular body inherits open lesson, new manual item stays closed; ordinary wording doesn't retire grants
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:97:2
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/30]⎯
+
+ FAIL  |server| tests/classroom.test.ts > F0402-CAS repeat command appends one fact, changed payload conflicts, close/reopen retires manual grants
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ tests/classroom.test.ts:104:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-ATOMIC prepares/inspects/reviews immutable candidates and atomically activates the same approved nonce
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:85:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-AUDIENCE limits internal trial to registered explicit users with existing rights and preserves teacher/learner separation
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:120:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-REVIEW blocks required unapproved inputs but leaves optional downloads unavailable without blocking unrelated text
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:207:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-FINGERPRINT rejects a stale artifact fingerprint, wrong nonce, stale review sequence and replay after success
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:251:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-NONCE retires old download permission for file A -> B -> A and requires a fresh explicitly approved nonce
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:281:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-REUSE preserves unchanged approved references through sorting while a single usage condition gets a new nonce
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:337:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-ROLLBACK rolls back current body, graph, permissions, audit and outbox together on a late commit failure
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:370:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-FORMAL ignores editable teaching flags and requires teaching review plus independently registered matching admission
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:439:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-PERSIST survives an actual local SQL close/reopen without losing the fixed candidate, review or publish nonce
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:536:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-OUTPUT requires a derived output's own fingerprint and approval, not its input's permission
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:682:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/30]⎯
+
+ FAIL  |server| tests/publishing.test.ts > F0302-REVOKE retires current approvals without resurrection and invalidates an already reviewed candidate
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:32:10
+     30|   )
+     31|     return new DataError("DATA_CONFLICT");
+     32|   return new DataError(
+       |          ^
+     33|     "DATABASE_UNAVAILABLE",
+     34|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:83:15
+ ❯ publish tests/publishing-fixture.ts:149:18
+ ❯ tests/publishing.test.ts:693:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/30]⎯
+
+
+ Test Files  3 failed | 15 passed (18)
+      Tests  30 failed | 124 passed (154)
+   Start at  22:23:06
+   Duration  4.64s (transform 1.29s, setup 372ms, import 2.33s, tests 32.72s, environment 3.28s)

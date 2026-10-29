@@ -12,6 +12,41 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F04-02": {
+      files: [
+        "tests/classroom.test.ts",
+        "tests/ui/classroom.test.tsx",
+        "tests/foundation.test.ts",
+        "tests/arrangement.test.ts",
+        "tests/publishing.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0402-SESSION",
+        "F0402-STAGE",
+        "F0402-BINDING",
+        "F0402-APPROVAL",
+        "F0402-ABA",
+        "F0402-FILE",
+        "F0402-HIDE",
+        "F0402-CURRENT",
+        "F0402-CAS",
+        "F0402-ISOLATION",
+        "F0402-SQL",
+        "F0402-PUBLISH",
+        "F0402-TOMBSTONE",
+        "F0402-REQUIRED",
+        "F0402-API",
+        "F0402-DURABLE",
+        "F0402-PURPOSE",
+        "F0402-TRANSITION",
+        "F0402-FIXTURE",
+        "F0402-UI",
+        "F0402-HTTP",
+      ],
+      releaseScope: "L1-classroom-session-staged-materials-controlled",
+      publicConsumer: true,
+    },
     "L1-F04-01": {
       files: [
         "tests/people.test.ts",

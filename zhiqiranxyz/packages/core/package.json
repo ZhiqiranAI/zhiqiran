@@ -11,7 +11,8 @@
     "./courses/public": "./src/courses/public.ts",
     "./courses/publishing": "./src/courses/publishing.ts",
     "./courses/arrangement": "./src/courses/arrangement.ts",
-    "./courses/people": "./src/courses/people.ts"
+    "./courses/people": "./src/courses/people.ts",
+    "./courses/classroom": "./src/courses/classroom.ts"
   },
   "dependencies": {
     "zod": "^4.4.3"

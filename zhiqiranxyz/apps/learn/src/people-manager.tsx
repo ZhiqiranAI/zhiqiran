@@ -420,7 +420,32 @@ export function MyClassList({
       <ul>
         {data[surface].map((c) => (
           <li key={c.id}>
-            {c.title} · {c.subjectId} · 截止 {c.accessUntil}
+            {surface === "teacher" ? (
+              <a href={"/teach/classes/" + c.id}>{c.title}</a>
+            ) : (
+              c.title
+            )}{" "}
+            · {c.subjectId} · 截止 {c.accessUntil}
+            {surface === "learner" &&
+              "sessions" in c &&
+              c.sessions?.map((x) => (
+                <p key={x.id}>
+                  <a
+                    href={
+                      "/learn/classes/" +
+                      c.id +
+                      "/sessions/" +
+                      x.id +
+                      "?enrollmentId=" +
+                      encodeURIComponent(
+                        "enrollmentId" in c ? c.enrollmentId : "",
+                      )
+                    }
+                  >
+                    {x.title}
+                  </a>
+                </p>
+              ))}
           </li>
         ))}
       </ul>

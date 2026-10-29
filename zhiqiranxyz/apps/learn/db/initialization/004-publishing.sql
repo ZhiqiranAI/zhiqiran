@@ -178,12 +178,12 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
  ((u->>'surface')='learner' AND NOT EXISTS(SELECT 1 FROM public.learn_enrollments e JOIN public.learn_classes cl ON cl.id=e.class_id JOIN public.learn_memberships m ON m.class_id=cl.id AND m.user_id=e.user_id
  WHERE e.user_id=u->>'userId' AND e.subject_id=p_subject AND e.offering_id IN (SELECT jsonb_array_elements_text(p_plan->'offeringIds')) AND e.mode='offline_cohort' AND e.active AND e.valid_from<=statement_timestamp() AND e.valid_until>statement_timestamp() AND m.active AND m.access_until>statement_timestamp() AND cl.access_until>statement_timestamp() AND (cl.state='active' OR cl.alumni_access_enabled))) OR u->>'surface' NOT IN ('learner','teacher'))
 $$;
-CREATE FUNCTION public.learn_make_publish_binding(p_subject text,p_node text,p_lesson text,p_target text,p_asset boolean,p_audience text,p_offering text,p_release text,p_purpose text) RETURNS jsonb
+CREATE FUNCTION public.learn_make_publish_binding(p_subject text,p_node text,p_lesson text,p_target text,p_asset boolean,p_audience text,p_offering text,p_release text,p_purpose text,p_stage text DEFAULT NULL) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE result jsonb; binding text; condition text; nonce text;
 BEGIN
  binding:='pub.'||public.learn_publish_hash(jsonb_build_array(p_subject,p_node,p_target,p_asset,p_audience,p_offering,p_purpose));
- result:=jsonb_build_object('id',binding,'subjectId',p_subject,'nodeId',p_node,'lessonId',p_lesson,'targetId',p_target,'isAsset',p_asset,'audience',p_audience,'offeringId',p_offering,'releaseMode',CASE WHEN p_audience='teacher' THEN 'course_role' WHEN p_release='manual_stage' THEN 'manual_stage' ELSE 'inherit_lesson' END,'purpose',p_purpose);
+ result:=jsonb_build_object('id',binding,'subjectId',p_subject,'nodeId',p_node,'lessonId',p_lesson,'targetId',p_target,'isAsset',p_asset,'audience',p_audience,'offeringId',p_offering,'releaseMode',CASE WHEN p_audience='teacher' THEN 'course_role' WHEN p_release='manual_stage' THEN 'manual_stage' ELSE 'inherit_lesson' END,'purpose',p_purpose,'stageKey',CASE WHEN p_release='manual_stage' AND p_audience='learner' THEN coalesce(p_stage,p_target) ELSE NULL END);
  condition:=public.learn_publish_hash(result);
  SELECT release_nonce INTO nonce FROM public.learn_access_bindings WHERE id=binding AND condition_digest=condition AND site_state='published';
  RETURN result||jsonb_build_object('conditionDigest',condition,'releaseNonce',coalesce(nonce,gen_random_uuid()::text));
@@ -311,7 +311,7 @@ BEGIN
   END LOOP;
  END LOOP;
  FOR node IN SELECT value FROM jsonb_array_elements(payload->'nodes') LOOP
-  INSERT INTO public.learn_nodes(id,subject_id,parent_id,hidden) VALUES(node->>'id',c.subject_id,NULL,(node->>'hidden')::boolean) ON CONFLICT(id) DO UPDATE SET parent_id=NULL,hidden=EXCLUDED.hidden;
+  INSERT INTO public.learn_nodes(id,subject_id,parent_id,hidden) VALUES(node->>'id',c.subject_id,NULL,(node->>'hidden')::boolean) ON CONFLICT(id) DO UPDATE SET hidden=EXCLUDED.hidden;
  END LOOP;
  FOR node IN SELECT value FROM jsonb_array_elements(payload->'nodes') LOOP
   UPDATE public.learn_nodes SET parent_id=node->>'parentId' WHERE id=node->>'id' AND subject_id=c.subject_id;
@@ -320,9 +320,9 @@ BEGIN
  UPDATE public.learn_content_items SET site_state='withdrawn',deleted=true WHERE subject_id=c.subject_id AND id NOT IN(SELECT bl->>'id' FROM jsonb_array_elements(payload->'lessons') ls CROSS JOIN LATERAL jsonb_array_elements(ls->'blocks') bl);
  UPDATE public.learn_access_bindings SET site_state='withdrawn' WHERE subject_id=c.subject_id AND id NOT IN(SELECT x->>'id' FROM jsonb_array_elements(c.manifest->'bindings') x) AND site_state<>'withdrawn';
  FOR b IN SELECT value FROM jsonb_array_elements(c.manifest->'bindings') LOOP
-  INSERT INTO public.learn_access_bindings(id,subject_id,site_state,content_id,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce)
-  VALUES(b->>'id',c.subject_id,'published',CASE WHEN NOT (b->>'isAsset')::boolean THEN b->>'targetId' END,CASE WHEN (b->>'isAsset')::boolean THEN b->>'targetId' END,b->>'nodeId',b->>'lessonId',CASE WHEN b->>'audience'='teacher' THEN 'course_role' ELSE 'learner_delivery' END,b->>'offeringId',CASE WHEN b->>'audience'='learner' THEN 'offline_cohort' END,b->>'audience',b->>'purpose',b->>'releaseMode',b->>'conditionDigest',b->>'releaseNonce')
-  ON CONFLICT(id) DO UPDATE SET site_state='published',content_id=EXCLUDED.content_id,asset_id=EXCLUDED.asset_id,node_id=EXCLUDED.node_id,lesson_id=EXCLUDED.lesson_id,access_scope=EXCLUDED.access_scope,offering_id=EXCLUDED.offering_id,delivery_mode=EXCLUDED.delivery_mode,audience=EXCLUDED.audience,purpose=EXCLUDED.purpose,release_mode=EXCLUDED.release_mode,condition_digest=EXCLUDED.condition_digest,release_nonce=EXCLUDED.release_nonce;
+  INSERT INTO public.learn_access_bindings(id,subject_id,site_state,content_id,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce,stage_key)
+  VALUES(b->>'id',c.subject_id,'published',CASE WHEN NOT (b->>'isAsset')::boolean THEN b->>'targetId' END,CASE WHEN (b->>'isAsset')::boolean THEN b->>'targetId' END,b->>'nodeId',b->>'lessonId',CASE WHEN b->>'audience'='teacher' THEN 'course_role' ELSE 'learner_delivery' END,b->>'offeringId',CASE WHEN b->>'audience'='learner' THEN 'offline_cohort' END,b->>'audience',b->>'purpose',b->>'releaseMode',b->>'conditionDigest',b->>'releaseNonce',b->>'stageKey')
+  ON CONFLICT(id) DO UPDATE SET site_state='published',content_id=EXCLUDED.content_id,asset_id=EXCLUDED.asset_id,node_id=EXCLUDED.node_id,lesson_id=EXCLUDED.lesson_id,access_scope=EXCLUDED.access_scope,offering_id=EXCLUDED.offering_id,delivery_mode=EXCLUDED.delivery_mode,audience=EXCLUDED.audience,purpose=EXCLUDED.purpose,release_mode=EXCLUDED.release_mode,condition_digest=EXCLUDED.condition_digest,release_nonce=EXCLUDED.release_nonce,stage_key=EXCLUDED.stage_key;
  END LOOP;
  FOR t IN SELECT * FROM public.learn_publish_artifact_targets WHERE candidate_id=c.id LOOP
   IF t.data->>'purpose'<>'download' THEN CONTINUE; END IF;

@@ -57,6 +57,7 @@ export const courseSchema = z
                 kind: z.enum(["text", "video", "caption"]),
                 audience: z.enum(["learner", "teacher", "internal_answer"]),
                 release: z.enum(["lesson", "manual_stage"]),
+                stageKey: id.optional(),
                 source: z.strictObject({
                   ref: text,
                   kind: z.enum([

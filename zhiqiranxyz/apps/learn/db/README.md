@@ -47,3 +47,10 @@ learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当�
 班级配置只建offline_cohort，不能借online offering建班。每人每班最多一条active enrollment；接受新邀请退役旧权益，成员修改仅更新最近一次，已用邀请不重新授予。member/course duty撤销或调整同时退役相关待接邀请，teacher职责撤销或缩短时退役超限班级指派；管理员撤权使其未接受邀请永久失效。访问每请求核查账号/期限/班级/成员/独立课程职责，归档需明确继续访问和期限，既有发放/审批规则不变。无班自学和个人目标不受成员配置影响。
 
 确认空库顺序001→002→003→004→005→006→permissions（独立DB owner），真实现有数据的前向兼容变更在I前另备；本轮未连接云或执行真实SQL。真实并发、角色部署与SSO在I01/I02，性能P01，真实教学P02。F04-02/03尚无课次或发放操作。
+
+
+007（F04-02）增加课次标题/时间、班级revision、幂等命令回执、发放事件、新发放事实和绑定单调代数/墓碑。001增加stage_key和exact bindingId过滤，004/005把stageKey纳入发布条件及媒体配对检查，006返回本人已开放课次；当前空L1库必须完整001→…→007→permissions，由独立DB管理身份执行。旧真实数据不重跑空库SQL，不自动迁移或清库；I前另备前向兼容SQL。本地旧fixture按字段/鉴权与发布函数指纹拒绝启动，保留原目录并明确选择新目录。
+
+统一delivery helper检查当前课次/课节/offering与binding generation；初始第一代继承开放，新手动项关闭，已退役项无论旧条件/文件/节点A→B→A或删除重加均不能继承。明确重发新增grant行，旧行不改回active；旧learn_releases只用于第一代可信初始化夹具且不授Web，退役后UPDATE active=true拒绝。文件/对象、用途/环节/分类/路径变化收紧发放；普通措辞不退役。Web仅可执行classroom_context/classroom_command/session_materials，不能直接写新表或调用retire/policy helper。
+
+命令锁科目并比较class revision/当前策略指纹，role始终固定teacher且同时验科目职责与本班指派；学员/编辑/管理不能发放。命令回执、事件、审计、发放/停止同事务，重复requestId同参数只回执，改参数409，撤权后拒绝。正文与附件按确切bindingId逐项执行公共AccessService及派生/审批检查；审批与发放独立。初始必需输入无当前下载批准时整命令回滚。真实竞争/锁序/重试和云角色在I；性能与教学在P；本轮没有网关字节交付、Range或线下补记。

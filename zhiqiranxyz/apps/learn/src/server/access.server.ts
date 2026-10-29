@@ -18,6 +18,7 @@ export type LearningContext =
 export type ReadInput = {
   kind: "content" | "goal" | "object";
   resourceId: string;
+  bindingId?: string;
   action: "read" | "preview" | "play" | "download" | "export";
   context?: LearningContext;
 };
@@ -40,7 +41,10 @@ export async function resolveAccess(
       input.kind,
       input.resourceId,
       input.action,
-      JSON.stringify(input.context ?? {}),
+      JSON.stringify({
+        ...input.context,
+        ...(input.bindingId ? { bindingId: input.bindingId } : {}),
+      }),
     ],
   );
   if (!row.rows[0]?.data) throw new DataError("ACCESS_DENIED");
