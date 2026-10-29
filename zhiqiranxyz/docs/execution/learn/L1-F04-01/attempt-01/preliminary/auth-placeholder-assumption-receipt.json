@@ -1,0 +1,10 @@
+{
+  "result": "FAIL",
+  "stage": "F",
+  "task": "L1-F04-01",
+  "command": "node zhiqiranxyz/apps/learn/scripts/run.mjs test",
+  "exit": 1,
+  "detail": "138/139 passed; old auth assertion expected all workspace links unopened; updated only assertion for newly implemented links.",
+  "rawSHA256": "c93c33fba23e3abeb2837c5bdba2fe96451ed2256a5377ebcc91b005ee6e69df",
+  "supersededBy": "../runner/receipt.json"
+}

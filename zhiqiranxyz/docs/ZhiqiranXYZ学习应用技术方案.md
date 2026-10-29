@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.7｜制定日期：2026-10-19｜修订日期：2026-10-29\
+> 文档版本：2.1.8｜制定日期：2026-10-19｜修订日期：2026-10-29\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.8](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F02整包已完成learn入口、公共持久层、F/I/P runner及工作台SQL贯通的fixture验证；镜像/Flow仅静态检查，实际环境/业务/性能/发布未验；真实环境、性能及平台验收未运行
+> 配套文件：[开发实施计划 v2.3.12](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01/F02/F03整包及L1-F04-01已完成受控复核；F04包IN_PROGRESS，下一项02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -434,7 +434,7 @@ Markdown导入保留原稿路径、来源、ID和教学验证状态，渲染前�
 | `/document-qa/runs`、`/document-qa/runs/$runId` | 资料问答的历史与详情子页；按本人及document-qa过滤 |
 | `/teach/classes/:classId/sessions/:sessionId`、`/teach/subjects/:subjectId/notes/:itemId` | 教师备课、讲义、备注；投屏入口进入学员过滤视图 |
 | `/manage/subjects/:subjectId/outline`、`/draft`、`/downloads`、`/publish` | 职责分别校验的章节编排、导入、审批、发布 |
-| `/manage/classes`、`/manage/grants` | 邀请、成员、教师/编辑/管理职责、结课访问、撤销 |
+| `/manage/classes` | 邀请、成员、教师/编辑/管理职责、结课访问、撤销 |
 | `/api/learner/...`、`/api/teacher/...` | 分角色目录、内容、元数据、HEAD/GET/Range下载；均调用AccessService |
 | `/api/reviewer/...`、`/api/operator/...` | 固定导师/运营职责；复核接口按已分配提交取数，运营接口默认汇总/任务元数据；写入同样检查CSRF、当前范围和幂等 |
 | `/api/manage/...`、`/api/teacher/.../releases` | 写动作使用POST/PATCH等方法，GET不改变状态；Zod校验、同源/CSRF检查、授权、幂等与审计，管理读取也须校验职责 |
@@ -771,3 +771,16 @@ www的`/courses`与`/previews/:publicItemId`仅读取独立`public-catalog.json`
 新增`/learn/courses/:subjectId`和`/teach/courses/:subjectId`固定角色SSR，只显示当前授权DTO和稳定锚点。路由保留TanStack已解析的context对象，再由有界服务器输入序列化，避免丢失班级/课次。当前内容与摘要/输入可用性在同一SQL快照读取；If-Match过期返回CONTENT_CHANGED/409，显式历史/旧候选参数拒绝，隐藏/移除node直链404。前后台恢复或登出先清空再复验；无浏览器正文持久缓存或历史选择。班级只保存科目/权益/开放事实，获准结课与在读班读同一当前内容，归档本身不延权。
 
 本轮整包F03仅为本地受控功能验收：127个learn、21个www测试及19组HTTP/SSR通过，无真实云/模型/性能/教学或外部发布。派生检查依赖受信生产者完整登记的来源清单，固定PDF/ZIP只是协议字节夹具，不证明真实转换器、任意压缩包内容识别或文件交付已完成；F05/F06接生产者/网关和实际原件预览。RDS真实多连接/角色、通知/共享对象回收、教材和部署继续由F04—F08与I/P/RELEASE验证，全部Gate仍NOT_RUN。
+
+
+## L1-F04-01受控实现（2026-10-29）
+
+006仅用于确认空L1库的独立初始化，真实目标顺序001→002→003→004→005→006→permissions；Web/Push不DDL，已有真实数据时另备兼容前向SQL。learn_people_admins按科目授权班级/职责管理，首位管理员由独立DB管理身份配置，不因中央isAdmin、课程创建/编辑/预览或教师身份自动获得。管理员可显式授予他人本科目管理职责；不能自行新增职责、跨科目授权或授予全局课程创建权。
+
+/manage/classes的SSR与/api/manage/classes分别鉴权；固定管理surface的命令按科目行锁和expectedRevision比较执行，成功单调增代，失败整事务回滚并返回409或可重试503。配置班级、有效期/归档、成员、教师和课程职责均写现有权利表，无第二套生效布尔。teacher/read、editor、management/preview、独立审核和publish职责分别维护；任一职责不隐含其他职责。授课教师另须learn_class_teachers本班绑定及当前有效科目教师职责；课程教师撤销退役本班绑定，恢复课程职责须显式重指派。缩短教师职责期限也退役超过新期限的班级绑定。
+
+邀请绑定确切统一认证userId及科目/班级或单一课程职责，服务端生成256位随机令牌，仅存SHA-256；纯文本链接只在创建响应展示一次，管理列表/审计不包含令牌。无邮件发送、真实账号注册或外部身份查询。/invitations/:token及/api/invitations/:token固定learner身份，接收者确认后才原子创建本地最小身份映射和成员/班级课程权益或指定职责，停用账号不重启。重复接受只回报原接收事实，不再写权限；已用邀请不能恢复被撤成员/职责。撤销、过期、发起人失权、收件人不符拒绝；成员/职责显式调整及班级政策收紧使对应旧待接邀请退役，A→B→A不恢复。有效班级权益每人每班最多一条，旧权益保留为inactive；续期仅调整最近一次权益。
+
+/workspace/classes与/api/learner/classes仅列本人有效成员+班级课程权益的班级；/workspace/teaching与/api/teacher/classes仅列课程教师+本班指派交集。有效期限取班级/成员/课程权益交集，归档须显式alumni_access_enabled及未到期；继续访问仍沿用当前已开放课次规则，不新增课次/手动发放、下载审批、internal_test标记或trial_access。自学权益不创建/要求班级；个人目标与他班保持独立。所有受限页面private/no-store，邀请另有no-referrer；切后台、BFCache和跨标签退出清除旧视图并重新鉴权。固定fixture登录仅可选两个合成账号，real模式无此入口。
+
+[01受控证据](./execution/learn/L1-F04-01/attempt-01/review.md)：143测试/22组本地HTTP，含实际PGlite事务、最小Web角色、SSR/双账号/重开持久目录。F04-02/03接课次/发放/线下补记，F05/F08接文件网关、通知和交付；RDS多连接竞争/真实SSO/真实RAM仍移交I，全部指标与教学验收留P。所有Gate NOT_RUN。

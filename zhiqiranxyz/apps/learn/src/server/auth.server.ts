@@ -99,6 +99,8 @@ export function safeReturnTo(value: string | null, config: AuthConfig) {
     (url.pathname !== "/workspace" &&
       !url.pathname.startsWith("/workspace/") &&
       url.pathname !== "/manage/courses" &&
+      url.pathname !== "/manage/classes" &&
+      !/^\/invitations\/[a-f0-9]{64}$/.test(url.pathname) &&
       !/^\/(learn|teach)\/courses\/[a-zA-Z0-9._-]+$/.test(url.pathname))
   )
     throw new AuthError("INVALID_RETURN_TO", 400);

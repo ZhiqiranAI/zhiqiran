@@ -1,0 +1,12 @@
+{
+  "result": "FAIL",
+  "stage": "F",
+  "task": "L1-F04-01",
+  "command": "node zhiqiranxyz/apps/learn/scripts/run.mjs check",
+  "exit": null,
+  "detail": "TS6133 unused request import; removed then restored only when real access checks consumed it.",
+  "rawSHA256": "a872563727e7964c52e6c5912cc2678c0c6b781ed9a9927309ff5b2706f31eee",
+  "supersededBy": "../runner/receipt.json",
+  "exitCodeRecorded": false,
+  "observation": "TS6133 captured; original shell displayed the log afterward and did not retain the individual check process exit code. Final independent runner records check exit 0."
+}

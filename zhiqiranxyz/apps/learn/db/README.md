@@ -40,3 +40,10 @@ learn_prepare_publish只读已登记固定产物并创建候选目标；learn_re
 learn_prepare_publish在同事务再验必需课节/输入及派生图。仅当前可见节点参与准备，隐藏媒体可留筹备母稿；无可见学员课节、必需课节缺失/隐藏/循环和必需输入缺失拒绝。learn_resolve_access封装原基础策略后，再验trial受众、课节输入与派生来源/全体包含项，缺项拒绝；原base函数不授Web/Worker。learn_current_course_snapshot在同一身份/快照取得当前正文、digest和readiness。物理共享对象保持ready，隐藏/移除只撤路径，不直接删除字节。
 
 信任边界：本期只验证预先登记的固定产物及可信来源清单，不自动识别任意PDF/ZIP实际包含内容；完整生成/解析与来源登记由F05/F06对接，受信端须在ready前完整列出来源与必要使用绑定。多来源/复合更新后应显式完成新generation，不能直接翻valid=true沿用旧批准。真实目标仍按确认空库001→002→003→004→005→permissions独立执行，Web/Push不DDL；已上线后变更另走兼容前向SQL，不重跑清库初始化或建立迁移历史。
+
+
+006（F04-01）新增本科目people_admin、单调人员配置revision、班级标题、授课指派与哈希邀请。第一位管理员由独立DB管理身份设置，不能从Web自举；后续授权仅限本科目和明确期限，不含全局创建职责。邀请收件者由中央会话确定，未登记账号接受时只新增本地active映射，既有停用账号拒绝。正文、Cookie、令牌不写审计；操作/接受事实与权利变更同事务。具名入口people_index/people_command/invitation/my_classes授Web，其余helper不授；所有新表RLS且无Web/Worker DML。
+
+班级配置只建offline_cohort，不能借online offering建班。每人每班最多一条active enrollment；接受新邀请退役旧权益，成员修改仅更新最近一次，已用邀请不重新授予。member/course duty撤销或调整同时退役相关待接邀请，teacher职责撤销或缩短时退役超限班级指派；管理员撤权使其未接受邀请永久失效。访问每请求核查账号/期限/班级/成员/独立课程职责，归档需明确继续访问和期限，既有发放/审批规则不变。无班自学和个人目标不受成员配置影响。
+
+确认空库顺序001→002→003→004→005→006→permissions（独立DB owner），真实现有数据的前向兼容变更在I前另备；本轮未连接云或执行真实SQL。真实并发、角色部署与SSO在I01/I02，性能P01，真实教学P02。F04-02/03尚无课次或发放操作。

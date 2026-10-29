@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "task": "L1-F04-01",
+  "result": "DONE",
+  "stage": "F",
+  "validation": "PASS_F_CONTROLLED",
+  "scope": "L1-course-duties-class-invitations-controlled",
+  "owner": "Codex",
+  "reviewer": "Codex local self-review; no independent human acceptance",
+  "parentSha": "b8543fd6886f4a3204b049030bc01367de9396ed",
+  "sourceDigest": "04fe27cf14a5eab824df660d0587fd24a534523ed3830cdc32aea0248a892f56",
+  "testCount": 143,
+  "testFiles": 17,
+  "httpCheckGroups": 22,
+  "packageStatus": "IN_PROGRESS",
+  "subtasks": {
+    "L1-F04-01": "DONE",
+    "L1-F04-02": "NOT_STARTED",
+    "L1-F04-03": "NOT_STARTED"
+  },
+  "gateResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "push": false,
+  "nextExecutableTask": "L1-F04-02",
+  "evidence": "runner/receipt.json",
+  "failuresRetained": "preliminary/",
+  "unresolvedTaskBlockers": [],
+  "notRun": [
+    "F04-02/03 and package review",
+    "real SSO/RDS/OSS/RAM/SAE",
+    "Node22 clean install / container / remote CI",
+    "multi-connection correctness",
+    "performance and real teaching",
+    "notifications and private file gateway",
+    "all Gates and RELEASE"
+  ]
+}

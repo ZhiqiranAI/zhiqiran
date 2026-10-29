@@ -1,0 +1,13 @@
+{
+  "result": "PASS_LOCAL_META",
+  "runtimeSourceUnchangedSinceF": true,
+  "configsAndRootLockMatch": true,
+  "tests": 143,
+  "testFiles": 17,
+  "httpChecks": 22,
+  "taskCount": 114,
+  "doneCount": 10,
+  "relativeLinks": "PASS",
+  "gitDiffCheck": "PASS",
+  "noChangesOutsideAllowedTree": true
+}

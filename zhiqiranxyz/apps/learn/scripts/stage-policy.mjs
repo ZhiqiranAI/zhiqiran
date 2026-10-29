@@ -12,6 +12,33 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F04-01": {
+      files: [
+        "tests/people.test.ts",
+        "tests/ui/people.test.tsx",
+        "tests/auth.test.ts",
+        "tests/runner.test.ts",
+        "tests/foundation.test.ts",
+      ],
+      assertions: [
+        "F0401-INVITE",
+        "F0401-AUTH",
+        "F0401-PROJECTION",
+        "F0401-REVOKE",
+        "F0401-CLASS",
+        "F0401-ALUMNI",
+        "F0401-TEACHER",
+        "F0401-DUTIES",
+        "F0401-ROLE-INVITE",
+        "F0401-POLICY",
+        "F0401-SQL",
+        "F0401-API",
+        "F0401-UI",
+        "F0401-HTTP",
+      ],
+      releaseScope: "L1-course-duties-class-invitations-controlled",
+      publicConsumer: false,
+    },
     "L1-F03-03": {
       files: [
         "tests/arrangement.test.ts",

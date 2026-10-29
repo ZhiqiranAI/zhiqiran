@@ -1,3 +1,9 @@
+import {
+  peopleIndex,
+  peopleCommand,
+  invitation,
+  myClasses,
+} from "./people.server";
 import { editArrangement } from "./arrangement.server";
 import {
   publicationContext,
@@ -38,6 +44,7 @@ export function createRuntime(
   const headers = {
     "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
   };
   async function workspace(request: Request) {
     const principal = await adapter.session(request);
@@ -51,11 +58,38 @@ export function createRuntime(
       if (!(error instanceof DataError) || error.code !== "ACCESS_DENIED")
         throw error;
     }
+    let canManagePeople = false;
+    try {
+      await peopleIndex(db, principal);
+      canManagePeople = true;
+    } catch (error) {
+      if (!(error instanceof DataError) || error.code !== "ACCESS_DENIED")
+        throw error;
+    }
     return {
       user: { userId: principal.userId, displayName: principal.displayName },
       csrfToken: csrfToken(principal.sessionId, config),
       summary: await workspaceSummary(db, principal),
       entries: [
+        {
+          title: "我的班级",
+          state: "查看本人学习班级",
+          href: "/workspace/classes",
+        },
+        {
+          title: "授课班级",
+          state: "查看获授权授课班级",
+          href: "/workspace/teaching",
+        },
+        ...(canManagePeople
+          ? [
+              {
+                title: "班级与课程职责",
+                state: "管理邀请、成员和期限",
+                href: "/manage/classes",
+              },
+            ]
+          : []),
         { title: "课程学习", state: "尚未开放" },
         { title: "教师工作入口", state: "尚未开放" },
         canManage
@@ -75,6 +109,27 @@ export function createRuntime(
       ...(await managementIndex(await database(), principal)),
       csrfToken: csrfToken(principal.sessionId, config),
     };
+  }
+  async function people(request: Request) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await peopleIndex(await database(), principal)),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
+  async function invitationPage(request: Request, token: string) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await invitation(await database(), principal, token)),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
+  async function classes(request: Request, surface: "learner" | "teacher") {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return myClasses(await database(), principal, surface);
   }
   async function course(
     request: Request,
@@ -124,6 +179,48 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      if (path === "/api/manage/classes" && request.method === "GET")
+        return json(await people(request));
+      if (path === "/api/manage/classes" && request.method === "POST") {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        checkWrite(
+          request,
+          request.headers.get("X-CSRF-Token") ?? "",
+          principal.sessionId,
+          config,
+        );
+        const db = await database();
+        await peopleIndex(db, principal);
+        const raw = await request.text();
+        if (raw.length > 10000) throw new DataError("INVALID_PEOPLE");
+        return json(await peopleCommand(db, principal, JSON.parse(raw)));
+      }
+      const invitePath = path.match(/^\/api\/invitations\/([a-f0-9]{64})$/);
+      if (invitePath && ["GET", "POST"].includes(request.method)) {
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        if (request.method === "POST")
+          checkWrite(
+            request,
+            request.headers.get("X-CSRF-Token") ?? "",
+            principal.sessionId,
+            config,
+          );
+        return json({
+          ...(await invitation(
+            await database(),
+            principal,
+            invitePath[1],
+            request.method === "POST",
+          )),
+          csrfToken: csrfToken(principal.sessionId, config),
+        });
+      }
+      if (path === "/api/learner/classes" && request.method === "GET")
+        return json(await classes(request, "learner"));
+      if (path === "/api/teacher/classes" && request.method === "GET")
+        return json(await classes(request, "teacher"));
       if (path === "/api/manage/courses" && request.method === "GET")
         return json(await courseManagement(request));
       if (path === "/api/manage/courses" && request.method === "POST") {
@@ -291,7 +388,7 @@ export function createRuntime(
             .replaceAll('"', "&quot;")
             .replaceAll("<", "&lt;");
           return new Response(
-            `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本地受控登录</title><main><h1>本地受控登录</h1><p>此入口只验证登录流程，使用本地合成账号。</p><form method="post"><input type="hidden" name="returnTo" value="${escaped}"><input type="hidden" name="csrfToken" value="${token}"><button>使用本地学习账号登录</button></form><a href="/">返回</a></main></html>`,
+            `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本地受控登录</title><main><h1>本地受控登录</h1><p>此入口只验证登录流程，使用本地合成账号。</p><form method="post"><input type="hidden" name="returnTo" value="${escaped}"><input type="hidden" name="csrfToken" value="${token}"><label>合成账号<select name="accountId"><option value="fixture-learner">本地学习账号</option><option value="fixture-other">另一合成账号</option></select></label><button>使用本地学习账号登录</button></form><a href="/">返回</a></main></html>`,
             {
               headers: {
                 ...headers,
@@ -315,8 +412,11 @@ export function createRuntime(
             String(data.get("returnTo") ?? "/workspace"),
             config,
           );
+          const accountId = String(data.get("accountId") ?? "fixture-learner");
+          if (!["fixture-learner", "fixture-other"].includes(accountId))
+            throw new AuthError("INVALID_FIXTURE_ACCOUNT", 400);
           return redirect(returnTo, [
-            `zr_xyz_session=${authority.login()}; Path=/; HttpOnly; SameSite=Lax`,
+            `zr_xyz_session=${authority.login(accountId)}; Path=/; HttpOnly; SameSite=Lax`,
             "learn_login_csrf=; Path=/auth/fixture-login; HttpOnly; SameSite=Strict; Max-Age=0",
           ]);
         }
@@ -347,6 +447,7 @@ export function createRuntime(
                 : error.code === "COURSE_NOT_FOUND"
                   ? 404
                   : [
+                        "INVALID_PEOPLE",
                         "INVALID_COURSE",
                         "UNSAFE_MANUSCRIPT",
                         "INVALID_PUBLICATION",
@@ -372,7 +473,16 @@ export function createRuntime(
       );
     }
   }
-  return { api, workspace, courseManagement, course, authority };
+  return {
+    api,
+    workspace,
+    courseManagement,
+    course,
+    people,
+    invitationPage,
+    classes,
+    authority,
+  };
 }
 // Explicit singleton for the local fixture authority, not a business store.
 export const runtime = createRuntime();

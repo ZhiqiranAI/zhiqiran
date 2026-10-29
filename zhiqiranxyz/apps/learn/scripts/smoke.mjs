@@ -192,6 +192,7 @@ try {
     0,
   );
   await stored.exec(`
+    INSERT INTO learn_people_admins VALUES('fixture-learner','sample-planning','2099-01-01',false);
     INSERT INTO learn_publish_grants SELECT 'fixture-learner','sample-planning',cap,'2099-01-01',false FROM unnest(ARRAY['content_review','safety_review','artifact_review','publish']) cap;
     INSERT INTO learn_offerings VALUES('smoke-offline','sample-planning','offline_cohort');
     INSERT INTO learn_classes(id,subject_id,offering_id,access_until) VALUES('smoke-class','sample-planning','smoke-offline','2099-01-01');
@@ -490,6 +491,172 @@ try {
   );
   assert.equal(updatedPage.status, 200);
   assert.match(await updatedPage.text(), /HTTP编排更新标题/);
+  // F04-01 real loopback HTTP: two synthetic SSO identities, no external invitation delivery.
+  const peoplePage = await call("/manage/classes", {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(peoplePage.status, 200);
+  assert.equal(peoplePage.headers.get("cache-control"), "private, no-store");
+  assert.match(await peoplePage.text(), /班级与课程职责/);
+  const peopleState = async () =>
+    (
+      await (
+        await call("/api/manage/classes", { headers: { cookie: cookie3 } })
+      ).json()
+    ).data;
+  async function peopleWrite(command) {
+    const state = await peopleState();
+    return call("/api/manage/classes", {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: cookie3,
+        "content-type": "application/json",
+        "x-csrf-token": state.csrfToken,
+      },
+      body: JSON.stringify({
+        subjectId: "sample-planning",
+        expectedRevision: state.subjects[0].revision,
+        ...command,
+      }),
+    });
+  }
+  assert.equal(
+    (
+      await peopleWrite({
+        action: "create_class",
+        classId: "smoke-class-2",
+        offeringId: "smoke-offline",
+        title: "第二班",
+        accessUntil: "2099-01-01T00:00:00Z",
+      })
+    ).status,
+    200,
+  );
+  const issue = await peopleWrite({
+    action: "invite",
+    recipientId: "fixture-other",
+    classId: "smoke-class-2",
+    accessUntil: "2098-01-01T00:00:00Z",
+    inviteUntil: "2090-01-01T00:00:00Z",
+  });
+  assert.equal(issue.status, 200);
+  const issued = (await issue.json()).data;
+  assert.ok(issued.invitationPath);
+  assert.equal(
+    (
+      await call("/api" + issued.invitationPath, {
+        headers: { cookie: cookie3 },
+      })
+    ).status,
+    403,
+  );
+  const otherForm = await call("/auth/fixture-login"),
+    otherHtml = await otherForm.text();
+  const otherLogin = await call("/auth/fixture-login", {
+    method: "POST",
+    headers: {
+      origin,
+      cookie: otherForm.headers.getSetCookie()[0].split(";")[0],
+    },
+    body: new URLSearchParams({
+      csrfToken: otherHtml.match(/name="csrfToken" value="([^"]+)"/)[1],
+      accountId: "fixture-other",
+      returnTo: issued.invitationPath,
+    }),
+  });
+  assert.equal(otherLogin.status, 303);
+  const otherCookie = otherLogin.headers.getSetCookie()[0].split(";")[0];
+  const inviteSSR = await call(issued.invitationPath, {
+    headers: { cookie: otherCookie },
+  });
+  assert.equal(inviteSSR.status, 200);
+  assert.equal(inviteSSR.headers.get("referrer-policy"), "no-referrer");
+  assert.match(await inviteSSR.text(), /接受邀请/);
+  const preview = (
+    await (
+      await call("/api" + issued.invitationPath, {
+        headers: { cookie: otherCookie },
+      })
+    ).json()
+  ).data;
+  const acceptInvite = () =>
+    call("/api" + issued.invitationPath, {
+      method: "POST",
+      headers: {
+        origin,
+        cookie: otherCookie,
+        "x-csrf-token": preview.csrfToken,
+      },
+    });
+  assert.equal((await acceptInvite()).status, 200);
+  assert.equal((await acceptInvite()).status, 200);
+  const otherClasses = async () =>
+    (
+      await (
+        await call("/api/learner/classes", { headers: { cookie: otherCookie } })
+      ).json()
+    ).data;
+  assert.deepEqual(
+    (await otherClasses()).learner.map((c) => c.id),
+    ["smoke-class-2"],
+  );
+  const mySSR = await call("/workspace/classes", {
+    headers: { cookie: otherCookie },
+  });
+  assert.equal(mySSR.status, 200);
+  assert.match(await mySSR.text(), /第二班/);
+  assert.equal(
+    (
+      await peopleWrite({
+        action: "class_teacher",
+        classId: "smoke-class",
+        userId: "fixture-learner",
+        active: true,
+        accessUntil: "2098-01-01T00:00:00Z",
+      })
+    ).status,
+    200,
+  );
+  const teacherClasses = (
+    await (
+      await call("/api/teacher/classes", { headers: { cookie: cookie3 } })
+    ).json()
+  ).data;
+  assert.deepEqual(
+    teacherClasses.teacher.map((c) => c.id),
+    ["smoke-class"],
+  );
+  const teacherClassSSR = await call("/workspace/teaching", {
+    headers: { cookie: cookie3 },
+  });
+  assert.equal(teacherClassSSR.status, 200);
+  assert.match(await teacherClassSSR.text(), /获授权授课班级/);
+  assert.equal(
+    (
+      await peopleWrite({
+        action: "member",
+        classId: "smoke-class-2",
+        userId: "fixture-other",
+        active: false,
+        accessUntil: "2098-01-01T00:00:00Z",
+      })
+    ).status,
+    200,
+  );
+  assert.equal((await acceptInvite()).status, 200); // acknowledged receipt never re-grants.
+  assert.deepEqual((await otherClasses()).learner, []);
+  assert.equal(
+    (await call("/api/manage/classes", { headers: { cookie: otherCookie } }))
+      .status,
+    403,
+  );
+  assert.equal((await call("/api/manage/classes")).status, 401);
+  assert.ok(
+    !JSON.stringify(await peopleState()).includes(
+      issued.invitationPath.split("/").at(-1),
+    ),
+  );
   await stop();
   const finalStore = new PGlite(directory);
   await finalStore.waitReady;
@@ -518,6 +685,22 @@ try {
     ).rows.length,
     4,
   );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT active FROM learn_memberships WHERE class_id='smoke-class-2' AND user_id='fixture-other'",
+      )
+    ).rows[0].active,
+    false,
+  );
+  assert.equal(
+    (
+      await finalStore.query(
+        "SELECT * FROM learn_enrollments WHERE class_id='smoke-class-2' AND user_id='fixture-other'",
+      )
+    ).rows.length,
+    1,
+  );
   await finalStore.close();
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
@@ -543,6 +726,9 @@ try {
           "learn_prepare_publish",
           "learn_resolve_current_access",
           "learn_artifact_versions",
+          "learn_people_command",
+          "learn_invitations",
+          "learn_set_course_duty",
           "TEACHER_ONLY_SENTINEL",
           "INTERNAL_ANSWER_SENTINEL",
           "STAGED_ANSWER_SENTINEL",
@@ -559,6 +745,9 @@ try {
     JSON.stringify({
       result: "PASS_FIXTURE_HTTP_ONLY",
       checks: [
+        "F0401-HTTP management SSR, offline class creation and recipient-bound single-use invitation",
+        "F0401-HTTP explicit acceptance under second SSO identity, class/teacher SSR and immediate revocation without token resurrection",
+        "F0401-HTTP membership and single enrollment persist after SQL reopen; no token in listing or SQL code in client",
         "SSR home",
         "anonymous SSR redirect",
         "fixture login with CSRF",

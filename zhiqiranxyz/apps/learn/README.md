@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；授课、实际媒体和正式教材仍未开放。
+L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；F04-01已补班级/职责/邀请管理；课次与材料发放、实际媒体和正式教材仍未开放。
 
 在本目录执行：
 
@@ -14,6 +14,7 @@ node scripts/verify.mjs F --task L1-F02
 node scripts/verify.mjs F --task L1-F03-01
 node scripts/verify.mjs F --task L1-F03-02
 node scripts/verify.mjs F --task L1-F03
+node scripts/verify.mjs F --task L1-F04-01
 ```
 
 dev/start绑定127.0.0.1:3020，smoke临时启动/关闭服务并清理数据库。F启动器白名单继承环境、剔除真实云/认证凭据，预载远端TCP/fetch、DNS与UDP拒绝，localhost固定为回环地址；本机IPC保留给工具链。Vite/Vitest关闭.env读取，Nitro以dotenv:false创建。此为受控进程保护，不冒充真实容器网络/转换器隔离验收。
@@ -57,4 +58,11 @@ F03-03增加章节编排面板：添加/组合已有课节或分组、改名/编
 
 当前课程页为`/learn/courses/:subjectId?context=<JSON>`与固定教师`/teach/courses/:subjectId`，同源API沿用/api/learner或teacher/courses。班级context包含kind=cohort、本人enrollmentId/classId/teachingSessionId，最终由SQL重新核验。SSR/DTO仅读同一当前快照与可用性，private/no-store；stable节点/块锚点不随改名/排序改变。旧节点请求nodeId不存在则404，历史参数version/candidateId/digest/asOf/rollback拒绝；API If-Match过期409/CONTENT_CHANGED并引导重读，无历史目录或内容回退操作。两班/获准结课同一内容更新，归档不延权。
 
-005在原AccessService后检查派生来源/使用条件和传递图：旧PDF/含它的ZIP即使自身字节没变也会因源变更停止交付；hidden/未发放/教师源不能借合法外壳泄漏。源A→B→A不复活失效标记，只有受信管理/未来作业端显式新generation及独立新批准才能恢复；Web无登记代数、写依赖或调用base授权函数权限。固定PDF/ZIP只是协议夹具，不是实际转换器输出，清单须由可信生产者完整登记；F05/F06接真实生成、原件预览与文件/媒体交付。整包F03回执见[03及整包复核](../../docs/execution/learn/L1-F03-03/attempt-01/review.md)，全部Gate仍NOT_RUN，下一项F04-01。
+005在原AccessService后检查派生来源/使用条件和传递图：旧PDF/含它的ZIP即使自身字节没变也会因源变更停止交付；hidden/未发放/教师源不能借合法外壳泄漏。源A→B→A不复活失效标记，只有受信管理/未来作业端显式新generation及独立新批准才能恢复；Web无登记代数、写依赖或调用base授权函数权限。固定PDF/ZIP只是协议夹具，不是实际转换器输出，清单须由可信生产者完整登记；F05/F06接真实生成、原件预览与文件/媒体交付。整包F03回执见[03及整包复核](../../docs/execution/learn/L1-F03-03/attempt-01/review.md)，全部Gate仍NOT_RUN，下一项已推进为F04-02，01证据见下。
+
+
+F04-01：`/manage/classes`管理班级、成员邀请、授课教师、课程职责、结课与期限；`/workspace/classes`与`/workspace/teaching`列本人有效学习/授课班级。先由独立DB管理身份为已有账号配置learn_people_admins本科目及期限；中央isAdmin或编辑/教师不自动获得管理权。初次新增账号通过收件userId绑定邀请、由已核实SSO身份确认，不注册中央账号、不发送邮件。
+
+邀请链接仅创建时展示一次，持久层存摘要；复制后自行交付，过期/撤销不可用。重复接受幂等且不恢复撤销权益。所有修改携带expectedRevision；409时刷新确认，503为可重试数据库错误，请先重新查询再判断是否重试。成员/教师期限不能超过班级或相应教师职责期限；归档默认不续权，自学不加入班级。管理/邀请/师生班级SSR均无缓存，恢复页面重验身份。确认空库独立初始化新增006，permissions只授具名函数；生产启动和Flow不自动建表。
+
+精确F集合仅登记L1-F04-01，143测试/22组本地HTTP已通过。整个L1-F04和02/03尚未实现，runner拒绝提前签发。www未引用新增people子路径，本轮未重跑www。见[验收与风险](../../docs/execution/learn/L1-F04-01/attempt-01/review.md)，下一项L1-F04-02，全部Gate NOT_RUN。

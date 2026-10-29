@@ -1,0 +1,10 @@
+{
+  "result": "FAIL",
+  "stage": "F",
+  "task": "L1-F04-01",
+  "command": "node zhiqiranxyz/apps/learn/scripts/run.mjs test",
+  "exit": 1,
+  "detail": "141/143 passed; new AccessService fixtures incorrectly used binding IDs as content resource IDs; corrected student/handout/stage IDs, retaining denied cases.",
+  "rawSHA256": "59fa61f668d57ad04b1d94c8a0879ff6c4f851853a0fcfa4c71b020c88ba356c",
+  "supersededBy": "../runner/receipt.json"
+}

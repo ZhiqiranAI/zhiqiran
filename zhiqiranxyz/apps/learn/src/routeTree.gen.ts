@@ -16,10 +16,18 @@ import { Route as ApiWorkspaceRouteImport } from './routes/api.workspace'
 import { Route as AuthFixtureLoginRouteImport } from './routes/auth.fixture-login'
 import { Route as AuthFrontchannelLogoutRouteImport } from './routes/auth.frontchannel-logout'
 import { Route as AuthLoginRouteImport } from './routes/auth.login'
+import { Route as InvitationsTokenRouteImport } from './routes/invitations.$token'
+import { Route as ManageClassesRouteImport } from './routes/manage.classes'
 import { Route as ManageCoursesRouteImport } from './routes/manage.courses'
+import { Route as WorkspaceClassesRouteImport } from './routes/workspace_.classes'
+import { Route as WorkspaceTeachingRouteImport } from './routes/workspace_.teaching'
 import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
 import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiInvitationsTokenRouteImport } from './routes/api.invitations.$token'
+import { Route as ApiLearnerClassesRouteImport } from './routes/api.learner.classes'
+import { Route as ApiManageClassesRouteImport } from './routes/api.manage.classes'
 import { Route as ApiManageCoursesRouteImport } from './routes/api.manage.courses'
+import { Route as ApiTeacherClassesRouteImport } from './routes/api.teacher.classes'
 import { Route as LearnCoursesSubjectIdRouteImport } from './routes/learn.courses.$subjectId'
 import { Route as TeachCoursesSubjectIdRouteImport } from './routes/teach.courses.$subjectId'
 import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
@@ -63,9 +71,29 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InvitationsTokenRoute = InvitationsTokenRouteImport.update({
+  id: '/invitations/$token',
+  path: '/invitations/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManageClassesRoute = ManageClassesRouteImport.update({
+  id: '/manage/classes',
+  path: '/manage/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ManageCoursesRoute = ManageCoursesRouteImport.update({
   id: '/manage/courses',
   path: '/manage/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkspaceClassesRoute = WorkspaceClassesRouteImport.update({
+  id: '/workspace_/classes',
+  path: '/workspace/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkspaceTeachingRoute = WorkspaceTeachingRouteImport.update({
+  id: '/workspace_/teaching',
+  path: '/workspace/teaching',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
@@ -78,9 +106,29 @@ const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
   path: '/api/auth/session',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiInvitationsTokenRoute = ApiInvitationsTokenRouteImport.update({
+  id: '/api/invitations/$token',
+  path: '/api/invitations/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLearnerClassesRoute = ApiLearnerClassesRouteImport.update({
+  id: '/api/learner/classes',
+  path: '/api/learner/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiManageClassesRoute = ApiManageClassesRouteImport.update({
+  id: '/api/manage/classes',
+  path: '/api/manage/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiManageCoursesRoute = ApiManageCoursesRouteImport.update({
   id: '/api/manage/courses',
   path: '/api/manage/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTeacherClassesRoute = ApiTeacherClassesRouteImport.update({
+  id: '/api/teacher/classes',
+  path: '/api/teacher/classes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnCoursesSubjectIdRoute = LearnCoursesSubjectIdRouteImport.update({
@@ -132,10 +180,18 @@ export interface FileRoutesByFullPath {
   '/auth/fixture-login': typeof AuthFixtureLoginRoute
   '/auth/frontchannel-logout': typeof AuthFrontchannelLogoutRoute
   '/auth/login': typeof AuthLoginRoute
+  '/invitations/$token': typeof InvitationsTokenRoute
+  '/manage/classes': typeof ManageClassesRoute
   '/manage/courses': typeof ManageCoursesRoute
+  '/workspace/classes': typeof WorkspaceClassesRoute
+  '/workspace/teaching': typeof WorkspaceTeachingRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/invitations/$token': typeof ApiInvitationsTokenRoute
+  '/api/learner/classes': typeof ApiLearnerClassesRoute
+  '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/api/teacher/classes': typeof ApiTeacherClassesRoute
   '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
   '/teach/courses/$subjectId': typeof TeachCoursesSubjectIdRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
@@ -152,10 +208,18 @@ export interface FileRoutesByTo {
   '/auth/fixture-login': typeof AuthFixtureLoginRoute
   '/auth/frontchannel-logout': typeof AuthFrontchannelLogoutRoute
   '/auth/login': typeof AuthLoginRoute
+  '/invitations/$token': typeof InvitationsTokenRoute
+  '/manage/classes': typeof ManageClassesRoute
   '/manage/courses': typeof ManageCoursesRoute
+  '/workspace/classes': typeof WorkspaceClassesRoute
+  '/workspace/teaching': typeof WorkspaceTeachingRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/invitations/$token': typeof ApiInvitationsTokenRoute
+  '/api/learner/classes': typeof ApiLearnerClassesRoute
+  '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/api/teacher/classes': typeof ApiTeacherClassesRoute
   '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
   '/teach/courses/$subjectId': typeof TeachCoursesSubjectIdRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
@@ -173,10 +237,18 @@ export interface FileRoutesById {
   '/auth/fixture-login': typeof AuthFixtureLoginRoute
   '/auth/frontchannel-logout': typeof AuthFrontchannelLogoutRoute
   '/auth/login': typeof AuthLoginRoute
+  '/invitations/$token': typeof InvitationsTokenRoute
+  '/manage/classes': typeof ManageClassesRoute
   '/manage/courses': typeof ManageCoursesRoute
+  '/workspace_/classes': typeof WorkspaceClassesRoute
+  '/workspace_/teaching': typeof WorkspaceTeachingRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
   '/api/auth/session': typeof ApiAuthSessionRoute
+  '/api/invitations/$token': typeof ApiInvitationsTokenRoute
+  '/api/learner/classes': typeof ApiLearnerClassesRoute
+  '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/api/teacher/classes': typeof ApiTeacherClassesRoute
   '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
   '/teach/courses/$subjectId': typeof TeachCoursesSubjectIdRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRoute
@@ -195,10 +267,18 @@ export interface FileRouteTypes {
     | '/auth/fixture-login'
     | '/auth/frontchannel-logout'
     | '/auth/login'
+    | '/invitations/$token'
+    | '/manage/classes'
     | '/manage/courses'
+    | '/workspace/classes'
+    | '/workspace/teaching'
     | '/api/auth/logout'
     | '/api/auth/session'
+    | '/api/invitations/$token'
+    | '/api/learner/classes'
+    | '/api/manage/classes'
     | '/api/manage/courses'
+    | '/api/teacher/classes'
     | '/learn/courses/$subjectId'
     | '/teach/courses/$subjectId'
     | '/api/learner/courses/$subjectId'
@@ -215,10 +295,18 @@ export interface FileRouteTypes {
     | '/auth/fixture-login'
     | '/auth/frontchannel-logout'
     | '/auth/login'
+    | '/invitations/$token'
+    | '/manage/classes'
     | '/manage/courses'
+    | '/workspace/classes'
+    | '/workspace/teaching'
     | '/api/auth/logout'
     | '/api/auth/session'
+    | '/api/invitations/$token'
+    | '/api/learner/classes'
+    | '/api/manage/classes'
     | '/api/manage/courses'
+    | '/api/teacher/classes'
     | '/learn/courses/$subjectId'
     | '/teach/courses/$subjectId'
     | '/api/learner/courses/$subjectId'
@@ -235,10 +323,18 @@ export interface FileRouteTypes {
     | '/auth/fixture-login'
     | '/auth/frontchannel-logout'
     | '/auth/login'
+    | '/invitations/$token'
+    | '/manage/classes'
     | '/manage/courses'
+    | '/workspace_/classes'
+    | '/workspace_/teaching'
     | '/api/auth/logout'
     | '/api/auth/session'
+    | '/api/invitations/$token'
+    | '/api/learner/classes'
+    | '/api/manage/classes'
     | '/api/manage/courses'
+    | '/api/teacher/classes'
     | '/learn/courses/$subjectId'
     | '/teach/courses/$subjectId'
     | '/api/learner/courses/$subjectId'
@@ -256,10 +352,18 @@ export interface RootRouteChildren {
   AuthFixtureLoginRoute: typeof AuthFixtureLoginRoute
   AuthFrontchannelLogoutRoute: typeof AuthFrontchannelLogoutRoute
   AuthLoginRoute: typeof AuthLoginRoute
+  InvitationsTokenRoute: typeof InvitationsTokenRoute
+  ManageClassesRoute: typeof ManageClassesRoute
   ManageCoursesRoute: typeof ManageCoursesRoute
+  WorkspaceClassesRoute: typeof WorkspaceClassesRoute
+  WorkspaceTeachingRoute: typeof WorkspaceTeachingRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
   ApiAuthSessionRoute: typeof ApiAuthSessionRoute
+  ApiInvitationsTokenRoute: typeof ApiInvitationsTokenRoute
+  ApiLearnerClassesRoute: typeof ApiLearnerClassesRoute
+  ApiManageClassesRoute: typeof ApiManageClassesRoute
   ApiManageCoursesRoute: typeof ApiManageCoursesRouteWithChildren
+  ApiTeacherClassesRoute: typeof ApiTeacherClassesRoute
   LearnCoursesSubjectIdRoute: typeof LearnCoursesSubjectIdRoute
   TeachCoursesSubjectIdRoute: typeof TeachCoursesSubjectIdRoute
   ApiLearnerCoursesSubjectIdRoute: typeof ApiLearnerCoursesSubjectIdRoute
@@ -317,11 +421,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/invitations/$token': {
+      id: '/invitations/$token'
+      path: '/invitations/$token'
+      fullPath: '/invitations/$token'
+      preLoaderRoute: typeof InvitationsTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manage/classes': {
+      id: '/manage/classes'
+      path: '/manage/classes'
+      fullPath: '/manage/classes'
+      preLoaderRoute: typeof ManageClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/manage/courses': {
       id: '/manage/courses'
       path: '/manage/courses'
       fullPath: '/manage/courses'
       preLoaderRoute: typeof ManageCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workspace_/classes': {
+      id: '/workspace_/classes'
+      path: '/workspace/classes'
+      fullPath: '/workspace/classes'
+      preLoaderRoute: typeof WorkspaceClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workspace_/teaching': {
+      id: '/workspace_/teaching'
+      path: '/workspace/teaching'
+      fullPath: '/workspace/teaching'
+      preLoaderRoute: typeof WorkspaceTeachingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/auth/logout': {
@@ -338,11 +470,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSessionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/invitations/$token': {
+      id: '/api/invitations/$token'
+      path: '/api/invitations/$token'
+      fullPath: '/api/invitations/$token'
+      preLoaderRoute: typeof ApiInvitationsTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/classes': {
+      id: '/api/learner/classes'
+      path: '/api/learner/classes'
+      fullPath: '/api/learner/classes'
+      preLoaderRoute: typeof ApiLearnerClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/manage/classes': {
+      id: '/api/manage/classes'
+      path: '/api/manage/classes'
+      fullPath: '/api/manage/classes'
+      preLoaderRoute: typeof ApiManageClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/manage/courses': {
       id: '/api/manage/courses'
       path: '/api/manage/courses'
       fullPath: '/api/manage/courses'
       preLoaderRoute: typeof ApiManageCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/teacher/classes': {
+      id: '/api/teacher/classes'
+      path: '/api/teacher/classes'
+      fullPath: '/api/teacher/classes'
+      preLoaderRoute: typeof ApiTeacherClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/courses/$subjectId': {
@@ -434,10 +594,18 @@ const rootRouteChildren: RootRouteChildren = {
   AuthFixtureLoginRoute: AuthFixtureLoginRoute,
   AuthFrontchannelLogoutRoute: AuthFrontchannelLogoutRoute,
   AuthLoginRoute: AuthLoginRoute,
+  InvitationsTokenRoute: InvitationsTokenRoute,
+  ManageClassesRoute: ManageClassesRoute,
   ManageCoursesRoute: ManageCoursesRoute,
+  WorkspaceClassesRoute: WorkspaceClassesRoute,
+  WorkspaceTeachingRoute: WorkspaceTeachingRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthSessionRoute: ApiAuthSessionRoute,
+  ApiInvitationsTokenRoute: ApiInvitationsTokenRoute,
+  ApiLearnerClassesRoute: ApiLearnerClassesRoute,
+  ApiManageClassesRoute: ApiManageClassesRoute,
   ApiManageCoursesRoute: ApiManageCoursesRouteWithChildren,
+  ApiTeacherClassesRoute: ApiTeacherClassesRoute,
   LearnCoursesSubjectIdRoute: LearnCoursesSubjectIdRoute,
   TeachCoursesSubjectIdRoute: TeachCoursesSubjectIdRoute,
   ApiLearnerCoursesSubjectIdRoute: ApiLearnerCoursesSubjectIdRoute,

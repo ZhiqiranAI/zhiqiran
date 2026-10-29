@@ -228,8 +228,15 @@ describe("same-origin route handlers", () => {
     expect(body.data.user.userId).toBe("fixture-learner");
     expect(body.data).not.toHaveProperty("role");
     expect(
-      body.data.entries.every((e: { state: string }) => e.state === "尚未开放"),
+      body.data.entries
+        .filter((e: { href?: string }) => !e.href)
+        .every((e: { state: string }) => e.state === "尚未开放"),
     ).toBe(true);
+    expect(
+      body.data.entries.some(
+        (e: { href?: string }) => e.href === "/manage/classes",
+      ),
+    ).toBe(false);
     const bad = await runtime.api(
       new Request(config.origin + "/api/auth/logout", {
         method: "POST",
