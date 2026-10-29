@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "task": "L1-F02",
+  "stage": "F",
+  "sha": "dd7e6b14457ef506641e2bf4bb390e76472a1785",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "assertions": [
+    "F0201-SSR",
+    "F0201-AUTH",
+    "F0201-API",
+    "F0201-BOUNDARY",
+    "F0201-CLIENT",
+    "F0201-LOCK",
+    "F0202-SQL",
+    "F0202-TX",
+    "F0202-ACCESS",
+    "F0202-RDS-ERROR",
+    "F0202-STS",
+    "F0202-OBJECT",
+    "F0202-JOB",
+    "F0202-BOUNDARY",
+    "F0203-RUNNER",
+    "F0203-MODE",
+    "F0203-COLLECTION",
+    "F0203-DEPLOY",
+    "F0203-PERSISTENCE"
+  ],
+  "adapterMode": "fixture",
+  "node": "v24.12.0",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L1-F02/2026-10-29T08-56-34.044Z-08b33512-c3d5-4bff-93f2-ed8b218cc1fa/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 67,
+  "suiteDigest": "c6cd2f58a542cd5497ff9ff41173b836d3fca9b6f9a70c1841af2ac4fdf3cb19",
+  "releaseScope": "L1-learn-foundation",
+  "sourceDigest": "26ca389b094ae3ed0c16ba469eaf276c5e2c58af4fb21418c9dd7137b2c136c0",
+  "deployment": {
+    "result": "PASS_STATIC_ONLY",
+    "flowEnabled": false,
+    "unit": "learn-web",
+    "imageBuilt": false,
+    "cloudCalls": 0
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

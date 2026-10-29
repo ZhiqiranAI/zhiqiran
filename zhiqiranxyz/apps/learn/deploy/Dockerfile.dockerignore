@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/.env*
+**/.artifacts
+**/.output
+**/.turbo
+**/dist
+**/coverage
+**/*.pem
+**/*.key
+**/*.log
+**/.DS_Store
+**/docs
+**/课程内容
+**/.uploads

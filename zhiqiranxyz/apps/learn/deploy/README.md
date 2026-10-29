@@ -1,0 +1,34 @@
+# 阶段runner与部署静态契约
+
+F02-03建立learn Web的本地运行和验证基础，未构建镜像、未创建Flow/ACR/SAE配置，也没有连接真实云。Dockerfile只通过静态检查；Flow文件是关闭的、可审查的步骤契约，含显式未配置占位符，不是可以直接导入云效的原生流水线。F08继续变更范围/多单元镜像清单、真实Flow映射和兼容回滚，I01才实际接入。Worker/转换器的领域执行与镜像由F05/F08接续；本任务不伪造这些服务的部署入口。
+
+## 命令与收集
+
+在apps/learn内执行：
+
+| 命令 | 当前行为 |
+| --- | --- |
+| `node scripts/verify.mjs F --task L1-F02` | 完整F02回归：部署静态检查→类型→Node/jsdom功能集→构建→本机HTTP；可选择F02-01/02/03但仍回归本包全部切片 |
+| `node scripts/verify.mjs I --task L1-I01 --admission <file>` | 显式real、干净候选、GF/前期发布等准入、配置与I目录断言；当前未注册真实I用例，非零退出 |
+| `node scripts/verify.mjs P --task L1-P01 --admission <file>` | 显式real、GI和冻结镜像/配置/环境、P目录断言；当前未注册P用例，非零退出 |
+| `node scripts/verify.mjs RELEASE --phase L1 --admission <file>` | GP和候选检查框架，尚无RELEASE检查集合，非零退出；不执行部署 |
+| `node scripts/verify.mjs I --task L1-I01 --admission <file> --validate-only` | 仅构建前准入检查，仍要求实际注册的非空阶段集合；不作为I通过。I01此时可无新镜像digest，真正I执行时必须已固定镜像 |
+| `node scripts/deployment-check.mjs` | 检查关闭的Flow契约、步骤/模式/镜像tag、Docker入口与上下文排除；输出PASS_STATIC_ONLY |
+| `node scripts/run.mjs check/test/build/start/dev/test:smoke` | F模式白名单环境和出站拒绝；start/dev接入本地持久fixture，smoke临时创建并清理数据目录 |
+| `node scripts/production.mjs` | 不经F启动器；显式real并校验配置后才导入SSR；无云探测或DDL |
+
+package.json提供verify:f/i/p、release:check、check:deployment、start:production及test:e2e/bundle/db:local入口。内容/作业执行、真实db/storage、tools/coach及PRD业务脚本仍随相应功能任务登记，不使用空命令或静默跳过冒充已实现。
+
+F同时收集src与tests，I/P目录及命名后缀明确排除。收集测试实际放置会在加载时失败的I/P模块，执行Vitest list确认它们没有加载，并确认src与tests用例被发现。runner核验JSON中的总数、成功数、required files及全部F源测试，空/失败/skip/todo/遗漏均失败。I只允许tests/integration，P只允许tests/performance，阶段文件必须在scripts/stage-policy.mjs登记；目前空注册表示未实现，不能通过。未来套件可显式设置timeoutMs，不从默认test调用性能。
+
+每次执行在`.artifacts/verify/<task>/<attempt>/`记录代码SHA/dirty、模式、Node、锁/源/集合摘要、断言ID、命令/退出码、测试JSON和日志，失败保留FAIL。sourceDigest覆盖src/tests/scripts/db/deploy的实际文件，排除Markdown和生成路由排序；文档和构建产物另在执行回执记录指纹。F结果是PASS_F_CONTROLLED，gateResult仍NOT_RUN，不自动推进实施计划或签发Gate。
+
+## 准入JSON与模式
+
+I/P/RELEASE的本地准入文件version=1，包含task、stage、candidateSha、environmentDigest、configDigest、releaseScope、imageDigest及receipts。每个前置回执项记录result、sha、evidence相对文件路径、evidenceDigest（文件SHA-256）；CLI实际读取该JSON证据，核验id/result/sha及摘要。Gate必须PASS，工作包须DONE；不接受仅内嵌PASS字符串、缺文件或陈旧候选。
+
+GF冻结源码，不要求F拥有真实环境/镜像。I01的validate-only可用于镜像构建前检查；实际I必须有sha256镜像digest。I02的I01、P的GI/P01及RELEASE的GP须与当前候选/环境/镜像/配置一致；L2/L3还核对前期RELEASE的真实SHA已被当前候选包含。准入JSON只承载已审阅证据，创建文件本身不构成用户授权或阶段批准。当前所有Gate均NOT_RUN，没有可用于真实执行的准入文件。
+
+生产入口拒绝缺失模式、fixture、本地fixture目录/标记、NODE_OPTIONS、DIRECT_DATABASE_URL、非HTTPS Origin、不足的CSRF密钥和不完整RDS/TLS配置；Web使用独立运行角色。验证本身不读取CA内容、不连接数据库/SSO。数据库角色是否非owner/非超级用户、实际TLS/网络及SAE身份由I验证，不能仅凭用户名通过配置检查推断。
+
+Docker使用Node22构建/运行、根锁及非root用户，只复制Nitro产物和生产入口；真实环境文件、私钥、受限教材、构建/测试目录不进入上下文或运行层。当前基础镜像标签尚未冻结digest，实际Node22/镜像构建与扫描、Flow原生配置及候选digest/目标验证留F08/I01，不以静态文字检查证明镜像可部署。新增GitHub workflow只执行fixture checks，无发布身份/动作；未推送，因此远端CI尚未运行。

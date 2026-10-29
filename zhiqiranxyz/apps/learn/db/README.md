@@ -1,6 +1,6 @@
 # learn公共SQL与端口边界
 
-L1-F02-02提供空库初始化`initialization/001-foundation.sql`和独立管理步骤`initialization/permissions.sql`。它们不是迁移历史，也不包含演示seed、自动建库或自动创建角色。应用启动、Web请求、build及Push均不执行DDL。F测试只在本地PGlite新库执行SQL；真实RDS的执行身份、现有数据、网络和配置由I01验证。
+L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql和独立管理步骤initialization/permissions.sql，按此顺序显式执行，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
 
 初始化包含课程/开课安排、可空班级权益、班级/课次、当前内容与资料使用条件、审批/发放nonce、对象登记、个人目标及作业公共模型。self_paced_online必须无class_id；offline_cohort必须关联同课程/开课安排与成员；personal没有课程或班级必填。NULL安全的活动自学唯一约束不允许借NULL重复授权。
 
@@ -13,3 +13,5 @@ L1-F02-02提供空库初始化`initialization/001-foundation.sql`和独立管理
 持久作业使用受限actor/固定surface、资源/用途/context、源摘要和最长900秒（且不超过认证会话）的委托，不保存Cookie。最多3次领取、租约最长300秒，过期重领增加generation；旧worker/代数、过期租约、取消、停用、撤权和来源变化不能读取或提交。内部readInput只返回当前租约的确切来源；真实Worker对象权限/临时凭据范围仍须I01/I02验证。完成必须指向已登记ready且哈希/所有权正确、源依赖一致的产物，与成功状态和审计同事务提交。常驻执行、转换/产物登记及HTTP入口由后续业务任务实现；本任务不伪造转换结果。
 
 以上SQL只拥有`learn_*`；`tool_*`和`xyz_ai_*`不在此初始化。L1发布后新增领域表时，按技术方案准备兼容且可重复执行的前向SQL，不重跑001、不清库、不创建迁移历史表。本机测试不证明真实RDS并发/池连接隔离、生产RLS部署或时限/恢复指标，这些分别移交I和P。
+
+F02-03工作台函数仅返回本人有效权益和个人目标数量，固定learner入口、同事务身份/快照及停用账号拒绝。该查询由正式SSR/API调用；本地HTTP测试关闭服务、变更本地持久目录后重开并重新登录，验证数量变化和跨用户隔离。它不提前实现L2个人目标编辑或课程页面。

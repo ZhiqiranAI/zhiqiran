@@ -1,0 +1,50 @@
+// Loaded only by the F launcher. Never copied into a production runtime image.
+import { readFile, mkdir } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+if (
+  process.env.LEARN_ADAPTER_MODE !== "fixture" ||
+  process.env.LEARN_LOCAL_FIXTURE !== "1"
+)
+  throw new Error("FIXTURE_BOOTSTRAP_REFUSED");
+const app = fileURLToPath(new URL("../", import.meta.url));
+let store;
+globalThis.__learnFixtureDriver = async () => {
+  store ??= (async () => {
+    const { PGlite } = await import("@electric-sql/pglite");
+    const folder =
+      process.env.LEARN_FIXTURE_DIRECTORY ??
+      path.join(app, ".artifacts/development-db");
+    await mkdir(folder, { recursive: true });
+    const pg = new PGlite(folder);
+    await pg.waitReady;
+    if (
+      !(await pg.query("SELECT to_regclass('public.learn_accounts') AS name"))
+        .rows[0].name
+    ) {
+      await pg.exec(
+        await readFile(
+          new URL("../db/initialization/001-foundation.sql", import.meta.url),
+          "utf8",
+        ),
+      );
+      await pg.exec(
+        await readFile(new URL("./fixture-seed.sql", import.meta.url), "utf8"),
+      );
+    }
+    await pg.exec(
+      await readFile(
+        new URL("../db/initialization/002-workspace.sql", import.meta.url),
+        "utf8",
+      ),
+    );
+    const close = async () => {
+      await pg.close();
+      process.exit(0);
+    };
+    process.once("SIGTERM", close);
+    process.once("SIGINT", close);
+    return { transaction: (work) => pg.transaction((tx) => work(tx)) };
+  })();
+  return store;
+};

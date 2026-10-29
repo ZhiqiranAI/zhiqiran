@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, beforeAll, afterAll } from "vitest";
+import { fixture } from "./platform-fixture";
 import {
   AuthError,
   checkWrite,
@@ -11,6 +12,16 @@ import {
 } from "../src/server/auth.server";
 import { createRuntime } from "../src/server/runtime.server";
 const config = readConfig({});
+let database: Awaited<ReturnType<typeof fixture>>;
+beforeAll(async () => {
+  database = await fixture();
+  await database.pg.exec(
+    "INSERT INTO learn_accounts VALUES('fixture-learner',true)",
+  );
+}, 20000);
+afterAll(async () => {
+  await database?.pg.close();
+});
 const req = (path = "/api/workspace", token = "") =>
   new Request(config.origin + path, {
     headers: token ? { cookie: `zr_xyz_session=${token}` } : {},
@@ -190,7 +201,12 @@ describe("controlled central authentication protocol", () => {
 
 describe("same-origin route handlers", () => {
   it("protects direct API calls; login roundtrip, logout and revocation change the next read", async () => {
-    const runtime = createRuntime();
+    const runtime = createRuntime(
+      config,
+      createFixtureAuthority(),
+      fetch,
+      async () => database.db,
+    );
     expect((await runtime.api(req())).status).toBe(401);
     const login = await runtime.api(req("/auth/fixture-login"));
     const html = await login.text();

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "enabled": false,
+  "unit": "learn-web",
+  "mode": "real",
+  "buildMode": "fixture",
+  "autoDDL": false,
+  "source": { "provider": "GitHub", "branch": "main" },
+  "imageTag": "${GIT_SHA}-${FLOW_RUN_ID}",
+  "promoteBy": "digest",
+  "runtimeEnvironment": [
+    "NODE_ENV=production",
+    "LEARN_ADAPTER_MODE=real",
+    "DB_PROVIDER=aliyun_pg",
+    "DB_SSL_MODE=verify-full"
+  ],
+  "steps": [
+    {
+      "id": "verify-f",
+      "command": "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F02"
+    },
+    {
+      "id": "admission-i",
+      "command": "node scripts/verify.mjs I --task L1-I01 --admission <reviewed-admission.json> --validate-only"
+    },
+    {
+      "id": "build-image",
+      "command": "docker build -f zhiqiranxyz/apps/learn/deploy/Dockerfile -t <private-repository>:${GIT_SHA}-${FLOW_RUN_ID} ."
+    },
+    {
+      "id": "record-digest",
+      "command": "<Flow records and verifies registry digest and approved candidate manifest>"
+    },
+    {
+      "id": "deploy-isolated",
+      "command": "<Flow deploys the approved digest to the registered isolated SAE target>"
+    },
+    {
+      "id": "verify-i",
+      "command": "node scripts/verify.mjs I --task L1-I01 --admission <reviewed-admission.json>"
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+import { spawnSync, execFileSync } from "node:child_process";
+import {
+  readFileSync,
+  writeFileSync,
+  mkdirSync,
+  readdirSync,
+  existsSync,
+} from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+import { randomUUID } from "node:crypto";
+import {
+  selectSuite,
+  requireMode,
+  validateAdmission,
+  validateTestReport,
+  digest,
+} from "./stage-policy.mjs";
+import { validateProduction } from "./production-policy.mjs";
+import { validateDeployment } from "./deployment-check.mjs";
+const app = fileURLToPath(new URL("../", import.meta.url));
+process.chdir(app);
+const stage = process.argv[2];
+const args = process.argv.slice(3).filter((x) => x !== "--");
+const options = {};
+let output;
+try {
+  for (let i = 0; i < args.length; i++) {
+    const key = args[i];
+    if (key === "--validate-only") {
+      options[key] = true;
+      continue;
+    }
+    if (
+      !["--task", "--phase", "--admission"].includes(key) ||
+      !args[i + 1] ||
+      options[key]
+    )
+      throw new Error("UNKNOWN_OR_MISSING_ARGUMENT");
+    options[key] = args[++i];
+  }
+  if (!["F", "I", "P", "RELEASE"].includes(stage))
+    throw new Error("UNKNOWN_STAGE");
+  const task =
+    stage === "RELEASE" ? `${options["--phase"]}-RELEASE` : options["--task"];
+  if (stage === "RELEASE" ? !!options["--task"] : !!options["--phase"])
+    throw new Error("MIXED_TASK_SELECTOR");
+  if (
+    !(
+      stage === "RELEASE"
+        ? /^L[123]-RELEASE$/
+        : new RegExp(`^L[123]-${stage}\\d{2}(?:-0[123])?$`)
+    ).test(task ?? "")
+  )
+    throw new Error("UNKNOWN_TASK");
+  requireMode(stage, process.env);
+  const sha = execFileSync("git", ["rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim();
+  const dirty = !!execFileSync("git", ["status", "--porcelain"], {
+    encoding: "utf8",
+  }).trim();
+  if (stage !== "F") {
+    if (!options["--admission"]) throw new Error("MISSING_ADMISSION");
+    validateAdmission(
+      stage,
+      task,
+      JSON.parse(readFileSync(options["--admission"], "utf8")),
+      {
+        sha,
+        dirty,
+        prebuild: options["--validate-only"] === true,
+        checkEvidence: (id, gate) => {
+          try {
+            const file = path.resolve(
+              path.dirname(path.resolve(options["--admission"])),
+              gate.evidence,
+            );
+            const body = readFileSync(file);
+            const evidence = JSON.parse(body);
+            return (
+              gate.evidenceDigest === digest(body) &&
+              evidence.id === id &&
+              evidence.result === gate.result &&
+              evidence.sha === gate.sha
+            );
+          } catch {
+            return false;
+          }
+        },
+        isAncestor: (base, head) =>
+          typeof base === "string" &&
+          /^[a-f0-9]{40}$/.test(base) &&
+          spawnSync("git", ["merge-base", "--is-ancestor", base, head])
+            .status === 0,
+      },
+    );
+  } else if (
+    options["--admission"] ||
+    options["--validate-only"] ||
+    options["--phase"]
+  )
+    throw new Error("F_DISALLOWS_REAL_ADMISSION");
+  const suite = selectSuite(stage, task);
+  for (const file of suite.files)
+    if (!existsSync(path.join(app, file)))
+      throw new Error("MISSING_TEST_FILE:" + file);
+  if (stage !== "F") {
+    if (options["--validate-only"]) {
+      console.log(
+        JSON.stringify({ result: "ADMISSION_VALIDATED_NOT_RUN", task, stage }),
+      );
+      process.exit(0);
+    }
+    validateProduction(process.env);
+  }
+  output = path.join(
+    app,
+    ".artifacts/verify",
+    task,
+    new Date().toISOString().replaceAll(":", "-") + "-" + randomUUID(),
+  );
+  mkdirSync(output, { recursive: true });
+  const receipt = {
+    version: 1,
+    task,
+    stage,
+    sha,
+    dirty,
+    result: "FAIL",
+    assertions: suite.assertions,
+    adapterMode: stage === "F" ? "fixture" : "real",
+    node: process.version,
+    lockDigest: digest(readFileSync(path.join(app, "../../../pnpm-lock.yaml"))),
+    commands: [],
+    testCount: 0,
+    suiteDigest: digest(JSON.stringify(suite)),
+    releaseScope:
+      stage === "F"
+        ? "L1-learn-foundation"
+        : JSON.parse(readFileSync(options["--admission"], "utf8")).releaseScope,
+  };
+  function sourceFiles(dir) {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory()
+        ? sourceFiles(path.join(dir, e.name))
+        : [path.join(dir, e.name)],
+    );
+  }
+  const sourceRoots = ["src", "tests", "scripts", "db", "deploy"];
+  const sourceDigest = () =>
+    digest(
+      sourceRoots
+        .flatMap((dir) => sourceFiles(path.join(app, dir)))
+        .filter(
+          (file) => !file.endsWith("routeTree.gen.ts") && !file.endsWith(".md"),
+        )
+        .sort()
+        .map(
+          (file) => path.relative(app, file) + ":" + digest(readFileSync(file)),
+        )
+        .join("\n"),
+    );
+  receipt.sourceDigest = sourceDigest();
+  const save = () =>
+    writeFileSync(
+      path.join(output, "receipt.json"),
+      JSON.stringify(receipt, null, 2) + "\n",
+    );
+  function run(label, script, extra = []) {
+    const cmd = [script, ...extra];
+    const child = spawnSync(process.execPath, cmd, {
+      cwd: app,
+      env: process.env,
+      encoding: "utf8",
+      timeout: suite.timeoutMs ?? 180000,
+      maxBuffer: 16 * 1024 * 1024,
+    });
+    writeFileSync(
+      path.join(output, label + ".log"),
+      (child.stdout ?? "") + (child.stderr ?? ""),
+    );
+    process.stdout.write(child.stdout ?? "");
+    process.stderr.write(child.stderr ?? "");
+    receipt.commands.push({
+      label,
+      command: ["node", ...cmd],
+      exit: child.status,
+      signal: child.signal ?? null,
+    });
+    save();
+    if (child.error || child.status !== 0)
+      throw new Error("COMMAND_FAILED:" + label);
+  }
+  try {
+    if (stage === "F") {
+      receipt.deployment = validateDeployment();
+      run("check", "scripts/run.mjs", ["check"]);
+      run("test", "scripts/run.mjs", [
+        "test",
+        "--reporter=json",
+        "--outputFile=" + path.join(output, "vitest.json"),
+      ]);
+      function files(dir) {
+        return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+          e.isDirectory()
+            ? files(path.join(dir, e.name))
+            : [path.join(dir, e.name)],
+        );
+      }
+      const collected = ["src", "tests"]
+        .flatMap((dir) => files(path.join(app, dir)))
+        .map((f) => path.relative(app, f).replaceAll("\\", "/"))
+        .filter(
+          (f) =>
+            /\.test\.tsx?$/.test(f) &&
+            !/(?:integration|performance)(?:\/|\.test)/.test(f),
+        );
+      receipt.testCount = validateTestReport(
+        JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
+        [...new Set([...suite.files, ...collected])],
+      );
+      run("build", "scripts/run.mjs", ["build"]);
+      run("http", "scripts/run.mjs", ["test:smoke"]);
+      receipt.result = "PASS_F_CONTROLLED";
+      receipt.realCloudCalls = 0;
+      receipt.gateResult = "NOT_RUN";
+    } else {
+      // Real files must be explicitly registered under their stage directory.
+      // No placeholder suite can succeed, no F tests can substitute for I/P.
+      run("test", "scripts/real-tests.mjs", [
+        stage,
+        ...suite.files,
+        "--outputFile=" + path.join(output, "vitest.json"),
+      ]);
+      receipt.testCount = validateTestReport(
+        JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
+        suite.files,
+      );
+      receipt.result = "PASS_" + stage;
+    }
+    save();
+    console.log(
+      JSON.stringify({
+        result: receipt.result,
+        task,
+        receipt: path.relative(app, path.join(output, "receipt.json")),
+        testCount: receipt.testCount,
+      }),
+    );
+  } catch (error) {
+    receipt.failure = error.message;
+    save();
+    throw error;
+  }
+} catch (error) {
+  console.error(
+    JSON.stringify({
+      result: "FAIL_CLOSED",
+      stage,
+      code: error.message,
+      receiptDirectory: output ?? null,
+    }),
+  );
+  process.exitCode = 1;
+}

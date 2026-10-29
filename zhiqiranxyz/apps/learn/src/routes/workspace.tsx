@@ -20,7 +20,7 @@ export const Route = createFileRoute("/workspace")({
     if (!result.data) {
       if (result.error === "AUTH_REQUIRED")
         throw redirect({ href: "/auth/login?returnTo=%2Fworkspace" });
-      throw new Error("认证中心暂时不可用，请稍后重试");
+      throw new Error("工作台暂时不可用，请稍后重试");
     }
     return result.data;
   },

@@ -1,0 +1,254 @@
+import { it, expect } from "vitest";
+import { createRequire } from "node:module";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import {
+  mkdtempSync,
+  mkdirSync,
+  cpSync,
+  writeFileSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+const require = createRequire(import.meta.url);
+// JS launchers are also executed as real subprocesses below, not reimplemented.
+const load = (file: string) =>
+  import(
+    /* @vite-ignore */ new URL("../scripts/" + file, import.meta.url).href
+  );
+const app = fileURLToPath(new URL("../", import.meta.url));
+it("isolates F/I/P modes and rejects unknown, unimplemented or cross-stage assertions", async () => {
+  const p = await load("stage-policy.mjs");
+  expect(() => p.requireMode("F", { LEARN_ADAPTER_MODE: "real" })).toThrow();
+  for (const stage of ["I", "P"])
+    for (const env of [
+      {},
+      { LEARN_ADAPTER_MODE: "fixture" },
+      { LEARN_ADAPTER_MODE: "real", LEARN_LOCAL_FIXTURE: "1" },
+    ])
+      expect(() => p.requireMode(stage, env)).toThrow();
+  for (const [stage, task] of [
+    ["F", "unknown"],
+    ["F", "L1-F02-99"],
+    ["I", "L1-I01"],
+    ["P", "L1-P01"],
+  ])
+    expect(() => p.selectSuite(stage, task)).toThrow();
+  expect(p.selectSuite("F", "L1-F02-03").files).toContain(
+    "tests/runtime.test.ts",
+  );
+  expect(() =>
+    p.selectSuite("I", "L1-I01", {
+      I: { "L1-I01": { files: ["tests/auth.test.ts"], assertions: ["wrong"] } },
+    }),
+  ).toThrow("CROSS_STAGE_SUITE");
+});
+it("refuses empty, skipped, failed and uncollected files instead of passing a stage", async () => {
+  const { validateTestReport } = await load("stage-policy.mjs");
+  const report = {
+    success: true,
+    numTotalTests: 1,
+    numPassedTests: 1,
+    testResults: [
+      {
+        name: "/app/tests/a.test.ts",
+        assertionResults: [{ status: "passed" }],
+      },
+    ],
+  };
+  expect(validateTestReport(report, ["tests/a.test.ts"])).toBe(1);
+  for (const r of [
+    { ...report, numTotalTests: 0 },
+    { ...report, numPendingTests: 1 },
+    { ...report, success: false },
+    { ...report, testResults: [] },
+    {
+      ...report,
+      testResults: [
+        {
+          name: "/app/tests/a.test.ts",
+          assertionResults: [{ status: "skipped" }],
+        },
+      ],
+    },
+  ])
+    expect(() => validateTestReport(r, ["tests/a.test.ts"])).toThrow();
+});
+it("actually collects src/tests while excluding poisonous integration and performance modules in default F", () => {
+  const dirs = ["integration", "performance"];
+  const names = dirs.map((dir) =>
+    path.join(app, "tests", dir, "collection-probe.test.ts"),
+  );
+  try {
+    for (const file of names) {
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(
+        file,
+        "throw new Error('REAL_OR_PERFORMANCE_SUITE_MUST_NOT_LOAD_IN_F');",
+      );
+    }
+    const vitest = path.join(
+      path.dirname(require.resolve("vitest/package.json")),
+      "vitest.mjs",
+    );
+    const result = spawnSync(
+      process.execPath,
+      [vitest, "list", "--config", "vitest.config.ts", "--json"],
+      { cwd: app, encoding: "utf8", env: process.env },
+    );
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toContain("src/server/workspace.test.ts");
+    expect(result.stdout).toContain("tests/runtime.test.ts");
+    expect(result.stdout).not.toContain("collection-probe");
+  } finally {
+    for (const file of names) rmSync(file, { force: true });
+  }
+}, 20000);
+it("checks exact candidates, prerequisite evidence and P isolation without running real tests", async () => {
+  const p = await load("stage-policy.mjs");
+  const sha = "a".repeat(40),
+    imageDigest = "sha256:" + "b".repeat(64);
+  const receipt = {
+    version: 1,
+    task: "L1-I01",
+    stage: "I",
+    candidateSha: sha,
+    environmentDigest: "env",
+    configDigest: "cfg",
+    releaseScope: "L1",
+    imageDigest,
+    receipts: {
+      "L1-G-F": {
+        result: "PASS",
+        sha,
+        environmentDigest: "env",
+        configDigest: "cfg",
+        imageDigest,
+        evidence: "reviewed/gf.json",
+      },
+    },
+  };
+  const context = { sha, dirty: false, isAncestor: () => true };
+  expect(p.validateAdmission("I", "L1-I01", receipt, context)).toBe(receipt);
+  expect(() =>
+    p.validateAdmission("I", "L1-I01", receipt, {
+      ...context,
+      checkEvidence: () => false,
+    }),
+  ).toThrow("INVALID_ADMISSION_EVIDENCE");
+  expect(() =>
+    p.validateAdmission(
+      "I",
+      "L1-I01",
+      {
+        ...receipt,
+        imageDigest: undefined,
+        receipts: {
+          "L1-G-F": { result: "PASS", sha, evidence: "reviewed/gf.json" },
+        },
+      },
+      { ...context, prebuild: true },
+    ),
+  ).not.toThrow();
+  for (const r of [
+    { ...receipt, receipts: {} },
+    { ...receipt, candidateSha: "c".repeat(40) },
+    { ...receipt, imageDigest: "" },
+  ])
+    expect(() => p.validateAdmission("I", "L1-I01", r, context)).toThrow();
+  expect(() =>
+    p.validateAdmission("I", "L1-I01", receipt, { ...context, dirty: true }),
+  ).toThrow();
+  expect(() =>
+    p.validateAdmission(
+      "P",
+      "L1-P01",
+      { ...receipt, stage: "P", task: "L1-P01" },
+      context,
+    ),
+  ).toThrow("MISSING_ADMISSION_RECEIPT:L1-G-I");
+});
+it("fails CLI selection and production startup before importing SSR or opening any transport", async () => {
+  for (const args of [
+    ["scripts/verify.mjs", "F", "--task", "missing"],
+    ["scripts/verify.mjs", "I", "--task", "L1-I01"],
+    ["scripts/verify.mjs", "P", "--task", "L1-P01"],
+    ["scripts/run.mjs", "missing"],
+    ["scripts/production.mjs"],
+  ]) {
+    const result = spawnSync(process.execPath, args, {
+      cwd: app,
+      env: { ...process.env, LEARN_ADAPTER_MODE: "fixture" },
+      encoding: "utf8",
+    });
+    expect(result.status).not.toBe(0);
+  }
+  expect(require.resolve("vitest/package.json")).toBeTruthy();
+});
+it("validates a real production configuration locally and refuses unsafe overrides without probing services", async () => {
+  const { validateProduction } = await load("production-policy.mjs");
+  const config = {
+    LEARN_ADAPTER_MODE: "real",
+    LEARN_ORIGIN: "https://learn.example.test",
+    LEARN_AUTH_ORIGIN: "https://accounts.example.test",
+    LEARN_CSRF_SECRET: "s".repeat(32),
+    DB_PROVIDER: "aliyun_pg",
+    DB_SSL_MODE: "verify-full",
+    DB_SSL_CA_FILE: "/mounted/ca.pem",
+    DATABASE_URL:
+      "postgres://learn_runtime:fixture-password@rds.example.test/learn",
+  };
+  expect(() => validateProduction(config)).not.toThrow();
+  for (const patch of [
+    { LEARN_ADAPTER_MODE: "fixture" },
+    { LEARN_LOCAL_FIXTURE: "1" },
+    { NODE_OPTIONS: "--import=fixture" },
+    { DIRECT_DATABASE_URL: "admin" },
+    { DB_SSL_MODE: "disable" },
+    { LEARN_ORIGIN: "http://localhost" },
+    { DATABASE_URL: "postgres://postgres:pw@host/db" },
+  ])
+    expect(() => validateProduction({ ...config, ...patch })).toThrow();
+});
+it("rejects unsafe Docker/Flow mutations as a static check, with no image build or deployment", async () => {
+  const { validateDeployment } = await load("deployment-check.mjs");
+  expect(validateDeployment().result).toBe("PASS_STATIC_ONLY");
+  const folder = mkdtempSync(path.join(tmpdir(), "learn-deploy-"));
+  try {
+    cpSync(path.join(app, "deploy"), path.join(folder, "deploy"), {
+      recursive: true,
+    });
+    mkdirSync(path.join(folder, "scripts"));
+    for (const file of [
+      "production.mjs",
+      "production-policy.mjs",
+      "verify.mjs",
+    ])
+      writeFileSync(
+        path.join(folder, "scripts", file),
+        "// static path fixture",
+      );
+    const file = path.join(folder, "deploy/flow-contract.json");
+    const original = JSON.parse(readFileSync(file, "utf8"));
+    for (const patch of [
+      { enabled: true },
+      { mode: "fixture" },
+      { autoDDL: true },
+      { imageTag: "latest" },
+      { steps: [] },
+    ]) {
+      writeFileSync(file, JSON.stringify({ ...original, ...patch }));
+      expect(() => validateDeployment(folder)).toThrow();
+    }
+    writeFileSync(file, JSON.stringify(original));
+    writeFileSync(
+      path.join(folder, "deploy/Dockerfile"),
+      "FROM node:latest\nENV DATABASE_URL=secret",
+    );
+    expect(() => validateDeployment(folder)).toThrow();
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});

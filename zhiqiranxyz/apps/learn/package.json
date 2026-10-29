@@ -13,7 +13,16 @@
     "test": "node scripts/run.mjs test",
     "build": "node scripts/run.mjs build",
     "start": "node scripts/run.mjs start",
-    "test:smoke": "node scripts/run.mjs test:smoke"
+    "test:smoke": "node scripts/run.mjs test:smoke",
+    "start:production": "node scripts/production.mjs",
+    "verify:f": "node scripts/verify.mjs F",
+    "verify:i": "node scripts/verify.mjs I",
+    "verify:p": "node scripts/verify.mjs P",
+    "release:check": "node scripts/verify.mjs RELEASE",
+    "check:deployment": "node scripts/deployment-check.mjs",
+    "test:db:local": "node scripts/run.mjs test",
+    "test:e2e": "node scripts/run.mjs test:smoke",
+    "test:bundle": "node scripts/run.mjs test:smoke"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",

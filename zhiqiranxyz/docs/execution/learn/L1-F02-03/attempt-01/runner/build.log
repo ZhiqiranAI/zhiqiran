@@ -1,0 +1,66 @@
+vite v8.0.16 building client environment for production...
+[2K
+transforming...✓ 145 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/styles-hRtwchQf.css                     1.14 kB │ gzip:   0.63 kB
+.output/public/assets/auth.frontchannel-logout-DO7f8Pi3.js    0.45 kB │ gzip:   0.38 kB
+.output/public/assets/routes-DxRw4XQO.js                      0.66 kB │ gzip:   0.46 kB
+.output/public/assets/jsx-runtime-DGeXAQPT.js                 0.93 kB │ gzip:   0.55 kB
+.output/public/assets/workspace-CKa1Y35R.js                   1.81 kB │ gzip:   0.98 kB
+.output/public/assets/index-DtjqpOzl.js                     320.96 kB │ gzip: 102.12 kB
+
+✓ built in 119ms
+vite v8.0.16 building ssr environment for production...
+[2K
+transforming...✓ 221 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/styles-hRtwchQf.css                       1.14 kB │ gzip:  0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/start-D5Qwq5j9.js                         0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-DvHH38XD.js         0.32 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/auth.frontchannel-logout-DVVW0Eby.js      0.57 kB │ gzip:  0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-BQXxh0Lz.js                        0.91 kB │ gzip:  0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-C6ebGpkv.js    1.22 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-DeAMKXbF.js                     1.29 kB │ gzip:  0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-RivPQG2N.js                     1.36 kB │ gzip:  0.80 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-Ziq_wiqO.js                     2.84 kB │ gzip:  1.20 kB
+node_modules/.nitro/vite/services/ssr/assets/router-DA8sZhpX.js                        5.36 kB │ gzip:  1.54 kB
+node_modules/.nitro/vite/services/ssr/assets/runtime.server-DSHC9MM_.js               14.73 kB │ gzip:  4.83 kB
+node_modules/.nitro/vite/services/ssr/index.js                                       180.36 kB │ gzip: 44.96 kB
+node_modules/.nitro/vite/services/ssr/assets/database-CajDA8Vl.js                    193.96 kB │ gzip: 43.41 kB
+
+✓ built in 90ms
+
+[nitro] ◐ Building [Nitro] (preset: node-server, compatibility: 2026-10-29)
+[nitro] ✔ Generated public .output/public
+vite v8.0.16 building nitro environment for production...
+[2K
+transforming...✓ 165 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/start-D5Qwq5j9.mjs                       0.14 kB │ gzip:   0.13 kB
+.output/server/_ssr/empty-plugin-adapters-DvHH38XD.mjs       0.23 kB │ gzip:   0.17 kB
+.output/server/_ssr/auth.frontchannel-logout-DVVW0Eby.mjs    0.86 kB │ gzip:   0.54 kB
+.output/server/_ssr/workspace-DeAMKXbF.mjs                   1.13 kB │ gzip:   0.64 kB
+.output/server/_ssr/routes-BQXxh0Lz.mjs                      1.21 kB │ gzip:   0.64 kB
+.output/server/_ssr/workspace-RivPQG2N.mjs                   1.24 kB │ gzip:   0.77 kB
+.output/server/_chunks/ssr-renderer.mjs                      1.27 kB │ gzip:   0.61 kB
+.output/server/_tanstack-start-manifest_v-C6ebGpkv.mjs       1.28 kB │ gzip:   0.50 kB
+.output/server/_runtime.mjs                                  1.51 kB │ gzip:   0.71 kB
+.output/server/_libs/ufo.mjs                                 2.19 kB │ gzip:   0.71 kB
+.output/server/_ssr/workspace-Ziq_wiqO.mjs                   3.39 kB │ gzip:   1.30 kB
+.output/server/_libs/h3-rules.mjs                            4.39 kB │ gzip:   1.45 kB
+.output/server/_ssr/router-DA8sZhpX.mjs                      5.38 kB │ gzip:   1.54 kB
+.output/server/_libs/tanstack__history.mjs                  10.71 kB │ gzip:   3.13 kB
+.output/server/index.mjs                                    10.77 kB │ gzip:   3.54 kB
+.output/server/_ssr/runtime.server-DSHC9MM_.mjs             14.61 kB │ gzip:   4.84 kB
+.output/server/_libs/h3+rou3+srvx.mjs                       48.12 kB │ gzip:  12.96 kB
+.output/server/_ssr/ssr.mjs                                173.14 kB │ gzip:  44.12 kB
+.output/server/_ssr/database-CajDA8Vl.mjs                  190.67 kB │ gzip:  43.03 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs      688.35 kB │ gzip: 143.63 kB
+
+✓ built in 95ms
+ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview

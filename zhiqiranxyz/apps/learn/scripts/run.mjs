@@ -5,6 +5,10 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
+if (process.env.NODE_ENV === "production")
+  throw new Error(
+    "F_LAUNCHER_REFUSES_PRODUCTION: use start:production with explicit real mode",
+  );
 if ((process.env.LEARN_ADAPTER_MODE ?? "fixture") !== "fixture")
   throw new Error("This F-stage launcher only accepts fixture mode");
 const commands = {
@@ -48,6 +52,12 @@ Object.assign(env, {
   PORT: "3020",
   NODE_OPTIONS: `--import=${fileURLToPath(new URL("./fixture-guard.mjs", import.meta.url))}`,
 });
+if (["dev", "start", "test:smoke"].includes(name)) {
+  env.NODE_OPTIONS += ` --import=${fileURLToPath(new URL("./fixture-bootstrap.mjs", import.meta.url))}`;
+  env.LEARN_FIXTURE_DIRECTORY =
+    process.env.LEARN_FIXTURE_DIRECTORY ??
+    path.join(app, ".artifacts/development-db");
+}
 function run(command) {
   const [pkg, rel, ...args] = command;
   const file = pkg
@@ -59,6 +69,15 @@ function run(command) {
   });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
+}
+const extra = process.argv.slice(3).filter((x) => x !== "--");
+if (extra.length) {
+  if (
+    name !== "test" ||
+    extra.some((arg) => !/^--(?:reporter=json|outputFile=\/[^\n]+)$/.test(arg))
+  )
+    throw new Error("Unknown command arguments");
+  commands.test.push(...extra);
 }
 if (["check", "build", "test"].includes(name)) run(commands["generate-routes"]);
 run(commands[name]);

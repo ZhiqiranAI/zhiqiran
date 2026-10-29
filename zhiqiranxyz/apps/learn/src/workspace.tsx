@@ -4,6 +4,7 @@ export type WorkspaceData = {
   user: { userId: string; displayName: string };
   csrfToken: string;
   entries: { title: string; state: string }[];
+  summary?: { selfPaced: number; cohort: number; personalGoals: number };
 };
 export function Workspace({ data }: { data: WorkspaceData }) {
   const router = useRouter();
@@ -41,6 +42,15 @@ export function Workspace({ data }: { data: WorkspaceData }) {
       <p className="eyebrow">我的工作台</p>
       <h1>你好，{data.user.displayName}</h1>
       <p className="intro">选择接下来要做的事。</p>
+      {data.summary && (
+        <section aria-label="我的学习概况">
+          <h2>我的学习概况</h2>
+          <p>
+            自学授权 {data.summary.selfPaced} · 班级授权 {data.summary.cohort} ·
+            个人目标 {data.summary.personalGoals}
+          </p>
+        </section>
+      )}
       <div className="cards">
         {data.entries.map((e) => (
           <section key={e.title}>

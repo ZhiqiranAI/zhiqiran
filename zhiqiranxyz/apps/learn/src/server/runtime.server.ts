@@ -1,4 +1,6 @@
 import { randomBytes } from "node:crypto";
+import { runtimeDatabase, workspaceSummary } from "./workspace.server";
+import { DataError, type LearnDatabase } from "./platform/database.server";
 import {
   AuthError,
   checkWrite,
@@ -14,6 +16,7 @@ export function createRuntime(
   config = readConfig(process.env),
   authority = createFixtureAuthority(),
   transport = globalThis.fetch,
+  database: () => Promise<LearnDatabase> = () => runtimeDatabase(config.mode),
 ) {
   const adapter = createAuthAdapter(
     config,
@@ -29,6 +32,7 @@ export function createRuntime(
     return {
       user: { userId: principal.userId, displayName: principal.displayName },
       csrfToken: csrfToken(principal.sessionId, config),
+      summary: await workspaceSummary(await database(), principal),
       entries: [
         { title: "课程学习", state: "尚未开放" },
         { title: "教师工作入口", state: "尚未开放" },
@@ -140,19 +144,29 @@ export function createRuntime(
       );
     } catch (error) {
       const known = error instanceof AuthError;
+      const dataError = error instanceof DataError;
+      const status = known
+        ? error.status
+        : dataError
+          ? error.code === "AUTH_REQUIRED"
+            ? 401
+            : error.code === "ACCESS_DENIED"
+              ? 403
+              : 503
+          : 400;
       return Response.json(
         {
           requestId,
           error: {
-            code: known ? error.code : "INVALID_REQUEST",
+            code: known || dataError ? error.code : "INVALID_REQUEST",
             message:
               known && error.code === "AUTH_REQUIRED"
                 ? "请先登录"
                 : "请求未完成，请重新确认状态",
-            retryable: known && error.status === 503,
+            retryable: status === 503,
           },
         },
-        { status: known ? error.status : 400, headers },
+        { status, headers },
       );
     }
   }

@@ -1,16 +1,28 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { setTimeout as pause } from "node:timers/promises";
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import path from "node:path";
 const origin = "http://127.0.0.1:3020";
-const server = spawn(process.execPath, [".output/server/index.mjs"], {
-  env: process.env,
-  stdio: ["ignore", "pipe", "pipe"],
-});
+const directory = await mkdtemp(path.join(tmpdir(), "learn-http-"));
 let logs = "";
-server.stdout.on("data", (s) => (logs += s));
-server.stderr.on("data", (s) => (logs += s));
+function start() {
+  const child = spawn(process.execPath, [".output/server/index.mjs"], {
+    env: { ...process.env, LEARN_FIXTURE_DIRECTORY: directory },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  child.stdout.on("data", (s) => (logs += s));
+  child.stderr.on("data", (s) => (logs += s));
+  return child;
+}
+let server = start();
+async function stop() {
+  server.kill("SIGTERM");
+  await new Promise((resolve) =>
+    server.exitCode !== null ? resolve() : server.once("exit", resolve),
+  );
+}
 const call = (url, init = {}) =>
   fetch(origin + url, { redirect: "manual", ...init });
 try {
@@ -52,6 +64,7 @@ try {
   const pageHtml = await page.text();
   assert.match(pageHtml, /本地学习用户/);
   assert.match(pageHtml, /尚未开放/);
+  assert.match(pageHtml, /我的学习概况/);
   assert.equal(page.headers.get("cache-control"), "private, no-store");
   const session = await (
     await call("/api/auth/session", { headers: { cookie } })
@@ -79,6 +92,44 @@ try {
   assert.equal((await call("/unknown")).status, 404);
   const relay = await call("/auth/frontchannel-logout");
   assert.equal(relay.status, 200);
+  // Authenticated HTTP reads must reflect persisted SQL, including after restart.
+  await stop();
+  const { PGlite } = await import("@electric-sql/pglite");
+  const pg = new PGlite(directory);
+  await pg.waitReady;
+  await pg.exec(
+    "INSERT INTO public.learn_goals(id,user_id,objective) VALUES('after-restart','fixture-learner','重启恢复的目标');INSERT INTO public.learn_goals(id,user_id,objective) VALUES('unrelated','fixture-other','其他人的目标')",
+  );
+  await pg.close();
+  server = start();
+  for (let i = 0; i < 80; i++) {
+    try {
+      if ((await call("/api/health")).status === 200) break;
+    } catch {}
+    await pause(100);
+  }
+  const form2 = await call("/auth/fixture-login");
+  const html2 = await form2.text();
+  const csrf2 = html2.match(/name="csrfToken" value="([^"]+)"/)[1];
+  const login2 = await call("/auth/fixture-login", {
+    method: "POST",
+    headers: { origin, cookie: form2.headers.getSetCookie()[0].split(";")[0] },
+    body: new URLSearchParams({ csrfToken: csrf2, returnTo: "/workspace" }),
+  });
+  assert.equal(login2.status, 303);
+  const cookie2 = login2.headers.getSetCookie()[0].split(";")[0];
+  const restoredSummary = await (
+    await call("/api/workspace", { headers: { cookie: cookie2 } })
+  ).json();
+  assert.deepEqual(restoredSummary.data.summary, {
+    selfPaced: 0,
+    cohort: 0,
+    personalGoals: 2,
+  });
+  assert.match(
+    await (await call("/workspace", { headers: { cookie: cookie2 } })).text(),
+    /我的学习概况/,
+  );
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
       const full = path.join(dir, item.name);
@@ -95,6 +146,8 @@ try {
           "learn_resolve_access",
           "oidc_role_arn",
           "fixture-secret",
+          "__learnFixtureDriver",
+          "learn_workspace_summary",
         ])
           assert.ok(
             !text.includes(marker),
@@ -117,6 +170,7 @@ try {
         "central logout and old-cookie replay refusal",
         "unknown route 404",
         "frontchannel relay",
+        "persistent SQL workspace after server restart, owner isolation",
         "client bundle excludes auth/SQL/STS and test database code",
       ],
       realCloudCalls: 0,
@@ -124,8 +178,6 @@ try {
     }),
   );
 } finally {
-  server.kill("SIGTERM");
-  await new Promise((resolve) =>
-    server.exitCode !== null ? resolve() : server.once("exit", resolve),
-  );
+  await stop();
+  await rm(directory, { recursive: true, force: true });
 }

@@ -1,0 +1,23 @@
+name: zhiqiranxyz-learn-fixture
+on:
+  pull_request:
+    paths: ['zhiqiranxyz/apps/learn/**', 'zhiqiranxyz/packages/**', 'zhiqiranxyz/tsconfig*.json', 'tsconfig*.json', 'zhiqiran-shared/**', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json', '.github/workflows/zhiqiranxyz-learn-ci.yml']
+  push:
+    branches: [main]
+    paths: ['zhiqiranxyz/apps/learn/**', 'zhiqiranxyz/packages/**', 'zhiqiranxyz/tsconfig*.json', 'tsconfig*.json', 'zhiqiran-shared/**', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json', '.github/workflows/zhiqiranxyz-learn-ci.yml']
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: pnpm --filter @zhiqiranxyz/learn... install --frozen-lockfile
+      - run: node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F02
+        env:
+          LEARN_ADAPTER_MODE: fixture

@@ -1,0 +1,169 @@
+import { createHash } from "node:crypto";
+export const foundationFiles = [
+  "src/server/workspace.test.ts",
+  "tests/auth.test.ts",
+  "tests/network.test.ts",
+  "tests/workspace.test.tsx",
+  "tests/foundation.test.ts",
+  "tests/jobs.test.ts",
+  "tests/objects.test.ts",
+  "tests/runtime.test.ts",
+  "tests/runner.test.ts",
+];
+export const suites = {
+  F: {
+    "L1-F02": {
+      files: foundationFiles,
+      assertions: [
+        "F0201-SSR",
+        "F0201-AUTH",
+        "F0201-API",
+        "F0201-BOUNDARY",
+        "F0201-CLIENT",
+        "F0201-LOCK",
+        "F0202-SQL",
+        "F0202-TX",
+        "F0202-ACCESS",
+        "F0202-RDS-ERROR",
+        "F0202-STS",
+        "F0202-OBJECT",
+        "F0202-JOB",
+        "F0202-BOUNDARY",
+        "F0203-RUNNER",
+        "F0203-MODE",
+        "F0203-COLLECTION",
+        "F0203-DEPLOY",
+        "F0203-PERSISTENCE",
+      ],
+    },
+  },
+  I: {},
+  P: {},
+  RELEASE: {},
+};
+export function requireMode(stage, env) {
+  if (stage === "F") {
+    if (env.NODE_ENV === "production")
+      throw new Error("F_REQUIRES_NONPRODUCTION_LAUNCHER");
+    if (env.LEARN_ADAPTER_MODE && env.LEARN_ADAPTER_MODE !== "fixture")
+      throw new Error("F_REQUIRES_FIXTURE");
+  } else if (env.LEARN_ADAPTER_MODE !== "real" || env.LEARN_LOCAL_FIXTURE)
+    throw new Error("STAGE_REQUIRES_EXPLICIT_REAL");
+}
+export function requiredReceipts(stage, task) {
+  const phase = task.slice(0, 2);
+  const list = [];
+  if (stage === "I") {
+    list.push(`${phase}-G-F`);
+    if (task.endsWith("I02")) list.push(`${phase}-I01`);
+  }
+  if (stage === "P") {
+    list.push(`${phase}-G-I`);
+    if (task.endsWith("P02")) list.push(`${phase}-P01`);
+  }
+  if (stage === "RELEASE") list.push(`${phase}-G-P`);
+  if (phase !== "L1" && stage !== "F")
+    list.push(`L${Number(phase[1]) - 1}-RELEASE`);
+  return list;
+}
+export function validateAdmission(stage, task, receipt, context) {
+  if (
+    !receipt ||
+    receipt.version !== 1 ||
+    receipt.task !== task ||
+    receipt.stage !== stage ||
+    receipt.candidateSha !== context.sha ||
+    context.dirty
+  )
+    throw new Error("CANDIDATE_NOT_ADMITTED");
+  for (const field of ["environmentDigest", "configDigest", "releaseScope"])
+    if (typeof receipt[field] !== "string" || !receipt[field])
+      throw new Error("MISSING_CANDIDATE_FIELD");
+  const prebuild =
+    context.prebuild === true && stage === "I" && task.endsWith("I01");
+  if (!prebuild && !/^sha256:[a-f0-9]{64}$/.test(receipt.imageDigest ?? ""))
+    throw new Error("MISSING_IMAGE_DIGEST");
+  for (const id of requiredReceipts(stage, task)) {
+    const gate = receipt.receipts?.[id];
+    if (
+      !gate ||
+      gate.result !== (id.includes("-G-") ? "PASS" : "DONE") ||
+      typeof gate.evidence !== "string" ||
+      !gate.evidence
+    )
+      throw new Error("MISSING_ADMISSION_RECEIPT:" + id);
+    if (context.checkEvidence && !context.checkEvidence(id, gate))
+      throw new Error("INVALID_ADMISSION_EVIDENCE:" + id);
+    if (id.endsWith("RELEASE") && id.slice(0, 2) !== task.slice(0, 2)) {
+      if (!context.isAncestor(gate.sha, context.sha))
+        throw new Error("BASE_RELEASE_NOT_INCLUDED");
+    } else if (id.endsWith("-G-F")) {
+      // F freezes code; it cannot certify an image or real cloud environment
+      // which is prepared for the first time only after this gate.
+      if (gate.sha !== context.sha)
+        throw new Error("STALE_ADMISSION_RECEIPT:" + id);
+    } else if (
+      gate.sha !== context.sha ||
+      gate.environmentDigest !== receipt.environmentDigest ||
+      gate.imageDigest !== receipt.imageDigest ||
+      gate.configDigest !== receipt.configDigest
+    )
+      throw new Error("STALE_ADMISSION_RECEIPT:" + id);
+  }
+  return receipt;
+}
+export function selectSuite(stage, task, registry = suites) {
+  if (!["F", "I", "P", "RELEASE"].includes(stage))
+    throw new Error("UNKNOWN_STAGE");
+  const valid =
+    stage === "RELEASE"
+      ? /^L[123]-RELEASE$/
+      : new RegExp(`^L[123]-${stage}\\d{2}(?:-0[123])?$`);
+  if (!valid.test(task ?? "")) throw new Error("UNKNOWN_TASK");
+  const canonical =
+    stage === "F" ? task.replace(/^(L[123]-F\d{2})-0[123]$/, "$1") : task;
+  const suite = registry[stage]?.[canonical];
+  if (!suite?.files?.length || !suite.assertions?.length)
+    throw new Error("MISSING_STAGE_ASSERTIONS:" + task);
+  const prefix =
+    stage === "I"
+      ? "tests/integration/"
+      : stage === "P"
+        ? "tests/performance/"
+        : null;
+  if (
+    suite.files.some((file) =>
+      prefix
+        ? !file.startsWith(prefix)
+        : /tests\/(integration|performance)\//.test(file),
+    )
+  )
+    throw new Error("CROSS_STAGE_SUITE");
+  return suite;
+}
+export function validateTestReport(report, files) {
+  if (
+    !report ||
+    !report.success ||
+    !report.numTotalTests ||
+    report.numPassedTests !== report.numTotalTests ||
+    report.numFailedTests ||
+    report.numPendingTests ||
+    report.numTodoTests
+  )
+    throw new Error("EMPTY_FAILED_OR_SKIPPED_TESTS");
+  for (const file of files) {
+    const result = report.testResults?.find((test) =>
+      test.name.replaceAll("\\", "/").endsWith("/" + file),
+    );
+    if (
+      !result ||
+      !result.assertionResults?.length ||
+      result.assertionResults.some((test) => test.status !== "passed")
+    )
+      throw new Error("MISSING_OR_SKIPPED_TEST_FILE:" + file);
+  }
+  return report.numTotalTests;
+}
+export const digest = (value) =>
+  createHash("sha256").update(value).digest("hex");

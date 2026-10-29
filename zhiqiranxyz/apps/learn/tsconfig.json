@@ -6,7 +6,8 @@
     "tests/**/*.ts",
     "tests/**/*.tsx",
     "vite.config.ts",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "vitest.real.config.ts"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",
