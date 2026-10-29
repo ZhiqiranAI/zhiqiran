@@ -1,6 +1,6 @@
 # @zhiqiranxyz/learn
 
-L1-F02-01：TanStack Start / React / Nitro 学习应用入口。当前交付SSR、文件路由、受保护工作台、同源认证API及可注入传输的中央认证适配器。课程、业务授权、SQL、对象网关、持久作业和阶段runner由后续任务实现，尚未开放。
+L1-F02-01/02：TanStack Start / React / Nitro 学习应用入口及公共持久层。当前交付SSR、路由、同源认证API、中央认证适配器，以及SQL/事务、AccessService、私有对象和持久作业端口。课程业务尚未开放；应用接入持久层与完整阶段runner由F02-03接续。
 
 在本目录运行（也可使用仓库配置的pnpm 11.17.0执行相同包脚本）：
 
@@ -20,6 +20,12 @@ F启动器仅接受fixture，白名单继承环境、剔除真实云/认证凭�
 
 认证服务端配置仅限`LEARN_ADAPTER_MODE`、`LEARN_ORIGIN`、`LEARN_AUTH_ORIGIN`、`LEARN_CSRF_SECRET`；real必须显式完整配置，不能以fixture默认身份降级。`LEARN_LOCAL_FIXTURE=1`由F启动器为本机构建运行设置；不能作为生产发布配置。当前没有生产部署回执。
 
-路由：`/`公开入口、`/workspace`受保护SSR；`/api/health`本地健康、`/api/auth/session`当前身份、`/api/workspace`本人工作入口、`POST /api/auth/logout`同源及会话绑定CSRF保护；`/auth/frontchannel-logout`广播界面失效并重新查询中央状态，广播本身不撤销中央会话。业务权限仍待AccessService实现，因此工作台只返回建设中入口和最小本人身份。
+路由：`/`公开入口、`/workspace`受保护SSR；`/api/health`本地健康、`/api/auth/session`当前身份、`/api/workspace`本人工作入口、`POST /api/auth/logout`同源及会话绑定CSRF保护；`/auth/frontchannel-logout`广播界面失效并重新查询中央状态，广播本身不撤销中央会话。AccessService已交付服务端工厂，工作台业务接入待F02-03及后续任务，因此仍只返回建设中入口和最小本人身份。
 
-依赖新增仅为根锁文件learn importer，版本/解析结果复用现有www；无共享依赖升级。本轮本地Node 24.12.0验证，目标Node22运行及真实HTTPS/Cookie域/跨应用注销/SSO部署留I01，不将本机结果推广为目标环境验收。
+公共服务入口为`src/server/services.server.ts`，注入数据库、当前会话验证及对象端口；不在导入或应用启动时初始化数据库。身份事务先设置REPEATABLE READ，再绑定事务局部actor/surface；固定learner/teacher/management工厂调用数据库策略函数。reviewer/operator当前默认拒绝。个人目标/文件无需班级；toolRunId跨域事实尚未实现时拒绝，不接受伪造班级。对象键只用于内部取流，不进入页面DTO。
+
+数据库初始化与显式角色授权见[db/README](./db/README.md)。作业端口具备入队幂等、租约/代数、最多3次领取、限定输入读取、取消、撤权/来源摘要重检及产物依赖原子提交；没有常驻Worker/转换器或浏览器领取接口。F03—F06继续内容写入、发布、审批、课次发放及预览/导出网关业务。
+
+对象适配复用`@zhiqiran/platform/node-entry`的OSS私有流、哈希及刷新逻辑，显式使用`@alicloud/credentials`的`oidc_role_arn`提供者；共享钩子名仍为`ecs_ram_role`，已覆盖为OIDC来源，不使用ECS元数据或SDK默认凭据链。fixture必须注入凭据和客户端传输，无真实令牌文件/STS请求；real还需模式门禁，并由I01配置SAE令牌挂载、RAM角色/OIDC提供者及私有桶权限后验证。实际云支持和配置尚未验收。
+
+F02-02新增测试专用`@electric-sql/pglite@0.3.14`（Apache-2.0，无依赖），实际执行初始化SQL/策略/事务，并验证关闭后重开本地目录的作业持久性；只供测试，不作运行数据库。它是单连接嵌入式PostgreSQL，不能证明RDS多连接争用、网络、生产角色或性能。`platform`及凭据SDK复用既有锁版本，无共享源码修改。完整干净安装尚未验证；本轮本地Node 24.12.0验证，目标Node22及真实HTTPS/Cookie域/跨应用注销/SSO/RDS/OSS留I01，不将本机结果推广为目标环境验收。

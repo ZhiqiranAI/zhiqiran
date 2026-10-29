@@ -1,0 +1,168 @@
+Command: node scripts/run.mjs check && node scripts/run.mjs test && node scripts/run.mjs build
+CWD: zhiqiranxyz/apps/learn
+Node: v24.12.0; mode: fixture; exit: 0
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| tests/auth.test.ts (19 tests) 17ms
+ ✓ |server| tests/network.test.ts (4 tests) 42ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 83ms
+ ✓ |server| tests/foundation.test.ts (12 tests) 731ms
+ ✓ |server| tests/objects.test.ts (8 tests) 747ms
+ ✓ |server| tests/jobs.test.ts (9 tests) 1332ms
+   ✓ survives reopening the embedded PostgreSQL data directory, retaining source and lease generation  648ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  16:06:14
+   Duration  1.57s (transform 486ms, setup 76ms, import 567ms, tests 2.95s, environment 242ms)
+
+vite v8.0.16 building client environment for production...
+transforming...✓ 145 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/styles-hRtwchQf.css                     1.14 kB │ gzip:   0.63 kB
+.output/public/assets/auth.frontchannel-logout-BkROot2t.js    0.45 kB │ gzip:   0.38 kB
+.output/public/assets/routes-DxRw4XQO.js                      0.66 kB │ gzip:   0.46 kB
+.output/public/assets/jsx-runtime-DGeXAQPT.js                 0.93 kB │ gzip:   0.55 kB
+.output/public/assets/workspace-Bue6DdxO.js                   1.53 kB │ gzip:   0.87 kB
+.output/public/assets/index-EHGKH6jB.js                     320.96 kB │ gzip: 102.12 kB
+
+✓ built in 98ms
+vite v8.0.16 building ssr environment for production...
+transforming...✓ 127 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/styles-hRtwchQf.css                       1.14 kB │ gzip:  0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/start-D5Qwq5j9.js                         0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-DvHH38XD.js         0.32 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/auth.frontchannel-logout-DVVW0Eby.js      0.57 kB │ gzip:  0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-BQXxh0Lz.js                        0.91 kB │ gzip:  0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-eTcDOeYK.js    1.22 kB │ gzip:  0.46 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-CRD26RPh.js                     1.29 kB │ gzip:  0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-C_RGGNGj.js                     1.36 kB │ gzip:  0.81 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-58K15kTN.js                     2.46 kB │ gzip:  1.08 kB
+node_modules/.nitro/vite/services/ssr/assets/router-C24TKKe2.js                        5.36 kB │ gzip:  1.54 kB
+node_modules/.nitro/vite/services/ssr/assets/runtime.server-C4TwKlXI.js               11.76 kB │ gzip:  3.99 kB
+node_modules/.nitro/vite/services/ssr/index.js                                       180.36 kB │ gzip: 44.96 kB
+
+✓ built in 89ms
+
+[nitro] ◐ Building [Nitro] (preset: node-server, compatibility: 2026-10-29)
+[nitro] ✔ Generated public .output/public
+vite v8.0.16 building nitro environment for production...
+transforming...✓ 164 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/start-D5Qwq5j9.mjs                       0.14 kB │ gzip:   0.13 kB
+.output/server/_ssr/empty-plugin-adapters-DvHH38XD.mjs       0.23 kB │ gzip:   0.17 kB
+.output/server/_ssr/auth.frontchannel-logout-DVVW0Eby.mjs    0.86 kB │ gzip:   0.54 kB
+.output/server/_ssr/workspace-CRD26RPh.mjs                   1.13 kB │ gzip:   0.64 kB
+.output/server/_ssr/routes-BQXxh0Lz.mjs                      1.21 kB │ gzip:   0.64 kB
+.output/server/_ssr/workspace-C_RGGNGj.mjs                   1.24 kB │ gzip:   0.77 kB
+.output/server/_chunks/ssr-renderer.mjs                      1.27 kB │ gzip:   0.61 kB
+.output/server/_tanstack-start-manifest_v-eTcDOeYK.mjs       1.28 kB │ gzip:   0.50 kB
+.output/server/_runtime.mjs                                  1.51 kB │ gzip:   0.71 kB
+.output/server/_libs/ufo.mjs                                 2.19 kB │ gzip:   0.71 kB
+.output/server/_ssr/workspace-58K15kTN.mjs                   2.94 kB │ gzip:   1.17 kB
+.output/server/_libs/h3-rules.mjs                            4.39 kB │ gzip:   1.45 kB
+.output/server/_ssr/router-C24TKKe2.mjs                      5.38 kB │ gzip:   1.54 kB
+.output/server/_libs/tanstack__history.mjs                  10.71 kB │ gzip:   3.13 kB
+.output/server/index.mjs                                    10.77 kB │ gzip:   3.53 kB
+.output/server/_ssr/runtime.server-C4TwKlXI.mjs             11.76 kB │ gzip:   4.02 kB
+.output/server/_libs/h3+rou3+srvx.mjs                       48.12 kB │ gzip:  12.96 kB
+.output/server/_ssr/ssr.mjs                                173.14 kB │ gzip:  44.12 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs      688.35 kB │ gzip: 143.63 kB
+
+✓ built in 76ms
+ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+
+Post-review check and test (latest SQL binding publication check):
+Command: node zhiqiranxyz/apps/learn/scripts/run.mjs check && node zhiqiranxyz/apps/learn/scripts/run.mjs test
+Exit: 0; Start at 16:12:30
+6 files passed; 54 tests passed: auth19/network4/ui2/foundation12/objects8/jobs9.
+This final run follows the corrected expired-enrollment fixture valid_from/valid_until pair.
+
+Smoke command: node scripts/run.mjs test:smoke; exit: 0
+{"result":"PASS_FIXTURE_HTTP_ONLY","checks":["SSR home","anonymous SSR redirect","fixture login with CSRF","authenticated SSR and no-store","same-origin session/workspace","cross-origin logout refusal","central logout and old-cookie replay refusal","unknown route 404","frontchannel relay","client bundle excludes auth/SQL/STS and test database code"],"realCloudCalls":0,"realAuthOrModel":false}
+
+Final post-review command: check && test && build; exit: 0
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| tests/network.test.ts (4 tests) 45ms
+ ✓ |server| tests/auth.test.ts (19 tests) 18ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 174ms
+ ✓ |server| tests/foundation.test.ts (12 tests) 865ms
+ ✓ |server| tests/objects.test.ts (8 tests) 975ms
+ ✓ |server| tests/jobs.test.ts (9 tests) 2024ms
+   ✓ survives reopening the embedded PostgreSQL data directory, retaining source and lease generation  1209ms
+
+ Test Files  6 passed (6)
+      Tests  54 passed (54)
+   Start at  16:18:33
+   Duration  2.28s (transform 556ms, setup 92ms, import 725ms, tests 4.10s, environment 260ms)
+
+vite v8.0.16 building client environment for production...
+transforming...✓ 145 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/styles-hRtwchQf.css                     1.14 kB │ gzip:   0.63 kB
+.output/public/assets/auth.frontchannel-logout-BkROot2t.js    0.45 kB │ gzip:   0.38 kB
+.output/public/assets/routes-DxRw4XQO.js                      0.66 kB │ gzip:   0.46 kB
+.output/public/assets/jsx-runtime-DGeXAQPT.js                 0.93 kB │ gzip:   0.55 kB
+.output/public/assets/workspace-Bue6DdxO.js                   1.53 kB │ gzip:   0.87 kB
+.output/public/assets/index-EHGKH6jB.js                     320.96 kB │ gzip: 102.12 kB
+
+✓ built in 126ms
+vite v8.0.16 building ssr environment for production...
+transforming...✓ 127 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/styles-hRtwchQf.css                       1.14 kB │ gzip:  0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/start-D5Qwq5j9.js                         0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-DvHH38XD.js         0.32 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/auth.frontchannel-logout-DVVW0Eby.js      0.57 kB │ gzip:  0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-BQXxh0Lz.js                        0.91 kB │ gzip:  0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-eTcDOeYK.js    1.22 kB │ gzip:  0.46 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-CRD26RPh.js                     1.29 kB │ gzip:  0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-C_RGGNGj.js                     1.36 kB │ gzip:  0.81 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-58K15kTN.js                     2.46 kB │ gzip:  1.08 kB
+node_modules/.nitro/vite/services/ssr/assets/router-C24TKKe2.js                        5.36 kB │ gzip:  1.54 kB
+node_modules/.nitro/vite/services/ssr/assets/runtime.server-C4TwKlXI.js               11.76 kB │ gzip:  3.99 kB
+node_modules/.nitro/vite/services/ssr/index.js                                       180.36 kB │ gzip: 44.96 kB
+
+✓ built in 99ms
+
+[nitro] ◐ Building [Nitro] (preset: node-server, compatibility: 2026-10-29)
+[nitro] ✔ Generated public .output/public
+vite v8.0.16 building nitro environment for production...
+transforming...✓ 164 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/start-D5Qwq5j9.mjs                       0.14 kB │ gzip:   0.13 kB
+.output/server/_ssr/empty-plugin-adapters-DvHH38XD.mjs       0.23 kB │ gzip:   0.17 kB
+.output/server/_ssr/auth.frontchannel-logout-DVVW0Eby.mjs    0.86 kB │ gzip:   0.54 kB
+.output/server/_ssr/workspace-CRD26RPh.mjs                   1.13 kB │ gzip:   0.64 kB
+.output/server/_ssr/routes-BQXxh0Lz.mjs                      1.21 kB │ gzip:   0.64 kB
+.output/server/_ssr/workspace-C_RGGNGj.mjs                   1.24 kB │ gzip:   0.77 kB
+.output/server/_chunks/ssr-renderer.mjs                      1.27 kB │ gzip:   0.61 kB
+.output/server/_tanstack-start-manifest_v-eTcDOeYK.mjs       1.28 kB │ gzip:   0.50 kB
+.output/server/_runtime.mjs                                  1.51 kB │ gzip:   0.71 kB
+.output/server/_libs/ufo.mjs                                 2.19 kB │ gzip:   0.71 kB
+.output/server/_ssr/workspace-58K15kTN.mjs                   2.94 kB │ gzip:   1.17 kB
+.output/server/_libs/h3-rules.mjs                            4.39 kB │ gzip:   1.45 kB
+.output/server/_ssr/router-C24TKKe2.mjs                      5.38 kB │ gzip:   1.54 kB
+.output/server/_libs/tanstack__history.mjs                  10.71 kB │ gzip:   3.13 kB
+.output/server/index.mjs                                    10.77 kB │ gzip:   3.53 kB
+.output/server/_ssr/runtime.server-C4TwKlXI.mjs             11.76 kB │ gzip:   4.02 kB
+.output/server/_libs/h3+rou3+srvx.mjs                       48.12 kB │ gzip:  12.96 kB
+.output/server/_ssr/ssr.mjs                                173.14 kB │ gzip:  44.12 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs      688.35 kB │ gzip: 143.63 kB
+
+✓ built in 95ms
+ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview

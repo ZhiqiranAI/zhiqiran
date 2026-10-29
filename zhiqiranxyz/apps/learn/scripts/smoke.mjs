@@ -91,6 +91,10 @@ try {
           "fixture-auth.invalid",
           "LEARN_CSRF_SECRET",
           "node:crypto",
+          "@electric-sql/pglite",
+          "learn_resolve_access",
+          "oidc_role_arn",
+          "fixture-secret",
         ])
           assert.ok(
             !text.includes(marker),
@@ -113,7 +117,7 @@ try {
         "central logout and old-cookie replay refusal",
         "unknown route 404",
         "frontchannel relay",
-        "client bundle excludes auth secrets",
+        "client bundle excludes auth/SQL/STS and test database code",
       ],
       realCloudCalls: 0,
       realAuthOrModel: false,

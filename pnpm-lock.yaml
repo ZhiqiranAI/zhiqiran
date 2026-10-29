@@ -1913,6 +1913,12 @@ importers:
 
   zhiqiranxyz/apps/learn:
     dependencies:
+      '@alicloud/credentials':
+        specifier: 2.4.5
+        version: 2.4.5
+      '@zhiqiran/platform':
+        specifier: workspace:*
+        version: link:../../../zhiqiran-shared/packages/platform
       '@tanstack/react-router':
         specifier: 1.170.18
         version: 1.170.18(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -1932,6 +1938,9 @@ importers:
         specifier: 19.2.7
         version: 19.2.7(react@19.2.7)
     devDependencies:
+      '@electric-sql/pglite':
+        specifier: 0.3.14
+        version: 0.3.14
       '@tanstack/router-cli':
         specifier: 1.167.18
         version: 1.167.18(supports-color@7.2.0)
@@ -2070,6 +2079,9 @@ importers:
         version: 4.4.3
 
 packages:
+
+  '@electric-sql/pglite@0.3.14':
+    resolution: {integrity: sha512-3DB258dhqdsArOI1fIt7cb9RpUOgcDg5hXWVgVHAeqVQ/qxtFy605QKs4gx6mFq3jWsSPqDN8TgSEsqC3OfV9Q==}
 
   '@acemir/cssom@0.9.31':
     resolution: {integrity: sha512-ZnR3GSaH+/vJ0YlHau21FjfLYjMpYVIzTD8M8vIEQvIGxeOXyXdzCI140rrCY862p/C/BbzWsjc1dgnM9mkoTA==}
@@ -7861,6 +7873,8 @@ packages:
         optional: true
 
 snapshots:
+
+  '@electric-sql/pglite@0.3.14': {}
 
   '@acemir/cssom@0.9.31': {}
 
