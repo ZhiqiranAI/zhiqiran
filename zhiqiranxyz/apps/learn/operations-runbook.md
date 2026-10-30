@@ -1,6 +1,6 @@
 # L1 运营、数据生命周期与恢复操作
 
-本地F入口：从仓库根执行 `node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F08-01`。该命令只启动fixture、localhost、合成身份和断网转换子进程。`L1-F08`整包及02/03尚未登记，不可当作本次完成范围。实际身份投递、RDS/OSS、独立持久卷与多实例、备份RPO/RTO和生产发布均留I/P/RELEASE。
+本地F入口：从仓库根执行 `node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F08-01`。该命令只启动fixture、localhost、合成身份和断网转换子进程。原attempt-01当时未登记整包及02/03；当前状态以末节修复说明为准。实际身份投递、RDS/OSS、独立持久卷与多实例、备份RPO/RTO和生产发布均留I/P/RELEASE。
 
 ## 页面与职责
 
@@ -46,3 +46,7 @@ F测试适配器实际使用PGlite的dumpDataDir/loadDataDir和磁盘文件，�
 5. 检查成功仅解除基础设施栅栏，结果为RECOVERED_WITH_ACCESS_SUSPENDED。账号须取得新的中央active事件并由独立身份显式确认；课程职责/班级期限/权益/资料审批/课次发放分别重新核准，不能恢复历史许可。不能确认的继续拒绝。
 
 已合法下载的离线字节不能远程擦除；这里停止新的服务端交付，不宣称回收用户已保存副本。真实恢复演练、时限、并发、账号提供方、云服务和全部Gate仍须另行验收。
+
+## 2026-10-30 正式驱动修复（当前状态）
+
+GF-001/002已在F实现及本地受控范围关闭：正式runtime注入独立共享归档，新增独立维护/备份/隔离恢复配置、PostgreSQL协议驱动及管理CLI。350测试/45文件、58组HTTP/浏览器、www21和构建通过；真实PostgreSQL客户端使用替代传输，RDS/OSS/OIDC、共享卷/多实例、真实调度/镜像及RPO/RTO均NOT_RUN。L1-F08-01恢复DONE，F08-03及F08包仍FIX_REQUIRED；GF-003未关闭，L1-G-F保留FAIL/BLOCKED，下一项L1-F08-03修复后重新冻结/复审，不准入I或L2。旧回执和旧候选字节保留，仅原范围。 新正式配置/身份/共享卷、CLI、PostgreSQL备份与隔离恢复协议见[正式操作手册](./deploy/operations-runbook.md)，[本轮证据](../../docs/execution/learn/L1-F08-01/attempt-02/review.md)。上文接口及本地快照说明保留历史范围，正式runtime现在由configuredProductionDatabase注入归档，维护/恢复不再只停留通用端口；本轮不代表真实云或客户端已运行。

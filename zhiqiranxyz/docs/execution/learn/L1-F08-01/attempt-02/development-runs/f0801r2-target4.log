@@ -1,0 +1,10 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  server  tests/production-operations.test.ts (15 tests) 2952ms
+   ✓ F0801-R2-RESTORE formal restore composition isolates empty target, hardens in one transaction, replays late deletion and never restores old grants  1262ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  19:37:01
+   Duration  3.10s (transform 54ms, setup 15ms, import 69ms, tests 2.95s, environment 0ms)

@@ -32,6 +32,11 @@ export function validateProduction(env) {
     env.DB_PROVIDER !== "aliyun_pg" ||
     env.DB_SSL_MODE !== "verify-full" ||
     !env.DB_SSL_CA_FILE ||
+    !/^\/.+/.test(env.LEARN_SECURITY_ARCHIVE_DIRECTORY ?? "") ||
+    !/^[a-zA-Z0-9_-]{4,100}$/.test(
+      env.LEARN_SECURITY_ARCHIVE_STORAGE_ID ?? "",
+    ) ||
+    env.LEARN_SECURITY_ARCHIVE_SHARED !== "true" ||
     env.DIRECT_DATABASE_URL
   )
     throw new Error("INVALID_PRODUCTION_CONFIG");

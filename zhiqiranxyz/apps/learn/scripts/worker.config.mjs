@@ -24,6 +24,7 @@ export default defineConfig({
         publication: "src/server/sample-publication.server.ts",
         operations: "src/server/operations.server.ts",
         recovery: "src/server/recovery.server.ts",
+        "operations-admin": "src/server/production-operations.server.ts",
         teaching: "src/server/teaching-acceptance.server.ts",
       },
       output: {

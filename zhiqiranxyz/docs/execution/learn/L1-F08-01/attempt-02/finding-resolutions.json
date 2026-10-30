@@ -1,0 +1,70 @@
+{
+  "task": "L1-F08-01",
+  "review": "L1-G-F/attempt-01",
+  "reviewResultUnchanged": "FAIL",
+  "admission": "BLOCKED",
+  "currentVerificationId": "acbca3f3-9e47-469b-96d0-d9269efe9f7e",
+  "sourceDigest": "f4e4cff6e1288dcbdb858eb756e97f0469c1c8791b6fa6e7bcb03c6e8b40d9ea",
+  "findings": [
+    {
+      "id": "GF-001",
+      "status": "CLOSED_F_CONTROLLED",
+      "evidence": [
+        "production-protocol/injection.json",
+        "production-protocol/unknown-archive/pending.json",
+        "runner/vitest.json"
+      ],
+      "calls": [
+        "runtimeDatabase(real) -> configuredProductionDatabase -> createProductionSecurityArchive -> createDatabase(securityArchive)",
+        "durableTransaction -> archive.exclusive -> SQL + stage + commit acknowledgement"
+      ],
+      "assertions": [
+        "F0801-R2-INJECT",
+        "F0801-R2-CONFIG",
+        "F0801-R2-ARCHIVE"
+      ]
+    },
+    {
+      "id": "GF-002",
+      "status": "CLOSED_F_CONTROLLED",
+      "evidence": [
+        "production-protocol/backup-protocol.json",
+        "production-protocol/restore-protocol.json",
+        "production-protocol/restore-failure.json",
+        "production-protocol/maintenance.json",
+        "runner/build.log",
+        "runner/vitest.json"
+      ],
+      "calls": [
+        "production-operations.mjs -> built operations-admin -> createProductionOperations",
+        "createOperationsMaintenance -> production backup/prune/archiveAuthority/removeObject",
+        "createRecoveryService -> createPostgresRecoveryPort + configuredProductionDatabase + real deliveryObjects"
+      ],
+      "assertions": [
+        "F0801-R2-PG",
+        "F0801-R2-RESTORE",
+        "F0801-R2-MAINTENANCE",
+        "F0801-R2-ENTRY"
+      ]
+    },
+    {
+      "id": "GF-003",
+      "status": "OPEN",
+      "task": "L1-F08-03",
+      "reason": "Original 94 atomic applicability/current evidence and a new complete candidate freeze remain required."
+    }
+  ],
+  "notRun": [
+    "native pg_dump/pg_restore/psql execution",
+    "RDS roles/TLS/forward initialization",
+    "OSS/OIDC/cloud IO",
+    "actual independent shared volume crash/multiinstance validation",
+    "Docker image build/client installation",
+    "live scheduling/monitoring",
+    "P RPO/RTO/load",
+    "identity provider/human teaching/release"
+  ],
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "candidateRefrozen": false
+}

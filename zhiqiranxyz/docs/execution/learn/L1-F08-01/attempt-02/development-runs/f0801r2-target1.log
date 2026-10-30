@@ -1,0 +1,20 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  server  tests/production-operations.test.ts (12 tests) 2872ms
+   ✓ F0801-R2-RESTORE formal restore composition isolates empty target, hardens in one transaction, replays late deletion and never restores old grants  1335ms
+ ✓  server  tests/runner.test.ts (7 tests) 5139ms
+   ✓ actually collects src/tests while excluding poisonous integration and performance modules in default F  4987ms
+ ✓  server  tests/security-archive.test.ts (4 tests) 814ms
+ ✓  server  tests/recovery.test.ts (7 tests) 9152ms
+   ✓ F0801-RECOVERY actual native database/object restore replays deletion and revocation; old approvals, jobs and permissions stay suspended  1158ms
+   ✓ F0801-RESTORE-RESTORED latest restored personal records are not re-deleted by an older pending journal entry  1186ms
+   ✓ F0801-FENCE missing/stale authority, journal gaps or changed current content leave installed targets quarantined  3282ms
+   ✓ F0801-BACKUPS actual snapshot hash rejects corruption; controlled 30-day pruning keeps younger backup then physically removes expired archive  343ms
+   ✓ F0801-DAILY actual daily maintenance composes native backup, independent authority and pruning once across worker restarts  349ms
+   ✓ F0801-IDENTITY-REPLAY latest central disable is replayed; stale active identity from an old snapshot cannot confirm the restored actor  1762ms
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  19:29:35
+   Duration  9.28s (transform 94ms, setup 33ms, import 139ms, tests 17.98s, environment 0ms)

@@ -22,17 +22,23 @@ export type SecurityCheckpoint = {
   objects: { key: string; sha256: string; size: number; state: string }[];
 };
 export type AuthoritySeal = { head: string; checkpoint: SecurityCheckpoint };
+export type RecoveryProvenance = {
+  databaseFingerprint: string;
+  objectStoreFingerprint: string;
+};
 export interface RecoveryPort {
   // Provider must take a consistent DB+object snapshot and prevent concurrent writes.
   capture(): Promise<{
     database: Buffer;
     objects: { key: string; bytes: Buffer }[];
+    provenance?: RecoveryProvenance;
   }>;
   // Restore into an isolated, unserved target. Execute fence before exposing its connection.
   install(
     database: Buffer,
     objects: { key: string; bytes: Buffer }[],
     fence: (db: LearnDatabase) => Promise<void>,
+    provenance?: RecoveryProvenance,
   ): Promise<LearnDatabase>;
   readObject(key: string): Promise<Buffer>;
   removeObject(key: string): Promise<unknown>;
@@ -181,6 +187,7 @@ export function createRecoveryService(input: {
       const m = {
         ...dates,
         databaseSha256: sha(captured.database),
+        ...(captured.provenance ? { provenance: captured.provenance } : {}),
         checkpointHead: seal.head,
         checkpointSeq: seal.checkpoint.events.at(-1)?.seq ?? 0,
         objects: resources,
@@ -213,8 +220,11 @@ export function createRecoveryService(input: {
           throw new DataError("BACKUP_CORRUPT");
         objects.push({ key: r.key, bytes });
       }
-      const db = await input.port.install(database, objects, (db) =>
-        rpc(db, "SELECT public.learn_recovery_lock()"),
+      const db = await input.port.install(
+        database,
+        objects,
+        (db) => rpc(db, "SELECT public.learn_recovery_lock()"),
+        m.provenance,
       );
       // Failures after installation intentionally leave the isolated target fenced.
       const seal = await input.authority();

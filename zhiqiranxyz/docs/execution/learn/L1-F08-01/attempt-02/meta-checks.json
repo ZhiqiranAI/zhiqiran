@@ -1,0 +1,21 @@
+{
+  "result": "PASS_LOCAL_REPAIR_META_ONLY",
+  "task": "L1-F08-01",
+  "verificationId": "acbca3f3-9e47-469b-96d0-d9269efe9f7e",
+  "sourceDigest": "f4e4cff6e1288dcbdb858eb756e97f0469c1c8791b6fa6e7bcb03c6e8b40d9ea",
+  "tests": 350,
+  "testFiles": 45,
+  "newProtocolTests": 15,
+  "wwwTests": 21,
+  "httpGroups": 58,
+  "originalFilesUnchanged": 1491,
+  "linksChecked": 27,
+  "findings": {
+    "GF-001": "CLOSED_F_CONTROLLED",
+    "GF-002": "CLOSED_F_CONTROLLED",
+    "GF-003": "OPEN"
+  },
+  "gate": "FAIL/BLOCKED",
+  "realCloudCalls": 0,
+  "next": "L1-F08-03 repair"
+}

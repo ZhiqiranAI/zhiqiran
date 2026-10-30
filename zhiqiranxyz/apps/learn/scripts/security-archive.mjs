@@ -76,3 +76,79 @@ export function createFileSecurityArchive(directory) {
     },
   };
 }
+
+// Shared durable volume reference implementation. Every production transaction
+// acquires the same atomic directory lock, including its SQL commit and receipt.
+export async function createProductionSecurityArchive(
+  directory,
+  { allowQuarantine = false, identity } = {},
+) {
+  const { AsyncLocalStorage } = await import("node:async_hooks");
+  const { realpath } = await import("node:fs/promises");
+  const context = new AsyncLocalStorage(),
+    archive = createFileSecurityArchive(directory),
+    root = path.resolve(directory),
+    lock = path.join(root, "writer.lock");
+  async function absent(file, code) {
+    try {
+      await lstat(file);
+      throw Error(code);
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+    }
+  }
+  async function prepare() {
+    await mkdir(root, { recursive: true, mode: 0o700 });
+    const s = await lstat(root);
+    if (s.isSymbolicLink() || !s.isDirectory() || (s.mode & 0o077) !== 0)
+      throw Error("SECURITY_ARCHIVE_UNSAFE");
+    if ((await realpath(root)) !== root) throw Error("SECURITY_ARCHIVE_UNSAFE");
+    if (identity) {
+      const file = path.join(root, "storage-identity.json");
+      try {
+        await durableWrite(file, JSON.stringify({ identity }));
+        await syncDirectory(root);
+      } catch (e) {
+        if (e.code !== "EEXIST") throw e;
+        if (JSON.parse(await readFile(file, "utf8")).identity !== identity)
+          throw Error("SECURITY_ARCHIVE_WRONG_STORAGE");
+      }
+    }
+    if (!allowQuarantine)
+      await absent(
+        path.join(root, "restore-quarantine.json"),
+        "RECOVERY_QUARANTINED",
+      );
+    await absent(path.join(root, "pending.json"), "SECURITY_ARCHIVE_UNCERTAIN");
+  }
+  return {
+    ...archive,
+    directory: root,
+    async exclusive(work) {
+      if (context.getStore()) return work();
+      await prepare();
+      try {
+        await mkdir(lock, { mode: 0o700 });
+      } catch {
+        throw Error("SECURITY_ARCHIVE_BUSY_OR_UNCERTAIN");
+      }
+      try {
+        await prepare();
+        return await context.run(true, work);
+      } finally {
+        // A SQL/confirmation unknown leaves pending. Never clear it or its lock.
+        let pending = false;
+        try {
+          await lstat(path.join(root, "pending.json"));
+          pending = true;
+        } catch (e) {
+          if (e.code !== "ENOENT") pending = true;
+        }
+        if (!pending) {
+          await (await import("node:fs/promises")).rmdir(lock);
+          await syncDirectory(root);
+        }
+      }
+    },
+  };
+}

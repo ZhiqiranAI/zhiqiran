@@ -16,7 +16,8 @@
         "scripts/production-collector.mjs",
         "scripts/production-document-generator.mjs"
       ],
-      "health": ["lease", "idempotency", "graceful-stop", "private-file"]
+      "health": ["lease", "idempotency", "graceful-stop", "private-file"],
+      "administrativeEntrypoints": ["scripts/production-operations.mjs"]
     },
     "learn-converter": {
       "implemented": true,

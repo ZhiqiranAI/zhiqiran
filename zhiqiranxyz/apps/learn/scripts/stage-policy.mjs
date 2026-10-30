@@ -49,12 +49,20 @@ export const suites = {
     "L1-F08-01": {
       files: [
         "tests/operations.test.ts",
+        "tests/production-operations.test.ts",
         "tests/recovery.test.ts",
         "tests/security-archive.test.ts",
         "tests/ui/operations.test.tsx",
         "tests/runner.test.ts",
       ],
       assertions: [
+        "F0801-R2-INJECT",
+        "F0801-R2-CONFIG",
+        "F0801-R2-ARCHIVE",
+        "F0801-R2-PG",
+        "F0801-R2-RESTORE",
+        "F0801-R2-MAINTENANCE",
+        "F0801-R2-ENTRY",
         "F0801-OPS",
         "F0801-SUPPORT",
         "F0801-EXPORT",

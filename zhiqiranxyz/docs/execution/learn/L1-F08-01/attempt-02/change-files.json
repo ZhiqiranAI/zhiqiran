@@ -1,0 +1,321 @@
+{
+  "scope": "zhiqiranxyz/ only",
+  "files": [
+    {
+      "path": "zhiqiranxyz/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/deploy/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/deploy/Dockerfile",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/deploy/units.json",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/scripts/production-policy.mjs",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/scripts/security-archive.d.mts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/scripts/security-archive.mjs",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/scripts/worker.config.mjs",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/recovery.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/tests/runner.test.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/scripts/production-operations.mjs",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/operations-config.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/platform/production-database.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/postgres-recovery.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/tests/production-operations.test.ts",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/deploy/operations-runbook.md",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/operations-runbook.md",
+      "kind": "implementation-test-config-or-runbook"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/change-files.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/build.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/check.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/http.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/receipt.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/test.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/vitest.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/earlier-source-pass/www.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-check1.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-check2.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-check3.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-check4.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-check5.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-guard.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-target1.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-target2.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-target3.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-target4.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-verify1.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-verify2.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/document-inputs.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/evidence-files.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/finding-resolutions.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/http-browser/account.png",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/http-browser/operations.png",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/http-browser/personal-data.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/http-browser/receipt.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/http-browser/server.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/log-format.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/meta-check.mjs",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/meta-checks.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/preserved-inputs.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/archive-state.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/backup-protocol.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/injection.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/maintenance.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/restore-failure.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/restore-protocol.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/unknown-archive/pending.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/production-protocol/unknown-archive/storage-identity.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/raw-logs.tar.gz",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/review.md",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/build.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/check.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/http.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/receipt.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/test.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/vitest.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/www-vitest.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/runner/www.log",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/source-inputs.json",
+      "kind": "new-attempt-02-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/development-runs/f0801r2-meta-initial.log",
+      "kind": "new-attempt-02-evidence"
+    }
+  ]
+}

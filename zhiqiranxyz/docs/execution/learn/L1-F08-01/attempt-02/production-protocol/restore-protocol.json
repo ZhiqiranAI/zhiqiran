@@ -1,0 +1,12 @@
+{
+  "result": "PASS_LOCAL_PRODUCTION_RESTORE_COMPOSITION",
+  "rights": "FRESH_CONFIRMATION_REQUIRED",
+  "lateDeletionReplayed": true,
+  "actualObjectDeletion": true,
+  "currentRows": 1,
+  "nativeDataSnapshot": true,
+  "pgToolsTransport": "CONTROLLED_SUBSTITUTE_NOT_REAL_CLI",
+  "roleAndTlsFacts": "NOT_RUN",
+  "realCloudCalls": 0,
+  "gate": "FAIL_GF003_OPEN"
+}

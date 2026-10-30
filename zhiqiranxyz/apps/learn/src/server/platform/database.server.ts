@@ -8,6 +8,7 @@ export interface SqlConnection {
   ): Promise<{ rows: T[] }>;
 }
 export interface SecurityArchive {
+  exclusive?<T>(work: () => Promise<T>): Promise<T>;
   stage(checkpoint: unknown): Promise<string | null>;
   committed(token: string | null): Promise<void>;
 }
@@ -96,7 +97,11 @@ export function createDatabase(
     work: (connection: SqlConnection) => Promise<T>,
   ): Promise<T> {
     if (!driver.securityArchive) return performTransaction(work);
-    const result = archiveQueue.then(() => performTransaction(work));
+    const result = archiveQueue.then(() =>
+      driver.securityArchive?.exclusive
+        ? driver.securityArchive.exclusive(() => performTransaction(work))
+        : performTransaction(work),
+    );
     archiveQueue = result.then(
       () => undefined,
       () => undefined,
@@ -145,7 +150,10 @@ export function createDatabase(
 export type LearnDatabase = ReturnType<typeof createDatabase>;
 
 // No env read, pool, SDK or remote probe on import/construction in fixture mode.
-export function createRealDatabase(mode: "fixture" | "real", securityArchive?: SecurityArchive) {
+export function createRealDatabase(
+  mode: "fixture" | "real",
+  securityArchive?: SecurityArchive,
+) {
   return createDatabase(
     {
       securityArchive,

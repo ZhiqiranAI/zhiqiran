@@ -45,4 +45,10 @@ DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_recovery_runtim
  GRANT USAGE ON SCHEMA public TO learn_recovery_runtime;
  GRANT EXECUTE ON FUNCTION public.learn_security_archive_version(),public.learn_security_archive_state(),public.learn_claim_maintenance(text,timestamptz),public.learn_finish_maintenance(jsonb,text,boolean,timestamptz),public.learn_recovery_checkpoint(),public.learn_recovery_lock(),public.learn_recovery_replay(jsonb),public.learn_recovery_open(text),public.learn_retention_run(timestamptz),public.learn_personal_purge_pending(),public.learn_personal_purge_finish(text) TO learn_recovery_runtime;
 END IF;END $$;
+-- All production transaction wrappers durably archive restrictive state.
+DO $$DECLARE r text;BEGIN
+ FOREACH r IN ARRAY ARRAY['learn_preview_runtime','learn_collector_runtime','learn_conversion_runtime','learn_document_runtime'] LOOP
+  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname=r) THEN EXECUTE format('GRANT EXECUTE ON FUNCTION public.learn_security_archive_version(),public.learn_security_archive_state() TO %I',r);END IF;
+ END LOOP;
+END $$;
 COMMIT;

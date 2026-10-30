@@ -1,0 +1,8 @@
+{
+  "result": "PASS_LOCAL_FAILED_RESTORE_QUARANTINE",
+  "normalRuntimeReads": 0,
+  "toolCalls": 1,
+  "retryRefused": true,
+  "markerPreserved": true,
+  "realCloudCalls": 0
+}

@@ -230,6 +230,9 @@ it("validates a real production configuration locally and refuses unsafe overrid
     DB_PROVIDER: "aliyun_pg",
     DB_SSL_MODE: "verify-full",
     DB_SSL_CA_FILE: "/mounted/ca.pem",
+    LEARN_SECURITY_ARCHIVE_DIRECTORY: "/mounted/independent-security",
+    LEARN_SECURITY_ARCHIVE_STORAGE_ID: "fixture-security-volume",
+    LEARN_SECURITY_ARCHIVE_SHARED: "true",
     DATABASE_URL:
       "postgres://learn_runtime:fixture-password@rds.example.test/learn",
   };
