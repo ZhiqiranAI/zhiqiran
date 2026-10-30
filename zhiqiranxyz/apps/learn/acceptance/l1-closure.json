@@ -1,9 +1,14 @@
 {
-  "version": 1,
+  "version": 2,
   "phase": "L1",
   "releaseScope": {
     "deliveryMode": "offline_cohort",
-    "units": ["learn-web", "learn-worker", "learn-converter", "www"],
+    "units": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www"
+    ],
     "included": [
       "public-course-discovery",
       "offline-class-delivery",
@@ -25,67 +30,124 @@
     {
       "id": "RV01",
       "proofs": [
-        ["tests/teaching-paths.test.ts", "F0603-DIRECT"],
-        ["tests/downloads.test.ts", "F0502-AUTH HTTP route fixes"]
+        [
+          "tests/teaching-paths.test.ts",
+          "F0603-DIRECT"
+        ],
+        [
+          "tests/downloads.test.ts",
+          "F0502-AUTH HTTP route fixes"
+        ]
       ],
       "missing": "真实SSO/浏览器Server Function、CSRF及缓存隔离"
     },
     {
       "id": "RV02",
       "proofs": [
-        ["tests/teaching-paths.test.ts", "F0603-SERIALIZE"],
-        ["tests/sample-edition.test.ts", "F0702-BRANCH"],
-        ["tests/teaching-publication.test.ts", "F0703-PRIVATE"]
+        [
+          "tests/teaching-paths.test.ts",
+          "F0603-SERIALIZE"
+        ],
+        [
+          "tests/sample-edition.test.ts",
+          "F0702-BRANCH"
+        ],
+        [
+          "tests/teaching-publication.test.ts",
+          "F0703-PRIVATE"
+        ]
       ],
       "missing": "真实目标的SSR/hydration/复制/导出、目标班课次与D06分支教学确认"
     },
     {
       "id": "RV03",
       "proofs": [
-        ["tests/classroom.test.ts", "F0402-ABA"],
-        ["tests/publishing.test.ts", "F0302-NONCE"]
+        [
+          "tests/classroom.test.ts",
+          "F0402-ABA"
+        ],
+        [
+          "tests/publishing.test.ts",
+          "F0302-NONCE"
+        ]
       ],
       "missing": "RDS多连接下A-B-A、撤销重批及普通纠错保留授权"
     },
     {
       "id": "RV04",
       "proofs": [
-        ["tests/arrangement.test.ts", "F0303-DERIVED"],
-        ["tests/arrangement.test.ts", "F0303-REGENERATE"]
+        [
+          "tests/arrangement.test.ts",
+          "F0303-DERIVED"
+        ],
+        [
+          "tests/arrangement.test.ts",
+          "F0303-REGENERATE"
+        ]
       ],
       "missing": "真实对象/生成Worker、两班及获准结课班取得当前独立批准产物"
     },
     {
       "id": "RV05",
       "proofs": [
-        ["tests/publishing.test.ts", "F0302-CONFLICT"],
-        ["tests/publishing.test.ts", "F0302-POLICY"],
-        ["tests/publishing.test.ts", "F0302-ROLLBACK"]
+        [
+          "tests/publishing.test.ts",
+          "F0302-CONFLICT"
+        ],
+        [
+          "tests/publishing.test.ts",
+          "F0302-POLICY"
+        ],
+        [
+          "tests/publishing.test.ts",
+          "F0302-ROLLBACK"
+        ]
       ],
       "missing": "真实发布冲突/故障原子性及候选nonce一致"
     },
     {
       "id": "RV06",
       "proofs": [
-        ["tests/file-lifecycle.test.ts", "F0503-GC"],
-        ["tests/file-lifecycle.test.ts", "F0503-FENCE"]
+        [
+          "tests/file-lifecycle.test.ts",
+          "F0503-GC"
+        ],
+        [
+          "tests/file-lifecycle.test.ts",
+          "F0503-FENCE"
+        ]
       ],
       "missing": "真实SQL/OSS跨科目引用、在途任务、回收与新增绑定交错"
     },
     {
       "id": "RV07",
       "proofs": [
-        ["tests/file-review.test.ts", "F0501-CONVERT"],
-        ["tests/file-review.test.ts", "F0501-FAIL"],
-        ["tests/file-review.test.ts", "F0501-API"]
+        [
+          "tests/file-review.test.ts",
+          "F0501-CONVERT"
+        ],
+        [
+          "tests/file-review.test.ts",
+          "F0501-FAIL"
+        ],
+        [
+          "tests/file-review.test.ts",
+          "F0501-API"
+        ]
       ],
       "missing": "Linux/SAE受控转换端、真实对象身份/硬隔离/元数据封锁及目标设备"
     },
     {
       "id": "RV08",
       "proofs": [
-        ["tests/downloads.test.ts", "F0502-DELEGATE"],
-        ["tests/downloads.test.ts", "F0502-INPUT"],
+        [
+          "tests/downloads.test.ts",
+          "F0502-DELEGATE"
+        ],
+        [
+          "tests/downloads.test.ts",
+          "F0502-INPUT"
+        ],
         [
           "tests/jobs.test.ts",
           "rechecks source and account/delegation before both claim and completion"
@@ -96,10 +158,22 @@
     {
       "id": "RV09",
       "proofs": [
-        ["tests/runner.test.ts", "actually collects src/tests"],
-        ["tests/delivery.test.ts", "F0802-MULTI"],
-        ["tests/delivery.test.ts", "F0802-GATES"],
-        ["tests/delivery.test.ts", "F0802-ROLLBACK"]
+        [
+          "tests/runner.test.ts",
+          "actually collects src/tests"
+        ],
+        [
+          "tests/delivery.test.ts",
+          "F0802-MULTI"
+        ],
+        [
+          "tests/delivery.test.ts",
+          "F0802-GATES"
+        ],
+        [
+          "tests/delivery.test.ts",
+          "F0802-ROLLBACK"
+        ]
       ],
       "missing": "签名GitHub/Flow、基础及应用镜像构建扫描、ACR/SAE、共享协调/发布单、真实SSR/API探测及兼容回滚"
     }
@@ -158,6 +232,30 @@
       "targetStage": "RELEASE",
       "targetTask": "L1-RELEASE-01",
       "missingPrerequisite": "G-P、同一候选、正式schema/内容/批准/权益由独立角色显式准备；无自动DDL或内容/权限回退"
+    },
+    {
+      "id": "L1-I-POSTGRES-TOOLS",
+      "targetStage": "I",
+      "targetTask": "L1-I02-03",
+      "missingPrerequisite": "匹配主版本原生pg_dump导出快照、pg_restore TOC/SQL及psql单事务/真实角色TLS隔离恢复；F仅替代工具传输"
+    },
+    {
+      "id": "L1-I-ARCHIVE-MULTI",
+      "targetStage": "I",
+      "targetTask": "L1-I02-03",
+      "missingPrerequisite": "独立共享持久卷真实多实例mkdir/rename/fsync/崩溃与源/目标实际资源映射，UNKNOWN人工核对保持拒绝"
+    },
+    {
+      "id": "L1-I-OPS-IDENTITIES",
+      "targetStage": "I",
+      "targetTask": "L1-I01-03",
+      "missingPrerequisite": "独立维护/备份恢复SQL与OSS/OIDC角色、目标最小权限及Node22镜像内匹配客户端，不借Web身份"
+    },
+    {
+      "id": "L1-P-BROWSER-LOAD",
+      "targetStage": "P",
+      "targetTask": "L1-P01-02",
+      "missingPrerequisite": "G-I后登记真实浏览器/账号/素材/资源与动作驱动，执行准备的52会话节奏、各独立浏览器时钟/样本、备份争用及实际调度；不可用计划或Server-Timing代替成绩"
     }
   ]
 }

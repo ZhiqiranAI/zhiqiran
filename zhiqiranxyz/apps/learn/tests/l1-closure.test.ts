@@ -35,12 +35,22 @@ async function sample() {
       });
   for (const rv of c.contract.rv)
     for (const [file, selector] of rv.proofs)
-      testResults
-        .get(file)
-        .assertionResults.push({
-          fullName: selector + " fixture input",
-          status: "passed",
-        });
+      testResults.get(file).assertionResults.push({
+        fullName: selector + " fixture input",
+        status: "passed",
+      });
+  for (const row of (
+    await import(
+      /* @vite-ignore */ new URL("../scripts/l1-atomic.mjs", import.meta.url)
+        .href
+    )
+  ).atomicContract.rows)
+    for (const branch of row.branches)
+      for (const proof of branch.proofs) {
+        const f = testResults.get(proof.file);
+        if (!f.assertionResults.some((a: any) => a.fullName === proof.test))
+          f.assertionResults.push({ fullName: proof.test, status: "passed" });
+      }
   const tests: any = {
     success: true,
     numTotalTests: 0,
@@ -123,6 +133,12 @@ async function sample() {
       gate: "NOT_RUN",
     },
   };
+  run.atomic = (
+    await import(
+      /* @vite-ignore */ new URL("../scripts/l1-atomic.mjs", import.meta.url)
+        .href
+    )
+  ).atomicProofs(tests, receipt);
   return {
     c,
     p,
@@ -165,7 +181,7 @@ it("F0803-PENDING preserves named I/P/RELEASE owners and fourteen original teach
       ),
     ),
     pending = f.c.pendingList(definition);
-  expect(pending).toHaveLength(41);
+  expect(pending).toHaveLength(49);
   expect(
     pending.every(
       (x: any) =>
@@ -347,4 +363,20 @@ it("F0803-RV contract has fixed distinct RV01-RV09 and each retains both real co
       (r: any) => r.proofs.length >= 2 && r.missing.length > 5,
     ),
   ).toBe(true);
+});
+it("F0803-ATOMIC freeze refuses absent, stale, shortened or falsely relabelled atomic receipts even when nine RV groups pass", async () => {
+  const f = await sample();
+  for (const mutate of [
+    (r: any) => delete r.atomic,
+    (r: any) => r.atomic.rows.pop(),
+    (r: any) => (r.atomic.verificationId = "older-attempt"),
+    (r: any) => (r.atomic.sourceSha = "c".repeat(40)),
+    (r: any) => (r.atomic.rows[0].status = "NOT_APPLICABLE_L1"),
+  ]) {
+    const r = clone(f.run);
+    mutate(r);
+    expect(() => f.c.validateRun(r, f.expected)).toThrow(
+      "MISSING_CURRENT_ATOMIC_EVIDENCE",
+    );
+  }
 });

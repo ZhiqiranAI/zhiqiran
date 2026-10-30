@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { validateTestReport, suites } from "./stage-policy.mjs";
+import { atomicProofs, atomicHandoffs } from "./l1-atomic.mjs";
 export const app = fileURLToPath(new URL("../", import.meta.url));
 export const contract = JSON.parse(
   readFileSync(new URL("../acceptance/l1-closure.json", import.meta.url)),
@@ -79,10 +80,21 @@ export function pendingList(teaching) {
       missingPrerequisite: c.requiredEvidence,
       definition: c,
     })),
+    ...atomicHandoffs(),
   ];
 }
 export function validateRun(
-  { receipt, tests, www, http, edition, teaching, operations, recovery },
+  {
+    receipt,
+    tests,
+    www,
+    http,
+    edition,
+    teaching,
+    operations,
+    recovery,
+    atomic,
+  },
   expected,
 ) {
   if (
@@ -172,11 +184,15 @@ export function validateRun(
     recovery.gate !== "NOT_RUN"
   )
     throw Error("MISSING_RESTRICTIVE_RECOVERY");
+  const originalAtomic = atomicProofs(tests, receipt);
+  if (!same(atomic, originalAtomic))
+    throw Error("MISSING_CURRENT_ATOMIC_EVIDENCE");
   return {
     testCount: count,
     wwwTests: www.numTotalTests,
     httpChecks: 58,
     rv: rvProofs(tests),
+    atomic: originalAtomic,
     journeys: [
       "authoring-review-current",
       "class-invitation-staged-delivery",
@@ -258,6 +274,14 @@ export function captureEvidence(output) {
     copyFileSync(path.join(app, source), path.join(output, file));
     result[key] = { file, sha256: hash(bytes) };
   }
+  const atomic = atomicProofs(
+    JSON.parse(readFileSync(path.join(output, "vitest.json"))),
+    JSON.parse(readFileSync(path.join(output, "receipt.json"))),
+  );
+  const file = "closure-evidence/atomic.json";
+  const bytes = JSON.stringify(atomic, null, 2) + "\n";
+  writeFileSync(path.join(output, file), bytes, { flag: "wx" });
+  result.atomic = { file, sha256: hash(bytes) };
   return result;
 }
 export function freeze(directory) {
@@ -358,6 +382,10 @@ export function freeze(directory) {
     ),
     pending = pendingList(definitions);
   const originalEvidence = [
+    "L1-F08-01/attempt-02/runner/vitest.json",
+    "L1-F01-01/attempt-01/assertions.md",
+    "L1-F01-01/attempt-01/baseline.md",
+    "L1-F01-01/attempt-01/source-criteria.md",
     "L1-F01-01/attempt-01/review.md",
     "L1-F01-02/attempt-01/review.md",
     "L1-F01-02/attempt-01/handoffs.md",

@@ -1,3 +1,4 @@
+import { withServerTiming } from "./measurements.server";
 import {
   accountData,
   operationsData,
@@ -909,7 +910,7 @@ export function createRuntime(
     }
   }
   return {
-    api,
+    api: withServerTiming(api),
     account,
     operations,
     workspace,

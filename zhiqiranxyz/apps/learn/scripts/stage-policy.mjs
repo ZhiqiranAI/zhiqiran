@@ -13,8 +13,17 @@ export const foundationFiles = [
 export const suites = {
   F: {
     "L1-F08-03": {
-      files: ["tests/l1-closure.test.ts", "tests/runner.test.ts"],
+      files: [
+        "tests/l1-closure.test.ts",
+        "tests/runner.test.ts",
+        "tests/atomic-acceptance.test.ts",
+        "tests/measurement-preparation.test.ts",
+      ],
       assertions: [
+        "F0803-ATOMIC",
+        "F0803-MEASURE",
+        "F0803-LOAD",
+        "F0803-SEARCH",
         "F0803-RV",
         "F0803-PENDING",
         "F0803-RUN",
