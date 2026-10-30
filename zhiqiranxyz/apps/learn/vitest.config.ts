@@ -2,8 +2,9 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   envDir: false,
   test: {
-    // Bound concurrent native converters and PGlite engines on the local runner.
-    maxWorkers: 4,
+    // Bound concurrent native converters and snapshot/reopen PGlite engines.
+    // F08 recovery adds multiple real engines; two workers avoid native I/O contention.
+    maxWorkers: 2,
     projects: [
       {
         test: {

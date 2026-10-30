@@ -1,0 +1,13 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  server  tests/recovery.test.ts (4 tests) 9205ms
+   ✓ F0801-RECOVERY actual native database/object restore replays deletion and revocation; old approvals, jobs and permissions stay suspended  1517ms
+   ✓ F0801-RESTORE-RESTORED latest restored personal records are not re-deleted by an older pending journal entry  1540ms
+   ✓ F0801-FENCE missing/stale authority, journal gaps or changed current content leave installed targets quarantined  5216ms
+   ✓ F0801-BACKUPS actual snapshot hash rejects corruption; controlled 30-day pruning keeps younger backup then physically removes expired archive  325ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:12:03
+   Duration  9.34s (transform 39ms, setup 16ms, import 50ms, tests 9.21s, environment 0ms)

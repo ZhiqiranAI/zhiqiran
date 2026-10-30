@@ -100,6 +100,7 @@ export function safeReturnTo(value: string | null, config: AuthConfig) {
       !url.pathname.startsWith("/workspace/") &&
       url.pathname !== "/manage/courses" &&
       url.pathname !== "/manage/classes" &&
+      url.pathname !== "/manage/operations" &&
       !/^\/manage\/courses\/[a-zA-Z0-9._-]+\/file-reviews$/.test(
         url.pathname,
       ) &&

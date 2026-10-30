@@ -2036,3 +2036,5 @@ try {
 await import("./sample-edition-smoke.mjs");
 
 await import("./sample-teaching-smoke.mjs");
+
+await import("./operations-smoke.mjs");

@@ -1,0 +1,14 @@
+/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/src/server/platform/database.server.ts:36
+    return new DataError("DATA_CONFLICT");
+           ^
+
+DataError: DATA_CONFLICT
+    at dataError (/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/src/server/platform/database.server.ts:36:12)
+    at Object.withIdentity (/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/src/server/platform/database.server.ts:140:15)
+    at async prepare (/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/tests/publishing-fixture.ts:100:19)
+    at async <anonymous> (/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-01/inspect-current-recovery.mts:27:289) {
+  code: 'DATA_CONFLICT',
+  retryable: false
+}
+
+Node.js v24.12.0

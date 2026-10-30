@@ -1,0 +1,76 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ❯  server  tests/security-archive.test.ts (4 tests | 3 failed) 1047ms
+   × F0801-JOURNAL security changes acknowledged only after separate durable archive commit, without personal bodies or raw identities 75ms
+   × F0801-UNKNOWN committed business change with failed archive confirmation retains pending intent and refuses recovery/latest and subsequent writes 79ms
+   × F0801-REAL-ARCHIVE real protocol refuses unarchived security mutations and rolls back instead of acknowledging unsafe state 45ms
+   ✓ F0801-MAINTENANCE daily persisted lease survives worker restart, rejects old generations, caps failures at three and does not backfill missed days 71ms
+ ✓  server  tests/operations.test.ts (11 tests) 1792ms
+ ✓  ui  tests/ui/operations.test.tsx (3 tests) 86ms
+ ✓  server  tests/people.test.ts (12 tests) 2062ms
+ ✓  server  tests/recovery.test.ts (4 tests) 7996ms
+   ✓ F0801-RECOVERY actual native database/object restore replays deletion and revocation; old approvals, jobs and permissions stay suspended  1516ms
+   ✓ F0801-RESTORE-RESTORED latest restored personal records are not re-deleted by an older pending journal entry  1292ms
+   ✓ F0801-FENCE missing/stale authority, journal gaps or changed current content leave installed targets quarantined  3712ms
+   ✓ F0801-BACKUPS actual snapshot hash rejects corruption; controlled 30-day pruning keeps younger backup then physically removes expired archive  407ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   server  tests/security-archive.test.ts > F0801-JOURNAL security changes acknowledged only after separate durable archive commit, without personal bodies or raw identities
+Error: DATABASE_UNAVAILABLE
+ ❯ dataError src/server/platform/database.server.ts:37:10
+     35|   )
+     36|     return new DataError("DATA_CONFLICT");
+     37|   return new DataError(
+       |          ^
+     38|     "DATABASE_UNAVAILABLE",
+     39|     code === "40001" || code === "40P01",
+ ❯ Object.withIdentity src/server/platform/database.server.ts:119:15
+ ❯ tests/security-archive.test.ts:12:157
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   server  tests/security-archive.test.ts > F0801-UNKNOWN committed business change with failed archive confirmation retains pending intent and refuses recovery/latest and subsequent writes
+AssertionError: expected [ { id: 'g1', revision: 1, …(1) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "id": "g1",
++     "objective": "private goal",
++     "revision": 1,
++   },
++ ]
+
+ ❯ tests/security-archive.test.ts:15:473
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   server  tests/security-archive.test.ts > F0801-REAL-ARCHIVE real protocol refuses unarchived security mutations and rolls back instead of acknowledging unsafe state
+AssertionError: expected Error: DATABASE_UNAVAILABLE { …(2) } to match object { code: 'SECURITY_ARCHIVE_REQUIRED' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "SECURITY_ARCHIVE_REQUIRED",
++ DataError {
++   "code": "DATABASE_UNAVAILABLE",
+  }
+
+ ❯ tests/security-archive.test.ts:18:203
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  3 failed | 31 passed (34)
+   Start at  13:20:29
+   Duration  8.14s (transform 347ms, setup 73ms, import 560ms, tests 12.98s, environment 650ms)

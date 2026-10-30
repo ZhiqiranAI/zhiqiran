@@ -12,6 +12,44 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F08-01": {
+      files: [
+        "tests/operations.test.ts",
+        "tests/recovery.test.ts",
+        "tests/security-archive.test.ts",
+        "tests/ui/operations.test.tsx",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0801-OPS",
+        "F0801-SUPPORT",
+        "F0801-EXPORT",
+        "F0801-DELETE",
+        "F0801-ACCOUNT",
+        "F0801-IDENTITY",
+        "F0801-ERASE",
+        "F0801-RETENTION",
+        "F0801-PERMISSIONS",
+        "F0801-ORPHAN",
+        "F0801-RECOVERY",
+        "F0801-DAILY",
+        "F0801-IDENTITY-REPLAY",
+        "F0801-RESTORE-RESTORED",
+        "F0801-FENCE",
+        "F0801-BACKUPS",
+        "F0801-JOURNAL",
+        "F0801-UNKNOWN",
+        "F0801-REAL-ARCHIVE",
+        "F0801-MAINTENANCE",
+        "F0801-UI",
+        "F0801-HTTP",
+        "F0801-BROWSER",
+      ],
+      releaseScope:
+        "L1-operations-audit-identity-personal-lifecycle-controlled-recovery",
+      publicConsumer: true,
+      timeoutMs: 600000,
+    },
     "L1-F07-03": {
       files: [
         "tests/teaching-publication.test.ts",

@@ -41,6 +41,7 @@ try {
     "013-generated-documents.sql",
     "014-course-sources.sql",
     "015-controlled-teaching.sql",
+    "016-operations-lifecycle.sql",
   ])
     await pg.exec(await readFile("db/initialization/" + file, "utf8"));
   await pg.exec(

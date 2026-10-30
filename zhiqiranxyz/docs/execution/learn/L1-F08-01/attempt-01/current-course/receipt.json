@@ -1,0 +1,24 @@
+{
+  "result": "PASS_LOCAL_PUBLISHED_CURRENT_RESTORE",
+  "publishedCourses": 1,
+  "objects": 3,
+  "originalCurrentDigest": "4d115ba0c222f69161cde99bd94e178de307e5c20d54895263bce17577d7d040",
+  "newCurrentDigest": "0f8f7de59b107c95d96e97e68ed7d264734783c9b4fbfaf8154cf4119c45e25b",
+  "backupId": "b631e49c-ff7e-4e32-99b8-4c7fd0e158ae",
+  "databaseSha256": "90fa17fa3fb1137b7b57b30f39af1015aaf7f1afdd7e8a8edd5a442e8d4991f4",
+  "restoredNativeSha256": "138844cdd8f82e2f0a57f3a4a1e7233f44f9a78ce9bf9a54e2634140b9d42ea7",
+  "sourceDigest": "2936ac37eee91b965a888a892c32420a24c286bf1491a27fafcf568a5d6d9bfd",
+  "checks": [
+    "actual reviewed/published learner DTO before backup",
+    "actual native database and three object bytes captured",
+    "unchanged published current restored with identical content hash",
+    "post-backup deletion replayed and old membership/download approval suspended",
+    "normal learner route refuses until fresh authorization",
+    "later actual reviewed/published revision has distinct hash",
+    "restoring old backup under later current leaves installed target quarantined"
+  ],
+  "realCloudCalls": 0,
+  "realTeacherAcceptance": "NOT_RUN",
+  "performance": "NOT_RUN",
+  "gate": "NOT_RUN"
+}

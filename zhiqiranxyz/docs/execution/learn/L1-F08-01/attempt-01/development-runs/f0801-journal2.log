@@ -1,0 +1,9 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  server  tests/security-archive.test.ts (4 tests) 839ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  13:21:12
+   Duration  973ms (transform 37ms, setup 19ms, import 45ms, tests 839ms, environment 0ms)

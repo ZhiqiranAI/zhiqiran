@@ -1,3 +1,8 @@
+import {
+  accountData,
+  operationsData,
+  operationsCommand,
+} from "./operations.server";
 import { presentation } from "./presentation.server";
 import { createDownloads } from "./downloads.server";
 import {
@@ -107,11 +112,36 @@ export function createRuntime(
       if (!(error instanceof DataError) || error.code !== "ACCESS_DENIED")
         throw error;
     }
+    let canOperate = false;
+    try {
+      await operationsData(db, principal);
+      canOperate = true;
+    } catch (e) {
+      if (
+        !(e instanceof DataError) ||
+        !["ACCESS_DENIED", "DATABASE_UNAVAILABLE"].includes(e.code)
+      )
+        throw e;
+    }
     return {
       user: { userId: principal.userId, displayName: principal.displayName },
       csrfToken: csrfToken(principal.sessionId, config),
       summary: await workspaceSummary(db, principal),
       entries: [
+        {
+          title: "本人数据与问题处理",
+          state: "导出、删除、恢复及问题状态",
+          href: "/workspace/account",
+        },
+        ...(canOperate
+          ? [
+              {
+                title: "运营与审计",
+                state: "问题处理、运行概况和审计",
+                href: "/manage/operations",
+              },
+            ]
+          : []),
         {
           title: "我的班级",
           state: "查看本人学习班级",
@@ -266,6 +296,22 @@ export function createRuntime(
       sessionId,
     });
   }
+  async function account(request: Request) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await accountData(await database(), principal)),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
+  async function operations(request: Request) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await operationsData(await database(), principal)),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -293,6 +339,77 @@ export function createRuntime(
       }
       if (path === "/api/workspace" && request.method === "GET")
         return json(await workspace(request));
+      if (
+        [
+          "/api/account",
+          "/api/account/export",
+          "/api/manage/operations",
+        ].includes(path)
+      ) {
+        if (new URL(request.url).search)
+          throw new DataError("INVALID_OPERATIONS");
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const db = await database();
+        if (request.method === "GET") {
+          if (path === "/api/manage/operations")
+            return json(await operations(request));
+          if (path === "/api/account") return json(await account(request));
+          return Response.json(
+            { requestId, data: await accountData(db, p, true) },
+            {
+              headers: {
+                ...headers,
+                "Content-Disposition":
+                  "attachment; filename=personal-data.json",
+              },
+            },
+          );
+        }
+        if (request.method === "POST" && path !== "/api/account/export") {
+          checkWrite(
+            request,
+            request.headers.get("X-CSRF-Token") ?? "",
+            p.sessionId,
+            config,
+          );
+          const raw = await request.text();
+          if (raw.length > 4096) throw new DataError("INVALID_OPERATIONS");
+          return json(
+            await operationsCommand(
+              db,
+              p,
+              path === "/api/account" ? "account" : "operator",
+              JSON.parse(raw),
+            ),
+          );
+        }
+        throw new DataError("INVALID_OPERATIONS");
+      }
+      const personalPath = path.match(
+        /^\/api\/account\/assets\/([a-zA-Z0-9._-]+)$/,
+      );
+      if (personalPath && ["GET", "HEAD"].includes(request.method)) {
+        if (new URL(request.url).search)
+          throw new DataError("INVALID_OPERATIONS");
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const r = await (
+          await database()
+        ).withIdentity(
+          p,
+          "account",
+          async (c) =>
+            (
+              await c.query<{
+                data: import("./downloads.server").DeliveryResource;
+              }>("SELECT public.learn_personal_resource($1) data", [
+                personalPath[1],
+              ])
+            ).rows[0].data,
+        );
+        return downloads.respond(request, r);
+      }
       const presentationPath = path.match(
         /^\/api\/(presenter|projection)\/classes\/([a-zA-Z0-9._-]+)\/sessions\/([a-zA-Z0-9._-]+)$/,
       );
@@ -737,6 +854,7 @@ export function createRuntime(
                   : error.code === "COURSE_NOT_FOUND"
                     ? 404
                     : [
+                          "INVALID_OPERATIONS",
                           "INVALID_FILE_REVIEW",
                           "INVALID_PRESENTATION",
                           "INVALID_DOWNLOAD",
@@ -752,11 +870,33 @@ export function createRuntime(
                       ? 400
                       : 503
           : 400;
+      const safeCode =
+        (known || dataError) && /^[A-Z_]{1,80}$/.test(error.code)
+          ? error.code
+          : "INVALID_REQUEST";
+      let recorded = false;
+      try {
+        const p = await adapter.session(request);
+        await (
+          await database()
+        ).transaction(async (c) => {
+          await c.query("SELECT public.learn_record_failure($1,$2,$3,$4)", [
+            requestId,
+            p?.userId ?? null,
+            safeCode,
+            status,
+          ]);
+        });
+        recorded = true;
+      } catch {
+        /* Preserve the request ID even when the durable store is down. */
+      }
       return Response.json(
         {
           requestId,
           error: {
-            code: known || dataError ? error.code : "INVALID_REQUEST",
+            code: safeCode,
+            recorded,
             message:
               known && error.code === "AUTH_REQUIRED"
                 ? "请先登录"
@@ -770,6 +910,8 @@ export function createRuntime(
   }
   return {
     api,
+    account,
+    operations,
     workspace,
     courseManagement,
     course,

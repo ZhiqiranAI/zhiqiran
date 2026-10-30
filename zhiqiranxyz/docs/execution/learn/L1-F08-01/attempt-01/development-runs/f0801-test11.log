@@ -1,0 +1,82 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  server  tests/security-archive.test.ts (4 tests) 1550ms
+ ❯  server  tests/operations.test.ts (11 tests | 2 failed) 1879ms
+   ✓ F0801-OPS operator sees aggregates/hash audit without teacher content or implicit course rights 111ms
+   ✓ F0801-SUPPORT owner-scoped failures, explicit seven-day body scope, CAS and independent handling state 66ms
+   ✓ F0801-EXPORT only own L1 records and personal files, excludes other owners and restricted source dependencies 54ms
+   ✓ F0801-DELETE immediate read/export removal, wrong-owner/stale-revision refusal and restoration without old rights 68ms
+   ✓ F0801-ACCOUNT confirmation stops processing and jobs immediately; pending window only restores explicitly and no old rights return 65ms
+   × F0801-IDENTITY monotonic/idempotent central events stop still-valid sessions and active events grant no rights 66ms
+   ✓ F0801-ERASE exact 30-day deadline, physical deletion, identifiable-record scrubbing, restore/rejoin refusal 79ms
+   ✓ F0801-RETENTION failed object deletion stays retryable; 90-day logs expire without bodies or secrets 65ms
+   × F0801-HTTP durable safe request IDs/owner status, protected export and CSRF refusal with no paths/SQL/stacks 55ms
+   ✓ F0801-PERMISSIONS Web/ZIP cannot execute identity, purge or restore authority functions or write operational roles 58ms
+   ✓ F0801-ORPHAN seven-day orphan cleanup retains linked personal files and drafts 54ms
+ ✓  ui  tests/ui/operations.test.tsx (3 tests) 90ms
+ ❯  server  tests/people.test.ts (12 tests | 1 failed) 2192ms
+   ✓ F0401-INVITE binds recipient, stores hash only and atomically creates cohort entitlement exactly once 118ms
+   ✓ F0401-AUTH denies global admin/preview/editor/teacher and cross-course mutation, stale CAS and forged fields 91ms
+   ✓ F0401-PROJECTION allows verified new SSO identity while stopped account stays stopped, never email registration 67ms
+   ✓ F0401-REVOKE expiry, revoked invites and retired invitation acceptance cannot resurrect removed membership 85ms
+   ✓ F0401-CLASS creates only offline class, denies reused online offering and rolls back all failed writes 63ms
+   ✓ F0401-ALUMNI uses explicit deadline and current entitlement, self-paced/personal/second class unaffected 80ms
+   ✓ F0401-TEACHER requires course AND class grants, revocation/expiry takes effect next read without student entitlement 77ms
+   ✓ F0401-DUTIES maps independent existing editor/preview/publish duties and invalidates revoked issuer invitations 105ms
+   ✓ F0401-ROLE-INVITE accepts one explicit duty without class or other rights, used role invite cannot revive revoked role 74ms
+   ✓ F0401-POLICY retirement survives A-B-A, account/issuer/class/member deadlines all deny next request 70ms
+   ✓ F0401-SQL Web has only named commands, no helper/table grants, SQL bypass cannot elevate 69ms
+   × F0401-API SSR loader and APIs require SSO, ignore global admin, guard writes with CSRF and origin and redact tokens 56ms
+ ✓  server  tests/recovery.test.ts (4 tests) 11201ms
+   ✓ F0801-RECOVERY actual native database/object restore replays deletion and revocation; old approvals, jobs and permissions stay suspended  1671ms
+   ✓ F0801-RESTORE-RESTORED latest restored personal records are not re-deleted by an older pending journal entry  1927ms
+   ✓ F0801-FENCE missing/stale authority, journal gaps or changed current content leave installed targets quarantined  5836ms
+   ✓ F0801-BACKUPS actual snapshot hash rejects corruption; controlled 30-day pruning keeps younger backup then physically removes expired archive  346ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   server  tests/operations.test.ts > F0801-IDENTITY monotonic/idempotent central events stop still-valid sessions and active events grant no rights
+ReferenceError: recorded is not defined
+ ❯ Object.api src/server/runtime.server.ts:896:13
+    894|           error: {
+    895|             code: safeCode,
+    896|             recorded,
+       |             ^
+    897|             message:
+    898|               known && error.code === "AUTH_REQUIRED"
+ ❯ tests/operations.test.ts:214:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL   server  tests/operations.test.ts > F0801-HTTP durable safe request IDs/owner status, protected export and CSRF refusal with no paths/SQL/stacks
+ReferenceError: recorded is not defined
+ ❯ Object.api src/server/runtime.server.ts:896:13
+    894|           error: {
+    895|             code: safeCode,
+    896|             recorded,
+       |             ^
+    897|             message:
+    898|               known && error.code === "AUTH_REQUIRED"
+ ❯ tests/operations.test.ts:358:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL   server  tests/people.test.ts > F0401-API SSR loader and APIs require SSO, ignore global admin, guard writes with CSRF and origin and redact tokens
+ReferenceError: recorded is not defined
+ ❯ Object.api src/server/runtime.server.ts:896:13
+    894|           error: {
+    895|             code: safeCode,
+    896|             recorded,
+       |             ^
+    897|             message:
+    898|               known && error.code === "AUTH_REQUIRED"
+ ❯ tests/people.test.ts:650:6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  3 failed | 31 passed (34)
+   Start at  13:24:41
+   Duration  11.38s (transform 525ms, setup 95ms, import 820ms, tests 16.91s, environment 474ms)

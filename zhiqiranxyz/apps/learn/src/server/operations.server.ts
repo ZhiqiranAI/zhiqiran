@@ -1,0 +1,168 @@
+import { randomUUID } from "node:crypto";
+import type { Principal } from "./auth.server";
+import { DataError, type LearnDatabase } from "./platform/database.server";
+export type Ticket = {
+  id: string;
+  requestId: string | null;
+  category: string;
+  state: string;
+  revision: number;
+  description: string | null;
+  readerId?: string | null;
+};
+export type AccountData = {
+  active: boolean;
+  deletions: {
+    id: string;
+    kind: string;
+    targetId: string;
+    purgeAt: string;
+    state: string;
+  }[];
+  goals: { id: string; objective: string; revision: number }[];
+  tickets: Ticket[];
+  failures: { requestId: string; code: string; status: number }[];
+  assets?: { id: string; mime: string; sha256: string }[];
+};
+export type OperationsData = {
+  maintenance?: { day: string; state: string; attempts: number }[];
+  tickets: Ticket[];
+  audit: {
+    id: number;
+    actor: string;
+    action: string;
+    target: string;
+    at: string;
+  }[];
+  jobs: Record<string, number>;
+  packages: Record<string, number>;
+  roles: Record<string, number>;
+  recovery: string;
+  retention: { personalDays: number; logDays: number; backupDays: number };
+};
+export async function accountData(
+  db: LearnDatabase,
+  p: Principal,
+  exporting = false,
+) {
+  return db.withIdentity(
+    p,
+    "account",
+    async (c) =>
+      (
+        await c.query<{ data: AccountData }>(
+          "SELECT public.learn_account_data($1) data",
+          [exporting],
+        )
+      ).rows[0].data,
+  );
+}
+export async function operationsData(db: LearnDatabase, p: Principal) {
+  return db.withIdentity(
+    p,
+    "operator",
+    async (c) =>
+      (
+        await c.query<{ data: OperationsData }>(
+          "SELECT public.learn_operations_index() data",
+        )
+      ).rows[0].data,
+  );
+}
+export async function operationsCommand(
+  db: LearnDatabase,
+  p: Principal,
+  surface: "account" | "operator",
+  body: unknown,
+) {
+  if (!body || typeof body !== "object" || Array.isArray(body))
+    throw new DataError("INVALID_OPERATIONS");
+  const x = body as Record<string, unknown>,
+    a = x.action;
+  const fields: Record<string, string[]> = {
+    delete_goal: ["action", "id", "revision", "confirm"],
+    close_account: ["action", "confirm"],
+    restore: ["action", "id"],
+    create: ["action", "requestId", "category", "description"],
+    status: ["action", "id", "revision", "state"],
+    share: ["action", "id", "revision", "readerId"],
+  };
+  if (
+    typeof a !== "string" ||
+    !fields[a] ||
+    Object.keys(x).some((k) => !fields[a].includes(k)) ||
+    (surface === "operator" && a !== "status") ||
+    (surface === "account" && a === "status") ||
+    JSON.stringify(x).length > 4096
+  )
+    throw new DataError("INVALID_OPERATIONS");
+  for (const key of ["id", "readerId", "requestId"])
+    if (
+      x[key] !== undefined &&
+      x[key] !== null &&
+      (typeof x[key] !== "string" ||
+        !/^[a-zA-Z0-9._-]{1,128}$/.test(x[key] as string))
+    )
+      throw new DataError("INVALID_OPERATIONS");
+  if (
+    ["delete_goal", "status", "share"].includes(a) &&
+    (!Number.isInteger(x.revision) || Number(x.revision) < 1)
+  )
+    throw new DataError("INVALID_OPERATIONS");
+  if (
+    a === "create" &&
+    (typeof x.description !== "string" ||
+      !x.description.trim() ||
+      x.description.length > 1000 ||
+      !["access", "download", "content", "account", "other"].includes(
+        String(x.category),
+      ))
+  )
+    throw new DataError("INVALID_OPERATIONS");
+  return db.withIdentity(
+    p,
+    surface,
+    async (c) =>
+      (
+        await c.query<{ data: unknown }>(
+          ["create", "status", "share"].includes(a)
+            ? "SELECT public.learn_support_command($1::jsonb,$2) data"
+            : "SELECT public.learn_privacy_command($1::jsonb) data",
+          [
+            JSON.stringify(x),
+            ...(["create", "status", "share"].includes(a)
+              ? [randomUUID()]
+              : []),
+          ],
+        )
+      ).rows[0].data,
+  );
+}
+// Trusted central identity event consumer. This port receives authenticated provider
+// events; it is neither a user-selected identity nor a public HTTP hook.
+export async function applyIdentityEvent(
+  db: LearnDatabase,
+  event: {
+    userId: string;
+    revision: number;
+    status: "active" | "disabled" | "deleted";
+  },
+) {
+  if (
+    !event.userId ||
+    event.userId.length > 128 ||
+    !Number.isSafeInteger(event.revision) ||
+    event.revision < 1 ||
+    !["active", "disabled", "deleted"].includes(event.status)
+  )
+    throw new DataError("INVALID_IDENTITY_EVENT");
+  return db.transaction(
+    async (c) =>
+      (
+        await c.query<{ data: unknown }>(
+          "SELECT public.learn_identity_event($1,$2,$3) data",
+          [event.userId, event.revision, event.status],
+        )
+      ).rows[0].data,
+  );
+}

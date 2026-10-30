@@ -1,0 +1,29 @@
+{
+  "id": "b631e49c-ff7e-4e32-99b8-4c7fd0e158ae",
+  "createdAt": "2026-10-30T06:16:19.371Z",
+  "expiresAt": "2026-11-29T06:16:19.371Z",
+  "sourceDigest": "2936ac37eee91b965a888a892c32420a24c286bf1491a27fafcf568a5d6d9bfd",
+  "databaseSha256": "90fa17fa3fb1137b7b57b30f39af1015aaf7f1afdd7e8a8edd5a442e8d4991f4",
+  "checkpointHead": "4db20085719f3d0f93493cf19e6b1745b44523291b350aac4dbeeb1645761e88",
+  "checkpointSeq": 78,
+  "objects": [
+    {
+      "key": "learn/dev/objects/private.txt",
+      "file": "e7fbfcdff02d15052ac2082addc79282f68356e719dfecdef92c73cb27a32e99.bin",
+      "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "size": 5
+    },
+    {
+      "key": "learn/dev/objects/course.txt",
+      "file": "aca331d645eeae2e901fd53a62432460ebbf4a1c2f069540984c88779ac51f0c.bin",
+      "sha256": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7",
+      "size": 5
+    },
+    {
+      "key": "learn/local/publish-input",
+      "file": "db1f04325a00133522f151b22663454fe7f29cc3d2cd06d994953ceeae4a80f6.bin",
+      "sha256": "ca8f117440fd437b23dcd3eb6380ead5aff0a4bdb4352ff7dd851dd4c78d61a1",
+      "size": 128
+    }
+  ]
+}

@@ -177,3 +177,11 @@ HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许1
 从仓库根依次运行 `node zhiqiranxyz/apps/learn/scripts/run.mjs build`、`node zhiqiranxyz/apps/learn/scripts/build-sample-publication.mjs`，再显式 `node zhiqiranxyz/apps/learn/scripts/setup-sample-publication.mjs`。setup只在新专用 `.artifacts/fde-publication-workspace` 本地库创建内容和合成身份，初始六课次关闭，不覆盖已有库。以 `LEARN_FIXTURE_DIRECTORY` 指定该目录启动已有fixture Web；本地学习账号为教师、另一合成账号为学员，教师手动选择课次/发放；不要与旧02工作目录混用。实际9清单写 `.artifacts/publication-cli/file-lists`，清单包含可验证SHA/角色/环节。
 
 `node zhiqiranxyz/apps/learn/scripts/freeze-teaching-checklist.mjs` 固定14项P定义与62文件SHA，结果FROZEN_DEFINITION_ONLY、执行NOT_RUN。`verify.mjs F --task L1-F07-03`及`--task L1-F07`已实际通过：learn288、52组HTTP/浏览器、www21及构建。新集成权限校验明确使用30秒测试预算；不以测试预算宣称接口时延满足SLA。前置权限、离线包与撤权回归包含在本轮中，真实工具/独立复做/试讲和目标设备仍需P真实执行。
+
+## L1-F08-01 运营、本人数据与恢复
+
+[验收证据](../../docs/execution/learn/L1-F08-01/attempt-01/review.md)和[操作手册](./operations-runbook.md)。新增`/workspace/account`、`/manage/operations`，分别提供本人数据、失败请求标识/问题状态和独立运营汇总。本人确认删除/注销，30天内有条件显式恢复；停用/已清理身份不可借旧Cookie、邀请或日志重建。运营默认不读个人正文，问题描述仅本人明确授权指定处理人7天；岗位不扩张课程权限。
+
+016加入生命周期、独立安全日志、维护租约和恢复栅栏。真实PGlite快照/磁盘对象恢复、独立持久提交确认、未知结果拒绝、日常维护/30天备份清理，以及7天孤立临时文件/90天日志规则均有受控执行；真实SSO投递、RDS/OSS、SAE/多实例持久介质及RPO/RTO留I/P。启动fixture时安全归档在`.artifacts/security-archives`，独立于库目录；出现pending保持拒绝，不手工删文件自称恢复成功。
+
+正式本地入口：`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F08-01`，313测试/42文件、58组HTTP/浏览器、www21及构建通过。只有01 DONE、F08 IN_PROGRESS，整包/02/03 runner仍拒绝，下一项02，全部Gate NOT_RUN。

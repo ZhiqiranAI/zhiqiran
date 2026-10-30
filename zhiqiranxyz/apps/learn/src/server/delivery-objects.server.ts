@@ -36,6 +36,8 @@ export function fixtureDeliveryObjects(
         "packages",
         match[1] + "-" + match[2] + ".zip",
       );
+    const personal = /^learn\/personal\/([a-f0-9]{64})\.bin$/.exec(key);
+    if (personal) return path.join(directory, "personal", personal[1] + ".bin");
     const document =
       /^learn\/documents\/([a-f0-9-]{36})\/source\.(pdf|docx)$/.exec(key);
     if (document)
@@ -62,7 +64,7 @@ export function fixtureDeliveryObjects(
   return {
     async deleteObject(key) {
       if (
-        !/^learn\/(?:packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip|documents\/[a-f0-9-]{36}\/source\.(?:pdf|docx))$/.test(
+        !/^learn\/(?:personal\/[a-f0-9]{64}\.bin|packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip|documents\/[a-f0-9-]{36}\/source\.(?:pdf|docx))$/.test(
           key,
         )
       )

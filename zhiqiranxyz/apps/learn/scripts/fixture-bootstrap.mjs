@@ -1,3 +1,5 @@
+import { createFileSecurityArchive } from "./security-archive.mjs";
+import { createHash } from "node:crypto";
 import { assertClassroomFixtureSchema } from "./fixture-schema.mjs";
 // Loaded only by the F launcher. Never copied into a production runtime image.
 import { readFile, mkdir } from "node:fs/promises";
@@ -230,6 +232,22 @@ globalThis.__learnFixtureDriver = async () => {
           "utf8",
         ),
       );
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regclass('public.learn_recovery_boundary') name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL(
+            "../db/initialization/016-operations-lifecycle.sql",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
     // Explicit fixture-only instance admission. This launcher refuses real mode.
     await pg.exec(
       "UPDATE learn_runtime_boundary SET allow_local_controlled=true WHERE id",
@@ -240,7 +258,16 @@ globalThis.__learnFixtureDriver = async () => {
     };
     process.once("SIGTERM", close);
     process.once("SIGINT", close);
-    return { transaction: (work) => pg.transaction((tx) => work(tx)) };
+    return {
+      transaction: (work) => pg.transaction((tx) => work(tx)),
+      securityArchive: createFileSecurityArchive(
+        path.join(
+          app,
+          ".artifacts/security-archives",
+          createHash("sha256").update(path.resolve(folder)).digest("hex"),
+        ),
+      ),
+    };
   })();
   return store;
 };

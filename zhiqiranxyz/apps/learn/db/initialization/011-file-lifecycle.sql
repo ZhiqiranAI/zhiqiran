@@ -29,6 +29,10 @@ CREATE FUNCTION public.learn_guard_object_reference() RETURNS trigger LANGUAGE p
 DECLARE key text; a public.learn_assets; class text;
 BEGIN
  IF TG_TABLE_NAME='learn_assets' THEN
+  -- F08 irreversible personal erasure may pseudonymize a retained frozen locator.
+  IF TG_OP='UPDATE' AND OLD.classification='personal' AND NEW.user_id LIKE 'erased.%' AND (to_jsonb(NEW)-'user_id')=(to_jsonb(OLD)-'user_id') THEN
+   IF NEW.user_id='erased.'||public.learn_private_id(OLD.user_id) AND EXISTS(SELECT 1 FROM public.learn_erased_accounts WHERE identity_hash=public.learn_private_id(OLD.user_id)) THEN RETURN NEW;END IF;
+  END IF;
   IF NEW.classification='teacher' THEN INSERT INTO public.learn_source_classifications VALUES(NEW.current_sha256,'teacher') ON CONFLICT(sha256) DO UPDATE SET classification='teacher';END IF;
   IF TG_OP='UPDATE' AND (NEW.object_key,NEW.subject_id,NEW.user_id,NEW.classification) IS NOT DISTINCT FROM (OLD.object_key,OLD.subject_id,OLD.user_id,OLD.classification) THEN RETURN NEW;END IF;
   key:=NEW.object_key;

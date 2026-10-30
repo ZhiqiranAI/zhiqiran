@@ -12,6 +12,10 @@ CREATE TABLE public.learn_offerings (
 CREATE TABLE public.learn_accounts (
  user_id text PRIMARY KEY, active boolean NOT NULL DEFAULT true
 );
+CREATE FUNCTION public.learn_assert_actor() RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
+ IF EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=current_setting('learn.actor_id',true) AND NOT active) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501';END IF;
+END $$;
+REVOKE ALL ON FUNCTION public.learn_assert_actor() FROM PUBLIC;
 CREATE TABLE public.learn_classes (
  id text PRIMARY KEY, subject_id text NOT NULL, offering_id text NOT NULL,
  offering_mode text NOT NULL DEFAULT 'offline_cohort' CHECK(offering_mode='offline_cohort'),

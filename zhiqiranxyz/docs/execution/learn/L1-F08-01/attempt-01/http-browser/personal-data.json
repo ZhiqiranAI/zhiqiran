@@ -1,0 +1,1 @@
+{"requestId":"52dd0f0d3e357265","data":{"goals":[{"id":"local-goal","revision":1,"objective":"本地工作台样本"}],"active":true,"assets":[{"id":"personal-export","mime":"text/plain","sha256":"b3196a49678a465e9c556f066170a2cbb38369826b8172f82502cffd87c2629d"}],"tickets":[],"failures":[],"outcomes":[],"deletions":[],"checkpoints":[],"enrollments":[],"memberships":[]}}

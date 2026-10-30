@@ -74,3 +74,5 @@ F07-01受控完成：[证据](../../../docs/execution/learn/L1-F07-01/attempt-01
 F07-02增加独立 `edition` 构建入口、本地 Word 构建及显式 fixture 编排脚本；私有稿件继续排除于Docker上下文。原件从本地固定SHA键读取，real不提供fixture对象回退，015默认不准入本地受控课程。`setup-sample-edition.mjs`只在专用本地库设置合成账号和本地试用，重复运行拒绝覆盖。没有调用real入口、构建/拉取镜像、运行Flow、连接云、推送或部署。[02证据](../../../docs/execution/learn/L1-F07-02/attempt-01/review.md)不替代素材发布权、Linux/SAE验证或真实师生教学，全部Gate仍NOT_RUN。
 
 F07-03新增 `publication` 与 `teaching` 本地构建入口，显式构建27份真实PDF/冻结P清单/初始化独立受控fixture。私有95页稿及PDF继续排除镜像和静态路径，不提供生产自动导入或云对象回退。实际校验运行于本机断网转换子进程及localhost，不运行Flow、构建镜像、连接云、推送或部署。27件PDF、41用途审批/143转换页及10角色ZIP为本地F证据，真实工具与目标设备保持P待验；[03证据](../../../docs/execution/learn/L1-F07-03/attempt-01/review.md)不替代Linux/SAE/RDS/OSS、性能或正式发布授权。
+
+F08-01增加operations/recovery独立构建入口及运营/本人数据页面；没有启动真实身份消费者、日常云维护、镜像、Flow或发布。真实部署需分别绑定Web、身份消费者、恢复/维护和对象删除身份；归档必须在业务快照之外持久保存并核验多实例原子性，不能把SAE临时盘当独立日志。`createRealDatabase(mode,securityArchive)`未绑定时安全变更回滚，不从环境猜测归档位置或使用fixture。备份/对象端口一致性与隔离安装须I验证，真实每日执行与RPO/RTO须P；[01证据](../../../docs/execution/learn/L1-F08-01/attempt-01/review.md)仅本地F，下一项02，全部Gate NOT_RUN。

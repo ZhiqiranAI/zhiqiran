@@ -3,6 +3,7 @@
 -- non-superuser, no schema CREATE or table ownership, no role inheritance to admin.
 BEGIN;
 GRANT USAGE ON SCHEMA public TO learn_web_runtime, learn_worker_runtime;
+GRANT EXECUTE ON FUNCTION public.learn_security_archive_version(),public.learn_security_archive_state() TO learn_web_runtime,learn_worker_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  public.learn_enqueue_job(text,text,text,jsonb,integer,timestamptz), public.learn_cancel_job(text), public.learn_workspace_summary(), public.learn_course_management_index(), public.learn_import_course(jsonb,text,text), public.learn_read_course_draft(text), public.learn_read_current_course(text,jsonb), public.learn_read_course_block(text,jsonb), public.learn_current_course_snapshot(text,jsonb),
  public.learn_prepare_publish(text,text,text,jsonb,text,text), public.learn_review_publish(text,text,text,text,text,boolean,text),
@@ -15,6 +16,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 ,public.learn_projection_scope(text,text)
 ,public.learn_record_checkpoint(text,jsonb,text)
 ,public.learn_import_course_sources(jsonb,text,text,jsonb,text,text)
+,public.learn_assert_actor(),public.learn_record_failure(text,text,text,integer),public.learn_account_data(boolean),public.learn_personal_resource(text),public.learn_privacy_command(jsonb),public.learn_support_command(jsonb,text),public.learn_operations_index()
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint),public.learn_reserve_package_output(text,text,bigint) TO learn_worker_runtime;
@@ -34,5 +36,13 @@ END IF;END $$;
 DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_document_runtime') THEN
  GRANT USAGE ON SCHEMA public TO learn_document_runtime;
  GRANT EXECUTE ON FUNCTION public.learn_prepare_document(jsonb,text),public.learn_document_input(text),public.learn_finish_document(text,text,bigint,text),public.learn_fail_document(text) TO learn_document_runtime;
+END IF;END $$;
+DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_identity_runtime') THEN
+ GRANT USAGE ON SCHEMA public TO learn_identity_runtime;
+ GRANT EXECUTE ON FUNCTION public.learn_security_archive_version(),public.learn_security_archive_state(),public.learn_identity_event(text,bigint,text),public.learn_recovery_confirm_actor(text) TO learn_identity_runtime;
+END IF;END $$;
+DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_recovery_runtime') THEN
+ GRANT USAGE ON SCHEMA public TO learn_recovery_runtime;
+ GRANT EXECUTE ON FUNCTION public.learn_security_archive_version(),public.learn_security_archive_state(),public.learn_claim_maintenance(text,timestamptz),public.learn_finish_maintenance(jsonb,text,boolean,timestamptz),public.learn_recovery_checkpoint(),public.learn_recovery_lock(),public.learn_recovery_replay(jsonb),public.learn_recovery_open(text),public.learn_retention_run(timestamptz),public.learn_personal_purge_pending(),public.learn_personal_purge_finish(text) TO learn_recovery_runtime;
 END IF;END $$;
 COMMIT;

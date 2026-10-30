@@ -7,7 +7,12 @@ export interface SqlConnection {
     params?: unknown[],
   ): Promise<{ rows: T[] }>;
 }
+export interface SecurityArchive {
+  stage(checkpoint: unknown): Promise<string | null>;
+  committed(token: string | null): Promise<void>;
+}
 export interface TransactionDriver {
+  securityArchive?: SecurityArchive;
   transaction<T>(work: (connection: SqlConnection) => Promise<T>): Promise<T>;
 }
 export class DataError extends Error {
@@ -40,24 +45,70 @@ export type Surface =
   | "management"
   | "reviewer"
   | "operator"
-  | "projection";
+  | "projection"
+  | "account";
 export function createDatabase(
   driver: TransactionDriver,
   mode: "fixture" | "real" = "fixture",
 ) {
+  async function performTransaction<T>(
+    work: (connection: SqlConnection) => Promise<T>,
+  ): Promise<T> {
+    let ticket: string | null = null;
+    const result = await driver.transaction(async (c) => {
+      await c.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ");
+      await c.query("SELECT set_config('learn.runtime_mode',$1,true)", [mode]);
+      const before =
+        mode === "real" || driver.securityArchive
+          ? (
+              await c.query<{ v: number }>(
+                "SELECT public.learn_security_archive_version() v",
+              )
+            ).rows[0].v
+          : null;
+      const value = await work(c);
+      if (before !== null) {
+        const after = (
+          await c.query<{ v: number }>(
+            "SELECT public.learn_security_archive_version() v",
+          )
+        ).rows[0].v;
+        if (after !== before && !driver.securityArchive)
+          throw new DataError("SECURITY_ARCHIVE_REQUIRED");
+        if (driver.securityArchive) {
+          const state = (
+            await c.query<{ data: unknown }>(
+              "SELECT public.learn_security_archive_state() data",
+            )
+          ).rows[0].data;
+          ticket = await driver.securityArchive.stage(state);
+        }
+      }
+      return value;
+    });
+    // A crash/unknown commit leaves a durable pending intent. No automatic retry,
+    // reset or deletion of that intent; recovery/latest checks remain closed.
+    if (driver.securityArchive) await driver.securityArchive.committed(ticket);
+    return result;
+  }
+  let archiveQueue: Promise<unknown> = Promise.resolve();
+  function durableTransaction<T>(
+    work: (connection: SqlConnection) => Promise<T>,
+  ): Promise<T> {
+    if (!driver.securityArchive) return performTransaction(work);
+    const result = archiveQueue.then(() => performTransaction(work));
+    archiveQueue = result.then(
+      () => undefined,
+      () => undefined,
+    );
+    return result;
+  }
   return {
     async transaction<T>(
       work: (connection: SqlConnection) => Promise<T>,
     ): Promise<T> {
       try {
-        return await driver.transaction(async (connection) => {
-          await connection.query(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ",
-          );
-          await connection.query(
-            "SELECT set_config('learn.runtime_mode',$1,true)",
-            [mode],
-          );
+        return await durableTransaction(async (connection) => {
           return work(connection);
         });
       } catch (error) {
@@ -76,19 +127,13 @@ export function createDatabase(
       )
         throw new DataError("AUTH_REQUIRED");
       try {
-        return await driver.transaction(async (connection) => {
-          await connection.query(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ",
-          );
-          await connection.query(
-            "SELECT set_config('learn.runtime_mode',$1,true)",
-            [mode],
-          );
+        return await durableTransaction(async (connection) => {
           // Transaction-local only: no identity can survive release to the pool.
           await connection.query(
             "SELECT set_config($1,$2,true),set_config($3,$4,true)",
             ["learn.actor_id", principal.userId, "learn.surface", surface],
           );
+          await connection.query("SELECT public.learn_assert_actor()");
           return work(connection);
         });
       } catch (error) {
@@ -100,9 +145,10 @@ export function createDatabase(
 export type LearnDatabase = ReturnType<typeof createDatabase>;
 
 // No env read, pool, SDK or remote probe on import/construction in fixture mode.
-export function createRealDatabase(mode: "fixture" | "real") {
+export function createRealDatabase(mode: "fixture" | "real", securityArchive?: SecurityArchive) {
   return createDatabase(
     {
+      securityArchive,
       async transaction(work) {
         if (mode !== "real" || process.env.LEARN_ADAPTER_MODE !== "real")
           throw new DataError("REAL_DATABASE_DISABLED");
