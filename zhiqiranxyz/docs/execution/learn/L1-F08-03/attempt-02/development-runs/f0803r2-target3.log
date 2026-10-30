@@ -1,0 +1,50 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  server  tests/atomic-acceptance.test.ts (4 tests) 253ms
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead
+ ❯  server  tests/measurement-preparation.test.ts (3 tests | 1 failed) 17ms
+   ✓ F0803-MEASURE production API emits only server-response timing while preserving authorization, streaming bytes and no-store 9ms
+   × F0803-LOAD fixed L1 plan separates warmup/sample, 52 actors, browser clocks and future media/AI; no execution or transport 6ms
+   ✓ F0803-SEARCH authenticated full-text search API remains unavailable in L1 1ms
+ ✓  server  tests/l1-closure.test.ts (11 tests) 568ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   server  tests/measurement-preparation.test.ts > F0803-LOAD fixed L1 plan separates warmup/sample, 52 actors, browser clocks and future media/AI; no execution or transport
+AssertionError: expected [ { second: 300, …(3) }, …(14) ] to have a length of 12 but got 15
+
+- Expected
++ Received
+
+- 12
++ 15
+
+ ❯ tests/measurement-preparation.test.ts:68:5
+     66|       (e: any) => e.phase === "sample" && e.actor.startsWith("teacher-…
+     67|     ),
+     68|   ).toHaveLength(12);
+       |     ^
+     69|   expect(
+     70|     events
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 17 passed (18)
+   Start at  20:07:48
+   Duration  4.74s (transform 8.19s, setup 388ms, import 8.02s, tests 838ms, environment 0ms)

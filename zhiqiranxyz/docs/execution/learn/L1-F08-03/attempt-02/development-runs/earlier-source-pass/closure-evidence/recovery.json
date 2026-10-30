@@ -1,0 +1,15 @@
+{
+  "result": "PASS_LOCAL_ACTUAL_RESTORE",
+  "verificationId": "cd231cd7-660d-49fa-9ac0-cfe7244021ec",
+  "backupId": "52fb11ea-c10e-48bf-ac89-d3ccf9ec2800",
+  "databaseSha256": "a5c7d1695538da05452399e6db3f63f1f08511292cfde5fbf3e5718b9ad189ab",
+  "authorityHead": "9996cda06f9e2c9fd7e067ac07e44d812ea3aaf6ef9f35d39db531008015c697",
+  "deletedAccountAbsent": true,
+  "goalBodyErased": true,
+  "oldRightsSuspended": true,
+  "oldApprovalsSuspended": true,
+  "actualObjectDeletion": true,
+  "realCloudCalls": 0,
+  "performance": "NOT_RUN",
+  "gate": "NOT_RUN"
+}

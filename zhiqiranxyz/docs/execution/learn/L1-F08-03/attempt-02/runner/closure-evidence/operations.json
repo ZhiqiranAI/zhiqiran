@@ -1,0 +1,19 @@
+{
+  "result": "PASS_LOCAL_OPERATIONS_HTTP_BROWSER",
+  "verificationId": "46e14d3a-35e4-4638-a1ea-9a87f0a3013e",
+  "checks": [
+    "F0801-HTTP owner export and exact personal bytes, other owner refused",
+    "F0801-HTTP safe durable failure identifier, owner issue and operator status with default body denial",
+    "F0801-BROWSER actual account/operations SSR and minimal role views",
+    "F0801-HTTP delete/restore controls original personal file independently",
+    "F0801-HTTP account close stops workspace immediately, restoration never restores operator grant",
+    "F0801-IDENTITY trusted compiled event consumer persists disabled account after server shutdown"
+  ],
+  "requestId": "ad2df96fe414de83",
+  "personalFileSha256": "b3196a49678a465e9c556f066170a2cbb38369826b8172f82502cffd87c2629d",
+  "exportSha256": "dc61c4d4548131cbd318fa2df6ad3fc7b5224c156fc3b5410afc5de056e4eb18",
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "realIdentityProvider": "NOT_RUN",
+  "gate": "NOT_RUN"
+}
