@@ -388,7 +388,7 @@ it("F0501-PARSER real encrypted and over-page-limit PDFs are blocked, not silent
     ).rejects.toMatchObject({ code: "DOCUMENT_CONVERSION_BLOCKED" });
   }
 });
-it("F0501-DOCX rejects external relationships, DDE, traversal and expansion bombs before native conversion", async () => {
+it("F0501-DOCX F0701-PAGEFIELD admits only static footer PAGE and rejects dynamic fields, external relationships, DDE, traversal and expansion bombs", async () => {
   const { deflateRawSync, crc32 } = await import("node:zlib");
   const zip = (entries: [string, string][]) => {
     let offset = 0;
@@ -432,7 +432,21 @@ it("F0501-DOCX rejects external relationships, DDE, traversal and expansion bomb
     ["_rels/.rels", "<Relationships/>"],
   ];
   expect(() => validateDocx(zip(basic))).not.toThrow();
+  expect(() =>
+    validateDocx(
+      zip([...basic, ["word/footer1.xml", '<w:fldSimple w:instr="PAGE"/>']]),
+    ),
+  ).not.toThrow();
   for (const entry of [
+    ["word/field.xml", '<w:fldSimple w:instr="PAGE"/>'],
+    ["word/footer1.xml", '<w:fldSimple w:instr="DATE"/>'],
+    ["word/footer1.xml", '<w:fldSimple w:instr="PAGE" w:dirty="true"/>'],
+    [
+      "word/footer1.xml",
+      '<w:fldSimple w:instr="INCLUDETEXT file:///outside"/>',
+    ],
+    ["word/footer1.xml", '<w:fldSimple w:instr="DDEAUTO"/>'],
+    ["word/footer1.xml", '<w:fldSimple w:instr="PAGE"><w:r/></w:fldSimple>'],
     [
       "word/_rels/document.xml.rels",
       '<Relationship TargetMode="Ex&#116;ernal" Target="file:///outside"/>',

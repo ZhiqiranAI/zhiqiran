@@ -1,3 +1,8 @@
 # Native document fixtures are binary; retain exact source bytes and PDF xref offsets.
 apps/learn/content/fixtures/file-review/*.pdf binary
 apps/learn/content/fixtures/file-review/*.docx binary
+# Imported source snapshots retain original bytes, including Markdown hard breaks.
+# All application code, live docs and evidence keep normal whitespace checks.
+apps/learn/content/private/fde-samples/originals/** -text -whitespace
+apps/learn/content/private/fde-samples/originals/**/*.pdf binary
+apps/learn/content/private/fde-samples/originals/**/*.docx binary

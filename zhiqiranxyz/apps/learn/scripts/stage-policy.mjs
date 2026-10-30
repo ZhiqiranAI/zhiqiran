@@ -12,6 +12,31 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F07-01": {
+      files: [
+        "tests/source-import.test.ts",
+        "tests/file-review.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0701-SOURCES",
+        "F0701-CLASSIFY",
+        "F0701-INTEGRITY",
+        "F0701-RIGHTS",
+        "F0701-IMPORT",
+        "F0701-CAS",
+        "F0701-AUTH",
+        "F0701-HOLD",
+        "F0701-PERSIST",
+        "F0701-HTTP",
+        "F0701-ORIGINALS",
+        "F0701-PAGEFIELD",
+      ],
+      releaseScope:
+        "L1-three-sample-source-inventory-private-import-rights-gaps-original-attachments",
+      publicConsumer: true,
+    },
+
     "L1-F06-03": {
       files: [
         "tests/teaching-paths.test.ts",

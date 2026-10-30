@@ -147,3 +147,13 @@ HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许1
 `node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F06`执行整包和www回归；`--task L1-F06-03`选择本任务适用断言。覆盖直接调用、SSR/hydration、强制预加载、复制、缩略图、GET/HEAD/Range、角色包及实际注销/撤权/换账号。窗口异步复核按代次隔离，错误路由提交前清私有数据；非活动缓存即时清理。
 
 4份角色ZIP在实际浏览器离线和原生进程网络隔离下校验并打开8页PDF/Word；Word表格能编辑、保存、重开。在线对照可达、隔离进程不可达。仅已获准下载的文件可作备用；file://验收查看器不代表整站离线。离线副本无法远程撤回，重新联网须核对当前许可；真实设备/Word、教学、性能、Linux镜像及云端保持待验。
+
+## L1-F07-01 三样章来源与原格式导入
+
+[01证据](../../docs/execution/learn/L1-F07-01/attempt-01/review.md)：271测试/34文件、44组HTTP/浏览器、www21测试和构建通过。当前10项母稿/索引、67原件（含18个六类材料槽位、21原始输入）已进入私有来源库及D02/D06/D16教师工作稿。01 DONE、F07 IN_PROGRESS，下一项02；全部Gate NOT_RUN。
+
+从仓库根运行`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F07-01`。独立显式导入命令为`node zhiqiranxyz/apps/learn/scripts/import-sample-sources.mjs`，仅fixture，写`.artifacts/fde-source-workspace`的PGlite。首次expected值为空；重导须显式提供`--expected-draft <SHA> --expected-sources <SHA>`（值见首次回执），不自动覆盖已有来源或工作稿。启动本地Web并显式选择这个fixture目录，可由本地学习账号在“课程工作稿”读取三日来源。
+
+[私有来源说明](./content/private/fde-samples/README.md)及[清单](./content/private/fde-samples/manifest.json)保原路径/字节/SHA/版本/分类和权利缺项。来源正文只按安全文本子集进入教师/内部工作稿；讲义原称学员版也不自动向学员交付，后续独立学员块须使用新ID。原件不在静态目录、镜像上下文或客户端包中，未创建可下载对象/批准。已核对的作者情境声明不是逐文件平台发布权，仍UNKNOWN_RELEASE_RIGHTS/NOT_APPROVED；数据库来源导入围栏不随普通工作稿编辑解除。
+
+两原PDF、三原Word共10页与独立Word7页已视检。转换器只新增页脚精确自闭合PAGE字段，其他域、外部关系及动态指令仍拒绝。原件未重写，未调用真实WorkBuddy、云服务或计费模型；学员版、分时发放/分包与真实教学仍待02/03/I/P。

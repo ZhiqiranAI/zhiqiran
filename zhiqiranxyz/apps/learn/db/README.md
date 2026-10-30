@@ -84,3 +84,7 @@ conversion角色只有claim/read/finish/fail四个租约函数（15分钟窗口�
 013（F06-02）提供受信prepare_document/document_input/finish_document/fail_document，只有独立learn_document_runtime获执行，无Web/ZIP Worker直接权或表权。预留writing对象与10分钟生成输入，当前科目→记录→对象锁序、CAS重检；提交登记完整内容依赖/版本及审计，不创建下载批准。完成/失败清正文，过期collector清理；模型摘要与来源字段留存，不提供教材历史回退。对象写失败/过期不可读，活动准备受引用保护。
 
 artifact_matches包装器校验当前完整生成配方（正文SHA、标题、节点/角色及归一化环节），current_course更新后退役不符产物/旧target与包，恢复旧文不复活。生成产物不允许旧publish artifact-review直接批准，必须当前文件逐页独立审批。package_input补清单角色/分类/适用课节环节与发放提示；旧内部函数PUBLIC撤权，已有Web旧review入口授权显式撤销。空库001—013→permissions，兼容12本地fixture仅补013；真实已有库前向兼容、角色与RDS争用/序列化重试留I。
+
+F07-01新增`014-course-sources.sql`空库初始化。`learn_course_source_imports`仅保当前私有来源manifest、摘要、导入者及时间；原始字节在受限来源目录，不作为下载网关对象。`learn_import_course_sources`与既有创建/逐科目编辑/工作稿CAS同事务，再核来源摘要CAS；冲突回滚全部写入。所有导入块为teacher/internal_answer且教学NOT_RUN，不生成当前内容、对象许可或审批。
+
+来源记录固定SOURCE_IMPORT_ONLY；候选触发器拒绝创建/恢复候选，导入前已准备的候选退役；普通编辑不能通过删字段或改状态解除围栏，旧受限稳定ID不能降级。后续独立学员版/明确发布权及逐件用途审阅的解围流程留F07-02/03，不预先提供绕过入口。Web只获具名受控导入函数，无来源表SELECT/写权限；Worker不获该函数。真实运行角色、已有数据前向SQL及执行留I，未执行真实DDL。

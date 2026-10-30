@@ -198,6 +198,22 @@ globalThis.__learnFixtureDriver = async () => {
           "utf8",
         ),
       );
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regclass('public.learn_course_source_imports') name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL(
+            "../db/initialization/014-course-sources.sql",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
     const close = async () => {
       await pg.close();
       process.exit(0);

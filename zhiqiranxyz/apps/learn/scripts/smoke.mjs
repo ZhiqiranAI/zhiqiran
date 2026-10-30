@@ -109,6 +109,25 @@ try {
   await pg.exec(
     "INSERT INTO public.learn_goals(id,user_id,objective) VALUES('after-restart','fixture-learner','重启恢复的目标');INSERT INTO public.learn_goals(id,user_id,objective) VALUES('unrelated','fixture-other','其他人的目标');INSERT INTO learn_course_creators VALUES('fixture-learner','2099-01-01',false)",
   );
+  const { importSourceBundle, createDatabase } =
+    await import("../.output/package-worker/sources.mjs");
+  const sourceImport = await importSourceBundle(
+    createDatabase({ transaction: (work) => pg.transaction(work) }),
+    {
+      userId: "fixture-learner",
+      sessionId: "source-import-fixture",
+      displayName: "本地来源导入员",
+      expiresAt: "2099-01-01T00:00:00Z",
+    },
+    null,
+    null,
+  );
+  await rm(".artifacts/source-import", { recursive: true, force: true });
+  await mkdir(".artifacts/source-import", { recursive: true });
+  await writeFile(
+    ".artifacts/source-import/import.json",
+    JSON.stringify(sourceImport, null, 2) + "\n",
+  );
   await pg.close();
   server = start();
   for (let i = 0; i < 80; i++) {
@@ -1835,6 +1854,8 @@ try {
     flowA,
     flowB,
   });
+  const { verifySourceImport } = await import("./source-smoke.mjs");
+  await verifySourceImport({ call, origin });
   const { verifyOfflineBundles } = await import("./verify-offline-bundles.mjs");
   await verifyOfflineBundles(origin);
   async function scan(dir) {
@@ -1956,6 +1977,9 @@ try {
       result: "PASS_FIXTURE_HTTP_ONLY",
       workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
+        "F0701-HTTP imported actual three-day private manuscript draft survives SQL restart; fixed-role SSR/API/raw paths and publication hold stay closed",
+        "F0701-ORIGINALS two original PDFs and three original Word files natively opened and rendered with source hashes and roles retained",
+
         "F0603-BROWSER fixed roles/direct SSR/hydration/serverFn replay/preload/copy/thumbnail/download/logout and history paths",
         "F0603-OFFLINE four actual downloaded role archives opened with native network-denied readers and Chromium offline; live health control stays up",
         "F0602-HTTP generated PDF/DOCX require independent actual PNG review before current original download",

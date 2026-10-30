@@ -1,0 +1,3286 @@
+{
+  "scope": "author local content/file validation; not WorkBuddy runtime or independent classroom verification",
+  "passed": true,
+  "counts": {
+    "tables": 32,
+    "links": 66,
+    "package_files_without_result_json": 30,
+    "markdown_files_including_root_index": 19,
+    "source_files": 10,
+    "slides": 30,
+    "minutes": 420,
+    "fixed_questions": 10,
+    "existing_files_unchanged": 141,
+    "checks": 811
+  },
+  "lesson_types": {
+    "理论": 120,
+    "实操": 240,
+    "复盘": 60
+  },
+  "slide_minutes": {
+    "A": 60,
+    "B": 60,
+    "C": 60,
+    "D": 90,
+    "E": 90,
+    "F": 60
+  },
+  "practice_minutes": {
+    "B": 60,
+    "D": 90,
+    "E": 90
+  },
+  "docx_render_pages": {
+    "C01-M10-停车收费告示B-v1.0.docx": 1,
+    "C01-M02-门票与入园规则-v1.0.docx": 1,
+    "C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx": 5
+  },
+  "errors": [],
+  "checks": [
+    {
+      "check": "utf8 D16-成果编写模板.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:15",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:16",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:17",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:18",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:19",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:20",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:21",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:22",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:23",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:24",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:25",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:34",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:35",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:36",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:37",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:38",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:39",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:40",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:41",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:42",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:43",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:44",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:49",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:50",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:57",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:58",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:59",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:60",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:61",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:62",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:63",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:64",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:65",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:66",
+      "passed": true
+    },
+    {
+      "check": "table D16-成果编写模板.md:67",
+      "passed": true
+    },
+    {
+      "check": "fences D16-成果编写模板.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-教案.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:9",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:10",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:11",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:12",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:13",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:14",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:32",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:33",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:34",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:35",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:36",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:37",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:38",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:39",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:46",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:47",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:48",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:49",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:50",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:51",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:58",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:59",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:60",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:61",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:62",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:69",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:70",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:71",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:72",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:73",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:74",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:81",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:82",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:83",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:84",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:85",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:86",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:87",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:94",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:95",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:96",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:97",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:98",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:99",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:100",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:107",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:108",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:109",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:110",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:111",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:118",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:119",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:120",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:121",
+      "passed": true
+    },
+    {
+      "check": "table D16-教案.md:122",
+      "passed": true
+    },
+    {
+      "check": "fences D16-教案.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-教案.md -> ./D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-教案.md -> ./教师专用/D16-编写验证记录.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:8",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:9",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:10",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:11",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:12",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:13",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:14",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:15",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:16",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:17",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:18",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:27",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:28",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:29",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:30",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:31",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:32",
+      "passed": true
+    },
+    {
+      "check": "table D16-素材索引.md:33",
+      "passed": true
+    },
+    {
+      "check": "fences D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M01-景区开放与游览规则-v1.0.pdf",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M02-门票与入园规则-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M03-接驳车服务说明-v1.0.txt",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M04-设施与无障碍说明-v1.0.txt",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M05-当日水边栈道关闭公告-v1.0.pdf",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M06-历史宣传页-v0.8.txt",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M07-团队服务说明-v1.0.txt",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M08-失物与现场求助说明-v1.0.txt",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M09-停车收费告示A-v1.0.txt",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/资料/v1.0/C01-M10-停车收费告示B-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/D16-起始任务卡.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ./D16-成果编写模板.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../复用模板/F02-Skill与运行配置台账.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../复用模板/F03-个人进度与续作看板.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-素材索引.md -> ../../../复用模板/F04-验证调试与效果记录.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-讲义.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:47",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:48",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:49",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:50",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:51",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:52",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:97",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:98",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:99",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲义.md:100",
+      "passed": true
+    },
+    {
+      "check": "fences D16-讲义.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-讲义.md -> ./D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-课件脚本.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:9",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:10",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:11",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:12",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:13",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:14",
+      "passed": true
+    },
+    {
+      "check": "table D16-课件脚本.md:15",
+      "passed": true
+    },
+    {
+      "check": "fences D16-课件脚本.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-课件脚本.md -> ./D16-讲义.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-课件脚本.md -> ./D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-课件脚本.md -> ../../../实训任务/T12-D16-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-课件脚本.md -> ./教师专用/D16-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-课件脚本.md -> ./教师专用/D16-预制输出与错误案例.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 README.md",
+      "passed": true
+    },
+    {
+      "check": "table README.md:11",
+      "passed": true
+    },
+    {
+      "check": "table README.md:12",
+      "passed": true
+    },
+    {
+      "check": "table README.md:13",
+      "passed": true
+    },
+    {
+      "check": "table README.md:14",
+      "passed": true
+    },
+    {
+      "check": "table README.md:15",
+      "passed": true
+    },
+    {
+      "check": "table README.md:16",
+      "passed": true
+    },
+    {
+      "check": "table README.md:17",
+      "passed": true
+    },
+    {
+      "check": "fences README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./D16-讲义.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./D16-教案.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./D16-课件脚本.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ../../../实训任务/T12-D16-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./教师专用/D16-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./D16-成果编写模板.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./教师专用/D16-预制输出与错误案例.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./教师专用/D16-来源与版本登记.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./教师专用/D16-编写验证记录.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ../../../../课程设计/FDE课程内容编写计划.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-本地解析核查稿.md",
+      "passed": true
+    },
+    {
+      "check": "fences D16-本地解析核查稿.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-来源与版本登记.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:8",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:9",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:10",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:11",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:22",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:23",
+      "passed": true
+    },
+    {
+      "check": "table D16-来源与版本登记.md:24",
+      "passed": true
+    },
+    {
+      "check": "fences D16-来源与版本登记.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-来源与版本登记.md -> ../../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-来源与版本登记.md -> ../../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-来源与版本登记.md -> ../../../../../课程设计/FDE课程内容编写计划.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-来源与版本登记.md -> ./文件核查/资料清单与哈希.json",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-编写验证记录.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:20",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:21",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:22",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:23",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:24",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:25",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:26",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:27",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:28",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:29",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:42",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:43",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:44",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:45",
+      "passed": true
+    },
+    {
+      "check": "table D16-编写验证记录.md:46",
+      "passed": true
+    },
+    {
+      "check": "fences D16-编写验证记录.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-编写验证记录.md -> ./文件核查/核查结果.json",
+      "passed": true
+    },
+    {
+      "check": "link D16-编写验证记录.md -> ./文件核查/资料清单与哈希.json",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:11",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:12",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:13",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:14",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:15",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:16",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:17",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:18",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:19",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:20",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:21",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:138",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:139",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:140",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:141",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:142",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:143",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:144",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:145",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:146",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:147",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:148",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:183",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:184",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:185",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:186",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:187",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:188",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:189",
+      "passed": true
+    },
+    {
+      "check": "table D16-讲评与参考答案.md:190",
+      "passed": true
+    },
+    {
+      "check": "fences D16-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-讲评与参考答案.md -> ./C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-预制输出与错误案例.md",
+      "passed": true
+    },
+    {
+      "check": "fences D16-预制输出与错误案例.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-预制输出与错误案例.md -> ./D16-本地解析核查稿.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-预制输出与错误案例.md -> ./D16-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "link D16-预制输出与错误案例.md -> ./C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "utf8 D16-起始任务卡.md",
+      "passed": true
+    },
+    {
+      "check": "fences D16-起始任务卡.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 README.md",
+      "passed": true
+    },
+    {
+      "check": "fences README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./D16-起始任务卡.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ../../02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 C01-Q01-Q10-输入与判据-v1.0.md",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:8",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:9",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:10",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:11",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:12",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:13",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:14",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:15",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:16",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:17",
+      "passed": true
+    },
+    {
+      "check": "table C01-Q01-Q10-输入与判据-v1.0.md:18",
+      "passed": true
+    },
+    {
+      "check": "fences C01-Q01-Q10-输入与判据-v1.0.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 F02-Skill与运行配置台账.md",
+      "passed": true
+    },
+    {
+      "check": "table F02-Skill与运行配置台账.md:8",
+      "passed": true
+    },
+    {
+      "check": "table F02-Skill与运行配置台账.md:9",
+      "passed": true
+    },
+    {
+      "check": "table F02-Skill与运行配置台账.md:10",
+      "passed": true
+    },
+    {
+      "check": "fences F02-Skill与运行配置台账.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 F03-个人进度与续作看板.md",
+      "passed": true
+    },
+    {
+      "check": "table F03-个人进度与续作看板.md:8",
+      "passed": true
+    },
+    {
+      "check": "table F03-个人进度与续作看板.md:9",
+      "passed": true
+    },
+    {
+      "check": "table F03-个人进度与续作看板.md:10",
+      "passed": true
+    },
+    {
+      "check": "table F03-个人进度与续作看板.md:11",
+      "passed": true
+    },
+    {
+      "check": "table F03-个人进度与续作看板.md:12",
+      "passed": true
+    },
+    {
+      "check": "fences F03-个人进度与续作看板.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 F04-验证调试与效果记录.md",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:12",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:13",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:14",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:15",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:16",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:17",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:18",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:19",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:20",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:21",
+      "passed": true
+    },
+    {
+      "check": "table F04-验证调试与效果记录.md:22",
+      "passed": true
+    },
+    {
+      "check": "fences F04-验证调试与效果记录.md",
+      "passed": true
+    },
+    {
+      "check": "link F04-验证调试与效果记录.md -> ../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 T12-D16-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:133",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:134",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:135",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:136",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:137",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:138",
+      "passed": true
+    },
+    {
+      "check": "table T12-D16-操作指导.md:139",
+      "passed": true
+    },
+    {
+      "check": "fences T12-D16-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "link T12-D16-操作指导.md -> ../02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link T12-D16-操作指导.md -> ../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "passed": true
+    },
+    {
+      "check": "link T12-D16-操作指导.md -> ../共用素材/C01/D16-起始任务卡.md",
+      "passed": true
+    },
+    {
+      "check": "link T12-D16-操作指导.md -> ../02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-成果编写模板.md",
+      "passed": true
+    },
+    {
+      "check": "utf8 README.md",
+      "passed": true
+    },
+    {
+      "check": "table README.md:8",
+      "passed": true
+    },
+    {
+      "check": "table README.md:9",
+      "passed": true
+    },
+    {
+      "check": "table README.md:10",
+      "passed": true
+    },
+    {
+      "check": "table README.md:11",
+      "passed": true
+    },
+    {
+      "check": "fences README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ../课程设计/FDE课程内容编写计划.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./实训任务/T01-D02-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./实训任务/T04-D06-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./共用素材/C01/README.md",
+      "passed": true
+    },
+    {
+      "check": "link README.md -> ./实训任务/T12-D16-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "schedule A",
+      "passed": true
+    },
+    {
+      "check": "schedule B",
+      "passed": true
+    },
+    {
+      "check": "schedule C",
+      "passed": true
+    },
+    {
+      "check": "schedule D",
+      "passed": true
+    },
+    {
+      "check": "schedule E",
+      "passed": true
+    },
+    {
+      "check": "schedule F",
+      "passed": true
+    },
+    {
+      "check": "unit durations",
+      "passed": true
+    },
+    {
+      "check": "420 minutes 120/240/60",
+      "passed": true
+    },
+    {
+      "check": "local timing A0",
+      "passed": true
+    },
+    {
+      "check": "local timing A10",
+      "passed": true
+    },
+    {
+      "check": "local timing A25",
+      "passed": true
+    },
+    {
+      "check": "local timing A40",
+      "passed": true
+    },
+    {
+      "check": "local timing A50",
+      "passed": true
+    },
+    {
+      "check": "local total A",
+      "passed": true
+    },
+    {
+      "check": "local timing B0",
+      "passed": true
+    },
+    {
+      "check": "local timing B10",
+      "passed": true
+    },
+    {
+      "check": "local timing B25",
+      "passed": true
+    },
+    {
+      "check": "local timing B50",
+      "passed": true
+    },
+    {
+      "check": "local total B",
+      "passed": true
+    },
+    {
+      "check": "local timing C0",
+      "passed": true
+    },
+    {
+      "check": "local timing C10",
+      "passed": true
+    },
+    {
+      "check": "local timing C25",
+      "passed": true
+    },
+    {
+      "check": "local timing C40",
+      "passed": true
+    },
+    {
+      "check": "local timing C50",
+      "passed": true
+    },
+    {
+      "check": "local total C",
+      "passed": true
+    },
+    {
+      "check": "local timing D0",
+      "passed": true
+    },
+    {
+      "check": "local timing D20",
+      "passed": true
+    },
+    {
+      "check": "local timing D40",
+      "passed": true
+    },
+    {
+      "check": "local timing D55",
+      "passed": true
+    },
+    {
+      "check": "local timing D70",
+      "passed": true
+    },
+    {
+      "check": "local timing D80",
+      "passed": true
+    },
+    {
+      "check": "local total D",
+      "passed": true
+    },
+    {
+      "check": "local timing E0",
+      "passed": true
+    },
+    {
+      "check": "local timing E15",
+      "passed": true
+    },
+    {
+      "check": "local timing E30",
+      "passed": true
+    },
+    {
+      "check": "local timing E50",
+      "passed": true
+    },
+    {
+      "check": "local timing E65",
+      "passed": true
+    },
+    {
+      "check": "local timing E75",
+      "passed": true
+    },
+    {
+      "check": "local total E",
+      "passed": true
+    },
+    {
+      "check": "local timing F0",
+      "passed": true
+    },
+    {
+      "check": "local timing F20",
+      "passed": true
+    },
+    {
+      "check": "local timing F40",
+      "passed": true
+    },
+    {
+      "check": "local timing F50",
+      "passed": true
+    },
+    {
+      "check": "local total F",
+      "passed": true
+    },
+    {
+      "check": "slide time 1",
+      "passed": true
+    },
+    {
+      "check": "slide 1 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 1 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 1 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 1 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 1 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 2",
+      "passed": true
+    },
+    {
+      "check": "slide 2 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 2 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 2 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 2 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 2 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 3",
+      "passed": true
+    },
+    {
+      "check": "slide 3 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 3 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 3 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 3 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 3 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 4",
+      "passed": true
+    },
+    {
+      "check": "slide 4 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 4 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 4 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 4 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 4 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 5",
+      "passed": true
+    },
+    {
+      "check": "slide 5 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 5 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 5 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 5 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 5 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 6",
+      "passed": true
+    },
+    {
+      "check": "slide 6 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 6 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 6 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 6 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 6 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 7",
+      "passed": true
+    },
+    {
+      "check": "slide 7 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 7 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 7 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 7 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 7 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 8",
+      "passed": true
+    },
+    {
+      "check": "slide 8 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 8 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 8 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 8 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 8 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 9",
+      "passed": true
+    },
+    {
+      "check": "slide 9 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 9 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 9 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 9 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 9 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 10",
+      "passed": true
+    },
+    {
+      "check": "slide 10 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 10 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 10 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 10 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 10 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 11",
+      "passed": true
+    },
+    {
+      "check": "slide 11 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 11 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 11 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 11 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 11 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 12",
+      "passed": true
+    },
+    {
+      "check": "slide 12 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 12 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 12 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 12 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 12 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 13",
+      "passed": true
+    },
+    {
+      "check": "slide 13 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 13 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 13 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 13 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 13 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 14",
+      "passed": true
+    },
+    {
+      "check": "slide 14 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 14 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 14 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 14 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 14 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 15",
+      "passed": true
+    },
+    {
+      "check": "slide 15 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 15 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 15 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 15 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 15 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 16",
+      "passed": true
+    },
+    {
+      "check": "slide 16 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 16 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 16 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 16 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 16 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 17",
+      "passed": true
+    },
+    {
+      "check": "slide 17 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 17 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 17 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 17 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 17 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 18",
+      "passed": true
+    },
+    {
+      "check": "slide 18 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 18 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 18 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 18 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 18 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 19",
+      "passed": true
+    },
+    {
+      "check": "slide 19 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 19 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 19 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 19 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 19 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 20",
+      "passed": true
+    },
+    {
+      "check": "slide 20 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 20 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 20 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 20 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 20 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 21",
+      "passed": true
+    },
+    {
+      "check": "slide 21 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 21 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 21 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 21 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 21 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 22",
+      "passed": true
+    },
+    {
+      "check": "slide 22 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 22 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 22 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 22 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 22 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 23",
+      "passed": true
+    },
+    {
+      "check": "slide 23 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 23 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 23 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 23 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 23 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 24",
+      "passed": true
+    },
+    {
+      "check": "slide 24 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 24 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 24 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 24 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 24 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 25",
+      "passed": true
+    },
+    {
+      "check": "slide 25 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 25 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 25 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 25 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 25 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 26",
+      "passed": true
+    },
+    {
+      "check": "slide 26 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 26 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 26 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 26 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 26 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 27",
+      "passed": true
+    },
+    {
+      "check": "slide 27 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 27 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 27 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 27 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 27 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 28",
+      "passed": true
+    },
+    {
+      "check": "slide 28 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 28 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 28 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 28 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 28 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 29",
+      "passed": true
+    },
+    {
+      "check": "slide 29 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 29 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 29 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 29 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 29 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "slide time 30",
+      "passed": true
+    },
+    {
+      "check": "slide 30 上屏文字",
+      "passed": true
+    },
+    {
+      "check": "slide 30 讲述要点",
+      "passed": true
+    },
+    {
+      "check": "slide 30 互动与节奏",
+      "passed": true
+    },
+    {
+      "check": "slide 30 视觉建议",
+      "passed": true
+    },
+    {
+      "check": "slide 30 材料与讲评入口",
+      "passed": true
+    },
+    {
+      "check": "30 sequential slides",
+      "passed": true
+    },
+    {
+      "check": "slide timings equal plan",
+      "passed": true
+    },
+    {
+      "check": "practice 240",
+      "passed": true
+    },
+    {
+      "check": "F03 first/last ten minutes included",
+      "passed": true
+    },
+    {
+      "check": "10 source documents",
+      "passed": true
+    },
+    {
+      "check": "2 PDF 2 DOCX 6 TXT",
+      "passed": true
+    },
+    {
+      "check": "PDF pages M01",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0101",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0101",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0102",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0102",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0103",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0103",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0104",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0104",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0201",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0201",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0202",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0202",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0203",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0203",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0301",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0301",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0302",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0302",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0401",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0401",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0402",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0402",
+      "passed": true
+    },
+    {
+      "check": "PDF pages M05",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0501",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0501",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0502",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0502",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0601",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0601",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0602",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0602",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0701",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0701",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0702",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0702",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0801",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0801",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0802",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0802",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0901",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0901",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M0902",
+      "passed": true
+    },
+    {
+      "check": "source anchor M0902",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M1001",
+      "passed": true
+    },
+    {
+      "check": "source anchor M1001",
+      "passed": true
+    },
+    {
+      "check": "source full paragraph M1002",
+      "passed": true
+    },
+    {
+      "check": "source anchor M1002",
+      "passed": true
+    },
+    {
+      "check": "M01 pages correct",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M01",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M02",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M03",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M04",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M05",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M06",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M07",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M08",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M09",
+      "passed": true
+    },
+    {
+      "check": "source hash C01-M10",
+      "passed": true
+    },
+    {
+      "check": "fixed input 10 IDs",
+      "passed": true
+    },
+    {
+      "check": "content distribution 6/2/2",
+      "passed": true
+    },
+    {
+      "check": "10 teacher answers",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q01",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q01",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q02",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q02",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q03",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q03",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q04",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q04",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q05",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q05",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q06",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q06",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q07",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q07",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q08",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q08",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q09",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q09",
+      "passed": true
+    },
+    {
+      "check": "answer and Word Q10",
+      "passed": true
+    },
+    {
+      "check": "citation and Word Q10",
+      "passed": true
+    },
+    {
+      "check": "critical source 16:00及之后不再办理入园",
+      "passed": true
+    },
+    {
+      "check": "critical source 身高达到1.20米且低于1.50米",
+      "passed": true
+    },
+    {
+      "check": "critical source 30元/人",
+      "passed": true
+    },
+    {
+      "check": "critical source 水边栈道全天关闭",
+      "passed": true
+    },
+    {
+      "check": "critical source 不适用于2026年11月",
+      "passed": true
+    },
+    {
+      "check": "critical source 10元/次",
+      "passed": true
+    },
+    {
+      "check": "critical source 15元/次",
+      "passed": true
+    },
+    {
+      "check": "rendered source M1001",
+      "passed": true
+    },
+    {
+      "check": "rendered source M1002",
+      "passed": true
+    },
+    {
+      "check": "title no border C01-M10-停车收费告示B-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "all rendered pages C01-M10-停车收费告示B-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "rendered source M0201",
+      "passed": true
+    },
+    {
+      "check": "rendered source M0202",
+      "passed": true
+    },
+    {
+      "check": "rendered source M0203",
+      "passed": true
+    },
+    {
+      "check": "title no border C01-M02-门票与入园规则-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "all rendered pages C01-M02-门票与入园规则-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q01",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q02",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q03",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q04",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q05",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q06",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q07",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q08",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q09",
+      "passed": true
+    },
+    {
+      "check": "rendered answer Q10",
+      "passed": true
+    },
+    {
+      "check": "title no border C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "all rendered pages C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "passed": true
+    },
+    {
+      "check": "teacher Word 5 pages",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/.DS_Store",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/.DS_Store",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/实训任务/T01-D02-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/实训任务/T04-D06-操作指导.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D06/M02-人员与时间表.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D06/X02-时间冲突情境卡.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D06/M01-活动说明.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D06/X03-附件读取失败情境卡.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D06/X01-地点缺失情境卡.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D02/M05-资料中的指令干扰.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D02/M04-更新确认.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D02/M01-短通知.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D02/M06-上下文筛选卡.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D02/M03-活动说明B.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/共用素材/D02/M02-活动说明A.txt",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-讲义.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-教案.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/README.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-课件脚本.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-编写验证记录.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-来源与版本登记.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-预制输出与故障演练.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-讲义.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-教案.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-课件脚本.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-预制输出与故障演练.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-来源与版本登记.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-编写验证记录.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-讲评与参考答案.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/FDE课程内容编写计划.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/FDE培训课程大纲（9周45天）.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.DS_Store",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/FDE课程名称与招生文宣.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/FDE项目需求与实训验收矩阵.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.gitignore",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/FDE一页招生海报文案.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/.DS_Store",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/FDE课程名称与招生文宣.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/FDE项目需求与实训验收矩阵.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/FDE培训课程大纲（6周30天）.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/config",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/HEAD",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/description",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/index",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/COMMIT_EDITMSG",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/FETCH_HEAD",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/2026-10-04_v4.1重构前/FDE培训课程大纲（9周45天）.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/2026-10-04_v4.1重构前/FDE课程名称与招生文宣.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/历史版本/2026-10-04_v4.1重构前/FDE项目需求与实训验收矩阵.md",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/info/exclude",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/logs/HEAD",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/commit-msg.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/pre-rebase.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/sendemail-validate.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/pre-commit.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/applypatch-msg.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/fsmonitor-watchman.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/pre-receive.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/prepare-commit-msg.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/post-update.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/pre-merge-commit.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/pre-applypatch.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/pre-push.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/update.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/hooks/push-to-checkout.sample",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/0d/88ffb1e7e864cbb245139e96bd511e2463cd12",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/50/df8911364946054e4bc40b9eab695ff35a13f8",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/9b/620f54c2800f0bfa3d0580c0da7f18e80bc377",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/0b/8c7b105b548904bdbf19ac2e6c828a59988781",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/34/3af044ccb2b14523508b29638cba20c289249f",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/33/0e343b3d709ad6403e2e1696c19d3f7c38505e",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/9d/b5b4dca720e24f8209e6031cd88d7f9fd062f3",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ad/0b95f33fcb25395222b17a13e5621bb011105c",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ad/86d93b99e600d1a497f58a9d89b1e13d81f6db",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ad/24e9c3361c8eed65daff71bab98e95a5bfcabc",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/bb/b41c526a354c9676f8e5c73f6bebbb2430ebb8",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/a2/af38350a76794bcc992600dd02964eb7666145",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/d6/470bde2d83cbfd8378382791688b2e35466bc6",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ab/77df91c29a205a1c2e580023f896390b805e3c",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/e5/c4fb1a0eda6e7a318161fdfe94117a046a789f",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/c0/9749b797f1c81d254ad303fd9300bbf3ff15d5",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ee/799f722d98fd7ffb6b01c5e517b3e725f0c63b",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ee/c43e6acbd3b2201dd483b221a3890aa7871f00",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ee/b9d2792db440c6c49f85488b31467636fffa71",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/c9/1dca7ffc0e3895aecc996ac08663ad5fcbf7e8",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/fc/9f13fd0e6c00b3b741b2cbe2c7767ec6be8011",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/f2/9e7918eb69be1fe3920505a123c9efe7b242a5",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/f2/8365f24e0b5e43844b0301f1adfedd04aa3511",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/e4/3b0f988953ae3a84b00331d0ccf5f7d51cb3cf",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/e4/30dc06b32d632675c864fe39b232dbd84f8698",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/fb/8ea0318a893ce39393c182cc77493ee3f83b9e",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ed/e0bfc7187e5bb5a715248314b0d13746a21d96",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/11/17b6a36eaee144e49250f11f77e04711803d57",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/11/c8854f99e2ce40fa2dc16f13ce1b5390f6f6a8",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/7d/9bd0b4e20e36cbf14559038aef47fa27e63101",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/7d/efdf9bbfdef0a6a8ee154e1653e2e19581306b",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/29/ff934ae79257927173952bfa8ea0284aa0e50d",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/7c/d2f2cd560ac7dd9f698a7dcde7fe93bbd36ca2",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/17/8f93b91075cf70ee514f613bd237311cdab0b6",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/8a/20b55ee3e6265a7804075c4fea8734111f69b2",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/10/5f34a8edaac1b5ddfefc689756f2cf3db2a263",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/44/5660038a967f69803a40c3e347893985f068a2",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/2f/45ab0acb82ee33566065200083dde461ff3e1a",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/88/fdab9e49bdbe645a8ed6c970e957ca1e9f22ad",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/9f/5d2e02fb149330d91ff54fff2790da8028cc63",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/36/0afaf94ad499ea53921630988b9ef576eb870d",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/6d/6d3f15762b6715d97892e76a22442272ec61f7",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/39/a7c5933f9523621c2ce8e18a57d31d2efaa5a3",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/55/4c488544483d2596ee4e172882593de34d9aed",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/97/de80b56c773216d7de22b3fdff9a723b5222b9",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/63/6f083b32a10b64dcf6b4d28e300b14e805fc43",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/64/7f2cdab478243b3dcda31f315177fe50e56db2",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/bf/d70fcb39a4cc3d007c2a394fc6de166b268304",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ba/a862c1ab625b11b403292cf28841dbc3d37952",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/b8/aacd5b798e5080bdfb44f83cab272b778689cd",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/a9/4c923117a139bdc98a1dac4efcb749b1c3e703",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/a9/8a8fc475fd89033e298a4563e9c3e7d89392a1",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/af/3f8095adcefc1285de2fb885738ba1fe53c141",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/b7/ae9bf8bec7fdc8ce1023b9a7eced7f39993f67",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ef/2accfc5410c10dbded4a9f5d480762d8529928",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/ef/5d43146dbd2e9e4a514d7cbf7d8f67c53c294f",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/cc/7d38eb251fdefd846f48be4a2f09ad846bcc1a",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/f8/a0877075c055ac7770e5de8e89a54a222842c7",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/2d/79c90f71abc51acae2da63a1f8d4d7c8b7c74d",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/2d/5f75d529923e1127a06343322e918bfbc3ceee",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/1e/8eca963e59b265dfbaa792cc91e0b5273d13d6",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/1c/21cd2e74220821f6223c35f9a0289353d4c5c3",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/49/cca13f5da2a63aaeca842366efa717bd5974b2",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/objects/78/4027ae333bed38fa018a9b3c5ce01eb44921d6",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/logs/refs/heads/main",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/logs/refs/remotes/origin/HEAD",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/logs/refs/remotes/origin/main",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/refs/heads/main",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/refs/remotes/origin/HEAD",
+      "passed": true
+    },
+    {
+      "check": "unchanged 课程设计/.git/refs/remotes/origin/main",
+      "passed": true
+    }
+  ]
+}

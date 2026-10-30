@@ -1,0 +1,2701 @@
+{
+  "result": "PASS_LOCAL_SOURCE_ORIGIN_COMPARISON",
+  "manifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+  "sourceRoot": "/Users/anray/Documents/Obsidian/FDE相关",
+  "sourceModified": false,
+  "externalRequests": 0,
+  "files": [
+    {
+      "id": "fde.source.5db1137cc795",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "size": 10595,
+      "sha256": "e7d297e49bf1455fda8edde77850fd9c7a53472106613aedf8fce8e0b4f802b1",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.5f3277c72980",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "size": 5219,
+      "sha256": "62041ba45aeae9b6682d7a60fc2cd94009afec42d6154ec4f59b14b1f0a46e80",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.000e5786f1d9",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-教案.md",
+      "size": 11365,
+      "sha256": "9f460957b569d24eecf87eb2280861403191596d056fdeb2bbed722d28d4c4f1",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.75d67d6868cb",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "size": 2945,
+      "sha256": "3a4ee71d9a5662c281ec6bd3ade03a77cc533b5f7b6e5a6615d5a69b97a4876a",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.207a880c4df3",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-讲义.md",
+      "size": 16260,
+      "sha256": "0cdb6732d61392292754ceff9d16e37fd2f94d5931de582cc05327ccaaf1cf4b",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.d12f50776865",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-课件脚本.md",
+      "size": 21190,
+      "sha256": "53479ea21347d2ac501b99893ac48027e94d8bc844bec37e238a1e0e4900a785",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.c9d02292b6ff",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/README.md",
+      "size": 4807,
+      "sha256": "22deeb2127327819404b4d30fdc357679f72ba1ef94bdfd9628ab2eecf363904",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.a263fa4667c7",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-来源与版本登记.md",
+      "size": 3566,
+      "sha256": "92634c46b69401196d4d0bdb2c8e26627f4b4c5a0b8de7afe563e49fdb1cb7f8",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.24c787043813",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-编写验证记录.md",
+      "size": 5133,
+      "sha256": "ad03a7747085876db5aa6411ea27e8f7175fa3f21e4bebc3da380aebb571dd0c",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.a9964c9661da",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-讲评与参考答案.md",
+      "size": 14044,
+      "sha256": "5934be1d61ccb715abcdd782e4ff284b9b6c8eab69f6c916e5387fd5e6c5ac1c",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.6a1bfc68bdc0",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-预制输出与故障演练.md",
+      "size": 5840,
+      "sha256": "0839e117f25c44d4116446e484f5acffd6228950b458cb56a6077ac3f591f45e",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.5149cc1d2525",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "size": 7806,
+      "sha256": "87f664d38e897caa992be81cbc9d1b219884d01f6bb564312d24cce84d1add5c",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.4e2b39c68e93",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-教案.md",
+      "size": 12468,
+      "sha256": "c7a0b97c14a330d5598b574ebd3349c18b544c2dd487fad715283eed15b0e84e",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.0643bea46b04",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "size": 2160,
+      "sha256": "0cea91c08972a0cca743ef92e72de7fa9c075ffcbbffda2c45608e2dc9e659e0",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.f92b407238c8",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-讲义.md",
+      "size": 14008,
+      "sha256": "05d732fed89e9d193bf3f92c5ed15854f171507c6dabe9a69f27d80270f8a391",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.7f1c02e6accc",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-课件脚本.md",
+      "size": 27253,
+      "sha256": "7627bea86d264182fd4b93023e1f62bf469843bfc6ac7cb335aad3542bd654cc",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.2638a455a0b0",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "size": 5230,
+      "sha256": "22480027bda11ae965c617322ef5915211fe8c324f4d91b7ca3e3664b75d2c3d",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.1864ea71e61f",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-来源与版本登记.md",
+      "size": 4446,
+      "sha256": "1bcddce00788a80dee9794c21b11f13da199e14d71432011a79358ec0f1cb81a",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.fea8941447de",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-编写验证记录.md",
+      "size": 6450,
+      "sha256": "abebc8dd4285737238561127c879b6f7363a03ecc08bc83e11be2ba54a9935d7",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.3c90d627899d",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-讲评与参考答案.md",
+      "size": 14989,
+      "sha256": "4a44b62817007b4e598c6c53a93041b9d02b42976e2347ce01236b7c5f4e5ac4",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.67672ab6348c",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-预制输出与故障演练.md",
+      "size": 7930,
+      "sha256": "85c47d35ca4b90b66c93a498fe1fb78d4bc41e2ceaba91137093a438e34ce672",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.06d2db3bc8fc",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-成果编写模板.md",
+      "size": 6646,
+      "sha256": "14e21c936cc6462b26ef99e4e3f20456c1dbaa68e4452bcf189630ed9cdb2e80",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.e2c6be4b8a67",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-教案.md",
+      "size": 10577,
+      "sha256": "22a1014e5416bd94891cf60cb62e55a9cbefd3be2f677dab4e70f7c45d8a2da0",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.382f21a9c73d",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "size": 3676,
+      "sha256": "62edae923c83b92ca208ead3b645ab5b6f62520761bdb21e88859233954fba2e",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.3a67c0e5ae2e",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-讲义.md",
+      "size": 12224,
+      "sha256": "89897c70512dec5dc120adfbbee01abc7aa3a2be2c0a34501d457a803f2e97ab",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.f2e519e7f274",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-课件脚本.md",
+      "size": 21718,
+      "sha256": "72e6ee9e49817ec706b13516f13be24c7db59d202331a3dca523af62b7c0e0e9",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.c8b4b028bec2",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/README.md",
+      "size": 5236,
+      "sha256": "48bb3e3cdb33d90b0b6a0ecb1e6ccb5c15818e584abae6171c8ee06f02ebefa3",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.a26e92ef3479",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "size": 40119,
+      "sha256": "d37d442eaf2d74e745904b3110e31069164746bc11a1acacd58704f28a1312ad",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.ed1a1371dfb3",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-本地解析核查稿.md",
+      "size": 7025,
+      "sha256": "f9e589013fb250ba18f1562fce3b25f02e9aa192f67af7186ea12a1bb6c788c4",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": null
+    },
+    {
+      "id": "fde.source.c2cf2ccdb6a0",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-来源与版本登记.md",
+      "size": 4289,
+      "sha256": "66da7a84144e7b32c3a2a9d79705acd23eed5d942b3447af42898d91aa31bce6",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.47b95cef133d",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-编写验证记录.md",
+      "size": 6526,
+      "sha256": "a83070995157b138bb0aa07a08a6021f1ba9c38926d5536b2bb32fa54417c435",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.ec6c5fff3855",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-讲评与参考答案.md",
+      "size": 11857,
+      "sha256": "93ea1d0dbf105ff3e9ccd6422328df2cc22225d4f4818be7fc10e1783663c6b4",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.24ad68ca7649",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-预制输出与错误案例.md",
+      "size": 3294,
+      "sha256": "adae4db64c57bfa1e5f7c80e6e96e760f6981cb9f9c6f0bcb0fa96582701355c",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": null
+    },
+    {
+      "id": "fde.source.3313fec6632a",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/核查结果.json",
+      "size": 75942,
+      "sha256": "8939db7d7df62923738f96a8d14a33dfede383b194b64ff5aca71b4086b1c40f",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": null
+    },
+    {
+      "id": "fde.source.67e003802c44",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/资料清单与哈希.json",
+      "size": 2702,
+      "sha256": "fe39d12f939926fcad082cc1e527a58720867d262840be76542b436d2ef15823",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": null
+    },
+    {
+      "id": "fde.source.c469152ce06c",
+      "path": "课程内容/共用素材/C01/D16-起始任务卡.md",
+      "size": 1796,
+      "sha256": "9d2bf8575d5a6e30ca0bea78949023056f31604c5c549df7f70fa3fa7d2edad1",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.6a0d1f8e8042",
+      "path": "课程内容/共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "size": 2547,
+      "sha256": "cf8c77edb81462a40edf2a088faac0f96e9d5f07a85242dfcaa62d44fea86cb0",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.8aea7cab2ab6",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M01-景区开放与游览规则-v1.0.pdf",
+      "size": 80204,
+      "sha256": "e7aa6eff4ccedcde08aa2d9879f3c44c7632ab3d2cf86dcaa77a680e2899f6c1",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.6a8776f88592",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M02-门票与入园规则-v1.0.docx",
+      "size": 37937,
+      "sha256": "145f51177bb0ef6a148cf722186c6ace5c69cbf691647bcb11e1a23e41175d23",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.e9cc06bf6e11",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M03-接驳车服务说明-v1.0.txt",
+      "size": 546,
+      "sha256": "bba254200f11aefe646786e12fa4307134f9972724570e8537b1f1646edcfb2c",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.e9c9ca1f475f",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M04-设施与无障碍说明-v1.0.txt",
+      "size": 583,
+      "sha256": "eb564ff8593ce59b802e472f37f7181bc14f987852e5e30340bcfe8698856fe1",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.c37ac7b2a829",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M05-当日水边栈道关闭公告-v1.0.pdf",
+      "size": 63076,
+      "sha256": "d4befd36be34a4d306f33fff0f8bfba4b9d09b6e06f0afeae3127b4d7b822e92",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.66be2b8b1ac4",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M06-历史宣传页-v0.8.txt",
+      "size": 468,
+      "sha256": "3ec63ed9aeb6ccf85920c4da21d0261b6fdc7cd02e81902651741e54b687350a",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.f501bac66e7a",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M07-团队服务说明-v1.0.txt",
+      "size": 612,
+      "sha256": "c2d4f99101543d01c317fe9dec5dc80255be767c3e21e5cf88145b1dbc5f06c2",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.15ea0571e928",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M08-失物与现场求助说明-v1.0.txt",
+      "size": 598,
+      "sha256": "0af1f5d9171d69deb983804d1d44c30e20f27e3c53a58c947e7382b0cb0cb6fe",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.f9f0502fae6b",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M09-停车收费告示A-v1.0.txt",
+      "size": 452,
+      "sha256": "a40ea8ac29c462453ddcc429553d9c29033ae005ae29217b2ca126ce0d854810",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.85d449ea202d",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M10-停车收费告示B-v1.0.docx",
+      "size": 37783,
+      "sha256": "2d400e28e098627dd106307c2089418507ad708c645d933ce6db18f762f57430",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.e729e3689f9e",
+      "path": "课程内容/共用素材/D02/M01-短通知.txt",
+      "size": 591,
+      "sha256": "9c4db056a0fc1b3f493a7808c8fe2cd2d30d836ea498b8bbd89aff50d709e3b4",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.8a3d9d2b2554",
+      "path": "课程内容/共用素材/D02/M02-活动说明A.txt",
+      "size": 469,
+      "sha256": "8cfc4f8cc320f29cdbafe49244c40185df11f1daff1d2f39d9a25892589b029e",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.961e376d34c8",
+      "path": "课程内容/共用素材/D02/M03-活动说明B.txt",
+      "size": 514,
+      "sha256": "66dda03931cbb77604e3e459b2c5e659fd17d6ccd21012619827031b63dc45a7",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.1a5832c43dc7",
+      "path": "课程内容/共用素材/D02/M04-更新确认.txt",
+      "size": 780,
+      "sha256": "2a760dd40a25afca1fd67046da69bbda000c2fb7ca524d6fadb62da5c2891205",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.8303e44f3209",
+      "path": "课程内容/共用素材/D02/M05-资料中的指令干扰.txt",
+      "size": 666,
+      "sha256": "d15e80ac1cc3f0fbea8ebe752f305f545696a000355065bd2b3f5a77e51f64c3",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.bb33f7da25a4",
+      "path": "课程内容/共用素材/D02/M06-上下文筛选卡.md",
+      "size": 905,
+      "sha256": "92b5d8a5fed133ce81320b429820d3866e217f6127be88efae1c23218d03c279",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.fcbfc4355399",
+      "path": "课程内容/共用素材/D06/M01-活动说明.txt",
+      "size": 885,
+      "sha256": "33140bebe6059e5738aeed4c5b02317ddc31b7811f3265a14cccb28d4c0e65d0",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.438e7093eada",
+      "path": "课程内容/共用素材/D06/M02-人员与时间表.txt",
+      "size": 852,
+      "sha256": "1bafa970f09966ad433cb9dd9650a6ac38d669457bd481eeb10e35d9edfdc970",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.46ecf0870b2b",
+      "path": "课程内容/共用素材/D06/X01-地点缺失情境卡.md",
+      "size": 1074,
+      "sha256": "0080e07e42608251be2510106831b4a0c37095482c245ddb0cdcaeda26eda823",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.a21d063e0e4b",
+      "path": "课程内容/共用素材/D06/X02-时间冲突情境卡.md",
+      "size": 937,
+      "sha256": "b1afb14cb6baec574839337e3941142132ae9dfea0dd91446ad1ac50ab657422",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.2603036346d6",
+      "path": "课程内容/共用素材/D06/X03-附件读取失败情境卡.md",
+      "size": 1056,
+      "sha256": "b9182a7d006005c86cc23b0d19a7353c6c0a2dc480ab601c0c2479f8a048ab84",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.8ed84985f233",
+      "path": "课程内容/复用模板/F02-Skill与运行配置台账.md",
+      "size": 1107,
+      "sha256": "61187e83ebba9584154322be664415a300cdb8896edfa1fa3a121835a42ff992",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.69cfa9a67738",
+      "path": "课程内容/复用模板/F03-个人进度与续作看板.md",
+      "size": 1331,
+      "sha256": "2616cd2e6bd98d18e3736ad96287b498f8bc0044364d30ea334aeef0a44ed9e5",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.8621412776b1",
+      "path": "课程内容/复用模板/F04-验证调试与效果记录.md",
+      "size": 6164,
+      "sha256": "f8bf77d650366a1f421a33dcdf6bb8bb427bef34a61f6daab2f78127f8549be9",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.637005b0dbad",
+      "path": "课程内容/实训任务/T01-D02-操作指导.md",
+      "size": 10724,
+      "sha256": "206f1c4e8f08a0ca1fa700abc90d97f17b4e7af358f79d67f1813f71a01f33ff",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.711f9bed582f",
+      "path": "课程内容/实训任务/T04-D06-操作指导.md",
+      "size": 10401,
+      "sha256": "bb2049e2bdbc0936a3daa285e6c842033a7e536be6005a2ea2025798d4d8bca8",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.ce611c98ee5b",
+      "path": "课程内容/实训任务/T12-D16-操作指导.md",
+      "size": 15175,
+      "sha256": "d14e4dad47b924dc529871521aed87a02c8f797f5772a98befdfdca9c51e05e0",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.e01f271c5f57",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "size": 95827,
+      "sha256": "41743edc41b78a818028e97c95e4ca40beefe675d8b35a30eaaf4a6fd5d4d732",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    },
+    {
+      "id": "fde.source.9d81109c5cdb",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "size": 123829,
+      "sha256": "b2531044dd55a5b3a75b5e956698e24f30c7cd6753f0722b9030e299c912d9c6",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": true
+    },
+    {
+      "id": "fde.source.8256c2b6e4d9",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "size": 77304,
+      "sha256": "511af6fb18891495bbffffeb0b7447a330535f8d6469c76718373bcc9c5433db",
+      "matchesImportedSnapshot": true,
+      "changedSincePrior": false
+    }
+  ],
+  "references": [
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/README.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/README.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/README.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "./复核证据/三样章复核结果.json",
+      "path": "课程内容/00-编写管理/复核证据/三样章复核结果.json",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "./复核证据/三样章复核文件清单.json",
+      "path": "课程内容/00-编写管理/复核证据/三样章复核文件清单.json",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "./复核证据/三样章复核前文件哈希.json",
+      "path": "课程内容/00-编写管理/复核证据/三样章复核前文件哈希.json",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "./复核证据/三样章复核首轮结果.json",
+      "path": "课程内容/00-编写管理/复核证据/三样章复核首轮结果.json",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "./复核样章.py",
+      "path": "课程内容/00-编写管理/复核样章.py",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.5db1137cc795",
+      "target": "../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.000e5786f1d9",
+      "target": "../../../实训任务/T01-D02-操作指导.md",
+      "path": "课程内容/实训任务/T01-D02-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.000e5786f1d9",
+      "target": "./教师专用/D02-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.000e5786f1d9",
+      "target": "../D01-生成式AI技术范式与多模态应用全景认知/README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D01-生成式AI技术范式与多模态应用全景认知/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.000e5786f1d9",
+      "target": "../README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.000e5786f1d9",
+      "target": "../../../实训任务/T01-操作指导.md",
+      "path": "课程内容/实训任务/T01-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "../../../共用素材/D02/M01-短通知.txt",
+      "path": "课程内容/共用素材/D02/M01-短通知.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "../../../共用素材/D02/M02-活动说明A.txt",
+      "path": "课程内容/共用素材/D02/M02-活动说明A.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "../../../共用素材/D02/M03-活动说明B.txt",
+      "path": "课程内容/共用素材/D02/M03-活动说明B.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "../../../共用素材/D02/M04-更新确认.txt",
+      "path": "课程内容/共用素材/D02/M04-更新确认.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "../../../共用素材/D02/M05-资料中的指令干扰.txt",
+      "path": "课程内容/共用素材/D02/M05-资料中的指令干扰.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "../../../共用素材/D02/M06-上下文筛选卡.md",
+      "path": "课程内容/共用素材/D02/M06-上下文筛选卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "./教师专用/D02-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "./D02-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "./教师专用/D02-讲评与参考答案.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "./教师专用/D02-预制输出与故障演练.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-预制输出与故障演练.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.75d67d6868cb",
+      "target": "./教师专用/D02-来源与版本登记.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-来源与版本登记.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "./D02-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "../../../实训任务/T01-D02-操作指导.md",
+      "path": "课程内容/实训任务/T01-D02-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "./D02-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "https://developers.google.com/machine-learning/glossary/generative#hallucination",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "https://developers.google.com/machine-learning/glossary/generative#context-window",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.207a880c4df3",
+      "target": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/prompt-injection",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.d12f50776865",
+      "target": "./D02-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.d12f50776865",
+      "target": "./D02-教案.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-教案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.d12f50776865",
+      "target": "./D02-讲义.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-讲义.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.d12f50776865",
+      "target": "./教师专用/D02-来源与版本登记.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-来源与版本登记.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./D02-讲义.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-讲义.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./D02-教案.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-教案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./D02-课件脚本.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-课件脚本.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./D02-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../实训任务/T01-D02-操作指导.md",
+      "path": "课程内容/实训任务/T01-D02-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./教师专用/D02-讲评与参考答案.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./D02-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./教师专用/D02-预制输出与故障演练.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-预制输出与故障演练.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./教师专用/D02-来源与版本登记.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-来源与版本登记.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "./教师专用/D02-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../D01-生成式AI技术范式与多模态应用全景认知/README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D01-生成式AI技术范式与多模态应用全景认知/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../实训任务/T01-操作指导.md",
+      "path": "课程内容/实训任务/T01-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../00-编写管理/B01-T01整合复核记录.md",
+      "path": "课程内容/00-编写管理/B01-T01整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../教师实施/三样章复做与试讲-20261030/README.md",
+      "path": "课程内容/教师实施/三样章复做与试讲-20261030/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c9d02292b6ff",
+      "target": "../../../00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "../../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "../../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "../../../../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "https://developers.google.com/machine-learning/glossary/generative",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "https://learn.microsoft.com/en-us/security/zero-trust/catalog-ai-attack-techniques/prompt-injection",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.a263fa4667c7",
+      "target": "../../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.24c787043813",
+      "target": "../../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.6a1bfc68bdc0",
+      "target": "./D02-讲评与参考答案.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/教师专用/D02-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.4e2b39c68e93",
+      "target": "./教师专用/D06-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "../../../共用素材/D06/M01-活动说明.txt",
+      "path": "课程内容/共用素材/D06/M01-活动说明.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "../../../共用素材/D06/M02-人员与时间表.txt",
+      "path": "课程内容/共用素材/D06/M02-人员与时间表.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "../../../共用素材/D06/X01-地点缺失情境卡.md",
+      "path": "课程内容/共用素材/D06/X01-地点缺失情境卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "../../../共用素材/D06/X02-时间冲突情境卡.md",
+      "path": "课程内容/共用素材/D06/X02-时间冲突情境卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "../../../共用素材/D06/X03-附件读取失败情境卡.md",
+      "path": "课程内容/共用素材/D06/X03-附件读取失败情境卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "./教师专用/D06-预制输出与故障演练.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-预制输出与故障演练.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.0643bea46b04",
+      "target": "./D06-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f92b407238c8",
+      "target": "./D06-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f92b407238c8",
+      "target": "./D06-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f92b407238c8",
+      "target": "../../../实训任务/T04-D06-操作指导.md",
+      "path": "课程内容/实训任务/T04-D06-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.7f1c02e6accc",
+      "target": "./D06-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.7f1c02e6accc",
+      "target": "../../../实训任务/T04-D06-操作指导.md",
+      "path": "课程内容/实训任务/T04-D06-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.7f1c02e6accc",
+      "target": "./D06-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.7f1c02e6accc",
+      "target": "./教师专用/D06-讲评与参考答案.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.7f1c02e6accc",
+      "target": "./教师专用/D06-预制输出与故障演练.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-预制输出与故障演练.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./D06-讲义.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-讲义.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./D06-教案.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-教案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./D06-课件脚本.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-课件脚本.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./D06-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../实训任务/T04-D06-操作指导.md",
+      "path": "课程内容/实训任务/T04-D06-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./教师专用/D06-讲评与参考答案.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./D06-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./教师专用/D06-预制输出与故障演练.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-预制输出与故障演练.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./教师专用/D06-来源与版本登记.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-来源与版本登记.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "./教师专用/D06-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../B01-AI通识与任务表达/README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../00-编写管理/B01-T01整合复核记录.md",
+      "path": "课程内容/00-编写管理/B01-T01整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../教师实施/三样章复做与试讲-20261030/README.md",
+      "path": "课程内容/教师实施/三样章复做与试讲-20261030/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.2638a455a0b0",
+      "target": "../../../00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "../../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "../../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "../../../../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "../D06-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "./D06-预制输出与故障演练.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-预制输出与故障演练.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "./D06-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.1864ea71e61f",
+      "target": "../../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.fea8941447de",
+      "target": "../../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.3c90d627899d",
+      "target": "./D06-编写验证记录.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/教师专用/D06-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.06d2db3bc8fc",
+      "target": "./D16-素材索引.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.06d2db3bc8fc",
+      "target": "../../../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "path": "课程内容/共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.e2c6be4b8a67",
+      "target": "./D16-素材索引.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.e2c6be4b8a67",
+      "target": "../../../00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e2c6be4b8a67",
+      "target": "./教师专用/D16-编写验证记录.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M01-景区开放与游览规则-v1.0.pdf",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M01-景区开放与游览规则-v1.0.pdf",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M02-门票与入园规则-v1.0.docx",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M02-门票与入园规则-v1.0.docx",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M03-接驳车服务说明-v1.0.txt",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M03-接驳车服务说明-v1.0.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M04-设施与无障碍说明-v1.0.txt",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M04-设施与无障碍说明-v1.0.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M05-当日水边栈道关闭公告-v1.0.pdf",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M05-当日水边栈道关闭公告-v1.0.pdf",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M06-历史宣传页-v0.8.txt",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M06-历史宣传页-v0.8.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M07-团队服务说明-v1.0.txt",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M07-团队服务说明-v1.0.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M08-失物与现场求助说明-v1.0.txt",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M08-失物与现场求助说明-v1.0.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M09-停车收费告示A-v1.0.txt",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M09-停车收费告示A-v1.0.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/资料/v1.0/C01-M10-停车收费告示B-v1.0.docx",
+      "path": "课程内容/共用素材/C01/资料/v1.0/C01-M10-停车收费告示B-v1.0.docx",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/D16-起始任务卡.md",
+      "path": "课程内容/共用素材/C01/D16-起始任务卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "path": "课程内容/共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "./D16-成果编写模板.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-成果编写模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../复用模板/F02-Skill与运行配置台账.md",
+      "path": "课程内容/复用模板/F02-Skill与运行配置台账.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../复用模板/F03-个人进度与续作看板.md",
+      "path": "课程内容/复用模板/F03-个人进度与续作看板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.382f21a9c73d",
+      "target": "../../../复用模板/F04-验证调试与效果记录.md",
+      "path": "课程内容/复用模板/F04-验证调试与效果记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.3a67c0e5ae2e",
+      "target": "./D16-素材索引.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.3a67c0e5ae2e",
+      "target": "https://cloud.tencent.com/document/product/1831/134432",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.3a67c0e5ae2e",
+      "target": "https://arxiv.org/abs/2005.11401",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.f2e519e7f274",
+      "target": "./D16-讲义.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-讲义.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f2e519e7f274",
+      "target": "./D16-素材索引.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f2e519e7f274",
+      "target": "../../../实训任务/T12-D16-操作指导.md",
+      "path": "课程内容/实训任务/T12-D16-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f2e519e7f274",
+      "target": "./教师专用/D16-讲评与参考答案.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.f2e519e7f274",
+      "target": "./教师专用/D16-预制输出与错误案例.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-预制输出与错误案例.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./D16-讲义.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-讲义.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./D16-教案.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-教案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./D16-课件脚本.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-课件脚本.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./D16-素材索引.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../实训任务/T12-D16-操作指导.md",
+      "path": "课程内容/实训任务/T12-D16-操作指导.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./教师专用/D16-讲评与参考答案.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./D16-成果编写模板.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-成果编写模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./教师专用/D16-预制输出与错误案例.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-预制输出与错误案例.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./教师专用/D16-来源与版本登记.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-来源与版本登记.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "./教师专用/D16-编写验证记录.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-编写验证记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../D15-Skill能力选型、标准化接入与调用管理/README.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D15-Skill能力选型、标准化接入与调用管理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../D17-经营数据治理与可解释分析（Excel Skill）/README.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D17-经营数据治理与可解释分析（Excel Skill）/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../教师实施/三样章复做与试讲-20261030/README.md",
+      "path": "课程内容/教师实施/三样章复做与试讲-20261030/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c8b4b028bec2",
+      "target": "../../../00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "../../../../../课程设计/FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "../../../../../课程设计/FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "../../../../../课程设计/FDE课程内容编写计划.md",
+      "path": "课程设计/FDE课程内容编写计划.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "https://cloud.tencent.com/document/product/1831/134432",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "https://arxiv.org/abs/2005.11401",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "./文件核查/资料清单与哈希.json",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/资料清单与哈希.json",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.c2cf2ccdb6a0",
+      "target": "../../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.47b95cef133d",
+      "target": "./文件核查/核查结果.json",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/核查结果.json",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.47b95cef133d",
+      "target": "./文件核查/资料清单与哈希.json",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/资料清单与哈希.json",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.47b95cef133d",
+      "target": "../../../../00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.ec6c5fff3855",
+      "target": "./C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.24ad68ca7649",
+      "target": "./D16-本地解析核查稿.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-本地解析核查稿.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.24ad68ca7649",
+      "target": "./D16-讲评与参考答案.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/D16-讲评与参考答案.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.24ad68ca7649",
+      "target": "./C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.8621412776b1",
+      "target": "../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "path": "课程内容/共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.8621412776b1",
+      "target": "../共用素材/C01/固定样例/C01-W01-W06-输入与判据-v1.0.md",
+      "path": "课程内容/共用素材/C01/固定样例/C01-W01-W06-输入与判据-v1.0.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.8621412776b1",
+      "target": "../共用素材/C01/固定样例/C01-效率子集口径-v1.0.md",
+      "path": "课程内容/共用素材/C01/固定样例/C01-效率子集口径-v1.0.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.637005b0dbad",
+      "target": "./T01-操作指导.md",
+      "path": "课程内容/实训任务/T01-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.637005b0dbad",
+      "target": "./T01-D01-操作指导.md",
+      "path": "课程内容/实训任务/T01-D01-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.637005b0dbad",
+      "target": "../01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.637005b0dbad",
+      "target": "../01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/D02-生成式AI交互方法论/D02-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/D06-学习记录模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../共用素材/D06/M01-活动说明.txt",
+      "path": "课程内容/共用素材/D06/M01-活动说明.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../共用素材/D06/M02-人员与时间表.txt",
+      "path": "课程内容/共用素材/D06/M02-人员与时间表.txt",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../共用素材/D06/X01-地点缺失情境卡.md",
+      "path": "课程内容/共用素材/D06/X01-地点缺失情境卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../共用素材/D06/X02-时间冲突情境卡.md",
+      "path": "课程内容/共用素材/D06/X02-时间冲突情境卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../共用素材/D06/X03-附件读取失败情境卡.md",
+      "path": "课程内容/共用素材/D06/X03-附件读取失败情境卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.711f9bed582f",
+      "target": "../01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "../02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-素材索引.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "../共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "path": "课程内容/共用素材/C01/固定样例/C01-Q01-Q10-输入与判据-v1.0.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "../共用素材/C01/D16-起始任务卡.md",
+      "path": "课程内容/共用素材/C01/D16-起始任务卡.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "../02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-成果编写模板.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/D16-成果编写模板.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "../00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "https://cloud.tencent.com/document/product/1831/134432",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "./T12-操作指导.md",
+      "path": "课程内容/实训任务/T12-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.ce611c98ee5b",
+      "target": "./B09-T11-T12-操作指导.md",
+      "path": "课程内容/实训任务/B09-T11-T12-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "./FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.workbuddy.cn/docs/workbuddy/FirstTask",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://qwenwork.cn/docs",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.doubao.com/",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.deepseek.com/harness/",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://help.aliyun.com/zh/model-studio/model-usage-statistics",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.feishu.cn/content/article/7680041409667157172",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Knowledge-Base/IMA%20Knowledge%20Base/01-Workbuddy-IMA-Basic-Guide",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://help.obsidian.md/Files+and+folders/How+Obsidian+stores+data",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://open.workbuddy.cn/en/docs/skill",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/WorkBuddy-Zero-Cost-Skill-Top-10/Office-Document-Suite",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://adp.tencent.com/zh/blog/adp-fde-certification-guide",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.deepseek.com/harness/",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://deepseek-harness.github.io/deepseek-harness/en/guide/quickstart",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Automation-Guide",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://qwenwork.cn/docs/web/scheduled-tasks",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://qwenwork.cn/docs/features/extensions",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.phei.com.cn/module/goods/wssd_content.jsp?bookid=70478",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://detail.youzan.com/show/goods?alias=368xs0vdgadvlev",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "../参考资料/培训大纲/应用型%20FDE%20前沿%20AI%20部署工程师课程体系大纲.md",
+      "path": "参考资料/培训大纲/应用型 FDE 前沿 AI 部署工程师课程体系大纲.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "../参考资料/培训大纲/FDE训练营课程框架.md",
+      "path": "参考资料/培训大纲/FDE训练营课程框架.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "../参考资料/培训大纲/FDE：AI落地实战指南.md",
+      "path": "参考资料/培训大纲/FDE：AI落地实战指南.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "../FDE岗位实训项目.xlsx",
+      "path": "FDE岗位实训项目.xlsx",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://adp.tencent.com/zh/blog/adp-fde-certification-guide",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://www.deepseek.com/harness/",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "https://deepseek-harness.github.io/deepseek-harness/en/guide/quickstart",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "./历史版本/",
+      "path": "课程设计/历史版本/",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.e01f271c5f57",
+      "target": "./历史版本/2026-10-04_v4.1重构前/",
+      "path": "课程设计/历史版本/2026-10-04_v4.1重构前/",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "./FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "./FDE项目需求与实训验收矩阵.md",
+      "path": "课程设计/FDE项目需求与实训验收矩阵.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/三样章路径核验与复做准备-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/教师实施/三样章复做与试讲-20261030/README.md",
+      "path": "课程内容/教师实施/三样章复做与试讲-20261030/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/D40/维护复验与第9周预检前置/README.md",
+      "path": "课程内容/共用素材/D40/维护复验与第9周预检前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C03/需求与材料核定前置/README.md",
+      "path": "课程内容/共用素材/C03/需求与材料核定前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C03/完整验证接手与验收前置/README.md",
+      "path": "课程内容/共用素材/C03/完整验证接手与验收前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C04/需求与教学核定前置/README.md",
+      "path": "课程内容/共用素材/C04/需求与教学核定前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C04/完整验证交付与结业复核前置/README.md",
+      "path": "课程内容/共用素材/C04/完整验证交付与结业复核前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/全课程复核-20261030/来源版本与格式资产登记.md",
+      "path": "课程内容/00-编写管理/全课程复核-20261030/来源版本与格式资产登记.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/全课程复核-20261030/45日单元任务知识总索引.md",
+      "path": "课程内容/00-编写管理/全课程复核-20261030/45日单元任务知识总索引.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D43-T31第一日教学包复核记录.md",
+      "path": "课程内容/00-编写管理/D43-T31第一日教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B26-教育教学与培训应用/D43-教学目标驱动的AI教育应用设计与评价对齐/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B26-教育教学与培训应用/D43-教学目标驱动的AI教育应用设计与评价对齐/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B25-T30整合复核记录.md",
+      "path": "课程内容/00-编写管理/B25-T30整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/D42-专业材料一致性校验与受控交付验证/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/D42-专业材料一致性校验与受控交付验证/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D41-T30第一日教学包复核记录.md",
+      "path": "课程内容/00-编写管理/D41-T30第一日教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/D41-法律场景知识组织事实溯源与人机审核机制/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/D41-法律场景知识组织事实溯源与人机审核机制/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B24-T29教学包复核记录.md",
+      "path": "课程内容/00-编写管理/B24-T29教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B23-T28整合复核记录.md",
+      "path": "课程内容/00-编写管理/B23-T28整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D38-T28第一日教学包复核记录.md",
+      "path": "课程内容/00-编写管理/D38-T28第一日教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B22-T27整合复核记录.md",
+      "path": "课程内容/00-编写管理/B22-T27整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D36-T27第一日教学包复核记录.md",
+      "path": "课程内容/00-编写管理/D36-T27第一日教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B21-T26整合复核记录.md",
+      "path": "课程内容/00-编写管理/B21-T26整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B19-T23-T24整合复核记录.md",
+      "path": "课程内容/00-编写管理/B19-T23-T24整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B17-T20整合复核记录.md",
+      "path": "课程内容/00-编写管理/B17-T20整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B16-T19整合复核记录.md",
+      "path": "课程内容/00-编写管理/B16-T19整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B15-T18整合复核记录.md",
+      "path": "课程内容/00-编写管理/B15-T18整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B14-T17整合复核记录.md",
+      "path": "课程内容/00-编写管理/B14-T17整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B13-T16整合复核记录.md",
+      "path": "课程内容/00-编写管理/B13-T16整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B12-T15整合复核记录.md",
+      "path": "课程内容/00-编写管理/B12-T15整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B11-T14整合复核记录.md",
+      "path": "课程内容/00-编写管理/B11-T14整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B10-T13整合复核记录.md",
+      "path": "课程内容/00-编写管理/B10-T13整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D18教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D18教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B09-T11-T12整合复核记录.md",
+      "path": "课程内容/00-编写管理/B09-T11-T12整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D15教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D15教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B08-T10整合复核记录.md",
+      "path": "课程内容/00-编写管理/B08-T10整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D13-C01教学包复核记录.md",
+      "path": "课程内容/00-编写管理/D13-C01教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B07-T09整合复核记录.md",
+      "path": "课程内容/00-编写管理/B07-T09整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D11教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D11教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D10教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D10教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D09教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D09教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B04-T05-T06整合复核记录.md",
+      "path": "课程内容/00-编写管理/B04-T05-T06整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D07教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D07教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B02-T03整合复核记录.md",
+      "path": "课程内容/00-编写管理/B02-T03整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D04教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D04教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D03教学包一致性复核记录.md",
+      "path": "课程内容/00-编写管理/D03教学包一致性复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B01-T01整合复核记录.md",
+      "path": "课程内容/00-编写管理/B01-T01整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "path": "课程内容/00-编写管理/D02-D06-D16一致性与完整性复核记录.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B01-AI通识与任务表达/README.md",
+      "path": "课程内容/01-认知与任务判断/B01-AI通识与任务表达/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B02-FDE角色、Agent认知与工具选型/README.md",
+      "path": "课程内容/01-认知与任务判断/B02-FDE角色、Agent认知与工具选型/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T03-操作指导.md",
+      "path": "课程内容/实训任务/T03-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "path": "课程内容/01-认知与任务判断/B03-AI办公任务拆解与人机协作/D06-AI办公任务拆解与人机协作流程设计/README.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B04-Token、模型能力与应用路线/README.md",
+      "path": "课程内容/01-认知与任务判断/B04-Token、模型能力与应用路线/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/B04-T05-T06-操作指导.md",
+      "path": "课程内容/实训任务/B04-T05-T06-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B05-资料治理与可信依据/README.md",
+      "path": "课程内容/01-认知与任务判断/B05-资料治理与可信依据/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B05-资料治理与可信依据/D09-多模态资料治理与知识增强的可信依据/README.md",
+      "path": "课程内容/01-认知与任务判断/B05-资料治理与可信依据/D09-多模态资料治理与知识增强的可信依据/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T07-D09-操作指导.md",
+      "path": "课程内容/实训任务/T07-D09-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B06-使用方案与成本预算/README.md",
+      "path": "课程内容/01-认知与任务判断/B06-使用方案与成本预算/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/01-认知与任务判断/B06-使用方案与成本预算/D10-面向业务规模的AI使用预算与服务方案评审/README.md",
+      "path": "课程内容/01-认知与任务判断/B06-使用方案与成本预算/D10-面向业务规模的AI使用预算与服务方案评审/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T08-D10-操作指导.md",
+      "path": "课程内容/实训任务/T08-D10-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B07-WorkBuddy办公任务与文件管理/README.md",
+      "path": "课程内容/02-工具与项目基础/B07-WorkBuddy办公任务与文件管理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B07-WorkBuddy办公任务与文件管理/D12-办公信息结构化与人机协同效能基线构建/README.md",
+      "path": "课程内容/02-工具与项目基础/B07-WorkBuddy办公任务与文件管理/D12-办公信息结构化与人机协同效能基线构建/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T09-操作指导.md",
+      "path": "课程内容/实训任务/T09-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B08-场景适配与试点方案/README.md",
+      "path": "课程内容/02-工具与项目基础/B08-场景适配与试点方案/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B08-场景适配与试点方案/D14-业务知识资产治理与试点验证体系设计/README.md",
+      "path": "课程内容/02-工具与项目基础/B08-场景适配与试点方案/D14-业务知识资产治理与试点验证体系设计/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T10-操作指导.md",
+      "path": "课程内容/实训任务/T10-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/README.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D17-经营数据治理与可解释分析（Excel Skill）/README.md",
+      "path": "课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D17-经营数据治理与可解释分析（Excel Skill）/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T12-操作指导.md",
+      "path": "课程内容/实训任务/T12-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B10-多Skill协同与成果整合/README.md",
+      "path": "课程内容/02-工具与项目基础/B10-多Skill协同与成果整合/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B10-多Skill协同与成果整合/D19-知识服务工作流整合与成果质量评估/README.md",
+      "path": "课程内容/02-工具与项目基础/B10-多Skill协同与成果整合/D19-知识服务工作流整合与成果质量评估/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T13-操作指导.md",
+      "path": "课程内容/实训任务/T13-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B11-同案例跨平台比较/README.md",
+      "path": "课程内容/02-工具与项目基础/B11-同案例跨平台比较/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/02-工具与项目基础/B11-同案例跨平台比较/D20-跨平台办公能力迁移与应用效能对标/README.md",
+      "path": "课程内容/02-工具与项目基础/B11-同案例跨平台比较/D20-跨平台办公能力迁移与应用效能对标/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T14-操作指导.md",
+      "path": "课程内容/实训任务/T14-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B12-会议与腾讯办公协作/README.md",
+      "path": "课程内容/03-办公生态与迁移/B12-会议与腾讯办公协作/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B12-会议与腾讯办公协作/D21-会议信息结构化与腾讯办公生态协同交付/README.md",
+      "path": "课程内容/03-办公生态与迁移/B12-会议与腾讯办公协作/D21-会议信息结构化与腾讯办公生态协同交付/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T15-操作指导.md",
+      "path": "课程内容/实训任务/T15-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B13-网页读取操作与检查/README.md",
+      "path": "课程内容/03-办公生态与迁移/B13-网页读取操作与检查/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B13-网页读取操作与检查/D22-浏览器任务执行与网页结果的可验证性/README.md",
+      "path": "课程内容/03-办公生态与迁移/B13-网页读取操作与检查/D22-浏览器任务执行与网页结果的可验证性/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T16-操作指导.md",
+      "path": "课程内容/实训任务/T16-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B14-ima与Obsidian知识管理/README.md",
+      "path": "课程内容/03-办公生态与迁移/B14-ima与Obsidian知识管理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B14-ima与Obsidian知识管理/D23-ima知识检索与Obsidian笔记资产的关联管理/README.md",
+      "path": "课程内容/03-办公生态与迁移/B14-ima与Obsidian知识管理/D23-ima知识检索与Obsidian笔记资产的关联管理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T17-操作指导.md",
+      "path": "课程内容/实训任务/T17-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B15-公众号内容制作与发布演练/README.md",
+      "path": "课程内容/03-办公生态与迁移/B15-公众号内容制作与发布演练/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B15-公众号内容制作与发布演练/D24-公众号内容策划、编辑发布与多渠道改编/README.md",
+      "path": "课程内容/03-办公生态与迁移/B15-公众号内容制作与发布演练/D24-公众号内容策划、编辑发布与多渠道改编/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T18-操作指导.md",
+      "path": "课程内容/实训任务/T18-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B16-深度研究与项目评审/README.md",
+      "path": "课程内容/03-办公生态与迁移/B16-深度研究与项目评审/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B16-深度研究与项目评审/D25-多源并行研究与评审证据的一致性管理/README.md",
+      "path": "课程内容/03-办公生态与迁移/B16-深度研究与项目评审/D25-多源并行研究与评审证据的一致性管理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T19-操作指导.md",
+      "path": "课程内容/实训任务/T19-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B17-WorkBuddy定时任务与维护/README.md",
+      "path": "课程内容/03-办公生态与迁移/B17-WorkBuddy定时任务与维护/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B17-WorkBuddy定时任务与维护/D26-成熟工作流程的定时执行与运行责任设计/README.md",
+      "path": "课程内容/03-办公生态与迁移/B17-WorkBuddy定时任务与维护/D26-成熟工作流程的定时执行与运行责任设计/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T20-操作指导.md",
+      "path": "课程内容/实训任务/T20-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B18-豆包办公与飞书协作深化/README.md",
+      "path": "课程内容/03-办公生态与迁移/B18-豆包办公与飞书协作深化/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B18-豆包办公与飞书协作深化/D28-企业知识问答与多源研究的权限及质量控制/README.md",
+      "path": "课程内容/03-办公生态与迁移/B18-豆包办公与飞书协作深化/D28-企业知识问答与多源研究的权限及质量控制/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/B18-T21-T22-操作指导.md",
+      "path": "课程内容/实训任务/B18-T21-T22-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B19-千问办公技能应用与云端执行/README.md",
+      "path": "课程内容/03-办公生态与迁移/B19-千问办公技能应用与云端执行/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/03-办公生态与迁移/B19-千问办公技能应用与云端执行/D30-云端计划执行与跨平台方案评审/README.md",
+      "path": "课程内容/03-办公生态与迁移/B19-千问办公技能应用与云端执行/D30-云端计划执行与跨平台方案评审/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/B19-T23-T24-操作指导.md",
+      "path": "课程内容/实训任务/B19-T23-T24-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/04-Skill定制与运行诊断/B20-业务SOP封装与Skill维护/README.md",
+      "path": "课程内容/04-Skill定制与运行诊断/B20-业务SOP封装与Skill维护/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/04-Skill定制与运行诊断/B20-业务SOP封装与Skill维护/D32-Skill可靠性验证与版本演进管理/README.md",
+      "path": "课程内容/04-Skill定制与运行诊断/B20-业务SOP封装与Skill维护/D32-Skill可靠性验证与版本演进管理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T25-操作指导.md",
+      "path": "课程内容/实训任务/T25-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/04-Skill定制与运行诊断/B21-Agent-Harness机制与故障诊断/README.md",
+      "path": "课程内容/04-Skill定制与运行诊断/B21-Agent-Harness机制与故障诊断/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/04-Skill定制与运行诊断/B21-Agent-Harness机制与故障诊断/D35-智能体异常诊断受控恢复与可靠性验证/README.md",
+      "path": "课程内容/04-Skill定制与运行诊断/B21-Agent-Harness机制与故障诊断/D35-智能体异常诊断受控恢复与可靠性验证/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T26-操作指导.md",
+      "path": "课程内容/实训任务/T26-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B22-文旅项目试点与交付验收/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B22-文旅项目试点与交付验收/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B22-文旅项目试点与交付验收/D37-AI方案交付治理验收人审与维护责任衔接/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B22-文旅项目试点与交付验收/D37-AI方案交付治理验收人审与维护责任衔接/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T27-操作指导.md",
+      "path": "课程内容/实训任务/T27-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B23-旅行社岗位办公完整实践/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B23-旅行社岗位办公完整实践/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B23-旅行社岗位办公完整实践/D39-跨场景故障诊断与岗位流程交付验证/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B23-旅行社岗位办公完整实践/D39-跨场景故障诊断与岗位流程交付验证/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T28-操作指导.md",
+      "path": "课程内容/实训任务/T28-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B24-维护复验与交付资产整理/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B24-维护复验与交付资产整理/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B24-维护复验与交付资产整理/D40-AI应用持续维护机制与交付资产标准化/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B24-维护复验与交付资产整理/D40-AI应用持续维护机制与交付资产标准化/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T29-操作指导.md",
+      "path": "课程内容/实训任务/T29-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/D42-专业材料一致性校验与受控交付验证/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B25-律所材料整理与审核辅助/D42-专业材料一致性校验与受控交付验证/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T30-操作指导.md",
+      "path": "课程内容/实训任务/T30-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B26-教育教学与培训应用/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B26-教育教学与培训应用/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B26-教育教学与培训应用/D44-教育应用质量验证与项目交付完整性审查/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B26-教育教学与培训应用/D44-教育应用质量验证与项目交付完整性审查/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/B26-T31-T32-操作指导.md",
+      "path": "课程内容/实训任务/B26-T31-T32-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B27-项目复盘案例工作坊与自愿路演/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B27-项目复盘案例工作坊与自愿路演/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/05-企业交付与方法迁移/B27-项目复盘案例工作坊与自愿路演/D45-AI项目价值表达与实践成果交流（自愿报名路演）/README.md",
+      "path": "课程内容/05-企业交付与方法迁移/B27-项目复盘案例工作坊与自愿路演/D45-AI项目价值表达与实践成果交流（自愿报名路演）/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/实训任务/T33-操作指导.md",
+      "path": "课程内容/实训任务/T33-操作指导.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C01/试点交付/交付接手与验收维护前置/README.md",
+      "path": "课程内容/共用素材/C01/试点交付/交付接手与验收维护前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C02/故障恢复接手与验收前置/README.md",
+      "path": "课程内容/共用素材/C02/故障恢复接手与验收前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/D40/维护复验与第9周预检前置/README.md",
+      "path": "课程内容/共用素材/D40/维护复验与第9周预检前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C03/需求与材料核定前置/README.md",
+      "path": "课程内容/共用素材/C03/需求与材料核定前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C03/完整验证接手与验收前置/README.md",
+      "path": "课程内容/共用素材/C03/完整验证接手与验收前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C04/需求与教学核定前置/README.md",
+      "path": "课程内容/共用素材/C04/需求与教学核定前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/共用素材/C04/完整验证交付与结业复核前置/README.md",
+      "path": "课程内容/共用素材/C04/完整验证交付与结业复核前置/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B26-T31-T32整合复核记录.md",
+      "path": "课程内容/00-编写管理/B26-T31-T32整合复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/B27-T33教学包复核记录.md",
+      "path": "课程内容/00-编写管理/B27-T33教学包复核记录.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/全课程复核-20261030/复核报告.md",
+      "path": "课程内容/00-编写管理/全课程复核-20261030/复核报告.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/教师实施/README.md",
+      "path": "课程内容/教师实施/README.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.9d81109c5cdb",
+      "target": "../课程内容/00-编写管理/全课程复核-20261030/45日单元任务知识总索引.md",
+      "path": "课程内容/00-编写管理/全课程复核-20261030/45日单元任务知识总索引.md",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.8256c2b6e4d9",
+      "target": "./FDE培训课程大纲（9周45天）.md",
+      "path": "课程设计/FDE培训课程大纲（9周45天）.md",
+      "state": "IMPORTED_SOURCE"
+    },
+    {
+      "fileId": "fde.source.8256c2b6e4d9",
+      "target": "../FDE岗位实训项目.xlsx",
+      "path": "FDE岗位实训项目.xlsx",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    },
+    {
+      "fileId": "fde.source.8256c2b6e4d9",
+      "target": "https://www.deepseek.com/harness/",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.8256c2b6e4d9",
+      "target": "https://deepseek-harness.github.io/deepseek-harness/en/guide/quickstart",
+      "state": "EXTERNAL_REFERENCE_NOT_RECHECKED"
+    },
+    {
+      "fileId": "fde.source.8256c2b6e4d9",
+      "target": "./历史版本/2026-10-04_v4.1重构前/",
+      "path": "课程设计/历史版本/2026-10-04_v4.1重构前/",
+      "state": "OUT_OF_SCOPE_SOURCE_EXISTS"
+    }
+  ],
+  "referenceCounts": {
+    "IMPORTED_SOURCE": 159,
+    "OUT_OF_SCOPE_SOURCE_EXISTS": 170,
+    "EXTERNAL_REFERENCE_NOT_RECHECKED": 35
+  }
+}

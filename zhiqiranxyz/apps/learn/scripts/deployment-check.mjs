@@ -73,6 +73,7 @@ export function validateDeployment(root = app) {
     ".git",
     "**/docs",
     "**/课程内容",
+    "**/content/private",
   ])
     if (!ignore.split("\n").includes(marker))
       throw new Error("UNSAFE_BUILD_CONTEXT:" + marker);

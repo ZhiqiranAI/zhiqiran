@@ -122,11 +122,16 @@ export function validateDocx(bytes: Buffer) {
           String.fromCodePoint(parseInt(n, 16)),
         )
         .replace(/&#([0-9]+);/g, (_, n) => String.fromCodePoint(Number(n)));
-      if (
-        /TargetMode\s*=\s*["']External["']/i.test(decoded) ||
-        /<(?:\w+:)?fldSimple\b/i.test(decoded)
-      )
-        fail();
+      if (/TargetMode\s*=\s*["']External["']/i.test(decoded)) fail();
+      // Original course DOCX files use a self-closing footer PAGE counter.
+      // Only that static field is accepted; other fields, locations, attributes
+      // and instructions remain blocked before the isolated native reader.
+      for (const field of decoded.matchAll(/<(?:\w+:)?fldSimple\b[^>]*>/gi))
+        if (
+          !/^word\/footer[0-9]+\.xml$/.test(name) ||
+          !/^<w:fldSimple\s+w:instr\s*=\s*(["'])PAGE\1\s*\/>$/.test(field[0])
+        )
+          fail();
     }
     document ||= name === "word/document.xml";
     types ||= name === "[Content_Types].xml";

@@ -19,6 +19,7 @@ export default defineConfig({
         collector: "src/server/collector-entry.ts",
         preview: "src/server/preview-worker-entry.ts",
         document: "src/server/course-documents.server.ts",
+        sources: "src/server/source-import.server.ts",
       },
       output: {
         entryFileNames: "[name].mjs",

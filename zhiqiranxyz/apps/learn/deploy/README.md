@@ -68,3 +68,5 @@ F06-02受控完成：[证据](../../../docs/execution/learn/L1-F06-02/attempt-01
 受信生成应用使用独立learn_document_runtime和最小私有对象身份，不能兼用Web、审批或数据库初始化身份。Linux仍须既定SAE架构下受控隔离端，未知镜像/无沙箱不回退；实际容器/字体/SAE兼容、RDS前向SQL/竞争、云传输/身份及Node22/CI仍NOT_RUN。本轮未连接真实云、推送或发布。
 
 F06-03及整包受控完成：[证据](../../../docs/execution/learn/L1-F06-03/attempt-01/review.md)。262测试、42组本地HTTP/浏览器、www21测试及构建通过；本机macOS原生网络deny与Chromium离线实际打开4包8页。没有执行real入口、构建/拉取镜像或部署；Linux转换/字体、SAE及真实服务仍交I，设备/真实教学和性能交P。9个Gate均NOT_RUN，下一项F07-01。
+
+F07-01受控完成：[证据](../../../docs/execution/learn/L1-F07-01/attempt-01/review.md)。新增sources独立构建入口供本地受信导入工具，生产Web不自动导入源；Docker上下文显式排除`**/content/private`，本地原稿不进入镜像或静态客户端。014仍为空库初始化，生产须I显式准备前向SQL/角色。271测试、44组HTTP/浏览器、www21测试与构建通过，未构建/拉取镜像、调用real入口、连接云或部署。01 DONE，F07 IN_PROGRESS，下一项02；9Gate全NOT_RUN。

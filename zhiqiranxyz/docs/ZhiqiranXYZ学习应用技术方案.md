@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.16｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.17｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
 > 配套文件：[开发实施计划 v2.3.19](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F06整包受控DONE，下一项F07-01；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 状态：L1-F01—F06整包及F07-01受控DONE，F07 IN_PROGRESS，下一项F07-02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -907,3 +907,15 @@ build同时输出.output/package-worker/index.mjs、preview.mjs、collector.mjs�
 固定服务端身份分别校验教师、学员、投影、管理及下载；实际SSR/hydration响应、强制预加载、剪贴板、图片请求和捕获的serverFn URL均复核权限。路由禁默认预加载并立即回收非活动缓存；错误/notFound/redirected状态在提交前清除旧loaderData，原位invalidate后再清理。窗口焦点/可见性/注销广播复核以generation隔离旧请求，隐藏页面不会被早先成功请求重新打开。本地登录表单使用same-origin Referrer策略使原生POST携带可验证Origin，CSRF令牌和来源检查保留。
 
 4个已经单独批准并按角色组合的ZIP，先核对manifest逐项SHA/大小/用途，再在Chromium setOffline及macOS sandbox网络deny的原生进程打开。在线父进程健康200、离线浏览器5次失败及4次原生EPERM构成对照；Poppler/LibreOffice读取真实PDF/Word并渲染8页，Python-docx编辑表格、保存重开。file://页面仅为验收图片查看器，不是产品离线站点。离线件不可远程撤回，联网后必须重新核对当前清单和许可；不得因线下记录新增许可。无主机拔网线、跨设备Word矩阵、真实教学、耗时/并发或云端验收结论。
+
+## L1-F07-01实施补充 三样章受限来源导入
+
+2026-10-30，[01回执](./execution/learn/L1-F07-01/attempt-01/review.md)：271测试/34文件、44组本地HTTP/浏览器、www21测试和双应用构建通过；67份当前原件、10项母稿/索引、18个六类材料槽位、21原始输入已进入私有来源库及三日教师工作稿。01 DONE、F07 IN_PROGRESS，9Gate NOT_RUN。
+
+`content/private/fde-samples/manifest.json`绑定原路径、大小/SHA、版本线索、教师/内部分类、作者情境声明及其精确来源引用；原格式正文保留于originals，外部目录只读。三样章原稿虽部分自称“学员讲义”，导入时仍为教师源；独立学员版须使用新的稳定ID，不能降级已有受限ID。原格式附件为受限来源文件，尚未登记公开对象/下载批准；不复制到公共静态目录或镜像上下文。原件`-text -whitespace`属性仅保原字节/Markdown换行，源码及现行文档正常检查，逐SHA与Git blob另验。
+
+014空库初始化增加当前来源登记及`learn_import_course_sources`，与既有创建/逐科目编辑、工作稿CAS在同一事务；来源摘要另作CAS，失败全回滚，不保存历史教材副本。SOURCE_IMPORT_ONLY候选触发器会阻止新候选及旧候选激活；普通工作稿编辑不能清除围栏。Web只获具名受控导入函数，无来源表读写，Worker无该函数；无自动生产DDL。后续发布权/独立学员版审核须显式设计解围规则，当前没有绕过入口。
+
+本地命令`node scripts/import-sample-sources.mjs`只允fixture，清继承环境，在独立PGlite目录导入；已有工作稿须显式传expected-draft/expected-sources，不静默覆盖。原始67文件和作者声明验证并不构成平台发布授权，缺项保持UNKNOWN_RELEASE_RIGHTS和NOT_APPROVED；业务资料“提供角色”不赋予网站账号权限。35个外部参考链接保原历史范围，本轮未联网重查；159个引用落入已导入源，170个指向范围外但实际存在的本地来源，不冒充已交付平台路径。
+
+原生预览器仅增加页脚中精确自闭合`w:fldSimple w:instr="PAGE"`白名单；其他域、非页脚/额外属性/外部关系/DDE仍拒绝。两原PDF和三原Word的10页、独立documents/render_docx.py的7页已逐页核查；原件未改，不因此批准下载、声称WorkBuddy运行或真实师生通过。Linux/SAE、真实云、性能/教学仍留I/P/RELEASE。
