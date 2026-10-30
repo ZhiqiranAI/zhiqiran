@@ -76,3 +76,9 @@ F07-02增加独立 `edition` 构建入口、本地 Word 构建及显式 fixture 
 F07-03新增 `publication` 与 `teaching` 本地构建入口，显式构建27份真实PDF/冻结P清单/初始化独立受控fixture。私有95页稿及PDF继续排除镜像和静态路径，不提供生产自动导入或云对象回退。实际校验运行于本机断网转换子进程及localhost，不运行Flow、构建镜像、连接云、推送或部署。27件PDF、41用途审批/143转换页及10角色ZIP为本地F证据，真实工具与目标设备保持P待验；[03证据](../../../docs/execution/learn/L1-F07-03/attempt-01/review.md)不替代Linux/SAE/RDS/OSS、性能或正式发布授权。
 
 F08-01增加operations/recovery独立构建入口及运营/本人数据页面；没有启动真实身份消费者、日常云维护、镜像、Flow或发布。真实部署需分别绑定Web、身份消费者、恢复/维护和对象删除身份；归档必须在业务快照之外持久保存并核验多实例原子性，不能把SAE临时盘当独立日志。`createRealDatabase(mode,securityArchive)`未绑定时安全变更回滚，不从环境猜测归档位置或使用fixture。备份/对象端口一致性与隔离安装须I验证，真实每日执行与RPO/RTO须P；[01证据](../../../docs/execution/learn/L1-F08-01/attempt-01/review.md)仅本地F，下一项02，全部Gate NOT_RUN。
+
+## 2026-10-30 L1-F08-02交付策略受控验收
+
+L1-F08-02已完成本地逐单元Git范围分析、多提交及首次/缺基准全量检查、全运行组合产物清单/证据、阶段门禁、tag/digest及陈旧候选拒绝、持久单环境CAS和兼容回滚策略。325测试/43文件、58组HTTP/浏览器、www21及构建通过；F08仍IN_PROGRESS、01/02 DONE，下一项L1-F08-03。Flow关闭，镜像构建/真实云/发布/多实例和9个Gate仍NOT_RUN。 [本轮证据](../../../docs/execution/learn/L1-F08-02/attempt-01/review.md)。本地文件证据和锁仅验证判定逻辑，不是已签认Gate、镜像或SAE分布式协调。原素材、教材、授权与历史回执保持不变。
+
+新的[交付手册](./delivery-runbook.md)详列输入/清单/配置、信任边界、UNKNOWN保留和兼容回滚。NODE_BASE须由I显式提供审核的不可变Node22镜像；没有默认浮动标签或真实基础镜像摘要。

@@ -12,6 +12,25 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F08-02": {
+      files: ["tests/delivery.test.ts", "tests/runner.test.ts"],
+      assertions: [
+        "F0802-SCOPE",
+        "F0802-MULTI",
+        "F0802-FALLBACK",
+        "F0802-MANIFEST",
+        "F0802-GATES",
+        "F0802-STALE",
+        "F0802-CAS",
+        "F0802-ROLLBACK",
+        "F0802-PROBES",
+        "F0802-CLI",
+      ],
+      releaseScope:
+        "L1-offline-delivery-scope-manifest-gates-stale-fencing-compatible-rollback",
+      publicConsumer: true,
+      timeoutMs: 600000,
+    },
     "L1-F08-01": {
       files: [
         "tests/operations.test.ts",

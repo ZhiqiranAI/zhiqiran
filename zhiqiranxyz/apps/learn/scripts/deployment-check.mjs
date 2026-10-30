@@ -6,7 +6,7 @@ export function validateDeployment(root = app) {
   const get = (file) => readFileSync(path.join(root, file), "utf8");
   const flow = JSON.parse(get("deploy/flow-contract.json"));
   if (
-    flow.version !== 1 ||
+    flow.version !== 2 ||
     flow.enabled !== false ||
     flow.mode !== "real" ||
     flow.unit !== "learn-web" ||
@@ -16,10 +16,12 @@ export function validateDeployment(root = app) {
   )
     throw new Error("UNSAFE_FLOW_CONTRACT");
   const expected = [
+    "scope",
     "verify-f",
     "admission-i",
     "build-image",
     "record-digest",
+    "fence-candidate",
     "deploy-isolated",
     "verify-i",
   ];
@@ -30,10 +32,10 @@ export function validateDeployment(root = app) {
   )
     throw new Error("MISSING_FLOW_STEPS");
   if (
-    flow.steps[0].command !==
-      "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F02" ||
-    !flow.steps[1].command.includes("--admission") ||
-    !flow.steps[5].command.includes("--task L1-I01")
+    flow.steps[1].command !==
+      "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F08-02" ||
+    !flow.steps[2].command.includes("--admission") ||
+    !flow.steps[7].command.includes("--task L1-I01")
   )
     throw new Error("MISSING_FLOW_ADMISSION");
   if (
@@ -43,10 +45,20 @@ export function validateDeployment(root = app) {
     flow.runtimeEnvironment.some((x) => /fixture|DIRECT_DATABASE_URL/.test(x))
   )
     throw new Error("UNSAFE_FLOW_RUNTIME");
+  if (
+    flow.policy?.units !== "deploy/units.json" ||
+    !flow.policy?.unconfigured?.length ||
+    flow.steps[0].command !==
+      "node scripts/delivery-cli.mjs scope <target-baselines-and-push.json> <git-root>" ||
+    flow.steps[5].command !==
+      "node scripts/delivery-cli.mjs validate <frozen-candidate-and-current-target.json> <evidence-root>"
+  )
+    throw new Error("MISSING_DELIVERY_POLICY");
   const docker = get("deploy/Dockerfile");
   const ignore = get("deploy/Dockerfile.dockerignore");
   for (const marker of [
-    "node:22-bookworm-slim",
+    "ARG NODE_BASE",
+    "FROM ${NODE_BASE}",
     "--frozen-lockfile",
     "scripts/run.mjs build",
     "USER node",
@@ -82,6 +94,20 @@ export function validateDeployment(root = app) {
       /db:apply|psql|terraform|--if-present|passWithNoTests/.test(step.command)
     )
       throw new Error("UNSAFE_FLOW_STEP");
+  const unitConfig = JSON.parse(get("deploy/units.json"));
+  if (
+    unitConfig.version !== 1 ||
+    JSON.stringify(Object.keys(unitConfig.units).sort()) !==
+      JSON.stringify([
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "tool-web",
+        "tool-worker",
+        "www",
+      ])
+  )
+    throw new Error("INCOMPLETE_UNIT_REGISTRY");
   for (const file of [
     "scripts/production.mjs",
     "scripts/production-policy.mjs",
@@ -93,6 +119,8 @@ export function validateDeployment(root = app) {
     result: "PASS_STATIC_ONLY",
     flowEnabled: false,
     unit: "learn-web",
+    unitRegistry: Object.keys(unitConfig.units),
+    deliveryPolicy: "LOCAL_ONLY",
     imageBuilt: false,
     cloudCalls: 0,
   };

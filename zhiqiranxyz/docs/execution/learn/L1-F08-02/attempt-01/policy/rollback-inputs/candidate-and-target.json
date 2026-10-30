@@ -1,0 +1,329 @@
+{
+  "manifest": {
+    "version": 1,
+    "phase": "L1",
+    "stage": "RELEASE",
+    "operation": "rollback",
+    "candidateSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "runId": "run-17",
+    "environment": "isolated",
+    "configDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "lockDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "expectedDeploymentDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "contentDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "autoDDL": false,
+    "restoreContent": false,
+    "restoreGrants": false,
+    "artifacts": {
+      "learn-converter": {
+        "sourceSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runId": "run-17",
+        "tag": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17",
+        "repository": "fixture.invalid/learn-converter",
+        "digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "lockDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "configDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "baseDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "provides": "6666666666666666666666666666666666666666666666666666666666666666",
+        "accepts": {
+          "schema": [
+            "1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "jobs": [
+            "2222222222222222222222222222222222222222222222222222222222222222"
+          ],
+          "auth": [
+            "3333333333333333333333333333333333333333333333333333333333333333"
+          ],
+          "permissions": [
+            "4444444444444444444444444444444444444444444444444444444444444444"
+          ]
+        },
+        "buildEvidence": {
+          "file": "build-learn-converter.json",
+          "sha256": "2709bea17cac0b870bb716b0e8738efbc7df1cb52bfa4600da7f2f8417f39574"
+        }
+      },
+      "learn-web": {
+        "sourceSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runId": "run-17",
+        "tag": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17",
+        "repository": "fixture.invalid/learn-web",
+        "digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+        "lockDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "configDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "baseDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "provides": "7777777777777777777777777777777777777777777777777777777777777777",
+        "accepts": {
+          "schema": [
+            "1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "jobs": [
+            "2222222222222222222222222222222222222222222222222222222222222222"
+          ],
+          "auth": [
+            "3333333333333333333333333333333333333333333333333333333333333333"
+          ],
+          "permissions": [
+            "4444444444444444444444444444444444444444444444444444444444444444"
+          ],
+          "unit:learn-worker": [
+            "8888888888888888888888888888888888888888888888888888888888888888"
+          ]
+        },
+        "buildEvidence": {
+          "file": "build-learn-web.json",
+          "sha256": "180d95a1f4ac8958619e1e4ddd894bc1c42680d381a169c04f640b679f2c3888"
+        }
+      },
+      "learn-worker": {
+        "sourceSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runId": "run-17",
+        "tag": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17",
+        "repository": "fixture.invalid/learn-worker",
+        "digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+        "lockDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "configDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "baseDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "provides": "8888888888888888888888888888888888888888888888888888888888888888",
+        "accepts": {
+          "schema": [
+            "1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "jobs": [
+            "2222222222222222222222222222222222222222222222222222222222222222"
+          ],
+          "auth": [
+            "3333333333333333333333333333333333333333333333333333333333333333"
+          ],
+          "permissions": [
+            "4444444444444444444444444444444444444444444444444444444444444444"
+          ],
+          "unit:learn-converter": [
+            "6666666666666666666666666666666666666666666666666666666666666666"
+          ]
+        },
+        "buildEvidence": {
+          "file": "build-learn-worker.json",
+          "sha256": "14e59961c24cd3357d54286261ae99a6df1b03d99ffb241142c04fe738accef4"
+        }
+      },
+      "www": {
+        "sourceSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runId": "run-17",
+        "tag": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17",
+        "repository": "fixture.invalid/www",
+        "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "lockDigest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "configDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "baseDigest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "provides": "9999999999999999999999999999999999999999999999999999999999999999",
+        "accepts": {
+          "schema": [
+            "1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "jobs": [
+            "2222222222222222222222222222222222222222222222222222222222222222"
+          ],
+          "auth": [
+            "3333333333333333333333333333333333333333333333333333333333333333"
+          ],
+          "permissions": [
+            "4444444444444444444444444444444444444444444444444444444444444444"
+          ],
+          "unit:learn-web": [
+            "7777777777777777777777777777777777777777777777777777777777777777"
+          ]
+        },
+        "buildEvidence": {
+          "file": "build-www.json",
+          "sha256": "a2e5d6d6bb6e1370450f244ff58afabc7a6560bc2e9e55cef209803b7d98c77c"
+        }
+      }
+    },
+    "receipts": {
+      "L1-G-F": {
+        "file": "gate-F.json",
+        "sha256": "487b4b948d8cb802d434ad90a8a31526c4d06d7e228a77f47eba1d0c30ca3043"
+      },
+      "L1-G-I": {
+        "file": "gate-I.json",
+        "sha256": "048a40f0c0c489078a84a590e2e64452c56799e768e1ec15b1cf528abaae5938"
+      },
+      "L1-G-P": {
+        "file": "gate-P.json",
+        "sha256": "640eefc592fc4cf655c9476187e6d7b2a37ce5ab0beb0ae955203bfb720d225b"
+      }
+    },
+    "targets": {
+      "learn-converter": [
+        "learn-converter"
+      ],
+      "learn-web": [
+        "learn-web"
+      ],
+      "learn-worker": [
+        "zip",
+        "preview",
+        "collector",
+        "document"
+      ],
+      "www": [
+        "www"
+      ]
+    },
+    "authenticationRevision": "synthetic-auth-v1",
+    "affectedUnits": [
+      "learn-converter",
+      "learn-web",
+      "learn-worker",
+      "www"
+    ],
+    "scopeDigest": "5142763e078380ea5fc7d47e695d07d336f66a02e7fce431fbf0773e2a6f11d8",
+    "rollbackApproval": {
+      "file": "rollback.json",
+      "sha256": "cd2b4bddd77de8abfa572eda4e0b62352283715e553fe1b8fc9eff15ca65d04d"
+    }
+  },
+  "context": {
+    "environment": "isolated",
+    "configDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "contentDigest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "currentDeploymentDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "scope": {
+      "version": 1,
+      "phase": "L1",
+      "candidateSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "event": "push",
+      "ref": "refs/heads/main",
+      "publishBranch": true,
+      "byUnit": {
+        "learn-converter": {
+          "baseSha": null,
+          "files": [],
+          "full": true,
+          "reason": "FIRST_DEPLOYMENT",
+          "affected": true
+        },
+        "learn-web": {
+          "baseSha": null,
+          "files": [],
+          "full": true,
+          "reason": "FIRST_DEPLOYMENT",
+          "affected": true
+        },
+        "learn-worker": {
+          "baseSha": null,
+          "files": [],
+          "full": true,
+          "reason": "FIRST_DEPLOYMENT",
+          "affected": true
+        },
+        "www": {
+          "baseSha": null,
+          "files": [],
+          "full": true,
+          "reason": "FIRST_DEPLOYMENT",
+          "affected": true
+        }
+      },
+      "checkUnits": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "www"
+      ],
+      "buildUnits": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "www"
+      ],
+      "deployUnits": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "www"
+      ],
+      "unavailableUnits": [],
+      "source": "local-git-last-success-per-target-unit",
+      "externalActions": false
+    },
+    "latestSha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ref": "refs/heads/main",
+    "fleetUnits": [
+      "learn-converter",
+      "learn-web",
+      "learn-worker",
+      "www"
+    ],
+    "phaseUnits": {
+      "L1": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "www"
+      ],
+      "L2": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "www"
+      ]
+    },
+    "runningArtifacts": {},
+    "unitConfigs": {
+      "learn-converter": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "learn-web": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "learn-worker": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "www": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "tagDigests": {
+      "fixture.invalid/learn-converter:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "fixture.invalid/learn-web:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "fixture.invalid/learn-worker:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "fixture.invalid/www:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-run-17": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "baseDigests": {
+      "learn-converter": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "learn-web": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "learn-worker": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "www": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "dependencies": {
+      "learn-web": [
+        "learn-worker"
+      ],
+      "learn-worker": [
+        "learn-converter"
+      ],
+      "www": [
+        "learn-web"
+      ]
+    },
+    "contracts": {
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "jobs": "2222222222222222222222222222222222222222222222222222222222222222",
+      "auth": "3333333333333333333333333333333333333333333333333333333333333333",
+      "permissions": "4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "targets": {
+      "learn-converter": [
+        "learn-converter"
+      ],
+      "learn-web": [
+        "learn-web"
+      ],
+      "learn-worker": [
+        "zip",
+        "preview",
+        "collector",
+        "document"
+      ],
+      "www": [
+        "www"
+      ]
+    },
+    "authenticationRevision": "synthetic-auth-v1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "result": "PASS_LOCAL_PROCESS_RESTART_REFUSAL",
+  "exit": 0,
+  "stdout": "DELIVERY_PENDING_RECONCILIATION\n",
+  "state": {
+    "version": 1,
+    "environment": "isolated",
+    "revision": 3,
+    "desiredSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "deploymentDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "pending": {
+      "id": "79980999-fcc5-4090-a9e4-e6edb1bba06b",
+      "candidateDigest": "a3904821d8774601a1d86092997603af13307dc2754a10f069d720f956ecc099",
+      "deliveryKey": "ccc3d09bd2dadb39489f43abee8afc328431c9c5c3116bf4449778ccfd2b370e",
+      "desiredSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expectedDeploymentDigest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "operation": "deploy",
+      "result": "UNKNOWN"
+    },
+    "history": []
+  }
+}

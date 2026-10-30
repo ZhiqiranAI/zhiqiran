@@ -1,12 +1,13 @@
-# Repository-root context. Static foundation only; actual image validation is I01.
-FROM node:22-bookworm-slim AS builder
+# Repository-root context. Supply a reviewed immutable Node 22 image in I01.
+ARG NODE_BASE
+FROM ${NODE_BASE} AS builder
 WORKDIR /workspace
 RUN corepack enable
 COPY . .
 RUN pnpm --filter @zhiqiranxyz/learn... install --frozen-lockfile
 RUN node zhiqiranxyz/apps/learn/scripts/run.mjs build
 
-FROM node:22-bookworm-slim AS runtime
+FROM ${NODE_BASE} AS runtime
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=3020

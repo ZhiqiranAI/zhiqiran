@@ -12,7 +12,7 @@
 - `@zhiqiranxyz/core`：基础模块包
 - `@zhiqiranxyz/www`：基于 TanStack Start 的前端应用入口
 
-`apps/learn`已完成L1-F02公共框架及L1-F03整包课程配置、审核发布、编排/依赖与当前内容；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，当前内容发布协议已受控实现，实际媒体及真实教材仍未开放。`apps/tool`（统一AI工具应用）尚未创建，提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。当前F01—F07整包及F08-01已受控DONE，F08 IN_PROGRESS，下一任务L1-F08-02；全部Gate仍NOT_RUN。F06包含讲义/独立投屏、实训续作、实际PDF/Word生成和完整权限/断网备用包验收，[整包证据](./docs/execution/learn/L1-F06-03/attempt-01/review.md)。
+`apps/learn`已完成L1-F02公共框架及L1-F03整包课程配置、审核发布、编排/依赖与当前内容；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，当前内容发布协议已受控实现，实际媒体及真实教材仍未开放。`apps/tool`（统一AI工具应用）尚未创建，提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。当前F01—F07整包及F08-01/02已受控DONE，F08 IN_PROGRESS，下一任务L1-F08-03；全部Gate仍NOT_RUN。F06包含讲义/独立投屏、实训续作、实际PDF/Word生成和完整权限/断网备用包验收，[整包证据](./docs/execution/learn/L1-F06-03/attempt-01/review.md)。
 
 常用命令：
 
@@ -29,3 +29,7 @@ pnpm --dir zhiqiranxyz test
 [L1-F07-03实际发布物与整包演练](./docs/execution/learn/L1-F07-03/attempt-01/review.md)：27份PDF/121页、9角色文件清单、六课次及10个实际ZIP；288测试、52组HTTP/浏览器、www21及构建通过。[教材索引](./apps/learn/publication-index.md)供本地受控审阅；14项真实教学P定义全部NOT_RUN，不授予外部发布权。
 
 [L1-F08-01运营与恢复](./docs/execution/learn/L1-F08-01/attempt-01/review.md)：313测试、58组HTTP/浏览器、www21及构建通过；[操作手册](./apps/learn/operations-runbook.md)说明本人导出/删除/恢复、独立运营职责、中央停用事件、90天日志及30天备份/恢复栅栏。真实云/身份投递/性能/RPO/RTO及Gate未验，下一项F08-02。
+
+## 2026-10-30 L1-F08-02交付策略受控验收
+
+L1-F08-02已完成本地逐单元Git范围分析、多提交及首次/缺基准全量检查、全运行组合产物清单/证据、阶段门禁、tag/digest及陈旧候选拒绝、持久单环境CAS和兼容回滚策略。325测试/43文件、58组HTTP/浏览器、www21及构建通过；F08仍IN_PROGRESS、01/02 DONE，下一项L1-F08-03。Flow关闭，镜像构建/真实云/发布/多实例和9个Gate仍NOT_RUN。 [本轮证据](./docs/execution/learn/L1-F08-02/attempt-01/review.md)。本地文件证据和锁仅验证判定逻辑，不是已签认Gate、镜像或SAE分布式协调。原素材、教材、授权与历史回执保持不变。

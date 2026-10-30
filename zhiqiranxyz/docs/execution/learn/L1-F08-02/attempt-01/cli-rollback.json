@@ -1,0 +1,9 @@
+{
+  "result": "ELIGIBLE_LOCAL_POLICY_ONLY",
+  "stage": "RELEASE",
+  "operation": "rollback",
+  "candidateDigest": "d4af1960bcaa5c1a0c6c3ed028577bb280293418031a9286c083c1879d02e4d6",
+  "artifactDigest": "d935d00e9bf441e02a2b1704057c8edcff9af6f66000154fb0dfa476ad37e637",
+  "externalActions": false,
+  "gateResult": "NOT_RUN"
+}

@@ -1,11 +1,14 @@
 {
-  "version": 1,
+  "version": 2,
   "enabled": false,
   "unit": "learn-web",
   "mode": "real",
   "buildMode": "fixture",
   "autoDDL": false,
-  "source": { "provider": "GitHub", "branch": "main" },
+  "source": {
+    "provider": "GitHub",
+    "branch": "main"
+  },
   "imageTag": "${GIT_SHA}-${FLOW_RUN_ID}",
   "promoteBy": "digest",
   "runtimeEnvironment": [
@@ -16,8 +19,12 @@
   ],
   "steps": [
     {
+      "id": "scope",
+      "command": "node scripts/delivery-cli.mjs scope <target-baselines-and-push.json> <git-root>"
+    },
+    {
       "id": "verify-f",
-      "command": "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F02"
+      "command": "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F08-02"
     },
     {
       "id": "admission-i",
@@ -25,11 +32,15 @@
     },
     {
       "id": "build-image",
-      "command": "docker build -f zhiqiranxyz/apps/learn/deploy/Dockerfile -t <private-repository>:${GIT_SHA}-${FLOW_RUN_ID} ."
+      "command": "docker build --build-arg NODE_BASE=<reviewed-node22-image-at-digest> -f zhiqiranxyz/apps/learn/deploy/Dockerfile -t <private-repository>:${GIT_SHA}-${FLOW_RUN_ID} ."
     },
     {
       "id": "record-digest",
       "command": "<Flow records and verifies registry digest and approved candidate manifest>"
+    },
+    {
+      "id": "fence-candidate",
+      "command": "node scripts/delivery-cli.mjs validate <frozen-candidate-and-current-target.json> <evidence-root>"
     },
     {
       "id": "deploy-isolated",
@@ -39,5 +50,21 @@
       "id": "verify-i",
       "command": "node scripts/verify.mjs I --task L1-I01 --admission <reviewed-admission.json>"
     }
-  ]
+  ],
+  "policy": {
+    "scope": "scripts/delivery-cli.mjs scope",
+    "candidate": "scripts/delivery-cli.mjs validate",
+    "units": "deploy/units.json",
+    "coordination": "shared durable per-environment CAS required in I01; local delivery-state.mjs is a reference only",
+    "rollback": "explicit approval plus current compatibility and post-deploy probes; no DDL/content/grant restore",
+    "trigger": "signed main Push after reviewed I admission; PR/feature branches checks only",
+    "base": "last successful target release per unit; full checks on missing/unavailable/non-ancestor/error",
+    "unconfigured": [
+      "GitHub service connection and signed webhook",
+      "Flow native mapping and shared coordinator",
+      "reviewed NODE_BASE/CONVERTER_BASE immutable digests",
+      "ACR repositories and SAE targets",
+      "www existing-site artifact adapter"
+    ]
+  }
 }

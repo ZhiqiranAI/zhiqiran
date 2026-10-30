@@ -185,3 +185,7 @@ HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许1
 016加入生命周期、独立安全日志、维护租约和恢复栅栏。真实PGlite快照/磁盘对象恢复、独立持久提交确认、未知结果拒绝、日常维护/30天备份清理，以及7天孤立临时文件/90天日志规则均有受控执行；真实SSO投递、RDS/OSS、SAE/多实例持久介质及RPO/RTO留I/P。启动fixture时安全归档在`.artifacts/security-archives`，独立于库目录；出现pending保持拒绝，不手工删文件自称恢复成功。
 
 正式本地入口：`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F08-01`，313测试/42文件、58组HTTP/浏览器、www21及构建通过。只有01 DONE、F08 IN_PROGRESS，整包/02/03 runner仍拒绝，下一项02，全部Gate NOT_RUN。
+
+## 2026-10-30 L1-F08-02交付策略受控验收
+
+L1-F08-02已完成本地逐单元Git范围分析、多提交及首次/缺基准全量检查、全运行组合产物清单/证据、阶段门禁、tag/digest及陈旧候选拒绝、持久单环境CAS和兼容回滚策略。325测试/43文件、58组HTTP/浏览器、www21及构建通过；F08仍IN_PROGRESS、01/02 DONE，下一项L1-F08-03。Flow关闭，镜像构建/真实云/发布/多实例和9个Gate仍NOT_RUN。 [本轮证据](../../docs/execution/learn/L1-F08-02/attempt-01/review.md)。本地文件证据和锁仅验证判定逻辑，不是已签认Gate、镜像或SAE分布式协调。原素材、教材、授权与历史回执保持不变。

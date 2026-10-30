@@ -1,0 +1,76 @@
+{
+  "base": "24820bf618bd285d0002784d407b99e7490c4dcc",
+  "before": "54dfdaffa97751e695f9d41780e9344248081bf9",
+  "head": "ad5d1a8527a86827da050f5b4bb0ea6edb58994c",
+  "version": 1,
+  "phase": "L1",
+  "candidateSha": "ad5d1a8527a86827da050f5b4bb0ea6edb58994c",
+  "event": "push",
+  "ref": "refs/heads/main",
+  "publishBranch": true,
+  "byUnit": {
+    "learn-converter": {
+      "baseSha": "24820bf618bd285d0002784d407b99e7490c4dcc",
+      "files": [
+        "zhiqiranxyz/apps/learn/new.ts",
+        "zhiqiranxyz/apps/learn/old.ts",
+        "zhiqiranxyz/apps/www/new.ts"
+      ],
+      "full": false,
+      "reason": "DIFF",
+      "affected": true
+    },
+    "learn-web": {
+      "baseSha": "24820bf618bd285d0002784d407b99e7490c4dcc",
+      "files": [
+        "zhiqiranxyz/apps/learn/new.ts",
+        "zhiqiranxyz/apps/learn/old.ts",
+        "zhiqiranxyz/apps/www/new.ts"
+      ],
+      "full": false,
+      "reason": "DIFF",
+      "affected": true
+    },
+    "learn-worker": {
+      "baseSha": "24820bf618bd285d0002784d407b99e7490c4dcc",
+      "files": [
+        "zhiqiranxyz/apps/learn/new.ts",
+        "zhiqiranxyz/apps/learn/old.ts",
+        "zhiqiranxyz/apps/www/new.ts"
+      ],
+      "full": false,
+      "reason": "DIFF",
+      "affected": true
+    },
+    "www": {
+      "baseSha": "54dfdaffa97751e695f9d41780e9344248081bf9",
+      "files": [
+        "zhiqiranxyz/apps/www/new.ts"
+      ],
+      "full": false,
+      "reason": "DIFF",
+      "affected": true
+    }
+  },
+  "checkUnits": [
+    "learn-converter",
+    "learn-web",
+    "learn-worker",
+    "www"
+  ],
+  "buildUnits": [
+    "learn-converter",
+    "learn-web",
+    "learn-worker",
+    "www"
+  ],
+  "deployUnits": [
+    "learn-converter",
+    "learn-web",
+    "learn-worker",
+    "www"
+  ],
+  "unavailableUnits": [],
+  "source": "local-git-last-success-per-target-unit",
+  "externalActions": false
+}

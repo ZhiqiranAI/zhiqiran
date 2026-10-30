@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "units": {
+    "learn-web": {
+      "implemented": true,
+      "dockerfile": "deploy/Dockerfile",
+      "entrypoints": ["scripts/production.mjs"],
+      "health": ["SSR", "same-origin-API", "SSO", "private-file"]
+    },
+    "learn-worker": {
+      "implemented": true,
+      "dockerfile": "deploy/Dockerfile",
+      "entrypoints": [
+        "scripts/production-worker.mjs",
+        "scripts/production-preview-worker.mjs",
+        "scripts/production-collector.mjs",
+        "scripts/production-document-generator.mjs"
+      ],
+      "health": ["lease", "idempotency", "graceful-stop", "private-file"]
+    },
+    "learn-converter": {
+      "implemented": true,
+      "dockerfile": "deploy/Converter.Dockerfile",
+      "entrypoints": [],
+      "health": ["isolated-render", "no-network", "no-credentials", "limits"]
+    },
+    "www": {
+      "implemented": true,
+      "dockerfile": null,
+      "entrypoints": ["existing-site-artifact"],
+      "health": ["public-SSR", "course-discovery"]
+    },
+    "tool-web": {
+      "implemented": false,
+      "dockerfile": null,
+      "entrypoints": [],
+      "health": ["SSR", "delegation", "result-retrieval"]
+    },
+    "tool-worker": {
+      "implemented": false,
+      "dockerfile": null,
+      "entrypoints": [],
+      "health": ["tool-execution", "lease", "idempotency", "graceful-stop"]
+    }
+  },
+  "sharedPrefixes": [
+    "zhiqiranxyz/packages/",
+    "zhiqiranxyz/scripts/",
+    "zhiqiran-shared/",
+    "tooling/",
+    "scripts/",
+    ".github/",
+    ".yunxiao/"
+  ],
+  "sharedFiles": [
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "package.json",
+    "turbo.json",
+    ".npmrc"
+  ],
+  "unrelatedPrefixes": ["zhiqiran-mvp/", "zhiqiranai/"],
+  "unrelatedFiles": ["README.md", ".gitignore"]
+}
