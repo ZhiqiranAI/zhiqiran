@@ -355,6 +355,7 @@ try {
     JSON.stringify(
       {
         result: "PASS_LOCAL_EDITION_HTTP_BROWSER",
+        verificationId: process.env.LEARN_VERIFICATION_ID ?? null,
         checks: [
           "F0702-HTTP D02 saved V0 then explicit M04; HEAD and Range",
           "F0702-HTTP X01 saved inquiry then R01; wrong branches HEAD denied",

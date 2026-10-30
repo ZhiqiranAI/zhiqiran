@@ -33,12 +33,15 @@ it("isolates F/I/P modes and rejects unknown, unimplemented or cross-stage asser
     ["F", "unknown"],
     ["F", "L1-F02-99"],
 
-    ["F", "L1-F08"],
-    ["F", "L1-F08-03"],
+    ["F", "L2-F09-01"],
     ["I", "L1-I01"],
     ["P", "L1-P01"],
   ])
     expect(() => p.selectSuite(stage, task)).toThrow();
+  expect(p.selectSuite("F", "L1-F08").assertions).toEqual(
+    expect.arrayContaining(["F0801-RECOVERY", "F0802-CAS", "F0803-FREEZE"]),
+  );
+  expect(p.selectSuite("F", "L1-F08-03").assertions).toContain("F0803-RV");
   expect(p.selectSuite("F", "L1-F08-02").assertions).toContain("F0802-CAS");
   expect(p.selectSuite("F", "L1-F08-01").assertions).toContain(
     "F0801-RECOVERY",

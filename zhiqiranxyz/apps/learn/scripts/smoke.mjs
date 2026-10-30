@@ -1975,6 +1975,7 @@ try {
   console.log(
     JSON.stringify({
       result: "PASS_FIXTURE_HTTP_ONLY",
+      verificationId: process.env.LEARN_VERIFICATION_ID ?? null,
       workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
         "F0701-HTTP imported actual three-day private manuscript draft survives SQL restart; fixed-role SSR/API/raw paths and publication hold stay closed",

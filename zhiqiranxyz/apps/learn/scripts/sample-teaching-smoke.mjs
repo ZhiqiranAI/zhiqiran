@@ -389,6 +389,7 @@ try {
     JSON.stringify(
       {
         result: "PASS_LOCAL_TEACHING_HTTP_BROWSER",
+        verificationId: process.env.LEARN_VERIFICATION_ID ?? null,
         checks: [
           "F0703-HTTP actual late PDF stays denied until saved V0 then explicit M04 release; exact original hash",
           "F0703-HTTP teacher handout remains private under fixed routes",

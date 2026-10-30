@@ -235,6 +235,7 @@ it("F0801-RECOVERY actual native database/object restore replays deletion and re
     JSON.stringify(
       {
         result: "PASS_LOCAL_ACTUAL_RESTORE",
+        verificationId: process.env.LEARN_VERIFICATION_ID ?? null,
         backupId: backup.id,
         databaseSha256: backup.databaseSha256,
         authorityHead: authority.head,

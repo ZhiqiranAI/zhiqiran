@@ -12,6 +12,21 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F08-03": {
+      files: ["tests/l1-closure.test.ts", "tests/runner.test.ts"],
+      assertions: [
+        "F0803-RV",
+        "F0803-PENDING",
+        "F0803-RUN",
+        "F0803-FRESH",
+        "F0803-COMMIT",
+        "F0803-SCOPE",
+        "F0803-FREEZE",
+      ],
+      releaseScope: "L1-offline-candidate-controlled",
+      publicConsumer: true,
+      timeoutMs: 600000,
+    },
     "L1-F08-02": {
       files: ["tests/delivery.test.ts", "tests/runner.test.ts"],
       assertions: [
@@ -592,6 +607,25 @@ suites.F["L1-F07"] = {
   releaseScope:
     "L1-complete-three-sample-source-learner-publication-and-controlled-rehearsal",
   publicConsumer: true,
+};
+suites.F["L1-F08"] = {
+  files: [
+    ...new Set(
+      ["L1-F08-01", "L1-F08-02", "L1-F08-03"].flatMap(
+        (id) => suites.F[id].files,
+      ),
+    ),
+  ],
+  assertions: [
+    ...new Set(
+      ["L1-F08-01", "L1-F08-02", "L1-F08-03"].flatMap(
+        (id) => suites.F[id].assertions,
+      ),
+    ),
+  ],
+  releaseScope: "L1-offline-candidate-controlled",
+  publicConsumer: true,
+  timeoutMs: 600000,
 };
 export function requireMode(stage, env) {
   if (stage === "F") {

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "phase": "L1",
+  "releaseScope": {
+    "deliveryMode": "offline_cohort",
+    "units": ["learn-web", "learn-worker", "learn-converter", "www"],
+    "included": [
+      "public-course-discovery",
+      "offline-class-delivery",
+      "teacher-reading-projection",
+      "approved-files-and-role-packages",
+      "personal-lifecycle-and-operations"
+    ],
+    "excluded": [
+      "online-self-paced-release",
+      "tool-execution",
+      "coach",
+      "outcome-evaluation",
+      "certification"
+    ],
+    "commonModel": "class-optional-self-study-and-personal-context-retained",
+    "externalAuthorization": "NOT_GRANTED"
+  },
+  "rv": [
+    {
+      "id": "RV01",
+      "proofs": [
+        ["tests/teaching-paths.test.ts", "F0603-DIRECT"],
+        ["tests/downloads.test.ts", "F0502-AUTH HTTP route fixes"]
+      ],
+      "missing": "真实SSO/浏览器Server Function、CSRF及缓存隔离"
+    },
+    {
+      "id": "RV02",
+      "proofs": [
+        ["tests/teaching-paths.test.ts", "F0603-SERIALIZE"],
+        ["tests/sample-edition.test.ts", "F0702-BRANCH"],
+        ["tests/teaching-publication.test.ts", "F0703-PRIVATE"]
+      ],
+      "missing": "真实目标的SSR/hydration/复制/导出、目标班课次与D06分支教学确认"
+    },
+    {
+      "id": "RV03",
+      "proofs": [
+        ["tests/classroom.test.ts", "F0402-ABA"],
+        ["tests/publishing.test.ts", "F0302-NONCE"]
+      ],
+      "missing": "RDS多连接下A-B-A、撤销重批及普通纠错保留授权"
+    },
+    {
+      "id": "RV04",
+      "proofs": [
+        ["tests/arrangement.test.ts", "F0303-DERIVED"],
+        ["tests/arrangement.test.ts", "F0303-REGENERATE"]
+      ],
+      "missing": "真实对象/生成Worker、两班及获准结课班取得当前独立批准产物"
+    },
+    {
+      "id": "RV05",
+      "proofs": [
+        ["tests/publishing.test.ts", "F0302-CONFLICT"],
+        ["tests/publishing.test.ts", "F0302-POLICY"],
+        ["tests/publishing.test.ts", "F0302-ROLLBACK"]
+      ],
+      "missing": "真实发布冲突/故障原子性及候选nonce一致"
+    },
+    {
+      "id": "RV06",
+      "proofs": [
+        ["tests/file-lifecycle.test.ts", "F0503-GC"],
+        ["tests/file-lifecycle.test.ts", "F0503-FENCE"]
+      ],
+      "missing": "真实SQL/OSS跨科目引用、在途任务、回收与新增绑定交错"
+    },
+    {
+      "id": "RV07",
+      "proofs": [
+        ["tests/file-review.test.ts", "F0501-CONVERT"],
+        ["tests/file-review.test.ts", "F0501-FAIL"],
+        ["tests/file-review.test.ts", "F0501-API"]
+      ],
+      "missing": "Linux/SAE受控转换端、真实对象身份/硬隔离/元数据封锁及目标设备"
+    },
+    {
+      "id": "RV08",
+      "proofs": [
+        ["tests/downloads.test.ts", "F0502-DELEGATE"],
+        ["tests/downloads.test.ts", "F0502-INPUT"],
+        [
+          "tests/jobs.test.ts",
+          "rechecks source and account/delegation before both claim and completion"
+        ]
+      ],
+      "missing": "真实任务委托/实时身份、取消和重启后的输入及结果正确性"
+    },
+    {
+      "id": "RV09",
+      "proofs": [
+        ["tests/runner.test.ts", "actually collects src/tests"],
+        ["tests/delivery.test.ts", "F0802-MULTI"],
+        ["tests/delivery.test.ts", "F0802-GATES"],
+        ["tests/delivery.test.ts", "F0802-ROLLBACK"]
+      ],
+      "missing": "签名GitHub/Flow、基础及应用镜像构建扫描、ACR/SAE、共享协调/发布单、真实SSR/API探测及兼容回滚"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "L1-I-RESOURCES",
+      "targetStage": "I",
+      "targetTask": "L1-I01-01",
+      "missingPrerequisite": "G-F、独立真实SSO/RDS/OSS/RAM/STS身份、角色/事务/TLS与刷新事实"
+    },
+    {
+      "id": "L1-I-DEPLOY",
+      "targetStage": "I",
+      "targetTask": "L1-I01-02",
+      "missingPrerequisite": "受审资源/SQL准备、Node22/转换镜像、GitHub/Flow/ACR/SAE及共享持久协调"
+    },
+    {
+      "id": "L1-I-SQL",
+      "targetStage": "I",
+      "targetTask": "L1-I02-01",
+      "missingPrerequisite": "实际目标前向SQL、最小角色、多连接、对象/元数据策略与已有数据保全"
+    },
+    {
+      "id": "L1-I-RECOVERY",
+      "targetStage": "I",
+      "targetTask": "L1-I02-03",
+      "missingPrerequisite": "独立真实安全归档、真实备份对象、停用/删除重放与未知结果核对；不测时限"
+    },
+    {
+      "id": "L1-P-TIMING",
+      "targetStage": "P",
+      "targetTask": "L1-P01-01",
+      "missingPrerequisite": "G-I及生产等价候选；负载/容量/响应/传播/任务时限均未执行"
+    },
+    {
+      "id": "L1-P-RECOVERY",
+      "targetStage": "P",
+      "targetTask": "L1-P01-03",
+      "missingPrerequisite": "实际每日调度/告警、RPO<=24h/RTO<=4h及持久介质故障演练"
+    },
+    {
+      "id": "L1-P-MATERIAL-RIGHTS",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "missingPrerequisite": "来源使用/平台发布权逐文件确认；UNKNOWN_RELEASE_RIGHTS未解除"
+    },
+    {
+      "id": "L1-P-SIGNOFF",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "missingPrerequisite": "独立人类复核、岗位实名/容量、目标设备、试讲及正式准备/交接清单"
+    },
+    {
+      "id": "L1-RELEASE-PROMOTION",
+      "targetStage": "RELEASE",
+      "targetTask": "L1-RELEASE-01",
+      "missingPrerequisite": "G-P、同一候选、正式schema/内容/批准/权益由独立角色显式准备；无自动DDL或内容/权限回退"
+    }
+  ]
+}

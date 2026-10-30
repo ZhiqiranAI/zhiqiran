@@ -17,6 +17,7 @@ import {
   digest,
 } from "./stage-policy.mjs";
 import { validateProduction } from "./production-policy.mjs";
+import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
@@ -123,6 +124,7 @@ try {
   mkdirSync(output, { recursive: true });
   const receipt = {
     version: 1,
+    verificationId: randomUUID(),
     task,
     stage,
     sha,
@@ -153,6 +155,7 @@ try {
     "scripts",
     "db",
     "deploy",
+    "acceptance",
     "content",
     "../../packages/core/src/courses",
   ];
@@ -206,7 +209,7 @@ try {
     const cmd = [script, ...extra];
     const child = spawnSync(process.execPath, cmd, {
       cwd: app,
-      env: process.env,
+      env: { ...process.env, LEARN_VERIFICATION_ID: receipt.verificationId },
       encoding: "utf8",
       timeout: suite.timeoutMs ?? 180000,
       maxBuffer: 16 * 1024 * 1024,
@@ -258,6 +261,9 @@ try {
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
+      if (sourceDigest() !== receipt.sourceDigest)
+        throw new Error("SOURCE_CHANGED_DURING_RUN");
+      if (task === "L1-F08") receipt.closureEvidence = captureEvidence(output);
       receipt.result = "PASS_F_CONTROLLED";
       receipt.realCloudCalls = 0;
       receipt.gateResult = "NOT_RUN";
@@ -275,13 +281,16 @@ try {
       );
       receipt.result = "PASS_" + stage;
     }
+    if (task === "L1-F08") receipt.candidateFile = "l1-candidate.json";
     save();
+    const candidate = task === "L1-F08" ? freeze(output) : undefined;
     console.log(
       JSON.stringify({
         result: receipt.result,
         task,
         receipt: path.relative(app, path.join(output, "receipt.json")),
         testCount: receipt.testCount,
+        candidate,
       }),
     );
   } catch (error) {

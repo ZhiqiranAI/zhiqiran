@@ -40,7 +40,16 @@ const name = process.argv[2];
 if (!Object.hasOwn(commands, name)) throw new Error("Unknown learn command");
 // An allowlist prevents inherited credentials/NODE_OPTIONS from entering children.
 const env = Object.fromEntries(
-  ["PATH", "HOME", "TMPDIR", "SYSTEMROOT", "LANG", "CI", "TERM"]
+  [
+    "PATH",
+    "HOME",
+    "TMPDIR",
+    "SYSTEMROOT",
+    "LANG",
+    "CI",
+    "TERM",
+    "LEARN_VERIFICATION_ID",
+  ]
     .filter((k) => process.env[k])
     .map((k) => [k, process.env[k]]),
 );

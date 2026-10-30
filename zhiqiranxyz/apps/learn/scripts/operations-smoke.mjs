@@ -260,6 +260,7 @@ try {
     JSON.stringify(
       {
         result: "PASS_LOCAL_OPERATIONS_HTTP_BROWSER",
+        verificationId: process.env.LEARN_VERIFICATION_ID ?? null,
         checks: [
           "F0801-HTTP owner export and exact personal bytes, other owner refused",
           "F0801-HTTP safe durable failure identifier, owner issue and operator status with default body denial",
