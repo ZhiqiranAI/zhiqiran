@@ -1,0 +1,772 @@
+{
+  "candidateSourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "packages": [
+    {
+      "id": "L1-F01",
+      "state": "PASS_DOCUMENT_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F01-01/attempt-01/review.md",
+        "docs/execution/learn/L1-F01-02/attempt-01/review.md",
+        "docs/execution/learn/L1-F01-03/attempt-01/review.md"
+      ],
+      "code": []
+    },
+    {
+      "id": "L1-F02",
+      "state": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F02-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/auth.server.ts",
+        "src/server/platform/database.server.ts"
+      ]
+    },
+    {
+      "id": "L1-F03",
+      "state": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F03-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/courses.server.ts",
+        "src/server/publishing.server.ts",
+        "src/server/arrangement.server.ts"
+      ]
+    },
+    {
+      "id": "L1-F04",
+      "state": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F04-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/people.server.ts",
+        "src/server/classroom.server.ts"
+      ]
+    },
+    {
+      "id": "L1-F05",
+      "state": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F05-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/file-review.server.ts",
+        "src/server/downloads.server.ts",
+        "src/server/package-worker.server.ts"
+      ]
+    },
+    {
+      "id": "L1-F06",
+      "state": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F06-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/presentation.server.ts",
+        "src/server/course-documents.server.ts"
+      ]
+    },
+    {
+      "id": "L1-F07",
+      "state": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "paths": [
+        "docs/execution/learn/L1-F07-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/source-import.server.ts",
+        "src/server/sample-edition.server.ts",
+        "src/server/sample-publication.server.ts"
+      ]
+    },
+    {
+      "id": "L1-F08",
+      "state": "FIX_REQUIRED",
+      "paths": [
+        "docs/execution/learn/L1-F08-03/attempt-01/review.md"
+      ],
+      "code": [
+        "src/server/operations.server.ts",
+        "src/server/recovery.server.ts",
+        "scripts/delivery-policy.mjs",
+        "scripts/l1-closure.mjs"
+      ]
+    }
+  ],
+  "subtaskMatrix": [
+    {
+      "id": "L1-F01-01",
+      "reviewScope": "PASS_DOCUMENT_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-01/attempt-01/review.md",
+          "sha256": "9741ae82dc544cecdbb15dd0ad422eac94a95d5386a7fc731fdf59944d96f352"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-02/attempt-01/review.md",
+          "sha256": "d38e1230372490e6e4c8f2c494a239189305baea1f7765281917f7afae99fc67"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-03/attempt-01/review.md",
+          "sha256": "5c7ece1144d92de694884f31affc2e6e4af68839c5649f32cd49a4009b1ccf00"
+        }
+      ],
+      "implementation": [],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F01-02",
+      "reviewScope": "PASS_DOCUMENT_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-01/attempt-01/review.md",
+          "sha256": "9741ae82dc544cecdbb15dd0ad422eac94a95d5386a7fc731fdf59944d96f352"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-02/attempt-01/review.md",
+          "sha256": "d38e1230372490e6e4c8f2c494a239189305baea1f7765281917f7afae99fc67"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-03/attempt-01/review.md",
+          "sha256": "5c7ece1144d92de694884f31affc2e6e4af68839c5649f32cd49a4009b1ccf00"
+        }
+      ],
+      "implementation": [],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F01-03",
+      "reviewScope": "PASS_DOCUMENT_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-01/attempt-01/review.md",
+          "sha256": "9741ae82dc544cecdbb15dd0ad422eac94a95d5386a7fc731fdf59944d96f352"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-02/attempt-01/review.md",
+          "sha256": "d38e1230372490e6e4c8f2c494a239189305baea1f7765281917f7afae99fc67"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F01-03/attempt-01/review.md",
+          "sha256": "5c7ece1144d92de694884f31affc2e6e4af68839c5649f32cd49a4009b1ccf00"
+        }
+      ],
+      "implementation": [],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F02-01",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F02-03/attempt-01/review.md",
+          "sha256": "dded734d35e28a90e26331068fb4260c78cce3d25acc8c87498f420051b2ce67"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F02-01/attempt-01/review.md",
+          "sha256": "d8fdd986ae8d570c4c3724013ca517d6fe3eb1e13f1177bb55c80e798d24dc69"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/auth.server.ts",
+          "sha256": "7ba016dd2e331b83d59ce1366951047823fc6480c2b50291390e01f6e8d93352"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+          "sha256": "1e80570037d293e20989234ca39bf560f9cee29f0e5c0bc991dd99f6b2db5bbd"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F02-02",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F02-03/attempt-01/review.md",
+          "sha256": "dded734d35e28a90e26331068fb4260c78cce3d25acc8c87498f420051b2ce67"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F02-02/attempt-01/review.md",
+          "sha256": "631dadf1a6fed384c788fcc7248073dc7fe8873d63c283eeb78a4a0f6d3eb70b"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/auth.server.ts",
+          "sha256": "7ba016dd2e331b83d59ce1366951047823fc6480c2b50291390e01f6e8d93352"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+          "sha256": "1e80570037d293e20989234ca39bf560f9cee29f0e5c0bc991dd99f6b2db5bbd"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F02-03",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F02-03/attempt-01/review.md",
+          "sha256": "dded734d35e28a90e26331068fb4260c78cce3d25acc8c87498f420051b2ce67"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/auth.server.ts",
+          "sha256": "7ba016dd2e331b83d59ce1366951047823fc6480c2b50291390e01f6e8d93352"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+          "sha256": "1e80570037d293e20989234ca39bf560f9cee29f0e5c0bc991dd99f6b2db5bbd"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F03-01",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F03-03/attempt-01/review.md",
+          "sha256": "87bfad9dfb91e598102667f51a59901957ac7159cbf2c2eca6a12b0027b18e24"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F03-01/attempt-01/review.md",
+          "sha256": "e9779f7111f008da8633de6424d031094e33c447121319b2ea9424dadec27d39"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/courses.server.ts",
+          "sha256": "6fa226671123aad18a77d0f7415c862a85f103dcac4c0558aa82504c18b6cf96"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/publishing.server.ts",
+          "sha256": "feee532ddba4240afa7d7c50e6fbff6c951a05f91ca9c9d3ac4ba7d0d330ea4e"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/arrangement.server.ts",
+          "sha256": "0006c42d260d8393e9afb4cbe88ed0e0cff849e12e5763ad6c1eca5dd46cb338"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F03-02",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F03-03/attempt-01/review.md",
+          "sha256": "87bfad9dfb91e598102667f51a59901957ac7159cbf2c2eca6a12b0027b18e24"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F03-02/attempt-01/review.md",
+          "sha256": "a8fca4084c4941c7b51429b46a465f10f9fe8dc3e124d3afcbecdd1c84bad5fd"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/courses.server.ts",
+          "sha256": "6fa226671123aad18a77d0f7415c862a85f103dcac4c0558aa82504c18b6cf96"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/publishing.server.ts",
+          "sha256": "feee532ddba4240afa7d7c50e6fbff6c951a05f91ca9c9d3ac4ba7d0d330ea4e"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/arrangement.server.ts",
+          "sha256": "0006c42d260d8393e9afb4cbe88ed0e0cff849e12e5763ad6c1eca5dd46cb338"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F03-03",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F03-03/attempt-01/review.md",
+          "sha256": "87bfad9dfb91e598102667f51a59901957ac7159cbf2c2eca6a12b0027b18e24"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/courses.server.ts",
+          "sha256": "6fa226671123aad18a77d0f7415c862a85f103dcac4c0558aa82504c18b6cf96"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/publishing.server.ts",
+          "sha256": "feee532ddba4240afa7d7c50e6fbff6c951a05f91ca9c9d3ac4ba7d0d330ea4e"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/arrangement.server.ts",
+          "sha256": "0006c42d260d8393e9afb4cbe88ed0e0cff849e12e5763ad6c1eca5dd46cb338"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F04-01",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F04-03/attempt-01/review.md",
+          "sha256": "415fee8c768f571efca437e6845fdeaa7b649cfb4212d3a86083d3c039c049ab"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F04-01/attempt-01/review.md",
+          "sha256": "36013f25de64334cb7d618e0fbd0433b3a44d00d9266625ab40f6c3132ddd351"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/people.server.ts",
+          "sha256": "2bdc7408dec46ac59aded68220c3fd6162e3766c738948dea3203750e0546ca6"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/classroom.server.ts",
+          "sha256": "5ba0738d623df41ee1af138572f632659f3b7bf3ae50db01aa7a0703ed212696"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F04-02",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F04-03/attempt-01/review.md",
+          "sha256": "415fee8c768f571efca437e6845fdeaa7b649cfb4212d3a86083d3c039c049ab"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F04-02/attempt-01/review.md",
+          "sha256": "37e609d8699948f2c99cc9fe7af297fc11f99d32ad02d08153734cc09f902688"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/people.server.ts",
+          "sha256": "2bdc7408dec46ac59aded68220c3fd6162e3766c738948dea3203750e0546ca6"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/classroom.server.ts",
+          "sha256": "5ba0738d623df41ee1af138572f632659f3b7bf3ae50db01aa7a0703ed212696"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F04-03",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F04-03/attempt-01/review.md",
+          "sha256": "415fee8c768f571efca437e6845fdeaa7b649cfb4212d3a86083d3c039c049ab"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/people.server.ts",
+          "sha256": "2bdc7408dec46ac59aded68220c3fd6162e3766c738948dea3203750e0546ca6"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/classroom.server.ts",
+          "sha256": "5ba0738d623df41ee1af138572f632659f3b7bf3ae50db01aa7a0703ed212696"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F05-01",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F05-03/attempt-01/review.md",
+          "sha256": "3b720f8852d45cb640a7c60a4d510bb4dcd23cb4c1b0854dffaebd1d205a6650"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F05-01/attempt-01/review.md",
+          "sha256": "c109670c16419eacbbed0e5c11b3ae2d4b297266189164d244b6e8b07157da27"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/file-review.server.ts",
+          "sha256": "40b1fcea0e0e391cdbfaf58d2161cd07daf48543194214db2a3ea2837e80f7c7"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/downloads.server.ts",
+          "sha256": "c40d0a65f56778e570f1075a138f4d58ab7cf29934fbf41f33e110117dad3a03"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/package-worker.server.ts",
+          "sha256": "3b01ef5894b763fe3d48a4cdcd2828b8acb19abe19d0c5a4939bdd52f961bfea"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F05-02",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F05-03/attempt-01/review.md",
+          "sha256": "3b720f8852d45cb640a7c60a4d510bb4dcd23cb4c1b0854dffaebd1d205a6650"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F05-02/attempt-01/review.md",
+          "sha256": "62c228124842b8bf30575022a1ff4122e97e22aeb22ef6c9bee05dd800dbce41"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/file-review.server.ts",
+          "sha256": "40b1fcea0e0e391cdbfaf58d2161cd07daf48543194214db2a3ea2837e80f7c7"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/downloads.server.ts",
+          "sha256": "c40d0a65f56778e570f1075a138f4d58ab7cf29934fbf41f33e110117dad3a03"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/package-worker.server.ts",
+          "sha256": "3b01ef5894b763fe3d48a4cdcd2828b8acb19abe19d0c5a4939bdd52f961bfea"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F05-03",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F05-03/attempt-01/review.md",
+          "sha256": "3b720f8852d45cb640a7c60a4d510bb4dcd23cb4c1b0854dffaebd1d205a6650"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/file-review.server.ts",
+          "sha256": "40b1fcea0e0e391cdbfaf58d2161cd07daf48543194214db2a3ea2837e80f7c7"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/downloads.server.ts",
+          "sha256": "c40d0a65f56778e570f1075a138f4d58ab7cf29934fbf41f33e110117dad3a03"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/package-worker.server.ts",
+          "sha256": "3b01ef5894b763fe3d48a4cdcd2828b8acb19abe19d0c5a4939bdd52f961bfea"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F06-01",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F06-03/attempt-01/review.md",
+          "sha256": "6dc67b8fc33174f3db222169af4b9c04390822683b3006f6731fc70df22c415a"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F06-01/attempt-01/review.md",
+          "sha256": "9710530b1c285e3fe2d4df7bd00191b5e2da917b365db1e29df5cb4f3050c0f5"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/presentation.server.ts",
+          "sha256": "4288715d1b327503dac5fb78c1fd22c03ce589fed08ad7342c5ce7d72dbe18cb"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/course-documents.server.ts",
+          "sha256": "e5b7573048353aebc06722e9830f7ca0e31f36b95d4e186d1a51fff32ad3d4e3"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F06-02",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F06-03/attempt-01/review.md",
+          "sha256": "6dc67b8fc33174f3db222169af4b9c04390822683b3006f6731fc70df22c415a"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F06-02/attempt-01/review.md",
+          "sha256": "54c7158be0a1a8a5325efccd222d33d1eaaa30ea0fc09a6fecdfeddc256d4b8b"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/presentation.server.ts",
+          "sha256": "4288715d1b327503dac5fb78c1fd22c03ce589fed08ad7342c5ce7d72dbe18cb"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/course-documents.server.ts",
+          "sha256": "e5b7573048353aebc06722e9830f7ca0e31f36b95d4e186d1a51fff32ad3d4e3"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F06-03",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F06-03/attempt-01/review.md",
+          "sha256": "6dc67b8fc33174f3db222169af4b9c04390822683b3006f6731fc70df22c415a"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/presentation.server.ts",
+          "sha256": "4288715d1b327503dac5fb78c1fd22c03ce589fed08ad7342c5ce7d72dbe18cb"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/course-documents.server.ts",
+          "sha256": "e5b7573048353aebc06722e9830f7ca0e31f36b95d4e186d1a51fff32ad3d4e3"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F07-01",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/review.md",
+          "sha256": "296f07f8c79db33884aca0b23242e420f31b65fde15081e1692b23ec05f5e09c"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F07-01/attempt-01/review.md",
+          "sha256": "92cec6e3269bcc76890edcc6b4258cd8ba1314105e865e2dc7585b518c64b40d"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/source-import.server.ts",
+          "sha256": "0a58e6863ce571efd8e2f555393a69525529186a8c42969b234cf3f1a39ca7c9"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/sample-edition.server.ts",
+          "sha256": "70b9e460421f577f68ce1a5c40f9f8052a6c1bc1c81b5e6f2cf9751ef7076683"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/sample-publication.server.ts",
+          "sha256": "a85428345eb31bcb8601c7e3b5c4bd2f1019b0ea5ce6e1e790b60d04d1b2032a"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F07-02",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/review.md",
+          "sha256": "296f07f8c79db33884aca0b23242e420f31b65fde15081e1692b23ec05f5e09c"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F07-02/attempt-01/review.md",
+          "sha256": "66f6ab97cdb159c1416c78cd1dc8a795d559cde2c6a210bf8aebb9e8592175c3"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/source-import.server.ts",
+          "sha256": "0a58e6863ce571efd8e2f555393a69525529186a8c42969b234cf3f1a39ca7c9"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/sample-edition.server.ts",
+          "sha256": "70b9e460421f577f68ce1a5c40f9f8052a6c1bc1c81b5e6f2cf9751ef7076683"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/sample-publication.server.ts",
+          "sha256": "a85428345eb31bcb8601c7e3b5c4bd2f1019b0ea5ce6e1e790b60d04d1b2032a"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F07-03",
+      "reviewScope": "SUPPORTED_CONTROLLED_SCOPE_ONLY",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/review.md",
+          "sha256": "296f07f8c79db33884aca0b23242e420f31b65fde15081e1692b23ec05f5e09c"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/source-import.server.ts",
+          "sha256": "0a58e6863ce571efd8e2f555393a69525529186a8c42969b234cf3f1a39ca7c9"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/sample-edition.server.ts",
+          "sha256": "70b9e460421f577f68ce1a5c40f9f8052a6c1bc1c81b5e6f2cf9751ef7076683"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/sample-publication.server.ts",
+          "sha256": "a85428345eb31bcb8601c7e3b5c4bd2f1019b0ea5ce6e1e790b60d04d1b2032a"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F08-01",
+      "reviewScope": "FIX_REQUIRED",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "FIX_REQUIRED",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F08-03/attempt-01/review.md",
+          "sha256": "6510c17195b7910a5cf78a8322f66d1c1d159c08ddf06a2bf0491ed32959698f"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-01/review.md",
+          "sha256": "b6a305ff0ce6d6ad2e2efdd9e3247381227acbc2781d27afa13912a3d39624be"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/operations.server.ts",
+          "sha256": "0acbbcfe074e8ed41dfe95a895b627216d2878c7cac64018f87ecab1a41205c6"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/recovery.server.ts",
+          "sha256": "2936ac37eee91b965a888a892c32420a24c286bf1491a27fafcf568a5d6d9bfd"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/delivery-policy.mjs",
+          "sha256": "5f81a16b8310da781458a8cf6e8c0ef8ec5f5509c6a134f4db2b09fbfa17f1b8"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/l1-closure.mjs",
+          "sha256": "a78378d18eca2816443ec03c94e011dbc97d7216870f06d4c85cb5d21bf22812"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F08-02",
+      "reviewScope": "FIX_REQUIRED",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "PRESERVE_ORIGINAL_SCOPE",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F08-03/attempt-01/review.md",
+          "sha256": "6510c17195b7910a5cf78a8322f66d1c1d159c08ddf06a2bf0491ed32959698f"
+        },
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F08-02/attempt-01/review.md",
+          "sha256": "20565a51a5f54cbdce988e786df5bffbfe1468c2905e15ed63eed5d1e13ff055"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/operations.server.ts",
+          "sha256": "0acbbcfe074e8ed41dfe95a895b627216d2878c7cac64018f87ecab1a41205c6"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/recovery.server.ts",
+          "sha256": "2936ac37eee91b965a888a892c32420a24c286bf1491a27fafcf568a5d6d9bfd"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/delivery-policy.mjs",
+          "sha256": "5f81a16b8310da781458a8cf6e8c0ef8ec5f5509c6a134f4db2b09fbfa17f1b8"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/l1-closure.mjs",
+          "sha256": "a78378d18eca2816443ec03c94e011dbc97d7216870f06d4c85cb5d21bf22812"
+        }
+      ],
+      "historicalResultNotRebound": true
+    },
+    {
+      "id": "L1-F08-03",
+      "reviewScope": "FIX_REQUIRED",
+      "originalDeliveryState": "DONE",
+      "currentDisposition": "FIX_REQUIRED",
+      "evidence": [
+        {
+          "file": "zhiqiranxyz/docs/execution/learn/L1-F08-03/attempt-01/review.md",
+          "sha256": "6510c17195b7910a5cf78a8322f66d1c1d159c08ddf06a2bf0491ed32959698f"
+        }
+      ],
+      "implementation": [
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/operations.server.ts",
+          "sha256": "0acbbcfe074e8ed41dfe95a895b627216d2878c7cac64018f87ecab1a41205c6"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/recovery.server.ts",
+          "sha256": "2936ac37eee91b965a888a892c32420a24c286bf1491a27fafcf568a5d6d9bfd"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/delivery-policy.mjs",
+          "sha256": "5f81a16b8310da781458a8cf6e8c0ef8ec5f5509c6a134f4db2b09fbfa17f1b8"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/l1-closure.mjs",
+          "sha256": "a78378d18eca2816443ec03c94e011dbc97d7216870f06d4c85cb5d21bf22812"
+        }
+      ],
+      "historicalResultNotRebound": true
+    }
+  ],
+  "runtimeReport": {
+    "sha256": "d6d04a4e0825807682f376770f90479e10f808dfde69cbeeb4ae164071039a2f",
+    "passed": 335,
+    "files": 44,
+    "scope": "ORIGINAL_CONTROLLED_EXECUTION_ONLY"
+  },
+  "gate": "FAIL",
+  "notAllFAssertionsProven": true
+}

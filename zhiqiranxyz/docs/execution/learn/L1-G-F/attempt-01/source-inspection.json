@@ -1,0 +1,206 @@
+{
+  "result": "CONFIRMED_F_GAPS",
+  "candidateSourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "calls": [
+    {
+      "symbol": "createRealDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "line": 21,
+      "args": [
+        "mode"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createFileSecurityArchive",
+      "file": "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+      "line": 263,
+      "args": [
+        "path.join(\n          app,\n          \".artifacts/security-archives\",\n          createHash(\"sha256\").update(path.resolve(folder)).digest(\"hex\"),\n        )"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createRealDatabase",
+      "file": "zhiqiranxyz/apps/learn/tests/foundation.test.ts",
+      "line": 362,
+      "args": [
+        "\"fixture\""
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "line": 219,
+      "args": [
+        "f.db",
+        "{\n    userId: \"u1\",\n    revision: 2,\n    status: \"disabled\",\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "line": 225,
+      "args": [
+        "f.db",
+        "{\n    userId: \"u1\",\n    revision: 2,\n    status: \"disabled\",\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "line": 231,
+      "args": [
+        "f.db",
+        "{ userId: \"u1\", revision: 1, status: \"active\" }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "line": 233,
+      "args": [
+        "f.db",
+        "{\n    userId: \"u1\",\n    revision: 3,\n    status: \"active\",\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "line": 275,
+      "args": [
+        "f.db",
+        "{ userId: \"u1\", revision: 10, status: \"active\" }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createRecoveryService",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 102,
+      "args": [
+        "{\n    database: async () => current,\n    port,\n    backupDirectory: directory,\n    authority: async () =>\n      JSON.parse(\n        await readFile(path.join(root, \"independent-authority.json\"), \"utf8\"),\n      ) as AuthoritySeal,\n    now: () => clock,\n    sourceDigest: recoverySourceDigest,\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 203,
+      "args": [
+        "db",
+        "{\n    userId: \"u1\",\n    revision: 100,\n    status: \"active\",\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createOperationsMaintenance",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 343,
+      "args": [
+        "{\n        database: async () => f.db,\n        backup: () => recovery.backup(),\n        prune: () => recovery.prune(),\n        archiveAuthority: async (s) => {\n          await writeFile(\n            path.join(root, \"maintenance-authority.json\"),\n            JSON.stringify(s),\n          );\n        },\n        removeObject: (k) => port.removeObject(k),\n        now: () => clock,\n      }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 390,
+      "args": [
+        "f.db",
+        "{\n    userId: \"u2\",\n    revision: 1,\n    status: \"active\",\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "applyIdentityEvent",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 397,
+      "args": [
+        "f.db",
+        "{\n    userId: \"u2\",\n    revision: 2,\n    status: \"disabled\",\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createRecoveryService",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 417,
+      "args": [
+        "{\n    database: async () => f.db,\n    port: {\n      ...port,\n      capture: async () => {\n        throw Error(\"capture failed\");\n      },\n    },\n    backupDirectory: directory,\n    authority: seal,\n    now: () => clock,\n    sourceDigest: \"b\".repeat(64),\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createRecoveryService",
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "line": 437,
+      "args": [
+        "{\n    database: async () => f.db,\n    port,\n    backupDirectory: directory,\n    authority: seal,\n    now: () => clock,\n    sourceDigest: \"c\".repeat(64),\n  }"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createFileSecurityArchive",
+      "file": "zhiqiranxyz/apps/learn/tests/security-archive.test.ts",
+      "line": 26,
+      "args": [
+        "path.join(root, \"committed\")"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createFileSecurityArchive",
+      "file": "zhiqiranxyz/apps/learn/tests/security-archive.test.ts",
+      "line": 73,
+      "args": [
+        "path.join(root, \"uncertain\")"
+      ],
+      "testOrFixture": true
+    },
+    {
+      "symbol": "createOperationsMaintenance",
+      "file": "zhiqiranxyz/apps/learn/tests/security-archive.test.ts",
+      "line": 118,
+      "args": [
+        "{\n      database: async () => f.db,\n      backup: async () => {\n        backups++;\n        if (fail) throw Error(\"storage unavailable\");\n        return { id: \"backup\" };\n      },\n      prune: async () => {},\n      archiveAuthority: async () => {},\n      removeObject: async () => {},\n      now: () => now,\n    }"
+      ],
+      "testOrFixture": true
+    }
+  ],
+  "productionMaintenanceCalls": 0,
+  "productionRecoveryCalls": 0,
+  "productionArchiveConstructionCalls": 0,
+  "reviewedSourceFiles": [
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "sha256": "cde489b4136fa3dc116def67749a992c4488c2e5a671541d09f378591dd324c0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+      "sha256": "1230397e05d786628efc9bfb624c8261ff71f3040dcb4c3c7ab8970f47cb12e3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/foundation.test.ts",
+      "sha256": "f33c526a201e9dd0c86ea9712cffd26f1682b915d309353934ff98c311bddb7c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "sha256": "bf7d37c96701b0a80c776a3685b34333b3afea92212d18cc608cf6c521f5f712"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "sha256": "f47075e7cd948a37d1677b32423b09d760dc8c82b0f6fcc1d9d10daff94c1238"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/security-archive.test.ts",
+      "sha256": "f0acf48f85bb12b748d463c33ae9d857936f2b6ab77701cd99cea4f7b13e8227"
+    }
+  ],
+  "cloudCalls": 0
+}

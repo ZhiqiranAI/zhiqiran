@@ -1,0 +1,79 @@
+{
+  "candidateSourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "findings": [
+    {
+      "id": "GF-001",
+      "priority": "P1",
+      "kind": "F_IMPLEMENTATION_GAP",
+      "task": "L1-F08-01",
+      "title": "正式数据库入口未注入独立安全归档，安全变更恒被回滚",
+      "facts": [
+        {
+          "symbol": "createRealDatabase",
+          "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+          "line": 21,
+          "args": [
+            "mode"
+          ],
+          "testOrFixture": false
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+          "marker": "after !== before && !driver.securityArchive -> SECURITY_ARCHIVE_REQUIRED"
+        }
+      ],
+      "reproduction": "archive-gap-reproduction.json",
+      "remedy": "在正式数据库工厂/应用入口接入独立持久归档配置与受控可注入传输；覆盖本人删除/注销、撤权和未知提交；不得删除保护或改用fixture。",
+      "reasonNotIOnly": "没有配置读取/端口注入路径，补凭据或部署现有入口不会传入第二参数。"
+    },
+    {
+      "id": "GF-002",
+      "priority": "P1",
+      "kind": "F_IMPLEMENTATION_GAP",
+      "task": "L1-F08-01",
+      "title": "日常维护/备份恢复缺少正式组装入口与实际协议驱动",
+      "facts": [
+        {
+          "productionMaintenanceCalls": 0,
+          "productionRecoveryCalls": 0
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/recovery.server.ts",
+          "marker": "RecoveryPort.capture/install/readObject/removeObject"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/src/server/collector-entry.ts",
+          "marker": "only createObjectCollector; no operations maintenance"
+        }
+      ],
+      "remedy": "补齐独立管理身份的维护/备份/隔离恢复驱动与入口，保持与Web/ZIP隔离；用本地可注入传输验证一致性、停止/重启、保留期、撤权重放和失败拒绝，真实云执行/调度时限仍留I/P。",
+      "reasonNotIOnly": "目前只有通用编排及PGlite测试端口；真实API协议、配置组装与启动入口需要新增代码，而不是仅填环境参数。"
+    },
+    {
+      "id": "GF-003",
+      "priority": "P2",
+      "kind": "F_ACCEPTANCE_EVIDENCE_GAP",
+      "task": "L1-F08-03",
+      "title": "原94条L1 F原子定义缺少逐条适用性及当轮证据封存",
+      "facts": [
+        {
+          "originalL1FDefinitions": 94,
+          "frozenRuntimeTests": 335,
+          "frozenRvGroups": 9,
+          "frozenOriginalAtomicRowReceipts": 0
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/scripts/l1-closure.mjs",
+          "marker": "validateTestReport by suite.files and rvProofs by prefix; F01 assertions.md not loaded"
+        }
+      ],
+      "scopeDecisions": [
+        "AC-OPS-02的个人周期/修正延期哪些为L2后期开启，必须逐条写明，不默认删去L1定义。",
+        "AC-COURSE-05媒体/字幕的后期部分与L1文件端口范围分开。",
+        "AC-OPS-04的F测量点/负载脚本准备与P实际负载运行分开。"
+      ],
+      "remedy": "原ID保持不变，补逐条范围判定、正式实现引用、具体断言/输入分支/当前候选证据或未通过原因；适用F全部执行并通过后，重新F08整包并冻结新候选。",
+      "reasonNotIOnly": "G-F要求本期适用F断言100%有证据，不能用文件存在或少量RV关键词替代。"
+    }
+  ]
+}

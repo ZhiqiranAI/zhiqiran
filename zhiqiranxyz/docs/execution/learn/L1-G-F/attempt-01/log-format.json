@@ -1,0 +1,32 @@
+{
+  "archive": "raw-logs.tar.gz",
+  "archiveSha256": "48967cef10fa9d61df36a540eb78ad3b33c35be1e89939633885e3b3a842b472",
+  "logs": [
+    {
+      "file": "logs/l1-gf-check1.log",
+      "originalSha256": "464736f80594bf342b5340504136bb491ddc6724ccd87cf9d1cd00088e933981",
+      "readableSha256": "464736f80594bf342b5340504136bb491ddc6724ccd87cf9d1cd00088e933981"
+    },
+    {
+      "file": "logs/l1-gf-inspect1.log",
+      "originalSha256": "803c30df9cf339bf54aa327fdaca54cf47f4e8bead31ae7872ace02c06fd36ba",
+      "readableSha256": "803c30df9cf339bf54aa327fdaca54cf47f4e8bead31ae7872ace02c06fd36ba"
+    },
+    {
+      "file": "logs/l1-gf-inspect2.log",
+      "originalSha256": "803c30df9cf339bf54aa327fdaca54cf47f4e8bead31ae7872ace02c06fd36ba",
+      "readableSha256": "803c30df9cf339bf54aa327fdaca54cf47f4e8bead31ae7872ace02c06fd36ba"
+    },
+    {
+      "file": "logs/l1-gf-repro1.log",
+      "originalSha256": "5b78a3d3f887366b84c8e0a190b0a06f5c580ebd06e1bd43d000a4dafebca621",
+      "readableSha256": "5b78a3d3f887366b84c8e0a190b0a06f5c580ebd06e1bd43d000a4dafebca621"
+    },
+    {
+      "file": "logs/l1-gf-repro2.log",
+      "originalSha256": "98b964586eb66863b500b00e3f44ab332e238d3382ca6ce2c229ad1e44915ca5",
+      "readableSha256": "98b964586eb66863b500b00e3f44ab332e238d3382ca6ce2c229ad1e44915ca5"
+    }
+  ],
+  "readableChanges": "ANSI/control/trailing whitespace/end blank lines only; original bytes preserved"
+}

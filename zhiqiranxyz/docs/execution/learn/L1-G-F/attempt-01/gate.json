@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "id": "L1-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "FAIL",
+  "sha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "candidateSourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "candidateSourceDigest": "a4a97f45c14195695fcf2165477c844a891c5222af5950f8a63602f166633448",
+  "candidateEvidenceSha": "3723aec41f2ba0a023d17eb06138d05421a22898",
+  "candidateFile": "../../L1-F08-03/attempt-01/runner/l1-candidate.json",
+  "candidateSha256": "35aa830f6968c6425baee3ec45cc94e8b326e6d8a675db1c589db13cba54063b",
+  "admission": "BLOCKED",
+  "candidateDisposition": "REJECTED_FOR_G_F",
+  "reason": "F_IMPLEMENTATION_AND_ATOMIC_EVIDENCE_INCOMPLETE",
+  "findings": [
+    "GF-001",
+    "GF-002",
+    "GF-003"
+  ],
+  "reviewer": "Codex local acceptance review; not an independent human signoff",
+  "reviewedAt": "2026-10-30 Asia/Shanghai",
+  "historicalControlledResults": {
+    "learn": 335,
+    "www": 21,
+    "httpGroups": 58,
+    "sourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+    "scope": "ORIGINAL_CONTROLLED_EXECUTION_ONLY",
+    "newFullSuiteExecuted": false
+  },
+  "subtaskRepairs": [
+    "L1-F08-01",
+    "L1-F08-03"
+  ],
+  "nextExecutableTask": "L1-F08-01 repair",
+  "realCloudCalls": 0,
+  "productionCredentialsUsed": false,
+  "externalPublication": "NOT_RUN",
+  "otherEightGates": "NOT_RUN",
+  "courseGates": "NOT_RUN"
+}

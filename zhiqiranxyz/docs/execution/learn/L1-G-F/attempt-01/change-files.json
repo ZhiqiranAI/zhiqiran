@@ -1,0 +1,163 @@
+{
+  "reviewBase": "3723aec41f2ba0a023d17eb06138d05421a22898",
+  "scope": "L1-G-F acceptance review only; no runtime fixes or parallel certification planning",
+  "files": [
+    {
+      "file": "zhiqiranxyz/README.md",
+      "bytes": 5047,
+      "sha256": "9819046706df5a18b589eec5130340c9d9495c3f19923bd300cd5d4b1bc4637a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/README.md",
+      "bytes": 36483,
+      "sha256": "b6e73a51dd180a2316791d130967e6b4c48a758e6adef90ae9f772176602cfed"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/README.md",
+      "bytes": 17065,
+      "sha256": "42ff11a6c2adfae0b477f50cab23ff4942edbb2e78df86e9b8b4fe9057def5c3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/README.md",
+      "bytes": 11929,
+      "sha256": "6024cae7e8080997b90797530383afc1bce18a46cca416861c8cb8d25a6c689a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md",
+      "bytes": 165379,
+      "sha256": "a286a6cc7e34ce02303eb92dfbf707745ca17e057de505eeeca4250e08527c22"
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md",
+      "bytes": 190307,
+      "sha256": "2922c2ec482b479abb1a085c172f678e46abaa4c4b063afb1790c33f95249c00"
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md",
+      "bytes": 62895,
+      "sha256": "1266d7ee828d33d809ebf3be473099d6c6a5d4c1c53b738f73d3c533d804e104"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/archive-gap-reproduction.json",
+      "bytes": 988,
+      "sha256": "863c3c09eba3ded4cfd96c0b7d726fc8bc97a44813534a16e22b89142efb458e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/atomic-f-index.json",
+      "bytes": 51775,
+      "sha256": "065cea58b45ec359fbb12f7266ec204f9e67efab3b7dd960873f0b0149f2d175"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/change-files.json",
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/checks.json",
+      "bytes": 605,
+      "sha256": "1c40fd1522089075de67239e431e1f1867bad12de0d48fe564bf71445661f316"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/delivery-matrix.json",
+      "bytes": 28712,
+      "sha256": "c8f1a169a71293a83d19c585dc50639c8423f47e376c9cc1a550fec51ada715d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/document-inputs.json",
+      "bytes": 494155,
+      "sha256": "1b876cd784783cc064f203d5dd83a7ac57e5017561fdc1ce2ad47fffd4e4e525"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/findings.json",
+      "bytes": 3546,
+      "sha256": "b23c7b6d3f49dbcbfb69f18083a70483ddaee1d84669064826c73d70d9eb284d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/gate.json",
+      "bytes": 1376,
+      "sha256": "5af864c6f3221678f05f68a958c82593a6c9cf32a01a48690688e7ed7391c4ff"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/handoff-review.json",
+      "bytes": 1182,
+      "sha256": "358be5d1b0664b4e915b250d65433b06a2bc32ed897ec39a1858fd811503b6b3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/inspect-delivery.mjs",
+      "bytes": 12006,
+      "sha256": "7201d8a0308529e26eaa894811f1cb50fd96caa7594c4052e47acc567d33ce66"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/log-format.json",
+      "bytes": 1421,
+      "sha256": "6b3eee8bce0021a2f53e88af1ef1364bc7bf4505113e29e175b958049d96446c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/logs/l1-gf-check1.log",
+      "bytes": 528,
+      "sha256": "464736f80594bf342b5340504136bb491ddc6724ccd87cf9d1cd00088e933981"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/logs/l1-gf-inspect1.log",
+      "bytes": 131,
+      "sha256": "803c30df9cf339bf54aa327fdaca54cf47f4e8bead31ae7872ace02c06fd36ba"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/logs/l1-gf-inspect2.log",
+      "bytes": 131,
+      "sha256": "803c30df9cf339bf54aa327fdaca54cf47f4e8bead31ae7872ace02c06fd36ba"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/logs/l1-gf-repro1.log",
+      "bytes": 39452,
+      "sha256": "5b78a3d3f887366b84c8e0a190b0a06f5c580ebd06e1bd43d000a4dafebca621"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/logs/l1-gf-repro2.log",
+      "bytes": 840,
+      "sha256": "98b964586eb66863b500b00e3f44ab332e238d3382ca6ce2c229ad1e44915ca5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/meta-check.mjs",
+      "bytes": 6019,
+      "sha256": "a48c662c5f2ec2cc1efb77729453808021089b55a10f6f430e2d95aa3cc83480"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/meta-checks.json",
+      "bytes": 1010,
+      "sha256": "88827e12a8d37ab3f42d80d15ba239e043728cc2eacada0757185d9670b6a61d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/preexisting-worktree.json",
+      "bytes": 785,
+      "sha256": "bcdbb2a410a9e765dc66cbdd2acfac2a6b6f189fda48bc80b11f68e9df58a6a4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/raw-logs.tar.gz",
+      "bytes": 9245,
+      "sha256": "48967cef10fa9d61df36a540eb78ad3b33c35be1e89939633885e3b3a842b472"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/report.md",
+      "bytes": 8579,
+      "sha256": "60619a9168874fb20bd85a0e06124dd741b287283296cfbefbbb9032fa8f8a9d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/reproduce-archive-gap.mts",
+      "bytes": 3638,
+      "sha256": "2ca20210812a875e7d8372afdd572715e11dac9b160f5ce1db1c53f5725e67a5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/source-inspection.json",
+      "bytes": 7268,
+      "sha256": "72dee6129ec3a3b571b2ea259f06adcc30e07f979524f977a31236559a4e33c5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-01/verify-review.mjs",
+      "bytes": 4402,
+      "sha256": "dcc9642ae00bc3b189baae76e313c3dcdd44d10ce33898171404458d43df93fa"
+    }
+  ],
+  "fileCount": 31,
+  "selfHash": "Only this manifest has null size/hash to avoid a self reference. All other staged bytes are hashed."
+}
