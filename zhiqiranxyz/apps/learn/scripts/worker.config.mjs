@@ -20,6 +20,7 @@ export default defineConfig({
         preview: "src/server/preview-worker-entry.ts",
         document: "src/server/course-documents.server.ts",
         sources: "src/server/source-import.server.ts",
+        edition: "src/server/sample-edition.server.ts",
       },
       output: {
         entryFileNames: "[name].mjs",

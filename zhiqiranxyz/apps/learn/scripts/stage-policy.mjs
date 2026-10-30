@@ -12,6 +12,30 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F07-02": {
+      files: [
+        "tests/sample-edition.test.ts",
+        "tests/ui/sample-checkpoint.test.tsx",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0702-EDITION",
+        "F0702-D02",
+        "F0702-BRANCH",
+        "F0702-D16",
+        "F0702-REVOKE",
+        "F0702-AUTH",
+        "F0702-HOLD",
+        "F0702-POLICY",
+        "F0702-ROLES",
+        "F0702-UI",
+        "F0702-HTTP",
+        "F0702-BROWSER",
+      ],
+      releaseScope:
+        "L1-independent-learner-edition-and-controlled-input-orchestration",
+      publicConsumer: true,
+    },
     "L1-F07-01": {
       files: [
         "tests/source-import.test.ts",

@@ -40,6 +40,14 @@ export function fixtureDeliveryObjects(
       /^learn\/documents\/([a-f0-9-]{36})\/source\.(pdf|docx)$/.exec(key);
     if (document)
       return path.join(directory, "documents", document[1] + "." + document[2]);
+    const edition =
+      /^learn\/local-editions\/([a-f0-9]{64})\.(pdf|docx|txt|md)$/.exec(key);
+    if (edition && !write)
+      return path.join(
+        directory,
+        "local-edition-objects",
+        edition[1] + "." + edition[2],
+      );
     if (!write) {
       const root = path.resolve("content/fixtures/file-review");
       const manifest = JSON.parse(

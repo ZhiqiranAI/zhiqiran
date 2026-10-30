@@ -157,3 +157,15 @@ HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许1
 [私有来源说明](./content/private/fde-samples/README.md)及[清单](./content/private/fde-samples/manifest.json)保原路径/字节/SHA/版本/分类和权利缺项。来源正文只按安全文本子集进入教师/内部工作稿；讲义原称学员版也不自动向学员交付，后续独立学员块须使用新ID。原件不在静态目录、镜像上下文或客户端包中，未创建可下载对象/批准。已核对的作者情境声明不是逐文件平台发布权，仍UNKNOWN_RELEASE_RIGHTS/NOT_APPROVED；数据库来源导入围栏不随普通工作稿编辑解除。
 
 两原PDF、三原Word共10页与独立Word7页已视检。转换器只新增页脚精确自闭合PAGE字段，其他域、外部关系及动态指令仍拒绝。原件未重写，未调用真实WorkBuddy、云服务或计费模型；学员版、分时发放/分包与真实教学仍待02/03/I/P。
+
+## L1-F07-02 独立学员版与分时编排
+
+[02证据](../../docs/execution/learn/L1-F07-02/attempt-01/review.md)。独立学员稿、三份空白可编辑 Word 和26项资源形成六课节、34个用途绑定：D02，D06正常/X01/X02/X03，D16。21份原输入按SHA原样保留，D16十件含PDF/Word/TXT；新稿来源、生成器与字节依赖保存在私有 `fde-edition`，原67件及01来源围栏不变。
+
+从仓库根先运行 `node zhiqiranxyz/apps/learn/scripts/run.mjs build`。需要重建模板时运行 `node zhiqiranxyz/apps/learn/scripts/build-sample-edition.mjs`，随后重新构建；渲染器或学员版构建源变化会使旧配方拒绝读取。显式运行 `node zhiqiranxyz/apps/learn/scripts/setup-sample-edition.mjs`，在专用 `.artifacts/fde-edition-workspace` 创建合成账号、独立审批、仅本地试用和初始课次。重复创建失败而不覆盖已有库；改版使用新的受控目录/审阅流程。启动时显式选择 `LEARN_FIXTURE_DIRECTORY` 指向该绝对目录；本地教师为 fixture-learner，独立复核员为 fixture-reviewer，发布员为 fixture-publisher，学员为 fixture-other。fixture 登录入口在 real 模式关闭。
+
+教师在 `/teach/classes/fde-class-a` 核对学员已有文件，登记文件名与SHA及明确自述。D02须先核对班内当前有效学员 G-V0 保存记录，再单独发放 d02-m04；X01须先核对判断、暂停点、询问和恢复条件，再单独发放 d06-r01。核对记录只存引用、不上传正文、不评分、不自动发放，也不证明实际工具调用。课次、成员、教师权限或当前内容变化会退役记录及对应发放；恢复权限、重放旧请求、重新登记均不会自动恢复旧发放。教师个人投屏也受当前前置约束。正常/X02/X03无法借X01上下文取得R01；已获准文件的人为跨分支使用仍需教学监督。
+
+原件PDF/Word必须走当前用途的真实PNG审批，候选的普通素材审批不能替代。先建立无必需文件的关闭课次试用快照以审阅原件，再将已批准输入设为必需并独立发布，之后才创建/开放课次；中途输入许可不足时实训执行提示被阻断。ZIP保留逐件摘要、用途、来源版本及 LOCAL_CONTROLLED_ONLY/UNKNOWN_RELEASE_RIGHTS 声明；已下载离线字节无法远程收回。
+
+本地受控课程同时要求 fixture 模式及库所有者单独开启的准入标志。015默认关闭，Web/Worker无权修改；real读、管理预览、原件和正式候选都拒绝。这里只允许本任务的本地受控验证，不授予生产、平台公开发布或转发权。正式验收入口：`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F07-02`；F07整包/03 runner仍拒绝提前通过。

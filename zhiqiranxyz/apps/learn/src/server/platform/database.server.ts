@@ -41,7 +41,10 @@ export type Surface =
   | "reviewer"
   | "operator"
   | "projection";
-export function createDatabase(driver: TransactionDriver) {
+export function createDatabase(
+  driver: TransactionDriver,
+  mode: "fixture" | "real" = "fixture",
+) {
   return {
     async transaction<T>(
       work: (connection: SqlConnection) => Promise<T>,
@@ -50,6 +53,10 @@ export function createDatabase(driver: TransactionDriver) {
         return await driver.transaction(async (connection) => {
           await connection.query(
             "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ",
+          );
+          await connection.query(
+            "SELECT set_config('learn.runtime_mode',$1,true)",
+            [mode],
           );
           return work(connection);
         });
@@ -73,6 +80,10 @@ export function createDatabase(driver: TransactionDriver) {
           await connection.query(
             "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ",
           );
+          await connection.query(
+            "SELECT set_config('learn.runtime_mode',$1,true)",
+            [mode],
+          );
           // Transaction-local only: no identity can survive release to the pool.
           await connection.query(
             "SELECT set_config($1,$2,true),set_config($3,$4,true)",
@@ -90,22 +101,25 @@ export type LearnDatabase = ReturnType<typeof createDatabase>;
 
 // No env read, pool, SDK or remote probe on import/construction in fixture mode.
 export function createRealDatabase(mode: "fixture" | "real") {
-  return createDatabase({
-    async transaction(work) {
-      if (mode !== "real" || process.env.LEARN_ADAPTER_MODE !== "real")
-        throw new DataError("REAL_DATABASE_DISABLED");
-      const { withPlatformTransaction } =
-        await import("@zhiqiran/platform/database");
-      return withPlatformTransaction(async (tx) =>
-        work({
-          query: async <T extends Row>(
-            text: string,
-            params: unknown[] = [],
-          ) => ({
-            rows: Array.from(await tx.unsafe(text, params as never[])) as T[],
+  return createDatabase(
+    {
+      async transaction(work) {
+        if (mode !== "real" || process.env.LEARN_ADAPTER_MODE !== "real")
+          throw new DataError("REAL_DATABASE_DISABLED");
+        const { withPlatformTransaction } =
+          await import("@zhiqiran/platform/database");
+        return withPlatformTransaction(async (tx) =>
+          work({
+            query: async <T extends Row>(
+              text: string,
+              params: unknown[] = [],
+            ) => ({
+              rows: Array.from(await tx.unsafe(text, params as never[])) as T[],
+            }),
           }),
-        }),
-      );
+        );
+      },
     },
-  });
+    "real",
+  );
 }

@@ -1,0 +1,166 @@
+{
+  "archive": "raw-logs.tar.gz",
+  "archiveSha256": "dbd9bb5402454e5bdfcb370870fa0c4b1e40484fa8edbca4501b852d788355d5",
+  "logs": [
+    {
+      "file": "canonical2.log",
+      "originalSha256": "bd1d06c85a4b5321b24717da067a3364726a26a8dacee626519aafa45b30f523",
+      "readableSha256": "bd1d06c85a4b5321b24717da067a3364726a26a8dacee626519aafa45b30f523"
+    },
+    {
+      "file": "development-failures/f0702-canonical.log",
+      "originalSha256": "b30d710b42094888d005174d6b863fd446cb898e803c7a112b079c2a6d96b206",
+      "readableSha256": "b30d710b42094888d005174d6b863fd446cb898e803c7a112b079c2a6d96b206"
+    },
+    {
+      "file": "development-failures/f0702-http1.log",
+      "originalSha256": "baa893b8b3298e2811fa50f5eafcbcbdbaa85f60fee4398427d4677406cadaf7",
+      "readableSha256": "baa893b8b3298e2811fa50f5eafcbcbdbaa85f60fee4398427d4677406cadaf7"
+    },
+    {
+      "file": "development-failures/f0702-test1.log",
+      "originalSha256": "ea9305851ac3f08444c74d1f344f77347e519da29791dba046d5af2fadb1edad",
+      "readableSha256": "ea9305851ac3f08444c74d1f344f77347e519da29791dba046d5af2fadb1edad"
+    },
+    {
+      "file": "development-failures/f0702-test2.log",
+      "originalSha256": "df611c920880d7c933b821479c20e608ffaad38ab05c2a89a33ca674f2deb598",
+      "readableSha256": "87d57f8c8d3c7a91d868c595cf38ccf15a621f079591aa54e004ed78393a08a8"
+    },
+    {
+      "file": "development-failures/f0702-test3.log",
+      "originalSha256": "20dafb23bfc5f158a512e245a3724e6f0334e47750f128afc57f21d0fdff5075",
+      "readableSha256": "e6e933ec9e401da85603ad494f28cbc53d46bdec55e7842de02a279530cfa6cf"
+    },
+    {
+      "file": "development-failures/f0702-test4.log",
+      "originalSha256": "0ed26405c8d61fe5915611cc164542e53d9fc40f47ac2af3f39097552d901b17",
+      "readableSha256": "d522501fffb244e213f1d8947ea0c25950a7d403a332bf83c755ab2c0a4c189f"
+    },
+    {
+      "file": "development-failures/f0702-test5.log",
+      "originalSha256": "2e0316ec1b6df518b9fdc913217440db76510a90804ea597f4564705e9821da0",
+      "readableSha256": "b33f09a119937cdccc6d7a6095c97ae34c8b6ab46b82df76ced977b2e810c7e6"
+    },
+    {
+      "file": "development-failures/f0702-test6.log",
+      "originalSha256": "89696ab460b23e5411c890bd9db71d2a1edd76018af379561eae73cf416a9b6d",
+      "readableSha256": "69e0e38b67d6a764a0060301f7a071cdb26817ae300daf4cf7be0e975530ba30"
+    },
+    {
+      "file": "development-failures/f0702-test7.log",
+      "originalSha256": "5c6fa59f45c484815820c19990f1e113ea6fdd87879da6b2b7c45fac7630da89",
+      "readableSha256": "dd0a0632e746e32103a937d6595c839da28a9304501db244fd3a353791f5eb93"
+    },
+    {
+      "file": "development-failures/f0702-test8.log",
+      "originalSha256": "95afeeab2d9559c8b8d23e4d1a3ba610986de990dd53adf4b9b99c9e9d4549d2",
+      "readableSha256": "1195e4f77fe88279ec156f581cdff73543e98270f51283054bcced1a248aeb99"
+    },
+    {
+      "file": "development-failures/f0702-verify1.log",
+      "originalSha256": "3e66c50d110f932bbb9a32fdab933183af66277b73d6e55abb8ca046c959c42e",
+      "readableSha256": "3e66c50d110f932bbb9a32fdab933183af66277b73d6e55abb8ca046c959c42e"
+    },
+    {
+      "file": "development-failures/f0702-verify2.log",
+      "originalSha256": "efdfce7c0b2aaa06b8f29dddca27acd476b3a02bf59dc5d6b859b9c9ef1f7429",
+      "readableSha256": "efdfce7c0b2aaa06b8f29dddca27acd476b3a02bf59dc5d6b859b9c9ef1f7429"
+    },
+    {
+      "file": "development-failures/f0702-verify3.log",
+      "originalSha256": "12fe0e5d84047fe259722ed38b793027a2782ce268fd29138666768f498561a0",
+      "readableSha256": "12fe0e5d84047fe259722ed38b793027a2782ce268fd29138666768f498561a0"
+    },
+    {
+      "file": "development-failures/f0702-worksheets.log",
+      "originalSha256": "4b782ee5ef3215e8251e3a49d3b84afa39f4bac24f8ec93b4016623dc58f54c5",
+      "readableSha256": "4b782ee5ef3215e8251e3a49d3b84afa39f4bac24f8ec93b4016623dc58f54c5"
+    },
+    {
+      "file": "failed-runs/2026-10-30T03-38-10.881Z-d98eab5a-8b35-4f04-857b-39851d7194b1/check.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readableSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "failed-runs/2026-10-30T03-38-10.881Z-d98eab5a-8b35-4f04-857b-39851d7194b1/test.log",
+      "originalSha256": "4053acae90d6f0f0f1606d909ff0a30409c18dbec118f516fa80dca51e7f3658",
+      "readableSha256": "4053acae90d6f0f0f1606d909ff0a30409c18dbec118f516fa80dca51e7f3658"
+    },
+    {
+      "file": "failed-runs/2026-10-30T03-39-33.532Z-f3402276-38b2-4e75-89f7-4f0638e4739b/check.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readableSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "failed-runs/2026-10-30T03-39-33.532Z-f3402276-38b2-4e75-89f7-4f0638e4739b/test.log",
+      "originalSha256": "216d113db8c37d1a3511070afdaccab56c0814587940aa43891a2d01100db023",
+      "readableSha256": "216d113db8c37d1a3511070afdaccab56c0814587940aa43891a2d01100db023"
+    },
+    {
+      "file": "failed-runs/2026-10-30T03-40-50.592Z-72acf48a-eca3-42aa-973d-89582d0fad2f/check.log",
+      "originalSha256": "0af885fed9ca78b455e3cfda7edc709159eeaa9cc32ad2bec5a5ad6c182024f9",
+      "readableSha256": "0af885fed9ca78b455e3cfda7edc709159eeaa9cc32ad2bec5a5ad6c182024f9"
+    },
+    {
+      "file": "http-browser/server.log",
+      "originalSha256": "2ee06712d93cc42c8721721f53c6d99b490e0917e3cea4038524cdec39b55c52",
+      "readableSha256": "509703fb962e30eca6487fda8e8902cf941db991e4687e79cb29fc8f04d9338a"
+    },
+    {
+      "file": "runner/build.log",
+      "originalSha256": "8633288f3273d8f2e43a4cb8b45afc24cb327968969e23e8064d47c619698000",
+      "readableSha256": "ba33b9b74993a38db57df61f0c84b80386f6782a1d54aa7fce2cc81a9470dad9"
+    },
+    {
+      "file": "runner/check.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readableSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "file": "runner/http.log",
+      "originalSha256": "0296ff6edf0e620fad84356ff77ed9304df754df170d575b6aeb1f1f9ab20106",
+      "readableSha256": "0296ff6edf0e620fad84356ff77ed9304df754df170d575b6aeb1f1f9ab20106"
+    },
+    {
+      "file": "runner/test.log",
+      "originalSha256": "d70bb5bdf6900879162b4c0cb48b41e1d0bc0dd49e3613f896f268fff0ba8416",
+      "readableSha256": "d70bb5bdf6900879162b4c0cb48b41e1d0bc0dd49e3613f896f268fff0ba8416"
+    },
+    {
+      "file": "runner/www.log",
+      "originalSha256": "d375c345ceba8fa7826f57e2f52c72bc20add120327a39d8d9bd73fab3e17ed2",
+      "readableSha256": "0cb958cad682665c46e4e16eff0c919122776e799053caeae700cc2d6db2a955"
+    },
+    {
+      "file": "setup.log",
+      "originalSha256": "413ccccfa079b950a9a07c907e7b85d1d4a5361a1ca95343deaf493ae11412a6",
+      "readableSha256": "413ccccfa079b950a9a07c907e7b85d1d4a5361a1ca95343deaf493ae11412a6"
+    },
+    {
+      "file": "word-render/D02/render.log",
+      "originalSha256": "d208024458f5b216d691a1bb15444fd27e0efe799b77b8c141d40c230e8d5cb0",
+      "readableSha256": "d208024458f5b216d691a1bb15444fd27e0efe799b77b8c141d40c230e8d5cb0"
+    },
+    {
+      "file": "word-render/D06/render.log",
+      "originalSha256": "1c8ad298a6a880ef426e9e155f3b68713855a51b2ae0ec605b10c16ed38a7c93",
+      "readableSha256": "1c8ad298a6a880ef426e9e155f3b68713855a51b2ae0ec605b10c16ed38a7c93"
+    },
+    {
+      "file": "word-render/D16/render.log",
+      "originalSha256": "905550f8114fb7fe2a88ce09200c138f6b89acede9cdfce0e85e1be520e34c8e",
+      "readableSha256": "905550f8114fb7fe2a88ce09200c138f6b89acede9cdfce0e85e1be520e34c8e"
+    },
+    {
+      "file": "worksheets2.log",
+      "originalSha256": "2aa645b758797b9c34c4a41085bbf82de1c4599a879a0cfafad6842441da1936",
+      "readableSha256": "2aa645b758797b9c34c4a41085bbf82de1c4599a879a0cfafad6842441da1936"
+    },
+    {
+      "file": "worksheets3.log",
+      "originalSha256": "2ff695ba5d20816234e3141da67d3951a484e35f4e1f4596f548121fbfc59a04",
+      "readableSha256": "2ff695ba5d20816234e3141da67d3951a484e35f4e1f4596f548121fbfc59a04"
+    }
+  ]
+}

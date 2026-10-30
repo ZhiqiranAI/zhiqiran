@@ -2031,3 +2031,6 @@ try {
   await stop();
   await rm(directory, { recursive: true, force: true });
 }
+
+// Separate fresh database: the independent sample course cannot inherit legacy grants.
+await import("./sample-edition-smoke.mjs");

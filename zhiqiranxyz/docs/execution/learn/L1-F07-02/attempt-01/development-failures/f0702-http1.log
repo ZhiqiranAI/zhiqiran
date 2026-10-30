@@ -1,0 +1,89 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByText('D06 异常分支 X02 时间冲突').first()
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.be.visible" with timeout 5000ms
+  - waiting for getByText('D06 异常分支 X02 时间冲突').first()
+
+    at captureRawStack (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/lib/coreBundle.js:9681:17)
+    at callMatcherAsStep (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/lib/matchers/expect.js:13310:57)
+    at Object.toBeVisible (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/lib/matchers/expect.js:13300:23)
+    at /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/sample-edition-smoke.mjs:61:74 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByText('D06 异常分支 X02 时间冲突').first()\n" +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.be.visible" with timeout 5000ms\n' +
+      "  - waiting for getByText('D06 异常分支 X02 时间冲突').first()\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      '  - Expect "to.be.visible" with timeout 5000ms',
+      "  - waiting for getByText('D06 异常分支 X02 时间冲突').first()"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- banner:\n' +
+      '  - link "知其然 · 学习":\n' +
+      '    - /url: /\n' +
+      '  - navigation:\n' +
+      '    - link "我的工作台":\n' +
+      '      - /url: /workspace\n' +
+      '- main:\n' +
+      '  - heading "fde-class-a · D06 X02 时间冲突独立分支" [level=1]\n' +
+      '  - paragraph: 当前内容 3b45c970b636c3ef15a975f207a0dc0a20fdf87019500352b4f90aeeb4e51d5a；刷新时重新检查课程、成员、课次、发放及下载许可。\n' +
+      '  - paragraph:\n' +
+      '    - link "阅读本课目录、实训与项目续作":\n' +
+      '      - /url: /learn/courses/fde-classroom-samples?context=%7B%22kind%22%3A%22cohort%22%2C%22enrollmentId%22%3A%22fde-class-a-e1%22%2C%22classId%22%3A%22fde-class-a%22%2C%22teachingSessionId%22%3A%22session.4bbc9f7e-3e27-4e44-9b45-7760d5967627%22%7D\n' +
+      '  - button "刷新当前材料"\n' +
+      '  - heading "fde-classroom-samples.d06.M02" [level=2]\n' +
+      '  - paragraph: text/plain · 用途 download · 下载许可已确认；文件入口见当前材料下载清单。\n' +
+      '  - heading "fde-classroom-samples.d06.X02" [level=2]\n' +
+      '  - paragraph: text/markdown · 用途 download · 下载许可已确认；文件入口见当前材料下载清单。\n' +
+      '  - heading "fde-classroom-samples.d06.worksheet" [level=2]\n' +
+      '  - paragraph: application/vnd.openxmlformats-officedocument.wordprocessingml.document · 用途 download · 下载许可已确认；文件入口见当前材料下载清单。\n' +
+      '  - heading "fde-classroom-samples.d06.M01" [level=2]\n' +
+      '  - paragraph: text/plain · 用途 download · 下载许可已确认；文件入口见当前材料下载清单。\n' +
+      '  - heading "D06 X02 时间冲突分支" [level=2]\n' +
+      '  - heading "D06 X02 时间冲突分支" [level=3]\n' +
+      '  - paragraph: 先退出前一异常，恢复正常基线，在同一学习记录的 X02 区独立记录。\n' +
+      '  - paragraph: 使用同版 M01/M02 和 X02 卡，保留错误通知片段。先定位它与已核对议程的差异，再决定暂停的交接点、修订对象和回查范围。输入来源没有更新，不把错误输出当成新事实；不要引入 X01 的回复。保存错误片段、修改理由和恢复检查，不只留下最后正确文本。\n' +
+      '  - paragraph: 核对完成后写明从哪一步恢复、保留哪些已有成果及仍待核项。没有实际工具调用时标记样例演练或记录分析，不记真实运行成功。退出本分支后回到正常基线。\n' +
+      '  - region "资料下载":\n' +
+      '    - heading "当前获准材料" [level=2]\n' +
+      '    - paragraph: 每次下载均重新检查当前许可；ZIP只组合本清单中仍获准的原件。\n' +
+      '    - list:\n' +
+      '      - listitem:\n' +
+      '        - link "fde-classroom-samples.d06.M02：下载原文件":\n' +
+      '          - /url: /api/learner/assets/fde-classroom-samples.d06.M02/download?bindingId=pub.3e78e00d728621759060f3d72974451d6b4d70993897016071639c913fe09195&context=%7B%22kind%22%3A%22cohort%22%2C%22enrollmentId%22%3A%22fde-class-a-e1%22%2C%22classId%22%3A%22fde-class-a%22%2C%22teachingSessionId%22%3A%22session.4bbc9f7e-3e27-4e44-9b45-7760d5967627%22%7D\n' +
+      '      - listitem:\n' +
+      '        - link "fde-classroom-samples.d06.X02：下载原文件":\n' +
+      '          - /url: /api/learner/assets/fde-classroom-samples.d06.X02/download?bindingId=pub.46cb118f447c484ec594a3964f50d7d7e6c99324feb96486cfc265d807ff4034&context=%7B%22kind%22%3A%22cohort%22%2C%22enrollmentId%22%3A%22fde-class-a-e1%22%2C%22classId%22%3A%22fde-class-a%22%2C%22teachingSessionId%22%3A%22session.4bbc9f7e-3e27-4e44-9b45-7760d5967627%22%7D\n' +
+      '      - listitem:\n' +
+      '        - link "fde-classroom-samples.d06.worksheet：下载原文件":\n' +
+      '          - /url: /api/learner/assets/fde-classroom-samples.d06.worksheet/download?bindingId=pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199&context=%7B%22kind%22%3A%22cohort%22%2C%22enrollmentId%22%3A%22fde-class-a-e1%22%2C%22classId%22%3A%22fde-class-a%22%2C%22teachingSessionId%22%3A%22session.4bbc9f7e-3e27-4e44-9b45-7760d5967627%22%7D\n' +
+      '      - listitem:\n' +
+      '        - link "fde-classroom-samples.d06.M01：下载原文件":\n' +
+      '          - /url: /api/learner/assets/fde-classroom-samples.d06.M01/download?bindingId=pub.830ed4099a9e69a3121a03c82b2b76b723b970069f627b66d5bd94a9730a2e6e&context=%7B%22kind%22%3A%22cohort%22%2C%22enrollmentId%22%3A%22fde-class-a-e1%22%2C%22classId%22%3A%22fde-class-a%22%2C%22teachingSessionId%22%3A%22session.4bbc9f7e-3e27-4e44-9b45-7760d5967627%22%7D\n' +
+      '    - button "创建 ZIP 作业"\n' +
+      '  - link "返回学习班级":\n' +
+      '    - /url: /workspace/classes\n' +
+      '- contentinfo: 受限内容按当前账号与教学条件提供'
+  }
+}
+
+Node.js v24.12.0

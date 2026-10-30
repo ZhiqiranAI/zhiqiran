@@ -13,6 +13,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 , public.learn_file_review_index(text),public.learn_prepare_file_review(text,jsonb,text,text),public.learn_file_review_metadata(text,text),public.learn_read_file_review_page(text,text,integer),public.learn_decide_file_review(text,jsonb)
  ,public.learn_download_resource(text,text,jsonb),public.learn_download_index(text,jsonb),public.learn_enqueue_package(text,text,jsonb,jsonb,integer,timestamptz),public.learn_package_status(text),public.learn_cancel_package(text),public.learn_package_download(text)
 ,public.learn_projection_scope(text,text)
+,public.learn_record_checkpoint(text,jsonb,text)
 ,public.learn_import_course_sources(jsonb,text,text,jsonb,text,text)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),

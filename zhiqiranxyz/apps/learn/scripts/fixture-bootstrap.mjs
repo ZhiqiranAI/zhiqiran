@@ -214,6 +214,26 @@ globalThis.__learnFixtureDriver = async () => {
           "utf8",
         ),
       );
+    if (
+      !(
+        await pg.query(
+          "SELECT to_regclass('public.learn_runtime_boundary') name",
+        )
+      ).rows[0].name
+    )
+      await pg.exec(
+        await readFile(
+          new URL(
+            "../db/initialization/015-controlled-teaching.sql",
+            import.meta.url,
+          ),
+          "utf8",
+        ),
+      );
+    // Explicit fixture-only instance admission. This launcher refuses real mode.
+    await pg.exec(
+      "UPDATE learn_runtime_boundary SET allow_local_controlled=true WHERE id",
+    );
     const close = async () => {
       await pg.close();
       process.exit(0);

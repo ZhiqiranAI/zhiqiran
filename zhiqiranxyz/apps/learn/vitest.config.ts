@@ -2,6 +2,8 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   envDir: false,
   test: {
+    // Bound concurrent native converters and PGlite engines on the local runner.
+    maxWorkers: 4,
     projects: [
       {
         test: {

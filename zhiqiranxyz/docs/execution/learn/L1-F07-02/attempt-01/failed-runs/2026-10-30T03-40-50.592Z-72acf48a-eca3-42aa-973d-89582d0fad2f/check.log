@@ -1,0 +1,2 @@
+tests/sample-edition.test.ts(497,46): error TS2339: Property 'candidateId' does not exist on type '{ subjectId: string; currentDigest: string; siteState: string; publishNonce: string; } | { candidateId: `${string}-${string}-${string}-${string}-${string}`; candidateDigest: string; reviewed?: undefined; } | { ...; }'.
+  Property 'candidateId' does not exist on type '{ subjectId: string; currentDigest: string; siteState: string; publishNonce: string; }'.

@@ -36,6 +36,9 @@ const validId = (v: string) => {
 // Fixed fixture manifest, never concatenate an object key or browser path into a filename.
 export async function fixtureReviewSource(ref: ReviewSource) {
   if (
+    /^learn\/local-editions\/[a-f0-9]{64}\.(pdf|docx|txt|md)$/.test(
+      ref.objectKey,
+    ) ||
     /^learn\/documents\/[a-f0-9-]{36}\/source\.(pdf|docx)$/.test(ref.objectKey)
   ) {
     const store = fixtureDeliveryObjects();

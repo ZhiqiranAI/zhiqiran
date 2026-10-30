@@ -1,0 +1,16 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran
+
+No test files found, exiting with code 1
+
+filter: tests/sample-edition.test.ts
+
+ server
+
+include: src/**/*.test.ts, tests/**/*.test.ts
+exclude:  **/integration/**, **/performance/**, **/*.integration.test.*, **/*.performance.test.*
+
+ ui
+
+include: src/**/*.test.tsx, tests/**/*.test.tsx
+exclude:  **/integration/**, **/performance/**, **/*.integration.test.*, **/*.performance.test.*

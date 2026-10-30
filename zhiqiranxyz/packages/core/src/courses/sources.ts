@@ -186,3 +186,22 @@ export const sourceBundleSchema = z
     }
   });
 export type SourceBundle = z.infer<typeof sourceBundleSchema>;
+
+const editionFile = z.strictObject({
+  file: z
+    .string()
+    .regex(/^(?:manuscripts|files)\/[a-zA-Z0-9\u4e00-\u9fff.-]+$/),
+  sha256: hash,
+  sources: z.array(id).min(1).max(10),
+});
+export const editionAuthoringSchema = z.strictObject({
+  version: z.literal(1),
+  subjectId: z.literal("fde-classroom-samples"),
+  sourceSubjectId: z.literal("fde-samples"),
+  sourceManifestDigest: hash,
+  scope: z.literal("LOCAL_CONTROLLED_ONLY"),
+  rights: z.literal("UNKNOWN_RELEASE_RIGHTS"),
+  manuscripts: z.array(editionFile).length(12),
+  derivedInputs: z.array(editionFile).length(2),
+});
+export type EditionAuthoring = z.infer<typeof editionAuthoringSchema>;

@@ -1,0 +1,11 @@
+{
+  "result": "PASS_LOCAL_CONTROLLED_ORCHESTRATION",
+  "learnerEdition": true,
+  "branches": 4,
+  "d16Originals": 10,
+  "independentNativeBindings": 10,
+  "sourceFilesUnchanged": 67,
+  "realCloudCalls": 0,
+  "humanTeaching": "NOT_RUN",
+  "rights": "UNKNOWN_RELEASE_RIGHTS"
+}

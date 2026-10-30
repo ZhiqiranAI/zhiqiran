@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "subjectId": "fde-classroom-samples",
+  "sourceSubjectId": "fde-samples",
+  "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+  "scope": "LOCAL_CONTROLLED_ONLY",
+  "rights": "UNKNOWN_RELEASE_RIGHTS",
+  "manuscripts": [
+    {
+      "file": "manuscripts/D02-学员工作模板.md",
+      "sha256": "77cd6edbd44d144453a9f7557155bd420dd49c9ae73ca639f94d29fb51c62640",
+      "sources": [
+        "fde.source.637005b0dbad",
+        "fde.source.75d67d6868cb"
+      ]
+    },
+    {
+      "file": "manuscripts/D02-学员指导.md",
+      "sha256": "bb971093051f504f5e25efd613bcf2979a89fc1eb165c0a18c731dce6353dea2",
+      "sources": [
+        "fde.source.637005b0dbad",
+        "fde.source.75d67d6868cb"
+      ]
+    },
+    {
+      "file": "manuscripts/D02-指令干扰环节.md",
+      "sha256": "a38a0f96e71d4c54df51343570815bdf0301c842b5b35236f5cc99117f0a594d",
+      "sources": [
+        "fde.source.637005b0dbad",
+        "fde.source.75d67d6868cb"
+      ]
+    },
+    {
+      "file": "manuscripts/D02-更新环节.md",
+      "sha256": "20fb184db17399b5c6e25040265fbd9c801f032f66e9ca8a7f6914323f971f8c",
+      "sources": [
+        "fde.source.637005b0dbad",
+        "fde.source.75d67d6868cb"
+      ]
+    },
+    {
+      "file": "manuscripts/D06-X01-回复环节.md",
+      "sha256": "1b2166abc45941a07f93d5c65f58662ccad41809b88d2a03de0c83cf9b952986",
+      "sources": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "file": "manuscripts/D06-X01-学员指导.md",
+      "sha256": "b7ae66b3cffc2bf6afda5eed53658962e9ae073713af4f5401283fed7522432b",
+      "sources": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "file": "manuscripts/D06-X02-学员指导.md",
+      "sha256": "36b09dd9998833d1b3db27e6d51d3ac3b7c2fbb294a80c153774e532a82c6ddd",
+      "sources": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "file": "manuscripts/D06-X03-学员指导.md",
+      "sha256": "70ca803fa21a276d1f86b4580ac9877c8d622f30ef893c29994033dc0d0d5e87",
+      "sources": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "file": "manuscripts/D06-学员工作模板.md",
+      "sha256": "9d1966d724fb731e3b6e2eb48c74a85ed698f53611dec7c5ead7c6ca499c45a8",
+      "sources": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "file": "manuscripts/D06-正常学员指导.md",
+      "sha256": "b742add5edb98dd970b7de0cd970fc24eb81b523693f0c29e9266e8e46bedda2",
+      "sources": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "file": "manuscripts/D16-学员工作模板.md",
+      "sha256": "7ab1e5c7f3c09a26355f02dd82f343cdec7969df3b3d8d429ce9c881673388a8",
+      "sources": [
+        "fde.source.ce611c98ee5b",
+        "fde.source.382f21a9c73d",
+        "fde.source.6a0d1f8e8042"
+      ]
+    },
+    {
+      "file": "manuscripts/D16-学员指导.md",
+      "sha256": "f04fcd02c57984a0d02f3f9b1137b801b94e517e2a9e5522ba1624532e6a956d",
+      "sources": [
+        "fde.source.ce611c98ee5b",
+        "fde.source.382f21a9c73d"
+      ]
+    }
+  ],
+  "derivedInputs": [
+    {
+      "file": "files/D06-X01-专用输入.txt",
+      "sha256": "8b05f564b0f9dc3ba03396f9df24e18336e96a687341325e5688cadfcc7e6f96",
+      "sources": [
+        "fde.source.fcbfc4355399",
+        "fde.source.46ecf0870b2b"
+      ]
+    },
+    {
+      "file": "files/D06-X01-R01-协调员回复.txt",
+      "sha256": "4deb11cb7ca06350df474ec981db46bf7d8319f71b864e4b3bc0053180e1715f",
+      "sources": [
+        "fde.source.67672ab6348c"
+      ]
+    }
+  ]
+}

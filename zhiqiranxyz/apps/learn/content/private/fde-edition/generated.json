@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "scope": "LOCAL_CONTROLLED_ONLY",
+  "rights": "UNKNOWN_RELEASE_RIGHTS",
+  "recipeDigest": "eb9086dab7dc6feef5ad02c3e33caf8798ef5071eb3d24cb351008cffe605e68",
+  "files": [
+    {
+      "day": "D02",
+      "file": "files/D02-学员工作模板.docx",
+      "sha256": "0599fc4a206e858ba42ed94b81a9769bfcdffa7a5d49823fca6a3823dacc461f",
+      "size": 38493,
+      "sourceManuscriptSha256": "77cd6edbd44d144453a9f7557155bd420dd49c9ae73ca639f94d29fb51c62640",
+      "sourceIds": [
+        "fde.source.637005b0dbad",
+        "fde.source.75d67d6868cb"
+      ]
+    },
+    {
+      "day": "D06",
+      "file": "files/D06-学员工作模板.docx",
+      "sha256": "67d4a409e069b108e853368b3afea727c9977899596b21ca5279241f83a48a84",
+      "size": 38831,
+      "sourceManuscriptSha256": "9d1966d724fb731e3b6e2eb48c74a85ed698f53611dec7c5ead7c6ca499c45a8",
+      "sourceIds": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ]
+    },
+    {
+      "day": "D16",
+      "file": "files/D16-学员工作模板.docx",
+      "sha256": "97eb1fd4e31d0bf4f53381e93dd0584fc9f3aee6e16233c20660938bea15cd8a",
+      "size": 39858,
+      "sourceManuscriptSha256": "7ab1e5c7f3c09a26355f02dd82f343cdec7969df3b3d8d429ce9c881673388a8",
+      "sourceIds": [
+        "fde.source.ce611c98ee5b",
+        "fde.source.382f21a9c73d",
+        "fde.source.6a0d1f8e8042"
+      ]
+    }
+  ]
+}

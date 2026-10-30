@@ -132,6 +132,21 @@ export async function fixture(path?: string, initialize = true) {
         "utf8",
       ),
     );
+  if (initialize) {
+    await pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/015-controlled-teaching.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    // Independent local fixture owner admission; never a Web/Worker capability.
+    await pg.exec(
+      "UPDATE learn_runtime_boundary SET allow_local_controlled=true WHERE id",
+    );
+  }
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });
@@ -147,6 +162,7 @@ export async function reset(pg: PGlite) {
       " RESTART IDENTITY CASCADE",
   );
   await pg.exec(`
+ INSERT INTO learn_runtime_boundary VALUES(true,true);
  INSERT INTO learn_accounts(user_id,active) VALUES('u1',true),('u2',true),('teacher',true),('manager',true),('inactive',false);
  INSERT INTO learn_subjects VALUES('s1','Course 1','v1'),('s2','Course 2','v1');
  INSERT INTO learn_offerings VALUES('online','s1','self_paced_online'),('offline','s1','offline_cohort');

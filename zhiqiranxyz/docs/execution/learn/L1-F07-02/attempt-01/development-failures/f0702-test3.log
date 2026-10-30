@@ -1,0 +1,34 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ❯  server  tests/sample-edition.test.ts (7 tests | 7 skipped) 755ms
+   ↓ F0702-EDITION independent learner manuscripts, blank editable worksheets, exact originals and provenance
+   ↓ F0702-D02 M04 withheld before saved V0 and explicit release; attestation grants nothing; exact HEAD/Range
+   ↓ F0702-BRANCH X01 missing venue and inquiry precede isolated R01; X02/X03 and normal cannot borrow it
+   ↓ F0702-D16 ten original formats actually downloadable and ZIP preserves all bytes
+   ↓ F0702-REVOKE membership restore and new attestation cannot revive prior release; sessions independent
+   ↓ F0702-AUTH learner, wrong class/key, stale policy and malformed checkpoint rejected; no offline completion inference
+   ↓ F0702-HOLD real runtime and owner admission disabled deny draft/current/preview/original; formal denied and source hold unchanged
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   server  tests/sample-edition.test.ts [ tests/sample-edition.test.ts ]
+Error: INVALID_PUBLICATION
+ ❯ Module.publicationAction src/server/publishing.server.ts:37:30
+     35| ) {
+     36|   const parsed = publicationActionSchema.safeParse(input);
+     37|   if (!parsed.success) throw new DataError("INVALID_PUBLICATION");
+       |                              ^
+     38|   const action: PublicationAction = parsed.data;
+     39|   return db.withIdentity(principal, "management", async (c) => {
+ ❯ publish scripts/sample-edition-fixture.mjs:147:32
+ ❯ setupEdition scripts/sample-edition-fixture.mjs:198:3
+ ❯ tests/sample-edition.test.ts:31:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 skipped (7)
+   Start at  11:28:33
+   Duration  1.01s (transform 104ms, setup 18ms, import 158ms, tests 755ms, environment 0ms)

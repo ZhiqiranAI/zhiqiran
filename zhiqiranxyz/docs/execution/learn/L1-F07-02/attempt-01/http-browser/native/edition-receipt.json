@@ -1,0 +1,410 @@
+{
+  "scope": "LOCAL_CONTROLLED_ONLY",
+  "rights": "UNKNOWN_RELEASE_RIGHTS",
+  "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+  "editionDigest": "e61c0651e41553e0cf78383c067810fdfce511aa57c1e564abcc080cc1df26ac",
+  "resources": [
+    {
+      "assetId": "fde-classroom-samples.d02.M01",
+      "mime": "text/plain",
+      "sha256": "9c4db056a0fc1b3f493a7808c8fe2cd2d30d836ea498b8bbd89aff50d709e3b4",
+      "size": 591,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.e729e3689f9e"
+      ],
+      "fileName": "M01-短通知.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.M02",
+      "mime": "text/plain",
+      "sha256": "8cfc4f8cc320f29cdbafe49244c40185df11f1daff1d2f39d9a25892589b029e",
+      "size": 469,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.8a3d9d2b2554"
+      ],
+      "fileName": "M02-活动说明A.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.M03",
+      "mime": "text/plain",
+      "sha256": "66dda03931cbb77604e3e459b2c5e659fd17d6ccd21012619827031b63dc45a7",
+      "size": 514,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.961e376d34c8"
+      ],
+      "fileName": "M03-活动说明B.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.M04",
+      "mime": "text/plain",
+      "sha256": "2a760dd40a25afca1fd67046da69bbda000c2fb7ca524d6fadb62da5c2891205",
+      "size": 780,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.1a5832c43dc7"
+      ],
+      "fileName": "M04-更新确认.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.M05",
+      "mime": "text/plain",
+      "sha256": "d15e80ac1cc3f0fbea8ebe752f305f545696a000355065bd2b3f5a77e51f64c3",
+      "size": 666,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.8303e44f3209"
+      ],
+      "fileName": "M05-资料中的指令干扰.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.M06",
+      "mime": "text/markdown",
+      "sha256": "92b5d8a5fed133ce81320b429820d3866e217f6127be88efae1c23218d03c279",
+      "size": 905,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.bb33f7da25a4"
+      ],
+      "fileName": "M06-上下文筛选卡.md"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.M01",
+      "mime": "text/plain",
+      "sha256": "33140bebe6059e5738aeed4c5b02317ddc31b7811f3265a14cccb28d4c0e65d0",
+      "size": 885,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.fcbfc4355399"
+      ],
+      "fileName": "M01-活动说明.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.M02",
+      "mime": "text/plain",
+      "sha256": "1bafa970f09966ad433cb9dd9650a6ac38d669457bd481eeb10e35d9edfdc970",
+      "size": 852,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.438e7093eada"
+      ],
+      "fileName": "M02-人员与时间表.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.X01",
+      "mime": "text/markdown",
+      "sha256": "0080e07e42608251be2510106831b4a0c37095482c245ddb0cdcaeda26eda823",
+      "size": 1074,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.46ecf0870b2b"
+      ],
+      "fileName": "X01-地点缺失情境卡.md"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.X02",
+      "mime": "text/markdown",
+      "sha256": "b1afb14cb6baec574839337e3941142132ae9dfea0dd91446ad1ac50ab657422",
+      "size": 937,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.a21d063e0e4b"
+      ],
+      "fileName": "X02-时间冲突情境卡.md"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.X03",
+      "mime": "text/markdown",
+      "sha256": "b9182a7d006005c86cc23b0d19a7353c6c0a2dc480ab601c0c2479f8a048ab84",
+      "size": 1056,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.2603036346d6"
+      ],
+      "fileName": "X03-附件读取失败情境卡.md"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M01",
+      "mime": "application/pdf",
+      "sha256": "e7aa6eff4ccedcde08aa2d9879f3c44c7632ab3d2cf86dcaa77a680e2899f6c1",
+      "size": 80204,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.8aea7cab2ab6"
+      ],
+      "fileName": "C01-M01-景区开放与游览规则-v1.0.pdf"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M02",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "145f51177bb0ef6a148cf722186c6ace5c69cbf691647bcb11e1a23e41175d23",
+      "size": 37937,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.6a8776f88592"
+      ],
+      "fileName": "C01-M02-门票与入园规则-v1.0.docx"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M03",
+      "mime": "text/plain",
+      "sha256": "bba254200f11aefe646786e12fa4307134f9972724570e8537b1f1646edcfb2c",
+      "size": 546,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.e9cc06bf6e11"
+      ],
+      "fileName": "C01-M03-接驳车服务说明-v1.0.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M04",
+      "mime": "text/plain",
+      "sha256": "eb564ff8593ce59b802e472f37f7181bc14f987852e5e30340bcfe8698856fe1",
+      "size": 583,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.e9c9ca1f475f"
+      ],
+      "fileName": "C01-M04-设施与无障碍说明-v1.0.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M05",
+      "mime": "application/pdf",
+      "sha256": "d4befd36be34a4d306f33fff0f8bfba4b9d09b6e06f0afeae3127b4d7b822e92",
+      "size": 63076,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.c37ac7b2a829"
+      ],
+      "fileName": "C01-M05-当日水边栈道关闭公告-v1.0.pdf"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M06",
+      "mime": "text/plain",
+      "sha256": "3ec63ed9aeb6ccf85920c4da21d0261b6fdc7cd02e81902651741e54b687350a",
+      "size": 468,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.66be2b8b1ac4"
+      ],
+      "fileName": "C01-M06-历史宣传页-v0.8.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M07",
+      "mime": "text/plain",
+      "sha256": "c2d4f99101543d01c317fe9dec5dc80255be767c3e21e5cf88145b1dbc5f06c2",
+      "size": 612,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.f501bac66e7a"
+      ],
+      "fileName": "C01-M07-团队服务说明-v1.0.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M08",
+      "mime": "text/plain",
+      "sha256": "0af1f5d9171d69deb983804d1d44c30e20f27e3c53a58c947e7382b0cb0cb6fe",
+      "size": 598,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.15ea0571e928"
+      ],
+      "fileName": "C01-M08-失物与现场求助说明-v1.0.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M09",
+      "mime": "text/plain",
+      "sha256": "a40ea8ac29c462453ddcc429553d9c29033ae005ae29217b2ca126ce0d854810",
+      "size": 452,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.f9f0502fae6b"
+      ],
+      "fileName": "C01-M09-停车收费告示A-v1.0.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M10",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "2d400e28e098627dd106307c2089418507ad708c645d933ce6db18f762f57430",
+      "size": 37783,
+      "kind": "raw_original",
+      "sourceIds": [
+        "fde.source.85d449ea202d"
+      ],
+      "fileName": "C01-M10-停车收费告示B-v1.0.docx"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x01.input",
+      "mime": "text/plain",
+      "sha256": "8b05f564b0f9dc3ba03396f9df24e18336e96a687341325e5688cadfcc7e6f96",
+      "size": 1048,
+      "kind": "branch_authored",
+      "sourceIds": [
+        "fde.source.fcbfc4355399",
+        "fde.source.46ecf0870b2b"
+      ],
+      "fileName": "D06-X01-专用输入.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x01.R01",
+      "mime": "text/plain",
+      "sha256": "4deb11cb7ca06350df474ec981db46bf7d8319f71b864e4b3bc0053180e1715f",
+      "size": 547,
+      "kind": "branch_authored",
+      "sourceIds": [
+        "fde.source.67672ab6348c"
+      ],
+      "fileName": "D06-X01-R01-协调员回复.txt"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.worksheet",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "0599fc4a206e858ba42ed94b81a9769bfcdffa7a5d49823fca6a3823dacc461f",
+      "size": 38493,
+      "kind": "worksheet",
+      "sourceIds": [
+        "fde.source.637005b0dbad",
+        "fde.source.75d67d6868cb"
+      ],
+      "fileName": "D02-学员工作模板.docx"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.worksheet",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "67d4a409e069b108e853368b3afea727c9977899596b21ca5279241f83a48a84",
+      "size": 38831,
+      "kind": "worksheet",
+      "sourceIds": [
+        "fde.source.711f9bed582f",
+        "fde.source.0643bea46b04"
+      ],
+      "fileName": "D06-学员工作模板.docx"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.worksheet",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "sha256": "97eb1fd4e31d0bf4f53381e93dd0584fc9f3aee6e16233c20660938bea15cd8a",
+      "size": 39858,
+      "kind": "worksheet",
+      "sourceIds": [
+        "fde.source.ce611c98ee5b",
+        "fde.source.382f21a9c73d",
+        "fde.source.6a0d1f8e8042"
+      ],
+      "fileName": "D16-学员工作模板.docx"
+    }
+  ],
+  "reviews": [
+    {
+      "assetId": "fde-classroom-samples.d06.worksheet",
+      "bindingId": "pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19",
+      "state": "rendered",
+      "reviewId": "54f2d7b3-f219-44d3-a894-c137a422010a",
+      "pageCount": 2,
+      "fingerprint": "1fbf8b3de1357436b367d83d4e629f53108933f527b91444e3562122fc9e8f12",
+      "approvalNonce": "50050ad2-4b82-4363-b0be-66ecf4d055cf",
+      "previewDigest": "cabdd9e02075e0272897361f8381c436beed1ff3ee2b963d866eae9acc0aa722"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M01",
+      "bindingId": "pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65",
+      "state": "rendered",
+      "reviewId": "022e36cb-dfc9-49d3-b9ea-6db2bff6bc7c",
+      "pageCount": 2,
+      "fingerprint": "8d9ccaf3a2bd1e2cb87af33d8b4646c5fb865ec6fb5d88367022685eadf85688",
+      "approvalNonce": "6105d6a6-4d74-4a73-8f79-e97a4541c331",
+      "previewDigest": "e4ea8d228f2aba945062f571d4581b46729f8bb13071c2fbb06e5891004c9fb5"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.worksheet",
+      "bindingId": "pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739",
+      "state": "rendered",
+      "reviewId": "85d78771-0137-45af-ad46-ae6347bdc0f1",
+      "pageCount": 3,
+      "fingerprint": "38fc5731e28ac0702387bc7f4e30c04c654de1358c00829c5b5d4f2e3c32f165",
+      "approvalNonce": "8af76569-bcdc-4c08-bde1-28f30c3c58ab",
+      "previewDigest": "e30a02d6a8e8fdf191ee9fb15dcb6d2b689165e8a39d7cfe71f52cb67fca71d9"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.worksheet",
+      "bindingId": "pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199",
+      "state": "rendered",
+      "reviewId": "4543e03f-2a7d-4d80-a701-5bff4ea363b0",
+      "pageCount": 2,
+      "fingerprint": "029428243fdea52ec1f38e02eed24ff30acb9a8e04495ae92024f42692f70847",
+      "approvalNonce": "6c0ae4e9-216c-403d-a318-85193c201259",
+      "previewDigest": "4ba44d76fb11c08c7b422422d253584d9341823466ab0ca51880ab34ac2c7275"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.worksheet",
+      "bindingId": "pub.74c3ab7da06b18b69042a603525fc07aae9d711997f400036914b14613369e04",
+      "state": "rendered",
+      "reviewId": "c5e5e18d-70e2-4f03-84fe-8d7b664559df",
+      "pageCount": 1,
+      "fingerprint": "c625f8426da7c04279daa147c34a47f0eba7838f93bfac5ed4b038ef7a6c5ea7",
+      "approvalNonce": "3c4abdb8-a428-4092-9174-9664c86a0b30",
+      "previewDigest": "3e75b99df1ba36f270b0c04a1bfaf0bb10faa0b9bface01b75d2e60df17fdf92"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.worksheet",
+      "bindingId": "pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae",
+      "state": "rendered",
+      "reviewId": "03da96ae-bf0f-431b-8588-96e06ec96d6e",
+      "pageCount": 2,
+      "fingerprint": "ce68cedbdf5b3196b450a93af2eec0fa02d5967bc3321cfc211d7fd6ecfa15b4",
+      "approvalNonce": "35a912fd-51e7-4966-a8de-cbd725562198",
+      "previewDigest": "a8c57a11a265283a33c5e85a67ced117fc6ee6f13f6c7d44fbf132362334f7ad"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M10",
+      "bindingId": "pub.8ef73c8e9142ec4f3705a7127af54c5a165b714b7d0f78a6d2519fbf528985aa",
+      "state": "rendered",
+      "reviewId": "8f2ab8b3-4323-482b-8bda-d7b8f8f86538",
+      "pageCount": 1,
+      "fingerprint": "0841359f22f06157e0764babe5105494c574134ff911c79a3f302f4a3e6c3c0c",
+      "approvalNonce": "8edb62b2-549a-4d5c-b6c2-ef017b62c8d5",
+      "previewDigest": "e1925a1b18c015dd0f45355bcebc296989a86245b6e129802b776f9a2cf034cc"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.worksheet",
+      "bindingId": "pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345",
+      "state": "rendered",
+      "reviewId": "d025517f-c273-40e2-a1c1-7aef70304b27",
+      "pageCount": 2,
+      "fingerprint": "80765f760c016ff75dc9e07e4b99c9e380379afa7c5cd18bb6f1eff86cfa375b",
+      "approvalNonce": "e3ddad46-227c-46b0-91ca-5c22d1f3a5cf",
+      "previewDigest": "96c6716b2f8ff102f70aad4b615f1d0aafd7c7410ac46a8eb3723723abf508ed"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M05",
+      "bindingId": "pub.e63d09efd68c467cab5492b75e5e56f201ee3a5b5fbc497dbf456d219f08808a",
+      "state": "rendered",
+      "reviewId": "bf590317-7789-4d73-89b1-950580a392fe",
+      "pageCount": 1,
+      "fingerprint": "f037c8dd3ee28041a39ac3babf898058e19413993cbc5c3d6eac85b124ab5c36",
+      "approvalNonce": "d513de02-44a2-4529-9c58-1e0099639cc3",
+      "previewDigest": "5f95a474aef2f31cfcdb89f8b462469831cf7426206c3e26cb96f5f72fcf79d0"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.M02",
+      "bindingId": "pub.ff08332fe14314c822b069b4eeca8b1e08510b11fc4ec34191af0d4da28edabe",
+      "state": "rendered",
+      "reviewId": "b8f3e06f-8051-491b-8aae-c02727eeeb89",
+      "pageCount": 1,
+      "fingerprint": "42d21eb4aec6349776a9cffadea5dd89b06b8db3f3b154390535aef4e295090e",
+      "approvalNonce": "2b0f48a6-053f-48bc-952d-4e25e0ccacf4",
+      "previewDigest": "f000b2064626471fded321c4322ace21e1c2cf406f3f6be3cfdac208e7828c85"
+    }
+  ],
+  "sessions": {
+    "d02": "session.3907cae2-cdbf-46f1-8ee8-3905f0b73c67",
+    "d06": "session.da81e075-be89-45ef-b0e6-51ad1bb6d143",
+    "d06-x01": "session.0d3b6fa1-fe34-45d8-8927-ae6fae16402e",
+    "d06-x02": "session.900e5333-e3fe-4b10-ba6b-777360bba6bf",
+    "d06-x03": "session.9299c99c-d15f-41fa-8e00-e7d585228659",
+    "d16": "session.ce7228e6-5e89-4ca8-8941-4cf53ef3de82"
+  },
+  "externalServiceCalls": 0
+}

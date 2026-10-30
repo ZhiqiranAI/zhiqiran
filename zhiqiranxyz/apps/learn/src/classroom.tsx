@@ -41,6 +41,7 @@ export function Classroom({
             sessions: [],
             events: [],
             offlineNotes: [],
+            checkpointRequirements: [],
           });
         if (r.status >= 400 && r.status < 500) setFailed(null);
         throw new Error(
@@ -199,6 +200,61 @@ export function Classroom({
               >
                 停止本课次后续访问
               </button>
+              {(current.checkpointRequirements ?? [])
+                .filter((r) => r.sessionId === s.id)
+                .map((r) => (
+                  <form
+                    key={r.checkpointKey}
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const f = new FormData(event.currentTarget);
+                      void send({
+                        ...base(),
+                        action: "record_checkpoint",
+                        sessionId: s.id,
+                        checkpointKey: r.checkpointKey,
+                        enrollmentId: String(f.get("enrollmentId")),
+                        fileName: String(f.get("fileName")),
+                        fileSha256: String(f.get("fileSha256")),
+                        attested: true,
+                      });
+                    }}
+                  >
+                    <h4>{r.label}</h4>
+                    <p>
+                      只登记教师核对的已保存文件，不上传正文、不计成绩。登记后仍须另行确认发放。
+                    </p>
+                    <label>
+                      核对学员
+                      <select name="enrollmentId" required>
+                        {r.participants.map((p) => (
+                          <option key={p.enrollmentId} value={p.enrollmentId}>
+                            {p.userId} · {p.saved ? "已核对" : "待核对"}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      已保存文件名
+                      <input name="fileName" required maxLength={160} />
+                    </label>
+                    <label>
+                      文件 SHA256
+                      <input
+                        name="fileSha256"
+                        required
+                        pattern="[a-f0-9]{64}"
+                      />
+                    </label>
+                    <label>
+                      <input type="checkbox" required />
+                      我已核对该学员保存的文件与本环节要求
+                    </label>
+                    <button disabled={!s.opened || !r.participants.length}>
+                      登记教师核对记录
+                    </button>
+                  </form>
+                ))}
               {stages.map((stage) => (
                 <div key={stage}>
                   <h4>环节 {stage}</h4>
@@ -218,7 +274,16 @@ export function Classroom({
                       ))}
                   </ul>
                   <button
-                    disabled={!s.opened}
+                    disabled={
+                      !s.opened ||
+                      (current.checkpointRequirements ?? []).some(
+                        (r) =>
+                          r.sessionId === s.id &&
+                          r.stageKey === stage &&
+                          (!r.participants.length ||
+                            r.participants.some((p) => !p.saved)),
+                      )
+                    }
                     onClick={() =>
                       void send({
                         ...base(),

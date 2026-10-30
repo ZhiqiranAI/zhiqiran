@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.17｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.18｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.19](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F06整包及F07-01受控DONE，F07 IN_PROGRESS，下一项F07-02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.22](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F06整包及F07-01/02受控DONE，F07 IN_PROGRESS，下一项F07-03；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -919,3 +919,14 @@ build同时输出.output/package-worker/index.mjs、preview.mjs、collector.mjs�
 本地命令`node scripts/import-sample-sources.mjs`只允fixture，清继承环境，在独立PGlite目录导入；已有工作稿须显式传expected-draft/expected-sources，不静默覆盖。原始67文件和作者声明验证并不构成平台发布授权，缺项保持UNKNOWN_RELEASE_RIGHTS和NOT_APPROVED；业务资料“提供角色”不赋予网站账号权限。35个外部参考链接保原历史范围，本轮未联网重查；159个引用落入已导入源，170个指向范围外但实际存在的本地来源，不冒充已交付平台路径。
 
 原生预览器仅增加页脚中精确自闭合`w:fldSimple w:instr="PAGE"`白名单；其他域、非页脚/额外属性/外部关系/DDE仍拒绝。两原PDF和三原Word的10页、独立documents/render_docx.py的7页已逐页核查；原件未改，不因此批准下载、声称WorkBuddy运行或真实师生通过。Linux/SAE、真实云、性能/教学仍留I/P/RELEASE。
+
+
+## L1-F07-02实施补充 独立学员版与先后条件
+
+2026-10-30，[02回执](./execution/learn/L1-F07-02/attempt-01/review.md)：独立学员母稿/三份实际Word，六课节/26资源/34用途绑定。21原输入逐件保留，D16十件以PDF/Word/TXT原格式接入；D06另制X01地点缺失输入与R01，只供X01，不修改正常M01或把X01回复带入X02/X03。新稳定ID不降级原教师内容，来源与生成依赖均固定SHA。
+
+015以服务端固定运行模式和默认关闭的库所有者标志共同保护LOCAL_CONTROLLED_ONLY。只有fixture显式准入可发布本地trial；real管理预览/当前内容/原件、正式候选拒绝，不能删scope改为普通课程。原014 SOURCE_IMPORT_ONLY继续保护67来源原件及教师工作稿。原件PDF/Word的候选素材审批不代替当前用途PNG审批；独立复核和发布账号分离，ZIP写明来源摘要、本地范围与UNKNOWN_RELEASE_RIGHTS。
+
+教师对本人已有工作文件登记文件名/SHA/明确自述，与发放分开。D02的V0与X01询问检查项按当前版本、课次、学员权益保存；只有班内有效参与者全部具备记录，才可显式发相应环节。中央逐请求授权和投屏也检查前置，成员/教师/课次/内容变更退役事实及阶段许可；恢复、重放、重登都不自动复活旧发放。核对并不验证文件正文、真实工具或学习效果，不产生平台成绩。
+
+281测试/36文件、44+4组HTTP/浏览器、www21与两应用构建通过，三Word共六页及原格式审批图片已实际打开视检；D16 ZIP解包逐件核SHA。F07-02 DONE，F07 IN_PROGRESS，下一项03，9Gate NOT_RUN；真实工具、独立复做/试讲、Linux/SAE、云与性能仍由I/P/RELEASE承担。

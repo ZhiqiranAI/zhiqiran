@@ -88,3 +88,7 @@ artifact_matches包装器校验当前完整生成配方（正文SHA、标题、�
 F07-01新增`014-course-sources.sql`空库初始化。`learn_course_source_imports`仅保当前私有来源manifest、摘要、导入者及时间；原始字节在受限来源目录，不作为下载网关对象。`learn_import_course_sources`与既有创建/逐科目编辑/工作稿CAS同事务，再核来源摘要CAS；冲突回滚全部写入。所有导入块为teacher/internal_answer且教学NOT_RUN，不生成当前内容、对象许可或审批。
 
 来源记录固定SOURCE_IMPORT_ONLY；候选触发器拒绝创建/恢复候选，导入前已准备的候选退役；普通编辑不能通过删字段或改状态解除围栏，旧受限稳定ID不能降级。后续独立学员版/明确发布权及逐件用途审阅的解围流程留F07-02/03，不预先提供绕过入口。Web只获具名受控导入函数，无来源表SELECT/写权限；Worker不获该函数。真实运行角色、已有数据前向SQL及执行留I，未执行真实DDL。
+
+F07-02新增 `015-controlled-teaching.sql`（完整空库001—015后再permissions）。默认关闭的库所有者准入标志与服务端固定fixture模式共同保护独立学员版；真实连接显式设置real，不因复制fixture库而开放。Web/Worker既无三张新表访问权，也无重命名旧函数的调用权；原014来源围栏保持。
+
+`learn_learning_checkpoints`按课次/学员权益/检查项保存教师对已有文件的核对自述，固定当前内容摘要与请求；不存正文、不产生评分或许可。记录/发放使用班级修订与策略CAS，班内有效参与者须全部具备当前记录；变更成员/教师/课次/内容会退役证据及阶段发放，重放或重批不自动复活。D02 V0与X01询问分别控制自己的环节，授权查询和投屏也检查前置。`learn_record_checkpoint`是唯一新增Web业务入口。生产前向SQL、真实角色、并发重试/竞态及运行环境验证交I，F不执行真实DDL。

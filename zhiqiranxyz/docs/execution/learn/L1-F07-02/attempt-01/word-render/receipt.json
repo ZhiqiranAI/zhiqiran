@@ -1,0 +1,52 @@
+{
+  "result": "PASS_CANONICAL_NATIVE_DOCX_RENDER",
+  "renderer": "documents/render_docx.py",
+  "network": "native sandbox deny network",
+  "inputs": [
+    {
+      "id": "D02",
+      "path": "files/D02-学员工作模板.docx",
+      "sha256": "0599fc4a206e858ba42ed94b81a9769bfcdffa7a5d49823fca6a3823dacc461f",
+      "pages": [
+        {
+          "file": "D02/page-1.png",
+          "sha256": "3be4e62e698d9778ce4e32de063b96655ce043067fac26cf07a4c9d2bacc277e"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "path": "files/D06-学员工作模板.docx",
+      "sha256": "67d4a409e069b108e853368b3afea727c9977899596b21ca5279241f83a48a84",
+      "pages": [
+        {
+          "file": "D06/page-1.png",
+          "sha256": "e4b0b586594c3e3dc739a1e871083ec5e1d52adb530bb897b7ee86b5c2538823"
+        },
+        {
+          "file": "D06/page-2.png",
+          "sha256": "f6afc5773eb9947f446869f1e6625803970ecf85794fd3fa84925ee13074b5bc"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "path": "files/D16-学员工作模板.docx",
+      "sha256": "97eb1fd4e31d0bf4f53381e93dd0584fc9f3aee6e16233c20660938bea15cd8a",
+      "pages": [
+        {
+          "file": "D16/page-1.png",
+          "sha256": "aa4e288acd777076ff6994b213ea25ea9829699b591d4c1cdd10f55c3b02b164"
+        },
+        {
+          "file": "D16/page-2.png",
+          "sha256": "0643389900008ef3f18f61d63b1f8bc6467f4e1dcb70c995483e4d3427ea9ab0"
+        },
+        {
+          "file": "D16/page-3.png",
+          "sha256": "e4f3520ce9cbe6eeb160e12832ca9dc3e4efeab4facdcbf8095f6a337a2a25b3"
+        }
+      ]
+    }
+  ]
+}

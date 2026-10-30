@@ -664,7 +664,7 @@ export function createRuntime(
             .replaceAll('"', "&quot;")
             .replaceAll("<", "&lt;");
           return new Response(
-            `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本地受控登录</title><main><h1>本地受控登录</h1><p>此入口只验证登录流程，使用本地合成账号。</p><form method="post"><input type="hidden" name="returnTo" value="${escaped}"><input type="hidden" name="csrfToken" value="${token}"><label>合成账号<select name="accountId"><option value="fixture-learner">本地学习账号</option><option value="fixture-other">另一合成账号</option></select></label><button>使用本地学习账号登录</button></form><a href="/">返回</a></main></html>`,
+            `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本地受控登录</title><main><h1>本地受控登录</h1><p>此入口只验证登录流程，使用本地合成账号。</p><form method="post"><input type="hidden" name="returnTo" value="${escaped}"><input type="hidden" name="csrfToken" value="${token}"><label>合成账号<select name="accountId"><option value="fixture-learner">本地学习账号</option><option value="fixture-other">另一合成账号</option><option value="fixture-reviewer">本地独立复核账号</option><option value="fixture-publisher">本地发布账号</option></select></label><button>使用本地学习账号登录</button></form><a href="/">返回</a></main></html>`,
             {
               headers: {
                 ...headers,
@@ -691,7 +691,14 @@ export function createRuntime(
             config,
           );
           const accountId = String(data.get("accountId") ?? "fixture-learner");
-          if (!["fixture-learner", "fixture-other"].includes(accountId))
+          if (
+            ![
+              "fixture-learner",
+              "fixture-other",
+              "fixture-reviewer",
+              "fixture-publisher",
+            ].includes(accountId)
+          )
             throw new AuthError("INVALID_FIXTURE_ACCOUNT", 400);
           return redirect(returnTo, [
             `zr_xyz_session=${authority.login(accountId)}; Path=/; HttpOnly; SameSite=Lax`,

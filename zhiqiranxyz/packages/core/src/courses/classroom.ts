@@ -8,6 +8,21 @@ const base = {
 export const classroomCommandSchema = z.discriminatedUnion("action", [
   z.strictObject({
     ...base,
+    action: z.literal("record_checkpoint"),
+    sessionId: id,
+    enrollmentId: id,
+    checkpointKey: id,
+    fileName: z
+      .string()
+      .trim()
+      .min(1)
+      .max(160)
+      .refine((v) => !/[\\/\r\n\0]/.test(v)),
+    fileSha256: z.string().regex(/^[a-f0-9]{64}$/),
+    attested: z.literal(true),
+  }),
+  z.strictObject({
+    ...base,
     action: z.literal("record_offline"),
     sessionId: id,
     bindingIds: z
@@ -67,6 +82,13 @@ export type ClassroomContext = {
     scheduledAt: string | null;
     opened: boolean;
     releasedBindingIds: string[];
+  }[];
+  checkpointRequirements?: {
+    sessionId: string;
+    checkpointKey: string;
+    stageKey: string;
+    label: string;
+    participants: { enrollmentId: string; userId: string; saved: boolean }[];
   }[];
   offlineNotes?: {
     id: string;

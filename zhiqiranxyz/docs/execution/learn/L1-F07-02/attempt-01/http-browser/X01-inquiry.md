@@ -1,0 +1,1 @@
+LOCAL_SYNTHETIC_X01: missing venue; pause; ask coordinator; resume only with sourced reply

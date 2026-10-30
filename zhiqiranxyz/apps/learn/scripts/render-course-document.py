@@ -65,8 +65,10 @@ if kind=='template_docx':
                 for col,w in zip(table.columns,widths):col.width=Inches(w)
                 for n,row in enumerate(value):
                     cells=table.add_row().cells
+                    no_split=OxmlElement('w:cantSplit');table.rows[n]._tr.get_or_add_trPr().append(no_split)
                     for cell,text,w in zip(cells,row,widths):
                         cell.width=Inches(w);cell.text=text;cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
+                        for paragraph in cell.paragraphs:paragraph.paragraph_format.space_after=Pt(3)
                         tcPr=cell._tc.get_or_add_tcPr();borders=OxmlElement('w:tcBorders')
                         for side in ['top','left','bottom','right']:
                             e=OxmlElement('w:'+side);e.set(qn('w:val'),'single');e.set(qn('w:sz'),'4');e.set(qn('w:color'),'D9D9D9');borders.append(e)
@@ -81,9 +83,10 @@ if kind=='template_docx':
                             for r in cell.paragraphs[0].runs:r.bold=True
                     if n==0:
                         repeat=OxmlElement('w:tblHeader');table.rows[n]._tr.get_or_add_trPr().append(repeat)
-                d.add_paragraph('')
+                gap=d.add_paragraph('');gap.paragraph_format.space_after=Pt(0);gap.paragraph_format.line_spacing=Pt(2);gap.add_run().font.size=Pt(1)
             else:d.add_paragraph(value,style='Heading 2' if typ=='heading' else 'Normal')
-        d.add_paragraph('来源资料 '+source['id'])
+        source_line=d.add_paragraph('来源资料 '+source['id']);source_line.paragraph_format.space_after=Pt(0)
+        for run in source_line.runs:run.font.size=Pt(8)
     footer=s.footer.paragraphs[0];footer.text=role+'  页 '
     field=OxmlElement('w:fldChar');field.set(qn('w:fldCharType'),'begin');footer.add_run()._r.append(field)
     instruction=OxmlElement('w:instrText');instruction.text='PAGE';footer.add_run()._r.append(instruction)

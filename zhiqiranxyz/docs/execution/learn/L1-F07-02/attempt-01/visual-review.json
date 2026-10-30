@@ -1,0 +1,275 @@
+{
+  "result": "PASS_LOCAL_VISUAL_REVIEW",
+  "pages": [
+    {
+      "file": "word-render/D02/page-1.png",
+      "sha256": "3be4e62e698d9778ce4e32de063b96655ce043067fac26cf07a4c9d2bacc277e",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "word-render/D06/page-1.png",
+      "sha256": "e4b0b586594c3e3dc739a1e871083ec5e1d52adb530bb897b7ee86b5c2538823",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "word-render/D06/page-2.png",
+      "sha256": "f6afc5773eb9947f446869f1e6625803970ecf85794fd3fa84925ee13074b5bc",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "word-render/D16/page-1.png",
+      "sha256": "aa4e288acd777076ff6994b213ea25ea9829699b591d4c1cdd10f55c3b02b164",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "word-render/D16/page-2.png",
+      "sha256": "0643389900008ef3f18f61d63b1f8bc6467f4e1dcb70c995483e4d3427ea9ab0",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "word-render/D16/page-3.png",
+      "sha256": "e4f3520ce9cbe6eeb160e12832ca9dc3e4efeab4facdcbf8095f6a337a2a25b3",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d02.worksheet-pub.74c3ab7da06b18b69042a603525fc07aae9d711997f400036914b14613369e04-page-1.png",
+      "sha256": "8c6d92cec4ed9716dff2ac0dae00579177ccfcbae8532b0aadbd8dd10ea6eecc",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d06.worksheet-pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.M01-pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65-page-1.png",
+      "sha256": "7e9e717e3fadaebe5feb9fb1f44afbbf988b48d1448b9e1a7f293cbc21ca4668",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.M01-pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65-page-2.png",
+      "sha256": "ffb2a7ba87365bbac6ebbe68f7bc27f797c311fef0e8b5775d1a28316eb35c5f",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.M02-pub.ff08332fe14314c822b069b4eeca8b1e08510b11fc4ec34191af0d4da28edabe-page-1.png",
+      "sha256": "832edea038b896b5099cdf5a0167b1a4fcfeafa62659cb111b1b84cf597eb85e",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.M05-pub.e63d09efd68c467cab5492b75e5e56f201ee3a5b5fbc497dbf456d219f08808a-page-1.png",
+      "sha256": "4a296613a63740d32ab5d6597773284bf47a9fbe547779c508004328e1202bf4",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.M10-pub.8ef73c8e9142ec4f3705a7127af54c5a165b714b7d0f78a6d2519fbf528985aa-page-1.png",
+      "sha256": "dfdffac5cea6f15b0a8c4de3488afed07e2a1e7bd3ef78313edcd202813516ce",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-1.png",
+      "sha256": "bfcc8b4b0a46377606c455a2e2d94534a9a2167f95f87f2d4dfd1dbb7b8ecba7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-2.png",
+      "sha256": "95b7b6fc172a22f445fea24f5363caba73bfdae0bab2957b981331d5339a7970",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "orchestration/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-3.png",
+      "sha256": "6f4e2d2136c3cddfe7618ebdd2aef4ae02c92ea2130a8a154f6a4236d935f445",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/learner-x02.png",
+      "sha256": "1746260e38b24d7f0d0d3184f7faecd6f18974f237524bedffcaa68f095ef5bd",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d02.worksheet-pub.74c3ab7da06b18b69042a603525fc07aae9d711997f400036914b14613369e04-page-1.png",
+      "sha256": "8c6d92cec4ed9716dff2ac0dae00579177ccfcbae8532b0aadbd8dd10ea6eecc",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345-page-1.png",
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d06.worksheet-pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345-page-2.png",
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.M01-pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65-page-1.png",
+      "sha256": "7e9e717e3fadaebe5feb9fb1f44afbbf988b48d1448b9e1a7f293cbc21ca4668",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.M01-pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65-page-2.png",
+      "sha256": "ffb2a7ba87365bbac6ebbe68f7bc27f797c311fef0e8b5775d1a28316eb35c5f",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.M02-pub.ff08332fe14314c822b069b4eeca8b1e08510b11fc4ec34191af0d4da28edabe-page-1.png",
+      "sha256": "832edea038b896b5099cdf5a0167b1a4fcfeafa62659cb111b1b84cf597eb85e",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.M05-pub.e63d09efd68c467cab5492b75e5e56f201ee3a5b5fbc497dbf456d219f08808a-page-1.png",
+      "sha256": "4a296613a63740d32ab5d6597773284bf47a9fbe547779c508004328e1202bf4",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.M10-pub.8ef73c8e9142ec4f3705a7127af54c5a165b714b7d0f78a6d2519fbf528985aa-page-1.png",
+      "sha256": "dfdffac5cea6f15b0a8c4de3488afed07e2a1e7bd3ef78313edcd202813516ce",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-1.png",
+      "sha256": "bfcc8b4b0a46377606c455a2e2d94534a9a2167f95f87f2d4dfd1dbb7b8ecba7",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-2.png",
+      "sha256": "95b7b6fc172a22f445fea24f5363caba73bfdae0bab2957b981331d5339a7970",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-3.png",
+      "sha256": "6f4e2d2136c3cddfe7618ebdd2aef4ae02c92ea2130a8a154f6a4236d935f445",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/teacher-checkpoints-d02.png",
+      "sha256": "9e7cbf8ff119d9c21e9a6a236893f21379cedb8c28e7ee5971c2a1e6aa81e208",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/teacher-checkpoints-top.png",
+      "sha256": "b0a4fc6346f9e6fe3531ce79eaaee556de2846f1945c4ea4b051cb1ceb0af002",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    },
+    {
+      "file": "http-browser/teacher-checkpoints.png",
+      "sha256": "1c58a7aaed077c90e640f53f62ab5734a23d674308cf092b870b7c42801e38bc",
+      "result": "PASS_LOCAL_VISUAL",
+      "scope": "engineering layout and role filtering; human teaching NOT_RUN"
+    }
+  ],
+  "notes": [
+    "Canonical new Word 6 pages checked; D02 single-page layout, row non-splitting, D16 ten questions and blank answer cells",
+    "Four native D16 originals 5 pages opened; source bytes and version/scope labels preserved",
+    "Actual teacher checkpoint forms and X02 learner SSR inspected, including native-size teacher screenshot crops",
+    "Retrieving and inspecting synthetic review images is not independent human teaching acceptance"
+  ]
+}

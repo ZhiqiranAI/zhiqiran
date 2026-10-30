@@ -18,6 +18,24 @@ export const courseSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
     experience: experienceSchema.optional(),
+    localSource: z
+      .strictObject({
+        subjectId: id,
+        manifestDigest: z.string().regex(/^[a-f0-9]{64}$/),
+        editionDigest: z.string().regex(/^[a-f0-9]{64}$/),
+      })
+      .optional(),
+    deliveryRules: z
+      .array(
+        z.strictObject({
+          lessonId: id,
+          stageKey: id,
+          checkpointKey: id,
+          label: text,
+        }),
+      )
+      .max(30)
+      .optional(),
     subject: z.strictObject({
       id,
       title: text,
@@ -31,6 +49,7 @@ export const courseSchema = z
         .min(1)
         .max(2),
       contentStatus: z.enum(["preparing", "synthetic", "authored"]),
+      distributionScope: z.literal("local_controlled").optional(),
     }),
     editorialState: z.enum(["draft", "review_ready"]),
     teachingCheck: z.strictObject({
@@ -137,6 +156,35 @@ export const courseSchema = z
             message: "Media requires a logical asset ID",
           });
       }
+    }
+    if (
+      !!course.localSource !==
+      (course.subject.distributionScope === "local_controlled")
+    )
+      ctx.addIssue({
+        code: "custom",
+        message: "Local sources require a controlled distribution scope",
+      });
+    const rules = new Set<string>();
+    for (const rule of course.deliveryRules ?? []) {
+      const key = rule.lessonId + ":" + rule.stageKey;
+      if (
+        rules.has(key) ||
+        !course.lessons
+          .find((l) => l.id === rule.lessonId)
+          ?.blocks.some(
+            (b) =>
+              b.audience === "learner" &&
+              b.release === "manual_stage" &&
+              b.stageKey === rule.stageKey,
+          )
+      )
+        ctx.addIssue({
+          code: "custom",
+          message:
+            "Delivery checkpoint requires a unique current learner stage",
+        });
+      rules.add(key);
     }
     if (course.experience) {
       const blocks = new Map(
