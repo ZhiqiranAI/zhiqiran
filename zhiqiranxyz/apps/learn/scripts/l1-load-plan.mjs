@@ -59,6 +59,10 @@ export function schedule(p = loadPlan) {
         actor: "learner-" + actor,
         action: "navigate",
       });
+    if (second >= p.warmupSeconds && (second - p.warmupSeconds) % 600 === 0) {
+      events.push({ second, phase, actor: "learner-0", action: "largeFile" });
+      events.push({ second, phase, actor: "teacher-0", action: "convert" });
+    }
     if (second % p.releaseIntervalSeconds === 0)
       for (let actor = 0; actor < p.teachers; actor++)
         events.push({
@@ -84,5 +88,51 @@ export function browserMeasurement(kind, start, ready, phase) {
     durationMs: ready - start,
     phase,
     clock: loadPlan.samples[kind].clock,
+  };
+}
+// Library for an admitted P runner's explicit browser/action ports. There is no
+// implicit network/credential path or CLI execution. F injects logical actions
+// and a controlled clock; completing actions never certifies performance.
+export async function driveSchedule(plan, ports) {
+  validateLoadPlan(plan);
+  for (const key of [
+    "waitUntil",
+    "navigate",
+    "release",
+    "revoke",
+    "largeFile",
+    "convert",
+    "record",
+  ])
+    if (typeof ports?.[key] !== "function")
+      throw Error("LOAD_ACTION_PORT_MISSING");
+  const events = schedule(plan);
+  let executedEvents = 0;
+  for (let i = 0; i < events.length; ) {
+    const second = events[i].second;
+    const batch = [];
+    while (i < events.length && events[i].second === second)
+      batch.push(events[i++]);
+    await ports.waitUntil(second);
+    const outcomes = await Promise.allSettled(
+      batch.map((e) => Promise.resolve().then(() => ports[e.action]({ ...e }))),
+    );
+    for (let j = 0; j < batch.length; j++) {
+      executedEvents++;
+      await ports.record({ ...batch[j], status: outcomes[j].status });
+    }
+    if (outcomes.some((o) => o.status !== "fulfilled"))
+      return {
+        result: "ACTION_FAILED_NO_RETRY",
+        performance: "NOT_ASSESSED",
+        executedEvents,
+        plannedEvents: events.length,
+      };
+  }
+  return {
+    result: "ACTIONS_COMPLETED_ONLY",
+    performance: "NOT_ASSESSED",
+    executedEvents,
+    plannedEvents: events.length,
   };
 }

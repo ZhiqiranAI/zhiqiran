@@ -44,8 +44,13 @@ it("F0803-MEASURE production API emits only server-response timing while preserv
   expect(denied.headers.get("cache-control")).toBe("private, no-store");
 });
 it("F0803-LOAD fixed L1 plan separates warmup/sample, 52 actors, browser clocks and future media/AI; no execution or transport", async () => {
-  const { loadPlan, validateLoadPlan, schedule, browserMeasurement } =
-    await load();
+  const {
+    loadPlan,
+    validateLoadPlan,
+    schedule,
+    browserMeasurement,
+    driveSchedule,
+  } = await load();
   expect(validateLoadPlan(loadPlan)).toMatchObject({
     performance: "NOT_RUN",
     sessions: 52,
@@ -58,7 +63,8 @@ it("F0803-LOAD fixed L1 plan separates warmup/sample, 52 actors, browser clocks 
   ).toHaveLength(3000);
   expect(
     events.filter(
-      (e: any) => e.phase === "sample" && e.actor.startsWith("teacher-"),
+      (e: any) =>
+        e.phase === "sample" && ["release", "revoke"].includes(e.action),
     ),
   ).toHaveLength(12);
   expect(
@@ -74,6 +80,43 @@ it("F0803-LOAD fixed L1 plan separates warmup/sample, 52 actors, browser clocks 
     phase: "sample",
     clock: "browser-body-ready",
   });
+  const recorded: any[] = [],
+    waited: number[] = [];
+  const ports = {
+    waitUntil: async (second: number) => {
+      waited.push(second);
+    },
+    navigate: async () => {},
+    release: async () => {},
+    revoke: async () => {},
+    largeFile: async () => {},
+    convert: async () => {},
+    record: async (r: any) => {
+      recorded.push(r);
+    },
+  };
+  const driven = await driveSchedule(loadPlan, ports);
+  expect(driven).toMatchObject({
+    result: "ACTIONS_COMPLETED_ONLY",
+    performance: "NOT_ASSESSED",
+    executedEvents: 3520,
+  });
+  expect(waited).toHaveLength(70);
+  expect(recorded.filter((r) => r.action === "largeFile")).toHaveLength(3);
+  expect(recorded.filter((r) => r.action === "convert")).toHaveLength(3);
+  const failed = await driveSchedule(loadPlan, {
+    ...ports,
+    navigate: () => {
+      throw Error("controlled failure");
+    },
+  });
+  expect(failed).toMatchObject({
+    result: "ACTION_FAILED_NO_RETRY",
+    executedEvents: 52,
+  });
+  await expect(driveSchedule(loadPlan, {})).rejects.toThrow(
+    "LOAD_ACTION_PORT_MISSING",
+  );
   for (const p of [
     { ...loadPlan, learners: 0 },
     { ...loadPlan, sampleSeconds: 60 },
