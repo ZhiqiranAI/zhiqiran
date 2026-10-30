@@ -1,0 +1,1021 @@
+{
+  "version": 1,
+  "scope": "LOCAL_CONTROLLED_ONLY",
+  "rights": "UNKNOWN_RELEASE_RIGHTS",
+  "recipeDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+  "sourcePages": 95,
+  "sourceMinutes": 1260,
+  "files": [
+    {
+      "id": "fde-classroom-samples.d02.handout",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "handout_pdf",
+      "audience": "teacher",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d02.teacher-handout"
+      ],
+      "fileName": "D02-教师讲义.pdf",
+      "file": "files/D02-教师讲义.pdf",
+      "sha256": "2d824522f3f123f077604d2e3781a75f8ac64344793b93ab14299e9dfeae7176",
+      "size": 298927,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.teacher-handout",
+          "digest": "de2eca34d72cb493451bcb057ccecbfccc10788113e897e08f073b20e7130c78"
+        }
+      ],
+      "sourceRecipeDigest": "c1bbbb70fc3218c5c679b9b9bd4e2f5321ba88821d216a15b5438b27d40c977a"
+    },
+    {
+      "id": "fde-classroom-samples.d06.handout",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06",
+      "nodeId": "fde-classroom-samples.d06.node",
+      "kind": "handout_pdf",
+      "audience": "teacher",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.teacher-handout"
+      ],
+      "fileName": "D06-教师讲义.pdf",
+      "file": "files/D06-教师讲义.pdf",
+      "sha256": "ef6f248eef36929428a312cadb39fb9397f6be32201c59aa167362238e318e51",
+      "size": 268384,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.teacher-handout",
+          "digest": "04efa2677ad10e3c3ba10830e63e7feb5cb73ecb85a72698f2a051d209963846"
+        }
+      ],
+      "sourceRecipeDigest": "59513b34f216a85a485638c8e2bdac1f65de46be5696299bc894f34caed534d4"
+    },
+    {
+      "id": "fde-classroom-samples.d16.handout",
+      "day": "D16",
+      "lessonId": "fde-classroom-samples.d16",
+      "nodeId": "fde-classroom-samples.d16.node",
+      "kind": "handout_pdf",
+      "audience": "teacher",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d16.teacher-handout"
+      ],
+      "fileName": "D16-教师讲义.pdf",
+      "file": "files/D16-教师讲义.pdf",
+      "sha256": "f35cd375bc593908040f2ffc3f4d3f1a322499fc003e8b1af828e740d83350ce",
+      "size": 263475,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d16.teacher-handout",
+          "digest": "7d5a9781c0f98ae9d61b81d36c65a97d5798f8b82087d7705f662d6ba31c29f2"
+        }
+      ],
+      "sourceRecipeDigest": "3370205df25469694d33e97355702fabfed90c932f0a7f030eb512100681033d"
+    },
+    {
+      "id": "fde-classroom-samples.d02.initial.slides-1",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d02.slide-p01",
+        "fde-classroom-samples.d02.slide-p02",
+        "fde-classroom-samples.d02.slide-p03",
+        "fde-classroom-samples.d02.slide-p04",
+        "fde-classroom-samples.d02.slide-p05",
+        "fde-classroom-samples.d02.slide-p06",
+        "fde-classroom-samples.d02.slide-p07",
+        "fde-classroom-samples.d02.slide-p08",
+        "fde-classroom-samples.d02.slide-p09",
+        "fde-classroom-samples.d02.slide-p10"
+      ],
+      "fileName": "D02-initial-课件-1.pdf",
+      "file": "files/D02-initial-课件-1.pdf",
+      "sha256": "ed042b8e2e118aaa693f2ea198903e103f2ba234855265f4b941925edd4784da",
+      "size": 102810,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.slide-p01",
+          "digest": "7a985e76a178f8edb06d594c6f1cc776e24a1a3b0354607427c4e082208cb94e"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p02",
+          "digest": "268c0eddde6a15380796de029e5f89de20893691e03995552b8b116fa147bb20"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p03",
+          "digest": "b386cd2f9ace139bb570d78ee78659fd3227864be83ce01219317a28cd46a400"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p04",
+          "digest": "35359c82294d37b833c43190bfee370005079ced0b206bc8dd00823fe05bcabf"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p05",
+          "digest": "d7efd681fed580a4e6b0f0bc4e17000193a21f80dcd4fcd95673367dfa5cbb0a"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p06",
+          "digest": "51667d2db549a4ee1cf6ba52c7f709c22ef2413bcac509abb85c679c973cbac8"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p07",
+          "digest": "9a9cfb26ea58dbbb4270a2c139db2cdaa7e52e35e14681d921862ff0babaa715"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p08",
+          "digest": "0eb27dd2afa9e6f24666b5186aee0b8fbb474ca6b0bc7fdfb8a3dfcd49e9bfdb"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p09",
+          "digest": "1dfc713884757ee27a514a857a565d78c7094bac9fd5eac36abf2d5c7e20eadc"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p10",
+          "digest": "84be085b259d63c01e65b474a350ded9d1c98ba6c836aca3b53ebd7f561cf647"
+        }
+      ],
+      "sourceRecipeDigest": "637b244c00bbdf8184ec6cf1035184b0640f0cd80c224342de21d76efbc92328"
+    },
+    {
+      "id": "fde-classroom-samples.d02.initial.slides-2",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d02.slide-p11",
+        "fde-classroom-samples.d02.slide-p12",
+        "fde-classroom-samples.d02.slide-p14",
+        "fde-classroom-samples.d02.slide-p15",
+        "fde-classroom-samples.d02.slide-p16",
+        "fde-classroom-samples.d02.slide-p17",
+        "fde-classroom-samples.d02.slide-p18",
+        "fde-classroom-samples.d02.slide-p19",
+        "fde-classroom-samples.d02.slide-p20",
+        "fde-classroom-samples.d02.slide-p21"
+      ],
+      "fileName": "D02-initial-课件-2.pdf",
+      "file": "files/D02-initial-课件-2.pdf",
+      "sha256": "02798176e30393fbc6755424e369b3512f67cf3af2f2141081c5f866ad83355f",
+      "size": 102568,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.slide-p11",
+          "digest": "b46e8d4980e52378aa3b8c4a0b7526422e576aa0a3c691dcac76e63cfa4274e0"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p12",
+          "digest": "befe6b3a6cfa5e516db504e5436394f2f46677b308122e0babf5524cac134245"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p14",
+          "digest": "27b1166691f355cf1adfe0b0cdfe619bff42dc57b5fff24cbba67559cb288118"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p15",
+          "digest": "f1d7cb47d7aca078b45a00b2900c19f659a0ec0024c494aa5e71b340a2b85cb6"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p16",
+          "digest": "9a3371c3afac5c067b55ca94650df99730b24ee02c8606a3f637558c234d1d24"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p17",
+          "digest": "bb4db17791dee5366219a1f8247f8255ae93e9edccd3fca6bfe17d5a677a0099"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p18",
+          "digest": "9c42f03f1e50fa7cfc59653e06ae8918b637e52834faab0e422416999471a3c0"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p19",
+          "digest": "21710932a8ae4cb6d0417db8dccd4bc23398bf76f391ad0f67100cfff7c4cf42"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p20",
+          "digest": "2c450948e10045e1ec3b43d53f9a1b8b7eeb09ee3b0dad5a432d3eab0ac63dd4"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p21",
+          "digest": "94b2f9cee28075ee81dbb4b365e3ddee68b45d578c945feb8a0dafdffed138a9"
+        }
+      ],
+      "sourceRecipeDigest": "1759607c220ce4bf433f9e03a21395fc42e31c3cab369846a752ee3690b07e1b"
+    },
+    {
+      "id": "fde-classroom-samples.d02.initial.slides-3",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d02.slide-p22",
+        "fde-classroom-samples.d02.slide-p23",
+        "fde-classroom-samples.d02.slide-p24",
+        "fde-classroom-samples.d02.slide-p25",
+        "fde-classroom-samples.d02.slide-p26",
+        "fde-classroom-samples.d02.slide-p27"
+      ],
+      "fileName": "D02-initial-课件-3.pdf",
+      "file": "files/D02-initial-课件-3.pdf",
+      "sha256": "f648ab5faff3698d878cd0cddb7a0969980ead3b307d5545f9c4c701ff99fbd4",
+      "size": 68094,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.slide-p22",
+          "digest": "32f34a569d9a270d7303cd123879d3fcefb638bde6711826611a706954b1aa57"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p23",
+          "digest": "c960a173213ae058e2386b8400da081697865e2207a20443b7a49c106f2f77f3"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p24",
+          "digest": "1ecbd33493f6c1e4b172bd0af6938c11385a54a103a22d1028ac3366ccd4e4fe"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p25",
+          "digest": "1cc4f51d60605d5b2fd1c8664c0a70c0d933952c8283377eb500ebadc421f6cf"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p26",
+          "digest": "721fd62703baed6fd602f66201f259ce6222cdecacb60043d17f7d64a7d0d749"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p27",
+          "digest": "262fe023326cc8abe7125c8785b83031a86b804236494b735b88c1570d49f3ef"
+        }
+      ],
+      "sourceRecipeDigest": "c5efc7aefbb65768a08db4f72924f5e9b9c49e7b41b6522ab24a67ce287ece1b"
+    },
+    {
+      "id": "fde-classroom-samples.d02.initial.guide",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "guide_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d02.reader"
+      ],
+      "fileName": "D02-学员指导.pdf",
+      "file": "files/D02-学员指导.pdf",
+      "sha256": "c78622b4731a52c484ccbab2d5bb7c9b7b56b342d246d3ab186f8a1e6ded2bda",
+      "size": 102272,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.reader",
+          "digest": "104d35bafcd3c22e752f76034f958836ddf03aab85105d7dcd17e69a44826831"
+        }
+      ],
+      "sourceRecipeDigest": "04f16585177ad741bec35f2e17405ea447a8849d70751cfd528634884981a3b6"
+    },
+    {
+      "id": "fde-classroom-samples.d02.d02-c.slides-1",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": "d02-c",
+      "blockIds": [
+        "fde-classroom-samples.d02.slide-p13"
+      ],
+      "fileName": "D02-d02-c-课件-1.pdf",
+      "file": "files/D02-d02-c-课件-1.pdf",
+      "sha256": "0cc62a75e80728d54f02bbe2742cdb6d661168653300501d282341bbb921a9be",
+      "size": 35289,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.slide-p13",
+          "digest": "ada5824d523168c0d01de5edc26926196dd2457181e69508ff215b20edd6c357"
+        }
+      ],
+      "sourceRecipeDigest": "fc135ffe57078ae799f322573279910b980dc284d61a47dc0cb1cf7b6b2e75b1"
+    },
+    {
+      "id": "fde-classroom-samples.d02.d02-m04.slides-1",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": "d02-m04",
+      "blockIds": [
+        "fde-classroom-samples.d02.slide-p28",
+        "fde-classroom-samples.d02.slide-p29"
+      ],
+      "fileName": "D02-d02-m04-课件-1.pdf",
+      "file": "files/D02-d02-m04-课件-1.pdf",
+      "sha256": "8b9dd7e354588aaa6bbbf07c3f83353dc9bdb80d57dbd0154592952131afaeb1",
+      "size": 41508,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.slide-p28",
+          "digest": "b5a312bc63e09549d9776e039798ee820535889b01b56a74458ee430a6cd83ad"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p29",
+          "digest": "aa1d6cf2d2ca03e412e3710d5544882bd0c3287e35cc37f4f5deb197ddcbf5ce"
+        }
+      ],
+      "sourceRecipeDigest": "7a478ef899ad54ac206d70b6267c4adffa86df3b086dfc70d673d61aabba1f0a"
+    },
+    {
+      "id": "fde-classroom-samples.d02.d02-review.slides-1",
+      "day": "D02",
+      "lessonId": "fde-classroom-samples.d02",
+      "nodeId": "fde-classroom-samples.d02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": "d02-review",
+      "blockIds": [
+        "fde-classroom-samples.d02.slide-p30",
+        "fde-classroom-samples.d02.slide-p31",
+        "fde-classroom-samples.d02.slide-p32",
+        "fde-classroom-samples.d02.slide-p33"
+      ],
+      "fileName": "D02-d02-review-课件-1.pdf",
+      "file": "files/D02-d02-review-课件-1.pdf",
+      "sha256": "a3ef8c470619eb9e84000ea435e7163fb30e1602629a7461be7b5ec64e5916dd",
+      "size": 60606,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d02.slide-p30",
+          "digest": "c1fa88b131647f3d34d704fe25934420742153e43b95e356a3027014cd0271ed"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p31",
+          "digest": "aa3a060ae285bac7656296f552ae360b686e59b285ff7b7469b88ab147e11a6d"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p32",
+          "digest": "6d595aa2f34dea09ae5a9c77a05aa31385e6c05df208fe2d094fed558ae00179"
+        },
+        {
+          "id": "fde-classroom-samples.d02.slide-p33",
+          "digest": "3fa208941368126ed6c26c693258bf8203925a58f3ca0dedbd5fc27a1137a843"
+        }
+      ],
+      "sourceRecipeDigest": "0f6ea60f7f3db4cb77c97e8a795fbc32d5a7a27a3a89449e9a14718bd19fbaec"
+    },
+    {
+      "id": "fde-classroom-samples.d06.initial.slides-1",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06",
+      "nodeId": "fde-classroom-samples.d06.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p01",
+        "fde-classroom-samples.d06.slide-p02",
+        "fde-classroom-samples.d06.slide-p03",
+        "fde-classroom-samples.d06.slide-p04",
+        "fde-classroom-samples.d06.slide-p05",
+        "fde-classroom-samples.d06.slide-p06",
+        "fde-classroom-samples.d06.slide-p07",
+        "fde-classroom-samples.d06.slide-p08",
+        "fde-classroom-samples.d06.slide-p09",
+        "fde-classroom-samples.d06.slide-p10"
+      ],
+      "fileName": "D06-initial-课件-1.pdf",
+      "file": "files/D06-initial-课件-1.pdf",
+      "sha256": "dfeb2d23284f0b34b3a55842339529ecccf2d21181eae654eef543b609d70bce",
+      "size": 115939,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p01",
+          "digest": "3cb2a6f77238be895997960cd040020c679cbc0437c1527e69c60d6d13160a20"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p02",
+          "digest": "3ed8f3a0d085d91146816695b9411dc2622b17f8eeb86aa2ea67a2e5f1c7f1e5"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p03",
+          "digest": "66683e8986beb6aec55c0583d42ead77215c1c201f9c8070997d319912ef014d"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p04",
+          "digest": "c0cd88a33372c9214f94f9cca49f9dde02c0a6f5f25e9f686ad9a783eb2a2b31"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p05",
+          "digest": "371164210aa41516c05dd7752efda2b92d8ae476ada9c76499dfb0b2924a903c"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p06",
+          "digest": "906439f22406d115040aae7254d21f7fedb56e159d3844d5f555ed378a528507"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p07",
+          "digest": "9f8493a5f3d15bc949770051ab22e51e029400c8d2814ad3624f290e78b40586"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p08",
+          "digest": "4ac8df6c96c552155a19786cb73776b8cf6afb10857736b72401307532c335fd"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p09",
+          "digest": "4c7a0349186031f92c800e6974479efe20c387fdddbbb47915c43374c4d53daf"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p10",
+          "digest": "0bd72f15fafddf1ac63b5afd47b44c46e259b78cb7061e78bce5f9619bd95da0"
+        }
+      ],
+      "sourceRecipeDigest": "0cc908d2b52584c6d84fa4c992109cb3c74d2e1d4a47d45f0be93f17c1a4434f"
+    },
+    {
+      "id": "fde-classroom-samples.d06.initial.slides-2",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06",
+      "nodeId": "fde-classroom-samples.d06.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p11",
+        "fde-classroom-samples.d06.slide-p12",
+        "fde-classroom-samples.d06.slide-p13",
+        "fde-classroom-samples.d06.slide-p14",
+        "fde-classroom-samples.d06.slide-p15",
+        "fde-classroom-samples.d06.slide-p16",
+        "fde-classroom-samples.d06.slide-p17",
+        "fde-classroom-samples.d06.slide-p18",
+        "fde-classroom-samples.d06.slide-p19",
+        "fde-classroom-samples.d06.slide-p20"
+      ],
+      "fileName": "D06-initial-课件-2.pdf",
+      "file": "files/D06-initial-课件-2.pdf",
+      "sha256": "5a84a1a5c799ca7c368c2e7added08228f19c8a32eb7e3d1e4ced5c5616b92d8",
+      "size": 102630,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p11",
+          "digest": "9ee2bf89ee760210003e513adcdb5d912836c464ca8ac4fedc9fa949293df254"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p12",
+          "digest": "f60286107049c3a244ff50b88a1c43c39c0ccffeb4929283462fff634a01383b"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p13",
+          "digest": "c122cec9c0dd0f8877b7ba8f439a34f797775ac990bde290909d29df154325a3"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p14",
+          "digest": "1afaa6941839a7e4fdf16a338295521e7422e37d50a38f583f74bd6da2321bce"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p15",
+          "digest": "579e13a3ca7c6ee37f76daa3b3b1d54de82bb5ba662e14f51100c3243219ccec"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p16",
+          "digest": "dc5956bf6685687acf748c136b21f5839dceec3aa36d3f3e3af80c711d70ad6d"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p17",
+          "digest": "2cd3a3684b716b5983706e1deddd3687d431313eb6b688a01fd1b66a56aee905"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p18",
+          "digest": "15e0dac47070df7de6ad583081e87ee8a13b7f1d80527e202591d1bb038e272e"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p19",
+          "digest": "ee4bae71a61392798614545d4dd57337b72e0fed74892fdc880b11623092a4dd"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p20",
+          "digest": "168fa49c3bebc2e0e3fdc75b21ba47db45a12d26082147230acdd5c6ddf4e620"
+        }
+      ],
+      "sourceRecipeDigest": "5eb3af5fd3de910a8359cf4614f8e5a0f2316bdd21e9bb44ed08d66962587a8e"
+    },
+    {
+      "id": "fde-classroom-samples.d06.initial.slides-3",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06",
+      "nodeId": "fde-classroom-samples.d06.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p21",
+        "fde-classroom-samples.d06.slide-p22",
+        "fde-classroom-samples.d06.slide-p23",
+        "fde-classroom-samples.d06.slide-p24"
+      ],
+      "fileName": "D06-initial-课件-3.pdf",
+      "file": "files/D06-initial-课件-3.pdf",
+      "sha256": "b48c0c637482042e6564bceeaa497f5aad22f2e5f44da4f6f74d71471194b641",
+      "size": 75038,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p21",
+          "digest": "9a915df338ce9d1638e00508e39d3f68c9da569eb7f47ccc8f8e220baaf6dbe0"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p22",
+          "digest": "aca9be077c5d700bb69df3254627b606730311c309b3cd858c8b645e68a83449"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p23",
+          "digest": "08206a0ad7ac6e848e6f11a4133e6b6e825080d1b887c075ba4cc5fc1dc3e63d"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p24",
+          "digest": "0864262f9fa94a20cb13fdffdc6d54c6e0b36e507c27b15b086bf2c47eccaf49"
+        }
+      ],
+      "sourceRecipeDigest": "a4e3311e4626841357ee4542a26f46d2449aa24f263e3e091c49d1556150ceba"
+    },
+    {
+      "id": "fde-classroom-samples.d06.initial.guide",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06",
+      "nodeId": "fde-classroom-samples.d06.node",
+      "kind": "guide_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.reader"
+      ],
+      "fileName": "D06-学员指导.pdf",
+      "file": "files/D06-学员指导.pdf",
+      "sha256": "592fa9c3a03cec67691fed8bb6c5c2dd7586f149170d1c4fa639ab96ab11929b",
+      "size": 71939,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.reader",
+          "digest": "ab4c6b8f579acbb4bbc174d06ab4431ae9ae5ae0c1b2b316412da3fa61da47c1"
+        }
+      ],
+      "sourceRecipeDigest": "73afbbcd3270caa06b22c1435a4f21edffa221d4d7b289b8829647566c5b7bb8"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x01.initial.slides-1",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x01",
+      "nodeId": "fde-classroom-samples.d06-x01.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p25"
+      ],
+      "fileName": "D06-X01-initial-课件-1.pdf",
+      "file": "files/D06-X01-initial-课件-1.pdf",
+      "sha256": "f06fe3282d1bf9fd5b89bf00128adba84a8ef11fe5372442f9a859ee4566fe0b",
+      "size": 38365,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p25",
+          "digest": "fa1ab655f4ee2db285ba808cc7aae0c55ff4bf734e8af4ad3adbf49c2b72eac4"
+        }
+      ],
+      "sourceRecipeDigest": "7e17d59699877f3059c1d6e6d7a12c590796725d74c6a3eda06d27251f006af8"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x01.initial.guide",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x01",
+      "nodeId": "fde-classroom-samples.d06-x01.node",
+      "kind": "guide_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06-x01.reader"
+      ],
+      "fileName": "D06-X01-学员指导.pdf",
+      "file": "files/D06-X01-学员指导.pdf",
+      "sha256": "eb1ffcca599443055fad39c18ff21f4a1b25945070c87f79f27caba3b7362cbf",
+      "size": 76248,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06-x01.reader",
+          "digest": "f649e2686e8b66983b1c843c857415f580a6d224749c345d2f320c43291a7a8f"
+        }
+      ],
+      "sourceRecipeDigest": "94ad4a69125e2049eefdba12d6f32a30bb238d63de6f9974d6284cc7121a612d"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x02.initial.slides-1",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x02",
+      "nodeId": "fde-classroom-samples.d06-x02.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p26"
+      ],
+      "fileName": "D06-X02-initial-课件-1.pdf",
+      "file": "files/D06-X02-initial-课件-1.pdf",
+      "sha256": "988e246d42b6fc6a8997f5c84431af43024444865de7c83ad32b076102c0248f",
+      "size": 34924,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p26",
+          "digest": "b8fdd92191359af1408c9ce9e2cb62b87d5affaaeebd1d501330106298582ff7"
+        }
+      ],
+      "sourceRecipeDigest": "9e4735eebf4c23c032a9adeae78c4e5fc4e2b78421d9a82d55667ce7975a3158"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x02.initial.guide",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x02",
+      "nodeId": "fde-classroom-samples.d06-x02.node",
+      "kind": "guide_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06-x02.reader"
+      ],
+      "fileName": "D06-X02-学员指导.pdf",
+      "file": "files/D06-X02-学员指导.pdf",
+      "sha256": "2b55388131071579daf38f2481cf7300919b56c1d9d7fa3eb4ef35c9d35da38c",
+      "size": 65377,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06-x02.reader",
+          "digest": "8c94b87285082fa41a4291b514843104a0fea3b3a268a305fce797d74676c026"
+        }
+      ],
+      "sourceRecipeDigest": "a2d53ca279bb4ddf252d00ad5352f3d44cfa27814001afd9b5575e721e8c537f"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x03.initial.slides-1",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x03",
+      "nodeId": "fde-classroom-samples.d06-x03.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p27"
+      ],
+      "fileName": "D06-X03-initial-课件-1.pdf",
+      "file": "files/D06-X03-initial-课件-1.pdf",
+      "sha256": "e3e0f5ba9c3f63d29b8479e159c1ba4520054102f9a37814e23af11e62c23ef0",
+      "size": 37627,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p27",
+          "digest": "da13f07360a4c6bc54a65f7eb94105687b1f1df03a230403751a2f2c99575188"
+        }
+      ],
+      "sourceRecipeDigest": "025304f26e776a992c913e45b2dc00d532864b7a3143b3cc46e9df30e06379b1"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x03.initial.guide",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x03",
+      "nodeId": "fde-classroom-samples.d06-x03.node",
+      "kind": "guide_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d06-x03.reader"
+      ],
+      "fileName": "D06-X03-学员指导.pdf",
+      "file": "files/D06-X03-学员指导.pdf",
+      "sha256": "2c4c67b2d8664f2fcaa494b96e85dc417b891d84fbef00d49177682bbf73a7de",
+      "size": 68126,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06-x03.reader",
+          "digest": "ae1fe2ee0c4295a4f3ccfa4c8b7765fe87f98dc562a80e7b2f7c56196f284b55"
+        }
+      ],
+      "sourceRecipeDigest": "4f78c58b2b67d445ba908ce310ebb3da9f5e72742017f7c77e2cbcb05be56805"
+    },
+    {
+      "id": "fde-classroom-samples.d06.d06-review.slides-1",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06",
+      "nodeId": "fde-classroom-samples.d06.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": "d06-review",
+      "blockIds": [
+        "fde-classroom-samples.d06.slide-p28",
+        "fde-classroom-samples.d06.slide-p29",
+        "fde-classroom-samples.d06.slide-p30",
+        "fde-classroom-samples.d06.slide-p31",
+        "fde-classroom-samples.d06.slide-p32"
+      ],
+      "fileName": "D06-d06-review-课件-1.pdf",
+      "file": "files/D06-d06-review-课件-1.pdf",
+      "sha256": "80b836f788b8dc0dcb84e7dc8c84c0cd80b4faf257601f5051adcb5a606e03b3",
+      "size": 76257,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06.slide-p28",
+          "digest": "bb2924565d02c9ad81b650e088bde3b16bd8b4bac030ab62a261c189feacb000"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p29",
+          "digest": "33263a9d2e58f81ab1fa4e6a0dcf38f1d6bf7fd8778d0c0288927cc0c7ac394c"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p30",
+          "digest": "a0924df63babf31c647f06b5d06b1e8a1270188605906dda7fd443e2af72820d"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p31",
+          "digest": "8123a95ed93ff5dcb9bff1fab106c3834da73e8d886a9d5ecf7820087626e036"
+        },
+        {
+          "id": "fde-classroom-samples.d06.slide-p32",
+          "digest": "b9168b34ffbc516099e8ad348ce0aeb086371f301299fe1ee9e5a8f8b61a0218"
+        }
+      ],
+      "sourceRecipeDigest": "239f9dd9735a6b84bf6d41df15830d866849100e347989f7d870903aa0cef0c0"
+    },
+    {
+      "id": "fde-classroom-samples.d16.initial.slides-1",
+      "day": "D16",
+      "lessonId": "fde-classroom-samples.d16",
+      "nodeId": "fde-classroom-samples.d16.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d16.slide-p01",
+        "fde-classroom-samples.d16.slide-p02",
+        "fde-classroom-samples.d16.slide-p03",
+        "fde-classroom-samples.d16.slide-p04",
+        "fde-classroom-samples.d16.slide-p05",
+        "fde-classroom-samples.d16.slide-p06",
+        "fde-classroom-samples.d16.slide-p07",
+        "fde-classroom-samples.d16.slide-p08",
+        "fde-classroom-samples.d16.slide-p09",
+        "fde-classroom-samples.d16.slide-p10"
+      ],
+      "fileName": "D16-initial-课件-1.pdf",
+      "file": "files/D16-initial-课件-1.pdf",
+      "sha256": "d035a1837ad926cccd0fb5e49e610cb907729a321101a9bf385c961b2b446a80",
+      "size": 102403,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d16.slide-p01",
+          "digest": "999df72315930e436f13f0d1146aedda9b3a679bc94e1944cd03568a112bd950"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p02",
+          "digest": "d828e491a8600c2a715b6141d1f5b9bb92db063727a6bf5798c7822be89c67e6"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p03",
+          "digest": "a7177c969128251f80161c9e24aa531a2b1ea8f1c0337f39748dddc4a5220309"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p04",
+          "digest": "c883cb8c5396c55205e485b8d4e16a7d5c10d8bc948a12ced935752823fbe476"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p05",
+          "digest": "38a1ad12203b182e83cfe6ff562e48ea072294f33bb49da431151cb77dea3713"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p06",
+          "digest": "c8c42e8c1d3a15a8779b98c45696de3868607a403a96ee6f952abab8226e6451"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p07",
+          "digest": "7a94f9fb20cf62591f6eee65e71c3a826cbd01a009aca4d7168d5f54ac5b65fc"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p08",
+          "digest": "1bbe32ade1d782aa4e462d9fad6dad88482371e04786faf8e38bc4374696133b"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p09",
+          "digest": "f830b5aa5f634eb52b54f833bf649328e9ec09ecb3d35e8814fd328fbaed47bb"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p10",
+          "digest": "b2f31072e4e7eaabe8a9b14541ded3831204a5936c268b9b033afc107e99a08c"
+        }
+      ],
+      "sourceRecipeDigest": "9acb5094e00bd657df19e46f2eba69ff4fa235beb776b7817c964caf9d3381e8"
+    },
+    {
+      "id": "fde-classroom-samples.d16.initial.slides-2",
+      "day": "D16",
+      "lessonId": "fde-classroom-samples.d16",
+      "nodeId": "fde-classroom-samples.d16.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d16.slide-p11",
+        "fde-classroom-samples.d16.slide-p12",
+        "fde-classroom-samples.d16.slide-p13",
+        "fde-classroom-samples.d16.slide-p14",
+        "fde-classroom-samples.d16.slide-p15",
+        "fde-classroom-samples.d16.slide-p16",
+        "fde-classroom-samples.d16.slide-p17",
+        "fde-classroom-samples.d16.slide-p18",
+        "fde-classroom-samples.d16.slide-p19",
+        "fde-classroom-samples.d16.slide-p20"
+      ],
+      "fileName": "D16-initial-课件-2.pdf",
+      "file": "files/D16-initial-课件-2.pdf",
+      "sha256": "e001ed025da8d8e0909d0b70bd0798c4c124f8ed7ddeba8ad0d9fca44bd61cda",
+      "size": 109867,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d16.slide-p11",
+          "digest": "4a86f72a2babc052072c3af76ff5e5cf48a5eeac44c6cc447d9d29225d0de62d"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p12",
+          "digest": "ca934f7b8dce9afb6868d3e9677f04f3fa73607564469be4a342d97d576bb0b1"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p13",
+          "digest": "3ce3e19381b7478752e5d0d2113c1f70b7fff94f7f8b2235f2dda64735490959"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p14",
+          "digest": "35288b3edc4858ab09ca3b22854a152377fb5d3e7a4eedf245bf23278df356af"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p15",
+          "digest": "427bd0d98ace328c85cad5434d1ec405a4e49f3af652b4f7aba7a6b3f49babea"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p16",
+          "digest": "3a8e3d61d14e1af471c1422f8c33a3e5b733ceb96d1bf271b2189c39bae2f83e"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p17",
+          "digest": "27795bf192a55da2e1bf8692cef0cb015f7af2cb029cba9cd478de61731d7e23"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p18",
+          "digest": "aa1b910d8ccd23b94474d277a4f36dab0cd5c8c9942f12423f3deb60fdd3d340"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p19",
+          "digest": "db67a8d3b8d933e3c862331f4fd7d95b6286b6901d2e27b96f8a138cb374c3cb"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p20",
+          "digest": "a0ecd5f13a079817c4ab0ce9bbbc180006006f07904784072f5fa3e6bbb35209"
+        }
+      ],
+      "sourceRecipeDigest": "34ccd1b4e216d3cae0c400c0a9f22196cbe9fccc7033b9f0c42ec0aeef54fd95"
+    },
+    {
+      "id": "fde-classroom-samples.d16.initial.slides-3",
+      "day": "D16",
+      "lessonId": "fde-classroom-samples.d16",
+      "nodeId": "fde-classroom-samples.d16.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d16.slide-p21",
+        "fde-classroom-samples.d16.slide-p22",
+        "fde-classroom-samples.d16.slide-p23",
+        "fde-classroom-samples.d16.slide-p24",
+        "fde-classroom-samples.d16.slide-p25",
+        "fde-classroom-samples.d16.slide-p26"
+      ],
+      "fileName": "D16-initial-课件-3.pdf",
+      "file": "files/D16-initial-课件-3.pdf",
+      "sha256": "1c6b0853bef9683c779ae1f4f3372d427dc5e414c69aff3afaacff45d6867995",
+      "size": 88622,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d16.slide-p21",
+          "digest": "0246e855302a63cad668c09078e60698cc2d83fb27d84b1cda0618dcfea8084e"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p22",
+          "digest": "8a602fbfa40ccc119669c9e3f024c528e24762cde0e8d7091c42c8981d96ae51"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p23",
+          "digest": "9a43adee06b625a7c8cb1ea50b0e1d8095a785a02128912c2bc62c777f3db206"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p24",
+          "digest": "6eaa54b001a97c045e9ab5e2e5b4ccc011f3fe3cee626236734c1225519e1790"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p25",
+          "digest": "3494c627b05d67f8d4ba41bab4b86d7e952e84c6fa98b4b48cf2fd7e5adfc7ba"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p26",
+          "digest": "d1835da90aadde534891bfcf8facdc4634749028844baae363e098c4b6b4ebec"
+        }
+      ],
+      "sourceRecipeDigest": "5eb2915604c454c541da3c5396c6f480290bbcae4d05e0249abde17662c11a6f"
+    },
+    {
+      "id": "fde-classroom-samples.d16.initial.guide",
+      "day": "D16",
+      "lessonId": "fde-classroom-samples.d16",
+      "nodeId": "fde-classroom-samples.d16.node",
+      "kind": "guide_pdf",
+      "audience": "learner",
+      "stageKey": null,
+      "blockIds": [
+        "fde-classroom-samples.d16.reader"
+      ],
+      "fileName": "D16-学员指导.pdf",
+      "file": "files/D16-学员指导.pdf",
+      "sha256": "9c49d77b70b0a50abdfc820d90afd693d145780e80ca175ed0e7e39a94a529d0",
+      "size": 107039,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d16.reader",
+          "digest": "edeae8363c446f564c405c60ddbaabf55a5965e34621a56af3d96c2aecf89ec3"
+        }
+      ],
+      "sourceRecipeDigest": "6ee684dbab45fdc28dd6d0bfcbc4c92ce6c2014979e730ecc25c4e814261f252"
+    },
+    {
+      "id": "fde-classroom-samples.d16.d16-review.slides-1",
+      "day": "D16",
+      "lessonId": "fde-classroom-samples.d16",
+      "nodeId": "fde-classroom-samples.d16.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": "d16-review",
+      "blockIds": [
+        "fde-classroom-samples.d16.slide-p27",
+        "fde-classroom-samples.d16.slide-p28",
+        "fde-classroom-samples.d16.slide-p29",
+        "fde-classroom-samples.d16.slide-p30"
+      ],
+      "fileName": "D16-d16-review-课件-1.pdf",
+      "file": "files/D16-d16-review-课件-1.pdf",
+      "sha256": "ee05b94828933a70307c96a7e19eb91e567919e5552475d516e45025f88e8939",
+      "size": 67555,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d16.slide-p27",
+          "digest": "bf27eaf0e75b8f6cf3bcca7e7210a058b3f4a0f7caf6792fb0cf518aa1ed8a62"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p28",
+          "digest": "4d4cb6e6599bd510232a81baa2a66315c1ea978020d268ddc20f808f771ad5c9"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p29",
+          "digest": "3809470cd0e9d0916fced8922ef57f472c889e4495d05d287c4af4feeb0f6bdf"
+        },
+        {
+          "id": "fde-classroom-samples.d16.slide-p30",
+          "digest": "ab0ac0edc30768a0b159e8ce246a9eaa48f99f28c3a28553205762900eb69204"
+        }
+      ],
+      "sourceRecipeDigest": "395658da27850d906a8f3cd77f589ff47a73475ddc0032274abe3cbaf521d612"
+    },
+    {
+      "id": "fde-classroom-samples.d06-x01.d06-r01.slides-1",
+      "day": "D06",
+      "lessonId": "fde-classroom-samples.d06-x01",
+      "nodeId": "fde-classroom-samples.d06-x01.node",
+      "kind": "slides_pdf",
+      "audience": "learner",
+      "stageKey": "d06-r01",
+      "blockIds": [
+        "fde-classroom-samples.d06-x01.reply-slide"
+      ],
+      "fileName": "D06-X01-d06-r01-课件-1.pdf",
+      "file": "files/D06-X01-d06-r01-课件-1.pdf",
+      "sha256": "5933df262f094a20741f41f80cc67074a9243209331648e8d8a9abc4fb489ca3",
+      "size": 56988,
+      "sourceBlocks": [
+        {
+          "id": "fde-classroom-samples.d06-x01.reply-slide",
+          "digest": "a2d7f77938e0bdaa5ec91f49ae17357883f5ee6190c461924f0e5ff23c72a9fa"
+        }
+      ],
+      "sourceRecipeDigest": "b1a701a551f6c1c5334a633149555361a6ff14a06abbff2264c5755a2acccf36"
+    }
+  ]
+}

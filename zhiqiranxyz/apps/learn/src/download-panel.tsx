@@ -14,7 +14,11 @@ export function DownloadPanel({
   const [job, setJob] = useState<PackageStatus | null>(null),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
-    [hidden, setHidden] = useState(false);
+    [hidden, setHidden] = useState(false),
+    [excluded, setExcluded] = useState<string[]>([]);
+  const selected = data.items.filter(
+    (item) => !excluded.includes(item.bindingId),
+  );
   const base = "/api/" + surface + "/packages";
   const href = (item: DownloadItem) =>
     "/api/" +
@@ -26,6 +30,8 @@ export function DownloadPanel({
     "&context=" +
     encodeURIComponent(JSON.stringify(data.context));
   async function act(action: "create" | "refresh" | "cancel") {
+    if (action === "create" && (!selected.length || selected.length > 16))
+      return;
     setBusy(true);
     setError("");
     try {
@@ -44,7 +50,7 @@ export function DownloadPanel({
           ? {
               body: JSON.stringify({
                 requestId: crypto.randomUUID(),
-                inputs: data.items.map(({ assetId, bindingId }) => ({
+                inputs: selected.map(({ assetId, bindingId }) => ({
                   assetId,
                   bindingId,
                 })),
@@ -77,13 +83,31 @@ export function DownloadPanel({
           <ul>
             {data.items.map((item) => (
               <li key={item.bindingId}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={!excluded.includes(item.bindingId)}
+                    onChange={(event) =>
+                      setExcluded((ids) =>
+                        event.target.checked
+                          ? ids.filter((id) => id !== item.bindingId)
+                          : [...ids, item.bindingId],
+                      )
+                    }
+                  />
+                  选择 {item.title}
+                </label>{" "}
                 <a href={href(item)}>{item.title}：下载原文件</a>
               </li>
             ))}
           </ul>
+          <p>
+            已选择 {selected.length} 份，每个 ZIP
+            最多16份；资料较多时分别选取并创建多个包。
+          </p>
           {!!data.items.length && (
             <button
-              disabled={busy || data.items.length > 16}
+              disabled={busy || !selected.length || selected.length > 16}
               onClick={() => void act("create")}
             >
               创建 ZIP 作业

@@ -1,0 +1,1325 @@
+{
+  "result": "PASS_LOCAL_PDF_STRUCTURE_AND_BOUNDS",
+  "sourceRecipeDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+  "pdfFiles": 27,
+  "slidePages": 96,
+  "readingPages": 25,
+  "totalPages": 121,
+  "files": [
+    {
+      "assetId": "fde-classroom-samples.d02.handout",
+      "fileName": "D02-教师讲义.pdf",
+      "sha256": "2d824522f3f123f077604d2e3781a75f8ac64344793b93ab14299e9dfeae7176",
+      "kind": "handout_pdf",
+      "pageCount": 8,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.handout",
+      "fileName": "D06-教师讲义.pdf",
+      "sha256": "ef6f248eef36929428a312cadb39fb9397f6be32201c59aa167362238e318e51",
+      "kind": "handout_pdf",
+      "pageCount": 6,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.handout",
+      "fileName": "D16-教师讲义.pdf",
+      "sha256": "f35cd375bc593908040f2ffc3f4d3f1a322499fc003e8b1af828e740d83350ce",
+      "kind": "handout_pdf",
+      "pageCount": 5,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.initial.slides-1",
+      "fileName": "D02-initial-课件-1.pdf",
+      "sha256": "ed042b8e2e118aaa693f2ea198903e103f2ba234855265f4b941925edd4784da",
+      "kind": "slides_pdf",
+      "pageCount": 10,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.initial.slides-2",
+      "fileName": "D02-initial-课件-2.pdf",
+      "sha256": "02798176e30393fbc6755424e369b3512f67cf3af2f2141081c5f866ad83355f",
+      "kind": "slides_pdf",
+      "pageCount": 10,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.initial.slides-3",
+      "fileName": "D02-initial-课件-3.pdf",
+      "sha256": "f648ab5faff3698d878cd0cddb7a0969980ead3b307d5545f9c4c701ff99fbd4",
+      "kind": "slides_pdf",
+      "pageCount": 6,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.initial.guide",
+      "fileName": "D02-学员指导.pdf",
+      "sha256": "c78622b4731a52c484ccbab2d5bb7c9b7b56b342d246d3ab186f8a1e6ded2bda",
+      "kind": "guide_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.d02-c.slides-1",
+      "fileName": "D02-d02-c-课件-1.pdf",
+      "sha256": "0cc62a75e80728d54f02bbe2742cdb6d661168653300501d282341bbb921a9be",
+      "kind": "slides_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.d02-m04.slides-1",
+      "fileName": "D02-d02-m04-课件-1.pdf",
+      "sha256": "8b9dd7e354588aaa6bbbf07c3f83353dc9bdb80d57dbd0154592952131afaeb1",
+      "kind": "slides_pdf",
+      "pageCount": 2,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d02.d02-review.slides-1",
+      "fileName": "D02-d02-review-课件-1.pdf",
+      "sha256": "a3ef8c470619eb9e84000ea435e7163fb30e1602629a7461be7b5ec64e5916dd",
+      "kind": "slides_pdf",
+      "pageCount": 4,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.initial.slides-1",
+      "fileName": "D06-initial-课件-1.pdf",
+      "sha256": "dfeb2d23284f0b34b3a55842339529ecccf2d21181eae654eef543b609d70bce",
+      "kind": "slides_pdf",
+      "pageCount": 10,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.initial.slides-2",
+      "fileName": "D06-initial-课件-2.pdf",
+      "sha256": "5a84a1a5c799ca7c368c2e7added08228f19c8a32eb7e3d1e4ced5c5616b92d8",
+      "kind": "slides_pdf",
+      "pageCount": 10,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.initial.slides-3",
+      "fileName": "D06-initial-课件-3.pdf",
+      "sha256": "b48c0c637482042e6564bceeaa497f5aad22f2e5f44da4f6f74d71471194b641",
+      "kind": "slides_pdf",
+      "pageCount": 4,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.initial.guide",
+      "fileName": "D06-学员指导.pdf",
+      "sha256": "592fa9c3a03cec67691fed8bb6c5c2dd7586f149170d1c4fa639ab96ab11929b",
+      "kind": "guide_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x01.initial.slides-1",
+      "fileName": "D06-X01-initial-课件-1.pdf",
+      "sha256": "f06fe3282d1bf9fd5b89bf00128adba84a8ef11fe5372442f9a859ee4566fe0b",
+      "kind": "slides_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x01.initial.guide",
+      "fileName": "D06-X01-学员指导.pdf",
+      "sha256": "eb1ffcca599443055fad39c18ff21f4a1b25945070c87f79f27caba3b7362cbf",
+      "kind": "guide_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x02.initial.slides-1",
+      "fileName": "D06-X02-initial-课件-1.pdf",
+      "sha256": "988e246d42b6fc6a8997f5c84431af43024444865de7c83ad32b076102c0248f",
+      "kind": "slides_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x02.initial.guide",
+      "fileName": "D06-X02-学员指导.pdf",
+      "sha256": "2b55388131071579daf38f2481cf7300919b56c1d9d7fa3eb4ef35c9d35da38c",
+      "kind": "guide_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x03.initial.slides-1",
+      "fileName": "D06-X03-initial-课件-1.pdf",
+      "sha256": "e3e0f5ba9c3f63d29b8479e159c1ba4520054102f9a37814e23af11e62c23ef0",
+      "kind": "slides_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x03.initial.guide",
+      "fileName": "D06-X03-学员指导.pdf",
+      "sha256": "2c4c67b2d8664f2fcaa494b96e85dc417b891d84fbef00d49177682bbf73a7de",
+      "kind": "guide_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06.d06-review.slides-1",
+      "fileName": "D06-d06-review-课件-1.pdf",
+      "sha256": "80b836f788b8dc0dcb84e7dc8c84c0cd80b4faf257601f5051adcb5a606e03b3",
+      "kind": "slides_pdf",
+      "pageCount": 5,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.initial.slides-1",
+      "fileName": "D16-initial-课件-1.pdf",
+      "sha256": "d035a1837ad926cccd0fb5e49e610cb907729a321101a9bf385c961b2b446a80",
+      "kind": "slides_pdf",
+      "pageCount": 10,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.initial.slides-2",
+      "fileName": "D16-initial-课件-2.pdf",
+      "sha256": "e001ed025da8d8e0909d0b70bd0798c4c124f8ed7ddeba8ad0d9fca44bd61cda",
+      "kind": "slides_pdf",
+      "pageCount": 10,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.initial.slides-3",
+      "fileName": "D16-initial-课件-3.pdf",
+      "sha256": "1c6b0853bef9683c779ae1f4f3372d427dc5e414c69aff3afaacff45d6867995",
+      "kind": "slides_pdf",
+      "pageCount": 6,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.initial.guide",
+      "fileName": "D16-学员指导.pdf",
+      "sha256": "9c49d77b70b0a50abdfc820d90afd693d145780e80ca175ed0e7e39a94a529d0",
+      "kind": "guide_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d16.d16-review.slides-1",
+      "fileName": "D16-d16-review-课件-1.pdf",
+      "sha256": "ee05b94828933a70307c96a7e19eb91e567919e5552475d516e45025f88e8939",
+      "kind": "slides_pdf",
+      "pageCount": 4,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    },
+    {
+      "assetId": "fde-classroom-samples.d06-x01.d06-r01.slides-1",
+      "fileName": "D06-X01-d06-r01-课件-1.pdf",
+      "sha256": "5933df262f094a20741f41f80cc67074a9243209331648e8d8a9abc4fb489ca3",
+      "kind": "slides_pdf",
+      "pageCount": 1,
+      "bounds": "PASS",
+      "text": "PRESENT"
+    }
+  ],
+  "contacts": [
+    {
+      "file": "slides-01.png",
+      "sha256": "72d1b939250228fd966dc79bf0d285516b298f63be0ed03ef3ce5d51a13ed898",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-1.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 1,
+          "sha256": "ae25645d3c00ef22f2331a6b2c7543a20833486d1ab99980b59ec69db4ebfe5a",
+          "label": "D02-initial-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-2.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 2,
+          "sha256": "8aa8735fd4b55cf4a7cc1d48bc64f98599ad1dcd96cc02cb955179985cbdffae",
+          "label": "D02-initial-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-3.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 3,
+          "sha256": "c3aff41dc8d704f0e0385e9d0663d03452c763506d96553b116a20ded53e5d24",
+          "label": "D02-initial-课件-1.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-4.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 4,
+          "sha256": "a371dee5841f9ec594d266ee7cd704cb95bcf528165c850c44c8ccec99901de1",
+          "label": "D02-initial-课件-1.pdf #4"
+        }
+      ]
+    },
+    {
+      "file": "slides-02.png",
+      "sha256": "8c6dc36349afd13b0c209f2708858105b66c0cc18dd22cd1bfff2a9456244912",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-5.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 5,
+          "sha256": "4856f1047120c083fea6ddb3d3343c32b7276b3d5b5faacc2e9c93f075efad19",
+          "label": "D02-initial-课件-1.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-6.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 6,
+          "sha256": "4bb25526d9fc1c77282db51341ec8e3d193a98561ee7600464f5cac080eaaac2",
+          "label": "D02-initial-课件-1.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-7.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 7,
+          "sha256": "043f67b88b037556066310d5460d07d025976827ad4474023cf0a7c12353639a",
+          "label": "D02-initial-课件-1.pdf #7"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-8.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 8,
+          "sha256": "fc90b7a0f4c63c33a10a9f53a663c4be263f0fea1571e1642111d59a6d2d055f",
+          "label": "D02-initial-课件-1.pdf #8"
+        }
+      ]
+    },
+    {
+      "file": "slides-03.png",
+      "sha256": "ebd87f782e54b181834588c5648de3ab8ca82dff6e978627c43e89960bf080dd",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-9.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 9,
+          "sha256": "da3ee076e248a4721e1b015ebad3babcac152a90cf99e2371148e68bb75c92bc",
+          "label": "D02-initial-课件-1.pdf #9"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-10.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-1",
+          "page": 10,
+          "sha256": "c159b60ab0ad50261ac6ccc3113ee05fb28ab8c33c3f1a6dd4a29a2c3f1b93cf",
+          "label": "D02-initial-课件-1.pdf #10"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-1.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 1,
+          "sha256": "842098c0fcc841c09ed7351a962c9ce41bd096ff55fac4685c14b25a60e17fae",
+          "label": "D02-initial-课件-2.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-2.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 2,
+          "sha256": "41229f87631e305f90526d9ce04f45a940b4a644d8398c06517a3fa26869183a",
+          "label": "D02-initial-课件-2.pdf #2"
+        }
+      ]
+    },
+    {
+      "file": "slides-04.png",
+      "sha256": "9f5a65a7ecc40e9be3d2ca42118f9bb42a89a99f6f65797b6470fa1387ab3c57",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-3.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 3,
+          "sha256": "e58bb6b6713d695b421dd18d2309246027a26d56b8c04d88736bc40bafe48241",
+          "label": "D02-initial-课件-2.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-4.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 4,
+          "sha256": "17330d9f26112579f1ce3f18a010e6427af953f2f8b89e54637f22923e1378d8",
+          "label": "D02-initial-课件-2.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-5.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 5,
+          "sha256": "2410d79cf93c8e57f63acabc1522e6440761f1cb59046757e659848b521b6f47",
+          "label": "D02-initial-课件-2.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-6.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 6,
+          "sha256": "2971070cc310b9276d5cf13bcbcb01f654824ad360efae6e564ae7e881b56a80",
+          "label": "D02-initial-课件-2.pdf #6"
+        }
+      ]
+    },
+    {
+      "file": "slides-05.png",
+      "sha256": "ceb2a06fe576631875fe2b3534e6f26fab83a7994a45d446fc40d04aaccf2edb",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-7.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 7,
+          "sha256": "eaf8a81920bc17daecc1b7b4cf35e6c346e23a5261479f554fc105dc7eb5ef7c",
+          "label": "D02-initial-课件-2.pdf #7"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-8.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 8,
+          "sha256": "57adfd2dc0039b94bc7d7255f922382447f787fe6bdd841f54d6b707cd084162",
+          "label": "D02-initial-课件-2.pdf #8"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-9.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 9,
+          "sha256": "a35e31991ffdb7d37acbf071cb43324399c75fff9c0e1b207dde840b728972b7",
+          "label": "D02-initial-课件-2.pdf #9"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-10.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-2",
+          "page": 10,
+          "sha256": "feb4747466292e0bd35cdadafe0618ddfbe07b2b8405c5980d5e2973336c7fb0",
+          "label": "D02-initial-课件-2.pdf #10"
+        }
+      ]
+    },
+    {
+      "file": "slides-06.png",
+      "sha256": "3b65939fc71b525939ec10fdaa561f98f6f22ab881008f51cda9abbc39ba3b1b",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-1.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-3",
+          "page": 1,
+          "sha256": "c1199d9e527fdcf306ccd65c2f2304e89c80ef08bf781826dbfd08fbc5790a2d",
+          "label": "D02-initial-课件-3.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-2.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-3",
+          "page": 2,
+          "sha256": "1a154f72e1ae30a3a916466a281402054c6f9e7eec8b4dc9f5c78660342059d2",
+          "label": "D02-initial-课件-3.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-3.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-3",
+          "page": 3,
+          "sha256": "1f12766b5b96244a6cd5d7acbb8573255dce813f20e9d5b09af0b7ca58dc6b8f",
+          "label": "D02-initial-课件-3.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-4.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-3",
+          "page": 4,
+          "sha256": "70eff5919d51380a7ac20f768dfe696e50a5d3f30cc6b1e6d18059cb33326457",
+          "label": "D02-initial-课件-3.pdf #4"
+        }
+      ]
+    },
+    {
+      "file": "slides-07.png",
+      "sha256": "3012d5441467e16d55fed951fe9a9be2716300d10e15a54817768fd3ec672b5a",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-5.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-3",
+          "page": 5,
+          "sha256": "b1672cd6a8fccf6d306b7efea3f4fad476b45e2190e48d23d16c3e381c8d6975",
+          "label": "D02-initial-课件-3.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-6.png",
+          "assetId": "fde-classroom-samples.d02.initial.slides-3",
+          "page": 6,
+          "sha256": "c8a32e508cce844beb15e8844e40fefd92986233eefe7ee6fb6512f6bbb72337",
+          "label": "D02-initial-课件-3.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-c.slides-1-pub.3d85ba64e987ab4f09c427c83e564e89e32a4820f6a48159f193a8aeb8b5ef6a-page-1.png",
+          "assetId": "fde-classroom-samples.d02.d02-c.slides-1",
+          "page": 1,
+          "sha256": "30f14fb81da4df045c0855480ad7c07984d036359970b101125248e114f87871",
+          "label": "D02-d02-c-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-m04.slides-1-pub.24c0613357a2e0397949ab430b81cb10654398095ae1ab3694ef06ce1cef1972-page-1.png",
+          "assetId": "fde-classroom-samples.d02.d02-m04.slides-1",
+          "page": 1,
+          "sha256": "22dcd96e02bcfe704ac7d9d56787adc81d8402b51d2f5230b5782b6fbe809cd1",
+          "label": "D02-d02-m04-课件-1.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "slides-08.png",
+      "sha256": "d88492a5c3364312969d0a1d38cdc3f85ed0be255be94d0b7d1d0a981411d5ff",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-m04.slides-1-pub.24c0613357a2e0397949ab430b81cb10654398095ae1ab3694ef06ce1cef1972-page-2.png",
+          "assetId": "fde-classroom-samples.d02.d02-m04.slides-1",
+          "page": 2,
+          "sha256": "4d89556bff214015d358e95b58aec122e1e467118031c703f09fb4d339b41204",
+          "label": "D02-d02-m04-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-1.png",
+          "assetId": "fde-classroom-samples.d02.d02-review.slides-1",
+          "page": 1,
+          "sha256": "bd8d6643302c84cf05648ec99cb81e98d27fd5b352786c25481fbbbf57f2c307",
+          "label": "D02-d02-review-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-2.png",
+          "assetId": "fde-classroom-samples.d02.d02-review.slides-1",
+          "page": 2,
+          "sha256": "39333c1b690102f43e24773297422ffc02062797d448b00ca604e089b5c50061",
+          "label": "D02-d02-review-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-3.png",
+          "assetId": "fde-classroom-samples.d02.d02-review.slides-1",
+          "page": 3,
+          "sha256": "74c76d0ab1450b64bff0f9e7c6e34e061b16634fa23f76460d74fedd93ebae16",
+          "label": "D02-d02-review-课件-1.pdf #3"
+        }
+      ]
+    },
+    {
+      "file": "slides-09.png",
+      "sha256": "220b66644673f50dc12736ab15bc24733b74ee0c7c9dfa68617e2312645f6fbc",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-4.png",
+          "assetId": "fde-classroom-samples.d02.d02-review.slides-1",
+          "page": 4,
+          "sha256": "a8126ed1104f3e430ede36f1d4207ea8c948c6150ee5b2bf7dc8a563f0b8c336",
+          "label": "D02-d02-review-课件-1.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-1.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 1,
+          "sha256": "1b6c541e33a993c554247786e043942330676477a46b269d7fc23b28f2f35b18",
+          "label": "D06-initial-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-2.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 2,
+          "sha256": "8483bde412241c8d010171ff4d725bca4200bfbe91d2bb11c6e5c46ee5a74f0e",
+          "label": "D06-initial-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-3.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 3,
+          "sha256": "37bd741a90375569b9b7555b3b004594c3a558cd3d0650c89e53bab51777c877",
+          "label": "D06-initial-课件-1.pdf #3"
+        }
+      ]
+    },
+    {
+      "file": "slides-10.png",
+      "sha256": "beddabcf4743faec7beb68b60ebcb790e4347cfe05af4977a63939edc5c53df1",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-4.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 4,
+          "sha256": "951c15cccf1abf3f1e9cf78a3e8074a93163108aad545bb69b346dd0eac152f5",
+          "label": "D06-initial-课件-1.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-5.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 5,
+          "sha256": "f5629cff94dc95b799c693b48a317f97f815f12648382fbf6ac638f83da90fdd",
+          "label": "D06-initial-课件-1.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-6.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 6,
+          "sha256": "c71bf775a54206824408049b52e07109509a676c6eced87e288aa3775f91d265",
+          "label": "D06-initial-课件-1.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-7.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 7,
+          "sha256": "bbbd5340fb64e1d27016cd2bcd97f41f7c63afd0e4a00e0a9302f076414c93ac",
+          "label": "D06-initial-课件-1.pdf #7"
+        }
+      ]
+    },
+    {
+      "file": "slides-11.png",
+      "sha256": "32e585eafd2907445b80d130b5770bacd147c40f9fd81dbafcc24fb2ef57c751",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-8.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 8,
+          "sha256": "ef0eb82112bbe698aef965729c89b18bfd75e968a7e268159fb5bedca65d97d1",
+          "label": "D06-initial-课件-1.pdf #8"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-9.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 9,
+          "sha256": "858ec2a70d774f4365894873ea6cddfec148ee05e0f8e03aa4f794a88a83e946",
+          "label": "D06-initial-课件-1.pdf #9"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-10.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-1",
+          "page": 10,
+          "sha256": "bd8ce37c84f36c1638054cb4e7a6d671b528333da15ff36d1c93499b1b77e2c9",
+          "label": "D06-initial-课件-1.pdf #10"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-1.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 1,
+          "sha256": "57dc9d686fa1e6994b5e9a833ee9eb0bdad2bb476c1546cc68c46be661406e1c",
+          "label": "D06-initial-课件-2.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "slides-12.png",
+      "sha256": "288c311664f0fbfa39f74645865fe0bc23ac369e0ae34c2cc95425fc92452ec8",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-2.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 2,
+          "sha256": "514854038f5c470dfc2946763d4c61368aaf381670d09a54c2f093c9caa274d1",
+          "label": "D06-initial-课件-2.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-3.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 3,
+          "sha256": "b502f02a1008992f518559bf64d8e48c8d32ba4813d60e573c073f0cdee686de",
+          "label": "D06-initial-课件-2.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-4.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 4,
+          "sha256": "13111b38cbafcb6e0834fcf5e332b40bcea45de170c514995c0f1146e5d97a13",
+          "label": "D06-initial-课件-2.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-5.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 5,
+          "sha256": "90810ba7dedde6ff1d2cf2dc474c4454476f22cf1b6f1a91f120c7b69caa0849",
+          "label": "D06-initial-课件-2.pdf #5"
+        }
+      ]
+    },
+    {
+      "file": "slides-13.png",
+      "sha256": "1b6c044631794c9df62d13bd3244adb69f94da886d33608591bd830ae0f86b0d",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-6.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 6,
+          "sha256": "27606d9a1eb99623266dc98d6900fa543178dd87fd250c4fc33b6b79613df7b2",
+          "label": "D06-initial-课件-2.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-7.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 7,
+          "sha256": "12dbabf549bccf6091c0459e3b5d1da9d8feb7e5214f1c51be705fb9edbdd374",
+          "label": "D06-initial-课件-2.pdf #7"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-8.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 8,
+          "sha256": "16f4517034173ef73f5f7dc8f4e16ce5ee86f80b9d2207b855bd2e5ab144c8c5",
+          "label": "D06-initial-课件-2.pdf #8"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-9.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 9,
+          "sha256": "c11614727b149ab0b41576e7bde40b7c4ed1636c10721cb14c4db17d072e1471",
+          "label": "D06-initial-课件-2.pdf #9"
+        }
+      ]
+    },
+    {
+      "file": "slides-14.png",
+      "sha256": "393bbf760e34a47a5902f8fcf12227f51a1c2be756df0898a53b27912d1e2911",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-10.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-2",
+          "page": 10,
+          "sha256": "bd81ec79b43a12dc72da69b6d364f682027f3657ba5c6a2f04d10be46ec23f9c",
+          "label": "D06-initial-课件-2.pdf #10"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-1.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-3",
+          "page": 1,
+          "sha256": "6ef3ec913b31a069972d9536ca77d57ecad5124bc2b8014ec3d66ac3b72b2d48",
+          "label": "D06-initial-课件-3.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-2.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-3",
+          "page": 2,
+          "sha256": "a48dd77964330171e7c166770a6fe7939b52e068c8a85bfcbe2d2dc3185c4751",
+          "label": "D06-initial-课件-3.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-3.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-3",
+          "page": 3,
+          "sha256": "0097a9b565200b4d1abf6cf129bd7bb98c2a7f61a55353160efe74074668ae2a",
+          "label": "D06-initial-课件-3.pdf #3"
+        }
+      ]
+    },
+    {
+      "file": "slides-15.png",
+      "sha256": "ec1c179d4be60c5796f7c04718073ce726a335ff01f790600f1544c24063aec6",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-4.png",
+          "assetId": "fde-classroom-samples.d06.initial.slides-3",
+          "page": 4,
+          "sha256": "f49adc35cdd690ef0db0879fa1eedca58d20d08489d067a3e7e327695c0d6713",
+          "label": "D06-initial-课件-3.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x01.initial.slides-1-pub.69a163f8f6b547256aab8a8c22471b9987073c0fc78c22f51b96a5b444b876c7-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x01.initial.slides-1",
+          "page": 1,
+          "sha256": "cb0c1f69207f1dcda8778cc75d6b2acb80c0c2a19701f45ffe1c96a1fcdaf7cf",
+          "label": "D06-X01-initial-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x02.initial.slides-1-pub.dfa0b9486d074dc665146432fa6182d45de47365477ee3d4d87550c0debe9449-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x02.initial.slides-1",
+          "page": 1,
+          "sha256": "5e07a2531eaae2c835c37e280520f404a795298bfa1eb656cdb86bb13d2e6a1a",
+          "label": "D06-X02-initial-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x03.initial.slides-1-pub.bbc53242aaa81543d90c0281fd36e0344d1839b357226b48f6311a9f7f8c5665-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x03.initial.slides-1",
+          "page": 1,
+          "sha256": "87e27af535dd3a25804cb271b602562de31754292b7259afeec28c86b81fd106",
+          "label": "D06-X03-initial-课件-1.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "slides-16.png",
+      "sha256": "bdbc71a2785fbd3de9b94a24f95dad2973ad46b89a0a3f94e65315aec530bcb0",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-1.png",
+          "assetId": "fde-classroom-samples.d06.d06-review.slides-1",
+          "page": 1,
+          "sha256": "b8cd713e058800bee86b732ec6837a0b7f34c2bf520c8c90273bcc11b143d247",
+          "label": "D06-d06-review-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-2.png",
+          "assetId": "fde-classroom-samples.d06.d06-review.slides-1",
+          "page": 2,
+          "sha256": "4eb5762ec2104fb1996e496e14b2bed01e593b4454c001a1ccbc04b72c9a0124",
+          "label": "D06-d06-review-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-3.png",
+          "assetId": "fde-classroom-samples.d06.d06-review.slides-1",
+          "page": 3,
+          "sha256": "378d00d695760e9519478fc9a3b594c81ed1b3903cf8596f6ee94d4169bd1b6a",
+          "label": "D06-d06-review-课件-1.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-4.png",
+          "assetId": "fde-classroom-samples.d06.d06-review.slides-1",
+          "page": 4,
+          "sha256": "0d89330a0d3dff1ec8327f4b66def373c1c3d6adff09b5e385043293f7db487f",
+          "label": "D06-d06-review-课件-1.pdf #4"
+        }
+      ]
+    },
+    {
+      "file": "slides-17.png",
+      "sha256": "0791ebf6b6ed5a20a882a3919598ced2abd4f9c8123ecf9d23fe2baba490b2a5",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-5.png",
+          "assetId": "fde-classroom-samples.d06.d06-review.slides-1",
+          "page": 5,
+          "sha256": "b734214ef15dc655583d4b372d695c5c19a801588bfb75d5363332df4d0c0385",
+          "label": "D06-d06-review-课件-1.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-1.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 1,
+          "sha256": "671c05e498b5dadc416d970536cd7aad3580a00cff3fdd3e816067a4e79e5f3a",
+          "label": "D16-initial-课件-1.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-2.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 2,
+          "sha256": "f48441b5600170b2baaefda9d6b2457794afa9813c1544cb1c6c6a1019588cae",
+          "label": "D16-initial-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-3.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 3,
+          "sha256": "c5949a709d0e665d4d88c2510c9a332fde93f87cae2d7d1a30f85fe6668908e7",
+          "label": "D16-initial-课件-1.pdf #3"
+        }
+      ]
+    },
+    {
+      "file": "slides-18.png",
+      "sha256": "9e5611b930f618f94870d78bfd3d26e1cd3affe40fcd0487d79b0ac3797cfb68",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-4.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 4,
+          "sha256": "8a66c3922668d4eaa949ec64e20590642e436d5464c8582c72aeb1a755b35c14",
+          "label": "D16-initial-课件-1.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-5.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 5,
+          "sha256": "f2142f786e9d776322f5b7cb039c0fe8e4b615f1289adc3c245e83467f16644e",
+          "label": "D16-initial-课件-1.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-6.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 6,
+          "sha256": "e786a4069e8f652cfece100c58fa5549c25622183488fb28002509692e96b5a5",
+          "label": "D16-initial-课件-1.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-7.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 7,
+          "sha256": "cb3e404ed43a5e70be472fbdd627d768c5cacb63b2c65704d00fbc31aa32fef3",
+          "label": "D16-initial-课件-1.pdf #7"
+        }
+      ]
+    },
+    {
+      "file": "slides-19.png",
+      "sha256": "60130e1a12123b977bfe365a4da2eb2128ff6e188d7292bc822c452b28483159",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-8.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 8,
+          "sha256": "26b17d0a2fd09d6a7c756d4775ae76393a320d19e766b6e1e0ad74024c784c49",
+          "label": "D16-initial-课件-1.pdf #8"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-9.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 9,
+          "sha256": "26fd5dbfda9efd3b61072607a2d3a95658fac2dfbba5560f8b6330aefc805dbd",
+          "label": "D16-initial-课件-1.pdf #9"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-10.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-1",
+          "page": 10,
+          "sha256": "e5d95218463ca9b0ddbb818136cb662c54cec9929797f62575908b014845a0b1",
+          "label": "D16-initial-课件-1.pdf #10"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-1.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 1,
+          "sha256": "b230e4bb2bb9e797e1949c157ff6999950728a63cbe937aaca58fcd485973d5f",
+          "label": "D16-initial-课件-2.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "slides-20.png",
+      "sha256": "bd2a42ca64c4a87a5f63e57cb3ff152fe1944066ae57a85df4c85d5a4f54cc2f",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-2.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 2,
+          "sha256": "8064fc97a03d7731ae246eabd77489a625f13bdf4db78882c8ade2f2871bb93b",
+          "label": "D16-initial-课件-2.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-3.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 3,
+          "sha256": "8749119f5223f3a9ef7a03d30e90fc8196480f66f15c92d0d8253f73df7dbbfd",
+          "label": "D16-initial-课件-2.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-4.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 4,
+          "sha256": "b3dd985a0b997a03ea6d2b6ed9b3597d44ee7c6bcab8b249f4ad5e6881a9c1f6",
+          "label": "D16-initial-课件-2.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-5.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 5,
+          "sha256": "e9e35de19cc226fa6ac6d9be9fcc100473125fd3437cbdcf9396998979b71b5d",
+          "label": "D16-initial-课件-2.pdf #5"
+        }
+      ]
+    },
+    {
+      "file": "slides-21.png",
+      "sha256": "cff932fcabc98a51d33dc4d4a9bf89df82259d93d88c919c91a5e9b5be86e758",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-6.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 6,
+          "sha256": "959225b48ca5f06242655f31cf13f36639d8d4291cb9425587b328a13132a5d1",
+          "label": "D16-initial-课件-2.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-7.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 7,
+          "sha256": "4201975664fd0997541f946118670fefc1a2d426c6d61dceef182a6a78f17ed4",
+          "label": "D16-initial-课件-2.pdf #7"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-8.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 8,
+          "sha256": "78a7b1d228a7e38111d7be03cfba35059e89dc18c298fd566a0bb86332c7809d",
+          "label": "D16-initial-课件-2.pdf #8"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-9.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 9,
+          "sha256": "3da6c46ca718cb1a0624567ebd51122fe1cc36a0dcdfebb7e7016599a4b69957",
+          "label": "D16-initial-课件-2.pdf #9"
+        }
+      ]
+    },
+    {
+      "file": "slides-22.png",
+      "sha256": "3c9fed04e7e1770e446b62992010e326772075bd58fcb67304b7f682b3a22994",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-10.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-2",
+          "page": 10,
+          "sha256": "e6fc8bb401f4bbdd214fcc87c082da62e57c5ec8c4201a35b55638d90c813e25",
+          "label": "D16-initial-课件-2.pdf #10"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-1.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-3",
+          "page": 1,
+          "sha256": "8f4e91de45bbdf613fbec4713263a2e31d13f9800521a358c7a450fce7f5de0d",
+          "label": "D16-initial-课件-3.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-2.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-3",
+          "page": 2,
+          "sha256": "a87b1a578cea96ef9cb53a4f40be55c8aac1e62c34818cad22fa5b7e5f507f71",
+          "label": "D16-initial-课件-3.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-3.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-3",
+          "page": 3,
+          "sha256": "cb036beefea6bf40e86b80c73c1a5d664c0731ae5717def11a17f5d0eb94672c",
+          "label": "D16-initial-课件-3.pdf #3"
+        }
+      ]
+    },
+    {
+      "file": "slides-23.png",
+      "sha256": "550c0c465b609a11c07f4926d1ccc5b128158ab047ddce02de3d310f72c43529",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-4.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-3",
+          "page": 4,
+          "sha256": "7f0c93eef5b9c6be3ea5be672385d6b4332d28fc56a5cc243f8b03f59b139eeb",
+          "label": "D16-initial-课件-3.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-5.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-3",
+          "page": 5,
+          "sha256": "91664ad252a4555e0cb8f9221034d5a6280ac8ed759366da95e293bb13372886",
+          "label": "D16-initial-课件-3.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-6.png",
+          "assetId": "fde-classroom-samples.d16.initial.slides-3",
+          "page": 6,
+          "sha256": "40b7b9e2bfa0006e889e8087edb2cf7e07577bdbe17a43052cd0025008f70106",
+          "label": "D16-initial-课件-3.pdf #6"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-1.png",
+          "assetId": "fde-classroom-samples.d16.d16-review.slides-1",
+          "page": 1,
+          "sha256": "0f93f7f19ab7072e231982be26be181d2d9b485044d9876d7b3e81e633acdb97",
+          "label": "D16-d16-review-课件-1.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "slides-24.png",
+      "sha256": "0163492a6256b25e31873e4a603b7a1cb541b866ed4284f6a672b43c37e40030",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-2.png",
+          "assetId": "fde-classroom-samples.d16.d16-review.slides-1",
+          "page": 2,
+          "sha256": "ea23e88eef78f2f00f68b97397cc885a2a5f2e67c0649b352afa23f57afe3bd4",
+          "label": "D16-d16-review-课件-1.pdf #2"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-3.png",
+          "assetId": "fde-classroom-samples.d16.d16-review.slides-1",
+          "page": 3,
+          "sha256": "c23b56da5e42f3c6dd8ff1a3bd3c105887b85d639a26aa23a6d64d1bbf987984",
+          "label": "D16-d16-review-课件-1.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-4.png",
+          "assetId": "fde-classroom-samples.d16.d16-review.slides-1",
+          "page": 4,
+          "sha256": "0b8c9c3406997fa2c55168dff6f87b09742b9064bce153968248317fcb9f6fa5",
+          "label": "D16-d16-review-课件-1.pdf #4"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x01.d06-r01.slides-1-pub.18ac7addbce487b722f0695e03837c619c2f4e04a235d24c09468826a23b9f8b-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x01.d06-r01.slides-1",
+          "page": 1,
+          "sha256": "e6b02c9e403b4ece77f4a87dfaf71b71e89aa56daa245d28c8396595cc2daafc",
+          "label": "D06-X01-d06-r01-课件-1.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "reading-01.png",
+      "sha256": "386e84f6092938015c8ed2febf033617efbfc0188e9da6720311a29f462cd3a3",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-1.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 1,
+          "sha256": "e1e07ee0526dc644926bde4d5a98749588f7c52a4fd27a4174f6a0dc155885bc",
+          "label": "D02-教师讲义.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-2.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 2,
+          "sha256": "dfbc505473c223d683ae5eb05ad610250a56109c36b540f065855e0bb4a16b8b",
+          "label": "D02-教师讲义.pdf #2"
+        }
+      ]
+    },
+    {
+      "file": "reading-02.png",
+      "sha256": "2520e7ac5c277f79c04d722fb9cbba6c8b36aa180cfcc7a8973dd3f2dd8c08ad",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-3.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 3,
+          "sha256": "6204ef954b5484e9f8251bb3db7f744459f002721e0da949f89b91a1d630d942",
+          "label": "D02-教师讲义.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-4.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 4,
+          "sha256": "846d4b5f339e97fcc5abcc612dc949ef7928d23c2825b3101ca3ef95632a0173",
+          "label": "D02-教师讲义.pdf #4"
+        }
+      ]
+    },
+    {
+      "file": "reading-03.png",
+      "sha256": "35f6aa5614cf6235e77a4b503a539f8e10693b8dc61b7a5b8cd9ef65b67533cd",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-5.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 5,
+          "sha256": "3721aca714125f59c48453801eeccfb7573b2c0e4372283f0315522e8b70e05e",
+          "label": "D02-教师讲义.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-6.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 6,
+          "sha256": "607a7da9d94a02627a4d464a1f10b00a24fed57a4b2175943999c9620b591ef4",
+          "label": "D02-教师讲义.pdf #6"
+        }
+      ]
+    },
+    {
+      "file": "reading-04.png",
+      "sha256": "6364f989cea4a17b4f58d4c3a8dd2354638a6eeb4725ad99f628420d32a68a23",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-7.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 7,
+          "sha256": "57ebe7e7c2b62f8e624bbe96370af5e5a31392c7ce82a748ad7e8272ac752d68",
+          "label": "D02-教师讲义.pdf #7"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-8.png",
+          "assetId": "fde-classroom-samples.d02.handout",
+          "page": 8,
+          "sha256": "7bcdac17c386447ce66e3407989a9d5bfaaf2fa3ca7080aed348178be7e5b561",
+          "label": "D02-教师讲义.pdf #8"
+        }
+      ]
+    },
+    {
+      "file": "reading-05.png",
+      "sha256": "dcc0f1dcb89a10da81f05a8e4e63b54d1d400943be6ad5e93fff8c7f88540162",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-1.png",
+          "assetId": "fde-classroom-samples.d06.handout",
+          "page": 1,
+          "sha256": "1ea378c6537a635e0c90278980141782d6cd60ebaf3b3e8eef7e3a69c864be07",
+          "label": "D06-教师讲义.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-2.png",
+          "assetId": "fde-classroom-samples.d06.handout",
+          "page": 2,
+          "sha256": "0b91d48ac5bcc9aad3b7a4d5cf776fca0637e3801a5df7ea7704e69a11d6dce6",
+          "label": "D06-教师讲义.pdf #2"
+        }
+      ]
+    },
+    {
+      "file": "reading-06.png",
+      "sha256": "f847fd25feeb221a01eacc715d2e669c7251f4879ee444a129d08b12314266cc",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-3.png",
+          "assetId": "fde-classroom-samples.d06.handout",
+          "page": 3,
+          "sha256": "6e121a2633af4871e83dba8cd98a585d0af96d3d92fc90535160eb14fe1024e4",
+          "label": "D06-教师讲义.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-4.png",
+          "assetId": "fde-classroom-samples.d06.handout",
+          "page": 4,
+          "sha256": "fd3f11634655f99ca5906873728f4a199e76c741a277ce3fda7c8b179cc4a437",
+          "label": "D06-教师讲义.pdf #4"
+        }
+      ]
+    },
+    {
+      "file": "reading-07.png",
+      "sha256": "8d8d7456cda5f252ef1f11efb17c9484ec926088d18af396711001e14a075536",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-5.png",
+          "assetId": "fde-classroom-samples.d06.handout",
+          "page": 5,
+          "sha256": "6d6585c98aeb96bb105994c66d019b4bea88dc93ca5f4a7b86aad76cfc958648",
+          "label": "D06-教师讲义.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-6.png",
+          "assetId": "fde-classroom-samples.d06.handout",
+          "page": 6,
+          "sha256": "2a310729b28d6598dd48fe86300e92d8d68e421ad0668a71f6f2191d2744d423",
+          "label": "D06-教师讲义.pdf #6"
+        }
+      ]
+    },
+    {
+      "file": "reading-08.png",
+      "sha256": "42dc8799b32e84f396a7531fa1dc3b63eb2ce3189891b356cc5a519733188d6d",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-1.png",
+          "assetId": "fde-classroom-samples.d16.handout",
+          "page": 1,
+          "sha256": "61820466c217d34c38ed4c83ee14eeceaf86ca9ddcd2c23d4a58602501c9f0fc",
+          "label": "D16-教师讲义.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-2.png",
+          "assetId": "fde-classroom-samples.d16.handout",
+          "page": 2,
+          "sha256": "2b6b02210b2665cfd3d32bbf17a761b26163822398003d5436cdaaf9a83f7419",
+          "label": "D16-教师讲义.pdf #2"
+        }
+      ]
+    },
+    {
+      "file": "reading-09.png",
+      "sha256": "ac7cf5fbe58ae98345e0edd9d4bccd4582a2b0145d196163c2a26d4a9fa96f96",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-3.png",
+          "assetId": "fde-classroom-samples.d16.handout",
+          "page": 3,
+          "sha256": "c5e3430ee6d1b941130e7c6648c81aaf7582ec1337c02eabdf855d64f10aff35",
+          "label": "D16-教师讲义.pdf #3"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-4.png",
+          "assetId": "fde-classroom-samples.d16.handout",
+          "page": 4,
+          "sha256": "10a692068137719b32b19a1d5cd53f9dcf895f9ee2bb56cbbdbf3cce18f4705d",
+          "label": "D16-教师讲义.pdf #4"
+        }
+      ]
+    },
+    {
+      "file": "reading-10.png",
+      "sha256": "618a257bd118068177ec43e2a1393d08825f1073e8263bcfcbad050fee9d8acd",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-5.png",
+          "assetId": "fde-classroom-samples.d16.handout",
+          "page": 5,
+          "sha256": "826c35cff5f9c07d5a660c5ebb263706acdbb03d9b77f982a768cd0393322f49",
+          "label": "D16-教师讲义.pdf #5"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d02.initial.guide-pub.50d9241e1e2e8f1aa0079431fd83532eac43ecf4605c6a38e7e0d61eeb0842cf-page-1.png",
+          "assetId": "fde-classroom-samples.d02.initial.guide",
+          "page": 1,
+          "sha256": "5dc3b00092c266f569917af96aef0900197bf0067a7f8c0e2827159c20034d5a",
+          "label": "D02-学员指导.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "reading-11.png",
+      "sha256": "3207ff992d23eb615be22bafc4e8d65ffbe618ca5e2f8e1776bd7bea66f5b1f7",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06.initial.guide-pub.b3b8b7ace3e91589697d67f46d409180a244f2a0749ad8162eb0bef7423a733b-page-1.png",
+          "assetId": "fde-classroom-samples.d06.initial.guide",
+          "page": 1,
+          "sha256": "00e88541aa189d95606c64d7523545f72e48813421825c57eb570b7358a14dd7",
+          "label": "D06-学员指导.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x01.initial.guide-pub.b93600d984c3aa1921063e8879284472f283222b7bfa7d28841e3f7cfeacdfcd-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x01.initial.guide",
+          "page": 1,
+          "sha256": "012dc2ad2b6f797401df928f1ef688257011cfc7495817c7b9958379cdd44d18",
+          "label": "D06-X01-学员指导.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "reading-12.png",
+      "sha256": "44c52dfcf0f9f33d22b50dd44fbda8d96885bdbc3046deb6ee54d393d5ed5550",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x02.initial.guide-pub.5c97841b50f2ada8f2bf24de4ac75770acce80aa2087d83423d24a554b5e2474-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x02.initial.guide",
+          "page": 1,
+          "sha256": "58b97def101832c0cddadff531368bbe89bf5a70b8c25668ad93715277e2abee",
+          "label": "D06-X02-学员指导.pdf #1"
+        },
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d06-x03.initial.guide-pub.582ff409a149a51865652df47727975cf1adb584b1c7e21b156f6dfe9b9ec693-page-1.png",
+          "assetId": "fde-classroom-samples.d06-x03.initial.guide",
+          "page": 1,
+          "sha256": "63e7865927f450bfd46ca794ac65f4b1a9631571cf19383b004dada2bf81602b",
+          "label": "D06-X03-学员指导.pdf #1"
+        }
+      ]
+    },
+    {
+      "file": "reading-13.png",
+      "sha256": "4d7baad07dcdb47adab282b0191d278ad7a0cce48d24093d1b9918b718eeb43c",
+      "pages": [
+        {
+          "file": ".artifacts/f0703/native/fde-classroom-samples.d16.initial.guide-pub.f8e43169af424b2c05078b517149bdf61a790a2a40bf263557bb423834307db3-page-1.png",
+          "assetId": "fde-classroom-samples.d16.initial.guide",
+          "page": 1,
+          "sha256": "03c67163c7c335ef299ca8575b366697220f5b971f05985616ff56f5945d8e69",
+          "label": "D16-学员指导.pdf #1"
+        }
+      ]
+    }
+  ],
+  "humanTeaching": "NOT_RUN"
+}

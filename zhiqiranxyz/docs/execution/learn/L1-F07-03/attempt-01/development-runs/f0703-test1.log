@@ -1,0 +1,34 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓  ui  tests/ui/teaching-package.test.tsx (1 test) 75ms
+ ❯  server  tests/teaching-publication.test.ts (6 tests | 6 skipped) 651ms
+   ↓ F0703-PAGES all 95 source pages become real 16:9 slides with private oral notes, 420 minutes per day and a separate R01
+   ↓ F0703-FILES actual PDFs, separate learner/teacher inventories, registered current source dependencies and independent use approvals
+   ↓ F0703-REHEARSE six sessions deliberately opened in order, V0/M04 and inquiry/R01 gated, all actual role files and ten background ZIPs verified
+   ↓ F0703-PRIVATE learner and projection never acquire original teacher manuscript/notes/PDF even with known IDs and teacher binding
+   ↓ F0703-FREEZE freezes 14 real-tool/independent/trial cases with source hashes and no invented execution, operators, receipts or Gate pass
+   ↓ F0703-DEPENDENCY stale source manuscripts cannot publish old generated files or reuse current approvals
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   server  tests/teaching-publication.test.ts [ tests/teaching-publication.test.ts ]
+Error: ENOENT: no such file or directory, realpath '/Users/anray/Documents/project/zhiqiran/content/private/fde-samples'
+ ❯ readSourceBundle src/server/source-import.server.ts:29:16
+     27| }
+     28| export async function readSourceBundle(directory = defaults()) {
+     29|   const root = await realpath(directory);
+       |                ^
+     30|   const manifestPath = path.join(root, "manifest.json");
+     31|   if (
+ ❯ Module.importSourceBundle src/server/source-import.server.ts:196:18
+ ❯ setupEdition scripts/sample-edition-fixture.mjs:44:15
+ ❯ tests/teaching-publication.test.ts:25:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 passed | 6 skipped (7)
+   Start at  12:18:50
+   Duration  900ms (transform 119ms, setup 28ms, import 228ms, tests 726ms, environment 403ms)

@@ -1,0 +1,139 @@
+JSON report written to /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www/.artifacts/f0301/vitest.json
+vite v8.0.16 building client environment for production...
+transforming...
+[@tanstack/devtools-vite] Removed devtools code from: /src/routes/__root.tsx
+
+✓ 2090 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/styles-tnAIpFTv.css                     8.24 kB │ gzip:   2.32 kB
+.output/public/assets/status-badge-DfCj4Z5t.js                0.19 kB │ gzip:   0.16 kB
+.output/public/assets/courses-DO6LTcUa.js                     0.26 kB │ gzip:   0.19 kB
+.output/public/assets/previews._publicItemId-Dc1hQMVl.js      0.27 kB │ gzip:   0.21 kB
+.output/public/assets/site-shell-Bj9TNVng.js                  0.29 kB │ gzip:   0.20 kB
+.output/public/assets/section-card-DYdWv_fb.js                0.34 kB │ gzip:   0.20 kB
+.output/public/assets/shield-alert-DfJ2UrrD.js                0.35 kB │ gzip:   0.25 kB
+.output/public/assets/sparkles-B_qLGw8z.js                    0.49 kB │ gzip:   0.28 kB
+.output/public/assets/access-panel-DhKBGLR1.js                0.79 kB │ gzip:   0.44 kB
+.output/public/assets/workspace.overview-DgcfSqe9.js          1.07 kB │ gzip:   0.66 kB
+.output/public/assets/courses-page-BbZZibN-.js                1.14 kB │ gzip:   0.59 kB
+.output/public/assets/auth.frontchannel-logout--tebJyoa.js    1.27 kB │ gzip:   0.83 kB
+.output/public/assets/workspace.admin-DsTkIUH2.js             1.29 kB │ gzip:   0.75 kB
+.output/public/assets/workspace.index-Doq5KhZw.js             1.32 kB │ gzip:   0.67 kB
+.output/public/assets/action-button-CDgV58RJ.js               1.64 kB │ gzip:   0.85 kB
+.output/public/assets/workspace-i3sEf0ot.js                   1.77 kB │ gzip:   0.91 kB
+.output/public/assets/site-header-DfnrMeH-.js                 3.22 kB │ gzip:   1.37 kB
+.output/public/assets/routes-CVYuWHgK.js                      4.88 kB │ gzip:   2.31 kB
+.output/public/assets/skills-92dndZy4.js                      7.91 kB │ gzip:   3.35 kB
+.output/public/assets/demo-session-oz2DiymE.js                9.26 kB │ gzip:   3.61 kB
+.output/public/assets/src-DtCBGLi0.js                        62.75 kB │ gzip:  17.40 kB
+.output/public/assets/index-C9bvLvlW.js                     502.36 kB │ gzip: 156.33 kB
+
+✓ built in 299ms
+vite v8.0.16 building ssr environment for production...
+transforming...
+[@tanstack/devtools-vite] Removed devtools code from: /src/routes/__root.tsx
+
+✓ 417 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/styles-tnAIpFTv.css                       8.24 kB │ gzip:  2.32 kB
+node_modules/.nitro/vite/services/ssr/assets/status-badge-xCEXgh7Q.js                  0.28 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/start-D5Qwq5j9.js                         0.29 kB │ gzip:  0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-DvHH38XD.js         0.32 kB │ gzip:  0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/courses-cdat98Ws.js                       0.44 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/site-shell-h09lr0kI.js                    0.47 kB │ gzip:  0.28 kB
+node_modules/.nitro/vite/services/ssr/assets/previews._publicItemId-Cm06Yq0V.js        0.47 kB │ gzip:  0.29 kB
+node_modules/.nitro/vite/services/ssr/assets/section-card-9HB6FLF4.js                  0.53 kB │ gzip:  0.26 kB
+node_modules/.nitro/vite/services/ssr/assets/previews._publicItemId-CmVXp1G8.js        0.61 kB │ gzip:  0.35 kB
+node_modules/.nitro/vite/services/ssr/assets/action-button-6bFCQiBn.js                 0.79 kB │ gzip:  0.36 kB
+node_modules/.nitro/vite/services/ssr/assets/runtime-env-DwHO501M.js                   1.18 kB │ gzip:  0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/permissions-wivafVqL.js                   1.25 kB │ gzip:  0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/access-panel-DmziD9Br.js                  1.29 kB │ gzip:  0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/demo-session-DEyc4xJA.js                  1.48 kB │ gzip:  0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/courses-page-CTcSdLES.js                  1.68 kB │ gzip:  0.71 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-queries-BKOYcgGs.js                  1.70 kB │ gzip:  0.80 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace.overview-CDoC5D2p.js            1.92 kB │ gzip:  0.89 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace.admin-DFdQ6J7x.js               2.00 kB │ gzip:  0.98 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace.index-Dy-t1YEF.js               2.13 kB │ gzip:  0.88 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-BsxxUnm-.js                     2.24 kB │ gzip:  0.90 kB
+node_modules/.nitro/vite/services/ssr/assets/auth.frontchannel-logout-CyGuUote.js      2.26 kB │ gzip:  1.14 kB
+node_modules/.nitro/vite/services/ssr/assets/catalog-B9xA98wL.js                       2.45 kB │ gzip:  1.09 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DiulkKg-.js    3.30 kB │ gzip:  0.80 kB
+node_modules/.nitro/vite/services/ssr/assets/site-header-B1Tnf_CL.js                   4.79 kB │ gzip:  1.55 kB
+node_modules/.nitro/vite/services/ssr/assets/app-store-W010mKVz.js                     6.04 kB │ gzip:  2.39 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-CgczvU1N.js                        6.23 kB │ gzip:  2.25 kB
+node_modules/.nitro/vite/services/ssr/assets/skills-ireqpyjw.js                       12.47 kB │ gzip:  3.95 kB
+node_modules/.nitro/vite/services/ssr/assets/src-CZaLbp_g.js                         122.34 kB │ gzip: 25.18 kB
+node_modules/.nitro/vite/services/ssr/index.js                                       180.09 kB │ gzip: 44.92 kB
+node_modules/.nitro/vite/services/ssr/assets/router-C4ZkDA4L.js                      398.61 kB │ gzip: 87.84 kB
+
+✓ built in 142ms
+
+[nitro] ◐ Building [Nitro] (preset: node-server, compatibility: 2026-10-29)
+[nitro] ✔ Generated public .output/public
+vite v8.0.16 building nitro environment for production...
+transforming...✓ 1828 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/start-D5Qwq5j9.mjs                       0.14 kB │ gzip:   0.13 kB
+.output/server/_ssr/empty-plugin-adapters-DvHH38XD.mjs       0.23 kB │ gzip:   0.16 kB
+.output/server/_ssr/status-badge-xCEXgh7Q.mjs                0.43 kB │ gzip:   0.29 kB
+.output/server/_ssr/courses-cdat98Ws.mjs                     0.61 kB │ gzip:   0.33 kB
+.output/server/_ssr/previews._publicItemId-Cm06Yq0V.mjs      0.64 kB │ gzip:   0.35 kB
+.output/server/_ssr/previews._publicItemId-CmVXp1G8.mjs      0.67 kB │ gzip:   0.39 kB
+.output/server/_ssr/site-shell-h09lr0kI.mjs                  0.69 kB │ gzip:   0.35 kB
+.output/server/_ssr/section-card-9HB6FLF4.mjs                0.75 kB │ gzip:   0.34 kB
+.output/server/_ssr/action-button-6bFCQiBn.mjs               0.96 kB │ gzip:   0.44 kB
+.output/server/_ssr/runtime-env-DwHO501M.mjs                 1.22 kB │ gzip:   0.54 kB
+.output/server/_chunks/ssr-renderer.mjs                      1.27 kB │ gzip:   0.61 kB
+.output/server/_ssr/permissions-wivafVqL.mjs                 1.29 kB │ gzip:   0.50 kB
+.output/server/_ssr/auth-queries-BKOYcgGs.mjs                1.47 kB │ gzip:   0.72 kB
+.output/server/_runtime.mjs                                  1.51 kB │ gzip:   0.71 kB
+.output/server/_ssr/demo-session-DEyc4xJA.mjs                1.52 kB │ gzip:   0.65 kB
+.output/server/_ssr/access-panel-DmziD9Br.mjs                1.66 kB │ gzip:   0.64 kB
+.output/server/_libs/zustand.mjs                             2.13 kB │ gzip:   0.77 kB
+.output/server/_libs/ufo.mjs                                 2.19 kB │ gzip:   0.71 kB
+.output/server/_ssr/workspace.overview-CDoC5D2p.mjs          2.19 kB │ gzip:   0.94 kB
+.output/server/_ssr/courses-page-CTcSdLES.mjs                2.21 kB │ gzip:   0.80 kB
+.output/server/_ssr/workspace.admin-DFdQ6J7x.mjs             2.28 kB │ gzip:   1.03 kB
+.output/server/_ssr/catalog-B9xA98wL.mjs                     2.42 kB │ gzip:   1.11 kB
+.output/server/_ssr/auth.frontchannel-logout-CyGuUote.mjs    2.48 kB │ gzip:   1.23 kB
+.output/server/_ssr/workspace.index-Dy-t1YEF.mjs             2.48 kB │ gzip:   0.93 kB
+.output/server/_ssr/workspace-BsxxUnm-.mjs                   2.55 kB │ gzip:   0.93 kB
+.output/server/_tanstack-start-manifest_v-DiulkKg-.mjs       3.36 kB │ gzip:   0.84 kB
+.output/server/_libs/h3-rules.mjs                            4.39 kB │ gzip:   1.45 kB
+.output/server/_ssr/site-header-B1Tnf_CL.mjs                 5.58 kB │ gzip:   1.61 kB
+.output/server/_ssr/app-store-W010mKVz.mjs                   5.71 kB │ gzip:   2.29 kB
+.output/server/_ssr/routes-CgczvU1N.mjs                      7.31 kB │ gzip:   2.32 kB
+.output/server/_libs/lucide-react.mjs                        9.43 kB │ gzip:   2.31 kB
+.output/server/_libs/tanstack__history.mjs                  10.71 kB │ gzip:   3.13 kB
+.output/server/_ssr/skills-ireqpyjw.mjs                     13.82 kB │ gzip:   4.05 kB
+.output/server/index.mjs                                    14.68 kB │ gzip:   4.45 kB
+.output/server/_libs/h3+rou3+srvx.mjs                       48.12 kB │ gzip:  12.96 kB
+.output/server/_ssr/src-CZaLbp_g.mjs                       120.39 kB │ gzip:  24.88 kB
+.output/server/_ssr/ssr.mjs                                172.83 kB │ gzip:  44.07 kB
+.output/server/_ssr/router-C4ZkDA4L.mjs                    386.14 kB │ gzip:  86.66 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs      689.00 kB │ gzip: 143.89 kB
+
+✓ built in 158ms
+ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+{"result":"PASS_WWW_F_CONTROLLED","testCount":21,"http":"3 public SSR, private ID 404, hydration and bundle sentinel scan","realCloudCalls":0}
+
+new URL("../../../../..", import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+
+new URL("../../../../../..", import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.
+[plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www/src/core/skill/server.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:url" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www/src/core/skill/server.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/www/src/core/skill/server.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:perf_hooks" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/skill-runtime/runtime.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:fs" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/skill-runtime/bundle-loader.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/skill-runtime/bundle-loader.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:crypto" has been externalized for browser compatibility, imported by "/Users/anray/Documents/project/zhiqiran/zhiqiran-shared/packages/utils/request-id.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

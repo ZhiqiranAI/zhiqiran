@@ -168,4 +168,12 @@ HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许1
 
 原件PDF/Word必须走当前用途的真实PNG审批，候选的普通素材审批不能替代。先建立无必需文件的关闭课次试用快照以审阅原件，再将已批准输入设为必需并独立发布，之后才创建/开放课次；中途输入许可不足时实训执行提示被阻断。ZIP保留逐件摘要、用途、来源版本及 LOCAL_CONTROLLED_ONLY/UNKNOWN_RELEASE_RIGHTS 声明；已下载离线字节无法远程收回。
 
-本地受控课程同时要求 fixture 模式及库所有者单独开启的准入标志。015默认关闭，Web/Worker无权修改；real读、管理预览、原件和正式候选都拒绝。这里只允许本任务的本地受控验证，不授予生产、平台公开发布或转发权。正式验收入口：`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F07-02`；F07整包/03 runner仍拒绝提前通过。
+本地受控课程同时要求 fixture 模式及库所有者单独开启的准入标志。015默认关闭，Web/Worker无权修改；real读、管理预览、原件和正式候选都拒绝。这里只允许本任务的本地受控验证，不授予生产、平台公开发布或转发权。正式验收入口：`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F07-02`；该历史轮次尚未登记F07整包/03；当前注册状态见下方03记录。
+
+## L1-F07-03 实际发布物与教学演练
+
+[03及整包证据](../../docs/execution/learn/L1-F07-03/attempt-01/review.md)和[教材索引](./publication-index.md)。95来源页及独立R01形成96页16:9投屏、27份实际PDF（18课件/3教师讲义/6学员指导，共121页）及9份角色清单；62资源/93用途绑定/41原格式用途审批。六课次逐次开启/关闭，合成保存/核对后显式发M04/R01；复盘页另发，D16十原件保留。
+
+从仓库根依次运行 `node zhiqiranxyz/apps/learn/scripts/run.mjs build`、`node zhiqiranxyz/apps/learn/scripts/build-sample-publication.mjs`，再显式 `node zhiqiranxyz/apps/learn/scripts/setup-sample-publication.mjs`。setup只在新专用 `.artifacts/fde-publication-workspace` 本地库创建内容和合成身份，初始六课次关闭，不覆盖已有库。以 `LEARN_FIXTURE_DIRECTORY` 指定该目录启动已有fixture Web；本地学习账号为教师、另一合成账号为学员，教师手动选择课次/发放；不要与旧02工作目录混用。实际9清单写 `.artifacts/publication-cli/file-lists`，清单包含可验证SHA/角色/环节。
+
+`node zhiqiranxyz/apps/learn/scripts/freeze-teaching-checklist.mjs` 固定14项P定义与62文件SHA，结果FROZEN_DEFINITION_ONLY、执行NOT_RUN。`verify.mjs F --task L1-F07-03`及`--task L1-F07`已实际通过：learn288、52组HTTP/浏览器、www21及构建。新集成权限校验明确使用30秒测试预算；不以测试预算宣称接口时延满足SLA。前置权限、离线包与撤权回归包含在本轮中，真实工具/独立复做/试讲和目标设备仍需P真实执行。

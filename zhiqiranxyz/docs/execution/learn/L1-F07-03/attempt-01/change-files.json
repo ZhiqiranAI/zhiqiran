@@ -1,0 +1,2728 @@
+{
+  "result": "TASK_CHANGE_INVENTORY",
+  "files": [
+    {
+      "file": "zhiqiranxyz/README.md",
+      "size": 2405,
+      "sha256": "5ba0eb8a028330229e80c9b523abb7840aec9a678d236064a527ef15d408fd29"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/README.md",
+      "size": 32963,
+      "sha256": "c759e8d4daf1f1bbc065765360ff4d715dc40b01c2f4600321df8832f7cba934"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-d02-c-课件-1.pdf",
+      "size": 35289,
+      "sha256": "0cc62a75e80728d54f02bbe2742cdb6d661168653300501d282341bbb921a9be"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-d02-m04-课件-1.pdf",
+      "size": 41508,
+      "sha256": "8b9dd7e354588aaa6bbbf07c3f83353dc9bdb80d57dbd0154592952131afaeb1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-d02-review-课件-1.pdf",
+      "size": 60606,
+      "sha256": "a3ef8c470619eb9e84000ea435e7163fb30e1602629a7461be7b5ec64e5916dd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-initial-课件-1.pdf",
+      "size": 102810,
+      "sha256": "ed042b8e2e118aaa693f2ea198903e103f2ba234855265f4b941925edd4784da"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-initial-课件-2.pdf",
+      "size": 102568,
+      "sha256": "02798176e30393fbc6755424e369b3512f67cf3af2f2141081c5f866ad83355f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-initial-课件-3.pdf",
+      "size": 68094,
+      "sha256": "f648ab5faff3698d878cd0cddb7a0969980ead3b307d5545f9c4c701ff99fbd4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-学员指导.pdf",
+      "size": 102272,
+      "sha256": "c78622b4731a52c484ccbab2d5bb7c9b7b56b342d246d3ab186f8a1e6ded2bda"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-教师讲义.pdf",
+      "size": 298927,
+      "sha256": "2d824522f3f123f077604d2e3781a75f8ac64344793b93ab14299e9dfeae7176"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X01-d06-r01-课件-1.pdf",
+      "size": 56988,
+      "sha256": "5933df262f094a20741f41f80cc67074a9243209331648e8d8a9abc4fb489ca3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X01-initial-课件-1.pdf",
+      "size": 38365,
+      "sha256": "f06fe3282d1bf9fd5b89bf00128adba84a8ef11fe5372442f9a859ee4566fe0b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X01-学员指导.pdf",
+      "size": 76248,
+      "sha256": "eb1ffcca599443055fad39c18ff21f4a1b25945070c87f79f27caba3b7362cbf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X02-initial-课件-1.pdf",
+      "size": 34924,
+      "sha256": "988e246d42b6fc6a8997f5c84431af43024444865de7c83ad32b076102c0248f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X02-学员指导.pdf",
+      "size": 65377,
+      "sha256": "2b55388131071579daf38f2481cf7300919b56c1d9d7fa3eb4ef35c9d35da38c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X03-initial-课件-1.pdf",
+      "size": 37627,
+      "sha256": "e3e0f5ba9c3f63d29b8479e159c1ba4520054102f9a37814e23af11e62c23ef0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X03-学员指导.pdf",
+      "size": 68126,
+      "sha256": "2c4c67b2d8664f2fcaa494b96e85dc417b891d84fbef00d49177682bbf73a7de"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-d06-review-课件-1.pdf",
+      "size": 76257,
+      "sha256": "80b836f788b8dc0dcb84e7dc8c84c0cd80b4faf257601f5051adcb5a606e03b3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-initial-课件-1.pdf",
+      "size": 115939,
+      "sha256": "dfeb2d23284f0b34b3a55842339529ecccf2d21181eae654eef543b609d70bce"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-initial-课件-2.pdf",
+      "size": 102630,
+      "sha256": "5a84a1a5c799ca7c368c2e7added08228f19c8a32eb7e3d1e4ced5c5616b92d8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-initial-课件-3.pdf",
+      "size": 75038,
+      "sha256": "b48c0c637482042e6564bceeaa497f5aad22f2e5f44da4f6f74d71471194b641"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-学员指导.pdf",
+      "size": 71939,
+      "sha256": "592fa9c3a03cec67691fed8bb6c5c2dd7586f149170d1c4fa639ab96ab11929b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-教师讲义.pdf",
+      "size": 268384,
+      "sha256": "ef6f248eef36929428a312cadb39fb9397f6be32201c59aa167362238e318e51"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-d16-review-课件-1.pdf",
+      "size": 67555,
+      "sha256": "ee05b94828933a70307c96a7e19eb91e567919e5552475d516e45025f88e8939"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-initial-课件-1.pdf",
+      "size": 102403,
+      "sha256": "d035a1837ad926cccd0fb5e49e610cb907729a321101a9bf385c961b2b446a80"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-initial-课件-2.pdf",
+      "size": 109867,
+      "sha256": "e001ed025da8d8e0909d0b70bd0798c4c124f8ed7ddeba8ad0d9fca44bd61cda"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-initial-课件-3.pdf",
+      "size": 88622,
+      "sha256": "1c6b0853bef9683c779ae1f4f3372d427dc5e414c69aff3afaacff45d6867995"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-学员指导.pdf",
+      "size": 107039,
+      "sha256": "9c49d77b70b0a50abdfc820d90afd693d145780e80ca175ed0e7e39a94a529d0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-教师讲义.pdf",
+      "size": 263475,
+      "sha256": "f35cd375bc593908040f2ffc3f4d3f1a322499fc003e8b1af828e740d83350ce"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/generated.json",
+      "size": 39238,
+      "sha256": "44717152d960f1a60a269f5e5cf4c8fccf10525343caec825c134f307c121c5e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P01-上屏.md",
+      "size": 81,
+      "sha256": "639ec311917f46be679abeb963c7c7b05669e42abe68774773255884c7b57187"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P01-教师备注.md",
+      "size": 548,
+      "sha256": "76a87dfb727d79623e2441c06f9e465e25cd0d2acaad2309db7f4e46d430e418"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P02-上屏.md",
+      "size": 122,
+      "sha256": "732eb25eb8cc6cb96f920639bd72973781c7e33534330b04ec0ee125a6016648"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P02-教师备注.md",
+      "size": 491,
+      "sha256": "2244ef7abeaec120ba51b45a59285a9fac3f0fdfdf1439912be62bfc65a39ec3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P03-上屏.md",
+      "size": 114,
+      "sha256": "340947b5e18c8e6aadf9d81a944f3202139a5b071bcec049317e3e144fd7f788"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P03-教师备注.md",
+      "size": 514,
+      "sha256": "eec7908070ba6c7d9b8b313b6f54562db2bdab67baa727462b3a525894da98b7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P04-上屏.md",
+      "size": 87,
+      "sha256": "73d5d8017950a8c2ef6053a8fba44ca7ec484c29ee1198a18b3437826c80d101"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P04-教师备注.md",
+      "size": 424,
+      "sha256": "b1d0fda8ea8c8bf646788b15aeca8efa1c58aeef02f1f3ddd79133b760e9aeb3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P05-上屏.md",
+      "size": 99,
+      "sha256": "61556d6b2fc654767d7ad6130635a5f9611b689edc39711389f6cd0310fa5b4f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P05-教师备注.md",
+      "size": 424,
+      "sha256": "942b3089705daefe666d5e622a14e408d861f5819d126e4c9980cf359ec519a9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P06-上屏.md",
+      "size": 66,
+      "sha256": "e37625fff201f702cf2352b39509901fe474f0eae28af87c01443cdcd9055dcd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P06-教师备注.md",
+      "size": 406,
+      "sha256": "5ec7a6f1884651e0ad42b50e4db7299f25efa6be016cf710b87e998feb413491"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P07-上屏.md",
+      "size": 111,
+      "sha256": "3d7eff409fbaa87e86f274841127d10701e089bc13a8f6ad5e8c0d9a6b272ec6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P07-教师备注.md",
+      "size": 430,
+      "sha256": "d313f4a018ad1c2cea7bc77f04d3532f94d89173c0cff05cf586bab1ccf08f74"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P08-上屏.md",
+      "size": 120,
+      "sha256": "7699a70c46ff8e5e1f97eab357d40dba0cdf1fabe8738f853c0a1b14ffb5afb5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P08-教师备注.md",
+      "size": 503,
+      "sha256": "484b01c9ffc90600ac0660c19825a3fa26a2707a09d379f6948741800b1df7aa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P09-上屏.md",
+      "size": 81,
+      "sha256": "2ef830eea8033f1307920b23d1e78130a0150920d52e4cf8dc342c0571b87669"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P09-教师备注.md",
+      "size": 426,
+      "sha256": "5997d0cd7ba922e179cebc01814acef328ed278ed623cfac13c63130efb8ae3c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P10-上屏.md",
+      "size": 75,
+      "sha256": "a17e645585096d4867607c9d6dbd051a1f32111f2a528639fd51c03e8d21491a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P10-教师备注.md",
+      "size": 419,
+      "sha256": "8c7611b9dcfbb0ff3f87f69f8e998f47f1f19be668633e6bac37acb69692d6ae"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P11-上屏.md",
+      "size": 106,
+      "sha256": "64acba918aba1e2d7265206164331982060efd596a132e115b4a012a01bcfef0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P11-教师备注.md",
+      "size": 423,
+      "sha256": "7d0f294979b619308d2f488859f7c9fd14f0e0dce4bdca9621fbb6d40be83cbc"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P12-上屏.md",
+      "size": 124,
+      "sha256": "68a5c713624de654403a37248a60a697d948a337905f781176ad69a76966e605"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P12-教师备注.md",
+      "size": 436,
+      "sha256": "bf1d7e5787fcf0072b50c9b90b895150cae7a2bbe8349109735c0d729bb1509a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P13-上屏.md",
+      "size": 117,
+      "sha256": "43887c9a895ebeb8653ce2dcf53d5807717d5feb975e6e3a64592d125a91ec13"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P13-教师备注.md",
+      "size": 456,
+      "sha256": "26e7fdda6356e488cc5fe70356ce3f053a54c035779918f4f16018b1d47d1eb8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P14-上屏.md",
+      "size": 96,
+      "sha256": "16e96e6e2f581c0cbfc1875a8b32b19aa9d4f9e77b21afe532359296acf2438b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P14-教师备注.md",
+      "size": 391,
+      "sha256": "779ea3a2fbe45f59583b1e0454f66ab010d349c178f6be31209b151c9294cf0b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P15-上屏.md",
+      "size": 75,
+      "sha256": "73ecfa550c932303fbe3be82542f5b644e2d9bb552bd3082b5167c39a1a38174"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P15-教师备注.md",
+      "size": 485,
+      "sha256": "56fffd278683fab428d0b032bb202b031095a70d2cfb42e59363bee3bdbe64de"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P16-上屏.md",
+      "size": 120,
+      "sha256": "20a387ff538a2490b777e37fe881978f29fecb8a4aec81a7193256abdcdd02e1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P16-教师备注.md",
+      "size": 365,
+      "sha256": "adf87533af713de9d379dc17f473ef5fa0430c74fd697f877d3ca7cbb47128e1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P17-上屏.md",
+      "size": 78,
+      "sha256": "2da9baf1f2a3aa36a5050b8aa3d78bd764f6db97c6c969d237e2ff6abf8e431d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P17-教师备注.md",
+      "size": 362,
+      "sha256": "5ea89b9a5c0789a662435015f16301c9e8ebd66d8800aceba1299fc1a616988b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P18-上屏.md",
+      "size": 36,
+      "sha256": "defaa0198f803c61edc2101a1e6bdb5c320d8185f70a71518606defe03d43216"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P18-教师备注.md",
+      "size": 399,
+      "sha256": "b4ffd0b686eefdc7dab56ad371f190fde8a6ac2a5ac13aee9b93f667c8620ef9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P19-上屏.md",
+      "size": 93,
+      "sha256": "d8304d1e2cce710ab7c4d2c8101041e74dfc2f7470229cf4b7c750f8d4b6f560"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P19-教师备注.md",
+      "size": 354,
+      "sha256": "b4b54d080200fc7d6c9262da4c0e28d62206dd9b7ea8136b36c970629c9ab752"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P20-上屏.md",
+      "size": 112,
+      "sha256": "491b01b26ca5a612a535992b9e421b0cf73ebaff08b6d7fcbcfccdd1e0e1d9e9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P20-教师备注.md",
+      "size": 410,
+      "sha256": "25c374fe5160b9047d504305208a197d885262638b52def92081cd79e20a45cd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P21-上屏.md",
+      "size": 72,
+      "sha256": "089bb4825df49f9a9e92c7705971ed777b94d60708963739d330dd49aa0d1542"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P21-教师备注.md",
+      "size": 315,
+      "sha256": "696c85bd9bc752fa0c6c3e9bc8ff011af50e811af5b95907b1e2db2e3049ebba"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P22-上屏.md",
+      "size": 94,
+      "sha256": "58a7670f21fe1b7054b0bb91406965b3d5196e4be25b4b150396579f019c4250"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P22-教师备注.md",
+      "size": 384,
+      "sha256": "c99788a0da0903a1dd9fe84122ac6f95d73dd02c5ba68f30e0a2e236da75a42a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P23-上屏.md",
+      "size": 95,
+      "sha256": "90950647e446f74a3d5a89f7a81d76df0b4d90fd64f212a05a39af966954df08"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P23-教师备注.md",
+      "size": 331,
+      "sha256": "ee7df66d1a9025442f6153a4b9368c066bf6ad5d2ec4ebbfe035b02eb4de139e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P24-上屏.md",
+      "size": 96,
+      "sha256": "9e073ccf22cfbf7bef3d913c5753a5f304bf0e36de1206b126f07bc7d2cf06f2"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P24-教师备注.md",
+      "size": 305,
+      "sha256": "bc3ff53ce000f3b1f5e048065e8575c877db81d624e0f4789edcb5dab61ab680"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P25-上屏.md",
+      "size": 96,
+      "sha256": "ffc57838e65b9f96dfd289ff31e86822f9688644639de64fef522c13438b1b9e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P25-教师备注.md",
+      "size": 355,
+      "sha256": "e6dd88c1aea472bb0a4ccaeb7dd8a30465ff975427a6affe84565d605dbca013"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P26-上屏.md",
+      "size": 97,
+      "sha256": "05099c43fb173ba724fd61164d8ac30ad42b702a7ac135f391b9784ecd01f9fa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P26-教师备注.md",
+      "size": 366,
+      "sha256": "e5b43b7f2e405e3cc37eb64d216a38e08d59ad6dd460e20d1bc0994a5f34bd93"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P27-上屏.md",
+      "size": 85,
+      "sha256": "161ef56a0cc11e5ed4f3db9875e6d3f6998c3a8a26f8a218d0b4df9ef7cc8b3a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P27-教师备注.md",
+      "size": 292,
+      "sha256": "e87b0ee8536c14bfcafddc88563208fa884f739bd8e4e975c9cb5664df5650e4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P28-上屏.md",
+      "size": 106,
+      "sha256": "24e406f36b52fceb23cd0a48157aa724d302270ef4dc0d9368f9b43b55e94944"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P28-教师备注.md",
+      "size": 373,
+      "sha256": "93d61812d4c508c4affb610654bb5fbd239e46f9b57e8f715469927c43aa4a9a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P29-上屏.md",
+      "size": 111,
+      "sha256": "cfb837633b840bc28bd908da541120cda6d76ab7fa21f43f40d34f278b917fb9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P29-教师备注.md",
+      "size": 359,
+      "sha256": "7826f00de0ff6e63b8c07a4a391f2c30b094f5300d7ed356ed9f3ddd479895a3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P30-上屏.md",
+      "size": 97,
+      "sha256": "3e6a95b4e1f750b94f0e6ed08f8e23c41df7cb1055cd73136d427be45b5300e4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P30-教师备注.md",
+      "size": 348,
+      "sha256": "a3100c52f44fa0d629672fabcfdc531b29c7fb9d7e781802f624793162aac3dd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P31-上屏.md",
+      "size": 96,
+      "sha256": "27fe790834b90065cbc7e21dc6e1a3112d3e93f69d1186b0fb62df479c6b32e9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P31-教师备注.md",
+      "size": 439,
+      "sha256": "3e51af56138966fa1f93f64c646bcab99cc3f7ce7236584ec66a354e4bb5c3e9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P32-上屏.md",
+      "size": 36,
+      "sha256": "b51f559c82df4a332adeb16ae40ab0990920bf260c34322fba94bf4c4b06b6ea"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P32-教师备注.md",
+      "size": 369,
+      "sha256": "6fd84535b751f6b6cfba054e831360f87970ff0ae960c26e267c43d15200eaf0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P33-上屏.md",
+      "size": 78,
+      "sha256": "dcc1c64a3f3b74ae128d66e9ee9fede5ef2b2fb2041b3cd17ca157d070090081"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D02-P33-教师备注.md",
+      "size": 713,
+      "sha256": "1b718b934709969a168b29eafba2ea1d7589ecc1cb83f57ca254fb4c5f4b7216"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P01-上屏.md",
+      "size": 162,
+      "sha256": "13d174e3177975fb1e2b18718e7d40cd1b079e32d288d4636e011ab7db2a3c1c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P01-教师备注.md",
+      "size": 732,
+      "sha256": "67451dff483c52e415472d6d80cbb0338641d754d0bef9cf6c8ca441ba9ef42c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P02-上屏.md",
+      "size": 138,
+      "sha256": "e60774c22f4dfa258c8a100d7b116b337390d2e7b3175660b4e44d74be3ca0ae"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P02-教师备注.md",
+      "size": 605,
+      "sha256": "e25919cb4aa23bd0334a9ee5ff3cd2471fb8b0a4dd0b629eb06953e8ff0251d7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P03-上屏.md",
+      "size": 143,
+      "sha256": "fc4c051eae45097319a60283093ac91906fd723f2a9eed73d941ca6932bb0267"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P03-教师备注.md",
+      "size": 594,
+      "sha256": "0e43615226bd4521f4114d00c32e57938c069200eefd1867c5d863421745ed94"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P04-上屏.md",
+      "size": 150,
+      "sha256": "daccfd6c2a6499573b74a6e4b766e9a62bbd623fe597904cfc611d229867bada"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P04-教师备注.md",
+      "size": 609,
+      "sha256": "f05cb6a7535735642764fb0103c31886c7115a2c1cf51d7cd0aad7a3a6dbe9eb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P05-上屏.md",
+      "size": 139,
+      "sha256": "0e2d8af82081d3f289ea8792e91462f6bb62d86614ab34cd9078c1ab59d01937"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P05-教师备注.md",
+      "size": 605,
+      "sha256": "d84b7e9c334456dd25f3c6c912f462cdffadab789dd1374413f96e6bafabb188"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P06-上屏.md",
+      "size": 118,
+      "sha256": "5a1bf7b5519e8c8c8e62a58333be5180586c9ae8497eb1ac3ed0de7c95448723"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P06-教师备注.md",
+      "size": 593,
+      "sha256": "7d1b22ea635a47cb2345c9176991729b8bdf9a35ec202360be322eeebd791223"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P07-上屏.md",
+      "size": 105,
+      "sha256": "bf31bee5e0d46829d1e56724dfb2758bdf3e8467b7771354bf350cc50d0d9c10"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P07-教师备注.md",
+      "size": 528,
+      "sha256": "3484dfbe6aef4e680719d620acce53ca247427bd73f33c88813ee65586b374ef"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P08-上屏.md",
+      "size": 138,
+      "sha256": "56d2d067e527eaf901b360bc7616a1f55b0a0204e24d376a96269307bd2395a9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P08-教师备注.md",
+      "size": 547,
+      "sha256": "e14a49e022f1932c7457c47537a1beedbfcc3998adb56f3624c5e2255244332b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P09-上屏.md",
+      "size": 134,
+      "sha256": "a5a91842c03f76f577227429d4915ea65328518cf4cd191b204e8caa08e0447b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P09-教师备注.md",
+      "size": 521,
+      "sha256": "e8678b6806c6403a32adeb1e36d40a4fb0c00da738c434a06da91ecf96c6470f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P10-上屏.md",
+      "size": 135,
+      "sha256": "7f5c8e7df8e0cfcd6c2390b52ae3cd959c18a45fa5933d532d228d2228d8873d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P10-教师备注.md",
+      "size": 535,
+      "sha256": "0e760dcad9a5af0e5f54ca94aae59aab41c37cc7a480cea424d948bd73736f73"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P11-上屏.md",
+      "size": 165,
+      "sha256": "e170923bd0ba6cfec944f4dc07514efb9ae2316704165b6a49853ec8e3f7a574"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P11-教师备注.md",
+      "size": 583,
+      "sha256": "6b51e1ee3b99b14f06b4cbfb535f049a395fb61be4b50c59b034c3eec5bd981d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P12-上屏.md",
+      "size": 136,
+      "sha256": "6cc8add59cd08027f87baddc3a5fb8df60b7325951e583d7695955f0c8ff49f3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P12-教师备注.md",
+      "size": 597,
+      "sha256": "055d21c6c903421eb404b1dd317babf1d0c588a3df34c627e326be03346f51bf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P13-上屏.md",
+      "size": 143,
+      "sha256": "f648385cbddf72829314fba1a23eb132a6b11eeac9bef007082cbdbe453c3ab9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P13-教师备注.md",
+      "size": 530,
+      "sha256": "2c9099d79c63453a67d8813457ea374f363043ddc0c67d130b6db61668e0e74b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P14-上屏.md",
+      "size": 127,
+      "sha256": "c64b1a0cf1b90c239ef6a908d1701d7632650c42ceedd852813905819e546eb5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P14-教师备注.md",
+      "size": 528,
+      "sha256": "68388e3d32b18cc54a6f73ac9fa62ece08f01daa9a0396899675546b521c7d88"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P15-上屏.md",
+      "size": 120,
+      "sha256": "73c186a73e9e614c5109f9a737c5d7665be7b3052b236cb62ac8287dcaffe4b5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P15-教师备注.md",
+      "size": 566,
+      "sha256": "bdcc7782c2c0eaf03f3756e8ec1557fb79202133fd7e51ddb10d2a7cce5cc7db"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P16-上屏.md",
+      "size": 122,
+      "sha256": "9f9ce373e37cfb469e584e5b3765960ab2cd600d92779aadca797bd29e10ca3f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P16-教师备注.md",
+      "size": 512,
+      "sha256": "92cb96d1b4d97aa88861d9618aba8c404538e951f3bf4a4258f1db6165c53ca9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P17-上屏.md",
+      "size": 144,
+      "sha256": "b2b01362d6e56982f7cfaf91eb6fdb3df32ec0854d69e94ad5ad3b719ed1d335"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P17-教师备注.md",
+      "size": 543,
+      "sha256": "b91993476328051664abce81f5ba7e76222d80bccadb8a24b80a74914b526b79"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P18-上屏.md",
+      "size": 147,
+      "sha256": "fd9ef3cd35505f46686b521dcf7424a0b07ad48e1d855702d54d888c6dbf9876"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P18-教师备注.md",
+      "size": 609,
+      "sha256": "b075119ea500f8a8f72f28bf60e418e5fb4ba15ebd1031cbcc2fc22aeb1088d3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P19-上屏.md",
+      "size": 115,
+      "sha256": "6869d294a9831081d036b296466a42cf4dda4c38830cd08afeaf54c4499d1aa0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P19-教师备注.md",
+      "size": 528,
+      "sha256": "57193afaab976ff04add0ce4935e5455539b9886c87959df6425c1f1d449f139"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P20-上屏.md",
+      "size": 177,
+      "sha256": "ddb303b0a82216bec11c2ff646b4e191480e313f2f2904bfeb13bb21b3a03720"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P20-教师备注.md",
+      "size": 646,
+      "sha256": "c89e8a347247a6fb4f9631235a7186ab2dc32f348bab72bb7f7043fcd6e55148"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P21-上屏.md",
+      "size": 135,
+      "sha256": "5a492f9dc9e6df88f79632e9a3d0c44f51731ccf1dd03c206a551fa2f6279488"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P21-教师备注.md",
+      "size": 524,
+      "sha256": "dc2605de298f8d9dd6f39c3560d1a440b690766fa576194871cf00a96a1ca975"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P22-上屏.md",
+      "size": 120,
+      "sha256": "4c5a6393ae6f99a6153bdbd005b5ab5861b31bc49baef3422d3f0a8cfce45761"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P22-教师备注.md",
+      "size": 543,
+      "sha256": "51748f99f1d681e6b01df38d50e0c65ae8768efdf35ced250257517531972070"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P23-上屏.md",
+      "size": 132,
+      "sha256": "b70029620314ba2e4e3e4b14d691c33a806609b2e015a0685c3375fb48382fc4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P23-教师备注.md",
+      "size": 571,
+      "sha256": "06af34ac15992d135ab7cb967774a3c54909a11dff1a6054fcd40f9f3fc5868e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P24-上屏.md",
+      "size": 132,
+      "sha256": "b978dd1dbc0a1dbb62be35d3887b64dbd73b29502e14d302117ec2cfbdc9dbc9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P24-教师备注.md",
+      "size": 550,
+      "sha256": "ec657e6f23243e87302ed326210567453155f285c1883f381f8e3fd21692abf1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P25-上屏.md",
+      "size": 151,
+      "sha256": "58909306e2bd56ffe7fe4fb80434bb603f38dfeba66a40a898c01ae5122385d8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P25-教师备注.md",
+      "size": 626,
+      "sha256": "7d5ddb4244079fa895c8eb09c141cddf2827264cff3e073ebeb552d5c4581d38"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P26-上屏.md",
+      "size": 119,
+      "sha256": "b344b4b5f04b598202557917d381e6380d5f581199bd5f45de37a81c57b4f5b8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P26-教师备注.md",
+      "size": 557,
+      "sha256": "295be7b34a6e6a8ce4b1d205a7a8876b2595b2759e53b10063da424977dd9b45"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P27-上屏.md",
+      "size": 140,
+      "sha256": "a4b09d900bed9b8713d72a048901fa0c3843cf4e2d172a5f268e8935bab92d46"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P27-教师备注.md",
+      "size": 573,
+      "sha256": "0acae19ff8ab62ce7cc83b90e7faaca67b76367bad8f4b910f7ed2bf7fd49235"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P28-上屏.md",
+      "size": 132,
+      "sha256": "3db6fd3d3b92868d4a2786d2f16fee558ca2924c9e8a14cd3dd745266cc078f8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P28-教师备注.md",
+      "size": 544,
+      "sha256": "1bfd89ac0d9a282e377b5b83bb2ab28c0c32c08e255b24f68b3c04acc6df3031"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P29-上屏.md",
+      "size": 162,
+      "sha256": "ea57a6737a7c72192cca07731fb3e8a9355e113fafd3ce9a0fd29084086682f3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P29-教师备注.md",
+      "size": 601,
+      "sha256": "3476698fc41daa80a6efaffe9b270c5078ac5a4f8e014f896fb5b5c25e68c244"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P30-上屏.md",
+      "size": 156,
+      "sha256": "56cc5d6f2838b845c2b017da963d9c08ce8559c00ae9c9e263fd4d9ca859ee15"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P30-教师备注.md",
+      "size": 605,
+      "sha256": "ebfb35ced07b68436be1e3f8e73cb2af4f0ebd955cb2a807c3276d050be1cb88"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P31-上屏.md",
+      "size": 144,
+      "sha256": "dc6bfd4a35d669df75506a45d4ef10040f35675a1cfe3b0696f2d51071919d82"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P31-教师备注.md",
+      "size": 524,
+      "sha256": "e22f1b355d7b8fa236de00a0df11cd13cda3a84fae266f8b2abe0d49c46dfc81"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P32-上屏.md",
+      "size": 163,
+      "sha256": "a4a70b1b419e2ac78c407adb3d9bd9db09d6ed07128b8730e294e01596ec082c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D06-P32-教师备注.md",
+      "size": 532,
+      "sha256": "ebdbbf358e15e9cc51a3948f1d9c1e071bfd7245f8c314da253adb9b75631b82"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P01-上屏.md",
+      "size": 113,
+      "sha256": "a68bff725bbbcea85d523e3871e96d4ee4711d1638a056ee3ae9be5ac209fea9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P01-教师备注.md",
+      "size": 514,
+      "sha256": "d8bdf3a9b9c7b5d01c261ef179dd5e8084ead6b98a0b1ed162483c7bd3d249e4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P02-上屏.md",
+      "size": 129,
+      "sha256": "b771a1db8bb5148b5d380a2f052903cf117e7d2522e81273377bc021f8f01a0a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P02-教师备注.md",
+      "size": 529,
+      "sha256": "55e48fbf58654c55164f6a4e9ab746f405cd19bd80fa5c8fbf646190a1f28fb1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P03-上屏.md",
+      "size": 111,
+      "sha256": "56a0105cf88223a5753d52c1e050897c3544ea0d5296d1412d498bda2ad49c3a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P03-教师备注.md",
+      "size": 494,
+      "sha256": "25f0c3eaf0fd62358cfa7dd6720cccb4c9a6da6381b974fb340f58ecd2c97f9f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P04-上屏.md",
+      "size": 117,
+      "sha256": "d6dfecc1d443e73d4490885dc7b4ad0e6df5a01ee4956666505db1130dc6a87c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P04-教师备注.md",
+      "size": 464,
+      "sha256": "b61fb1a59454ccf79a00a11e5c450119a9fa771da361725f3df280199c64676e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P05-上屏.md",
+      "size": 149,
+      "sha256": "502cc84191929c411768935ff0081f51f7297b882a23c74484be65e4af1137a3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P05-教师备注.md",
+      "size": 501,
+      "sha256": "c218486147c4b09ffec4cc8c550267dbe2cf92c49190a4a3e9b5432f4aab9b07"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P06-上屏.md",
+      "size": 129,
+      "sha256": "96332d5340a7902aa824205e81a3cde980a9112647a1ef2e7115e5ebf9cddfdf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P06-教师备注.md",
+      "size": 430,
+      "sha256": "4f164602154a7bc693835ca94642ce0384bc936243dc8836432a4bdba97f0bfc"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P07-上屏.md",
+      "size": 102,
+      "sha256": "0d990dc75a522969d9399c9d944aa36e6076a78fb68165335ace21fe1d20465a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P07-教师备注.md",
+      "size": 473,
+      "sha256": "e981a4347434479305c00ac066f4b2a998c6f508c786be34ac6cc32bded79afb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P08-上屏.md",
+      "size": 122,
+      "sha256": "729315eb1c2033f19a3ebd6abbb8b1af7e59868c4ba5114a09b674ace4fa9337"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P08-教师备注.md",
+      "size": 544,
+      "sha256": "273859805d7a43b90ff7a011d9965817908fc0a02a28cf8fcebc1cd175c90a3b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P09-上屏.md",
+      "size": 99,
+      "sha256": "1abb930e78e8f6dcd9032c864088d1eef3677fb3c5b915a6b49936a63bfd9d15"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P09-教师备注.md",
+      "size": 437,
+      "sha256": "38e85db4e376a7e84c9805f072286a6b52dbc7245d298ce9045d0e43d8e9b281"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P10-上屏.md",
+      "size": 121,
+      "sha256": "72bbee9c434dc0ae51c94140d7fc0b7ae9e8fb537e8aa89db96c4ff2999c7709"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P10-教师备注.md",
+      "size": 428,
+      "sha256": "fa32483940e3c424afed67e164fc0ccf863b9478cb4350701bb0a7bccf16e576"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P11-上屏.md",
+      "size": 108,
+      "sha256": "18a55f27f42c89e46fcf9c81249d7ffd6492cb3a070314c517dc13e8bcf2a62c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P11-教师备注.md",
+      "size": 474,
+      "sha256": "ef0b21ea0747795fa3dc638dafc10f6cedfd8432f837aa7aaa44bbe1bc976742"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P12-上屏.md",
+      "size": 147,
+      "sha256": "59e82e940644b8309a631ae7687451e5255f1c3ff81cc7e57d20089b8d31d67f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P12-教师备注.md",
+      "size": 497,
+      "sha256": "cec7139ecefaffca220bc70dc92f1dd8de8b18291b7258de9d7c203593a11350"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P13-上屏.md",
+      "size": 151,
+      "sha256": "43f5ad3071468d62613fa229b91bc2faf2f9c282b2afb323e64964cdbf04dedc"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P13-教师备注.md",
+      "size": 520,
+      "sha256": "71afe7026eb230636945740e64f2e9b1f32d8c158703903522b84f4bab3cab70"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P14-上屏.md",
+      "size": 142,
+      "sha256": "698bebf836dfa8130eea576ffd25dd7ffa235e158f6f12c1ba350b4b43b76acd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P14-教师备注.md",
+      "size": 452,
+      "sha256": "a9999ffb3686f505655a6815d90fbb92b6f796951b5efb9b9968be98ce925b20"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P15-上屏.md",
+      "size": 97,
+      "sha256": "acd67b8267fde378b5ff7d184d50a27ee02fbadb590b06d719fe91563394d37a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P15-教师备注.md",
+      "size": 452,
+      "sha256": "1d5efea6a44bba863da580150f12f22429c3c8dc75821bf76981da2b6d677d08"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P16-上屏.md",
+      "size": 111,
+      "sha256": "13555980a439866986158e0de8b84d0b872ce4c703794d3a4e84d06f0856f38e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P16-教师备注.md",
+      "size": 502,
+      "sha256": "4dae33a75f2a65af2c140dd38092515f8b4863d63c4cf1426dbb29f092c5a1ad"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P17-上屏.md",
+      "size": 132,
+      "sha256": "8b41053e4e93baa0b7e758a304f52fb51cb64fa02bc6a3e971275f74e73d7604"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P17-教师备注.md",
+      "size": 459,
+      "sha256": "c8fa835c2347512710863829cf2b4a78bcd4867055e677309fb4f5d147fa55a0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P18-上屏.md",
+      "size": 98,
+      "sha256": "704abe1ced1cfff98876b937efd6958a33632b1108130ec870f55597e13af188"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P18-教师备注.md",
+      "size": 393,
+      "sha256": "2fa681b5ef6161df269afd7462c2867051c9664a15daa4b7745bf12902855149"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P19-上屏.md",
+      "size": 131,
+      "sha256": "5c4e16294925586d1c6f662ad7a537c3b7295511b4e12e3361f13d188529012c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P19-教师备注.md",
+      "size": 458,
+      "sha256": "d7af1ca7d5b40f572b82e691f6bf7e115bdf161c8481a6d68bd6bf83209cbc1f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P20-上屏.md",
+      "size": 92,
+      "sha256": "d306d27f52a0824574b3aec815b276ed07c02271d46d96ce364249d06781f712"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P20-教师备注.md",
+      "size": 447,
+      "sha256": "bab465ea76c9491c5d5ecb85c31055727180acdd02f2146cb0ea9183478034d3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P21-上屏.md",
+      "size": 112,
+      "sha256": "3928340b0cbb63e6688b944c956530ec46cca19d4f8e7c2549997a78be412611"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P21-教师备注.md",
+      "size": 454,
+      "sha256": "f790ca82bba0d4e3892d15c633d51e7664c85a1db7e5ba5daf5716580adf50ab"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P22-上屏.md",
+      "size": 96,
+      "sha256": "bd610d0f7483d97cc08ede12783990a41c77455948b344450950a3676bbea4e4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P22-教师备注.md",
+      "size": 466,
+      "sha256": "326ec9e166009899132027b23b8adb29bfdb910a512c18e3f883711297722484"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P23-上屏.md",
+      "size": 132,
+      "sha256": "98c1cd79306373164c76a5928043350cb066922d8b2b0fb7a8a037aa83a6ded6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P23-教师备注.md",
+      "size": 488,
+      "sha256": "5a6d9339ee55a3257a8b5996cd00d45cfa83428f31ec31cd93c9cfd656bf4e05"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P24-上屏.md",
+      "size": 123,
+      "sha256": "095d6ae6e87df773f1de1bfedb50e712177a1bc9e5fff37ab4e58155bc49c7f0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P24-教师备注.md",
+      "size": 456,
+      "sha256": "6c805da8d89e64bc27fd9f9159dbe4e018216c6af40eb3d160a970313bdb38f1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P25-上屏.md",
+      "size": 123,
+      "sha256": "d086a9bae5a0d1c2768bd7fa071037d7af8b7beadb0797a814e7630630c9646b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P25-教师备注.md",
+      "size": 463,
+      "sha256": "1e82a4e3e25ab5675f345764c22fb827eba5a177c8dd1929316166b72a3dbc1c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P26-上屏.md",
+      "size": 137,
+      "sha256": "bf598da576719ee4ed103e086cc3d34ef08b11c94072270023a2c89957d81845"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P26-教师备注.md",
+      "size": 504,
+      "sha256": "ad2ea828be7b5c387b30efb4ffffffaf704792351bfe2deb66e0c2ff8fcff8e6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P27-上屏.md",
+      "size": 125,
+      "sha256": "c3de42ffa765497e840c156e2e607f74dc2e4640907082d123d908a88195f5c3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P27-教师备注.md",
+      "size": 449,
+      "sha256": "3fea9371aa83ed6baaf228d35ee033f0ad478475cd2a16e25d11047135f127d5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P28-上屏.md",
+      "size": 129,
+      "sha256": "6ae03710bec4ac7075b4365dd1afd820c4690ef5b3a6d69bd19a56a21058c28f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P28-教师备注.md",
+      "size": 559,
+      "sha256": "7cd801ab0373f98359af0436f58ee6e7005991bb45937bd70a0c672ae7a34a75"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P29-上屏.md",
+      "size": 108,
+      "sha256": "59243f4d80e8b33eb2ae8560aff558b07ab51d12285fe5761749234396770ed3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P29-教师备注.md",
+      "size": 402,
+      "sha256": "ee315d74738decb619b47987120a656a3fd8bff80153f85a6502cbad1b297c9d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P30-上屏.md",
+      "size": 123,
+      "sha256": "95af8466752969813a3024107982d647befa7f641567868c7e4eb1d3d3ac9e08"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/manuscripts/D16-P30-教师备注.md",
+      "size": 508,
+      "sha256": "883228f6e3b34d41d9cc30ff2fcb04475563f3eb3d41f7ee1c1f77a55d3ec397"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/p-acceptance.json",
+      "size": 12424,
+      "sha256": "b3779ccff318e8a4597112226f0d185f531f295d7df1f6477cafb568880d93fb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/publication.json",
+      "size": 57753,
+      "sha256": "1d6780ab0416d7d8b5c7bedd469651a77fc443731c7c3fcbd7d4b4e5223dd495"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/README.md",
+      "size": 22665,
+      "sha256": "1182d9cb7ade2322026c5dc41337d1b6eaa796d12f80ca0effd0347cc3e289f7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/README.md",
+      "size": 13895,
+      "sha256": "ded01bd72eb4dc889208ed39b7074684a6ece97a76495f0f3570f513fcee2712"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/publication-index.md",
+      "size": 8764,
+      "sha256": "3a5419f0fa8da69a0549321430b4c9a772380ad7b56aab1379ff43be6cabf084"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/build-sample-publication.mjs",
+      "size": 1263,
+      "sha256": "a1df4cda1da602ada25f570903d063fa657baebafb37ea2bebc9a333c389bfd9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/freeze-teaching-checklist.mjs",
+      "size": 1511,
+      "sha256": "2594fd8676c0a084c6c1ec742d706763dc5fb404e78dbc974a8d632432fec530"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-edition-fixture.mjs",
+      "size": 11017,
+      "sha256": "5c23da0a1de7138e37d815655a84b2d8909591fe1a6ece875f8a4bd11d509f1b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-teaching-rehearsal.mjs",
+      "size": 9762,
+      "sha256": "658e9048dc2b15012e4a7cbca9f25c141e59b73036247dadc1156380b7ca7cb5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-teaching-smoke.mjs",
+      "size": 13048,
+      "sha256": "9e0532591d10a26aed8e960a4994b5e4111e728e15d71b25c620833851288949"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/setup-sample-publication.mjs",
+      "size": 2972,
+      "sha256": "1cf04aedf8a08bd01389b1134fb71eb9c544e39798993925702a6ab8ae519143"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/smoke.mjs",
+      "size": 67646,
+      "sha256": "25f057f2147f0ddf6dc01a11809abdcb21f949f110fdeef82e0e7a5b7fb5fe88"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+      "size": 17934,
+      "sha256": "bba356af8f1f205f27f987adc01b90020890de41452105b535fec3cb326c5249"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/worker.config.mjs",
+      "size": 1036,
+      "sha256": "38a8e05cb1c55da47c81f3e56ef377e71ee632df1e9cbf6350b59f885a77f527"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/download-panel.tsx",
+      "size": 4469,
+      "sha256": "aaf370dedbadeac580ce54769024a072cf0f3378a2e88cf74bdb009bd88b0ac5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/courses.server.ts",
+      "size": 6633,
+      "sha256": "6fa226671123aad18a77d0f7415c862a85f103dcac4c0558aa82504c18b6cf96"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/presentation.server.ts",
+      "size": 4597,
+      "sha256": "4288715d1b327503dac5fb78c1fd22c03ce589fed08ad7342c5ce7d72dbe18cb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/sample-publication.server.ts",
+      "size": 16041,
+      "sha256": "a85428345eb31bcb8601c7e3b5c4bd2f1019b0ea5ce6e1e790b60d04d1b2032a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/teaching-acceptance.server.ts",
+      "size": 2320,
+      "sha256": "68ec539dec47a81cc31f743cdc803c762ce0e351e7adb3ad5f1eba47170df048"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/runner.test.ts",
+      "size": 9958,
+      "sha256": "349b0173d1b2ff3580619633dad34862d808094871b072a0a20f67e3dc32da5b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/teaching-publication.test.ts",
+      "size": 8130,
+      "sha256": "f1cafe4ae5d07e91308f09555908173461678c8e4ad47b19a75781b9542c932f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/teaching-package.test.tsx",
+      "size": 1620,
+      "sha256": "62cc00dd9423b44ac8c6bf5664f20619a62a30f4d4c48fb35b09d94468867610"
+    },
+    {
+      "file": "zhiqiranxyz/docs/README.md",
+      "size": 9296,
+      "sha256": "d3fbeab1bf6005148a0e08bd1f28d2ee1e86094cd54cb2bdcff08c2656148006"
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md",
+      "size": 161023,
+      "sha256": "7867e0ad1f3819b0e8e9faf086180e69cf1f132479af3470b2dc929e0408713a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md",
+      "size": 185431,
+      "sha256": "bb4602041bd39a29916972b6c36ecac18dda8588fe323e4357b9b4559c497a54"
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md",
+      "size": 59704,
+      "sha256": "9e0c1a70164808dffc129994c8a74ab849e6b3dce2ca9d3d1d4190cb50a21432"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/assertions.md",
+      "size": 2623,
+      "sha256": "5130c719911588ccff7dea68e23b46374ec4a7d51b73c95c5dc15409fc74b082"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/change-files.json",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build1.log",
+      "size": 27840,
+      "sha256": "21ec1e21a2e88cce3d332e89e63f552719204835935f1e0710fc13fadbdffb55"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build2.log",
+      "size": 25015,
+      "sha256": "0e8199e43649f506128bccb881b74bee7300d46b93a9d0f0764afaa7d8b7a5e4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build3.log",
+      "size": 25015,
+      "sha256": "a19851d1877abe6cca429a1f3c50302544e882cd0dce99fbc1656bd8606029c8"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build4.log",
+      "size": 25015,
+      "sha256": "811127eaea106d05aed8f7b28623058c58fc204b102976b0f544e3027a062a34"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build5.log",
+      "size": 25015,
+      "sha256": "ca84758477a83fdc37fb84ceab4b27f5ab4bffff21b2dc36a6133862a0ebead4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build6.log",
+      "size": 25015,
+      "sha256": "4b7c15dc103250e56723cb596df20ba8098b53ff55ebcd2d859b501e4f7dba7e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build7.log",
+      "size": 25015,
+      "sha256": "5c090c228e5981f228b491b7bd4ce5a6e98341ad3048f00316f68919971c56fb"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-build8.log",
+      "size": 25015,
+      "sha256": "2af44cd354093db38c7390ff5a091923442f4487020f427434afc1bd4ac715e6"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check1.log",
+      "size": 1368,
+      "sha256": "4173cd138e1bf9cf850ab546256e657cab019b174cbb6871cc50d4daabb87d3c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check2.log",
+      "size": 1621,
+      "sha256": "ac577e240643cb6d1a125e04212e651816032237cb87655c3f5baeb7cff4c171"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check3.log",
+      "size": 188,
+      "sha256": "d21f1517ab645b12a924190fbd7a6867419c2793de8ed0e811cf7171e8a1d06a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check4.log",
+      "size": 188,
+      "sha256": "d21f1517ab645b12a924190fbd7a6867419c2793de8ed0e811cf7171e8a1d06a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check5.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check6.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check7.log",
+      "size": 87,
+      "sha256": "000acd6816db002d51fa9baea7acf88fca11c53f1e30b0326516967af43773ca"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check8.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-check9.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format1.log",
+      "size": 272,
+      "sha256": "84fe51e4a59c385daad36770ea013137f3f07403d09b93db505f11b6ca90bd1f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format10.log",
+      "size": 102,
+      "sha256": "cacd175c568be2af535087edd82b1665fc127b582fd0b0f7682f94db5c862fac"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format11.log",
+      "size": 130,
+      "sha256": "6983249d02a54bfd77975b617c363cf6c10d634ed517534f02e3f93cabcff0f2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format2.log",
+      "size": 202,
+      "sha256": "8a4ea4a60bc06e8bfc206ba23c78da063e02f8ccf7e2b86b515f83ddc26cda81"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format3.log",
+      "size": 214,
+      "sha256": "e02fb106d3966f358244e11bf1a05e015e1bbc7daaa80311660fe9ff35bb1327"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format4.log",
+      "size": 80,
+      "sha256": "07bed711148cd5e9a872a8bde6cab0dfdabafd740e81cea28854b0eb9162d04e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format5.log",
+      "size": 119,
+      "sha256": "5b3344eba434caf31439c5bf8fd2183f579cf9ac508bcf0195cd669e6c19e6ed"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format6.log",
+      "size": 133,
+      "sha256": "11ae25c7969abf0efacf18a997916e52bff12072e3ed309b0ba1194b3b67c6c7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format7.log",
+      "size": 191,
+      "sha256": "eb3645a8b7000a6b41b71a69f04359f7acf6443d4a55e5ce683d3593ece8d564"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format8.log",
+      "size": 126,
+      "sha256": "4ac1db16347339a2a4ad1afce965ca95ad43e4d9cc0c5487c44ee8efddbd956c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-format9.log",
+      "size": 62,
+      "sha256": "228f67c7cdf6ba0ba8ef155196c4869cd4c00be1c0d9d1c4d70f29efaf46423d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-http1.log",
+      "size": 2251,
+      "sha256": "2940aefb9928741e5ece790fd9bd1588872a2446786b78cce78de00bde927d7e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-p-freeze1.log",
+      "size": 183,
+      "sha256": "aeb4f988ae57af637c51b30ad2d74eeca8242655d8dab4aa6e386461ac25b2b0"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-p-freeze2.log",
+      "size": 183,
+      "sha256": "aeb4f988ae57af637c51b30ad2d74eeca8242655d8dab4aa6e386461ac25b2b0"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-package1.log",
+      "size": 43666,
+      "sha256": "adb72a3228f3283e079d83a537948fb1b74d50c9b983aaa59241904ececd51f3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-pdf-qa1.log",
+      "size": 123,
+      "sha256": "5d61c59f2d86dc646ada0f14793ac53a7fcd2a91d5be2deb5f482a34bb83a035"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-publication-build1.log",
+      "size": 197,
+      "sha256": "734618f583aa4b534bfaa7d944a05bc6e478cedfc6f5c4c702f4c6c0b7cc1c27"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-publication-build2.log",
+      "size": 197,
+      "sha256": "734618f583aa4b534bfaa7d944a05bc6e478cedfc6f5c4c702f4c6c0b7cc1c27"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-publication-build3.log",
+      "size": 197,
+      "sha256": "71122f19782b249fbbe09c31b5ad1509eb8a147b3e65b0ce54aec06b5bcb85d3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-setup-repeat.log",
+      "size": 1197,
+      "sha256": "24975d994bf797f65c123b839aaca75f2f7964f8d1d29456ed3236d853076a4c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-setup1.log",
+      "size": 224,
+      "sha256": "f1feb62cb1465b9805dfc46b298f50aeacc29c5777a57be8cba30c1ed351ad5e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-test1.log",
+      "size": 2051,
+      "sha256": "bc794285421ef4fa03a2ab6a4a63c3879b36c329349771d2a73dd97ef765eab9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-test2.log",
+      "size": 1944,
+      "sha256": "ba4f2a4a01234a2cd22921c1e2046710990256028ca474a52f27e0f2ed6d73b5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-test3.log",
+      "size": 1953,
+      "sha256": "4fbd4614104d43729e3c19e4f5aefe10b0dc2c82bef7f8d319a7f1c6d1986cb6"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-test4.log",
+      "size": 1940,
+      "sha256": "a7b45f5ca7b4cf584db4578570163f38f413918a8a802890316cb992161938aa"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-verify1.log",
+      "size": 428,
+      "sha256": "25612214c98338dfe2ecf3d6df9bcc70c85050b8ff02919ada372de900323342"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/f0703-verify2.log",
+      "size": 43675,
+      "sha256": "8d890c8f3e70b690e0de17226fa1eeae0632ef882fb21d7eb7671539e3cb71f9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/development-runs/meta-link-checks.md",
+      "size": 410,
+      "sha256": "74bb31755e9f749a53bf58953704cb2864949227c6a14ef8fcd1cfc65b7fdd47"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/failed-runs/runner-01/check.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/failed-runs/runner-01/receipt.json",
+      "size": 2477,
+      "sha256": "7aca11c10111615ed14de3279ff93e9210e269c0ca20b65beecdc2f5a9d1c7d5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/failed-runs/runner-01/test.log",
+      "size": 188,
+      "sha256": "3a942d3de822b88bdaa9f93035f5b6b9b53fe32d8d26cd3adbe5d60ba508fe68"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/failed-runs/runner-01/vitest.json",
+      "size": 113317,
+      "sha256": "f8f8eeb3a0e1ec983f5fef445e5a0c8d8730caea7126685a2967e5e57a717ada"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D02 初始文件清单.md",
+      "size": 1236,
+      "sha256": "c36d3dca08837b01be023aa155ac66cd11275f97f431ae83d17cfadfcba4714a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D02 教师分时与分支文件清单.md",
+      "size": 3078,
+      "sha256": "fa47bf398f68d7999e9292567eeef087fa71e68145bd449f9133217b570c87dd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D06 初始文件清单.md",
+      "size": 1032,
+      "sha256": "d076dda93a7bfd6b7df508047bebb38bea6056be96887e4a07de27b81a3b0162"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D06 教师分时与分支文件清单.md",
+      "size": 5304,
+      "sha256": "874ff84e121d8f6c9eab21128d907084c8805691337d03aa94534b02430a3f82"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D06-X01 初始文件清单.md",
+      "size": 936,
+      "sha256": "cc30c9f01f3532e49dd5eacc2d9d8140b51095f90f761fecfe3e127194a54688"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D06-X02 初始文件清单.md",
+      "size": 930,
+      "sha256": "01607b3d322275513c8f0dc630404d59a8d44ff496ba542cd275cb5ecb5545df"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D06-X03 初始文件清单.md",
+      "size": 937,
+      "sha256": "1b0cd89a620c1950a94a582bc3150fd437bd1f7f488ee61f9d14bbe0649ed328"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D16 初始文件清单.md",
+      "size": 2168,
+      "sha256": "33450820078a649cef16f015f7ef087f5ed18f1e5421f53be7581d9a331bec1e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/file-lists/D16 教师分时与分支文件清单.md",
+      "size": 4228,
+      "sha256": "71da29a7ce3d7b8a7b2b62a779bf557b602b576961c1400cd1885b9bd2d46313"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/final-review.md",
+      "size": 1610,
+      "sha256": "68b8a1462b2960bfb6116305f56bb7dfd51b24dc51cf928a36f8a5182b6b0453"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/D02-M04-slides.pdf",
+      "size": 41508,
+      "sha256": "8b9dd7e354588aaa6bbbf07c3f83353dc9bdb80d57dbd0154592952131afaeb1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/D16-selected-sixteen.zip",
+      "size": 718217,
+      "sha256": "377460d95b3922a1691afe2bc006b4f6cf1eb37f118bd364abb136f881150e68"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/G-V0.md",
+      "size": 41,
+      "sha256": "29120692893a40b2a33a8394bbecfb22a35ac16b7471305965faff9ec2866a06"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/d16-select-sixteen.png",
+      "size": 1869119,
+      "sha256": "952d9f5bb7359f44555c77fb8112c90ba7e579884c294879ba1b73287784c83f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/native-receipt.json",
+      "size": 66819,
+      "sha256": "2e28ea74e2b6849829f8af67773d1dedeeb416a52aaf0d395c0759703c644f73"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/presenter-private-notes.png",
+      "size": 185725,
+      "sha256": "d72aba1c655b37746f62126a49f8a50a684dc2747423f15fc9ea5d72b9afcda3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/projection-screen-only.png",
+      "size": 72280,
+      "sha256": "acf9ea69b3620c7dfba1305aa7c2c2edb36e51cea5eca0511eec837c011037fc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/receipt.json",
+      "size": 17692,
+      "sha256": "7a2c70a69c7c966cd56c617f9a1dc38ebc9a052d8d6e625d026a605aee68fadb"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/http-browser/server.log",
+      "size": 138,
+      "sha256": "faacda7bb8150961a3a62207bb16ad77e69f8aa061d64c8a6a4ae4f1fc3dd5e8"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/log-format.json",
+      "size": 14271,
+      "sha256": "cb362681f25c0a4edba7fca127058118d14803bf1559c91ef07f93deda18cc21"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/meta-check.mjs",
+      "size": 15292,
+      "sha256": "5db94e77416e17c70a02f1e56a5ed61fad4b7bc40a431516129f1a8f6da60a39"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/meta-checks.json",
+      "size": 932,
+      "sha256": "a86ccc9404b21678161a00bf27864bd295571342cb006741b3ff8159b16bc2bf"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/edition-receipt.json",
+      "size": 66819,
+      "sha256": "23e2d6ea39d5214add1856fdc75520492e9d14d9e988d68800cc59c4d23bb4e2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-c.slides-1-pub.3d85ba64e987ab4f09c427c83e564e89e32a4820f6a48159f193a8aeb8b5ef6a-page-1.png",
+      "size": 74361,
+      "sha256": "30f14fb81da4df045c0855480ad7c07984d036359970b101125248e114f87871"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-m04.slides-1-pub.24c0613357a2e0397949ab430b81cb10654398095ae1ab3694ef06ce1cef1972-page-1.png",
+      "size": 74493,
+      "sha256": "22dcd96e02bcfe704ac7d9d56787adc81d8402b51d2f5230b5782b6fbe809cd1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-m04.slides-1-pub.24c0613357a2e0397949ab430b81cb10654398095ae1ab3694ef06ce1cef1972-page-2.png",
+      "size": 57957,
+      "sha256": "4d89556bff214015d358e95b58aec122e1e467118031c703f09fb4d339b41204"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-1.png",
+      "size": 67737,
+      "sha256": "bd8d6643302c84cf05648ec99cb81e98d27fd5b352786c25481fbbbf57f2c307"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-2.png",
+      "size": 53962,
+      "sha256": "39333c1b690102f43e24773297422ffc02062797d448b00ca604e089b5c50061"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-3.png",
+      "size": 38493,
+      "sha256": "74c76d0ab1450b64bff0f9e7c6e34e061b16634fa23f76460d74fedd93ebae16"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.d02-review.slides-1-pub.483dcd492a5085d84eb3f8da2b84f0c36e0e7181250e58cab9454fcb0fad948a-page-4.png",
+      "size": 45741,
+      "sha256": "a8126ed1104f3e430ede36f1d4207ea8c948c6150ee5b2bf7dc8a563f0b8c336"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-1.png",
+      "size": 312081,
+      "sha256": "e1e07ee0526dc644926bde4d5a98749588f7c52a4fd27a4174f6a0dc155885bc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-2.png",
+      "size": 399544,
+      "sha256": "dfbc505473c223d683ae5eb05ad610250a56109c36b540f065855e0bb4a16b8b"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-3.png",
+      "size": 282049,
+      "sha256": "6204ef954b5484e9f8251bb3db7f744459f002721e0da949f89b91a1d630d942"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-4.png",
+      "size": 352008,
+      "sha256": "846d4b5f339e97fcc5abcc612dc949ef7928d23c2825b3101ca3ef95632a0173"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-5.png",
+      "size": 347153,
+      "sha256": "3721aca714125f59c48453801eeccfb7573b2c0e4372283f0315522e8b70e05e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-6.png",
+      "size": 337288,
+      "sha256": "607a7da9d94a02627a4d464a1f10b00a24fed57a4b2175943999c9620b591ef4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-7.png",
+      "size": 359161,
+      "sha256": "57ebe7e7c2b62f8e624bbe96370af5e5a31392c7ce82a748ad7e8272ac752d68"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.handout-pub.eb0b175228ba6c0a5f09b0a4a753106da38750b2a3bb04b6c2b03a955ad64219-page-8.png",
+      "size": 174321,
+      "sha256": "7bcdac17c386447ce66e3407989a9d5bfaaf2fa3ca7080aed348178be7e5b561"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.guide-pub.50d9241e1e2e8f1aa0079431fd83532eac43ecf4605c6a38e7e0d61eeb0842cf-page-1.png",
+      "size": 307296,
+      "sha256": "5dc3b00092c266f569917af96aef0900197bf0067a7f8c0e2827159c20034d5a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-1.png",
+      "size": 63614,
+      "sha256": "ae25645d3c00ef22f2331a6b2c7543a20833486d1ab99980b59ec69db4ebfe5a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-10.png",
+      "size": 44244,
+      "sha256": "c159b60ab0ad50261ac6ccc3113ee05fb28ab8c33c3f1a6dd4a29a2c3f1b93cf"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-2.png",
+      "size": 57135,
+      "sha256": "8aa8735fd4b55cf4a7cc1d48bc64f98599ad1dcd96cc02cb955179985cbdffae"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-3.png",
+      "size": 56165,
+      "sha256": "c3aff41dc8d704f0e0385e9d0663d03452c763506d96553b116a20ded53e5d24"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-4.png",
+      "size": 52447,
+      "sha256": "a371dee5841f9ec594d266ee7cd704cb95bcf528165c850c44c8ccec99901de1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-5.png",
+      "size": 50950,
+      "sha256": "4856f1047120c083fea6ddb3d3343c32b7276b3d5b5faacc2e9c93f075efad19"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-6.png",
+      "size": 45086,
+      "sha256": "4bb25526d9fc1c77282db51341ec8e3d193a98561ee7600464f5cac080eaaac2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-7.png",
+      "size": 50715,
+      "sha256": "043f67b88b037556066310d5460d07d025976827ad4474023cf0a7c12353639a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-8.png",
+      "size": 55173,
+      "sha256": "fc90b7a0f4c63c33a10a9f53a663c4be263f0fea1571e1642111d59a6d2d055f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-1-pub.224e4b8aad37a8051491a7594f96f5710c1f2b7201c0512cfb65a7947e8e298a-page-9.png",
+      "size": 49265,
+      "sha256": "da3ee076e248a4721e1b015ebad3babcac152a90cf99e2371148e68bb75c92bc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-1.png",
+      "size": 66336,
+      "sha256": "842098c0fcc841c09ed7351a962c9ce41bd096ff55fac4685c14b25a60e17fae"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-10.png",
+      "size": 45300,
+      "sha256": "feb4747466292e0bd35cdadafe0618ddfbe07b2b8405c5980d5e2973336c7fb0"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-2.png",
+      "size": 59168,
+      "sha256": "41229f87631e305f90526d9ce04f45a940b4a644d8398c06517a3fa26869183a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-3.png",
+      "size": 50150,
+      "sha256": "e58bb6b6713d695b421dd18d2309246027a26d56b8c04d88736bc40bafe48241"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-4.png",
+      "size": 43456,
+      "sha256": "17330d9f26112579f1ce3f18a010e6427af953f2f8b89e54637f22923e1378d8"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-5.png",
+      "size": 53572,
+      "sha256": "2410d79cf93c8e57f63acabc1522e6440761f1cb59046757e659848b521b6f47"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-6.png",
+      "size": 48674,
+      "sha256": "2971070cc310b9276d5cf13bcbcb01f654824ad360efae6e564ae7e881b56a80"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-7.png",
+      "size": 37395,
+      "sha256": "eaf8a81920bc17daecc1b7b4cf35e6c346e23a5261479f554fc105dc7eb5ef7c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-8.png",
+      "size": 50741,
+      "sha256": "57adfd2dc0039b94bc7d7255f922382447f787fe6bdd841f54d6b707cd084162"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-2-pub.24ec4818b7dd55122b9afbb832c21c5673450a6d3d93e0b48b5e1696fbeb478f-page-9.png",
+      "size": 51583,
+      "sha256": "a35e31991ffdb7d37acbf071cb43324399c75fff9c0e1b207dde840b728972b7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-1.png",
+      "size": 65546,
+      "sha256": "c1199d9e527fdcf306ccd65c2f2304e89c80ef08bf781826dbfd08fbc5790a2d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-2.png",
+      "size": 49831,
+      "sha256": "1a154f72e1ae30a3a916466a281402054c6f9e7eec8b4dc9f5c78660342059d2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-3.png",
+      "size": 50673,
+      "sha256": "1f12766b5b96244a6cd5d7acbb8573255dce813f20e9d5b09af0b7ca58dc6b8f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-4.png",
+      "size": 50213,
+      "sha256": "70eff5919d51380a7ac20f768dfe696e50a5d3f30cc6b1e6d18059cb33326457"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-5.png",
+      "size": 53024,
+      "sha256": "b1672cd6a8fccf6d306b7efea3f4fad476b45e2190e48d23d16c3e381c8d6975"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.initial.slides-3-pub.d3e6211f4e67be4f0aa5ac45a840eb742bece1cad9192342dc70e840bb2114f5-page-6.png",
+      "size": 50787,
+      "sha256": "c8a32e508cce844beb15e8844e40fefd92986233eefe7ee6fb6512f6bbb72337"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d02.worksheet-pub.74c3ab7da06b18b69042a603525fc07aae9d711997f400036914b14613369e04-page-1.png",
+      "size": 150092,
+      "sha256": "8c6d92cec4ed9716dff2ac0dae00579177ccfcbae8532b0aadbd8dd10ea6eecc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x01.d06-r01.slides-1-pub.18ac7addbce487b722f0695e03837c619c2f4e04a235d24c09468826a23b9f8b-page-1.png",
+      "size": 138181,
+      "sha256": "e6b02c9e403b4ece77f4a87dfaf71b71e89aa56daa245d28c8396595cc2daafc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x01.initial.guide-pub.b93600d984c3aa1921063e8879284472f283222b7bfa7d28841e3f7cfeacdfcd-page-1.png",
+      "size": 174578,
+      "sha256": "012dc2ad2b6f797401df928f1ef688257011cfc7495817c7b9958379cdd44d18"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x01.initial.slides-1-pub.69a163f8f6b547256aab8a8c22471b9987073c0fc78c22f51b96a5b444b876c7-page-1.png",
+      "size": 78008,
+      "sha256": "cb0c1f69207f1dcda8778cc75d6b2acb80c0c2a19701f45ffe1c96a1fcdaf7cf"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x02.initial.guide-pub.5c97841b50f2ada8f2bf24de4ac75770acce80aa2087d83423d24a554b5e2474-page-1.png",
+      "size": 148677,
+      "sha256": "58b97def101832c0cddadff531368bbe89bf5a70b8c25668ad93715277e2abee"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x02.initial.slides-1-pub.dfa0b9486d074dc665146432fa6182d45de47365477ee3d4d87550c0debe9449-page-1.png",
+      "size": 74129,
+      "sha256": "5e07a2531eaae2c835c37e280520f404a795298bfa1eb656cdb86bb13d2e6a1a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x03.initial.guide-pub.582ff409a149a51865652df47727975cf1adb584b1c7e21b156f6dfe9b9ec693-page-1.png",
+      "size": 155653,
+      "sha256": "63e7865927f450bfd46ca794ac65f4b1a9631571cf19383b004dada2bf81602b"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06-x03.initial.slides-1-pub.bbc53242aaa81543d90c0281fd36e0344d1839b357226b48f6311a9f7f8c5665-page-1.png",
+      "size": 79249,
+      "sha256": "87e27af535dd3a25804cb271b602562de31754292b7259afeec28c86b81fd106"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-1.png",
+      "size": 78237,
+      "sha256": "b8cd713e058800bee86b732ec6837a0b7f34c2bf520c8c90273bcc11b143d247"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-2.png",
+      "size": 64825,
+      "sha256": "4eb5762ec2104fb1996e496e14b2bed01e593b4454c001a1ccbc04b72c9a0124"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-3.png",
+      "size": 64404,
+      "sha256": "378d00d695760e9519478fc9a3b594c81ed1b3903cf8596f6ee94d4169bd1b6a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-4.png",
+      "size": 61129,
+      "sha256": "0d89330a0d3dff1ec8327f4b66def373c1c3d6adff09b5e385043293f7db487f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.d06-review.slides-1-pub.19b3b4e17b80859e4099435c5c1312893c1a945e36716cb83f5f33dbe00b1696-page-5.png",
+      "size": 59650,
+      "sha256": "b734214ef15dc655583d4b372d695c5c19a801588bfb75d5363332df4d0c0385"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-1.png",
+      "size": 341923,
+      "sha256": "1ea378c6537a635e0c90278980141782d6cd60ebaf3b3e8eef7e3a69c864be07"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-2.png",
+      "size": 370245,
+      "sha256": "0b91d48ac5bcc9aad3b7a4d5cf776fca0637e3801a5df7ea7704e69a11d6dce6"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-3.png",
+      "size": 474975,
+      "sha256": "6e121a2633af4871e83dba8cd98a585d0af96d3d92fc90535160eb14fe1024e4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-4.png",
+      "size": 454676,
+      "sha256": "fd3f11634655f99ca5906873728f4a199e76c741a277ce3fda7c8b179cc4a437"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-5.png",
+      "size": 404489,
+      "sha256": "6d6585c98aeb96bb105994c66d019b4bea88dc93ca5f4a7b86aad76cfc958648"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.handout-pub.3ee9271e21d4c66f1c9cb01464e2b54976dd9f5c47b2ca301d5fb458f1b1b6c0-page-6.png",
+      "size": 154424,
+      "sha256": "2a310729b28d6598dd48fe86300e92d8d68e421ad0668a71f6f2191d2744d423"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.guide-pub.b3b8b7ace3e91589697d67f46d409180a244f2a0749ad8162eb0bef7423a733b-page-1.png",
+      "size": 170893,
+      "sha256": "00e88541aa189d95606c64d7523545f72e48813421825c57eb570b7358a14dd7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-1.png",
+      "size": 79040,
+      "sha256": "1b6c541e33a993c554247786e043942330676477a46b269d7fc23b28f2f35b18"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-10.png",
+      "size": 61101,
+      "sha256": "bd8ce37c84f36c1638054cb4e7a6d671b528333da15ff36d1c93499b1b77e2c9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-2.png",
+      "size": 57447,
+      "sha256": "8483bde412241c8d010171ff4d725bca4200bfbe91d2bb11c6e5c46ee5a74f0e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-3.png",
+      "size": 57987,
+      "sha256": "37bd741a90375569b9b7555b3b004594c3a558cd3d0650c89e53bab51777c877"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-4.png",
+      "size": 63229,
+      "sha256": "951c15cccf1abf3f1e9cf78a3e8074a93163108aad545bb69b346dd0eac152f5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-5.png",
+      "size": 59940,
+      "sha256": "f5629cff94dc95b799c693b48a317f97f815f12648382fbf6ac638f83da90fdd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-6.png",
+      "size": 54550,
+      "sha256": "c71bf775a54206824408049b52e07109509a676c6eced87e288aa3775f91d265"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-7.png",
+      "size": 47544,
+      "sha256": "bbbd5340fb64e1d27016cd2bcd97f41f7c63afd0e4a00e0a9302f076414c93ac"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-8.png",
+      "size": 56889,
+      "sha256": "ef0eb82112bbe698aef965729c89b18bfd75e968a7e268159fb5bedca65d97d1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-1-pub.6d82b13a2824e89510aa89b717b4b73dd4a35bffc6ef96e53fec402e461428e2-page-9.png",
+      "size": 57342,
+      "sha256": "858ec2a70d774f4365894873ea6cddfec148ee05e0f8e03aa4f794a88a83e946"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-1.png",
+      "size": 77419,
+      "sha256": "57dc9d686fa1e6994b5e9a833ee9eb0bdad2bb476c1546cc68c46be661406e1c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-10.png",
+      "size": 70255,
+      "sha256": "bd81ec79b43a12dc72da69b6d364f682027f3657ba5c6a2f04d10be46ec23f9c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-2.png",
+      "size": 60067,
+      "sha256": "514854038f5c470dfc2946763d4c61368aaf381670d09a54c2f093c9caa274d1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-3.png",
+      "size": 58089,
+      "sha256": "b502f02a1008992f518559bf64d8e48c8d32ba4813d60e573c073f0cdee686de"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-4.png",
+      "size": 57449,
+      "sha256": "13111b38cbafcb6e0834fcf5e332b40bcea45de170c514995c0f1146e5d97a13"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-5.png",
+      "size": 49521,
+      "sha256": "90810ba7dedde6ff1d2cf2dc474c4454476f22cf1b6f1a91f120c7b69caa0849"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-6.png",
+      "size": 49735,
+      "sha256": "27606d9a1eb99623266dc98d6900fa543178dd87fd250c4fc33b6b79613df7b2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-7.png",
+      "size": 54005,
+      "sha256": "12dbabf549bccf6091c0459e3b5d1da9d8feb7e5214f1c51be705fb9edbdd374"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-8.png",
+      "size": 57699,
+      "sha256": "16f4517034173ef73f5f7dc8f4e16ce5ee86f80b9d2207b855bd2e5ab144c8c5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-2-pub.33be56a581008c09c25fa62257ff04d07b9625d21fbc1a57c31f834ec97ecc21-page-9.png",
+      "size": 54923,
+      "sha256": "c11614727b149ab0b41576e7bde40b7c4ed1636c10721cb14c4db17d072e1471"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-1.png",
+      "size": 76684,
+      "sha256": "6ef3ec913b31a069972d9536ca77d57ecad5124bc2b8014ec3d66ac3b72b2d48"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-2.png",
+      "size": 58081,
+      "sha256": "a48dd77964330171e7c166770a6fe7939b52e068c8a85bfcbe2d2dc3185c4751"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-3.png",
+      "size": 63082,
+      "sha256": "0097a9b565200b4d1abf6cf129bd7bb98c2a7f61a55353160efe74074668ae2a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.initial.slides-3-pub.e57e94309b0d7ed585e26891aea4df71abd0fd10938f698b99969158947567b5-page-4.png",
+      "size": 61802,
+      "sha256": "f49adc35cdd690ef0db0879fa1eedca58d20d08489d067a3e7e327695c0d6713"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19-page-1.png",
+      "size": 154266,
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.1bad331c86373fe8c4ba83baa22c440fe51ad50b0481702576060691c021ff19-page-2.png",
+      "size": 56608,
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199-page-1.png",
+      "size": 154266,
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.6b6dbb6948344b76c7f950d46b29905fcbaeaa845d717b561e6b2f3901006199-page-2.png",
+      "size": 56608,
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae-page-1.png",
+      "size": 154266,
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.794a5889d70836b74dc1e7a79fdb28b6711e76b30d18290ab0b34a542ed5fbae-page-2.png",
+      "size": 56608,
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345-page-1.png",
+      "size": 154266,
+      "sha256": "2768f62e12e6dfa3d5ae9ea102d410009b35388b750a7728152b8ea5bc144cd7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d06.worksheet-pub.c2daac9eb2531e3a6cb1f00bfcdcde870b2d47cdfbb52ffaf2e30b373f9ae345-page-2.png",
+      "size": 56608,
+      "sha256": "14ec607421a493d9c2cfd1d6bfea200f344b3d97c2ccd365cb0d746e74d1c3b9"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M01-pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65-page-1.png",
+      "size": 97964,
+      "sha256": "7e9e717e3fadaebe5feb9fb1f44afbbf988b48d1448b9e1a7f293cbc21ca4668"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M01-pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65-page-2.png",
+      "size": 93940,
+      "sha256": "ffb2a7ba87365bbac6ebbe68f7bc27f797c311fef0e8b5775d1a28316eb35c5f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M01-pub.ea50ddc803d31b12cec2bb865d6077b170b40123a3d9434d38e52a0f36d04ca1-page-1.png",
+      "size": 97964,
+      "sha256": "7e9e717e3fadaebe5feb9fb1f44afbbf988b48d1448b9e1a7f293cbc21ca4668"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M01-pub.ea50ddc803d31b12cec2bb865d6077b170b40123a3d9434d38e52a0f36d04ca1-page-2.png",
+      "size": 93940,
+      "sha256": "ffb2a7ba87365bbac6ebbe68f7bc27f797c311fef0e8b5775d1a28316eb35c5f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M02-pub.5db1e8ec0efc23d7403b2de18114cc854df456edbc7524628a8202f6e792d1fa-page-1.png",
+      "size": 119804,
+      "sha256": "832edea038b896b5099cdf5a0167b1a4fcfeafa62659cb111b1b84cf597eb85e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M02-pub.ff08332fe14314c822b069b4eeca8b1e08510b11fc4ec34191af0d4da28edabe-page-1.png",
+      "size": 119804,
+      "sha256": "832edea038b896b5099cdf5a0167b1a4fcfeafa62659cb111b1b84cf597eb85e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M05-pub.de17ea17f2bf3cf3352638b700f555cb4a5ef21f6318255da969799385127d4d-page-1.png",
+      "size": 96387,
+      "sha256": "4a296613a63740d32ab5d6597773284bf47a9fbe547779c508004328e1202bf4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M05-pub.e63d09efd68c467cab5492b75e5e56f201ee3a5b5fbc497dbf456d219f08808a-page-1.png",
+      "size": 96387,
+      "sha256": "4a296613a63740d32ab5d6597773284bf47a9fbe547779c508004328e1202bf4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M10-pub.8ef73c8e9142ec4f3705a7127af54c5a165b714b7d0f78a6d2519fbf528985aa-page-1.png",
+      "size": 86704,
+      "sha256": "dfdffac5cea6f15b0a8c4de3488afed07e2a1e7bd3ef78313edcd202813516ce"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.M10-pub.b948673fcdbd8a5cece5716cbefafd36e57ca0d40535fc49a9f00cf33e35b711-page-1.png",
+      "size": 86704,
+      "sha256": "dfdffac5cea6f15b0a8c4de3488afed07e2a1e7bd3ef78313edcd202813516ce"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-1.png",
+      "size": 71160,
+      "sha256": "0f93f7f19ab7072e231982be26be181d2d9b485044d9876d7b3e81e633acdb97"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-2.png",
+      "size": 56578,
+      "sha256": "ea23e88eef78f2f00f68b97397cc885a2a5f2e67c0649b352afa23f57afe3bd4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-3.png",
+      "size": 53888,
+      "sha256": "c23b56da5e42f3c6dd8ff1a3bd3c105887b85d639a26aa23a6d64d1bbf987984"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.d16-review.slides-1-pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b-page-4.png",
+      "size": 56318,
+      "sha256": "0b8c9c3406997fa2c55168dff6f87b09742b9064bce153968248317fcb9f6fa5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-1.png",
+      "size": 408409,
+      "sha256": "61820466c217d34c38ed4c83ee14eeceaf86ca9ddcd2c23d4a58602501c9f0fc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-2.png",
+      "size": 384811,
+      "sha256": "2b6b02210b2665cfd3d32bbf17a761b26163822398003d5436cdaaf9a83f7419"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-3.png",
+      "size": 336671,
+      "sha256": "c5e3430ee6d1b941130e7c6648c81aaf7582ec1337c02eabdf855d64f10aff35"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-4.png",
+      "size": 469979,
+      "sha256": "10a692068137719b32b19a1d5cd53f9dcf895f9ee2bb56cbbdbf3cce18f4705d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.handout-pub.7d311d4377ecd1ef37956f9587e50e16438876e027228457f96f88a50891887c-page-5.png",
+      "size": 345463,
+      "sha256": "826c35cff5f9c07d5a660c5ebb263706acdbb03d9b77f982a768cd0393322f49"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.guide-pub.f8e43169af424b2c05078b517149bdf61a790a2a40bf263557bb423834307db3-page-1.png",
+      "size": 318437,
+      "sha256": "03c67163c7c335ef299ca8575b366697220f5b971f05985616ff56f5945d8e69"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-1.png",
+      "size": 71222,
+      "sha256": "671c05e498b5dadc416d970536cd7aad3580a00cff3fdd3e816067a4e79e5f3a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-10.png",
+      "size": 55360,
+      "sha256": "e5d95218463ca9b0ddbb818136cb662c54cec9929797f62575908b014845a0b1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-2.png",
+      "size": 59855,
+      "sha256": "f48441b5600170b2baaefda9d6b2457794afa9813c1544cb1c6c6a1019588cae"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-3.png",
+      "size": 51786,
+      "sha256": "c5949a709d0e665d4d88c2510c9a332fde93f87cae2d7d1a30f85fe6668908e7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-4.png",
+      "size": 54158,
+      "sha256": "8a66c3922668d4eaa949ec64e20590642e436d5464c8582c72aeb1a755b35c14"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-5.png",
+      "size": 61742,
+      "sha256": "f2142f786e9d776322f5b7cb039c0fe8e4b615f1289adc3c245e83467f16644e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-6.png",
+      "size": 54498,
+      "sha256": "e786a4069e8f652cfece100c58fa5549c25622183488fb28002509692e96b5a5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-7.png",
+      "size": 46912,
+      "sha256": "cb3e404ed43a5e70be472fbdd627d768c5cacb63b2c65704d00fbc31aa32fef3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-8.png",
+      "size": 55291,
+      "sha256": "26b17d0a2fd09d6a7c756d4775ae76393a320d19e766b6e1e0ad74024c784c49"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-1-pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd-page-9.png",
+      "size": 46191,
+      "sha256": "26fd5dbfda9efd3b61072607a2d3a95658fac2dfbba5560f8b6330aefc805dbd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-1.png",
+      "size": 66002,
+      "sha256": "b230e4bb2bb9e797e1949c157ff6999950728a63cbe937aaca58fcd485973d5f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-10.png",
+      "size": 49721,
+      "sha256": "e6fc8bb401f4bbdd214fcc87c082da62e57c5ec8c4201a35b55638d90c813e25"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-2.png",
+      "size": 59015,
+      "sha256": "8064fc97a03d7731ae246eabd77489a625f13bdf4db78882c8ade2f2871bb93b"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-3.png",
+      "size": 66295,
+      "sha256": "8749119f5223f3a9ef7a03d30e90fc8196480f66f15c92d0d8253f73df7dbbfd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-4.png",
+      "size": 57155,
+      "sha256": "b3dd985a0b997a03ea6d2b6ed9b3597d44ee7c6bcab8b249f4ad5e6881a9c1f6"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-5.png",
+      "size": 53567,
+      "sha256": "e9e35de19cc226fa6ac6d9be9fcc100473125fd3437cbdcf9396998979b71b5d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-6.png",
+      "size": 53778,
+      "sha256": "959225b48ca5f06242655f31cf13f36639d8d4291cb9425587b328a13132a5d1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-7.png",
+      "size": 55218,
+      "sha256": "4201975664fd0997541f946118670fefc1a2d426c6d61dceef182a6a78f17ed4"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-8.png",
+      "size": 52922,
+      "sha256": "78a7b1d228a7e38111d7be03cfba35059e89dc18c298fd566a0bb86332c7809d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-2-pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b-page-9.png",
+      "size": 52927,
+      "sha256": "3da6c46ca718cb1a0624567ebd51122fe1cc36a0dcdfebb7e7016599a4b69957"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-1.png",
+      "size": 72170,
+      "sha256": "8f4e91de45bbdf613fbec4713263a2e31d13f9800521a358c7a450fce7f5de0d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-2.png",
+      "size": 53759,
+      "sha256": "a87b1a578cea96ef9cb53a4f40be55c8aac1e62c34818cad22fa5b7e5f507f71"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-3.png",
+      "size": 57399,
+      "sha256": "cb036beefea6bf40e86b80c73c1a5d664c0731ae5717def11a17f5d0eb94672c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-4.png",
+      "size": 55143,
+      "sha256": "7f0c93eef5b9c6be3ea5be672385d6b4332d28fc56a5cc243f8b03f59b139eeb"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-5.png",
+      "size": 55648,
+      "sha256": "91664ad252a4555e0cb8f9221034d5a6280ac8ed759366da95e293bb13372886"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.initial.slides-3-pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2-page-6.png",
+      "size": 60317,
+      "sha256": "40b7b9e2bfa0006e889e8087edb2cf7e07577bdbe17a43052cd0025008f70106"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-1.png",
+      "size": 148940,
+      "sha256": "bfcc8b4b0a46377606c455a2e2d94534a9a2167f95f87f2d4dfd1dbb7b8ecba7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-2.png",
+      "size": 155462,
+      "sha256": "95b7b6fc172a22f445fea24f5363caba73bfdae0bab2957b981331d5339a7970"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/native/fde-classroom-samples.d16.worksheet-pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739-page-3.png",
+      "size": 91504,
+      "sha256": "6f4e2d2136c3cddfe7618ebdd2aef4ae02c92ea2130a8a154f6a4236d935f445"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d02-complete-1.zip",
+      "size": 572289,
+      "sha256": "b9d82e0629d4bb209ffa6840abbf2e739472cadefad8d33a988407bcf362ec33"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d06-complete-1.zip",
+      "size": 492818,
+      "sha256": "a514a19e91ebb5a4a8a962d2910ee33a6ce32c38ce45fa8178361b37c497f331"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d06-x01-complete-1.zip",
+      "size": 224323,
+      "sha256": "241af8b7bd48558cde55f6b479b0901e1451b7ce5409a0d0d898a98ff546d0fd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d06-x02-complete-1.zip",
+      "size": 150062,
+      "sha256": "40a67563133627af92c962423d4d9a5b191e23f8e834d3c66640880354ccce85"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d06-x03-complete-1.zip",
+      "size": 155641,
+      "sha256": "f3cfe305112692808764110ee19998173ecc6469478e4bfa881eda2ae5c946da"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d16-complete-1.zip",
+      "size": 718217,
+      "sha256": "377460d95b3922a1691afe2bc006b4f6cf1eb37f118bd364abb136f881150e68"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/learner-d16-complete-2.zip",
+      "size": 39097,
+      "sha256": "e0dcf3c69a4140cb080168ef3b73e6929a26d45362fc8d02c615266769b05b12"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/receipt.json",
+      "size": 174589,
+      "sha256": "450aa0a06ae3142db2860c11d39563d4eda50eceed7223aae93e46f15ed5576f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/saved/u1-G-V0.md",
+      "size": 98,
+      "sha256": "1036997a8629b05c5a9757fc5abb991ec236a496ce618fb77a80f54d05d07e39"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/saved/u1-X01-inquiry.md",
+      "size": 151,
+      "sha256": "f4ed4a6c82daf458742be40afca50ea49e68b56d597f8ad55e52541668fe4c7f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/saved/u2-G-V0.md",
+      "size": 98,
+      "sha256": "1036997a8629b05c5a9757fc5abb991ec236a496ce618fb77a80f54d05d07e39"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/saved/u2-X01-inquiry.md",
+      "size": 151,
+      "sha256": "f4ed4a6c82daf458742be40afca50ea49e68b56d597f8ad55e52541668fe4c7f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/teacher-d02-complete-1.zip",
+      "size": 314082,
+      "sha256": "49f0763287b3c8423a2022bf41112da8404d7bfc8842fa3c63139aaa1ef07f7c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/teacher-d06-complete-1.zip",
+      "size": 289271,
+      "sha256": "20041e59888570823f048963393cccec5c49f9a9b153e7ce5b1b67fe0317b1ee"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/orchestration/rehearsal/teacher-d16-complete-1.zip",
+      "size": 502093,
+      "sha256": "1ba0c7b4b0a613b730b3d998ff9348d1836a00ed588ad6dfea66dfb600a1ab1d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/p-checklist.md",
+      "size": 10626,
+      "sha256": "ceb213b4b0142927c27e7e0d70a7ebdb0958ee11b59c164723fe5c6f379a1d64"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/p-freeze.json",
+      "size": 30344,
+      "sha256": "a6764c10eb342697b9682656e6a68b6cb1e8c450bc5b750498c656c9727b95de"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/build.log",
+      "size": 25015,
+      "sha256": "b7157e5154c7addf24a96c35fed25de92ea85307393f61d7c830c93d7645c3bb"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/check.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/http.log",
+      "size": 5289,
+      "sha256": "e9718ac695fb20945cffabf5d5b1f5e7e3d8f8e8aae47490a3d4dbe1a8b7ac54"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/native-receipt.json",
+      "size": 66819,
+      "sha256": "742c45f1c8966eb618cd765444fa0f4ffe50b7e06cba886b6e9b19de74368283"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/receipt.json",
+      "size": 3467,
+      "sha256": "04b1420d69f1cc977e86352ccc1d390ec3e83a5e1540c7e88d2086c5f00b85cf"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/teaching-http-receipt.json",
+      "size": 17692,
+      "sha256": "a82a26de67d0e6513633abf3ebddb0401d095e7c941f7bbb4a4b67bf2db277c1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/test.log",
+      "size": 185,
+      "sha256": "f8a6f43630ed5b41494dd9ccaa281fc16345eb64e3bd2aca5866485f4f2e33de"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/vitest.json",
+      "size": 111388,
+      "sha256": "abf489152f1158877ced89afbe6c04c91cfee09c4b8cc96b451a517b3670835f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/www-vitest.json",
+      "size": 8887,
+      "sha256": "2d4ea5decad8dbccf7c5251bd7e903a0e38475816d98105f53c85992514d777e"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/package-runner/www.log",
+      "size": 13002,
+      "sha256": "23c25eda76f3417e818775e197d6b8677ac2e2e9171f4ca86ae9527dfdaef81a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-qa.py",
+      "size": 3075,
+      "sha256": "f770dc2f119635e3c5e2e84d78e43e0e4fed17dc67fda7892e4b643c1ece3039"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-01.png",
+      "size": 717740,
+      "sha256": "386e84f6092938015c8ed2febf033617efbfc0188e9da6720311a29f462cd3a3"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-02.png",
+      "size": 639182,
+      "sha256": "2520e7ac5c277f79c04d722fb9cbba6c8b36aa180cfcc7a8973dd3f2dd8c08ad"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-03.png",
+      "size": 678798,
+      "sha256": "35f6aa5614cf6235e77a4b503a539f8e10693b8dc61b7a5b8cd9ef65b67533cd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-04.png",
+      "size": 534507,
+      "sha256": "6364f989cea4a17b4f58d4c3a8dd2354638a6eeb4725ad99f628420d32a68a23"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-05.png",
+      "size": 718574,
+      "sha256": "dcc0f1dcb89a10da81f05a8e4e63b54d1d400943be6ad5e93fff8c7f88540162"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-06.png",
+      "size": 937903,
+      "sha256": "f847fd25feeb221a01eacc715d2e669c7251f4879ee444a129d08b12314266cc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-07.png",
+      "size": 573397,
+      "sha256": "8d8d7456cda5f252ef1f11efb17c9484ec926088d18af396711001e14a075536"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-08.png",
+      "size": 800699,
+      "sha256": "42dc8799b32e84f396a7531fa1dc3b63eb2ce3189891b356cc5a519733188d6d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-09.png",
+      "size": 816371,
+      "sha256": "ac7cf5fbe58ae98345e0edd9d4bccd4582a2b0145d196163c2a26d4a9fa96f96"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-10.png",
+      "size": 647643,
+      "sha256": "618a257bd118068177ec43e2a1393d08825f1073e8263bcfcbad050fee9d8acd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-11.png",
+      "size": 318759,
+      "sha256": "3207ff992d23eb615be22bafc4e8d65ffbe618ca5e2f8e1776bd7bea66f5b1f7"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-12.png",
+      "size": 220190,
+      "sha256": "44c52dfcf0f9f33d22b50dd44fbda8d96885bdbc3046deb6ee54d393d5ed5550"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/reading-13.png",
+      "size": 345259,
+      "sha256": "4d7baad07dcdb47adab282b0191d278ad7a0cce48d24093d1b9918b718eeb43c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/receipt.json",
+      "size": 63960,
+      "sha256": "220ddd9c2bb130e1666a22ef7731eb1f109570c81443a60b2e55999aca05b13a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-01.png",
+      "size": 207085,
+      "sha256": "72d1b939250228fd966dc79bf0d285516b298f63be0ed03ef3ce5d51a13ed898"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-02.png",
+      "size": 173535,
+      "sha256": "8c6dc36349afd13b0c209f2708858105b66c0cc18dd22cd1bfff2a9456244912"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-03.png",
+      "size": 200076,
+      "sha256": "ebd87f782e54b181834588c5648de3ab8ca82dff6e978627c43e89960bf080dd"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-04.png",
+      "size": 168670,
+      "sha256": "9f5a65a7ecc40e9be3d2ca42118f9bb42a89a99f6f65797b6470fa1387ab3c57"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-05.png",
+      "size": 158250,
+      "sha256": "ceb2a06fe576631875fe2b3534e6f26fab83a7994a45d446fc40d04aaccf2edb"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-06.png",
+      "size": 195338,
+      "sha256": "3b65939fc71b525939ec10fdaa561f98f6f22ab881008f51cda9abbc39ba3b1b"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-07.png",
+      "size": 207911,
+      "sha256": "3012d5441467e16d55fed951fe9a9be2716300d10e15a54817768fd3ec672b5a"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-08.png",
+      "size": 198581,
+      "sha256": "d88492a5c3364312969d0a1d38cdc3f85ed0be255be94d0b7d1d0a981411d5ff"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-09.png",
+      "size": 227411,
+      "sha256": "220b66644673f50dc12736ab15bc24733b74ee0c7c9dfa68617e2312645f6fbc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-10.png",
+      "size": 202611,
+      "sha256": "beddabcf4743faec7beb68b60ebcb790e4347cfe05af4977a63939edc5c53df1"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-11.png",
+      "size": 229745,
+      "sha256": "32e585eafd2907445b80d130b5770bacd147c40f9fd81dbafcc24fb2ef57c751"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-12.png",
+      "size": 194649,
+      "sha256": "288c311664f0fbfa39f74645865fe0bc23ac369e0ae34c2cc95425fc92452ec8"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-13.png",
+      "size": 181958,
+      "sha256": "1b6c044631794c9df62d13bd3244adb69f94da886d33608591bd830ae0f86b0d"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-14.png",
+      "size": 246216,
+      "sha256": "393bbf760e34a47a5902f8fcf12227f51a1c2be756df0898a53b27912d1e2911"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-15.png",
+      "size": 250833,
+      "sha256": "ec1c179d4be60c5796f7c04718073ce726a335ff01f790600f1544c24063aec6"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-16.png",
+      "size": 246014,
+      "sha256": "bdbc71a2785fbd3de9b94a24f95dad2973ad46b89a0a3f94e65315aec530bcb0"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-17.png",
+      "size": 228855,
+      "sha256": "0791ebf6b6ed5a20a882a3919598ced2abd4f9c8123ecf9d23fe2baba490b2a5"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-18.png",
+      "size": 193893,
+      "sha256": "9e5611b930f618f94870d78bfd3d26e1cd3affe40fcd0487d79b0ac3797cfb68"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-19.png",
+      "size": 209838,
+      "sha256": "60130e1a12123b977bfe365a4da2eb2128ff6e188d7292bc822c452b28483159"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-20.png",
+      "size": 221927,
+      "sha256": "bd2a42ca64c4a87a5f63e57cb3ff152fe1944066ae57a85df4c85d5a4f54cc2f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-21.png",
+      "size": 198715,
+      "sha256": "cff932fcabc98a51d33dc4d4a9bf89df82259d93d88c919c91a5e9b5be86e758"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-22.png",
+      "size": 220664,
+      "sha256": "3c9fed04e7e1770e446b62992010e326772075bd58fcb67304b7f682b3a22994"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-23.png",
+      "size": 228542,
+      "sha256": "550c0c465b609a11c07f4926d1ccc5b128158ab047ddce02de3d310f72c43529"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/pdf-visual/slides-24.png",
+      "size": 289969,
+      "sha256": "0163492a6256b25e31873e4a603b7a1cb541b866ed4284f6a672b43c37e40030"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/raw-logs.tar.gz",
+      "size": 47608,
+      "sha256": "0f0eea499c2ec46416257fe13c349958ebf4423eed213c03622bea74f97b8152"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/raw-source-digests.json",
+      "size": 40008,
+      "sha256": "9b711e5ae3917e04453cdef1764f6cc9cfa16ba2479573c9f8d45512fe6c5020"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/review.md",
+      "size": 8815,
+      "sha256": "296f07f8c79db33884aca0b23242e420f31b65fde15081e1692b23ec05f5e09c"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/build.log",
+      "size": 25015,
+      "sha256": "5521824e9efaf4e016fe8a9084b20fe3e04c7d30b4b28368c550f23054577941"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/check.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/http.log",
+      "size": 5289,
+      "sha256": "e9718ac695fb20945cffabf5d5b1f5e7e3d8f8e8aae47490a3d4dbe1a8b7ac54"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/receipt.json",
+      "size": 2993,
+      "sha256": "0b0519839210e72e3abcf526dbcc244d601de4527230e64c1696106f4660c56f"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/test.log",
+      "size": 188,
+      "sha256": "4bfc5d0a4d192920cf8c22a19bad5bc9426012c12808dfa8e2c2a8fa60ee4d14"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/vitest.json",
+      "size": 111412,
+      "sha256": "390d98619831f4a624a48d9f69178f5c46ec91e47c9889782d7e6256ab2a9ddc"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/www-vitest.json",
+      "size": 8884,
+      "sha256": "5132f280d1e85a6cbb18d931aff2450b388e8338a65637ec9e289ee7f25e98be"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/runner/www.log",
+      "size": 13002,
+      "sha256": "2a501db2a6f67cf496947f2c0ad1968456464dd82fa9e66ac402ad6f9385f1b2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/setup-receipt.json",
+      "size": 66819,
+      "sha256": "e810ba052a57d5a3e2013bb756ef27c6ec42bc8a8f5e69c9ff83db2465b093e2"
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F07-03/attempt-01/visual-review.json",
+      "size": 6383,
+      "sha256": "b5365eccdbd01f0d2f95fea5542291b04c4698754f9c05bc57f0fb67eb413d8d"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/package.json",
+      "size": 1166,
+      "sha256": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/teaching-publication.ts",
+      "size": 3280,
+      "sha256": "ed90aed8c0bd6f1eb981c5154332abd845724d942de1ad5ee1e9040268786895"
+    }
+  ],
+  "count": 544,
+  "selfHash": "OMITTED_TO_AVOID_RECURSION",
+  "scope": "zhiqiranxyz/ only"
+}

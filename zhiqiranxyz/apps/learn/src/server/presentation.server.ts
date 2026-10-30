@@ -30,12 +30,6 @@ export async function presentation(
       ])
     ).rows[0].data;
     const context = { kind: "cohort", classId, teachingSessionId: sessionId };
-    const dto = await currentCourseInTransaction(
-      c,
-      "projection",
-      scope.subjectId,
-      context,
-    );
     const payload = (
       await c.query<{ data: unknown }>(
         "SELECT public.learn_read_current_course($1,$2::jsonb) data",
@@ -43,6 +37,24 @@ export async function presentation(
       )
     ).rows[0].data;
     const course = parseCourse(payload);
+    const sourceBlocks = course.lessons.find(
+      (l) => l.id === scope.lessonId,
+    )!.blocks;
+    const pageIds = new Set(
+      course.experience
+        ? course.experience.slides
+            .filter((s) => sourceBlocks.some((b) => b.id === s.blockId))
+            .map((s) => s.blockId)
+        : sourceBlocks.filter((b) => b.kind === "text").map((b) => b.id),
+    );
+    const dto = await currentCourseInTransaction(
+      c,
+      "projection",
+      scope.subjectId,
+      context,
+      undefined,
+      pageIds,
+    );
     const blocks = dto.lessons
       .filter((l) => l.id === scope.lessonId)
       .flatMap((l) => l.blocks.map((b) => ({ ...b, lessonId: l.id })));
@@ -90,16 +102,27 @@ export async function presentation(
     };
     if (surface === "presenter") {
       await c.query("SELECT set_config('learn.surface','teacher',true)");
+      const privateIds = new Set(
+        slides.flatMap((s) => {
+          const explicit = course.experience?.slides.find(
+            (x) => x.id === s.id,
+          )?.notesBlockId;
+          return explicit
+            ? [explicit]
+            : sourceBlocks
+                .filter((b) => b.audience !== "learner")
+                .map((b) => b.id);
+        }),
+      );
       const teacher = await currentCourseInTransaction(
         c,
         "teacher",
         scope.subjectId,
         {},
+        undefined,
+        privateIds,
       );
-      const authorized = teacher.lessons.flatMap((l) => l.blocks),
-        sourceBlocks = course.lessons.find(
-          (l) => l.id === scope.lessonId,
-        )!.blocks;
+      const authorized = teacher.lessons.flatMap((l) => l.blocks);
       result.notes = slides.flatMap((s) => {
         const explicit = course.experience?.slides.find(
           (x) => x.id === s.id,

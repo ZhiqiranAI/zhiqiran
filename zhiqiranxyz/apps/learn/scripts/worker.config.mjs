@@ -21,6 +21,8 @@ export default defineConfig({
         document: "src/server/course-documents.server.ts",
         sources: "src/server/source-import.server.ts",
         edition: "src/server/sample-edition.server.ts",
+        publication: "src/server/sample-publication.server.ts",
+        teaching: "src/server/teaching-acceptance.server.ts",
       },
       output: {
         entryFileNames: "[name].mjs",

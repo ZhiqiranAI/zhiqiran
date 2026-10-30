@@ -91,6 +91,7 @@ export async function currentCourseInTransaction(
   subjectId: string,
   context?: unknown,
   expectedDigest?: string,
+  selectBlockIds?: ReadonlySet<string>,
 ): Promise<LearnerCourseDTO | TeacherCourseDTO> {
   const row = await c.query<{
     data: {
@@ -119,6 +120,9 @@ export async function currentCourseInTransaction(
   )) {
     const blocks: LearnerCourseDTO["lessons"][number]["blocks"] = [];
     for (const block of lesson.blocks) {
+      // A trusted presentation caller may narrow work to visible page/note IDs.
+      // Every selected body still passes the same SQL authorization snapshot.
+      if (selectBlockIds && !selectBlockIds.has(block.id)) continue;
       if (surface !== "teacher" && block.audience !== "learner") continue;
       const result = await c.query<{ data: { body?: string } | null }>(
         "SELECT public.learn_read_course_block($1,$2::jsonb) AS data",
@@ -154,7 +158,7 @@ export async function currentCourseInTransaction(
     nodes: filteredNodes,
     lessons,
   };
-  if (course.experience && surface !== "projection") {
+  if (course.experience && surface !== "projection" && !selectBlockIds) {
     const allowed = (
       await c.query<{
         data: import("@zhiqiranxyz/core/courses/downloads").DownloadItem[];

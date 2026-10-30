@@ -12,6 +12,27 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F07-03": {
+      files: [
+        "tests/teaching-publication.test.ts",
+        "tests/ui/teaching-package.test.tsx",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0703-PAGES",
+        "F0703-FILES",
+        "F0703-REHEARSE",
+        "F0703-PRIVATE",
+        "F0703-FREEZE",
+        "F0703-DEPENDENCY",
+        "F0703-SELECT",
+        "F0703-HTTP",
+        "F0703-BROWSER",
+      ],
+      releaseScope:
+        "L1-complete-three-sample-local-publication-and-teaching-rehearsal",
+      publicConsumer: true,
+    },
     "L1-F07-02": {
       files: [
         "tests/sample-edition.test.ts",
@@ -494,6 +515,25 @@ suites.F["L1-F06"] = {
   ],
   releaseScope:
     "L1-classroom-reading-generated-role-documents-and-complete-offline-permission-acceptance",
+  publicConsumer: true,
+};
+suites.F["L1-F07"] = {
+  files: [
+    ...new Set(
+      ["L1-F07-01", "L1-F07-02", "L1-F07-03"].flatMap(
+        (id) => suites.F[id].files,
+      ),
+    ),
+  ],
+  assertions: [
+    ...new Set(
+      ["L1-F07-01", "L1-F07-02", "L1-F07-03"].flatMap(
+        (id) => suites.F[id].assertions,
+      ),
+    ),
+  ],
+  releaseScope:
+    "L1-complete-three-sample-source-learner-publication-and-controlled-rehearsal",
   publicConsumer: true,
 };
 export function requireMode(stage, env) {

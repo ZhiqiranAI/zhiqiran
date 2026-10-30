@@ -1,0 +1,339 @@
+{
+  "result": "PASS_LOCAL_TEACHING_HTTP_BROWSER",
+  "checks": [
+    "F0703-HTTP actual late PDF stays denied until saved V0 then explicit M04 release; exact original hash",
+    "F0703-HTTP teacher handout remains private under fixed routes",
+    "F0703-BROWSER two actual windows show source slides, isolated private notes and independent keyboard position",
+    "F0703-SELECT seventeen actual D16 files require explicit bounded selection; real background ZIP/unzip sixteen originals"
+  ],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "realToolCalls": 0,
+  "teacherTrial": "NOT_RUN",
+  "package": {
+    "jobId": "a7d5d8b7-3e63-4507-a170-158e7a25d4f6",
+    "sha256": "377460d95b3922a1691afe2bc006b4f6cf1eb37f118bd364abb136f881150e68",
+    "files": [
+      {
+        "assetId": "fde-classroom-samples.d16.M09",
+        "name": "1-fde-classroom-samples.d16.M09.txt",
+        "sha256": "a40ea8ac29c462453ddcc429553d9c29033ae005ae29217b2ca126ce0d854810",
+        "size": 452,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.2e363137b9f68821086239225319846ed45a513a7ae863a2f77ddc16682022df",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M01",
+        "name": "2-fde-classroom-samples.d16.M01.pdf",
+        "sha256": "e7aa6eff4ccedcde08aa2d9879f3c44c7632ab3d2cf86dcaa77a680e2899f6c1",
+        "size": 80204,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.403c793451268a3850927aef08b254e860e2a9f37f7919b65fc555e0c15f5c65",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.worksheet",
+        "name": "3-fde-classroom-samples.d16.worksheet.docx",
+        "sha256": "97eb1fd4e31d0bf4f53381e93dd0584fc9f3aee6e16233c20660938bea15cd8a",
+        "size": 39858,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.4175e402f8ae8d0a0a33334a536d2e6ce74b1a84927257a11e7a70f586cdf739",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.initial.slides-2",
+        "name": "4-fde-classroom-samples.d16.initial.slides-2.pdf",
+        "sha256": "e001ed025da8d8e0909d0b70bd0798c4c124f8ed7ddeba8ad0d9fca44bd61cda",
+        "size": 109867,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.4a8addf55f4a39306428c53d99447766d4ad5e4ad75b7b2f7016abf9f687452b",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M08",
+        "name": "5-fde-classroom-samples.d16.M08.txt",
+        "sha256": "0af1f5d9171d69deb983804d1d44c30e20f27e3c53a58c947e7382b0cb0cb6fe",
+        "size": 598,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.7910ca8a00035e8b61daca8ebce7b79dbf27142cf37af8556e191ca8d033d34c",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M10",
+        "name": "6-fde-classroom-samples.d16.M10.docx",
+        "sha256": "2d400e28e098627dd106307c2089418507ad708c645d933ce6db18f762f57430",
+        "size": 37783,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.8ef73c8e9142ec4f3705a7127af54c5a165b714b7d0f78a6d2519fbf528985aa",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M03",
+        "name": "7-fde-classroom-samples.d16.M03.txt",
+        "sha256": "bba254200f11aefe646786e12fa4307134f9972724570e8537b1f1646edcfb2c",
+        "size": 546,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.a759d24414c5712deb7200f1de83ee8534a858975b093a2184d59f85d20ecb9c",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.initial.slides-1",
+        "name": "8-fde-classroom-samples.d16.initial.slides-1.pdf",
+        "sha256": "d035a1837ad926cccd0fb5e49e610cb907729a321101a9bf385c961b2b446a80",
+        "size": 102403,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.aa18d54296e6d3be94282d60665bc828ab585d4e3889c61e83ed44625119ebdd",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.d16-review.slides-1",
+        "name": "9-fde-classroom-samples.d16.d16-review.slides-1.pdf",
+        "sha256": "ee05b94828933a70307c96a7e19eb91e567919e5552475d516e45025f88e8939",
+        "size": 67555,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": "d16-review",
+          "bindingId": "pub.d0bdf52ac3d0260d1e25b382b659c9078b8c2669ff5e4cb1f00a5859f47e896b",
+          "releaseMode": "manual_stage",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M04",
+        "name": "10-fde-classroom-samples.d16.M04.txt",
+        "sha256": "eb564ff8593ce59b802e472f37f7181bc14f987852e5e30340bcfe8698856fe1",
+        "size": 583,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.d43d44a2460ca8d57ad52f87307a6bad67051b35c42590eedd57647be4448ff0",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M05",
+        "name": "11-fde-classroom-samples.d16.M05.pdf",
+        "sha256": "d4befd36be34a4d306f33fff0f8bfba4b9d09b6e06f0afeae3127b4d7b822e92",
+        "size": 63076,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.e63d09efd68c467cab5492b75e5e56f201ee3a5b5fbc497dbf456d219f08808a",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.initial.slides-3",
+        "name": "12-fde-classroom-samples.d16.initial.slides-3.pdf",
+        "sha256": "1c6b0853bef9683c779ae1f4f3372d427dc5e414c69aff3afaacff45d6867995",
+        "size": 88622,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.e865717a71504185d1c55043dd97281426c97adab0288e32d5629febb0c92bc2",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M07",
+        "name": "13-fde-classroom-samples.d16.M07.txt",
+        "sha256": "c2d4f99101543d01c317fe9dec5dc80255be767c3e21e5cf88145b1dbc5f06c2",
+        "size": 612,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.f345837f7cfaf518d5e01f8553e5889985e7c434831688682bd69c5e94c65247",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.file-list",
+        "name": "14-fde-classroom-samples.d16.file-list.bin",
+        "sha256": "33450820078a649cef16f015f7ef087f5ed18f1e5421f53be7581d9a331bec1e",
+        "size": 2168,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.f346ff9d5c7069c5b7bfe9da02c990f4ef695b2eee3688eebcfcba1b73539956",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.M06",
+        "name": "15-fde-classroom-samples.d16.M06.txt",
+        "sha256": "3ec63ed9aeb6ccf85920c4da21d0261b6fdc7cd02e81902651741e54b687350a",
+        "size": 468,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.f75a6f89b973269625c985d6f9ab2bfc20a4506a60c309bee978f0831ca4af48",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      },
+      {
+        "assetId": "fde-classroom-samples.d16.initial.guide",
+        "name": "16-fde-classroom-samples.d16.initial.guide.pdf",
+        "sha256": "9c49d77b70b0a50abdfc820d90afd693d145780e80ca175ed0e7e39a94a529d0",
+        "size": 107039,
+        "distribution": {
+          "scope": "LOCAL_CONTROLLED_ONLY",
+          "notice": "仅本地受控使用；外部发布权仍未确认；逐文件批准不授予平台公开发布或转发权；离线文件不自动更新",
+          "rights": "UNKNOWN_RELEASE_RIGHTS",
+          "audience": "learner",
+          "lessonId": "fde-classroom-samples.d16",
+          "stageKey": null,
+          "bindingId": "pub.f8e43169af424b2c05078b517149bdf61a790a2a40bf263557bb423834307db3",
+          "releaseMode": "inherit_lesson",
+          "editionDigest": "5245f259d716be7f393cfebbd1f64bdb4d93da4d500c5e7573a6c1540be93a9c",
+          "classification": "learner",
+          "sourceManifestDigest": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf",
+          "mayDistributeToLearner": true
+        }
+      }
+    ]
+  }
+}

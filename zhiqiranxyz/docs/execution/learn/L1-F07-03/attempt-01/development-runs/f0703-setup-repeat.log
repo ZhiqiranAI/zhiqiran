@@ -1,0 +1,15 @@
+file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.output/package-worker/assets/database.server-DjmiQJDn.mjs:15
+	if (code === "23505" || code === "23503" || code === "23514" || code === "22023") return new DataError("DATA_CONFLICT");
+	                                                                                         ^
+
+DataError: DATA_CONFLICT
+    at dataError (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.output/package-worker/assets/database.server-DjmiQJDn.mjs:15:91)
+    at Object.withIdentity (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.output/package-worker/assets/database.server-DjmiQJDn.mjs:46:11)
+    at async Module.importCourse (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.output/package-worker/assets/source-import.server-BdZNtUuF.mjs:1930:2)
+    at async setupEdition (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/sample-edition-fixture.mjs:48:15)
+    at async file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/setup-sample-publication.mjs:48:16 {
+  code: 'DATA_CONFLICT',
+  retryable: false
+}
+
+Node.js v24.12.0

@@ -1,0 +1,46 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByRole('heading', { name: /D02 P01/ })
+Expected: visible
+Error: strict mode violation: getByRole('heading', { name: /D02 P01/ }) resolved to 2 elements:
+    1) <h1>D02 P01 今天要把一份回答改到可用</h1> aka getByRole('heading', { name: 'D02 P01 今天要把一份回答改到可用' })
+    2) <h3>D02 P01 教师备注</h3> aka getByRole('heading', { name: 'D02 P01 教师备注' })
+
+Call log:
+  - Expect "to.be.visible" with timeout 5000ms
+  - waiting for getByRole('heading', { name: /D02 P01/ })
+
+    at captureRawStack (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/lib/coreBundle.js:9681:17)
+    at callMatcherAsStep (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/lib/matchers/expect.js:13310:57)
+    at Object.toBeVisible (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/lib/matchers/expect.js:13300:23)
+    at /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/sample-teaching-smoke.mjs:304:7 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByRole('heading', { name: /D02 P01/ })\n" +
+      'Expected: visible\n' +
+      "Error: strict mode violation: getByRole('heading', { name: /D02 P01/ }) resolved to 2 elements:\n" +
+      "    1) <h1>D02 P01 今天要把一份回答改到可用</h1> aka getByRole('heading', { name: 'D02 P01 今天要把一份回答改到可用' })\n" +
+      "    2) <h3>D02 P01 教师备注</h3> aka getByRole('heading', { name: 'D02 P01 教师备注' })\n" +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.be.visible" with timeout 5000ms\n' +
+      "  - waiting for getByRole('heading', { name: /D02 P01/ })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      '  - Expect "to.be.visible" with timeout 5000ms',
+      "  - waiting for getByRole('heading', { name: /D02 P01/ })"
+    ],
+    timeout: undefined,
+    ariaSnapshot: undefined
+  }
+}
+
+Node.js v24.12.0
