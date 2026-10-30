@@ -669,6 +669,8 @@ export function createRuntime(
               headers: {
                 ...headers,
                 "content-type": "text/html; charset=utf-8",
+                // Native same-origin form POST must retain its Origin for CSRF.
+                "Referrer-Policy": "same-origin",
                 "set-cookie": `learn_login_csrf=${nonce}; Path=/auth/fixture-login; HttpOnly; SameSite=Strict`,
               },
             },

@@ -13,12 +13,17 @@ export function CourseAccessBoundary({
   const [checking, setChecking] = useState(false);
   useEffect(() => {
     let active = true;
-    const clear = () => setChecking(true);
+    let generation = 0;
+    const clear = () => {
+      generation++;
+      setChecking(true);
+    };
     const validate = () => {
       clear();
+      const current = generation;
       void recheck()
         .then(() => {
-          if (active) setChecking(false);
+          if (active && current === generation) setChecking(false);
         })
         .catch(() => {
           /* retain closed view */

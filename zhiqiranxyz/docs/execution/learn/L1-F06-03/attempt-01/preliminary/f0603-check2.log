@@ -1,0 +1,1 @@
+src/router.tsx(16,25): error TS2339: Property 'subscribe' does not exist on type 'ReadableStore<AnyRouteMatch[]>'.

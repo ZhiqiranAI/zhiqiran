@@ -1,0 +1,207 @@
+{
+  "result": "PASS_ACTUAL_PROCESS_OFFLINE_BUNDLES",
+  "networkBoundary": "Chromium offline plus native sandbox network deny; host connection unchanged",
+  "browser": "151.0.7922.34",
+  "onlineControlBefore": 200,
+  "offlineHealthFailures": 5,
+  "archives": [
+    {
+      "group": "complete",
+      "role": "learner",
+      "source": ".artifacts/generated-documents/learner-package.zip",
+      "sha256": "28edbbe2fd2e8f7f3e256776292a1431959273508ae2e76e70accf75025b8b36",
+      "nativeNetwork": {
+        "result": "DENIED_BY_SANDBOX",
+        "errno": 1
+      },
+      "files": [
+        {
+          "name": "1-document.1dd9918b-0587-4543-acb1-b4b8235185d5.docx",
+          "sha256": "80627447155b33c7cbcc21d0392a85cf8047c791a8503257b7b5f0568633350c",
+          "size": 38303,
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "nativeTextReadable": true,
+          "wordEditedOffline": true,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "sample-inquiry.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.a907651a2033571d2704ceaf09d3512a48f640f4cc0f1364af9606e8496b1424",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          },
+          "renderedPages": 1
+        },
+        {
+          "name": "2-document.ae4d8f81-4df1-4f68-ac8b-4ba5d3633f22.pdf",
+          "sha256": "4673b38e6b2a5276f109faa9e020289f5025883f85e3969242da7698a110bdee",
+          "size": 52166,
+          "mime": "application/pdf",
+          "nativeTextReadable": true,
+          "wordEditedOffline": false,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "sample-inquiry.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.b1a9f9e37e7e151459f011d4d872f355c12e806abd35771b0416db01d003e4ab",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          },
+          "renderedPages": 2
+        },
+        {
+          "name": "3-document.799fb496-1dbd-4ba1-b4ec-1f21f897f98f.pdf",
+          "sha256": "1f19daf9b6cd13e3e50b78572b72132e6e156d222da2a99ef8049b693ed60be2",
+          "size": 46617,
+          "mime": "application/pdf",
+          "nativeTextReadable": true,
+          "wordEditedOffline": false,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "sample-inquiry.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.17665abe6b1531ae5f3bca8a72775d91175be7e6b5dc92568d6e85f48ad72a6e",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          },
+          "renderedPages": 1
+        }
+      ],
+      "screenshot": "complete-learner.png",
+      "result": "PASS_OPENED_WITH_ENFORCED_NETWORK_OFF"
+    },
+    {
+      "group": "complete",
+      "role": "teacher",
+      "source": ".artifacts/generated-documents/teacher-package.zip",
+      "sha256": "723fb80749427b8742f16705f69f4f6ef7ad7c31e03af22af5409f95d37aaee7",
+      "nativeNetwork": {
+        "result": "DENIED_BY_SANDBOX",
+        "errno": 1
+      },
+      "files": [
+        {
+          "name": "1-document.c927798c-b891-4224-9ba9-b14845c1ab36.pdf",
+          "sha256": "c65693d8616840dd171315e3610118dcbbe222433212569b1eda7e95a4e4d292",
+          "size": 29472,
+          "mime": "application/pdf",
+          "nativeTextReadable": true,
+          "wordEditedOffline": false,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "teacher",
+            "lessonId": "sample-inquiry.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.622d78cf49415076f843c24cefeb593478b8c89488dff6ea810f205e437bc038",
+            "releaseMode": "course_role",
+            "classification": "teacher",
+            "mayDistributeToLearner": false
+          },
+          "renderedPages": 1
+        }
+      ],
+      "screenshot": "complete-teacher.png",
+      "result": "PASS_OPENED_WITH_ENFORCED_NETWORK_OFF"
+    },
+    {
+      "group": "http",
+      "role": "learner",
+      "source": ".artifacts/generated-documents-http/learner-package.zip",
+      "sha256": "0ec8b12a8fc29fba0113683e27ff69494ccedbf281eb1d6f730694aba4f4058c",
+      "nativeNetwork": {
+        "result": "DENIED_BY_SANDBOX",
+        "errno": 1
+      },
+      "files": [
+        {
+          "name": "1-document.308d4404-af4d-439d-939d-c39965d7a1e8.pdf",
+          "sha256": "722338abcd50f351969b029be550d532d234e2bcae0e07114ddbb1da3c9a432a",
+          "size": 32577,
+          "mime": "application/pdf",
+          "nativeTextReadable": true,
+          "wordEditedOffline": false,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "sample-planning.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.941f03ca1672c0d4e04f6a2788be12adac06e0ac490e6bc61b6d4bdab961a1b5",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          },
+          "renderedPages": 1
+        },
+        {
+          "name": "2-document.6d17aa9f-551f-4bd9-97b0-77fa088a6706.docx",
+          "sha256": "559450a9a03ee540d8c3f76271329d801944aa400177cb6642918e8efefdf0aa",
+          "size": 37804,
+          "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "nativeTextReadable": true,
+          "wordEditedOffline": false,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "sample-planning.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.e9086f1471bedb40911b9545f54d635aa1a22b6677060a822931e5e8184c38c0",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          },
+          "renderedPages": 1
+        }
+      ],
+      "screenshot": "http-learner.png",
+      "result": "PASS_OPENED_WITH_ENFORCED_NETWORK_OFF"
+    },
+    {
+      "group": "http",
+      "role": "teacher",
+      "source": ".artifacts/generated-documents-http/teacher-package.zip",
+      "sha256": "d01688d796d83b1c174d8b790727787d35010b2d62b2ef2e895a6ea6e5dafc8c",
+      "nativeNetwork": {
+        "result": "DENIED_BY_SANDBOX",
+        "errno": 1
+      },
+      "files": [
+        {
+          "name": "1-document.5d430833-2db9-4001-a692-1c4280b77a15.pdf",
+          "sha256": "d2dffa9a3711695486b535503f4c73279e8cb931fa5feb36c5e1acbc3509f915",
+          "size": 26031,
+          "mime": "application/pdf",
+          "nativeTextReadable": true,
+          "wordEditedOffline": false,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "teacher",
+            "lessonId": "sample-planning.lesson-1",
+            "stageKey": null,
+            "bindingId": "pub.cd6c16e748c1fafb3ae5c5aba1028071b9717caa683fe37890944551f6b8f64c",
+            "releaseMode": "course_role",
+            "classification": "teacher",
+            "mayDistributeToLearner": false
+          },
+          "renderedPages": 1
+        }
+      ],
+      "screenshot": "http-teacher.png",
+      "result": "PASS_OPENED_WITH_ENFORCED_NETWORK_OFF"
+    }
+  ],
+  "externalServiceCalls": 0,
+  "notClaimed": [
+    "entire website offline",
+    "offline AI tools",
+    "host WiFi unplugging",
+    "real Word/browser/device matrix",
+    "teaching or performance acceptance"
+  ],
+  "onlineControlAfter": 200
+}

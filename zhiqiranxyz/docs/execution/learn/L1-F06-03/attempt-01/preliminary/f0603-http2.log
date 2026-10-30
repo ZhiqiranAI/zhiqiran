@@ -1,0 +1,18 @@
+F0601-BROWSER {"result":"PASS_LOCAL_CHROMIUM_FIXTURE","scope":"L1-F06-01","browser":"151.0.7922.34","checks":["separate noopener windows with independent stable page positions and private speaker notes","keyboard End/Home/PageDown and actual fullscreen, 16:9 at 1366x768 and 1920x1080 without horizontal overflow","presenter lecture link opens current authorized continuous teacher reading with stable note anchor","mobile directory/practice/project, exact approved prompt clipboard, mocked tool noopener return and reload resume, only IDs/digests/timer stored, zero business mutations","live class-teacher revocation denies next API request and clears both windows on focus reauthorization"],"screenshots":["presenter-1366.png","projection-1366.png","projection-1920.png","lecture-1366.png","learner-390.png"],"externalServiceCalls":0,"mockedToolRequests":1,"viewports":[{"width":1366,"height":768},{"width":1920,"height":1080},{"width":390,"height":844}],"errors":[]}
+F0602-HTTP PASS_GENERATED_DOCUMENT_HTTP
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: At least one real authorized private serverFn was replayed
+    at verifyTeachingPaths (file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/teaching-paths-browser.mjs:396:12)
+    at async file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/smoke.mjs:1831:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.12.0

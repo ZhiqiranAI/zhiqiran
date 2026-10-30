@@ -1,0 +1,112 @@
+[
+  {
+    "kind": "slides_pdf",
+    "mime": "application/pdf",
+    "size": 52166,
+    "nodeId": "sample-inquiry.chapter-1",
+    "sha256": "4673b38e6b2a5276f109faa9e020289f5025883f85e3969242da7698a110bdee",
+    "assetId": "document.a5aa2f1b-e488-40f2-a3f5-4db1d4874124",
+    "sources": [
+      {
+        "id": "sample-inquiry.lesson-1.intro",
+        "title": "学员独立正文",
+        "digest": "8e00d40ca61b7dee2783c465b1034a3eafaa127b0b67fab873b43ffa587aef35",
+        "release": "lesson",
+        "stageKey": null
+      },
+      {
+        "id": "sample-inquiry.lesson-1.worksheet",
+        "title": "资料核对学习记录",
+        "digest": "8984e2d2c64276ecb5627b7660b5e2a62d2139df24b0af1009d4695b00fbd4ad",
+        "release": "lesson",
+        "stageKey": null
+      }
+    ],
+    "audience": "learner",
+    "subjectId": "sample-inquiry",
+    "generation": 2,
+    "recipeDigest": "92cce81a007c4b9c1cc93e5a60ba4fc6607c2ca35e5d48579b8a95673189f36e",
+    "requiresIndependentApproval": true,
+    "file": "learner-slides.pdf",
+    "pages": 2
+  },
+  {
+    "kind": "guide_pdf",
+    "mime": "application/pdf",
+    "size": 46617,
+    "nodeId": "sample-inquiry.chapter-1",
+    "sha256": "1f19daf9b6cd13e3e50b78572b72132e6e156d222da2a99ef8049b693ed60be2",
+    "assetId": "document.24250c8e-b8a0-4718-8138-c3ccb8513627",
+    "sources": [
+      {
+        "id": "sample-inquiry.lesson-1.guide",
+        "title": "资料核对实训指导",
+        "digest": "a2cdbc9d9392dbefc687deb6ffcf280cd50dc306ee5915c8cc632a3cf14a53b1",
+        "release": "lesson",
+        "stageKey": null
+      }
+    ],
+    "audience": "learner",
+    "subjectId": "sample-inquiry",
+    "generation": 2,
+    "recipeDigest": "eeb911df9b2892ae62d6375accfbdcaa345ddae022b05b8a1ce0760a0bd007d6",
+    "requiresIndependentApproval": true,
+    "file": "learner-guide.pdf",
+    "pages": 1
+  },
+  {
+    "kind": "template_docx",
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 38303,
+    "nodeId": "sample-inquiry.chapter-1",
+    "sha256": "aaa58fe3c9c14683b0c68c863f9cb631153c6863083e435842266b441eec11f1",
+    "assetId": "document.699e63b3-101c-46b3-bd35-5b221b808fbc",
+    "sources": [
+      {
+        "id": "sample-inquiry.lesson-1.worksheet",
+        "title": "资料核对学习记录",
+        "digest": "8984e2d2c64276ecb5627b7660b5e2a62d2139df24b0af1009d4695b00fbd4ad",
+        "release": "lesson",
+        "stageKey": null
+      }
+    ],
+    "audience": "learner",
+    "subjectId": "sample-inquiry",
+    "generation": 2,
+    "recipeDigest": "defc0443eafd7d0a5385cae752d97e28f7b06a8b17a9d015d2ff61a97d0401d5",
+    "requiresIndependentApproval": true,
+    "file": "learner-template.docx",
+    "pages": 1
+  },
+  {
+    "kind": "handout_pdf",
+    "mime": "application/pdf",
+    "size": 29472,
+    "nodeId": "sample-inquiry.chapter-1",
+    "sha256": "c65693d8616840dd171315e3610118dcbbe222433212569b1eda7e95a4e4d292",
+    "assetId": "document.6c159e67-e689-4696-b53c-805c5d1091f2",
+    "sources": [
+      {
+        "id": "sample-inquiry.lesson-1.teacher",
+        "title": "教师讲义",
+        "digest": "c39bfb8535b6a6964e8691077440f92a30ce4962478e5d0ddb00e8aab85f9a3a",
+        "release": "lesson",
+        "stageKey": null
+      },
+      {
+        "id": "sample-inquiry.lesson-1.answer",
+        "title": "内部答案",
+        "digest": "1051266a23b8e09bc06ea893a45273ad862308f7cb102e2e4f7ec305178795b1",
+        "release": "manual_stage",
+        "stageKey": "sample-inquiry.lesson-1.answer"
+      }
+    ],
+    "audience": "teacher",
+    "subjectId": "sample-inquiry",
+    "generation": 2,
+    "recipeDigest": "85e650597b583858879a7e64848c65b80142ce296feb9d58fba714a422e56fb4",
+    "requiresIndependentApproval": true,
+    "file": "teacher-handout.pdf",
+    "pages": 1
+  }
+]

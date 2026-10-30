@@ -1,0 +1,122 @@
+{
+  "result": "PASS_COMPLETE_LOCAL_PERMISSION_PATHS",
+  "checks": [
+    "F0603-DIRECT learner-only and anonymous body/presenter/projection/preview/raw download/conditional-prefetch paths fail closed; learner SSR/hydration contains no private body",
+    "F0603-COPY/PREFETCH/THUMBNAIL actual hydrated learner selection and clipboard, forced teacher preload and forged img never expose private data; no CacheStorage",
+    "F0603-CACHE actual teacher-to-learner client navigation discards inactive private loader data; actual captured teacher serverFn URLs replayed with learner cookie disclose no body",
+    "F0603-ACCOUNT actual fixture login switches the same browser to learner-only identity; previous teacher route stays closed",
+    "F0603-REVOKE course teacher revocation clears lecture/projection; reviewer capability stays distinct; central logout/storage broadcast/history return remove handout and thumbnail, old conditional byte links fail while independent learner remains valid"
+  ],
+  "responses": [
+    {
+      "role": "learner",
+      "path": "/learn/courses/sample-planning",
+      "status": 200,
+      "sha256": "b9acefccd04406ad7d95e452bd83b8bff5819790c37abddd87bda7cdb5c5375a"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/styles-CESMXGyL.css",
+      "status": 200,
+      "sha256": "cfdd387e393052169a1e6ecc6e927afa6813e8dec44669a1f98006810d4b1d90"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/learn.courses._subjectId-DfO9_Hwa.js",
+      "status": 200,
+      "sha256": "8291db63a9ab43d1dabb9d5b0ca1b553a0a0420c87fddfb17aed6acdbff70438"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/jsx-runtime-DGeXAQPT.js",
+      "status": 200,
+      "sha256": "c2d44aaf9f8fb72cd9cdab2793140bcf8ca534918e10ead6e78d59535cc9ab36"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/react-3W8R1pOO.js",
+      "status": 200,
+      "sha256": "3cd67301be8247e232eab8710072fcdceea47765fbb9a13609932c596b6d5350"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/experience-DNDIOS2P.js",
+      "status": 200,
+      "sha256": "0601d4be57b31f16b83cb95a4bab91489e14bdd34803dcc5666d49ab9d80c88a"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/course-access-boundary-CM_nIqHH.js",
+      "status": 200,
+      "sha256": "e6696373eb98daaeef4633973f6861f45554dd218b4434cc29404a63597faabf"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/course-reader-DvwraTdZ.js",
+      "status": 200,
+      "sha256": "8b267fddbc8c70fd2ca89a675b7db330ef94ebdf583f0a991287c28051402303"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/schemas-Dl3jLm0E.js",
+      "status": 200,
+      "sha256": "6dabcc264b13f96f415756b42ef1b41a4a511b8bc655c39de072914466775784"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/index-xjFjZ6hE.js",
+      "status": 200,
+      "sha256": "99d139576e8fd4fe83bfa6cec5e15f18b6bc4dffb50df8a3f03013ac2f36b78f"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/safe-markdown-DzI_drRp.js",
+      "status": 200,
+      "sha256": "dabb1168a783c9d93e33ff3246e9ff63bb50b94230e0a33d4091ff4517cf3099"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/presentation-CRD_iMGk.js",
+      "status": 200,
+      "sha256": "07df2eab041c82cb3904a6e1c1fc3cc5d93ac85e5ee363238de66ab1cebb24a7"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/download-panel-DAwv8Eaf.js",
+      "status": 200,
+      "sha256": "be0f192104c92b31d6cbfab44f14a0bf50fe9534e82349749b821223985d547e"
+    },
+    {
+      "role": "learner",
+      "path": "/_serverFn/e23054169f77412ff6931d9be12e5539dcaebcefe254e8da2686386ee3cc925d",
+      "status": 200,
+      "sha256": "6010ad6979829bc0cb5b1b94bb98ccee3ea76eb0ca5ceeeee9f1ccb0f5f65517"
+    },
+    {
+      "role": "learner",
+      "path": "/assets/teach.courses._subjectId-CC74CJq7.js",
+      "status": 200,
+      "sha256": "03efda7462d634963f03d3efac7e1d08cc6e9c34ae12cf0a6402d1c73f63883b"
+    },
+    {
+      "role": "learner",
+      "path": "/api/manage/courses/sample-planning/file-reviews/fc4288cc-eda5-4d93-816d-5d579df8ac98/pages/1",
+      "status": 403,
+      "sha256": "ae0111c3c676e06a1e974ce9c7dc51a5b8f9dd2245f11a8c778183f49b9a74fc"
+    },
+    {
+      "role": "learner-serverFn-replay",
+      "path": "/_serverFn/e23054169f77412ff6931d9be12e5539dcaebcefe254e8da2686386ee3cc925d",
+      "status": 200
+    },
+    {
+      "role": "serverFn-control-no-private",
+      "path": "/_serverFn/d57f172149ab880835583f6709bee7a31a4d011b391bf19d82da68313f7a000a",
+      "status": 200,
+      "sha256": "9e2dd9547867f5c644ea0798864d31fac973a448cef806bf2131fb00ea2aa22d"
+    }
+  ],
+  "browser": "151.0.7922.34",
+  "externalRequests": 0,
+  "errors": []
+}

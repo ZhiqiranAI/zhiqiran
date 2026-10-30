@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "task": "L1-F06-03",
+  "package": "L1-F06",
+  "stage": "F",
+  "result": "DONE",
+  "packageStatus": "DONE",
+  "validation": "PASS_F_CONTROLLED",
+  "owner": "Codex",
+  "reviewer": "Codex local self-review; no independent human/teaching/production acceptance",
+  "parentSha": "294de6c8cff6718b5f1cd11ba944c1421c5ec8d7",
+  "sourceDigest": "dd7b1a48f4adb762135493c94b9ba317f390f1eaff298e5baf2f0088d6fca92c",
+  "releaseScope": "L1-classroom-reading-generated-role-documents-and-complete-offline-permission-acceptance",
+  "learnTests": 262,
+  "learnTestFiles": 33,
+  "wwwTests": 21,
+  "httpCheckGroups": 42,
+  "offlineArchives": 4,
+  "offlineOriginalFiles": 7,
+  "offlineNativePages": 8,
+  "wordEditedOffline": 1,
+  "visualPages": 11,
+  "subtasks": {
+    "L1-F06-01": "DONE",
+    "L1-F06-02": "DONE",
+    "L1-F06-03": "DONE"
+  },
+  "stageAdmission": "READY",
+  "gateResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "externalPublication": false,
+  "push": false,
+  "nextExecutableTask": "L1-F07-01",
+  "unresolvedControlledTaskBlockers": [],
+  "evidence": "runner/receipt.json",
+  "notRun": [
+    "all 9 Gates / I / P / RELEASE",
+    "real cloud identities/RDS/SSO/OSS/STS/SAE and forward SQL",
+    "Linux OCI/SAE sandbox/fonts and Node22 clean install/image/remote CI",
+    "real teaching content/rights/devices/Word/browser/teacher/learner matrix",
+    "performance/recovery/real classroom disconnection/entire website or AI offline"
+  ]
+}

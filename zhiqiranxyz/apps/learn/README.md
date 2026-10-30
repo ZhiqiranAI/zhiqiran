@@ -139,3 +139,11 @@ HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许1
 本地生成器依赖既有bundled Python/ReportLab/Python-docx与字体，沿用无网络沙箱；原始输入不转写代替。只支持静态文本/表格/代码，未解析图像/HTML/动态图表失败并保持未发布。完整断网与包级验收留03，真实服务/镜像/设备和教学性能留I/P。
 
 空库001—013再permissions；doc身份learn_document_runtime四具名函数，无表/审批/发布权。生成输入10分钟期限，成功/失败清正文留摘要，过期由collector清理；新asset与独立批准，源/标题/隐藏/环节改变后旧文件/旧包拒绝。ZIP清单新增每文件角色/分类/适用课节环节及发放提示，教师包不授学员分发权。
+
+## L1-F06-03 完整权限与实际断网包
+
+[03证据](../../docs/execution/learn/L1-F06-03/attempt-01/review.md)：262测试、42组HTTP/浏览器、www21测试及构建通过；F06整包DONE，下一项L1-F07-01，全部Gate NOT_RUN。前两轮回执仍只代表各自当轮范围。
+
+`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F06`执行整包和www回归；`--task L1-F06-03`选择本任务适用断言。覆盖直接调用、SSR/hydration、强制预加载、复制、缩略图、GET/HEAD/Range、角色包及实际注销/撤权/换账号。窗口异步复核按代次隔离，错误路由提交前清私有数据；非活动缓存即时清理。
+
+4份角色ZIP在实际浏览器离线和原生进程网络隔离下校验并打开8页PDF/Word；Word表格能编辑、保存、重开。在线对照可达、隔离进程不可达。仅已获准下载的文件可作备用；file://验收查看器不代表整站离线。离线副本无法远程撤回，重新联网须核对当前许可；真实设备/Word、教学、性能、Linux镜像及云端保持待验。

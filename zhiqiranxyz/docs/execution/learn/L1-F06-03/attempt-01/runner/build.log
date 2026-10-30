@@ -1,0 +1,215 @@
+vite v8.0.16 building client environment for production...
+[2K
+transforming...✓ 266 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/styles-CESMXGyL.css                                                  2.96 kB │ gzip:   1.16 kB
+.output/public/assets/auth.frontchannel-logout-DHDlCsZc.js                                 0.45 kB │ gzip:   0.39 kB
+.output/public/assets/teach.classes._classId-ChzWwweO.js                                   0.46 kB │ gzip:   0.36 kB
+.output/public/assets/present.classes._classId.sessions._sessionId-De4zZLtF.js             0.46 kB │ gzip:   0.36 kB
+.output/public/assets/teach.classes._classId_.sessions._sessionId.presenter-XIQsAyKG.js    0.46 kB │ gzip:   0.36 kB
+.output/public/assets/manage.classes-CdXVKVdH.js                                           0.47 kB │ gzip:   0.38 kB
+.output/public/assets/learn.classes._classId.sessions._sessionId-CABjcgH_.js               0.48 kB │ gzip:   0.38 kB
+.output/public/assets/workspace_.classes-D4VxNDxT.js                                       0.48 kB │ gzip:   0.38 kB
+.output/public/assets/workspace_.teaching-D2S1TuNj.js                                      0.48 kB │ gzip:   0.38 kB
+.output/public/assets/invitations._token-7OD96tnX.js                                       0.49 kB │ gzip:   0.38 kB
+.output/public/assets/learn.courses._subjectId-DfO9_Hwa.js                                 0.53 kB │ gzip:   0.40 kB
+.output/public/assets/teach.courses._subjectId-CC74CJq7.js                                 0.53 kB │ gzip:   0.40 kB
+.output/public/assets/routes-DxRw4XQO.js                                                   0.66 kB │ gzip:   0.46 kB
+.output/public/assets/safe-markdown-DzI_drRp.js                                            0.86 kB │ gzip:   0.52 kB
+.output/public/assets/jsx-runtime-DGeXAQPT.js                                              0.93 kB │ gzip:   0.55 kB
+.output/public/assets/course-access-boundary-CM_nIqHH.js                                   0.97 kB │ gzip:   0.54 kB
+.output/public/assets/experience-DNDIOS2P.js                                               0.97 kB │ gzip:   0.60 kB
+.output/public/assets/workspace-PISRdVky.js                                                1.90 kB │ gzip:   1.02 kB
+.output/public/assets/download-panel-DAwv8Eaf.js                                           2.18 kB │ gzip:   1.24 kB
+.output/public/assets/manage.courses_._subjectId.file-reviews-DRMZNJ_y.js                  4.85 kB │ gzip:   2.31 kB
+.output/public/assets/presentation-CRD_iMGk.js                                             5.67 kB │ gzip:   2.53 kB
+.output/public/assets/course-reader-DvwraTdZ.js                                            7.33 kB │ gzip:   3.05 kB
+.output/public/assets/react-3W8R1pOO.js                                                    7.52 kB │ gzip:   2.88 kB
+.output/public/assets/classroom-6s0_QYvy.js                                                8.20 kB │ gzip:   3.33 kB
+.output/public/assets/people-manager-CbzgqUWX.js                                          10.64 kB │ gzip:   3.62 kB
+.output/public/assets/manage.courses-B7sqJXcS.js                                          16.38 kB │ gzip:   5.19 kB
+.output/public/assets/schemas-Dl3jLm0E.js                                                 67.49 kB │ gzip:  18.09 kB
+.output/public/assets/index-xjFjZ6hE.js                                                  328.24 kB │ gzip: 104.41 kB
+
+✓ built in 206ms
+vite v8.0.16 building ssr environment for production...
+[2K
+transforming...✓ 740 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/styles-CESMXGyL.css                                                    2.96 kB │ gzip:   1.16 kB
+node_modules/.nitro/vite/services/ssr/assets/start-D5Qwq5j9.js                                                      0.29 kB │ gzip:   0.22 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-DvHH38XD.js                                      0.32 kB │ gzip:   0.21 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerRpc-B_-yf2if.js                                            0.46 kB │ gzip:   0.30 kB
+node_modules/.nitro/vite/services/ssr/assets/auth.frontchannel-logout-DVVW0Eby.js                                   0.57 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-CL_y8TYz.js                                               0.59 kB │ gzip:   0.37 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.classes._classId-CyFkCZuW.js                                     0.72 kB │ gzip:   0.46 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.classes-B-ydvJU3.js                                             0.73 kB │ gzip:   0.46 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace_.classes-CRzXE18I.js                                         0.75 kB │ gzip:   0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace_.teaching-CAZWjiFH.js                                        0.76 kB │ gzip:   0.48 kB
+node_modules/.nitro/vite/services/ssr/assets/invitations._token-9CzzQ4TC.js                                         0.77 kB │ gzip:   0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/present2.classes._classId.sessions._sessionId-BZt3HwJv.js              0.78 kB │ gzip:   0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.classes._classId_.sessions._sessionId.presenter-Ctb4-yjd.js      0.80 kB │ gzip:   0.48 kB
+node_modules/.nitro/vite/services/ssr/assets/learn.classes._classId.sessions._sessionId-D2LrLMEx.js                 0.84 kB │ gzip:   0.51 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.classes-DcxvunRi.js                                             0.84 kB │ gzip:   0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.courses._subjectId-CtwkiphK.js                                   0.84 kB │ gzip:   0.50 kB
+node_modules/.nitro/vite/services/ssr/assets/learn.courses._subjectId-DfrBsrwa.js                                   0.84 kB │ gzip:   0.50 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace_.classes-D5GtECC7.js                                         0.85 kB │ gzip:   0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace_.teaching-BpUw9X60.js                                        0.86 kB │ gzip:   0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.courses-sozZEmiN.js                                             0.86 kB │ gzip:   0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-BhihPB0-.js                                                  0.87 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace_.classes-Bf8XTlYC.js                                         0.91 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/routes-BQXxh0Lz.js                                                     0.91 kB │ gzip:   0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.courses-BS-pIuPN.js                                             0.91 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace_.teaching-BdP7O0us.js                                        0.91 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.classes-DLlx4loP.js                                             0.94 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-Eaht1xFL.js                                                  0.95 kB │ gzip:   0.52 kB
+node_modules/.nitro/vite/services/ssr/assets/invitations._token-DfMwrLMN.js                                         1.07 kB │ gzip:   0.66 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.classes._classId-C7-0I5Dj.js                                     1.07 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/learn.classes._classId.sessions._sessionId-FGxl9HPU.js                 1.07 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/invitations._token-BYz7FNT5.js                                         1.11 kB │ gzip:   0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.classes._classId-BfFPp21w.js                                     1.12 kB │ gzip:   0.72 kB
+node_modules/.nitro/vite/services/ssr/assets/learn.courses._subjectId-DwY5nqZ9.js                                   1.15 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.courses._subjectId-B18gedZ8.js                                   1.15 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.courses_._subjectId.file-reviews-ClnNxuPD.js                    1.17 kB │ gzip:   0.67 kB
+node_modules/.nitro/vite/services/ssr/assets/present.classes._classId.sessions._sessionId-BZYtzvMS.js               1.18 kB │ gzip:   0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/present.classes._classId.sessions._sessionId-tRyE9sUW.js               1.19 kB │ gzip:   0.73 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.courses_._subjectId.file-reviews-B_pzP1Ns.js                    1.20 kB │ gzip:   0.74 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.classes._classId_.sessions._sessionId.presenter-DKvjTudP.js      1.20 kB │ gzip:   0.63 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.classes._classId_.sessions._sessionId.presenter-BTt-9tAK.js      1.22 kB │ gzip:   0.73 kB
+node_modules/.nitro/vite/services/ssr/assets/classroom-Bdf9d22F.js                                                  1.28 kB │ gzip:   0.61 kB
+node_modules/.nitro/vite/services/ssr/assets/learn.classes._classId.sessions._sessionId-DtKXE6bD.js                 1.32 kB │ gzip:   0.79 kB
+node_modules/.nitro/vite/services/ssr/assets/safe-markdown-8VuuZPm4.js                                              1.36 kB │ gzip:   0.67 kB
+node_modules/.nitro/vite/services/ssr/assets/learn.courses._subjectId-CVDLxLsj.js                                   1.45 kB │ gzip:   0.82 kB
+node_modules/.nitro/vite/services/ssr/assets/teach.courses._subjectId-ZQRfcwen.js                                   1.45 kB │ gzip:   0.82 kB
+node_modules/.nitro/vite/services/ssr/assets/course-access-boundary-CET_wIxM.js                                     1.59 kB │ gzip:   0.68 kB
+node_modules/.nitro/vite/services/ssr/assets/experience-Bh8SS-MM.js                                                 1.62 kB │ gzip:   0.77 kB
+node_modules/.nitro/vite/services/ssr/assets/people-B--QBdeq.js                                                     2.05 kB │ gzip:   0.86 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-BnMRt872.js                                                  2.92 kB │ gzip:   1.23 kB
+node_modules/.nitro/vite/services/ssr/assets/download-panel-B4f-8MXB.js                                             3.24 kB │ gzip:   1.48 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-D7KccM04.js                                 6.28 kB │ gzip:   1.15 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.courses_._subjectId.file-reviews-BMoHVxJg.js                    7.63 kB │ gzip:   2.79 kB
+node_modules/.nitro/vite/services/ssr/assets/presentation-BmnocF8X.js                                               9.15 kB │ gzip:   3.10 kB
+node_modules/.nitro/vite/services/ssr/assets/arrangement-DQjF_8m-.js                                               11.17 kB │ gzip:   3.49 kB
+node_modules/.nitro/vite/services/ssr/assets/course-reader-CrMr1muk.js                                             11.27 kB │ gzip:   3.73 kB
+node_modules/.nitro/vite/services/ssr/assets/classroom-g9wWi060.js                                                 12.46 kB │ gzip:   3.97 kB
+node_modules/.nitro/vite/services/ssr/assets/people-manager-Do52toEY.js                                            14.16 kB │ gzip:   3.74 kB
+node_modules/.nitro/vite/services/ssr/assets/router-B76O6eaF.js                                                    24.24 kB │ gzip:   3.78 kB
+node_modules/.nitro/vite/services/ssr/assets/manage.courses-DRSdwp2M.js                                            25.63 kB │ gzip:   6.41 kB
+node_modules/.nitro/vite/services/ssr/assets/runtime.server-CK3zZQOH.js                                            85.33 kB │ gzip:  22.62 kB
+node_modules/.nitro/vite/services/ssr/assets/schemas-Dhmg2le3.js                                                  129.36 kB │ gzip:  25.26 kB
+node_modules/.nitro/vite/services/ssr/assets/client-Dzu9oeH1.js                                                   158.31 kB │ gzip:  30.24 kB
+node_modules/.nitro/vite/services/ssr/index.js                                                                    182.79 kB │ gzip:  46.04 kB
+node_modules/.nitro/vite/services/ssr/assets/database-DOZnDpoS.js                                                 194.02 kB │ gzip:  43.42 kB
+node_modules/.nitro/vite/services/ssr/assets/node-entry-DjdRqIVH.js                                             1,114.70 kB │ gzip: 329.52 kB
+
+✓ built in 244ms
+
+[nitro] ◐ Building [Nitro] (preset: node-server, compatibility: 2026-10-29)
+[nitro] ✔ Generated public .output/public
+vite v8.0.16 building nitro environment for production...
+[2K
+transforming...✓ 217 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/start-D5Qwq5j9.mjs                                                      0.14 kB │ gzip:   0.13 kB
+.output/server/_ssr/empty-plugin-adapters-DvHH38XD.mjs                                      0.23 kB │ gzip:   0.17 kB
+.output/server/_ssr/createServerRpc-B_-yf2if.mjs                                            0.38 kB │ gzip:   0.26 kB
+.output/server/_ssr/createSsrRpc-CL_y8TYz.mjs                                               0.51 kB │ gzip:   0.33 kB
+.output/server/_ssr/auth.frontchannel-logout-DVVW0Eby.mjs                                   0.86 kB │ gzip:   0.54 kB
+.output/server/_ssr/manage.classes-DcxvunRi.mjs                                             0.91 kB │ gzip:   0.59 kB
+.output/server/_ssr/workspace_.classes-D5GtECC7.mjs                                         0.92 kB │ gzip:   0.59 kB
+.output/server/_ssr/workspace_.teaching-BpUw9X60.mjs                                        0.92 kB │ gzip:   0.59 kB
+.output/server/_ssr/manage.courses-sozZEmiN.mjs                                             0.93 kB │ gzip:   0.60 kB
+.output/server/_ssr/workspace_.classes-Bf8XTlYC.mjs                                         0.94 kB │ gzip:   0.55 kB
+.output/server/_ssr/manage.courses-BS-pIuPN.mjs                                             0.94 kB │ gzip:   0.55 kB
+.output/server/_ssr/workspace-BhihPB0-.mjs                                                  0.94 kB │ gzip:   0.61 kB
+.output/server/_ssr/workspace_.teaching-BdP7O0us.mjs                                        0.94 kB │ gzip:   0.55 kB
+.output/server/_ssr/teach.classes._classId-CyFkCZuW.mjs                                     0.95 kB │ gzip:   0.54 kB
+.output/server/_ssr/manage.classes-B-ydvJU3.mjs                                             0.95 kB │ gzip:   0.55 kB
+.output/server/_ssr/manage.classes-DLlx4loP.mjs                                             0.97 kB │ gzip:   0.55 kB
+.output/server/_ssr/workspace-Eaht1xFL.mjs                                                  0.98 kB │ gzip:   0.55 kB
+.output/server/_ssr/workspace_.classes-CRzXE18I.mjs                                         0.98 kB │ gzip:   0.57 kB
+.output/server/_ssr/workspace_.teaching-CAZWjiFH.mjs                                        0.98 kB │ gzip:   0.57 kB
+.output/server/_ssr/invitations._token-9CzzQ4TC.mjs                                         1.00 kB │ gzip:   0.56 kB
+.output/server/_ssr/present2.classes._classId.sessions._sessionId-BZt3HwJv.mjs              1.01 kB │ gzip:   0.56 kB
+.output/server/_ssr/teach.classes._classId_.sessions._sessionId.presenter-Ctb4-yjd.mjs      1.02 kB │ gzip:   0.56 kB
+.output/server/_ssr/learn.classes._classId.sessions._sessionId-D2LrLMEx.mjs                 1.06 kB │ gzip:   0.59 kB
+.output/server/_ssr/teach.courses._subjectId-CtwkiphK.mjs                                   1.07 kB │ gzip:   0.58 kB
+.output/server/_ssr/learn.courses._subjectId-DfrBsrwa.mjs                                   1.07 kB │ gzip:   0.59 kB
+.output/server/_ssr/teach.classes._classId-C7-0I5Dj.mjs                                     1.10 kB │ gzip:   0.65 kB
+.output/server/_ssr/learn.classes._classId.sessions._sessionId-FGxl9HPU.mjs                 1.10 kB │ gzip:   0.61 kB
+.output/server/_ssr/invitations._token-DfMwrLMN.mjs                                         1.13 kB │ gzip:   0.70 kB
+.output/server/_ssr/invitations._token-BYz7FNT5.mjs                                         1.14 kB │ gzip:   0.66 kB
+.output/server/_ssr/learn.courses._subjectId-DwY5nqZ9.mjs                                   1.18 kB │ gzip:   0.65 kB
+.output/server/_ssr/teach.courses._subjectId-B18gedZ8.mjs                                   1.18 kB │ gzip:   0.65 kB
+.output/server/_ssr/teach.classes._classId-BfFPp21w.mjs                                     1.19 kB │ gzip:   0.77 kB
+.output/server/_ssr/manage.courses_._subjectId.file-reviews-ClnNxuPD.mjs                    1.20 kB │ gzip:   0.70 kB
+.output/server/_ssr/routes-BQXxh0Lz.mjs                                                     1.21 kB │ gzip:   0.64 kB
+.output/server/_ssr/present.classes._classId.sessions._sessionId-BZYtzvMS.mjs               1.21 kB │ gzip:   0.66 kB
+.output/server/_ssr/teach.classes._classId_.sessions._sessionId.presenter-DKvjTudP.mjs      1.23 kB │ gzip:   0.66 kB
+.output/server/_ssr/present.classes._classId.sessions._sessionId-tRyE9sUW.mjs               1.26 kB │ gzip:   0.77 kB
+.output/server/_ssr/manage.courses_._subjectId.file-reviews-B_pzP1Ns.mjs                    1.26 kB │ gzip:   0.79 kB
+.output/server/_chunks/ssr-renderer.mjs                                                     1.27 kB │ gzip:   0.61 kB
+.output/server/_ssr/teach.classes._classId_.sessions._sessionId.presenter-BTt-9tAK.mjs      1.29 kB │ gzip:   0.78 kB
+.output/server/_ssr/classroom-Bdf9d22F.mjs                                                  1.31 kB │ gzip:   0.63 kB
+.output/server/_ssr/learn.classes._classId.sessions._sessionId-DtKXE6bD.mjs                 1.39 kB │ gzip:   0.83 kB
+.output/server/_runtime.mjs                                                                 1.51 kB │ gzip:   0.71 kB
+.output/server/_ssr/learn.courses._subjectId-CVDLxLsj.mjs                                   1.52 kB │ gzip:   0.87 kB
+.output/server/_ssr/teach.courses._subjectId-ZQRfcwen.mjs                                   1.52 kB │ gzip:   0.87 kB
+.output/server/_ssr/safe-markdown-8VuuZPm4.mjs                                              1.61 kB │ gzip:   0.75 kB
+.output/server/_ssr/experience-Bh8SS-MM.mjs                                                 1.65 kB │ gzip:   0.80 kB
+.output/server/_ssr/course-access-boundary-CET_wIxM.mjs                                     1.86 kB │ gzip:   0.80 kB
+.output/server/_ssr/people-B--QBdeq.mjs                                                     2.08 kB │ gzip:   0.89 kB
+.output/server/_libs/ufo.mjs                                                                2.19 kB │ gzip:   0.71 kB
+.output/server/_ssr/workspace-BnMRt872.mjs                                                  3.49 kB │ gzip:   1.32 kB
+.output/server/_ssr/download-panel-B4f-8MXB.mjs                                             3.88 kB │ gzip:   1.61 kB
+.output/server/_libs/h3-rules.mjs                                                           4.39 kB │ gzip:   1.45 kB
+.output/server/_tanstack-start-manifest_v-D7KccM04.mjs                                      6.34 kB │ gzip:   1.19 kB
+.output/server/_ssr/manage.courses_._subjectId.file-reviews-BMoHVxJg.mjs                    8.66 kB │ gzip:   2.89 kB
+.output/server/_ssr/presentation-BmnocF8X.mjs                                              10.42 kB │ gzip:   3.23 kB
+.output/server/_libs/tanstack__history.mjs                                                 10.71 kB │ gzip:   3.13 kB
+.output/server/_ssr/arrangement-DQjF_8m-.mjs                                               11.14 kB │ gzip:   3.51 kB
+.output/server/_ssr/course-reader-CrMr1muk.mjs                                             13.22 kB │ gzip:   3.88 kB
+.output/server/_ssr/classroom-g9wWi060.mjs                                                 14.45 kB │ gzip:   4.13 kB
+.output/server/index.mjs                                                                   16.53 kB │ gzip:   4.81 kB
+.output/server/_ssr/people-manager-Do52toEY.mjs                                            16.98 kB │ gzip:   3.91 kB
+.output/server/_ssr/router-B76O6eaF.mjs                                                    22.55 kB │ gzip:   3.63 kB
+.output/server/_ssr/manage.courses-DRSdwp2M.mjs                                            29.16 kB │ gzip:   6.54 kB
+.output/server/_libs/h3+rou3+srvx.mjs                                                      48.12 kB │ gzip:  12.96 kB
+.output/server/_ssr/runtime.server-CK3zZQOH.mjs                                            84.17 kB │ gzip:  22.45 kB
+.output/server/_ssr/schemas-Dhmg2le3.mjs                                                  127.79 kB │ gzip:  25.06 kB
+.output/server/_ssr/client-Dzu9oeH1.mjs                                                   153.63 kB │ gzip:  30.20 kB
+.output/server/_ssr/ssr.mjs                                                               175.47 kB │ gzip:  45.17 kB
+.output/server/_ssr/database-DOZnDpoS.mjs                                                 190.67 kB │ gzip:  43.03 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs                                     689.40 kB │ gzip: 143.89 kB
+.output/server/_ssr/node-entry-DjdRqIVH.mjs                                             1,079.84 kB │ gzip: 326.50 kB
+
+✓ built in 129ms
+ℹ Generated .output/nitro.json
+
+[nitro] ✔ You can preview this build using npx vite preview
+vite v8.0.16 building ssr environment for production...
+[2K
+transforming...✓ 531 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/package-worker/assets/workspace.server-7TezAa0e.mjs               0.10 kB │ gzip:   0.10 kB
+.output/package-worker/assets/client-tuakvmhz.mjs                         0.10 kB │ gzip:   0.09 kB
+.output/package-worker/assets/delivery-objects.server-CXDZJfDc.mjs        0.10 kB │ gzip:   0.09 kB
+.output/package-worker/assets/database-C2z6plOy.mjs                       0.10 kB │ gzip:   0.10 kB
+.output/package-worker/assets/workspace.server-Cmj4S2WN.mjs               0.53 kB │ gzip:   0.33 kB
+.output/package-worker/assets/chunk-CNf5ZN-e.mjs                          1.79 kB │ gzip:   0.81 kB
+.output/package-worker/collector.mjs                                      1.90 kB │ gzip:   0.85 kB
+.output/package-worker/assets/database.server-bHPPmGlt.mjs                2.07 kB │ gzip:   0.86 kB
+.output/package-worker/preview.mjs                                        3.41 kB │ gzip:   1.40 kB
+.output/package-worker/assets/delivery-objects.server-D56B7UNR.mjs        5.74 kB │ gzip:   2.26 kB
+.output/package-worker/index.mjs                                          6.33 kB │ gzip:   2.27 kB
+.output/package-worker/assets/document-converter.server-HmVoT4m0.mjs     11.16 kB │ gzip:   4.22 kB
+.output/package-worker/document.mjs                                     118.38 kB │ gzip:  24.32 kB
+.output/package-worker/assets/client-XMcSazEo.mjs                       158.35 kB │ gzip:  30.26 kB
+.output/package-worker/assets/database-BnY8nuiP.mjs                     194.07 kB │ gzip:  43.44 kB
+.output/package-worker/assets/node-entry-DAMRUhUo.mjs                 1,114.72 kB │ gzip: 329.52 kB
+
+✓ built in 60ms

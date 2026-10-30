@@ -7,6 +7,11 @@ import {
 import { DataError, type LearnDatabase } from "./platform/database.server";
 import type { DeliveryObjects } from "./delivery-objects.server";
 import { renderCourseDocument } from "./course-document-renderer.server";
+// Trusted local tooling uses the same bounded, network-denied native readers.
+export {
+  convertDocument,
+  converterSandboxProfile,
+} from "./document-converter.server";
 export async function generateProductionDocument(input: unknown) {
   if (
     process.env.LEARN_ADAPTER_MODE !== "real" ||

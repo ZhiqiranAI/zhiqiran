@@ -12,6 +12,30 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F06-03": {
+      files: [
+        "tests/teaching-paths.test.ts",
+        "tests/ui/teaching-permissions.test.tsx",
+        "tests/ui/protected-route-cache.test.ts",
+        "tests/runner.test.ts",
+      ],
+      assertions: [
+        "F0603-DIRECT",
+        "F0603-SERIALIZE",
+        "F0603-PREFETCH",
+        "F0603-REVOKE",
+        "F0603-RACE",
+        "F0603-PAGEHIDE",
+        "F0603-BROWSER",
+        "F0603-THUMBNAIL",
+        "F0603-COPY",
+        "F0603-CACHE",
+        "F0603-OFFLINE",
+      ],
+      releaseScope:
+        "L1-complete-teaching-permission-paths-and-actual-offline-package-acceptance",
+      publicConsumer: false,
+    },
     "L1-F06-02": {
       files: ["tests/documents.test.ts", "tests/runner.test.ts"],
       assertions: [
@@ -403,6 +427,25 @@ suites.F["L1-F05"] = {
   releaseScope:
     "L1-file-review-download-ZIP-sharing-collection-isolation-controlled",
   publicConsumer: false,
+};
+suites.F["L1-F06"] = {
+  files: [
+    ...new Set(
+      ["L1-F06-01", "L1-F06-02", "L1-F06-03"].flatMap(
+        (id) => suites.F[id].files,
+      ),
+    ),
+  ],
+  assertions: [
+    ...new Set(
+      ["L1-F06-01", "L1-F06-02", "L1-F06-03"].flatMap(
+        (id) => suites.F[id].assertions,
+      ),
+    ),
+  ],
+  releaseScope:
+    "L1-classroom-reading-generated-role-documents-and-complete-offline-permission-acceptance",
+  publicConsumer: true,
 };
 export function requireMode(stage, env) {
   if (stage === "F") {

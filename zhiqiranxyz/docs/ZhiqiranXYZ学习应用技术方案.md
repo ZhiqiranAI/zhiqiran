@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.15｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.16｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
 > 配套文件：[开发实施计划 v2.3.19](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F05整包及F06-01/02受控DONE，F06 IN_PROGRESS，下一项F06-03；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 状态：L1-F01—F06整包受控DONE，下一项F07-01；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -899,3 +899,11 @@ build同时输出.output/package-worker/index.mjs、preview.mjs、collector.mjs�
 配方重检覆盖正文之外的标题、角色、节点及环节条件；源/元数据/隐藏变化停用旧产物/target，旧ZIP下一次请求拒绝，A→B→A不复活。PDF/Word各自独立审批；ZIP只组合当前用户/角色/确切binding下已批准且已发放的文件。清单逐文件包含SHA/大小、角色/分类、课节/环节、绑定及发放提示；教师包标明不自动允许向学员发放，教师备课权独立于学员课次。已合法下载文件不能远程撤回，离线前仍须核对当前清单。
 
 空库由独立身份执行001—013及permissions，doc角色learn_document_runtime只有prepare/input/finish/fail，无审批/发布/表权。兼容12的本地fixture可显式补013，不清数据；真实已有库前向SQL、最小身份、RDS争用/重试与STS/OSS、Node22/镜像/CI仍交I。受影响消费者仅learn和独立Worker；core新增独立documents子路径，www不消费，未重跑。真实教材/Word浏览器矩阵及师生/性能、完整断网、所有Gate/RELEASE均未代验。
+
+## L1-F06-03实施补充 完整权限与断网备用包
+
+2026-10-30，[03回执](./execution/learn/L1-F06-03/attempt-01/review.md)：262测试/42组回环HTTP及浏览器、www21测试和双应用构建通过。F06三项及整包DONE，9个Gate仍NOT_RUN。02原回执仅说明当轮范围，未重绑为本轮证据。
+
+固定服务端身份分别校验教师、学员、投影、管理及下载；实际SSR/hydration响应、强制预加载、剪贴板、图片请求和捕获的serverFn URL均复核权限。路由禁默认预加载并立即回收非活动缓存；错误/notFound/redirected状态在提交前清除旧loaderData，原位invalidate后再清理。窗口焦点/可见性/注销广播复核以generation隔离旧请求，隐藏页面不会被早先成功请求重新打开。本地登录表单使用same-origin Referrer策略使原生POST携带可验证Origin，CSRF令牌和来源检查保留。
+
+4个已经单独批准并按角色组合的ZIP，先核对manifest逐项SHA/大小/用途，再在Chromium setOffline及macOS sandbox网络deny的原生进程打开。在线父进程健康200、离线浏览器5次失败及4次原生EPERM构成对照；Poppler/LibreOffice读取真实PDF/Word并渲染8页，Python-docx编辑表格、保存重开。file://页面仅为验收图片查看器，不是产品离线站点。离线件不可远程撤回，联网后必须重新核对当前清单和许可；不得因线下记录新增许可。无主机拔网线、跨设备Word矩阵、真实教学、耗时/并发或云端验收结论。

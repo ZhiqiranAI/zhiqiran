@@ -1820,13 +1820,23 @@ try {
     } catch {}
     await pause(100);
   }
-  await verifySmokeDocuments({
+  const documentScope = await verifySmokeDocuments({
     call,
     origin,
     generated: generatedDocuments,
     plan: trialPlan,
     flowA,
   });
+  const { verifyTeachingPaths } = await import("./teaching-paths-browser.mjs");
+  await verifyTeachingPaths({
+    call,
+    origin,
+    scope: documentScope,
+    flowA,
+    flowB,
+  });
+  const { verifyOfflineBundles } = await import("./verify-offline-bundles.mjs");
+  await verifyOfflineBundles(origin);
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
       const full = path.join(dir, item.name);
@@ -1946,6 +1956,8 @@ try {
       result: "PASS_FIXTURE_HTTP_ONLY",
       workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
+        "F0603-BROWSER fixed roles/direct SSR/hydration/serverFn replay/preload/copy/thumbnail/download/logout and history paths",
+        "F0603-OFFLINE four actual downloaded role archives opened with native network-denied readers and Chromium offline; live health control stays up",
         "F0602-HTTP generated PDF/DOCX require independent actual PNG review before current original download",
         "F0602-HTTP teacher and learner background ZIP files/manifest stay separated; learner handout direct route denied",
         "F0601-HTTP fixed-role presenter/projection SSR, learner-safe hydration, input-blocked guidance and no-store",

@@ -248,8 +248,14 @@ export async function verifySmokeDocuments({
         ).status,
         403,
       );
-    bindings.push({ ...d, bindingId: b.id });
+    bindings.push({
+      ...d,
+      bindingId: b.id,
+      reviewId: r.reviewId,
+      pageCount: r.pageCount,
+    });
   }
+  const packages = [];
   for (const role of ["learner", "teacher"]) {
     const inputs = bindings
       .filter((b) => b.audience === role)
@@ -275,10 +281,17 @@ export async function verifySmokeDocuments({
       headers: { cookie },
     });
     assert.equal(archive.status, 200);
-    await writeFile(
-      out + "/" + role + "-package.zip",
-      Buffer.from(await archive.arrayBuffer()),
-    );
+    const data = Buffer.from(await archive.arrayBuffer()),
+      digest = createHash("sha256").update(data).digest("hex");
+    assert.equal(archive.headers.get("etag"), '"' + digest + '"');
+    packages.push({
+      role,
+      id: job.id,
+      url: `/api/${role}/packages/${job.id}/download`,
+      sha256: digest,
+      size: data.length,
+    });
+    await writeFile(out + "/" + role + "-package.zip", data);
   }
   await writeFile(
     out + "/receipt.json",
@@ -286,6 +299,7 @@ export async function verifySmokeDocuments({
       {
         result: "PASS_GENERATED_DOCUMENT_HTTP",
         generated: bindings,
+        packages,
         checks: [
           "real generated PDF/DOCX are denied until independently reviewed through actual PNG endpoints",
           "role-specific current original byte hashes and actual background ZIP downloads; learner cannot get teacher handout",
@@ -297,4 +311,5 @@ export async function verifySmokeDocuments({
     ) + "\n",
   );
   console.log("F0602-HTTP PASS_GENERATED_DOCUMENT_HTTP");
+  return { cookie, csrf, context, generated: bindings, packages, plan: next };
 }

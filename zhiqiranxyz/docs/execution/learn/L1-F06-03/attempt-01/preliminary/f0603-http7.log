@@ -1,0 +1,47 @@
+F0601-BROWSER {"result":"PASS_LOCAL_CHROMIUM_FIXTURE","scope":"L1-F06-01","browser":"151.0.7922.34","checks":["separate noopener windows with independent stable page positions and private speaker notes","keyboard End/Home/PageDown and actual fullscreen, 16:9 at 1366x768 and 1920x1080 without horizontal overflow","presenter lecture link opens current authorized continuous teacher reading with stable note anchor","mobile directory/practice/project, exact approved prompt clipboard, mocked tool noopener return and reload resume, only IDs/digests/timer stored, zero business mutations","live class-teacher revocation denies next API request and clears both windows on focus reauthorization"],"screenshots":["presenter-1366.png","projection-1366.png","projection-1920.png","lecture-1366.png","learner-390.png"],"externalServiceCalls":0,"mockedToolRequests":1,"viewports":[{"width":1366,"height":768},{"width":1920,"height":1080},{"width":390,"height":844}],"errors":[]}
+F0602-HTTP PASS_GENERATED_DOCUMENT_HTTP
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: getByRole('button', { name: '查看本课演示' })
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.be.visible" with timeout 5000ms
+  - waiting for getByRole('button', { name: '查看本课演示' })
+
+    at captureRawStack (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright-core/lib/coreBundle.js:9681:17)
+    at callMatcherAsStep (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/lib/matchers/expect.js:13310:57)
+    at Object.toBeVisible (/Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/lib/matchers/expect.js:13300:23)
+    at verifyTeachingPaths (/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/teaching-paths-browser.mjs:550:7)
+    at async file:///Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/scripts/smoke.mjs:1831:3 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByRole('button', { name: '查看本课演示' })\n" +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.be.visible" with timeout 5000ms\n' +
+      "  - waiting for getByRole('button', { name: '查看本课演示' })\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      '  - Expect "to.be.visible" with timeout 5000ms',
+      "  - waiting for getByRole('button', { name: '查看本课演示' })"
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- text: "{\\"requestId\\":\\"c40ace514439e0c7\\",\\"error\\":{\\"code\\":\\"CSRF_REJECTED\\",\\"message\\":\\"请求未完成，请重新确认状态\\",\\"retryable\\":false}}"'
+  }
+}
+
+Node.js v24.12.0

@@ -32,8 +32,8 @@ it("isolates F/I/P modes and rejects unknown, unimplemented or cross-stage asser
   for (const [stage, task] of [
     ["F", "unknown"],
     ["F", "L1-F02-99"],
-    ["F", "L1-F06"],
-    ["F", "L1-F06-03"],
+
+    ["F", "L1-F07-01"],
     ["I", "L1-I01"],
     ["P", "L1-P01"],
   ])

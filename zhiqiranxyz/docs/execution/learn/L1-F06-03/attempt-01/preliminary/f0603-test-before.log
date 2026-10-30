@@ -1,0 +1,147 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| tests/runner.test.ts (7 tests) 4011ms
+   ✓ actually collects src/tests while excluding poisonous integration and performance modules in default F  3724ms
+ ✓ |server| tests/courses.test.ts (10 tests) 4246ms
+ ✓ |server| tests/people.test.ts (12 tests) 4305ms
+ ✓ |server| tests/reading.test.ts (9 tests) 5475ms
+   ✓ F0601-LECTURE current authorized teacher gets continuous handout while learner/editor/global flags cannot obtain private blocks  480ms
+   ✓ F0601-API fixed presenter/projection routes authorize current session with no client role switch, history selector or raw private data  329ms
+ ✓ |server| tests/jobs.test.ts (9 tests) 6279ms
+   ✓ survives reopening the embedded PostgreSQL data directory, retaining source and lease generation  2703ms
+ ✓ |server| tests/runtime.test.ts (4 tests) 1843ms
+ ✓ |server| tests/foundation.test.ts (12 tests) 2659ms
+ ✓ |server| tests/objects.test.ts (8 tests) 2373ms
+   ✓ constructs without SDK I/O and refreshes only from the explicitly selected role provider  370ms
+ ✓ |server| tests/arrangement.test.ts (17 tests) 6884ms
+   ✓ F0303-EDIT persists add/rename/move/reparent/hide/restore/remove as draft-only operations and retains source IDs  449ms
+   ✓ F0303-SHARED removes one path without deleting shared bytes, then denies the last hidden reference and preserves teacher classification on restoration  352ms
+   ✓ F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals  462ms
+   ✓ F0303-REFERENCE refuses a hidden included binding even when another reference to the same content remains visible  314ms
+   ✓ F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval  331ms
+ ✓ |server| tests/converter-isolation.test.ts (3 tests) 737ms
+   ✓ F0503-LIMIT actual RSS, descendant process count and deadline violations kill the sandbox process group, never return a source fallback  611ms
+ ✓ |server| tests/network.test.ts (5 tests) 127ms
+ ✓ |server| src/server/workspace.test.ts (1 test) 4ms
+ ✓ |server| tests/auth.test.ts (19 tests) 1393ms
+ ✓ |server| tests/classroom-flow.test.ts (7 tests) 7913ms
+   ✓ F0403-FLOW connects manager invite/teacher assignment, explicit release and learner refresh under unchanged SSO session  659ms
+   ✓ F0403-TWO-CLASSES independent classes and a new instance never inherit another session's manual release  354ms
+   ✓ F0403-FACT offline notes preserve actual/recording times and do not change any permission, generation, revision or effective event  379ms
+   ✓ F0403-PERSIST file-backed offline fact survives reopen and Web cannot bypass note/authority boundaries  3116ms
+ ✓ |server| tests/downloads.test.ts (16 tests) 7903ms
+   ✓ F0502-PERSIST lease/generation and completed package permission survive actual SQL directory reopen, foreign owner stays denied  3063ms
+ ✓ |ui| tests/ui/classroom.test.tsx (4 tests) 334ms
+ ✓ |ui| tests/ui/classroom-flow.test.tsx (5 tests) 506ms
+ ✓ |ui| tests/ui/courses.test.tsx (4 tests) 460ms
+   ✓ F0301-UI imports a second course configuration through the API and shows separate draft/teaching/site state  385ms
+ ✓ |ui| tests/ui/file-review.test.tsx (5 tests) 587ms
+   ✓ F0501-UI shows source fingerprint/use/audience/delivery and only converted image URLs, no raw PDF iframe  330ms
+ ✓ |ui| tests/ui/people.test.tsx (4 tests) 451ms
+ ✓ |server| tests/classroom.test.ts (19 tests) 8930ms
+   ✓ F0402-SESSION creates closed independent teaching instance, opens only initial material with course+class teacher authority  432ms
+   ✓ F0402-STAGE releases matching body and attachment together; same file other stage/use stays closed and teacher material never offered  333ms
+   ✓ F0402-PUBLISH stages share stageKey from the actual reviewed course and publication manifest  450ms
+   ✓ F0402-DURABLE actual file-backed SQL close/reopen retains events, grants and idempotent command receipt  2706ms
+ ✓ |ui| tests/ui/publishing.test.tsx (5 tests) 253ms
+ ✓ |ui| tests/ui/downloads.test.tsx (3 tests) 69ms
+ ✓ |ui| tests/ui/reading.test.tsx (7 tests) 238ms
+ ❯ |ui| tests/ui/teaching-permissions.test.tsx (2 tests | 2 failed) 28ms
+   × F0603-RACE an older successful permission response cannot restore handout or thumbnail after a newer denial 19ms
+   × F0603-PAGEHIDE hiding a page retires in-flight reads; only a fresh current permission check can restore the view 8ms
+ ✓ |ui| tests/ui/arrangement.test.tsx (5 tests) 276ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 97ms
+ ❯ |server| tests/teaching-paths.test.ts (4 tests | 1 failed) 2072ms
+   ✓ F0603-DIRECT anonymous/editor/learner cannot obtain teacher or management data through fixed API roles or role/history tricks  387ms
+   ✓ F0603-SERIALIZE learner and projection JSON/server-rendered markup contain only current readable blocks; authorized teacher SSR remains distinct 136ms
+   ✓ F0603-PREFETCH prefetch/conditional headers never widen DTOs or return cache-based 304 after revocation 156ms
+   × F0603-REVOKE direct body and projection revalidate central session/account/course/class/session independently without stale fallback 128ms
+ ✓ |server| tests/publishing.test.ts (19 tests) 9562ms
+   ✓ F0302-ATOMIC prepares/inspects/reviews immutable candidates and atomically activates the same approved nonce  423ms
+   ✓ F0302-NONCE retires old download permission for file A -> B -> A and requires a fresh explicitly approved nonce  397ms
+   ✓ F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state  690ms
+   ✓ F0302-PERSIST survives an actual local SQL close/reopen without losing the fixed candidate, review or publish nonce  2764ms
+ ✓ |server| tests/file-review.test.ts (13 tests) 13532ms
+   ✓ F0501-PERSIST approved fingerprint and rendered pages survive actual local SQL reopen; trusted publisher has no decision privilege  2917ms
+ ✓ |server| tests/file-lifecycle.test.ts (12 tests) 14177ms
+   ✓ F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/original/ZIP -> revoke -> new nonce; old decisions/pages/packages cannot revive  575ms
+   ✓ F0503-SHARED hiding/removing one path preserves another authorized reference and bytes; the last hidden path stops originals and old ZIP  373ms
+   ✓ F0503-PREVIEW separate leased parent fetches the bounded source and records actual PNG; Web real only queues and stale generations cannot register  2073ms
+   ✓ F0503-SQL separate collector/conversion roles have only scoped functions; Web and ZIP Worker cannot share, retire, collect or register conversion  1964ms
+   ✓ F0503-PERSIST deletion ticket and tombstone survive actual SQL restart and retry without re-exposing bytes  1252ms
+ ✓ |server| tests/documents.test.ts (9 tests) 17529ms
+   ✓ F0602-GENERATE actual Chinese PDF slides/guide/teacher handout and editable Word are distinct independently unapproved assets with every source digest  6635ms
+   ✓ F0602-APPROVAL new exports stay denied after content publication until independent actual page approval; learner and teacher ZIPs contain only approved role files  3802ms
+   ✓ F0602-ROLE generation rejects private learner source, hidden/cross-subject nodes, duplicate sources and forged output fields; mixed staged export remains closed  645ms
+   ✓ F0602-CURRENT source title metadata changes invalidate old generated bytes and old ZIP; A-B-A never revives approval  2065ms
+   ✓ F0602-PERSIST registered provenance and pending approval survive actual SQL directory reopen  1372ms
+   ✓ F0602-EDIT Word opens with original Chinese template fields and table; editing keeps native table/text rather than flattened images  318ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |server| tests/teaching-paths.test.ts > F0603-REVOKE direct body and projection revalidate central session/account/course/class/session independently without stale fallback
+AssertionError: expected 200 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 200
+
+ ❯ tests/teaching-paths.test.ts:56:52
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |ui| tests/ui/teaching-permissions.test.tsx > F0603-RACE an older successful permission response cannot restore handout or thumbnail after a newer denial
+AssertionError: expected <div><img alt="教师缩略图" …(1)></img></div> to be null
+
+- Expected:
+null
+
++ Received:
+<div>
+  PRIVATE_HANDOUT
+  <img
+    alt="教师缩略图"
+    src="/private-page"
+  />
+</div>
+
+ ❯ tests/ui/teaching-permissions.test.tsx:13:48
+     11|  await act(async()=>b.reject(Error("ACCESS_DENIED")));
+     12|  await act(async()=>a.resolve({authorized:true}));
+     13|  expect(screen.queryByText("PRIVATE_HANDOUT")).toBeNull();
+       |                                                ^
+     14|  expect(screen.queryByRole("img")).toBeNull();
+     15|  expect(recheck).toHaveBeenCalledTimes(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |ui| tests/ui/teaching-permissions.test.tsx > F0603-PAGEHIDE hiding a page retires in-flight reads; only a fresh current permission check can restore the view
+AssertionError: expected <div></div> to be null
+
+- Expected:
+null
+
++ Received:
+<div>
+  PRIVATE_HANDOUT
+</div>
+
+ ❯ tests/ui/teaching-permissions.test.tsx:22:48
+     20|  fireEvent.focus(window);fireEvent(window,new PageTransitionEvent("pag…
+     21|  await act(async()=>a.resolve({authorized:true}));
+     22|  expect(screen.queryByText("PRIVATE_HANDOUT")).toBeNull();
+       |                                                ^
+     23|  fireEvent.focus(window);await act(async()=>b.resolve({authorized:true…
+     24|  expect(screen.getByText("PRIVATE_HANDOUT")).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 30 passed (32)
+      Tests  3 failed | 258 passed (261)
+   Start at  09:14:24
+   Duration  18.20s (transform 2.93s, setup 580ms, import 5.88s, tests 125.25s, environment 5.64s)
