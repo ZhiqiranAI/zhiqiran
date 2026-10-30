@@ -1,0 +1,36 @@
+{
+  "result": "PASS_LOCAL_FROZEN_MUTATION_REFUSAL",
+  "checks": [
+    {
+      "case": "summary",
+      "exit": 1,
+      "result": "FAIL_CLOSED",
+      "code": "FROZEN_SUMMARY_CHANGED"
+    },
+    {
+      "case": "pending",
+      "exit": 1,
+      "result": "FAIL_CLOSED",
+      "code": "FROZEN_PENDING_CHANGED"
+    },
+    {
+      "case": "scope",
+      "exit": 1,
+      "result": "FAIL_CLOSED",
+      "code": "FROZEN_SCOPE_CHANGED"
+    },
+    {
+      "case": "source",
+      "exit": 1,
+      "result": "FAIL_CLOSED",
+      "code": "FROZEN_SOURCE_CHANGED"
+    },
+    {
+      "case": "bytes",
+      "exit": 1,
+      "result": "FAIL_CLOSED",
+      "code": "FROZEN_EVIDENCE_CHANGED:closure-evidence/roleZip.zip"
+    }
+  ],
+  "realCloudCalls": 0
+}

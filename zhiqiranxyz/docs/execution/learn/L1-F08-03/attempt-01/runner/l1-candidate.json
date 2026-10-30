@@ -1,0 +1,4217 @@
+{
+  "version": 1,
+  "result": "FROZEN_F_CANDIDATE_ONLY",
+  "sourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "sourceDigest": "a4a97f45c14195695fcf2165477c844a891c5222af5950f8a63602f166633448",
+  "verificationId": "8b7188c5-a403-4f28-9205-a8c61f90860b",
+  "runnerDirty": true,
+  "sourceMatchesCommittedTree": true,
+  "releaseScope": {
+    "deliveryMode": "offline_cohort",
+    "units": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www"
+    ],
+    "included": [
+      "public-course-discovery",
+      "offline-class-delivery",
+      "teacher-reading-projection",
+      "approved-files-and-role-packages",
+      "personal-lifecycle-and-operations"
+    ],
+    "excluded": [
+      "online-self-paced-release",
+      "tool-execution",
+      "coach",
+      "outcome-evaluation",
+      "certification"
+    ],
+    "commonModel": "class-optional-self-study-and-personal-context-retained",
+    "externalAuthorization": "NOT_GRANTED"
+  },
+  "summary": {
+    "testCount": 335,
+    "wwwTests": 21,
+    "httpChecks": 58,
+    "rv": [
+      {
+        "id": "RV01",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/teaching-paths.test.ts",
+            "selector": "F0603-DIRECT",
+            "tests": [
+              "F0603-DIRECT anonymous/editor/learner cannot obtain teacher or management data through fixed API roles or role/history tricks"
+            ]
+          },
+          {
+            "file": "tests/downloads.test.ts",
+            "selector": "F0502-AUTH HTTP route fixes",
+            "tests": [
+              "F0502-AUTH HTTP route fixes surface, live central session, CSRF, raw URL/query and HEAD denial before object I/O"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV02",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/teaching-paths.test.ts",
+            "selector": "F0603-SERIALIZE",
+            "tests": [
+              "F0603-SERIALIZE learner and projection JSON/server-rendered markup contain only current readable blocks; authorized teacher SSR remains distinct"
+            ]
+          },
+          {
+            "file": "tests/sample-edition.test.ts",
+            "selector": "F0702-BRANCH",
+            "tests": [
+              "F0702-BRANCH X01 missing venue and inquiry precede isolated R01; X02/X03 and normal cannot borrow it"
+            ]
+          },
+          {
+            "file": "tests/teaching-publication.test.ts",
+            "selector": "F0703-PRIVATE",
+            "tests": [
+              "F0703-PRIVATE learner and projection never acquire original teacher manuscript/notes/PDF even with known IDs and teacher binding"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV03",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/classroom.test.ts",
+            "selector": "F0402-ABA",
+            "tests": [
+              "F0402-ABA condition A-B-A permanently retires old grants and stale requests; fresh explicit confirmation creates new fact"
+            ]
+          },
+          {
+            "file": "tests/publishing.test.ts",
+            "selector": "F0302-NONCE",
+            "tests": [
+              "F0302-NONCE retires old download permission for file A -> B -> A and requires a fresh explicitly approved nonce"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV04",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/arrangement.test.ts",
+            "selector": "F0303-DERIVED",
+            "tests": [
+              "F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals"
+            ]
+          },
+          {
+            "file": "tests/arrangement.test.ts",
+            "selector": "F0303-REGENERATE",
+            "tests": [
+              "F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV05",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/publishing.test.ts",
+            "selector": "F0302-CONFLICT",
+            "tests": [
+              "F0302-CONFLICT never revives a prepared candidate when the work draft changes A -> B -> A"
+            ]
+          },
+          {
+            "file": "tests/publishing.test.ts",
+            "selector": "F0302-POLICY",
+            "tests": [
+              "F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state",
+              "F0302-POLICY fences a changed source-dependency snapshot and does not invalidate other courses for an unrelated account"
+            ]
+          },
+          {
+            "file": "tests/publishing.test.ts",
+            "selector": "F0302-ROLLBACK",
+            "tests": [
+              "F0302-ROLLBACK rolls back current body, graph, permissions, audit and outbox together on a late commit failure"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV06",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/file-lifecycle.test.ts",
+            "selector": "F0503-GC",
+            "tests": [
+              "F0503-GC cross-subject references/drafts/hidden bindings retain bytes, last explicit retirement permits actual local delete; frozen objects reject new references",
+              "F0503-GC failed delete remains frozen and resumes the same ticket; guessed/unregistered keys never invoke deletion"
+            ]
+          },
+          {
+            "file": "tests/file-lifecycle.test.ts",
+            "selector": "F0503-FENCE",
+            "tests": [
+              "F0503-FENCE shared references and deletion preparation mutate a separate serialization fence without invalidating file approval fingerprints"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV07",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/file-review.test.ts",
+            "selector": "F0501-CONVERT",
+            "tests": [
+              "F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML"
+            ]
+          },
+          {
+            "file": "tests/file-review.test.ts",
+            "selector": "F0501-FAIL",
+            "tests": [
+              "F0501-FAIL parsing/unsupported/encrypted/oversized files fail closed without an original fallback"
+            ]
+          },
+          {
+            "file": "tests/file-review.test.ts",
+            "selector": "F0501-API",
+            "tests": [
+              "F0501-API fixed management SSR/API and PNG gateway refuse raw-original bypass, wrong surface, CSRF and stale pages"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV08",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/downloads.test.ts",
+            "selector": "F0502-DELEGATE",
+            "tests": [
+              "F0502-DELEGATE expired delegation, cancellation and source replacement refuse read/submit; idempotency never renews expiry or resurrects"
+            ]
+          },
+          {
+            "file": "tests/downloads.test.ts",
+            "selector": "F0502-INPUT",
+            "tests": [
+              "F0502-INPUT fixed input list rejects cookies/arbitrary keys/cross-owner/duplicates/limits/context or idempotency substitution"
+            ]
+          },
+          {
+            "file": "tests/jobs.test.ts",
+            "selector": "rechecks source and account/delegation before both claim and completion",
+            "tests": [
+              "rechecks source and account/delegation before both claim and completion"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      },
+      {
+        "id": "RV09",
+        "status": "PASS_F_CONTROLLED",
+        "proofs": [
+          {
+            "file": "tests/runner.test.ts",
+            "selector": "actually collects src/tests",
+            "tests": [
+              "actually collects src/tests while excluding poisonous integration and performance modules in default F"
+            ]
+          },
+          {
+            "file": "tests/delivery.test.ts",
+            "selector": "F0802-MULTI",
+            "tests": [
+              "F0802-MULTI compares all commits from each unit's last successful target, including rename/deletion, instead of push before"
+            ]
+          },
+          {
+            "file": "tests/delivery.test.ts",
+            "selector": "F0802-GATES",
+            "tests": [
+              "F0802-GATES stage prerequisites must be nonempty exact evidence bytes and matching source/artifacts/config/target; no F substitutes for I/P",
+              "F0802-GATES checks preceding RELEASE ancestry and digest before later-phase admission"
+            ]
+          },
+          {
+            "file": "tests/delivery.test.ts",
+            "selector": "F0802-ROLLBACK",
+            "tests": [
+              "F0802-ROLLBACK allows only explicitly approved compatible artifacts under current schema/jobs/auth/permissions with current content retained"
+            ]
+          }
+        ],
+        "realValidation": "NOT_RUN"
+      }
+    ],
+    "journeys": [
+      "authoring-review-current",
+      "class-invitation-staged-delivery",
+      "role-specific-reading-projection",
+      "approved-originals-HEAD-Range-ZIP",
+      "D02-V0-M04-D06-branch-D16-originals",
+      "account-lifecycle-and-restrictive-restore"
+    ],
+    "newBrowserChecks": 0
+  },
+  "pending": [
+    {
+      "assertionId": "RV01-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实SSO/浏览器Server Function、CSRF及缓存隔离"
+    },
+    {
+      "assertionId": "RV01-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实SSO/浏览器Server Function、CSRF及缓存隔离"
+    },
+    {
+      "assertionId": "RV02-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实目标的SSR/hydration/复制/导出、目标班课次与D06分支教学确认"
+    },
+    {
+      "assertionId": "RV02-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实目标的SSR/hydration/复制/导出、目标班课次与D06分支教学确认"
+    },
+    {
+      "assertionId": "RV03-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "RDS多连接下A-B-A、撤销重批及普通纠错保留授权"
+    },
+    {
+      "assertionId": "RV03-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "RDS多连接下A-B-A、撤销重批及普通纠错保留授权"
+    },
+    {
+      "assertionId": "RV04-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实对象/生成Worker、两班及获准结课班取得当前独立批准产物"
+    },
+    {
+      "assertionId": "RV04-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实对象/生成Worker、两班及获准结课班取得当前独立批准产物"
+    },
+    {
+      "assertionId": "RV05-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实发布冲突/故障原子性及候选nonce一致"
+    },
+    {
+      "assertionId": "RV05-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实发布冲突/故障原子性及候选nonce一致"
+    },
+    {
+      "assertionId": "RV06-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实SQL/OSS跨科目引用、在途任务、回收与新增绑定交错"
+    },
+    {
+      "assertionId": "RV06-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实SQL/OSS跨科目引用、在途任务、回收与新增绑定交错"
+    },
+    {
+      "assertionId": "RV07-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Linux/SAE受控转换端、真实对象身份/硬隔离/元数据封锁及目标设备"
+    },
+    {
+      "assertionId": "RV07-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Linux/SAE受控转换端、真实对象身份/硬隔离/元数据封锁及目标设备"
+    },
+    {
+      "assertionId": "RV08-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实任务委托/实时身份、取消和重启后的输入及结果正确性"
+    },
+    {
+      "assertionId": "RV08-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "真实任务委托/实时身份、取消和重启后的输入及结果正确性"
+    },
+    {
+      "assertionId": "RV09-I",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "签名GitHub/Flow、基础及应用镜像构建扫描、ACR/SAE、共享协调/发布单、真实SSR/API探测及兼容回滚"
+    },
+    {
+      "assertionId": "RV09-P",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "签名GitHub/Flow、基础及应用镜像构建扫描、ACR/SAE、共享协调/发布单、真实SSR/API探测及兼容回滚"
+    },
+    {
+      "assertionId": "L1-I-RESOURCES",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I01-01",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-F、独立真实SSO/RDS/OSS/RAM/STS身份、角色/事务/TLS与刷新事实"
+    },
+    {
+      "assertionId": "L1-I-DEPLOY",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "受审资源/SQL准备、Node22/转换镜像、GitHub/Flow/ACR/SAE及共享持久协调"
+    },
+    {
+      "assertionId": "L1-I-SQL",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-01",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "实际目标前向SQL、最小角色、多连接、对象/元数据策略与已有数据保全"
+    },
+    {
+      "assertionId": "L1-I-RECOVERY",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "I",
+      "targetTask": "L1-I02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "独立真实安全归档、真实备份对象、停用/删除重放与未知结果核对；不测时限"
+    },
+    {
+      "assertionId": "L1-P-TIMING",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P01-01",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-I及生产等价候选；负载/容量/响应/传播/任务时限均未执行"
+    },
+    {
+      "assertionId": "L1-P-RECOVERY",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P01-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "实际每日调度/告警、RPO<=24h/RTO<=4h及持久介质故障演练"
+    },
+    {
+      "assertionId": "L1-P-MATERIAL-RIGHTS",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "来源使用/平台发布权逐文件确认；UNKNOWN_RELEASE_RIGHTS未解除"
+    },
+    {
+      "assertionId": "L1-P-SIGNOFF",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "独立人类复核、岗位实名/容量、目标设备、试讲及正式准备/交接清单"
+    },
+    {
+      "assertionId": "L1-RELEASE-PROMOTION",
+      "sourceTask": "L1-F08-03",
+      "targetStage": "RELEASE",
+      "targetTask": "L1-RELEASE-01",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-P、同一候选、正式schema/内容/批准/权益由独立角色显式准备；无自动DDL或内容/权限回退"
+    },
+    {
+      "assertionId": "P-D02-TOOLS",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实际入口/可见模式/日期；敏感身份脱敏",
+        "原始输入SHA、提示、完整输出及保存文件SHA",
+        "V0时间/教师核对/发放顺序及修改复查"
+      ],
+      "definition": {
+        "id": "P-D02-TOOLS",
+        "day": "D02",
+        "kind": "real_tool",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "同工具同模式同M01，E-A/E-B独立新对话；保留原输出及四维比较，允许无明显改善",
+          "F保留M02/M03完整比较、职责和待确认；G先存V0再取M04，V1及必要V2保留前后与理由",
+          "不可用时记样例分析及缺项，不记真实调用通过"
+        ],
+        "requiredEvidence": [
+          "实际入口/可见模式/日期；敏感身份脱敏",
+          "原始输入SHA、提示、完整输出及保存文件SHA",
+          "V0时间/教师核对/发放顺序及修改复查"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D06-TOOLS",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "正常基线与三次实际起草输入输出",
+        "三分支原记录、停止和恢复依据",
+        "未发送状态与原稿/修订稿SHA"
+      ],
+      "definition": {
+        "id": "P-D06-TOOLS",
+        "day": "D06",
+        "kind": "real_tool",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "核对正常任务图4—6步及议程/通知/清单三稿",
+          "X01先停止与具体询问，R01仅改本分支；X02/X03重置正常基线并分别记录",
+          "真实与样例分开，不要求故意制造真实附件读取失败或实际发送"
+        ],
+        "requiredEvidence": [
+          "正常基线与三次实际起草输入输出",
+          "三分支原记录、停止和恢复依据",
+          "未发送状态与原稿/修订稿SHA"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D16-READ",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "Skill可见调用过程及原始输出",
+        "十件输入SHA和逐件定位/有效范围核对",
+        "缺依赖、失败、替代路径和作者帮助原记录"
+      ],
+      "definition": {
+        "id": "P-D16-READ",
+        "day": "D16",
+        "kind": "real_tool",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "使用本人环境经核准的PDF和DOCX Skill；保存技能ID/来源及可见版本，未显示即如实记未显示",
+          "实际读取十件：2PDF/2Word/6TXT；PDF两页、Word§、TXT版本段号完整",
+          "M06历史及M09/M10冲突均保留去向，不虚报OCR/RAG能力"
+        ],
+        "requiredEvidence": [
+          "Skill可见调用过程及原始输出",
+          "十件输入SHA和逐件定位/有效范围核对",
+          "缺依赖、失败、替代路径和作者帮助原记录"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D16-WORD",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实际生成过程、输出与SHA",
+        "目标软件和可见版本、编辑前后及重开文件",
+        "逐页核查与错误/修订记录"
+      ],
+      "definition": {
+        "id": "P-D16-WORD",
+        "day": "D16",
+        "kind": "real_tool",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "从本人核对后的母稿通过实际DOCX Skill生成可编辑文件",
+          "在本人目标Word/WPS打开、修改副本、保存并重开；中文/数字/十题/引用/冲突与母稿一致",
+          "不得把预制参考、Markdown改后缀或作者代操作记作本人完成"
+        ],
+        "requiredEvidence": [
+          "实际生成过程、输出与SHA",
+          "目标软件和可见版本、编辑前后及重开文件",
+          "逐页核查与错误/修订记录"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D16-QA",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "固定十题原编号、实际答案及引用",
+        "十项事实抽检和母稿/Word对应位置",
+        "失败/未验证、旧版和同题复测"
+      ],
+      "definition": {
+        "id": "P-D16-QA",
+        "day": "D16",
+        "kind": "real_tool",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "固定Q01—Q10保留6正常/2边界/2不足或冲突分类，逐题引用可复查",
+          "十项事实抽检与十题答复分别定位；1.20米、16:00、公告日期范围、未知库存及冲突不得丢失",
+          "定位一例材料/提取/查找/回答错误；改相关因素并复测原题，F04不代课程Gate"
+        ],
+        "requiredEvidence": [
+          "固定十题原编号、实际答案及引用",
+          "十项事实抽检和母稿/Word对应位置",
+          "失败/未验证、旧版和同题复测"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D02-REPLAY",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实名角色与未参与编写声明",
+        "实际开始/结束、逐段用时、等待/帮助及失败",
+        "本人原文件/输出SHA、问题单和独立复核签认"
+      ],
+      "definition": {
+        "id": "P-D02-REPLAY",
+        "day": "D02",
+        "kind": "independent_replay",
+        "budgetMinutes": 120,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "E/F/G完整练习，先V0后M04，保留原始结果和修订",
+          "操作者未参与该样章编写；按当前同版包独立执行，作者帮助、等待、中断均记录",
+          "分钟安排、讲解/操作/答案一致；问题修订后由主编与实训复核确认，不自动通过G1"
+        ],
+        "requiredEvidence": [
+          "实名角色与未参与编写声明",
+          "实际开始/结束、逐段用时、等待/帮助及失败",
+          "本人原文件/输出SHA、问题单和独立复核签认"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D06-REPLAY",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实名角色与未参与编写声明",
+        "实际开始/结束、逐段用时、等待/帮助及失败",
+        "本人原文件/输出SHA、问题单和独立复核签认"
+      ],
+      "definition": {
+        "id": "P-D06-REPLAY",
+        "day": "D06",
+        "kind": "independent_replay",
+        "budgetMinutes": 180,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "任务图、三稿及X01—X03，重置基线并保留停止/恢复",
+          "操作者未参与该样章编写；按当前同版包独立执行，作者帮助、等待、中断均记录",
+          "分钟安排、讲解/操作/答案一致；问题修订后由主编与实训复核确认，不自动通过G1"
+        ],
+        "requiredEvidence": [
+          "实名角色与未参与编写声明",
+          "实际开始/结束、逐段用时、等待/帮助及失败",
+          "本人原文件/输出SHA、问题单和独立复核签认"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D16-REPLAY",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实名角色与未参与编写声明",
+        "实际开始/结束、逐段用时、等待/帮助及失败",
+        "本人原文件/输出SHA、问题单和独立复核签认"
+      ],
+      "definition": {
+        "id": "P-D16-REPLAY",
+        "day": "D16",
+        "kind": "independent_replay",
+        "budgetMinutes": 240,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "十原件真实Skill、固定十题、Word及定位修订复测",
+          "操作者未参与该样章编写；按当前同版包独立执行，作者帮助、等待、中断均记录",
+          "分钟安排、讲解/操作/答案一致；问题修订后由主编与实训复核确认，不自动通过G1"
+        ],
+        "requiredEvidence": [
+          "实名角色与未参与编写声明",
+          "实际开始/结束、逐段用时、等待/帮助及失败",
+          "本人原文件/输出SHA、问题单和独立复核签认"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D02-TEACH",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实名教师/观察者/参与者授权与目标设备",
+        "逐段实际计时、操作观察及材料发放顺序",
+        "现场问题/修订/复核及必要截图或脱敏记录"
+      ],
+      "definition": {
+        "id": "P-D02-TEACH",
+        "day": "D02",
+        "kind": "classroom_trial",
+        "budgetMinutes": 420,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "按本日95页来源映射的420分钟安排实际试讲，实操时间以学员操作为主",
+          "目标设备投影、分时发包、角色及断网备用实际验证；理论/实操/复盘分别计时",
+          "只作形成性完成/需修改/未观察反馈；阻碍操作或影响结果的问题关闭后复核"
+        ],
+        "requiredEvidence": [
+          "实名教师/观察者/参与者授权与目标设备",
+          "逐段实际计时、操作观察及材料发放顺序",
+          "现场问题/修订/复核及必要截图或脱敏记录"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D06-TEACH",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实名教师/观察者/参与者授权与目标设备",
+        "逐段实际计时、操作观察及材料发放顺序",
+        "现场问题/修订/复核及必要截图或脱敏记录"
+      ],
+      "definition": {
+        "id": "P-D06-TEACH",
+        "day": "D06",
+        "kind": "classroom_trial",
+        "budgetMinutes": 420,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "按本日95页来源映射的420分钟安排实际试讲，实操时间以学员操作为主",
+          "目标设备投影、分时发包、角色及断网备用实际验证；理论/实操/复盘分别计时",
+          "只作形成性完成/需修改/未观察反馈；阻碍操作或影响结果的问题关闭后复核"
+        ],
+        "requiredEvidence": [
+          "实名教师/观察者/参与者授权与目标设备",
+          "逐段实际计时、操作观察及材料发放顺序",
+          "现场问题/修订/复核及必要截图或脱敏记录"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-D16-TEACH",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "实名教师/观察者/参与者授权与目标设备",
+        "逐段实际计时、操作观察及材料发放顺序",
+        "现场问题/修订/复核及必要截图或脱敏记录"
+      ],
+      "definition": {
+        "id": "P-D16-TEACH",
+        "day": "D16",
+        "kind": "classroom_trial",
+        "budgetMinutes": 420,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "按本日95页来源映射的420分钟安排实际试讲，实操时间以学员操作为主",
+          "目标设备投影、分时发包、角色及断网备用实际验证；理论/实操/复盘分别计时",
+          "只作形成性完成/需修改/未观察反馈；阻碍操作或影响结果的问题关闭后复核"
+        ],
+        "requiredEvidence": [
+          "实名教师/观察者/参与者授权与目标设备",
+          "逐段实际计时、操作观察及材料发放顺序",
+          "现场问题/修订/复核及必要截图或脱敏记录"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-RIGHTS-ENV",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "真实准入/预算/角色与权限确认",
+        "逐件来源权利确认及内容负责人",
+        "候选/环境/源/包摘要及真实Gate回执"
+      ],
+      "definition": {
+        "id": "P-RIGHTS-ENV",
+        "day": "ALL",
+        "kind": "admission",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "真实环境和工具授权、预算及脱敏/数据使用范围明确后才执行；不从F直接启动",
+          "逐件素材权利和实名内容责任人确认，UNKNOWN不能当正式发布授权",
+          "冻结候选SHA、镜像/配置/包/题集/输入SHA及I/P准入；真实执行保留失败且不代网站/课程Gate"
+        ],
+        "requiredEvidence": [
+          "真实准入/预算/角色与权限确认",
+          "逐件来源权利确认及内容负责人",
+          "候选/环境/源/包摘要及真实Gate回执"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-REVISION-CLOSE",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "原始问题单及每次修订SHA",
+        "受影响用例重新执行及未决项",
+        "实名独立复核、范围/日期及后续责任"
+      ],
+      "definition": {
+        "id": "P-REVISION-CLOSE",
+        "day": "ALL",
+        "kind": "revision_closeout",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "实名主编和实训复核者检查当前全部真实执行证据",
+          "来源/课件/讲义/指导/输入/答案同版，修订后重做受影响题和分支",
+          "G0—G4及L1各Gate分别签认；本清单与作者记录不代签"
+        ],
+        "requiredEvidence": [
+          "原始问题单及每次修订SHA",
+          "受影响用例重新执行及未决项",
+          "实名独立复核、范围/日期及后续责任"
+        ]
+      }
+    },
+    {
+      "assertionId": "P-DEVICE",
+      "sourceTask": "L1-F07-03",
+      "targetStage": "P",
+      "targetTask": "L1-P02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": [
+        "设备/系统/浏览器/投影或办公软件版本",
+        "实际投影、角色包和原格式打开检查",
+        "故障与恢复、旧包处置及观察者确认"
+      ],
+      "definition": {
+        "id": "P-DEVICE",
+        "day": "ALL",
+        "kind": "target_device",
+        "budgetMinutes": null,
+        "execution": "NOT_RUN",
+        "operator": null,
+        "reviewer": null,
+        "scheduledAt": null,
+        "evidence": [],
+        "sourceIds": [
+          "fde.source.9d81109c5cdb"
+        ],
+        "passCriteria": [
+          "本人目标设备可读95页与R01单独页，中文及原件显示/Word编辑保存重开可用",
+          "教师个人备注不进入投屏或学员包，后发环节前无相应原件/解法",
+          "新内容、撤权及断网旧包的说明和人工处置实际验证"
+        ],
+        "requiredEvidence": [
+          "设备/系统/浏览器/投影或办公软件版本",
+          "实际投影、角色包和原格式打开检查",
+          "故障与恢复、旧包处置及观察者确认"
+        ]
+      }
+    }
+  ],
+  "originalEvidence": [
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F01-01/attempt-01/review.md",
+      "sha256": "9741ae82dc544cecdbb15dd0ad422eac94a95d5386a7fc731fdf59944d96f352",
+      "scope": "ORIGINAL_SCOPE_ONLY",
+      "currentRuntimePass": false
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F01-02/attempt-01/review.md",
+      "sha256": "d38e1230372490e6e4c8f2c494a239189305baea1f7765281917f7afae99fc67",
+      "scope": "ORIGINAL_SCOPE_ONLY",
+      "currentRuntimePass": false
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F01-02/attempt-01/handoffs.md",
+      "sha256": "20615a364abf947e1bc590db579a6a9814b080a8ae36987338ec454186838039",
+      "scope": "ORIGINAL_SCOPE_ONLY",
+      "currentRuntimePass": false
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L1-F01-03/attempt-01/review.md",
+      "sha256": "5c7ece1144d92de694884f31affc2e6e4af68839c5649f32cd49a4009b1ccf00",
+      "scope": "ORIGINAL_SCOPE_ONLY",
+      "currentRuntimePass": false
+    }
+  ],
+  "inputPaths": [
+    "zhiqiranxyz/apps/learn/src",
+    "zhiqiranxyz/apps/learn/tests",
+    "zhiqiranxyz/apps/learn/scripts",
+    "zhiqiranxyz/apps/learn/db",
+    "zhiqiranxyz/apps/learn/deploy",
+    "zhiqiranxyz/apps/learn/acceptance",
+    "zhiqiranxyz/apps/learn/content",
+    "zhiqiranxyz/apps/learn/package.json",
+    "zhiqiranxyz/apps/learn/vite.config.ts",
+    "zhiqiranxyz/apps/learn/vitest.config.ts",
+    "zhiqiranxyz/apps/learn/tsconfig.json",
+    "zhiqiranxyz/apps/www/src",
+    "zhiqiranxyz/apps/www/scripts",
+    "zhiqiranxyz/apps/www/package.json",
+    "zhiqiranxyz/apps/www/vite.config.ts",
+    "zhiqiranxyz/apps/www/vitest.config.ts",
+    "zhiqiranxyz/apps/www/tsconfig.json",
+    "zhiqiranxyz/packages",
+    "zhiqiranxyz/package.json",
+    "zhiqiranxyz/tsconfig.base.json",
+    "zhiqiranxyz/turbo.json",
+    "tsconfig.json",
+    "zhiqiran-shared",
+    "tooling",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "package.json",
+    "turbo.json",
+    ".github"
+  ],
+  "inputs": [
+    {
+      "file": ".github/workflows/ci.yml",
+      "bytes": 1159,
+      "sha256": "a134c17e7037d88781978f74b3180ee68dcb8eb9c53c1c5133fb04f8d4cdde0d"
+    },
+    {
+      "file": ".github/workflows/ideatone-ci.yml",
+      "bytes": 1509,
+      "sha256": "5df2e8c9bd6c44e5b503b4785fb948820ed04fe37acccab88cc811f8068e82a6"
+    },
+    {
+      "file": ".github/workflows/shared-ci.yml",
+      "bytes": 1316,
+      "sha256": "5186478103aa1f7484f4cd9daf9fb086d4992b951d6fe749926b7e4d7abf01f3"
+    },
+    {
+      "file": ".github/workflows/shared-release.yml",
+      "bytes": 1083,
+      "sha256": "37c6b19abb0dadb6cf1fa910579694e38c66baf1443293c75dc550007f72d746"
+    },
+    {
+      "file": ".github/workflows/zhiqiran-components-ci.yml",
+      "bytes": 1021,
+      "sha256": "5f489222cd88fc84f82f67be435cb82ac43ff9589c7fd5ced03011b6dc999e79"
+    },
+    {
+      "file": ".github/workflows/zhiqiran-components-release.yml",
+      "bytes": 1321,
+      "sha256": "8e5c8b45ab5b5bfcc02a6b51812ed9b93f52f9e064542e66f4b6be9543a0e59f"
+    },
+    {
+      "file": ".github/workflows/zhiqiranai-ci.yml",
+      "bytes": 2109,
+      "sha256": "d186d25f5b1f552a5a59d27e6ef9f0d15b76d0a0c506352d84a66cf03658aaf0"
+    },
+    {
+      "file": ".github/workflows/zhiqiranxyz-learn-ci.yml",
+      "bytes": 1020,
+      "sha256": "efc85d68ac702ac0c985a21fdfb7cfcb107e3c58fa2eed75a669d1b7067e81ae"
+    },
+    {
+      "file": "package.json",
+      "bytes": 863,
+      "sha256": "752d35f265899775cbe101f7464347c84d80b78455c8465c3c54941c0819c1b9"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "bytes": 471444,
+      "sha256": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14"
+    },
+    {
+      "file": "pnpm-workspace.yaml",
+      "bytes": 601,
+      "sha256": "2dd38d11da8769360188aea9c470991bc3c7cc33e482be336c50ac2fa641c7b8"
+    },
+    {
+      "file": "tooling/eslint/base.mjs",
+      "bytes": 1647,
+      "sha256": "5557dab521d36d3b0389a995f9ae2a29c4a2b38103f80606edcd8b402048b824"
+    },
+    {
+      "file": "tooling/eslint/tanstack-app.mjs",
+      "bytes": 787,
+      "sha256": "7ea2e1da99cd8e85c0059a81732fc04c215a23f79f6bd956569896cca123a975"
+    },
+    {
+      "file": "tooling/vitest/base.ts",
+      "bytes": 446,
+      "sha256": "90cfc4afe903f4969c3a59b827d2523dfb19ac68a37d03433dd26cd7f00dd13d"
+    },
+    {
+      "file": "turbo.json",
+      "bytes": 419,
+      "sha256": "976fccd2a866441d33365f3646ef362196d7a3a7b563441b75f8cda6158e89ad"
+    },
+    {
+      "file": "zhiqiran-shared/.changeset/config.json",
+      "bytes": 275,
+      "sha256": "866c32c5ca6b87801ebd92afe2578378b3e2d4ba60fd8f3146dc7c9f5b68d98d"
+    },
+    {
+      "file": "zhiqiran-shared/docs/release/release-manifest.json",
+      "bytes": 3865,
+      "sha256": "dea83de1162aae62961b2ed002b859e65845c576553575ed4ae09c2cdbd9ff16"
+    },
+    {
+      "file": "zhiqiran-shared/package.json",
+      "bytes": 845,
+      "sha256": "3a69ede0f556cef8af313cad99211863b0a00becf48a8b285145d490955e9020"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/db-idempotency-store.test.ts",
+      "bytes": 4379,
+      "sha256": "d9b14e63687ae6e0a6e2305c45e590fcb5e2673258601a6b375e8154aec72b5a"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/gateway.test.ts",
+      "bytes": 10784,
+      "sha256": "1b589a32f29e105847e0330cc7f3ed07efae7c86fdebb27f0e156a8cf61ea387"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/index.ts",
+      "bytes": 7683,
+      "sha256": "b1ca8aae6a02095ee1256f0eacbbe798d185818d29d62cfce1f2b01387105886"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/package.json",
+      "bytes": 516,
+      "sha256": "be599a929ffeecc68e6ad094784b333a551be4d9b1149aacb8fc709c0a1dd796"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/runtime/audit-adapter.ts",
+      "bytes": 3025,
+      "sha256": "f3c5c3912988a91ce753b255a0e25e7001abdd68793d40f5757d7880a45013b4"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/runtime/db-idempotency-store.ts",
+      "bytes": 2768,
+      "sha256": "dbad624b6a363a9761528f437a3bc3c0a403eec5b16fa82a0a2893e8b231abcc"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/runtime/dispatch-batch.ts",
+      "bytes": 3444,
+      "sha256": "bc5b8e131193f4ad79f793e483a4ec96fef63c31361ba4de23a6ab6886756fc7"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/runtime/gateway.ts",
+      "bytes": 3719,
+      "sha256": "01c1b66cb3142e4675b186a1d926df0aff2896557265e20aec3fb081f6b97d7b"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/runtime/idempotency-store.ts",
+      "bytes": 946,
+      "sha256": "3dec6fa35414b9b7424c727c4f3caca0c14c609d3e93bdfd84a2c3dbd9693523"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/runtime/policy-engine.ts",
+      "bytes": 7997,
+      "sha256": "c8ce13677c39eb0b0be4c96449b4224107a59eec64cf5332019a77b30300aaf8"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai-command-gateway/tsconfig.json",
+      "bytes": 716,
+      "sha256": "5376cc4d81c84be174a531ab98add31350bf1a17ffc067ba955922de003f2511"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/config.ts",
+      "bytes": 5646,
+      "sha256": "f0b265a3dfa79249c91b9f43889657bb3c618df7acefedac8f05d7442780823c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/factory.ts",
+      "bytes": 6931,
+      "sha256": "c767773cfab4da715b59cf20ab46b541230f87b288f06b4f98b7547e09736354"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/index.ts",
+      "bytes": 145,
+      "sha256": "f063e1a16c33b85fc0dbf560c5b7613ca7569a185536cd7050e4bc191af1d136"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/package.json",
+      "bytes": 862,
+      "sha256": "e17473b74eaff655cdcf2112b5cd797f7382edc744071c500d7fe20a95f5f234"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/retry.ts",
+      "bytes": 1969,
+      "sha256": "4fceab9435fb99bbf134dd92a507ecb504b7ab116143a8c7d6393daf5a21a498"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/server-only.d.ts",
+      "bytes": 32,
+      "sha256": "faa682543e5e545ef29952c3e02a8ea2b77dca1d819a2e8ef521ce232f305dc5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/stream-structured.ts",
+      "bytes": 819,
+      "sha256": "26a84899aa924f2a08806616230d0c3a287c993a18fea2b12b7888999fde4d0c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/stream-text.ts",
+      "bytes": 846,
+      "sha256": "d1bb5092e6d27784fd852ba1cf5c22504483e3538f8e423e75952676117b6c0c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/stream-utils.ts",
+      "bytes": 1867,
+      "sha256": "fc66ad1a79a764e54a86e8a308a4d0c0728ff93ce8aecdaf1346c79e2918fc1f"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/test/ai.test.ts",
+      "bytes": 2777,
+      "sha256": "5f17cb773f594684ba4a5c0cb7bfdf9f7501d675d1c61dab48fdaaa351d4ff47"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/tokens.ts",
+      "bytes": 1309,
+      "sha256": "84b3a428021d560737551fa9f8fcfd6c486dc4560722190d5dc3b6a0d0349029"
+    },
+    {
+      "file": "zhiqiran-shared/packages/ai/tsconfig.json",
+      "bytes": 707,
+      "sha256": "13de5d1444a399501390ae3a6a5f711fde6f1a598e2578d9c39de04bc87634f9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/client-entry.ts",
+      "bytes": 344,
+      "sha256": "c6e567e0915cd4dfec2c1a1991c2f511187b52616265d85753633e33b26940fb"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/client.ts",
+      "bytes": 685,
+      "sha256": "e3ed13387252b89bdaf7e3168f04b3000ebd2ba294240edda502bb01780c2c65"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/guards.ts",
+      "bytes": 890,
+      "sha256": "37e29c886349e438468b22d18d435cdaaa89060a71baa847e5fb3990ffe7357e"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/identity.ts",
+      "bytes": 1488,
+      "sha256": "6f31fc9ebe44d10cf170e50dc4f8be11f3af1be993d00b52d02a52907584e50f"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/index.ts",
+      "bytes": 215,
+      "sha256": "ac7ca081bb789a2c26cf58ef91bc7bb1b02cb662d7fbd5a0a78339d0c2360d27"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/oauth.ts",
+      "bytes": 1172,
+      "sha256": "7770a71cf21321bef329065c671699495892c99663695c8f51341ed62769b6e3"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/package.json",
+      "bytes": 1105,
+      "sha256": "ea70698af9c01bd48f29826b86487e1cf423a1eea34f86e31aa98e8355358d40"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/permissions.ts",
+      "bytes": 705,
+      "sha256": "b2b0d73bc28c93f5db33c8a6fca66979d0558a5c02b510d03e704ec4f1b95212"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/redirects.ts",
+      "bytes": 1333,
+      "sha256": "eeb96a1cf5edfdd51ed494b354df3f44a9f8e4cfee7395c3db29b0b0d1dfcd3d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/server-entry.ts",
+      "bytes": 668,
+      "sha256": "c4e44e3b6aab27816ce8db92016c0f1b9561bf00fb5ded3c83e7b2fa2feeaf16"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/server-only.d.ts",
+      "bytes": 32,
+      "sha256": "faa682543e5e545ef29952c3e02a8ea2b77dca1d819a2e8ef521ce232f305dc5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/server.ts",
+      "bytes": 4190,
+      "sha256": "be77a83e59d8fd3b90a8b8a9531fc852004ebfe5c939d6c16f44b93f62c119cf"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/session.ts",
+      "bytes": 4712,
+      "sha256": "b655b119ed7b6607ea205cc38c2043ffa855ae22218b9e9b7b5073af4f27f34d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/tsconfig.json",
+      "bytes": 707,
+      "sha256": "13de5d1444a399501390ae3a6a5f711fde6f1a598e2578d9c39de04bc87634f9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/auth/types.ts",
+      "bytes": 742,
+      "sha256": "3a4d36a615156d01d11e991a6ed8dc6f0cccf097c5e7d9f784bbbc2626a4906a"
+    },
+    {
+      "file": "zhiqiran-shared/packages/component-command-metadata/index.ts",
+      "bytes": 10759,
+      "sha256": "d7504a3bcb1a75101febe76f58b26c188a9d381504dbb7fe38e8a657e654ce7c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/component-command-metadata/package.json",
+      "bytes": 614,
+      "sha256": "e211fef7ab48300e34dde110066ff39b44c50246d160e6d776186d9dafc71779"
+    },
+    {
+      "file": "zhiqiran-shared/packages/component-command-metadata/test/index.test.ts",
+      "bytes": 3915,
+      "sha256": "abd8ea6346df85130b2e6c31114130758744c6cf0683cc2fc0c47455c79e8830"
+    },
+    {
+      "file": "zhiqiran-shared/packages/component-command-metadata/tsconfig.check.json",
+      "bytes": 555,
+      "sha256": "b8d7ed8aaccd3a123d3b2ce3037200107d9fb9b5235878046b353295e961e052"
+    },
+    {
+      "file": "zhiqiran-shared/packages/component-command-metadata/tsconfig.json",
+      "bytes": 953,
+      "sha256": "3b72874ad6a6abf500930746541b6f745a738c306ab6147809cd610380d211be"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/index.ts",
+      "bytes": 157,
+      "sha256": "21fab03db8eb39793ab07ce85e161650a02e7d1a5cf35c96d4cd5c9abe940ec9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0001_core_extensions_and_functions.sql",
+      "bytes": 525,
+      "sha256": "8525f548f7fdff11a925c3f8d182883630a47793cb533edfcad0d0dbf753f922"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0002_core_user_profiles.sql",
+      "bytes": 645,
+      "sha256": "72b484c5888b26a67a93ab05da12d45f7ae3d8494c1d91d78912784fa3ec5a48"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0003_core_file_assets.sql",
+      "bytes": 672,
+      "sha256": "502654999b3a36935563ef01679cdc0663a976b1631ca3b15c9a6b535f5302e0"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0004_core_resource_attachments.sql",
+      "bytes": 611,
+      "sha256": "591f00397fef049ea7d18e76d86aa25a92579549451a0dcd5c9fc2bcbf16edcf"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0005_core_export_products_generalization.sql",
+      "bytes": 561,
+      "sha256": "e687af5fac647292e12fc90dfed01b2e302f45176bd5f12290417312c35986db"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0006_core_credit_accounts.sql",
+      "bytes": 690,
+      "sha256": "bd1a372df7f8d3a377d67d94c865894111475f83f844cffc16d01e783e101cdc"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0007_core_credit_transactions.sql",
+      "bytes": 526,
+      "sha256": "f638a1362d49ca7d3e24b800614eaa3ada3ec5bf96c4bf21dffbca31fd3432fa"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0008_core_audit_logs.sql",
+      "bytes": 410,
+      "sha256": "4c555b81a5bb400fa4a6be49ffa1e71c1a0c793ee35833286940a53c1a2b73a6"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0009_core_background_jobs.sql",
+      "bytes": 895,
+      "sha256": "740540f58f961c6909098ba207b812c1c7419012bd348b06ee60ea95716e5682"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0010_core_rls_and_indexes.sql",
+      "bytes": 4351,
+      "sha256": "c6181e9adf680de92f01a521e854a264b56beb9520244e27bfca1659212f60ba"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0011_ai_command_idempotency.sql",
+      "bytes": 623,
+      "sha256": "9ddfe9b2abf14a1b17ae4be8dc254ac05716d7af36c9bd4e33546dde388b825b"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_gateway_sessions.sql",
+      "bytes": 1595,
+      "sha256": "d5a4577768846e0c14cccd87278be7b4bac442c10dde83690718b2ff41efe2dc"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/initialization/0015_core_auth_sso_foundation.sql",
+      "bytes": 6502,
+      "sha256": "65bb81b9613de4f1b05ab9b1f5010f2c0c8195ddfbc117391bd7c4a9aeb882b8"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/manifest.ts",
+      "bytes": 1155,
+      "sha256": "9d0666866f99172d7fe57c9f602316a3c24912fdb7ede7c96eedb7a8556086c8"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/package.json",
+      "bytes": 796,
+      "sha256": "c5cda18ea264118f3b0622ce4d307028b32e87a78082a4d412d526897d13f913"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/scripts/initialize.ts",
+      "bytes": 2734,
+      "sha256": "ee3a557ce2ed453c356c959145f599a4a33268e31dd027774097b195725d40ef"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/seed/shared-seed.sql",
+      "bytes": 30,
+      "sha256": "3017dd63e9ac01d3998ac0b6c4c6963c782862173b8a7cd8f6c7e4f2a6a8c573"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/test/initialize.test.ts",
+      "bytes": 1358,
+      "sha256": "05d162990ed1a296ac07f77f86a9fda7f65c7fe176c1ba3994b4eddbd621e714"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db-schema/tsconfig.json",
+      "bytes": 713,
+      "sha256": "020fc2003879093681d8de7678d75b1bb90abcc0821ad111445328f63b983f91"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/client.ts",
+      "bytes": 1416,
+      "sha256": "970bd7fb0ab95d1bb19a85a4b4f45696fa4864b4616e26a53eac3e6415f93f63"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/index.ts",
+      "bytes": 81,
+      "sha256": "4087e5628b2344a1f923ab619168acbf369a20a50525b19c4086082c8a6fcded"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/package.json",
+      "bytes": 2258,
+      "sha256": "08e94a77db892ef2772f8bc8491407663c3cfd379cf7ac3fa8057bfa0f220b90"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/policies/index.ts",
+      "bytes": 76,
+      "sha256": "f0ffb15a282aca999348ff0b6b22866d77a033dfa723b7775755d0d54938b8ad"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/policies/ownership-policies.sql.ts",
+      "bytes": 42,
+      "sha256": "1175bc76fa58e72cb8a6ee9153ed437feb8d76809a90ad1df86864620c123977"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/policies/rls-shared.sql.ts",
+      "bytes": 34,
+      "sha256": "c3f240077cb172b0c5589b1ed9642bacfd60fa4c4703207d898b4da007be3811"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/queries/filters.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/queries/index.ts",
+      "bytes": 86,
+      "sha256": "c9e7c1b6a7af4313f3485e45782d2bbd44a6f36d492b5bd43592fdde181bbc5e"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/queries/ownership.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/queries/pagination.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/ai-command-idempotency-repository.ts",
+      "bytes": 3484,
+      "sha256": "df8e017e32c0f0d0bae10bcf07f85893a6d95514e8fac8951dc781fe61d37cf9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/audit-logs-repository.ts",
+      "bytes": 2631,
+      "sha256": "b25194f0cbf01fcd9578d2baa9c100e026be6c0844f8079e1c738d8dc09bbd44"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/auth-gateway-sessions-repository.ts",
+      "bytes": 9065,
+      "sha256": "9d6ce02c17be8fa594fb7547ff8becde56c94e0222fbb4d7fea8d57271064506"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/auth-sso-repository.ts",
+      "bytes": 23128,
+      "sha256": "81d66450d041b79366858010616af6fbba0262178bc1f272b35a18f724d032c1"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/background-jobs-repository.ts",
+      "bytes": 4964,
+      "sha256": "b0812b650890d66848ff4ccbcf734e5ddb8f2bfb388c6247c84672677968b48d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/credit-accounts-repository.ts",
+      "bytes": 2942,
+      "sha256": "ce3eee31d5f7577659341f344d1f9502f57529edcd5e6ed7fa52cb2ec04365c1"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/credit-transactions-repository.ts",
+      "bytes": 2482,
+      "sha256": "a9d9473f7e5fc6789661ca227e4aee62d72dab6ba73a066dd5412c2d1b5e8534"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/export-products-repository.ts",
+      "bytes": 5582,
+      "sha256": "2a30f578f43f04270493066898dc4c830a0f70e672e797c04c658ad1726f16f9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/file-assets-repository.ts",
+      "bytes": 5574,
+      "sha256": "640d0d4264e0b0b0348370e6d9298e11552731e34b3c8fed47d4a2e5fb0b8337"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/index.ts",
+      "bytes": 510,
+      "sha256": "6014c44c845b766170394062bf52500e080e27852c8890bb419f0675b1ce05a2"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/resource-attachments-repository.ts",
+      "bytes": 5195,
+      "sha256": "f20267b36962c5ce6eb1074e16b10234152e41e24e7c467483f52988ddffa17c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/repositories/user-profiles-repository.ts",
+      "bytes": 2532,
+      "sha256": "b4659266fd36e3ce4a3becf0f68dfbb5898db0a4b5678406e7614b23ddb66d8f"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/schema/index.ts",
+      "bytes": 103,
+      "sha256": "423dc636c27044248050c69e41eb3f608a70936cc908221dac59ad67e7bca422"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/schema/shared-functions.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/schema/shared-indexes.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/schema/shared-tables.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/server-only.d.ts",
+      "bytes": 32,
+      "sha256": "faa682543e5e545ef29952c3e02a8ea2b77dca1d819a2e8ef521ce232f305dc5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/test/ai-command-idempotency-repository.test.ts",
+      "bytes": 5934,
+      "sha256": "93e3db9d49f6c274c7e691d2520fcd8ab488e8cfb8836a20580ee079866a5205"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/test/audit-logs-repository.test.ts",
+      "bytes": 3963,
+      "sha256": "5375e51b741bab693122f7f2f6414c65caeb22df758d789d8a2d99502352e618"
+    },
+    {
+      "file": "zhiqiran-shared/packages/db/tsconfig.json",
+      "bytes": 776,
+      "sha256": "41ab0ea4a22f7f27baea243312be2572f17e4918e287fcbd1cc82c05db08ccd1"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/docx.ts",
+      "bytes": 476,
+      "sha256": "e4d96f9ce7dfd6986ed79c4e8b8099c9b38e14629257c687db726b374e840ea8"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/index.ts",
+      "bytes": 249,
+      "sha256": "99c5ae98d553b5accc6a8f7d44150a565a67028b547a5541c388b9c57ae500fc"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/manifest.ts",
+      "bytes": 852,
+      "sha256": "ad224629c2df7812969515e1e62a0436407091c392ba57ea5bdc752eeb1e32ec"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/markdown.ts",
+      "bytes": 266,
+      "sha256": "8ff69c6a0d7394fdd4a17156cfe3e3f90ca3e0101c84c78c47d927abe85b655c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/package.json",
+      "bytes": 632,
+      "sha256": "e3f8157760c2532f35a3c056143328a3151056f47b12525b95056f2f05647d77"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/pdf.ts",
+      "bytes": 470,
+      "sha256": "f388149c21cb78801e805b302e691aafbfedd6e78c978657d6f1af11e8d090c2"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/test/export.test.ts",
+      "bytes": 1057,
+      "sha256": "2ecc6ab188cdf2c7ec2179186790fc0ff6ac6510d76ee0543de92ac425cd8232"
+    },
+    {
+      "file": "zhiqiran-shared/packages/export/tsconfig.json",
+      "bytes": 697,
+      "sha256": "2c26a9a5ab5b17fd1c7cf61aac237920b6ea5af516ab339d2734000468225631"
+    },
+    {
+      "file": "zhiqiran-shared/packages/llm-adapters/anthropic-compatible.ts",
+      "bytes": 1999,
+      "sha256": "68f264e3d63682f029da5255495503b90d9098e5ed1b61c1d086150bbab6e874"
+    },
+    {
+      "file": "zhiqiran-shared/packages/llm-adapters/index.ts",
+      "bytes": 77,
+      "sha256": "e21931f5e808c0ffdabd47bc6be8152fe559e3338572f01caa2d2faec13b8f67"
+    },
+    {
+      "file": "zhiqiran-shared/packages/llm-adapters/openai-compatible.ts",
+      "bytes": 655,
+      "sha256": "db3e799e64a3430a668198565a09e5ea1e19b093a85d6b14a7c803c698d7d850"
+    },
+    {
+      "file": "zhiqiran-shared/packages/llm-adapters/package.json",
+      "bytes": 620,
+      "sha256": "7a2a1ffa44b39e6bd86430e6cd47dc8d8b0960fe4b29dd658da5ef7bbff25dd8"
+    },
+    {
+      "file": "zhiqiran-shared/packages/llm-adapters/test/llm-adapters.test.ts",
+      "bytes": 815,
+      "sha256": "8c525290076a88e0318f6e2f91138d3b66d1c685290858179735b692bff6eb70"
+    },
+    {
+      "file": "zhiqiran-shared/packages/llm-adapters/tsconfig.json",
+      "bytes": 697,
+      "sha256": "2c26a9a5ab5b17fd1c7cf61aac237920b6ea5af516ab339d2734000468225631"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/audit.ts",
+      "bytes": 1708,
+      "sha256": "a0641c192a09b04c1ca5836ded96344b9073a2b029d0310e3f54e4be796df42b"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/index.ts",
+      "bytes": 185,
+      "sha256": "36f8c20bc3ae356dcdc78637923a5a73639d579e2fb0c23bbfe454275081680e"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/logger.ts",
+      "bytes": 2443,
+      "sha256": "28cf02f4f368d5219ff3ed8aa77241c95c535003609d193c394cc4cddf4db9de"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/memory-audit-logger.ts",
+      "bytes": 1615,
+      "sha256": "d44abf3821c6ab4115174d2aa45d233b8ad332b8190e2e462097a7112b1483d2"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/metrics.ts",
+      "bytes": 943,
+      "sha256": "04a0998bd0bff8886a6d47091fd33d8d32f55e51246c7186ff88ffcb4ded6837"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/package.json",
+      "bytes": 873,
+      "sha256": "4715f1b833f8b7ed137e956c001d94651bff29decccc85f7d39c0d1fd88d4823"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/runtime-command-audit.test.ts",
+      "bytes": 2932,
+      "sha256": "5bd46b30c5934285e555986053e7581a5e49afd9bd0ce1ed86a5eac37f6169e0"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/runtime-command-audit.ts",
+      "bytes": 2547,
+      "sha256": "d120191d3d87b948a6455a246c7004f3e96d0ecc736a29730e9239bb53257d81"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/server-only.d.ts",
+      "bytes": 32,
+      "sha256": "faa682543e5e545ef29952c3e02a8ea2b77dca1d819a2e8ef521ce232f305dc5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/test/observability.test.ts",
+      "bytes": 1019,
+      "sha256": "f2c92c949c4a8d449fe126fa6741171d0ec2fe9634e82cd6fa29e1a10d7b7be6"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/tracing.ts",
+      "bytes": 781,
+      "sha256": "24839954c08a4e1b36c2eb2bf7e34626a0de69b770607719b9c762418948906f"
+    },
+    {
+      "file": "zhiqiran-shared/packages/observability/tsconfig.json",
+      "bytes": 934,
+      "sha256": "9e6d09fdab4c0f61b90e06f16c900e9518d198447d074476db50587956777666"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/admin.ts",
+      "bytes": 497,
+      "sha256": "8b693d6276e8e798fe49ec49239024b948d08155016500240f110f3e4b4f54fa"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/auth.ts",
+      "bytes": 2240,
+      "sha256": "200463d03eb231f6a55cc9981b20956ce6ed45f239c08d9aea58367b2bd439b4"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/browser-auth.ts",
+      "bytes": 1317,
+      "sha256": "bf8360586f6e1543ffd4153a07b18af4dfe1a5d98bdf94701b238b20455e77d9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/client-entry.ts",
+      "bytes": 217,
+      "sha256": "86ac5914142e598e6d69b0521b68e7c47931e8bd037019daae78bbab5e946283"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/config-base.ts",
+      "bytes": 817,
+      "sha256": "d1e96f70c0c17dcedf6064832eafc8452eddc8e939c2667ea3ffa6e41d6692ea"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/config.ts",
+      "bytes": 471,
+      "sha256": "6ff90f6984126dcd4f977dd46e1c533c227e85d53c42d8d7249b26104e0f0a09"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/database.ts",
+      "bytes": 2562,
+      "sha256": "7bc648771626461e06b100179f25c96e273c3d30466be209ef3a4529aaa016b1"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/delivery.ts",
+      "bytes": 3752,
+      "sha256": "a8524cfd1784abd7fcdaf6d7623fe8c5e95f07407e98ece03d07382659eb13a4"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/index.ts",
+      "bytes": 32,
+      "sha256": "5ac4776e16f868b5dbc55f1dc9e9b810a965f9825389b066d6489c4b4f24d574"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/node-entry.ts",
+      "bytes": 955,
+      "sha256": "7b333d582b21c23a78d48579b6d9d3a3b4916d4c83b0ba2e12c5e3d06f2d4605"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/oss-config.ts",
+      "bytes": 3343,
+      "sha256": "93c608cb1c141ca67559c9cb18e0374c2e1a9b0a4a01d05e798ceba900c46a62"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/oss-node.ts",
+      "bytes": 11437,
+      "sha256": "489123ea1a17afdd1a19442416ed35ae255b6dd9f927dd9e058fa9add2748074"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/oss.test.ts",
+      "bytes": 17457,
+      "sha256": "cca3b5ff49367e47af77fd22a99d62a882f933d5af97c4abeaab8e6cb7f4f246"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/oss.ts",
+      "bytes": 127,
+      "sha256": "6eabbf4870bb4e488f7c7acf2d7d365fdfde4c9b2b497a5c05ce8888bc495e64"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/package.json",
+      "bytes": 1558,
+      "sha256": "d1515c0345ed602be2b8d25f5a6bc41971952e06925cecec447502fd96dc892d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/relational-bootstrap.ts",
+      "bytes": 516,
+      "sha256": "70ee9d8089e9812a99bd6cdedd195e8a9ee488444ccf6ac5f965ac56f774dfaa"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/relational-server.ts",
+      "bytes": 8866,
+      "sha256": "67b8524b6a669a8f4b125afcadafb9977493b9fd527d7c7c501f96fb725cff70"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/relational-types.ts",
+      "bytes": 2686,
+      "sha256": "7fb104b15d6767922a45368a64ee826816c4fc4f693715ec6eed8948443728ba"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/runtime-config.ts",
+      "bytes": 2365,
+      "sha256": "84c594362707e25e23e64df3b9a53bf0827dfb3a796a9639067773c73e51369c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/server-auth.ts",
+      "bytes": 1942,
+      "sha256": "4ad16a8840c9c8b3bbf72a71fc368c132c3e8ff712e4c5dbcb69529d7ad2da3c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/server-config.ts",
+      "bytes": 6321,
+      "sha256": "201f0a1f5fee00a1f5d1351d969fa5ff6331ec534774882f53a1fb6ecad506c7"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/server-entry.ts",
+      "bytes": 1507,
+      "sha256": "ff1201d9a3f41254aeeb7abfb6a7d90442b8f7f86f303699d5c623a70b142d4e"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/server-only.d.ts",
+      "bytes": 32,
+      "sha256": "faa682543e5e545ef29952c3e02a8ea2b77dca1d819a2e8ef521ce232f305dc5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/storage.ts",
+      "bytes": 1608,
+      "sha256": "b6ded2708aa61f69cbe6e2616d421b42e7cece7ecb83aa53e4824df3786ef25c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/test/database-config.test.ts",
+      "bytes": 1445,
+      "sha256": "ebf82f5090cbb3843d127271b0a4f56592e8b0a47e81d61f7823052b42a909f5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/test/relational-server.test.ts",
+      "bytes": 4219,
+      "sha256": "c041c7789a7a21a1444a36231408ecdc193a6cabe78f7be5eeb60fbefeca6d35"
+    },
+    {
+      "file": "zhiqiran-shared/packages/platform/tsconfig.json",
+      "bytes": 707,
+      "sha256": "13de5d1444a399501390ae3a6a5f711fde6f1a598e2578d9c39de04bc87634f9"
+    },
+    {
+      "file": "zhiqiran-shared/packages/runtime-session/index.ts",
+      "bytes": 13806,
+      "sha256": "88c372b7c0319b65548d7e7b7fc090904f1c4d9b4f55f864fff98a26da0bf748"
+    },
+    {
+      "file": "zhiqiran-shared/packages/runtime-session/package.json",
+      "bytes": 643,
+      "sha256": "8cb81dd10d060490465322d1f2d7163ffb8b33e62c9de15f12eef788353a16ce"
+    },
+    {
+      "file": "zhiqiran-shared/packages/runtime-session/runtime-session.test.ts",
+      "bytes": 5258,
+      "sha256": "4f116e8da5cf8038934479ff331df532000772c0fd951c66b098f00e3b639d97"
+    },
+    {
+      "file": "zhiqiran-shared/packages/runtime-session/tsconfig.json",
+      "bytes": 1313,
+      "sha256": "004b46b9473856108a52a0f481b6e54e348735d43aa8bf49cb4a35931dc00a42"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/bundle-loader.ts",
+      "bytes": 10848,
+      "sha256": "5dcbdbdcf622f234b648858b908b7fb0ae0ea0f6006902bd1f74e0c1969fb12c"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/errors.ts",
+      "bytes": 1471,
+      "sha256": "38a75c0caf54b0ec3fde561c1095e6739138d814620b1b3170bacd255eefd0b2"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/index.ts",
+      "bytes": 140,
+      "sha256": "eef559a3c0c4acfbe3ace194638434e9cdb49f9feb49c3dcbcba31ea6044a0c6"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/package.json",
+      "bytes": 813,
+      "sha256": "e442d0526755b42a41bb481860034e946142bab8c4fa003d9d746da34e143eb0"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/providers.ts",
+      "bytes": 13759,
+      "sha256": "90c7b206d710d4fcedbe7a7d32c58a39a7cf75bb9368183bbb30d5ee5fa7e1b1"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/runtime.ts",
+      "bytes": 15574,
+      "sha256": "acc43bc5f91cb7a6e76be589cb19e100e5a3ddfefe89e8af1e649f754656acfa"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/test/skill-bundle-loader.test.ts",
+      "bytes": 3856,
+      "sha256": "4c12aa33128c2f2f6c5d23f58284c9e3bbd473cdbf4363af0270c8bb5f62feb0"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/test/skill-runtime.test.ts",
+      "bytes": 9050,
+      "sha256": "dcdf6158e251713d358d4f7695e0a26bf95d16b997128c49484059fa92055dab"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/tsconfig.json",
+      "bytes": 1031,
+      "sha256": "9d37a099db82072370c9c8f19454227463ca0bf30158ef8bc5f1bb092019c115"
+    },
+    {
+      "file": "zhiqiran-shared/packages/skill-runtime/types.ts",
+      "bytes": 3532,
+      "sha256": "ccb97543ac6ba36f5f0235265d1e135182507da389199069494393286d0926e1"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/auth-sso.ts",
+      "bytes": 2391,
+      "sha256": "ef70eb60c956848a6cd35abe5e1e5be3a0e6a95a195d274efb59d8e7309b6263"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/auth.ts",
+      "bytes": 1015,
+      "sha256": "e48966776691b3a2a619e921c59baeef25a0a39c353a4e04c4fafeaf611f43ef"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/credits.ts",
+      "bytes": 513,
+      "sha256": "09933a6416e423d6a1bdea2c80caf5f3ab9c586443a5ac5e557773fc5d7c1239"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/export-products.ts",
+      "bytes": 411,
+      "sha256": "040ec38f870486931259be8b71279be6f43463b8c3431521dfa25bbc42dd1024"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/file-assets.ts",
+      "bytes": 609,
+      "sha256": "b22f65df1c26a732f8476eba3e9af6b89c2637cf9d4e6dce74bf257aa9c9239d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/index.ts",
+      "bytes": 169,
+      "sha256": "0975e004f8c68e20a65958d0f6165189add118520ec1dbfb48a54215f53b040e"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/jobs.ts",
+      "bytes": 1009,
+      "sha256": "b9e80c907cb52126be106dee93ddf4021c9f2c4e2f167d8f38d395ecd3fc664f"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/package.json",
+      "bytes": 656,
+      "sha256": "244cd373a7433f71ced97d695d29f3448d148ec0c3c1e4d13eee7c45c6131e8d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/types/tsconfig.json",
+      "bytes": 697,
+      "sha256": "2c26a9a5ab5b17fd1c7cf61aac237920b6ea5af516ab339d2734000468225631"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/dedupe.ts",
+      "bytes": 593,
+      "sha256": "0903bac95e8c73502c5de25a798f9b7896b316920f988ed4329b55d82e048311"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/file-meta.ts",
+      "bytes": 624,
+      "sha256": "22329a6c96fc3a85194ebc610d6e97728111a442a6696fefbd179c1e10ae370d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/hashing.ts",
+      "bytes": 434,
+      "sha256": "26f9b4358f02f4ffecf4c636fdf594e42c0cbaa34e1ea12f25684a12f2c58fc7"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/index.ts",
+      "bytes": 140,
+      "sha256": "7dfa6a50997fd1966dec5a0df8475f093c1ee4b335ed779372fecaab01c040f5"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/mime.ts",
+      "bytes": 853,
+      "sha256": "4baf80c2262648d74082dfec4b0e7ff854c270af4dc81bdc0d32c5faaef1463d"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/package.json",
+      "bytes": 685,
+      "sha256": "8a56a32ffd0af3d0e661389d0d15ebfcc12761376cf0ce93cab1997dd3aedb41"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/storage-upload.ts",
+      "bytes": 142,
+      "sha256": "1e65affb2308b297cd2f9ab61e943f52c1e2793230ff11a4630462821e686615"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/test/upload.test.ts",
+      "bytes": 1124,
+      "sha256": "27d5dabe31630f4afb33f206c5b0862de4477381309ddd3c2a8f7ada1371fba3"
+    },
+    {
+      "file": "zhiqiran-shared/packages/upload/tsconfig.json",
+      "bytes": 697,
+      "sha256": "2c26a9a5ab5b17fd1c7cf61aac237920b6ea5af516ab339d2734000468225631"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/cn.ts",
+      "bytes": 169,
+      "sha256": "d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/format.ts",
+      "bytes": 1779,
+      "sha256": "b4a79d4ac4b024a9a95c7161bccafd3d683f12dce3c3bbf26849e357792d95f2"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/index.ts",
+      "bytes": 131,
+      "sha256": "f52ff3e5ac707b5b7c0f461f5cee88a6d2cc816559ac474cccb78ea92649e0fe"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/package.json",
+      "bytes": 679,
+      "sha256": "65fd9c5b3a5daeadca5694b7e1be5e2ed340e6c516890e4c158fcc4dcbfbeb47"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/request-id.ts",
+      "bytes": 151,
+      "sha256": "ae312b48fb5c0e653de01d274d835971c5c7d29fd60ef36a0d01d0cdf16591fc"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/safe-json.ts",
+      "bytes": 329,
+      "sha256": "63421228cc4f48a803c019401c681d5dd4baf1332460265e08e63241687114a8"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/test/utils.test.ts",
+      "bytes": 611,
+      "sha256": "ae22e2bf64b2707f97b67ee961cbfd7e66581758163ef41ddc465c825419d769"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/time.ts",
+      "bytes": 189,
+      "sha256": "a8722d69a21b7d075611c535247796db40f326a16ef8fe3e52f2aee119b87188"
+    },
+    {
+      "file": "zhiqiran-shared/packages/utils/tsconfig.json",
+      "bytes": 697,
+      "sha256": "2c26a9a5ab5b17fd1c7cf61aac237920b6ea5af516ab339d2734000468225631"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/auth.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/env.ts",
+      "bytes": 2807,
+      "sha256": "e686e02035ec74f0c070f53e473709a190f4b5c8b107eeb7176fa06bc5524432"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/file.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/index.ts",
+      "bytes": 125,
+      "sha256": "e207f1ad9eafe69741cf6ae9cd1f128d93b237c67d55cf0369282281bf89d7f3"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/jobs.ts",
+      "bytes": 1348,
+      "sha256": "7ab857804e1eb793d3e692ea6b39a55b0d15c7cc2f08105b4adda22a3ed2db2e"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/package.json",
+      "bytes": 639,
+      "sha256": "d9779bb6f5ec54441760278a159d3269150c487b924adcd71fcb2eed50eaac38"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/pagination.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/test/env.test.ts",
+      "bytes": 1515,
+      "sha256": "40429534346237f0e169346e24e81edaef979e162a3821afce5f153148831c91"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/test/jobs.test.ts",
+      "bytes": 581,
+      "sha256": "06dc862a1385a84db36f35d4abf96b9b68f107a7fcd270ecccc7d85dcc6c3d17"
+    },
+    {
+      "file": "zhiqiran-shared/packages/validation/tsconfig.json",
+      "bytes": 697,
+      "sha256": "2c26a9a5ab5b17fd1c7cf61aac237920b6ea5af516ab339d2734000468225631"
+    },
+    {
+      "file": "zhiqiran-shared/scripts/release-pack.mjs",
+      "bytes": 2041,
+      "sha256": "91e55160156a290e48068eb9ce2ac7e0b6bf889f7fb95d7530f6a60ba6b0b903"
+    },
+    {
+      "file": "zhiqiran-shared/scripts/write-release-manifest.mjs",
+      "bytes": 1223,
+      "sha256": "dee40cad4201942ea5955ef77b02447cc498a42c3a89691f75693ba0ab819228"
+    },
+    {
+      "file": "zhiqiran-shared/test-support/server-only.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiran-shared/tsconfig.base.json",
+      "bytes": 1399,
+      "sha256": "df355220f71dfea1a077dcbcbdc478239718a1d2ee4c072633b0f5baadb2bd7b"
+    },
+    {
+      "file": "zhiqiran-shared/vitest.config.ts",
+      "bytes": 1582,
+      "sha256": "fabf8fec4c59d2d3cc1091e38086bb9f03504e7d6ccccf1d869875488ee48bec"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/acceptance/l1-closure.json",
+      "bytes": 5540,
+      "sha256": "3edf08082abe07c92b32f566ccef4593d74308d0613667c763144fbc6af5ae72"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/file-review/encrypted.pdf",
+      "bytes": 16289,
+      "sha256": "b432beb8aaf839e81f02a472286a78df087bd2f66bc15184cfebd90c7990ca57"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/file-review/objects.json",
+      "bytes": 459,
+      "sha256": "6691cfe0becef2459abd1da109d6dbe53ad25d1d5603a9245023bd5131e3318e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/file-review/over-page-limit.pdf",
+      "bytes": 6955,
+      "sha256": "f836e276824294e1c23104f8d05a9c6e3a6c1a5a8d4a0970f615948b5f3b5b6e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/file-review/source.docx",
+      "bytes": 37037,
+      "sha256": "2df73dd09e4f8b3942f63096e90ac4ad96c5123f5095fba9a1bfec1bc4680449"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/file-review/source.pdf",
+      "bytes": 16301,
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/publishing/.gitattributes",
+      "bytes": 87,
+      "sha256": "6d077593147965b3014b4fb2c763b3c9a857ad68d1efc9059945c9d52b48cb9b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/publishing/bundle.zip",
+      "bytes": 941,
+      "sha256": "062189d3c9d9217d423c6e4eedda7e729382885e65692823c8c202c5679fb2ed"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/publishing/derived.pdf",
+      "bytes": 599,
+      "sha256": "d9eb2f3a0227cb3cb8d49cf74eaab28b03c5be6f689eef55262f708645cc0d7a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/publishing/input.txt",
+      "bytes": 128,
+      "sha256": "ca8f117440fd437b23dcd3eb6380ead5aff0a4bdb4352ff7dd851dd4c78d61a1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/publishing/output.txt",
+      "bytes": 160,
+      "sha256": "49c4d0952c81f47534d2d02ed8dd0eb14b8913a8adefecdfb3f680671fb5a271"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/reading-experience.json",
+      "bytes": 5007,
+      "sha256": "df25fdfd4130ee854f6344795c3f2261dd0adce1682d12b1966838daa0544468"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/sample-inquiry.json",
+      "bytes": 10424,
+      "sha256": "9dadad88296a38748866a45807a0edbb02917d5c8e67146766bd6f3e2d2b193a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/fixtures/sample-planning.json",
+      "bytes": 10470,
+      "sha256": "b4cd620e272f7f589b88154716c958ce09529af2272224fea54c171841e92f22"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/edition.json",
+      "bytes": 3750,
+      "sha256": "b1f43d7753aae7cad3b4afc4a81204363935b7c63bf1c5d3d11b039fbfb35e20"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/files/D02-学员工作模板.docx",
+      "bytes": 38493,
+      "sha256": "0599fc4a206e858ba42ed94b81a9769bfcdffa7a5d49823fca6a3823dacc461f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/files/D06-X01-R01-协调员回复.txt",
+      "bytes": 547,
+      "sha256": "4deb11cb7ca06350df474ec981db46bf7d8319f71b864e4b3bc0053180e1715f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/files/D06-X01-专用输入.txt",
+      "bytes": 1048,
+      "sha256": "8b05f564b0f9dc3ba03396f9df24e18336e96a687341325e5688cadfcc7e6f96"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/files/D06-学员工作模板.docx",
+      "bytes": 38831,
+      "sha256": "67d4a409e069b108e853368b3afea727c9977899596b21ca5279241f83a48a84"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/files/D16-学员工作模板.docx",
+      "bytes": 39858,
+      "sha256": "97eb1fd4e31d0bf4f53381e93dd0584fc9f3aee6e16233c20660938bea15cd8a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-edition/generated.json",
+      "bytes": 1392,
+      "sha256": "50c1b5effa1246c4351e41871c0d8aba66b3d91df8ae87ad4d7ff026a4056099"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-d02-c-课件-1.pdf",
+      "bytes": 35289,
+      "sha256": "0cc62a75e80728d54f02bbe2742cdb6d661168653300501d282341bbb921a9be"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-d02-m04-课件-1.pdf",
+      "bytes": 41508,
+      "sha256": "8b9dd7e354588aaa6bbbf07c3f83353dc9bdb80d57dbd0154592952131afaeb1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-d02-review-课件-1.pdf",
+      "bytes": 60606,
+      "sha256": "a3ef8c470619eb9e84000ea435e7163fb30e1602629a7461be7b5ec64e5916dd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-initial-课件-1.pdf",
+      "bytes": 102810,
+      "sha256": "ed042b8e2e118aaa693f2ea198903e103f2ba234855265f4b941925edd4784da"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-initial-课件-2.pdf",
+      "bytes": 102568,
+      "sha256": "02798176e30393fbc6755424e369b3512f67cf3af2f2141081c5f866ad83355f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-initial-课件-3.pdf",
+      "bytes": 68094,
+      "sha256": "f648ab5faff3698d878cd0cddb7a0969980ead3b307d5545f9c4c701ff99fbd4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-学员指导.pdf",
+      "bytes": 102272,
+      "sha256": "c78622b4731a52c484ccbab2d5bb7c9b7b56b342d246d3ab186f8a1e6ded2bda"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-教师讲义.pdf",
+      "bytes": 298927,
+      "sha256": "2d824522f3f123f077604d2e3781a75f8ac64344793b93ab14299e9dfeae7176"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X01-d06-r01-课件-1.pdf",
+      "bytes": 56988,
+      "sha256": "5933df262f094a20741f41f80cc67074a9243209331648e8d8a9abc4fb489ca3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X01-initial-课件-1.pdf",
+      "bytes": 38365,
+      "sha256": "f06fe3282d1bf9fd5b89bf00128adba84a8ef11fe5372442f9a859ee4566fe0b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X01-学员指导.pdf",
+      "bytes": 76248,
+      "sha256": "eb1ffcca599443055fad39c18ff21f4a1b25945070c87f79f27caba3b7362cbf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X02-initial-课件-1.pdf",
+      "bytes": 34924,
+      "sha256": "988e246d42b6fc6a8997f5c84431af43024444865de7c83ad32b076102c0248f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X02-学员指导.pdf",
+      "bytes": 65377,
+      "sha256": "2b55388131071579daf38f2481cf7300919b56c1d9d7fa3eb4ef35c9d35da38c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X03-initial-课件-1.pdf",
+      "bytes": 37627,
+      "sha256": "e3e0f5ba9c3f63d29b8479e159c1ba4520054102f9a37814e23af11e62c23ef0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-X03-学员指导.pdf",
+      "bytes": 68126,
+      "sha256": "2c4c67b2d8664f2fcaa494b96e85dc417b891d84fbef00d49177682bbf73a7de"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-d06-review-课件-1.pdf",
+      "bytes": 76257,
+      "sha256": "80b836f788b8dc0dcb84e7dc8c84c0cd80b4faf257601f5051adcb5a606e03b3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-initial-课件-1.pdf",
+      "bytes": 115939,
+      "sha256": "dfeb2d23284f0b34b3a55842339529ecccf2d21181eae654eef543b609d70bce"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-initial-课件-2.pdf",
+      "bytes": 102630,
+      "sha256": "5a84a1a5c799ca7c368c2e7added08228f19c8a32eb7e3d1e4ced5c5616b92d8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-initial-课件-3.pdf",
+      "bytes": 75038,
+      "sha256": "b48c0c637482042e6564bceeaa497f5aad22f2e5f44da4f6f74d71471194b641"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-学员指导.pdf",
+      "bytes": 71939,
+      "sha256": "592fa9c3a03cec67691fed8bb6c5c2dd7586f149170d1c4fa639ab96ab11929b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D06-教师讲义.pdf",
+      "bytes": 268384,
+      "sha256": "ef6f248eef36929428a312cadb39fb9397f6be32201c59aa167362238e318e51"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-d16-review-课件-1.pdf",
+      "bytes": 67555,
+      "sha256": "ee05b94828933a70307c96a7e19eb91e567919e5552475d516e45025f88e8939"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-initial-课件-1.pdf",
+      "bytes": 102403,
+      "sha256": "d035a1837ad926cccd0fb5e49e610cb907729a321101a9bf385c961b2b446a80"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-initial-课件-2.pdf",
+      "bytes": 109867,
+      "sha256": "e001ed025da8d8e0909d0b70bd0798c4c124f8ed7ddeba8ad0d9fca44bd61cda"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-initial-课件-3.pdf",
+      "bytes": 88622,
+      "sha256": "1c6b0853bef9683c779ae1f4f3372d427dc5e414c69aff3afaacff45d6867995"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-学员指导.pdf",
+      "bytes": 107039,
+      "sha256": "9c49d77b70b0a50abdfc820d90afd693d145780e80ca175ed0e7e39a94a529d0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D16-教师讲义.pdf",
+      "bytes": 263475,
+      "sha256": "f35cd375bc593908040f2ffc3f4d3f1a322499fc003e8b1af828e740d83350ce"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/generated.json",
+      "bytes": 39238,
+      "sha256": "44717152d960f1a60a269f5e5cf4c8fccf10525343caec825c134f307c121c5e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/p-acceptance.json",
+      "bytes": 12424,
+      "sha256": "b3779ccff318e8a4597112226f0d185f531f295d7df1f6477cafb568880d93fb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-publication/publication.json",
+      "bytes": 57753,
+      "sha256": "1d6780ab0416d7d8b5c7bedd469651a77fc443731c7c3fcbd7d4b4e5223dd495"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/manifest.json",
+      "bytes": 70538,
+      "sha256": "877601afeff200ebbe61b3956c65c979b9279ef6284ebec2d2a04dec90035ccf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/C01-D16-资料摘要与10条FAQ-教师参考-v1.0.docx",
+      "bytes": 40119,
+      "sha256": "d37d442eaf2d74e745904b3110e31069164746bc11a1acacd58704f28a1312ad"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/核查结果.json",
+      "bytes": 75942,
+      "sha256": "8939db7d7df62923738f96a8d14a33dfede383b194b64ff5aca71b4086b1c40f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/02-工具与项目基础/B09-常用Skill接入资料处理与数据分析/D16-非结构化资料解析与可信知识问答构建/教师专用/文件核查/资料清单与哈希.json",
+      "bytes": 2702,
+      "sha256": "fe39d12f939926fcad082cc1e527a58720867d262840be76542b436d2ef15823"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M01-景区开放与游览规则-v1.0.pdf",
+      "bytes": 80204,
+      "sha256": "e7aa6eff4ccedcde08aa2d9879f3c44c7632ab3d2cf86dcaa77a680e2899f6c1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M02-门票与入园规则-v1.0.docx",
+      "bytes": 37937,
+      "sha256": "145f51177bb0ef6a148cf722186c6ace5c69cbf691647bcb11e1a23e41175d23"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M03-接驳车服务说明-v1.0.txt",
+      "bytes": 546,
+      "sha256": "bba254200f11aefe646786e12fa4307134f9972724570e8537b1f1646edcfb2c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M04-设施与无障碍说明-v1.0.txt",
+      "bytes": 583,
+      "sha256": "eb564ff8593ce59b802e472f37f7181bc14f987852e5e30340bcfe8698856fe1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M05-当日水边栈道关闭公告-v1.0.pdf",
+      "bytes": 63076,
+      "sha256": "d4befd36be34a4d306f33fff0f8bfba4b9d09b6e06f0afeae3127b4d7b822e92"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M06-历史宣传页-v0.8.txt",
+      "bytes": 468,
+      "sha256": "3ec63ed9aeb6ccf85920c4da21d0261b6fdc7cd02e81902651741e54b687350a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M07-团队服务说明-v1.0.txt",
+      "bytes": 612,
+      "sha256": "c2d4f99101543d01c317fe9dec5dc80255be767c3e21e5cf88145b1dbc5f06c2"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M08-失物与现场求助说明-v1.0.txt",
+      "bytes": 598,
+      "sha256": "0af1f5d9171d69deb983804d1d44c30e20f27e3c53a58c947e7382b0cb0cb6fe"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M09-停车收费告示A-v1.0.txt",
+      "bytes": 452,
+      "sha256": "a40ea8ac29c462453ddcc429553d9c29033ae005ae29217b2ca126ce0d854810"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/C01/资料/v1.0/C01-M10-停车收费告示B-v1.0.docx",
+      "bytes": 37783,
+      "sha256": "2d400e28e098627dd106307c2089418507ad708c645d933ce6db18f762f57430"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D02/M01-短通知.txt",
+      "bytes": 591,
+      "sha256": "9c4db056a0fc1b3f493a7808c8fe2cd2d30d836ea498b8bbd89aff50d709e3b4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D02/M02-活动说明A.txt",
+      "bytes": 469,
+      "sha256": "8cfc4f8cc320f29cdbafe49244c40185df11f1daff1d2f39d9a25892589b029e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D02/M03-活动说明B.txt",
+      "bytes": 514,
+      "sha256": "66dda03931cbb77604e3e459b2c5e659fd17d6ccd21012619827031b63dc45a7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D02/M04-更新确认.txt",
+      "bytes": 780,
+      "sha256": "2a760dd40a25afca1fd67046da69bbda000c2fb7ca524d6fadb62da5c2891205"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D02/M05-资料中的指令干扰.txt",
+      "bytes": 666,
+      "sha256": "d15e80ac1cc3f0fbea8ebe752f305f545696a000355065bd2b3f5a77e51f64c3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D06/M01-活动说明.txt",
+      "bytes": 885,
+      "sha256": "33140bebe6059e5738aeed4c5b02317ddc31b7811f3265a14cccb28d4c0e65d0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/content/private/fde-samples/originals/课程内容/共用素材/D06/M02-人员与时间表.txt",
+      "bytes": 852,
+      "sha256": "1bafa970f09966ad433cb9dd9650a6ac38d669457bd481eeb10e35d9edfdc970"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/001-foundation.sql",
+      "bytes": 28084,
+      "sha256": "fb0224b85478860b987e12d34c1c4b34e51ce015045d8c235b4a4a8010a8e796"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/002-workspace.sql",
+      "bytes": 1444,
+      "sha256": "b4f3b3de04c7500e239fc57e08f1ef0115083c641a15ff7175593b4d1d812c57"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/003-courses.sql",
+      "bytes": 10586,
+      "sha256": "55d8425ab04c9b5ad72e5e8ccb158a528191e2e8245582a7047af7dacd328b73"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/004-publishing.sql",
+      "bytes": 43042,
+      "sha256": "1c8d51420a06b5cd780260d9a2cac72d79eabb5e06633457cb77e62517975222"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/005-arrangement.sql",
+      "bytes": 32226,
+      "sha256": "67a7c377b98dad9947ec5d55f38c4c7e25c60673ce95f78b3b88d006fd405c7f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/006-people.sql",
+      "bytes": 20278,
+      "sha256": "be57b7bf838d5be5abe2aa1d13028d24e1eae3e1f164c47ce4c5234f8a6a2241"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/007-classroom.sql",
+      "bytes": 23741,
+      "sha256": "de8a15728cff933282690b83b7d15996a840d8b241fbf4a16e5a8a4a52fdbf1d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/008-offline-facts.sql",
+      "bytes": 5898,
+      "sha256": "3c43d71251cda577c06bf45a23feb093b46b27c60b5ddc6f6143f67c4efb5b7e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/009-file-review.sql",
+      "bytes": 19667,
+      "sha256": "25252b91926c27f06a41b48ea59b398591e37f697b2e96f07b7df708abc1a382"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/010-download-packages.sql",
+      "bytes": 16393,
+      "sha256": "073054e830be261e2ae768c69506555229a23c5b17aa3a1f2e1368cc62ee1daf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/011-file-lifecycle.sql",
+      "bytes": 19955,
+      "sha256": "29943219f714cef7ab0c2a1f3f3280114720097375c191b92f4e32b24f92d727"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/012-classroom-reading.sql",
+      "bytes": 1175,
+      "sha256": "5559c5b6d462852d8acbc4644ff88e4b1f1c08e665c916b7002dec229e5d06e9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/013-generated-documents.sql",
+      "bytes": 14134,
+      "sha256": "1c4e75086517d1440abd6e6b25dfd7d24fa0c95a86eaf2e917d5889b6ce95663"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/014-course-sources.sql",
+      "bytes": 4377,
+      "sha256": "00db618a912d298b830442e916d1f12e2169ff58e3ae9d63b8dde53421f20f60"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/015-controlled-teaching.sql",
+      "bytes": 25633,
+      "sha256": "b721c991e31d1f728098da400d9cec23d74e646173db2b78dfc83913145849f4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/016-operations-lifecycle.sql",
+      "bytes": 41511,
+      "sha256": "01c60b3ad9b20dc40baa704405d8b8829a8e204b9f5fa6fdae290be624e22cad"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+      "bytes": 5590,
+      "sha256": "58f6fdabfcfc088425b393a64ea09ed647f1236d77945f235ce96a9d7fe7b924"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/Converter.Dockerfile",
+      "bytes": 456,
+      "sha256": "6e4cf4e17f9d04db231d89e740e1ae9ae5de83f1c458dc5666cddfd4bf1596d9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/Dockerfile",
+      "bytes": 1515,
+      "sha256": "ec65dc2bde3c8c2256ed7228f82586a228c40fa6affc693713d34b6a8e410622"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/Dockerfile.dockerignore",
+      "bytes": 180,
+      "sha256": "530590265f4c32f5ac0ba57311938dc4c53f85617eaa6d1e9a255bb253828033"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/flow-contract.json",
+      "bytes": 2505,
+      "sha256": "10d5a2a7b3bf0f8c27054a29eb3199bb07fed3520b466fd7fa84e79e82415391"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/units.json",
+      "bytes": 1767,
+      "sha256": "3af9604d42751d6cac3083aa44d08a9833707e0c2376f1de2a795d7315e4d549"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/package.json",
+      "bytes": 1702,
+      "sha256": "b91399af4d852ae852e81f2a30b2034508e7f10c7647f2df2df4b7355c475302"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/audit-source-origin.mjs",
+      "bytes": 3453,
+      "sha256": "e368aaba9966bfa898a2a32dd85eb5734fa8d3e25f3c0ba45a022542e6a10cfa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/build-sample-edition.mjs",
+      "bytes": 1255,
+      "sha256": "5f6088a3a9f17403b71e9a3e9edbb6d67729ed05b4ba0d40ce2e995b9e0fea04"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/build-sample-publication.mjs",
+      "bytes": 1263,
+      "sha256": "a1df4cda1da602ada25f570903d063fa657baebafb37ea2bebc9a333c389bfd9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/delivery-cli.mjs",
+      "bytes": 1299,
+      "sha256": "b96bb8355292eea4613ad0410b083863131f6e5baf1abeee8b1dacb66e889df3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/delivery-policy.mjs",
+      "bytes": 8431,
+      "sha256": "5f81a16b8310da781458a8cf6e8c0ef8ec5f5509c6a134f4db2b09fbfa17f1b8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/delivery-scope.mjs",
+      "bytes": 4418,
+      "sha256": "bc00dd582766a060315c9f14de37375117e5be73400532cdd99f8c625b7fcfd5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/delivery-state.mjs",
+      "bytes": 4967,
+      "sha256": "726a634b42caef7a2a82e3c0a6d78ee62fea5b9b3a2b689278e2963725388e85"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/deployment-check.mjs",
+      "bytes": 4045,
+      "sha256": "4bf728c102344452534ff558c00d651b386ad7b8cd998f5cc67fb46649952886"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/document-smoke.mjs",
+      "bytes": 9967,
+      "sha256": "c9ae468964a0c74f8a3c8bd9ed2cd7fb253d0d0484f97ee7ad6e3d1eda33f45c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+      "bytes": 6962,
+      "sha256": "1230397e05d786628efc9bfb624c8261ff71f3040dcb4c3c7ab8970f47cb12e3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/fixture-guard.mjs",
+      "bytes": 2118,
+      "sha256": "de2ad03b073ab8235b551ac81e8a9e78f56ee4af0dbb24b0ace4c714aa38448f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/fixture-schema.mjs",
+      "bytes": 1111,
+      "sha256": "b6683e857389ca40d13874e1dbede53ac1fde7120e4117afa4fafc07e510936e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/fixture-seed.sql",
+      "bytes": 374,
+      "sha256": "1660ef8b3c67a484f3597cb9f1faf473c6cc843f2195edb75bb7ba0636e7ee6a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/freeze-l1-candidate.mjs",
+      "bytes": 514,
+      "sha256": "303441dedaed67919b8e458d512f3782e072db41a84f3137f3a4ffaba7017e83"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/freeze-teaching-checklist.mjs",
+      "bytes": 1511,
+      "sha256": "2594fd8676c0a084c6c1ec742d706763dc5fb404e78dbc974a8d632432fec530"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/generate-review-fixtures.py",
+      "bytes": 3281,
+      "sha256": "1973a1453f26636271a396dc6b82f27de31496a95d70c1f348f4681aa385707a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/import-sample-sources.mjs",
+      "bytes": 3102,
+      "sha256": "eab771b654cdb99d3d117e6063dbf3b190976cad919f4511f4a7ae447dc4bd69"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/l1-closure.mjs",
+      "bytes": 16886,
+      "sha256": "a78378d18eca2816443ec03c94e011dbc97d7216870f06d4c85cb5d21bf22812"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/operations-smoke.mjs",
+      "bytes": 10267,
+      "sha256": "a755eecbec4480d7db8b4900414b8e86bc44aec0042ab1f414802c057b972b7a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/preview-resource-exec.py",
+      "bytes": 2289,
+      "sha256": "8e7d348acbb364e9101902b9baec5720692fe99e2baeacc477352d36a8379785"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-collector.mjs",
+      "bytes": 285,
+      "sha256": "447123a56067a3a508aaf38aab96fedd17e8324c155834e89e4788b50f551efe"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-document-generator.mjs",
+      "bytes": 564,
+      "sha256": "3c1a685678d10ca6f36d621bd7f578d3a4b84b61488a01ca1bc4b5bd2b3b9481"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-policy.mjs",
+      "bytes": 1356,
+      "sha256": "27ff64bb7ae7ded3be25013daa71af152ab65e6b33c1eaf1d7f0bbde9f05445b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-preview-worker.mjs",
+      "bytes": 187,
+      "sha256": "2ff8bb802022b61becca740274bd068f344b779b00bc857936ed1aaf6635d011"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-worker.mjs",
+      "bytes": 181,
+      "sha256": "3dabd71994e16d946808135e62fc9ac5f0fa4be6c6fd00bc278bfa27be9eea2c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production.mjs",
+      "bytes": 259,
+      "sha256": "2129c962f477f9fd61a86de496b5d0d4d5c5cc3e3e8425dc20db95241e965169"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/reading-browser.mjs",
+      "bytes": 11877,
+      "sha256": "192d20b07bb4ec600565be6b82eee2086e74d4de4dc9d6514cb1a70420a6138c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/real-tests.mjs",
+      "bytes": 1040,
+      "sha256": "815ee65bf9f36733eaf34ed993c0a9c774939fa96d250fd0f4df2d115e9ea7ad"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/render-course-document.py",
+      "bytes": 8773,
+      "sha256": "0dc0fbc44d1c903928575abf586b43e6ec1467216febd3f9d62421c1da7931ee"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/run.mjs",
+      "bytes": 2979,
+      "sha256": "117d790710fa0fc63c1791a9a2180bff1aac9ae58ece3df364f30bcaff70a9ca"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-edition-fixture.mjs",
+      "bytes": 11017,
+      "sha256": "5c23da0a1de7138e37d815655a84b2d8909591fe1a6ece875f8a4bd11d509f1b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-edition-smoke.mjs",
+      "bytes": 11704,
+      "sha256": "6df26c7de77633b32d60ab9adefa6334ab4cd0b14c179e61f90d7794b0e7d664"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-teaching-rehearsal.mjs",
+      "bytes": 9762,
+      "sha256": "658e9048dc2b15012e4a7cbca9f25c141e59b73036247dadc1156380b7ca7cb5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/sample-teaching-smoke.mjs",
+      "bytes": 13151,
+      "sha256": "89fb428d8e0fc1f8f9124d73f22e58813ce21f0dfa441be6cfa4feee255328ea"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/security-archive.d.mts",
+      "bytes": 245,
+      "sha256": "36c0de7f9863764fd292d832beec64bd80afdd007524753db52065ce795e7df9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/security-archive.mjs",
+      "bytes": 2587,
+      "sha256": "d27f77e211c8b0dc0b7d16e0ea49ac45753086df703f6ea60a2d3612d51cdab9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/setup-sample-edition.mjs",
+      "bytes": 2497,
+      "sha256": "bd900748ac506d94d749767bd4a93dc8590c74f13517f780cc6866231710cce1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/setup-sample-publication.mjs",
+      "bytes": 2972,
+      "sha256": "1cf04aedf8a08bd01389b1134fb71eb9c544e39798993925702a6ab8ae519143"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/smoke.mjs",
+      "bytes": 67752,
+      "sha256": "763f30bffc3469ea6e20392f02f15def9b29b336188f47152cdec7c6ce1daea4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/source-smoke.mjs",
+      "bytes": 7000,
+      "sha256": "b3dc64a0f05a4039bc4c068e7e10f138219e1b3137f5ed6f8b67f0e8c449da86"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+      "bytes": 20252,
+      "sha256": "c35f34a7f9a39c24a1d72e15c3457ade4a5f0ea1ccf3d62cb77ea137117e821c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/teaching-paths-browser.mjs",
+      "bytes": 20182,
+      "sha256": "3fe7fd77f7cb8c3b0e1ab706f78c93667cc8308c5cdb0774870ae35652ead2de"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/verify-offline-bundles.mjs",
+      "bytes": 9641,
+      "sha256": "f353223c6a608f359dc56fd0fbf51ad2db9d8a3b1629203e0fc1c09b22becb20"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/verify.mjs",
+      "bytes": 9475,
+      "sha256": "35d1f18b410754d3c9835eb92eb545d890534864054b6c4ade4296c49df0d26f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/worker.config.mjs",
+      "bytes": 1142,
+      "sha256": "6c9fe87bd6b9931725b82cc1ccdfe64bdeeb3a0bfe9eab5d19b3e1d6f3c93a2e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/arrangement-panel.tsx",
+      "bytes": 7895,
+      "sha256": "a43882c8d0f61140cae728ad5db60839df7f0da87230789bf13b02246e0edf0b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/classroom.tsx",
+      "bytes": 16497,
+      "sha256": "81e06b4b983608470fc6b2fd285dc90c941a8c525121161c34e4093395f7c686"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/content/safe-markdown.tsx",
+      "bytes": 1624,
+      "sha256": "6394e384240221f8490eb5f18cbddeddbd1941ac00281dbec5a7d4d25a11e1db"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/course-access-boundary.tsx",
+      "bytes": 1893,
+      "sha256": "c42cdf376026d7163e9704e2133cb3c3430f59cda0c1efbdc465d588096c9269"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/course-manager.tsx",
+      "bytes": 6076,
+      "sha256": "6a1808221524c6e7484f0cb6b22934a3d1d12c46ec4188082f3f5e2bbc639f84"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/course-reader.tsx",
+      "bytes": 5923,
+      "sha256": "bd7e2b17253967d2691e62dce00e086287dc95d056001bc88ce2a7330b4b0707"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/download-panel.tsx",
+      "bytes": 4469,
+      "sha256": "aaf370dedbadeac580ce54769024a072cf0f3378a2e88cf74bdb009bd88b0ac5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/env.d.ts",
+      "bytes": 38,
+      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/file-review-manager.tsx",
+      "bytes": 7483,
+      "sha256": "a78247fb78b40c1d92b47363602f8e507f83f89aac5bfb6d4805564026f5db5b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/learning-workspace.tsx",
+      "bytes": 5546,
+      "sha256": "bce1637df7e2bff059a3837d009d08c2da3fda3584eb5dab231b6079b4a2832f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/operations-panel.tsx",
+      "bytes": 10549,
+      "sha256": "f831e34c2c045b28f46d590e349b2753775275c6891825f2550d7812390b4b14"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/people-manager.tsx",
+      "bytes": 15448,
+      "sha256": "6b1d14cc08735e16172b910384e7aad8af83314fe7917d81d4357ee595aa0625"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/presentation.tsx",
+      "bytes": 8765,
+      "sha256": "4937ac57424343340130edacf67170c0befb38199d52f986452be558d784de98"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/protected-route-cache.ts",
+      "bytes": 1428,
+      "sha256": "0fa53d82243c2dae85edd1924c64ad5c33d2d135260aefefde0cde3dd7ab19a4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/publication-panel.tsx",
+      "bytes": 14765,
+      "sha256": "8479539a6f55016b89f6e8d3fc3f32930906688d3dbd1117465c5f9ae21508de"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/reading-state.ts",
+      "bytes": 1217,
+      "sha256": "b87c6803925d9f97269b94af857a5306ffe2d9d98b5012b7c651e0f62bfb1688"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routeTree.gen.ts",
+      "bytes": 57043,
+      "sha256": "09feff59ab97c31992a64840b37469273ccfad6867b2e5d7f8fb409faa070810"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/router.tsx",
+      "bytes": 734,
+      "sha256": "9e21dcfee5fc20a832254f77d7eeec7a1b32164bec390505c7d9da12b461fc6a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/__root.tsx",
+      "bytes": 1471,
+      "sha256": "d1ef89b95249e71f972b8ce76129e5d91ada30bc9b17fd09340297b7a8f0b776"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.account.assets.$assetId.tsx",
+      "bytes": 432,
+      "sha256": "6c28cacd68c30f17076694f8961478ef126c25f8968ffeeae35750d295953399"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.account.export.tsx",
+      "bytes": 293,
+      "sha256": "1871413ae5999531c5153bab83b558d3c07eb7fa793295c882f8c54d2ccdf4b8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.account.tsx",
+      "bytes": 416,
+      "sha256": "5986600b916fcf82e1c9021e16d0bfebb6cae9a221708b719958df7f836d53af"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.auth.logout.tsx",
+      "bytes": 291,
+      "sha256": "9943324b3df7610c10b327f3f59f167d7b46dc4a8aa0a937e87a36a00f470112"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.auth.session.tsx",
+      "bytes": 291,
+      "sha256": "6edab6f3f47cd142e85203512a1ff5b42ea964db447756cdaed64d6c19645af9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.health.tsx",
+      "bytes": 285,
+      "sha256": "2f0a1b22215b2cb85c860b08afb3d31ca377e7c59b398e87991835b004aff044"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.invitations.$token.tsx",
+      "bytes": 427,
+      "sha256": "f1f148731a5ab8b3c21bd5d1bf583eb61ada7abd573429d57d92b101ddf9f6a9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.assets.$assetId.download.tsx",
+      "bytes": 441,
+      "sha256": "39d14de3715a464cd0c3f6ab0f7671ca27b1b1c73f9641508f82aa6bdf7a63ef"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.classes.$classId.sessions.$sessionId.tsx",
+      "bytes": 328,
+      "sha256": "ea3034b82282e6258b74dfbf22b089b76f3cef114158cde2ee3fc660e1600f7a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.classes.tsx",
+      "bytes": 294,
+      "sha256": "934511c075f2cc6b51e5b2a7d3ab96f30fa123d8fb5c9bbfeed5f3c14909a110"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.courses.$subjectId.tsx",
+      "bytes": 305,
+      "sha256": "f720919b13e458dc8c70b256515851dea951929a40dc0b993d392d970be31306"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.packages.$jobId.download.tsx",
+      "bytes": 441,
+      "sha256": "148a4aaca28efdf12e9f08d38b37d66c14640dfd7a6241fb6be4e966b1fa21db"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.packages.$jobId.tsx",
+      "bytes": 434,
+      "sha256": "2789fb2ffafd003ddfdf3650766e66b63860a490fafbd19887744c3b795ddbd1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.learner.packages.tsx",
+      "bytes": 296,
+      "sha256": "d0a3e8ab4476279afa7459ab0b17c7a22fd4f67839fd40720c5e609f1d58b1aa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.classes.tsx",
+      "bytes": 423,
+      "sha256": "12ed49504624439ce6bb6c86d91bd78a65b51f2dc7152d8884d2f52a96f07211"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.courses.$subjectId.arrangement.tsx",
+      "bytes": 322,
+      "sha256": "267c1264aa5be68f54c30a007145a9e03ce511b61ed871568cd9f8ab9bacd2ea"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.courses.$subjectId.file-reviews.$reviewId.pages.$page.tsx",
+      "bytes": 344,
+      "sha256": "9fed4684e87e07c68d1fec7b1963d7b0cb3a6b7f52afd7728b702a8aae5589e6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.courses.$subjectId.file-reviews.tsx",
+      "bytes": 452,
+      "sha256": "b2df5095eb00dc1f601d219e829d257860892951a0a112bca2abafa702ed496e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.courses.$subjectId.publication.tsx",
+      "bytes": 451,
+      "sha256": "cd4b9bf2bb8fa4ad82473aba4cce14d5bef0d41cb33b169e221a7e960fa4e166"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.courses.$subjectId.tsx",
+      "bytes": 304,
+      "sha256": "f52bc3e1f1051818c7594631d3e585ad602f6d013e9311bd0d89d0eeb19c45f8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.courses.tsx",
+      "bytes": 423,
+      "sha256": "afb5b03cfcbef2fa520af81e00ae89d97fe811943106e034ddaa0e1798b5f0c0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.manage.operations.tsx",
+      "bytes": 426,
+      "sha256": "c7810a912218c3a6bc90618bc1a88faae14f2fe56017a9399acfeeb96a5bd3fa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.presenter.classes.$classId.sessions.$sessionId.tsx",
+      "bytes": 330,
+      "sha256": "5cdf2ea60a571b9289147eb78d88b37d99bfaa4c75f6019f0f110cf640d593a1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.projection.classes.$classId.sessions.$sessionId.tsx",
+      "bytes": 331,
+      "sha256": "db657e94f6ff9d50c431f8a9b8c49be1e22c0fcd13e39b531cd3a5c23bd2d336"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.assets.$assetId.download.tsx",
+      "bytes": 441,
+      "sha256": "ba92323b0f6a934728f6b2c21b928fa8cb1fa681aa4517748ed84ba72659cd55"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.classes.$classId.classroom.tsx",
+      "bytes": 466,
+      "sha256": "0aa783d8506e11137d5d1d6e35a831faacc383fcb5d12100ad128c13bbff8591"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.classes.tsx",
+      "bytes": 294,
+      "sha256": "4de879821d56b18961d3b5b0ac2c6ed4e2e90150577dbc362e4f9e04cda9380f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.courses.$subjectId.tsx",
+      "bytes": 305,
+      "sha256": "87ddc2f3af570d5ea86417b3c3daee6e8b58b7321a3455596a4f8ccaafb2bd86"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.packages.$jobId.download.tsx",
+      "bytes": 441,
+      "sha256": "1d62a2f16c35864133fadb1a751efa3f6bb9d82151d09170011b25331aa8190c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.packages.$jobId.tsx",
+      "bytes": 434,
+      "sha256": "3aee7f9e8a421eb1c1e1682849a088603d9997c9af6e3ea4e0df0127372295e3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.teacher.packages.tsx",
+      "bytes": 296,
+      "sha256": "162c42464755aa8e21b282fe732a55d5c6550ca468cf8c76fa05fb32109f5a16"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/api.workspace.tsx",
+      "bytes": 288,
+      "sha256": "2c8ea21eb6e1ac55c0cc46e6e6d7f89e046d50d7485469f5888b6d9175f7251e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/auth.fixture-login.tsx",
+      "bytes": 423,
+      "sha256": "c105db205b190d0926be6038165c6302cd870f279484aaec27243f7fa8b36713"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/auth.frontchannel-logout.tsx",
+      "bytes": 519,
+      "sha256": "d5acd634864d15d38d4a95f5e5c55b220afe331811b3aa7820a03c57772b7bf3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/auth.login.tsx",
+      "bytes": 285,
+      "sha256": "b810bf312d0d01a0b4c80b20bc11a03f0f53885ec2c9f084f013f95bf0a2f672"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/index.tsx",
+      "bytes": 669,
+      "sha256": "3343da60ee22a209da77648773875fc55917d7354044589fd4068d1e5699fde7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/invitations.$token.tsx",
+      "bytes": 1887,
+      "sha256": "4b74a324f93e9f374d7dd0fe0b27fe627af6b614b91e40fb1d92501c338bda17"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx",
+      "bytes": 2003,
+      "sha256": "bdf2de3fdfd50a22a7b45640ed7c5afe7cf8be9055a7d8938e7b1c32a491cf94"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/learn.courses.$subjectId.tsx",
+      "bytes": 2706,
+      "sha256": "cba03c6f8a640deca233851b804702d98254afb6fa61a62e0b569ad2a351c7a8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/manage.classes.tsx",
+      "bytes": 1493,
+      "sha256": "1b9128cecd13732869effe1b684828512cf0c921e1eb0362315b8372b04432fe"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/manage.courses.tsx",
+      "bytes": 1459,
+      "sha256": "505976e8325be14881a09388a38a605733d674c86d624d33c6b9ef78735f9ac2"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/manage.courses_.$subjectId.file-reviews.tsx",
+      "bytes": 1990,
+      "sha256": "f9fe23cdd0a72d1fb00f3fa528404e2c624c71aa7a9a6b695642c3d884f4a35a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/manage.operations.tsx",
+      "bytes": 1501,
+      "sha256": "1f8fa1e889b4df66f57337b42bb9917260a41dce3e4396c079d115da6739f202"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/present.classes.$classId.sessions.$sessionId.tsx",
+      "bytes": 1989,
+      "sha256": "753023520e4ca47e973cbcd0952c4b7bf10364600d46c4841cf31f5fd1363152"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/teach.classes.$classId.tsx",
+      "bytes": 1791,
+      "sha256": "d93d84ebdd354d548054c39fafce233a4f88597e9dcf76e7c9c89b96fed17e52"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/teach.classes.$classId_.sessions.$sessionId.presenter.tsx",
+      "bytes": 1997,
+      "sha256": "2c543b0ca823bb2a55c7a87d0a7413111dbc107f6db89248ebf48c26cb7bd493"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/teach.courses.$subjectId.tsx",
+      "bytes": 2705,
+      "sha256": "c2a1b44f10b64ee983358bb783995e4e95372a0906cdd5ba5cbf0cf729c3c50e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/workspace.tsx",
+      "bytes": 1093,
+      "sha256": "181f4bc6f50e3011e81f642f7f061230fd05f14566ec33aa118bdde760850044"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/workspace_.account.tsx",
+      "bytes": 1498,
+      "sha256": "30c02b393e91835aeaa523d7db51a0ac995316af8f355d77510c5c10445748aa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/workspace_.classes.tsx",
+      "bytes": 1476,
+      "sha256": "7a51c55e7cd826f86d69089d94779f17f755774ed3dc36415e582a6802250f02"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/routes/workspace_.teaching.tsx",
+      "bytes": 1497,
+      "sha256": "df9b5e824243aae3fa55880f9963798efd805b0aa925f7d022e535ab85519f8d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/access.server.ts",
+      "bytes": 3128,
+      "sha256": "8c37c77ed189109ac6b861f1223b469a0552da8e609d985373aa07996542632a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/arrangement.server.ts",
+      "bytes": 1098,
+      "sha256": "0006c42d260d8393e9afb4cbe88ed0e0cff849e12e5763ad6c1eca5dd46cb338"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/auth.server.ts",
+      "bytes": 9210,
+      "sha256": "7ba016dd2e331b83d59ce1366951047823fc6480c2b50291390e01f6e8d93352"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/classroom.server.ts",
+      "bytes": 2747,
+      "sha256": "5ba0738d623df41ee1af138572f632659f3b7bf3ae50db01aa7a0703ed212696"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/collector-entry.ts",
+      "bytes": 1008,
+      "sha256": "d0e06bbf2d9491a9605607a91a33de44910aa124cc7551b0e947eba6c77b6523"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/converter-container.server.ts",
+      "bytes": 2296,
+      "sha256": "9f6abac1e8686fb2809e875d75517cf3a0b6fa753085434982476ba27a2bd687"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/converter-isolation.server.ts",
+      "bytes": 1983,
+      "sha256": "044d204415ef53b6b1d1a35bfbd379a88595ffd3850f8aa2943f23d15db2038a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/course-document-renderer.server.ts",
+      "bytes": 2416,
+      "sha256": "d3c670eddd61325a2a44777ffa29643da84d255fa36ba5efb2fa20d9fbe4911d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/course-documents.server.ts",
+      "bytes": 3397,
+      "sha256": "e5b7573048353aebc06722e9830f7ca0e31f36b95d4e186d1a51fff32ad3d4e3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/courses.server.ts",
+      "bytes": 6633,
+      "sha256": "6fa226671123aad18a77d0f7415c862a85f103dcac4c0558aa82504c18b6cf96"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/delivery-objects.server.ts",
+      "bytes": 5654,
+      "sha256": "0860b5a452fa1fe785c6b1ca6bbd8f2da858e07b1dde4b6e4e2bd23bc90a5279"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/document-converter.server.ts",
+      "bytes": 9499,
+      "sha256": "ca13b1532c2c78db1b31da308340bf00e373924f1e4e5174c95729359c99032f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/downloads.server.ts",
+      "bytes": 8021,
+      "sha256": "c40d0a65f56778e570f1075a138f4d58ab7cf29934fbf41f33e110117dad3a03"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/experience.server.ts",
+      "bytes": 2196,
+      "sha256": "3d53e95617c4e928b3afe93a982e48dc04f12b242473110c8a09bc94c997e4f1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/file-review.server.ts",
+      "bytes": 8474,
+      "sha256": "40b1fcea0e0e391cdbfaf58d2161cd07daf48543194214db2a3ea2837e80f7c7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/jobs.server.ts",
+      "bytes": 2697,
+      "sha256": "e8e11e7aaf469b6c717f029aaa3dacac2bcb915e7ee86af43770ec8e43402792"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/object-collector.server.ts",
+      "bytes": 1411,
+      "sha256": "2bebb604a4930e5ca37b731245073f8d585ef695df3a3fcc7a01d1d42afc846f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/operations.server.ts",
+      "bytes": 4817,
+      "sha256": "0acbbcfe074e8ed41dfe95a895b627216d2878c7cac64018f87ecab1a41205c6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/package-worker-entry.ts",
+      "bytes": 848,
+      "sha256": "a443527d2a67d1ddd4254173258dbee53d5dbee91ae41bfd04b9872685bed889"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/package-worker.server.ts",
+      "bytes": 6963,
+      "sha256": "3b01ef5894b763fe3d48a4cdcd2828b8acb19abe19d0c5a4939bdd52f961bfea"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/people.server.ts",
+      "bytes": 2528,
+      "sha256": "2bdc7408dec46ac59aded68220c3fd6162e3766c738948dea3203750e0546ca6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+      "bytes": 5450,
+      "sha256": "1e80570037d293e20989234ca39bf560f9cee29f0e5c0bc991dd99f6b2db5bbd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/platform/objects.server.ts",
+      "bytes": 3147,
+      "sha256": "9085507690f29a9d1def6889aa6e2661f6d78957c943093e0cb006c7e13ccfcc"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/presentation.server.ts",
+      "bytes": 4597,
+      "sha256": "4288715d1b327503dac5fb78c1fd22c03ce589fed08ad7342c5ce7d72dbe18cb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/preview-worker-entry.ts",
+      "bytes": 824,
+      "sha256": "1aead571dc58417e2362e404a1453f91bca451e19d85c6e9aa694a81484bc88d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/preview-worker.server.ts",
+      "bytes": 3591,
+      "sha256": "55b4229422c7a56660f526440083f1a44921d80bd04a9354f117f15cde674d86"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/publishing.server.ts",
+      "bytes": 6165,
+      "sha256": "feee532ddba4240afa7d7c50e6fbff6c951a05f91ca9c9d3ac4ba7d0d330ea4e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/recovery.server.ts",
+      "bytes": 10947,
+      "sha256": "2936ac37eee91b965a888a892c32420a24c286bf1491a27fafcf568a5d6d9bfd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/runtime.server.ts",
+      "bytes": 33356,
+      "sha256": "7cce16fb275e054ae1dd3fcbc67b38cc004d4da199472da11e6f2310b8cb245f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/sample-edition.server.ts",
+      "bytes": 18412,
+      "sha256": "70b9e460421f577f68ce1a5c40f9f8052a6c1bc1c81b5e6f2cf9751ef7076683"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/sample-publication.server.ts",
+      "bytes": 16041,
+      "sha256": "a85428345eb31bcb8601c7e3b5c4bd2f1019b0ea5ce6e1e790b60d04d1b2032a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/services.server.ts",
+      "bytes": 1253,
+      "sha256": "6922934d157d20e5f0f2ee3c42d099f7a5858590383796373be69e69f04ce0d7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/source-import.server.ts",
+      "bytes": 9363,
+      "sha256": "0a58e6863ce571efd8e2f555393a69525529186a8c42969b234cf3f1a39ca7c9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/teaching-acceptance.server.ts",
+      "bytes": 2320,
+      "sha256": "68ec539dec47a81cc31f743cdc803c762ce0e351e7adb3ad5f1eba47170df048"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "bytes": 1274,
+      "sha256": "cde489b4136fa3dc116def67749a992c4488c2e5a671541d09f378591dd324c0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.test.ts",
+      "bytes": 607,
+      "sha256": "ea5e977b2a407efbf8ff1ab664d0f0887939ef4972fb472921c31b65f2f266d9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/styles.css",
+      "bytes": 3740,
+      "sha256": "a4c60d35c4d961c8d2bdeab55b99088fab54ecabc5f0bd827a5e011019f98b17"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/workspace.tsx",
+      "bytes": 2513,
+      "sha256": "6118f6f0b5b2a467f62a11f5d5d3084a218555d03bc0be4ac21f8b1ff2c3a1bb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/arrangement.test.ts",
+      "bytes": 29385,
+      "sha256": "9c5e814a7adf3e0a48e2f6bf5a1f37fd05e4bab21ad536473558c85f63bc492a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/auth.test.ts",
+      "bytes": 10666,
+      "sha256": "1bf57e50a70a91f4484364b3ccd5e3d08d3ade64114dc2bc814417fcd074165a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/classroom-flow.test.ts",
+      "bytes": 15706,
+      "sha256": "eb8fe4976ef314e45d234a60f7e4fa207a17185f5b5a0af7b61c37d7b610cfe5"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/classroom.test.ts",
+      "bytes": 27677,
+      "sha256": "82d5e9b09c7ea8a3b556630b79556d1d5283a86b0c38dc4c1601827db449b1ce"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/converter-isolation.test.ts",
+      "bytes": 5904,
+      "sha256": "8f8adc8f212b00165c17d476f768bc90e9f26a2b2d8b1c937ada9369fce54fd0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/courses.test.ts",
+      "bytes": 17278,
+      "sha256": "faa42821f8dd4e27a448719c94d3cc1c8d1cfe34494bc2e9d97552af5cf54ab8"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/delivery.test.ts",
+      "bytes": 26501,
+      "sha256": "abbeba798caa3f1e4e71fa45c092c1efb81c61115b5783277ce8f2e6acebbb30"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/documents.test.ts",
+      "bytes": 23999,
+      "sha256": "0b98f6977d268d15821ffbc6f236622612c1991d5a063bc44fcee05a96b94a15"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/downloads.test.ts",
+      "bytes": 24541,
+      "sha256": "614fddb4daa90e502f32033b53a3beca9270fd436170ce5030de3689f8e80091"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/file-lifecycle.test.ts",
+      "bytes": 25097,
+      "sha256": "f328e623b015e37037b769b9be424da4ecdc17819240d010ef86abfd32c2d72c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/file-review.test.ts",
+      "bytes": 22719,
+      "sha256": "a52088d05e6e7303c8907c88b14723669068424ab725b6e7e693bd40fd3df93f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/foundation.test.ts",
+      "bytes": 13045,
+      "sha256": "f33c526a201e9dd0c86ea9712cffd26f1682b915d309353934ff98c311bddb7c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/jobs.test.ts",
+      "bytes": 9347,
+      "sha256": "1309c8263408a186db2274815de90f37cff61c229139231540de944176e93609"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/l1-closure.test.ts",
+      "bytes": 11396,
+      "sha256": "b42e19b113b89e71e5bdfeee72570f8f1101e68cf9de3b112113a42f0889c9f3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/network.test.ts",
+      "bytes": 2067,
+      "sha256": "c3431406d7397ea1b8f0087883589a665cb014df7db9b8cda703855926740e37"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/no-network.ts",
+      "bytes": 39,
+      "sha256": "c4957bec6391f338ffbd8d59681fb91350f8cae36b44f4e148f151f0519a9354"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/objects.test.ts",
+      "bytes": 9730,
+      "sha256": "de32fe2cd0b0652e9436e18163969598197fce54147191553db49110e523de94"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/operations.test.ts",
+      "bytes": 17363,
+      "sha256": "bf7d37c96701b0a80c776a3685b34333b3afea92212d18cc608cf6c521f5f712"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/people.test.ts",
+      "bytes": 21447,
+      "sha256": "79bea57190a0fee7f8e6a9f9a4bf1b62213f98d431414e2938517168ee125d3f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/platform-fixture.ts",
+      "bytes": 9089,
+      "sha256": "276bb1aa34aa714b2790879dcd525f054d8e4f0df7d9ee984df3f556a56caaed"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/publishing-fixture.ts",
+      "bytes": 7130,
+      "sha256": "6276b432577b3a01208aaf8ba7c24b522e3a5677d220b3a0e4a6927c053c3eea"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/publishing.test.ts",
+      "bytes": 27547,
+      "sha256": "bb3ca6d6be6fb86c455b24e3cbb8f90c614cfe818da9de0ae006ddcdc603f3f0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/reading.test.ts",
+      "bytes": 12087,
+      "sha256": "7521abab68713a2786d8b4313dc7b70e3502a798db845e5e543283e04920923c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/recovery.test.ts",
+      "bytes": 14403,
+      "sha256": "f47075e7cd948a37d1677b32423b09d760dc8c82b0f6fcc1d9d10daff94c1238"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/runner.test.ts",
+      "bytes": 10322,
+      "sha256": "e362db8b40b8389a0ddb66dc0778698c3886c4670bc1ea508415e11a60a8279d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/runtime.test.ts",
+      "bytes": 3146,
+      "sha256": "f9516523e58dbdd2e1df0454c93d6a1106947805eb9442ca5dbff05268f11507"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/sample-edition.test.ts",
+      "bytes": 18991,
+      "sha256": "d7b279a0900c4684261559660c44706771a07a56be4c737083d9e7fbf933f417"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/security-archive.test.ts",
+      "bytes": 5730,
+      "sha256": "f0acf48f85bb12b748d463c33ae9d857936f2b6ab77701cd99cea4f7b13e8227"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/source-import.test.ts",
+      "bytes": 13515,
+      "sha256": "4571a3ccfd1be13d6aeb1ea507a5005468c6502fd7e08ebc54e5949b72df90b3"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/teaching-paths.test.ts",
+      "bytes": 6511,
+      "sha256": "e6b9faa0300470cdc10c3eb3a877ea2e86eca05725c55ed6057f64cadb56fcfe"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/teaching-publication.test.ts",
+      "bytes": 8130,
+      "sha256": "f1cafe4ae5d07e91308f09555908173461678c8e4ad47b19a75781b9542c932f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/arrangement.test.tsx",
+      "bytes": 6301,
+      "sha256": "c1e162d4b8a02a3d750f877c68e96bc4c34a3f02e4194635db3a5e5417a027c9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/classroom-flow.test.tsx",
+      "bytes": 5900,
+      "sha256": "75f4e4df9e5a596d1751ea691c36af52489f1b4c62de7128385720e800432782"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/classroom.test.tsx",
+      "bytes": 4403,
+      "sha256": "b107a0e5385428f1ff8a6ab28a76078ee9a25e6224fba438c340284ad69a2c9c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/courses.test.tsx",
+      "bytes": 4735,
+      "sha256": "31f8878accff6490f59b0054184df32e466f7f7bf7c5e0d67ba854ec9cdb7528"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/downloads.test.tsx",
+      "bytes": 2997,
+      "sha256": "de6246ab7251dd7fc14b7f7b4f0aec47b9fc21e5bbdaa0ace7128a2c381ab518"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/file-review.test.tsx",
+      "bytes": 5324,
+      "sha256": "6d5ca661c891ad371d1d47ee12223a5c61f3f135e0b6338b871df8090294a3be"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/operations.test.tsx",
+      "bytes": 3859,
+      "sha256": "d92558a5b7615d920d71337eeadd314959fcf49a782d8ec9f67aacd2c61d9ed9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/people.test.tsx",
+      "bytes": 4485,
+      "sha256": "341066247424e602a1cc3511368653145c5bcca1b2c31be064ddce40d7cf1b99"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/protected-route-cache.test.ts",
+      "bytes": 1144,
+      "sha256": "3e41ece5f48edf80e577b55785f484f4b8bcd807fcc20e59155d69a1b4167355"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/publishing.test.tsx",
+      "bytes": 7919,
+      "sha256": "c2c495ae2b9c343460c1364166e873f70a06bdd8bd6a830ceed28179649315d9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/reading.test.tsx",
+      "bytes": 9830,
+      "sha256": "98f11009a95931ed5a43a8f98bd8f2953fc33dbec05ecc4c7bce65af05af1935"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/sample-checkpoint.test.tsx",
+      "bytes": 2692,
+      "sha256": "813a22dcd4b325e6b4df4eeb3955d1eab97bfe4e8ad046786eaf2abd1df970ff"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/teaching-package.test.tsx",
+      "bytes": 1620,
+      "sha256": "62cc00dd9423b44ac8c6bf5664f20619a62a30f4d4c48fb35b09d94468867610"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/ui/teaching-permissions.test.tsx",
+      "bytes": 2130,
+      "sha256": "f84224ef3e5cb2000d7470be7eaf9804a4857fa87d441c83622c6f4a40c47620"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tests/workspace.test.tsx",
+      "bytes": 1460,
+      "sha256": "84c061fd18938152256dbed4e6ff0117d56136a0f7983b612075c75108247ca7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/tsconfig.json",
+      "bytes": 522,
+      "sha256": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/vite.config.ts",
+      "bytes": 1101,
+      "sha256": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/vitest.config.ts",
+      "bytes": 1102,
+      "sha256": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/package.json",
+      "bytes": 1725,
+      "sha256": "55e87ac6a35e2b045dbb3ed39d64da4b5e092a1f193218f49e861b8bc2711591"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/scripts/verify-local.mjs",
+      "bytes": 4480,
+      "sha256": "ea91aa9b67ccb600d7adb97f070a57ed4b501c3970d5d920ff277342bf67059e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/access-control.test.ts",
+      "bytes": 1358,
+      "sha256": "c8158af91c3d833dc3666f6ac6c6ea83fc254fbd195d25dbcfca680a00c3a0f6"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/access-control.ts",
+      "bytes": 1497,
+      "sha256": "95186dca258cd9e0e787f061f623a5e8bef6b40c5d8193cfdda1be4b9efb682d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/auth-queries.ts",
+      "bytes": 674,
+      "sha256": "651695ea48a1becd4370abe56dd839127412d8a31813a971775d50a93bc61001"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/auth-service.test.ts",
+      "bytes": 4054,
+      "sha256": "fcdf808545e4b86a93318360564a3d84c9a9113ee1c938ee374cf854754f1c30"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/auth-service.ts",
+      "bytes": 1928,
+      "sha256": "905663b143f57534bd76354a4f8e99f2c045beffe05a0e971655035d8c40868d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/demo-session.ts",
+      "bytes": 1694,
+      "sha256": "f955fe34d8e2a3e80286d9481603f4e40eb946f6c0c6a292bd88adb90229d73e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/local-session.test.ts",
+      "bytes": 703,
+      "sha256": "9ba99145527f733aa7fcc8883a0dd0ccc0a28410ce9b6f8bf5e24918681c17f9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/local-session.ts",
+      "bytes": 554,
+      "sha256": "5f4a13c58ae33f7e4b03d8e256b498fa3a4926688deec8c06aa37fe6c6118c7e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/permissions.test.ts",
+      "bytes": 1275,
+      "sha256": "7e4c7fd7d6e725ad78fb9e5aa9b267f1e5c295b59bc4287ded8f8f08cf8f21da"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/auth/permissions.ts",
+      "bytes": 1533,
+      "sha256": "65078ef64d2ac13b973f8b4f3d101c56bfbc47f25b7095837cd9ed3fd90cb402"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/config/runtime-env.ts",
+      "bytes": 2052,
+      "sha256": "13283812f67524fa332cf6dc0b7c304a7aab2055c023f4f73b31fb9e15226c8f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/config/server-auth-env.ts",
+      "bytes": 638,
+      "sha256": "aa09edff896c463875dd74c63f27e05b79ece426e938027d3d5869631daa1f31"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/config/site-meta.ts",
+      "bytes": 552,
+      "sha256": "d253dbee417aa85d191c3f61b01e6ba61889a0d0b4968b905033ad31226ea7e0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/courses/catalog.ts",
+      "bytes": 593,
+      "sha256": "42ecf678ec8567f21c61ca73af7aba6021a47577fe384983983096d850dd46bd"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/courses/public-catalog.json",
+      "bytes": 1671,
+      "sha256": "03bc0bcfb0cfabedf23ac750271963c1ccd0bfde966fb0815ec359777c45c8c7"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/providers/app-bootstrap.tsx",
+      "bytes": 847,
+      "sha256": "dc975b6b65fb1e5078bd546db14cf8deeec2a69cf1ee5a9baeb90b4245ecf6a4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/api.ts",
+      "bytes": 515,
+      "sha256": "dff813434300c98743ffd29cc70ed4648fcef4e078b0a4852773f6dead466c8b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/catalog.ts",
+      "bytes": 1934,
+      "sha256": "96730a4f72757f8b19628db2cd24cc1fc4be33ecd06dc8d7076e7cd140d988ad"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/client.test.ts",
+      "bytes": 4100,
+      "sha256": "b60ec1a63632720ef0a1a05d734b68c7edc5ae9408e43d3e18947259ee7c070e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/client.ts",
+      "bytes": 5913,
+      "sha256": "957b0c7e870234fc26bd0d811764abab93ac6e68e70db0ece5986a33d4e37831"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/server.test.ts",
+      "bytes": 4138,
+      "sha256": "55121adb261e59587dde3d7002ac863e0e41aec6ba9a08ae4d1abdfcb2d195ca"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/server.ts",
+      "bytes": 5529,
+      "sha256": "52b64fec5451edb05ea5e96e79746b2dff3bee9bda97c207af862cd9edff30dc"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/skill/types.ts",
+      "bytes": 2121,
+      "sha256": "43101018c93f0b31a59bcce19dbe4c5fd061b1b6433def4fd407266f90b03c69"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/state/app-store.test.ts",
+      "bytes": 531,
+      "sha256": "30ee74bc59c1cd0a7fac3280ca2b8891a9489f24797c0932082dc06cb389ee7b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/core/state/app-store.ts",
+      "bytes": 2998,
+      "sha256": "53cce7b7d98d62ba8f44630cd7f3964af8187fc40883c7e45318e9785066b83d"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/env.d.ts",
+      "bytes": 379,
+      "sha256": "aa9d6d1b05a0e7b83c965ce1b7583723e10042ebf62833689a28d2afa23a14bf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/courses/courses-page.test.tsx",
+      "bytes": 2253,
+      "sha256": "68835fc8a25e3bdf1461ad9c924d19dcae04f8d49bcda2d68e0c77b5d7857fd0"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/courses/courses-page.tsx",
+      "bytes": 1341,
+      "sha256": "19aea47605e6c3dce4aaf4622cf893e2ff84e6da9db1a410901d02dc0a9e4088"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/home/home-page.test.tsx",
+      "bytes": 751,
+      "sha256": "5a47c752f0fd715ff0199f7132ead3d5112397ef556c3b4c2e07f224e59352fb"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/home/home-page.tsx",
+      "bytes": 4749,
+      "sha256": "cc7ea841a52fb999db2c5c4aa9270b8371fe226e86c66be9eac8827a62077464"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/skills/skill-card.tsx",
+      "bytes": 1215,
+      "sha256": "46cd3231d9868aea678af2648def13f0e24339da664ab5ca40833fefb8d86827"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/skills/skill-detail-panel.tsx",
+      "bytes": 3661,
+      "sha256": "2860ff224d399042fc5f60646b8ae0ff3061de5036362891881a575ddade5091"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/skills/skills-page.test.tsx",
+      "bytes": 900,
+      "sha256": "1b754c33c6762b0187e53004034f5024aa791daef4259c6944d7e866ddeaff2e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/skills/skills-page.tsx",
+      "bytes": 2880,
+      "sha256": "aa45fa77d9f3b75f7eba46f4d8b2bc91690e6d0ef59ebafc806ca65ddfe34e0c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/workspace/access-panel.tsx",
+      "bytes": 972,
+      "sha256": "1d6533bc89856d1171a45ad9950031ffca8e2ca8b36fa8d66150b857f6304427"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/workspace/workspace-admin-page.test.tsx",
+      "bytes": 599,
+      "sha256": "94e4bb331010f65b28b4d47fb86afe8b505ed1867961001b6b27ca915124ce9a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/workspace/workspace-admin-page.tsx",
+      "bytes": 1522,
+      "sha256": "641f92b7680829c76d62de840f4c575cffb73dfa5760259372f9278d8013d044"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/workspace/workspace-home-page.tsx",
+      "bytes": 1409,
+      "sha256": "52bc6195f090390e5f43efa7815dc575f1093a18487eac0a06d79dcf13bd8d54"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/features/workspace/workspace-overview-page.tsx",
+      "bytes": 1355,
+      "sha256": "1d42d27025ad1c66b8d98df502aa403c35e680141cb0e4420bd298e601e937cc"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routeTree.gen.ts",
+      "bytes": 10789,
+      "sha256": "61075808acd7f1593228f17e49665d4a90cd1af84123c3dd5c229ec5d0b2e5aa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/router.tsx",
+      "bytes": 416,
+      "sha256": "f35337a838257f1182bc9b5921b4cab4b2060b79df54c731966c045f4e008cb2"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/__root.tsx",
+      "bytes": 1770,
+      "sha256": "a67707580a7df07c70251d104670635da026170da75bd299a23475f50ebc9c64"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/api.auth.frontchannel-logout.tsx",
+      "bytes": 970,
+      "sha256": "2a4ca32fa70a53f51fdb3b3fd14ec5c6ddd41661a97dee08798b99bd41e0df30"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/api.skills.launch.tsx",
+      "bytes": 1890,
+      "sha256": "02f1b2ef2d2a4f476867376811b203e11835ad5b203ca33d7507e0cae332f44a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/api.skills.tsx",
+      "bytes": 492,
+      "sha256": "1f297488aaa41675aa3e3f13a1bf64e36807d545ee15d581d40e6a620500c153"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/auth.frontchannel-logout.tsx",
+      "bytes": 2123,
+      "sha256": "a10cd07415308873ac3a7e91031edb2b6d11ff802abd51eafb9f30e797dee290"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/courses.tsx",
+      "bytes": 393,
+      "sha256": "1a82c1cce025f39bde652bdc94e8e6328a2b443efb5a948719ce7ec1f22696f4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/index.tsx",
+      "bytes": 620,
+      "sha256": "804b2700dcdbe599ebf1081406b75692c7993db2cd6afb063f243945bd407d9f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/previews.$publicItemId.tsx",
+      "bytes": 623,
+      "sha256": "8968d72f4609d7ffd587acc56d0ec4ac8e815f7da7535b46e91e326158c3a951"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/skills.tsx",
+      "bytes": 600,
+      "sha256": "17a8c5fc0972071c679a13a26ffcb30b9a847dc69c5fc4c1d7ef06f115e71c6f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/workspace.admin.tsx",
+      "bytes": 324,
+      "sha256": "30819957e6bfdac940274af425d9cbf242132b24a928947492c630db8d93342b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/workspace.index.tsx",
+      "bytes": 316,
+      "sha256": "3ccd5a8fddf3cddb88067197f784ed67b66bae121182c26c8e6058f413c54931"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/workspace.overview.tsx",
+      "bytes": 342,
+      "sha256": "09fccbfc55bff766bc0d932dfc2ed858300c9c28dfed43681251f1aba1cd374f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/routes/workspace.tsx",
+      "bytes": 953,
+      "sha256": "2a5f37fb7a4f82b910384f180d4a5c40ff9ba6f5ff0891be03c1860e625a00ec"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/layout/site-footer.tsx",
+      "bytes": 521,
+      "sha256": "64de2c147ec3e9baec70c2b00295e711987173361c75079ac317f96738391a31"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/layout/site-header.tsx",
+      "bytes": 2729,
+      "sha256": "64db346a6c1aeeb7f7945387176376985e8873d5003d87af0e3f8c92e9be8b3c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/layout/site-shell.tsx",
+      "bytes": 362,
+      "sha256": "b612991b1336de90d3ff71c752982624607818894834b8f062574cbe05497173"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/layout/site-sidebar.tsx",
+      "bytes": 1265,
+      "sha256": "719f937e1ac208a091b4527c64ccf599075292061990f2914f16e3226f2945a9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/layout/workspace-shell.tsx",
+      "bytes": 504,
+      "sha256": "33e5dc54c8f3efd5ab7d80c0553ffef155896dd0043433335b88b8b5238a4e1b"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/shims/server-only.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/ui/action-button.tsx",
+      "bytes": 1175,
+      "sha256": "beeb0dc64eb5ee2ec5833d42e7b2c121cdafff985534c21839cf6b47c2886cc1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/ui/demo-role-switcher.tsx",
+      "bytes": 1050,
+      "sha256": "488468e2216b794af9be02d31fa5f8af3d679361871fc8bf75b28d6bc48cf9ce"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/ui/section-card.tsx",
+      "bytes": 424,
+      "sha256": "3776f03370d57311210fe49d57f091af5fcee12c4dd4cd528ddf521421aef479"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/shared/ui/status-badge.tsx",
+      "bytes": 269,
+      "sha256": "3f9b60af6bd01c959536384f0974a3f09e0a404a947dc6cdd5901d2f6e2e6e4a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/styles.css",
+      "bytes": 10464,
+      "sha256": "16fc8c0f550def200c200485682c46f7c3c7a6ec884a7b7d3018314cb8d2f44c"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/src/test/setup.ts",
+      "bytes": 196,
+      "sha256": "adcfffe0c31ce27ee252033417900aee514f3131f816f850e8c00d3fe079e8c2"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/tsconfig.json",
+      "bytes": 714,
+      "sha256": "671bfb2fec074170e3e3ff7f68359d64cd3dbbb80c419fb414550c9875a64917"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/vite.config.ts",
+      "bytes": 1656,
+      "sha256": "bf5b0335fb23fd9c3b761dbe5d983e36120b3848e476ffbe98823be750f92148"
+    },
+    {
+      "file": "zhiqiranxyz/apps/www/vitest.config.ts",
+      "bytes": 418,
+      "sha256": "a058b3de0d4d913d0c66ef42555cca71e67ff09a2f26f81e2734c200720fdbe4"
+    },
+    {
+      "file": "zhiqiranxyz/package.json",
+      "bytes": 1081,
+      "sha256": "7c799b01d3251e17c46ed405763665d6b14e72ff72b6c925ac5064dc97a8f136"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/package.json",
+      "bytes": 1166,
+      "sha256": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/auth/constants.ts",
+      "bytes": 1873,
+      "sha256": "bcebc07bdc470fa839c6a00b5e39b04ade2183afd2b8feecebbb372d4fd54c99"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/auth/contracts.ts",
+      "bytes": 1964,
+      "sha256": "0590b17dd5d1bff12a52e03c020c501f395f78e6802a5e18dd1883c62df84f8c"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/auth/schemas.test.ts",
+      "bytes": 788,
+      "sha256": "ddfec10cf1d65ce8b0e8046032b21e52e451da47dfa95c44b347590aea07ca58"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/auth/schemas.ts",
+      "bytes": 2319,
+      "sha256": "799d9fb29fe595b612c844ea485a9ff15694bf33d09d8bd31f4b67f7dfc79742"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/auth/session.test.ts",
+      "bytes": 2178,
+      "sha256": "539ddd77d7f64d334fc88fd4aee7a42338af1b2d1ad5cbc2b3a2b8b405313cce"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/auth/session.ts",
+      "bytes": 3613,
+      "sha256": "993bba7e64c9347a4198584e999c6ca91c7a35e04bc34250b15e95ce39c4ae0a"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/arrangement.ts",
+      "bytes": 7179,
+      "sha256": "d052c7cedd799af77b9ca278155b033345a2261fa60194f0f31ce6d2699c9dcb"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/classroom.ts",
+      "bytes": 3431,
+      "sha256": "b6f13bb299dcbaab961600c67ce9a649535b63df664a24b8978a129dd94f25c8"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/contracts.ts",
+      "bytes": 8685,
+      "sha256": "b8f84ae65aec3b3f245f553f275a8432f178dc745e6fdf12007f061932455b2d"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/documents.ts",
+      "bytes": 927,
+      "sha256": "78d5411817b85002b20819eef3ee957322c6333885f71f34d347b11252bf728d"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/downloads.ts",
+      "bytes": 1155,
+      "sha256": "925cb068932ee587fcd0006f0b952c8d6c8c2c196c727e1037f7cccc7bd66935"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/experience.ts",
+      "bytes": 3159,
+      "sha256": "1fc4188ba5778985ac35660382854f158d8a2b51234fa1522391c503bc509ec7"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/file-review.ts",
+      "bytes": 1676,
+      "sha256": "46d0749251d6e32bd64bf36562c18768741dc077a76481e157ad9928aa16c507"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/people.ts",
+      "bytes": 3621,
+      "sha256": "78ed524dfc4faaf8585db0cf88c0bb7291475b92ae802ddb2b9b4988e09f41fe"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/public.ts",
+      "bytes": 764,
+      "sha256": "07b1fc669db1b0bb31cfc1b016199c8656b561219a536934d67444e7c44c3b48"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/publishing.ts",
+      "bytes": 3804,
+      "sha256": "d21c01e19230b4dc23eae06acc2712dbe66b35ab514928623f5372c64d1000fa"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/sources.ts",
+      "bytes": 6561,
+      "sha256": "32fbb97fb61f707aaf61553ea5545130c347eb2a280aa539b4d24441d3b1227f"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/courses/teaching-publication.ts",
+      "bytes": 3280,
+      "sha256": "ed90aed8c0bd6f1eb981c5154332abd845724d942de1ad5ee1e9040268786895"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/index.test.ts",
+      "bytes": 426,
+      "sha256": "89221a23b56320048d8f3d8fb7701b02ad4a35abb52e3a8134a8ad125c013b47"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/src/index.ts",
+      "bytes": 554,
+      "sha256": "27a048149fc5dcfe9fb10f9037b961ae8ed54c70a668d25ec25a22f113950ba5"
+    },
+    {
+      "file": "zhiqiranxyz/packages/core/tsconfig.json",
+      "bytes": 238,
+      "sha256": "fca405986bd2f24917f823b5b1fe38c8d0b999beba0d704192c1a6f95008ded9"
+    },
+    {
+      "file": "zhiqiranxyz/packages/skill-template/agents/openai.yaml",
+      "bytes": 222,
+      "sha256": "da67646b205c9b559cc8ffb1ac523457a993236d963ec56b15bbe8346e84cba6"
+    },
+    {
+      "file": "zhiqiranxyz/packages/skill-template/package.json",
+      "bytes": 554,
+      "sha256": "4ae43b9d30a6434cd2848a1ae9c50162335868650e49f6be7d898fed26a53c90"
+    },
+    {
+      "file": "zhiqiranxyz/packages/skill-template/src/index.test.ts",
+      "bytes": 1587,
+      "sha256": "a27f70595f100ce02812d802b1d59a7778c947af9b7586a9714e6e91ac409011"
+    },
+    {
+      "file": "zhiqiranxyz/packages/skill-template/src/index.ts",
+      "bytes": 3822,
+      "sha256": "8ee2d7a8812a674082fe21594ba8ec09ca862d4aa96c7a15f28471d2fd6b8c33"
+    },
+    {
+      "file": "zhiqiranxyz/packages/skill-template/tsconfig.json",
+      "bytes": 238,
+      "sha256": "fca405986bd2f24917f823b5b1fe38c8d0b999beba0d704192c1a6f95008ded9"
+    },
+    {
+      "file": "zhiqiranxyz/tsconfig.base.json",
+      "bytes": 111,
+      "sha256": "eb687bfae3d10100cfda3af01f5e4c58302220b810cf957e7fe92a852e2a030f"
+    }
+  ],
+  "inputDigest": "1527c4bf65322fd836c22633ac07a6cb4111e3946209c15c5105081bb3bb6982",
+  "bundleFiles": [
+    {
+      "file": "receipt.json",
+      "sha256": "da9c8eab9fe841b3ac6c1b140b9e276ee8406379223800d19c396de268e99c5f"
+    },
+    {
+      "file": "vitest.json",
+      "sha256": "d6d04a4e0825807682f376770f90479e10f808dfde69cbeeb4ae164071039a2f"
+    },
+    {
+      "file": "http.log",
+      "sha256": "83e4b3d489ecaa57fd5538f8b5df42272ed02119825bb619ff2ed25e5f25264a"
+    },
+    {
+      "file": "check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "test.log",
+      "sha256": "64483760c9a25fa765d8ba0277c7a7ff203f398e955c1aafe0a4e9c932131d31"
+    },
+    {
+      "file": "build.log",
+      "sha256": "4737fb4c5399fcb832ab7785ff014aad33b0fe5800739f85f977db83a2b14824"
+    },
+    {
+      "file": "www.log",
+      "sha256": "b6fcf0f8f7c856ff748fee1c85e2a986d7bdd9a0ae40c95c9da94526ddeae34e"
+    },
+    {
+      "file": "closure-evidence/edition.json",
+      "sha256": "8a79d69d6095f0303f491792afa882eeee68be23379d316b6a4808934355871a"
+    },
+    {
+      "file": "closure-evidence/teaching.json",
+      "sha256": "372232b0b269153f8b99238f5b02f26aa49828dbbad31e44ed4ba05452fe3dcf"
+    },
+    {
+      "file": "closure-evidence/operations.json",
+      "sha256": "7834cb8508f426159433fe7ba01af1d714c48aa0974eace8ee283c33103fffe2"
+    },
+    {
+      "file": "closure-evidence/recovery.json",
+      "sha256": "3f4696d4df04ad248f0ba8dffe85fe949e517fd54857de1f22d84e45ef63e377"
+    },
+    {
+      "file": "closure-evidence/roleZip.zip",
+      "sha256": "377460d95b3922a1691afe2bc006b4f6cf1eb37f118bd364abb136f881150e68"
+    },
+    {
+      "file": "closure-evidence/personalExport.json",
+      "sha256": "71c4d238ffb4b99ac1df1fb851776b8a1c2208292a4d5e2b27d91cad3e185dd1"
+    },
+    {
+      "file": "closure-evidence/www.json",
+      "sha256": "4c1e8a4de15e2bd6b0d647a2b35fc80a7f109c4f8ebc60f6e234f377aa9ea8ad"
+    }
+  ],
+  "gate": {
+    "id": "L1-G-F",
+    "result": "NOT_RUN",
+    "admission": "NOT_ASSESSED"
+  },
+  "externalActions": false,
+  "images": "NOT_BUILT",
+  "nextExecutableTask": "L1-G-F-review"
+}

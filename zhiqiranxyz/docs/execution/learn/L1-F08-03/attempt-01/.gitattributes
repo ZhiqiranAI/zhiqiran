@@ -1,0 +1,2 @@
+# Frozen raw runner logs are immutable evidence; normalized copies are in readable/.
+runner/*.log -diff -text

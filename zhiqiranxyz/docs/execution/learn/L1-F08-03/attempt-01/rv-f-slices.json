@@ -1,0 +1,241 @@
+{
+  "sourceSha": "52e4ab1ad5275acf1b76a6d084c40ee48952c8e9",
+  "verificationId": "8b7188c5-a403-4f28-9205-a8c61f90860b",
+  "scope": "F_CONTROLLED_ONLY",
+  "rv": [
+    {
+      "id": "RV01",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/teaching-paths.test.ts",
+          "selector": "F0603-DIRECT",
+          "tests": [
+            "F0603-DIRECT anonymous/editor/learner cannot obtain teacher or management data through fixed API roles or role/history tricks"
+          ]
+        },
+        {
+          "file": "tests/downloads.test.ts",
+          "selector": "F0502-AUTH HTTP route fixes",
+          "tests": [
+            "F0502-AUTH HTTP route fixes surface, live central session, CSRF, raw URL/query and HEAD denial before object I/O"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV02",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/teaching-paths.test.ts",
+          "selector": "F0603-SERIALIZE",
+          "tests": [
+            "F0603-SERIALIZE learner and projection JSON/server-rendered markup contain only current readable blocks; authorized teacher SSR remains distinct"
+          ]
+        },
+        {
+          "file": "tests/sample-edition.test.ts",
+          "selector": "F0702-BRANCH",
+          "tests": [
+            "F0702-BRANCH X01 missing venue and inquiry precede isolated R01; X02/X03 and normal cannot borrow it"
+          ]
+        },
+        {
+          "file": "tests/teaching-publication.test.ts",
+          "selector": "F0703-PRIVATE",
+          "tests": [
+            "F0703-PRIVATE learner and projection never acquire original teacher manuscript/notes/PDF even with known IDs and teacher binding"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV03",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/classroom.test.ts",
+          "selector": "F0402-ABA",
+          "tests": [
+            "F0402-ABA condition A-B-A permanently retires old grants and stale requests; fresh explicit confirmation creates new fact"
+          ]
+        },
+        {
+          "file": "tests/publishing.test.ts",
+          "selector": "F0302-NONCE",
+          "tests": [
+            "F0302-NONCE retires old download permission for file A -> B -> A and requires a fresh explicitly approved nonce"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV04",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/arrangement.test.ts",
+          "selector": "F0303-DERIVED",
+          "tests": [
+            "F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals"
+          ]
+        },
+        {
+          "file": "tests/arrangement.test.ts",
+          "selector": "F0303-REGENERATE",
+          "tests": [
+            "F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV05",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/publishing.test.ts",
+          "selector": "F0302-CONFLICT",
+          "tests": [
+            "F0302-CONFLICT never revives a prepared candidate when the work draft changes A -> B -> A"
+          ]
+        },
+        {
+          "file": "tests/publishing.test.ts",
+          "selector": "F0302-POLICY",
+          "tests": [
+            "F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state",
+            "F0302-POLICY fences a changed source-dependency snapshot and does not invalidate other courses for an unrelated account"
+          ]
+        },
+        {
+          "file": "tests/publishing.test.ts",
+          "selector": "F0302-ROLLBACK",
+          "tests": [
+            "F0302-ROLLBACK rolls back current body, graph, permissions, audit and outbox together on a late commit failure"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV06",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/file-lifecycle.test.ts",
+          "selector": "F0503-GC",
+          "tests": [
+            "F0503-GC cross-subject references/drafts/hidden bindings retain bytes, last explicit retirement permits actual local delete; frozen objects reject new references",
+            "F0503-GC failed delete remains frozen and resumes the same ticket; guessed/unregistered keys never invoke deletion"
+          ]
+        },
+        {
+          "file": "tests/file-lifecycle.test.ts",
+          "selector": "F0503-FENCE",
+          "tests": [
+            "F0503-FENCE shared references and deletion preparation mutate a separate serialization fence without invalidating file approval fingerprints"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV07",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/file-review.test.ts",
+          "selector": "F0501-CONVERT",
+          "tests": [
+            "F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML"
+          ]
+        },
+        {
+          "file": "tests/file-review.test.ts",
+          "selector": "F0501-FAIL",
+          "tests": [
+            "F0501-FAIL parsing/unsupported/encrypted/oversized files fail closed without an original fallback"
+          ]
+        },
+        {
+          "file": "tests/file-review.test.ts",
+          "selector": "F0501-API",
+          "tests": [
+            "F0501-API fixed management SSR/API and PNG gateway refuse raw-original bypass, wrong surface, CSRF and stale pages"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV08",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/downloads.test.ts",
+          "selector": "F0502-DELEGATE",
+          "tests": [
+            "F0502-DELEGATE expired delegation, cancellation and source replacement refuse read/submit; idempotency never renews expiry or resurrects"
+          ]
+        },
+        {
+          "file": "tests/downloads.test.ts",
+          "selector": "F0502-INPUT",
+          "tests": [
+            "F0502-INPUT fixed input list rejects cookies/arbitrary keys/cross-owner/duplicates/limits/context or idempotency substitution"
+          ]
+        },
+        {
+          "file": "tests/jobs.test.ts",
+          "selector": "rechecks source and account/delegation before both claim and completion",
+          "tests": [
+            "rechecks source and account/delegation before both claim and completion"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    },
+    {
+      "id": "RV09",
+      "status": "PASS_F_CONTROLLED",
+      "proofs": [
+        {
+          "file": "tests/runner.test.ts",
+          "selector": "actually collects src/tests",
+          "tests": [
+            "actually collects src/tests while excluding poisonous integration and performance modules in default F"
+          ]
+        },
+        {
+          "file": "tests/delivery.test.ts",
+          "selector": "F0802-MULTI",
+          "tests": [
+            "F0802-MULTI compares all commits from each unit's last successful target, including rename/deletion, instead of push before"
+          ]
+        },
+        {
+          "file": "tests/delivery.test.ts",
+          "selector": "F0802-GATES",
+          "tests": [
+            "F0802-GATES stage prerequisites must be nonempty exact evidence bytes and matching source/artifacts/config/target; no F substitutes for I/P",
+            "F0802-GATES checks preceding RELEASE ancestry and digest before later-phase admission"
+          ]
+        },
+        {
+          "file": "tests/delivery.test.ts",
+          "selector": "F0802-ROLLBACK",
+          "tests": [
+            "F0802-ROLLBACK allows only explicitly approved compatible artifacts under current schema/jobs/auth/permissions with current content retained"
+          ]
+        }
+      ],
+      "realValidation": "NOT_RUN"
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+[
+  {
+    "assertionId": "RV01-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实SSO/浏览器Server Function、CSRF及缓存隔离"
+  },
+  {
+    "assertionId": "RV01-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实SSO/浏览器Server Function、CSRF及缓存隔离"
+  },
+  {
+    "assertionId": "RV02-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实目标的SSR/hydration/复制/导出、目标班课次与D06分支教学确认"
+  },
+  {
+    "assertionId": "RV02-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实目标的SSR/hydration/复制/导出、目标班课次与D06分支教学确认"
+  },
+  {
+    "assertionId": "RV03-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "RDS多连接下A-B-A、撤销重批及普通纠错保留授权"
+  },
+  {
+    "assertionId": "RV03-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "RDS多连接下A-B-A、撤销重批及普通纠错保留授权"
+  },
+  {
+    "assertionId": "RV04-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实对象/生成Worker、两班及获准结课班取得当前独立批准产物"
+  },
+  {
+    "assertionId": "RV04-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实对象/生成Worker、两班及获准结课班取得当前独立批准产物"
+  },
+  {
+    "assertionId": "RV05-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实发布冲突/故障原子性及候选nonce一致"
+  },
+  {
+    "assertionId": "RV05-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实发布冲突/故障原子性及候选nonce一致"
+  },
+  {
+    "assertionId": "RV06-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实SQL/OSS跨科目引用、在途任务、回收与新增绑定交错"
+  },
+  {
+    "assertionId": "RV06-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实SQL/OSS跨科目引用、在途任务、回收与新增绑定交错"
+  },
+  {
+    "assertionId": "RV07-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Linux/SAE受控转换端、真实对象身份/硬隔离/元数据封锁及目标设备"
+  },
+  {
+    "assertionId": "RV07-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Linux/SAE受控转换端、真实对象身份/硬隔离/元数据封锁及目标设备"
+  },
+  {
+    "assertionId": "RV08-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实任务委托/实时身份、取消和重启后的输入及结果正确性"
+  },
+  {
+    "assertionId": "RV08-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "真实任务委托/实时身份、取消和重启后的输入及结果正确性"
+  },
+  {
+    "assertionId": "RV09-I",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "签名GitHub/Flow、基础及应用镜像构建扫描、ACR/SAE、共享协调/发布单、真实SSR/API探测及兼容回滚"
+  },
+  {
+    "assertionId": "RV09-P",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "签名GitHub/Flow、基础及应用镜像构建扫描、ACR/SAE、共享协调/发布单、真实SSR/API探测及兼容回滚"
+  },
+  {
+    "assertionId": "L1-I-RESOURCES",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I01-01",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "G-F、独立真实SSO/RDS/OSS/RAM/STS身份、角色/事务/TLS与刷新事实"
+  },
+  {
+    "assertionId": "L1-I-DEPLOY",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I01-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "受审资源/SQL准备、Node22/转换镜像、GitHub/Flow/ACR/SAE及共享持久协调"
+  },
+  {
+    "assertionId": "L1-I-SQL",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-01",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "实际目标前向SQL、最小角色、多连接、对象/元数据策略与已有数据保全"
+  },
+  {
+    "assertionId": "L1-I-RECOVERY",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "I",
+    "targetTask": "L1-I02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "独立真实安全归档、真实备份对象、停用/删除重放与未知结果核对；不测时限"
+  },
+  {
+    "assertionId": "L1-P-TIMING",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P01-01",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "G-I及生产等价候选；负载/容量/响应/传播/任务时限均未执行"
+  },
+  {
+    "assertionId": "L1-P-RECOVERY",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P01-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "实际每日调度/告警、RPO<=24h/RTO<=4h及持久介质故障演练"
+  },
+  {
+    "assertionId": "L1-P-MATERIAL-RIGHTS",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "来源使用/平台发布权逐文件确认；UNKNOWN_RELEASE_RIGHTS未解除"
+  },
+  {
+    "assertionId": "L1-P-SIGNOFF",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "独立人类复核、岗位实名/容量、目标设备、试讲及正式准备/交接清单"
+  },
+  {
+    "assertionId": "L1-RELEASE-PROMOTION",
+    "sourceTask": "L1-F08-03",
+    "targetStage": "RELEASE",
+    "targetTask": "L1-RELEASE-01",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "G-P、同一候选、正式schema/内容/批准/权益由独立角色显式准备；无自动DDL或内容/权限回退"
+  },
+  {
+    "assertionId": "P-D02-TOOLS",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实际入口/可见模式/日期；敏感身份脱敏",
+      "原始输入SHA、提示、完整输出及保存文件SHA",
+      "V0时间/教师核对/发放顺序及修改复查"
+    ],
+    "definition": {
+      "id": "P-D02-TOOLS",
+      "day": "D02",
+      "kind": "real_tool",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "同工具同模式同M01，E-A/E-B独立新对话；保留原输出及四维比较，允许无明显改善",
+        "F保留M02/M03完整比较、职责和待确认；G先存V0再取M04，V1及必要V2保留前后与理由",
+        "不可用时记样例分析及缺项，不记真实调用通过"
+      ],
+      "requiredEvidence": [
+        "实际入口/可见模式/日期；敏感身份脱敏",
+        "原始输入SHA、提示、完整输出及保存文件SHA",
+        "V0时间/教师核对/发放顺序及修改复查"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D06-TOOLS",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "正常基线与三次实际起草输入输出",
+      "三分支原记录、停止和恢复依据",
+      "未发送状态与原稿/修订稿SHA"
+    ],
+    "definition": {
+      "id": "P-D06-TOOLS",
+      "day": "D06",
+      "kind": "real_tool",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "核对正常任务图4—6步及议程/通知/清单三稿",
+        "X01先停止与具体询问，R01仅改本分支；X02/X03重置正常基线并分别记录",
+        "真实与样例分开，不要求故意制造真实附件读取失败或实际发送"
+      ],
+      "requiredEvidence": [
+        "正常基线与三次实际起草输入输出",
+        "三分支原记录、停止和恢复依据",
+        "未发送状态与原稿/修订稿SHA"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D16-READ",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "Skill可见调用过程及原始输出",
+      "十件输入SHA和逐件定位/有效范围核对",
+      "缺依赖、失败、替代路径和作者帮助原记录"
+    ],
+    "definition": {
+      "id": "P-D16-READ",
+      "day": "D16",
+      "kind": "real_tool",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "使用本人环境经核准的PDF和DOCX Skill；保存技能ID/来源及可见版本，未显示即如实记未显示",
+        "实际读取十件：2PDF/2Word/6TXT；PDF两页、Word§、TXT版本段号完整",
+        "M06历史及M09/M10冲突均保留去向，不虚报OCR/RAG能力"
+      ],
+      "requiredEvidence": [
+        "Skill可见调用过程及原始输出",
+        "十件输入SHA和逐件定位/有效范围核对",
+        "缺依赖、失败、替代路径和作者帮助原记录"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D16-WORD",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实际生成过程、输出与SHA",
+      "目标软件和可见版本、编辑前后及重开文件",
+      "逐页核查与错误/修订记录"
+    ],
+    "definition": {
+      "id": "P-D16-WORD",
+      "day": "D16",
+      "kind": "real_tool",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "从本人核对后的母稿通过实际DOCX Skill生成可编辑文件",
+        "在本人目标Word/WPS打开、修改副本、保存并重开；中文/数字/十题/引用/冲突与母稿一致",
+        "不得把预制参考、Markdown改后缀或作者代操作记作本人完成"
+      ],
+      "requiredEvidence": [
+        "实际生成过程、输出与SHA",
+        "目标软件和可见版本、编辑前后及重开文件",
+        "逐页核查与错误/修订记录"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D16-QA",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "固定十题原编号、实际答案及引用",
+      "十项事实抽检和母稿/Word对应位置",
+      "失败/未验证、旧版和同题复测"
+    ],
+    "definition": {
+      "id": "P-D16-QA",
+      "day": "D16",
+      "kind": "real_tool",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "固定Q01—Q10保留6正常/2边界/2不足或冲突分类，逐题引用可复查",
+        "十项事实抽检与十题答复分别定位；1.20米、16:00、公告日期范围、未知库存及冲突不得丢失",
+        "定位一例材料/提取/查找/回答错误；改相关因素并复测原题，F04不代课程Gate"
+      ],
+      "requiredEvidence": [
+        "固定十题原编号、实际答案及引用",
+        "十项事实抽检和母稿/Word对应位置",
+        "失败/未验证、旧版和同题复测"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D02-REPLAY",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实名角色与未参与编写声明",
+      "实际开始/结束、逐段用时、等待/帮助及失败",
+      "本人原文件/输出SHA、问题单和独立复核签认"
+    ],
+    "definition": {
+      "id": "P-D02-REPLAY",
+      "day": "D02",
+      "kind": "independent_replay",
+      "budgetMinutes": 120,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "E/F/G完整练习，先V0后M04，保留原始结果和修订",
+        "操作者未参与该样章编写；按当前同版包独立执行，作者帮助、等待、中断均记录",
+        "分钟安排、讲解/操作/答案一致；问题修订后由主编与实训复核确认，不自动通过G1"
+      ],
+      "requiredEvidence": [
+        "实名角色与未参与编写声明",
+        "实际开始/结束、逐段用时、等待/帮助及失败",
+        "本人原文件/输出SHA、问题单和独立复核签认"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D06-REPLAY",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实名角色与未参与编写声明",
+      "实际开始/结束、逐段用时、等待/帮助及失败",
+      "本人原文件/输出SHA、问题单和独立复核签认"
+    ],
+    "definition": {
+      "id": "P-D06-REPLAY",
+      "day": "D06",
+      "kind": "independent_replay",
+      "budgetMinutes": 180,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "任务图、三稿及X01—X03，重置基线并保留停止/恢复",
+        "操作者未参与该样章编写；按当前同版包独立执行，作者帮助、等待、中断均记录",
+        "分钟安排、讲解/操作/答案一致；问题修订后由主编与实训复核确认，不自动通过G1"
+      ],
+      "requiredEvidence": [
+        "实名角色与未参与编写声明",
+        "实际开始/结束、逐段用时、等待/帮助及失败",
+        "本人原文件/输出SHA、问题单和独立复核签认"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D16-REPLAY",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实名角色与未参与编写声明",
+      "实际开始/结束、逐段用时、等待/帮助及失败",
+      "本人原文件/输出SHA、问题单和独立复核签认"
+    ],
+    "definition": {
+      "id": "P-D16-REPLAY",
+      "day": "D16",
+      "kind": "independent_replay",
+      "budgetMinutes": 240,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "十原件真实Skill、固定十题、Word及定位修订复测",
+        "操作者未参与该样章编写；按当前同版包独立执行，作者帮助、等待、中断均记录",
+        "分钟安排、讲解/操作/答案一致；问题修订后由主编与实训复核确认，不自动通过G1"
+      ],
+      "requiredEvidence": [
+        "实名角色与未参与编写声明",
+        "实际开始/结束、逐段用时、等待/帮助及失败",
+        "本人原文件/输出SHA、问题单和独立复核签认"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D02-TEACH",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实名教师/观察者/参与者授权与目标设备",
+      "逐段实际计时、操作观察及材料发放顺序",
+      "现场问题/修订/复核及必要截图或脱敏记录"
+    ],
+    "definition": {
+      "id": "P-D02-TEACH",
+      "day": "D02",
+      "kind": "classroom_trial",
+      "budgetMinutes": 420,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "按本日95页来源映射的420分钟安排实际试讲，实操时间以学员操作为主",
+        "目标设备投影、分时发包、角色及断网备用实际验证；理论/实操/复盘分别计时",
+        "只作形成性完成/需修改/未观察反馈；阻碍操作或影响结果的问题关闭后复核"
+      ],
+      "requiredEvidence": [
+        "实名教师/观察者/参与者授权与目标设备",
+        "逐段实际计时、操作观察及材料发放顺序",
+        "现场问题/修订/复核及必要截图或脱敏记录"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D06-TEACH",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实名教师/观察者/参与者授权与目标设备",
+      "逐段实际计时、操作观察及材料发放顺序",
+      "现场问题/修订/复核及必要截图或脱敏记录"
+    ],
+    "definition": {
+      "id": "P-D06-TEACH",
+      "day": "D06",
+      "kind": "classroom_trial",
+      "budgetMinutes": 420,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "按本日95页来源映射的420分钟安排实际试讲，实操时间以学员操作为主",
+        "目标设备投影、分时发包、角色及断网备用实际验证；理论/实操/复盘分别计时",
+        "只作形成性完成/需修改/未观察反馈；阻碍操作或影响结果的问题关闭后复核"
+      ],
+      "requiredEvidence": [
+        "实名教师/观察者/参与者授权与目标设备",
+        "逐段实际计时、操作观察及材料发放顺序",
+        "现场问题/修订/复核及必要截图或脱敏记录"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-D16-TEACH",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "实名教师/观察者/参与者授权与目标设备",
+      "逐段实际计时、操作观察及材料发放顺序",
+      "现场问题/修订/复核及必要截图或脱敏记录"
+    ],
+    "definition": {
+      "id": "P-D16-TEACH",
+      "day": "D16",
+      "kind": "classroom_trial",
+      "budgetMinutes": 420,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "按本日95页来源映射的420分钟安排实际试讲，实操时间以学员操作为主",
+        "目标设备投影、分时发包、角色及断网备用实际验证；理论/实操/复盘分别计时",
+        "只作形成性完成/需修改/未观察反馈；阻碍操作或影响结果的问题关闭后复核"
+      ],
+      "requiredEvidence": [
+        "实名教师/观察者/参与者授权与目标设备",
+        "逐段实际计时、操作观察及材料发放顺序",
+        "现场问题/修订/复核及必要截图或脱敏记录"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-RIGHTS-ENV",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "真实准入/预算/角色与权限确认",
+      "逐件来源权利确认及内容负责人",
+      "候选/环境/源/包摘要及真实Gate回执"
+    ],
+    "definition": {
+      "id": "P-RIGHTS-ENV",
+      "day": "ALL",
+      "kind": "admission",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "真实环境和工具授权、预算及脱敏/数据使用范围明确后才执行；不从F直接启动",
+        "逐件素材权利和实名内容责任人确认，UNKNOWN不能当正式发布授权",
+        "冻结候选SHA、镜像/配置/包/题集/输入SHA及I/P准入；真实执行保留失败且不代网站/课程Gate"
+      ],
+      "requiredEvidence": [
+        "真实准入/预算/角色与权限确认",
+        "逐件来源权利确认及内容负责人",
+        "候选/环境/源/包摘要及真实Gate回执"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-REVISION-CLOSE",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "原始问题单及每次修订SHA",
+      "受影响用例重新执行及未决项",
+      "实名独立复核、范围/日期及后续责任"
+    ],
+    "definition": {
+      "id": "P-REVISION-CLOSE",
+      "day": "ALL",
+      "kind": "revision_closeout",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "实名主编和实训复核者检查当前全部真实执行证据",
+        "来源/课件/讲义/指导/输入/答案同版，修订后重做受影响题和分支",
+        "G0—G4及L1各Gate分别签认；本清单与作者记录不代签"
+      ],
+      "requiredEvidence": [
+        "原始问题单及每次修订SHA",
+        "受影响用例重新执行及未决项",
+        "实名独立复核、范围/日期及后续责任"
+      ]
+    }
+  },
+  {
+    "assertionId": "P-DEVICE",
+    "sourceTask": "L1-F07-03",
+    "targetStage": "P",
+    "targetTask": "L1-P02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": [
+      "设备/系统/浏览器/投影或办公软件版本",
+      "实际投影、角色包和原格式打开检查",
+      "故障与恢复、旧包处置及观察者确认"
+    ],
+    "definition": {
+      "id": "P-DEVICE",
+      "day": "ALL",
+      "kind": "target_device",
+      "budgetMinutes": null,
+      "execution": "NOT_RUN",
+      "operator": null,
+      "reviewer": null,
+      "scheduledAt": null,
+      "evidence": [],
+      "sourceIds": [
+        "fde.source.9d81109c5cdb"
+      ],
+      "passCriteria": [
+        "本人目标设备可读95页与R01单独页，中文及原件显示/Word编辑保存重开可用",
+        "教师个人备注不进入投屏或学员包，后发环节前无相应原件/解法",
+        "新内容、撤权及断网旧包的说明和人工处置实际验证"
+      ],
+      "requiredEvidence": [
+        "设备/系统/浏览器/投影或办公软件版本",
+        "实际投影、角色包和原格式打开检查",
+        "故障与恢复、旧包处置及观察者确认"
+      ]
+    }
+  }
+]
