@@ -61,3 +61,8 @@ Linux执行要求固定本地LEARN_CONVERTER_IMAGE_DIGEST、非root UID、受控
 
 
 F06-01受控完成：[证据](../../../docs/execution/learn/L1-F06-01/attempt-01/review.md)，246测试、38组HTTP/Chromium、www21测试及双应用构建。仅01 DONE/F06 IN_PROGRESS，下一项02，Gate均NOT_RUN。新增固定projection及只读012，同步001/003/004/005；已有真实库须独立前向兼容/角色验收，Web不DDL。浏览器仅本机已装运行时，工具route.fulfill，零真实出站；无镜像/real启动/Flow/推送/部署或外部发布。
+
+
+F06-02受控完成：[证据](../../../docs/execution/learn/L1-F06-02/attempt-01/review.md)，255测试/构建/40组本地HTTP及真实中文产物通过；下一项03，Gate全NOT_RUN。build增加.output/package-worker/document.mjs，production-document-generator.mjs先拒fixture，明确请求文件，无自动生成/审批/DDL。Web/Worker Docker定义携带生成launcher与render-course-document.py，Converter镜像定义增加Python/ReportLab/Python-docx及可嵌入TrueType文泉驿字体；没有构建/拉取镜像、执行real或部署。
+
+受信生成应用使用独立learn_document_runtime和最小私有对象身份，不能兼用Web、审批或数据库初始化身份。Linux仍须既定SAE架构下受控隔离端，未知镜像/无沙箱不回退；实际容器/字体/SAE兼容、RDS前向SQL/竞争、云传输/身份及Node22/CI仍NOT_RUN。本轮未连接真实云、推送或发布。

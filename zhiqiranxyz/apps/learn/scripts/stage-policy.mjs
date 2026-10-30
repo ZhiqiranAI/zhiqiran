@@ -12,6 +12,24 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L1-F06-02": {
+      files: ["tests/documents.test.ts", "tests/runner.test.ts"],
+      assertions: [
+        "F0602-GENERATE",
+        "F0602-APPROVAL",
+        "F0602-ROLE",
+        "F0602-CURRENT",
+        "F0602-FAIL",
+        "F0602-SQL",
+        "F0602-PERSIST",
+        "F0602-EDIT",
+        "F0602-STATIC",
+        "F0602-HTTP",
+      ],
+      releaseScope:
+        "L1-generated-PDF-Word-provenance-independent-review-role-packages",
+      publicConsumer: false,
+    },
     "L1-F06-01": {
       files: [
         "tests/reading.test.ts",

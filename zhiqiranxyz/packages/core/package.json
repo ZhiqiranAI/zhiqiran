@@ -15,7 +15,8 @@
     "./courses/classroom": "./src/courses/classroom.ts",
     "./courses/file-review": "./src/courses/file-review.ts",
     "./courses/downloads": "./src/courses/downloads.ts",
-    "./courses/experience": "./src/courses/experience.ts"
+    "./courses/experience": "./src/courses/experience.ts",
+    "./courses/documents": "./src/courses/documents.ts"
   },
   "dependencies": {
     "zod": "^4.4.3"

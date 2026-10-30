@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.14｜制定日期：2026-10-19｜修订日期：2026-10-30\
+> 文档版本：2.1.15｜制定日期：2026-10-19｜修订日期：2026-10-30\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.18](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F05整包及F06-01受控DONE，F06 IN_PROGRESS，下一项F06-02；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.19](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F05整包及F06-01/02受控DONE，F06 IN_PROGRESS，下一项F06-03；镜像/Flow仅静态检查，真实环境、性能、教学和外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -880,3 +880,22 @@ build同时输出.output/package-worker/index.mjs、preview.mjs、collector.mjs�
 设备存储按账号/角色/科目/班级/课次分区，只保存稳定位置、自查内容摘要及数字计时，不保存课程正文、提示词、权限或服务凭据；不是跨设备学习进度。步骤内容变化使旧自查失效，已隐藏位置不恢复正文；个人自查不是成绩或任务完成。外部工具noopener链接切走前记位置，返回focus/visibility/pageshow时清旧视图并重验中央授权后回位；失权保持关闭，两个仍可见窗口无需强制互相清空。已获准呈现/下载的内容不能声称可从用户设备远程撤回。
 
 真实Chrome/Edge当前与上一版本、Safari/投影设备、真实教材/课堂及容量性能仍交I/P。浏览器功能证据仅本机Chromium合成课，工具由路由拦截为本地替身，零外部服务调用；未测翻页耗时、并发或实际教学质量，不提前签发AC整体验收或Gate。
+
+
+## L1-F06-02实施补充 实际导出与角色分包
+
+2026-10-30，[02回执](./execution/learn/L1-F06-02/attempt-01/review.md)为255测试、构建、40组本地HTTP/浏览器、真实中文PDF/Word及角色ZIP通过。仅02 DONE，F06仍IN_PROGRESS；03完整路径及实际断网尚待执行，9个Gate均NOT_RUN。
+
+生成由独立受信运行身份执行 `node scripts/production-document-generator.mjs request.json`，请求只有subjectId、nodeId、kind、blockIds，不能传正文、对象路径、分类或批准。kind固定slides_pdf、guide_pdf、template_docx、handout_pdf；只有handout_pdf为teacher，其余仅取当前已发布的独立learner文本。SQL重验当前科目/节点祖先可见性、源课节/正文、角色、顺序及上限，拒绝跨科目/隐藏/重复/私有源。此入口供受信生成流水线，Web无生成函数/正文模型/登记权限。
+
+013新增document_exports及对象writing状态。prepare固定当前发布摘要、完整配方与源正文SHA/发放条件，预留不可读私有键；输入限30块/640KiB、单块20k字符，10分钟期限。渲染前后重检当前内容，输入/提交按科目→生成记录→对象顺序加锁；实际输出SHA/大小与对象写入一致才原子登记asset、全部来源依赖、代数和审计，默认无下载target或批准。新生成使用新asset ID。成功/失败清掉输入正文，仅保留来源/条件/配方摘要；到期由collector清理，不留教材历史回退。失败/到期对象可沿用既有冻结/物理回收协议，活动生成受保护。
+
+实际渲染使用ReportLab嵌入中文字体生成16:9课件或Letter指导/讲义，Python-docx生成原生可编辑文本/表格。保留源字段与资料编号/页码，模板继续使用既有F03记录/交付渠道，不增加成绩或提交表。静态Markdown支持正文、标题、列表、代码文本与最多6列表格；未解析的图片、HTML/图表脚本、过大表格明确失败，不输出缺图替代或回退原件。实训输入原始格式仍经F05网关，不能以PDF/Word替代需要处理的原件。
+
+生成器沿用F05清理环境、无网络、资源限额及沙箱，子进程仅本任务JSON/脚本/输出，无DB/OSS凭据。macOS用bundled Python、ReportLab/Python-docx与STHeiti；Linux镜像定义增加Python/库及TrueType文泉驿字体，按无网络/只读/非root容器命令执行。build增加独立document.mjs库，生产launcher先拒绝fixture，镜像定义复制launcher及可信脚本。实际Linux/SAE执行端仍NOT_RUN，不因定义齐备声称已部署或已完成隔离验收。
+
+新文件先作为可选未批准artifact加入审核发布，再由F05独立artifact_review职责实际逐页审阅PNG、明确确认本文件/用途/受众。生成文件拒绝旧候选固定字节attestation通道，不能继承母稿或另一个角色的批准。必需模板可在独立批准后再将其配置为required并审核发布；未满足时不能宣称课节可开始。完整讲义默认无下载，只能独立批准教师用途，不能批准学员用途。
+
+配方重检覆盖正文之外的标题、角色、节点及环节条件；源/元数据/隐藏变化停用旧产物/target，旧ZIP下一次请求拒绝，A→B→A不复活。PDF/Word各自独立审批；ZIP只组合当前用户/角色/确切binding下已批准且已发放的文件。清单逐文件包含SHA/大小、角色/分类、课节/环节、绑定及发放提示；教师包标明不自动允许向学员发放，教师备课权独立于学员课次。已合法下载文件不能远程撤回，离线前仍须核对当前清单。
+
+空库由独立身份执行001—013及permissions，doc角色learn_document_runtime只有prepare/input/finish/fail，无审批/发布/表权。兼容12的本地fixture可显式补013，不清数据；真实已有库前向SQL、最小身份、RDS争用/重试与STS/OSS、Node22/镜像/CI仍交I。受影响消费者仅learn和独立Worker；core新增独立documents子路径，www不消费，未重跑。真实教材/Word浏览器矩阵及师生/性能、完整断网、所有Gate/RELEASE均未代验。

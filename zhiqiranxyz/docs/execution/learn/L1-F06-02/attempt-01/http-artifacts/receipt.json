@@ -1,0 +1,79 @@
+{
+  "result": "PASS_GENERATED_DOCUMENT_HTTP",
+  "generated": [
+    {
+      "kind": "slides_pdf",
+      "mime": "application/pdf",
+      "size": 32577,
+      "nodeId": "sample-planning.chapter-1",
+      "sha256": "722338abcd50f351969b029be550d532d234e2bcae0e07114ddbb1da3c9a432a",
+      "assetId": "document.a9aa7665-ded0-4767-9449-d8d7d8e01cc8",
+      "sources": [
+        {
+          "id": "sample-planning.lesson-1.intro",
+          "title": "学员独立正文",
+          "digest": "dda46d7a925295910b8c821038f5aa9b189cb41b2f6775ffa546aedfdf93a9cb",
+          "release": "lesson",
+          "stageKey": null
+        }
+      ],
+      "audience": "learner",
+      "subjectId": "sample-planning",
+      "generation": 2,
+      "recipeDigest": "d43966c9eb3e306a9b9802a1eca2b2521fcd11c97efdf60336ba759ecb8e41e4",
+      "requiresIndependentApproval": true,
+      "bindingId": "pub.214da8f7449a6c3d155447be4dcf21ecbbf1d8d2d7671917984a0c72b4e23d63"
+    },
+    {
+      "kind": "template_docx",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "size": 37804,
+      "nodeId": "sample-planning.chapter-1",
+      "sha256": "bc5bfaa22258f999203fdc232ed19f4557857513a2d01b219eb62dc9b204e41e",
+      "assetId": "document.b6bc0ba9-4f46-4729-84eb-8eb263151a5f",
+      "sources": [
+        {
+          "id": "sample-planning.lesson-1.intro",
+          "title": "学员独立正文",
+          "digest": "dda46d7a925295910b8c821038f5aa9b189cb41b2f6775ffa546aedfdf93a9cb",
+          "release": "lesson",
+          "stageKey": null
+        }
+      ],
+      "audience": "learner",
+      "subjectId": "sample-planning",
+      "generation": 2,
+      "recipeDigest": "def29801261823d42cf56ece7d7f55581e5b2d7f9c87cd312649d43ce11bd99c",
+      "requiresIndependentApproval": true,
+      "bindingId": "pub.f44d94266fb13f80c870fb2050a32d0ff1db87a579cf88c8bbc30d308d9e302c"
+    },
+    {
+      "kind": "handout_pdf",
+      "mime": "application/pdf",
+      "size": 26031,
+      "nodeId": "sample-planning.chapter-1",
+      "sha256": "d2dffa9a3711695486b535503f4c73279e8cb931fa5feb36c5e1acbc3509f915",
+      "assetId": "document.4c5c4ba7-4e14-4809-ae6b-0bb146c116b0",
+      "sources": [
+        {
+          "id": "sample-planning.lesson-1.teacher",
+          "title": "教师讲义",
+          "digest": "c39bfb8535b6a6964e8691077440f92a30ce4962478e5d0ddb00e8aab85f9a3a",
+          "release": "lesson",
+          "stageKey": null
+        }
+      ],
+      "audience": "teacher",
+      "subjectId": "sample-planning",
+      "generation": 2,
+      "recipeDigest": "972eceefd142504b3d02ce608496b86a2af5882f096032905f7345b7f5ddb03d",
+      "requiresIndependentApproval": true,
+      "bindingId": "pub.0a5b18020ebf64ed79fc252deb986509584cc9943ad5aae60c8a0fe859323695"
+    }
+  ],
+  "checks": [
+    "real generated PDF/DOCX are denied until independently reviewed through actual PNG endpoints",
+    "role-specific current original byte hashes and actual background ZIP downloads; learner cannot get teacher handout"
+  ],
+  "realCloudCalls": 0
+}

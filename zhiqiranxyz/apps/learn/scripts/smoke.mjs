@@ -1806,7 +1806,27 @@ try {
     ).rows[0].state,
     "revoked",
   );
+  const { generateSmokeDocuments, verifySmokeDocuments } =
+    await import("./document-smoke.mjs");
+  const generatedDocuments = await generateSmokeDocuments(
+    finalStore,
+    directory,
+  );
   await finalStore.close();
+  server = start();
+  for (let n = 0; n < 80; n++) {
+    try {
+      if ((await call("/api/health")).status === 200) break;
+    } catch {}
+    await pause(100);
+  }
+  await verifySmokeDocuments({
+    call,
+    origin,
+    generated: generatedDocuments,
+    plan: trialPlan,
+    flowA,
+  });
   async function scan(dir) {
     for (const item of await readdir(dir, { withFileTypes: true })) {
       const full = path.join(dir, item.name);
@@ -1893,6 +1913,20 @@ try {
       assert.notEqual(refused.status, 0);
       assert.match(refused.stderr, marker);
     }
+    const generatorLauncher = spawnSync(
+      process.execPath,
+      ["scripts/production-document-generator.mjs"],
+      {
+        env: { PATH: process.env.PATH, LEARN_ADAPTER_MODE: "fixture" },
+        encoding: "utf8",
+        timeout: 10000,
+      },
+    );
+    assert.notEqual(generatorLauncher.status, 0);
+    assert.match(
+      generatorLauncher.stderr,
+      /PRODUCTION_REQUIRES_REAL_WITHOUT_FIXTURE/,
+    );
     const launcher = spawnSync(
       process.execPath,
       ["scripts/production-worker.mjs"],
@@ -1912,6 +1946,8 @@ try {
       result: "PASS_FIXTURE_HTTP_ONLY",
       workerStartupGuard: "PASS_STANDALONE_BUILD_REFUSES_FIXTURE",
       checks: [
+        "F0602-HTTP generated PDF/DOCX require independent actual PNG review before current original download",
+        "F0602-HTTP teacher and learner background ZIP files/manifest stay separated; learner handout direct route denied",
         "F0601-HTTP fixed-role presenter/projection SSR, learner-safe hydration, input-blocked guidance and no-store",
         "F0601-BROWSER two independent windows, keyboard/fullscreen, mobile reading, mocked tool return, local self-check and live revocation",
         "F0503-HTTP revoke blocks HEAD/Range/preview and old accepted command cannot revive",

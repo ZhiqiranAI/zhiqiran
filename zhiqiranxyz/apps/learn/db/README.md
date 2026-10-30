@@ -79,3 +79,8 @@ conversion角色只有claim/read/finish/fail四个租约函数（15分钟窗口�
 
 
 012（F06-01）新增只读 `learn_projection_scope(class,session)`，Web具名执行，无新表/权益/发放写入。内部projection用当前class_teacher与确切开放课次，按learner_delivery、阶段、来源及必需输入过滤，不直接投出教师原件；trial匹配真实teacher许可，不插伪学员。presenter在同一快照切事务局部teacher追加获准备注。001/003/004/005同步修改，空库完整001—012再permissions；已有库独立前向SQL/角色验收，不能只补012或重跑清库。旧fixture缺projection定义时FIXTURE_SCHEMA_OUTDATED，保留目录。零学员教师/撤权/必需输入/阶段及读取无新增权益事件审批的本地测试通过，真实RDS仍NOT_RUN。
+
+
+013（F06-02）提供受信prepare_document/document_input/finish_document/fail_document，只有独立learn_document_runtime获执行，无Web/ZIP Worker直接权或表权。预留writing对象与10分钟生成输入，当前科目→记录→对象锁序、CAS重检；提交登记完整内容依赖/版本及审计，不创建下载批准。完成/失败清正文，过期collector清理；模型摘要与来源字段留存，不提供教材历史回退。对象写失败/过期不可读，活动准备受引用保护。
+
+artifact_matches包装器校验当前完整生成配方（正文SHA、标题、节点/角色及归一化环节），current_course更新后退役不符产物/旧target与包，恢复旧文不复活。生成产物不允许旧publish artifact-review直接批准，必须当前文件逐页独立审批。package_input补清单角色/分类/适用课节环节与发放提示；旧内部函数PUBLIC撤权，已有Web旧review入口授权显式撤销。空库001—013→permissions，兼容12本地fixture仅补013；真实已有库前向兼容、角色与RDS争用/序列化重试留I。

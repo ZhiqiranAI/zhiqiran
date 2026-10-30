@@ -17,6 +17,8 @@ COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-worker.mjs ./scripts/production-worker.mjs
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-collector.mjs ./scripts/production-collector.mjs
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-preview-worker.mjs ./scripts/production-preview-worker.mjs
+COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-document-generator.mjs ./scripts/production-document-generator.mjs
+COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/render-course-document.py ./scripts/render-course-document.py
 USER node
 EXPOSE 3020
 CMD ["node", "scripts/production.mjs"]

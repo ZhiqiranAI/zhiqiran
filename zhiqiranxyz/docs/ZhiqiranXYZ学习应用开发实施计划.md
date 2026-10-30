@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.18<br>
+**版本：** v2.3.19<br>
 **日期：** 2026-10-30（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；16个子任务DONE、98个子任务NOT_STARTED；L1-F01—F05包DONE、F06包IN_PROGRESS、其余32包NOT_STARTED；Gate为NOT_RUN<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；17个子任务DONE、97个子任务NOT_STARTED；L1-F01—F05包DONE、F06包IN_PROGRESS、其余32包NOT_STARTED；Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.14](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.15](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -46,7 +46,7 @@
 
 每卡包含责任岗位、依赖、需求、实施路径、交付及验收、验证入口和移交。PM为产品，BE为后端，FE为前端，CE为内容工程，TE为教学，AI为模型工程，QA为测试，OPS为运维；L1-F01已登记岗位席位、逐包责任及实名/容量未分配项和到期影响；后续执行回执据实填写人员，不虚构已有人手或独立签收。评审按本项目职责进行，不继承参考文件的签字流程。
 
-任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F05整包及L1-F06-01共16子任务已DONE；F06包IN_PROGRESS，02/03及其余子任务未开始，不能以单包完成标记阶段Gate通过。
+任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F05整包及L1-F06-01/02共17子任务已DONE；F06包IN_PROGRESS，03及其余子任务未开始，不能以单包完成标记阶段Gate通过。
 
 回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；规范、L1-F02/L1-F03整包证据已建立；runner由L1-F02-03交付，后续任务逐项登记适用集合。
 
@@ -85,7 +85,7 @@ F可使用内存端口、确定性传输模拟器、本地文件存储、可选�
 | `db:plan / db:apply / db:check` | F只生成/审查SQL或应用本地DB；真实测试目标的初始化/前向变更由I中的独立身份显式执行，正式目标另按已验证手册在RELEASE执行；不由Web或Push触发 |
 | `content:validate / content:import / jobs:run / verify:prd` | 内容/依赖校验、工作稿导入、持久作业及需求追踪；按模式明确运行，导入不自动发布或批准下载 |
 
-当前可用`pnpm --dir zhiqiranxyz/apps/learn run verify:f -- --task L1-F02`及`--task L1-F03`（包含01/02/03完整适用断言），也可精确选择三个子任务；F03包含受影响www本地验证。现另已登记F04/F05整包及各子任务、L1-F06-01（含受影响www）；F06整包/02/03仍拒绝。其余未实现任务明确拒绝；任务须随实现登记集合，未登记时拒绝。L2-F09-01先建立tool的本地check/test/build、fixture及零云出站检查，F09-03再补齐对应阶段runner并回归前两项；工具自己的检查和功能断言由apps/tool及其依赖包执行，learn只负责学习域及跨应用编排；api或共享包变更验证受影响消费者，不能只跑learn就宣称全部通过。未知任务、缺脚本、空套件、缺本阶段断言、失败或模式混用均非零退出，不使用`--if-present`或`passWithNoTests`隐藏缺失。
+当前可用`pnpm --dir zhiqiranxyz/apps/learn run verify:f -- --task L1-F02`及`--task L1-F03`（包含01/02/03完整适用断言），也可精确选择三个子任务；F03包含受影响www本地验证。现另已登记F04/F05整包及各子任务、L1-F06-01（含受影响www）及02；F06整包/03仍拒绝。其余未实现任务明确拒绝；任务须随实现登记集合，未登记时拒绝。L2-F09-01先建立tool的本地check/test/build、fixture及零云出站检查，F09-03再补齐对应阶段runner并回归前两项；工具自己的检查和功能断言由apps/tool及其依赖包执行，learn只负责学习域及跨应用编排；api或共享包变更验证受影响消费者，不能只跑learn就宣称全部通过。未知任务、缺脚本、空套件、缺本阶段断言、失败或模式混用均非零退出，不使用`--if-present`或`passWithNoTests`隐藏缺失。
 
 L1-F01是规范任务，其本地文档/契约检查不依赖尚未建立的通用runner；L1-F02先建立runner再用其验证。日常只跑当前改动和受影响依赖，阶段Gate跑其完整适用矩阵；无新变更或问题不重复全量。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L1-F06-01受控回执更新；L1-G-F仍NOT_RUN，apps/tool及其runner未创建。**L1-F01—F05五包DONE、F06 IN_PROGRESS（01 DONE）；下一项L1-F06-02；工具首项L2-F09-01须等L1-G-F通过**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L1-F06-02受控回执更新；L1-G-F仍NOT_RUN，apps/tool及其runner未创建。**L1-F01—F05五包DONE、F06 IN_PROGRESS（01/02 DONE）；下一项L1-F06-03；工具首项L2-F09-01须等L1-G-F通过**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -282,18 +282,19 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L1-F06 / L1 / F`
 - owner / reviewer：FE+CE+TE / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L1-F04","L1-F05"]`；additional_subtask_depends_on：`{}`
-- task_status：`IN_PROGRESS`；stage_admission：`READY`（F04/F05 DONE，仅01受控完成）；evidence：[01回执](./execution/learn/L1-F06-01/attempt-01/review.md)
+- task_status：`IN_PROGRESS`；stage_admission：`READY`（F04/F05 DONE，01/02受控完成）；evidence：[01回执](./execution/learn/L1-F06-01/attempt-01/review.md)、[02回执](./execution/learn/L1-F06-02/attempt-01/review.md)
 - 需求依据：R-CLASS-02/03/05/06/08；线下AC01—04/09/13。
 - 实施路径（相对zhiqiranxyz）：learn教师/学员页面；PDF/Word产物与导出。
 - 工作量：首轮规划5—8人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
 - [x] <a id="task-l1-f06-01"></a>**L1-F06-01** 实现讲义阅读、双窗口投屏、键盘翻页、外部工具切换回位，以及学员目录、材料、实训步骤和项目续作。
-- [ ] <a id="task-l1-f06-02"></a>**L1-F06-02** 实际生成PDF、Word模板及按角色分包，保存每个产物来源依赖与独立审批；中文/表格能打开阅读，学员包不夹带讲义。
+- [x] <a id="task-l1-f06-02"></a>**L1-F06-02** 实际生成PDF、Word模板及按角色分包，保存每个产物来源依赖与独立审批；中文/表格能打开阅读，学员包不夹带讲义。
 - [ ] <a id="task-l1-f06-03"></a>**L1-F06-03** 以本地受控完整路径检查直接调用、SSR/hydration/预加载/复制/缩略图和下载，实际断网打开备用包；不进行翻页耗时或并发测量。
 
-- 01执行状态：`DONE / PASS_F_CONTROLLED`；当前讲义连续阅读、独立安全投屏/个人备注与计时、键盘/全屏、学员实训/项目及设备内续作已实现。246测试、构建、38组本地HTTP/浏览器和www21测试通过；02/03及整包仍未验收，不将设备自查视为成绩或进度。
+- 01执行状态：`DONE / PASS_F_CONTROLLED`；当前讲义连续阅读、独立安全投屏/个人备注与计时、键盘/全屏、学员实训/项目及设备内续作已实现。246测试、构建、38组本地HTTP/浏览器和www21测试通过；01当轮未覆盖02/03；整包仍未验收，不将设备自查视为成绩或进度。
+- 02执行状态：`DONE / PASS_F_CONTROLLED`；实际生成三类PDF和原字段可编辑Word，记录来源/条件/配方摘要并独立图片审阅，角色ZIP只组合获准文件。255测试、构建、40组本地HTTP/浏览器及产物视检通过；03与整包未验收。
 - 包级验收：教师、学员及管理入口贯通，基本键盘/阅读/投屏/离线功能可用；实际师生试用及性能移交P。
-- 验证与移交：01使用`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F06-01`；整包`--task L1-F06`须02/03实现后登记；真实服务/质量交L1-I01/I02，性能和真实教学交L1-P01/P02，未验保持NOT_RUN。回执使用第2.1节目录。
+- 验证与移交：01使用`node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F06-01`；02使用同一入口`--task L1-F06-02`；整包`--task L1-F06`须03实现后登记；真实服务/质量交L1-I01/I02，性能和真实教学交L1-P01/P02，未验保持NOT_RUN。回执使用第2.1节目录。
 
 <a id="task-l1-f07"></a>
 #### L1-F07：三样章与线下教学发布物
@@ -1162,11 +1163,11 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F05五包DONE、F06 IN_PROGRESS（01 DONE）；共16子任务DONE、98子任务NOT_STARTED；其余32包NOT_STARTED；9个Gate均NOT_RUN；F01—F06启动准入READY，其余NOT_ASSESSED；3次RELEASE均未执行**。
+当前**L1-F01—F05五包DONE、F06 IN_PROGRESS（01/02 DONE）；共17子任务DONE、97子任务NOT_STARTED；其余32包NOT_STARTED；9个Gate均NOT_RUN；F01—F06启动准入READY，其余NOT_ASSESSED；3次RELEASE均未执行**。
 
-下一可执行 **L1-F06-02**：实际生成PDF、Word模板及按角色分包，登记来源依赖并独立审批，验证中文/表格及学员包不夹带教师讲义。本轮[01回执](./execution/learn/L1-F06-01/attempt-01/review.md)完成讲义阅读、双窗口投屏、键盘/全屏、实训六项指引/提示词复制及项目续作。固定projection按授课者与当前课次的学员可见规则鉴权，无虚构学员权益；备注仅教师个人窗口。设备只存稳定位置/自查摘要/计时，不同步正文或成绩。246测试、38组本地HTTP/浏览器、受影响www21测试及构建通过，不能替代F06整包或L1-G-F。
+下一可执行 **L1-F06-03**：完整复核直接调用、SSR/hydration/预加载/复制/缩略图与字节网关，实际断网打开角色备用包；不做翻页耗时或并发测量。本轮[02回执](./execution/learn/L1-F06-02/attempt-01/review.md)实际生成学员课件PDF、实训PDF、教师讲义PDF及可编辑Word，保留中文/表格/原字段、来源正文/条件与配方摘要。新文件默认不可下载，须独立实际图片审阅后才进入角色ZIP；源/元数据/隐藏变更使旧产物及旧包拒绝，恢复旧文本也不复活。255测试、构建、40组本地HTTP/浏览器及原件/ZIP/逐页视检通过，F06整包与L1-G-F仍未验收。www未消费新增独立子路径，本次未重跑。
 
-转换父端独立SQL/对象角色，子进程仅本任务文件、白名单环境和标准管道；本机沙箱拒绝私有文件、父进程探测与网络，CPU/文件/FD限制及聚合RSS/进程数/截止监控实际触发拒绝，无原件回退。Linux提供固定镜像摘要、pull=never、无网络/只读根/非root/能力/内存/PID限制的命令及镜像定义，但本机无容器运行时，容器实测与SAE兼容受控执行端仍NOT_RUN；不因本次增加云服务或放宽隔离。真实RDS并发/序列化重试、既有数据前向SQL及独立身份、对象/元数据策略与回收生产准入留I，容量/恢复/性能和真实教学留P，外部发布须RELEASE。本轮无真实云、推送或部署，不自动继续F06-02。
+转换父端独立SQL/对象角色，子进程仅本任务文件、白名单环境和标准管道；本机沙箱拒绝私有文件、父进程探测与网络，CPU/文件/FD限制及聚合RSS/进程数/截止监控实际触发拒绝，无原件回退。Linux提供固定镜像摘要、pull=never、无网络/只读根/非root/能力/内存/PID限制的命令及镜像定义，但本机无容器运行时，容器实测与SAE兼容受控执行端仍NOT_RUN；不因本次增加云服务或放宽隔离。真实RDS并发/序列化重试、既有数据前向SQL及独立身份、对象/元数据策略与回收生产准入留I，容量/恢复/性能和真实教学留P，外部发布须RELEASE。本轮无真实云、推送或部署，不自动继续F06-03。
 
 ## 11. 修订记录
 
@@ -1201,4 +1202,6 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 
 | v2.3.18 | 2026-10-30 | 完成L1-F06-01：讲义连续阅读、授课者安全学员投屏与个人备注/计时、独立双窗口/键盘/全屏、六项实训与项目续作；246测试、38组HTTP/浏览器、www21测试及构建通过。F06 IN_PROGRESS，16子任务DONE；下一项02，Gate NOT_RUN |
 
-本次仅完成L1-F06-01，F06整包及02/03未验收；保留F01—F05历史回执。五包/16子任务DONE，下一项F06-02；所有Gate NOT_RUN。未连接真实云、执行性能、推送或外部发布，不授予生产或工具启动准入。
+| v2.3.19 | 2026-10-30 | 完成L1-F06-02：实际生成PDF/Word与来源依赖、当前配方/独立审批、角色ZIP/清单、源变更与旧包拒绝；255测试、构建、40组HTTP/浏览器及逐页视检通过。F06 IN_PROGRESS，17子任务DONE；下一项03，全部Gate NOT_RUN |
+
+本次完成L1-F06-02，01历史证据保留；F06整包及03未验收。五包/17子任务DONE，下一项F06-03，全部Gate NOT_RUN。无真实云、性能、远端CI、推送、部署或外部发布，不授予生产或工具启动准入。

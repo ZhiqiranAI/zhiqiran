@@ -18,6 +18,7 @@ export default defineConfig({
         index: "src/server/package-worker-entry.ts",
         collector: "src/server/collector-entry.ts",
         preview: "src/server/preview-worker-entry.ts",
+        document: "src/server/course-documents.server.ts",
       },
       output: {
         entryFileNames: "[name].mjs",

@@ -1,0 +1,63 @@
+{
+  "result": "PASS_RAW_LOG_ARCHIVE_VERIFIED",
+  "archive": "raw-logs.tar.gz",
+  "archiveSha256": "486c070da5524e73fb1212267f2945f905e23d56bf23ef3265c4bc77ec85b25b",
+  "readableNormalization": "trailing whitespace and extra EOF blank lines only",
+  "logs": [
+    {
+      "file": "preliminary/f0602-check1.log",
+      "originalSha256": "324615f06f58795177217d5a0b131c05456fad31f17df70000f8046c0e8e54a6",
+      "readableSha256": "324615f06f58795177217d5a0b131c05456fad31f17df70000f8046c0e8e54a6"
+    },
+    {
+      "file": "preliminary/f0602-check2.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readableSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "preliminary/f0602-http2.log",
+      "originalSha256": "668dff77d131765e714b40f260c7c52c09fb2e0ea6802c635f6af1e868314c9c",
+      "readableSha256": "668dff77d131765e714b40f260c7c52c09fb2e0ea6802c635f6af1e868314c9c"
+    },
+    {
+      "file": "preliminary/f0602-test1.log",
+      "originalSha256": "eb7d41d32f900b6d69179b1770d7ff8363561f01b6d37c482963fd61246c1cec",
+      "readableSha256": "a951b034ab0d183e57bf689cef86a52f589662b0607bba749a9db32ca273bfc8"
+    },
+    {
+      "file": "preliminary/first-http.log",
+      "originalSha256": "1cf4acbedc005d8921e19366459b5e09d174d7ec0980f04c0465a69bdd2a293a",
+      "readableSha256": "1cf4acbedc005d8921e19366459b5e09d174d7ec0980f04c0465a69bdd2a293a"
+    },
+    {
+      "file": "preliminary/word-first-render.log",
+      "originalSha256": "83e44a79f8f72fa4bf29537886f70bcc1c533b2954804394434a9991ddfe48fc",
+      "readableSha256": "83e44a79f8f72fa4bf29537886f70bcc1c533b2954804394434a9991ddfe48fc"
+    },
+    {
+      "file": "runner/build.log",
+      "originalSha256": "f33e84cd89aa5454efc8b75f365aaa3d0d8054313ed05b5536329072cd3ce195",
+      "readableSha256": "e33b5620f0befe84a4799fe6992b6018f27828efda7b75fd7214043defec06f2"
+    },
+    {
+      "file": "runner/check.log",
+      "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "readableSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "runner/http.log",
+      "originalSha256": "5b2d0b97758ef58ee95543d7f369ba52c346e503147f91ccc573e092697d1255",
+      "readableSha256": "5b2d0b97758ef58ee95543d7f369ba52c346e503147f91ccc573e092697d1255"
+    },
+    {
+      "file": "runner/test.log",
+      "originalSha256": "d460a1f43b89670d7bcb477ff0b1169cd1529193a1898c3a36febaf5585ed3a4",
+      "readableSha256": "d460a1f43b89670d7bcb477ff0b1169cd1529193a1898c3a36febaf5585ed3a4"
+    },
+    {
+      "file": "word-render/render.log",
+      "originalSha256": "56f233ee38de23f0a99c1c923839ee206bc43dbc4d7744df31995060ae15fd22",
+      "readableSha256": "56f233ee38de23f0a99c1c923839ee206bc43dbc4d7744df31995060ae15fd22"
+    }
+  ]
+}

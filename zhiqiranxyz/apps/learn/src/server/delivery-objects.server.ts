@@ -36,6 +36,10 @@ export function fixtureDeliveryObjects(
         "packages",
         match[1] + "-" + match[2] + ".zip",
       );
+    const document =
+      /^learn\/documents\/([a-f0-9-]{36})\/source\.(pdf|docx)$/.exec(key);
+    if (document)
+      return path.join(directory, "documents", document[1] + "." + document[2]);
     if (!write) {
       const root = path.resolve("content/fixtures/file-review");
       const manifest = JSON.parse(
@@ -49,7 +53,11 @@ export function fixtureDeliveryObjects(
   }
   return {
     async deleteObject(key) {
-      if (!/^learn\/packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip$/.test(key))
+      if (
+        !/^learn\/(?:packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip|documents\/[a-f0-9-]{36}\/source\.(?:pdf|docx))$/.test(
+          key,
+        )
+      )
         throw new DataError("OBJECT_UNAVAILABLE");
       await unlink(await location(key, true)).catch((e) => {
         if (e.code !== "ENOENT") throw e;

@@ -1,0 +1,54 @@
+{
+  "result": "PASS_FINAL_VISUAL_REVIEW",
+  "reviewer": "Codex visual inspection",
+  "scope": "synthetic fixtures only; no real teaching acceptance",
+  "pages": [
+    {
+      "file": "artifacts/learner-guide.pdf-page-1.png",
+      "sha256": "898f940e6404868a88ec94a49f2bb7aedc400e04192c014bc030934881037c33",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "artifacts/learner-slides.pdf-page-1.png",
+      "sha256": "072543664b4ea98c1bc4a942b3037f51144e43f4b4dda6e1fe48ff219eefb480",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "artifacts/learner-slides.pdf-page-2.png",
+      "sha256": "742cbf0d832abd416895c5917750c36431959117db01576793429bfe497462e5",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "artifacts/learner-template.docx-page-1.png",
+      "sha256": "1e24ea8fd80d47689b6241c805474727eac57989badf0baadcea6c9d85c4f7c2",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "artifacts/teacher-handout.pdf-page-1.png",
+      "sha256": "1dc908e89c8640b0205749b00dcfc7174caf7b28ed86587aaf1349bb3c02d72f",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "http-artifacts/handout_pdf-page-1.png",
+      "sha256": "56b9c87645ea3556808865277e7be03ac3ee04a2b7bf476a4180185d3ddf03aa",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "http-artifacts/slides_pdf-page-1.png",
+      "sha256": "175067fd6fc5f188745c919768fad5ff725fa2bd33ffb3066ef2254844c8f14b",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "http-artifacts/template_docx-page-1.png",
+      "sha256": "7665279e0c5a3fe39fca5d331905acf1bb20eaec0cce49c3c89577d43c9fdad8",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    },
+    {
+      "file": "word-render/page-1.png",
+      "sha256": "dc0a148afc0722a37a00e2aee0006019763445686a230b328df4f6bf0f8beedd",
+      "result": "PASS_READABLE_CHINESE_TABLES_NO_CLIPPING"
+    }
+  ],
+  "wordIndependentRenderer": "render_docx.py with explicit font discovery",
+  "wordEdit": "artifacts/edit-inspection.json"
+}

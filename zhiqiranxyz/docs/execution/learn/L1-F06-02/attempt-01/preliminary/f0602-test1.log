@@ -1,0 +1,68 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| tests/foundation.test.ts (12 tests) 2729ms
+ ✓ |server| tests/courses.test.ts (10 tests) 2891ms
+ ✓ |server| tests/people.test.ts (12 tests) 2933ms
+ ✓ |server| tests/reading.test.ts (9 tests) 3587ms
+   ✓ F0601-LECTURE current authorized teacher gets continuous handout while learner/editor/global flags cannot obtain private blocks  338ms
+ ✓ |server| tests/jobs.test.ts (9 tests) 5019ms
+   ✓ survives reopening the embedded PostgreSQL data directory, retaining source and lease generation  2628ms
+ ✓ |server| tests/runtime.test.ts (4 tests) 2264ms
+ ✓ |server| tests/auth.test.ts (19 tests) 1744ms
+ ✓ |server| src/server/workspace.test.ts (1 test) 2ms
+ ✓ |server| tests/objects.test.ts (8 tests) 2637ms
+   ✓ constructs without SDK I/O and refreshes only from the explicitly selected role provider  493ms
+ ✓ |server| tests/arrangement.test.ts (17 tests) 5706ms
+   ✓ F0303-SHARED removes one path without deleting shared bytes, then denies the last hidden reference and preserves teacher classification on restoration  301ms
+   ✓ F0303-DERIVED invalidates unchanged PDF and its ZIP transitively, prevents A -> B -> A revival and requires new generations plus approvals  573ms
+   ✓ F0303-REFERENCE refuses a hidden included binding even when another reference to the same content remains visible  399ms
+   ✓ F0303-REGENERATE leaves published artifacts usable during draft edits and activates a regenerated current output only after independent approval  545ms
+ ✓ |server| tests/runner.test.ts (7 tests) 2958ms
+   ✓ actually collects src/tests while excluding poisonous integration and performance modules in default F  2691ms
+ ✓ |server| tests/network.test.ts (5 tests) 96ms
+ ✓ |server| tests/converter-isolation.test.ts (3 tests) 709ms
+   ✓ F0503-LIMIT actual RSS, descendant process count and deadline violations kill the sandbox process group, never return a source fallback  581ms
+ ✓ |server| tests/classroom-flow.test.ts (7 tests) 6098ms
+   ✓ F0403-PERSIST file-backed offline fact survives reopen and Web cannot bypass note/authority boundaries  2975ms
+ ✓ |server| tests/downloads.test.ts (16 tests) 6573ms
+   ✓ F0502-PERSIST lease/generation and completed package permission survive actual SQL directory reopen, foreign owner stays denied  3282ms
+ ✓ |ui| tests/ui/classroom-flow.test.tsx (5 tests) 300ms
+ ✓ |ui| tests/ui/classroom.test.tsx (4 tests) 304ms
+ ✓ |ui| tests/ui/reading.test.tsx (7 tests) 212ms
+ ✓ |ui| tests/ui/file-review.test.tsx (5 tests) 427ms
+ ✓ |ui| tests/ui/people.test.tsx (4 tests) 303ms
+ ✓ |ui| tests/ui/courses.test.tsx (4 tests) 325ms
+ ✓ |ui| tests/ui/publishing.test.tsx (5 tests) 188ms
+ ✓ |server| tests/classroom.test.ts (19 tests) 7188ms
+   ✓ F0402-SESSION creates closed independent teaching instance, opens only initial material with course+class teacher authority  334ms
+   ✓ F0402-PUBLISH stages share stageKey from the actual reviewed course and publication manifest  393ms
+   ✓ F0402-API fixed routes reject anonymous, role/field forgery and cross-origin/CSRF writes  439ms
+   ✓ F0402-DURABLE actual file-backed SQL close/reopen retains events, grants and idempotent command receipt  2632ms
+ ✓ |ui| tests/ui/downloads.test.tsx (3 tests) 38ms
+ ✓ |ui| tests/ui/arrangement.test.tsx (5 tests) 155ms
+ ✓ |ui| tests/workspace.test.tsx (2 tests) 71ms
+ ✓ |server| tests/publishing.test.ts (19 tests) 7636ms
+   ✓ F0302-ATOMIC prepares/inspects/reviews immutable candidates and atomically activates the same approved nonce  307ms
+   ✓ F0302-POLICY refuses prepared approvals after live file, condition or permission changes rather than overwriting newer state  859ms
+   ✓ F0302-REUSE preserves unchanged approved references through sorting while a single usage condition gets a new nonce  375ms
+   ✓ F0302-ROLLBACK rolls back current body, graph, permissions, audit and outbox together on a late commit failure  381ms
+   ✓ F0302-PERSIST survives an actual local SQL close/reopen without losing the fixed candidate, review or publish nonce  1963ms
+ ✓ |server| tests/file-review.test.ts (13 tests) 11361ms
+   ✓ F0501-PERSIST approved fingerprint and rendered pages survive actual local SQL reopen; trusted publisher has no decision privilege  2513ms
+ ✓ |server| tests/file-lifecycle.test.ts (12 tests) 12000ms
+   ✓ F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/original/ZIP -> revoke -> new nonce; old decisions/pages/packages cannot revive  402ms
+   ✓ F0503-PREVIEW separate leased parent fetches the bounded source and records actual PNG; Web real only queues and stale generations cannot register  1925ms
+   ✓ F0503-SQL separate collector/conversion roles have only scoped functions; Web and ZIP Worker cannot share, retire, collect or register conversion  1907ms
+   ✓ F0503-PERSIST deletion ticket and tombstone survive actual SQL restart and retry without re-exposing bytes  950ms
+ ✓ |server| tests/documents.test.ts (8 tests) 14365ms
+   ✓ F0602-GENERATE actual Chinese PDF slides/guide/teacher handout and editable Word are distinct independently unapproved assets with every source digest  6321ms
+   ✓ F0602-APPROVAL new exports stay denied after content publication until independent actual page approval; learner and teacher ZIPs contain only approved role files  2502ms
+   ✓ F0602-ROLE generation rejects private learner source, hidden/cross-subject nodes, duplicate sources and forged output fields; mixed staged export remains closed  564ms
+   ✓ F0602-CURRENT source title or body/release changes invalidate old generated bytes and old ZIP; A-B-A never revives approval  1880ms
+   ✓ F0602-PERSIST registered provenance and pending approval survive actual SQL directory reopen  1078ms
+
+ Test Files  30 passed (30)
+      Tests  254 passed (254)
+   Start at  08:43:08
+   Duration  14.73s (transform 2.24s, setup 406ms, import 4.40s, tests 100.82s, environment 3.73s)

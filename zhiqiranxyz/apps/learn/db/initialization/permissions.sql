@@ -29,4 +29,8 @@ DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_conversion_runt
  GRANT USAGE ON SCHEMA public TO learn_conversion_runtime;
  GRANT EXECUTE ON FUNCTION public.learn_claim_file_conversion(text,integer),public.learn_read_file_conversion(text,text,bigint),public.learn_finish_file_conversion(text,text,bigint,text,jsonb,text),public.learn_fail_file_conversion(text,text,bigint) TO learn_conversion_runtime;
 END IF;END $$;
+DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_document_runtime') THEN
+ GRANT USAGE ON SCHEMA public TO learn_document_runtime;
+ GRANT EXECUTE ON FUNCTION public.learn_prepare_document(jsonb,text),public.learn_document_input(text),public.learn_finish_document(text,text,bigint,text),public.learn_fail_document(text) TO learn_document_runtime;
+END IF;END $$;
 COMMIT;

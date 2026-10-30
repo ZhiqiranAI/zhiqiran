@@ -146,12 +146,15 @@ export function createPackageWorker(
             }
             yield { name: file.entryName!, bytes: bytes() };
           }
-          const safe = manifest.map(({ id, entryName, sha256, size }) => ({
-            assetId: id,
-            name: entryName,
-            sha256,
-            size,
-          }));
+          const safe = manifest.map(
+            ({ id, entryName, sha256, size, distribution }) => ({
+              assetId: id,
+              name: entryName,
+              sha256,
+              size,
+              distribution,
+            }),
+          );
           yield {
             name: "manifest.json",
             bytes: (async function* () {

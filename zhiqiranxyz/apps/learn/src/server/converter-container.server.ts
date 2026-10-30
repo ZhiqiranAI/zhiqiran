@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { DataError } from "./platform/database.server";
 const run = promisify(execFile);
 const binaries = new Set([
+  "/usr/bin/python3",
   "/usr/bin/soffice",
   "/usr/bin/pdfinfo",
   "/usr/bin/pdftoppm",

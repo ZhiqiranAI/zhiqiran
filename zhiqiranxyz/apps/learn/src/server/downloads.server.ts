@@ -18,6 +18,16 @@ export type DeliveryResource = {
   mime: string;
   bindingId?: string;
   entryName?: string;
+  distribution?: {
+    audience: "learner" | "teacher";
+    classification: string;
+    mayDistributeToLearner: boolean;
+    lessonId: string;
+    releaseMode: string;
+    stageKey: string | null;
+    bindingId: string;
+    notice: string;
+  };
 };
 export type PackageLease = { id: string; worker: string; generation: number };
 export type DownloadSurface = "learner" | "teacher";

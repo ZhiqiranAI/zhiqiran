@@ -126,3 +126,16 @@ real审批prepare现在只排队；另用`node scripts/production-preview-worker
 学员材料页进入“阅读本课目录、实训与项目续作”。已发布experience每步包含输入/操作/预期/人工检查/失败/保存；获准提示词可复制，工具HTTPS且noopener。缺必需输入仅显示标题及原因。项目关联当前教学日/实训，沿用F03文件与既有交付渠道。位置、自查摘要、计时按设备账号/角色/科目/课次分区，无正文或权限缓存；自查非成绩，内容变更使旧自查失效。
 
 HTTP smoke复用桌面bundled Playwright/Chromium，不自动安装；只允许127.0.0.1，合成工具由route.fulfill替代，其他出站拒绝。截图/记录在 `.artifacts/reading-browser`。真实版本矩阵/设备/课堂/性能留I/P。空库完整001—012再permissions；旧fixture拒绝并保留，已有真实库前向兼容留I。PDF/Word/角色备用包与断网留02/03。
+
+
+## L1-F06-02 实际PDF Word与角色包
+
+[02证据](../../docs/execution/learn/L1-F06-02/attempt-01/review.md)：255测试、构建、40组本地HTTP/浏览器；实际3类PDF和可编辑Word、逐页PNG及角色ZIP。01/02 DONE，F06 IN_PROGRESS，下一项03，所有Gate NOT_RUN。
+
+受信生成入口：`node scripts/production-document-generator.mjs request.json`；请求如 `{"subjectId":"course","nodeId":"course.chapter-1","kind":"template_docx","blockIds":["course.lesson-1.worksheet"]}`。这是独立生成身份的正式入口，不供Web调用；生产先校验real/环境，不在本轮执行。kind为slides_pdf、guide_pdf、template_docx或教师专用handout_pdf，源只取当前课程；不能从请求传正文/对象键/批准。
+
+生成→登记全部源SHA/配方与条件→可选未批准文件加入审核发布→现有管理“当前文件审批”真实逐页PNG/明确确认→角色下载/ZIP。生成文件不能走旧候选attestation批准，母稿/其他角色批准不继承。新文档默认不可下载，完整讲义仅可另批教师用途；必需模板须独立批准后再配置required。中文/表格/原字段保留，模板更新既有记录，不重复填报成果。
+
+本地生成器依赖既有bundled Python/ReportLab/Python-docx与字体，沿用无网络沙箱；原始输入不转写代替。只支持静态文本/表格/代码，未解析图像/HTML/动态图表失败并保持未发布。完整断网与包级验收留03，真实服务/镜像/设备和教学性能留I/P。
+
+空库001—013再permissions；doc身份learn_document_runtime四具名函数，无表/审批/发布权。生成输入10分钟期限，成功/失败清正文留摘要，过期由collector清理；新asset与独立批准，源/标题/隐藏/环节改变后旧文件/旧包拒绝。ZIP清单新增每文件角色/分类/适用课节环节及发放提示，教师包不授学员分发权。

@@ -1,3 +1,4 @@
+import { fixtureDeliveryObjects } from "./delivery-objects.server";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -34,6 +35,33 @@ const validId = (v: string) => {
 };
 // Fixed fixture manifest, never concatenate an object key or browser path into a filename.
 export async function fixtureReviewSource(ref: ReviewSource) {
+  if (
+    /^learn\/documents\/[a-f0-9-]{36}\/source\.(pdf|docx)$/.test(ref.objectKey)
+  ) {
+    const store = fixtureDeliveryObjects();
+    if (
+      (await store.headObject(ref.objectKey)).size !== Number(ref.size) ||
+      Number(ref.size) > 5242880
+    )
+      throw new DataError("REVIEW_SOURCE_UNAVAILABLE");
+    const stream = (await store.getObjectStream(ref.objectKey)).stream,
+      chunks: Buffer[] = [];
+    let size = 0;
+    try {
+      for await (const chunk of stream) {
+        size += chunk.length;
+        if (size > Number(ref.size))
+          throw new DataError("REVIEW_SOURCE_UNAVAILABLE");
+        chunks.push(Buffer.from(chunk));
+      }
+    } finally {
+      stream.destroy();
+    }
+    const bytes = Buffer.concat(chunks);
+    if (bytes.length !== Number(ref.size) || hash(bytes) !== ref.fileSha256)
+      throw new DataError("REVIEW_SOURCE_UNAVAILABLE");
+    return bytes;
+  }
   const root = path.resolve("content/fixtures/file-review"),
     manifest = JSON.parse(
       await readFile(path.join(root, "objects.json"), "utf8"),
