@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "deploymentEnabled": false,
+  "units": [
+    {
+      "id": "tool-web",
+      "artifact": ".output/server/index.mjs",
+      "fixtureCommand": "node scripts/run.mjs start",
+      "productionCommand": "node scripts/production.mjs",
+      "localOrigin": "http://127.0.0.1:3040",
+      "health": "/api/health",
+      "sqlIdentity": "NOT_CONFIGURED_F09_02",
+      "modelAccess": "NOT_IMPLEMENTED_F10"
+    },
+    {
+      "id": "tool-worker",
+      "artifact": ".output/worker/index.mjs",
+      "fixtureCommand": "node scripts/run.mjs worker",
+      "productionCommand": "node scripts/production-worker.mjs",
+      "health": "process/queue port; no public HTTP listener",
+      "sqlIdentity": "NOT_CONFIGURED_F09_02",
+      "modelAccess": "NOT_IMPLEMENTED_F10"
+    }
+  ],
+  "imageBuild": "NOT_RUN",
+  "cloudCalls": 0
+}

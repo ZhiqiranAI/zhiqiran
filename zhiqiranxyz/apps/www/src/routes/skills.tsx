@@ -7,8 +7,8 @@ import { SiteShell } from "@/shared/layout/site-shell";
 export const Route = createFileRoute("/skills")({
   head: () =>
     buildPageMeta(
-      "Skill 工作台 | zhiqiran.xyz",
-      "浏览、筛选并统一启动 zhiqiran.xyz 主站承接的 Skill 服务入口。",
+      "工具目录 | zhiqiran.xyz",
+      "从主站导航进入独立工具应用；主站不执行工具。",
     ),
   component: SkillsRouteComponent,
 });

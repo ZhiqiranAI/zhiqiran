@@ -23,6 +23,7 @@ const env = Object.fromEntries(
 );
 Object.assign(env, {
   XYZ_ADAPTER_MODE: "fixture",
+  VITE_TOOL_ORIGIN: "http://127.0.0.1:3040",
   HOST: "127.0.0.1",
   PORT: "3010",
   NODE_OPTIONS: `--import=${guard}`,
@@ -115,6 +116,18 @@ try {
     ).status,
     404,
   );
+  const skills = await fetch("http://127.0.0.1:3010/skills");
+  assert.equal(skills.status, 200);
+  const skillsHtml = await skills.text();
+  assert.ok(skillsHtml.includes("http://127.0.0.1:3040/prompt-optimizer"));
+  assert.ok(!skillsHtml.includes("启动 Skill"));
+  for (const method of ["GET", "POST"]) {
+    const gone = await fetch("http://127.0.0.1:3010/api/skills/launch", {
+      method,
+    });
+    assert.equal(gone.status, 410);
+    assert.ok((await gone.text()).includes("SKILL_EXECUTION_RETIRED"));
+  }
   function scan(dir) {
     for (const item of readdirSync(dir, { withFileTypes: true })) {
       const file = path.join(dir, item.name);
@@ -137,7 +150,7 @@ try {
     JSON.stringify({
       result: "PASS_WWW_F_CONTROLLED",
       testCount: report.numTotalTests,
-      http: "3 public SSR, private ID 404, hydration and bundle sentinel scan",
+      http: "3 public SSR, private ID 404, hydration/bundle sentinel scan; tool links and retired launch GET/POST 410",
       realCloudCalls: 0,
     }),
   );

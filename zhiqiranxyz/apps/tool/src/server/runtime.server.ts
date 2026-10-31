@@ -1,0 +1,355 @@
+import { randomBytes } from "node:crypto";
+import {
+  definitions,
+  validateRegistry,
+  publicTool,
+  resolveToolPath,
+  resourceKind,
+  ToolError,
+  identifier,
+  type ToolPorts,
+  type ResourceKind,
+} from "@zhiqiranxyz/tool-contracts";
+import {
+  createAuthAdapter,
+  createFixtureAuthority,
+  readConfig,
+  csrfToken,
+  checkWrite,
+  AuthError,
+  type AuthConfig,
+  type Transport,
+} from "./auth.server";
+import { createAccess } from "./access.server";
+import { createDelegations, type GrantStore } from "./delegation.server";
+import { createFixturePorts } from "./fixture.server";
+export const headers = {
+  "Cache-Control": "private, no-store",
+  Vary: "Cookie",
+  "X-Content-Type-Options": "nosniff",
+};
+const exact = (v: unknown, keys: string[]) =>
+  v &&
+  typeof v === "object" &&
+  !Array.isArray(v) &&
+  Object.keys(v).every((k) => keys.includes(k));
+async function body(request: Request) {
+  if (!request.headers.get("content-type")?.startsWith("application/json"))
+    throw new ToolError("INVALID_REQUEST");
+  const reader = request.body?.getReader();
+  if (!reader) throw new ToolError("INVALID_REQUEST");
+  let size = 0;
+  const chunks: Uint8Array[] = [];
+  try {
+    for (;;) {
+      const x = await reader.read();
+      if (x.done) break;
+      size += x.value.length;
+      if (size > 16384) throw new ToolError("INVALID_REQUEST");
+      chunks.push(x.value);
+    }
+    return JSON.parse(Buffer.concat(chunks).toString());
+  } catch {
+    await reader.cancel();
+    throw new ToolError("INVALID_REQUEST");
+  }
+}
+export function failureCode(error: unknown) {
+  return (error instanceof AuthError || error instanceof ToolError) &&
+    /^[A-Z_]{1,80}$/.test(error.code)
+    ? error.code
+    : "SERVICE_UNAVAILABLE";
+}
+export function createRuntime(
+  config: AuthConfig = readConfig(process.env),
+  options: {
+    ports?: ToolPorts;
+    store?: GrantStore;
+    transport?: Transport;
+    authority?: ReturnType<typeof createFixtureAuthority>;
+    now?: () => number;
+    delegationSecret?: string;
+  } = {},
+) {
+  const fixture = config.mode === "fixture" ? createFixturePorts() : null;
+  const authority =
+    config.mode === "fixture"
+      ? (options.authority ?? createFixtureAuthority(options.now))
+      : undefined;
+  const unavailable = async (): Promise<never> => {
+    throw new ToolError("TOOL_PORTS_NOT_CONFIGURED", 503);
+  };
+  const ports = options.ports ??
+    fixture?.ports ?? {
+      registry: unavailable,
+      identityActive: unavailable,
+      entitled: unavailable,
+      resources: unavailable,
+      resource: unavailable,
+    };
+  const store = options.store ??
+    fixture?.store ?? {
+      put: unavailable,
+      get: unavailable,
+      revokeIssuer: unavailable,
+    };
+  const auth = createAuthAdapter(
+    config,
+    authority?.transport ?? options.transport ?? fetch,
+    definitions,
+    options.now,
+  );
+  const access = createAccess(ports),
+    delegationSecret =
+      options.delegationSecret ??
+      (config.mode === "fixture"
+        ? "fixture-only-delegation-secret-not-for-real"
+        : (process.env.TOOL_DELEGATION_SECRET ?? ""));
+  const delegates = createDelegations(
+    delegationSecret,
+    store,
+    access,
+    options.now,
+  );
+  const json = (data: unknown, status = 200) =>
+    Response.json({ data }, { status, headers });
+  async function principal(request: Request) {
+    const p = await auth.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return p;
+  }
+  async function catalog() {
+    return validateRegistry(await ports.registry())
+      .filter((d) => d.status !== "disabled")
+      .map(publicTool);
+  }
+  async function page(request: Request, path: string) {
+    const p = await principal(request);
+    const list = await ports.registry();
+    const resolved = resolveToolPath(path, list);
+    await access.tool(p.userId, resolved.tool.id);
+    const kind = resolved.section ? resourceKind(resolved.section) : null;
+    const items = kind
+      ? resolved.id
+        ? [await access.read(p.userId, resolved.tool.id, kind, resolved.id)]
+        : await access.list(p.userId, resolved.tool.id, kind)
+      : [];
+    return {
+      user: { id: p.userId, name: p.displayName },
+      tool: publicTool(resolved.tool),
+      section: resolved.section,
+      items,
+      csrfToken: csrfToken(p.sessionId, config),
+      fixture: config.mode === "fixture",
+    };
+  }
+  async function api(request: Request): Promise<Response> {
+    const requestId = randomBytes(8).toString("hex"),
+      url = new URL(request.url),
+      path = url.pathname;
+    try {
+      if (path === "/api/tools" && request.method === "GET")
+        return json(await catalog());
+      if (path === "/api/health" && request.method === "GET")
+        return json({
+          service: "tool-web",
+          mode: config.mode,
+          execution: "NOT_AVAILABLE",
+        });
+      if (path === "/api/auth/session" && request.method === "GET") {
+        const p = await auth.session(request);
+        return json(
+          p
+            ? {
+                authenticated: true,
+                userId: p.userId,
+                csrfToken: csrfToken(p.sessionId, config),
+              }
+            : { authenticated: false },
+        );
+      }
+      if (
+        (path === "/auth/login" || path === "/api/login-info") &&
+        request.method === "GET"
+      ) {
+        if (config.mode !== "fixture") {
+          const loginUrl = auth.loginUrl(url.searchParams.get("returnTo"));
+          return path === "/api/login-info"
+            ? json({ loginUrl })
+            : new Response(null, {
+                status: 303,
+                headers: { ...headers, Location: loginUrl },
+              });
+        }
+        const target = new URL(
+          auth.loginUrl(url.searchParams.get("returnTo")),
+        ).searchParams.get("returnTo")!;
+        return json({
+          fixture: true,
+          returnTo: target,
+          csrfToken: csrfToken("fixture-login", config),
+        });
+      }
+      if (path === "/api/auth/fixture-login" && request.method === "POST") {
+        if (!authority) throw new ToolError("NOT_FOUND", 404);
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          "fixture-login",
+          config,
+        );
+        const v = await body(request);
+        if (!exact(v, ["userId"]) || !["u1", "u2"].includes(v.userId))
+          throw new ToolError("INVALID_REQUEST");
+        const token = authority.login(v.userId);
+        return Response.json(
+          { data: { authenticated: true } },
+          {
+            headers: {
+              ...headers,
+              "set-cookie": `zr_xyz_session=${token}; Path=/; HttpOnly; SameSite=Lax`,
+            },
+          },
+        );
+      }
+      if (path === "/api/auth/logout" && request.method === "POST") {
+        const p = await principal(request);
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          p.sessionId,
+          config,
+        );
+        await delegates.revokeSession(p.sessionId);
+        const result = await auth.logout(request);
+        const h = new Headers(headers);
+        for (const c of result.cookies) h.append("Set-Cookie", c);
+        return Response.json(
+          { data: { redirectTo: result.redirectTo } },
+          { headers: h },
+        );
+      }
+      if (path === "/internal/resources/read" && request.method === "POST") {
+        if (request.headers.has("cookie"))
+          throw new ToolError("INVALID_DELEGATION", 403);
+        const v = await body(request);
+        if (
+          !exact(v, ["toolId", "kind", "id"]) ||
+          !identifier(v.toolId) ||
+          !identifier(v.id) ||
+          !["run", "asset", "prompt"].includes(v.kind)
+        )
+          throw new ToolError("INVALID_REQUEST");
+        const token =
+          request.headers
+            .get("authorization")
+            ?.match(/^Bearer ([A-Za-z0-9_.-]+)$/)?.[1] ?? "";
+        return json(
+          await delegates.authorize(
+            token,
+            "tool-internal",
+            "resource:read",
+            v.toolId,
+            v.kind,
+            v.id,
+          ),
+        );
+      }
+      const match = path.match(
+        /^\/api\/tools\/([a-zA-Z0-9_-]+)\/(runs|assets|prompts)(?:\/([a-zA-Z0-9_-]+))?$/,
+      );
+      if (match) {
+        const p = await principal(request);
+        const [, toolId, section, id] = match;
+        const kind = resourceKind(section);
+        await access.tool(p.userId, toolId);
+        if (request.method === "GET") {
+          if (
+            [...url.searchParams.keys()].some((k) => k !== "expectedToolId") ||
+            (url.searchParams.has("expectedToolId") &&
+              url.searchParams.get("expectedToolId") !== toolId)
+          )
+            throw new ToolError("NOT_FOUND", 404);
+          return json(
+            id
+              ? await access.read(p.userId, toolId, kind, id)
+              : await access.list(p.userId, toolId, kind),
+          );
+        }
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          p.sessionId,
+          config,
+        );
+        throw new ToolError("TOOL_OPERATION_NOT_AVAILABLE", 501);
+      }
+      if (path === "/api/delegations" && request.method === "POST") {
+        const p = await principal(request);
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          p.sessionId,
+          config,
+        );
+        const v = await body(request);
+        if (
+          !exact(v, [
+            "toolId",
+            "kind",
+            "resourceId",
+            "operation",
+            "audience",
+          ]) ||
+          !identifier(v.toolId) ||
+          !identifier(v.resourceId) ||
+          !["run", "asset", "prompt"].includes(v.kind) ||
+          !["resource:read", "contract:probe"].includes(v.operation) ||
+          !["tool-internal", "tool-worker"].includes(v.audience)
+        )
+          throw new ToolError("INVALID_REQUEST");
+        return json({
+          token: await delegates.issue(
+            p.userId,
+            p.sessionId,
+            v.toolId,
+            v.kind as ResourceKind,
+            v.resourceId,
+            v.operation,
+            v.audience,
+          ),
+          expiresIn: 60,
+        });
+      }
+      if (path === "/api/manage/tools") {
+        await principal(request);
+        throw new ToolError("MANAGEMENT_NOT_AVAILABLE", 403);
+      }
+      throw new ToolError("NOT_FOUND", 404);
+    } catch (e) {
+      const known = e instanceof AuthError || e instanceof ToolError;
+      return Response.json(
+        {
+          requestId,
+          error: {
+            code: failureCode(e),
+            message: "请求未完成，请重新确认访问权限",
+          },
+        },
+        { status: known ? e.status : 503, headers },
+      );
+    }
+  }
+  return {
+    api,
+    page,
+    catalog,
+    auth,
+    access,
+    delegates,
+    fixture,
+    authority,
+    config,
+  };
+}
+export const runtime = createRuntime();

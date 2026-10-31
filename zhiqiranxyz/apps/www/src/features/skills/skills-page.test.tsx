@@ -1,26 +1,26 @@
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
-
-import { useAppStore } from "@/core/state/app-store";
-
+import { expect, it } from "vitest";
+import { toolLinkOrigin } from "@/core/skill/tool-links";
 import { SkillsPage } from "./skills-page";
-
-describe("SkillsPage", () => {
-  it("filters skills and shows selected skill details", async () => {
-    const user = userEvent.setup();
-    useAppStore.setState({
-      selectedSkillId: null,
-      skillFilter: "all",
-      latestLaunchResult: { status: "idle" },
-    });
-
-    render(<SkillsPage />);
-
-    await user.click(screen.getByRole("tab", { name: "写作" }));
-    await user.click(screen.getByRole("button", { name: /写作精炼/i }));
-
-    expect(screen.getByRole("heading", { level: 2, name: "写作精炼" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /启动 Skill/i })).toBeInTheDocument();
-  });
+it("F0901-WWW offers ordinary tool links with unopened status and no execution control", () => {
+  for (const value of [
+    "javascript:alert(1)",
+    "https://user:secret@tool.invalid",
+    "http://remote.invalid",
+    "https://tool.invalid/path",
+  ])
+    expect(() => toolLinkOrigin(value)).toThrow();
+  render(<SkillsPage />);
+  expect(
+    screen.getByRole("link", { name: "进入提示词工作坊" }).getAttribute("href"),
+  ).toMatch(/\/prompt-optimizer$/);
+  expect(
+    screen
+      .getByRole("link", { name: "进入资料问答实验台" })
+      .getAttribute("href"),
+  ).toMatch(/\/document-qa$/);
+  expect(
+    screen.queryByRole("button", { name: /启动/ }),
+  ).not.toBeInTheDocument();
+  expect(screen.getByText(/主站只提供导航/)).toBeInTheDocument();
 });
