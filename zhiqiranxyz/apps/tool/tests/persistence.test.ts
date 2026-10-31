@@ -735,6 +735,14 @@ it("F0902-QUEUE 100 queued requests across users is a hard atomic global boundar
   expect(
     await n("SELECT count(*) n FROM xyz_ai_requests WHERE state='queued'"),
   ).toBe(100);
+  for (const r of await sql<{ id: string }>(
+    "SELECT id FROM xyz_ai_requests WHERE state='queued'",
+  ))
+    await store.execution.claim(r.id, "preflight-only", config.engineBuild);
+  await expect(
+    create("after-empty-claims", "prompt-optimizer", "queue-user-100"),
+  ).rejects.toThrow("QUEUE_FULL");
+  expect(await n("SELECT count(*) n FROM xyz_ai_dispatch_attempts")).toBe(0);
 });
 it("F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions", async () => {
   clock = Date.parse("2026-10-31T15:59:59Z");

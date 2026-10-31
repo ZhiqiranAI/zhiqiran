@@ -396,7 +396,7 @@ export function createExecution(
         if (
           (await count(
             c,
-            "SELECT count(*) n FROM xyz_ai_requests WHERE state='queued'",
+            "SELECT count(*) n FROM xyz_ai_requests r WHERE r.state IN ('queued','dispatching','running') AND NOT EXISTS(SELECT 1 FROM xyz_ai_dispatch_attempts a WHERE a.request_id=r.id AND a.outcome<>'not_sent')",
           )) >= control.max_queued
         )
           fail("QUEUE_FULL");
