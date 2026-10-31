@@ -1,0 +1,10 @@
+{
+  "source": "repository pnpm-lock.yaml learn importer",
+  "rootLockSha256": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockSha256": "f8b675039cbbde505321be7ce1294ae3fb7e9bc991182cdc9897d86abf5c5d3a",
+  "packages": 349,
+  "rootLockChanged": false,
+  "installation": "standalone --ignore-workspace",
+  "localReuse": "bootstrap-local.mjs validates each direct installed version; clean install not claimed",
+  "packageManagerCheck": "NOT_COMPLETED: pnpm11 supply-chain metadata verification was blocked by the F transport guard; initial/retry logs retained, clean install not claimed"
+}

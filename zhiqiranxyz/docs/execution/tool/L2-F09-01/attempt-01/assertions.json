@@ -1,0 +1,600 @@
+[
+  {
+    "id": "F0901-01",
+    "definition": "Web/API独立构建/启动与目录SSR",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [],
+    "httpChecks": [
+      "actual public SSR and protected nested-route SSO return",
+      "actual SSR/hydration and API owner/tool isolation with uniform private no-store denial"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/router.tsx",
+        "sha256": "6cb0b71d19a8b1b7b6b83a1be654bab6a403106c8d9e2cc0e16880ff3b94d87e"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/vite.config.ts",
+        "sha256": "935690f135c01962e77bafa4d108d1ea946007583dfe5ead2697ccdcac92868c"
+      }
+    ]
+  },
+  {
+    "id": "F0901-02",
+    "definition": "独立Worker产物、无Cookie、当前委托及执行/完成前授权",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+        "test": "F0901-WORKER independent contract worker carries no cookie and completes only a current exact delegated probe",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+        "test": "F0901-WORKER expired/revoked/foreign owner or tool refuses before execution and late revocation refuses completion",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+        "test": "F0901-WORKER shutdown stops new claims; callback errors and any model dispatch never report a probe success",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "independent built Worker starts and completes a delegated contract probe after Web process stops"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/worker.server.ts",
+        "sha256": "c0f35cdad935e0de80a9298225563bb11755cf2369feeca11a962f523c614224"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/worker-entry.ts",
+        "sha256": "434ff845868d2d1fa7312572b36d6618ffbc7f0eb5c8ca511fc9149c40abd72d"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/fixture-worker.mjs",
+        "sha256": "bbe6c82150d7a1f1fa64f969655d5052c0524b04ed9d1ae046a8b46ad99c232b"
+      }
+    ]
+  },
+  {
+    "id": "F0901-03",
+    "definition": "首次运行fixture且真实网络拒绝/不加载云凭据",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+        "test": "F0901-EGRESS actual sockets, DNS, UDP and fetch refuse before any remote connection",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+        "test": "F0901-ENV launcher overwrites inherited NODE_OPTIONS and only forwards allowlisted noncredential variables",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "sha256": "6caccbf06761669bc75df7cf150c7ba2a1bcfc6e3803235ad9fa219a58353b85"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/run.mjs",
+        "sha256": "80c63df793bd36aaede1439795c04e41cafe0a158807b330abf8c057796d4755"
+      }
+    ]
+  },
+  {
+    "id": "F0901-04",
+    "definition": "唯一routeBase、保留路径、嵌套规则/冲突拒绝",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-REGISTRY fixed routes reject duplicates, reserved/encoded/nested paths and invalid sections",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "actual public SSR and protected nested-route SSO return"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/packages/tool-contracts/src/index.ts",
+        "sha256": "003e2f333e6d0a69d32903ff903a5cdddadcaf700eaffccc2537bc75d04a4d80"
+      }
+    ]
+  },
+  {
+    "id": "F0901-05",
+    "definition": "本人/工具/资源ID及当前有效权益，不依赖课程班级",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-DTO list-port violations fail closed and public catalog excludes private definition fields",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-DTO exact resource IDs and allowlisted fields prevent a faulty provider from returning another record or private metadata",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "actual SSR/hydration and API owner/tool isolation with uniform private no-store denial"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "525042edf85abeb613d1f66fb2399a575b0447f3499ece6dd81a0fde50915303"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "735fe72c357f6169c506857d91867b2394366a97014dede3ec414bc70898858e"
+      }
+    ]
+  },
+  {
+    "id": "F0901-06",
+    "definition": "删除/停用/撤权/过期/存储异常下次读取即拒绝",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-LIVE revocation, deletion, expiry and storage outage affect the next request without positive auth/data fallback",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "central fixture logout denies both old cookie and outstanding delegated replay"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "525042edf85abeb613d1f66fb2399a575b0447f3499ece6dd81a0fde50915303"
+      }
+    ]
+  },
+  {
+    "id": "F0901-07",
+    "definition": "中央SSO固定Origin、受控登录回跳及畸形身份拒绝",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-RETURN safe login return belongs to registered tool nesting; reserved paths/traversal/origin attacks never redirect",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-SSO malformed current identity cannot become a demo or administrator session",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "actual public SSR and protected nested-route SSO return",
+      "actual Chromium fixture login, 390px/keyboard, nested tool page and stale protected-view clearing"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/routes/auth.login.tsx",
+        "sha256": "6c6d78b52f78f555c170468aaf294d348d6fe2d28e11350b467ab0eadfcf0a6a"
+      }
+    ]
+  },
+  {
+    "id": "F0901-08",
+    "definition": "浏览器写入先校验身份、精确Origin和CSRF",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-CSRF protected writes require current central session, exact Origin and session token before mutation",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "actual POST Origin/CSRF and short-lived exact-resource delegation transport"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "735fe72c357f6169c506857d91867b2394366a97014dede3ec414bc70898858e"
+      }
+    ]
+  },
+  {
+    "id": "F0901-09",
+    "definition": "注销清Cookie、撤销委托，旧会话/令牌拒绝",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-LOGOUT central logout preserves cookie semantics and revokes issued delegates; old browser and delegated replay deny",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "central fixture logout denies both old cookie and outstanding delegated replay"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/delegation.server.ts",
+        "sha256": "f30fcdf5a0776499462587396061f38b56b75f823e7d31bfdb7688d6f0dc17f6"
+      }
+    ]
+  },
+  {
+    "id": "F0901-10",
+    "definition": "委托限定owner/tool/resource/revision/audience/operation/期限，逐请求复核",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-DELEGATE exact actor/owner/tool/resource/version/audience/operation, bounded expiry and live revocation are rechecked",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "actual POST Origin/CSRF and short-lived exact-resource delegation transport",
+      "central fixture logout denies both old cookie and outstanding delegated replay"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/delegation.server.ts",
+        "sha256": "f30fcdf5a0776499462587396061f38b56b75f823e7d31bfdb7688d6f0dc17f6"
+      }
+    ]
+  },
+  {
+    "id": "F0901-11",
+    "definition": "准备中目录/嵌套页面、转义文字和跨窗口私密视图清理",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+        "test": "F0901-UI unimplemented execution is explicit, native links stay nested, resource text cannot become HTML",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+        "test": "F0901-UI pagehide and cross-window logout retire old private data; untrusted origins cannot inject a role or read",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [
+      "actual Chromium fixture login, 390px/keyboard, nested tool page and stale protected-view clearing"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/tool-view.tsx",
+        "sha256": "3003ad3624929a846cf688eeedacf6caf1ea8d28f7f7b72228dc5f8d5072840e"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/protected-route-cache.ts",
+        "sha256": "0fa53d82243c2dae85edd1924c64ad5c33d2d135260aefefde0cde3dd7ab19a4"
+      }
+    ]
+  },
+  {
+    "id": "F0901-12",
+    "definition": "www普通链接/旧client/helper/API无代理无mock回退",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "www-vitest.json",
+        "file": "zhiqiranxyz/apps/www/src/core/skill/client.test.ts",
+        "test": "F0901-WWW guest remains denied",
+        "status": "passed"
+      },
+      {
+        "report": "www-vitest.json",
+        "file": "zhiqiranxyz/apps/www/src/core/skill/client.test.ts",
+        "test": "F0901-WWW authenticated old clients cannot execute network or mock fallback",
+        "status": "passed"
+      },
+      {
+        "report": "www-vitest.json",
+        "file": "zhiqiranxyz/apps/www/src/core/skill/client.test.ts",
+        "test": "F0901-WWW agent-skill identifiers never revive the compatibility route",
+        "status": "passed"
+      },
+      {
+        "report": "www-vitest.json",
+        "file": "zhiqiranxyz/apps/www/src/core/skill/server.test.ts",
+        "test": "F0901-WWW never scans arbitrary skill directories or exposes a dynamic execution catalog",
+        "status": "passed"
+      },
+      {
+        "report": "www-vitest.json",
+        "file": "zhiqiranxyz/apps/www/src/core/skill/server.test.ts",
+        "test": "F0901-WWW retired helper and HTTP response cannot proxy a model, even with arbitrary input",
+        "status": "passed"
+      },
+      {
+        "report": "www-vitest.json",
+        "file": "zhiqiranxyz/apps/www/src/features/skills/skills-page.test.tsx",
+        "test": "F0901-WWW offers ordinary tool links with unopened status and no execution control",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/www/src/core/skill/server.ts",
+        "sha256": "5eaffef1a8ff3b5db89b0f6cfe57e5dca054f645cd8ea1a39d31319ce09d1534"
+      },
+      {
+        "file": "zhiqiranxyz/apps/www/src/core/skill/client.ts",
+        "sha256": "8927ca1052acf30bff65eceb82ca52e6f76caff8bd85a5e35bcea29db549a8b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/www/src/core/skill/tool-links.ts",
+        "sha256": "7f9801100978373c3f0114067210babd3c2794e018296bef32906bb49a4a0d72"
+      },
+      {
+        "file": "zhiqiranxyz/apps/www/src/routes/api.skills.launch.tsx",
+        "sha256": "bb3ed606cf54087332e03bd6562393126127a5d95b7a5ad2d600f8a9f608a88b"
+      }
+    ]
+  },
+  {
+    "id": "F0901-13",
+    "definition": "生产入口拒绝fixture及缺持久端口，real协议可注入且无假成功",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+        "status": "passed"
+      },
+      {
+        "report": "vitest.json",
+        "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+        "test": "F0901-MODE production startup rejects fixture and missing durable ports before any app or Worker transport import",
+        "status": "passed"
+      }
+    ],
+    "httpChecks": [],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/production-policy.mjs",
+        "sha256": "c7ef78d1265b2bc37b4f5b36d2fa64e1fbc68a8ff2d0407973e749571248c3cc"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "735fe72c357f6169c506857d91867b2394366a97014dede3ec414bc70898858e"
+      }
+    ]
+  },
+  {
+    "id": "F0901-14",
+    "definition": "client包无认证秘密/私有fixture/数据库配置",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [],
+    "httpChecks": [
+      "client output excludes auth/crypto secrets, server fixture records and database configuration"
+    ],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/smoke.mjs",
+        "sha256": "ef75b082c6b9e014d01a036821705a5e0b414d5f9edd6d2f8ba8f3c4fcd1abbd"
+      }
+    ]
+  },
+  {
+    "id": "F0901-15",
+    "definition": "本地检查非空/无跳过/失败传播，版本与锁输入绑定",
+    "scope": "L2-F09-01 F framework only",
+    "status": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "4ffa84fa-c81d-4a7c-b516-4d625acfa355",
+    "sourceCommit": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+    "tests": [],
+    "httpChecks": [],
+    "commands": [
+      "check",
+      "test",
+      "build",
+      "http",
+      "www"
+    ],
+    "implementations": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify-local.mjs",
+        "sha256": "5da35d16f83a991bd40abbd954e980cf8cd46a6e99802b5dc8d6bbb663bd59a7"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/dependency-baseline.json",
+        "sha256": "92b9aaab2c0d33235db156c111dd50532b866e17e75dba6a544f8135df5cc0cd"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/toolchain.json",
+        "sha256": "2cd32295c2c7f5e1a2540207ab4265d822458fc4ba37b00b0fbf28694750ab54"
+      }
+    ]
+  }
+]

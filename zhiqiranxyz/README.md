@@ -12,7 +12,7 @@
 - `@zhiqiranxyz/core`：基础模块包
 - `@zhiqiranxyz/www`：基于 TanStack Start 的前端应用入口
 
-`apps/learn`已完成L1-F02公共框架及L1-F03整包课程配置、审核发布、编排/依赖与当前内容；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，当前内容发布协议已受控实现，实际媒体及真实教材仍未开放。`apps/tool`（统一AI工具应用）尚未创建，提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。当前F01—F08受控DONE；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留，下一任务L2-F09-01（F），其余8Gate仍NOT_RUN。F06包含讲义/独立投屏、实训续作、实际PDF/Word生成和完整权限/断网备用包验收，[整包证据](./docs/execution/learn/L1-F06-03/attempt-01/review.md)。
+`apps/learn`已完成L1-F02公共框架及L1-F03整包课程配置、审核发布、编排/依赖与当前内容；www已增加独立公开课程目录与试看。当前仅有本地受控F证据，当前内容发布协议已受控实现，实际媒体及真实教材仍未开放。`apps/tool`已建立Web/API与独立Worker公共框架（L2-F09-01），提示词工作坊优先于资料问答；工具页面和执行按[设计文档](./docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md)由tool承担。当前F01—F08受控DONE；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留，F09-01受控DONE、包IN_PROGRESS，下一任务L2-F09-02（F），其余8Gate仍NOT_RUN。F06包含讲义/独立投屏、实训续作、实际PDF/Word生成和完整权限/断网备用包验收，[整包证据](./docs/execution/learn/L1-F06-03/attempt-01/review.md)。
 
 常用命令：
 
@@ -53,3 +53,9 @@ L1-F08-03修复及整包受控验收完成：原94条L1 F定义全部保留，92
 ## 2026-10-31 L1-G-F复审及当前状态
 
 L1-G-F重新审查PASS / READY，仅针对源码039cd7331af6616e2c1eb9e3745164743489be14及候选08c02740ee7986915416e8bc90b623c195ae938e16e16acd77dfcc0382f1ff7b。GF-001/002/003已在本地F审查范围关闭；630项输入、8包24子任务、原94定义逐项核对：90条全适用、2条部分适用、2条整体后期，92条含本期适用检查点通过，不宣称94条完整业务全PASS。封存358测试/47文件、58组HTTP/www21及构建复验通过，本轮另复跑33专项通过，未重复整套或重绑回执。49项未验义务全部NOT_RUN，原41项及14项真实教学定义逐项保持。旧FAIL/BLOCKED及新候选内部NOT_RUN占位不改，正式新Gate单独绑定精确源码/候选；其余8Gate、课程Gate、真实云/原生PG/镜像/多实例/性能/教学/发布仍NOT_RUN。下一可执行L2-F09-01（F，本地工具公共框架），本轮不实施；I仅满足G-F前置，真实环境准入、账号/资源及外部动作仍须另行授权。 [本轮审查](./docs/execution/learn/L1-G-F/attempt-02/report.md)。
+
+## 2026-10-31 L2-F09-01受控验收
+
+L2-F09-01已完成本地受控公共框架：tool Web/API、独立Worker、固定路由/本人资源鉴权、中央SSO协议与限定资源委托；www改普通链接，旧执行返回410。tool19测试/4文件、Web及Worker构建、7组HTTP/Chromium、www21测试及构建通过；真实云和模型调用均0。两工具准备中，不可实际优化/问答。F09包IN_PROGRESS，01 DONE、02/03 NOT_STARTED；下一L2-F09-02（持久运行/共享账本/正式端口）。L2-G-F/I/P/RELEASE及真实SSO、干净安装/Node22、core/镜像/CI/性能/教学仍NOT_RUN。 [验收证据](./docs/execution/tool/L2-F09-01/attempt-01/review.md) · [独立tool运行命令](./apps/tool/README.md)。
+
+本轮源码28104f40990c48c9fb8f86d9adea7fb35530056b，回执verificationId=4ffa84fa-c81d-4a7c-b516-4d625acfa355；真实云凭据未加载，未推送/发布。根锁不改，tool采用独立固定锁并核对本机已装依赖；pnpm11离线元数据请求被防护拒绝，干净安装未完成，不关闭供应链检查。生产入口在02持久端口缺失时拒绝启动，不回退fixture。F09-03再交完整阶段runner。L1-G-F仍只绑定039cd733源码及原候选；L2变更不会重绑/覆盖旧回执，L1-I准备须使用已批准源码隔离核验，不能直接把当前HEAD当L1候选。

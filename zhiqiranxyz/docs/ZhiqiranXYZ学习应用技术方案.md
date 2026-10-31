@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.26｜制定日期：2026-10-19｜修订日期：2026-10-31\
+> 文档版本：2.1.27｜制定日期：2026-10-19｜修订日期：2026-10-31\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
-> 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool尚未创建\
-> 配套文件：[开发实施计划 v2.3.30](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。下一L2-F09-01（F）建立工具公共框架；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
+> 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool Web/API及独立Worker的01公共框架已建立\
+> 配套文件：[开发实施计划 v2.3.31](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09-01受控DONE、F09 IN_PROGRESS，下一L2-F09-02（F）建立持久运行/共享账本；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -144,7 +144,7 @@ flowchart LR
 
 工具清单的routeBase唯一且不得占用`/api`、`/internal`、`/manage`等保留路径；页面loader从清单绑定toolId，列表/详情/SSE/取消统一校验owner与expectedToolId。跨工具ID返回不存在/不可访问，面包屑、SSO回跳、结果链接和课程入口保持所属工具前缀。公共`/api/...`运行接口及共享Worker/账本继续复用，页面分组不拆出第二套执行服务。
 
-`apps/tool/src/features`组织各工具原创页面，`src/server/tools`注册显式工具适配器，`src/server/runs`负责持久运行，`src/server/prompts`负责资产/版本，`src/server/jobs`负责领取/恢复，`db/initialization`管理tool数据定义。L2-F09-01先建立独立check/test/build、fixture/凭据隔离及零云出站，F09-03补齐分阶段runner并回归前两项；Web/Worker镜像及部署清单在F09形成。本轮这些路径均未建立，详见[启动顺序与逐任务验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
+`apps/tool/src/features`组织各工具原创页面，`src/server/tools`注册显式工具适配器，`src/server/runs`负责持久运行，`src/server/prompts`负责资产/版本，`src/server/jobs`负责领取/恢复，`db/initialization`管理tool数据定义。L2-F09-01先建立独立check/test/build、fixture/凭据隔离及零云出站，F09-03补齐分阶段runner并回归前两项；Web/Worker镜像及部署清单在F09形成。01已建立src/server下SSO/access/delegation/worker和共享tool-contracts，以及最小verify-local入口；正式事务/领域子目录由02及后续任务实现，镜像/交付配置待03。详见[启动顺序与逐任务验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
 
 tool接入中央SSO、回跳白名单、Origin/CSRF与注销中继；不沿用www演示身份或可关闭鉴权开关。learn通过限定用户/操作/资源/有效期的可撤销委托调用tool，tool再次校验；浏览器只调用tool同源API，不转传长期token或信任浏览器userId。独立运行不需要课程、班级、目标；学习关联由F05/F08实现，关联失败通过run_id恢复，不重新派发模型。
 
@@ -980,3 +980,11 @@ L1-F08-03修复及整包受控验收完成：原94条L1 F定义全部保留，92
 ## 2026-10-31 L1-G-F复审（2.1.26）
 
 L1-G-F重新审查PASS / READY，仅针对源码039cd7331af6616e2c1eb9e3745164743489be14及候选08c02740ee7986915416e8bc90b623c195ae938e16e16acd77dfcc0382f1ff7b。GF-001/002/003已在本地F审查范围关闭；630项输入、8包24子任务、原94定义逐项核对：90条全适用、2条部分适用、2条整体后期，92条含本期适用检查点通过，不宣称94条完整业务全PASS。封存358测试/47文件、58组HTTP/www21及构建复验通过，本轮另复跑33专项通过，未重复整套或重绑回执。49项未验义务全部NOT_RUN，原41项及14项真实教学定义逐项保持。旧FAIL/BLOCKED及新候选内部NOT_RUN占位不改，正式新Gate单独绑定精确源码/候选；其余8Gate、课程Gate、真实云/原生PG/镜像/多实例/性能/教学/发布仍NOT_RUN。下一可执行L2-F09-01（F，本地工具公共框架），本轮不实施；I仅满足G-F前置，真实环境准入、账号/资源及外部动作仍须另行授权。 [本轮审查](./execution/learn/L1-G-F/attempt-02/report.md)。
+
+## 2026-10-31 L2-F09-01实现边界（2.1.27）
+
+L2-F09-01已完成本地受控公共框架：tool Web/API、独立Worker、固定路由/本人资源鉴权、中央SSO协议与限定资源委托；www改普通链接，旧执行返回410。tool19测试/4文件、Web及Worker构建、7组HTTP/Chromium、www21测试及构建通过；真实云和模型调用均0。两工具准备中，不可实际优化/问答。F09包IN_PROGRESS，01 DONE、02/03 NOT_STARTED；下一L2-F09-02（持久运行/共享账本/正式端口）。L2-G-F/I/P/RELEASE及真实SSO、干净安装/Node22、core/镜像/CI/性能/教学仍NOT_RUN。 [本轮回执](./execution/tool/L2-F09-01/attempt-01/review.md)。
+
+本轮源码28104f40990c48c9fb8f86d9adea7fb35530056b，回执verificationId=4ffa84fa-c81d-4a7c-b516-4d625acfa355；真实云凭据未加载，未推送/发布。根锁不改，tool采用独立固定锁并核对本机已装依赖；pnpm11离线元数据请求被防护拒绝，干净安装未完成，不关闭供应链检查。生产入口在02持久端口缺失时拒绝启动，不回退fixture。F09-03再交完整阶段runner。L1-G-F仍只绑定039cd733源码及原候选；L2变更不会重绑/覆盖旧回执，L1-I准备须使用已批准源码隔离核验，不能直接把当前HEAD当L1候选。
+
+SSO固定中央session/logout/login协议，无正向身份缓存；浏览器写入要求当前会话、精确Origin及会话CSRF。委托仅本人、指定tool/kind/id/revision/operation/audience、60秒期限，内部读取无Cookie，每次读取/Worker执行和完成前复核现行授权。Web停止后独立Worker仍完成受限探针，非模型任务。www旧client/helper/API均无模型代理或mock执行回退。Node/框架与上游core兼容待验见[tool工具链](../apps/tool/toolchain.json)，不升级全仓。

@@ -1,0 +1,1 @@
+Initial read-only meta audit rejected SCOPE because git --name-only quoted Chinese filenames; use -z for literal path comparison. Earlier checks through source, assertions, 1640 legacy files, document status and PRD preservation passed. Corrected audit rerun below; no source/test receipt was changed.

@@ -1,0 +1,4 @@
+➜ Listening on: http://127.0.0.1:3040/
+
+Stopping server gracefully (5s)... Press Ctrl+C again to force close.
+Server closed successfully.

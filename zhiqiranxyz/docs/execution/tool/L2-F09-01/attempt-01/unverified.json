@@ -1,0 +1,47 @@
+{
+  "task": "L2-F09-01",
+  "status": "NOT_RUN",
+  "items": [
+    {
+      "id": "F0901-N01",
+      "target": "L2-F09-02",
+      "missing": "durable registry/entitlements/runs/steps/events/queue/revocation composition and shared xyz_ai ledger/dispatch_attempts"
+    },
+    {
+      "id": "F0901-N02",
+      "target": "L2-F09-03",
+      "missing": "complete stage/task runner, admission, administration/lifecycle/SSE/resume and deployment/CI configuration"
+    },
+    {
+      "id": "F0901-N03",
+      "target": "L2-F10-01",
+      "missing": "pinned upstream core build and ^24.22.1 compatibility; no upstream copied by01"
+    },
+    {
+      "id": "F0901-N04",
+      "target": "L2-F11 / L2-F04",
+      "missing": "real prompt optimizer/document QA execution, assets/results and model semantic quality"
+    },
+    {
+      "id": "F0901-N05",
+      "target": "L2-F09-03 / L2-I01",
+      "missing": "clean standalone frozen-lock installation, pnpm supply-chain metadata, Node22/runtime/image/CI; current check uses validated local cached dependencies"
+    },
+    {
+      "id": "F0901-N06",
+      "target": "L2-I01 / L2-I02",
+      "missing": "authorized real SSO/Cookie/frontchannel, real database/storage/identity/provider integration and multiple replicas"
+    },
+    {
+      "id": "F0901-N07",
+      "target": "L2-P01 / L2-P02 / L2-RELEASE",
+      "missing": "performance/limits/quality/actual teaching, signed Gate, release and external publication"
+    },
+    {
+      "id": "F0901-N08",
+      "target": "L1-I01",
+      "missing": "use isolated approved039cd733 L1 source/candidate; L2 current HEAD is not that frozen source"
+    }
+  ],
+  "L1LegacyUnverifiedList": "unchanged 49 items in existing L1 candidate; not replaced by this task list"
+}
