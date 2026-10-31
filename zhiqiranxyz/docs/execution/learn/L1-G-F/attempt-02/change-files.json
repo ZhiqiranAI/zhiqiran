@@ -1,0 +1,141 @@
+{
+  "reviewBase": "a8b5e380099e937ef0e8d9b6a1a90f8836e4e7c4",
+  "files": [
+    {
+      "path": "zhiqiranxyz/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/apps/learn/deploy/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/README.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md",
+      "kind": "task-document-snapshot"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/atomic-review.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/candidate-review.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/change-files.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/checks.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/delivery-matrix.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/document-inputs.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/evidence-files.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/finding-resolutions.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/frozen-check.log",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/gate.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/handoff-review.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/inspect-review.mjs",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/inspection.log",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/log-format.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/meta-check.mjs",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/meta-checks.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/preserved-inputs.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/raw-logs.tar.gz",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/report.md",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/source-inspection.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/targeted/dependency-recovery.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/targeted/initial-vitest.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/targeted/initial.log",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/targeted/run.log",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/targeted/vitest.json",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/verification.log",
+      "kind": "new-review-evidence"
+    },
+    {
+      "path": "zhiqiranxyz/docs/execution/learn/L1-G-F/attempt-02/verify-review.mjs",
+      "kind": "new-review-evidence"
+    }
+  ]
+}

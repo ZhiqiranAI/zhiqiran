@@ -1,0 +1,191 @@
+{
+  "sourceSha": "039cd7331af6616e2c1eb9e3745164743489be14",
+  "sourceDigest": "6ddcb4eb62e068e9bacc0d8dfd749875859b8d1238bb6f22b63d8f4f3f040540",
+  "calls": [
+    {
+      "symbol": "runtimeDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/collector-entry.ts",
+      "line": 12,
+      "args": [
+        "\"real\""
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "runtimeDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/course-documents.server.ts",
+      "line": 24,
+      "args": [
+        "\"real\""
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "runtimeDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/package-worker-entry.ts",
+      "line": 10,
+      "args": [
+        "\"real\""
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createProductionSecurityArchive",
+      "file": "zhiqiranxyz/apps/learn/src/server/platform/production-database.server.ts",
+      "line": 66,
+      "args": [
+        "cfg.directory",
+        "{\n      allowQuarantine: ports?.allowQuarantine,\n      identity:\n        cfg.storageId +\n        \":\" +\n        productionDatabaseFingerprint(env.DATABASE_URL ?? \"\"),\n    }"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "runtimeDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/preview-worker-entry.ts",
+      "line": 10,
+      "args": [
+        "\"real\""
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createProductionSecurityArchive",
+      "file": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "line": 64,
+      "args": [
+        "cfg.archive.directory",
+        "{\n      allowQuarantine: cfg.mode === \"restore\",\n      identity: cfg.archive.storageId + \":\" + cfg.databaseFingerprint,\n    }"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "configuredProductionDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "line": 71,
+      "args": [
+        "{\n      environment,\n      transaction,\n      archive,\n      allowQuarantine: cfg.mode === \"restore\",\n    }"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createPostgresRecoveryPort",
+      "file": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "line": 82,
+      "args": [
+        "{\n    config: cfg,\n    database,\n    rawTransaction: transaction,\n    objects,\n    runner: ports?.runner,\n    approval: () => {\n      if (!approval) throw new DataError(\"RESTORE_NOT_APPROVED\");\n      return approval;\n    },\n    permissions,\n    markQuarantined: () =>\n      durableMarker(marker, {\n        version: 1,\n        state: \"QUARANTINED\",\n        target: cfg.databaseFingerprint,\n        backupSha256: approval?.databaseSha256,\n      }),\n  }"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createRecoveryService",
+      "file": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "line": 102,
+      "args": [
+        "{\n    database,\n    port,\n    backupDirectory: cfg.backupDirectory,\n    authority: () => latestAuthority(),\n    sourceDigest,\n    now: ports?.now,\n  }"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createOperationsMaintenance",
+      "file": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "line": 138,
+      "args": [
+        "{\n    database,\n    backup,\n    prune: () => recovery.prune(),\n    removeObject: (k) => port.removeObject(k),\n    now: ports?.now,\n    archiveAuthority: async (seal) => {\n      const current = await authority.latest();\n      if (\n        JSON.stringify(current.checkpoint.events) !==\n          JSON.stringify(seal.checkpoint.events) ||\n        JSON.stringify(Object.entries(current.checkpoint.current).sort()) !==\n          JSON.stringify(Object.entries(seal.checkpoint.current).sort())\n      )\n        throw new DataError(\"SECURITY_ARCHIVE_NOT_CURRENT\");\n    },\n  }"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "runtimeDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/runtime.server.ts",
+      "line": 60,
+      "args": [
+        "config.mode"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "configuredProductionDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "line": 27,
+      "args": [
+        "ports"
+      ],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "configuredProductionDatabase",
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "line": 28,
+      "args": [],
+      "testOrFixture": false
+    },
+    {
+      "symbol": "createProductionOperations",
+      "file": "zhiqiranxyz/apps/learn/scripts/production-operations.mjs",
+      "line": 21,
+      "args": [],
+      "testOrFixture": false
+    }
+  ],
+  "reviewedFiles": [
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/workspace.server.ts",
+      "sha256": "485a2ab249d519404c6d43c42a06f27e26898f62f6423606d170c575e33d1ac1"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/platform/production-database.server.ts",
+      "sha256": "4acf2effd78dfd22306a421cd0f1607b4c1a469de389383878fa4a4ceb0248a2"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/platform/database.server.ts",
+      "sha256": "5ade7ac6408bd6569210c18b68affa7a925411d055537c1b148640c77d4b634a"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/security-archive.mjs",
+      "sha256": "23d91136854491dec22bc13934ff3d39de98d9876a36f5ae686f0271570dc965"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-policy.mjs",
+      "sha256": "154ee9826b2299efe69678a83b65d375b292fe40eaa7b2e0838a71daf15d8845"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/operations-config.server.ts",
+      "sha256": "0f91e664ef8896fc08e98e63f49107ba6fb89acc437665276bf7c6714c045393"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/production-operations.server.ts",
+      "sha256": "99d80448a2ab03f0ee8d8cdbf8f9edc9f19bb4b4bb562b1354352f66d01ebd2e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/src/server/postgres-recovery.server.ts",
+      "sha256": "c0449984cdfa4e9a8c793b51ed5c25cf1cd97617c8cf2b467c809b58d662d3c9"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/production-operations.mjs",
+      "sha256": "02720bb7375be1d71e0a43911796b3e71feb7ef5898daf6c177d4e160df9da38"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/scripts/worker.config.mjs",
+      "sha256": "a893b8439c7ca32790665242bf05d2de1bf5a6a56b369bcc61c6c8d6cc1e09fa"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+      "sha256": "c0b3423b995f9a32de60a16bfb874ecaf99921b8c3853b4ee9fb66821341b0e4"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/Dockerfile",
+      "sha256": "9b5619830995083b8a7ed371448e3868935575963752c5e7916d9267a8624473"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/units.json",
+      "sha256": "57f8db2baccbdc6d056feb1eb19195271df715b3a5939318d6d6801888415d85"
+    }
+  ],
+  "defaultRuntimeArchiveInjection": true,
+  "productionMaintenanceCalls": 1,
+  "productionRecoveryCalls": 1,
+  "productionPostgresDriverCalls": 1,
+  "archiveGuardPreserved": true,
+  "entryBeforeTransportGuard": true,
+  "realServicesExecuted": false
+}

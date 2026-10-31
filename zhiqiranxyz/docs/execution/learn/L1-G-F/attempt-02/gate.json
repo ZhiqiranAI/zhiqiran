@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "L1-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "sha": "039cd7331af6616e2c1eb9e3745164743489be14",
+  "candidateSourceSha": "039cd7331af6616e2c1eb9e3745164743489be14",
+  "candidateSourceDigest": "6ddcb4eb62e068e9bacc0d8dfd749875859b8d1238bb6f22b63d8f4f3f040540",
+  "candidateEvidenceSha": "a8b5e380099e937ef0e8d9b6a1a90f8836e4e7c4",
+  "candidateFile": "../../L1-F08-03/attempt-02/runner/l1-candidate.json",
+  "candidateSha256": "08c02740ee7986915416e8bc90b623c195ae938e16e16acd77dfcc0382f1ff7b",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "reason": "APPLICABLE_L1_F_IMPLEMENTATION_AND_EVIDENCE_REVIEWED",
+  "closedFindings": [
+    "GF-001",
+    "GF-002",
+    "GF-003"
+  ],
+  "unresolvedBlockingFindings": [],
+  "originalAtomicDefinitions": 94,
+  "applicableScopedPass": 92,
+  "fullyDeferredNotPassed": 2,
+  "partiallyDeferred": 2,
+  "pendingNotRun": 49,
+  "reviewer": "Codex local acceptance review; not an independent human signoff",
+  "reviewedAt": "2026-10-31 Asia/Shanghai",
+  "reviewBaseSha": "a8b5e380099e937ef0e8d9b6a1a90f8836e4e7c4",
+  "sourceUnchangedSinceFreeze": true,
+  "currentTargetedTests": 33,
+  "newFullSuiteExecuted": false,
+  "frozenControlledResults": {
+    "learn": 358,
+    "testFiles": 47,
+    "www": 21,
+    "httpGroups": 58,
+    "verificationId": "46e14d3a-35e4-4638-a1ea-9a87f0a3013e"
+  },
+  "nextExecutableTask": "L2-F09-01",
+  "realCloudCalls": 0,
+  "productionCredentialsUsed": false,
+  "externalPublication": "NOT_RUN",
+  "otherEightGates": "NOT_RUN",
+  "courseGates": "NOT_RUN",
+  "limitations": [
+    "L1 offline F only; not real environment/deployment/performance/teaching acceptance",
+    "I prerequisite satisfied only; separate environment admission and authorization remain required",
+    "L2-F09-01 F may start; no L2 implementation or execution performed by this review"
+  ]
+}

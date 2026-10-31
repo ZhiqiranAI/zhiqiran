@@ -1,0 +1,23 @@
+{
+  "previousReview": "../attempt-01/gate.json",
+  "oldGateUnchanged": true,
+  "findings": [
+    {
+      "id": "GF-001",
+      "result": "CLOSED_F_REVIEWED",
+      "basis": "Default runtime factory injects archive; guarded local real-policy delete/close, locking and UNKNOWN cases passed"
+    },
+    {
+      "id": "GF-002",
+      "result": "CLOSED_F_REVIEWED",
+      "basis": "Non-test composition, PostgreSQL protocol driver and guarded administrative CLI exist; local native bytes plus controlled tool transport cover restart/replay/quarantine"
+    },
+    {
+      "id": "GF-003",
+      "result": "CLOSED_F_REVIEWED",
+      "basis": "All 94 IDs individually retained; 90 full L1, 2 partial, 2 deferred; 209 exact branch mappings and new frozen whole-suite evidence checked"
+    }
+  ],
+  "newBlockingFindings": [],
+  "scope": "F_CONTROLLED_ONLY"
+}

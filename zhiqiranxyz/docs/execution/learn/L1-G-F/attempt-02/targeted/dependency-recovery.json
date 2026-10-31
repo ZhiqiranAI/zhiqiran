@@ -1,0 +1,11 @@
+{
+  "dependency": "@electric-sql/pglite",
+  "version": "0.3.14",
+  "integrity": "sha512-3DB258dhqdsArOI1fIt7cb9RpUOgcDg5hXWVgVHAeqVQ/qxtFy605QKs4gx6mFq3jWsSPqDN8TgSEsqC3OfV9Q==",
+  "tarballSize": 6803270,
+  "source": "LOCAL_NPM_CONTENT_CACHE_ONLY",
+  "previousBrokenTarget": "/private/tmp/learn-pglite-0.3.14/package",
+  "restoredIn": "zhiqiranxyz/apps/learn/node_modules/.offline-cache/pglite-0.3.14/package",
+  "networkCalls": 0,
+  "lockOrManifestChanged": false
+}

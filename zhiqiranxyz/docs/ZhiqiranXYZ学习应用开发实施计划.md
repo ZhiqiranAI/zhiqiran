@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.29<br>
-**日期：** 2026-10-30（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；24个子任务DONE、0个子任务FIX_REQUIRED、90个子任务NOT_STARTED；L1-F01—F08八包DONE、其余30包NOT_STARTED；L1-G-F为FAIL/BLOCKED、其余8个Gate为NOT_RUN<br>
+**版本：** v2.3.30<br>
+**日期：** 2026-10-31（Asia/Shanghai）<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；24个子任务DONE、0个子任务FIX_REQUIRED、90个子任务NOT_STARTED；L1-F01—F08八包DONE、其余30包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.25](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.26](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -46,7 +46,7 @@
 
 每卡包含责任岗位、依赖、需求、实施路径、交付及验收、验证入口和移交。PM为产品，BE为后端，FE为前端，CE为内容工程，TE为教学，AI为模型工程，QA为测试，OPS为运维；L1-F01已登记岗位席位、逐包责任及实名/容量未分配项和到期影响；后续执行回执据实填写人员，不虚构已有人手或独立签收。评审按本项目职责进行，不继承参考文件的签字流程。
 
-任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F08共24子任务DONE，原GF-003已受控修复；G-F原FAIL/BLOCKED保留，新候选待重审；其余90子任务未开始，不能以单包完成标记阶段Gate通过。
+任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F08共24子任务DONE，原GF-003已受控修复；G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留；其余90子任务未开始，不能以单包完成标记阶段Gate通过。
 
 回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；规范、L1-F02/L1-F03整包证据已建立；runner由L1-F02-03交付，后续任务逐项登记适用集合。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L1-G-F审查更新；L1-G-F为FAIL/BLOCKED，apps/tool及其runner未创建。**L1-F01—F08八包DONE；下一项L1-G-F重新审查；工具首项L2-F09-01须等L1-G-F通过**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L1-G-F审查更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及其runner未创建。**L1-F01—F08八包DONE；下一项L2-F09-01（F），G-F前置已满足**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -324,7 +324,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L1-F08 / L1 / F`
 - owner / reviewer：BE+FE+QA+OPS / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L1-F07"]`；additional_subtask_depends_on：`{}`
-- task_status：`DONE`；stage_admission：`READY`（F受控完成；G-F原FAIL/BLOCKED待重审）；evidence：[G-F审查](./execution/learn/L1-G-F/attempt-01/report.md)、[01回执](./execution/learn/L1-F08-01/attempt-01/review.md)、[02回执](./execution/learn/L1-F08-02/attempt-01/review.md)、[03及整包回执](./execution/learn/L1-F08-03/attempt-01/review.md)；[03修复回执](./execution/learn/L1-F08-03/attempt-02/review.md)
+- task_status：`DONE`；stage_admission：`READY`（F受控完成；G-F新候选PASS/READY）；evidence：[G-F审查](./execution/learn/L1-G-F/attempt-01/report.md)、[01回执](./execution/learn/L1-F08-01/attempt-01/review.md)、[02回执](./execution/learn/L1-F08-02/attempt-01/review.md)、[03及整包回执](./execution/learn/L1-F08-03/attempt-01/review.md)；[03修复回执](./execution/learn/L1-F08-03/attempt-02/review.md)；[复审](./execution/learn/L1-G-F/attempt-02/report.md)
 - 需求依据：R-OPS-01—07；R-CLASS-01—08适用切片。
 - 实施路径（相对zhiqiranxyz）：learn管理/审计/支持；发布配置与功能回执。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
@@ -447,7 +447,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F09 / L2 / F`
 - owner / reviewer：BE+FE+OPS / QA及对应产品或技术负责人；具体人员待登记
 - depends_on：`["L1-G-F"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`NOT_ASSESSED`；evidence：`[]`
+- task_status：`NOT_STARTED`；stage_admission：`READY`（L1-G-F复审PASS；仅F，无真实云或发布授权）；evidence：`[]`
 - 需求依据：R-TOOL-01/02/03/06/09/15/16；R-OPS-01/03/05。
 - 实施路径（相对zhiqiranxyz）：apps/tool；packages/tool-contracts与ai-execution；www导航/旧接口；api认证接点。
 - 工作量：首轮规划7—11人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
@@ -913,9 +913,9 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 
 ### 7.1 九个阶段Gate
 
-| Gate | depends_on | 通过条件 | 初始结果 / 准入 |
+| Gate | depends_on | 通过条件 | 当前结果 / 准入 |
 | --- | --- | --- | --- |
-| L1-G-F | `L1-F01`、`L1-F02`、`L1-F03`、`L1-F04`、`L1-F05`、`L1-F06`、`L1-F07`、`L1-F08` | 本期完整业务F断言100%通过，正式实现齐备；真实云与性能独立待验 | FAIL / BLOCKED（[审查](./execution/learn/L1-G-F/attempt-01/report.md)） |
+| L1-G-F | `L1-F01`、`L1-F02`、`L1-F03`、`L1-F04`、`L1-F05`、`L1-F06`、`L1-F07`、`L1-F08` | 本期完整业务F断言100%通过，正式实现齐备；真实云与性能独立待验 | PASS / READY（[复审](./execution/learn/L1-G-F/attempt-02/report.md)，源码039cd733） |
 | L1-G-I | `L1-I01`、`L1-I02` | 本期真实服务/业务/权限/数据/模型质量通过；无性能替代结论 | NOT_RUN / NOT_ASSESSED |
 | L1-G-P | `L1-P01`、`L1-P02` | 本期性能/教学/安全与交接通过；后期未开放项明确待验 | NOT_RUN / NOT_ASSESSED |
 | L2-G-F | `L2-F01`、`L2-F02`、`L2-F03`、`L2-F04`、`L2-F05`、`L2-F06`、`L2-F07`、`L2-F08`、`L2-F09`、`L2-F10`、`L2-F11` | 本期完整业务F断言100%通过，正式实现齐备；真实云与性能独立待验 | NOT_RUN / NOT_ASSESSED |
@@ -1171,9 +1171,9 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08八包DONE；24子任务DONE、0子任务FIX_REQUIRED、90子任务NOT_STARTED；其余30包NOT_STARTED；L1-G-F原FAIL/BLOCKED待重审，其余8Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08八包DONE；24子任务DONE、0子任务FIX_REQUIRED、90子任务NOT_STARTED；其余30包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
 
-下一可执行 **L1-G-F重新审查**：核对本轮94定义逐项范围/证据、新候选、RV01—RV09和49项未验义务，以及GF-001/002/003关闭范围。原失败Gate保留，新候选尚未签认；不得直接进入I或L2。[本轮证据](./execution/learn/L1-F08-03/attempt-02/review.md)。
+下一可执行 **L2-F09-01**：G-F前置已满足，按工具优先顺序先建立apps/tool公共框架、测试/构建、fixture/零云出站及SSO契约；本轮不实施。L1-I01仅满足G-F前置，真实资源、凭据、I断言集合与具体环境准入仍须另行准备/授权，不从Gate PASS推导已可云部署。[本轮审查](./execution/learn/L1-G-F/attempt-02/report.md)。
 
 转换父端独立SQL/对象角色，子进程仅本任务文件、白名单环境和标准管道；本机沙箱拒绝私有文件、父进程探测与网络，CPU/文件/FD限制及聚合RSS/进程数/截止监控实际触发拒绝，无原件回退。Linux提供固定镜像摘要、pull=never、无网络/只读根/非root/能力/内存/PID限制的命令及镜像定义，但本机无容器运行时，容器实测与SAE兼容受控执行端仍NOT_RUN；不因本次增加云服务或放宽隔离。真实RDS并发/序列化重试、既有数据前向SQL及独立身份、对象/元数据策略与回收生产准入留I，容量/恢复/性能和真实教学留P，外部发布须RELEASE。本轮无真实云、推送或部署，下一项F08-03修复。
 
@@ -1248,3 +1248,7 @@ GF-001/002已在F实现及本地受控范围关闭：正式runtime注入独立�
 ## 2026-10-30 L1-F08-03修复（v2.3.29）
 
 L1-F08-03修复及整包受控验收完成：原94条L1 F定义全部保留，92条含本期适用检查点、2条个人统计定义明确移交L2；209条具名用例分支映射绑定同轮报告/源码/实现摘要，另保留个人尝试及媒体/字幕后续切片。358测试/47文件、58组HTTP/浏览器、www21及构建通过；重跑整包后冻结新候选，49项NOT_RUN义务保留原41项并补4项跨期F、4项真实恢复/负载义务。GF-001/002及GF-003已在本地F范围关闭，F08及01/02/03 DONE；下一可执行L1-G-F重新审查。原G-F FAIL/BLOCKED回执保留，新候选Gate NOT_RUN/NOT_ASSESSED，不能直接进入I或L2。真实云、原生PG客户端、共享卷/多实例、性能/教学/镜像及发布均NOT_RUN。 [本轮证据](./execution/learn/L1-F08-03/attempt-02/review.md)。
+
+## 2026-10-31 L1-G-F复审（v2.3.30）
+
+L1-G-F重新审查PASS / READY，仅针对源码039cd7331af6616e2c1eb9e3745164743489be14及候选08c02740ee7986915416e8bc90b623c195ae938e16e16acd77dfcc0382f1ff7b。GF-001/002/003已在本地F审查范围关闭；630项输入、8包24子任务、原94定义逐项核对：90条全适用、2条部分适用、2条整体后期，92条含本期适用检查点通过，不宣称94条完整业务全PASS。封存358测试/47文件、58组HTTP/www21及构建复验通过，本轮另复跑33专项通过，未重复整套或重绑回执。49项未验义务全部NOT_RUN，原41项及14项真实教学定义逐项保持。旧FAIL/BLOCKED及新候选内部NOT_RUN占位不改，正式新Gate单独绑定精确源码/候选；其余8Gate、课程Gate、真实云/原生PG/镜像/多实例/性能/教学/发布仍NOT_RUN。下一可执行L2-F09-01（F，本地工具公共框架），本轮不实施；I仅满足G-F前置，真实环境准入、账号/资源及外部动作仍须另行授权。 [本轮审查](./execution/learn/L1-G-F/attempt-02/report.md)。

@@ -1,0 +1,17 @@
+{
+  "result": "PASS_FROZEN_SOURCE_AND_EVIDENCE_ONLY",
+  "sourceSha": "039cd7331af6616e2c1eb9e3745164743489be14",
+  "sourceDigest": "6ddcb4eb62e068e9bacc0d8dfd749875859b8d1238bb6f22b63d8f4f3f040540",
+  "rvSlices": 9,
+  "pending": 49,
+  "gate": "NOT_RUN",
+  "externalActions": false,
+  "candidateFile": "zhiqiranxyz/docs/execution/learn/L1-F08-03/attempt-02/runner/l1-candidate.json",
+  "candidateSha256": "08c02740ee7986915416e8bc90b623c195ae938e16e16acd77dfcc0382f1ff7b",
+  "candidateEvidenceSha": "a8b5e380099e937ef0e8d9b6a1a90f8836e4e7c4",
+  "inputs": 630,
+  "verificationId": "46e14d3a-35e4-4638-a1ea-9a87f0a3013e",
+  "frozenTestCount": 358,
+  "currentTargetedTests": 33,
+  "newFullSuiteExecuted": false
+}

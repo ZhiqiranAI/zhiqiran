@@ -1,0 +1,47 @@
+{
+  "reviewBase": "a8b5e380099e937ef0e8d9b6a1a90f8836e4e7c4",
+  "documents": [
+    {
+      "file": "zhiqiranxyz/README.md",
+      "sha256": "56fbae927d4b0e33685268f0d4aff2be8a1a938208638e6980cea3fc909d6178",
+      "baseSha256": "5c40672eae21046e760ed43f08e97e4810a4357478fc0ff89b2d306d7cebcd97",
+      "parallelPlanningExcluded": false
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/README.md",
+      "sha256": "c42308e4d8732c84d099e8c25d4700675d03c49cede7525cc513ff44ba848410",
+      "baseSha256": "32e4c4e033a79a155e190eb3d93093453b76034d3d2c44930d17ef35f079c773",
+      "parallelPlanningExcluded": false
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/deploy/README.md",
+      "sha256": "c78d9369c18c8e8ca75ad82f0117377f7d270f8eee36c2c64891107c32fe20c5",
+      "baseSha256": "aa7c9978ff9d05864f99bd00d12305febcc479ac7b0831abc690a5c49fef6243",
+      "parallelPlanningExcluded": false
+    },
+    {
+      "file": "zhiqiranxyz/docs/README.md",
+      "sha256": "93d085fbc59bdf2f6e0a1bf2f0c40d219a4a29c4ab0d1e2077e129b5a838c456",
+      "baseSha256": "795dad1e689d6dfa8ea2d9a9b01227dcea5bd73f3bd7a12ecc0e66e0aca2c98a",
+      "parallelPlanningExcluded": true
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md",
+      "sha256": "9c5f761d490207b2373a6c9081c65d8e9b7258e29cf607830b0c3fdf944df06f",
+      "baseSha256": "8ab51c60582186e5f5b5e706fbd9a0837ec2f208ff2d4fdce132b11b48edb4ee",
+      "parallelPlanningExcluded": true
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md",
+      "sha256": "67295f9c49681bd879a72e051b06337fe1b56650c9e29fa3e716dabd6e776ca6",
+      "baseSha256": "5db7bd6535ea5ab9df620492ffbbaacb246981e286a5f44642ef17254cf75991",
+      "parallelPlanningExcluded": true
+    },
+    {
+      "file": "zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md",
+      "sha256": "f04bafdf15e53edf52677a56dc7181f1563f64a9701c033e80755b0e830a0ec7",
+      "baseSha256": "e43b3fbd40e2e3506cf70acd7937f30675612c5651f3459ba553f734bfd68050",
+      "parallelPlanningExcluded": true
+    }
+  ]
+}
