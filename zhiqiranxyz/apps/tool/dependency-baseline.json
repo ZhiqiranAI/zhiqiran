@@ -1,10 +1,14 @@
 {
   "source": "repository pnpm-lock.yaml learn importer",
   "rootLockSha256": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
-  "appLockSha256": "f8b675039cbbde505321be7ce1294ae3fb7e9bc991182cdc9897d86abf5c5d3a",
-  "packages": 349,
+  "appLockSha256": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "packages": 352,
   "rootLockChanged": false,
   "installation": "standalone --ignore-workspace",
   "localReuse": "bootstrap-local.mjs validates each direct installed version; clean install not claimed",
-  "packageManagerCheck": "NOT_COMPLETED: pnpm11 supply-chain metadata verification was blocked by the F transport guard; initial/retry logs retained, clean install not claimed"
+  "packageManagerCheck": "NOT_COMPLETED: pnpm11 supply-chain metadata verification was blocked by the F transport guard; initial/retry logs retained, clean install not claimed",
+  "addedFromRoot": [
+    "postgres@3.4.9",
+    "@electric-sql/pglite@0.3.14"
+  ]
 }

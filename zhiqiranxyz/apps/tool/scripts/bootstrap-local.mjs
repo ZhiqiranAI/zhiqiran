@@ -18,13 +18,22 @@ for (const [name, version] of Object.entries({
   ...manifest.devDependencies,
 })) {
   let target;
-  if (name === "@zhiqiranxyz/tool-contracts")
+  if (
+    ["@zhiqiranxyz/tool-contracts", "@zhiqiranxyz/ai-execution"].includes(name)
+  )
     target = fileURLToPath(
-      new URL("../../../packages/tool-contracts", import.meta.url),
+      new URL("../../../packages/" + name.split("/")[1], import.meta.url),
     );
   else {
     const file = path.join(
-        realpathSync(path.join(source, name)),
+        realpathSync(
+          name === "postgres"
+            ? path.resolve(
+                app,
+                "../../../node_modules/.pnpm/postgres@3.4.9/node_modules/postgres",
+              )
+            : path.join(source, name),
+        ),
         "package.json",
       ),
       p = JSON.parse(readFileSync(file));

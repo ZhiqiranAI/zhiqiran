@@ -1,3 +1,4 @@
+import { canonical, type Json } from "@zhiqiranxyz/ai-execution";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { ToolError, type ResourceKind } from "@zhiqiranxyz/tool-contracts";
 import type { Access } from "./access.server";
@@ -85,7 +86,8 @@ export function createDelegations(
       const live = await store.get(g.id);
       if (
         !live ||
-        JSON.stringify(live) !== JSON.stringify(g) ||
+        canonical(live as unknown as Json) !==
+          canonical(g as unknown as Json) ||
         g.version !== 1 ||
         g.actorId !== g.ownerId ||
         g.expiresAt <= now() ||

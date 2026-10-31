@@ -11,7 +11,8 @@
     "vite": "8.0.16",
     "nitro": "3.0.1-20260731-205209-52abde8a",
     "typescript": "6.0.3",
-    "vitest": "4.1.8"
+    "vitest": "4.1.8",
+    "postgres": "3.4.9"
   },
   "lock": "pnpm-lock.yaml",
   "scope": "standalone --ignore-workspace; root pnpm-lock.yaml unchanged",
@@ -25,5 +26,7 @@
     "clean standalone install and registry supply-chain checks",
     "upstream/core build compatibility",
     "Docker/CI/SSO/cloud/model/performance/deployment"
-  ]
+  ],
+  "fixtureDatabase": "@electric-sql/pglite 0.3.14",
+  "productionDriver": "explicit real postgres TLS verify; no automatic DDL/seed or model adapter"
 }

@@ -30,6 +30,19 @@ export function validateProduction(env) {
     (env.TOOL_DELEGATION_SECRET ?? "").length < 32
   )
     throw Error("TOOL_PRODUCTION_SECRET_REQUIRED");
-  // 01 establishes injectable contracts. 02 supplies and registers durable ports.
-  throw Error("TOOL_DURABLE_PORTS_NOT_IMPLEMENTED");
+  let u;
+  try {
+    u = new URL(env.TOOL_DATABASE_URL);
+  } catch {
+    throw Error("TOOL_DATABASE_REQUIRED");
+  }
+  if (
+    !["postgres:", "postgresql:"].includes(u.protocol) ||
+    !u.username ||
+    !u.hostname ||
+    u.pathname === "/" ||
+    u.search
+  )
+    throw Error("INVALID_TOOL_DATABASE_CONFIGURATION");
+  return { mode: "real", database: "configured", automaticDDL: false };
 }

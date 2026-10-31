@@ -1,6 +1,6 @@
 # 知其然工具应用
 
-L2-F09-01交付React/TanStack Start/Nitro Web/API和独立Worker公共框架。`/`为工具目录；`/prompt-optimizer`及runs/prompts、`/document-qa`及runs/assets绑定清单中的toolId。页面与API逐次核对当前SSO、本人/工具/资源与有效权益；匿名跳转登录，跨用户/工具统一拒绝。两个工具均为准备中，默认只有明确演示记录，不能优化提示词、执行问答或保存真实成果。
+L2-F09-01/02交付React/TanStack Start/Nitro Web/API和独立Worker公共框架。`/`为工具目录；`/prompt-optimizer`及runs/prompts、`/document-qa`及runs/assets绑定清单中的toolId。页面与API逐次核对当前SSO、本人/工具/资源与有效权益；匿名跳转登录，跨用户/工具统一拒绝。两个工具均为准备中，默认只有明确演示记录，不能优化提示词、执行问答或保存真实成果。
 
 从仓库根执行：
 
@@ -10,21 +10,24 @@ node zhiqiranxyz/apps/tool/scripts/run.mjs check
 node zhiqiranxyz/apps/tool/scripts/run.mjs test
 node zhiqiranxyz/apps/tool/scripts/run.mjs build
 node zhiqiranxyz/apps/tool/scripts/run.mjs test:smoke
+node zhiqiranxyz/apps/tool/scripts/run.mjs test:persistence
 node zhiqiranxyz/apps/tool/scripts/run.mjs start
 node zhiqiranxyz/apps/tool/scripts/run.mjs worker
 node zhiqiranxyz/apps/tool/scripts/verify-local.mjs
 ```
 
-默认fixture，工具Web只监听127.0.0.1:3040；`start`需先build。Worker使用`.output/worker/index.mjs`，独立进程完成一项受限契约探针后退出，Web停止时仍可运行。共享run-loop/队列端口已存在，01不接数据库或模型；02负责持久队列、租约/账本及正式端口组装，03补齐阶段runner、管理和SSE。`verify-local`是01最小本地校验入口，不签发F09整包、I/P或RELEASE通过。
+默认fixture，工具Web只监听127.0.0.1:3040；`start`需先build。Worker使用`.output/worker/index.mjs`，独立进程完成一项受限契约探针后退出，Web停止时仍可运行。02已接同一PostgreSQL事务路径的持久定义/权益、运行/步骤/事件、委托与共享执行域，独立进程创建/执行/重启/SIGKILL恢复见[数据库边界](./db/README.md)；03补齐阶段runner、管理和SSE。`verify-local`是01/02最小本地校验入口，不签发F09整包、I/P或RELEASE通过。
 
-F启动器拒绝real/生产模式，白名单转发环境并重置NODE_OPTIONS，预加载TCP/TLS/fetch/DNS/UDP及Unix socket出站防护；所有真实账号/云/模型凭据均不进入F子进程。Vite/Nitro禁用dotenv。原生生产Web/Worker入口在导入产物前校验配置，并因02持久端口尚未实现而明确拒绝，不回退演示数据。不要直接用裸Nitro产物代替生产启动器。
+F启动器拒绝real/生产模式，白名单转发环境并重置NODE_OPTIONS，预加载TCP/TLS/fetch/DNS/UDP及Unix socket出站防护；所有真实账号/云/模型凭据均不进入F子进程。Vite/Nitro禁用dotenv。原生生产Web/Worker入口在导入产物前校验配置，Web在real模式接显式TOOL_DATABASE_URL/TLS正式驱动；缺数据库/预算/权益时拒绝，无自动DDL或seed。生产Worker因F10模型适配器未配置明确拒绝，不回退演示数据。不要直接用裸Nitro产物代替生产启动器。
 
 SSO使用既有中央`/api/auth/session`、`/api/auth/logout`和`/login?returnTo=...`契约；浏览器Cookie仅转交固定认证Origin，无正向身份缓存，不信任全局admin标记。真实域名/Cookie/OIDC/注销中继尚未联调。登录回跳只允许本应用目录、已注册子路由或保留管理页；Origin与会话HMAC CSRF保护浏览器写入。`/auth/frontchannel-logout`只清理同源视图；受保护视图在pagehide、返回焦点或注销中继时先清内容，再核实当前身份。
 
-委托签名绑定actor=owner、工具、资源种类/ID/版本、操作、接收方、随机ID与60秒期限；服务端记录可撤销并逐次重验当前账号/权益/删除/版本。注销撤销本次签发的委托；内部读取不接受Cookie。Worker只持有委托及限定资源引用，严禁Cookie/任意额外字段；领取和完成前都检查当前授权。导师跨域提交读取、持久委托撤销/身份事件由02及后续F05实现，不把当前本人资源委托冒充导师能力。
+委托签名绑定actor=owner、工具、资源种类/ID/版本、操作、接收方、随机ID与60秒期限；服务端记录可撤销并逐次重验当前账号/权益/删除/版本。注销撤销本次签发的委托；内部读取不接受Cookie。Worker只持有委托及限定资源引用，严禁Cookie/任意额外字段；领取和完成前都检查当前授权。导师跨域提交读取、持久委托撤销及权益/账号停用事务已接入02；实际中央身份投递和导师读取由I及后续F05验证，不把当前本人资源委托冒充导师能力。
 
 `www/skills`现为普通导航，`/api/skills/launch`返回410；旧client、服务端helper均无模型代理或本地mock执行回退，不能通过旧Skill ID重新执行。
 
 根锁文件在本任务允许目录外，因此应用使用独立固定清单及[本地锁](./pnpm-lock.yaml)。锁的依赖图取自现有learn精确版本，直接版本由bootstrap-local核对后复用已安装依赖，不改根锁/全仓Node，也不安装上游core。标准干净安装路径为本目录`pnpm install --ignore-workspace --frozen-lockfile`，需另行允许的包元数据/供应链检查条件；本轮未完成干净安装。一次离线lock-only调用仍触发pnpm11元数据政策检查，已被F出站防护阻断并保留日志，不通过关闭该检查或绕过防护取得PASS。根级统一安装导入器未添加；F09-03交付配置须使用本应用独立安装边界，不能把当前结果称为全仓安装/CI已通过。
 
 [工具链登记](./toolchain.json)区分本机Node24.12.0、声明Node>=22.12.0、锁定框架和上游声明^24.22.1；真实core构建兼容留F10-01，不借此全仓升级。Node22、干净安装、镜像/CI、真实SSO/云、模型、性能、教学与发布均NOT_RUN。运行单元见[配置](./deploy/units.json)，deploymentEnabled=false。本轮验收见[执行证据](../../docs/execution/tool/L2-F09-01/attempt-01/review.md)。
+
+L2-F09-02完成事务与故障注入后，[共享执行域](../../packages/ai-execution/README.md)说明额度、attempt/逻辑dispatch、费用/席位、重试及unknown发送窗口的区别。当前默认工具仍准备中；合成provider只在明确F测试内注入。真实执行/core/模板/质量留F10/F11/F04及I/P，不把SQL账本当实际工具已上线。最新验收见[02回执](../../docs/execution/tool/L2-F09-02/attempt-01/review.md)，旧01回执保留原源码范围。

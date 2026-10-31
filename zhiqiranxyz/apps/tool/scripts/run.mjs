@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -32,6 +33,7 @@ const commands = {
   start: [null, ".output/server/index.mjs"],
   worker: [null, "scripts/fixture-worker.mjs"],
   "test:smoke": [null, "scripts/smoke.mjs"],
+  "test:persistence": [null, "scripts/persistence-smoke.mjs"],
 };
 const name = process.argv[2];
 if (!Object.hasOwn(commands, name)) throw Error("UNKNOWN_TOOL_COMMAND");
@@ -49,10 +51,19 @@ const env = Object.fromEntries(
 Object.assign(env, {
   TOOL_ADAPTER_MODE: "fixture",
   TOOL_LOCAL_FIXTURE: "1",
+  ...(env.TOOL_VERIFICATION_ID
+    ? {
+        TOOL_FIXTURE_DIRECTORY: path.join(
+          app,
+          ".artifacts/fixture-db",
+          createHash("sha256").update(env.TOOL_VERIFICATION_ID).digest("hex"),
+        ),
+      }
+    : {}),
   TOOL_ORIGIN: "http://127.0.0.1:3040",
   HOST: "127.0.0.1",
   PORT: "3040",
-  NODE_OPTIONS: `--import=${fileURLToPath(new URL("fixture-guard.mjs", import.meta.url))}`,
+  NODE_OPTIONS: `--import=${fileURLToPath(new URL("fixture-guard.mjs", import.meta.url))} --import=${fileURLToPath(new URL("fixture-bootstrap.mjs", import.meta.url))}`,
 });
 function run([pkg, rel, ...args]) {
   const file = pkg

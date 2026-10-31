@@ -10,7 +10,7 @@ if (
   process.env.NODE_ENV === "production" ||
   (process.env.TOOL_ADAPTER_MODE ?? "fixture") !== "fixture"
 )
-  throw Error("F0901_LOCAL_ONLY");
+  throw Error("F0902_LOCAL_ONLY");
 const id = randomUUID(),
   out = path.join(
     app,
@@ -33,6 +33,7 @@ const files = () =>
   [
     ...walk(app),
     ...walk(path.resolve(app, "../../packages/tool-contracts")),
+    ...walk(path.resolve(app, "../../packages/ai-execution")),
     ...walk(path.resolve(app, "../www/src")),
     ...walk(path.resolve(app, "../www/scripts")),
   ]
@@ -47,8 +48,8 @@ const initial = inventory(),
   digest = () => hash(JSON.stringify(inventory()));
 const receipt = {
   version: 1,
-  task: "L2-F09-01",
-  scope: "tool-public-framework-contract-ports-only",
+  task: "L2-F09-02",
+  scope: "tool-durable-transactions-and-shared-execution-only",
   verificationId: id,
   sha: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   dirty: !!execFileSync("git", ["status", "--porcelain"], {
@@ -67,12 +68,11 @@ const receipt = {
   realCloudCalls: 0,
   gate: "NOT_RUN",
   notRun: [
-    "F09-02 persistence/ledger/real provider ports",
     "F09-03 stage runner/administration/SSE",
     "F10/F11 core and optimizer execution",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: "L2-F09-02",
+  nextTask: "L2-F09-03",
 };
 const save = () =>
   writeFileSync(
@@ -142,6 +142,25 @@ try {
   run("build", ["scripts/run.mjs", "build"]);
   run("http", ["scripts/run.mjs", "test:smoke"]);
   run("www", ["../www/scripts/verify-local.mjs"]);
+  run("persistence", ["scripts/run.mjs", "test:persistence"]);
+  const latest = JSON.parse(
+    readFileSync(".artifacts/f0902-process/latest.json"),
+  );
+  const persistence = JSON.parse(readFileSync(latest.receipt));
+  if (
+    persistence.result !== "PASS_F0902_DURABLE_PROCESS_RESTART" ||
+    persistence.verificationId !== id ||
+    persistence.phases.length !== 6 ||
+    persistence.phases.find((p) => p.phase === "crash")?.signal !== "SIGKILL" ||
+    persistence.realCloudCalls ||
+    persistence.realModelCalls
+  )
+    throw Error("MISSING_CURRENT_DURABLE_PROCESS_PROOF");
+  writeFileSync(
+    path.join(out, "persistence-receipt.json"),
+    JSON.stringify(persistence, null, 2) + "\n",
+  );
+  receipt.persistenceReceipt = latest.receipt;
   const http = JSON.parse(readFileSync(".artifacts/f0901-http/receipt.json"));
   if (
     http.verificationId !== id ||
@@ -164,7 +183,7 @@ try {
   );
   if (digest() !== receipt.sourceDigest)
     throw Error("SOURCE_CHANGED_DURING_RUN");
-  receipt.result = "PASS_F0901_CONTROLLED";
+  receipt.result = "PASS_F0902_CONTROLLED";
   save();
   writeFileSync(
     path.join(out, "source-inputs.json"),
@@ -176,7 +195,7 @@ try {
       receipt: path.relative(app, path.join(out, "receipt.json")),
       tests: receipt.testCount,
       realCloudCalls: 0,
-      next: "L2-F09-02",
+      next: "L2-F09-03",
     }),
   );
 } catch (e) {

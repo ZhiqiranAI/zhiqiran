@@ -1,0 +1,99 @@
+import { createToolPersistence } from "./persistence.server";
+import type { Driver, Connection } from "@zhiqiranxyz/ai-execution";
+import type { ToolPorts } from "@zhiqiranxyz/tool-contracts";
+import type { GrantStore } from "./delegation.server";
+export function validateDatabaseEnvironment(
+  env: Record<string, string | undefined>,
+) {
+  if (
+    env.TOOL_ADAPTER_MODE !== "real" ||
+    env.TOOL_LOCAL_FIXTURE ||
+    env.TOOL_FIXTURE_DIRECTORY
+  )
+    throw Error("TOOL_REAL_DATABASE_DISABLED");
+  const url = new URL(env.TOOL_DATABASE_URL ?? "");
+  if (
+    !["postgres:", "postgresql:"].includes(url.protocol) ||
+    !url.hostname ||
+    !url.username ||
+    url.pathname === "/" ||
+    url.search
+  )
+    throw Error("INVALID_TOOL_DATABASE_CONFIGURATION");
+  return url.toString();
+}
+export async function createPostgresDriver(
+  env: Record<string, string | undefined>,
+): Promise<Driver & { close: () => Promise<void> }> {
+  const url = validateDatabaseEnvironment(env);
+  const { default: postgres } = await import("postgres");
+  const sql = postgres(url, {
+    ssl: { rejectUnauthorized: true },
+    max: 5,
+    connect_timeout: 10,
+    idle_timeout: 20,
+  });
+  return {
+    async transaction<T>(work: (c: Connection) => Promise<T>): Promise<T> {
+      return (await sql.begin(async (tx) =>
+        work({
+          query: async <U>(text: string, args: unknown[] = []) => ({
+            rows: Array.from(await tx.unsafe(text, args as never[])) as U[],
+          }),
+        }),
+      )) as T;
+    },
+    close: () => sql.end(),
+  };
+}
+declare global {
+  var __toolFixtureDriver: undefined | (() => Promise<Driver>);
+}
+let singleton: Promise<ReturnType<typeof createToolPersistence>> | undefined;
+export function configuredPersistence() {
+  return (singleton ??= (async () => {
+    const fixture = (process.env.TOOL_ADAPTER_MODE ?? "fixture") === "fixture";
+    if (fixture) {
+      if (
+        process.env.TOOL_LOCAL_FIXTURE !== "1" ||
+        !globalThis.__toolFixtureDriver
+      )
+        throw Error("TOOL_FIXTURE_DRIVER_NOT_CONFIGURED");
+      return createToolPersistence(await globalThis.__toolFixtureDriver());
+    }
+    return createToolPersistence(await createPostgresDriver(process.env));
+  })());
+}
+export const configuredPorts: ToolPorts = {
+  registry: async () => (await configuredPersistence()).ports.registry(),
+  identityActive: async (u) =>
+    (await configuredPersistence()).ports.identityActive(u),
+  entitled: async (u, t) =>
+    (await configuredPersistence()).ports.entitled(u, t),
+  resources: async (u, t, k) =>
+    (await configuredPersistence()).ports.resources(u, t, k),
+  resource: async (id) => (await configuredPersistence()).ports.resource(id),
+};
+export const configuredGrants: GrantStore = {
+  put: async (g, h) => (await configuredPersistence()).grants.put(g, h),
+  get: async (id) => (await configuredPersistence()).grants.get(id),
+  revokeIssuer: async (h) =>
+    (await configuredPersistence()).grants.revokeIssuer(h),
+};
+export const configuredRuns = {
+  create: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["runs"]["create"]
+    >
+  ) => (await configuredPersistence()).runs.create(...args),
+  read: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["runs"]["read"]
+    >
+  ) => (await configuredPersistence()).runs.read(...args),
+  cancel: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["runs"]["cancel"]
+    >
+  ) => (await configuredPersistence()).runs.cancel(...args),
+};

@@ -1,3 +1,10 @@
+import { ExecutionError } from "@zhiqiranxyz/ai-execution";
+import {
+  configuredPorts,
+  configuredGrants,
+  configuredRuns,
+} from "./configured-persistence.server";
+import type { ToolPersistence } from "./persistence.server";
 import { randomBytes } from "node:crypto";
 import {
   definitions,
@@ -55,7 +62,9 @@ async function body(request: Request) {
   }
 }
 export function failureCode(error: unknown) {
-  return (error instanceof AuthError || error instanceof ToolError) &&
+  return (error instanceof AuthError ||
+    error instanceof ToolError ||
+    error instanceof ExecutionError) &&
     /^[A-Z_]{1,80}$/.test(error.code)
     ? error.code
     : "SERVICE_UNAVAILABLE";
@@ -64,6 +73,7 @@ export function createRuntime(
   config: AuthConfig = readConfig(process.env),
   options: {
     ports?: ToolPorts;
+    runs?: ToolPersistence["runs"];
     store?: GrantStore;
     transport?: Transport;
     authority?: ReturnType<typeof createFixtureAuthority>;
@@ -255,6 +265,28 @@ export function createRuntime(
           ),
         );
       }
+      const runMatch = path.match(/^\/api\/runs\/([a-zA-Z0-9_-]+)(\/cancel)?$/);
+      if (runMatch && options.runs) {
+        const p = await principal(request),
+          toolId = url.searchParams.get("expectedToolId");
+        if (
+          !identifier(toolId) ||
+          [...url.searchParams.keys()].some((k) => k !== "expectedToolId")
+        )
+          throw new ToolError("NOT_FOUND", 404);
+        if (!runMatch[2] && request.method === "GET")
+          return json(await options.runs.read(p.userId, toolId, runMatch[1]));
+        if (runMatch[2] && request.method === "POST") {
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            p.sessionId,
+            config,
+          );
+          return json(await options.runs.cancel(p.userId, toolId, runMatch[1]));
+        }
+        throw new ToolError("NOT_FOUND", 404);
+      }
       const match = path.match(
         /^\/api\/tools\/([a-zA-Z0-9_-]+)\/(runs|assets|prompts)(?:\/([a-zA-Z0-9_-]+))?$/,
       );
@@ -270,6 +302,8 @@ export function createRuntime(
               url.searchParams.get("expectedToolId") !== toolId)
           )
             throw new ToolError("NOT_FOUND", 404);
+          if (options.runs && kind === "run" && id)
+            return json(await options.runs.read(p.userId, toolId, id));
           return json(
             id
               ? await access.read(p.userId, toolId, kind, id)
@@ -282,6 +316,11 @@ export function createRuntime(
           p.sessionId,
           config,
         );
+        if (options.runs && kind === "run" && !id && request.method === "POST")
+          return json(
+            await options.runs.create(p.userId, toolId, await body(request)),
+            202,
+          );
         throw new ToolError("TOOL_OPERATION_NOT_AVAILABLE", 501);
       }
       if (path === "/api/delegations" && request.method === "POST") {
@@ -327,7 +366,10 @@ export function createRuntime(
       }
       throw new ToolError("NOT_FOUND", 404);
     } catch (e) {
-      const known = e instanceof AuthError || e instanceof ToolError;
+      const known =
+        e instanceof AuthError ||
+        e instanceof ToolError ||
+        e instanceof ExecutionError;
       return Response.json(
         {
           requestId,
@@ -352,4 +394,8 @@ export function createRuntime(
     config,
   };
 }
-export const runtime = createRuntime();
+export const runtime = createRuntime(readConfig(process.env), {
+  ports: configuredPorts,
+  store: configuredGrants,
+  runs: configuredRuns,
+});

@@ -78,7 +78,7 @@ it("F0901-MODE production startup rejects fixture and missing durable ports befo
       encoding: "utf8",
     });
     expect(real.status).not.toBe(0);
-    expect(real.stderr).toContain("TOOL_DURABLE_PORTS_NOT_IMPLEMENTED");
+    expect(real.stderr).toContain("TOOL_DATABASE_REQUIRED");
   }
   const r = spawnSync(process.execPath, ["scripts/run.mjs", "check"], {
     env: { PATH: process.env.PATH, TOOL_ADAPTER_MODE: "real" },
