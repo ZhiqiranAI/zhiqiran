@@ -1,0 +1,1 @@
+Source 8c8bd1f: prior controlled run passed its then-defined checks, but did not test claimed-before-send queue capacity. Retained ORIGINAL_SCOPE_ONLY; superseded by the queue accounting fix and a fresh full run. Not a Gate.

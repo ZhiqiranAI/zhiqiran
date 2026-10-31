@@ -5,8 +5,8 @@
 | 阅读顺序 | 文档 | 用途 |
 | --- | --- | --- |
 | 1 | [平台 PRD v1.4.1](./ZhiqiranXYZ平台PRD.md) | 平台范围、线上自学、线下教学、工具、教练、67项需求、首版及50项验收 |
-| 2 | [学习应用技术方案 v2.1.27](./ZhiqiranXYZ学习应用技术方案.md) | apps/learn与apps/tool边界、权限、数据、执行流程、部署与验证设计 |
-| 3 | [开发实施计划 v2.3.31](./ZhiqiranXYZ学习应用开发实施计划.md) | 3期、38工作包、114子任务、9阶段Gate；F→I→P→RELEASE及原39包迁移映射 |
+| 2 | [学习应用技术方案 v2.1.28](./ZhiqiranXYZ学习应用技术方案.md) | apps/learn与apps/tool边界、权限、数据、执行流程、部署与验证设计 |
+| 3 | [开发实施计划 v2.3.32](./ZhiqiranXYZ学习应用开发实施计划.md) | 3期、38工作包、114子任务、9阶段Gate；F→I→P→RELEASE及原39包迁移映射 |
 | 工具专题 | [提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md) | 闭源授权依据、原创交互、独立tool应用、core复用、费用/资产及上游升级策略 |
 | 4 | [线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md) | 班级课次、讲义、资料审批、发放及原三样章规则 |
 | 参考 | [平台初步方案](./ZhiqiranXYZ平台初步方案.md) | 产品定位和方法论背景；详细规则以PRD为准 |
@@ -15,7 +15,7 @@
 
 线上自学不要求班级；必要学习顺序依据个人任务结果，个人进度与复测独立。线下按班级、课次及教师发放管理。未来线上训练营另行启用班级能力。
 
-工具扩展顺序为`L2-F09 → L2-F10 → L2-F11 → L2-F04`：先apps/tool公共能力、授权引擎适配、提示词工作坊，再接第二个资料问答工具。www只作普通导航；两工具均保留首版范围，原资料问答线上小课不变。L1-F01—F08受控DONE；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED回执保留，F09-01受控DONE、F09 IN_PROGRESS；当前下一项L2-F09-02（F）；01前置已满足，F04还须等待L2-F02。逐项前置和验收见[工具启动与验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
+工具扩展顺序为`L2-F09 → L2-F10 → L2-F11 → L2-F04`：先apps/tool公共能力、授权引擎适配、提示词工作坊，再接第二个资料问答工具。www只作普通导航；两工具均保留首版范围，原资料问答线上小课不变。L1-F01—F08受控DONE；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED回执保留，F09-01/02受控DONE、F09 IN_PROGRESS；当前下一项L2-F09-03（F）；02前置已满足，F04还须等待L2-F02。逐项前置和验收见[工具启动与验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
 
 平台PRD统领公共范围，线下教学需求规范只细化线下子范围。平台50项验收与原FDE 18项验收分别追踪，课堂子范围通过不能代替整个平台验收。
 
@@ -94,3 +94,9 @@ L1-G-F重新审查PASS / READY，仅针对源码039cd7331af6616e2c1eb9e374516474
 L2-F09-01已完成本地受控公共框架：tool Web/API、独立Worker、固定路由/本人资源鉴权、中央SSO协议与限定资源委托；www改普通链接，旧执行返回410。tool19测试/4文件、Web及Worker构建、7组HTTP/Chromium、www21测试及构建通过；真实云和模型调用均0。两工具准备中，不可实际优化/问答。F09包IN_PROGRESS，01 DONE、02/03 NOT_STARTED；下一L2-F09-02（持久运行/共享账本/正式端口）。L2-G-F/I/P/RELEASE及真实SSO、干净安装/Node22、core/镜像/CI/性能/教学仍NOT_RUN。 [本轮回执](./execution/tool/L2-F09-01/attempt-01/review.md) · [tool入口与命令](../apps/tool/README.md)。
 
 本轮源码28104f40990c48c9fb8f86d9adea7fb35530056b，回执verificationId=4ffa84fa-c81d-4a7c-b516-4d625acfa355；真实云凭据未加载，未推送/发布。根锁不改，tool采用独立固定锁并核对本机已装依赖；pnpm11离线元数据请求被防护拒绝，干净安装未完成，不关闭供应链检查。生产入口在02持久端口缺失时拒绝启动，不回退fixture。F09-03再交完整阶段runner。L1-G-F仍只绑定039cd733源码及原候选；L2变更不会重绑/覆盖旧回执，L1-I准备须使用已批准源码隔离核验，不能直接把当前HEAD当L1候选。
+
+## 2026-10-31 工具持久运行与共享账本受控验收
+
+L2-F09-02 DONE / PASS_F0902_CONTROLLED：tool注册/权益、持久runs/steps/events和委托已接正式事务，tool与教练复用同一xyz_ai_*权威执行域；两工具共用每日成功10/派发30，教练20/60及用户频率/排队/全局执行/费用预算分别保护。成功保存与结算原子完成，传输恢复/格式修复共用一次追加上限，dispatch与attempt分开；取消/超时/uncertain/撤权释放父预留但保留未知供应商席位/费用。55测试/5文件、Web/独立Worker构建、7组HTTP/Chromium、www21及6阶段实际独立进程/SIGKILL恢复通过，真实云/模型调用均0。F09包IN_PROGRESS，01/02 DONE，03 NOT_STARTED；下一L2-F09-03。 [回执](./execution/tool/L2-F09-02/attempt-01/review.md)。
+
+本轮源码5fcd9ac92b60f0234608554aac0a1c3e1e64bd12，verificationId=5d432768-49a2-443d-a33f-5939e7420ff5。先保存发送意图，确认发送与逻辑供应商用量另记；未知窗口保守占次数/席位/费用，不冒充0次或已确认发送。生产Web已组装显式PostgreSQL/TLS驱动，无自动DDL/种子/预算；生产Worker在F10适配器缺失时拒绝。PGlite本地真实事务不替代原生PG/RLS/角色/并发、真实SSO/身份投递、真实provider证据；Node22/干净安装/镜像/CI/core/性能/教学/外部发布仍NOT_RUN。根锁未改，旧回执/原94定义/49项未验清单与来源素材字节保留；L1-G-F仍只绑定039cd733及原候选，不重绑到L2 HEAD。

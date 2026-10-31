@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.27｜制定日期：2026-10-19｜修订日期：2026-10-31\
+> 文档版本：2.1.28｜制定日期：2026-10-19｜修订日期：2026-10-31\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool Web/API及独立Worker的01公共框架已建立\
-> 配套文件：[开发实施计划 v2.3.31](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09-01受控DONE、F09 IN_PROGRESS，下一L2-F09-02（F）建立持久运行/共享账本；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.32](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09-01/02受控DONE、F09 IN_PROGRESS，下一L2-F09-03（F）完善阶段runner/SSE/管理；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -144,7 +144,7 @@ flowchart LR
 
 工具清单的routeBase唯一且不得占用`/api`、`/internal`、`/manage`等保留路径；页面loader从清单绑定toolId，列表/详情/SSE/取消统一校验owner与expectedToolId。跨工具ID返回不存在/不可访问，面包屑、SSO回跳、结果链接和课程入口保持所属工具前缀。公共`/api/...`运行接口及共享Worker/账本继续复用，页面分组不拆出第二套执行服务。
 
-`apps/tool/src/features`组织各工具原创页面，`src/server/tools`注册显式工具适配器，`src/server/runs`负责持久运行，`src/server/prompts`负责资产/版本，`src/server/jobs`负责领取/恢复，`db/initialization`管理tool数据定义。L2-F09-01先建立独立check/test/build、fixture/凭据隔离及零云出站，F09-03补齐分阶段runner并回归前两项；Web/Worker镜像及部署清单在F09形成。01已建立src/server下SSO/access/delegation/worker和共享tool-contracts，以及最小verify-local入口；正式事务/领域子目录由02及后续任务实现，镜像/交付配置待03。详见[启动顺序与逐任务验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
+`apps/tool/src/features`组织各工具原创页面，`src/server/tools`注册显式工具适配器，`src/server/runs`负责持久运行，`src/server/prompts`负责资产/版本，`src/server/jobs`负责领取/恢复，`db/initialization`管理tool数据定义。L2-F09-01先建立独立check/test/build、fixture/凭据隔离及零云出站，F09-03补齐分阶段runner并回归前两项；Web/Worker镜像及部署清单在F09形成。01已建立src/server下SSO/access/delegation/worker和共享tool-contracts，以及最小verify-local入口；02已实现src/server/persistence/configured-persistence、db/forward及packages/ai-execution正式事务/SQL；剩余领域由后续任务实现，镜像/交付配置待03。详见[启动顺序与逐任务验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
 
 tool接入中央SSO、回跳白名单、Origin/CSRF与注销中继；不沿用www演示身份或可关闭鉴权开关。learn通过限定用户/操作/资源/有效期的可撤销委托调用tool，tool再次校验；浏览器只调用tool同源API，不转传长期token或信任浏览器userId。独立运行不需要课程、班级、目标；学习关联由F05/F08实现，关联失败通过run_id恢复，不重新派发模型。
 
@@ -988,3 +988,11 @@ L2-F09-01已完成本地受控公共框架：tool Web/API、独立Worker、固�
 本轮源码28104f40990c48c9fb8f86d9adea7fb35530056b，回执verificationId=4ffa84fa-c81d-4a7c-b516-4d625acfa355；真实云凭据未加载，未推送/发布。根锁不改，tool采用独立固定锁并核对本机已装依赖；pnpm11离线元数据请求被防护拒绝，干净安装未完成，不关闭供应链检查。生产入口在02持久端口缺失时拒绝启动，不回退fixture。F09-03再交完整阶段runner。L1-G-F仍只绑定039cd733源码及原候选；L2变更不会重绑/覆盖旧回执，L1-I准备须使用已批准源码隔离核验，不能直接把当前HEAD当L1候选。
 
 SSO固定中央session/logout/login协议，无正向身份缓存；浏览器写入要求当前会话、精确Origin及会话CSRF。委托仅本人、指定tool/kind/id/revision/operation/audience、60秒期限，内部读取无Cookie，每次读取/Worker执行和完成前复核现行授权。Web停止后独立Worker仍完成受限探针，非模型任务。www旧client/helper/API均无模型代理或mock执行回退。Node/框架与上游core兼容待验见[tool工具链](../apps/tool/toolchain.json)，不升级全仓。
+
+## 2026-10-31 L2-F09-02正式事务实现（2.1.28）
+
+L2-F09-02 DONE / PASS_F0902_CONTROLLED：tool注册/权益、持久runs/steps/events和委托已接正式事务，tool与教练复用同一xyz_ai_*权威执行域；两工具共用每日成功10/派发30，教练20/60及用户频率/排队/全局执行/费用预算分别保护。成功保存与结算原子完成，传输恢复/格式修复共用一次追加上限，dispatch与attempt分开；取消/超时/uncertain/撤权释放父预留但保留未知供应商席位/费用。55测试/5文件、Web/独立Worker构建、7组HTTP/Chromium、www21及6阶段实际独立进程/SIGKILL恢复通过，真实云/模型调用均0。F09包IN_PROGRESS，01/02 DONE，03 NOT_STARTED；下一L2-F09-03。 [回执](./execution/tool/L2-F09-02/attempt-01/review.md)。
+
+本轮源码5fcd9ac92b60f0234608554aac0a1c3e1e64bd12，verificationId=5d432768-49a2-443d-a33f-5939e7420ff5。先保存发送意图，确认发送与逻辑供应商用量另记；未知窗口保守占次数/席位/费用，不冒充0次或已确认发送。生产Web已组装显式PostgreSQL/TLS驱动，无自动DDL/种子/预算；生产Worker在F10适配器缺失时拒绝。PGlite本地真实事务不替代原生PG/RLS/角色/并发、真实SSO/身份投递、真实provider证据；Node22/干净安装/镜像/CI/core/性能/教学/外部发布仍NOT_RUN。根锁未改，旧回执/原94定义/49项未验清单与来源素材字节保留；L1-G-F仍只绑定039cd733及原候选，不重绑到L2 HEAD。
+
+实际SQL及端口见[tool持久边界](../apps/tool/db/README.md)和[共享执行域](../packages/ai-execution/README.md)。所有额度变更同连接事务/公共行锁；重领不重置两个120秒截止，provider/key/price/config冻结。provider+operation唯一，用量重复不重复记账；迟到对账不能存回迟到输出或恢复父成功。fixture schema/seed摘要不符拒绝，不能自动清库重建。

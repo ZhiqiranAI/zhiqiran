@@ -1,0 +1,1700 @@
+[
+  {
+    "id": "F0902-01",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "注册清单/稳定唯一路由、权益持久/过期/撤销",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-REGISTRY durable explicit registry, entitlement expiry/revocation and stable route conflicts fail closed",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-02",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "幂等键同输入并发复用/异输入拒绝、冻结配置",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-IDEMPOTENCY concurrent same input reuses one durable run and reservation; different input or operation rejects",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-03",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "当前SSO/CSRF/owner/expectedToolId及浏览器不可注入配置",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-OWNER API uses current SSO/Origin/CSRF and durable owner/tool runs; a browser cannot inject actor/snapshot",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-04",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "输出/父成功/一次成功结算同事务及故障回滚",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-ATOMIC output, parent success and exactly one success charge roll back together on commit-path fault",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-05",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "取消早于交付、父预留释放与迟到输出拒绝",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-CANCEL cancel before delivery releases parent quota but retains provider seat and cost; late output never revives it",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-06",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "成功保存后取消返回已完成不退成功次数",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-SUCCESS cancel after committed success returns completed and never refunds its charge",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-07",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "跨toolId每日10次成功",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-QUOTA ten successes are shared across toolId and repeated terminal replay never consumes again",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-08",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "跨toolId每日30次派发、不返还已发生尝试",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-DISPATCH thirty actual attempts including failed requests are shared across tools and never refunded",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-09",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "全局5个未知执行跨取消/租约仍占席位",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-GLOBAL five unresolved executions remain held across cancel, lease expiry and new tool requests",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-10",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "预算必填、未知成本不计0、结束与用量分别确认",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-BUDGET mandatory budget, conservative unknown cost and positive end evidence protect later admissions",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-11",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "发送意图后租约过期uncertain、不重排/重发",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-LEASE lease expiry with a send intent becomes durable uncertain, cannot requeue or reclaim, never frees provider capacity",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-12",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "领取构建/owner/epoch与恢复原截止/旧Worker拒绝",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-FENCE safe pre-send lease recovery increments epoch without extending execution deadline and rejects old workers/builds",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-13",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "排队/执行120秒期限、不靠重领延长",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-DEADLINES queue timeout and execution timeout are fixed and retain outstanding seats/cost",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-14",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "已知未受理的安全传输恢复复用dispatch/key且新增attempt",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-RETRY confirmed temporary nonacceptance resumes same logical dispatch/provider key with one new attempt",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-15",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "供应商同键保证下安全恢复、不提前释放原席位/预算",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-IDEMPOTENT-PROVIDER guaranteed safe transport resume holds original seat/cost and settles logical usage once",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-16",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "结构修复新dispatch绑定原摘要且共享一次追加上限",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-REPAIR structure repair is a new dispatch bound to original output digest and shares the one retry budget",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-17",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "未知/截断/永久失败不自动修复或重发",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-UNSAFE unknown, truncated and non-temporary failure cannot trigger automatic retry or repair",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-18",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "A/B串行、最多3attempt及一次父成功、A不重做",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-AB A/B are serial, share one success and max three attempts; successful A is never rerun",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-19",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "A/B部分成果/实际成本保留、不收父成功额度",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-PARTIAL partial comparison preserves A and its cost, releases parent success, never repairs QA or comparison",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-20",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "每用户各类1个活动父请求与跨工具每分钟6次",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-RATE all tool IDs share per-minute rate and one active category; admission never leaks partial ledger",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-21",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "全局100排队边界",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-QUEUE 100 queued requests across users is a hard atomic global boundary",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-22",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "Asia/Shanghai日界，旧执行席位不随日界释放",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-23",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "撤权原子退役活动父请求、重批不复活、删除读拒绝",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-REVOKE current entitlement/deletion blocks the next Worker step and owner query while known cost can still reconcile",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-24",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "每个持久attempt平台调用传输一次、停止预检0发送",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-SEND platform invokes injected transport once per persisted attempt, stopped preflight sends nothing",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-25",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "正式PostgreSQL/TLS工厂先验fixture与危险配置拒绝",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-PRODUCTION PostgreSQL driver factory rejects fixture and insecure configuration before any transport; schema has no automatic DDL",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-26",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "教练共同权威表/独立20成功/用户合计2活动父请求",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-SHARED coach contract consumer uses the same tables/global seats with independent 20/60 category allowances",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-27",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "评测政策独立且不能绕过全局席位/浏览器不能选择",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-EVALUATION explicit evaluation policy is separate, cannot be selected by browser input or bypass global held seats",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-28",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "丢失COMMIT回执后按原键/ID查询，不新执行或重复结算",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-COMMIT-UNKNOWN lost commit acknowledgement replays by key and queries completed outcome without new attempt",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-29",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "实际费用超预留仍完整记账并阻断后续支出",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-OVERRUN actual cost above conservative reserve is preserved and blocks later spending, never clamped to quota",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-30",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "重复用量/冲突回执与结束证据不可倒退",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-RECEIPT conflicting duplicate provider receipts cannot change cost or reopen an ended operation",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-31",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "证明尚未调用传输的意图才可释放，不假称发送",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-PREFLIGHT durable intent explicitly abandoned before invoking transport releases only its proven unused reservation",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-32",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "教练60派发与工具30各自共享同一权威执行域",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty in the same authority",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-33",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "追加调用重验预算/期限且失败不消费新增attempt",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-RETRY-GUARDS retry rechecks cost budget and parent deadline before consuming an additional attempt",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-34",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "运行中Worker停止不交付迟到有效结果",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-ABORT worker stop during transport cannot publish a late valid result or success charge",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-35",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "JSONB委托结构等值、重建后读取/持久注销撤销",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-GRANTS JSONB key order cannot invalidate an exact persistent delegate and logout issuer revocation survives store reconstruction",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-36",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "续租保持epoch和原截止并拒绝非当前Worker",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+        "test": "F0902-HEARTBEAT renewal preserves epoch/deadline and allows only the current Worker to finish",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-37",
+    "source": "实施计划 L2-F09-02 / 第3.2节；工具独立设计第5—7节",
+    "definition": "01框架/SSO/路由/DTO/零出站/独立探针/UI当前回归",
+    "scope": "current controlled F slice only",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "vitest.json",
+    "tests": [
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-REGISTRY fixed routes reject duplicates, reserved/encoded/nested paths and invalid sections",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-LIVE revocation, deletion, expiry and storage outage affect the next request without positive auth/data fallback",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-DTO list-port violations fail closed and public catalog excludes private definition fields",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-CSRF protected writes require current central session, exact Origin and session token before mutation",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-RETURN safe login return belongs to registered tool nesting; reserved paths/traversal/origin attacks never redirect",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-DELEGATE exact actor/owner/tool/resource/version/audience/operation, bounded expiry and live revocation are rechecked",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-LOGOUT central logout preserves cookie semantics and revokes issued delegates; old browser and delegated replay deny",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-DTO exact resource IDs and allowlisted fields prevent a faulty provider from returning another record or private metadata",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+        "test": "F0901-SSO malformed current identity cannot become a demo or administrator session",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+        "test": "F0901-EGRESS actual sockets, DNS, UDP and fetch refuse before any remote connection",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+        "test": "F0901-ENV launcher overwrites inherited NODE_OPTIONS and only forwards allowlisted noncredential variables",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+        "test": "F0901-MODE production startup rejects fixture and missing durable ports before any app or Worker transport import",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+        "test": "F0901-WORKER independent contract worker carries no cookie and completes only a current exact delegated probe",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+        "test": "F0901-WORKER expired/revoked/foreign owner or tool refuses before execution and late revocation refuses completion",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+        "test": "F0901-WORKER shutdown stops new claims; callback errors and any model dispatch never report a probe success",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+        "test": "F0901-UI unimplemented execution is explicit, native links stay nested, resource text cannot become HTML",
+        "status": "passed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+        "test": "F0901-UI pagehide and cross-window logout retire old private data; untrusted origins cannot inject a role or read",
+        "status": "passed"
+      }
+    ],
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "0c3ec0365d4157ecc62be36e698ae9f36feae24c80a8ab0617eb7197566eb751"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "53c3c00f92a4045e901f1eb697692a4d661c360aa500659f2de8a8b78a6ecdad"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+        "sha256": "36e472c5cdee5e4280187e516cd59d502d3be86e8a10422f39c8f73026b716be"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+        "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+      }
+    ]
+  },
+  {
+    "id": "F0902-38",
+    "definition": "实际独立进程创建/Worker执行/重启同键查询/SIGKILL/uncertain/明确结束后回收；无自动重发",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "verificationId": "5d432768-49a2-443d-a33f-5939e7420ff5",
+    "sourceCommit": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+    "report": "process/receipt.json",
+    "phases": [
+      "create",
+      "complete",
+      "inspect",
+      "crash",
+      "recover",
+      "reconcile"
+    ],
+    "scope": "actual local DB/processes with synthetic provider only"
+  }
+]

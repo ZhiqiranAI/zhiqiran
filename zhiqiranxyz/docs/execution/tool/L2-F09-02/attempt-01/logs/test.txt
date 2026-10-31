@@ -1,0 +1,1 @@
+JSON report written to /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-10-31T07-57-12.922Z-5d432768-49a2-443d-a33f-5939e7420ff5/vitest.json

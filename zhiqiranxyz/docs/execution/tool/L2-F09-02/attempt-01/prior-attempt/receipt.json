@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "task": "L2-F09-02",
+  "scope": "tool-durable-transactions-and-shared-execution-only",
+  "verificationId": "9e652d75-8d6e-4cf2-930c-5215e06a2a40",
+  "sha": "93b43f3e2e88b363a5e629078295e9507e20549a",
+  "dirty": true,
+  "result": "FAIL",
+  "sourceDigest": "777a406c25360847ab0eb16c665a66b81b830d5d165dec979ca9ffe82804aaca",
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.12.0",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-10-31T07-45-11.380Z-9e652d75-8d6e-4cf2-930c-5215e06a2a40/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 1,
+      "signal": null
+    }
+  ],
+  "testCount": 53,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "F09-03 stage runner/administration/SSE",
+    "F10/F11 core and optimizer execution",
+    "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release"
+  ],
+  "nextTask": "L2-F09-03",
+  "failure": "COMMAND_FAILED:http"
+}
