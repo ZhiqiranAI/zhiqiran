@@ -1,0 +1,18 @@
+{
+  "result": "PASS_METADATA_AND_PRESERVATION_ONLY",
+  "checks": 3823,
+  "sha": "85ce60e8ee9f71b882386c7904268b7aa28f8b19",
+  "verificationIds": [
+    "5c40cab8-0598-4459-b839-fb146ee94021",
+    "867fb606-df4f-4e45-83f0-b32a4b5120c0"
+  ],
+  "testsEach": 518,
+  "taskAssertions": 38,
+  "packageAssertions": 94,
+  "packageComplete": true,
+  "preservedFiles": 1947,
+  "changedFiles": 123,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F03-01"
+}

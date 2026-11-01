@@ -1,0 +1,107 @@
+[
+  {
+    "body": "{\"action\":\"save\",\"expectedSessionRevision\":0,\"requestId\":\"552a52ce-0f13-437e-b419-520ad56132a2\",\"lessonId\":\"study.text\",\"expectedRevision\":0,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":\"study.text.body\",\"positionMs\":null,\"draft\":\"设备A账号首版\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "save",
+      "expectedSessionRevision": 0,
+      "requestId": "552a52ce-0f13-437e-b419-520ad56132a2",
+      "lessonId": "study.text",
+      "expectedRevision": 0,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": "study.text.body",
+      "positionMs": null,
+      "draft": "设备A账号首版",
+      "preparation": "not_started"
+    }
+  },
+  {
+    "body": "{\"action\":\"pause\",\"expectedSessionRevision\":0,\"requestId\":\"059dc559-b7bb-4767-814d-4d8306125981\",\"lessonId\":\"study.text\",\"expectedRevision\":2,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":null,\"positionMs\":null,\"draft\":\"设备B冲突前原始填写\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "pause",
+      "expectedSessionRevision": 0,
+      "requestId": "059dc559-b7bb-4767-814d-4d8306125981",
+      "lessonId": "study.text",
+      "expectedRevision": 2,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": null,
+      "positionMs": null,
+      "draft": "设备B冲突前原始填写",
+      "preparation": "not_started"
+    }
+  },
+  {
+    "body": "{\"action\":\"save\",\"expectedSessionRevision\":0,\"requestId\":\"1cebb012-f0bb-4289-8993-948c63107c17\",\"lessonId\":\"study.text\",\"expectedRevision\":3,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":\"study.text.body\",\"positionMs\":null,\"draft\":\"旧设备不得覆盖\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "save",
+      "expectedSessionRevision": 0,
+      "requestId": "1cebb012-f0bb-4289-8993-948c63107c17",
+      "lessonId": "study.text",
+      "expectedRevision": 3,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": "study.text.body",
+      "positionMs": null,
+      "draft": "旧设备不得覆盖",
+      "preparation": "not_started"
+    }
+  },
+  {
+    "body": "{\"action\":\"save\",\"expectedSessionRevision\":2,\"requestId\":\"7189c509-b1a4-4333-8237-f783dd7d1a83\",\"lessonId\":\"study.text\",\"expectedRevision\":3,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":null,\"positionMs\":null,\"draft\":\"已经提交但响应丢失\\n<private>原文</private>\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "save",
+      "expectedSessionRevision": 2,
+      "requestId": "7189c509-b1a4-4333-8237-f783dd7d1a83",
+      "lessonId": "study.text",
+      "expectedRevision": 3,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": null,
+      "positionMs": null,
+      "draft": "已经提交但响应丢失\n<private>原文</private>",
+      "preparation": "not_started"
+    }
+  },
+  {
+    "body": "{\"action\":\"save\",\"expectedSessionRevision\":2,\"requestId\":\"9a71f0b1-3fe6-4aa6-b5d8-7ad0b3f7ddb7\",\"lessonId\":\"study.text\",\"expectedRevision\":4,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":null,\"positionMs\":null,\"draft\":\"未到达服务器的填写，恢复后仍保留\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "save",
+      "expectedSessionRevision": 2,
+      "requestId": "9a71f0b1-3fe6-4aa6-b5d8-7ad0b3f7ddb7",
+      "lessonId": "study.text",
+      "expectedRevision": 4,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": null,
+      "positionMs": null,
+      "draft": "未到达服务器的填写，恢复后仍保留",
+      "preparation": "not_started"
+    }
+  },
+  {
+    "body": "{\"action\":\"save\",\"expectedSessionRevision\":2,\"requestId\":\"9a71f0b1-3fe6-4aa6-b5d8-7ad0b3f7ddb7\",\"lessonId\":\"study.text\",\"expectedRevision\":4,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":null,\"positionMs\":null,\"draft\":\"未到达服务器的填写，恢复后仍保留\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "save",
+      "expectedSessionRevision": 2,
+      "requestId": "9a71f0b1-3fe6-4aa6-b5d8-7ad0b3f7ddb7",
+      "lessonId": "study.text",
+      "expectedRevision": 4,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": null,
+      "positionMs": null,
+      "draft": "未到达服务器的填写，恢复后仍保留",
+      "preparation": "not_started"
+    }
+  },
+  {
+    "body": "{\"action\":\"pause\",\"expectedSessionRevision\":2,\"requestId\":\"4556de41-bf1d-4cf3-a512-9843ed73608c\",\"lessonId\":\"study.text\",\"expectedRevision\":5,\"fingerprint\":\"712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597\",\"readingBlockId\":null,\"positionMs\":null,\"draft\":\"未到达服务器的填写，恢复后仍保留\",\"preparation\":\"not_started\"}",
+    "payload": {
+      "action": "pause",
+      "expectedSessionRevision": 2,
+      "requestId": "4556de41-bf1d-4cf3-a512-9843ed73608c",
+      "lessonId": "study.text",
+      "expectedRevision": 5,
+      "fingerprint": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597",
+      "readingBlockId": null,
+      "positionMs": null,
+      "draft": "未到达服务器的填写，恢复后仍保留",
+      "preparation": "not_started"
+    }
+  }
+]

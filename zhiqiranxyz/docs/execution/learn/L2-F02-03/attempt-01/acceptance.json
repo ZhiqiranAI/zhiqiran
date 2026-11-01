@@ -1,0 +1,32 @@
+{
+  "task": "L2-F02-03",
+  "stage": "F",
+  "package": "L2-F02",
+  "packageComplete": true,
+  "sha": "85ce60e8ee9f71b882386c7904268b7aa28f8b19",
+  "verificationId": "5c40cab8-0598-4459-b839-fb146ee94021",
+  "fullVerificationId": "867fb606-df4f-4e45-83f0-b32a4b5120c0",
+  "sourceDigest": "8adb481f740793659aa75dc82bb89ea3105e8f78da79b36d1684d08ea01974f9",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F03-01",
+  "owner": "Codex implementation BE/FE",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "sourceClauses": [
+    "plan L2-F02-03",
+    "complete L2-F02-01/02/03 applicable assertion union"
+  ],
+  "actual": "Subtask and full F02 each 518tests/60files,10commands exit0;38subtask/94package assertions;6browser flows. Controlled independent client conflicts preserve drafts,explicit adoption converges;real video pauses,old generation denied;committed response loss uses read-only query after tab reload,no repeat POST;pre-dispatch loss restores exact serialized retry once;real server/PGlite restart and fresh session retain paused originals.",
+  "recoveryBoundary": "24h bounded tab-only sessionStorage,authorized read before explicit recovery,no automatic submission;closed tab,quota/disabled storage/device loss not guaranteed,no sync latency claim",
+  "developmentFailures": "Initial local launch paths,missing temporary cached SDK/type/debug dependency and strict typing repaired without network/lock changes;raw development logs retained. Final source-bound runs have no skips.",
+  "notRun": [
+    "F03 real submission/evaluation/mentor queue,L3coaching and observed ability",
+    "Native PG concurrency/retry/real SSO/roles/multi-instance/independent recovery",
+    "CI clean install/target containers/device matrix/performance/sync latency/teaching/independent human QA",
+    "L2-G-F/other real Gates/I/P/RELEASE and external publication"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "date": "2026-11-02T07:51:01.065229+08:00"
+}

@@ -1,0 +1,22 @@
+{
+  "node": "v24.22.1",
+  "mode": "fixture",
+  "credentialSourcesLoaded": false,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "externalBrowserRequests": 0,
+  "dependencyChanges": false,
+  "offlineTemporarySDKRestored": {
+    "credentials": "2.4.5",
+    "aliOss": "6.23.0",
+    "aliOssTypes": "6.23.3",
+    "network": false,
+    "repositoryLocksChanged": false
+  },
+  "nativePostgres": "NOT_RUN",
+  "cleanInstall": "NOT_RUN",
+  "targetContainer": "NOT_RUN",
+  "synchronizationLatency": "NOT_RUN",
+  "actualF03Workflow": "NOT_RUN",
+  "browserRecovery": "24h per-tab sessionStorage after current owner authorization; no cross-device unsynced draft guarantee"
+}

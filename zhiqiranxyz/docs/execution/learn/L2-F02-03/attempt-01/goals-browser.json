@@ -1,0 +1,20 @@
+{
+  "task": "L2-F02-01",
+  "verificationId": "5c40cab8-0598-4459-b839-fb146ee94021",
+  "result": "PASS_L20201_MANUAL_GOALS_BROWSER",
+  "checks": [
+    "actual independent tool user creates minimal manual goal with unknown capacity and no course enrollment class session or baseline",
+    "real post committed then response dropped; UI keeps draft and confirms identical request; one immutable original with exact raw text unknown elapsed manual attestation and no HTML execution",
+    "other owner cannot read or append; unable baseline saves empty work and unknown time without writing any task outcome or prerequisite passing",
+    "manual goal fields can be progressively completed; immutable original and goal snapshot survive target edits and actual server/PGlite directory restart",
+    "course association requires explicit separate claim; actual admin revoke denies course rights while personal goal and original baselines remain editable without replacement enrollment",
+    "owner account export contains original work and provenance;1366/390 actual layout has no overflow and private goal/baseline text is not stored in localStorage",
+    "current central session revoke clears private rendered drafts and original text; all writes remain manual self-report and no model/cloud/external call occurs"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "scope": "Manual goal/time/raw baseline only; self-reported origin not forensic proof; F02 account playback/draft continuation and F03 evaluation NOT_RUN"
+}
