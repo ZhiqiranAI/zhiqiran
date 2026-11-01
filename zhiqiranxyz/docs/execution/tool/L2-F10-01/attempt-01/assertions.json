@@ -1,0 +1,794 @@
+[
+  {
+    "assertionId": "F0903-QUERY",
+    "testName": "F0903-QUERY store reconstruction and repeated GET preserve original ID, outputs and attempt counts without executing",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RESUME",
+    "testName": "F0903-RESUME SSE uses contiguous persistent sequence and Last-Event-ID, reconnecting never re-dispatches",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-CURSOR",
+    "testName": "F0903-CURSOR malformed, future and gapped event cursors fail closed and event DTO never returns arbitrary payload",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-STREAM-REVOKE",
+    "testName": "F0903-STREAM-REVOKE before first pull and between pulls current entitlement or SSO revocation emits no private content",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-DISCONNECT",
+    "testName": "F0903-DISCONNECT canceling or aborting an SSE connection does not cancel, replay or charge its parent",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-MANAGEMENT",
+    "testName": "F0903-MANAGEMENT publisher duties are independent of global admin and browser actor/config injection is refused",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-PUBLISH",
+    "testName": "F0903-PUBLISH default adapter readiness fails closed; CAS publishing and order changes are audited atomically",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-DISABLE",
+    "testName": "F0903-DISABLE disable retires jobs and old streams but retains unknown supplier seats; republish does not revive them",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-EXTEND",
+    "testName": "F0903-EXTEND a synthetic third tool publishes, routes, runs and settles through the unchanged common ledger",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-EMPTY",
+    "testName": "F0903-EMPTY catalog can be empty after all tools are unpublished and direct pages remain inaccessible",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-DELETE",
+    "testName": "F0903-DELETE deleting a run invalidates read/delegate/SSE and retires its parent without freeing unresolved capacity",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RESTORE",
+    "testName": "F0903-RESTORE restore is revision-bound within 30 days and never revives grants, streams, jobs or old source edges",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-SOURCES",
+    "testName": "F0903-SOURCES source deletion blocks bound runs/transitive records and current resource generation protects model ingress",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-CONTRACT",
+    "testName": "F0903-CONTRACT lifecycle metadata refuses foreign ownership, cross-tool sources, cycles and real asset fabrication",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-PURGE",
+    "testName": "F0903-PURGE physical payload purge requires retention expiry and authoritative reference clearance, preserves cost and tombstones",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-ATOMIC",
+    "testName": "F0903-ATOMIC management and deletion rollback on fault with no partial audit, retirement or policy changes",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-FORWARD",
+    "testName": "F0903-FORWARD additive lifecycle indexing preserves existing deleted runs and never resets an unknown restore window",
+    "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-HISTORY",
+    "testName": "F1001-HISTORY complete offline bundle restores the pinned upstream history and core tree",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-PATCHES",
+    "testName": "F1001-PATCHES exact ordered patches restore the server entry without changing upstream core implementation or lock",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-NODE",
+    "testName": "F1001-NODE tool build and runtime pin 24.22.1 while learn and shared package inputs retain their prior declarations",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-INTEGRITY",
+    "testName": "F1001-INTEGRITY compressed artifact, expanded code and third-party notices reject tampering",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-LOAD",
+    "testName": "F1001-LOAD frozen server core loads real PromptService and templates with independent storage and no provider invocation",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-ENV",
+    "testName": "F1001-ENV server entry avoids model env discovery and rejects browser access before returning a loaded module",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-INPUTS",
+    "testName": "F1001-INPUTS changed source bytes are refused and build children inherit no credentials or external transport",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F1001-ADMISSION",
+    "testName": "F1001-ADMISSION only F10-01 is registered and requires source-bound complete F09 evidence",
+    "file": "zhiqiranxyz/apps/tool/tests/engine-build.test.ts",
+    "status": "passed",
+    "task": "L2-F10-01",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-REGISTRY",
+    "testName": "F0901-REGISTRY fixed routes reject duplicates, reserved/encoded/nested paths and invalid sections",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-OWNER",
+    "testName": "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-LIVE",
+    "testName": "F0901-LIVE revocation, deletion, expiry and storage outage affect the next request without positive auth/data fallback",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-DTO",
+    "testName": "F0901-DTO list-port violations fail closed and public catalog excludes private definition fields",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-CSRF",
+    "testName": "F0901-CSRF protected writes require current central session, exact Origin and session token before mutation",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-RETURN",
+    "testName": "F0901-RETURN safe login return belongs to registered tool nesting; reserved paths/traversal/origin attacks never redirect",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-DELEGATE",
+    "testName": "F0901-DELEGATE exact actor/owner/tool/resource/version/audience/operation, bounded expiry and live revocation are rechecked",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-LOGOUT",
+    "testName": "F0901-LOGOUT central logout preserves cookie semantics and revokes issued delegates; old browser and delegated replay deny",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-REAL",
+    "testName": "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-DTO",
+    "testName": "F0901-DTO exact resource IDs and allowlisted fields prevent a faulty provider from returning another record or private metadata",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-SSO",
+    "testName": "F0901-SSO malformed current identity cannot become a demo or administrator session",
+    "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-EGRESS",
+    "testName": "F0901-EGRESS actual sockets, DNS, UDP and fetch refuse before any remote connection",
+    "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-ENV",
+    "testName": "F0901-ENV launcher overwrites inherited NODE_OPTIONS and only forwards allowlisted noncredential variables",
+    "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-MODE",
+    "testName": "F0901-MODE production startup rejects fixture and missing durable ports before any app or Worker transport import",
+    "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-REGISTRY",
+    "testName": "F0902-REGISTRY durable explicit registry, entitlement expiry/revocation and stable route conflicts fail closed",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-IDEMPOTENCY",
+    "testName": "F0902-IDEMPOTENCY concurrent same input reuses one durable run and reservation; different input or operation rejects",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-OWNER",
+    "testName": "F0902-OWNER API uses current SSO/Origin/CSRF and durable owner/tool runs; a browser cannot inject actor/snapshot",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-ATOMIC",
+    "testName": "F0902-ATOMIC output, parent success and exactly one success charge roll back together on commit-path fault",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-CANCEL",
+    "testName": "F0902-CANCEL cancel before delivery releases parent quota but retains provider seat and cost; late output never revives it",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-SUCCESS",
+    "testName": "F0902-SUCCESS cancel after committed success returns completed and never refunds its charge",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-QUOTA",
+    "testName": "F0902-QUOTA ten successes are shared across toolId and repeated terminal replay never consumes again",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-DISPATCH",
+    "testName": "F0902-DISPATCH thirty actual attempts including failed requests are shared across tools and never refunded",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-GLOBAL",
+    "testName": "F0902-GLOBAL five unresolved executions remain held across cancel, lease expiry and new tool requests",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-BUDGET",
+    "testName": "F0902-BUDGET mandatory budget, conservative unknown cost and positive end evidence protect later admissions",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-LEASE",
+    "testName": "F0902-LEASE lease expiry with a send intent becomes durable uncertain, cannot requeue or reclaim, never frees provider capacity",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-FENCE",
+    "testName": "F0902-FENCE safe pre-send lease recovery increments epoch without extending execution deadline and rejects old workers/builds",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-DEADLINES",
+    "testName": "F0902-DEADLINES queue timeout and execution timeout are fixed and retain outstanding seats/cost",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-RETRY",
+    "testName": "F0902-RETRY confirmed temporary nonacceptance resumes same logical dispatch/provider key with one new attempt",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-IDEMPOTENT-PROVIDER",
+    "testName": "F0902-IDEMPOTENT-PROVIDER guaranteed safe transport resume holds original seat/cost and settles logical usage once",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-REPAIR",
+    "testName": "F0902-REPAIR structure repair is a new dispatch bound to original output digest and shares the one retry budget",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-UNSAFE",
+    "testName": "F0902-UNSAFE unknown, truncated and non-temporary failure cannot trigger automatic retry or repair",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-AB",
+    "testName": "F0902-AB A/B are serial, share one success and max three attempts; successful A is never rerun",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-PARTIAL",
+    "testName": "F0902-PARTIAL partial comparison preserves A and its cost, releases parent success, never repairs QA or comparison",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-RATE",
+    "testName": "F0902-RATE all tool IDs share per-minute rate and one active category; admission never leaks partial ledger",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-QUEUE",
+    "testName": "F0902-QUEUE 100 queued requests across users is a hard atomic global boundary",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-DAY",
+    "testName": "F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-REVOKE",
+    "testName": "F0902-REVOKE current entitlement/deletion blocks the next Worker step and owner query while known cost can still reconcile",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-SEND",
+    "testName": "F0902-SEND platform invokes injected transport once per persisted attempt, stopped preflight sends nothing",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-PRODUCTION",
+    "testName": "F0902-PRODUCTION PostgreSQL driver factory rejects fixture and insecure configuration before any transport; schema has no automatic DDL",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-SHARED",
+    "testName": "F0902-SHARED coach contract consumer uses the same tables/global seats with independent 20/60 category allowances",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-EVALUATION",
+    "testName": "F0902-EVALUATION explicit evaluation policy is separate, cannot be selected by browser input or bypass global held seats",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-COMMIT-UNKNOWN",
+    "testName": "F0902-COMMIT-UNKNOWN lost commit acknowledgement replays by key and queries completed outcome without new attempt",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-OVERRUN",
+    "testName": "F0902-OVERRUN actual cost above conservative reserve is preserved and blocks later spending, never clamped to quota",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-RECEIPT",
+    "testName": "F0902-RECEIPT conflicting duplicate provider receipts cannot change cost or reopen an ended operation",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-PREFLIGHT",
+    "testName": "F0902-PREFLIGHT durable intent explicitly abandoned before invoking transport releases only its proven unused reservation",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-COACH-ATTEMPTS",
+    "testName": "F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty in the same authority",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-RETRY-GUARDS",
+    "testName": "F0902-RETRY-GUARDS retry rechecks cost budget and parent deadline before consuming an additional attempt",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-ABORT",
+    "testName": "F0902-ABORT worker stop during transport cannot publish a late valid result or success charge",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-GRANTS",
+    "testName": "F0902-GRANTS JSONB key order cannot invalidate an exact persistent delegate and logout issuer revocation survives store reconstruction",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0902-HEARTBEAT",
+    "testName": "F0902-HEARTBEAT renewal preserves epoch/deadline and allows only the current Worker to finish",
+    "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RUNNER-SELECT",
+    "testName": "F0903-RUNNER-SELECT registered package and subtasks reject unknown IDs, stage mismatch, duplicate flags and release",
+    "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RUNNER-MODE",
+    "testName": "F0903-RUNNER-MODE fixture/real and production environment mixing is rejected before provider or credential loading",
+    "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RUNNER-COLLECTION",
+    "testName": "F0903-RUNNER-COLLECTION empty, skipped, failed, omitted, duplicate and wrong-phase collections cannot become PASS",
+    "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RUNNER-ADMISSION",
+    "testName": "F0903-RUNNER-ADMISSION exact candidate, gates, trusted artifact, real tests and authorization are separately required",
+    "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RUNNER-PREDECESSORS",
+    "testName": "F0903-RUNNER-PREDECESSORS historical source-bound receipts admit only their declared F prerequisites",
+    "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-RUNNER-CLI",
+    "testName": "F0903-RUNNER-CLI actual entrypoints reject malformed or unadmitted execution without running commands or external calls",
+    "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-WORKER",
+    "testName": "F0901-WORKER independent contract worker carries no cookie and completes only a current exact delegated probe",
+    "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-WORKER",
+    "testName": "F0901-WORKER expired/revoked/foreign owner or tool refuses before execution and late revocation refuses completion",
+    "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-WORKER",
+    "testName": "F0901-WORKER shutdown stops new claims; callback errors and any model dispatch never report a probe success",
+    "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-UI-QUERY",
+    "testName": "F0903-UI-QUERY completed output survives terminal notification, reconnect only GETs original run and replays no model request",
+    "file": "zhiqiranxyz/apps/tool/tests/ui/run-panel.test.tsx",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0903-UI-REVOKE",
+    "testName": "F0903-UI-REVOKE stream access change or failed current query masks previous output and retires the surrounding private view",
+    "file": "zhiqiranxyz/apps/tool/tests/ui/run-panel.test.tsx",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-UI",
+    "testName": "F0901-UI unimplemented execution is explicit, native links stay nested, resource text cannot become HTML",
+    "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  },
+  {
+    "assertionId": "F0901-UI",
+    "testName": "F0901-UI pagehide and cross-window logout retire old private data; untrusted origins cannot inject a role or read",
+    "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+    "status": "passed",
+    "task": "F09_REGRESSION",
+    "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+    "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0"
+  }
+]

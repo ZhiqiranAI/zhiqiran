@@ -71,3 +71,10 @@ L2-F09-02 DONE / PASS_F0902_CONTROLLED：tool注册/权益、持久runs/steps/ev
 L2-F09-03及F09整包 DONE / PASS_F_CONTROLLED：分阶段runner与精确任务/前置/模式/非空断言门禁已建立；本轮回归01/02并完成持久查询、SSE序号续订/断开不重发、独立职责目录发布/排序/停用、第三合成工具与生命周期公共契约。80测试/8文件（01/02/03各19/36/25）、www21、Web/独立Worker构建、原7+新增7组HTTP/Chromium、6阶段进程恢复及交付静态检查通过；真实云/模型调用均0。F09三个子任务与包级验收完成，当前9包/27子任务DONE，下一L2-F10-01仅F准入READY。 [本轮证据](./docs/execution/tool/L2-F09-03/attempt-01/review.md) · [runner命令](./apps/tool/verification.md)。
 
 本轮源码b7f48ced589c996ac91e8372e2bb82a91c4cb46f，verificationId=9cc0ac98-2304-4c3c-b2f2-479583f121e4；局部F09候选SHA256=86bb580235317457828ca62208294fe411bb12fdf5c1328e9504aacf18d25b2f，仅F09_COMMON_PACKAGE_ONLY。所有可执行输入与已提交SHA相符才冻结；未提交开发回执保留原范围。I/P实际测试和授权未注册，入口在加载真实配置/任意准入文件前拒绝；纯政策单元测试不算真实I/P。工具实际引擎/资产/问答、跨域引用权威、原生PG/多实例/SSO/provider/干净安装/Node兼容/镜像/CI/时限/质量/教学与外部发布仍NOT_RUN。生产未就绪适配器不能发布；清理缺外部引用确认时拒绝。L2-G-F及其余I/P/RELEASE均NOT_RUN，L1-G-F继续仅绑定039cd733及原候选；原94定义、49项未验、旧回执及素材字节保留，不重绑到L2源码。
+
+
+## 当前：L2-F10-01固定core构建
+
+L2-F10-01 DONE / PASS_F1001_CONTROLLED：保留66 refs/1,022提交的本地上游bundle，固定01170aaa/core tree/原始锁/两份最小补丁；Node24.22.1、pnpm10.6.1下正式core和server入口ESM/CJS/DTS构建及固定产物重建/加载通过。88测试/9文件（原80+新增8）、tool Web/独立Worker构建与交付静态检查通过；真实云/模型调用0。tool构建/运行固定24.22.1，learn及共享包/根锁/tool锁不变；本机nvm按追加要求升级并设默认。F10 IN_PROGRESS，01 DONE、02/03 NOT_STARTED，共9包/28子任务DONE，下一L2-F10-02（仅F）。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/模型质量/性能/教学/发布均NOT_RUN。 [验收证据](./docs/execution/tool/L2-F10-01/attempt-01/review.md)。
+
+使用 `nvm use 24.22.1` 后执行 `node apps/tool/scripts/verify.mjs F --task L2-F10-01`。固定来源、补丁与离线恢复见[适配包](./packages/prompt-optimizer-adapter/README.md)。F10整包/02/03未完成；不据本项开放工具或实际模型调用。

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "upstreamUrl": "https://github.com/linshenkx/prompt-optimizer.git",
+  "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+  "upstreamVersion": "2.13.0",
+  "corePrivate": true,
+  "coreTree": "8e6ec15e9f6fa15ce879440f327aba42489e76f9",
+  "commitCount": 1022,
+  "bundleSha256": "44b481eb394f7e5c6d281000bbd567ca36df3239993745ba4c70df274e414be9",
+  "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+  "upstreamNode": "^24.22.1",
+  "node": "24.22.1",
+  "pnpm": "10.6.1",
+  "pnpmTarSha256": "81204845a396962a9c4b49cc2d6cafbb49a758652d3c243f2128cbc638084fe2",
+  "pnpmTarIntegrity": "sha512-QO4Jr0B/qfu1+/uOHLQPu3TArww+EOkiTXtTx2WFKGFbLJJFDnTPrZHjotyv485AUNgL2nHXV3VtLOK2YhPpow==",
+  "serverEntrySha256": "423f80d303c40f2d84856c55fe3f320b108deb3b315665ab599d8cd3277b01e6",
+  "patches": [
+    {
+      "file": "patches/0001-core-only-workspace.patch",
+      "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+      "purpose": "Limit build workspace to core; preserve upstream lock"
+    },
+    {
+      "file": "patches/0002-server-entry.patch",
+      "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+      "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+    }
+  ],
+  "authorization": {
+    "status": "USER_CONFIRMED_CURRENT_AND_FUTURE_CLOSED_SOURCE_REUSE",
+    "basis": "docs/ZhiqiranXYZ提示词工作坊与工具应用设计.md §1/§8; user decision recorded 2026-10-29",
+    "thirdPartyLicenses": "Independent; retained, no blanket relicense"
+  },
+  "publication": "INTERNAL_LOCAL_ONLY; no public npm, remote push or release"
+}

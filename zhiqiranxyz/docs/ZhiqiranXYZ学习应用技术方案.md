@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.29｜制定日期：2026-10-19｜修订日期：2026-11-01\
+> 文档版本：2.1.30｜制定日期：2026-10-19｜修订日期：2026-11-01\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool Web/API及独立Worker的01公共框架已建立\
-> 配套文件：[开发实施计划 v2.3.33](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09整包受控DONE，共9包/27子任务DONE，下一L2-F10-01（F）固定上游/core构建；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.34](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09整包受控DONE，共9包/28子任务DONE；F10-01固定core构建受控DONE、F10包IN_PROGRESS，下一L2-F10-02（F）；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -1004,3 +1004,10 @@ L2-F09-03及F09整包 DONE / PASS_F_CONTROLLED：分阶段runner与精确任务/
 本轮源码b7f48ced589c996ac91e8372e2bb82a91c4cb46f，verificationId=9cc0ac98-2304-4c3c-b2f2-479583f121e4；局部F09候选SHA256=86bb580235317457828ca62208294fe411bb12fdf5c1328e9504aacf18d25b2f，仅F09_COMMON_PACKAGE_ONLY。所有可执行输入与已提交SHA相符才冻结；未提交开发回执保留原范围。I/P实际测试和授权未注册，入口在加载真实配置/任意准入文件前拒绝；纯政策单元测试不算真实I/P。工具实际引擎/资产/问答、跨域引用权威、原生PG/多实例/SSO/provider/干净安装/Node兼容/镜像/CI/时限/质量/教学与外部发布仍NOT_RUN。生产未就绪适配器不能发布；清理缺外部引用确认时拒绝。L2-G-F及其余I/P/RELEASE均NOT_RUN，L1-G-F继续仅绑定039cd733及原候选；原94定义、49项未验、旧回执及素材字节保留，不重绑到L2源码。
 
 控制面使用独立catalog职责/CAS/事务审计，缺适配器就绪端口拒绝发布。SSE单事件/持久序号，逐pull核实当前会话与资源/目录代数；终态保持授权心跳，断开不重发。前端清除旧内容并用请求代数拒绝迟到响应。通用资源删除/恢复绑定修订，来源边冻结父修订，恢复不自动复活；旧deleted前向索引保留删除与未知过期窗口，purge默认引用不明拒绝。详见[验证说明](../apps/tool/verification.md)和[数据边界](../apps/tool/db/README.md)。
+
+
+## 2026-11-01 L2-F10-01固定core构建
+
+L2-F10-01 DONE / PASS_F1001_CONTROLLED：保留66 refs/1,022提交的本地上游bundle，固定01170aaa/core tree/原始锁/两份最小补丁；Node24.22.1、pnpm10.6.1下正式core和server入口ESM/CJS/DTS构建及固定产物重建/加载通过。88测试/9文件（原80+新增8）、tool Web/独立Worker构建与交付静态检查通过；真实云/模型调用0。tool构建/运行固定24.22.1，learn及共享包/根锁/tool锁不变；本机nvm按追加要求升级并设默认。F10 IN_PROGRESS，01 DONE、02/03 NOT_STARTED，共9包/28子任务DONE，下一L2-F10-02（仅F）。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/模型质量/性能/教学/发布均NOT_RUN。 [本轮回执](./execution/tool/L2-F10-01/attempt-01/review.md)。
+
+只完成AC-TOOL-11/12的来源与构建子项，不宣布整个AC通过。请求级ILLMService/AbortSignal与用量桥接留F10-02，双候选及历史/在途升级恢复留F10-03；完整L2候选仍由F08及G-F审查。core隔离依赖安装已完成，tool干净安装、learn Node22运行与镜像digest仍NOT_RUN；生产适配器及工具发布仍关闭。未推送、未连接真实云或发布。原回执、94定义、49项未验和素材字节保留；已有并行规划改动不纳入本任务提交。

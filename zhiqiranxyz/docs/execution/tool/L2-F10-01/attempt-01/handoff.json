@@ -1,0 +1,74 @@
+[
+  {
+    "assertionId": "F1001-REQUEST-BRIDGE",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "F",
+    "targetTask": "L2-F10-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "request-owned ILLMService, AbortSignal, usage/finish evidence and controlled repair"
+  },
+  {
+    "assertionId": "F1001-UPGRADE-CONTRACT",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "F",
+    "targetTask": "L2-F10-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "two engine candidates, historic schema and queued/in-flight recovery"
+  },
+  {
+    "assertionId": "F1001-TOOL-CLEAN-INSTALL",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "I",
+    "targetTask": "L2-I01-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "approved candidate/runtime image; core installation does not close tool supply-chain check"
+  },
+  {
+    "assertionId": "F1001-LEARN-NODE22",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "I",
+    "targetTask": "L2-I01-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "isolated approved learn runtime; declaration unchanged only"
+  },
+  {
+    "assertionId": "F1001-IMAGE-SSO-DB",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "I",
+    "targetTask": "L2-I01-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "L2-G-F, L1-RELEASE, approved target, identities and image digest"
+  },
+  {
+    "assertionId": "F1001-PROVIDER-QUALITY",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "I",
+    "targetTask": "L2-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "registered real provider/quality suites, F10/F11 completion and explicit authorization"
+  },
+  {
+    "assertionId": "F1001-PERFORMANCE",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "P",
+    "targetTask": "L2-P01-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "L2-G-I, registered performance suite and approved environment"
+  },
+  {
+    "assertionId": "F1001-TEACHING-HANDOFF",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "P",
+    "targetTask": "L2-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "P performance/security/trial evidence and independent reviewers"
+  },
+  {
+    "assertionId": "F1001-RELEASE",
+    "sourceTask": "L2-F10-01",
+    "targetStage": "RELEASE",
+    "targetTask": "L2-RELEASE-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "L2-G-P, L1-RELEASE, same verified image and release authorization"
+  }
+]

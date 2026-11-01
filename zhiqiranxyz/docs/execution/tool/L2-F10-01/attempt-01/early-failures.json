@@ -1,0 +1,15 @@
+{
+  "scope": "Session tool-output excerpts only; these two failures have no separately retained original raw file",
+  "items": [
+    {
+      "command": "first explicit --offline dependency install into empty isolated store",
+      "failure": "ERR_PNPM_NO_OFFLINE_TARBALL",
+      "detail": "Missing https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.124.0.tgz; subsequent explicitly allowed registry install and offline reuse passed"
+    },
+    {
+      "command": "experimental bundle of full root CJS entry",
+      "failure": "TypeError: Class extends value #<Object> is not a constructor or null",
+      "detail": "ImageDB extends import_dexie2.default; full root builds passed, platform artifact uses explicit server exports"
+    }
+  ]
+}

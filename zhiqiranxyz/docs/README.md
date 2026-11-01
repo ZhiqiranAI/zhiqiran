@@ -5,8 +5,8 @@
 | 阅读顺序 | 文档 | 用途 |
 | --- | --- | --- |
 | 1 | [平台 PRD v1.4.1](./ZhiqiranXYZ平台PRD.md) | 平台范围、线上自学、线下教学、工具、教练、67项需求、首版及50项验收 |
-| 2 | [学习应用技术方案 v2.1.29](./ZhiqiranXYZ学习应用技术方案.md) | apps/learn与apps/tool边界、权限、数据、执行流程、部署与验证设计 |
-| 3 | [开发实施计划 v2.3.33](./ZhiqiranXYZ学习应用开发实施计划.md) | 3期、38工作包、114子任务、9阶段Gate；F→I→P→RELEASE及原39包迁移映射 |
+| 2 | [学习应用技术方案 v2.1.30](./ZhiqiranXYZ学习应用技术方案.md) | apps/learn与apps/tool边界、权限、数据、执行流程、部署与验证设计 |
+| 3 | [开发实施计划 v2.3.34](./ZhiqiranXYZ学习应用开发实施计划.md) | 3期、38工作包、114子任务、9阶段Gate；F→I→P→RELEASE及原39包迁移映射 |
 | 工具专题 | [提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md) | 闭源授权依据、原创交互、独立tool应用、core复用、费用/资产及上游升级策略 |
 | 4 | [线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md) | 班级课次、讲义、资料审批、发放及原三样章规则 |
 | 参考 | [平台初步方案](./ZhiqiranXYZ平台初步方案.md) | 产品定位和方法论背景；详细规则以PRD为准 |
@@ -106,3 +106,10 @@ L2-F09-02 DONE / PASS_F0902_CONTROLLED：tool注册/权益、持久runs/steps/ev
 L2-F09-03及F09整包 DONE / PASS_F_CONTROLLED：分阶段runner与精确任务/前置/模式/非空断言门禁已建立；本轮回归01/02并完成持久查询、SSE序号续订/断开不重发、独立职责目录发布/排序/停用、第三合成工具与生命周期公共契约。80测试/8文件（01/02/03各19/36/25）、www21、Web/独立Worker构建、原7+新增7组HTTP/Chromium、6阶段进程恢复及交付静态检查通过；真实云/模型调用均0。F09三个子任务与包级验收完成，当前9包/27子任务DONE，下一L2-F10-01仅F准入READY。 [回执](./execution/tool/L2-F09-03/attempt-01/review.md) · [runner与边界](../apps/tool/verification.md)。
 
 本轮源码b7f48ced589c996ac91e8372e2bb82a91c4cb46f，verificationId=9cc0ac98-2304-4c3c-b2f2-479583f121e4；局部F09候选SHA256=86bb580235317457828ca62208294fe411bb12fdf5c1328e9504aacf18d25b2f，仅F09_COMMON_PACKAGE_ONLY。所有可执行输入与已提交SHA相符才冻结；未提交开发回执保留原范围。I/P实际测试和授权未注册，入口在加载真实配置/任意准入文件前拒绝；纯政策单元测试不算真实I/P。工具实际引擎/资产/问答、跨域引用权威、原生PG/多实例/SSO/provider/干净安装/Node兼容/镜像/CI/时限/质量/教学与外部发布仍NOT_RUN。生产未就绪适配器不能发布；清理缺外部引用确认时拒绝。L2-G-F及其余I/P/RELEASE均NOT_RUN，L1-G-F继续仅绑定039cd733及原候选；原94定义、49项未验、旧回执及素材字节保留，不重绑到L2源码。
+
+
+## 2026-11-01 L2-F10-01固定core构建
+
+L2-F10-01 DONE / PASS_F1001_CONTROLLED：保留66 refs/1,022提交的本地上游bundle，固定01170aaa/core tree/原始锁/两份最小补丁；Node24.22.1、pnpm10.6.1下正式core和server入口ESM/CJS/DTS构建及固定产物重建/加载通过。88测试/9文件（原80+新增8）、tool Web/独立Worker构建与交付静态检查通过；真实云/模型调用0。tool构建/运行固定24.22.1，learn及共享包/根锁/tool锁不变；本机nvm按追加要求升级并设默认。F10 IN_PROGRESS，01 DONE、02/03 NOT_STARTED，共9包/28子任务DONE，下一L2-F10-02（仅F）。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/模型质量/性能/教学/发布均NOT_RUN。 [本轮回执](./execution/tool/L2-F10-01/attempt-01/review.md)。
+
+只完成AC-TOOL-11/12的来源与构建子项，不宣布整个AC通过。请求级ILLMService/AbortSignal与用量桥接留F10-02，双候选及历史/在途升级恢复留F10-03；完整L2候选仍由F08及G-F审查。core隔离依赖安装已完成，tool干净安装、learn Node22运行与镜像digest仍NOT_RUN；生产适配器及工具发布仍关闭。未推送、未连接真实云或发布。原回执、94定义、49项未验和素材字节保留；已有并行规划改动不纳入本任务提交。

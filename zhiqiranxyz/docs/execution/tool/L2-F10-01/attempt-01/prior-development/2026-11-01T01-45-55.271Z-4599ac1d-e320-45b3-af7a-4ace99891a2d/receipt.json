@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "task": "L2-F10-01",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F10-01"
+  ],
+  "scope": "tool-F1001-fixed-core-build-only",
+  "verificationId": "4599ac1d-e320-45b3-af7a-4ace99891a2d",
+  "sha": "b782fe4d5e47fa0cd230eebba5d41764319379f1",
+  "dirty": true,
+  "result": "FAIL",
+  "sourceDigest": "8d58a2a470d721fc3bbd62de58ba18b40828635a5e0bb16b75bf4667f9cea90b",
+  "sourceBound": false,
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "core-build",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/build.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-01T01-45-55.271Z-4599ac1d-e320-45b3-af7a-4ace99891a2d/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "core-load",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "deployment",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check:deployment"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 88,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
+    "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release"
+  ],
+  "nextTask": "L2-F10-02",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09"
+  ],
+  "assertions": [
+    {
+      "task": "L2-F10-01",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1001-HISTORY complete offline bundle restores the pinned upstream history and core tree",
+        "F1001-PATCHES exact ordered patches restore the server entry without changing upstream core implementation or lock",
+        "F1001-NODE tool build and runtime pin 24.22.1 while learn and shared package inputs retain their prior declarations",
+        "F1001-INTEGRITY compressed artifact, expanded code and third-party notices reject tampering",
+        "F1001-LOAD frozen server core loads real PromptService and templates with independent storage and no provider invocation",
+        "F1001-ENV server entry avoids model env discovery and rejects browser access before returning a loaded module",
+        "F1001-INPUTS changed source bytes are refused and build children inherit no credentials or external transport",
+        "F1001-ADMISSION only F10-01 is registered and requires source-bound complete F09 evidence"
+      ],
+      "verificationId": "4599ac1d-e320-45b3-af7a-4ace99891a2d"
+    }
+  ],
+  "failure": "SOURCE_CHANGED_DURING_RUN"
+}

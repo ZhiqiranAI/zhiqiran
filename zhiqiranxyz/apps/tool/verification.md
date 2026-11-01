@@ -13,3 +13,10 @@ runner同轮运行check（含mjs语法）、tests、Web/Worker build、01 HTTP/�
 `test:control`只使用127.0.0.1:3040实际Web/浏览器及3041内建API transport harness。后者严格要求F标记和进程IPC，用内置合成provider测试第三工具/生命周期，不是额外生产入口。全部测试进程退出后释放端口。`test:persistence`使用独立构建的Worker及实际本机文件库，保留预期SIGKILL/uncertain语义；没有真实模型或云调用。
 
 [交付配置](./deploy/pipeline.json)保持enabled=false，Dockerfile只静态检查；Node基础镜像目前固定tag、未验证digest，应用独立安装及镜像/CI/角色/TLS交I，全部吞吐/时限/负载交P。生产无自动DDL/seed/预算；Worker缺F10适配器时拒绝。参见[当轮证据](../../docs/execution/tool/L2-F09-03/attempt-01/review.md)。
+
+
+## 当前：L2-F10-01固定core构建
+
+L2-F10-01 DONE / PASS_F1001_CONTROLLED：保留66 refs/1,022提交的本地上游bundle，固定01170aaa/core tree/原始锁/两份最小补丁；Node24.22.1、pnpm10.6.1下正式core和server入口ESM/CJS/DTS构建及固定产物重建/加载通过。88测试/9文件（原80+新增8）、tool Web/独立Worker构建与交付静态检查通过；真实云/模型调用0。tool构建/运行固定24.22.1，learn及共享包/根锁/tool锁不变；本机nvm按追加要求升级并设默认。F10 IN_PROGRESS，01 DONE、02/03 NOT_STARTED，共9包/28子任务DONE，下一L2-F10-02（仅F）。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/模型质量/性能/教学/发布均NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F10-01/attempt-01/review.md)。
+
+使用 `nvm use 24.22.1` 后执行 `node scripts/verify.mjs F --task L2-F10-01`。固定来源、补丁与离线恢复见[适配包](../../packages/prompt-optimizer-adapter/README.md)。F10整包/02/03未完成；不据本项开放工具或实际模型调用。

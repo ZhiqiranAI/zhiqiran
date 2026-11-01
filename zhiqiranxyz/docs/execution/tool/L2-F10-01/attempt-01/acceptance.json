@@ -1,0 +1,34 @@
+{
+  "task": "L2-F10-01",
+  "stage": "F",
+  "owner": "Codex implementation agent (BE/AI role)",
+  "reviewer": "Codex self-review only; independent human reviewer not assigned",
+  "releaseScope": "F1001_FIXED_CORE_BUILD_ONLY",
+  "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0",
+  "dirty": true,
+  "sourceBound": true,
+  "verificationId": "25259fef-b128-4450-91c1-e3dd78e497a7",
+  "sourceDigest": "bbe388be4e2031730c133a478ad9c576069c9dd2a0c63b64bb7d71320d854003",
+  "result": "PASS_F1001_CONTROLLED",
+  "gate": "NOT_RUN",
+  "priorGate": "L1-G-F remains bound only to 039cd733 and original candidate",
+  "expected": "traceable history, fixed SHA/lock/patch/toolchain; core builds and loads locally; no true cloud/provider",
+  "actual": "88/88 tests, 9 files; 6 subcommands exit0; core reproduced; Web/Worker built; static delivery only",
+  "sources": [
+    "implementation plan L2-F10-01 / §2.1 / acceptance table",
+    "AC-TOOL-11 build/provenance portion",
+    "AC-TOOL-12 source/build portion"
+  ],
+  "notClaimed": [
+    "whole AC-TOOL-11/12",
+    "F10 package acceptance",
+    "Gate/I/P/RELEASE",
+    "Node22 runtime",
+    "Docker image build/digest",
+    "tool clean dependency installation"
+  ],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "dependencyPreparation": "public npm registry only; no credential inheritance or install scripts; 367 locked packages; later offline reuse",
+  "timestamp": "2026-11-01T09:50:58.748547+08:00"
+}

@@ -28,8 +28,15 @@ SSO使用既有中央`/api/auth/session`、`/api/auth/logout`和`/login?returnTo
 
 根锁文件在本任务允许目录外，因此应用使用独立固定清单及[本地锁](./pnpm-lock.yaml)。锁的依赖图取自现有learn精确版本，直接版本由bootstrap-local核对后复用已安装依赖，不改根锁/全仓Node，也不安装上游core。标准干净安装路径为本目录`pnpm install --ignore-workspace --frozen-lockfile`，需另行允许的包元数据/供应链检查条件；本轮未完成干净安装。一次离线lock-only调用仍触发pnpm11元数据政策检查，已被F出站防护阻断并保留日志，不通过关闭该检查或绕过防护取得PASS。根级统一安装导入器未添加；F09-03交付配置须使用本应用独立安装边界，不能把当前结果称为全仓安装/CI已通过。
 
-[工具链登记](./toolchain.json)区分本机Node24.12.0、声明Node>=22.12.0、锁定框架和上游声明^24.22.1；真实core构建兼容留F10-01，不借此全仓升级。Node22、干净安装、镜像/CI、真实SSO/云、模型、性能、教学与发布均NOT_RUN。运行单元见[配置](./deploy/units.json)，deploymentEnabled=false。本轮验收见[执行证据](../../docs/execution/tool/L2-F09-01/attempt-01/review.md)。
+[工具链登记](./toolchain.json)现固定tool构建/运行Node24.22.1，上游声明^24.22.1；F10-01已通过正式core构建与固定服务端产物加载。learn仍声明>=22.12.0、共享包/根锁不改；learn Node22实际运行、tool干净安装、镜像/CI、真实SSO/云、模型、性能、教学与发布均NOT_RUN。运行单元见[配置](./deploy/units.json)，deploymentEnabled=false。本轮验收见[执行证据](../../docs/execution/tool/L2-F09-01/attempt-01/review.md)。
 
 L2-F09-02完成事务与故障注入后，[共享执行域](../../packages/ai-execution/README.md)说明额度、attempt/逻辑dispatch、费用/席位、重试及unknown发送窗口的区别。当前默认工具仍准备中；合成provider只在明确F测试内注入。真实执行/core/模板/质量留F10/F11/F04及I/P，不把SQL账本当实际工具已上线。最新验收见[02回执](../../docs/execution/tool/L2-F09-02/attempt-01/review.md)，旧01回执保留原源码范围。
 
 F09整包的当前入口、精确子任务选择和I/P拒绝条件见[验证说明](./verification.md)。目录管理并非外部部署发布；生产适配器未接入前仍不能开放实际工具。新证据见[03及整包回执](../../docs/execution/tool/L2-F09-03/attempt-01/review.md)，01/02旧回执保持原源码范围；下一L2-F10-01。
+
+
+## 当前：L2-F10-01固定core构建
+
+L2-F10-01 DONE / PASS_F1001_CONTROLLED：保留66 refs/1,022提交的本地上游bundle，固定01170aaa/core tree/原始锁/两份最小补丁；Node24.22.1、pnpm10.6.1下正式core和server入口ESM/CJS/DTS构建及固定产物重建/加载通过。88测试/9文件（原80+新增8）、tool Web/独立Worker构建与交付静态检查通过；真实云/模型调用0。tool构建/运行固定24.22.1，learn及共享包/根锁/tool锁不变；本机nvm按追加要求升级并设默认。F10 IN_PROGRESS，01 DONE、02/03 NOT_STARTED，共9包/28子任务DONE，下一L2-F10-02（仅F）。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/模型质量/性能/教学/发布均NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F10-01/attempt-01/review.md)。
+
+使用 `nvm use 24.22.1` 后执行 `node scripts/verify.mjs F --task L2-F10-01`。固定来源、补丁与离线恢复见[适配包](../../packages/prompt-optimizer-adapter/README.md)。F10整包/02/03未完成；不据本项开放工具或实际模型调用。

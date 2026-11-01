@@ -1,0 +1,19 @@
+{
+  "scope": "User explicitly authorized local Node upgrade during this task",
+  "before": "nvm node24.12.0; default alias24",
+  "installation": "nvm install24.22.1; official nodejs.org archive checksum matched in installation tool result",
+  "nvmDefault": "24.22.1",
+  "runtime": {
+    "node": "v24.22.1",
+    "execPath": "/Users/anray/.nvm/versions/node/v24.22.1/bin/node",
+    "arch": "arm64",
+    "platform": "darwin"
+  },
+  "binarySha256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "freshLoginShell": [
+    "v24.22.1",
+    "/Users/anray/.nvm/versions/node/v24.22.1/bin/node"
+  ],
+  "existingShells": "Inherited old PATH may still need nvm use default",
+  "repositoryImpact": "tool/core exact24.22.1; learn/shared declarations unchanged"
+}
