@@ -1,0 +1,12 @@
+{
+  "L2-F10-01": [
+    "F1001-HISTORY complete offline bundle restores the pinned upstream history and core tree",
+    "F1001-PATCHES exact ordered patches restore the server entry without changing upstream core implementation or lock",
+    "F1001-NODE tool build and runtime pin 24.22.1 while learn and shared package inputs retain their prior declarations",
+    "F1001-INTEGRITY compressed artifact, expanded code and third-party notices reject tampering",
+    "F1001-LOAD frozen server core loads real PromptService and templates with independent storage and no provider invocation",
+    "F1001-ENV server entry avoids model env discovery and rejects browser access before returning a loaded module",
+    "F1001-INPUTS changed source bytes are refused and build children inherit no credentials or external transport",
+    "F1001-ADMISSION only F10-01 is registered and requires source-bound complete F09 evidence"
+  ]
+}

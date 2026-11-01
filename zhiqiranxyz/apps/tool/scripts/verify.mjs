@@ -58,6 +58,8 @@ const files = () =>
     ...walk(app),
     ...walk(path.resolve(app, "../../packages/tool-contracts")),
     ...walk(path.resolve(app, "../../packages/ai-execution")),
+    ...walk(path.resolve(app, "../../packages/prompt-optimizer-adapter")),
+    ...walk(path.resolve(app, "../../vendor/prompt-optimizer")),
     ...walk(path.resolve(app, "../www/src")),
     ...walk(path.resolve(app, "../www/scripts")),
     ...[
@@ -88,7 +90,7 @@ const sourceBound = initial.every((x) => {
         execFileSync(
           "git",
           ["show", "HEAD:" + path.relative(gitRoot, path.resolve(app, x.file))],
-          { stdio: ["ignore", "pipe", "ignore"] },
+          { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 128 * 1024 * 1024 },
         ),
       ) === x.sha256
     );
@@ -104,7 +106,7 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope: "tool-F09-complete-common-package-controlled",
+  scope: selection.task === 'L2-F10-01' ? 'tool-F1001-fixed-core-build-only' : "tool-F09-complete-common-package-controlled",
   verificationId: id,
   sha: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   dirty: !!execFileSync("git", ["status", "--porcelain"], {
@@ -124,10 +126,10 @@ const receipt = {
   realCloudCalls: 0,
   gate: "NOT_RUN",
   notRun: [
-    "F10/F11 core and optimizer execution",
+    "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: "L2-F10-01",
+  nextTask: selection.task === 'L2-F10-01' ? 'L2-F10-02' : "L2-F10-01",
 };
 const save = () =>
   writeFileSync(
@@ -199,6 +201,8 @@ try {
     selection.task,
   );
   if (!suiteFiles.length) throw Error("EMPTY_PHASE_COLLECTION");
+  if (selection.task === 'L2-F10-01')
+    run('core-build', ['--import', path.join(app, 'scripts/fixture-guard.mjs'), '../../packages/prompt-optimizer-adapter/scripts/build.mjs', '--verify']);
   run("check", ["scripts/run.mjs", "check"]);
   run("test", [
     "scripts/run.mjs",
@@ -207,7 +211,7 @@ try {
     "--outputFile=" + path.join(out, "vitest.json"),
   ]);
   const tests = JSON.parse(readFileSync(path.join(out, "vitest.json"))),
-    obligations = JSON.parse(readFileSync("acceptance/f09-tests.json"));
+    obligations = { ...JSON.parse(readFileSync("acceptance/f09-tests.json")), ...JSON.parse(readFileSync('acceptance/f10-tests.json')) };
   const requiredNames = selectedSubtasks(selection.task).flatMap(
     (t) => obligations[t] ?? [],
   );
@@ -220,6 +224,26 @@ try {
   }));
   receipt.testCount = tests.numPassedTests;
   run("build", ["scripts/run.mjs", "build"]);
+  if (selection.task === 'L2-F10-01') {
+    // No www/shared business changes in this slice: check affected tool consumers,
+    // frozen core reproduction/loading and static Node image configuration only.
+    run('core-load', ['--import', path.join(app, 'scripts/fixture-guard.mjs'), '../../packages/prompt-optimizer-adapter/scripts/smoke.mjs']);
+    run('deployment', ['scripts/run.mjs', 'check:deployment']);
+    validateReport(tests, suiteFiles, Object.values(obligations).flat());
+    if (digest() !== receipt.sourceDigest) throw Error('SOURCE_CHANGED_DURING_RUN');
+    receipt.coreBuild = JSON.parse(readFileSync(path.resolve(app, '../../packages/prompt-optimizer-adapter/.artifacts/build-receipt.json')));
+    if (receipt.coreBuild.result !== 'PASS_FIXED_BUILD_REPRODUCED' || receipt.coreBuild.networkCalls || receipt.coreBuild.realCloudCalls)
+      throw Error('MISSING_FIXED_CORE_BUILD_PROOF');
+    receipt.packageComplete = false;
+    receipt.result = 'PASS_F1001_CONTROLLED';
+    receipt.notRun = ['F10-02 request-level bridge, cancellation and actual transport accounting', 'F10-03 upgrade/rollback and in-flight version routing', 'learn Node22 runtime (unchanged inputs only)', 'clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release'];
+    writeFileSync(path.join(out, 'source-inputs.json'), JSON.stringify(initial, null, 2) + '\n');
+    for (const name of ['source-receipt.json', 'build-receipt.json', 'install-receipt.json'])
+      writeFileSync(path.join(out, name), readFileSync(path.resolve(app, '../../packages/prompt-optimizer-adapter/.artifacts', name)));
+    save();
+    console.log(JSON.stringify({ result: receipt.result, receipt: path.relative(app, path.join(out, 'receipt.json')), tests: receipt.testCount, realCloudCalls: 0, next: receipt.nextTask }));
+    process.exit(0);
+  }
   run("http", ["scripts/run.mjs", "test:smoke"]);
   run("www", ["../www/scripts/verify-local.mjs"]);
   run("persistence", ["scripts/run.mjs", "test:persistence"]);
@@ -340,7 +364,7 @@ try {
       receipt: path.relative(app, path.join(out, "receipt.json")),
       tests: receipt.testCount,
       realCloudCalls: 0,
-      next: "L2-F10-01",
+      next: receipt.nextTask,
     }),
   );
 } catch (e) {

@@ -1,0 +1,29 @@
+{
+  "scope": "Input compatibility only; learn Node22 execution NOT_RUN; no whole-repository upgrade",
+  "learnNodeDeclared": ">=22.12.0",
+  "toolNodeBefore": ">=22.12.0; locally 24.12.0",
+  "toolNodeAfter": "24.22.1",
+  "unchangedInputs": [
+    {
+      "file": "apps/learn/package.json",
+      "sha256": "b91399af4d852ae852e81f2a30b2034508e7f10c7647f2df2df4b7355c475302"
+    },
+    {
+      "file": "packages/core/package.json",
+      "sha256": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+    },
+    {
+      "file": "packages/tool-contracts/package.json",
+      "sha256": "b8e6dfd47903ac27382a3e2d306b34362bce530df296a37c6840cf8469d81ed2"
+    },
+    {
+      "file": "packages/ai-execution/package.json",
+      "sha256": "574221125c6cfb099e4598b357c33d239d46f879acf58edbfd2fbea66cd4efda"
+    },
+    {
+      "file": "tsconfig.base.json",
+      "sha256": "eb687bfae3d10100cfda3af01f5e4c58302220b810cf957e7fe92a852e2a030f"
+    }
+  ],
+  "rootLockSha256": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14"
+}

@@ -1,0 +1,20 @@
+diff --git a/packages/core/src/server.ts b/packages/core/src/server.ts
+new file mode 100644
+index 00000000..1c690ccc
+--- /dev/null
++++ b/packages/core/src/server.ts
+@@ -0,0 +1,14 @@
++// Internal server surface: use the upstream prompt/template engine with request-owned
++// ILLMService injection. Do not import root index, provider SDKs, env scanners or UI.
++export { PromptService } from './services/prompt/service';
++export { createPromptService } from './services/prompt/factory';
++export { TemplateProcessor } from './services/template/processor';
++export { TemplateManager } from './services/template/manager';
++export { TemplateLanguageService } from './services/template/languageService';
++export { MemoryStorageProvider } from './services/storage/memoryStorageProvider';
++export { ALL_TEMPLATES } from './services/template/default-templates';
++export type { ILLMService, Message, StreamHandlers, LLMResponse } from './services/llm/types';
++export type { IModelManager } from './services/model/types';
++export type { ITemplateManager, Template } from './services/template/types';
++export type { IHistoryManager } from './services/history/types';
++export type { OptimizationRequest, IPromptService } from './services/prompt/types';

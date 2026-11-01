@@ -1,0 +1,13 @@
+diff --git a/pnpm-workspace.yaml b/pnpm-workspace.yaml
+index 14ff4fc8..52c0ff56 100644
+--- a/pnpm-workspace.yaml
++++ b/pnpm-workspace.yaml
+@@ -1,7 +1,2 @@
+ packages:
+-  - packages/*
+-ignoredBuiltDependencies:
+-  - electron
+-  - electron-winstaller
+-  - esbuild
+-  - vue-demi
++  - packages/core

@@ -4,6 +4,8 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { assertToolNode } from './runtime-policy.mjs';
+assertToolNode();
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
 const require = createRequire(import.meta.url);
