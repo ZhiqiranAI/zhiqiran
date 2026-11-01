@@ -1,0 +1,38 @@
+{
+  "maps": [
+    {
+      "subject_id": "study",
+      "lesson_id": "study.mixed",
+      "revision": 4,
+      "state": "validated",
+      "source_digest": "9da1a6295e16a5cfd986bd12dba7f5d6c31d730010bf18e0265d89902187a0f9",
+      "manifest_digest": "7270f45bb0e8ec1e30eea832ec0906af3d89eea339d31a2fd6b2a521f47a4d08"
+    },
+    {
+      "subject_id": "study",
+      "lesson_id": "study.text",
+      "revision": 1,
+      "state": "validated",
+      "source_digest": "d43f1ba4aeee9b25bf06c581e1aa5aa8749e1428c00629fe46c51c67f6efea89",
+      "manifest_digest": "712cd5f43e695ce98626dcce523c89b5ff67b51509aa4c1e59e74310b73f6597"
+    },
+    {
+      "subject_id": "study",
+      "lesson_id": "study.video",
+      "revision": 1,
+      "state": "validated",
+      "source_digest": "79d6af83fd089c0f0a8c0d7b626b8c2ae03f14d69a463e1e4e6bef8e32d83cb5",
+      "manifest_digest": "a0c89055616f009e7444bfce21b6686917061be21713dc8a8eef257ea0d0642b"
+    }
+  ],
+  "audit": [
+    {
+      "action": "study.validate",
+      "n": 4
+    }
+  ],
+  "taskOutcomes": 0,
+  "downloads": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0
+}

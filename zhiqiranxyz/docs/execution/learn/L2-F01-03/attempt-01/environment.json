@@ -1,0 +1,13 @@
+{
+  "node": "v24.22.1",
+  "mode": "fixture",
+  "credentialSourcesLoaded": false,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "networkScope": "127.0.0.1 only; external browser requests blocked",
+  "productionRoleProvisioning": "NOT_RUN",
+  "actualF03Producers": "NOT_RUN",
+  "dependencyChanges": false,
+  "cleanInstall": "NOT_RUN",
+  "nativePostgres": "NOT_RUN"
+}

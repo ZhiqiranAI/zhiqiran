@@ -1,0 +1,42 @@
+{
+  "task": "L2-F01-03",
+  "stage": "F",
+  "releaseScope": "L2-personal-prerequisite-graph-and-result-contracts-controlled",
+  "owner": "Codex implementation agent BE/FE",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "sha": "56cbe2d7bc5b086e81a73a9c27df7b57f61d53f0",
+  "verificationId": "6f58e2db-88df-4d5f-ba5b-8a22fd1cef5b",
+  "sourceDigest": "7b2c6ea55bc2c4b46d65776a14876781f7241f66d925a2c3275c5f3e9bb2294c",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "packageComplete": false,
+  "fullPackage": {
+    "task": "L2-F01",
+    "result": "PASS_F_CONTROLLED",
+    "sha": "56cbe2d7bc5b086e81a73a9c27df7b57f61d53f0",
+    "verificationId": "ea57afd1-64f8-4990-a286-878b4a9795d7",
+    "packageComplete": true,
+    "candidate": "full-f01/f01-candidate.json",
+    "requiredAssertions": 66
+  },
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F02-01",
+  "sourceClauses": [
+    "plan L2-F01-03 and F01 package",
+    "R-SELF-01/02/03/04/06/10",
+    "AC-SELF-02/03/05 contract/gate slice only; actual F03 workflow pending"
+  ],
+  "expected": "Personal graph,submission/rule/mentor result contracts,current references/acyclic/reachable starting inputs,cohort isolation and no AI-as-human passing",
+  "actual": "Each formal run424tests/53files7commands exit0;23current contract assertions and66fullF01 assertions;3 browser flows per run;current owner path isolation,kind separation,upstream withdrawal and current media stop",
+  "producerBoundary": "Browser uses owner-only local independent SQL typed receipt seam. Actual F03 submission storage,rule evaluator,mentor queue/assignment UI NOT_RUN. Three role-specific producers switch SET LOCAL ROLE before actual createDatabase identity initialization and call the typed adapter in PGlite.",
+  "developmentFailures": "Initial SAVEPOINT test setup fixed; invalid job action fixed using actual permitted preview binding; first formal423/424 failed because old fixture guard did not recognize new wrapper. Guard now validates original protected implementation plus prerequisite wrapper. Intermediate full-package423/424 hit the existing5sec multi-engine filesystem reopen limit; only that functional I/O check now has an explicit20sec bound with all real reopen assertions retained. During final audit authority row locks were added; the347/a4 intermediate runs was rejected by SOURCE_CHANGED_DURING_RUN and is not final acceptance. Owner metadata export and account/issuer erasure integration were also verified before final freeze; both final-source runs pass without skips.",
+  "notRun": [
+    "Actual F03 submission/evaluation/mentor workflow and F08 complete outcome reintegration",
+    "F02 account/cross-device progress",
+    "Real cloud/SSO/native PG concurrency/producer roles/media/CI/target",
+    "Performance/teaching/independent human QA/release and all new phase Gates"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "time": "2026-11-01T19:02:16.327221+08:00"
+}

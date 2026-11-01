@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "verificationId": "cd8d76d7-373c-48b9-85dc-a5e683d8eb51",
+  "task": "L2-F01-02",
+  "stage": "F",
+  "sha": "b79ce55761b891ebb34b8124c5ad36fd06db9f46",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "assertions": [
+    "L20102-FORMS",
+    "L20102-ALIGN",
+    "L20102-INVALID",
+    "L20102-SOURCE",
+    "L20102-ASSET",
+    "L20102-PARTS",
+    "L20102-OWNER",
+    "L20102-EXACT-BINDING",
+    "L20102-CAPTIONS",
+    "L20102-CAS",
+    "L20102-EDITOR",
+    "L20102-STREAM",
+    "L20102-HEAD",
+    "L20102-FORWARD",
+    "L20102-HTTP",
+    "L20102-SQL",
+    "L20102-UI-PLAYER",
+    "L20102-UI-RESUME",
+    "L20102-UI-BLOCK",
+    "L20102-UI-TASK",
+    "L20102-UI-EDITOR",
+    "L20102-RUNNER"
+  ],
+  "adapterMode": "fixture",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F01-02/2026-11-01T09-50-31.919Z-0906f101-6e41-4733-93ac-2b068f66b988/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "self-entitlements-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:self"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "study-media-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:study"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 401,
+  "suiteDigest": "992c5bd8628a693285f1e59f969d1f47f7d37ca51da470c89e05a52c9e76c989",
+  "releaseScope": "L2-self-study-media-and-alignment-only-controlled",
+  "sourceDigest": "3ce0ff3e35423d7106443a01f4a880a39cef544d181857436fe1e996f1e6d681",
+  "predecessor": {
+    "task": "L1-G-F",
+    "sha": "039cd7331af6616e2c1eb9e3745164743489be14",
+    "result": "PASS",
+    "admission": "READY",
+    "sha256": "1ebc7cd04f73dc8293785de2326159d883605b940ec992c0d2866438bf2183f0"
+  },
+  "entitlementPredecessor": {
+    "task": "L2-F01-01",
+    "sha": "1a13d191609eabba59e5bccd9c542d6678a8a883",
+    "sha256": "3b822df2c72e869d5472055b079575111ed1f289f805609815b6abde2f03db02",
+    "verificationId": "9fd86084-a526-48be-a874-6a31bb592aae"
+  },
+  "packageComplete": false,
+  "nextTask": "L2-F01-03",
+  "sourceBound": true,
+  "configDigests": {
+    "package.json": "9579d7b0bfbf374ffdb60015b2f8ea59b26e2e319b7aef8d2134a2b54185c0b7",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+  },
+  "fixtureDigest": "136135823d329c2d0feb483d4a92037867ff8cdf860e7f9a08dbb30b0dc45d53",
+  "deployment": {
+    "result": "PASS_STATIC_ONLY",
+    "flowEnabled": false,
+    "unit": "learn-web",
+    "unitRegistry": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www",
+      "tool-web",
+      "tool-worker"
+    ],
+    "deliveryPolicy": "LOCAL_ONLY",
+    "imageBuilt": false,
+    "cloudCalls": 0
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

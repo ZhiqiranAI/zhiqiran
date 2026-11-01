@@ -1,0 +1,54 @@
+{
+  "scope": "Historical failed and superseded accepted receipts retained with original results; not current source acceptance",
+  "attempts": [
+    {
+      "task": "L2-F01-03",
+      "sha": "a4fa420bacab0c1e0e4e32f9b5cb90b682575c73",
+      "verificationId": "c8ffb272-91ca-4777-b996-fdc5fa799cb8",
+      "result": "FAIL",
+      "passed": 424,
+      "total": 424,
+      "failures": []
+    },
+    {
+      "task": "L2-F01-03",
+      "sha": "b6b0686b6d578dcdf16627c7c66f5ded4014fa32",
+      "verificationId": "b55d30c4-7940-4e34-b3b4-32fb1c3cf90c",
+      "result": "PASS_F_CONTROLLED",
+      "passed": 424,
+      "total": 424,
+      "failures": []
+    },
+    {
+      "task": "L2-F01-03",
+      "sha": "a2b241a80a9c6f5ca67df834be65ec59f3337caa",
+      "verificationId": "cefd293f-45ce-4285-8393-8ccd7ed1151f",
+      "result": "FAIL",
+      "passed": 423,
+      "total": 424,
+      "failures": [
+        "F0402-FIXTURE refuses outdated persistent fixture schemas without clearing or silently using old authorization"
+      ]
+    },
+    {
+      "task": "L2-F01-03",
+      "sha": "347be1d1cab88d6f0adad11ed17e66576c874808",
+      "verificationId": "1a3eaf8f-f0f0-4653-baf1-51a415daef7c",
+      "result": "FAIL",
+      "passed": 424,
+      "total": 424,
+      "failures": []
+    },
+    {
+      "task": "L2-F01",
+      "sha": "b6b0686b6d578dcdf16627c7c66f5ded4014fa32",
+      "verificationId": "137bb87b-9602-4513-91a9-3444d91ac20d",
+      "result": "FAIL",
+      "passed": 423,
+      "total": 424,
+      "failures": [
+        "F0501-PERSIST approved fingerprint and rendered pages survive actual local SQL reopen; trusted publisher has no decision privilege"
+      ]
+    }
+  ]
+}

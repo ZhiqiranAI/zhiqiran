@@ -1,0 +1,37 @@
+{
+  "task": "L2-F01-03",
+  "package": "L2-F01",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "id": "L2-F02-01",
+      "status": "NOT_RUN",
+      "expected": "Personal goals and baseline; then account/cross-device progress with conflict handling"
+    },
+    {
+      "id": "L2-F03",
+      "status": "NOT_RUN",
+      "expected": "Actual personal submission/rule evaluator/mentor assignment and review workflows must call independent role-specific typed contracts; fixture receipts do not prove real producer decisions"
+    },
+    {
+      "id": "L2-F08",
+      "status": "NOT_RUN",
+      "expected": "Reintegrate actual complete task outcomes from F03 with prerequisite gates and independent course modes"
+    },
+    {
+      "id": "L2-I01/I02",
+      "status": "NOT_RUN",
+      "expected": "Native PG multi-instance transaction retries/least privilege role deployment/real SSO/object policies/media pipeline/Node22 clean install/target container"
+    },
+    {
+      "id": "L2-P01/P02",
+      "status": "NOT_RUN",
+      "expected": "10minute720p performance and actual learner/teaching observation"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "All relevant phase Gates and explicit external publication authorization"
+    }
+  ]
+}

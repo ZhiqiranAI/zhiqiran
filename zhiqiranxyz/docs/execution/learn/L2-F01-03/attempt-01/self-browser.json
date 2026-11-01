@@ -1,0 +1,20 @@
+{
+  "task": "L2-F01-01",
+  "result": "PASS_L20101_SELF_ENTITLEMENTS_BROWSER",
+  "verificationId": "6f58e2db-88df-4d5f-ba5b-8a22fd1cef5b",
+  "checks": [
+    "two no-class accounts claim independently; visible personal expiry; duplicate claim does not extend",
+    "actual learner page reads published self entry after refresh; cross-user enrollment and management reads denied",
+    "admin revoke stops new content/claim immediately, preserves original records and never affects the other learner",
+    "administrator UI restores same enrollment; self claim never creates a replacement state",
+    "1366 and390 actual screenshots; no narrow viewport overflow",
+    "actual server and PGlite directory restart retain claim/revoke/restore identity without auto granting again",
+    "revoked central session masks personal entitlement content on return"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "scope": "controlled actual SSR/PGlite entitlement flow; media/prerequisite/full package and native PG/real SSO NOT_RUN"
+}

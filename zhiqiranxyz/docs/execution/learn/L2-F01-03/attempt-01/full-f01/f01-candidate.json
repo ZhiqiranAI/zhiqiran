@@ -1,0 +1,12 @@
+{
+  "task": "L2-F01",
+  "sha": "56cbe2d7bc5b086e81a73a9c27df7b57f61d53f0",
+  "verificationId": "ea57afd1-64f8-4990-a286-878b4a9795d7",
+  "sourceDigest": "7b2c6ea55bc2c4b46d65776a14876781f7241f66d925a2c3275c5f3e9bb2294c",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "packageComplete": true,
+  "gate": "NOT_RUN",
+  "scope": "L2-personal-entitlements-study-media-prerequisite-contracts-controlled",
+  "fullF03Workflow": "NOT_RUN"
+}
