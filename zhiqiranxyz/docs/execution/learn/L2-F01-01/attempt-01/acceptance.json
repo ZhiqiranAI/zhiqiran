@@ -1,0 +1,33 @@
+{
+  "task": "L2-F01-01",
+  "stage": "F",
+  "releaseScope": "L2-self-entitlement-only-controlled",
+  "owner": "Codex implementation agent in BE/FE role",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "sha": "1a13d191609eabba59e5bccd9c542d6678a8a883",
+  "verificationId": "9fd86084-a526-48be-a874-6a31bb592aae",
+  "sourceDigest": "87a5865c580455d83c25ebecfffb6514b96eb0c8ac60d33a16e935c683947273",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "packageComplete": false,
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F01-02",
+  "sourceClauses": [
+    "plan L2-F01-01",
+    "R-SELF-01/02/10",
+    "AC-SELF-01/07 controlled entitlement slice only"
+  ],
+  "expected": "Independent personal self enrollment, pre-claim validity rules, admin grant/revoke/restore, expiry, no class/session coupling, current authorization and stable private records",
+  "actual": "379 tests/49 files (21 current entitlement assertions +358 regression),5 commands exit0;7 browser checks including actual course SSR,owner isolation,revoke/restore and server/PGlite restart;two self enrollments with0 classes/0 sessions",
+  "clockEvidence": "Source-bound owner-only controlled claim test: A timestamp=current minus7 days, B=current, actual SQL authorizer used for current reads; no artificial audit dates and no claim of real seven-day learner observation. Browser actual claims occur same day. Exact expiry boundary is separately tested using database statement_timestamp.",
+  "developmentFailures": "SQL CASE parse, initial test type/date/job expectation errors, expired SDK symlink environment and sandbox ps restriction retained in raw logs. SDK recovered offline; final native isolation/full source-bound run passes without skips.",
+  "notRun": [
+    "F01 whole package/media/prerequisite/task outcomes",
+    "Real course AI/provider behavior",
+    "Real PG multi-instance concurrency/retry,SSO/cloud/objects,Node22 clean install/CI/target",
+    "Performance/teaching/real join dates/release and all new stage Gates"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "time": "2026-11-01T17:13:08.551056+08:00"
+}

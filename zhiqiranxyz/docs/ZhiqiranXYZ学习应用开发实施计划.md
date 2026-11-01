@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.39<br>
+**版本：** v2.3.40<br>
 **日期：** 2026-11-01（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；33个子任务DONE、0个子任务FIX_REQUIRED、81个子任务NOT_STARTED；L1-F01—F08及L2-F09/F10/F11十一包DONE、其余27包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；34个子任务DONE、0个子任务FIX_REQUIRED、80个子任务NOT_STARTED；L1-F01—F08及L2-F09/F10/F11十一包DONE、L2-F01一包IN_PROGRESS、其余26包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.35](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.36](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -46,7 +46,7 @@
 
 每卡包含责任岗位、依赖、需求、实施路径、交付及验收、验证入口和移交。PM为产品，BE为后端，FE为前端，CE为内容工程，TE为教学，AI为模型工程，QA为测试，OPS为运维；L1-F01已登记岗位席位、逐包责任及实名/容量未分配项和到期影响；后续执行回执据实填写人员，不虚构已有人手或独立签收。评审按本项目职责进行，不继承参考文件的签字流程。
 
-任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F08共24子任务、L2-F09共3子任务及L2-F10共3子任务及L2-F11共3子任务DONE，原GF-003已受控修复；G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留；其余81子任务未开始，不能以单包完成标记阶段Gate通过。
+任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F08共24子任务、L2-F09共3子任务及L2-F10共3子任务及L2-F11共3子任务及L2-F01-01 DONE，原GF-003已受控修复；G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留；其余80子任务未开始，不能以单包完成标记阶段Gate通过。
 
 回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；规范、L1-F02/L1-F03整包证据已建立；runner由L1-F02-03交付，后续任务逐项登记适用集合。
 
@@ -85,7 +85,7 @@ F可使用内存端口、确定性传输模拟器、本地文件存储、可选�
 | `db:plan / db:apply / db:check` | F只生成/审查SQL或应用本地DB；真实测试目标的初始化/前向变更由I中的独立身份显式执行，正式目标另按已验证手册在RELEASE执行；不由Web或Push触发 |
 | `content:validate / content:import / jobs:run / verify:prd` | 内容/依赖校验、工作稿导入、持久作业及需求追踪；按模式明确运行，导入不自动发布或批准下载 |
 
-当前可用`pnpm --dir zhiqiranxyz/apps/learn run verify:f -- --task L1-F02`及`--task L1-F03`（包含01/02/03完整适用断言），也可精确选择三个子任务；F03包含受影响www本地验证。现另已登记F04/F05整包及各子任务、L1-F06-01（含受影响www）及02/03与F06整包（含受影响www）；现已登记L1-F07整包及01/02/03（均含受影响www），覆盖来源、独立学员编排及完整发布物/受控演练。L1-F08整包与01/02/03均已登记（含受影响www），整包才写入L1冻结候选。现已登记L2-F10整包及01/02/03：固定A/B重建、请求级桥接、历史契约及受影响tool/独立Worker重启升级回退；整包才写F10局部冻结候选，不提高L2 Gate。现登记L2-F11整包及01/02/03：优化/迭代、同条件A/B、实际私有资产/不可变版本/历史/删除恢复与固定版本升级回退、质量数据集结构验证；整包绑定当前提交源码并冻结F11局部候选，真实质量和L2 Gate仍未验。其余未实现任务明确拒绝；任务须随实现登记集合，未登记时拒绝。L2-F09-01先建立tool的本地check/test/build、fixture及零云出站检查，F09-03再补齐对应阶段runner并回归前两项；工具自己的检查和功能断言由apps/tool及其依赖包执行，learn只负责学习域及跨应用编排；api或共享包变更验证受影响消费者，不能只跑learn就宣称全部通过。未知任务、缺脚本、空套件、缺本阶段断言、失败或模式混用均非零退出，不使用`--if-present`或`passWithNoTests`隐藏缺失。
+当前可用`pnpm --dir zhiqiranxyz/apps/learn run verify:f -- --task L1-F02`及`--task L1-F03`（包含01/02/03完整适用断言），也可精确选择三个子任务；F03包含受影响www本地验证。现另已登记F04/F05整包及各子任务、L1-F06-01（含受影响www）及02/03与F06整包（含受影响www）；现已登记L1-F07整包及01/02/03（均含受影响www），覆盖来源、独立学员编排及完整发布物/受控演练。L1-F08整包与01/02/03均已登记（含受影响www），整包才写入L1冻结候选。现已登记L2-F10整包及01/02/03：固定A/B重建、请求级桥接、历史契约及受影响tool/独立Worker重启升级回退；整包才写F10局部冻结候选，不提高L2 Gate。现登记L2-F11整包及01/02/03：优化/迭代、同条件A/B、实际私有资产/不可变版本/历史/删除恢复与固定版本升级回退、质量数据集结构验证；整包绑定当前提交源码并冻结F11局部候选，真实质量和L2 Gate仍未验。现另登记L2-F01-01个人自学权益、登录领取与授予/续期/撤销、受控7天起止及实际页面/重启验证；F01整包/02/03仍拒绝。其余未实现任务明确拒绝；任务须随实现登记集合，未登记时拒绝。L2-F09-01先建立tool的本地check/test/build、fixture及零云出站检查，F09-03再补齐对应阶段runner并回归前两项；工具自己的检查和功能断言由apps/tool及其依赖包执行，learn只负责学习域及跨应用编排；api或共享包变更验证受影响消费者，不能只跑learn就宣称全部通过。未知任务、缺脚本、空套件、缺本阶段断言、失败或模式混用均非零退出，不使用`--if-present`或`passWithNoTests`隐藏缺失。
 
 L1-F01是规范任务，其本地文档/契约检查不依赖尚未建立的通用runner；L1-F02先建立runner再用其验证。日常只跑当前改动和受影响依赖，阶段Gate跑其完整适用矩阵；无新变更或问题不重复全量。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F11-03及完整F11受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F09/F10/F11十一包DONE；下一项L2-F01-01（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F01-01受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F09/F10/F11十一包DONE；L2-F01-01 DONE，下一项L2-F01-02（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -520,14 +520,17 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F01 / L2 / F`
 - owner / reviewer：BE+FE+CE / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L1-G-F"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`NOT_ASSESSED`；evidence：`[]`
+- task_status：`IN_PROGRESS`；stage_admission：`READY`（01受控DONE；仅F，下一02）；evidence：[`L2-F01-01/attempt-01`](./execution/learn/L2-F01-01/attempt-01/review.md)
+- subtask_status：`{"L2-F01-01":"DONE","L2-F01-02":"NOT_STARTED","L2-F01-03":"NOT_STARTED"}`
 - 需求依据：R-COURSE-02/03/05/08；R-SELF-01—04/06/10。
 - 实施路径（相对zhiqiranxyz）：learn自学课程/媒体/前置；www课程发现。
 - 工作量：首轮规划5—8人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
-- [ ] <a id="task-l2-f01-01"></a>**L2-F01-01** 实现个人自学权益、登录领取、有效期、到期与撤销；不必创建class/session，两个不同开始日期账号互不影响。
+- [x] <a id="task-l2-f01-01"></a>**L2-F01-01** 实现个人自学权益、登录领取、有效期、到期与撤销；不必创建class/session，两个不同开始日期账号互不影响。
 - [ ] <a id="task-l2-f01-02"></a>**L2-F01-02** 贯通视频、文字、混合课节及任务入口、字幕/倍速/定位；建立视频时间点与文字步骤的稳定双向映射，内容更新后校验一致性，失配时明确标识并阻断受影响任务，修订通过后恢复。播放权限与文件下载批准分开，视频分段、封面、字幕均鉴权。
 - [ ] <a id="task-l2-f01-03"></a>**L2-F01-03** 交付个人前置图及提交型/规则型/导师确认型结果契约，校验循环、引用及起点入口可达；课堂发放不解锁自学，AI初评不能冒充人工通过。
+
+- 01执行状态：`DONE / PASS_F_CONTROLLED`；L2-F01-01 DONE / PASS_F_CONTROLLED：个人自学授权、登录领取、领取前有效期规则、管理员授予/续期/撤销、本人权益及管理页面/API已贯通；不创建class/session/member，重复领取不延期，到期/撤销不允许重领重置。恢复复用同一enrollment并保留个人目标/记录；旧管理请求重放不覆盖后续撤销，权益变更取消旧后台/ZIP作业，不因续期复活。SQL017增量、权限最小化、当前课程/职责/身份及CSRF复验，策略和授权进入原安全日志，恢复后关闭领取策略待人工重新准入。379测试/49文件（21本项、358回归），check/test/Web与Worker构建/原HTTP/本项浏览器共5命令通过；实际两名无班账号领取→获准正文→刷新→撤销→同ID恢复→服务器和PGlite目录重启可续读，未创建班级或课次。owner-only受控领取时间切口验证两账号起止相隔7天，Web无该helper权限，实际浏览器同日领取；不冒充真实7天试点。仅01完成，F01包IN_PROGRESS、02/03 NOT_STARTED；共11包/34子任务DONE，下一L2-F01-02仅F。L1-G-F仍仅绑定039cd733原候选PASS/READY，其余8Gate及真实SSO/PG并发/云、媒体/完整前置、课程AI、性能/教学/发布NOT_RUN。 [证据](./execution/learn/L2-F01-01/attempt-01/review.md)。
 
 - 包级验收：无班账号可从起点学习到个人前置；完整任务结果由F03接入后在F08再次贯通，不能仅靠客户端勾选。
 - 验证与移交：`verify:f -- --task L2-F01`（L1-F02建立后）；真实服务/质量交L2-I01/I02，性能和真实教学交L2-P01/P02，未验保持NOT_RUN。回执使用第2.1节目录。
@@ -1190,9 +1193,9 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08及L2-F09/F10/F11十一包DONE；33子任务DONE、0子任务FIX_REQUIRED、81子任务NOT_STARTED；其余27包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08及L2-F09/F10/F11十一包DONE；34子任务DONE、0子任务FIX_REQUIRED、80子任务NOT_STARTED；L2-F01一包IN_PROGRESS、其余26包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
 
-下一可执行 **L2-F01-01**：个人权益、三种课节与自学准入，前置L1-G-F已READY；仅F。F11完整工作坊受控DONE；L2-F04还依赖未完成F02，不能因F11完成就提前宣称可执行。L2-G-F仍NOT_RUN。 [F11-03及整包回执](./execution/tool/L2-F11-03/attempt-01/review.md)。
+下一可执行 **L2-F01-02**：三种课节、受限媒体及双向定位映射；01个人自学权益受控DONE，F01整包/02/03未验。仅F，不连接真实云；L2-G-F仍NOT_RUN。 [本项回执](./execution/learn/L2-F01-01/attempt-01/review.md)。
 
 转换父端独立SQL/对象角色，子进程仅本任务文件、白名单环境和标准管道；本机沙箱拒绝私有文件、父进程探测与网络，CPU/文件/FD限制及聚合RSS/进程数/截止监控实际触发拒绝，无原件回退。Linux提供固定镜像摘要、pull=never、无网络/只读根/非root/能力/内存/PID限制的命令及镜像定义，但本机无容器运行时，容器实测与SAE兼容受控执行端仍NOT_RUN；不因本次增加云服务或放宽隔离。真实RDS并发/序列化重试、既有数据前向SQL及独立身份、对象/元数据策略与回收生产准入留I，容量/恢复/性能和真实教学留P，外部发布须RELEASE。本轮无真实云、推送或部署，下一项F08-03修复。
 
@@ -1331,3 +1334,10 @@ L2-F11-02 DONE / PASS_F1102_CONTROLLED：业务compare按prompt-workshop-ab-v1�
 L2-F11-03 DONE / PASS_F1103_CONTROLLED，整包L2-F11 PASS_F_CONTROLLED：本人私有提示词/历史列表与详情、变量、不可变版本/旧版分支、CAS冲突保留草稿、复制/JSON与TXT导出、删除/30天恢复和来源撤回已贯通；手工或优化/迭代结果可直接保存，不要求A/B，不派发模型。固定引用按当前用户/工具/来源及生命周期代次复验，恢复只修复同资产内部版本树，不复活旧任务或下游授权；purge遇未确认引用拒绝。SQL005仅增量。223测试/18文件（20项F1103、203回归）、16命令通过；实际资产浏览器2次localhost合成模型HTTP（优化/迭代）、2次成功/40合成费用/无席位；实际资产固定A/B升级回退5阶段含1次SIGKILL，8次localhost HTTP、7次成功/160合成费用，A不重跑、原期限/spec不变，旧资产/历史可重开。20例质量集（12首次system/user各6、8迭代）及4个A/B、评判依据和入门/失败案例已冻结；60优化/迭代槽与8回答槽真实质量全NOT_RUN。固定版本课程/导师只读契约已冻结，F05/F08实际贯通待后续。共11包/33子任务DONE，下一L2-F01-01仅F；F04仍受F02约束。L1-G-F仍绑定039cd733原候选，其余8Gate及真实云/SSO/PG/provider/tokenizer/质量/部署回退/性能/教学/发布NOT_RUN。 [本轮回执](./execution/tool/L2-F11-03/attempt-01/review.md)。
 
 完整F11验收绑定源码eb0e2e5；F11局部冻结候选不能代替L2-G-F。历史F10/F11-01/02回执、固定上游/A/B产物与第三方许可保持原字节；旧FAIL/UNKNOWN/NOT_RUN不回填。原生PG多实例、真实SSO/模型质量/计费与部署回退交I，课程/导师接入由F05/F08实现，性能与真实教学交P。未用生产凭据、未连接真实云、未推送或外部发布。
+
+
+## 2026-11-01 L2-F01-01个人自学权益受控验收
+
+L2-F01-01 DONE / PASS_F_CONTROLLED：个人自学授权、登录领取、领取前有效期规则、管理员授予/续期/撤销、本人权益及管理页面/API已贯通；不创建class/session/member，重复领取不延期，到期/撤销不允许重领重置。恢复复用同一enrollment并保留个人目标/记录；旧管理请求重放不覆盖后续撤销，权益变更取消旧后台/ZIP作业，不因续期复活。SQL017增量、权限最小化、当前课程/职责/身份及CSRF复验，策略和授权进入原安全日志，恢复后关闭领取策略待人工重新准入。379测试/49文件（21本项、358回归），check/test/Web与Worker构建/原HTTP/本项浏览器共5命令通过；实际两名无班账号领取→获准正文→刷新→撤销→同ID恢复→服务器和PGlite目录重启可续读，未创建班级或课次。owner-only受控领取时间切口验证两账号起止相隔7天，Web无该helper权限，实际浏览器同日领取；不冒充真实7天试点。仅01完成，F01包IN_PROGRESS、02/03 NOT_STARTED；共11包/34子任务DONE，下一L2-F01-02仅F。L1-G-F仍仅绑定039cd733原候选PASS/READY，其余8Gate及真实SSO/PG并发/云、媒体/完整前置、课程AI、性能/教学/发布NOT_RUN。 [本轮回执](./execution/learn/L2-F01-01/attempt-01/review.md)。
+
+源码1a13d19；本项不冻结F01整包候选、不提高任何Gate。现有WWW公开课程仍准备中，课程内容生产/批准与F01-02媒体、03前置图按后续任务实现。真实Node22干净安装、原生PG并发/事务重试、SSO/对象策略及实际学习观察分别留I/P。失效SDK临时链接已仅用本机npm缓存恢复，不改共享仓库或依赖锁，不连接云，不把该恢复作为干净安装证明。既有并行认证规划草稿保留，不纳入本项提交。未使用生产凭据、未连接真实云、未推送或外部发布。

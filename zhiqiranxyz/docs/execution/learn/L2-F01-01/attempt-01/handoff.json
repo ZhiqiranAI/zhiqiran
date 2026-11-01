@@ -1,0 +1,36 @@
+{
+  "task": "L2-F01-01",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "id": "L2-F01-02",
+      "status": "NOT_RUN",
+      "expected": "Video/text/mixed lessons, protected segments/poster/captions and bidirectional locator mappings"
+    },
+    {
+      "id": "L2-F01-03",
+      "status": "NOT_RUN",
+      "expected": "Personal prerequisite graph, reachability/cycles and result-kind contracts"
+    },
+    {
+      "id": "L2-I01",
+      "status": "NOT_RUN",
+      "expected": "Native PG multi-instance transaction conflicts/retries, real SSO/session revocation, isolated roles and durable archive"
+    },
+    {
+      "id": "L2-I02",
+      "status": "NOT_RUN",
+      "expected": "Actual course AI source guards/media/object permissions and two actual join dates; real course content remains separate"
+    },
+    {
+      "id": "L2-P",
+      "status": "NOT_RUN",
+      "expected": "Real learning observation/performance/retention and recovery in approved target environment"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "All relevant phase Gates and explicit external publication authorization"
+    }
+  ]
+}

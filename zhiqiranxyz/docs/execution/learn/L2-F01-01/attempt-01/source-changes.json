@@ -1,0 +1,31 @@
+{
+  "baselineSha": "8307f1da2334d0bf6ff03f9bcb4d0c35752bc988",
+  "sourceSha": "1a13d191609eabba59e5bccd9c542d6678a8a883",
+  "files": [
+    "zhiqiranxyz/apps/learn/acceptance/l20101-tests.json",
+    "zhiqiranxyz/apps/learn/db/initialization/017-self-entitlements.sql",
+    "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+    "zhiqiranxyz/apps/learn/docs/self-entitlements.md",
+    "zhiqiranxyz/apps/learn/package.json",
+    "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+    "zhiqiranxyz/apps/learn/scripts/run.mjs",
+    "zhiqiranxyz/apps/learn/scripts/self-entitlements-browser.mjs",
+    "zhiqiranxyz/apps/learn/scripts/self-entitlements-fixture.mjs",
+    "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+    "zhiqiranxyz/apps/learn/scripts/verify.mjs",
+    "zhiqiranxyz/apps/learn/src/routeTree.gen.ts",
+    "zhiqiranxyz/apps/learn/src/routes/api.manage.enrollments.tsx",
+    "zhiqiranxyz/apps/learn/src/routes/api.self.claim.tsx",
+    "zhiqiranxyz/apps/learn/src/routes/api.self.courses.tsx",
+    "zhiqiranxyz/apps/learn/src/routes/manage.enrollments.tsx",
+    "zhiqiranxyz/apps/learn/src/routes/workspace_.courses.tsx",
+    "zhiqiranxyz/apps/learn/src/self-courses.tsx",
+    "zhiqiranxyz/apps/learn/src/server/auth.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/runtime.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/self-entitlements.server.ts",
+    "zhiqiranxyz/apps/learn/tests/platform-fixture.ts",
+    "zhiqiranxyz/apps/learn/tests/self-entitlements.test.ts",
+    "zhiqiranxyz/apps/learn/tests/ui/self-entitlements.test.tsx",
+    "zhiqiranxyz/packages/core/src/courses/self-entitlements.ts"
+  ]
+}

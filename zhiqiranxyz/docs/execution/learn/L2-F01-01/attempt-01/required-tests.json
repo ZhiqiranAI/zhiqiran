@@ -1,0 +1,23 @@
+[
+  "L20101-CLAIM login claim creates only personal enrollment, returns stable ID and never rolls the expiry on replay",
+  "L20101-SEVEN-DAYS owner-only controlled claim clock gives two accounts seven-day independent start and expiry without classes",
+  "L20101-MANUAL current course people admin grants future validity and renews the same identity without self-claim permission",
+  "L20101-REVOKE revoke denies content and re-claim but preserves goals and stable enrollment for authorized restore",
+  "L20101-EXPIRY expiry boundary is exclusive, stops restricted reads and cannot be reset by repeated claiming",
+  "L20101-ROLE users, editors and teachers cannot manage self entitlements or impersonate another subject admin",
+  "L20101-IDEMPOTENCY stale admin CAS and changed request payload fail; replayed old grant never resurrects a later revoke",
+  "L20101-POLICY stale rules cannot be accepted and policy updates affect only future claims",
+  "L20101-PUBLICATION only current published self-paced entry can be claimed; hidden, trial, removed or cohort IDs are denied",
+  "L20101-PRIVATE only current owner sees enrollment IDs; cross-user and class-context mixes cannot read self content",
+  "L20101-VALIDATION owner, clock, class and unauthorized fields cannot enter claim or grant requests",
+  "L20101-RECOVERY revocations and policy changes enter existing security journal; recovery closes claim policies for explicit re-admission",
+  "L20101-FORWARD SQL017 is repeatable without resetting existing expiry revision or private records",
+  "L20101-HTTP login CSRF and current-role checks protect claim management APIs and return no-store safe DTOs",
+  "L20101-JOB expired or revoked self source cannot be read or committed by an already claimed background job",
+  "L20101-SQL runtime receives only checked facades, cannot select private tables or supply the controlled owner clock",
+  "L20101-UI-CLAIM expiry rule is shown before claim and only confirmed server enrollment opens a self-paced course",
+  "L20101-UI-UNKNOWN ambiguous management grant keeps exact original request key for explicit confirmation",
+  "L20101-UI-EXPIRED expired or revoked grants retain dates and original-record explanation without an enter or reclaim link",
+  "L20101-UI-DENY permission failure clears private grants and cannot be replaced by a stale save response",
+  "L20101-RUNNER only implemented entitlement subtask is admitted; full F01 media prerequisite and real Gates remain closed"
+]

@@ -1,0 +1,16 @@
+{
+  "node": "v24.22.1",
+  "sdkMainVersions": {
+    "ali-oss": "6.23.0",
+    "@alicloud/credentials": "2.4.5",
+    "@types/ali-oss": "6.23.3"
+  },
+  "sdkRecovery": "Existing dangling local SDK links restored via npm --offline with local cache only, using temporary directories; no shared repository source/links or lockfiles changed",
+  "networkCalls": 0,
+  "cleanInstall": "NOT_RUN",
+  "nativePostgres": "NOT_RUN",
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "recordedSequentialCacheCopies": 192,
+  "batchCachePriming": true
+}

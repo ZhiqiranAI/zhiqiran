@@ -1,0 +1,26 @@
+[
+  {
+    "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md",
+    "beforeTaskSha256": "24aaa33d2c925de6e2d610d2d899e5362781cc6f50b19bdf019f6b79fc239245",
+    "worktreeSha256": "d7e0a8dd5801426ef22a4d4134264315f11ef441caa5ed69937ef629633db19f",
+    "taskOnlyCandidateSha256": "bc6b91a9ad74bf234cb8632f018df9a6561c0c336f07ba0177c60f0ee34c096c"
+  },
+  {
+    "file": "zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md",
+    "beforeTaskSha256": "2ecdc8695fe9cfd8d5c447adced9c675ec6a44e4290b3e170943d00071863539",
+    "worktreeSha256": "431b4bae1a8f55deb11fab0f1c407c7923535578774d1c4e8aab327f62651a06",
+    "taskOnlyCandidateSha256": "f253d9194efecfb1be54325f5ba226a2f9c3c0f2ff2d0019ab83ffe13f983fef"
+  },
+  {
+    "file": "zhiqiranxyz/docs/README.md",
+    "beforeTaskSha256": "442519dfc8b8951ca06530d732c747b4af9284642d8e912d6e4c4120fbffe47d",
+    "worktreeSha256": "777c8b5b658b844b7b016c203958e014c4e2b2c0a019286b5c8f4377c8f46f74",
+    "taskOnlyCandidateSha256": "41d8195c430bb0b6bbb9f078958b0ca95ebab12f519d03c1fa0ca43741a087e6"
+  },
+  {
+    "file": "zhiqiranxyz/docs/ZhiqiranXYZ实施计划覆盖与阶段复核记录.md",
+    "beforeTaskSha256": "df0ead151cb388d5511feee6af1cde0597a0d04b01e07b04770aab7b4edfd899",
+    "worktreeSha256": "1d500bef7ee574b14832569b511901831ab7be8bd83b9cae5f0fbf75ff924a9a",
+    "taskOnlyCandidateSha256": "9bb94ee3e6520be47a9de809e7b42892a1db7a83c14fc447220354931eccc37c"
+  }
+]
