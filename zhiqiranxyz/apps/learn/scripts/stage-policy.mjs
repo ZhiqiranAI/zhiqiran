@@ -12,6 +12,38 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F01-03": {
+      files: ["tests/prerequisites.test.ts", "tests/ui/prerequisites.test.tsx"],
+      assertions: [
+        "L20103-GRAPH",
+        "L20103-REFERENCES",
+        "L20103-CYCLES",
+        "L20103-HIDDEN",
+        "L20103-TYPED",
+        "L20103-AI",
+        "L20103-OWNER",
+        "L20103-WITHDRAW",
+        "L20103-SOURCE",
+        "L20103-CAS",
+        "L20103-READERS",
+        "L20103-FORWARD",
+        "L20103-BOUNDED",
+        "L20103-REPLAY",
+        "L20103-MENTOR-ABA",
+        "L20103-JOBS",
+        "L20103-SQL",
+        "L20103-HTTP",
+        "L20103-RUNNER",
+        "L20103-UI-PATH",
+        "L20103-UI-CONTRACT",
+        "L20103-UI-HELD",
+        "L20103-UI-EDITOR",
+      ],
+      releaseScope:
+        "L2-personal-prerequisite-graph-and-result-contracts-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F01-02": {
       files: ["tests/study.test.ts", "tests/ui/study.test.tsx"],
       assertions: [
@@ -777,6 +809,20 @@ export function validateAdmission(stage, task, receipt, context) {
   }
   return receipt;
 }
+suites.F["L2-F01"] = {
+  files: [
+    ...new Set(
+      ["01", "02", "03"].flatMap((s) => suites.F["L2-F01-" + s].files),
+    ),
+  ],
+  assertions: ["01", "02", "03"].flatMap(
+    (s) => suites.F["L2-F01-" + s].assertions,
+  ),
+  releaseScope:
+    "L2-personal-entitlements-study-media-prerequisite-contracts-controlled",
+  publicConsumer: false,
+  timeoutMs: 600000,
+};
 export function selectSuite(stage, task, registry = suites) {
   if (!["F", "I", "P", "RELEASE"].includes(stage))
     throw new Error("UNKNOWN_STAGE");

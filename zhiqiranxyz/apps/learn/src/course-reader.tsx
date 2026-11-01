@@ -1,3 +1,4 @@
+import { PrerequisitePanel } from "./prerequisite-panel";
 import { LessonStudy } from "./lesson-study";
 import { Presentation } from "./presentation";
 import { LearningWorkspace } from "./learning-workspace";
@@ -136,6 +137,7 @@ export function CourseReader({
           ))}
         </ul>
       </nav>
+      {data.prerequisites && <PrerequisitePanel data={data.prerequisites} />}
       {data.nodes.map((node) => {
         const lesson = data.lessons.find((l) => l.id === node.lessonId);
         // Freeze ID ownership in the parent render. Child playback state renders

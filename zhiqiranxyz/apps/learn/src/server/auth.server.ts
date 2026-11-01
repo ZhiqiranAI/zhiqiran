@@ -102,7 +102,7 @@ export function safeReturnTo(value: string | null, config: AuthConfig) {
       url.pathname !== "/manage/classes" &&
       url.pathname !== "/manage/enrollments" &&
       url.pathname !== "/manage/operations" &&
-      !/^\/manage\/courses\/[a-zA-Z0-9._-]+\/(?:file-reviews|study)$/.test(
+      !/^\/manage\/courses\/[a-zA-Z0-9._-]+\/(?:file-reviews|study|prerequisites)$/.test(
         url.pathname,
       ) &&
       !/^\/teach\/classes\/[a-zA-Z0-9._-]+$/.test(url.pathname) &&

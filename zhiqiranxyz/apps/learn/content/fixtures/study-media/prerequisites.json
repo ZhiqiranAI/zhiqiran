@@ -1,0 +1,37 @@
+{
+  "schema": "personal-prerequisites-v1",
+  "offeringId": "study.online",
+  "tasks": [
+    {
+      "id": "study.submit",
+      "title": "提交核对记录",
+      "kind": "submission",
+      "entryLessonId": "study.text",
+      "requiredBlockIds": ["study.text.body"],
+      "requires": [],
+      "criterion": "收到本人指定核对记录；仅证明提交，不证明能力通过。"
+    },
+    {
+      "id": "study.rule",
+      "title": "规则核对通过",
+      "kind": "rule",
+      "entryLessonId": "study.video",
+      "requiredBlockIds": ["study.video.video"],
+      "requires": ["study.submit"],
+      "criterion": "独立规则评价器核对指定证据并返回passed。"
+    },
+    {
+      "id": "study.mentor",
+      "title": "导师确认",
+      "kind": "mentor",
+      "entryLessonId": "study.video",
+      "requiredBlockIds": ["study.video.video"],
+      "requires": ["study.submit", "study.rule"],
+      "criterion": "当前受指派导师核对指定证据并明确确认；AI初评不计。"
+    }
+  ],
+  "lessonGates": [
+    { "lessonId": "study.video", "taskIds": ["study.submit"] },
+    { "lessonId": "study.mixed", "taskIds": ["study.mentor"] }
+  ]
+}

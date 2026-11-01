@@ -1,3 +1,4 @@
+import type { PrerequisiteView } from "./prerequisites";
 import type { StudyView } from "./study";
 import { z } from "zod";
 import { experienceSchema, type ExperienceDTO } from "./experience";
@@ -265,6 +266,7 @@ export type ReadableBlock = Pick<
 >;
 export type LearnerCourseDTO = {
   subject: Course["subject"];
+  prerequisites?: PrerequisiteView;
   currentDigest?: string;
   experience?: ExperienceDTO;
   nodes: Course["nodes"];

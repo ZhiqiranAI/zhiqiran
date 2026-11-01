@@ -20,5 +20,5 @@
   "L20102-UI-BLOCK mismatch shows current text for review, hides stale video and disables task instead of interpreting watched as completion",
   "L20102-UI-TASK task opens only from a current server response, access denial clears media/private text and does not post outcomes",
   "L20102-UI-EDITOR stale mapping save preserves JSON draft and requires explicit revision refresh",
-  "L20102-RUNNER media subtask requires the source-bound entitlement receipt and cannot promote full F01 or real Gates"
+  "L20102-RUNNER media subtask and completed F01 stay source-bound; account progress and real Gates remain closed"
 ]

@@ -476,14 +476,14 @@ it("L20102-SQL Web and Worker cannot register trusted duration or write mapping 
     worker: false,
   });
 });
-it("L20102-RUNNER media subtask requires the source-bound entitlement receipt and cannot promote full F01 or real Gates", async () => {
+it("L20102-RUNNER media subtask and completed F01 stay source-bound; account progress and real Gates remain closed", async () => {
   const policy = await import(
     new URL("../scripts/stage-policy.mjs", import.meta.url).href
   );
   expect(policy.selectSuite("F", "L2-F01-02").assertions).toContain(
     "L20102-FORMS",
   );
-  for (const task of ["L2-F01", "L2-F01-03"])
+  for (const task of ["L2-F02-01"])
     expect(() => policy.selectSuite("F", task)).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => policy.selectSuite(stage, "L2-F01-02")).toThrow();

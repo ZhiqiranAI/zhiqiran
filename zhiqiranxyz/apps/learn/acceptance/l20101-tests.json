@@ -19,5 +19,5 @@
   "L20101-UI-UNKNOWN ambiguous management grant keeps exact original request key for explicit confirmation",
   "L20101-UI-EXPIRED expired or revoked grants retain dates and original-record explanation without an enter or reclaim link",
   "L20101-UI-DENY permission failure clears private grants and cannot be replaced by a stale save response",
-  "L20101-RUNNER implemented entitlement subtask remains admitted; full F01 prerequisite and real Gates remain closed"
+  "L20101-RUNNER entitlement subtask and completed F01 stay F-only; account progress and real Gates remain closed"
 ]

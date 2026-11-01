@@ -1,3 +1,4 @@
+import { createPrerequisites } from "./prerequisites.server";
 import { createStudy } from "./study.server";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
@@ -76,6 +77,7 @@ export function createRuntime(
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
   const study = createStudy(database, objects);
+  const prerequisites = createPrerequisites(database);
   const packageWorker = createPackageWorker(database, objects);
   let fixtureWorkerRunning = false;
   function wakeFixtureWorker() {
@@ -348,6 +350,14 @@ export function createRuntime(
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
+  async function prerequisiteManagement(request: Request, subject: string) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await prerequisites.admin(p, subject)),
+      csrfToken: csrfToken(p.sessionId, config),
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -359,6 +369,89 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      const prerequisiteRoute =
+        /^\/api\/(manage|learner)\/courses\/([a-zA-Z0-9._-]{1,128})\/prerequisites(?:\/tasks\/([a-zA-Z0-9._-]{1,128}))?$/.exec(
+          path,
+        );
+      if (prerequisiteRoute) {
+        const [, surface, subject, task] = prerequisiteRoute,
+          p = await adapter.session(request),
+          url = new URL(request.url);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (surface === "manage" && !task) {
+          if (url.search) throw new DataError("INVALID_PREREQUISITE");
+          if (request.method === "GET")
+            return json(await prerequisiteManagement(request, subject));
+          if (request.method === "POST") {
+            checkWrite(
+              request,
+              request.headers.get("x-csrf-token") ?? "",
+              p.sessionId,
+              config,
+            );
+            if (
+              !request.headers
+                .get("content-type")
+                ?.startsWith("application/json")
+            )
+              throw new DataError("INVALID_PREREQUISITE");
+            const reader = request.body?.getReader();
+            if (!reader) throw new DataError("INVALID_PREREQUISITE");
+            const chunks: Uint8Array[] = [];
+            let size = 0;
+            for (;;) {
+              const x = await reader.read();
+              if (x.done) break;
+              size += x.value.length;
+              if (size > 65536) {
+                await reader.cancel();
+                throw new DataError("INVALID_PREREQUISITE");
+              }
+              chunks.push(x.value);
+            }
+            let body: unknown;
+            try {
+              body = JSON.parse(
+                new TextDecoder("utf-8", { fatal: true }).decode(
+                  Buffer.concat(chunks),
+                ),
+              );
+            } catch {
+              throw new DataError("INVALID_PREREQUISITE");
+            }
+            return json(await prerequisites.save(p, subject, body));
+          }
+        }
+        if (surface === "learner" && request.method === "GET") {
+          if (
+            [...url.searchParams.keys()].some(
+              (k) => !["context", ...(task ? ["v"] : [])].includes(k),
+            )
+          )
+            throw new DataError("INVALID_PREREQUISITE");
+          let context: unknown;
+          try {
+            context = selfStudyContext.parse(
+              JSON.parse(url.searchParams.get("context") ?? "null"),
+            );
+          } catch {
+            throw new DataError("ACCESS_DENIED");
+          }
+          return json(
+            task
+              ? await prerequisites.task(
+                  p,
+                  subject,
+                  task,
+                  context,
+                  url.searchParams.get("v") ?? "",
+                )
+              : await prerequisites.view(p, subject, context),
+          );
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
+
       if (
         [
           "/api/self/courses",
@@ -1050,6 +1143,7 @@ export function createRuntime(
                     ? 404
                     : [
                           "INVALID_STUDY",
+                          "INVALID_PREREQUISITE",
                           "INVALID_SELF",
                           "INVALID_OPERATIONS",
                           "INVALID_FILE_REVIEW",
@@ -1109,6 +1203,7 @@ export function createRuntime(
     api: withServerTiming(api),
     selfCourses,
     studyManagement,
+    prerequisiteManagement,
     account,
     operations,
     workspace,

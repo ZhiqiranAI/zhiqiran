@@ -24,7 +24,8 @@
     "test:e2e": "node scripts/run.mjs test:smoke",
     "test:bundle": "node scripts/run.mjs test:smoke",
     "test:self": "node scripts/run.mjs test:self",
-    "test:study": "node scripts/run.mjs test:study"
+    "test:study": "node scripts/run.mjs test:study",
+    "test:prerequisites": "node scripts/run.mjs test:prerequisites"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",

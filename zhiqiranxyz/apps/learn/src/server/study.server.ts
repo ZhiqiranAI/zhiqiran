@@ -59,6 +59,18 @@ export async function studyView(
   lesson: string,
   context: unknown,
 ): Promise<StudyView> {
+  if (
+    !(
+      await c.query<{ allowed: boolean }>(
+        "SELECT public.learn_prerequisite_allowed($1,$2,$3::jsonb)allowed",
+        [subject, lesson, JSON.stringify(context)],
+      )
+    ).rows[0].allowed
+  )
+    return {
+      status: "blocked",
+      reason: "本课节个人前置尚未满足或规则待重新校验。",
+    };
   const raw = await studyRaw(c, subject, lesson, context);
   if (raw.status !== "ready")
     return {

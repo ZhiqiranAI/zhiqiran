@@ -104,7 +104,7 @@ try {
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
   const suite = selectSuite(stage, task);
   let l2Prerequisite;
-  if (["L2-F01-01", "L2-F01-02"].includes(task)) {
+  if (["L2-F01-01", "L2-F01-02", "L2-F01-03", "L2-F01"].includes(task)) {
     const file = path.resolve(
         app,
         "../../docs/execution/learn/L1-G-F/attempt-02/gate.json",
@@ -132,7 +132,7 @@ try {
   }
 
   let entitlementPredecessor;
-  if (task === "L2-F01-02") {
+  if (["L2-F01-02", "L2-F01-03", "L2-F01"].includes(task)) {
     const bytes = readFileSync(
         path.resolve(
           app,
@@ -153,6 +153,33 @@ try {
       throw Error("MISSING_SOURCE_BOUND_ENTITLEMENT_PREDECESSOR");
     entitlementPredecessor = {
       task: "L2-F01-01",
+      sha: prior.sha,
+      sha256: digest(bytes),
+      verificationId: prior.verificationId,
+    };
+  }
+  let mediaPredecessor;
+  if (["L2-F01-03", "L2-F01"].includes(task)) {
+    const bytes = readFileSync(
+        path.resolve(
+          app,
+          "../../docs/execution/learn/L2-F01-02/attempt-01/receipt.json",
+        ),
+      ),
+      prior = JSON.parse(bytes);
+    if (
+      digest(bytes) !==
+        "ecaedd493a81f7190c6d74310454af9b7f48c507de8d749b4161fe6196a986a2" ||
+      prior.sha !== "b79ce55761b891ebb34b8124c5ad36fd06db9f46" ||
+      !prior.sourceBound ||
+      prior.result !== "PASS_F_CONTROLLED" ||
+      prior.packageComplete !== false ||
+      spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha])
+        .status !== 0
+    )
+      throw Error("MISSING_SOURCE_BOUND_MEDIA_PREDECESSOR");
+    mediaPredecessor = {
+      task: "L2-F01-02",
       sha: prior.sha,
       sha256: digest(bytes),
       verificationId: prior.verificationId,
@@ -229,12 +256,17 @@ try {
         .join("\n"),
     );
   receipt.sourceDigest = sourceDigest();
-  if (["L2-F01-01", "L2-F01-02"].includes(task)) {
+  if (["L2-F01-01", "L2-F01-02", "L2-F01-03", "L2-F01"].includes(task)) {
     receipt.predecessor = l2Prerequisite;
     if (entitlementPredecessor)
       receipt.entitlementPredecessor = entitlementPredecessor;
-    receipt.packageComplete = false;
-    receipt.nextTask = task === "L2-F01-02" ? "L2-F01-03" : "L2-F01-02";
+    if (mediaPredecessor) receipt.mediaPredecessor = mediaPredecessor;
+    receipt.packageComplete = task === "L2-F01";
+    receipt.nextTask = ["L2-F01-03", "L2-F01"].includes(task)
+      ? "L2-F02-01"
+      : task === "L2-F01-02"
+        ? "L2-F01-03"
+        : "L2-F01-02";
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
     }).trim();
@@ -365,17 +397,22 @@ try {
         JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
         [...new Set([...suite.files, ...collected])],
       );
-      if (["L2-F01-01", "L2-F01-02"].includes(task)) {
+      if (["L2-F01-01", "L2-F01-02", "L2-F01-03", "L2-F01"].includes(task)) {
         const report = JSON.parse(
             readFileSync(path.join(output, "vitest.json")),
           ),
-          required = JSON.parse(
-            readFileSync(
-              task === "L2-F01-02"
-                ? "acceptance/l20102-tests.json"
-                : "acceptance/l20101-tests.json",
-            ),
-          ),
+          required =
+            task === "L2-F01"
+              ? ["01", "02", "03"].flatMap((s) =>
+                  JSON.parse(
+                    readFileSync("acceptance/l201" + s + "-tests.json"),
+                  ),
+                )
+              : JSON.parse(
+                  readFileSync(
+                    "acceptance/l2010" + task.slice(-1) + "-tests.json",
+                  ),
+                ),
           names = report.testResults.flatMap((f) =>
             f.assertionResults.map((a) => a.fullName),
           );
@@ -385,7 +422,7 @@ try {
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
-      if (["L2-F01-01", "L2-F01-02"].includes(task)) {
+      if (["L2-F01-01", "L2-F01-02", "L2-F01-03", "L2-F01"].includes(task)) {
         run("self-entitlements-browser", "scripts/run.mjs", ["test:self"]);
         const location = JSON.parse(
             readFileSync(".artifacts/self-entitlements-browser-latest.json"),
@@ -411,7 +448,7 @@ try {
         );
       }
 
-      if (task === "L2-F01-02") {
+      if (["L2-F01-02", "L2-F01-03", "L2-F01"].includes(task)) {
         run("study-media-browser", "scripts/run.mjs", ["test:study"]);
         const location = JSON.parse(
             readFileSync(".artifacts/study-media-browser-latest.json"),
@@ -436,12 +473,61 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
+      if (["L2-F01-03", "L2-F01"].includes(task)) {
+        run("prerequisites-browser", "scripts/run.mjs", ["test:prerequisites"]);
+        const location = JSON.parse(
+            readFileSync(".artifacts/prerequisites-browser-latest.json"),
+          ),
+          proof = JSON.parse(readFileSync(location.receipt));
+        if (
+          proof.result !== "PASS_L20103_PREREQUISITE_BROWSER" ||
+          proof.verificationId !== receipt.verificationId ||
+          proof.checks.length !== 7 ||
+          proof.realCloudCalls ||
+          proof.modelCalls ||
+          proof.externalRequests ||
+          proof.pageErrors.length
+        )
+          throw Error("MISSING_CURRENT_PREREQUISITE_BROWSER");
+        writeFileSync(
+          path.join(output, "prerequisites-browser.json"),
+          JSON.stringify(proof, null, 2) + "\n",
+        );
+        writeFileSync(
+          path.join(output, "prerequisites-browser-artifacts.json"),
+          JSON.stringify(location, null, 2) + "\n",
+        );
+      }
       if (sourceDigest() !== receipt.sourceDigest)
         throw new Error("SOURCE_CHANGED_DURING_RUN");
       if (task === "L1-F08") receipt.closureEvidence = captureEvidence(output);
       receipt.result = "PASS_F_CONTROLLED";
       receipt.realCloudCalls = 0;
       receipt.gateResult = "NOT_RUN";
+      if (["L2-F01-03", "L2-F01"].includes(task) && !receipt.sourceBound)
+        throw Error("SOURCE_NOT_COMMITTED");
+      if (task === "L2-F01") {
+        const candidate = {
+          task,
+          sha,
+          verificationId: receipt.verificationId,
+          sourceDigest: receipt.sourceDigest,
+          sourceBound: receipt.sourceBound,
+          result: "PASS_F_CONTROLLED",
+          packageComplete: true,
+          gate: "NOT_RUN",
+          scope: receipt.releaseScope,
+          fullF03Workflow: "NOT_RUN",
+        };
+        writeFileSync(
+          path.join(output, "f01-candidate.json"),
+          JSON.stringify(candidate, null, 2) + "\n",
+        );
+        writeFileSync(
+          ".artifacts/l2-f01-candidate.json",
+          JSON.stringify(candidate, null, 2) + "\n",
+        );
+      }
     } else {
       // Real files must be explicitly registered under their stage directory.
       // No placeholder suite can succeed, no F tests can substitute for I/P.

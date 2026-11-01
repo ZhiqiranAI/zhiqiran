@@ -1,3 +1,4 @@
+import { prerequisiteView } from "./prerequisites.server";
 import { studyView } from "./study.server";
 import { buildExperience } from "./experience.server";
 import { visibleNodes } from "@zhiqiranxyz/core/courses/arrangement";
@@ -113,6 +114,12 @@ export async function currentCourseInTransaction(
     course,
     surface === "teacher" ? "teacher" : "learner",
   );
+  const prerequisites =
+    surface === "learner" &&
+    (context as { kind?: string })?.kind === "self_paced" &&
+    !selectBlockIds
+      ? await prerequisiteView(c, subjectId, context)
+      : undefined;
   const lessons: LearnerCourseDTO["lessons"] = [];
   for (const lesson of course.lessons.filter(
     (l) =>
@@ -138,7 +145,13 @@ export async function currentCourseInTransaction(
           markdown: cleanMarkdown(allowed.body ?? ""),
         });
     }
-    const ready = snapshot.readiness[lesson.id] !== false;
+    const ready =
+      snapshot.readiness[lesson.id] !== false &&
+      (!prerequisites ||
+        prerequisites.status === "unconfigured" ||
+        (prerequisites.status === "ready" &&
+          prerequisites.lessons.find((l) => l.lessonId === lesson.id)
+            ?.allowed === true));
     lessons.push({
       id: lesson.id,
       code: lesson.code,
@@ -160,6 +173,7 @@ export async function currentCourseInTransaction(
   );
   const dto: LearnerCourseDTO = {
     subject: course.subject,
+    ...(prerequisites ? { prerequisites } : {}),
     currentDigest: snapshot.digest,
     nodes: filteredNodes,
     lessons,
