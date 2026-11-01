@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "task": "L2-F10",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F10-01",
+    "L2-F10-02",
+    "L2-F10-03"
+  ],
+  "scope": "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY",
+  "verificationId": "4309e359-363f-40f4-bfdd-08136902ea9a",
+  "sha": "6af34aa20754cf59f6d15ec26047a10a910b8a5f",
+  "dirty": true,
+  "result": "FAIL",
+  "sourceDigest": "c7e7da0bcb71bdad6ea284fd26d6d0fba10d9e1674226b41b0635a12c924bd98",
+  "sourceBound": false,
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "core-build",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/build.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "core-embed",
+      "command": [
+        "node",
+        "../../packages/prompt-optimizer-adapter/scripts/embed.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "candidate-b-build",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/build-candidate.mjs",
+        "--verify"
+      ],
+      "exit": 1,
+      "signal": null
+    }
+  ],
+  "testCount": 0,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
+    "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release"
+  ],
+  "nextTask": "L2-F11-01",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09",
+    "L2-F10-01",
+    "L2-F10-02"
+  ],
+  "failure": "COMMAND_FAILED:candidate-b-build"
+}

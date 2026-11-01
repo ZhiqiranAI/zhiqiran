@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.31｜制定日期：2026-10-19｜修订日期：2026-11-01\
+> 文档版本：2.1.32｜制定日期：2026-10-19｜修订日期：2026-11-01\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool Web/API及独立Worker的01公共框架已建立\
-> 配套文件：[开发实施计划 v2.3.35](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09整包受控DONE，共9包/29子任务DONE；F10-01/02固定core与请求桥接受控DONE、F10包IN_PROGRESS，下一L2-F10-03（F）；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.36](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态：L1-F01—F08八包/24子任务受控DONE；L1-G-F复审对039cd733候选PASS/READY，原FAIL/BLOCKED回执不改。L2-F09/F10整包受控DONE，共10包/30子任务DONE；F10固定双候选、请求桥接、历史/在途升级回退受控通过，下一L2-F11-01（F）；I仅满足G-F前置，具体环境/外部操作另需准入和授权。其余8Gate及真实云、性能、教学、外部发布均NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -1018,3 +1018,10 @@ L2-F10-01 DONE / PASS_F1001_CONTROLLED：保留66 refs/1,022提交的本地上�
 L2-F10-02 DONE / PASS_F1002_CONTROLLED：请求独立ILLMService使正式core完成system/user优化、迭代和测试；冻结模型/模板/引擎，显式单次HTTP/SSE传输与AbortSignal，采集finish/usage/request/operation/结束及取消证据。schema/非空/变量/截断校验、格式修复与安全恢复共用一次追加上限并进入共享dispatch/attempt账本；未知结果uncertain，缺用量或未验证复杂计费保留费用预留。118测试/11文件（原88+新增30）、固定core重建/包装、tool Web/Worker构建及交付静态检查通过；独立已构建Worker经5次localhost HTTP完成3个持久run/4个attempt及1次直接core测试探针，两次成功、本地取消保留1个未知席位/100合成费用预留，客户端不含core或夹具密钥。真实云/模型调用0。F10 IN_PROGRESS，01/02 DONE、03 NOT_STARTED，共9包/29子任务DONE，下一L2-F10-03（仅F）。L1-G-F仍只绑定039cd733及原候选，其余8Gate及真实云/镜像/CI/质量/性能/教学/发布NOT_RUN。 [本轮回执](./execution/tool/L2-F10-02/attempt-01/review.md)。
 
 原F10-01上游bundle/锁/补丁/core产物及第三方许可字节不改；本轮适配器独立版本prompt-adapter-v1，不重绑旧回执或提高Gate。真实供应商协议、价格/用量/安全幂等/取消及质量留I；双候选和历史/在途升级回退留F10-03；Unicode码点、完整展开上下文预算、A/B与资产页面留F11。公共工具仍准备中，发布开关禁用；未使用生产凭据、未连接真实云、未推送/发布。并行认证规划原改动保留，本任务提交只纳入状态增量。
+
+
+## 2026-11-01 L2-F10-03双候选兼容与F10整包验收
+
+L2-F10-03及F10整包 DONE / PASS_F_CONTROLLED：冻结运行/资产V0/V1读取契约；A原固定字节保留，B同上游SHA加独立身份补丁并重新构建，登记模板、依赖、协议及许可审查。配置切换只影响新建，领取精确绑定build+adapter；不兼容历史持久暂停派发，旧队列/期限/已完成A不改。137测试/12文件（新增19、回归118）、A/B重建、check/test/Web与Worker构建、HTTP及交付静态检查共10命令通过。七阶段独立进程演练含2次SIGKILL、7次localhost合成模型HTTP及1次结束查询，旧A恢复、B排空和回退通过；unknown不重发，显式结束对账后仍uncertain，可执行排空与历史/备份reader保留独立。真实云/模型调用0。共10包/30子任务DONE，下一L2-F11-01仅F准入READY。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/质量/部署回退/性能/教学/发布NOT_RUN。 [本轮回执](./execution/tool/L2-F10-03/attempt-01/review.md)。
+
+本轮仅完成引擎/适配包F受控范围；B不代表采纳新上游版本或模型质量提升。资产只冻结契约样本，实际资产重开交F11-03，业务A/B组装交F11-02，原创页面与输入/上下文预算交F11-01。真实PG/SSO/provider/镜像、供应商计费取消与真实升级回退交I，受影响质量需完整复验，性能及真实使用交P；工具目录仍准备中。原上游/A产物、旧证据、94定义/49项未验与Gate不改；并行认证规划保留，不纳入本任务提交。未用生产凭据、未连接真实云、未推送或外部发布。

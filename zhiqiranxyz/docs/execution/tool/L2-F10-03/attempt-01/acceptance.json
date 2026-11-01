@@ -1,0 +1,35 @@
+{
+  "task": "L2-F10-03",
+  "package": "L2-F10",
+  "stage": "F",
+  "owner": "Codex implementation agent in BE/AI role",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "releaseScope": "F10_ENGINE_ADAPTER_PACKAGE_ONLY",
+  "sha": "f05f79ecb223630851c7defe6ae8d5dd370a0767",
+  "dirty": true,
+  "sourceBound": true,
+  "verificationId": "97ccb098-c89b-44d3-a553-53ec593bcd75",
+  "sourceDigest": "a2fb2d54a9b12f9cc08e3862135bb3525070fccd3e7bbbdadc973a8e231ae532",
+  "result": "PASS_F_CONTROLLED",
+  "node": "v24.22.1",
+  "time": "2026-11-01T11:30:05.449644+08:00",
+  "sources": [
+    "plan L2-F10-03 / section2.1 / F10 package acceptance table",
+    "AC-TOOL-08/11/12 controlled engine/compatibility slices only"
+  ],
+  "expected": "Frozen historical reads and distinct fixed real engine artifacts; exact version claims and immutable queues; partial restart/rollback; no replay; separate executable/reader retirement and explicit upgrade review",
+  "actual": "137 passed,12 files; 19 F1003 +118 regression;10 commands exit0;7 independent persistent phases including2 expected SIGKILL;7 loopback model HTTP requests and1 separate fixture end query;5 durable successes,7 attempts; unknown stays uncertain after end reconciliation",
+  "realCloudCalls": 0,
+  "realProviderCalls": 0,
+  "gate": "NOT_RUN",
+  "packageComplete": true,
+  "nextTask": "L2-F11-01",
+  "notClaimed": [
+    "Any L2 Gate acceptance",
+    "F11 original UI/input context/business A-B/actual asset reopen",
+    "Adoption of a newer upstream revision or model-quality improvement",
+    "Real provider protocol/pricing/cancellation/SSO/native DB or deployment rollback",
+    "Node22/tool clean installation/image build or digest/CI/performance/teaching/release"
+  ],
+  "developmentFailures": "Type/setup failures and generated DTS formatting reproducibility failure retained; corrected before immutable source commit and formal pass"
+}

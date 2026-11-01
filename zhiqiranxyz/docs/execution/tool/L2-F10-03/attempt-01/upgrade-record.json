@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "recordId": "F1003-CONTROLLED-A-TO-B-AND-ROLLBACK",
+  "scope": "F controlled compatibility rehearsal, not an upstream release adoption or production promotion",
+  "from": {
+    "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+    "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+    "adapterVersion": "prompt-adapter-v1",
+    "artifactSha256": "257443ef26ebd693bb5d4fdeb6768a52cb83d91122b14c5dec63c3369d94ff0d"
+  },
+  "to": {
+    "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+    "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+    "adapterVersion": "prompt-adapter-v2-controlled",
+    "artifactSha256": "d4a16a463830a7e162433df6ee6500e2a1e391c3c2c5420666e7cd61efc9411f"
+  },
+  "adopted": [
+    {
+      "type": "internal controlled patch",
+      "change": "Add INTERNAL_ENGINE_IDENTITY export to server entry; no PromptService algorithm replacement",
+      "patches": [
+        {
+          "file": "patches/0001-core-only-workspace.patch",
+          "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+          "purpose": "Limit build workspace to core; preserve upstream lock"
+        },
+        {
+          "file": "patches/0002-server-entry.patch",
+          "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+          "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+        },
+        {
+          "file": "patches/candidate-b-server-identity.patch",
+          "sha256": "76b61883e9dd565160558e62f5584a3bb6e6ef75705807c195c5fc1a44c1841f",
+          "purpose": "Add a distinguishable server export for controlled candidate compatibility only"
+        }
+      ]
+    },
+    {
+      "type": "template change in explicit F fixtures only",
+      "change": "Distinct candidate markers and templateVersion; no global template mutation or production activation"
+    },
+    {
+      "type": "platform compatibility",
+      "change": "Frozen read contracts; additive SQL003; exact build+adapter claim; immutable queue snapshots; compatible creation switch/rollback and conservative retention"
+    }
+  ],
+  "notAdopted": [
+    "No newer upstream commits fetched; from/to upstream SHA deliberately identical",
+    "No upstream Vue UI, image/tools, model-list discovery or new provider features enabled",
+    "No historical content/data rollback or automatic model replay",
+    "No public npm package, mirror push, CI deployment or cloud operation"
+  ],
+  "dependencies": {
+    "node": "24.22.1",
+    "pnpm": "10.6.1",
+    "upstreamLockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+    "lockChanged": false,
+    "serverBundled": [
+      {
+        "name": "mustache",
+        "version": "4.2.0",
+        "license": "MIT"
+      },
+      {
+        "name": "zod",
+        "version": "4.6.7",
+        "license": "MIT"
+      }
+    ],
+    "thirdPartyNoticeSha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7",
+    "thirdPartyLicensesIndependent": true
+  },
+  "protocol": {
+    "readContract": "tool-history-read-v1",
+    "schemas": [
+      "tool-run-v0",
+      "tool-run-v1",
+      "prompt-asset-v0",
+      "prompt-asset-v1"
+    ],
+    "outputSchema": "prompt-result-v1",
+    "provider": "Explicit OpenAI-compatible one-choice SSE; same F1002 transport; real compatibility NOT_RUN",
+    "controlledCandidateRealPolicy": "Exact source/profile/artifact hash plus independently approved stage admission and gates required; F produces no real admission"
+  },
+  "database": {
+    "forwardSql": "apps/tool/db/forward/003-engine-history.sql",
+    "additive": true,
+    "repeatable": true,
+    "automaticDDL": false,
+    "dataRollback": false
+  },
+  "rollback": [
+    "Pause new dispatch on unreadable old data; retain current selection and data",
+    "Select known compatible fixed A only after schema/content compatibility and revision checks",
+    "A workers continue old A queue; B workers drain existing B after rollback",
+    "Do not reset queue/execution deadlines or repeat completed A",
+    "Keep unresolved provider seats/cost until explicit end evidence",
+    "Stop/remove execution only after creation/queue/in-flight/provider drain; readers retained independently for history/assets/backups and unknown references",
+    "Restore exact fixed executable explicitly before rolling back a retired profile"
+  ],
+  "validation": {
+    "F": "Fixed A/B build reproduction, old-contract fixtures, complete registered assertions and actual independent-process/SIGKILL/loopback rehearsal; evidence attached in execution report",
+    "I": "NOT_RUN: authorized real candidates/provider/PG/SSO/image and upgrade/rollback correctness; rerun full affected quality sets if engine/template/model/assembly changes",
+    "P": "NOT_RUN: affected performance, recovery timing and real trials",
+    "RELEASE": "NOT_RUN; same approved final candidate only"
+  },
+  "gate": "NOT_RUN"
+}

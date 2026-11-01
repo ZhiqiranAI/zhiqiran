@@ -1,0 +1,147 @@
+{
+  "task": "L2-F10-03",
+  "verificationId": "97ccb098-c89b-44d3-a553-53ec593bcd75",
+  "result": "PASS_F1003_PERSISTENT_UPGRADE_ROLLBACK",
+  "phases": [
+    {
+      "phase": "seed",
+      "exit": 0,
+      "signal": null,
+      "oldId": "efae1f13-8e09-4a46-a619-a18dcc3e956c",
+      "pairId": "2c326505-66fc-4846-8116-0ff9310755a1",
+      "engineA": "po-01170aaa4bde-c0e3934b3cea",
+      "engineB": "po-controlled-b-70f3791b2c1f5af7",
+      "adapterA": "prompt-adapter-v1",
+      "adapterB": "prompt-adapter-v2-controlled"
+    },
+    {
+      "phase": "partial-crash",
+      "exit": null,
+      "signal": "SIGKILL",
+      "readyForKill": true,
+      "checkpoint": "A_COMMITTED_B_NOT_SENT",
+      "executionDeadline": 1793502120000,
+      "leaseEpoch": 1,
+      "attempts": 1
+    },
+    {
+      "phase": "upgrade",
+      "exit": 0,
+      "signal": null,
+      "result": "PASS_OLD_QUEUE_AND_PARTIAL_RESUME",
+      "pairDeadlineUnchanged": true,
+      "aNotRepeated": true,
+      "oldSnapshotUnchanged": true,
+      "pairAttempts": 2,
+      "leaseEpoch": 2
+    },
+    {
+      "phase": "rollback",
+      "exit": 0,
+      "signal": null,
+      "result": "PASS_ROLLBACK_AND_B_DRAIN",
+      "bQueueBindingUnchanged": true,
+      "bHistoryReadable": true,
+      "legacyReadUnchanged": true
+    },
+    {
+      "phase": "unknown-crash",
+      "exit": null,
+      "signal": "SIGKILL",
+      "readyForKill": true,
+      "checkpoint": "PROVIDER_PENDING",
+      "attemptId": "06368639-a97d-4d7b-b538-187cd226cff8",
+      "runId": "4a04b2a1-a13d-4521-808b-44cd85a5f0dd"
+    },
+    {
+      "phase": "recover",
+      "exit": 0,
+      "signal": null,
+      "result": "PASS_UNKNOWN_NOT_REPLAYED",
+      "providerSeats": 1,
+      "costReserved": 100,
+      "parentState": "uncertain",
+      "attempts": 7,
+      "executionRetirementBlocked": true
+    },
+    {
+      "phase": "reconcile",
+      "exit": 0,
+      "signal": null,
+      "result": "PASS_END_RECONCILIATION_AND_READER_RETENTION",
+      "providerSeats": 0,
+      "parentState": "uncertain",
+      "attempts": 7,
+      "successes": 5,
+      "costActual": 140,
+      "readerRetained": true,
+      "readersAfterDrain": {
+        "result": "READER_RETAINED",
+        "storedHistory": 6,
+        "retainedReferences": 0,
+        "externalComplete": false,
+        "externalReferences": 0,
+        "readerRemoved": false
+      },
+      "explicitExecutableRestore": true
+    }
+  ],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "gate": "NOT_RUN",
+  "modelHttpRequests": [
+    {
+      "id": 1,
+      "candidate": "A",
+      "pair": "A",
+      "pending": false,
+      "model": "fixture-upgrade"
+    },
+    {
+      "id": 2,
+      "candidate": "B",
+      "pair": null,
+      "pending": false,
+      "model": "fixture-upgrade"
+    },
+    {
+      "id": 3,
+      "candidate": "A",
+      "pair": null,
+      "pending": false,
+      "model": "fixture-upgrade"
+    },
+    {
+      "id": 4,
+      "candidate": "A",
+      "pair": "B",
+      "pending": false,
+      "model": "fixture-upgrade"
+    },
+    {
+      "id": 5,
+      "candidate": "A",
+      "pair": null,
+      "pending": false,
+      "model": "fixture-upgrade"
+    },
+    {
+      "id": 6,
+      "candidate": "B",
+      "pair": null,
+      "pending": false,
+      "model": "fixture-upgrade"
+    },
+    {
+      "id": 7,
+      "candidate": "A",
+      "pair": null,
+      "pending": true,
+      "model": "fixture-upgrade"
+    }
+  ],
+  "actualLoopbackModelRequests": 7,
+  "fixtureEndQueries": 1,
+  "clientFilesChecked": 7,
+  "coreInClient": false
+}
