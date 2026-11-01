@@ -32,7 +32,7 @@ Web/Worker仅有带职责检查的管理/读取facade，无结果表写入、旧
 | rule | learn_record_rule_result / learn_rule_runtime | passed、failed | 当前受信任评价器身份，surface=reviewer；该角色不能执行mentor写入口 |
 | mentor | learn_record_mentor_result / learn_mentor_runtime | mentor_confirmed、rejected | 当前active账号且有该enrollment/task的未撤销、未过期导师指派，surface=reviewer |
 
-`prerequisite-results.server.ts`提供严格类型适配；必须注入相应独立角色的DB连接，不能复用Web凭据。每次回执要求enrollmentId/taskId/当前graphFingerprint/evidenceId/evidenceDigest/requestId及对应结果。来源由独立函数/DB执行权固定，不能在请求中声明source=AI后伪装人工。所有输入和前置按**成果本人**复验，不借用评价者自己的教材权限。后续F03生产者负责实际成果/确定性规则/人工决策与证据哈希的真实性；F01不声明已实现这些生产者。
+`prerequisite-results.server.ts`提供严格类型适配；必须注入相应独立角色的DB连接，不能复用Web凭据。每次回执要求enrollmentId/taskId/当前graphFingerprint/evidenceId/evidenceDigest/requestId及对应结果。来源由独立函数/DB执行权固定，不能在请求中声明source=AI后伪装人工。写入先锁定当前账号、本人enrollment与导师指派行；REPEATABLE READ下并发修改导致40001失败关闭，不自动另造结果。真实PG多实例并发仍留I。所有输入和前置按**成果本人**复验，不借用评价者自己的教材权限。后续F03生产者负责实际成果/确定性规则/人工决策与证据哈希的真实性；F01不声明已实现这些生产者。
 
 结果追加、不覆盖；同requestId只重放原回执，重复证据不能另造结论。只有该kind明确的正向结果满足条件，failed/rejected不满足。导师资格/评价者账号撤销持久撤回相关回执；恢复资格不能复活旧确认。`learn_prerequisite_withdraw`只允许独立生产者撤回自己发出的回执；撤回会持久撤回同任务及下游回执、取消该enrollment旧后台/ZIP作业，新的上游结果也不能复活已撤回下游结论或旧作业。历史记录保留；后续重新评价须新证据/新命令。
 
