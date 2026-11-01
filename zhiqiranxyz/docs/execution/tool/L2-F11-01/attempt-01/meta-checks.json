@@ -1,0 +1,14 @@
+{
+  "result": "PASS_METADATA_AND_PRESERVATION_ONLY",
+  "checks": 3642,
+  "sha": "bbdab6925eafaa855e31257010a71f2655e7826a",
+  "verificationId": "30757d9d-0207-44fa-bac8-b1fe7c43e103",
+  "sourceBound": true,
+  "tests": 163,
+  "f1101Tests": 26,
+  "packageComplete": false,
+  "preservedFiles": 1572,
+  "changedFiles": 87,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN"
+}

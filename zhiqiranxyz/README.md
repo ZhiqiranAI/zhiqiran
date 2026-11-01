@@ -92,3 +92,10 @@ L2-F10-02 DONE / PASS_F1002_CONTROLLED：请求独立ILLMService使正式core完
 L2-F10-03及F10整包 DONE / PASS_F_CONTROLLED：冻结运行/资产V0/V1读取契约；A原固定字节保留，B同上游SHA加独立身份补丁并重新构建，登记模板、依赖、协议及许可审查。配置切换只影响新建，领取精确绑定build+adapter；不兼容历史持久暂停派发，旧队列/期限/已完成A不改。137测试/12文件（新增19、回归118）、A/B重建、check/test/Web与Worker构建、HTTP及交付静态检查共10命令通过。七阶段独立进程演练含2次SIGKILL、7次localhost合成模型HTTP及1次结束查询，旧A恢复、B排空和回退通过；unknown不重发，显式结束对账后仍uncertain，可执行排空与历史/备份reader保留独立。真实云/模型调用0。共10包/30子任务DONE，下一L2-F11-01仅F准入READY。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/质量/部署回退/性能/教学/发布NOT_RUN。 [验收证据](./docs/execution/tool/L2-F10-03/attempt-01/review.md)。
 
 使用Node24.22.1执行 `node apps/tool/scripts/verify.mjs F --task L2-F10`；固定双候选、只读契约、暂停/切换/排空/reader保留与未来真实准入要求见[适配包](./packages/prompt-optimizer-adapter/README.md)。F11业务与真实I/P/发布仍待验，工具保持准备中。
+
+
+## 当前：L2-F11-01原创优化与迭代页面
+
+L2-F11-01 DONE / PASS_F1101_CONTROLLED：原创四步页面接通system/user优化、本人已完成上一版的来源绑定迭代、正文/字符差异与纯正文复制；高级设置默认收起，A/B和资产保存明确待接入。Unicode码点20,000/4,000/8,000、变量20项/值合计20,000及完整core模板/修复消息与maxOutputTokens预留检查通过；模型上下文按显式版本化保守预算，真实tokenizer/包装留I。163测试/14文件（新增26、回归137）、A/B固定重建、tool check/test/Web与Worker构建、原HTTP/升级恢复、浏览器与交付静态检查共11命令通过。实际Chromium完成登录→优化→差异/复制→迭代→刷新恢复→user模式→空结果→取消→撤销会话，1366/390截图保留；5次localhost合成模型HTTP、3次成功、5次attempt，取消仍保留1席位/100合成费用预留，80合成成本。真实云/模型调用0。共10包/31子任务DONE，F11 IN_PROGRESS，02/03 NOT_STARTED，下一L2-F11-02仅F。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/质量/部署回退/性能/教学/发布NOT_RUN。 [验收证据](./docs/execution/tool/L2-F11-01/attempt-01/review.md)。
+
+使用Node24.22.1执行 `node apps/tool/scripts/verify.mjs F --task L2-F11-01`；仅登记01，F11整包/02/03明确拒绝。固定引擎和完整消息预算见[适配包](./packages/prompt-optimizer-adapter/README.md)。工具默认仍准备中；F11未形成完整业务闭环，不据此开放真实模型或发布。

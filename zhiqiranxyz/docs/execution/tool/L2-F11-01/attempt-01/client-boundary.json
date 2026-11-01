@@ -1,0 +1,39 @@
+{
+  "sha": "bbdab6925eafaa855e31257010a71f2655e7826a",
+  "verificationId": "30757d9d-0207-44fa-bac8-b1fe7c43e103",
+  "clientFilesChecked": 7,
+  "coreAInClient": false,
+  "coreBInClient": false,
+  "fixtureCredentialInClient": false,
+  "files": [
+    {
+      "file": "assets/jsx-runtime-bzQ4Vb5N.js",
+      "sha256": "9039edd820efc5fa29a0b5c5d75828e8315e8c08d739e4f4be2ae61d094e949f"
+    },
+    {
+      "file": "assets/index-BbuqgugL.js",
+      "sha256": "e6e8b29d590cddb4bb45cace46102f27db62fa6e2d5767a7c3229c2b653c4269"
+    },
+    {
+      "file": "assets/manage.tools-Ce5LtcMB.js",
+      "sha256": "804e21e9ba7fadd6abf855c2ad38b4832d95e24b135aee24813c19d4c95e1884"
+    },
+    {
+      "file": "assets/_-2WQLYCup.js",
+      "sha256": "57ad7c571564c0a6c5e999e24347b2a169d637cbb309639176097fa48569b6c0"
+    },
+    {
+      "file": "assets/routes--tn7jD9_.js",
+      "sha256": "63163b532fc2b7b228739455733dab557a36f5f3f52ee36b14702f74f980bd28"
+    },
+    {
+      "file": "assets/auth.frontchannel-logout-a0jFWUfa.js",
+      "sha256": "8f18f7afa156a349973ad664809257d0a3e771670710a75fe4b6cbed8c3e6f24"
+    },
+    {
+      "file": "assets/auth.login-szv_44R8.js",
+      "sha256": "8cc3fdb138d3211d978d3dd6d0df2df4b25679a178d8e25b962782706de3598e"
+    }
+  ],
+  "scope": "Byte marker scan of actual current formal client output; request engine/credential code remains server only"
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "application": "@zhiqiranxyz/tool",
+  "nodeDeclared": "24.22.1",
+  "nodeLocallyTested": "24.22.1",
+  "pnpm": "11.17.0",
+  "framework": {
+    "react": "19.2.7",
+    "reactStart": "1.168.34",
+    "router": "1.170.18",
+    "vite": "8.0.16",
+    "nitro": "3.0.1-20260731-205209-52abde8a",
+    "typescript": "6.0.3",
+    "vitest": "4.1.8",
+    "postgres": "3.4.9"
+  },
+  "lock": "pnpm-lock.yaml",
+  "scope": "standalone --ignore-workspace; root pnpm-lock.yaml unchanged",
+  "upstreamCore": {
+    "declaredInput": "^24.22.1",
+    "integration": "L2-F10-02_CONTROLLED_REQUEST_BRIDGE",
+    "sourceImported": true,
+    "sourceLock": "../../vendor/prompt-optimizer/source-lock.json",
+    "build": "../../packages/prompt-optimizer-adapter/releases/build.json",
+    "pnpm": "10.6.1 (isolated core workspace; tool pnpm unchanged)",
+    "requestAdapter": "prompt-adapter-v1; server-only; zero SDK retries"
+  },
+  "notRun": [
+    "learn Node22 clean install/runtime (unchanged declaration)",
+    "clean standalone tool install and registry supply-chain checks",
+    "Docker/CI/SSO/cloud/model/performance/deployment",
+    "F10-03 upgrade/rollback contract; F11 UI/A-B/assets; real provider accounting/cancellation"
+  ],
+  "fixtureDatabase": "@electric-sql/pglite 0.3.14",
+  "productionDriver": "explicit real postgres TLS verify; no automatic DDL/seed or model adapter",
+  "nodeBuild": "24.22.1",
+  "nodeRuntime": "24.22.1"
+}

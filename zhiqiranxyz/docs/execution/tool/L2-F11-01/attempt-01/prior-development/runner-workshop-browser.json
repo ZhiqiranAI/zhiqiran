@@ -1,0 +1,122 @@
+{
+  "result": "PASS_F1101_BROWSER_WORKSHOP",
+  "task": "L2-F11-01",
+  "verificationId": "d34efea8-5fbb-4d77-8b6e-9de6c190d4b7",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "system optimize -> committed text/diff/plain clipboard -> source-bound iteration -> reload queries same run without dispatch",
+    "390px no horizontal overflow and keyboard focus; 1366/390 screenshots retained",
+    "user prompt mode completes through same authorized shared ledger",
+    "empty output is failed, no copyable success, input retained",
+    "active cancellation uses persistent API and preserves conservative unknown provider cost/seat",
+    "revoked session clears all private draft/result content; deferred AB/assets never send"
+  ],
+  "actualLoopbackModelRequests": 5,
+  "requests": [
+    {
+      "seq": 1,
+      "kind": "optimize",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\n请说明原始任务"
+        }
+      ],
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 2,
+      "kind": "iterate",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "原文：\n请说明原始任务\n上一版：\n请明确任务目标、依据与输出形式，并核对约束。\n本次要求：\n请分步，更简洁"
+        }
+      ],
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 3,
+      "kind": "optimize",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为一次任务请求改写：\n用户任务"
+        }
+      ],
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 4,
+      "kind": "empty",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为一次任务请求改写：\nbrowser-empty"
+        }
+      ],
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 5,
+      "kind": "cancel",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为一次任务请求改写：\nbrowser-cancel"
+        }
+      ],
+      "maxOutputTokens": 4096
+    }
+  ],
+  "externalRequests": 0,
+  "pageErrors": [],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "workerMode": "asynchronous built Worker module shares single local PGlite driver with SSR; production independent-process/native PG concurrency NOT_RUN",
+  "screenshots": [
+    "workshop-1366.png",
+    "workshop-390.png"
+  ],
+  "gate": "NOT_RUN"
+}

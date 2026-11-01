@@ -1,0 +1,70 @@
+{
+  "scope": "F1101 optimization/iteration page only",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "assertionId": "F1101-AB",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "F",
+      "targetTask": "L2-F11-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Actual frozen same-condition business A/B assembly and partial parent semantics"
+    },
+    {
+      "assertionId": "F1101-ASSETS",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "F",
+      "targetTask": "L2-F11-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Actual immutable prompt assets/reopen/history/export/lifecycle and quality datasets"
+    },
+    {
+      "assertionId": "F1101-MODEL",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "I",
+      "targetTask": "L2-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Approved actual provider tokenizer/context framing and quality; conservative UTF8-byte policy is not an exact universal tokenizer"
+    },
+    {
+      "assertionId": "F1101-INFRA",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "I",
+      "targetTask": "L2-I01-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-F/L1-RELEASE and explicit external authorization; native PG/TLS/SSO/independent production Web and Worker"
+    },
+    {
+      "assertionId": "F1101-PROVIDER",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "I",
+      "targetTask": "L2-I02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Real provider usage/pricing/cancellation/idempotency and real upgrade/rollback"
+    },
+    {
+      "assertionId": "F1101-SUPPLY",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "I",
+      "targetTask": "L2-I01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Clean tool install/image digest/CI/deployment"
+    },
+    {
+      "assertionId": "F1101-PERFORMANCE",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "P",
+      "targetTask": "L2-P01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-I and isolated performance suite; long-input rendering/recovery/load"
+    },
+    {
+      "assertionId": "F1101-RELEASE",
+      "sourceTask": "L2-F11-01",
+      "targetStage": "RELEASE",
+      "targetTask": "L2-RELEASE-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-P, teaching/trial/operations and explicit publication authorization"
+    }
+  ]
+}

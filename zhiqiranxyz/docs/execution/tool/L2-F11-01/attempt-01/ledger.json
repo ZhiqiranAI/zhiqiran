@@ -1,0 +1,111 @@
+{
+  "runs": [
+    {
+      "state": "canceled",
+      "n": 1
+    },
+    {
+      "state": "failed",
+      "n": 1
+    },
+    {
+      "state": "succeeded",
+      "n": 3
+    }
+  ],
+  "attempts": 5,
+  "successes": 3,
+  "providerSeats": 1,
+  "costReserved": 100,
+  "costActual": 80,
+  "sourceEdges": 1,
+  "configuration": {
+    "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+    "adapterVersion": "prompt-adapter-v1",
+    "upstreamCommit": "01170aaa4bded3e17d259888552777099799f7a5",
+    "templateVersion": "c497aba0c5be5d603e5bff1cbbb7517f3f6457d0e87b6d60803de16f31e1aa76",
+    "modelConfigDigest": "206469688bb414ac4c5721ed4e3520ed1de79de3c648272f36de111e7be684db",
+    "messageAssemblyVersion": "prompt-core-stream-v1",
+    "schemaVersion": "prompt-result-v1",
+    "provider": "fixture-provider",
+    "safeIdempotency": false,
+    "priceVersion": "fixture-price-v1",
+    "maxCost": 100,
+    "prompt": {
+      "model": {
+        "provider": "fixture-provider",
+        "modelId": "fixture-workshop",
+        "maxOutputTokens": 4096,
+        "temperature": 0.2,
+        "contextWindowTokens": 131072,
+        "tokenBudgetVersion": "utf8-bytes-v1",
+        "price": {
+          "version": "fixture-price-v1",
+          "inputMicrosPerMillion": 1000000,
+          "outputMicrosPerMillion": 2000000
+        }
+      },
+      "templates": {
+        "system": {
+          "id": "workshop-system-v1",
+          "name": "workshop-system-v1",
+          "content": [
+            {
+              "role": "system",
+              "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+            },
+            {
+              "role": "user",
+              "content": "作为助手指令改写：\n{{{originalPrompt}}}"
+            }
+          ],
+          "metadata": {
+            "version": "1",
+            "lastModified": 0,
+            "templateType": "optimize"
+          }
+        },
+        "user": {
+          "id": "workshop-user-v1",
+          "name": "workshop-user-v1",
+          "content": [
+            {
+              "role": "system",
+              "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+            },
+            {
+              "role": "user",
+              "content": "作为一次任务请求改写：\n{{{originalPrompt}}}"
+            }
+          ],
+          "metadata": {
+            "version": "1",
+            "lastModified": 0,
+            "templateType": "userOptimize"
+          }
+        },
+        "iterate": {
+          "id": "workshop-iterate-v1",
+          "name": "workshop-iterate-v1",
+          "content": [
+            {
+              "role": "system",
+              "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+            },
+            {
+              "role": "user",
+              "content": "原文：\n{{{originalPrompt}}}\n上一版：\n{{{lastOptimizedPrompt}}}\n本次要求：\n{{{iterateInput}}}"
+            }
+          ],
+          "metadata": {
+            "version": "1",
+            "lastModified": 0,
+            "templateType": "iterate"
+          }
+        }
+      }
+    }
+  },
+  "realCloudCalls": 0,
+  "realModelCalls": 0
+}

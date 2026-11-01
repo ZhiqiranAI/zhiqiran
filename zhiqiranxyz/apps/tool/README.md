@@ -54,3 +54,19 @@ L2-F10-02 DONE / PASS_F1002_CONTROLLED：请求独立ILLMService使正式core完
 L2-F10-03及F10整包 DONE / PASS_F_CONTROLLED：冻结运行/资产V0/V1读取契约；A原固定字节保留，B同上游SHA加独立身份补丁并重新构建，登记模板、依赖、协议及许可审查。配置切换只影响新建，领取精确绑定build+adapter；不兼容历史持久暂停派发，旧队列/期限/已完成A不改。137测试/12文件（新增19、回归118）、A/B重建、check/test/Web与Worker构建、HTTP及交付静态检查共10命令通过。七阶段独立进程演练含2次SIGKILL、7次localhost合成模型HTTP及1次结束查询，旧A恢复、B排空和回退通过；unknown不重发，显式结束对账后仍uncertain，可执行排空与历史/备份reader保留独立。真实云/模型调用0。共10包/30子任务DONE，下一L2-F11-01仅F准入READY。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/镜像/CI/质量/部署回退/性能/教学/发布NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F10-03/attempt-01/review.md)。
 
 使用Node24.22.1执行 `node scripts/verify.mjs F --task L2-F10`；固定双候选、只读契约、暂停/切换/排空/reader保留与未来真实准入要求见[适配包](../../packages/prompt-optimizer-adapter/README.md)。F11业务与真实I/P/发布仍待验，工具保持准备中。
+
+
+## 当前：L2-F11-01原创优化与迭代页面
+
+L2-F11-01 DONE / PASS_F1101_CONTROLLED：原创四步页面接通system/user优化、本人已完成上一版的来源绑定迭代、正文/字符差异与纯正文复制；高级设置默认收起，A/B和资产保存明确待接入。Unicode码点20,000/4,000/8,000、变量20项/值合计20,000及完整core模板/修复消息与maxOutputTokens预留检查通过；模型上下文按显式版本化保守预算，真实tokenizer/包装留I。163测试/14文件（新增26、回归137）、A/B固定重建、tool check/test/Web与Worker构建、原HTTP/升级恢复、浏览器与交付静态检查共11命令通过。实际Chromium完成登录→优化→差异/复制→迭代→刷新恢复→user模式→空结果→取消→撤销会话，1366/390截图保留；5次localhost合成模型HTTP、3次成功、5次attempt，取消仍保留1席位/100合成费用预留，80合成成本。真实云/模型调用0。共10包/31子任务DONE，F11 IN_PROGRESS，02/03 NOT_STARTED，下一L2-F11-02仅F。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/质量/部署回退/性能/教学/发布NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F11-01/attempt-01/review.md)。
+
+使用Node24.22.1执行 `node scripts/verify.mjs F --task L2-F11-01`；仅登记01，F11整包/02/03明确拒绝。固定引擎和完整消息预算见[适配包](../../packages/prompt-optimizer-adapter/README.md)。工具默认仍准备中；F11未形成完整业务闭环，不据此开放真实模型或发布。
+
+
+工作坊入口 `/prompt-optimizer` 采用原创React双栏简报/核对布局，四步可返回；四场景入门样例仅填入草稿，不改变服务端模型/模板。高级设置默认收起，可选择系统/用户模式并录入变量；模型输出上限只读，按显式冻结配置执行。字符差异采用线性的公共前后缀/连续变更区段，文字增删不作语义质量评分；复制仅写正文，拒绝剪贴板权限时可在只读正文框手动选择。
+
+`POST /api/prompt-workshop/runs` 只接 operation/idempotencyKey/input；写入复用现行SSO、Origin/CSRF、权益、额度和费用账本。迭代input.sourceRunId绑定本人已完成上一版，服务端核对当前访问、输出hash/正文及原文/模式/变量，原子建立版本依赖。`GET /api/prompt-workshop/runs/:id`在同一事务检查来源/生命周期、input和历史步骤hash，仅返回本人运行及输入，不返回内部profile/凭据。根页URL只带run标识用于刷新恢复，不含提示词或长期凭据；未提交草稿仅内存保留。
+
+模糊POST结果须显式“确认提交”，保留原key/input；并发点击只提交一次。同一请求确认返回原快照，即使profile已切换也不新派发。断线清除正文，查询原运行仅GET；取消后查询权威终态，空/失败/未知片段不能复制或视作成功。失败/取消/超时可显式保留输入开始新任务，unknown不自动重发。本人来源删除或撤权使后续迭代/读取拒绝，恢复源版本不会复活旧依赖。
+
+`node scripts/run.mjs test:workshop`只在明确F guard下临时启用隔离数据库的合成工作坊，真实默认配置/公共目录/部署开关不改。脚本运行已构建SSR与异步Worker模块，共享一个本地PGlite驱动；localhost SSE合成供应商产生5个attempt、3个成功、1个空结果失败、1个取消。取消后仍保留1席位/100合成预留，成本80另记；这不是生产原生PG独立进程并发证明。production镜像不复制该fixture preloader，没有自动初始化/种子或上线入口。本轮真实provider/tokenizer/计费/取消、SSO/PG/镜像/部署回退、质量、性能和发布均NOT_RUN。

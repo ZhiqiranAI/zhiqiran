@@ -1,0 +1,10 @@
+{
+  "result": "PASS_FROZEN_CORE_DEPENDENCY_INSTALL",
+  "node": "24.22.1",
+  "pnpm": "10.6.1",
+  "registry": null,
+  "offline": true,
+  "scripts": false,
+  "credentialsInherited": false,
+  "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49"
+}
