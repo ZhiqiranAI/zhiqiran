@@ -10,7 +10,7 @@
       "localOrigin": "http://127.0.0.1:3040",
       "health": "/api/health",
       "sqlIdentity": "DRIVER_IMPLEMENTED; real role/database grant NOT_RUN_I",
-      "modelAccess": "NOT_IMPLEMENTED_F10",
+      "modelAccess": "F1002 formal request bridge/transport implemented; fixed profile and real identity verification NOT_RUN_I; F11 business unavailable",
       "automaticDDL": false
     },
     {
@@ -20,7 +20,7 @@
       "productionCommand": "node scripts/production-worker.mjs",
       "health": "process/queue port; no public HTTP listener",
       "sqlIdentity": "DRIVER_IMPLEMENTED; real role/database grant NOT_RUN_I",
-      "modelAccess": "NOT_IMPLEMENTED_F10",
+      "modelAccess": "F1002 formal request bridge/transport implemented; fixed profile and real identity verification NOT_RUN_I; F11 business unavailable",
       "automaticDDL": false
     }
   ],

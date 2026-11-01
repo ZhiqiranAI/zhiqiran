@@ -3,8 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.22.1" },
-  "exports": { "./server": "./src/core.server.mjs" },
+  "engines": {
+    "node": "24.22.1"
+  },
+  "exports": {
+    "./server": "./src/core.server.mjs",
+    "./request-server": "./src/request.server.ts",
+    "./transport-server": "./src/openai-transport.server.ts"
+  },
   "scripts": {
     "prepare:source": "node scripts/source.mjs",
     "install:locked": "node scripts/install.mjs",

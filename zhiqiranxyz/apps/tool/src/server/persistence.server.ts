@@ -506,7 +506,7 @@ export function publicRun(r: RequestRow) {
   };
 }
 export type ToolPersistence = ReturnType<typeof createToolPersistence>;
-// All outbound execution is injected by the future approved model adapter. No SDK, retries or fetch here.
+// Outbound execution is injected by the trusted server adapter; no SDK or fetch here.
 export async function sendOnce(
   store: ToolPersistence,
   lease: Lease,
@@ -579,9 +579,28 @@ export async function sendOnce(
       ["STALE_LEASE", "STALE_ATTEMPT", "EXECUTION_DEADLINE"].includes(
         (error as { code?: string }).code ?? "",
       )
-    )
+    ) {
+      await store.execution.sweep();
       await store.execution.reconcile(intent.attemptId, report);
-    else throw error;
+    } else if (
+      [
+        "INVALID_PROVIDER_EVIDENCE",
+        "END_EVIDENCE_REQUIRED",
+        "PROVIDER_OPERATION_CONFLICT",
+        "COST_CONFLICT",
+        "RECEIPT_CONFLICT",
+        "23505",
+      ].includes((error as { code?: string }).code ?? "")
+    ) {
+      // The receipt could not be atomically attributed to this dispatch. Never
+      // deliver its output or guess zero cost/termination; preserve an unknown attempt.
+      await store.execution.record(lease, intent.attemptId, {
+        completion: "unknown",
+        receiptId: "unattributed-" + intent.attemptId,
+        cost: null,
+        evidence: { code: "PROVIDER_EVIDENCE_NOT_ATTRIBUTABLE" },
+      });
+    } else throw error;
   }
   return intent;
 }

@@ -1,4 +1,4 @@
-// The request-level ILLMService bridge and Worker registration belong to F10-02.
+// Fixed core exports; F10-02 request isolation is implemented in request.server.ts.
 // Do not import this module from a route/component/client asset.
 export {
   engineBuild,

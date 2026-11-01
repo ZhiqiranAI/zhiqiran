@@ -28,6 +28,13 @@
       "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
       "result": "PASS_F_CONTROLLED",
       "sha256": "d0fd0da37203afba696618c01ae79cb1e771bd3e17809301efcb0bdd70ca0687"
+    },
+    {
+      "task": "L2-F10-01",
+      "file": "docs/execution/tool/L2-F10-01/attempt-01/receipt.json",
+      "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0",
+      "result": "PASS_F1001_CONTROLLED",
+      "sha256": "80a71561e9e334f6da22b50e7e0659de902f613febf8fa6fa7e0dd470fdb5c2f"
     }
   ]
 }

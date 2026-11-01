@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { assertToolNode } from './runtime-policy.mjs';
+import { assertToolNode } from "./runtime-policy.mjs";
 assertToolNode();
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
@@ -39,6 +39,7 @@ const commands = {
   "test:persistence": [null, "scripts/persistence-smoke.mjs"],
   "test:control": [null, "scripts/control-smoke.mjs"],
   "check:deployment": [null, "scripts/deployment-check.mjs"],
+  "test:prompt": [null, "scripts/prompt-smoke.mjs"],
 };
 const name = process.argv[2];
 if (!Object.hasOwn(commands, name)) throw Error("UNKNOWN_TOOL_COMMAND");

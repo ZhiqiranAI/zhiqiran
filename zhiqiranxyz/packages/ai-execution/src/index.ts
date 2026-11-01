@@ -128,6 +128,8 @@ export type Report = {
     | "failed";
   output?: Json;
   temporary?: boolean;
+  // Whitelisted transport metadata supplied by a trusted server adapter; never prompt text or credentials.
+  evidence?: Json;
 };
 export type Hooks = {
   authorize(c: Connection, r: RequestRow): Promise<void>;
@@ -683,7 +685,8 @@ export function createExecution(
         await applyReport(c, r, d, attemptId, report);
         if (
           report.completion === "unknown" ||
-          (report.completion === "transport_error" && !d.safe_idempotency)
+          (report.completion === "transport_error" &&
+            (!d.safe_idempotency || r.retry_used))
         )
           return terminate(c, r, "uncertain", "PROVIDER_UNKNOWN");
         if (
@@ -795,6 +798,12 @@ export function createExecution(
         return terminate(c, r, "canceled", "USER_CANCELED");
       });
     },
+    async reject(l: Lease, code: string) {
+      if (!/^[A-Z_]{1,80}$/.test(code)) fail("INVALID_FAILURE_CODE", 400);
+      return lock(driver, async (c) =>
+        terminate(c, await fence(c, l), "failed", code),
+      );
+    },
     async authorizationChange(
       category: "tool" | "coach",
       change: (c: Connection) => Promise<void>,
@@ -843,7 +852,8 @@ export function createExecution(
         "transport_error",
       ].includes(p.completion) ||
       (p.cost !== null && !money(p.cost)) ||
-      canonical(p.output ?? null).length > 100000
+      canonical(p.output ?? null).length > 100000 ||
+      canonical(p.evidence ?? null).length > 16000
     )
       fail("INVALID_PROVIDER_EVIDENCE", 400);
     const ended = ["completed", "canceled", "not_accepted"].includes(
@@ -967,6 +977,7 @@ export function createExecution(
         reportedCost: p.cost,
         usageUnknown: p.cost === null,
         completion: p.completion,
+        ...(p.evidence !== undefined ? { transportEvidence: p.evidence } : {}),
       },
       d.id,
     );

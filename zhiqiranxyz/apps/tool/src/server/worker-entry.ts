@@ -7,5 +7,10 @@ export { createToolPersistence, sendOnce } from "./persistence.server";
 export { createExecution } from "@zhiqiranxyz/ai-execution";
 export { createPostgresDriver } from "./configured-persistence.server";
 
-export {createRuntime} from "./runtime.server";
-export {createFixtureAuthority,readConfig} from "./auth.server";
+export { createRuntime } from "./runtime.server";
+export { createFixtureAuthority, readConfig } from "./auth.server";
+export { createPromptExecutor } from "./prompt-executor.server";
+export { createPromptWorker } from "./prompt-worker.server";
+export { createRequestEngine } from "../../../../packages/prompt-optimizer-adapter/src/request.server";
+export { createOpenAITransport } from "../../../../packages/prompt-optimizer-adapter/src/openai-transport.server";
+export { configuration as createPromptConfiguration } from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
