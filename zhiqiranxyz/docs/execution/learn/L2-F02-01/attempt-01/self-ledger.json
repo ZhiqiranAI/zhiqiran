@@ -1,0 +1,54 @@
+{
+  "enrollments": [
+    {
+      "id": "7f0def25-6c01-47c9-9f01-47797bbc6392",
+      "user_id": "fixture-learner",
+      "mode": "self_paced_online",
+      "class_id": null,
+      "valid_from": "2020-01-01T00:00:00.000Z",
+      "valid_until": "2098-01-01T00:00:00.000Z",
+      "active": true,
+      "self_revision": 3
+    },
+    {
+      "id": "a54090a6-415d-42f4-bc12-0a24124586df",
+      "user_id": "fixture-other",
+      "mode": "self_paced_online",
+      "class_id": null,
+      "valid_from": "2026-11-01T11:37:53.164Z",
+      "valid_until": "2026-12-01T11:37:53.164Z",
+      "active": true,
+      "self_revision": 1
+    }
+  ],
+  "classes": 0,
+  "sessions": 0,
+  "audit": [
+    {
+      "action": "self.claim",
+      "n": 2
+    },
+    {
+      "action": "self.grant",
+      "n": 1
+    },
+    {
+      "action": "self.revoke",
+      "n": 1
+    }
+  ],
+  "goals": [
+    {
+      "id": "local-goal",
+      "user_id": "fixture-learner",
+      "objective": "本地工作台样本"
+    },
+    {
+      "id": "other-goal",
+      "user_id": "fixture-other",
+      "objective": "不可返回其他账号的个人目标"
+    }
+  ],
+  "modelCalls": 0,
+  "realCloudCalls": 0
+}

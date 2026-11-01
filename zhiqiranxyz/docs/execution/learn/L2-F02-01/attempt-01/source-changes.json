@@ -1,0 +1,33 @@
+{
+  "baselineSha": "cc27da29f24329effcf230774de13bbba3888838",
+  "sourceSha": "1e6c8d8d3bd4ecb8468d5a7579a87fb4a3df1dc9",
+  "files": [
+    "zhiqiranxyz/apps/learn/acceptance/l20201-tests.json",
+    "zhiqiranxyz/apps/learn/db/initialization/020-personal-goal-plans.sql",
+    "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+    "zhiqiranxyz/apps/learn/docs/personal-goals.md",
+    "zhiqiranxyz/apps/learn/package.json",
+    "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+    "zhiqiranxyz/apps/learn/scripts/personal-goals-browser.mjs",
+    "zhiqiranxyz/apps/learn/scripts/personal-goals-fixture.mjs",
+    "zhiqiranxyz/apps/learn/scripts/run.mjs",
+    "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+    "zhiqiranxyz/apps/learn/scripts/verify.mjs",
+    "zhiqiranxyz/apps/learn/src/personal-goals.tsx",
+    "zhiqiranxyz/apps/learn/src/routeTree.gen.ts",
+    "zhiqiranxyz/apps/learn/src/routes/api.personal.goals.$goalId.tsx",
+    "zhiqiranxyz/apps/learn/src/routes/api.personal.goals.tsx",
+    "zhiqiranxyz/apps/learn/src/routes/workspace_.goals.tsx",
+    "zhiqiranxyz/apps/learn/src/server/operations.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/personal-goals.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/runtime.server.ts",
+    "zhiqiranxyz/apps/learn/src/styles.css",
+    "zhiqiranxyz/apps/learn/tests/personal-goals.test.ts",
+    "zhiqiranxyz/apps/learn/tests/platform-fixture.ts",
+    "zhiqiranxyz/apps/learn/tests/prerequisites.test.ts",
+    "zhiqiranxyz/apps/learn/tests/self-entitlements.test.ts",
+    "zhiqiranxyz/apps/learn/tests/study.test.ts",
+    "zhiqiranxyz/apps/learn/tests/ui/personal-goals.test.tsx",
+    "zhiqiranxyz/packages/core/src/courses/personal-goals.ts"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "task": "L2-F02-01",
+  "packageComplete": false,
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "id": "L2-F02-02",
+      "status": "NOT_RUN",
+      "expected": "Stable account/enrollment/lesson reading playback drafts and task state; distinguish contact completion and retest,do not reset progress on content corrections"
+    },
+    {
+      "id": "L2-F02-03",
+      "status": "NOT_RUN",
+      "expected": "Pause/resume,old-device conflicts and complete multi-client continuation/recovery; manual-goal CAS and unknown receipt checks do not establish this workflow"
+    },
+    {
+      "id": "L2-F03/L3",
+      "status": "NOT_RUN",
+      "expected": "Actual submissions/evaluation/coaching; raw baseline is self-reported manual text,not independently verified provenance or ability"
+    },
+    {
+      "id": "L2-I",
+      "status": "NOT_RUN",
+      "expected": "Native PG concurrency/retry/multi-instance,real SSO/role deployment,independent recovery and target containers"
+    },
+    {
+      "id": "L2-P",
+      "status": "NOT_RUN",
+      "expected": "Real baseline/learning effectiveness,independent human QA and performance"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "Relevant phase Gates and explicit external publication authorization"
+    }
+  ]
+}

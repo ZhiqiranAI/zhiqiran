@@ -1,0 +1,20 @@
+{
+  "task": "L2-F01-03",
+  "result": "PASS_L20103_PREREQUISITE_BROWSER",
+  "verificationId": "076031a9-462e-40c7-bdc7-1032f940da92",
+  "checks": [
+    "actual editor rejects cyclic graph retaining draft then publishes valid current three-kind graph after real media validation",
+    "new owner sees reachable starting input contract and explicit missing results; locked lesson bodies and players absent",
+    "another owner cannot reuse context; forged learner POST/AI result and legacy mentor_confirmed rows cannot unlock typed mentor gate",
+    "controlled independent submission producer receipt opens only A video gate; B stays locked with no shared class schedule",
+    "rule passed remains distinct from assigned human mentor confirmation; only all required typed receipts open mixed lesson; F03 real workflow NOT_RUN",
+    "390 layout has no overflow; upstream evidence withdrawal retires dependent receipts and stops already displayed media plus fresh reads",
+    "actual admin entitlement revoke denies owner graph/task reads while the other personal enrollment remains independently authorized"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "gate": "NOT_RUN",
+  "producerScope": "Local independent typed SQL receipt seam; no actual F03 submission,evaluator or mentor queue acceptance"
+}

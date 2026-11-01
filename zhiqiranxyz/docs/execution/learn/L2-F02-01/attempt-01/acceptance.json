@@ -1,0 +1,34 @@
+{
+  "task": "L2-F02-01",
+  "stage": "F",
+  "releaseScope": "L2-manual-personal-goals-time-and-original-baseline-only-controlled",
+  "owner": "Codex implementation agent BE/FE",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "sha": "1e6c8d8d3bd4ecb8468d5a7579a87fb4a3df1dc9",
+  "verificationId": "076031a9-462e-40c7-bdc7-1032f940da92",
+  "sourceDigest": "92bb21969dd1578b24e47d5960b47ad77f8c7a390f0ba58597d942583b31f440",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "packageComplete": false,
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F02-02",
+  "sourceClauses": [
+    "plan L2-F02-01",
+    "R-SELF-05/07 manual-goal foundation only",
+    "R-COACH-01/02 manual input slice",
+    "R-EVID-01/02 original baseline slice"
+  ],
+  "expected": "Manual personal goals/time progressive input and exact original baseline text/tools/elapsed/snapshot,independent of course rights; no AI prefill,no invented entitlement or passing result",
+  "actual": "450tests/55files,26current+424regression;8commands exit0;7new browser checks plus3prior browser flows. Actual lost response after committed manual POST confirms exact same request once; raw original survives goal edits/server/PGlite restart,other owner denied,unable/unknown elapsed retained,course revoke preserves personal data,export/narrow layout/session clearing pass.",
+  "provenanceBoundary": "self_reported_manual labels the owner-attested input path; it cannot establish that content pasted from outside was not AI-written. No model/coaching call and no trusted passing outcome is created.",
+  "developmentFailures": "Initial JSX map closure and serializer unknown-array types fixed; test-only auth/privacy helper names,seeded outcome count and digest setup corrected. Final source-bound suite and browser have no skips. Raw development failures retained.",
+  "notRun": [
+    "F02 whole package and02/03 continuation workflow",
+    "F03/L3 actual evaluation/coaching/submission and independent origin/ability verification",
+    "Real cloud/SSO/PG concurrency/role deployment/recovery/CI/target",
+    "Performance/teaching/independent human QA/release and all new phase Gates"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "time": "2026-11-01T19:40:52.879954+08:00"
+}

@@ -1,0 +1,26 @@
+{
+  "goals": [
+    {
+      "id": "3c9f1556-eab3-4ea1-8039-ff27eebe8782",
+      "user_id": "fixture-other",
+      "enrollment_id": null,
+      "objective": "MANUAL_GOAL 原始目标",
+      "revision": 1,
+      "minutes_per_week": null,
+      "scenario": "",
+      "audience": "",
+      "deliverable": "",
+      "criteria": "",
+      "time_notes": ""
+    }
+  ],
+  "baselines": [],
+  "enrollments": [],
+  "classes": 0,
+  "sessions": 0,
+  "taskOutcomes": 0,
+  "prerequisiteReceipts": 0,
+  "commands": 1,
+  "realCloudCalls": 0,
+  "modelCalls": 0
+}

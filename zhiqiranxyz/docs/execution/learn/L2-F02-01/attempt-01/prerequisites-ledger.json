@@ -1,0 +1,38 @@
+{
+  "graphs": [
+    {
+      "offering_id": "study.online",
+      "revision": 1,
+      "state": "validated",
+      "fingerprint": "c7acb1b7e908f811521ea92f120eba1ef539b306fc64ac5d0817e05059c32082"
+    }
+  ],
+  "receipts": [
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.submit",
+      "kind": "submission",
+      "result": "submitted",
+      "revoked": true
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.rule",
+      "kind": "rule",
+      "result": "passed",
+      "revoked": true
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.mentor",
+      "kind": "mentor",
+      "result": "mentor_confirmed",
+      "revoked": true
+    }
+  ],
+  "legacyRows": 1,
+  "downloads": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "producerScope": "Owner-only local typed receipt seam; actual F03 submission/rule engine/mentor queue NOT_RUN"
+}
