@@ -1,0 +1,28 @@
+{
+  "id": "historical-run",
+  "ownerId": "fixture-owner",
+  "toolId": "prompt-optimizer",
+  "operation": "optimize",
+  "sample": false,
+  "inputDigest": "legacy-input-digest",
+  "createdAt": 1000,
+  "queueDeadline": 121000,
+  "executionDeadline": 121000,
+  "steps": [
+    {
+      "step": "main",
+      "state": "succeeded",
+      "output": {
+        "text": "historical prompt {{name}}"
+      },
+      "outputDigest": "25f85a41be247b763a5f66985b2aedd23ee098f240de7860eca835c76709cf0c",
+      "dispatchId": "legacy-dispatch"
+    }
+  ],
+  "schema": "tool-run-v0",
+  "configuration": {
+    "engineBuild": "historical-build-no-longer-executable",
+    "adapterVersion": "historical-adapter"
+  },
+  "status": "succeeded"
+}

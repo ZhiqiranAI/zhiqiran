@@ -25,3 +25,12 @@ L2-F09-02交付tool定义/权益、tool_runs/steps/events和持久委托撤销�
 `lifecycle`提供run及prompt/asset的通用索引、来源版本绑定、删除/恢复/受控purge端口；本期非run只接显式contract sample，不冒充F11提示词版本或F04附件/对象存储。删除立即不可读/不可进模型，来源撤销使依赖项拒绝，恢复产生新修订且不复活旧边/委托/流/作业。30天内按CAS与当前权限恢复；清理保留费用/审计/墓碑，剔除私有正文。真实跨域引用权威端口缺省拒绝purge，不能因本地没看到引用就删对象。绑定只允许同owner/tool且无环，run首次派发后不可换源。
 
 资源HTTP入口为`GET/DELETE /api/resources/$id?expectedToolId=...`、`POST /api/resources/$id/restore?expectedToolId=...`，写体仅expectedRevision。管理入口为`GET /api/manage/tools`和`POST /api/manage/tools/$id`；域创建/来源绑定/物理清理仍是可信内部端口，浏览器不能伪造“无外部引用”或供应商结束证据。
+
+
+## F10-03 引擎与历史前向扩展
+
+在既有001/002之后显式评估并应用 `forward/003-engine-history.sql`。该SQL可重复执行、只增列/表：旧run默认 `tool-run-v0`，新run显式写 `tool-run-v1`；增加引擎配置、派发策略、切换审计、历史/资产/备份引用记录。它不清库、不覆盖既有配置、不自动发布工具；启动没有DDL、生产预算/权益种子或fixture回退。旧fixture目录摘要不匹配仍拒绝，保留原目录后显式前向处理，不能用新建空库掩盖迁移问题。
+
+引擎控制复用共享执行域控制行事务锁，配置切换与新建/claim/send前的策略检查串行；新建同时核对读取配置与当前定义摘要，避免切换窗口创建旧配置。历史兼容失败的暂停和审计正常提交，旧运行数据/期限不改。可执行版本排空和历史reader保留分别检查；供应商未知席位、未过期备份、现存历史或未知外部引用均不能被当作已清理。当前只逻辑停用可执行配置，不删除固定产物或reader。
+
+`history.readRun`在现行本人/工具/生命周期授权后提供冻结只读DTO；来源撤权及删除检查继续生效。资产版本仅冻结契约样本，实际资产存储/重开由F11-03实现。原生PG角色/锁/并发、真实备份清理/部署回退交I，性能交P，当前均NOT_RUN；说明见 [适配包](../../../packages/prompt-optimizer-adapter/README.md)。

@@ -68,7 +68,12 @@ const create = (
     input: { text: "原始用户输入" },
   });
 async function attempt(id: string, step = "main", worker = "worker-1") {
-  const lease = await store.execution.claim(id, worker, config.engineBuild),
+  const lease = await store.execution.claim(
+      id,
+      worker,
+      config.engineBuild,
+      config.adapterVersion,
+    ),
     intent = await store.execution.prepare(lease, { step, mode: "normal" });
   return { lease, ...intent };
 }
@@ -93,6 +98,12 @@ beforeAll(async () => {
   await pg.exec(
     await readFile(
       new URL("../db/forward/002-control-lifecycle.sql", import.meta.url),
+      "utf8",
+    ),
+  );
+  await pg.exec(
+    await readFile(
+      new URL("../db/forward/003-engine-history.sql", import.meta.url),
       "utf8",
     ),
   );
@@ -416,7 +427,12 @@ it("F0902-DISPATCH thirty actual attempts including failed requests are shared a
     clock += 11000;
   }
   const r = await create("31", "document-qa"),
-    l = await store.execution.claim(r.id, "worker-1", config.engineBuild);
+    l = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    );
   await expect(
     store.execution.prepare(l, { step: "main", mode: "normal" }),
   ).rejects.toThrow("DISPATCH_QUOTA");
@@ -444,7 +460,12 @@ it("F0902-GLOBAL five unresolved executions remain held across cancel, lease exp
     clock += 10001;
   }
   const r = await create("sixth"),
-    l = await store.execution.claim(r.id, "worker-1", config.engineBuild);
+    l = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    );
   await expect(
     store.execution.prepare(l, { step: "main", mode: "normal" }),
   ).rejects.toThrow("EXECUTION_FULL");
@@ -495,7 +516,12 @@ it("F0902-LEASE lease expiry with a send intent becomes durable uncertain, canno
     a = await attempt(r.id);
   clock += 15001;
   await expect(
-    store.execution.claim(r.id, "worker-2", config.engineBuild),
+    store.execution.claim(
+      r.id,
+      "worker-2",
+      config.engineBuild,
+      config.adapterVersion,
+    ),
   ).rejects.toThrow("REQUEST_TERMINAL");
   expect((await store.execution.inspect(r.id)).state).toBe("uncertain");
   expect(
@@ -510,15 +536,26 @@ it("F0902-LEASE lease expiry with a send intent becomes durable uncertain, canno
 it("F0902-FENCE safe pre-send lease recovery increments epoch without extending execution deadline and rejects old workers/builds", async () => {
   const r = await create();
   await expect(
-    store.execution.claim(r.id, "worker-1", "new-engine"),
+    store.execution.claim(
+      r.id,
+      "worker-1",
+      "new-engine",
+      config.adapterVersion,
+    ),
   ).rejects.toThrow("ENGINE_MISMATCH");
-  const old = await store.execution.claim(r.id, "worker-1", config.engineBuild),
+  const old = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    ),
     deadline = (await store.execution.inspect(r.id)).execution_deadline;
   clock += 15001;
   const fresh = await store.execution.claim(
     r.id,
     "worker-2",
     config.engineBuild,
+    config.adapterVersion,
   );
   expect(fresh.epoch).toBe(old.epoch + 1);
   expect((await store.execution.inspect(r.id)).execution_deadline).toBe(
@@ -659,7 +696,12 @@ it("F0902-UNSAFE unknown, truncated and non-temporary failure cannot trigger aut
 });
 it("F0902-AB A/B are serial, share one success and max three attempts; successful A is never rerun", async () => {
   const r = await create("compare", "prompt-optimizer", "u1", "compare"),
-    l = await store.execution.claim(r.id, "worker-1", config.engineBuild);
+    l = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    );
   await expect(
     store.execution.prepare(l, { step: "B", mode: "normal" }),
   ).rejects.toThrow("STEP_ORDER");
@@ -744,7 +786,12 @@ it("F0902-QUEUE 100 queued requests across users is a hard atomic global boundar
   for (const r of await sql<{ id: string }>(
     "SELECT id FROM xyz_ai_requests WHERE state='queued'",
   ))
-    await store.execution.claim(r.id, "preflight-only", config.engineBuild);
+    await store.execution.claim(
+      r.id,
+      "preflight-only",
+      config.engineBuild,
+      config.adapterVersion,
+    );
   await expect(
     create("after-empty-claims", "prompt-optimizer", "queue-user-100"),
   ).rejects.toThrow("QUEUE_FULL");
@@ -801,7 +848,12 @@ it("F0902-REVOKE current entitlement/deletion blocks the next Worker step and ow
 });
 it("F0902-SEND platform invokes injected transport once per persisted attempt, stopped preflight sends nothing", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "worker-1", config.engineBuild);
+    l = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    );
   let calls = 0;
   await sendOnce(
     store,
@@ -818,7 +870,12 @@ it("F0902-SEND platform invokes injected transport once per persisted attempt, s
   );
   expect(calls).toBe(1);
   const next = await create("stopped"),
-    nl = await store.execution.claim(next.id, "worker-1", config.engineBuild),
+    nl = await store.execution.claim(
+      next.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    ),
     abort = new AbortController();
   abort.abort();
   await expect(
@@ -887,7 +944,12 @@ it("F0902-SHARED coach contract consumer uses the same tables/global seats with 
         ...spec,
         idempotencyKey: "coach-success-" + i,
       }),
-      l = await shared.claim(r.id, "cw", config.engineBuild),
+      l = await shared.claim(
+        r.id,
+        "cw",
+        config.engineBuild,
+        config.adapterVersion,
+      ),
       a = await shared.prepare(l, { step: "main", mode: "normal" });
     await shared.record(l, a.attemptId, good("coach-" + i));
     clock += 61000;
@@ -939,7 +1001,12 @@ it("F0902-EVALUATION explicit evaluation policy is separate, cannot be selected 
       ownerId: "held-eval-" + i,
       idempotencyKey: "held-" + i,
     });
-    const l = await shared.claim(r.id, "evaluation-worker", config.engineBuild);
+    const l = await shared.claim(
+      r.id,
+      "evaluation-worker",
+      config.engineBuild,
+      config.adapterVersion,
+    );
     await shared.prepare(l, { step: "main", mode: "normal" });
     await shared.cancel(r.owner_id, r.id);
   }
@@ -947,6 +1014,7 @@ it("F0902-EVALUATION explicit evaluation policy is separate, cannot be selected 
     evaluation.id,
     "evaluation-worker",
     config.engineBuild,
+    config.adapterVersion,
   );
   await expect(
     shared.prepare(l, { step: "main", mode: "normal" }),
@@ -1059,7 +1127,12 @@ it("F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty i
         ...spec,
         idempotencyKey: "coach-fail-" + i,
       }),
-      l = await shared.claim(r.id, "cw", config.engineBuild),
+      l = await shared.claim(
+        r.id,
+        "cw",
+        config.engineBuild,
+        config.adapterVersion,
+      ),
       a = await shared.prepare(l, { step: "main", mode: "normal" });
     await shared.record(l, a.attemptId, {
       completion: "not_accepted",
@@ -1070,7 +1143,12 @@ it("F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty i
     clock += 11000;
   }
   const r = await shared.create({ ...spec, idempotencyKey: "coach-61" }),
-    l = await shared.claim(r.id, "cw", config.engineBuild);
+    l = await shared.claim(
+      r.id,
+      "cw",
+      config.engineBuild,
+      config.adapterVersion,
+    );
   await expect(
     shared.prepare(l, { step: "main", mode: "normal" }),
   ).rejects.toThrow("DISPATCH_QUOTA");
@@ -1111,7 +1189,12 @@ it("F0902-RETRY-GUARDS retry rechecks cost budget and parent deadline before con
 
 it("F0902-ABORT worker stop during transport cannot publish a late valid result or success charge", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "worker-1", config.engineBuild),
+    l = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    ),
     controller = new AbortController();
   await sendOnce(
     store,
@@ -1180,7 +1263,12 @@ it("F0902-GRANTS JSONB key order cannot invalidate an exact persistent delegate 
 
 it("F0902-HEARTBEAT renewal preserves epoch/deadline and allows only the current Worker to finish", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "worker-1", config.engineBuild),
+    l = await store.execution.claim(
+      r.id,
+      "worker-1",
+      config.engineBuild,
+      config.adapterVersion,
+    ),
     deadline = (await store.execution.inspect(r.id)).execution_deadline;
   clock += 10000;
   await store.execution.heartbeat(l);

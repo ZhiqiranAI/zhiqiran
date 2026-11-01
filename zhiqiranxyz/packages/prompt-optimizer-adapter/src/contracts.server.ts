@@ -1,5 +1,5 @@
 import { digest, fail, type Json } from "../../ai-execution/src/index";
-import { engineBuild } from "./core.server.mjs";
+import { engineBuild, resolveEngine } from "./core.server.mjs";
 import type { Template, Message } from "../releases/server.js";
 export const adapterVersion = "prompt-adapter-v1";
 export type ModelSnapshot = {
@@ -101,11 +101,15 @@ export function configuration(
   templates: Templates,
   maxCost: number,
   safeIdempotency = false,
+  buildId = engineBuild.buildId,
 ): PromptConfiguration {
+  const selected = resolveEngine(buildId);
   const cfg = {
-    engineBuild: engineBuild.buildId,
-    adapterVersion,
-    upstreamCommit: engineBuild.upstreamSha,
+    engineBuild: selected.buildId,
+    adapterVersion: selected.controlledOnly
+      ? "prompt-adapter-v2-controlled"
+      : adapterVersion,
+    upstreamCommit: selected.upstreamSha,
     templateVersion: digest(asJson(templates)),
     modelConfigDigest: digest(asJson(model)),
     messageAssemblyVersion: "prompt-core-stream-v1",
@@ -120,11 +124,21 @@ export function configuration(
   return freeze(cfg);
 }
 export function assertSnapshot(cfg: PromptConfiguration) {
+  const selected = (() => {
+    try {
+      return resolveEngine(cfg?.engineBuild);
+    } catch {
+      return fail("ENGINE_SNAPSHOT_MISMATCH");
+    }
+  })();
   if (
     !cfg ||
-    cfg.engineBuild !== engineBuild.buildId ||
-    cfg.upstreamCommit !== engineBuild.upstreamSha ||
-    cfg.adapterVersion !== adapterVersion ||
+    cfg.engineBuild !== selected.buildId ||
+    cfg.upstreamCommit !== selected.upstreamSha ||
+    cfg.adapterVersion !==
+      (selected.controlledOnly
+        ? "prompt-adapter-v2-controlled"
+        : adapterVersion) ||
     cfg.schemaVersion !== "prompt-result-v1" ||
     cfg.messageAssemblyVersion !== "prompt-core-stream-v1" ||
     !cfg.prompt ||

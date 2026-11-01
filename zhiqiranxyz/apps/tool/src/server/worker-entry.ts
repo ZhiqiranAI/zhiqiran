@@ -14,3 +14,13 @@ export { createPromptWorker } from "./prompt-worker.server";
 export { createRequestEngine } from "../../../../packages/prompt-optimizer-adapter/src/request.server";
 export { createOpenAITransport } from "../../../../packages/prompt-optimizer-adapter/src/openai-transport.server";
 export { configuration as createPromptConfiguration } from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
+
+export {
+  engineBuilds,
+  loadCore,
+} from "../../../../packages/prompt-optimizer-adapter/src/core.server.mjs";
+export {
+  decodeRun,
+  decodePromptAsset,
+  readSchemas,
+} from "../../../../packages/prompt-optimizer-adapter/src/history.server";

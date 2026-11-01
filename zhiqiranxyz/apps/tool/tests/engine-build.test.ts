@@ -264,7 +264,7 @@ it("F1001-ADMISSION implemented F10 slices require source-bound F09 evidence whi
     "fixture",
   );
   expect(policy.selectedSubtasks("L2-F09")).toHaveLength(3);
-  for (const task of ["L2-F10", "L2-F10-03"])
+  for (const task of ["L2-F11", "L2-F10-04"])
     expect(() => policy.parseArguments(["F", "--task", task])).toThrow();
   const registry = JSON.parse(read("acceptance/prerequisites.json"));
   const predecessor = (f: string) => readFileSync(path.resolve("../..", f));

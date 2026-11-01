@@ -35,6 +35,13 @@
       "sha": "bf1041a26845c181bb536f1cdcb49264d90494e0",
       "result": "PASS_F1001_CONTROLLED",
       "sha256": "80a71561e9e334f6da22b50e7e0659de902f613febf8fa6fa7e0dd470fdb5c2f"
+    },
+    {
+      "task": "L2-F10-02",
+      "file": "docs/execution/tool/L2-F10-02/attempt-01/receipt.json",
+      "sha": "4d986a7fbf02e9993d7c8e0ede12f2bf961ca048",
+      "result": "PASS_F1002_CONTROLLED",
+      "sha256": "9fb68a2d736716c5e1baf898cd262342e1b1cfdd32e6d57a9b05f7c313b4336c"
     }
   ]
 }

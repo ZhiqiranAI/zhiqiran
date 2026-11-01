@@ -1,0 +1,35 @@
+{
+  "contract": "tool-history-read-v1",
+  "scope": "F1003 frozen engine/history/asset contract samples; real asset reopen reserved for F11-03",
+  "schemas": [
+    "tool-run-v0",
+    "tool-run-v1",
+    "prompt-asset-v0",
+    "prompt-asset-v1"
+  ],
+  "rules": [
+    "historical reads do not require an executable engine",
+    "unknown schema blocks upgrade/rollback and new dispatch",
+    "readers survive executable retirement and rollback",
+    "asset reads recheck current owner and source access; deleted/revoked snapshots never grant access",
+    "read/normalization never mutates original bytes"
+  ],
+  "fixtures": [
+    {
+      "file": "fixtures/asset-v0.json",
+      "sha256": "8112c275071da5e9cf9db68a66a7544083681749f06b51211e1b8e9f0d598e0f"
+    },
+    {
+      "file": "fixtures/asset-v1.json",
+      "sha256": "3d0f28b899a34331ccf1eebff75aa2fddb52c47998c3a6cf5ff26372f0f27ebc"
+    },
+    {
+      "file": "fixtures/run-v0.json",
+      "sha256": "3702d2109462fd491bf8cd35d9034f98e4b250889ef7f44a6056648c02370f1b"
+    },
+    {
+      "file": "fixtures/run-v1.json",
+      "sha256": "e5c9e57f21aa76e07027b88e3e4c5e5e7aa07cc24ca3fd3c392dcc001e8c345d"
+    }
+  ]
+}

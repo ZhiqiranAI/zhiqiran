@@ -91,7 +91,7 @@ export function createRequestEngine(
       // Every invocation owns its managers, ILLM bridge, callbacks, buffers and AbortSignal.
       validateInput(value);
       const input = freeze(copy(value)),
-        core = loadCore();
+        core = loadCore(cfg.engineBuild);
       let text = "",
         finishReason: string | undefined,
         usage: Usage | undefined,

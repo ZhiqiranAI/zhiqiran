@@ -132,6 +132,7 @@ export type Report = {
   evidence?: Json;
 };
 export type Hooks = {
+  beforeClaim?(c: Connection, r: RequestRow): Promise<void>;
   authorize(c: Connection, r: RequestRow): Promise<void>;
   create(c: Connection, r: RequestRow, input: Json): Promise<void>;
   beforeStep(c: Connection, r: RequestRow, step: string): Promise<void>;
@@ -426,7 +427,12 @@ export function createExecution(
         return r;
       });
     },
-    async claim(id: string, worker: string, engineBuild: string) {
+    async claim(
+      id: string,
+      worker: string,
+      engineBuild: string,
+      adapterVersion: string,
+    ) {
       if (!key(worker)) fail("INVALID_WORKER", 400);
       await lock(driver, sweep);
       return lock(driver, async (c) => {
@@ -437,6 +443,13 @@ export function createExecution(
           (r.snapshot as { engineBuild?: string }).engineBuild !== engineBuild
         )
           fail("ENGINE_MISMATCH");
+        if (
+          !key(adapterVersion) ||
+          (r.snapshot as { adapterVersion?: string }).adapterVersion !==
+            adapterVersion
+        )
+          fail("ADAPTER_MISMATCH");
+        await hooks.beforeClaim?.(c, r);
         if (r.lease_owner && Number(r.lease_until) > now()) fail("LEASE_BUSY");
         const deadline = r.execution_deadline ?? now() + 120000;
         await c.query(

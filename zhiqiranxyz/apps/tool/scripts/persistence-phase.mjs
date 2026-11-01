@@ -48,6 +48,7 @@ try {
       id,
       "independent-worker",
       configuration.engineBuild,
+      configuration.adapterVersion,
     );
     let calls = 0;
     const intent = await sendOnce(
@@ -96,6 +97,7 @@ try {
         r.id,
         "crashing-worker",
         configuration.engineBuild,
+        configuration.adapterVersion,
       ),
       intent = await store.execution.prepare(lease, {
         step: "main",

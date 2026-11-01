@@ -1,0 +1,8 @@
+diff --git a/packages/core/src/server.ts b/packages/core/src/server.ts
+--- a/packages/core/src/server.ts
++++ b/packages/core/src/server.ts
+@@ -1,3 +1,4 @@
++export const INTERNAL_ENGINE_IDENTITY = "candidate-b-v1";
+ // Internal server surface: use the upstream prompt/template engine with request-owned
+ // ILLMService injection. Do not import root index, provider SDKs, env scanners or UI.
+ export { PromptService } from './services/prompt/service';

@@ -10,7 +10,7 @@ import {
   type PromptConfiguration,
   type EngineTransport,
 } from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
-// One explicitly provisioned fixed profile. Multi-candidate lifecycle/rollback is F10-03.
+// Every worker keeps its fixed profile; switching creation does not stop old queues.
 export function createPromptWorker(
   store: ToolPersistence,
   configuration: PromptConfiguration,
@@ -37,7 +37,7 @@ export function createPromptWorker(
         async (c) =>
           (
             await c.query<{ id: string }>(
-              "SELECT id FROM xyz_ai_requests WHERE category='tool' AND entity_id='prompt-optimizer' AND operation IN ('optimize','iterate') AND state IN ('queued','running','dispatching') AND snapshot=$1::jsonb AND (lease_until IS NULL OR lease_until<=$2) ORDER BY created_at,id LIMIT 1",
+              "SELECT id FROM xyz_ai_requests WHERE category='tool' AND entity_id='prompt-optimizer' AND operation IN ('optimize','iterate','compare') AND state IN ('queued','running','dispatching') AND snapshot=$1::jsonb AND (lease_until IS NULL OR lease_until<=$2) ORDER BY created_at,id LIMIT 1",
               [JSON.stringify(cfg), store.now()],
             )
           ).rows[0]?.id,
@@ -47,6 +47,10 @@ export function createPromptWorker(
         return (await executor.execute(id, workerId, signal)).state;
       } catch (e) {
         if ((e as { code?: string }).code === "LEASE_BUSY") return "BUSY";
+        if ((e as { code?: string }).code === "ENGINE_DISPATCH_PAUSED")
+          return "PAUSED";
+        if ((e as { code?: string }).code === "ENGINE_EXECUTABLE_RETIRED")
+          return "RETIRED";
         throw e;
       }
     },

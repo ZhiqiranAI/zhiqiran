@@ -1,0 +1,16 @@
+{
+  "id": "historical-asset",
+  "ownerId": "fixture-owner",
+  "toolId": "prompt-optimizer",
+  "deleted": false,
+  "sourceRevoked": false,
+  "sources": [
+    "source-fixture"
+  ],
+  "schema": "prompt-asset-v0",
+  "version": 1,
+  "text": "historical asset {{name}}",
+  "variables": [
+    "name"
+  ]
+}

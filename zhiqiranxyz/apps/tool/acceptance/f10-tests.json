@@ -22,7 +22,7 @@
     "F1002-CANCEL-PROOF provider cancellation confirmation is distinct from a local abort and carries request/operation evidence",
     "F1002-HTTP streaming adapter uses one credential-scoped fetch, bounded SSE and no automatic HTTP or SDK retry",
     "F1002-EMBED fixed core wrapper matches original artifact and exposes no external provider SDK or mutable version files at runtime",
-    "F1002-ADMISSION only the implemented request bridge is admitted after source-bound F10-01 and no Gate or package is promoted",
+    "F1002-ADMISSION request bridge requires source-bound F10-01 while future tool IDs and real Gates stay closed",
     "F1002-PRICING detailed or unsupported billing usage is retained and cannot silently become an exact zero or base-rate bill",
     "F1002-PRODUCTION actual real entrypoint requires explicit profile and credential configuration before any database or provider connection",
     "F1002-DURABLE actual core optimization and iteration save validated output and provider usage in the shared authoritative transaction",
@@ -40,5 +40,26 @@
     "F1002-REPAIR-GUARDS repair rechecks the budget and permissions before any second actual send",
     "F1002-WORKER fixed-profile worker polls durable work and refuses other snapshots without claiming them",
     "F1002-PROVIDER-CONFLICT one provider operation cannot be attributed to two logical dispatches or deliver the second result"
+  ],
+  "L2-F10-03": [
+    "F1003-CANDIDATES two fixed real core artifacts have distinct bytes, exports and request snapshots without replacing original A",
+    "F1003-READERS frozen historical run/asset schemas normalize without executable engines or mutation",
+    "F1003-READ-AUTH current owner/source/deletion checks and stored content digests survive compatibility reads",
+    "F1003-QUEUED switching creation keeps old queued A eligible only for the old build and adapter",
+    "F1003-PARTIAL restart resumes B under original profile/deadline and never reruns committed A",
+    "F1003-ROLLBACK new A requests and queued B coexist after rollback without replacing history or replaying work",
+    "F1003-CAS snapshot creation races and stale switches cannot enqueue the wrong active profile or change an idempotent old run",
+    "F1003-HALT unreadable history blocks upgrade and rollback and commits a dispatch pause without rewriting data",
+    "F1003-RETENTION unresolved provider execution blocks retirement while historical readers remain after execution retirement",
+    "F1003-BACKUPS execution drain alone cannot retire asset/history readers and unknown external references fail closed",
+    "F1003-DEADLINES queue expiry and partial A/B execution expiry remain original across switches and recovery",
+    "F1003-INTEGRITY frozen inputs and successful A output digest cannot be silently changed for a restarted worker",
+    "F1003-REAL-GUARD the controlled B binary cannot become a real provider worker by changing its profile file",
+    "F1003-CORRUPT-KNOWN-SCHEMA a recognized schema with damaged output still pauses switching and preserves the original version",
+    "F1003-COMPATIBILITY-RESUME an expired explicitly released backup reference can unblock switching without deleting user history",
+    "F1003-FORWARD repeatable additive SQL retains legacy read identity and does not clear a compatibility pause",
+    "F1003-ADMISSION real controlled-candidate execution needs exact profile/source/artifact, trusted approval bytes and stage gates",
+    "F1003-RUNNER package selection includes all three nonempty slices and requires source-bound F10-02 without new Gate authorization",
+    "F1003-UPGRADE-RECORD controlled adoption, fixed patches, independent third-party licenses and I/P handoff are explicit"
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "buildId": "po-controlled-b-70f3791b2c1f5af7",
+  "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+  "coreTree": "8e6ec15e9f6fa15ce879440f327aba42489e76f9",
+  "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+  "patches": [
+    {
+      "file": "patches/0001-core-only-workspace.patch",
+      "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+      "purpose": "Limit build workspace to core; preserve upstream lock"
+    },
+    {
+      "file": "patches/0002-server-entry.patch",
+      "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+      "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+    },
+    {
+      "file": "patches/candidate-b-server-identity.patch",
+      "sha256": "76b61883e9dd565160558e62f5584a3bb6e6ef75705807c195c5fc1a44c1841f",
+      "purpose": "Add a distinguishable server export for controlled candidate compatibility only"
+    }
+  ],
+  "node": "24.22.1",
+  "pnpm": "10.6.1",
+  "recipeSha256": "a3549bdaf35287dcd66a63acf625c91c66d90a210aa3ce4203f1cbe979977791",
+  "tsup": "8.5.1",
+  "esbuild": "0.28.1",
+  "scope": "F1003_CONTROLLED_COMPATIBILITY_CANDIDATE_ONLY",
+  "artifact": "core.cjs.gz",
+  "artifactSha256": "d4a16a463830a7e162433df6ee6500e2a1e391c3c2c5420666e7cd61efc9411f",
+  "contentSha256": "1e759785cf36a8ddbdccd6434b710103694755d0351607121230f1bf49794ee1",
+  "typesSha256": "e21e8de174c0c3e56484da6f8737ff44363a9f8b4ebedcd0e026d20c14ba8676",
+  "exports": [
+    "ALL_TEMPLATES",
+    "INTERNAL_ENGINE_IDENTITY",
+    "MemoryStorageProvider",
+    "PromptService",
+    "TemplateLanguageService",
+    "TemplateManager",
+    "TemplateProcessor",
+    "createPromptService"
+  ],
+  "bundledDependencies": [
+    {
+      "name": "mustache",
+      "version": "4.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT"
+    }
+  ],
+  "noticesSha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7",
+  "runtimeDependencies": "self-contained; Node builtins only",
+  "externalPublication": false,
+  "controlledOnly": true,
+  "identity": "candidate-b-v1"
+}

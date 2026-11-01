@@ -1,4 +1,10 @@
 import { createLifecycle } from "./lifecycle.server";
+import {
+  createEngineControl,
+  assertEngineDispatch,
+} from "./engine-control.server";
+import { decodeRun } from "../../../../packages/prompt-optimizer-adapter/src/history.server";
+import { runEnvelope } from "./history-store.server";
 import { createManagement, assertConfiguration } from "./management.server";
 import { randomUUID } from "node:crypto";
 import {
@@ -71,6 +77,9 @@ export function createToolPersistence(
   options: {
     adapterAvailable?: (tool: string, cfg: ToolConfig) => Promise<boolean>;
     externalReferencesClear?: (c: Connection, id: string) => Promise<boolean>;
+    readerReferences?: (
+      schema: string,
+    ) => Promise<{ complete: boolean; references: number }>;
   } = {},
 ) {
   let lifecycle: ReturnType<typeof createLifecycle>;
@@ -97,6 +106,10 @@ export function createToolPersistence(
     driver,
     {
       authorize,
+      async beforeClaim(c, r) {
+        if (r.entity_id === "prompt-optimizer")
+          await assertEngineDispatch(c, r.snapshot);
+      },
       async create(c, r, input) {
         if (r.category !== "tool") fail("WRONG_EXECUTION_DOMAIN");
         const d = await one<DefinitionRow>(
@@ -106,8 +119,12 @@ export function createToolPersistence(
         );
         if (d.status !== "enabled" || !d.operations.includes(r.operation))
           fail("TOOL_OPERATION_NOT_AVAILABLE", 501);
+        if (digest(r.snapshot) !== digest(d.configuration as unknown as Json))
+          fail("ENGINE_CONFIGURATION_CHANGED");
+        if (r.entity_id === "prompt-optimizer")
+          await assertEngineDispatch(c, r.snapshot);
         await c.query(
-          "INSERT INTO tool_runs(id,owner_id,tool_id,input,label) VALUES($1,$2,$3,$4,$5)",
+          "INSERT INTO tool_runs(id,owner_id,tool_id,input,label,read_schema) VALUES($1,$2,$3,$4,$5,'tool-run-v1')",
           [r.id, r.owner_id, r.entity_id, JSON.stringify(input), "工具运行"],
         );
         await c.query(
@@ -124,6 +141,8 @@ export function createToolPersistence(
           );
       },
       async beforeStep(c, r, step) {
+        if (r.entity_id === "prompt-optimizer")
+          await assertEngineDispatch(c, r.snapshot);
         const d = await one<DefinitionRow>(
           c,
           "SELECT * FROM tool_definitions WHERE id=$1",
@@ -477,7 +496,26 @@ export function createToolPersistence(
         );
       }),
   };
+  const engines = createEngineControl(
+    execution.transaction,
+    now,
+    options.readerReferences,
+  );
+  const history = {
+    readRun: (owner: string, tool: string, id: string) =>
+      driver.transaction(async (c) => {
+        const r = await own(c, owner, tool, id);
+        const info = await one<{ read_schema: string; sample: boolean }>(
+          c,
+          "SELECT read_schema,sample FROM tool_runs WHERE id=$1",
+          [id],
+        );
+        return decodeRun(await runEnvelope(c, r, info), owner, tool);
+      }),
+  };
   return {
+    engines,
+    history,
     driver,
     ports,
     grants,

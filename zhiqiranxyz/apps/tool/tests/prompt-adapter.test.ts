@@ -442,14 +442,14 @@ it("F1002-EMBED fixed core wrapper matches original artifact and exposes no exte
   expect(source).not.toContain("readFileSync");
   expect(source).toContain("frozen-core.server.mjs");
 });
-it("F1002-ADMISSION only the implemented request bridge is admitted after source-bound F10-01 and no Gate or package is promoted", async () => {
+it("F1002-ADMISSION request bridge requires source-bound F10-01 while future tool IDs and real Gates stay closed", async () => {
   const policy = await import(
     new URL("../scripts/stage-policy.mjs", import.meta.url).href
   );
   expect(policy.parseArguments(["F", "--task", "L2-F10-02"])).toMatchObject({
     mode: "fixture",
   });
-  for (const id of ["L2-F10", "L2-F10-03"])
+  for (const id of ["L2-F11", "L2-F10-04"])
     expect(() => policy.parseArguments(["F", "--task", id])).toThrow();
   const registry = JSON.parse(
     readFileSync("acceptance/prerequisites.json", "utf8"),

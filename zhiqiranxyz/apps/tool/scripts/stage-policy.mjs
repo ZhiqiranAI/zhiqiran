@@ -7,6 +7,8 @@ export const tasks = {
     "L2-F09-03",
     "L2-F10-01",
     "L2-F10-02",
+    "L2-F10-03",
+    "L2-F10",
   ],
   I: [
     "L2-I01",
@@ -67,6 +69,7 @@ export function assertMode(selection, env) {
     throw Error("STAGE_ENVIRONMENT_MISMATCH");
 }
 export function selectedSubtasks(task) {
+  if (task === "L2-F10") return ["L2-F10-01", "L2-F10-02", "L2-F10-03"];
   return task === "L2-F09"
     ? tasks.F.filter((t) => t.startsWith("L2-F09-"))
     : [task];
@@ -160,8 +163,9 @@ export function admitReal(selection, context) {
   return { mode: "real", stage: selection.stage, task: selection.task };
 }
 export function assertPrerequisites(registry, read, isAncestor, task) {
-  const needed =
-    task === "L2-F10-02"
+  const needed = ["L2-F10-03", "L2-F10"].includes(task)
+    ? ["L1-G-F", "L2-F09", "L2-F10-01", "L2-F10-02"]
+    : task === "L2-F10-02"
       ? ["L1-G-F", "L2-F09", "L2-F10-01"]
       : task === "L2-F10-01"
         ? ["L1-G-F", "L2-F09"]
@@ -183,7 +187,7 @@ export function assertPrerequisites(registry, read, isAncestor, task) {
       !isAncestor(r.sha) ||
       (id === "L1-G-F" && r.admission !== "READY") ||
       (id === "L2-F09" && (!r.packageComplete || !r.sourceBound)) ||
-      (id === "L2-F10-01" && !r.sourceBound)
+      (["L2-F10-01", "L2-F10-02"].includes(id) && !r.sourceBound)
     )
       throw Error("PREDECESSOR_NOT_ACCEPTED");
   }

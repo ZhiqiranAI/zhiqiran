@@ -1,4 +1,4 @@
-# 固定 Prompt Optimizer core 与请求桥接（F10-01/02）
+# 固定 Prompt Optimizer core、请求桥接与升级契约（F10）
 
 私有内部包，不依赖公共 `@prompt-optimizer/core` npm 发布。`src/core.server.mjs` 只允许服务端读取经 SHA256 校验的固定压缩产物，Node 必须为 **24.22.1**。`releases/server.d.ts` 是该服务端入口的完整类型，包含正式 ILLMService/PromptService 接口。**F10-02** 已实现请求独立的正式 ILLMService 桥接、流式 HTTP 传输及取消/用量证据；工具页面、A/B业务与资产闭环仍由F11实现，不因桥接通过对用户开放。
 
@@ -29,7 +29,7 @@ node zhiqiranxyz/packages/prompt-optimizer-adapter/scripts/install.mjs --registr
 
 tool 构建/运行/.node-version/镜像静态声明均固定 24.22.1；learn 仍声明 `>=22.12.0`，共享包、根锁和 tool 锁保持原字节，影响基线见[兼容清单](../../vendor/prompt-optimizer/compatibility-baseline.json)。本轮未在 Node22 下运行 learn，不据静态未改声明推断已验证。nvm 默认版本随用户追加要求升级，但既有终端若继承旧 PATH 可执行 `nvm use default`。
 
-只允许服务端引入 `./server`；tool 的服务端转接位于 `apps/tool/src/server/engine-build.server.ts`，当前不注册可执行 Worker 适配器。Node24.12/22 及产物篡改明确拒绝；浏览器入口也拒绝。Docker 仅改固定 Node 标签及必需脚本 COPY，未构建镜像、未配置 CI 或发布；镜像 digest、原生 PG/SSO/provider、真实质量与全部 I/P/RELEASE 保持 NOT_RUN。
+只允许服务端引入 `./server`；tool 的服务端转接位于 `apps/tool/src/server/engine-build.server.ts`，Worker仅按冻结profile领取；工具目录仍准备中。Node24.12/22 及产物篡改明确拒绝；浏览器入口也拒绝。Docker 仅改固定 Node 标签及必需脚本 COPY，未构建镜像、未配置 CI 或发布；镜像 digest、原生 PG/SSO/provider、真实质量与全部 I/P/RELEASE 保持 NOT_RUN。
 
 
 ## F10-02 请求、传输与持久执行
@@ -48,7 +48,7 @@ core压缩产物由 `scripts/embed.mjs` 包装为服务器源码中的固定字�
 
 ## Worker配置与验证边界
 
-`createPromptWorker`只处理一个明确固定profile的持久优化/迭代请求；未知profile不领取。`production-worker.mjs`要求显式real、原生产配置契约、TOOL_ENGINE_PROFILE和模型凭据；全部版本/endpoint/worker字段校验后才创建数据库驱动。profile JSON仅包含 `workerId / endpoint / configuration`，configuration由 `createPromptConfiguration(approvedModel, frozenTemplates, maxCost)`生成；模型密钥仅由运行身份经 `TOOL_MODEL_API_KEY` 提供，不写入profile、快照、日志或镜像。启动无自动DDL、种子、健康探测、fixture回退。本轮未执行任何real启动/凭据/数据库/provider动作。
+`createPromptWorker`只处理一个明确固定profile的持久优化/迭代请求及引擎层冻结测试对契约；未知profile不领取。`production-worker.mjs`要求显式real、原生产配置契约、TOOL_ENGINE_PROFILE和模型凭据；全部版本/endpoint/worker字段校验后才创建数据库驱动。profile JSON仅包含 `workerId / endpoint / configuration`，configuration由 `createPromptConfiguration(approvedModel, frozenTemplates, maxCost)`生成；模型密钥仅由运行身份经 `TOOL_MODEL_API_KEY` 提供，不写入profile、快照、日志或镜像。启动无自动DDL、种子、健康探测、fixture回退。本轮未执行任何real启动/凭据/数据库/provider动作。
 
 在仓库根目录使用Node24.22.1：
 
@@ -59,4 +59,27 @@ node zhiqiranxyz/apps/tool/scripts/run.mjs test:prompt
 
 第二条需要已完成tool build；只监听127.0.0.1、使用虚构HTTP/SSE供应商及独立已构建Worker。三个持久run产生4个attempt（两次成功、一次本地取消），另有一次直接core测试探针，合计5次localhost HTTP。后者不是用户run，不计持久成功或真实模型调用。取消后保留一个未获供应商结束证据的实际席位及费用预留，不能把HTTP断开当取消确认。脚本另扫描客户端产物，确认core仅在Worker内。
 
-F10-03仍须验证两个可区分候选、历史schema、队列与在途升级/回退。F11接页面、Unicode码点及完整展开上下文/模型token预算校验、A/B组装与资产；本项不宣称其完成。原生PG/真实供应商协议和幂等/取消/usage/价格、真实质量与部署回退交I；性能和真实使用交P。工具目录仍准备中、普通CI/发布开关保持关闭；F1002不等于可发布。
+F10-03已验证两个可区分候选、历史schema、队列与在途升级/回退，见下文。F11接页面、Unicode码点及完整展开上下文/模型token预算校验、A/B组装与资产；本项不宣称其完成。原生PG/真实供应商协议和幂等/取消/usage/价格、真实质量与部署回退交I；性能和真实使用交P。工具目录仍准备中、普通CI/发布开关保持关闭；F1002不等于可发布。
+
+
+## F10-03 固定双候选、读取与回退
+
+A保持F10-01原始发布字节：`po-01170aaa4bde-c0e3934b3cea / prompt-adapter-v1`。B为 `po-controlled-b-70f3791b2c1f5af7 / prompt-adapter-v2-controlled`：同一个01170aaa上游提交，加独立identity导出补丁并重新编译真实PromptService，生成不同压缩产物和冻结包装；两个候选不是同一对象的别名。B只用于受控兼容演练，不代表采纳了新上游版本或算法修复。模板标记与版本也在独立fixture中明确区分。选择性bug/功能/模板、依赖、协议及第三方许可审查在 [upgrade-record.json](./contracts/upgrade-record.json)；本轮没有待采纳的上游bug提交，无新依赖或许可证变化。
+
+```sh
+node --import ./zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs zhiqiranxyz/packages/prompt-optimizer-adapter/scripts/build-candidate.mjs --verify
+node zhiqiranxyz/apps/tool/scripts/verify.mjs F --task L2-F10
+node zhiqiranxyz/apps/tool/scripts/run.mjs test:upgrade
+```
+
+候选B构建只复用A的已核对锁依赖，本地bundle恢复独立源码，不安装、不出站。`build-candidate.mjs`及生成产物参与配方/字节摘要，不能用格式化器改写冻结DTS/包装；制作新候选须显式重建并更新审查记录。全包runner回归01/02/03、重建A/B、执行独立Worker HTTP测试和七阶段持久升级演练；只运行03会得到子任务回执，不能替代全包回执。
+
+[read-contracts.json](./contracts/read-contracts.json)冻结 `tool-run-v0/v1`、`prompt-asset-v0/v1` 的样本及摘要。`history.server.ts` 只读归一化，校验身份、schema、期限、步骤/输出摘要及资产版本链；不迁移原文、不要求旧可执行core仍在。读取先通过现行owner/tool/生命周期授权，资产契约另要求来源当前可读，旧快照不能授予权限。V0资产版本hash为派生值且明确标记；F11-03须据此实现实际资产存储/重开，当前样本不代表已有资产页面。
+
+可信内部 `engines.switchProfile` 用配置/策略双revision CAS核对历史schema及真实run内容；不兼容时持久暂停新建/领取/发送并审计，保持原选择和数据。修复数据/补齐reader后显式重新检查并切换才恢复。切换只影响新run，旧run的完整配置、输入摘要、engineBuild、adapterVersion与原始queue/execution期限不改。claim同时精确匹配build+adapter；旧A Worker继续A队列，回滚后B Worker继续排空B队列。A完成/B未发送的冻结测试对从B恢复，不重放A，也不重置父请求120秒期限；实际业务A/B消息组装和UI仍由F11-02交付。
+
+七阶段脚本使用顺序独立进程打开同一PGlite目录和127.0.0.1 SSE：持久A后SIGKILL→升级B/旧A恢复→回退A/B排空→供应商在途SIGKILL→unknown恢复→显式fixture结束对账。合计7次合成模型HTTP及1次独立结束查询，5次成功、7次attempt；unknown窗口保留席位和费用、不重发，结束对账后仍为uncertain，不补交正文或成功次数。此结果不证明原生PG多实例锁或真实供应商结束协议。
+
+`retireExecution`要求不再用于新建且旧队列/在途/provider席位均排空；这是逻辑停用，当前服务器包仍包含A/B字节。历史reader另按历史/资产/备份TTL和外部权威引用检查，缺外部完整性证据继续保留，函数只提出审查建议、从不删除reader。回退到已停用候选须显式校验并restore原固定二进制，不能因队列排空删除历史读取代码。
+
+生产候选B启动额外要求可信 `TOOL_ENGINE_ADMISSION_FILE`、其独立批准SHA256、`TOOL_SOURCE_SHA`、`TOOL_RUNTIME_STAGE`，精确绑定source/profile/build/adapter/artifact/read contract及阶段Gate和外部授权。I要求L2-G-F/L1-RELEASE，P要求L2-G-I，RELEASE要求L2-G-P/L1-RELEASE；本轮仅验证纯策略反例，不生成真实准入或启动real进程。A原有显式生产配置契约不变，未执行任何生产动作。F10包完成只表示受控引擎/桥接/兼容范围完成；工具发布关闭，L2各Gate、原生PG/镜像/真实质量/部署回退/性能/教学/发布仍NOT_RUN。

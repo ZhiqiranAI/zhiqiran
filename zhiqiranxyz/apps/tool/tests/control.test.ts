@@ -95,6 +95,7 @@ beforeAll(async () => {
     "../../../packages/ai-execution/db/001-execution.sql",
     "../db/forward/001-tool-runtime.sql",
     "../db/forward/002-control-lifecycle.sql",
+    "../db/forward/003-engine-history.sql",
   ])
     await pg.exec(await readFile(new URL(u, import.meta.url), "utf8"));
   driver = {
@@ -149,7 +150,12 @@ beforeEach(async () => {
 });
 it("F0903-QUERY store reconstruction and repeated GET preserve original ID, outputs and attempt counts without executing", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "w", cfg.engineBuild),
+    l = await store.execution.claim(
+      r.id,
+      "w",
+      cfg.engineBuild,
+      cfg.adapterVersion,
+    ),
     a = await store.execution.prepare(l, { step: "main", mode: "normal" });
   await store.execution.record(l, a.attemptId, {
     completion: "completed",
@@ -192,7 +198,12 @@ it("F0903-RESUME SSE uses contiguous persistent sequence and Last-Event-ID, reco
     first = new TextDecoder().decode((await reader.read()).value);
   expect(first).toContain("id: 1\n");
   await reader.cancel();
-  const l = await store.execution.claim(r.id, "worker", cfg.engineBuild),
+  const l = await store.execution.claim(
+      r.id,
+      "worker",
+      cfg.engineBuild,
+      cfg.adapterVersion,
+    ),
     a = await store.execution.prepare(l, { step: "main", mode: "normal" });
   const again = await call(path, s, "GET", undefined, { "last-event-id": "1" }),
     next = again.body!.getReader();
@@ -364,7 +375,12 @@ it("F0903-PUBLISH default adapter readiness fails closed; CAS publishing and ord
 });
 it("F0903-DISABLE disable retires jobs and old streams but retains unknown supplier seats; republish does not revive them", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "worker", cfg.engineBuild),
+    l = await store.execution.claim(
+      r.id,
+      "worker",
+      cfg.engineBuild,
+      cfg.adapterVersion,
+    ),
     a = await store.execution.prepare(l, { step: "main", mode: "normal" });
   const s = session(),
     response = await call(
@@ -439,7 +455,12 @@ it("F0903-EXTEND a synthetic third tool publishes, routes, runs and settles thro
   );
   expect(page.tool.id).toBe("synthetic-third");
   const r = await create("third", "synthetic-third"),
-    l = await store.execution.claim(r.id, "third-worker", cfg.engineBuild),
+    l = await store.execution.claim(
+      r.id,
+      "third-worker",
+      cfg.engineBuild,
+      cfg.adapterVersion,
+    ),
     a = await store.execution.prepare(l, { step: "main", mode: "normal" });
   await store.execution.record(l, a.attemptId, {
     completion: "completed",
@@ -475,7 +496,12 @@ it("F0903-EMPTY catalog can be empty after all tools are unpublished and direct 
 });
 it("F0903-DELETE deleting a run invalidates read/delegate/SSE and retires its parent without freeing unresolved capacity", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "worker", cfg.engineBuild);
+    l = await store.execution.claim(
+      r.id,
+      "worker",
+      cfg.engineBuild,
+      cfg.adapterVersion,
+    );
   await store.execution.prepare(l, { step: "main", mode: "normal" });
   const d = createDelegations(
       "fixture-lifecycle-delegate-secret-32",
@@ -585,7 +611,12 @@ it("F0903-SOURCES source deletion blocks bound runs/transitive records and curre
   const parent = await resource("owned-input", "asset"),
     r = await create();
   await store.lifecycle.bind("u1", "prompt-optimizer", r.id, [parent.id], 1);
-  const l = await store.execution.claim(r.id, "worker", cfg.engineBuild);
+  const l = await store.execution.claim(
+    r.id,
+    "worker",
+    cfg.engineBuild,
+    cfg.adapterVersion,
+  );
   await store.execution.prepare(l, { step: "main", mode: "normal" });
   await expect(
     store.lifecycle.bind("u1", "prompt-optimizer", r.id, [], 2),
@@ -627,7 +658,12 @@ it("F0903-CONTRACT lifecycle metadata refuses foreign ownership, cross-tool sour
 });
 it("F0903-PURGE physical payload purge requires retention expiry and authoritative reference clearance, preserves cost and tombstones", async () => {
   const r = await create(),
-    l = await store.execution.claim(r.id, "worker", cfg.engineBuild),
+    l = await store.execution.claim(
+      r.id,
+      "worker",
+      cfg.engineBuild,
+      cfg.adapterVersion,
+    ),
     a = await store.execution.prepare(l, { step: "main", mode: "normal" });
   await store.execution.record(l, a.attemptId, {
     completion: "completed",
@@ -706,6 +742,12 @@ it("F0903-FORWARD additive lifecycle indexing preserves existing deleted runs an
     await legacy.exec(
       await readFile(
         new URL("../db/forward/002-control-lifecycle.sql", import.meta.url),
+        "utf8",
+      ),
+    );
+    await legacy.exec(
+      await readFile(
+        new URL("../db/forward/003-engine-history.sql", import.meta.url),
         "utf8",
       ),
     );

@@ -106,8 +106,9 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope:
-    selection.task === "L2-F10-02"
+  scope: ["L2-F10", "L2-F10-03"].includes(selection.task)
+    ? "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY"
+    : selection.task === "L2-F10-02"
       ? "tool-F1002-request-core-transport-controlled"
       : selection.task === "L2-F10-01"
         ? "tool-F1001-fixed-core-build-only"
@@ -134,8 +135,9 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask:
-    selection.task === "L2-F10-02"
+  nextTask: ["L2-F10", "L2-F10-03"].includes(selection.task)
+    ? "L2-F11-01"
+    : selection.task === "L2-F10-02"
       ? "L2-F10-03"
       : selection.task === "L2-F10-01"
         ? "L2-F10-02"
@@ -211,7 +213,7 @@ try {
     selection.task,
   );
   if (!suiteFiles.length) throw Error("EMPTY_PHASE_COLLECTION");
-  if (selection.task.startsWith("L2-F10-")) {
+  if (selection.task.startsWith("L2-F10")) {
     run("core-build", [
       "--import",
       path.join(app, "scripts/fixture-guard.mjs"),
@@ -220,6 +222,12 @@ try {
     ]);
     run("core-embed", [
       "../../packages/prompt-optimizer-adapter/scripts/embed.mjs",
+      "--verify",
+    ]);
+    run("candidate-b-build", [
+      "--import",
+      path.join(app, "scripts/fixture-guard.mjs"),
+      "../../packages/prompt-optimizer-adapter/scripts/build-candidate.mjs",
       "--verify",
     ]);
   }
@@ -247,7 +255,7 @@ try {
   }));
   receipt.testCount = tests.numPassedTests;
   run("build", ["scripts/run.mjs", "build"]);
-  if (selection.task.startsWith("L2-F10-")) {
+  if (selection.task.startsWith("L2-F10")) {
     // No www/shared business changes in this slice: check affected tool consumers,
     // frozen core reproduction/loading and static Node image configuration only.
     run("core-load", [
@@ -255,7 +263,7 @@ try {
       path.join(app, "scripts/fixture-guard.mjs"),
       "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs",
     ]);
-    if (selection.task === "L2-F10-02") {
+    if (["L2-F10", "L2-F10-02", "L2-F10-03"].includes(selection.task)) {
       run("prompt-http-worker", ["scripts/run.mjs", "test:prompt"]);
       const proof = JSON.parse(
         readFileSync(".artifacts/f1002-process/receipt.json"),
@@ -276,6 +284,32 @@ try {
         JSON.stringify(proof, null, 2) + "\n",
       );
     }
+    if (["L2-F10", "L2-F10-03"].includes(selection.task)) {
+      run("upgrade-restart-rollback", ["scripts/run.mjs", "test:upgrade"]);
+      const location = JSON.parse(
+        readFileSync(".artifacts/f1003-process/latest.json"),
+      );
+      const proof = JSON.parse(readFileSync(location.receipt));
+      if (
+        proof.result !== "PASS_F1003_PERSISTENT_UPGRADE_ROLLBACK" ||
+        proof.verificationId !== id ||
+        proof.realCloudCalls ||
+        proof.realModelCalls ||
+        proof.phases.length !== 7 ||
+        proof.phases.filter((x) => x.signal === "SIGKILL").length !== 2 ||
+        proof.actualLoopbackModelRequests !== 7 ||
+        proof.coreInClient
+      )
+        throw Error("MISSING_CURRENT_F1003_UPGRADE_PROOF");
+      writeFileSync(
+        path.join(out, "upgrade-process.json"),
+        JSON.stringify(proof, null, 2) + "\n",
+      );
+      writeFileSync(
+        path.join(out, "upgrade-artifacts.json"),
+        JSON.stringify(location, null, 2) + "\n",
+      );
+    }
     run("deployment", ["scripts/run.mjs", "check:deployment"]);
     validateReport(tests, suiteFiles, Object.values(obligations).flat());
     if (digest() !== receipt.sourceDigest)
@@ -294,9 +328,12 @@ try {
       receipt.coreBuild.realCloudCalls
     )
       throw Error("MISSING_FIXED_CORE_BUILD_PROOF");
-    receipt.packageComplete = false;
-    receipt.result =
-      selection.task === "L2-F10-02"
+    receipt.packageComplete = selection.task === "L2-F10";
+    receipt.result = ["L2-F10", "L2-F10-03"].includes(selection.task)
+      ? selection.task === "L2-F10"
+        ? "PASS_F_CONTROLLED"
+        : "PASS_F1003_CONTROLLED"
+      : selection.task === "L2-F10-02"
         ? "PASS_F1002_CONTROLLED"
         : "PASS_F1001_CONTROLLED";
     receipt.notRun = [
@@ -305,7 +342,9 @@ try {
             "F10-02 request-level bridge, cancellation and actual transport accounting",
           ]
         : []),
-      "F10-03 upgrade/rollback and in-flight version routing",
+      ...(["L2-F10", "L2-F10-03"].includes(selection.task)
+        ? []
+        : ["F10-03 upgrade/rollback and in-flight version routing"]),
       "F11 UI/A-B/asset business",
       "learn Node22 runtime (unchanged inputs only)",
       "clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release",
@@ -329,6 +368,51 @@ try {
           ),
         ),
       );
+    if (["L2-F10", "L2-F10-03"].includes(selection.task)) {
+      const handoff = JSON.parse(readFileSync("acceptance/f10-handoff.json"));
+      if (
+        handoff.gate !== "NOT_RUN" ||
+        handoff.items.some((x) => x.status !== "NOT_RUN")
+      )
+        throw Error("INVALID_F10_HANDOFF");
+      writeFileSync(
+        path.join(out, "handoff.json"),
+        JSON.stringify(handoff, null, 2) + "\n",
+      );
+      writeFileSync(
+        path.join(out, "candidate-b-receipt.json"),
+        readFileSync(
+          path.resolve(
+            app,
+            "../../packages/prompt-optimizer-adapter/.artifacts/candidate-b-receipt.json",
+          ),
+        ),
+      );
+      if (receipt.packageComplete && sourceBound) {
+        const candidate = {
+          version: 1,
+          scope: "F10_ENGINE_ADAPTER_PACKAGE_ONLY",
+          result: "FROZEN_F10_CONTROLLED_CANDIDATE_ONLY",
+          sha: receipt.sha,
+          sourceDigest: receipt.sourceDigest,
+          verificationId: id,
+          inputs: initial,
+          assertions: receipt.assertions,
+          rootLockDigest: receipt.rootLockDigest,
+          appLockDigest: receipt.appLockDigest,
+          pending: handoff.items,
+          gate: "NOT_RUN",
+        };
+        writeFileSync(
+          path.join(out, "f10-candidate.json"),
+          JSON.stringify(candidate, null, 2) + "\n",
+        );
+        receipt.candidateSha256 = hash(
+          readFileSync(path.join(out, "f10-candidate.json")),
+        );
+      }
+      save();
+    }
     save();
     console.log(
       JSON.stringify({

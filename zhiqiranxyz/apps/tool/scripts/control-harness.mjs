@@ -127,6 +127,7 @@ process.on("message", async ({ id, command, args = [] }) => {
         args[0],
         "fixture-api-worker",
         config.engineBuild,
+        config.adapterVersion,
       );
       data = await sendOnce(
         store,

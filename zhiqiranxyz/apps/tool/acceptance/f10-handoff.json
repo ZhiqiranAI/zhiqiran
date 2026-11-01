@@ -1,0 +1,78 @@
+{
+  "scope": "F10 engine/adapter local package only",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "assertionId": "F10-WORKSHOP",
+      "sourceTask": "L2-F10",
+      "targetStage": "F",
+      "targetTask": "L2-F11-01",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Original UI, Unicode/expanded-context budget and authorized input flow"
+    },
+    {
+      "assertionId": "F10-AB-ASSET-REOPEN",
+      "sourceTask": "L2-F10",
+      "targetStage": "F",
+      "targetTask": "L2-F11-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Real asset reopen/history, input assembly/comparison UI and lifecycle payloads; F1003 only frozen contract samples"
+    },
+    {
+      "assertionId": "F10-REAL-DB-DEPLOY",
+      "sourceTask": "L2-F10",
+      "targetStage": "I",
+      "targetTask": "L2-I01-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "L2-G-F and L1-RELEASE; native PG roles/TLS and forward SQL, SSO, exact image/runtime"
+    },
+    {
+      "assertionId": "F10-SUPPLY-CHAIN",
+      "sourceTask": "L2-F10",
+      "targetStage": "I",
+      "targetTask": "L2-I01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Clean standalone tool install, image digest and explicitly approved deployment environment"
+    },
+    {
+      "assertionId": "F10-REAL-QUALITY",
+      "sourceTask": "L2-F10",
+      "targetStage": "I",
+      "targetTask": "L2-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Actual provider model profiles and complete affected quality datasets after engine/template/model changes"
+    },
+    {
+      "assertionId": "F10-REAL-UPGRADE",
+      "sourceTask": "L2-F10",
+      "targetStage": "I",
+      "targetTask": "L2-I02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Trusted real admission for exact source/profile/artifacts, provider accounting/cancellation/idempotency and real queue/restart/rollback"
+    },
+    {
+      "assertionId": "F10-PERFORMANCE",
+      "sourceTask": "L2-F10",
+      "targetStage": "P",
+      "targetTask": "L2-P01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-I and approved isolated performance suite"
+    },
+    {
+      "assertionId": "F10-TEACHING-HANDOFF",
+      "sourceTask": "L2-F10",
+      "targetStage": "P",
+      "targetTask": "L2-P02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Real trial, service/security/operational handoff"
+    },
+    {
+      "assertionId": "F10-RELEASE",
+      "sourceTask": "L2-F10",
+      "targetStage": "RELEASE",
+      "targetTask": "L2-RELEASE-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-P/L1-RELEASE and explicit release authorization for same verified candidate"
+    }
+  ]
+}

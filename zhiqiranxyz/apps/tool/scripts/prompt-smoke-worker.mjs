@@ -59,6 +59,7 @@ try {
     "../../../packages/ai-execution/db/001-execution.sql",
     "../db/forward/001-tool-runtime.sql",
     "../db/forward/002-control-lifecycle.sql",
+    "../db/forward/003-engine-history.sql",
     "./fixture-seed.sql",
   ])
     await pg.exec(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -127,17 +128,15 @@ try {
     ).state,
     "canceled",
   );
-  const test = await runtime
-    .createRequestEngine(cfg, transport)
-    .attempt(
-      { operation: "test", systemPrompt: "fixed", userPrompt: "smoke-test" },
-      {
-        attemptId: "probe-test-attempt",
-        dispatchId: "probe-test-dispatch",
-        providerKey: "probe-test-key",
-      },
-      new AbortController().signal,
-    );
+  const test = await runtime.createRequestEngine(cfg, transport).attempt(
+    { operation: "test", systemPrompt: "fixed", userPrompt: "smoke-test" },
+    {
+      attemptId: "probe-test-attempt",
+      dispatchId: "probe-test-dispatch",
+      providerKey: "probe-test-key",
+    },
+    new AbortController().signal,
+  );
   assert.equal(test.report.quality, "valid");
   assert.deepEqual(test.report.output, { text: "受控测试回答" });
   const n = async (sql) => Number((await pg.query(sql)).rows[0].n);
