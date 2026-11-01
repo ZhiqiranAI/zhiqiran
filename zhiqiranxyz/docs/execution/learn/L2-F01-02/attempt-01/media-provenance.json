@@ -1,0 +1,42 @@
+{
+  "scope": "synthetic four-second functional clip only; performance/teaching NOT_RUN",
+  "producer": "Chromium MediaRecorder over locally generated2D canvas; own captions/poster",
+  "realCloudCalls": 0,
+  "files": [
+    {
+      "file": "segment-1.webm",
+      "mime": "video/webm",
+      "durationMs": 2000,
+      "sha256": "f1a8603ed8bfb7d9680ad435b4b614ad8c80238cb926f52b8881fddfe0b0d756",
+      "size": 23734
+    },
+    {
+      "file": "poster.png",
+      "mime": "image/png",
+      "durationMs": null,
+      "sha256": "fcd750fce53fa1ca1d04dcf3840037cc0cf1a66b960cd77b281b782aa04bd8b1",
+      "size": 13209
+    },
+    {
+      "file": "caption-1.vtt",
+      "mime": "text/vtt",
+      "durationMs": null,
+      "sha256": "f4ed9a1c846c8643812b59c34d95adcb2dfb8c379b2d5ce879cd08e1f24ba6f8",
+      "size": 88
+    },
+    {
+      "file": "segment-2.webm",
+      "mime": "video/webm",
+      "durationMs": 2000,
+      "sha256": "47ec5bd4b0988b0d07a3378dff662a27a9b8f3177516edeaee2b6988f4970846",
+      "size": 22495
+    },
+    {
+      "file": "caption-2.vtt",
+      "mime": "text/vtt",
+      "durationMs": null,
+      "sha256": "4655f4000b5fd6dd895c5906042e718da66d2f4f5f6bdbddf2ad34ada8aa9c0d",
+      "size": 88
+    }
+  ]
+}

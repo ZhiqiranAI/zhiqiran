@@ -1,0 +1,17 @@
+[
+  {
+    "file": "edition-http.json",
+    "verificationId": "cd8d76d7-373c-48b9-85dc-a5e683d8eb51",
+    "result": "PASS_LOCAL_EDITION_HTTP_BROWSER"
+  },
+  {
+    "file": "teaching-http.json",
+    "verificationId": "cd8d76d7-373c-48b9-85dc-a5e683d8eb51",
+    "result": "PASS_LOCAL_TEACHING_HTTP_BROWSER"
+  },
+  {
+    "file": "f0801-http.json",
+    "verificationId": "cd8d76d7-373c-48b9-85dc-a5e683d8eb51",
+    "result": "PASS_LOCAL_OPERATIONS_HTTP_BROWSER"
+  }
+]

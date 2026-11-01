@@ -1,0 +1,36 @@
+{
+  "task": "L2-F01-02",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "id": "L2-F01-03",
+      "status": "NOT_RUN",
+      "expected": "Personal prerequisite graph; references,cycles,actual reachability and specified result kinds"
+    },
+    {
+      "id": "L2-F02",
+      "status": "NOT_RUN",
+      "expected": "Account-backed and cross-device playback/reading progress; current local position is not account progress"
+    },
+    {
+      "id": "L2-F03",
+      "status": "NOT_RUN",
+      "expected": "Personal submissions,task attempts,evaluation and result authority; current task endpoint returns brief only"
+    },
+    {
+      "id": "L2-I01/I02",
+      "status": "NOT_RUN",
+      "expected": "Native PG role/concurrency/retry,real SSO/object/session policies; independently trusted ingestion,container duration probes and immutable objects; real media/device compatibility"
+    },
+    {
+      "id": "L2-P",
+      "status": "NOT_RUN",
+      "expected": "10-minute720p startup/stall/seek and target measurements; actual learner/teaching observation"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "All relevant phase Gates and explicit external publication authorization"
+    }
+  ]
+}

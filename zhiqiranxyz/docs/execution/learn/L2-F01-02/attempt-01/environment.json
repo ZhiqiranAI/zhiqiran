@@ -1,0 +1,13 @@
+{
+  "node": "v24.22.1",
+  "mode": "fixture",
+  "credentialSourcesLoaded": false,
+  "networkScope": "127.0.0.1 only; browser external route requests blocked",
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "dependencyChanges": false,
+  "cleanInstall": "NOT_RUN",
+  "nativePostgres": "NOT_RUN",
+  "targetDeviceMatrix": "NOT_RUN",
+  "sdkRecovery": "Prior local offline cache restoration reused; no dependency lock/source changes or install in this task"
+}
