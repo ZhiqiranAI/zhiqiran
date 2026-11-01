@@ -539,7 +539,7 @@ export function ContinuationPanel({
               {paused ? "恢复账号续学" : "保存并暂停账号续学"}
             </button>
           )}
-          {conflict && (
+          {(conflict || dirty) && (
             <details>
               <summary>查看账号最新记录以比较</summary>
               <pre>

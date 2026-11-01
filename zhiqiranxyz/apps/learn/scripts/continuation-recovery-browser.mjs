@@ -241,10 +241,8 @@ try {
   await expect(
     b.getByText("保存阅读、播放与草稿", { exact: true }),
   ).toBeEnabled();
-  await b
-    .getByText("查看账号最新记录以比较", { exact: true })
-    .click()
-    .catch(() => {});
+  await b.getByText("查看账号最新记录以比较", { exact: true }).click();
+  await expect(b.getByText("设备A账号首版", { exact: true })).toBeVisible();
   await b.getByText("保存阅读、播放与草稿", { exact: true }).click();
   await expect(b.getByText(/已保存到本人账号/)).toBeVisible();
   await a.reload();

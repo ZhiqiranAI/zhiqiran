@@ -133,6 +133,8 @@ it("L20203-UI-CONFLICT stale device retains draft and compares remote record bef
   await waitFor(() =>
     expect(screen.getByText("保存阅读、播放与草稿")).toBeEnabled(),
   );
+  fireEvent.click(screen.getByText("查看账号最新记录以比较"));
+  expect(screen.getByText("远端新原文")).toBeVisible();
   fireEvent.click(screen.getByText("保存阅读、播放与草稿"));
   await waitFor(() => expect(bodies).toHaveLength(2));
   expect(bodies[1]).toMatchObject({
