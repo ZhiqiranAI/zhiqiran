@@ -258,7 +258,21 @@ globalThis.__learnFixtureDriver = async () => {
     };
     process.once("SIGTERM", close);
     process.once("SIGINT", close);
-    await pg.exec(await readFile(new URL('../db/initialization/017-self-entitlements.sql',import.meta.url),'utf8'));
+    await pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/017-self-entitlements.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    await pg.exec(
+      await readFile(
+        new URL("../db/initialization/018-study-media.sql", import.meta.url),
+        "utf8",
+      ),
+    );
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
       securityArchive: createFileSecurityArchive(

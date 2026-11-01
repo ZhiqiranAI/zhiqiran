@@ -12,6 +12,36 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F01-02": {
+      files: ["tests/study.test.ts", "tests/ui/study.test.tsx"],
+      assertions: [
+        "L20102-FORMS",
+        "L20102-ALIGN",
+        "L20102-INVALID",
+        "L20102-SOURCE",
+        "L20102-ASSET",
+        "L20102-PARTS",
+        "L20102-OWNER",
+        "L20102-EXACT-BINDING",
+        "L20102-CAPTIONS",
+        "L20102-CAS",
+        "L20102-EDITOR",
+        "L20102-STREAM",
+        "L20102-HEAD",
+        "L20102-FORWARD",
+        "L20102-HTTP",
+        "L20102-SQL",
+        "L20102-UI-PLAYER",
+        "L20102-UI-RESUME",
+        "L20102-UI-BLOCK",
+        "L20102-UI-TASK",
+        "L20102-UI-EDITOR",
+        "L20102-RUNNER",
+      ],
+      releaseScope: "L2-self-study-media-and-alignment-only-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F01-01": {
       files: [
         "tests/self-entitlements.test.ts",

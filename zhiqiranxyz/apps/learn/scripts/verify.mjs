@@ -104,7 +104,7 @@ try {
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
   const suite = selectSuite(stage, task);
   let l2Prerequisite;
-  if (task === "L2-F01-01") {
+  if (["L2-F01-01", "L2-F01-02"].includes(task)) {
     const file = path.resolve(
         app,
         "../../docs/execution/learn/L1-G-F/attempt-02/gate.json",
@@ -131,6 +131,33 @@ try {
     };
   }
 
+  let entitlementPredecessor;
+  if (task === "L2-F01-02") {
+    const bytes = readFileSync(
+        path.resolve(
+          app,
+          "../../docs/execution/learn/L2-F01-01/attempt-01/receipt.json",
+        ),
+      ),
+      prior = JSON.parse(bytes);
+    if (
+      digest(bytes) !==
+        "3b822df2c72e869d5472055b079575111ed1f289f805609815b6abde2f03db02" ||
+      prior.sha !== "1a13d191609eabba59e5bccd9c542d6678a8a883" ||
+      !prior.sourceBound ||
+      prior.result !== "PASS_F_CONTROLLED" ||
+      prior.packageComplete !== false ||
+      spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha])
+        .status !== 0
+    )
+      throw Error("MISSING_SOURCE_BOUND_ENTITLEMENT_PREDECESSOR");
+    entitlementPredecessor = {
+      task: "L2-F01-01",
+      sha: prior.sha,
+      sha256: digest(bytes),
+      verificationId: prior.verificationId,
+    };
+  }
   for (const file of suite.files)
     if (!existsSync(path.join(app, file)))
       throw new Error("MISSING_TEST_FILE:" + file);
@@ -202,10 +229,12 @@ try {
         .join("\n"),
     );
   receipt.sourceDigest = sourceDigest();
-  if (task === "L2-F01-01") {
+  if (["L2-F01-01", "L2-F01-02"].includes(task)) {
     receipt.predecessor = l2Prerequisite;
+    if (entitlementPredecessor)
+      receipt.entitlementPredecessor = entitlementPredecessor;
     receipt.packageComplete = false;
-    receipt.nextTask = "L2-F01-02";
+    receipt.nextTask = task === "L2-F01-02" ? "L2-F01-03" : "L2-F01-02";
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
     }).trim();
@@ -336,11 +365,17 @@ try {
         JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
         [...new Set([...suite.files, ...collected])],
       );
-      if (task === "L2-F01-01") {
+      if (["L2-F01-01", "L2-F01-02"].includes(task)) {
         const report = JSON.parse(
             readFileSync(path.join(output, "vitest.json")),
           ),
-          required = JSON.parse(readFileSync("acceptance/l20101-tests.json")),
+          required = JSON.parse(
+            readFileSync(
+              task === "L2-F01-02"
+                ? "acceptance/l20102-tests.json"
+                : "acceptance/l20101-tests.json",
+            ),
+          ),
           names = report.testResults.flatMap((f) =>
             f.assertionResults.map((a) => a.fullName),
           );
@@ -350,7 +385,7 @@ try {
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
-      if (task === "L2-F01-01") {
+      if (["L2-F01-01", "L2-F01-02"].includes(task)) {
         run("self-entitlements-browser", "scripts/run.mjs", ["test:self"]);
         const location = JSON.parse(
             readFileSync(".artifacts/self-entitlements-browser-latest.json"),
@@ -376,6 +411,31 @@ try {
         );
       }
 
+      if (task === "L2-F01-02") {
+        run("study-media-browser", "scripts/run.mjs", ["test:study"]);
+        const location = JSON.parse(
+            readFileSync(".artifacts/study-media-browser-latest.json"),
+          ),
+          proof = JSON.parse(readFileSync(location.receipt));
+        if (
+          proof.result !== "PASS_L20102_ACTUAL_STUDY_MEDIA_BROWSER" ||
+          proof.verificationId !== receipt.verificationId ||
+          proof.checks.length !== 7 ||
+          proof.realCloudCalls ||
+          proof.realModelCalls ||
+          proof.externalRequests ||
+          proof.pageErrors.length
+        )
+          throw Error("MISSING_CURRENT_STUDY_MEDIA_PROOF");
+        writeFileSync(
+          path.join(output, "study-browser.json"),
+          JSON.stringify(proof, null, 2) + "\n",
+        );
+        writeFileSync(
+          path.join(output, "study-browser-artifacts.json"),
+          JSON.stringify(location, null, 2) + "\n",
+        );
+      }
       if (sourceDigest() !== receipt.sourceDigest)
         throw new Error("SOURCE_CHANGED_DURING_RUN");
       if (task === "L1-F08") receipt.closureEvidence = captureEvidence(output);

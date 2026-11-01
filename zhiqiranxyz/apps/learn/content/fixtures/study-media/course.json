@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "subject": {
+    "id": "study",
+    "title": "三种自学课节受控样例",
+    "introduction": "仅用于本地功能验收，不是正式教材。",
+    "objectives": ["验证课程配置与角色隔离"],
+    "audience": "受控测试账号",
+    "prerequisites": "无需真实云服务",
+    "owner": "合成内容维护席位",
+    "deliveryModes": ["self_paced"],
+    "contentStatus": "synthetic"
+  },
+  "editorialState": "draft",
+  "teachingCheck": {
+    "state": "NOT_RUN",
+    "evidence": []
+  },
+  "lessons": [
+    {
+      "id": "study.text",
+      "code": "text",
+      "title": "文字课节",
+      "format": "text",
+      "unit": {
+        "problem": "如何核对资料中的结论",
+        "baseline": "独立记录初始判断",
+        "knowledge": "区分事实与推断",
+        "task": "独立核对输入与输出，不用播放完成代替达标。",
+        "aiAssistance": "允许解释，不代替独立判断",
+        "deliverable": "一份证据表",
+        "rubric": "引用准确且结论可复核",
+        "retest": "替换资料后独立再做",
+        "transfer": "在新主题中复用核对方法"
+      },
+      "blocks": [
+        {
+          "id": "study.text.body",
+          "title": "body",
+          "kind": "text",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-inquiry/learner-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "独立阅读当前文字并核对事实。"
+        }
+      ]
+    },
+    {
+      "id": "study.video",
+      "code": "video",
+      "title": "视频课节",
+      "format": "video",
+      "unit": {
+        "problem": "如何核对资料中的结论",
+        "baseline": "独立记录初始判断",
+        "knowledge": "区分事实与推断",
+        "task": "独立核对输入与输出，不用播放完成代替达标。",
+        "aiAssistance": "允许解释，不代替独立判断",
+        "deliverable": "一份证据表",
+        "rubric": "引用准确且结论可复核",
+        "retest": "替换资料后独立再做",
+        "transfer": "在新主题中复用核对方法"
+      },
+      "blocks": [
+        {
+          "id": "study.video.video",
+          "title": "video",
+          "kind": "video",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-inquiry/learner-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "视频演示与任务要求。",
+          "assetId": "study.segment-1"
+        }
+      ]
+    },
+    {
+      "id": "study.mixed",
+      "code": "mixed",
+      "title": "混合课节",
+      "format": "mixed",
+      "unit": {
+        "problem": "如何核对资料中的结论",
+        "baseline": "独立记录初始判断",
+        "knowledge": "区分事实与推断",
+        "task": "独立核对输入与输出，不用播放完成代替达标。",
+        "aiAssistance": "允许解释，不代替独立判断",
+        "deliverable": "一份证据表",
+        "rubric": "引用准确且结论可复核",
+        "retest": "替换资料后独立再做",
+        "transfer": "在新主题中复用核对方法"
+      },
+      "blocks": [
+        {
+          "id": "study.mixed.video",
+          "title": "video",
+          "kind": "video",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-inquiry/learner-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "混合演示。",
+          "assetId": "study.segment-1"
+        },
+        {
+          "id": "study.mixed.body-1",
+          "title": "body-1",
+          "kind": "text",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-inquiry/learner-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "第一步：确认输入。"
+        },
+        {
+          "id": "study.mixed.body-2",
+          "title": "body-2",
+          "kind": "text",
+          "audience": "learner",
+          "release": "lesson",
+          "source": {
+            "ref": "synthetic/sample-inquiry/learner-1.md",
+            "kind": "learner_authored"
+          },
+          "markdown": "第二步：核对结果。"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "study.text.node",
+      "code": "text",
+      "title": "文字课节",
+      "audience": "learner",
+      "parentId": null,
+      "lessonId": "study.text",
+      "order": 0,
+      "hidden": false
+    },
+    {
+      "id": "study.video.node",
+      "code": "video",
+      "title": "视频课节",
+      "audience": "learner",
+      "parentId": null,
+      "lessonId": "study.video",
+      "order": 1,
+      "hidden": false
+    },
+    {
+      "id": "study.mixed.node",
+      "code": "mixed",
+      "title": "混合课节",
+      "audience": "learner",
+      "parentId": null,
+      "lessonId": "study.mixed",
+      "order": 2,
+      "hidden": false
+    }
+  ]
+}

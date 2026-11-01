@@ -157,7 +157,23 @@ export async function fixture(path?: string, initialize = true) {
         "utf8",
       ),
     );
-  if(initialize)await pg.exec(await readFile(new URL('../db/initialization/017-self-entitlements.sql',import.meta.url),'utf8'));
+  if (initialize)
+    await pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/017-self-entitlements.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+  if (initialize)
+    await pg.exec(
+      await readFile(
+        new URL("../db/initialization/018-study-media.sql", import.meta.url),
+        "utf8",
+      ),
+    );
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });

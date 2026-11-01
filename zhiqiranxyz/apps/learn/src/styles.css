@@ -218,3 +218,22 @@ footer {
   width: 100vw;
   max-height: none;
 }
+.lesson-study video {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  background: #132823;
+}
+.lesson-study nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+.lesson-study [aria-current="step"] {
+  outline: 3px solid #116655;
+  outline-offset: 2px;
+}
+.lesson-study {
+  overflow-wrap: anywhere;
+}

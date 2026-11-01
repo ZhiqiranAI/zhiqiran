@@ -1,3 +1,4 @@
+import type { StudyView } from "./study";
 import { z } from "zod";
 import { experienceSchema, type ExperienceDTO } from "./experience";
 
@@ -272,6 +273,7 @@ export type LearnerCourseDTO = {
     code: string;
     title: string;
     format: "text" | "video" | "mixed";
+    study?: StudyView;
     blocks: ReadableBlock[];
     availability?: "ready" | "not_open" | "blocked";
   }[];

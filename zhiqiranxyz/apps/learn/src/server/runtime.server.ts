@@ -1,3 +1,5 @@
+import { createStudy } from "./study.server";
+import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
 import { withServerTiming } from "./measurements.server";
 import {
@@ -73,6 +75,7 @@ export function createRuntime(
   );
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
+  const study = createStudy(database, objects);
   const packageWorker = createPackageWorker(database, objects);
   let fixtureWorkerRunning = false;
   function wakeFixtureWorker() {
@@ -337,6 +340,14 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
+  async function studyManagement(request: Request, subject: string) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await study.admin(p, subject)),
+      csrfToken: csrfToken(p.sessionId, config),
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -405,6 +416,105 @@ export function createRuntime(
               ? await commandSelf(await database(), principal, value)
               : await claimSelf(await database(), principal, value),
           );
+        }
+        return json({ error: "NOT_FOUND" }, 404);
+      }
+      const studyPath = path.match(
+        /^\/api\/(manage|learner)\/courses\/([a-zA-Z0-9._-]+)\/study(?:\/([a-zA-Z0-9._-]+)(?:\/(task|parts\/[a-zA-Z0-9_-]+))?)?$/,
+      );
+      if (studyPath) {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const url = new URL(request.url),
+          manage = studyPath[1] === "manage",
+          subject = studyPath[2],
+          lesson = studyPath[3],
+          action = studyPath[4];
+        if (manage && !lesson) {
+          if (url.search) throw new DataError("INVALID_STUDY");
+          if (request.method === "GET")
+            return json(await studyManagement(request, subject));
+          if (request.method === "POST") {
+            checkWrite(
+              request,
+              request.headers.get("x-csrf-token") ?? "",
+              p.sessionId,
+              config,
+            );
+            if (
+              !request.headers
+                .get("content-type")
+                ?.startsWith("application/json")
+            )
+              throw new DataError("INVALID_STUDY");
+            const reader = request.body?.getReader();
+            if (!reader) throw new DataError("INVALID_STUDY");
+            const chunks: Uint8Array[] = [];
+            let size = 0;
+            for (;;) {
+              const x = await reader.read();
+              if (x.done) break;
+              size += x.value.length;
+              if (size > 65536) {
+                await reader.cancel();
+                throw new DataError("INVALID_STUDY");
+              }
+              chunks.push(x.value);
+            }
+            let value: unknown;
+            try {
+              value = JSON.parse(
+                new TextDecoder("utf-8", { fatal: true }).decode(
+                  Buffer.concat(chunks),
+                ),
+              );
+            } catch {
+              throw new DataError("INVALID_STUDY");
+            }
+            return json(await study.save(p, subject, value));
+          }
+        }
+        if (!manage && lesson && ["GET", "HEAD"].includes(request.method)) {
+          if (
+            [...url.searchParams.keys()].some(
+              (k) => !["context", "v"].includes(k),
+            )
+          )
+            throw new DataError("INVALID_STUDY");
+          let context: unknown;
+          try {
+            context = selfStudyContext.parse(
+              JSON.parse(url.searchParams.get("context") ?? "null"),
+            );
+          } catch {
+            throw new DataError("ACCESS_DENIED");
+          }
+          const fingerprint = url.searchParams.get("v") ?? "";
+          if (action?.startsWith("parts/"))
+            return await study.respond(
+              request,
+              p,
+              () => adapter.session(request),
+              subject,
+              lesson,
+              context,
+              fingerprint,
+              action.slice(6),
+            );
+          if (action === "task" && request.method === "GET")
+            return json(
+              await study.task(p, subject, lesson, context, fingerprint),
+            );
+          if (!action && request.method === "GET") {
+            const { studyView } = await import("./study.server");
+            return json(
+              await (
+                await database()
+              ).withIdentity(p, "learner", (c) =>
+                studyView(c, subject, lesson, context),
+              ),
+            );
+          }
         }
         return json({ error: "NOT_FOUND" }, 404);
       }
@@ -939,6 +1049,7 @@ export function createRuntime(
                   : error.code === "COURSE_NOT_FOUND"
                     ? 404
                     : [
+                          "INVALID_STUDY",
                           "INVALID_SELF",
                           "INVALID_OPERATIONS",
                           "INVALID_FILE_REVIEW",
@@ -997,6 +1108,7 @@ export function createRuntime(
   return {
     api: withServerTiming(api),
     selfCourses,
+    studyManagement,
     account,
     operations,
     workspace,

@@ -1,3 +1,4 @@
+import { LessonStudy } from "./lesson-study";
 import { Presentation } from "./presentation";
 import { LearningWorkspace } from "./learning-workspace";
 import { positionKey, readLocator, writeLocator } from "./reading-state";
@@ -24,6 +25,7 @@ export function CourseReader({
       ...data.nodes.map((n) => n.id),
       ...data.lessons.flatMap((l) => l.blocks.map((b) => b.id)),
       ...data.lessons.map((l) => "lesson-" + l.id),
+      ...data.lessons.flatMap((l) => l.study?.steps?.map((s) => s.id) ?? []),
       ...(data.experience?.practices.flatMap((p) => [
         p.id,
         ...p.steps.map((s) => s.id),
@@ -136,6 +138,14 @@ export function CourseReader({
       </nav>
       {data.nodes.map((node) => {
         const lesson = data.lessons.find((l) => l.id === node.lessonId);
+        // Freeze ID ownership in the parent render. Child playback state renders
+        // must not consume a mutable closure and remove the text anchor IDs.
+        const studyBlockIds = new Set<string>();
+        if (lesson?.study)
+          for (const b of lesson.blocks) {
+            if (!seen.has(b.id)) studyBlockIds.add(b.id);
+            seen.add(b.id);
+          }
         return (
           <article key={node.id} id={node.id}>
             <h2>
@@ -150,6 +160,12 @@ export function CourseReader({
                   </p>
                 ) : lesson.blocks.length === 0 ? (
                   <p>本课节尚未开放。</p>
+                ) : lesson.study ? (
+                  <LessonStudy
+                    lesson={lesson}
+                    scope={deviceScope}
+                    blockId={(id) => (studyBlockIds.has(id) ? id : undefined)}
+                  />
                 ) : (
                   lesson.blocks.map((block) => {
                     const first = !seen.has(block.id);

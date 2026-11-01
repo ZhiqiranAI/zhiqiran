@@ -50,6 +50,12 @@ export function fixtureDeliveryObjects(
         "local-edition-objects",
         edition[1] + "." + edition[2],
       );
+    const study =
+      /^learn\/study-fixtures\/(segment-[12]\.webm|caption-[12]\.vtt|poster\.png)$/.exec(
+        key,
+      );
+    if (study && !write)
+      return path.resolve("content/fixtures/study-media", study[1]);
     if (!write) {
       const root = path.resolve("content/fixtures/file-review");
       const manifest = JSON.parse(

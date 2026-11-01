@@ -80,6 +80,7 @@ export function CourseManager({
             <button type="button" onClick={() => void load(s.id)}>
               {s.title} · 读取工作稿
             </button>
+            <a href={"/manage/courses/" + s.id + "/study"}>自学课节校验</a>
             <a href={"/manage/courses/" + s.id + "/file-reviews"}>
               {s.title} · 当前文件审批
             </a>

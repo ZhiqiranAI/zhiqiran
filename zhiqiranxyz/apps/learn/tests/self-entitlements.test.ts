@@ -542,14 +542,14 @@ it("L20101-SQL runtime receives only checked facades, cannot select private tabl
     worker: false,
   });
 });
-it("L20101-RUNNER only implemented entitlement subtask is admitted; full F01 media prerequisite and real Gates remain closed", async () => {
+it("L20101-RUNNER implemented entitlement subtask remains admitted; full F01 prerequisite and real Gates remain closed", async () => {
   const policy = await import(
     new URL("../scripts/stage-policy.mjs", import.meta.url).href
   );
   expect(policy.selectSuite("F", "L2-F01-01").assertions).toContain(
     "L20101-CLAIM",
   );
-  for (const task of ["L2-F01", "L2-F01-02", "L2-F01-03"])
+  for (const task of ["L2-F01", "L2-F01-03"])
     expect(() => policy.selectSuite("F", task)).toThrow(
       "MISSING_STAGE_ASSERTIONS",
     );

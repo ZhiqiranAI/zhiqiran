@@ -1,3 +1,4 @@
+import { studyView } from "./study.server";
 import { buildExperience } from "./experience.server";
 import { visibleNodes } from "@zhiqiranxyz/core/courses/arrangement";
 import { createHash } from "node:crypto";
@@ -143,6 +144,11 @@ export async function currentCourseInTransaction(
       code: lesson.code,
       title: lesson.title,
       format: lesson.format,
+      ...(surface === "learner" &&
+      (context as { kind?: string })?.kind === "self_paced" &&
+      !selectBlockIds
+        ? { study: await studyView(c, subjectId, lesson.id, context) }
+        : {}),
       blocks: ready ? blocks : [],
       availability: !ready ? "blocked" : blocks.length ? "ready" : "not_open",
     });
