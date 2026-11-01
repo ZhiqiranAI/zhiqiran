@@ -1,3 +1,5 @@
+import { PromptLibrary } from "./prompt-library";
+import { PromptHistory } from "./prompt-history";
 import { PromptWorkshop, type WorkshopCapability } from "./prompt-workshop";
 import { RunPanel, type RunRecord } from "./run-panel";
 import { useEffect, useState } from "react";
@@ -9,6 +11,7 @@ export type PageData = {
   items: Resource[];
   csrfToken: string;
   fixture: boolean;
+  promptRoute?: { section: "prompts" | "runs"; id: string | null } | null;
   run?: RunRecord | null;
   workshop?: WorkshopCapability | null;
 };
@@ -98,10 +101,12 @@ export function ToolView({ data }: { data: PageData }) {
       </div>
       <p>
         {data.user.name} ·{" "}
-        {data.workshop?.ready
+        {data.workshop?.ready || data.promptRoute
           ? data.fixture
             ? "本地受控演练 · 合成结果，不代表模型质量"
-            : "优化与迭代"
+            : data.promptRoute
+              ? "本人历史与私有资产"
+              : "优化与迭代"
           : "功能准备中"}
       </p>
       <nav className="tabs">
@@ -116,6 +121,20 @@ export function ToolView({ data }: { data: PageData }) {
           </a>
         ))}
       </nav>
+      {data.promptRoute?.section === "prompts" && (
+        <PromptLibrary
+          id={data.promptRoute.id}
+          csrf={data.csrfToken}
+          onAccessChanged={() => setVisible(false)}
+        />
+      )}
+      {data.promptRoute?.section === "runs" && (
+        <PromptHistory
+          id={data.promptRoute.id}
+          csrf={data.csrfToken}
+          onAccessChanged={() => setVisible(false)}
+        />
+      )}
       {data.run && (
         <RunPanel
           initial={data.run}
@@ -130,31 +149,33 @@ export function ToolView({ data }: { data: PageData }) {
           onAccessChanged={() => setVisible(false)}
         />
       )}
-      {!data.run && !(data.tool.id === "prompt-optimizer" && !data.section) && (
-        <section>
-          <h2>{data.section ? "本人演示记录" : "从公共入口开始"}</h2>
-          <p>
-            当前尚未开放真实工具执行。
-            {data.fixture
-              ? "下列是演示记录，不代表工具实际运行或真实成果。"
-              : ""}
-          </p>
-          {data.items.length ? (
-            <ul>
-              {data.items.map((r) => (
-                <li key={r.id}>
-                  <strong>{r.label}</strong>
-                  <p>
-                    示例版本 {r.revision} · {r.sample ? "演示" : "记录"}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>暂无可读取的记录。</p>
-          )}
-        </section>
-      )}
+      {!data.promptRoute &&
+        !data.run &&
+        !(data.tool.id === "prompt-optimizer" && !data.section) && (
+          <section>
+            <h2>{data.section ? "本人演示记录" : "从公共入口开始"}</h2>
+            <p>
+              当前尚未开放真实工具执行。
+              {data.fixture
+                ? "下列是演示记录，不代表工具实际运行或真实成果。"
+                : ""}
+            </p>
+            {data.items.length ? (
+              <ul>
+                {data.items.map((r) => (
+                  <li key={r.id}>
+                    <strong>{r.label}</strong>
+                    <p>
+                      示例版本 {r.revision} · {r.sample ? "演示" : "记录"}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>暂无可读取的记录。</p>
+            )}
+          </section>
+        )}
     </main>
   );
 }

@@ -106,14 +106,20 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope:
-    selection.task === "L2-F11-02"
+  scope: ["L2-F11", "L2-F11-03"].includes(selection.task)
+    ? "F11_PROMPT_WORKSHOP_ASSETS_HISTORY_ONLY"
+    : selection.task === "L2-F11-02"
       ? "F1102_SAME_CONDITION_COMPARISON_ONLY"
       : selection.task === "L2-F11-01"
         ? "F1101_OPTIMIZE_ITERATE_WORKSHOP_ONLY"
-        : ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
-              selection.task,
-            )
+        : [
+              "L2-F10",
+              "L2-F10-03",
+              "L2-F11-01",
+              "L2-F11-02",
+              "L2-F11-03",
+              "L2-F11",
+            ].includes(selection.task)
           ? "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY"
           : selection.task === "L2-F10-02"
             ? "tool-F1002-request-core-transport-controlled"
@@ -142,14 +148,20 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask:
-    selection.task === "L2-F11-02"
+  nextTask: ["L2-F11", "L2-F11-03"].includes(selection.task)
+    ? "L2-F01-01"
+    : selection.task === "L2-F11-02"
       ? "L2-F11-03"
       : selection.task === "L2-F11-01"
         ? "L2-F11-02"
-        : ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
-              selection.task,
-            )
+        : [
+              "L2-F10",
+              "L2-F10-03",
+              "L2-F11-01",
+              "L2-F11-02",
+              "L2-F11-03",
+              "L2-F11",
+            ].includes(selection.task)
           ? "L2-F11-01"
           : selection.task === "L2-F10-02"
             ? "L2-F10-03"
@@ -190,6 +202,8 @@ function run(label, args) {
   if (c.error || c.status !== 0) throw Error("COMMAND_FAILED:" + label);
 }
 try {
+  if (selection.task === "L2-F11" && !sourceBound)
+    throw Error("SOURCE_NOT_COMMITTED");
   const suiteFiles = collection(selection.stage, [
     ...walk(path.join(app, "tests")),
     ...walk(path.join(app, "src")),
@@ -285,9 +299,15 @@ try {
       "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs",
     ]);
     if (
-      ["L2-F10", "L2-F10-02", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
-        selection.task,
-      )
+      [
+        "L2-F10",
+        "L2-F10-02",
+        "L2-F10-03",
+        "L2-F11-01",
+        "L2-F11-02",
+        "L2-F11-03",
+        "L2-F11",
+      ].includes(selection.task)
     ) {
       run("prompt-http-worker", ["scripts/run.mjs", "test:prompt"]);
       const proof = JSON.parse(
@@ -310,7 +330,14 @@ try {
       );
     }
     if (
-      ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(selection.task)
+      [
+        "L2-F10",
+        "L2-F10-03",
+        "L2-F11-01",
+        "L2-F11-02",
+        "L2-F11-03",
+        "L2-F11",
+      ].includes(selection.task)
     ) {
       run("upgrade-restart-rollback", ["scripts/run.mjs", "test:upgrade"]);
       const location = JSON.parse(
@@ -363,7 +390,7 @@ try {
         JSON.stringify(location, null, 2) + "\n",
       );
     }
-    if (selection.task === "L2-F11-02") {
+    if (["L2-F11-02", "L2-F11-03", "L2-F11"].includes(selection.task)) {
       run("comparison-process", ["scripts/run.mjs", "test:comparison-process"]);
       run("comparison-browser", ["scripts/run.mjs", "test:comparison-browser"]);
       for (const [label, file] of [
@@ -399,6 +426,61 @@ try {
         );
       }
     }
+    if (["L2-F11", "L2-F11-03"].includes(selection.task)) {
+      for (const [label, command, file, expected, calls] of [
+        [
+          "quality-dataset",
+          "test:quality",
+          ".artifacts/quality-check.json",
+          "PASS_F1103_QUALITY_DATASET_STRUCTURE_ONLY",
+          0,
+        ],
+        [
+          "assets-process",
+          "test:assets-process",
+          ".artifacts/assets-process-latest.json",
+          "PASS_F1103_ASSET_UPGRADE_RESTART_ROLLBACK",
+          8,
+        ],
+        [
+          "assets-browser",
+          "test:assets-browser",
+          ".artifacts/assets-browser-latest.json",
+          "PASS_F1103_ASSET_HISTORY_BROWSER",
+          2,
+        ],
+      ]) {
+        run(label, ["scripts/run.mjs", command]);
+        const location = JSON.parse(readFileSync(file)),
+          proof = location.receipt
+            ? JSON.parse(readFileSync(location.receipt))
+            : location;
+        if (
+          proof.result !== expected ||
+          proof.verificationId !== id ||
+          proof.realCloudCalls ||
+          proof.realModelCalls ||
+          (proof.actualLoopbackModelRequests ?? 0) !== calls ||
+          proof.externalRequests ||
+          proof.pageErrors?.length ||
+          (label === "assets-process" &&
+            (proof.phases.length !== 5 ||
+              proof.phases.filter((x) => x.signal === "SIGKILL").length !==
+                1)) ||
+          (label === "assets-browser" && proof.checks.length !== 7)
+        )
+          throw Error("MISSING_CURRENT_" + label.toUpperCase());
+        writeFileSync(
+          path.join(out, label + ".json"),
+          JSON.stringify(proof, null, 2) + "\n",
+        );
+        if (location.receipt)
+          writeFileSync(
+            path.join(out, label + "-artifacts.json"),
+            JSON.stringify(location, null, 2) + "\n",
+          );
+      }
+    }
     run("deployment", ["scripts/run.mjs", "check:deployment"]);
     validateReport(tests, suiteFiles, Object.values(obligations).flat());
     if (digest() !== receipt.sourceDigest)
@@ -417,23 +499,37 @@ try {
       receipt.coreBuild.realCloudCalls
     )
       throw Error("MISSING_FIXED_CORE_BUILD_PROOF");
-    receipt.packageComplete = selection.task === "L2-F10";
+    receipt.packageComplete = ["L2-F10", "L2-F11"].includes(selection.task);
     receipt.result =
-      selection.task === "L2-F11-02"
-        ? "PASS_F1102_CONTROLLED"
-        : selection.task === "L2-F11-01"
-          ? "PASS_F1101_CONTROLLED"
-          : ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
-                selection.task,
-              )
-            ? selection.task === "L2-F10"
-              ? "PASS_F_CONTROLLED"
-              : "PASS_F1003_CONTROLLED"
-            : selection.task === "L2-F10-02"
-              ? "PASS_F1002_CONTROLLED"
-              : "PASS_F1001_CONTROLLED";
-    receipt.notRun =
-      selection.task === "L2-F11-02"
+      selection.task === "L2-F11"
+        ? "PASS_F_CONTROLLED"
+        : selection.task === "L2-F11-03"
+          ? "PASS_F1103_CONTROLLED"
+          : selection.task === "L2-F11-02"
+            ? "PASS_F1102_CONTROLLED"
+            : selection.task === "L2-F11-01"
+              ? "PASS_F1101_CONTROLLED"
+              : [
+                    "L2-F10",
+                    "L2-F10-03",
+                    "L2-F11-01",
+                    "L2-F11-02",
+                    "L2-F11-03",
+                    "L2-F11",
+                  ].includes(selection.task)
+                ? selection.task === "L2-F10"
+                  ? "PASS_F_CONTROLLED"
+                  : "PASS_F1003_CONTROLLED"
+                : selection.task === "L2-F10-02"
+                  ? "PASS_F1002_CONTROLLED"
+                  : "PASS_F1001_CONTROLLED";
+    receipt.notRun = ["L2-F11", "L2-F11-03"].includes(selection.task)
+      ? [
+          "real provider/tokenizer/usage/pricing/cancellation/quality/PG/SSO/image/CI/deployment rollback",
+          "F05/F08 actual course and mentor integration",
+          "performance/teaching/release; all L2 Gates",
+        ]
+      : selection.task === "L2-F11-02"
         ? [
             "F11-03 actual prompt assets/reopen/history/quality datasets; full F11 package",
             "real provider/tokenizer/usage/pricing/cancellation/quality/PG/SSO/image/CI/deployment rollback",
@@ -451,9 +547,14 @@ try {
                     "F10-02 request-level bridge, cancellation and actual transport accounting",
                   ]
                 : []),
-              ...(["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
-                selection.task,
-              )
+              ...([
+                "L2-F10",
+                "L2-F10-03",
+                "L2-F11-01",
+                "L2-F11-02",
+                "L2-F11-03",
+                "L2-F11",
+              ].includes(selection.task)
                 ? []
                 : ["F10-03 upgrade/rollback and in-flight version routing"]),
               "F11 UI/A-B/asset business",
@@ -480,15 +581,24 @@ try {
         ),
       );
     if (
-      ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(selection.task)
+      [
+        "L2-F10",
+        "L2-F10-03",
+        "L2-F11-01",
+        "L2-F11-02",
+        "L2-F11-03",
+        "L2-F11",
+      ].includes(selection.task)
     ) {
       const handoff = JSON.parse(
         readFileSync(
-          selection.task === "L2-F11-02"
-            ? "acceptance/f1102-handoff.json"
-            : selection.task === "L2-F11-01"
-              ? "acceptance/f11-handoff.json"
-              : "acceptance/f10-handoff.json",
+          ["L2-F11", "L2-F11-03"].includes(selection.task)
+            ? "acceptance/f1103-handoff.json"
+            : selection.task === "L2-F11-02"
+              ? "acceptance/f1102-handoff.json"
+              : selection.task === "L2-F11-01"
+                ? "acceptance/f11-handoff.json"
+                : "acceptance/f10-handoff.json",
         ),
       );
       if (
@@ -512,8 +622,14 @@ try {
       if (receipt.packageComplete && sourceBound) {
         const candidate = {
           version: 1,
-          scope: "F10_ENGINE_ADAPTER_PACKAGE_ONLY",
-          result: "FROZEN_F10_CONTROLLED_CANDIDATE_ONLY",
+          scope:
+            selection.task === "L2-F11"
+              ? "F11_PROMPT_WORKSHOP_ONLY"
+              : "F10_ENGINE_ADAPTER_PACKAGE_ONLY",
+          result:
+            selection.task === "L2-F11"
+              ? "FROZEN_F11_CONTROLLED_CANDIDATE_ONLY"
+              : "FROZEN_F10_CONTROLLED_CANDIDATE_ONLY",
           sha: receipt.sha,
           sourceDigest: receipt.sourceDigest,
           verificationId: id,
@@ -525,11 +641,23 @@ try {
           gate: "NOT_RUN",
         };
         writeFileSync(
-          path.join(out, "f10-candidate.json"),
+          path.join(
+            out,
+            selection.task === "L2-F11"
+              ? "f11-candidate.json"
+              : "f10-candidate.json",
+          ),
           JSON.stringify(candidate, null, 2) + "\n",
         );
         receipt.candidateSha256 = hash(
-          readFileSync(path.join(out, "f10-candidate.json")),
+          readFileSync(
+            path.join(
+              out,
+              selection.task === "L2-F11"
+                ? "f11-candidate.json"
+                : "f10-candidate.json",
+            ),
+          ),
         );
       }
       save();

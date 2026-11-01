@@ -449,7 +449,7 @@ it("F1002-ADMISSION request bridge requires source-bound F10-01 while future too
   expect(policy.parseArguments(["F", "--task", "L2-F10-02"])).toMatchObject({
     mode: "fixture",
   });
-  for (const id of ["L2-F11", "L2-F10-04"])
+  for (const id of ["L2-F11-04", "L2-F10-04"])
     expect(() => policy.parseArguments(["F", "--task", id])).toThrow();
   const registry = JSON.parse(
     readFileSync("acceptance/prerequisites.json", "utf8"),

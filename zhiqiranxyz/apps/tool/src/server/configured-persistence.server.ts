@@ -144,3 +144,54 @@ export const configuredWorkshop = {
     >
   ) => (await configuredPersistence()).workshop.read(...args),
 };
+
+export const configuredAssets = {
+  describe: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["describe"]
+    >
+  ) => (await configuredPersistence()).assets.describe(...args),
+  create: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["create"]
+    >
+  ) => (await configuredPersistence()).assets.create(...args),
+  version: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["version"]
+    >
+  ) => (await configuredPersistence()).assets.version(...args),
+  read: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["read"]
+    >
+  ) => (await configuredPersistence()).assets.read(...args),
+  root: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["root"]
+    >
+  ) => (await configuredPersistence()).assets.root(...args),
+  list: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["list"]
+    >
+  ) => (await configuredPersistence()).assets.list(...args),
+  reference: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["assets"]["reference"]
+    >
+  ) => (await configuredPersistence()).assets.reference(...args),
+};
+
+export const configuredHistory = {
+  list: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["history"]["list"]
+    >
+  ) => (await configuredPersistence()).history.list(...args),
+  detail: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["history"]["detail"]
+    >
+  ) => (await configuredPersistence()).history.detail(...args),
+};

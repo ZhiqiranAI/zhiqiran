@@ -55,6 +55,7 @@ beforeAll(async () => {
     "../db/forward/002-control-lifecycle.sql",
     "../db/forward/003-engine-history.sql",
     "../db/forward/004-prompt-comparisons.sql",
+    "../db/forward/005-prompt-assets.sql",
   ])
     await pg.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
   driver = {
@@ -733,14 +734,14 @@ it("F1102-HTTP actual authenticated compare creation rejects browser profile con
   ).toBe(404);
   expect(await n("SELECT count(*) n FROM tool_prompt_comparisons")).toBe(1);
 });
-it("F1102-RUNNER comparison needs the source-bound F1101 predecessor and cannot promote full F11 assets or real Gates", async () => {
+it("F1102-RUNNER comparison needs the source-bound F1101 predecessor and cannot promote real Gates", async () => {
   const policy = await import(
     new URL("../scripts/stage-policy.mjs", import.meta.url).href
   );
   expect(policy.parseArguments(["F", "--task", "L2-F11-02"]).mode).toBe(
     "fixture",
   );
-  for (const task of ["L2-F11", "L2-F11-03"])
+  for (const task of ["L2-F11-04"])
     expect(() => policy.parseArguments(["F", "--task", task])).toThrow();
   const registry = JSON.parse(
     readFileSync(

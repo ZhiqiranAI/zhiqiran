@@ -26,6 +26,7 @@ globalThis.__toolFixtureDriver = async () => {
         new URL("../db/forward/002-control-lifecycle.sql", import.meta.url),
         new URL("../db/forward/003-engine-history.sql", import.meta.url),
         new URL("../db/forward/004-prompt-comparisons.sql", import.meta.url),
+        new URL("../db/forward/005-prompt-assets.sql",import.meta.url),
         new URL("./fixture-seed.sql", import.meta.url),
         new URL("./fixture-seed-03.sql", import.meta.url),
       ].map((u) => readFile(u, "utf8")),
@@ -82,6 +83,7 @@ globalThis.__toolFixtureDriver = async () => {
           "utf8",
         ),
       );
+      await pg.exec(await readFile(new URL('../db/forward/005-prompt-assets.sql',import.meta.url),'utf8'));
       await pg.exec(
         await readFile(new URL("./fixture-seed.sql", import.meta.url), "utf8"),
       );

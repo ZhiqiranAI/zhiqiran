@@ -79,6 +79,7 @@ beforeAll(async () => {
     "../db/forward/002-control-lifecycle.sql",
     "../db/forward/003-engine-history.sql",
     "../db/forward/004-prompt-comparisons.sql",
+    "../db/forward/005-prompt-assets.sql",
   ])
     await pg.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
   driver = {
@@ -668,7 +669,7 @@ it("F1003-RUNNER package selection includes all three nonempty slices and requir
       "L2-F10-03",
     ),
   ).toThrow("MISSING_PREDECESSOR");
-  expect(() => policy.parseArguments(["F", "--task", "L2-F11"])).toThrow();
+  expect(() => policy.parseArguments(["F", "--task", "L2-F11-04"])).toThrow();
 });
 it("F1003-UPGRADE-RECORD controlled adoption, fixed patches, independent third-party licenses and I/P handoff are explicit", () => {
   const record = JSON.parse(

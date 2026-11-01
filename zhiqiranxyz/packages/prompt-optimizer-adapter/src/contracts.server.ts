@@ -1,3 +1,4 @@
+import type { PromptReference } from "./asset-contract";
 import { digest, fail, type Json } from "../../ai-execution/src/index";
 import { comparisonAssemblyVersion } from "./comparison-contract";
 import { codePoints, validUnicode } from "./input-policy";
@@ -39,6 +40,7 @@ export type PromptInput =
       prompt: string;
       lastPrompt?: string;
       sourceRunId?: string;
+      assetRef?: PromptReference;
       instruction?: string;
       variables?: Record<string, string>;
     }
@@ -330,6 +332,7 @@ export function validateInput(input: PromptInput) {
             "prompt",
             "lastPrompt",
             "sourceRunId",
+            "assetRef",
             "instruction",
             "variables",
           ].includes(k),
@@ -342,6 +345,15 @@ export function validateInput(input: PromptInput) {
       (input.operation !== "iterate" || !validId(input.sourceRunId))
     )
       fail("INVALID_PROMPT_INPUT", 400);
+    if (
+      input.assetRef &&
+      (!validId(input.assetRef.assetId) ||
+        !validId(input.assetRef.versionId) ||
+        input.assetRef.kind !== "prompt-version" ||
+        !Number.isSafeInteger(input.assetRef.resourceRevision) ||
+        !/^[a-f0-9]{64}$/.test(input.assetRef.contentDigest))
+    )
+      fail("INVALID_PROMPT_REFERENCE", 400);
     text(input.prompt, 20000);
     variableNames(input.prompt);
     if (input.operation === "iterate") {

@@ -263,7 +263,7 @@ try {
     page.getByRole("button", { name: "A/B同条件试跑" }),
   ).toBeDisabled();
   await expect(
-    page.getByRole("button", { name: "保存为私有提示词 · 待接入" }),
+    page.getByRole("button", { name: "保存为私有提示词" }),
   ).toBeDisabled();
   await context.addCookies([
     { name: "zr_xyz_session", value: "expired-and-revoked", url: origin },
@@ -274,7 +274,7 @@ try {
   ).toBeVisible();
   await expect(page.getByLabel("原提示词", { exact: true })).toHaveCount(0);
   checks.push(
-    "revoked session clears all private draft/result content; deferred AB/assets never send",
+    "revoked session clears all private draft/result content; unavailable AB and empty-name assets never send",
   );
   const scan = (d) =>
     readdirSync(d, { withFileTypes: true }).flatMap((e) =>

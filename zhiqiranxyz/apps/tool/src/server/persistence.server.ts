@@ -1,3 +1,5 @@
+import { decodeCursor, encodeCursor } from "./list-cursor.server";
+import { createPromptAssets } from "./prompt-assets.server";
 import {
   comparisonAssemblyVersion,
   type CompareInput,
@@ -14,7 +16,10 @@ import {
   assertWorkshopConfiguration,
   validateWorkshopInput,
 } from "./workshop.server";
-import { validateInput } from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
+import {
+  asJson,
+  validateInput,
+} from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
 import type {
   PromptConfiguration,
   PromptInput,
@@ -104,6 +109,7 @@ export function createToolPersistence(
   } = {},
 ) {
   let lifecycle: ReturnType<typeof createLifecycle>;
+  let assets: ReturnType<typeof createPromptAssets>;
   async function authorizeTool(c: Connection, owner: string, tool: string) {
     const ok = (
       await c.query(
@@ -121,7 +127,18 @@ export function createToolPersistence(
   ) {
     await authorizeTool(c, r.owner_id, r.entity_id);
     const prior = await one(c, "SELECT id FROM tool_runs WHERE id=$1", [r.id]);
-    if (prior) await lifecycle.live(c, r.id);
+    if (prior) {
+      await lifecycle.live(c, r.id);
+      const value = (
+        await c.query<{ input: Json }>(
+          "SELECT input FROM tool_runs WHERE id=$1",
+          [r.id],
+        )
+      ).rows[0]?.input as unknown as {
+        assetRef?: import("../../../../packages/prompt-optimizer-adapter/src/asset-contract").PromptReference;
+      };
+      if (value?.assetRef) await assets.readRef(c, r.owner_id, value.assetRef);
+    }
   }
   const businessComparison = (
     r: Pick<RequestRow, "operation" | "snapshot" | "entity_id">,
@@ -262,6 +279,8 @@ export function createToolPersistence(
             (result.output as { text?: string }).text !== value.lastPrompt ||
             original.mode !== value.mode ||
             original.prompt !== value.prompt ||
+            digest(asJson(original.assetRef ?? null)) !==
+              digest(asJson(value.assetRef ?? null)) ||
             digest((original.variables ?? {}) as Json) !==
               digest((value.variables ?? {}) as Json)
           )
@@ -269,6 +288,20 @@ export function createToolPersistence(
           await c.query(
             "INSERT INTO tool_resource_dependencies VALUES($1,$2,$3)",
             [r.id, source.id, sourceNode.revision],
+          );
+        }
+        const fromAsset = (
+          input as unknown as {
+            assetRef?: import("../../../../packages/prompt-optimizer-adapter/src/asset-contract").PromptReference;
+          }
+        ).assetRef;
+        if (fromAsset) {
+          if (r.entity_id !== "prompt-optimizer") fail("NOT_FOUND", 404);
+          const origin = await assets.readRef(c, r.owner_id, fromAsset);
+          const node = await lifecycle.live(c, origin.v.id);
+          await c.query(
+            "INSERT INTO tool_resource_dependencies VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
+            [r.id, origin.v.id, node.revision],
           );
         }
         if (businessComparison(r)) {
@@ -415,6 +448,10 @@ export function createToolPersistence(
           "UPDATE tool_prompt_comparisons SET spec='{}',comparison=NULL,purged=true WHERE run_id=$1",
           [id],
         );
+    },
+    {
+      changed: (c, id, action) => assets.lifecycleChanged(c, id, action),
+      beforePurge: (c, id) => assets.preparePurge(c, id),
     },
   );
   const management = createManagement(
@@ -755,6 +792,93 @@ export function createToolPersistence(
         );
       }),
   };
+  async function readWorkshop(c: Connection, owner: string, id: string) {
+    const r = await own(c, owner, "prompt-optimizer", id);
+    if (
+      !["optimize", "iterate"].includes(r.operation) &&
+      !businessComparison(r)
+    )
+      fail("NOT_FOUND", 404);
+    const node = await lifecycle.live(c, id);
+    const row = await one<{
+      input: Json;
+      read_schema: string;
+      sample: boolean;
+    }>(c, "SELECT input,read_schema,sample FROM tool_runs WHERE id=$1", [id]);
+    if (digest({ input: row.input, operation: r.operation }) !== r.input_digest)
+      fail("STORED_INPUT_INTEGRITY");
+    const input = row.input as unknown as
+      | Extract<PromptInput, { operation: "optimize" | "iterate" }>
+      | CompareInput;
+    if (input.operation === "compare") validateCompareInput(input);
+    else validateInput(input);
+    const view = decodeRun(
+      await runEnvelope(c, r, row),
+      owner,
+      "prompt-optimizer",
+    );
+    let comparison: ComparisonView | null = null;
+    if (businessComparison(r)) {
+      const stored = await loadComparison(c, r),
+        spec = stored.spec;
+      if (stored.comparison !== null) {
+        const rows = (
+          await c.query<{
+            step: string;
+            state: string;
+            output: Json;
+            output_digest: string | null;
+          }>(
+            "SELECT step,state,output,output_digest FROM tool_run_steps WHERE run_id=$1 ORDER BY ordinal",
+            [id],
+          )
+        ).rows;
+        const expected = comparisonRecord(r.id, spec, rows);
+        if (
+          digest(stored.comparison) !== stored.comparison_digest ||
+          digest(expected as unknown as Json) !== stored.comparison_digest
+        )
+          fail("STORED_COMPARISON_INTEGRITY");
+      }
+      if ((r.state === "succeeded") !== (stored.comparison !== null))
+        fail("STORED_COMPARISON_INTEGRITY");
+      const cfg = r.snapshot as unknown as PromptConfiguration;
+      comparison = {
+        sourceRunId: spec.source.id,
+        mode: spec.source.mode,
+        originalPrompt: spec.source.originalPrompt,
+        optimizedPrompt: spec.source.optimizedPrompt,
+        testInput: spec.testInput,
+        variables: spec.variables,
+        conditions: {
+          modelId: cfg.prompt.model.modelId,
+          temperature: cfg.prompt.model.temperature,
+          maxOutputTokens: cfg.prompt.model.maxOutputTokens,
+          engineBuild: cfg.engineBuild,
+          adapterVersion: cfg.adapterVersion,
+          messageAssemblyVersion: spec.contract,
+          messagesDigest: spec.messagesDigest,
+        },
+        completed: stored.comparison !== null,
+        recordDigest: stored.comparison_digest,
+      };
+    }
+    return {
+      comparison,
+      run: {
+        ...publicRun(r),
+        revision: node.revision,
+        sample: view.sample,
+        partial: view.partial,
+        steps: view.steps.map((s) => ({
+          step: s.step,
+          state: s.state,
+          output: s.output,
+        })),
+      },
+      input,
+    };
+  }
   const workshop = {
     async describe(owner: string) {
       return driver.transaction(async (c) => {
@@ -790,107 +914,157 @@ export function createToolPersistence(
       owner: string,
       input: { operation: string; idempotencyKey: string; input: Json },
     ) => createRun(owner, "prompt-optimizer", input, true),
-    async read(owner: string, id: string) {
-      return driver.transaction(async (c) => {
-        const r = await own(c, owner, "prompt-optimizer", id);
-        if (
-          !["optimize", "iterate"].includes(r.operation) &&
-          !businessComparison(r)
-        )
-          fail("NOT_FOUND", 404);
-        const node = await lifecycle.live(c, id);
-        const row = await one<{
+    read: (owner: string, id: string) =>
+      driver.transaction((c) => readWorkshop(c, owner, id)),
+  };
+  assets = createPromptAssets(
+    driver,
+    execution.transaction,
+    authorizeTool,
+    lifecycle,
+    now,
+    comparisonSource,
+    options.externalReferencesClear ?? (async () => false),
+  );
+  const engines = createEngineControl(
+    execution.transaction,
+    now,
+    options.readerReferences,
+    {
+      issues: (c) => assets.compatibilityIssues(c),
+      references: (c, schema) => assets.readerReferences(c, schema),
+    },
+  );
+  const history = {
+    list: (owner: string, deleted = false, cursor?: string) =>
+      driver.transaction(async (c) => {
+        await authorizeTool(c, owner, "prompt-optimizer");
+        const after = decodeCursor(cursor);
+        const rows = (
+          await c.query<
+            RequestRow & {
+              label: string;
+              sample: boolean;
+              revision: number;
+              restore_until: number | null;
+            }
+          >(
+            "SELECT q.*,t.label,t.sample,l.revision,l.restore_until FROM xyz_ai_requests q JOIN tool_runs t ON t.id=q.id JOIN tool_lifecycle_resources l ON l.id=q.id WHERE q.owner_id=$1 AND q.entity_id=$5 AND NOT l.purged AND (l.deleted_at IS NOT NULL)=$2 AND (q.created_at<$3 OR (q.created_at=$3 AND q.id<$4)) ORDER BY q.created_at DESC,q.id DESC LIMIT 51",
+            [owner, deleted, after.time, after.id, "prompt-optimizer"],
+          )
+        ).rows;
+        const items = [];
+        for (const row of rows.slice(0, 50)) {
+          try {
+            if (!deleted) await own(c, owner, "prompt-optimizer", row.id);
+            items.push({
+              id: row.id,
+              label: row.label,
+              operation: row.operation,
+              state: row.state,
+              sample: row.sample,
+              createdAt: Number(row.created_at),
+              resourceRevision: row.revision,
+              restoreUntil:
+                row.restore_until === null ? null : Number(row.restore_until),
+            });
+          } catch (e) {
+            if ((e as { status?: number }).status !== 404) throw e;
+          }
+        }
+        return {
+          items,
+          nextCursor:
+            rows.length > 50
+              ? encodeCursor(Number(rows[49].created_at), rows[49].id)
+              : null,
+          limit: 50,
+        };
+      }),
+    detail: (owner: string, id: string) =>
+      driver.transaction(async (c) => {
+        const r = await own(c, owner, "prompt-optimizer", id),
+          node = await lifecycle.live(c, id);
+        const info = await one<{
           input: Json;
           read_schema: string;
           sample: boolean;
         }>(c, "SELECT input,read_schema,sample FROM tool_runs WHERE id=$1", [
           id,
         ]);
-        if (
-          digest({ input: row.input, operation: r.operation }) !==
-          r.input_digest
-        )
-          fail("STORED_INPUT_INTEGRITY");
-        const input = row.input as unknown as
-          | Extract<PromptInput, { operation: "optimize" | "iterate" }>
-          | CompareInput;
-        if (input.operation === "compare") validateCompareInput(input);
-        else validateInput(input);
         const view = decodeRun(
-          await runEnvelope(c, r, row),
+          await runEnvelope(c, r, info),
           owner,
           "prompt-optimizer",
         );
-        let comparison: ComparisonView | null = null;
-        if (businessComparison(r)) {
-          const stored = await loadComparison(c, r),
-            spec = stored.spec;
-          if (stored.comparison !== null) {
-            const rows = (
-              await c.query<{
-                step: string;
-                state: string;
-                output: Json;
-                output_digest: string | null;
-              }>(
-                "SELECT step,state,output,output_digest FROM tool_run_steps WHERE run_id=$1 ORDER BY ordinal",
-                [id],
-              )
-            ).rows;
-            const expected = comparisonRecord(r.id, spec, rows);
-            if (
-              digest(stored.comparison) !== stored.comparison_digest ||
-              digest(expected as unknown as Json) !== stored.comparison_digest
-            )
-              fail("STORED_COMPARISON_INTEGRITY");
-          }
-          if ((r.state === "succeeded") !== (stored.comparison !== null))
-            fail("STORED_COMPARISON_INTEGRITY");
-          const cfg = r.snapshot as unknown as PromptConfiguration;
-          comparison = {
-            sourceRunId: spec.source.id,
-            mode: spec.source.mode,
-            originalPrompt: spec.source.originalPrompt,
-            optimizedPrompt: spec.source.optimizedPrompt,
-            testInput: spec.testInput,
-            variables: spec.variables,
-            conditions: {
-              modelId: cfg.prompt.model.modelId,
-              temperature: cfg.prompt.model.temperature,
-              maxOutputTokens: cfg.prompt.model.maxOutputTokens,
-              engineBuild: cfg.engineBuild,
-              adapterVersion: cfg.adapterVersion,
-              messageAssemblyVersion: spec.contract,
-              messagesDigest: spec.messagesDigest,
-            },
-            completed: stored.comparison !== null,
-            recordDigest: stored.comparison_digest,
-          };
-        }
+        if (
+          !info.sample &&
+          digest({ input: info.input, operation: r.operation }) !==
+            r.input_digest
+        )
+          fail("STORED_INPUT_INTEGRITY");
+        const snapshot = r.snapshot as unknown as PromptConfiguration,
+          typed =
+            !info.sample &&
+            snapshot.schemaVersion === "prompt-result-v1" &&
+            (info.input as { operation?: string })?.operation === r.operation;
+        const result = typed
+          ? await readWorkshop(c, owner, id)
+          : {
+              comparison: null,
+              run: {
+                ...publicRun(r),
+                revision: node.revision,
+                sample: view.sample,
+                partial: view.partial,
+                steps: view.steps.map((s) => ({
+                  step: s.step,
+                  state: s.state,
+                  output: s.output,
+                })),
+              },
+              input: info.input,
+            };
+        const fees = await one<{
+          known: number;
+          reserved: number;
+          unknown: number;
+        }>(
+          c,
+          "SELECT COALESCE(sum(cost_actual),0) known,COALESCE(sum(cost_reserved),0) reserved,count(*) FILTER(WHERE cost_actual IS NULL) unknown FROM xyz_ai_dispatches WHERE request_id=$1",
+          [id],
+        );
+        const attempts = await one<{ n: number }>(
+          c,
+          "SELECT count(*) n FROM xyz_ai_dispatch_attempts WHERE request_id=$1",
+          [id],
+        );
+        const versions: Record<string, string> = {};
+        for (const key of [
+          "engineBuild",
+          "adapterVersion",
+          "upstreamCommit",
+          "templateVersion",
+          "modelConfigDigest",
+          "messageAssemblyVersion",
+          "schemaVersion",
+        ])
+          if (typeof (r.snapshot as Record<string, Json>)[key] === "string")
+            versions[key] = String((r.snapshot as Record<string, Json>)[key]);
         return {
-          comparison,
-          run: {
-            ...publicRun(r),
-            revision: node.revision,
-            sample: view.sample,
-            partial: view.partial,
-            steps: view.steps.map((s) => ({
-              step: s.step,
-              state: s.state,
-              output: s.output,
-            })),
+          ...result,
+          compatibleLegacy: !typed,
+          versions,
+          createdAt: Number(r.created_at),
+          accounting: {
+            attempts: Number(attempts.n),
+            costActualKnown: Number(fees.known),
+            costReserved: Number(fees.reserved),
+            costUnknown: Number(fees.unknown) > 0,
+            successCharged: r.success_charged,
           },
-          input,
         };
-      });
-    },
-  };
-  const engines = createEngineControl(
-    execution.transaction,
-    now,
-    options.readerReferences,
-  );
-  const history = {
+      }),
     readRun: (owner: string, tool: string, id: string) =>
       driver.transaction(async (c) => {
         const r = await own(c, owner, tool, id);
@@ -903,6 +1077,7 @@ export function createToolPersistence(
       }),
   };
   return {
+    assets,
     engines,
     workshop,
     history,

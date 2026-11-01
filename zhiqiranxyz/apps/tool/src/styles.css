@@ -332,3 +332,9 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+/* Private asset/history details remain readable at narrow viewports. */
+main pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+main section textarea, main section input, main section select { max-width: 100%; box-sizing: border-box; }
+main section textarea { width: 100%; display: block; }
+main section label { display: block; margin-block: .6rem; }
+main section li, main section p { overflow-wrap: anywhere; }

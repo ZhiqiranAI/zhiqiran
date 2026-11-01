@@ -2,6 +2,8 @@ import { eventResponse } from "./sse.server";
 import { ExecutionError } from "@zhiqiranxyz/ai-execution";
 import {
   configuredPorts,
+  configuredAssets,
+  configuredHistory,
   configuredWorkshop,
   configuredGrants,
   configuredRuns,
@@ -79,6 +81,11 @@ export function createRuntime(
   config: AuthConfig = readConfig(process.env),
   options: {
     ports?: ToolPorts;
+    assets?: Pick<
+      ToolPersistence["assets"],
+      "describe" | "create" | "version" | "read" | "root" | "list" | "reference"
+    >;
+    history?: Pick<ToolPersistence["history"], "list" | "detail">;
     workshop?: Pick<
       ToolPersistence["workshop"],
       "describe" | "create" | "read"
@@ -156,17 +163,26 @@ export function createRuntime(
     path: string,
     resumeId?: string,
     compareId?: string,
+    assetId?: string,
+    versionId?: string,
   ) {
     const p = await principal(request);
     const list = await ports.registry();
     const resolved = resolveToolPath(path, list);
     await access.tool(p.userId, resolved.tool.id);
     const kind = resolved.section ? resourceKind(resolved.section) : null;
-    const items = kind
-      ? resolved.id
-        ? [await access.read(p.userId, resolved.tool.id, kind, resolved.id)]
-        : await access.list(p.userId, resolved.tool.id, kind)
-      : [];
+    const promptRoute =
+      resolved.tool.id === "prompt-optimizer" &&
+      options.assets &&
+      options.history &&
+      ["prompts", "runs"].includes(resolved.section ?? "");
+    const items = promptRoute
+      ? []
+      : kind
+        ? resolved.id
+          ? [await access.read(p.userId, resolved.tool.id, kind, resolved.id)]
+          : await access.list(p.userId, resolved.tool.id, kind)
+        : [];
     return {
       user: { id: p.userId, name: p.displayName },
       tool: publicTool(resolved.tool),
@@ -174,19 +190,33 @@ export function createRuntime(
       items,
       csrfToken: csrfToken(p.sessionId, config),
       fixture: config.mode === "fixture",
+      promptRoute: promptRoute
+        ? {
+            section: resolved.section as "prompts" | "runs",
+            id: resolved.id ?? null,
+          }
+        : null,
       workshop:
         resolved.tool.id === "prompt-optimizer" && !resolved.section
           ? {
               ...(options.workshop
                 ? await options.workshop.describe(p.userId)
                 : { ready: false as const }),
+              ...(options.assets
+                ? await options.assets.describe(p.userId)
+                : {}),
+              assetDraft:
+                assetId && options.assets
+                  ? (await options.assets.read(p.userId, assetId, versionId))
+                      .selected
+                  : null,
               resumeId: resumeId && identifier(resumeId) ? resumeId : null,
               resumeComparisonId:
                 compareId && identifier(compareId) ? compareId : null,
             }
           : null,
       run:
-        options.runs && kind === "run" && resolved.id
+        !promptRoute && options.runs && kind === "run" && resolved.id
           ? await options.runs.read(p.userId, resolved.tool.id, resolved.id)
           : null,
     };
@@ -310,6 +340,107 @@ export function createRuntime(
             v.id,
           ),
         );
+      }
+      const assetMatch = path.match(
+        /^\/api\/prompts(?:\/([a-zA-Z0-9_-]+)(?:\/(versions|export|restore))?)?$/,
+      );
+      const historyMatch = path.match(
+        /^\/api\/prompt-history\/runs(?:\/([a-zA-Z0-9_-]+)(?:\/(export))?)?$/,
+      );
+      if ((assetMatch && options.assets) || (historyMatch && options.history)) {
+        const p = await principal(request);
+        await access.tool(p.userId, "prompt-optimizer");
+        if (
+          url.searchParams.get("expectedToolId") !== "prompt-optimizer" ||
+          [...url.searchParams.keys()].some(
+            (k) =>
+              ![
+                "expectedToolId",
+                "versionId",
+                "deleted",
+                "cursor",
+                "format",
+              ].includes(k),
+          )
+        )
+          throw new ToolError("NOT_FOUND", 404);
+        const m = assetMatch ?? historyMatch!,
+          id = m[1],
+          action = m[2],
+          version = url.searchParams.get("versionId") ?? undefined;
+        if (version && !identifier(version))
+          throw new ToolError("INVALID_REQUEST");
+        const api = assetMatch ? options.assets! : options.history!;
+        if (request.method === "GET") {
+          const data = !id
+            ? await api.list(
+                p.userId,
+                url.searchParams.get("deleted") === "true",
+                url.searchParams.get("cursor") ?? undefined,
+              )
+            : assetMatch
+              ? await options.assets!.read(p.userId, id, version)
+              : await options.history!.detail(p.userId, id);
+          if (action === "export") {
+            const format = url.searchParams.get("format") ?? "json";
+            if (!["json", "txt"].includes(format))
+              throw new ToolError("INVALID_REQUEST");
+            const text =
+              format === "json"
+                ? JSON.stringify(data, null, 2)
+                : assetMatch
+                  ? (
+                      data as Awaited<
+                        ReturnType<ToolPersistence["assets"]["read"]>
+                      >
+                    ).selected.text
+                  : JSON.stringify(data, null, 2);
+            return new Response(text, {
+              headers: {
+                ...headers,
+                "Content-Type":
+                  format === "json"
+                    ? "application/json; charset=utf-8"
+                    : "text/plain; charset=utf-8",
+                "Content-Disposition": `attachment; filename="${assetMatch ? "prompt" : "run"}-${id}.${format}"`,
+              },
+            });
+          }
+          if (action) throw new ToolError("NOT_FOUND", 404);
+          return json(data);
+        }
+        if (!assetMatch) throw new ToolError("NOT_FOUND", 404);
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          p.sessionId,
+          config,
+        );
+        const v = await body(request, 512000);
+        if (!id && request.method === "POST")
+          return json(await options.assets!.create(p.userId, v), 201);
+        if (id && action === "versions" && request.method === "POST")
+          return json(await options.assets!.version(p.userId, id, v), 201);
+        if (
+          id &&
+          options.lifecycle &&
+          ((!action && request.method === "DELETE") ||
+            (action === "restore" && request.method === "POST"))
+        ) {
+          await options.assets!.root(p.userId, id);
+          if (
+            !exact(v, ["expectedRevision"]) ||
+            !Number.isSafeInteger(v.expectedRevision) ||
+            v.expectedRevision < 1
+          )
+            throw new ToolError("INVALID_REQUEST");
+          return json(
+            await options.lifecycle[
+              action === "restore" ? "restore" : "remove"
+            ](p.userId, "prompt-optimizer", id, v.expectedRevision),
+          );
+        }
+        throw new ToolError("NOT_FOUND", 404);
       }
       const workshopMatch = path.match(
         /^\/api\/prompt-workshop\/runs(?:\/([a-zA-Z0-9_-]+))?$/,
@@ -575,6 +706,8 @@ export function createRuntime(
 }
 export const runtime = createRuntime(readConfig(process.env), {
   ports: configuredPorts,
+  assets: configuredAssets,
+  history: configuredHistory,
   workshop: configuredWorkshop,
   store: configuredGrants,
   runs: configuredRuns,

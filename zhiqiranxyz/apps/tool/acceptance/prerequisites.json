@@ -56,6 +56,13 @@
       "sha": "bbdab6925eafaa855e31257010a71f2655e7826a",
       "result": "PASS_F1101_CONTROLLED",
       "sha256": "f82ad77a816cb9eec1c32ef3493a0ebe88247ea76c7a8cc3c6b9de8b505b8233"
+    },
+    {
+      "task": "L2-F11-02",
+      "file": "docs/execution/tool/L2-F11-02/attempt-01/receipt.json",
+      "sha": "02e2b5055003f66cebe796f1d1b7e5a88932c8ea",
+      "result": "PASS_F1102_CONTROLLED",
+      "sha256": "d60e0b0c854528a8c98351ade02d1d2f8c3a5242afe958416513dda2020216cd"
     }
   ]
 }

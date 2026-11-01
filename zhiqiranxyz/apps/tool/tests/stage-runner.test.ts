@@ -31,7 +31,7 @@ it("F0903-RUNNER-SELECT registered package and subtasks reject unknown IDs, stag
       mode: "fixture",
     });
   for (const args of [
-    ["F", "--task", "L2-F11"],
+    ["F", "--task", "L2-F11-04"],
     ["F", "--task", "L2-I01"],
     ["RELEASE", "--task", "L2-RELEASE"],
     ["F"],

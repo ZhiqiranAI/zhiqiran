@@ -37,6 +37,14 @@ export function createLifecycle(
     c: Connection,
     id: string,
   ) => Promise<void> = async () => {},
+  domainHooks: {
+    changed?: (
+      c: Connection,
+      id: string,
+      action: "remove" | "restore",
+    ) => Promise<void>;
+    beforePurge?: (c: Connection, id: string) => Promise<void>;
+  } = {},
 ) {
   const node = async (c: Connection, id: string) =>
     (
@@ -224,6 +232,7 @@ export function createLifecycle(
           "UPDATE tool_lifecycle_resources SET revision=revision+1,deleted_at=$2,restore_until=$3 WHERE id=$1",
           [id, now(), now() + 30 * 86400000],
         );
+        await domainHooks.changed?.(c, id, "remove");
         if (r.kind === "run")
           await c.query(
             "UPDATE tool_runs SET deleted=true,revision=revision+1 WHERE id=$1",
@@ -247,6 +256,7 @@ export function createLifecycle(
             "UPDATE tool_runs SET deleted=false,revision=revision+1 WHERE id=$1",
             [id],
           );
+        await domainHooks.changed?.(c, id, "restore");
         await live(c, id);
         return dto((await node(c, id))!);
       });
@@ -257,6 +267,7 @@ export function createLifecycle(
         if (!r || r.revision !== revision) fail("RESOURCE_REVISION_CONFLICT");
         if (r.deleted_at === null || Number(r.restore_until) > now())
           fail("RETENTION_WINDOW_ACTIVE");
+        await domainHooks.beforePurge?.(c, id);
         if (
           (
             await c.query(

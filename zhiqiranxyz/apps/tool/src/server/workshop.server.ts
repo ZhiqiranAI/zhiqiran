@@ -44,7 +44,7 @@ export async function validateWorkshopInput(
   return prepareMessages(cfg, input as PromptInput); // Actual frozen core/template assembly, no transport.
 }
 // Explicit profile factory. No production model/endpoint/credentials/default discovery.
-export function workshopConfiguration(model: ModelSnapshot, maxCost: number) {
+export function workshopConfiguration(model: ModelSnapshot, maxCost: number,buildId?:string) {
   const template = (
     id: string,
     type: string,
@@ -84,7 +84,7 @@ export function workshopConfiguration(model: ModelSnapshot, maxCost: number) {
     templates,
     maxCost,
     false,
-    undefined,
+    buildId,
     comparisonAssemblyVersion,
   );
   assertWorkshopConfiguration(cfg);

@@ -45,6 +45,7 @@ beforeAll(async () => {
     "../db/forward/002-control-lifecycle.sql",
     "../db/forward/003-engine-history.sql",
     "../db/forward/004-prompt-comparisons.sql",
+    "../db/forward/005-prompt-assets.sql",
   ])
     await pg.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
   driver = {
@@ -496,11 +497,11 @@ it("F1101-READ-AUTH resume reads check current owner tool and lifecycle without 
     code: "HISTORICAL_OUTPUT_DIGEST_MISMATCH",
   });
 });
-it("F1101-RUNNER optimization remains admitted after source-bound full F10 while unfinished full F11 and assets stay closed", async () => {
+it("F1101-RUNNER optimization remains admitted after source-bound full F10 and unsupported subtasks stay closed", async () => {
   const { parseArguments, assertPrerequisites, selectedSubtasks } =
     await import(new URL("../scripts/stage-policy.mjs", import.meta.url).href);
   expect(parseArguments(["F", "--task", "L2-F11-01"]).mode).toBe("fixture");
-  for (const task of ["L2-F11", "L2-F11-03", "L2-F11-04"])
+  for (const task of ["L2-F11-04"])
     expect(() => parseArguments(["F", "--task", task])).toThrow();
   expect(selectedSubtasks("L2-F11-01")).toEqual(["L2-F11-01"]);
   const registry = JSON.parse(

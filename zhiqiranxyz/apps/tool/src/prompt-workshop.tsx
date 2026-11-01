@@ -1,3 +1,8 @@
+import { PromptSaveForm } from "./prompt-library";
+import type {
+  PromptVersion,
+  PromptReference,
+} from "../../../packages/prompt-optimizer-adapter/src/asset-contract";
 import { ComparisonTrial } from "./comparison-trial";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -9,6 +14,8 @@ import type { PromptInput } from "../../../packages/prompt-optimizer-adapter/src
 import type { RunRecord } from "./run-panel";
 import { textChange, workshopError } from "./workshop-utils";
 export type WorkshopCapability = {
+  assetsReady?: boolean;
+  assetDraft?: PromptVersion | null;
   ready: boolean;
   compareReady?: boolean;
   resumeComparisonId?: string | null;
@@ -44,7 +51,18 @@ export function PromptWorkshop({
   csrf: string;
   onAccessChanged: () => void;
 }) {
-  const [draft, setDraft] = useState<InputDraft>(empty),
+  const [draft, setDraft] = useState<InputDraft>(
+      capability.assetDraft
+        ? {
+            ...empty,
+            mode: capability.assetDraft.mode,
+            prompt: capability.assetDraft.text,
+            variables: Object.entries(capability.assetDraft.variables).map(
+              ([name, value]) => ({ name, value }),
+            ),
+          }
+        : empty,
+    ),
     [data, setData] = useState<Envelope | null>(null),
     [runId, setRunId] = useState(capability.resumeId ?? ""),
     [notice, setNotice] = useState(""),
@@ -53,6 +71,9 @@ export function PromptWorkshop({
     [refresh, setRefresh] = useState(0),
     [scene, setScene] = useState("general"),
     [trialBusy, setTrialBusy] = useState(false);
+  const assetRef = useRef<PromptReference | undefined>(
+    capability.assetDraft?.reference,
+  );
   const epoch = useRef(0),
     mounted = useRef(true),
     inflight = useRef(false),
@@ -127,6 +148,7 @@ export function PromptWorkshop({
               ([name, value]) => ({ name, value }),
             ),
           }));
+          assetRef.current = v.input.assetRef;
           resumeLoaded.current = true;
         }
         timer = setTimeout(read, active(v.run.state) ? 700 : 5000); // Queries never create or replay a run.
@@ -187,6 +209,9 @@ export function PromptWorkshop({
             : draft.variables
           ).map((v) => [v.name, v.value]),
         ),
+        ...((iterate ? data!.input.assetRef : assetRef.current)
+          ? { assetRef: iterate ? data!.input.assetRef : assetRef.current }
+          : {}),
         ...(iterate
           ? {
               lastPrompt: text,
@@ -310,7 +335,7 @@ export function PromptWorkshop({
         </p>
         {!capability.ready && (
           <p className="availability" role="status">
-            当前尚未开放执行。你可以整理输入；试跑与保存将在后续步骤接入。
+            当前尚未开放执行。你可以整理输入；私有资产保存按当前工具权限开放。
           </p>
         )}
       </div>
@@ -318,7 +343,7 @@ export function PromptWorkshop({
         <li>描述任务</li>
         <li>生成改写</li>
         <li>核对与迭代</li>
-        <li>同条件试跑 · 保存待接入</li>
+        <li>同条件试跑与私有保存</li>
       </ol>
       {notice && (
         <p className="workshop-notice" role="status">
@@ -612,13 +637,21 @@ export function PromptWorkshop({
         onAccessChanged={onAccessChanged}
         onActivity={setTrialBusy}
       />
-      <section className="workshop-next">
-        <h2>保留为自己的提示词</h2>
-        <button disabled>保存为私有提示词 · 待接入</button>
-        <p>
-          私有提示词保存尚未开放；保存无需先完成A/B。当前可核对并复制改写正文。
-        </p>
-      </section>
+      <PromptSaveForm
+        key={(runId || "draft") + ":" + !!text}
+        ready={!!capability.assetsReady && !locked}
+        csrf={csrf}
+        onAccessChanged={deny}
+        value={{
+          mode: data?.input.mode ?? draft.mode,
+          text: text || draft.prompt,
+          variables:
+            data?.input.variables ??
+            Object.fromEntries(draft.variables.map((v) => [v.name, v.value])),
+          ...(text && data ? { sourceRunId: data.run.id } : {}),
+          ...(assetRef.current ? { baseAssetRef: assetRef.current } : {}),
+        }}
+      />
     </div>
   );
 }

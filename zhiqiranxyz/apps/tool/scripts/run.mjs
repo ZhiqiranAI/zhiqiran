@@ -42,6 +42,9 @@ const commands = {
   "test:prompt": [null, "scripts/prompt-smoke.mjs"],
   "test:upgrade": [null, "scripts/upgrade-smoke.mjs"],
   "test:workshop": [null, "scripts/workshop-smoke.mjs"],
+  "test:assets-browser": [null,"scripts/assets-browser.mjs"],
+  "test:assets-process": [null,"scripts/assets-process.mjs"],
+  "test:quality": [null,"scripts/quality-check.mjs"],
   "test:comparison-process": [null, "scripts/comparison-process.mjs"],
   "test:comparison-browser": [null, "scripts/comparison-browser.mjs"],
 };

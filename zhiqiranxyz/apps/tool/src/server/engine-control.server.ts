@@ -52,6 +52,10 @@ export function createEngineControl(
   readerAuthority?: (
     schema: string,
   ) => Promise<{ complete: boolean; references: number }>,
+  assets: {
+    issues: (c: Connection) => Promise<string[]>;
+    references: (c: Connection, schema: string) => Promise<number>;
+  } = { issues: async () => [], references: async () => 0 },
 ) {
   const one = async <T>(c: Connection, sql: string, args: unknown[] = []) =>
     (await c.query<T>(sql, args)).rows[0];
@@ -76,6 +80,7 @@ export function createEngineControl(
         errors.push("UNREADABLE_RUN:" + r.id);
       }
     }
+    errors.push(...(await assets.issues(c)));
     return errors.sort();
   }
   async function register(c: Connection, cfg: PromptConfiguration) {
@@ -341,7 +346,9 @@ export function createEngineControl(
         const external = readerAuthority
           ? await readerAuthority(schema)
           : { complete: false, references: 0 };
+        const assetVersions = await assets.references(c, schema);
         const safe =
+          assetVersions === 0 &&
           external.complete &&
           external.references === 0 &&
           Number(stored.n) === 0 &&
@@ -351,6 +358,7 @@ export function createEngineControl(
             ? "ELIGIBLE_FOR_REVIEWED_READER_REMOVAL"
             : "READER_RETAINED",
           storedHistory: Number(stored.n),
+          storedAssetVersions: assetVersions,
           retainedReferences: Number(references.n),
           externalComplete: external.complete,
           externalReferences: external.references,

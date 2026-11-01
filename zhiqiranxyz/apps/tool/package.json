@@ -28,7 +28,10 @@
     "verify:i": "node scripts/verify.mjs I",
     "verify:p": "node scripts/verify.mjs P",
     "test:control": "node scripts/run.mjs test:control",
-    "check:deployment": "node scripts/run.mjs check:deployment"
+    "check:deployment": "node scripts/run.mjs check:deployment",
+    "test:assets-process": "node scripts/run.mjs test:assets-process",
+    "test:quality": "node scripts/run.mjs test:quality",
+    "test:assets-browser": "node scripts/run.mjs test:assets-browser"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",

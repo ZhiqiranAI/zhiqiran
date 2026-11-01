@@ -103,13 +103,7 @@ export function safeReturnTo(
   if (/[\\%]/.test(target) || target.split(/[/?#]/).includes(".."))
     throw new AuthError("INVALID_RETURN_TO", 400);
   const url = new URL(target, config.origin);
-  if (
-    url.origin !== config.origin ||
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash
-  )
+  if (url.origin !== config.origin || url.username || url.password || url.hash)
     throw new AuthError("INVALID_RETURN_TO", 400);
   if (url.pathname !== "/" && url.pathname !== "/manage/tools") {
     try {
@@ -117,6 +111,24 @@ export function safeReturnTo(
     } catch {
       throw new AuthError("INVALID_RETURN_TO", 400);
     }
+  }
+  if (url.search) {
+    const allowed =
+      url.pathname === "/prompt-optimizer"
+        ? ["run", "compare", "asset", "version"]
+        : /^\/prompt-optimizer\/prompts\/[A-Za-z0-9_-]+$/.test(url.pathname)
+          ? ["version"]
+          : [];
+    const pairs = [...url.searchParams];
+    if (
+      !pairs.length ||
+      pairs.some(
+        ([key, id]) =>
+          !allowed.includes(key) || !/^[a-zA-Z0-9_-]{1,120}$/.test(id),
+      ) ||
+      new Set(pairs.map(([key]) => key)).size !== pairs.length
+    )
+      throw new AuthError("INVALID_RETURN_TO", 400);
   }
   return url.toString();
 }

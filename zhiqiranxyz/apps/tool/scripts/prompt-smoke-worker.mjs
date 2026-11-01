@@ -61,6 +61,7 @@ try {
     "../db/forward/002-control-lifecycle.sql",
     "../db/forward/003-engine-history.sql",
     "../db/forward/004-prompt-comparisons.sql",
+    "../db/forward/005-prompt-assets.sql",
     "./fixture-seed.sql",
   ])
     await pg.exec(readFileSync(new URL(path, import.meta.url), "utf8"));

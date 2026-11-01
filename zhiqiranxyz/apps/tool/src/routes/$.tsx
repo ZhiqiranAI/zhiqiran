@@ -5,7 +5,13 @@ import { ToolView } from "../tool-view";
 const page = createServerFn({ method: "GET" })
   .inputValidator((p: unknown) => {
     if (!p || typeof p !== "object") throw Error("INVALID_PATH");
-    const v = p as { path: string; runId?: string; compareId?: string };
+    const v = p as {
+      path: string;
+      runId?: string;
+      compareId?: string;
+      assetId?: string;
+      versionId?: string;
+    };
     if (
       v.compareId !== undefined &&
       !/^[a-zA-Z0-9_-]{1,120}$/.test(v.compareId)
@@ -17,14 +23,24 @@ const page = createServerFn({ method: "GET" })
       (v.runId !== undefined && !/^[a-zA-Z0-9_-]{1,120}$/.test(v.runId))
     )
       throw Error("INVALID_PATH");
+    for (const id of [v.assetId, v.versionId])
+      if (id !== undefined && !/^[a-zA-Z0-9_-]{1,120}$/.test(id))
+        throw Error("INVALID_PATH");
     return v;
   })
-  .handler(async ({ data: { path, runId, compareId } }) => {
+  .handler(async ({ data: { path, runId, compareId, assetId, versionId } }) => {
     setResponseHeader("Cache-Control", "private, no-store");
     const { runtime, failureCode } = await import("../server/runtime.server");
     try {
       return {
-        data: await runtime.page(getRequest(), path, runId, compareId),
+        data: await runtime.page(
+          getRequest(),
+          path,
+          runId,
+          compareId,
+          assetId,
+          versionId,
+        ),
         code: null,
       };
     } catch (e) {
@@ -40,13 +56,19 @@ export const Route = createFileRoute("/$")({
       new URLSearchParams(location.searchStr).get("run") ?? undefined;
     const compareId =
       new URLSearchParams(location.searchStr).get("compare") ?? undefined;
+    const assetId =
+        new URLSearchParams(location.searchStr).get("asset") ?? undefined,
+      versionId =
+        new URLSearchParams(location.searchStr).get("version") ?? undefined;
     const result = await page({
-      data: { path: location.pathname, runId, compareId },
+      data: { path: location.pathname, runId, compareId, assetId, versionId },
     });
     if (!result.data) {
       if (result.code === "AUTH_REQUIRED")
         throw redirect({
-          href: "/auth/login?returnTo=" + encodeURIComponent(location.pathname),
+          href:
+            "/auth/login?returnTo=" +
+            encodeURIComponent(location.pathname + location.searchStr),
         });
       if (result.code === "NOT_FOUND") throw notFound();
       throw Error("当前页面不可访问");
