@@ -1,0 +1,74 @@
+[
+  {
+    "assertionId": "F1002-UPGRADE-HISTORY",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "F",
+    "targetTask": "L2-F10-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Two distinguishable engine candidates; historical schema readers; queued/in-flight/restart/rollback"
+  },
+  {
+    "assertionId": "F1002-UI-INPUT-CONTEXT",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "F",
+    "targetTask": "L2-F11-01",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Original workflow; Unicode code-point and expanded-context/model-token budget boundary; current adapter validates bounded text/variables only"
+  },
+  {
+    "assertionId": "F1002-AB-ASSETS",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "F",
+    "targetTask": "L2-F11-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Frozen A/B assembly and full parent/partial semantics, followed by F11-03 assets/reopen"
+  },
+  {
+    "assertionId": "F1002-PROVIDER-ACCOUNTING",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "I",
+    "targetTask": "L2-I02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Approved real provider profile; request/operation IDs, stream end, 429 acceptance, usage/prices, idempotency and provider cancellation proof"
+  },
+  {
+    "assertionId": "F1002-REAL-QUALITY",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "I",
+    "targetTask": "L2-I02-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "F11 quality set; approved real models; fact/hard-constraint fidelity and full 20x3 evaluations"
+  },
+  {
+    "assertionId": "F1002-IMAGE-DB-SSO",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "I",
+    "targetTask": "L2-I01-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "L2-G-F and L1-RELEASE; native PostgreSQL roles/TLS/multi-instance, real SSO and exact image/runtime"
+  },
+  {
+    "assertionId": "F1002-TOOL-SUPPLY-CHAIN",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "I",
+    "targetTask": "L2-I01-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Clean standalone tool install, image digest, approved Flow/ACR/SAE target; no F deployment"
+  },
+  {
+    "assertionId": "F1002-PERFORMANCE",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "P",
+    "targetTask": "L2-P01-02",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "L2-G-I and registered isolated performance suite"
+  },
+  {
+    "assertionId": "F1002-TEACHING-RELEASE",
+    "sourceTask": "L2-F10-02",
+    "targetStage": "P",
+    "targetTask": "L2-P02-03",
+    "status": "NOT_RUN",
+    "missingPrerequisite": "Real trial/teaching/security/operations handoff before G-P and separately authorized RELEASE"
+  }
+]

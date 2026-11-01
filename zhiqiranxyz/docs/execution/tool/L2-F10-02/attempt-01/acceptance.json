@@ -1,0 +1,33 @@
+{
+  "task": "L2-F10-02",
+  "stage": "F",
+  "owner": "Codex implementation agent in BE/AI role",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "releaseScope": "F1002_REQUEST_ENGINE_CONTROLLED_ONLY",
+  "sha": "4d986a7fbf02e9993d7c8e0ede12f2bf961ca048",
+  "dirty": true,
+  "sourceBound": true,
+  "verificationId": "b96da62c-ec0c-4640-9627-7c5f426c7021",
+  "sourceDigest": "797dabe8ee8bc7665a2675d44f006b19a2d8c944f36ced54205b7ba4f3952db9",
+  "result": "PASS_F1002_CONTROLLED",
+  "node": "v24.22.1",
+  "time": "2026-11-01T10:31:07.506758+08:00",
+  "sources": [
+    "plan L2-F10-02 / section2.1 / task acceptance table",
+    "AC-TOOL-05/08/11 controlled implementation slices only"
+  ],
+  "expected": "Real fixed core and request-owned ILLM bridge; frozen snapshots; explicit stream evidence; one shared extra attempt; conservative unknown cost/cancellation; server-only artifact",
+  "actual": "118 passed, 11 files; 30 F1002 + 88 regression; eight commands exit0; built independent Worker + five actual loopback requests; four durable attempts and one direct core test probe",
+  "realCloudCalls": 0,
+  "realProviderCalls": 0,
+  "gate": "NOT_RUN",
+  "packageComplete": false,
+  "nextTask": "L2-F10-03",
+  "notClaimed": [
+    "F10 whole package acceptance",
+    "L2 Gate acceptance",
+    "F11 input/context/A-B/assets",
+    "real provider model quality/pricing/cancellation/SSO/DB",
+    "Node22 clean runtime/tool clean install/images/CI/performance/teaching/release"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "result": "PASS_LOCAL_HISTORY_AND_PINNED_SOURCE",
+  "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+  "coreTree": "8e6ec15e9f6fa15ce879440f327aba42489e76f9",
+  "commits": 1022,
+  "bundleSha256": "44b481eb394f7e5c6d281000bbd567ca36df3239993745ba4c70df274e414be9",
+  "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+  "patches": [
+    {
+      "file": "patches/0001-core-only-workspace.patch",
+      "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+      "purpose": "Limit build workspace to core; preserve upstream lock"
+    },
+    {
+      "file": "patches/0002-server-entry.patch",
+      "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+      "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+    }
+  ],
+  "upstreamUrl": "https://github.com/linshenkx/prompt-optimizer.git",
+  "networkFetches": 0
+}

@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "task": "L2-F10-02",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F10-02"
+  ],
+  "scope": "tool-F1002-request-core-transport-controlled",
+  "verificationId": "b96da62c-ec0c-4640-9627-7c5f426c7021",
+  "sha": "4d986a7fbf02e9993d7c8e0ede12f2bf961ca048",
+  "dirty": true,
+  "result": "PASS_F1002_CONTROLLED",
+  "sourceDigest": "797dabe8ee8bc7665a2675d44f006b19a2d8c944f36ced54205b7ba4f3952db9",
+  "sourceBound": true,
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "core-build",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/build.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "core-embed",
+      "command": [
+        "node",
+        "../../packages/prompt-optimizer-adapter/scripts/embed.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-01T02-26-28.681Z-b96da62c-ec0c-4640-9627-7c5f426c7021/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "core-load",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "prompt-http-worker",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:prompt"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "deployment",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check:deployment"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 118,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "F10-03 upgrade/rollback and in-flight version routing",
+    "F11 UI/A-B/asset business",
+    "learn Node22 runtime (unchanged inputs only)",
+    "clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release"
+  ],
+  "nextTask": "L2-F10-03",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09",
+    "L2-F10-01"
+  ],
+  "assertions": [
+    {
+      "task": "L2-F10-02",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1002-CORE real frozen core streams system/user optimization, iteration and test messages through request-owned ILLMService",
+        "F1002-SNAPSHOT model/template/build mismatch and implicit SDK retry configuration fail before any outbound attempt",
+        "F1002-ISOLATION concurrent requests keep buffers, snapshots, model parameters and cancellation independent",
+        "F1002-ABORT waiting for a transport that ignores AbortSignal still returns unknown without claiming provider termination",
+        "F1002-TERMINATION text, finish callbacks, EOF or malformed terminal evidence cannot independently declare success",
+        "F1002-USAGE missing, inconsistent or invalid usage remains unknown while confirmed valid output keeps conservative cost",
+        "F1002-SCHEMA completed JSON must have exactly one nonempty prompt field; truncation and variable loss are separate failures",
+        "F1002-VARIABLE input size, variable grammar, missing test values and empty test content reject before transport",
+        "F1002-REPAIR adapter structure repair uses explicit new-attempt messages and refuses test repair or hidden model switching",
+        "F1002-CANCEL-PROOF provider cancellation confirmation is distinct from a local abort and carries request/operation evidence",
+        "F1002-HTTP streaming adapter uses one credential-scoped fetch, bounded SSE and no automatic HTTP or SDK retry",
+        "F1002-EMBED fixed core wrapper matches original artifact and exposes no external provider SDK or mutable version files at runtime",
+        "F1002-ADMISSION only the implemented request bridge is admitted after source-bound F10-01 and no Gate or package is promoted",
+        "F1002-PRICING detailed or unsupported billing usage is retained and cannot silently become an exact zero or base-rate bill",
+        "F1002-PRODUCTION actual real entrypoint requires explicit profile and credential configuration before any database or provider connection",
+        "F1002-DURABLE actual core optimization and iteration save validated output and provider usage in the shared authoritative transaction",
+        "F1002-DURABLE-REPAIR malformed completed structure creates a second dispatch with its own attempt and links the original digest",
+        "F1002-RETRY-SHARED safe transport recovery then bad structure cannot gain a third attempt or independent format-repair allowance",
+        "F1002-RETRY-REVERSE structure repair then a recoverable failure exhausts the same budget and remains uncertain with held seat/cost",
+        "F1002-NONACCEPTANCE confirmed temporary rejection resumes the same dispatch once and records both actual attempts",
+        "F1002-UNKNOWN missing terminal proof stops without retry, releases parent success and retains provider execution and maximum cost",
+        "F1002-LATE-USAGE missing usage never becomes zero and a later idempotent receipt settles cost without another success",
+        "F1002-NO-REPAIR truncation, empty output and dropped variables fail once without structure repair",
+        "F1002-CANCELED late complete output settles cost/end evidence but cannot overwrite canceled parent or save success",
+        "F1002-REVOKED authorization changes before save reject delivery but preserve verified provider cost and end evidence",
+        "F1002-DEADLINE real adapter obeys the original fake-clock deadline before repair and does not reset it",
+        "F1002-PREFLIGHT invalid input, foreign operation, version mismatch and exhausted repair budget cannot silently dispatch",
+        "F1002-REPAIR-GUARDS repair rechecks the budget and permissions before any second actual send",
+        "F1002-WORKER fixed-profile worker polls durable work and refuses other snapshots without claiming them",
+        "F1002-PROVIDER-CONFLICT one provider operation cannot be attributed to two logical dispatches or deliver the second result"
+      ],
+      "verificationId": "b96da62c-ec0c-4640-9627-7c5f426c7021"
+    }
+  ],
+  "coreBuild": {
+    "result": "PASS_FIXED_BUILD_REPRODUCED",
+    "version": 1,
+    "buildId": "po-01170aaa4bde-c0e3934b3cea",
+    "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+    "coreTree": "8e6ec15e9f6fa15ce879440f327aba42489e76f9",
+    "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+    "patches": [
+      {
+        "file": "patches/0001-core-only-workspace.patch",
+        "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+        "purpose": "Limit build workspace to core; preserve upstream lock"
+      },
+      {
+        "file": "patches/0002-server-entry.patch",
+        "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+        "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+      }
+    ],
+    "node": "24.22.1",
+    "pnpm": "10.6.1",
+    "recipeSha256": "a630cbf68aa4d7921265ab4a07757b94d21c9cb3c364db945d84404429d08cc2",
+    "tsup": "8.5.1",
+    "esbuild": "0.28.1",
+    "scope": "SERVER_PROMPT_TEMPLATE_CORE_ONLY; ILLMService bridge NOT_IMPLEMENTED_F10_02",
+    "artifact": "core.cjs.gz",
+    "artifactSha256": "257443ef26ebd693bb5d4fdeb6768a52cb83d91122b14c5dec63c3369d94ff0d",
+    "contentSha256": "b25229077dc6ccd95b82df7e25291992218802a19b54dc7a249055aa6d8ffd02",
+    "typesSha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb",
+    "exports": [
+      "ALL_TEMPLATES",
+      "MemoryStorageProvider",
+      "PromptService",
+      "TemplateLanguageService",
+      "TemplateManager",
+      "TemplateProcessor",
+      "createPromptService"
+    ],
+    "bundledDependencies": [
+      {
+        "name": "mustache",
+        "version": "4.2.0",
+        "license": "MIT"
+      },
+      {
+        "name": "zod",
+        "version": "4.6.7",
+        "license": "MIT"
+      }
+    ],
+    "noticesSha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7",
+    "runtimeDependencies": "self-contained; Node builtins only",
+    "externalPublication": false,
+    "outputDigests": [
+      {
+        "file": "chunk-KBD2GFUL.js",
+        "sha256": "26e4a2178710ade3167ed62b8f27123e4537054e2b12ba9ef295c26d19391b57"
+      },
+      {
+        "file": "index.cjs",
+        "sha256": "f1ebdbba5968b1d29b26011610e33fd42b4a4e03600306757e86644aaac341ae"
+      },
+      {
+        "file": "index.d.cts",
+        "sha256": "8d405fc1d19678382521ea7f24867bae60eaee14284c41f2dd7c21c325532f16"
+      },
+      {
+        "file": "index.d.ts",
+        "sha256": "8d405fc1d19678382521ea7f24867bae60eaee14284c41f2dd7c21c325532f16"
+      },
+      {
+        "file": "index.js",
+        "sha256": "59dc4dc3d3c4045f902ff53a9c325e05a94a5dcffe6f0081645ff469defd18c8"
+      },
+      {
+        "file": "registry-HDQ6OLTX.js",
+        "sha256": "a2a0e74595b4424ef37bcd82d981bc0f6683e717b3727770b67fb49d99f6408e"
+      },
+      {
+        "file": "server.cjs",
+        "sha256": "6b346af656bfe6cf43d4fca00ef4fa6e7a43cce84604be258d5719b4104d8580"
+      },
+      {
+        "file": "server.d.cts",
+        "sha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb"
+      },
+      {
+        "file": "server.d.ts",
+        "sha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb"
+      },
+      {
+        "file": "server.js",
+        "sha256": "612a5600d026933d79a3bae4765900ab6ed37e449120793fc0f6f8b31befb455"
+      }
+    ],
+    "networkCalls": 0,
+    "credentialsInherited": false,
+    "modelCalls": 0,
+    "realCloudCalls": 0,
+    "gate": "NOT_RUN"
+  },
+  "packageComplete": false
+}

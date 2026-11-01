@@ -1,0 +1,30 @@
+{
+  "scope": "Primary installed upstream SDK type definitions consulted for wire schema only; runtime transport imports no SDK",
+  "sdkVersion": "6.49.0",
+  "files": [
+    {
+      "file": "package.json",
+      "sha256": "3e84370c189c41e745700f55aa5535e38f6437a48d539d0e9ce02d0554863d9f"
+    },
+    {
+      "file": "resources/chat/completions/completions.d.ts",
+      "sha256": "02a1db9721772b290ec266454403eea9b1a7dfaff10b314280087dca7949cfb6"
+    },
+    {
+      "file": "resources/completions.d.ts",
+      "sha256": "732cba456a56563c5e2ba9fd641f8950257a500b5e1170bbd84002757d80414f"
+    },
+    {
+      "file": "client.mjs",
+      "sha256": "9d4d9dea8292ecb184279344845826997474326dd4e0956cc2ec1a7d547b1877"
+    }
+  ],
+  "supported": [
+    "Chat Completions SSE; one text choice; max_completion_tokens; include_usage; explicit finish_reason; x-request-id and operation id; DONE sentinel"
+  ],
+  "notClaimed": [
+    "Real provider compatibility",
+    "Accurate pricing for cache/audio/reasoning/unknown billing details",
+    "Safe idempotency of the default HTTP transport"
+  ]
+}
