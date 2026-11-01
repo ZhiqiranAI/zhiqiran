@@ -1,3 +1,4 @@
+import { createPersonalGoals } from "./personal-goals.server";
 import { createPrerequisites } from "./prerequisites.server";
 import { createStudy } from "./study.server";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
@@ -76,6 +77,7 @@ export function createRuntime(
   );
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
+  const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
   const prerequisites = createPrerequisites(database);
   const packageWorker = createPackageWorker(database, objects);
@@ -135,6 +137,11 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
       summary: await workspaceSummary(db, principal),
       entries: [
+        {
+          title: "个人目标与原始基线",
+          state: "本人填写目标、可用时间和原始记录；无需课程授权",
+          href: "/workspace/goals",
+        },
         {
           title: "本人数据与问题处理",
           state: "导出、删除、恢复及问题状态",
@@ -358,6 +365,14 @@ export function createRuntime(
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
+  async function personalGoals(request: Request) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await goals.index(p)),
+      csrfToken: csrfToken(p.sessionId, config),
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -369,6 +384,70 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      const goalRoute =
+        /^\/api\/personal\/goals(?:\/([a-zA-Z0-9._-]{1,128}))?$/.exec(path);
+      if (goalRoute) {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const url = new URL(request.url),
+          goalId = goalRoute[1];
+        if (request.method === "GET") {
+          if ([...url.searchParams.keys()].some((k) => k !== "before"))
+            throw new DataError("INVALID_GOAL");
+          const cursor = url.searchParams.get("before");
+          if (goalId && cursor !== null && !/^[1-9][0-9]{0,15}$/.test(cursor))
+            throw new DataError("INVALID_GOAL");
+          return json(
+            goalId
+              ? await goals.detail(
+                  p,
+                  goalId,
+                  cursor === null ? null : Number(cursor),
+                )
+              : await goals.index(p, cursor),
+          );
+        }
+        if (!goalId && request.method === "POST") {
+          if (url.search) throw new DataError("INVALID_GOAL");
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            p.sessionId,
+            config,
+          );
+          if (
+            !request.headers.get("content-type")?.startsWith("application/json")
+          )
+            throw new DataError("INVALID_GOAL");
+          const reader = request.body?.getReader();
+          if (!reader) throw new DataError("INVALID_GOAL");
+          const chunks: Uint8Array[] = [];
+          let size = 0;
+          for (;;) {
+            const x = await reader.read();
+            if (x.done) break;
+            size += x.value.length;
+            if (size > 65536) {
+              await reader.cancel();
+              throw new DataError("INVALID_GOAL");
+            }
+            chunks.push(x.value);
+          }
+          let input: unknown;
+          try {
+            input = JSON.parse(
+              new TextDecoder("utf-8", { fatal: true }).decode(
+                Buffer.concat(chunks),
+              ),
+            );
+          } catch {
+            throw new DataError("INVALID_GOAL");
+          }
+          return json(await goals.command(p, input));
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
+
       const prerequisiteRoute =
         /^\/api\/(manage|learner)\/courses\/([a-zA-Z0-9._-]{1,128})\/prerequisites(?:\/tasks\/([a-zA-Z0-9._-]{1,128}))?$/.exec(
           path,
@@ -1142,6 +1221,7 @@ export function createRuntime(
                   : error.code === "COURSE_NOT_FOUND"
                     ? 404
                     : [
+                          "INVALID_GOAL",
                           "INVALID_STUDY",
                           "INVALID_PREREQUISITE",
                           "INVALID_SELF",
@@ -1202,6 +1282,7 @@ export function createRuntime(
   return {
     api: withServerTiming(api),
     selfCourses,
+    personalGoals,
     studyManagement,
     prerequisiteManagement,
     account,

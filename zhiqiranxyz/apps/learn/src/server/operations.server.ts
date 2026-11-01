@@ -1,3 +1,4 @@
+import type { GoalExport } from "../../../../packages/core/src/courses/personal-goals";
 import { randomUUID } from "node:crypto";
 import type { Principal } from "./auth.server";
 import { DataError, type LearnDatabase } from "./platform/database.server";
@@ -22,6 +23,7 @@ export type AccountData = {
   goals: { id: string; objective: string; revision: number }[];
   tickets: Ticket[];
   failures: { requestId: string; code: string; status: number }[];
+  personalGoalPlans?: GoalExport;
   prerequisiteReceipts?: {
     id: string;
     enrollmentId: string;
@@ -62,11 +64,16 @@ export async function accountData(
       )
     ).rows[0].data;
     if (exporting)
-      data.prerequisiteReceipts = (
-        await c.query<{
-          data: NonNullable<AccountData["prerequisiteReceipts"]>;
-        }>("SELECT public.learn_prerequisite_account_data()data")
+      data.personalGoalPlans = (
+        await c.query<{ data: NonNullable<AccountData["personalGoalPlans"]> }>(
+          "SELECT public.learn_goal_export()data",
+        )
       ).rows[0].data;
+    data.prerequisiteReceipts = (
+      await c.query<{
+        data: NonNullable<AccountData["prerequisiteReceipts"]>;
+      }>("SELECT public.learn_prerequisite_account_data()data")
+    ).rows[0].data;
     return data;
   });
 }

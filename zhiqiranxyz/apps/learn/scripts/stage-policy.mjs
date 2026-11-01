@@ -12,6 +12,44 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F02-01": {
+      files: [
+        "tests/personal-goals.test.ts",
+        "tests/ui/personal-goals.test.tsx",
+      ],
+      assertions: [
+        "L20201-MINIMAL",
+        "L20201-PROGRESSIVE",
+        "L20201-ORIGINAL",
+        "L20201-UNABLE",
+        "L20201-MANUAL",
+        "L20201-BOUNDS",
+        "L20201-OWNER",
+        "L20201-ASSOCIATION",
+        "L20201-CAS",
+        "L20201-IDEMPOTENCY",
+        "L20201-LEGACY",
+        "L20201-PAGES",
+        "L20201-EXPORT",
+        "L20201-PRIVACY",
+        "L20201-ERASURE",
+        "L20201-RECOVERY",
+        "L20201-SQL",
+        "L20201-HTTP",
+        "L20201-PERSIST",
+        "L20201-FORWARD",
+        "L20201-RUNNER",
+        "L20201-UI-MINIMAL",
+        "L20201-UI-ORIGINAL",
+        "L20201-UI-UNKNOWN",
+        "L20201-UI-CONFLICT",
+        "L20201-UI-OWNER",
+      ],
+      releaseScope:
+        "L2-manual-personal-goals-time-and-original-baseline-only-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F01-03": {
       files: ["tests/prerequisites.test.ts", "tests/ui/prerequisites.test.tsx"],
       assertions: [

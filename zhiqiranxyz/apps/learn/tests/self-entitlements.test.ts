@@ -549,7 +549,7 @@ it("L20101-RUNNER entitlement subtask and completed F01 stay F-only; account pro
   expect(policy.selectSuite("F", "L2-F01-01").assertions).toContain(
     "L20101-CLAIM",
   );
-  for (const task of ["L2-F02-01"])
+  for (const task of ["L2-F02-02"])
     expect(() => policy.selectSuite("F", task)).toThrow(
       "MISSING_STAGE_ASSERTIONS",
     );

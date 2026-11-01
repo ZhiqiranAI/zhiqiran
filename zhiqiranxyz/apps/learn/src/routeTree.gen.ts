@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceTeachingRouteImport } from './routes/workspace_.teaching'
+import { Route as WorkspaceGoalsRouteImport } from './routes/workspace_.goals'
 import { Route as WorkspaceCoursesRouteImport } from './routes/workspace_.courses'
 import { Route as WorkspaceClassesRouteImport } from './routes/workspace_.classes'
 import { Route as WorkspaceAccountRouteImport } from './routes/workspace_.account'
@@ -33,6 +34,7 @@ import { Route as ApiTeacherPackagesRouteImport } from './routes/api.teacher.pac
 import { Route as ApiTeacherClassesRouteImport } from './routes/api.teacher.classes'
 import { Route as ApiSelfCoursesRouteImport } from './routes/api.self.courses'
 import { Route as ApiSelfClaimRouteImport } from './routes/api.self.claim'
+import { Route as ApiPersonalGoalsRouteImport } from './routes/api.personal.goals'
 import { Route as ApiManageOperationsRouteImport } from './routes/api.manage.operations'
 import { Route as ApiManageEnrollmentsRouteImport } from './routes/api.manage.enrollments'
 import { Route as ApiManageCoursesRouteImport } from './routes/api.manage.courses'
@@ -48,6 +50,7 @@ import { Route as ManageCoursesSubjectIdPrerequisitesRouteImport } from './route
 import { Route as ManageCoursesSubjectIdFileReviewsRouteImport } from './routes/manage.courses_.$subjectId.file-reviews'
 import { Route as ApiTeacherPackagesJobIdRouteImport } from './routes/api.teacher.packages.$jobId'
 import { Route as ApiTeacherCoursesSubjectIdRouteImport } from './routes/api.teacher.courses.$subjectId'
+import { Route as ApiPersonalGoalsGoalIdRouteImport } from './routes/api.personal.goals.$goalId'
 import { Route as ApiManageCoursesSubjectIdRouteImport } from './routes/api.manage.courses.$subjectId'
 import { Route as ApiLearnerPackagesJobIdRouteImport } from './routes/api.learner.packages.$jobId'
 import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
@@ -88,6 +91,11 @@ const IndexRoute = IndexRouteImport.update({
 const WorkspaceTeachingRoute = WorkspaceTeachingRouteImport.update({
   id: '/workspace_/teaching',
   path: '/workspace/teaching',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkspaceGoalsRoute = WorkspaceGoalsRouteImport.update({
+  id: '/workspace_/goals',
+  path: '/workspace/goals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceCoursesRoute = WorkspaceCoursesRouteImport.update({
@@ -195,6 +203,11 @@ const ApiSelfClaimRoute = ApiSelfClaimRouteImport.update({
   path: '/api/self/claim',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPersonalGoalsRoute = ApiPersonalGoalsRouteImport.update({
+  id: '/api/personal/goals',
+  path: '/api/personal/goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiManageOperationsRoute = ApiManageOperationsRouteImport.update({
   id: '/api/manage/operations',
   path: '/api/manage/operations',
@@ -274,6 +287,11 @@ const ApiTeacherCoursesSubjectIdRoute =
     path: '/api/teacher/courses/$subjectId',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPersonalGoalsGoalIdRoute = ApiPersonalGoalsGoalIdRouteImport.update({
+  id: '/$goalId',
+  path: '/$goalId',
+  getParentRoute: () => ApiPersonalGoalsRoute,
+} as any)
 const ApiManageCoursesSubjectIdRoute =
   ApiManageCoursesSubjectIdRouteImport.update({
     id: '/$subjectId',
@@ -446,6 +464,7 @@ export interface FileRoutesByFullPath {
   '/workspace/account': typeof WorkspaceAccountRoute
   '/workspace/classes': typeof WorkspaceClassesRoute
   '/workspace/courses': typeof WorkspaceCoursesRoute
+  '/workspace/goals': typeof WorkspaceGoalsRoute
   '/workspace/teaching': typeof WorkspaceTeachingRoute
   '/api/account/export': typeof ApiAccountExportRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
@@ -457,6 +476,7 @@ export interface FileRoutesByFullPath {
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
   '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/personal/goals': typeof ApiPersonalGoalsRouteWithChildren
   '/api/self/claim': typeof ApiSelfClaimRoute
   '/api/self/courses': typeof ApiSelfCoursesRoute
   '/api/teacher/classes': typeof ApiTeacherClassesRouteWithChildren
@@ -468,6 +488,7 @@ export interface FileRoutesByFullPath {
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRouteWithChildren
   '/api/learner/packages/$jobId': typeof ApiLearnerPackagesJobIdRouteWithChildren
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
+  '/api/personal/goals/$goalId': typeof ApiPersonalGoalsGoalIdRoute
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
   '/api/teacher/packages/$jobId': typeof ApiTeacherPackagesJobIdRouteWithChildren
   '/manage/courses/$subjectId/file-reviews': typeof ManageCoursesSubjectIdFileReviewsRoute
@@ -513,6 +534,7 @@ export interface FileRoutesByTo {
   '/workspace/account': typeof WorkspaceAccountRoute
   '/workspace/classes': typeof WorkspaceClassesRoute
   '/workspace/courses': typeof WorkspaceCoursesRoute
+  '/workspace/goals': typeof WorkspaceGoalsRoute
   '/workspace/teaching': typeof WorkspaceTeachingRoute
   '/api/account/export': typeof ApiAccountExportRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
@@ -524,6 +546,7 @@ export interface FileRoutesByTo {
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
   '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/personal/goals': typeof ApiPersonalGoalsRouteWithChildren
   '/api/self/claim': typeof ApiSelfClaimRoute
   '/api/self/courses': typeof ApiSelfCoursesRoute
   '/api/teacher/classes': typeof ApiTeacherClassesRouteWithChildren
@@ -535,6 +558,7 @@ export interface FileRoutesByTo {
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRouteWithChildren
   '/api/learner/packages/$jobId': typeof ApiLearnerPackagesJobIdRouteWithChildren
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
+  '/api/personal/goals/$goalId': typeof ApiPersonalGoalsGoalIdRoute
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
   '/api/teacher/packages/$jobId': typeof ApiTeacherPackagesJobIdRouteWithChildren
   '/manage/courses/$subjectId/file-reviews': typeof ManageCoursesSubjectIdFileReviewsRoute
@@ -581,6 +605,7 @@ export interface FileRoutesById {
   '/workspace_/account': typeof WorkspaceAccountRoute
   '/workspace_/classes': typeof WorkspaceClassesRoute
   '/workspace_/courses': typeof WorkspaceCoursesRoute
+  '/workspace_/goals': typeof WorkspaceGoalsRoute
   '/workspace_/teaching': typeof WorkspaceTeachingRoute
   '/api/account/export': typeof ApiAccountExportRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
@@ -592,6 +617,7 @@ export interface FileRoutesById {
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
   '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/personal/goals': typeof ApiPersonalGoalsRouteWithChildren
   '/api/self/claim': typeof ApiSelfClaimRoute
   '/api/self/courses': typeof ApiSelfCoursesRoute
   '/api/teacher/classes': typeof ApiTeacherClassesRouteWithChildren
@@ -603,6 +629,7 @@ export interface FileRoutesById {
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRouteWithChildren
   '/api/learner/packages/$jobId': typeof ApiLearnerPackagesJobIdRouteWithChildren
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
+  '/api/personal/goals/$goalId': typeof ApiPersonalGoalsGoalIdRoute
   '/api/teacher/courses/$subjectId': typeof ApiTeacherCoursesSubjectIdRoute
   '/api/teacher/packages/$jobId': typeof ApiTeacherPackagesJobIdRouteWithChildren
   '/manage/courses_/$subjectId/file-reviews': typeof ManageCoursesSubjectIdFileReviewsRoute
@@ -650,6 +677,7 @@ export interface FileRouteTypes {
     | '/workspace/account'
     | '/workspace/classes'
     | '/workspace/courses'
+    | '/workspace/goals'
     | '/workspace/teaching'
     | '/api/account/export'
     | '/api/auth/logout'
@@ -661,6 +689,7 @@ export interface FileRouteTypes {
     | '/api/manage/courses'
     | '/api/manage/enrollments'
     | '/api/manage/operations'
+    | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
     | '/api/teacher/classes'
@@ -672,6 +701,7 @@ export interface FileRouteTypes {
     | '/api/learner/courses/$subjectId'
     | '/api/learner/packages/$jobId'
     | '/api/manage/courses/$subjectId'
+    | '/api/personal/goals/$goalId'
     | '/api/teacher/courses/$subjectId'
     | '/api/teacher/packages/$jobId'
     | '/manage/courses/$subjectId/file-reviews'
@@ -717,6 +747,7 @@ export interface FileRouteTypes {
     | '/workspace/account'
     | '/workspace/classes'
     | '/workspace/courses'
+    | '/workspace/goals'
     | '/workspace/teaching'
     | '/api/account/export'
     | '/api/auth/logout'
@@ -728,6 +759,7 @@ export interface FileRouteTypes {
     | '/api/manage/courses'
     | '/api/manage/enrollments'
     | '/api/manage/operations'
+    | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
     | '/api/teacher/classes'
@@ -739,6 +771,7 @@ export interface FileRouteTypes {
     | '/api/learner/courses/$subjectId'
     | '/api/learner/packages/$jobId'
     | '/api/manage/courses/$subjectId'
+    | '/api/personal/goals/$goalId'
     | '/api/teacher/courses/$subjectId'
     | '/api/teacher/packages/$jobId'
     | '/manage/courses/$subjectId/file-reviews'
@@ -784,6 +817,7 @@ export interface FileRouteTypes {
     | '/workspace_/account'
     | '/workspace_/classes'
     | '/workspace_/courses'
+    | '/workspace_/goals'
     | '/workspace_/teaching'
     | '/api/account/export'
     | '/api/auth/logout'
@@ -795,6 +829,7 @@ export interface FileRouteTypes {
     | '/api/manage/courses'
     | '/api/manage/enrollments'
     | '/api/manage/operations'
+    | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
     | '/api/teacher/classes'
@@ -806,6 +841,7 @@ export interface FileRouteTypes {
     | '/api/learner/courses/$subjectId'
     | '/api/learner/packages/$jobId'
     | '/api/manage/courses/$subjectId'
+    | '/api/personal/goals/$goalId'
     | '/api/teacher/courses/$subjectId'
     | '/api/teacher/packages/$jobId'
     | '/manage/courses_/$subjectId/file-reviews'
@@ -852,6 +888,7 @@ export interface RootRouteChildren {
   WorkspaceAccountRoute: typeof WorkspaceAccountRoute
   WorkspaceClassesRoute: typeof WorkspaceClassesRoute
   WorkspaceCoursesRoute: typeof WorkspaceCoursesRoute
+  WorkspaceGoalsRoute: typeof WorkspaceGoalsRoute
   WorkspaceTeachingRoute: typeof WorkspaceTeachingRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
   ApiAuthSessionRoute: typeof ApiAuthSessionRoute
@@ -862,6 +899,7 @@ export interface RootRouteChildren {
   ApiManageCoursesRoute: typeof ApiManageCoursesRouteWithChildren
   ApiManageEnrollmentsRoute: typeof ApiManageEnrollmentsRoute
   ApiManageOperationsRoute: typeof ApiManageOperationsRoute
+  ApiPersonalGoalsRoute: typeof ApiPersonalGoalsRouteWithChildren
   ApiSelfClaimRoute: typeof ApiSelfClaimRoute
   ApiSelfCoursesRoute: typeof ApiSelfCoursesRoute
   ApiTeacherClassesRoute: typeof ApiTeacherClassesRouteWithChildren
@@ -904,6 +942,13 @@ declare module '@tanstack/react-router' {
       path: '/workspace/teaching'
       fullPath: '/workspace/teaching'
       preLoaderRoute: typeof WorkspaceTeachingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workspace_/goals': {
+      id: '/workspace_/goals'
+      path: '/workspace/goals'
+      fullPath: '/workspace/goals'
+      preLoaderRoute: typeof WorkspaceGoalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace_/courses': {
@@ -1053,6 +1098,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSelfClaimRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/personal/goals': {
+      id: '/api/personal/goals'
+      path: '/api/personal/goals'
+      fullPath: '/api/personal/goals'
+      preLoaderRoute: typeof ApiPersonalGoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/manage/operations': {
       id: '/api/manage/operations'
       path: '/api/manage/operations'
@@ -1157,6 +1209,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/teacher/courses/$subjectId'
       preLoaderRoute: typeof ApiTeacherCoursesSubjectIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/personal/goals/$goalId': {
+      id: '/api/personal/goals/$goalId'
+      path: '/$goalId'
+      fullPath: '/api/personal/goals/$goalId'
+      preLoaderRoute: typeof ApiPersonalGoalsGoalIdRouteImport
+      parentRoute: typeof ApiPersonalGoalsRoute
     }
     '/api/manage/courses/$subjectId': {
       id: '/api/manage/courses/$subjectId'
@@ -1446,6 +1505,17 @@ const ApiManageCoursesRouteChildren: ApiManageCoursesRouteChildren = {
 const ApiManageCoursesRouteWithChildren =
   ApiManageCoursesRoute._addFileChildren(ApiManageCoursesRouteChildren)
 
+interface ApiPersonalGoalsRouteChildren {
+  ApiPersonalGoalsGoalIdRoute: typeof ApiPersonalGoalsGoalIdRoute
+}
+
+const ApiPersonalGoalsRouteChildren: ApiPersonalGoalsRouteChildren = {
+  ApiPersonalGoalsGoalIdRoute: ApiPersonalGoalsGoalIdRoute,
+}
+
+const ApiPersonalGoalsRouteWithChildren =
+  ApiPersonalGoalsRoute._addFileChildren(ApiPersonalGoalsRouteChildren)
+
 interface ApiTeacherClassesRouteChildren {
   ApiTeacherClassesClassIdClassroomRoute: typeof ApiTeacherClassesClassIdClassroomRoute
 }
@@ -1551,6 +1621,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkspaceAccountRoute: WorkspaceAccountRoute,
   WorkspaceClassesRoute: WorkspaceClassesRoute,
   WorkspaceCoursesRoute: WorkspaceCoursesRoute,
+  WorkspaceGoalsRoute: WorkspaceGoalsRoute,
   WorkspaceTeachingRoute: WorkspaceTeachingRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthSessionRoute: ApiAuthSessionRoute,
@@ -1561,6 +1632,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiManageCoursesRoute: ApiManageCoursesRouteWithChildren,
   ApiManageEnrollmentsRoute: ApiManageEnrollmentsRoute,
   ApiManageOperationsRoute: ApiManageOperationsRoute,
+  ApiPersonalGoalsRoute: ApiPersonalGoalsRouteWithChildren,
   ApiSelfClaimRoute: ApiSelfClaimRoute,
   ApiSelfCoursesRoute: ApiSelfCoursesRoute,
   ApiTeacherClassesRoute: ApiTeacherClassesRouteWithChildren,

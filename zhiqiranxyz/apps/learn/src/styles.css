@@ -237,3 +237,34 @@ footer {
 .lesson-study {
   overflow-wrap: anywhere;
 }
+
+.personal-goals label {
+  display: block;
+  margin-block: 1rem;
+}
+.personal-goals textarea {
+  display: block;
+  width: 100%;
+  min-height: 5rem;
+  box-sizing: border-box;
+}
+.personal-goals input[type="number"],
+.personal-goals select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.personal-goals pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.personal-goals fieldset {
+  min-width: 0;
+  margin-block: 1rem;
+}
+.personal-goals button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.personal-goals input[type="checkbox"] {
+  width: auto;
+}
