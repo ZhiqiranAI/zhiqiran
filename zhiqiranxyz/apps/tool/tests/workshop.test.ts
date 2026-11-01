@@ -44,6 +44,7 @@ beforeAll(async () => {
     "../db/forward/001-tool-runtime.sql",
     "../db/forward/002-control-lifecycle.sql",
     "../db/forward/003-engine-history.sql",
+    "../db/forward/004-prompt-comparisons.sql",
   ])
     await pg.exec(readFileSync(new URL(f, import.meta.url), "utf8"));
   driver = {
@@ -255,7 +256,7 @@ it("F1101-DURABLE both system and user flows execute actual core and keep succes
     await execute(run.id);
     const read = await store.workshop.read("u1", run.id);
     expect(read.run.state).toBe("succeeded");
-    expect(read.input.mode).toBe(mode);
+    expect(read.input).toMatchObject({ mode });
     expect(read.run.steps[0].output).toEqual({ text: "受控改写" });
     expect(await store.execution.inspect(run.id)).toMatchObject({
       success_charged: true,
@@ -350,7 +351,7 @@ it("F1101-CANCEL-EMPTY cancellation and empty provider output never deliver a co
   const read = await store.workshop.read("u1", b.id);
   expect(read.run.state).toBe("failed");
   expect(read.run.result).toBeNull();
-  expect(read.input.prompt).toBe("原始任务");
+  expect(read.input).toMatchObject({ prompt: "原始任务" });
   expect((await store.execution.inspect(b.id)).success_charged).toBe(false);
 });
 it("F1101-REPAIR-BUDGET a large repair context is rejected before a second physical attempt and never resets the parent deadline", async () => {
@@ -495,11 +496,11 @@ it("F1101-READ-AUTH resume reads check current owner tool and lifecycle without 
     code: "HISTORICAL_OUTPUT_DIGEST_MISMATCH",
   });
 });
-it("F1101-RUNNER only the implemented workshop slice is admitted after source-bound full F10 and no Gate or full F11 promotion is implied", async () => {
+it("F1101-RUNNER optimization remains admitted after source-bound full F10 while unfinished full F11 and assets stay closed", async () => {
   const { parseArguments, assertPrerequisites, selectedSubtasks } =
     await import(new URL("../scripts/stage-policy.mjs", import.meta.url).href);
   expect(parseArguments(["F", "--task", "L2-F11-01"]).mode).toBe("fixture");
-  for (const task of ["L2-F11", "L2-F11-02", "L2-F11-03"])
+  for (const task of ["L2-F11", "L2-F11-03", "L2-F11-04"])
     expect(() => parseArguments(["F", "--task", task])).toThrow();
   expect(selectedSubtasks("L2-F11-01")).toEqual(["L2-F11-01"]);
   const registry = JSON.parse(

@@ -23,6 +23,11 @@ export function textChange(before: string, after: string) {
 }
 export const workshopError = (code: string) =>
   ({
+    INVALID_COMPARISON_INPUT:
+      "请检查测试输入、变量和来源运行。测试输入须显式填写或留空。",
+    COMPARISON_CASE_REQUIRED: "助手指令模式需要非空测试输入。",
+    EMPTY_EXPANDED_PROMPT: "变量展开后的被测提示词不能为空。",
+    COMPARISON_PROFILE_NOT_CONFIGURED: "当前固定模型配置尚未开放同条件试跑。",
     MODEL_CONTEXT_LIMIT:
       "展开后的完整消息与输出预留超过模型上下文限制，请缩短正文、变量值或迭代要求。",
     MODEL_CONTEXT_NOT_CONFIGURED: "模型上下文尚未配置，请联系管理员。",

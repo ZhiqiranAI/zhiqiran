@@ -260,7 +260,7 @@ try {
     "active cancellation uses persistent API and preserves conservative unknown provider cost/seat",
   );
   await expect(
-    page.getByRole("button", { name: "A/B同条件试跑 · 待接入" }),
+    page.getByRole("button", { name: "A/B同条件试跑" }),
   ).toBeDisabled();
   await expect(
     page.getByRole("button", { name: "保存为私有提示词 · 待接入" }),

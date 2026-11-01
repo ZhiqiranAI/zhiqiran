@@ -96,6 +96,7 @@ beforeAll(async () => {
     "../db/forward/001-tool-runtime.sql",
     "../db/forward/002-control-lifecycle.sql",
     "../db/forward/003-engine-history.sql",
+    "../db/forward/004-prompt-comparisons.sql",
   ])
     await pg.exec(await readFile(new URL(u, import.meta.url), "utf8"));
   driver = {

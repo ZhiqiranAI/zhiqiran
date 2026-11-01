@@ -1,4 +1,16 @@
 import {
+  comparisonAssemblyVersion,
+  type CompareInput,
+  type ComparisonView,
+} from "../../../../packages/prompt-optimizer-adapter/src/comparison-contract";
+import {
+  assembleComparison,
+  assertComparisonSpec,
+  comparisonRecord,
+  validateCompareInput,
+  type ComparisonSpec,
+} from "../../../../packages/prompt-optimizer-adapter/src/comparison.server";
+import {
   assertWorkshopConfiguration,
   validateWorkshopInput,
 } from "./workshop.server";
@@ -111,6 +123,76 @@ export function createToolPersistence(
     const prior = await one(c, "SELECT id FROM tool_runs WHERE id=$1", [r.id]);
     if (prior) await lifecycle.live(c, r.id);
   }
+  const businessComparison = (
+    r: Pick<RequestRow, "operation" | "snapshot" | "entity_id">,
+  ) =>
+    r.entity_id === "prompt-optimizer" &&
+    r.operation === "compare" &&
+    (r.snapshot as unknown as PromptConfiguration).messageAssemblyVersion ===
+      comparisonAssemblyVersion;
+  async function comparisonSource(c: Connection, owner: string, id: string) {
+    const r = await own(c, owner, "prompt-optimizer", id),
+      node = await lifecycle.live(c, id);
+    const row = await one<{
+      input: Json;
+      read_schema: string;
+      sample: boolean;
+    }>(c, "SELECT input,read_schema,sample FROM tool_runs WHERE id=$1", [id]);
+    if (
+      !["optimize", "iterate"].includes(r.operation) ||
+      r.state !== "succeeded" ||
+      row.sample ||
+      digest({ input: row.input, operation: r.operation }) !== r.input_digest
+    )
+      fail("INVALID_COMPARISON_SOURCE", 400);
+    const view = decodeRun(
+      await runEnvelope(c, r, row),
+      owner,
+      "prompt-optimizer",
+    );
+    const input = row.input as unknown as Extract<
+      PromptInput,
+      { operation: "optimize" | "iterate" }
+    >;
+    validateInput(input);
+    const output = view.steps[0]?.output as { text?: string };
+    if (!output?.text) fail("INVALID_COMPARISON_SOURCE", 400);
+    return {
+      id,
+      revision: node.revision,
+      mode: input.mode,
+      originalPrompt: input.prompt,
+      optimizedPrompt: output.text!,
+    };
+  }
+  async function loadComparison(c: Connection, r: RequestRow) {
+    const row = await one<{
+      spec: ComparisonSpec;
+      spec_digest: string;
+      comparison: Json | null;
+      comparison_digest: string | null;
+    }>(c, "SELECT * FROM tool_prompt_comparisons WHERE run_id=$1", [r.id]);
+    if (!row) return fail("STORED_COMPARISON_INTEGRITY");
+    assertComparisonSpec(row.spec, row.spec_digest);
+    const stored = await one<{ input: Json }>(
+      c,
+      "SELECT input FROM tool_runs WHERE id=$1",
+      [r.id],
+    );
+    if (
+      digest({ input: stored.input, operation: r.operation }) !== r.input_digest
+    )
+      fail("STORED_INPUT_INTEGRITY");
+    validateCompareInput(stored.input);
+    const expected = await assembleComparison(
+      r.snapshot as unknown as PromptConfiguration,
+      stored.input,
+      await comparisonSource(c, r.owner_id, stored.input.sourceRunId),
+    );
+    if (digest(expected as unknown as Json) !== row.spec_digest)
+      fail("STORED_COMPARISON_INTEGRITY");
+    return row;
+  }
   const execution = createExecution(
     driver,
     {
@@ -189,6 +271,28 @@ export function createToolPersistence(
             [r.id, source.id, sourceNode.revision],
           );
         }
+        if (businessComparison(r)) {
+          validateCompareInput(input);
+          const spec = await assembleComparison(
+            r.snapshot as unknown as PromptConfiguration,
+            input,
+            await comparisonSource(c, r.owner_id, input.sourceRunId),
+          );
+          await c.query(
+            "INSERT INTO tool_prompt_comparisons(run_id,assembly_version,spec,spec_digest,created_at) VALUES($1,$2,$3,$4,$5)",
+            [
+              r.id,
+              spec.contract,
+              JSON.stringify(spec),
+              digest(spec as unknown as Json),
+              now(),
+            ],
+          );
+          await c.query(
+            "INSERT INTO tool_resource_dependencies VALUES($1,$2,$3)",
+            [r.id, spec.source.id, spec.source.revision],
+          );
+        }
         for (const [i, s] of (r.operation === "compare"
           ? ["A", "B"]
           : ["main"]
@@ -199,6 +303,7 @@ export function createToolPersistence(
           );
       },
       async beforeStep(c, r, step) {
+        if (businessComparison(r)) await loadComparison(c, r);
         if (r.entity_id === "prompt-optimizer")
           await assertEngineDispatch(c, r.snapshot);
         const d = await one<DefinitionRow>(
@@ -224,7 +329,30 @@ export function createToolPersistence(
         )
           fail("STEP_ORDER");
       },
-      async saveStep(c, r, d, output) {
+      async saveStep(c, r, d, output, evidence) {
+        const comparison = businessComparison(r)
+          ? await loadComparison(c, r)
+          : null;
+        if (comparison) {
+          const spec = comparison.spec,
+            proof = evidence as {
+              messagesDigest?: string;
+              modelConfigDigest?: string;
+              engineBuild?: string;
+              adapterVersion?: string;
+              messageAssemblyVersion?: string;
+            };
+          if (
+            !["A", "B"].includes(d.step) ||
+            !proof ||
+            proof.messagesDigest !== spec.messagesDigest[d.step as "A" | "B"] ||
+            proof.modelConfigDigest !== spec.conditions.modelConfigDigest ||
+            proof.engineBuild !== spec.conditions.engineBuild ||
+            proof.adapterVersion !== spec.conditions.adapterVersion ||
+            proof.messageAssemblyVersion !== spec.contract
+          )
+            fail("COMPARISON_CONDITIONS_MISMATCH");
+        }
         // This port receives server-validated output from a trusted adapter (F10/F11), never browser JSON.
         if (output === null || canonical(output) === '""') fail("EMPTY_OUTPUT");
         await c.query(
@@ -232,11 +360,30 @@ export function createToolPersistence(
           [r.id, d.step, JSON.stringify(output), digest(output), d.id],
         );
         const steps = (
-          await c.query<{ step: string; state: string; output: Json }>(
-            "SELECT step,state,output FROM tool_run_steps WHERE run_id=$1 ORDER BY ordinal",
+          await c.query<{
+            step: string;
+            state: string;
+            output: Json;
+            output_digest: string | null;
+          }>(
+            "SELECT step,state,output,output_digest FROM tool_run_steps WHERE run_id=$1 ORDER BY ordinal",
             [r.id],
           )
         ).rows;
+        if (comparison && steps.every((s) => s.state === "succeeded")) {
+          const record = comparisonRecord(r.id, comparison.spec, steps),
+            recordDigest = digest(record as unknown as Json);
+          if (comparison.comparison !== null)
+            fail("COMPARISON_ALREADY_FINALIZED");
+          await c.query(
+            "UPDATE tool_prompt_comparisons SET comparison=$2,comparison_digest=$3 WHERE run_id=$1",
+            [r.id, JSON.stringify(record), recordDigest],
+          );
+          return {
+            done: true,
+            result: { comparisonId: r.id, comparisonDigest: recordDigest },
+          };
+        }
         return {
           done: steps.every((s) => s.state === "succeeded"),
           result: steps.map((s) => ({ step: s.step, output: s.output })),
@@ -255,6 +402,20 @@ export function createToolPersistence(
     authorizeTool,
     now,
     options.externalReferencesClear,
+    async (c, id) => {
+      // Older schemas have no comparison content. Schema discovery never runs DDL.
+      if (
+        (
+          await c.query<{ name: string | null }>(
+            "SELECT to_regclass('public.tool_prompt_comparisons') name",
+          )
+        ).rows[0].name
+      )
+        await c.query(
+          "UPDATE tool_prompt_comparisons SET spec='{}',comparison=NULL,purged=true WHERE run_id=$1",
+          [id],
+        );
+    },
   );
   const management = createManagement(
     execution.transaction,
@@ -408,6 +569,18 @@ export function createToolPersistence(
           input.operation,
           input.input,
         );
+      if (
+        input.operation === "compare" &&
+        (cfg as unknown as PromptConfiguration).messageAssemblyVersion ===
+          comparisonAssemblyVersion
+      ) {
+        validateCompareInput(input.input);
+        await assembleComparison(
+          cfg as unknown as PromptConfiguration,
+          input.input,
+          await comparisonSource(c, owner, input.input.sourceRunId),
+        );
+      }
       return cfg;
     });
     return publicRun(
@@ -597,6 +770,8 @@ export function createToolPersistence(
           await assertEngineDispatch(c, cfg as unknown as Json);
           return {
             ready: true as const,
+            compareReady:
+              cfg.messageAssemblyVersion === comparisonAssemblyVersion,
             maxOutputTokens: cfg.prompt.model.maxOutputTokens,
             contextWindowTokens: cfg.prompt.model.contextWindowTokens!,
           };
@@ -605,6 +780,12 @@ export function createToolPersistence(
         }
       });
     },
+    comparisonSpec: (owner: string, id: string) =>
+      driver.transaction(async (c) => {
+        const r = await own(c, owner, "prompt-optimizer", id);
+        if (!businessComparison(r)) fail("NOT_FOUND", 404);
+        return (await loadComparison(c, r)).spec;
+      }),
     create: (
       owner: string,
       input: { operation: string; idempotencyKey: string; input: Json },
@@ -612,7 +793,10 @@ export function createToolPersistence(
     async read(owner: string, id: string) {
       return driver.transaction(async (c) => {
         const r = await own(c, owner, "prompt-optimizer", id);
-        if (!["optimize", "iterate"].includes(r.operation))
+        if (
+          !["optimize", "iterate"].includes(r.operation) &&
+          !businessComparison(r)
+        )
           fail("NOT_FOUND", 404);
         const node = await lifecycle.live(c, id);
         const row = await one<{
@@ -627,17 +811,64 @@ export function createToolPersistence(
           r.input_digest
         )
           fail("STORED_INPUT_INTEGRITY");
-        const input = row.input as unknown as Extract<
-          PromptInput,
-          { operation: "optimize" | "iterate" }
-        >;
-        validateInput(input);
+        const input = row.input as unknown as
+          | Extract<PromptInput, { operation: "optimize" | "iterate" }>
+          | CompareInput;
+        if (input.operation === "compare") validateCompareInput(input);
+        else validateInput(input);
         const view = decodeRun(
           await runEnvelope(c, r, row),
           owner,
           "prompt-optimizer",
         );
+        let comparison: ComparisonView | null = null;
+        if (businessComparison(r)) {
+          const stored = await loadComparison(c, r),
+            spec = stored.spec;
+          if (stored.comparison !== null) {
+            const rows = (
+              await c.query<{
+                step: string;
+                state: string;
+                output: Json;
+                output_digest: string | null;
+              }>(
+                "SELECT step,state,output,output_digest FROM tool_run_steps WHERE run_id=$1 ORDER BY ordinal",
+                [id],
+              )
+            ).rows;
+            const expected = comparisonRecord(r.id, spec, rows);
+            if (
+              digest(stored.comparison) !== stored.comparison_digest ||
+              digest(expected as unknown as Json) !== stored.comparison_digest
+            )
+              fail("STORED_COMPARISON_INTEGRITY");
+          }
+          if ((r.state === "succeeded") !== (stored.comparison !== null))
+            fail("STORED_COMPARISON_INTEGRITY");
+          const cfg = r.snapshot as unknown as PromptConfiguration;
+          comparison = {
+            sourceRunId: spec.source.id,
+            mode: spec.source.mode,
+            originalPrompt: spec.source.originalPrompt,
+            optimizedPrompt: spec.source.optimizedPrompt,
+            testInput: spec.testInput,
+            variables: spec.variables,
+            conditions: {
+              modelId: cfg.prompt.model.modelId,
+              temperature: cfg.prompt.model.temperature,
+              maxOutputTokens: cfg.prompt.model.maxOutputTokens,
+              engineBuild: cfg.engineBuild,
+              adapterVersion: cfg.adapterVersion,
+              messageAssemblyVersion: spec.contract,
+              messagesDigest: spec.messagesDigest,
+            },
+            completed: stored.comparison !== null,
+            recordDigest: stored.comparison_digest,
+          };
+        }
         return {
+          comparison,
           run: {
             ...publicRun(r),
             revision: node.revision,

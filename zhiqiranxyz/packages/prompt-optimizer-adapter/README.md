@@ -93,3 +93,13 @@ node zhiqiranxyz/apps/tool/scripts/run.mjs test:upgrade
 `budget.server.ts`的策略为消息role/content的UTF8字节数，加每条32和固定256的保守框架额度，再预留maxOutputTokens；它是显式准入规则，不是通用模型的精确tokenizer，也不保证任意供应商包装开销。可能提前拒绝仍能被真实模型接收的长输入。未知策略/缺配置拒绝；上线前必须在I针对批准provider/tokenizer/包装核验该上界，不能据F测试宣称真实模型上下文适配通过。超限不截断、不换模型，队列创建前拒绝；修复超限在新attempt预留前终结，不浪费第二次发送。
 
 完整工作页、API、来源绑定与受控浏览器演练见 [tool说明](../../apps/tool/README.md)。实际业务A/B组装和资产保存仍留F11-02/03；不把引擎test接口及资产契约样本称为业务闭环。
+
+## F11-02 同条件业务A/B
+
+`comparison-contract.ts`锁定 `prompt-workshop-ab-v1`、固定system和user案例分隔说明；新工作坊profile显式绑定该messageAssemblyVersion，旧 `prompt-core-stream-v1` 快照及F10引擎对照样本仍可读取/排空，但不能经工作坊入口发起新业务compare。core A/B原发布字节、Node/依赖/锁/第三方许可均不改。
+
+`comparison.server.ts`从本人已完成来源构建冻结spec：system模式只换system正文，user案例两侧原样一致且必须非空白；user模式固定system，user为各自展开正文+固定分隔说明+同一 `JSON.stringify(testInput)`，允许显式空字符串。调用必须含testInput，不能省略或自动生成。两个被测展开正文均非空、变量集合一致且缺值拒绝。变量单次字面替换，值中的 `{{...}}`、`$&`、换行和尖括号不递归求值；先计算展开字节上界以拒绝放大，再创建正文，完整消息仍按F11-01保守上下文/输出预留检查。
+
+引擎内部 `literalMessages:true` 只在该组装版本与必配上下文下接收已组装消息，仍调用真实core的testPromptStream，但不再做第二次变量替换，也不应用优化JSON包装或格式修复。两侧的实际消息经真实core预检逐字比较，并冻结messagesDigest；每份完成证据需匹配对应消息、模型配置、引擎/适配器和组装版本，才能保存该步。模型、采样参数和输出上限来自同一快照，当前模型契约不支持seed，未假称供应商支持。
+
+父run顺序A→B，正常2次发送，共用开始执行后的120秒与最多一次追加机会。已确认未受理，或经过显式证明安全幂等的传输恢复才可追加；沿用该步dispatch/provider key、新attempt，父运行最多3次尝试。实际HTTP传输仍safeIdempotency=false；compare没有格式修复或“语义不满意”重试。A成功后永不在原run重发，B失败/未知保留A及实际费用，完整比较成功次数不结算。只有两份有效回答及比较记录原子保存才结算1次成功，回答优劣为NOT_ASSESSED，真实质量留I。

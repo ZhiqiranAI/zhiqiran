@@ -63,7 +63,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   window.history.replaceState(null, "", "/");
 });
-it("F1101-UI-STEPS original four step workflow exposes deferred AB and assets and keeps advanced settings collapsed", () => {
+it("F1101-UI-STEPS original four step workflow gates AB on a compatible profile and completed source while assets stay deferred", () => {
   render(
     <PromptWorkshop
       capability={{ ready: false }}
@@ -73,9 +73,7 @@ it("F1101-UI-STEPS original four step workflow exposes deferred AB and assets an
   );
   expect(screen.getByText("描述任务")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "生成改写" })).toBeDisabled();
-  expect(
-    screen.getByRole("button", { name: "A/B同条件试跑 · 待接入" }),
-  ).toBeDisabled();
+  expect(screen.getByRole("button", { name: "A/B同条件试跑" })).toBeDisabled();
   expect(
     screen.getByRole("button", { name: "保存为私有提示词 · 待接入" }),
   ).toBeDisabled();

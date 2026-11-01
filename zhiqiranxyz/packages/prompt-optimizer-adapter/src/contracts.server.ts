@@ -1,4 +1,5 @@
 import { digest, fail, type Json } from "../../ai-execution/src/index";
+import { comparisonAssemblyVersion } from "./comparison-contract";
 import { codePoints, validUnicode } from "./input-policy";
 import { engineBuild, resolveEngine } from "./core.server.mjs";
 import type { Template, Message } from "../releases/server.js";
@@ -43,6 +44,7 @@ export type PromptInput =
     }
   | {
       operation: "test";
+      literalMessages?: true;
       systemPrompt: string;
       userPrompt: string;
       variables?: Record<string, string>;
@@ -106,6 +108,7 @@ export function configuration(
   maxCost: number,
   safeIdempotency = false,
   buildId = engineBuild.buildId,
+  messageAssemblyVersion = "prompt-core-stream-v1",
 ): PromptConfiguration {
   const selected = resolveEngine(buildId);
   const cfg = {
@@ -116,7 +119,7 @@ export function configuration(
     upstreamCommit: selected.upstreamSha,
     templateVersion: digest(asJson(templates)),
     modelConfigDigest: digest(asJson(model)),
-    messageAssemblyVersion: "prompt-core-stream-v1",
+    messageAssemblyVersion,
     schemaVersion: "prompt-result-v1",
     provider: model.provider,
     safeIdempotency,
@@ -144,7 +147,9 @@ export function assertSnapshot(cfg: PromptConfiguration) {
         ? "prompt-adapter-v2-controlled"
         : adapterVersion) ||
     cfg.schemaVersion !== "prompt-result-v1" ||
-    cfg.messageAssemblyVersion !== "prompt-core-stream-v1" ||
+    !["prompt-core-stream-v1", comparisonAssemblyVersion].includes(
+      cfg.messageAssemblyVersion,
+    ) ||
     !cfg.prompt ||
     Object.keys(cfg).some(
       (k) =>
@@ -184,6 +189,9 @@ export function assertSnapshot(cfg: PromptConfiguration) {
     ) ||
     Object.keys(t).sort().join() !== "iterate,system,user" ||
     new Set([t.system?.id, t.user?.id, t.iterate?.id]).size !== 3 ||
+    (cfg.messageAssemblyVersion === comparisonAssemblyVersion &&
+      (m.contextWindowTokens === undefined ||
+        m.tokenBudgetVersion !== "utf8-bytes-v1")) ||
     !validId(m.provider) ||
     !validId(m.modelId) ||
     !Number.isSafeInteger(m.maxOutputTokens) ||
@@ -291,10 +299,23 @@ export function validateInput(input: PromptInput) {
     if (
       Object.keys(input).some(
         (k) =>
-          !["operation", "systemPrompt", "userPrompt", "variables"].includes(k),
+          ![
+            "operation",
+            "systemPrompt",
+            "userPrompt",
+            "variables",
+            "literalMessages",
+          ].includes(k),
       )
     )
       fail("INVALID_PROMPT_INPUT", 400);
+    if (input.literalMessages !== undefined) {
+      if (input.literalMessages !== true || Object.keys(v).length)
+        fail("INVALID_LITERAL_MESSAGES", 400);
+      text(input.systemPrompt, 2000000);
+      text(input.userPrompt, 2000000);
+      return;
+    }
     text(input.systemPrompt, 20000, false);
     text(input.userPrompt, 8000);
     replaceVariables(input.systemPrompt, v);

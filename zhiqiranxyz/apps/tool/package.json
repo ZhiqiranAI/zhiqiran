@@ -7,6 +7,8 @@
     "node": "24.22.1"
   },
   "scripts": {
+    "test:comparison-process": "node scripts/run.mjs test:comparison-process",
+    "test:comparison-browser": "node scripts/run.mjs test:comparison-browser",
     "test:workshop": "node scripts/run.mjs test:workshop",
     "test:upgrade": "node scripts/run.mjs test:upgrade",
     "test:prompt": "node scripts/run.mjs test:prompt",

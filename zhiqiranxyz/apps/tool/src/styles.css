@@ -314,3 +314,21 @@ button:disabled {
     gap: 8px 18px;
   }
 }
+.comparison-answers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+.comparison-answers > div {
+  min-width: 0;
+}
+.digest {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+@media (max-width: 780px) {
+  .comparison-answers {
+    grid-template-columns: 1fr;
+  }
+}

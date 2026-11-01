@@ -57,7 +57,7 @@ export function createEngineControl(
     (await c.query<T>(sql, args)).rows[0];
   async function issues(c: Connection) {
     const rows = await c.query<{ schema: string }>(
-      "SELECT DISTINCT read_schema AS schema FROM tool_runs UNION SELECT reader_schema AS schema FROM tool_history_references WHERE NOT released AND (retain_until IS NULL OR retain_until>$1)",
+      "SELECT DISTINCT t.read_schema AS schema FROM tool_runs t LEFT JOIN tool_lifecycle_resources l ON l.id=t.id WHERE NOT COALESCE(l.purged,false) UNION SELECT reader_schema AS schema FROM tool_history_references WHERE NOT released AND (retain_until IS NULL OR retain_until>$1)",
       [now()],
     );
     const errors = rows.rows
@@ -65,7 +65,7 @@ export function createEngineControl(
       .filter((schema) => !supportsReadSchema(schema));
     const history = (
       await c.query<RequestRow & { read_schema: string; sample: boolean }>(
-        "SELECT q.*,t.read_schema,t.sample FROM tool_runs t JOIN xyz_ai_requests q ON q.id=t.id ORDER BY t.id",
+        "SELECT q.*,t.read_schema,t.sample FROM tool_runs t JOIN xyz_ai_requests q ON q.id=t.id LEFT JOIN tool_lifecycle_resources l ON l.id=t.id WHERE NOT COALESCE(l.purged,false) ORDER BY t.id",
       )
     ).rows;
     for (const r of history) {
@@ -330,7 +330,7 @@ export function createEngineControl(
       return transaction(async (c) => {
         const stored = await one<{ n: number }>(
           c,
-          "SELECT count(*) n FROM tool_runs WHERE read_schema=$1",
+          "SELECT count(*) n FROM tool_runs t LEFT JOIN tool_lifecycle_resources l ON l.id=t.id WHERE t.read_schema=$1 AND NOT COALESCE(l.purged,false)",
           [schema],
         );
         const references = await one<{ n: number }>(

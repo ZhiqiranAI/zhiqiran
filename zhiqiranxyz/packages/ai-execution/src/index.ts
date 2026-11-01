@@ -141,6 +141,7 @@ export type Hooks = {
     r: RequestRow,
     d: DispatchRow,
     output: Json,
+    evidence?: Json,
   ): Promise<{ done: boolean; result: Json }>;
   event(
     c: Connection,
@@ -718,7 +719,13 @@ export function createExecution(
         )
           return get(c, r.id);
         if (report.completion === "completed" && report.quality === "valid") {
-          const result = await hooks.saveStep(c, r, d, report.output ?? null);
+          const result = await hooks.saveStep(
+            c,
+            r,
+            d,
+            report.output ?? null,
+            report.evidence,
+          );
           if (result.done)
             return terminate(c, r, "succeeded", "OK", result.result);
           await hooks.event(c, r, "step_completed", { step: d.step });

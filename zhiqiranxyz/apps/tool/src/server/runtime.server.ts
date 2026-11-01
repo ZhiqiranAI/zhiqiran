@@ -79,7 +79,10 @@ export function createRuntime(
   config: AuthConfig = readConfig(process.env),
   options: {
     ports?: ToolPorts;
-    workshop?: ToolPersistence["workshop"];
+    workshop?: Pick<
+      ToolPersistence["workshop"],
+      "describe" | "create" | "read"
+    >;
     runs?: ToolPersistence["runs"];
     management?: ToolPersistence["management"];
     lifecycle?: Pick<
@@ -148,7 +151,12 @@ export function createRuntime(
       .filter((d) => d.status !== "disabled")
       .map(publicTool);
   }
-  async function page(request: Request, path: string, resumeId?: string) {
+  async function page(
+    request: Request,
+    path: string,
+    resumeId?: string,
+    compareId?: string,
+  ) {
     const p = await principal(request);
     const list = await ports.registry();
     const resolved = resolveToolPath(path, list);
@@ -173,6 +181,8 @@ export function createRuntime(
                 ? await options.workshop.describe(p.userId)
                 : { ready: false as const }),
               resumeId: resumeId && identifier(resumeId) ? resumeId : null,
+              resumeComparisonId:
+                compareId && identifier(compareId) ? compareId : null,
             }
           : null,
       run:

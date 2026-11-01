@@ -1,3 +1,4 @@
+import { comparisonAssemblyVersion } from "../../../../packages/prompt-optimizer-adapter/src/comparison-contract";
 import { createRequestEngine } from "../../../../packages/prompt-optimizer-adapter/src/request.server";
 import {
   assertSnapshot,
@@ -76,7 +77,16 @@ export function createPromptExecutor(
             fail("FROZEN_INPUT_CHANGED");
           return row.input;
         });
-        if (initial.operation === "compare") {
+        if (
+          initial.operation === "compare" &&
+          cfg.messageAssemblyVersion === comparisonAssemblyVersion
+        ) {
+          const spec = await store.workshop.comparisonSpec(
+            initial.owner_id,
+            id,
+          );
+          inputs = { A: spec.A, B: spec.B };
+        } else if (initial.operation === "compare") {
           const pair = input as unknown as FrozenTestPair;
           if (
             !pair ||
@@ -181,6 +191,14 @@ export function createPromptExecutor(
             );
           } catch (error) {
             const code = (error as { code?: string }).code;
+            if (
+              code === "EXECUTION_DEADLINE" ||
+              code === "QUEUE_DEADLINE" ||
+              code === "STALE_LEASE"
+            ) {
+              await store.execution.sweep();
+              return store.execution.inspect(id);
+            }
             if (code === "WORKER_STOPPED")
               return store.execution.cancel(initial.owner_id, id);
             if (

@@ -1,3 +1,4 @@
+import { comparisonAssemblyVersion } from "./comparison-contract";
 import { messageBudget } from "./budget.server";
 import { codePoints, validUnicode } from "./input-policy";
 import { loadCore } from "./core.server.mjs";
@@ -146,13 +147,23 @@ async function invoke(
       cfg.prompt.templates.iterate.id,
       { variables: copy(input.variables ?? {}) },
     );
-  else if (input.operation === "test")
+  else if (input.operation === "test") {
+    if (
+      input.literalMessages &&
+      cfg.messageAssemblyVersion !== comparisonAssemblyVersion
+    )
+      fail("LITERAL_MESSAGE_VERSION_MISMATCH");
     await service.testPromptStream(
-      replaceVariables(input.systemPrompt, input.variables ?? {}),
-      replaceVariables(input.userPrompt, input.variables ?? {}),
+      input.literalMessages
+        ? input.systemPrompt
+        : replaceVariables(input.systemPrompt, input.variables ?? {}),
+      input.literalMessages
+        ? input.userPrompt
+        : replaceVariables(input.userPrompt, input.variables ?? {}),
       cfg.prompt.model.modelId,
       callbacks,
     );
+  }
 }
 export async function prepareMessages(
   cfg: PromptConfiguration,
@@ -444,6 +455,8 @@ export function createRequestEngine(
         modelConfigDigest: cfg.modelConfigDigest,
         templateVersion: cfg.templateVersion,
         engineBuild: cfg.engineBuild,
+        adapterVersion: cfg.adapterVersion,
+        messageAssemblyVersion: cfg.messageAssemblyVersion,
         messagesDigest,
         outputTruncated,
       });

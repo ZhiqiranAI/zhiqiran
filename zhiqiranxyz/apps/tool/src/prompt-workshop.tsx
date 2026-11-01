@@ -1,3 +1,4 @@
+import { ComparisonTrial } from "./comparison-trial";
 import { useEffect, useRef, useState } from "react";
 import {
   codePoints,
@@ -9,6 +10,8 @@ import type { RunRecord } from "./run-panel";
 import { textChange, workshopError } from "./workshop-utils";
 export type WorkshopCapability = {
   ready: boolean;
+  compareReady?: boolean;
+  resumeComparisonId?: string | null;
   maxOutputTokens?: number;
   contextWindowTokens?: number;
   resumeId?: string | null;
@@ -48,7 +51,8 @@ export function PromptWorkshop({
     [busy, setBusy] = useState(false),
     [disconnected, setDisconnected] = useState(false),
     [refresh, setRefresh] = useState(0),
-    [scene, setScene] = useState("general");
+    [scene, setScene] = useState("general"),
+    [trialBusy, setTrialBusy] = useState(false);
   const epoch = useRef(0),
     mounted = useRef(true),
     inflight = useRef(false),
@@ -62,6 +66,7 @@ export function PromptWorkshop({
     setDraft((d) => ({ ...d, ...patch }));
   function pointTo(id: string) {
     const url = new URL(window.location.href);
+    url.searchParams.delete("compare");
     if (id) url.searchParams.set("run", id);
     else url.searchParams.delete("run");
     window.history.replaceState(null, "", url.pathname + url.search);
@@ -143,7 +148,7 @@ export function PromptWorkshop({
   }, [runId, refresh]);
   const running =
     active(data?.run.state) || (!!runId && !data && !disconnected);
-  const locked = busy || running || !!pending.current;
+  const locked = busy || running || !!pending.current || trialBusy;
   const baseLocked = locked || !!runId;
   const output =
     data?.run.state === "succeeded"
@@ -313,7 +318,7 @@ export function PromptWorkshop({
         <li>描述任务</li>
         <li>生成改写</li>
         <li>核对与迭代</li>
-        <li>试跑并保存 · 待接入</li>
+        <li>同条件试跑 · 保存待接入</li>
       </ol>
       {notice && (
         <p className="workshop-notice" role="status">
@@ -584,27 +589,34 @@ export function PromptWorkshop({
             )}
         </section>
       </div>
+      <ComparisonTrial
+        key={runId || "draft"}
+        ready={!!capability.compareReady}
+        initialId={
+          runId === capability.resumeId ? capability.resumeComparisonId : null
+        }
+        source={
+          data && text
+            ? {
+                id: data.run.id,
+                mode: data.input.mode,
+                originalPrompt: data.input.prompt,
+                optimizedPrompt: text,
+                variables: data.input.variables ?? {},
+              }
+            : undefined
+        }
+        testInput={draft.testInput}
+        onTestInput={(testInput) => change({ testInput })}
+        csrf={csrf}
+        onAccessChanged={onAccessChanged}
+        onActivity={setTrialBusy}
+      />
       <section className="workshop-next">
-        <span className="step-label">04 · 同条件试跑并保存</span>
-        <h2>下一步，用同一个案例核对</h2>
-        <label htmlFor="test-draft">测试输入草稿（待接入）</label>
-        <textarea
-          id="test-draft"
-          value={draft.testInput}
-          rows={3}
-          disabled={locked}
-          onChange={(e) => change({ testInput: e.target.value })}
-        />
-        <p className="counter">
-          {codePoints(draft.testInput).toLocaleString()} / 8,000 个码点
-        </p>
-        {codePoints(draft.testInput) > 8000 && (
-          <p role="alert">测试输入超过8,000码点，请缩短。</p>
-        )}
-        <button disabled>A/B同条件试跑 · 待接入</button>
+        <h2>保留为自己的提示词</h2>
         <button disabled>保存为私有提示词 · 待接入</button>
         <p>
-          试跑和资产保存将在后续接入；保存无需先完成A/B。当前可核对并复制正文。
+          私有提示词保存尚未开放；保存无需先完成A/B。当前可核对并复制改写正文。
         </p>
       </section>
     </div>

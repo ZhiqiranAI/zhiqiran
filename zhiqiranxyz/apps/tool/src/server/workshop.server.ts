@@ -1,3 +1,5 @@
+import { comparisonAssemblyVersion } from "../../../../packages/prompt-optimizer-adapter/src/comparison-contract";
+import { validateCompareInput } from "../../../../packages/prompt-optimizer-adapter/src/comparison.server";
 import { fail } from "@zhiqiranxyz/ai-execution";
 import {
   assertSnapshot,
@@ -20,6 +22,12 @@ export async function validateWorkshopInput(
   input: unknown,
 ) {
   assertWorkshopConfiguration(cfg);
+  if (operation === "compare") {
+    validateCompareInput(input);
+    if (cfg.messageAssemblyVersion !== comparisonAssemblyVersion)
+      fail("COMPARISON_PROFILE_NOT_CONFIGURED", 503);
+    return;
+  }
   if (
     !input ||
     !["optimize", "iterate"].includes(operation) ||
@@ -71,7 +79,14 @@ export function workshopConfiguration(model: ModelSnapshot, maxCost: number) {
       "原文：\n{{{originalPrompt}}}\n上一版：\n{{{lastOptimizedPrompt}}}\n本次要求：\n{{{iterateInput}}}",
     ),
   };
-  const cfg = configuration(model, templates, maxCost);
+  const cfg = configuration(
+    model,
+    templates,
+    maxCost,
+    false,
+    undefined,
+    comparisonAssemblyVersion,
+  );
   assertWorkshopConfiguration(cfg);
   return cfg;
 }

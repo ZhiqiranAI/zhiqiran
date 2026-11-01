@@ -91,6 +91,11 @@ process.on("SIGUSR2", async () => {
       costActual: await count(
         "SELECT COALESCE(sum(cost_actual),0) n FROM xyz_ai_dispatches",
       ),
+      comparisons: (
+        await c.query(
+          "SELECT run_id,assembly_version,spec,spec_digest,comparison,comparison_digest FROM tool_prompt_comparisons ORDER BY created_at,run_id",
+        )
+      ).rows,
       sourceEdges: await count(
         "SELECT count(*) n FROM tool_resource_dependencies",
       ),

@@ -10,6 +10,7 @@ export const tasks = {
     "L2-F10-03",
     "L2-F10",
     "L2-F11-01",
+    "L2-F11-02",
   ],
   I: [
     "L2-I01",
@@ -165,19 +166,21 @@ export function admitReal(selection, context) {
 }
 export function assertPrerequisites(registry, read, isAncestor, task) {
   const needed =
-    task === "L2-F11-01"
-      ? ["L1-G-F", "L2-F09", "L2-F10"]
-      : ["L2-F10-03", "L2-F10"].includes(task)
-        ? ["L1-G-F", "L2-F09", "L2-F10-01", "L2-F10-02"]
-        : task === "L2-F10-02"
-          ? ["L1-G-F", "L2-F09", "L2-F10-01"]
-          : task === "L2-F10-01"
-            ? ["L1-G-F", "L2-F09"]
-            : task === "L2-F09-01"
-              ? ["L1-G-F"]
-              : task === "L2-F09-02"
-                ? ["L1-G-F", "L2-F09-01"]
-                : ["L1-G-F", "L2-F09-01", "L2-F09-02"];
+    task === "L2-F11-02"
+      ? ["L1-G-F", "L2-F09", "L2-F10", "L2-F11-01"]
+      : task === "L2-F11-01"
+        ? ["L1-G-F", "L2-F09", "L2-F10"]
+        : ["L2-F10-03", "L2-F10"].includes(task)
+          ? ["L1-G-F", "L2-F09", "L2-F10-01", "L2-F10-02"]
+          : task === "L2-F10-02"
+            ? ["L1-G-F", "L2-F09", "L2-F10-01"]
+            : task === "L2-F10-01"
+              ? ["L1-G-F", "L2-F09"]
+              : task === "L2-F09-01"
+                ? ["L1-G-F"]
+                : task === "L2-F09-02"
+                  ? ["L1-G-F", "L2-F09-01"]
+                  : ["L1-G-F", "L2-F09-01", "L2-F09-02"];
   for (const id of needed) {
     const p = registry.items.find((p) => p.task === id);
     if (!p) throw Error("MISSING_PREDECESSOR");
@@ -192,7 +195,7 @@ export function assertPrerequisites(registry, read, isAncestor, task) {
       (id === "L1-G-F" && r.admission !== "READY") ||
       (["L2-F09", "L2-F10"].includes(id) &&
         (!r.packageComplete || !r.sourceBound)) ||
-      (["L2-F10-01", "L2-F10-02"].includes(id) && !r.sourceBound)
+      (["L2-F10-01", "L2-F10-02", "L2-F11-01"].includes(id) && !r.sourceBound)
     )
       throw Error("PREDECESSOR_NOT_ACCEPTED");
   }

@@ -100,6 +100,7 @@ try {
       "./fixture-seed.sql",
       "../db/forward/002-control-lifecycle.sql",
       "../db/forward/003-engine-history.sql",
+      "../db/forward/004-prompt-comparisons.sql",
     ])
       await pg.exec(readFileSync(new URL(sql, import.meta.url), "utf8"));
     await q("UPDATE tool_principals SET expires_at=$1", [state.clock + 1e9]);

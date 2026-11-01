@@ -107,15 +107,19 @@ const receipt = {
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
   scope:
-    selection.task === "L2-F11-01"
-      ? "F1101_OPTIMIZE_ITERATE_WORKSHOP_ONLY"
-      : ["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
-        ? "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY"
-        : selection.task === "L2-F10-02"
-          ? "tool-F1002-request-core-transport-controlled"
-          : selection.task === "L2-F10-01"
-            ? "tool-F1001-fixed-core-build-only"
-            : "tool-F09-complete-common-package-controlled",
+    selection.task === "L2-F11-02"
+      ? "F1102_SAME_CONDITION_COMPARISON_ONLY"
+      : selection.task === "L2-F11-01"
+        ? "F1101_OPTIMIZE_ITERATE_WORKSHOP_ONLY"
+        : ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
+              selection.task,
+            )
+          ? "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY"
+          : selection.task === "L2-F10-02"
+            ? "tool-F1002-request-core-transport-controlled"
+            : selection.task === "L2-F10-01"
+              ? "tool-F1001-fixed-core-build-only"
+              : "tool-F09-complete-common-package-controlled",
   verificationId: id,
   sha: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   dirty: !!execFileSync("git", ["status", "--porcelain"], {
@@ -139,15 +143,19 @@ const receipt = {
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
   nextTask:
-    selection.task === "L2-F11-01"
-      ? "L2-F11-02"
-      : ["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
-        ? "L2-F11-01"
-        : selection.task === "L2-F10-02"
-          ? "L2-F10-03"
-          : selection.task === "L2-F10-01"
-            ? "L2-F10-02"
-            : "L2-F10-01",
+    selection.task === "L2-F11-02"
+      ? "L2-F11-03"
+      : selection.task === "L2-F11-01"
+        ? "L2-F11-02"
+        : ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
+              selection.task,
+            )
+          ? "L2-F11-01"
+          : selection.task === "L2-F10-02"
+            ? "L2-F10-03"
+            : selection.task === "L2-F10-01"
+              ? "L2-F10-02"
+              : "L2-F10-01",
 };
 const save = () =>
   writeFileSync(
@@ -219,7 +227,10 @@ try {
     selection.task,
   );
   if (!suiteFiles.length) throw Error("EMPTY_PHASE_COLLECTION");
-  if (selection.task.startsWith("L2-F10") || selection.task === "L2-F11-01") {
+  if (
+    selection.task.startsWith("L2-F10") ||
+    selection.task.startsWith("L2-F11")
+  ) {
     run("core-build", [
       "--import",
       path.join(app, "scripts/fixture-guard.mjs"),
@@ -262,7 +273,10 @@ try {
   }));
   receipt.testCount = tests.numPassedTests;
   run("build", ["scripts/run.mjs", "build"]);
-  if (selection.task.startsWith("L2-F10") || selection.task === "L2-F11-01") {
+  if (
+    selection.task.startsWith("L2-F10") ||
+    selection.task.startsWith("L2-F11")
+  ) {
     // No www/shared business changes in this slice: check affected tool consumers,
     // frozen core reproduction/loading and static Node image configuration only.
     run("core-load", [
@@ -271,7 +285,9 @@ try {
       "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs",
     ]);
     if (
-      ["L2-F10", "L2-F10-02", "L2-F10-03", "L2-F11-01"].includes(selection.task)
+      ["L2-F10", "L2-F10-02", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
+        selection.task,
+      )
     ) {
       run("prompt-http-worker", ["scripts/run.mjs", "test:prompt"]);
       const proof = JSON.parse(
@@ -293,7 +309,9 @@ try {
         JSON.stringify(proof, null, 2) + "\n",
       );
     }
-    if (["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)) {
+    if (
+      ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(selection.task)
+    ) {
       run("upgrade-restart-rollback", ["scripts/run.mjs", "test:upgrade"]);
       const location = JSON.parse(
         readFileSync(".artifacts/f1003-process/latest.json"),
@@ -319,7 +337,7 @@ try {
         JSON.stringify(location, null, 2) + "\n",
       );
     }
-    if (selection.task === "L2-F11-01") {
+    if (selection.task.startsWith("L2-F11")) {
       run("workshop-browser", ["scripts/run.mjs", "test:workshop"]);
       const location = JSON.parse(
         readFileSync(".artifacts/workshop-latest.json"),
@@ -345,6 +363,42 @@ try {
         JSON.stringify(location, null, 2) + "\n",
       );
     }
+    if (selection.task === "L2-F11-02") {
+      run("comparison-process", ["scripts/run.mjs", "test:comparison-process"]);
+      run("comparison-browser", ["scripts/run.mjs", "test:comparison-browser"]);
+      for (const [label, file] of [
+        ["comparison-process", ".artifacts/comparison-process-latest.json"],
+        ["comparison-browser", ".artifacts/comparison-browser-latest.json"],
+      ]) {
+        const location = JSON.parse(readFileSync(file)),
+          proof = JSON.parse(readFileSync(location.receipt));
+        if (
+          proof.verificationId !== id ||
+          proof.realCloudCalls ||
+          proof.realModelCalls ||
+          (label === "comparison-process"
+            ? proof.result !== "PASS_F1102_BUSINESS_PROCESS_RESTART" ||
+              proof.actualLoopbackModelRequests !== 3 ||
+              proof.phases.length !== 3 ||
+              proof.phases.filter((x) => x.signal === "SIGKILL").length !== 1
+            : proof.result !== "PASS_F1102_COMPARISON_BROWSER" ||
+              proof.actualLoopbackModelRequests !== 9 ||
+              proof.checks.length !== 6 ||
+              proof.externalRequests ||
+              proof.pageErrors.length ||
+              proof.coreInClient)
+        )
+          throw Error("MISSING_CURRENT_" + label.toUpperCase() + "_PROOF");
+        writeFileSync(
+          path.join(out, label + ".json"),
+          JSON.stringify(proof, null, 2) + "\n",
+        );
+        writeFileSync(
+          path.join(out, label + "-artifacts.json"),
+          JSON.stringify(location, null, 2) + "\n",
+        );
+      }
+    }
     run("deployment", ["scripts/run.mjs", "check:deployment"]);
     validateReport(tests, suiteFiles, Object.values(obligations).flat());
     if (digest() !== receipt.sourceDigest)
@@ -365,35 +419,47 @@ try {
       throw Error("MISSING_FIXED_CORE_BUILD_PROOF");
     receipt.packageComplete = selection.task === "L2-F10";
     receipt.result =
-      selection.task === "L2-F11-01"
-        ? "PASS_F1101_CONTROLLED"
-        : ["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
-          ? selection.task === "L2-F10"
-            ? "PASS_F_CONTROLLED"
-            : "PASS_F1003_CONTROLLED"
-          : selection.task === "L2-F10-02"
-            ? "PASS_F1002_CONTROLLED"
-            : "PASS_F1001_CONTROLLED";
+      selection.task === "L2-F11-02"
+        ? "PASS_F1102_CONTROLLED"
+        : selection.task === "L2-F11-01"
+          ? "PASS_F1101_CONTROLLED"
+          : ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
+                selection.task,
+              )
+            ? selection.task === "L2-F10"
+              ? "PASS_F_CONTROLLED"
+              : "PASS_F1003_CONTROLLED"
+            : selection.task === "L2-F10-02"
+              ? "PASS_F1002_CONTROLLED"
+              : "PASS_F1001_CONTROLLED";
     receipt.notRun =
-      selection.task === "L2-F11-01"
+      selection.task === "L2-F11-02"
         ? [
-            "F11-02 business A/B and F11-03 actual assets/history/quality set",
-            "real model tokenizer/quality/PG/SSO/provider/image/CI/deployment rollback",
+            "F11-03 actual prompt assets/reopen/history/quality datasets; full F11 package",
+            "real provider/tokenizer/usage/pricing/cancellation/quality/PG/SSO/image/CI/deployment rollback",
             "performance/teaching/release; all L2 Gates",
           ]
-        : [
-            ...(selection.task === "L2-F10-01"
-              ? [
-                  "F10-02 request-level bridge, cancellation and actual transport accounting",
-                ]
-              : []),
-            ...(["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
-              ? []
-              : ["F10-03 upgrade/rollback and in-flight version routing"]),
-            "F11 UI/A-B/asset business",
-            "learn Node22 runtime (unchanged inputs only)",
-            "clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release",
-          ];
+        : selection.task === "L2-F11-01"
+          ? [
+              "F11-02 business A/B and F11-03 actual assets/history/quality set",
+              "real model tokenizer/quality/PG/SSO/provider/image/CI/deployment rollback",
+              "performance/teaching/release; all L2 Gates",
+            ]
+          : [
+              ...(selection.task === "L2-F10-01"
+                ? [
+                    "F10-02 request-level bridge, cancellation and actual transport accounting",
+                  ]
+                : []),
+              ...(["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(
+                selection.task,
+              )
+                ? []
+                : ["F10-03 upgrade/rollback and in-flight version routing"]),
+              "F11 UI/A-B/asset business",
+              "learn Node22 runtime (unchanged inputs only)",
+              "clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release",
+            ];
     writeFileSync(
       path.join(out, "source-inputs.json"),
       JSON.stringify(initial, null, 2) + "\n",
@@ -413,12 +479,16 @@ try {
           ),
         ),
       );
-    if (["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)) {
+    if (
+      ["L2-F10", "L2-F10-03", "L2-F11-01", "L2-F11-02"].includes(selection.task)
+    ) {
       const handoff = JSON.parse(
         readFileSync(
-          selection.task === "L2-F11-01"
-            ? "acceptance/f11-handoff.json"
-            : "acceptance/f10-handoff.json",
+          selection.task === "L2-F11-02"
+            ? "acceptance/f1102-handoff.json"
+            : selection.task === "L2-F11-01"
+              ? "acceptance/f11-handoff.json"
+              : "acceptance/f10-handoff.json",
         ),
       );
       if (

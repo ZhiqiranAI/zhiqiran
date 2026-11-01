@@ -5,7 +5,12 @@ import { ToolView } from "../tool-view";
 const page = createServerFn({ method: "GET" })
   .inputValidator((p: unknown) => {
     if (!p || typeof p !== "object") throw Error("INVALID_PATH");
-    const v = p as { path: string; runId?: string };
+    const v = p as { path: string; runId?: string; compareId?: string };
+    if (
+      v.compareId !== undefined &&
+      !/^[a-zA-Z0-9_-]{1,120}$/.test(v.compareId)
+    )
+      throw Error("INVALID_PATH");
     if (
       typeof v.path !== "string" ||
       v.path.length > 240 ||
@@ -14,12 +19,12 @@ const page = createServerFn({ method: "GET" })
       throw Error("INVALID_PATH");
     return v;
   })
-  .handler(async ({ data: { path, runId } }) => {
+  .handler(async ({ data: { path, runId, compareId } }) => {
     setResponseHeader("Cache-Control", "private, no-store");
     const { runtime, failureCode } = await import("../server/runtime.server");
     try {
       return {
-        data: await runtime.page(getRequest(), path, runId),
+        data: await runtime.page(getRequest(), path, runId, compareId),
         code: null,
       };
     } catch (e) {
@@ -33,7 +38,11 @@ export const Route = createFileRoute("/$")({
   loader: async ({ location }) => {
     const runId =
       new URLSearchParams(location.searchStr).get("run") ?? undefined;
-    const result = await page({ data: { path: location.pathname, runId } });
+    const compareId =
+      new URLSearchParams(location.searchStr).get("compare") ?? undefined;
+    const result = await page({
+      data: { path: location.pathname, runId, compareId },
+    });
     if (!result.data) {
       if (result.code === "AUTH_REQUIRED")
         throw redirect({

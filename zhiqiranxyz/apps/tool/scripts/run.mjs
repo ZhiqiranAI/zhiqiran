@@ -42,6 +42,8 @@ const commands = {
   "test:prompt": [null, "scripts/prompt-smoke.mjs"],
   "test:upgrade": [null, "scripts/upgrade-smoke.mjs"],
   "test:workshop": [null, "scripts/workshop-smoke.mjs"],
+  "test:comparison-process": [null, "scripts/comparison-process.mjs"],
+  "test:comparison-browser": [null, "scripts/comparison-browser.mjs"],
 };
 const name = process.argv[2];
 if (!Object.hasOwn(commands, name)) throw Error("UNKNOWN_TOOL_COMMAND");

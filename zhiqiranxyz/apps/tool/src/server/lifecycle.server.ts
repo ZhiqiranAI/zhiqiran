@@ -33,6 +33,10 @@ export function createLifecycle(
     c: Connection,
     id: string,
   ) => Promise<boolean> = async () => false,
+  purgeRunContent: (
+    c: Connection,
+    id: string,
+  ) => Promise<void> = async () => {},
 ) {
   const node = async (c: Connection, id: string) =>
     (
@@ -264,6 +268,7 @@ export function createLifecycle(
         )
           fail("RESOURCE_REFERENCES_UNCONFIRMED");
         if (r.kind === "run") {
+          await purgeRunContent(c, id);
           await c.query(
             "UPDATE tool_runs SET input='{}',label='已清理记录' WHERE id=$1",
             [id],
