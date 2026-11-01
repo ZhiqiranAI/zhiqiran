@@ -159,6 +159,20 @@ CREATE OR REPLACE FUNCTION public.learn_prerequisite_stop()RETURNS trigger LANGU
   UPDATE public.learn_package_jobs SET state='canceled',lease_until=NULL WHERE context->>'enrollmentId'IN(SELECT id FROM public.learn_enrollments WHERE offering_id=rowdata->>'offering_id')AND state IN('queued','running','succeeded');
  ELSE e:=rowdata->>'enrollment_id';UPDATE public.learn_jobs SET state='canceled',lease_until=NULL WHERE input#>>'{context,enrollmentId}'=e AND state IN('queued','running','succeeded');UPDATE public.learn_package_jobs SET state='canceled',lease_until=NULL WHERE context->>'enrollmentId'=e AND state IN('queued','running','succeeded');END IF;RETURN NULL;
 END $$;
+CREATE OR REPLACE FUNCTION public.learn_prerequisite_account_data()RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
+ PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)<>'account'THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
+ RETURN(SELECT coalesce(jsonb_agg(jsonb_build_object('id',r.id,'enrollmentId',r.enrollment_id,'taskId',r.task_id,'kind',r.kind,'result',r.result,'graphFingerprint',r.graph_fingerprint,'evidenceId',r.evidence_id,'evidenceDigest',r.evidence_digest,'revoked',r.revoked,'createdAt',r.created_at)ORDER BY r.created_at),'[]')FROM public.learn_prerequisite_receipts r JOIN public.learn_enrollments e ON e.id=r.enrollment_id WHERE e.user_id=current_setting('learn.actor_id',true));
+END $$;
+CREATE OR REPLACE FUNCTION public.learn_prerequisite_erase()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE pseudonym text:='erased.'||public.learn_private_id(OLD.user_id);BEGIN
+ -- Called after the existing purge has created its tombstone/pseudonym and
+ -- anonymized enrollment ownership. Preserve referential integrity, not PII.
+ IF EXISTS(SELECT 1 FROM public.learn_erased_accounts WHERE identity_hash=public.learn_private_id(OLD.user_id))THEN
+  UPDATE public.learn_prerequisite_receipts r SET revoked=true,evidence_id='erased.'||r.id,evidence_digest=repeat('0',64),issuer_id=CASE WHEN r.issuer_id=OLD.user_id THEN pseudonym ELSE r.issuer_id END WHERE r.issuer_id=OLD.user_id OR r.enrollment_id IN(SELECT id FROM public.learn_enrollments WHERE user_id=pseudonym);
+  UPDATE public.learn_prerequisite_commands SET response='{}',digest=''WHERE actor_id IN(OLD.user_id,pseudonym);
+ END IF;RETURN OLD;
+END $$;
+DROP TRIGGER IF EXISTS learn_prerequisite_erase ON public.learn_accounts;
+CREATE TRIGGER learn_prerequisite_erase BEFORE DELETE ON public.learn_accounts FOR EACH ROW EXECUTE FUNCTION public.learn_prerequisite_erase();
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_retire_descendants()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  IF OLD.revoked OR NOT NEW.revoked THEN RETURN NULL;END IF;
  UPDATE public.learn_prerequisite_receipts r SET revoked=true WHERE r.enrollment_id=OLD.enrollment_id AND r.graph_fingerprint=OLD.graph_fingerprint AND NOT r.revoked AND r.task_id IN(

@@ -1,3 +1,4 @@
+import { accountData } from "../src/server/operations.server";
 import { createPrerequisiteResults } from "../src/server/prerequisite-results.server";
 import {
   createDatabase,
@@ -275,6 +276,42 @@ it("L20103-OWNER personal result receipts never unlock another enrollment accoun
   await f.pg.exec("UPDATE learn_prerequisite_mentors SET revoked=true");
   await expect(record("mentor")).rejects.toThrow();
   await expect(api.admin(person("teacher"), "study")).rejects.toThrow();
+  expect(
+    (await accountData(f.db, person(), true)).prerequisiteReceipts,
+  ).toHaveLength(2);
+  expect(
+    (await accountData(f.db, person("u2"), true)).prerequisiteReceipts,
+  ).toEqual([]);
+  await f.pg.query("SELECT public.learn_purge_person($1)", ["u1"]);
+  expect(
+    (await f.pg.query("SELECT user_id FROM learn_accounts WHERE user_id='u1'"))
+      .rows,
+  ).toEqual([]);
+  const erased = (
+    await f.pg.query<{
+      revoked: boolean;
+      evidence_id: string;
+      evidence_digest: string;
+    }>(
+      "SELECT revoked,evidence_id,evidence_digest FROM learn_prerequisite_receipts",
+    )
+  ).rows;
+  expect(
+    erased.every(
+      (r) =>
+        r.revoked &&
+        r.evidence_id.startsWith("erased.") &&
+        r.evidence_digest === "0".repeat(64),
+    ),
+  ).toBe(true);
+  await f.pg.query("SELECT public.learn_purge_person($1)", ["manager"]);
+  expect(
+    (
+      await f.pg.query(
+        "SELECT issuer_id FROM learn_prerequisite_receipts WHERE issuer_id='manager'",
+      )
+    ).rows,
+  ).toEqual([]);
 });
 it("L20103-WITHDRAW retracting upstream evidence immediately locks descendants and replay never revives a revoked receipt", async () => {
   await publish();

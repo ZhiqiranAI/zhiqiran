@@ -22,6 +22,15 @@ export type AccountData = {
   goals: { id: string; objective: string; revision: number }[];
   tickets: Ticket[];
   failures: { requestId: string; code: string; status: number }[];
+  prerequisiteReceipts?: {
+    id: string;
+    enrollmentId: string;
+    taskId: string;
+    kind: string;
+    result: string;
+    evidenceId: string;
+    revoked: boolean;
+  }[];
   assets?: { id: string; mime: string; sha256: string }[];
 };
 export type OperationsData = {
@@ -45,17 +54,21 @@ export async function accountData(
   p: Principal,
   exporting = false,
 ) {
-  return db.withIdentity(
-    p,
-    "account",
-    async (c) =>
-      (
-        await c.query<{ data: AccountData }>(
-          "SELECT public.learn_account_data($1) data",
-          [exporting],
-        )
-      ).rows[0].data,
-  );
+  return db.withIdentity(p, "account", async (c) => {
+    const data = (
+      await c.query<{ data: AccountData }>(
+        "SELECT public.learn_account_data($1)data",
+        [exporting],
+      )
+    ).rows[0].data;
+    if (exporting)
+      data.prerequisiteReceipts = (
+        await c.query<{
+          data: NonNullable<AccountData["prerequisiteReceipts"]>;
+        }>("SELECT public.learn_prerequisite_account_data()data")
+      ).rows[0].data;
+    return data;
+  });
 }
 export async function operationsData(db: LearnDatabase, p: Principal) {
   return db.withIdentity(
