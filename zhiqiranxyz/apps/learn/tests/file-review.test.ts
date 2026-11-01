@@ -590,4 +590,6 @@ it("F0501-PERSIST approved fingerprint and rendered pages survive actual local S
     await reopened?.pg.close();
     await rm(folder, { recursive: true, force: true });
   }
-});
+  // This functional check dumps, closes and reopens several actual local SQL
+  // engines. Bound filesystem I/O explicitly; this is not a performance target.
+}, 20000);
