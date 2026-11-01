@@ -1,0 +1,14 @@
+{
+  "node": "v24.22.1",
+  "mode": "fixture",
+  "credentialSourcesLoaded": false,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "externalBrowserRequests": 0,
+  "dependencyChanges": false,
+  "nativePostgres": "NOT_RUN",
+  "cleanInstall": "NOT_RUN",
+  "targetContainer": "NOT_RUN",
+  "synchronizationLatency": "NOT_RUN",
+  "actualF03Workflow": "NOT_RUN"
+}

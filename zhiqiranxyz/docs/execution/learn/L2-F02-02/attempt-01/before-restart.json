@@ -1,0 +1,114 @@
+{
+  "continuations": [
+    {
+      "enrollment_id": "study-u1",
+      "lesson_id": "study.text",
+      "revision": 1,
+      "reading_block_id": "study.text.body",
+      "position_ms": null,
+      "draft": "账号原始草稿\n<img src=\"https://unsafe.invalid/draft\" onerror=\"alert(1)\">\n保留原换行。",
+      "preparation": "ready_to_submit",
+      "updated_at": "2026-11-01T12:11:49.895Z"
+    },
+    {
+      "enrollment_id": "study-u1",
+      "lesson_id": "study.video",
+      "revision": 1,
+      "reading_block_id": "study.video.video",
+      "position_ms": 1400,
+      "draft": "视频核对草稿",
+      "preparation": "not_started",
+      "updated_at": "2026-11-01T12:11:50.878Z"
+    }
+  ],
+  "continuationCommands": [
+    {
+      "actor_id": "fixture-learner",
+      "enrollment_id": "study-u1",
+      "n": 2
+    }
+  ],
+  "policies": [
+    {
+      "offering_id": "study.online",
+      "revision": 2,
+      "required_ids": [
+        "study.submit",
+        "study.rule",
+        "study.mentor",
+        "study.extra"
+      ],
+      "retest_ids": [
+        "study.retest"
+      ],
+      "specs": {
+        "study.rule": "947efa18aefcdb7b8f5273f2ebee104100c397e001b6e21976328765b47d16e7",
+        "study.extra": "b4ae498bbf834171118b01aa9e4448f3facbf104d1240ac5611469e0cbcab637",
+        "study.mentor": "724ea80312071684976b8931bc8294a344a181559bada064396d749a443d9c08",
+        "study.retest": "90cd99919e29e9597d0d2f045a51bff832e10ce9430ed3349522045ff53d6ff2",
+        "study.submit": "a20d4a2f10bd4226493a7d78c745650294af96984f2591f7d975b86baefed35f"
+      }
+    }
+  ],
+  "specs": [
+    {
+      "receipt_id": "0be1d05d-95e0-4e01-aa1d-81faa868de53",
+      "spec_digest": "a20d4a2f10bd4226493a7d78c745650294af96984f2591f7d975b86baefed35f"
+    },
+    {
+      "receipt_id": "0e9e9c34-9eff-4aff-be1f-12b9aecb1efb",
+      "spec_digest": "947efa18aefcdb7b8f5273f2ebee104100c397e001b6e21976328765b47d16e7"
+    },
+    {
+      "receipt_id": "36d689a3-f8ad-4abd-8909-67bd18b68909",
+      "spec_digest": "a20d4a2f10bd4226493a7d78c745650294af96984f2591f7d975b86baefed35f"
+    },
+    {
+      "receipt_id": "72e3f7fc-adb4-4c7d-b9fe-9694f573d42b",
+      "spec_digest": "724ea80312071684976b8931bc8294a344a181559bada064396d749a443d9c08"
+    }
+  ],
+  "graphs": [
+    {
+      "offering_id": "study.online",
+      "revision": 10,
+      "state": "validated",
+      "fingerprint": "69a2a60fd6acb79121e53aec8fe9bfb9a82d40b35f4cae87b92090f0e9b08d03"
+    }
+  ],
+  "receipts": [
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.submit",
+      "kind": "submission",
+      "result": "submitted",
+      "revoked": false
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.submit",
+      "kind": "submission",
+      "result": "submitted",
+      "revoked": false
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.rule",
+      "kind": "rule",
+      "result": "passed",
+      "revoked": false
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.mentor",
+      "kind": "mentor",
+      "result": "mentor_confirmed",
+      "revoked": false
+    }
+  ],
+  "legacyRows": 0,
+  "downloads": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "producerScope": "Owner-only local typed receipt seam; actual F03 submission/rule engine/mentor queue NOT_RUN"
+}

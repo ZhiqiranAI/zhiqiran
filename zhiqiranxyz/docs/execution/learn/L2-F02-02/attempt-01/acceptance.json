@@ -1,0 +1,33 @@
+{
+  "task": "L2-F02-02",
+  "stage": "F",
+  "releaseScope": "L2-stable-account-lesson-continuation-required-tasks-and-separate-retests-controlled",
+  "owner": "Codex implementation agent BE/FE",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "sha": "749aac46a6082a6ea02dc6caef29547fa74b3bb8",
+  "verificationId": "7ffd80b3-8f09-4498-844a-06935cbf2269",
+  "sourceDigest": "4c583625b7445868917481f72595ba936e3e1b9ee1ef6afadc14c25294752b0f",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "packageComplete": false,
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F02-03",
+  "sourceClauses": [
+    "plan L2-F02-02",
+    "R-SELF-05/07 stable account continuation and separated completion/retest slice",
+    "R-EVID-01/02 history and current contract preservation"
+  ],
+  "expected": "Stable owner/enrollment/lesson reading playback draft and preparation persist; corrections keep progress,contact/outcome/retest distinct,all required tasks and human confirmation before current-round completion,new required tasks retain history and show supplement,no mastery/certification claim",
+  "actual": "480tests/57files,30current+450regression;9commands exit0;7new browser checks plus4previous browser flows. Actual same-owner independent contexts restore saved text/reading,other owner denied,actual media decode/play and explicit account locator saved,corrections preserve states,required human confirmed separately from retest,new required item pending with earlier history intact,server/PGlite restart/fresh login/export/1366+390/session clearing pass.",
+  "resultBoundary": "Typed producer seams exercise actual contract SQL but do not establish F03 submission,evaluation,mentor queue or observed learning. Current-round completion does not grant F01 access using stale graph fingerprints.",
+  "developmentFailures": "Initial test launch directory and SQL alias/mode column corrected; DTO fields projected before strict POST; locked lesson reads use safe block facade rather than turning one inaccessible lesson into account denial. Native sandbox tests/Chromium initial restrictions retained; final source-bound authorized local verification has no skips.",
+  "notRun": [
+    "F02 whole package and03 complete pause/resume/conflict/recovery workflow",
+    "F03/L3 actual evaluation/submission/mentor/coaching and mastery",
+    "Real cloud/SSO/PG concurrency/role deployment/multi-instance/recovery/CI clean install/target",
+    "Performance/sync latency/teaching/independent human QA/release and new phase Gates"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "time": "2026-11-01T20:12:44.043718+08:00"
+}

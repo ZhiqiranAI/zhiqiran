@@ -1,0 +1,32 @@
+{
+  "task": "L2-F02-02",
+  "packageComplete": false,
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "id": "L2-F02-03",
+      "status": "NOT_RUN",
+      "expected": "Complete pause/resume,old-device conflicts,idempotent submissions and failed-save recovery with controlled multi-client convergence; no synchronization latency test"
+    },
+    {
+      "id": "L2-F03/L3",
+      "status": "NOT_RUN",
+      "expected": "Actual attempt submission,rule evaluator and assigned human queue,coaching and independently observed learning; current browser uses explicitly controlled independent typed contract seam"
+    },
+    {
+      "id": "L2-I",
+      "status": "NOT_RUN",
+      "expected": "Native PG concurrency/retry/multi-instance,real SSO/role deployment,independent recovery,CI clean dependency install and target containers"
+    },
+    {
+      "id": "L2-P",
+      "status": "NOT_RUN",
+      "expected": "Independent human QA,real teaching/effectiveness,device coverage and performance"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "Relevant phase Gates and explicit external publication authorization"
+    }
+  ]
+}
