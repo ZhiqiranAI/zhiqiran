@@ -129,3 +129,18 @@ export const configuredLifecycle = {
     >
   ) => (await configuredPersistence()).lifecycle.restore(...args),
 };
+
+export const configuredWorkshop = {
+  describe: async (owner: string) =>
+    (await configuredPersistence()).workshop.describe(owner),
+  create: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["workshop"]["create"]
+    >
+  ) => (await configuredPersistence()).workshop.create(...args),
+  read: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["workshop"]["read"]
+    >
+  ) => (await configuredPersistence()).workshop.read(...args),
+};

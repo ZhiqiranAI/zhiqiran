@@ -24,3 +24,5 @@ export {
   decodePromptAsset,
   readSchemas,
 } from "../../../../packages/prompt-optimizer-adapter/src/history.server";
+
+export { workshopConfiguration } from "./workshop.server";

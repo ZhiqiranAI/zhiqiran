@@ -307,7 +307,10 @@ export function createExecution(
       )
         fail("INVALID_REQUEST", 400);
       if (
-        canonical(spec.input).length > 100000 ||
+        canonical(spec.input).length >
+          (spec.category === "tool" && spec.entityId === "prompt-optimizer"
+            ? 300000
+            : 100000) ||
         canonical(spec.snapshot).length > 16000
       )
         fail("INPUT_TOO_LARGE", 400);

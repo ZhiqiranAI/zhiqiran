@@ -83,3 +83,13 @@ node zhiqiranxyz/apps/tool/scripts/run.mjs test:upgrade
 `retireExecution`要求不再用于新建且旧队列/在途/provider席位均排空；这是逻辑停用，当前服务器包仍包含A/B字节。历史reader另按历史/资产/备份TTL和外部权威引用检查，缺外部完整性证据继续保留，函数只提出审查建议、从不删除reader。回退到已停用候选须显式校验并restore原固定二进制，不能因队列排空删除历史读取代码。
 
 生产候选B启动额外要求可信 `TOOL_ENGINE_ADMISSION_FILE`、其独立批准SHA256、`TOOL_SOURCE_SHA`、`TOOL_RUNTIME_STAGE`，精确绑定source/profile/build/adapter/artifact/read contract及阶段Gate和外部授权。I要求L2-G-F/L1-RELEASE，P要求L2-G-I，RELEASE要求L2-G-P/L1-RELEASE；本轮仅验证纯策略反例，不生成真实准入或启动real进程。A原有显式生产配置契约不变，未执行任何生产动作。F10包完成只表示受控引擎/桥接/兼容范围完成；工具发布关闭，L2各Gate、原生PG/镜像/真实质量/部署回退/性能/教学/发布仍NOT_RUN。
+
+## F11-01 输入与完整消息预算
+
+`input-policy.ts`是可供浏览器复用的无Node依赖文本策略；原文/上一版20,000、迭代4,000、测试8,000及变量值合计20,000均按Unicode码点计数，最多20项变量，拒绝不成对surrogate。旧schema和引擎A/B固定发布字节不改。`request.server.ts`抽出同一真实core组装路径，预检捕获正式模板展开后的消息，不调用传输；派发前再次检查，格式修复的assistant正文和修复指令也计入预算。有效输出正文也改按码点检查。
+
+工作坊profile必须显式配置模型的 `contextWindowTokens`、`maxOutputTokens` 和 `tokenBudgetVersion: "utf8-bytes-v1"`；首期受控profile输出默认4,096。模型配置进入原 `modelConfigDigest`/完整run快照，页面只接收可用性和上下文/输出额度，不接收内部配置、endpoint或凭据。旧F10无context字段的快照保持原执行契约，不能通过工作坊入口发起新请求。
+
+`budget.server.ts`的策略为消息role/content的UTF8字节数，加每条32和固定256的保守框架额度，再预留maxOutputTokens；它是显式准入规则，不是通用模型的精确tokenizer，也不保证任意供应商包装开销。可能提前拒绝仍能被真实模型接收的长输入。未知策略/缺配置拒绝；上线前必须在I针对批准provider/tokenizer/包装核验该上界，不能据F测试宣称真实模型上下文适配通过。超限不截断、不换模型，队列创建前拒绝；修复超限在新attempt预留前终结，不浪费第二次发送。
+
+完整工作页、API、来源绑定与受控浏览器演练见 [tool说明](../../apps/tool/README.md)。实际业务A/B组装和资产保存仍留F11-02/03；不把引擎test接口及资产契约样本称为业务闭环。

@@ -1,3 +1,4 @@
+import { PromptWorkshop, type WorkshopCapability } from "./prompt-workshop";
 import { RunPanel, type RunRecord } from "./run-panel";
 import { useEffect, useState } from "react";
 import type { Resource, ToolDefinition } from "@zhiqiranxyz/tool-contracts";
@@ -9,6 +10,7 @@ export type PageData = {
   csrfToken: string;
   fixture: boolean;
   run?: RunRecord | null;
+  workshop?: WorkshopCapability | null;
 };
 export function ToolView({ data }: { data: PageData }) {
   const [visible, setVisible] = useState(true),
@@ -94,7 +96,14 @@ export function ToolView({ data }: { data: PageData }) {
         <h1>{data.tool.title}</h1>
         <button onClick={logout}>退出登录</button>
       </div>
-      <p>{data.user.name} · 功能准备中</p>
+      <p>
+        {data.user.name} ·{" "}
+        {data.workshop?.ready
+          ? data.fixture
+            ? "本地受控演练 · 合成结果，不代表模型质量"
+            : "优化与迭代"
+          : "功能准备中"}
+      </p>
       <nav className="tabs">
         <a href={data.tool.routeBase}>概览</a>
         {data.tool.sections.map((s) => (
@@ -114,7 +123,14 @@ export function ToolView({ data }: { data: PageData }) {
           onAccessChanged={() => setVisible(false)}
         />
       )}
-      {!data.run && (
+      {data.tool.id === "prompt-optimizer" && !data.section && (
+        <PromptWorkshop
+          capability={data.workshop ?? { ready: false }}
+          csrf={data.csrfToken}
+          onAccessChanged={() => setVisible(false)}
+        />
+      )}
+      {!data.run && !(data.tool.id === "prompt-optimizer" && !data.section) && (
         <section>
           <h2>{data.section ? "本人演示记录" : "从公共入口开始"}</h2>
           <p>

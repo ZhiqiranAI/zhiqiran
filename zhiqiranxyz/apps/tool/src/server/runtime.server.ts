@@ -2,6 +2,7 @@ import { eventResponse } from "./sse.server";
 import { ExecutionError } from "@zhiqiranxyz/ai-execution";
 import {
   configuredPorts,
+  configuredWorkshop,
   configuredGrants,
   configuredRuns,
   configuredManagement,
@@ -43,7 +44,7 @@ const exact = (v: unknown, keys: string[]) =>
   typeof v === "object" &&
   !Array.isArray(v) &&
   Object.keys(v).every((k) => keys.includes(k));
-async function body(request: Request) {
+async function body(request: Request, limit = 16384) {
   if (!request.headers.get("content-type")?.startsWith("application/json"))
     throw new ToolError("INVALID_REQUEST");
   const reader = request.body?.getReader();
@@ -55,10 +56,12 @@ async function body(request: Request) {
       const x = await reader.read();
       if (x.done) break;
       size += x.value.length;
-      if (size > 16384) throw new ToolError("INVALID_REQUEST");
+      if (size > limit) throw new ToolError("INVALID_REQUEST");
       chunks.push(x.value);
     }
-    return JSON.parse(Buffer.concat(chunks).toString());
+    return JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)),
+    );
   } catch {
     await reader.cancel();
     throw new ToolError("INVALID_REQUEST");
@@ -76,6 +79,7 @@ export function createRuntime(
   config: AuthConfig = readConfig(process.env),
   options: {
     ports?: ToolPorts;
+    workshop?: ToolPersistence["workshop"];
     runs?: ToolPersistence["runs"];
     management?: ToolPersistence["management"];
     lifecycle?: Pick<
@@ -144,7 +148,7 @@ export function createRuntime(
       .filter((d) => d.status !== "disabled")
       .map(publicTool);
   }
-  async function page(request: Request, path: string) {
+  async function page(request: Request, path: string, resumeId?: string) {
     const p = await principal(request);
     const list = await ports.registry();
     const resolved = resolveToolPath(path, list);
@@ -162,6 +166,15 @@ export function createRuntime(
       items,
       csrfToken: csrfToken(p.sessionId, config),
       fixture: config.mode === "fixture",
+      workshop:
+        resolved.tool.id === "prompt-optimizer" && !resolved.section
+          ? {
+              ...(options.workshop
+                ? await options.workshop.describe(p.userId)
+                : { ready: false as const }),
+              resumeId: resumeId && identifier(resumeId) ? resumeId : null,
+            }
+          : null,
       run:
         options.runs && kind === "run" && resolved.id
           ? await options.runs.read(p.userId, resolved.tool.id, resolved.id)
@@ -288,6 +301,33 @@ export function createRuntime(
           ),
         );
       }
+      const workshopMatch = path.match(
+        /^\/api\/prompt-workshop\/runs(?:\/([a-zA-Z0-9_-]+))?$/,
+      );
+      if (workshopMatch && options.workshop) {
+        const p = await principal(request);
+        await access.tool(p.userId, "prompt-optimizer");
+        if ([...url.searchParams.keys()].length)
+          throw new ToolError("NOT_FOUND", 404);
+        if (workshopMatch[1] && request.method === "GET")
+          return json(await options.workshop.read(p.userId, workshopMatch[1]));
+        if (!workshopMatch[1] && request.method === "POST") {
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            p.sessionId,
+            config,
+          );
+          return json(
+            await options.workshop.create(
+              p.userId,
+              await body(request, 512000),
+            ),
+            202,
+          );
+        }
+        throw new ToolError("NOT_FOUND", 404);
+      }
       const runMatch = path.match(
         /^\/api\/runs\/([a-zA-Z0-9_-]+)(\/(?:cancel|events))?$/,
       );
@@ -409,7 +449,14 @@ export function createRuntime(
         );
         if (options.runs && kind === "run" && !id && request.method === "POST")
           return json(
-            await options.runs.create(p.userId, toolId, await body(request)),
+            await options.runs.create(
+              p.userId,
+              toolId,
+              await body(
+                request,
+                toolId === "prompt-optimizer" ? 512000 : 16384,
+              ),
+            ),
             202,
           );
         throw new ToolError("TOOL_OPERATION_NOT_AVAILABLE", 501);
@@ -518,6 +565,7 @@ export function createRuntime(
 }
 export const runtime = createRuntime(readConfig(process.env), {
   ports: configuredPorts,
+  workshop: configuredWorkshop,
   store: configuredGrants,
   runs: configuredRuns,
   management: configuredManagement,

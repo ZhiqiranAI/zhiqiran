@@ -106,13 +106,16 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope: ["L2-F10", "L2-F10-03"].includes(selection.task)
-    ? "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY"
-    : selection.task === "L2-F10-02"
-      ? "tool-F1002-request-core-transport-controlled"
-      : selection.task === "L2-F10-01"
-        ? "tool-F1001-fixed-core-build-only"
-        : "tool-F09-complete-common-package-controlled",
+  scope:
+    selection.task === "L2-F11-01"
+      ? "F1101_OPTIMIZE_ITERATE_WORKSHOP_ONLY"
+      : ["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
+        ? "F10_FIXED_ENGINE_ADAPTER_COMPATIBILITY_ONLY"
+        : selection.task === "L2-F10-02"
+          ? "tool-F1002-request-core-transport-controlled"
+          : selection.task === "L2-F10-01"
+            ? "tool-F1001-fixed-core-build-only"
+            : "tool-F09-complete-common-package-controlled",
   verificationId: id,
   sha: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
   dirty: !!execFileSync("git", ["status", "--porcelain"], {
@@ -135,13 +138,16 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: ["L2-F10", "L2-F10-03"].includes(selection.task)
-    ? "L2-F11-01"
-    : selection.task === "L2-F10-02"
-      ? "L2-F10-03"
-      : selection.task === "L2-F10-01"
-        ? "L2-F10-02"
-        : "L2-F10-01",
+  nextTask:
+    selection.task === "L2-F11-01"
+      ? "L2-F11-02"
+      : ["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
+        ? "L2-F11-01"
+        : selection.task === "L2-F10-02"
+          ? "L2-F10-03"
+          : selection.task === "L2-F10-01"
+            ? "L2-F10-02"
+            : "L2-F10-01",
 };
 const save = () =>
   writeFileSync(
@@ -213,7 +219,7 @@ try {
     selection.task,
   );
   if (!suiteFiles.length) throw Error("EMPTY_PHASE_COLLECTION");
-  if (selection.task.startsWith("L2-F10")) {
+  if (selection.task.startsWith("L2-F10") || selection.task === "L2-F11-01") {
     run("core-build", [
       "--import",
       path.join(app, "scripts/fixture-guard.mjs"),
@@ -242,6 +248,7 @@ try {
     obligations = {
       ...JSON.parse(readFileSync("acceptance/f09-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f10-tests.json")),
+      ...JSON.parse(readFileSync("acceptance/f11-tests.json")),
     };
   const requiredNames = selectedSubtasks(selection.task).flatMap(
     (t) => obligations[t] ?? [],
@@ -255,7 +262,7 @@ try {
   }));
   receipt.testCount = tests.numPassedTests;
   run("build", ["scripts/run.mjs", "build"]);
-  if (selection.task.startsWith("L2-F10")) {
+  if (selection.task.startsWith("L2-F10") || selection.task === "L2-F11-01") {
     // No www/shared business changes in this slice: check affected tool consumers,
     // frozen core reproduction/loading and static Node image configuration only.
     run("core-load", [
@@ -263,7 +270,9 @@ try {
       path.join(app, "scripts/fixture-guard.mjs"),
       "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs",
     ]);
-    if (["L2-F10", "L2-F10-02", "L2-F10-03"].includes(selection.task)) {
+    if (
+      ["L2-F10", "L2-F10-02", "L2-F10-03", "L2-F11-01"].includes(selection.task)
+    ) {
       run("prompt-http-worker", ["scripts/run.mjs", "test:prompt"]);
       const proof = JSON.parse(
         readFileSync(".artifacts/f1002-process/receipt.json"),
@@ -284,7 +293,7 @@ try {
         JSON.stringify(proof, null, 2) + "\n",
       );
     }
-    if (["L2-F10", "L2-F10-03"].includes(selection.task)) {
+    if (["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)) {
       run("upgrade-restart-rollback", ["scripts/run.mjs", "test:upgrade"]);
       const location = JSON.parse(
         readFileSync(".artifacts/f1003-process/latest.json"),
@@ -310,6 +319,32 @@ try {
         JSON.stringify(location, null, 2) + "\n",
       );
     }
+    if (selection.task === "L2-F11-01") {
+      run("workshop-browser", ["scripts/run.mjs", "test:workshop"]);
+      const location = JSON.parse(
+        readFileSync(".artifacts/workshop-latest.json"),
+      );
+      const proof = JSON.parse(readFileSync(location.receipt));
+      if (
+        proof.result !== "PASS_F1101_BROWSER_WORKSHOP" ||
+        proof.verificationId !== id ||
+        proof.realCloudCalls ||
+        proof.realModelCalls ||
+        proof.externalRequests ||
+        proof.pageErrors.length ||
+        proof.actualLoopbackModelRequests !== 5 ||
+        proof.checks.length !== 6
+      )
+        throw Error("MISSING_CURRENT_WORKSHOP_BROWSER_PROOF");
+      writeFileSync(
+        path.join(out, "workshop-browser.json"),
+        JSON.stringify(proof, null, 2) + "\n",
+      );
+      writeFileSync(
+        path.join(out, "workshop-artifacts.json"),
+        JSON.stringify(location, null, 2) + "\n",
+      );
+    }
     run("deployment", ["scripts/run.mjs", "check:deployment"]);
     validateReport(tests, suiteFiles, Object.values(obligations).flat());
     if (digest() !== receipt.sourceDigest)
@@ -329,26 +364,36 @@ try {
     )
       throw Error("MISSING_FIXED_CORE_BUILD_PROOF");
     receipt.packageComplete = selection.task === "L2-F10";
-    receipt.result = ["L2-F10", "L2-F10-03"].includes(selection.task)
-      ? selection.task === "L2-F10"
-        ? "PASS_F_CONTROLLED"
-        : "PASS_F1003_CONTROLLED"
-      : selection.task === "L2-F10-02"
-        ? "PASS_F1002_CONTROLLED"
-        : "PASS_F1001_CONTROLLED";
-    receipt.notRun = [
-      ...(selection.task === "L2-F10-01"
+    receipt.result =
+      selection.task === "L2-F11-01"
+        ? "PASS_F1101_CONTROLLED"
+        : ["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
+          ? selection.task === "L2-F10"
+            ? "PASS_F_CONTROLLED"
+            : "PASS_F1003_CONTROLLED"
+          : selection.task === "L2-F10-02"
+            ? "PASS_F1002_CONTROLLED"
+            : "PASS_F1001_CONTROLLED";
+    receipt.notRun =
+      selection.task === "L2-F11-01"
         ? [
-            "F10-02 request-level bridge, cancellation and actual transport accounting",
+            "F11-02 business A/B and F11-03 actual assets/history/quality set",
+            "real model tokenizer/quality/PG/SSO/provider/image/CI/deployment rollback",
+            "performance/teaching/release; all L2 Gates",
           ]
-        : []),
-      ...(["L2-F10", "L2-F10-03"].includes(selection.task)
-        ? []
-        : ["F10-03 upgrade/rollback and in-flight version routing"]),
-      "F11 UI/A-B/asset business",
-      "learn Node22 runtime (unchanged inputs only)",
-      "clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release",
-    ];
+        : [
+            ...(selection.task === "L2-F10-01"
+              ? [
+                  "F10-02 request-level bridge, cancellation and actual transport accounting",
+                ]
+              : []),
+            ...(["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)
+              ? []
+              : ["F10-03 upgrade/rollback and in-flight version routing"]),
+            "F11 UI/A-B/asset business",
+            "learn Node22 runtime (unchanged inputs only)",
+            "clean standalone tool installation; native PG/SSO/cloud/provider/image/CI/quality/performance/teaching/release",
+          ];
     writeFileSync(
       path.join(out, "source-inputs.json"),
       JSON.stringify(initial, null, 2) + "\n",
@@ -368,8 +413,14 @@ try {
           ),
         ),
       );
-    if (["L2-F10", "L2-F10-03"].includes(selection.task)) {
-      const handoff = JSON.parse(readFileSync("acceptance/f10-handoff.json"));
+    if (["L2-F10", "L2-F10-03", "L2-F11-01"].includes(selection.task)) {
+      const handoff = JSON.parse(
+        readFileSync(
+          selection.task === "L2-F11-01"
+            ? "acceptance/f11-handoff.json"
+            : "acceptance/f10-handoff.json",
+        ),
+      );
       if (
         handoff.gate !== "NOT_RUN" ||
         handoff.items.some((x) => x.status !== "NOT_RUN")

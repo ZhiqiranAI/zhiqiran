@@ -1,4 +1,5 @@
 import { digest, fail, type Json } from "../../ai-execution/src/index";
+import { codePoints, validUnicode } from "./input-policy";
 import { engineBuild, resolveEngine } from "./core.server.mjs";
 import type { Template, Message } from "../releases/server.js";
 export const adapterVersion = "prompt-adapter-v1";
@@ -7,6 +8,8 @@ export type ModelSnapshot = {
   modelId: string;
   maxOutputTokens: number;
   temperature: number;
+  contextWindowTokens?: number;
+  tokenBudgetVersion?: "utf8-bytes-v1";
   price: {
     version: string;
     inputMicrosPerMillion: number;
@@ -34,6 +37,7 @@ export type PromptInput =
       mode: "system" | "user";
       prompt: string;
       lastPrompt?: string;
+      sourceRunId?: string;
       instruction?: string;
       variables?: Record<string, string>;
     }
@@ -173,6 +177,8 @@ export function assertSnapshot(cfg: PromptConfiguration) {
           "modelId",
           "maxOutputTokens",
           "temperature",
+          "contextWindowTokens",
+          "tokenBudgetVersion",
           "price",
         ].includes(k),
     ) ||
@@ -183,6 +189,12 @@ export function assertSnapshot(cfg: PromptConfiguration) {
     !Number.isSafeInteger(m.maxOutputTokens) ||
     m.maxOutputTokens < 1 ||
     m.maxOutputTokens > 32768 ||
+    ((m.contextWindowTokens !== undefined ||
+      m.tokenBudgetVersion !== undefined) &&
+      (!Number.isSafeInteger(m.contextWindowTokens) ||
+        m.contextWindowTokens! < m.maxOutputTokens + 512 ||
+        m.contextWindowTokens! > 2000000 ||
+        m.tokenBudgetVersion !== "utf8-bytes-v1")) ||
     !Number.isFinite(m.temperature) ||
     m.temperature < 0 ||
     m.temperature > 2 ||
@@ -256,13 +268,23 @@ export function validateInput(input: PromptInput) {
     Array.isArray(v) ||
     Object.keys(v).length > 20 ||
     Object.entries(v).some(
-      ([k, x]) => !k.trim() || /[{}\r\n]/.test(k) || typeof x !== "string",
+      ([k, x]) =>
+        !k.trim() ||
+        /[{}\r\n]/.test(k) ||
+        typeof x !== "string" ||
+        !validUnicode(x) ||
+        !validUnicode(k),
     ) ||
-    Object.values(v).join("").length > 20000
+    Object.values(v).reduce((n, s) => n + codePoints(s), 0) > 20000
   )
     fail("INVALID_VARIABLES", 400);
   const text = (x: unknown, max: number, nonempty = true) => {
-    if (typeof x !== "string" || x.length > max || (nonempty && !x.trim()))
+    if (
+      typeof x !== "string" ||
+      !validUnicode(x) ||
+      codePoints(x) > max ||
+      (nonempty && !x.trim())
+    )
       fail("INVALID_PROMPT_INPUT", 400);
   };
   if (input.operation === "test") {
@@ -286,6 +308,7 @@ export function validateInput(input: PromptInput) {
             "mode",
             "prompt",
             "lastPrompt",
+            "sourceRunId",
             "instruction",
             "variables",
           ].includes(k),
@@ -293,12 +316,17 @@ export function validateInput(input: PromptInput) {
       !["system", "user"].includes(input.mode)
     )
       fail("INVALID_PROMPT_INPUT", 400);
+    if (
+      input.sourceRunId !== undefined &&
+      (input.operation !== "iterate" || !validId(input.sourceRunId))
+    )
+      fail("INVALID_PROMPT_INPUT", 400);
     text(input.prompt, 20000);
     variableNames(input.prompt);
     if (input.operation === "iterate") {
       text(input.lastPrompt, 20000);
       text(input.instruction, 4000);
-      variableNames(input.lastPrompt!);
+      variableNames(input.prompt + input.lastPrompt!);
     }
   }
 }

@@ -4,14 +4,24 @@ import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { ToolView } from "../tool-view";
 const page = createServerFn({ method: "GET" })
   .inputValidator((p: unknown) => {
-    if (typeof p !== "string" || p.length > 240) throw Error("INVALID_PATH");
-    return p;
+    if (!p || typeof p !== "object") throw Error("INVALID_PATH");
+    const v = p as { path: string; runId?: string };
+    if (
+      typeof v.path !== "string" ||
+      v.path.length > 240 ||
+      (v.runId !== undefined && !/^[a-zA-Z0-9_-]{1,120}$/.test(v.runId))
+    )
+      throw Error("INVALID_PATH");
+    return v;
   })
-  .handler(async ({ data: path }) => {
+  .handler(async ({ data: { path, runId } }) => {
     setResponseHeader("Cache-Control", "private, no-store");
     const { runtime, failureCode } = await import("../server/runtime.server");
     try {
-      return { data: await runtime.page(getRequest(), path), code: null };
+      return {
+        data: await runtime.page(getRequest(), path, runId),
+        code: null,
+      };
     } catch (e) {
       return {
         data: null,
@@ -21,7 +31,9 @@ const page = createServerFn({ method: "GET" })
   });
 export const Route = createFileRoute("/$")({
   loader: async ({ location }) => {
-    const result = await page({ data: location.pathname });
+    const runId =
+      new URLSearchParams(location.searchStr).get("run") ?? undefined;
+    const result = await page({ data: { path: location.pathname, runId } });
     if (!result.data) {
       if (result.code === "AUTH_REQUIRED")
         throw redirect({

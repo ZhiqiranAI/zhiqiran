@@ -1,3 +1,12 @@
+import {
+  assertWorkshopConfiguration,
+  validateWorkshopInput,
+} from "./workshop.server";
+import { validateInput } from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
+import type {
+  PromptConfiguration,
+  PromptInput,
+} from "../../../../packages/prompt-optimizer-adapter/src/contracts.server";
 import { createLifecycle } from "./lifecycle.server";
 import {
   createEngineControl,
@@ -131,6 +140,55 @@ export function createToolPersistence(
           "INSERT INTO tool_lifecycle_resources(id,owner_id,tool_id,kind,revision,label,content_digest) VALUES($1,$2,$3,'run',1,$4,$5)",
           [r.id, r.owner_id, r.entity_id, "工具运行", r.input_digest],
         );
+        if (
+          r.entity_id === "prompt-optimizer" &&
+          r.operation === "iterate" &&
+          (r.snapshot as unknown as PromptConfiguration).prompt?.model
+            ?.contextWindowTokens !== undefined
+        ) {
+          const value = input as unknown as Extract<
+            PromptInput,
+            { operation: "optimize" | "iterate" }
+          >;
+          if (!value.sourceRunId) fail("ITERATION_SOURCE_REQUIRED", 400);
+          const source = await own(
+            c,
+            r.owner_id,
+            r.entity_id,
+            value.sourceRunId!,
+          );
+          const sourceNode = await lifecycle.live(c, source.id);
+          const prior = await one<{ input: Json }>(
+            c,
+            "SELECT input FROM tool_runs WHERE id=$1",
+            [source.id],
+          );
+          const result = await one<{ output: Json; output_digest: string }>(
+            c,
+            "SELECT output,output_digest FROM tool_run_steps WHERE run_id=$1 AND step='main' AND state='succeeded'",
+            [source.id],
+          );
+          const original = prior.input as unknown as Extract<
+            PromptInput,
+            { operation: "optimize" | "iterate" }
+          >;
+          if (
+            source.state !== "succeeded" ||
+            !["optimize", "iterate"].includes(source.operation) ||
+            !result ||
+            digest(result.output) !== result.output_digest ||
+            (result.output as { text?: string }).text !== value.lastPrompt ||
+            original.mode !== value.mode ||
+            original.prompt !== value.prompt ||
+            digest((original.variables ?? {}) as Json) !==
+              digest((value.variables ?? {}) as Json)
+          )
+            fail("ITERATION_SOURCE_MISMATCH", 400);
+          await c.query(
+            "INSERT INTO tool_resource_dependencies VALUES($1,$2,$3)",
+            [r.id, source.id, sourceNode.revision],
+          );
+        }
         for (const [i, s] of (r.operation === "compare"
           ? ["A", "B"]
           : ["main"]
@@ -294,50 +352,78 @@ export function createToolPersistence(
         );
       }),
   };
-  const runs = {
-    async create(
-      owner: string,
-      tool: string,
-      input: { operation: string; idempotencyKey: string; input: Json },
-    ) {
-      if (
-        !input ||
-        Object.keys(input).some(
-          (k) => !["operation", "idempotencyKey", "input"].includes(k),
-        ) ||
-        !["optimize", "iterate", "compare", "qa"].includes(input.operation)
-      )
-        throw new ToolError("INVALID_REQUEST");
-      const configuration = await driver.transaction(async (c) => {
-        await authorize(c, {
-          owner_id: owner,
-          entity_id: tool,
-          id: randomUUID(),
-          state: "queued",
-        });
-        const d = await one<DefinitionRow>(
-          c,
-          "SELECT * FROM tool_definitions WHERE id=$1",
-          [tool],
-        );
-        if (d.status !== "enabled" || !d.operations.includes(input.operation))
-          fail("TOOL_OPERATION_NOT_AVAILABLE", 501);
-        const cfg = d.configuration;
-        assertConfiguration(cfg);
-        return cfg;
-      });
-      return publicRun(
-        await execution.create({
-          ownerId: owner,
-          category: "tool",
-          entityId: tool,
-          operation: input.operation,
-          idempotencyKey: input.idempotencyKey,
-          input: input.input,
-          snapshot: configuration as unknown as Json,
-        }),
+  async function createRun(
+    owner: string,
+    tool: string,
+    input: { operation: string; idempotencyKey: string; input: Json },
+    requireWorkshop = false,
+  ) {
+    if (
+      !input ||
+      Object.keys(input).some(
+        (k) => !["operation", "idempotencyKey", "input"].includes(k),
+      ) ||
+      !["optimize", "iterate", "compare", "qa"].includes(input.operation)
+    )
+      throw new ToolError("INVALID_REQUEST");
+    const accepted = await driver.transaction(async (c) => {
+      const prior = await one<RequestRow>(
+        c,
+        "SELECT * FROM xyz_ai_requests WHERE owner_id=$1 AND category='tool' AND entity_id=$2 AND idempotency_key=$3",
+        [owner, tool, input.idempotencyKey],
       );
-    },
+      if (!prior) return null;
+      await authorize(c, prior);
+      if (
+        digest({ input: input.input, operation: input.operation }) !==
+        prior.input_digest
+      )
+        fail("IDEMPOTENCY_CONFLICT");
+      return publicRun(prior);
+    });
+    if (accepted) return accepted; // Ambiguous POST confirmation keeps the original frozen profile even after a switch.
+    const configuration = await driver.transaction(async (c) => {
+      await authorize(c, {
+        owner_id: owner,
+        entity_id: tool,
+        id: randomUUID(),
+        state: "queued",
+      });
+      const d = await one<DefinitionRow>(
+        c,
+        "SELECT * FROM tool_definitions WHERE id=$1",
+        [tool],
+      );
+      if (d.status !== "enabled" || !d.operations.includes(input.operation))
+        fail("TOOL_OPERATION_NOT_AVAILABLE", 501);
+      const cfg = d.configuration;
+      assertConfiguration(cfg);
+      if (
+        requireWorkshop ||
+        (cfg as unknown as PromptConfiguration).prompt?.model
+          ?.contextWindowTokens !== undefined
+      )
+        await validateWorkshopInput(
+          cfg as unknown as PromptConfiguration,
+          input.operation,
+          input.input,
+        );
+      return cfg;
+    });
+    return publicRun(
+      await execution.create({
+        ownerId: owner,
+        category: "tool",
+        entityId: tool,
+        operation: input.operation,
+        idempotencyKey: input.idempotencyKey,
+        input: input.input,
+        snapshot: configuration as unknown as Json,
+      }),
+    );
+  }
+  const runs = {
+    create: createRun,
     read: (owner: string, tool: string, id: string) =>
       driver.transaction(async (c) => {
         const r = await own(c, owner, tool, id);
@@ -496,6 +582,78 @@ export function createToolPersistence(
         );
       }),
   };
+  const workshop = {
+    async describe(owner: string) {
+      return driver.transaction(async (c) => {
+        await authorizeTool(c, owner, "prompt-optimizer");
+        const d = await one<DefinitionRow>(
+          c,
+          "SELECT * FROM tool_definitions WHERE id='prompt-optimizer'",
+        );
+        try {
+          if (d.status !== "enabled") return { ready: false as const };
+          const cfg = d.configuration as unknown as PromptConfiguration;
+          assertWorkshopConfiguration(cfg);
+          await assertEngineDispatch(c, cfg as unknown as Json);
+          return {
+            ready: true as const,
+            maxOutputTokens: cfg.prompt.model.maxOutputTokens,
+            contextWindowTokens: cfg.prompt.model.contextWindowTokens!,
+          };
+        } catch {
+          return { ready: false as const };
+        }
+      });
+    },
+    create: (
+      owner: string,
+      input: { operation: string; idempotencyKey: string; input: Json },
+    ) => createRun(owner, "prompt-optimizer", input, true),
+    async read(owner: string, id: string) {
+      return driver.transaction(async (c) => {
+        const r = await own(c, owner, "prompt-optimizer", id);
+        if (!["optimize", "iterate"].includes(r.operation))
+          fail("NOT_FOUND", 404);
+        const node = await lifecycle.live(c, id);
+        const row = await one<{
+          input: Json;
+          read_schema: string;
+          sample: boolean;
+        }>(c, "SELECT input,read_schema,sample FROM tool_runs WHERE id=$1", [
+          id,
+        ]);
+        if (
+          digest({ input: row.input, operation: r.operation }) !==
+          r.input_digest
+        )
+          fail("STORED_INPUT_INTEGRITY");
+        const input = row.input as unknown as Extract<
+          PromptInput,
+          { operation: "optimize" | "iterate" }
+        >;
+        validateInput(input);
+        const view = decodeRun(
+          await runEnvelope(c, r, row),
+          owner,
+          "prompt-optimizer",
+        );
+        return {
+          run: {
+            ...publicRun(r),
+            revision: node.revision,
+            sample: view.sample,
+            partial: view.partial,
+            steps: view.steps.map((s) => ({
+              step: s.step,
+              state: s.state,
+              output: s.output,
+            })),
+          },
+          input,
+        };
+      });
+    },
+  };
   const engines = createEngineControl(
     execution.transaction,
     now,
@@ -515,6 +673,7 @@ export function createToolPersistence(
   };
   return {
     engines,
+    workshop,
     history,
     driver,
     ports,

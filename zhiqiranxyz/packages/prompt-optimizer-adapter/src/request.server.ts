@@ -1,3 +1,5 @@
+import { messageBudget } from "./budget.server";
+import { codePoints, validUnicode } from "./input-policy";
 import { loadCore } from "./core.server.mjs";
 import {
   assertSnapshot,
@@ -68,6 +70,135 @@ async function nextWithAbort<T>(
     signal.removeEventListener("abort", listener);
   }
 }
+function outboundMessages(
+  messages: Message[],
+  input: PromptInput,
+  repairText?: string,
+) {
+  const outbound = copy(messages);
+  if (input.operation !== "test")
+    outbound.unshift({
+      role: "system",
+      content:
+        'Return exactly one JSON object with a nonempty string field "prompt" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown.',
+    });
+  if (repairText !== undefined) {
+    if (input.operation === "test" || repairText.length > 100000)
+      throw Error("REPAIR_NOT_ALLOWED");
+    outbound.push(
+      { role: "assistant", content: repairText },
+      {
+        role: "user",
+        content:
+          'Repair the JSON structure only. Return exactly {"prompt":"..."}, retaining the previous intended prompt and all original {{variable}} tokens.',
+      },
+    );
+  }
+  return outbound;
+}
+function coreService(cfg: PromptConfiguration, llm: ILLMService) {
+  const templates = cfg.prompt.templates;
+  const core = loadCore(cfg.engineBuild);
+  const service = new core.PromptService(
+    readonlyPort<IModelManager>({
+      getModel: async (key: string) =>
+        key === cfg.prompt.model.modelId ? copy(cfg.prompt.model) : undefined,
+    }),
+    llm,
+    readonlyPort<ITemplateManager>({
+      getTemplate: async (id: string) => {
+        const t = Object.values(templates).find((t) => t.id === id);
+        if (!t) throw Error("FROZEN_TEMPLATE_NOT_FOUND");
+        return copy(t);
+      },
+    }),
+    readonlyPort<IHistoryManager>({}),
+  );
+  return service;
+}
+async function invoke(
+  service: ReturnType<typeof coreService>,
+  cfg: PromptConfiguration,
+  input: PromptInput,
+  callbacks: StreamHandlers,
+) {
+  if (input.operation === "optimize")
+    await service.optimizePromptStream(
+      {
+        optimizationMode: input.mode,
+        targetPrompt: input.prompt,
+        modelKey: cfg.prompt.model.modelId,
+        templateId:
+          input.mode === "system"
+            ? cfg.prompt.templates.system.id
+            : cfg.prompt.templates.user.id,
+        advancedContext: { variables: copy(input.variables ?? {}) },
+      },
+      callbacks,
+    );
+  else if (input.operation === "iterate")
+    await service.iteratePromptStream(
+      input.prompt,
+      input.lastPrompt!,
+      input.instruction!,
+      cfg.prompt.model.modelId,
+      callbacks,
+      cfg.prompt.templates.iterate.id,
+      { variables: copy(input.variables ?? {}) },
+    );
+  else if (input.operation === "test")
+    await service.testPromptStream(
+      replaceVariables(input.systemPrompt, input.variables ?? {}),
+      replaceVariables(input.userPrompt, input.variables ?? {}),
+      cfg.prompt.model.modelId,
+      callbacks,
+    );
+}
+export async function prepareMessages(
+  cfg: PromptConfiguration,
+  input: PromptInput,
+  repairText?: string,
+) {
+  assertSnapshot(cfg);
+  validateInput(input);
+  let messages: Message[] | undefined,
+    error = false,
+    calls = 0;
+  const capture = async (
+    m: Message[],
+    _key: string,
+    handlers: StreamHandlers,
+  ) => {
+    if (++calls !== 1) throw Error("EXTRA_CORE_INVOCATION");
+    messages = outboundMessages(m, input, repairText);
+    await handlers.onComplete({ content: "preview" });
+  };
+  const unavailable = async (): Promise<never> => {
+    throw Error("UNSUPPORTED_PREVIEW");
+  };
+  const llm: ILLMService = {
+    sendMessage: unavailable,
+    sendMessageStructured: unavailable,
+    sendMessageStream: capture,
+    sendMessageStreamWithTools: unavailable,
+    testConnection: unavailable,
+    fetchModelList: unavailable,
+  };
+  await invoke(coreService(cfg, llm), cfg, input, {
+    onToken: () => {},
+    onComplete: () => {},
+    onError: () => {
+      error = true;
+    },
+  });
+  if (error || !messages || calls !== 1)
+    return fail("PROMPT_ASSEMBLY_FAILED", 400);
+  return {
+    messages,
+    budget: messageBudget(messages, cfg.prompt.model),
+    messagesDigest: digest(asJson(messages)),
+  };
+}
 export function createRequestEngine(
   configuration: PromptConfiguration,
   transport: EngineTransport,
@@ -82,6 +213,8 @@ export function createRequestEngine(
     fail("TRANSPORT_SNAPSHOT_MISMATCH");
   return Object.freeze({
     snapshot: cfg,
+    prepare: (input: PromptInput, repairText?: string) =>
+      prepareMessages(cfg, input, repairText),
     async attempt(
       value: PromptInput,
       intent: AttemptContext,
@@ -90,8 +223,9 @@ export function createRequestEngine(
     ): Promise<AttemptResult> {
       // Every invocation owns its managers, ILLM bridge, callbacks, buffers and AbortSignal.
       validateInput(value);
-      const input = freeze(copy(value)),
-        core = loadCore(cfg.engineBuild);
+      const input = freeze(copy(value));
+      if (cfg.prompt.model.contextWindowTokens !== undefined)
+        await prepareMessages(cfg, input, options.repairText);
       let text = "",
         finishReason: string | undefined,
         usage: Usage | undefined,
@@ -116,25 +250,8 @@ export function createRequestEngine(
       ) => {
         if (++invocations !== 1 || modelKey !== cfg.prompt.model.modelId)
           throw Error("CORE_EXTRA_INVOCATION");
-        const outbound = copy(messages);
-        if (input.operation !== "test")
-          outbound.unshift({
-            role: "system",
-            content:
-              'Return exactly one JSON object with a nonempty string field "prompt" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown.',
-          });
-        if (options.repairText !== undefined) {
-          if (input.operation === "test" || options.repairText.length > 100000)
-            throw Error("REPAIR_NOT_ALLOWED");
-          outbound.push(
-            { role: "assistant", content: options.repairText },
-            {
-              role: "user",
-              content:
-                'Repair the JSON structure only. Return exactly {"prompt":"..."}, retaining the previous intended prompt and all original {{variable}} tokens.',
-            },
-          );
-        }
+        const outbound = outboundMessages(messages, input, options.repairText);
+        messageBudget(outbound, cfg.prompt.model);
         messagesDigest = digest(asJson(outbound));
         const request: TransportRequest = {
           ...intent,
@@ -234,24 +351,7 @@ export function createRequestEngine(
         testConnection: unsupported,
         fetchModelList: unsupported,
       };
-      const templates = cfg.prompt.templates;
-      const service = new core.PromptService(
-        readonlyPort<IModelManager>({
-          getModel: async (key: string) =>
-            key === cfg.prompt.model.modelId
-              ? copy(cfg.prompt.model)
-              : undefined,
-        }),
-        llm,
-        readonlyPort<ITemplateManager>({
-          getTemplate: async (id: string) => {
-            const t = Object.values(templates).find((t) => t.id === id);
-            if (!t) throw Error("FROZEN_TEMPLATE_NOT_FOUND");
-            return copy(t);
-          },
-        }),
-        readonlyPort<IHistoryManager>({}),
-      );
+      const service = coreService(cfg, llm);
       const callbacks: StreamHandlers = {
         signal: combined,
         onToken: () => {},
@@ -262,37 +362,7 @@ export function createRequestEngine(
       };
       try {
         combined.throwIfAborted();
-        if (input.operation === "optimize")
-          await service.optimizePromptStream(
-            {
-              optimizationMode: input.mode,
-              targetPrompt: input.prompt,
-              modelKey: cfg.prompt.model.modelId,
-              templateId:
-                input.mode === "system"
-                  ? templates.system.id
-                  : templates.user.id,
-              advancedContext: { variables: copy(input.variables ?? {}) },
-            },
-            callbacks,
-          );
-        else if (input.operation === "iterate")
-          await service.iteratePromptStream(
-            input.prompt,
-            input.lastPrompt!,
-            input.instruction!,
-            cfg.prompt.model.modelId,
-            callbacks,
-            templates.iterate.id,
-            { variables: copy(input.variables ?? {}) },
-          );
-        else if (input.operation === "test")
-          await service.testPromptStream(
-            replaceVariables(input.systemPrompt, input.variables ?? {}),
-            replaceVariables(input.userPrompt, input.variables ?? {}),
-            cfg.prompt.model.modelId,
-            callbacks,
-          );
+        await invoke(service, cfg, input, callbacks);
       } catch {
         coreError = true;
         if (!ended) protocolError = true;
@@ -322,8 +392,9 @@ export function createRequestEngine(
               typeof parsed.prompt !== "string"
             )
               quality = "invalid_structure";
+            else if (!validUnicode(parsed.prompt)) quality = "failed";
             else if (!parsed.prompt.trim()) quality = "empty";
-            else if (parsed.prompt.length > 20000) quality = "truncated";
+            else if (codePoints(parsed.prompt) > 20000) quality = "truncated";
             else {
               const required = new Set(
                 variableNames(

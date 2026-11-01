@@ -149,6 +149,14 @@ export function createPromptExecutor(
               "PROMPT_ATTEMPT_NOT_RECOVERABLE",
             );
           try {
+            // Validate actual core-assembled messages (including repair) before reserving a physical attempt.
+            if (cfg.prompt.model.contextWindowTokens !== undefined)
+              await engine.prepare(
+                input,
+                mode === "repair"
+                  ? (previous!.response as { text: string }).text
+                  : undefined,
+              );
             await sendOnce(
               store,
               lease,
@@ -177,6 +185,9 @@ export function createPromptExecutor(
               return store.execution.cancel(initial.owner_id, id);
             if (
               [
+                "MODEL_CONTEXT_LIMIT",
+                "MODEL_CONTEXT_NOT_CONFIGURED",
+                "PROMPT_ASSEMBLY_FAILED",
                 "DAILY_BUDGET",
                 "DISPATCH_QUOTA",
                 "EXECUTION_FULL",

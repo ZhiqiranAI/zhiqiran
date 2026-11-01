@@ -1,0 +1,30 @@
+{
+  "L2-F11-01": [
+    "F1101-UNICODE original and output boundaries count Unicode code points without silent truncation",
+    "F1101-LIMITS iteration test and variable limits accept exact astral boundaries and reject one code point over",
+    "F1101-CONTEXT complete frozen template messages and output reserve use one conservative locked model budget",
+    "F1101-EXPANSION expanded variables templates and JSON repair are budgeted before transport rather than raw text only",
+    "F1101-CONFIG missing context unknown token policy and invalid output reservation cannot open the workshop",
+    "F1101-PREFLIGHT invalid or over-context browser input allocates no run success reservation or provider attempt",
+    "F1101-DURABLE both system and user flows execute actual core and keep successful originals readable",
+    "F1101-ITERATE iteration binds the owned completed source text mode variables and immutable original in one transaction",
+    "F1101-SOURCE-REVOKE deleting the iteration source after queueing prevents dispatch and stale restoration cannot revive it",
+    "F1101-IDEMPOTENT an ambiguous submission confirmation returns the original run across profile changes without new dispatch",
+    "F1101-CANCEL-EMPTY cancellation and empty provider output never deliver a copyable success and preserve input for explicit recovery",
+    "F1101-REPAIR-BUDGET a large repair context is rejected before a second physical attempt and never resets the parent deadline",
+    "F1101-HTTP authenticated CSRF protected writes accept 20000 astral code points beyond the former 16KB envelope",
+    "F1101-READ-AUTH resume reads check current owner tool and lifecycle without exposing frozen model configuration",
+    "F1101-RUNNER only the implemented workshop slice is admitted after source-bound full F10 and no Gate or full F11 promotion is implied",
+    "F1101-UI-STEPS original four step workflow exposes deferred AB and assets and keeps advanced settings collapsed",
+    "F1101-UI-COUNTS astral counters and field validation preserve over-limit drafts without a network call",
+    "F1101-UI-RESULT valid plain text diff and clipboard contain only the committed prompt without running markup or scoring quality",
+    "F1101-UI-ITERATE user mode and immutable completed source are carried into the next explicit request",
+    "F1101-UI-AMBIGUOUS a lost POST response requires explicit confirmation with the identical key and frozen input",
+    "F1101-UI-RECONNECT a disconnected read clears output and reconnect queries the original run without POST",
+    "F1101-UI-TERMINALS unknown empty failed and canceled results never enable copying or implicit retries",
+    "F1101-UI-ACCESS denied access masks inputs and late responses after unmount cannot restore private content",
+    "F1101-UI-CANCEL cancel uses the existing protected run endpoint and then queries without repeating creation",
+    "F1101-UI-RECOVERY quota failures retain editable input and clipboard refusal provides a manual copy path",
+    "F1101-UI-FROZEN completed run inputs remain fixed until an explicit new task while iteration requirements stay editable"
+  ]
+}
