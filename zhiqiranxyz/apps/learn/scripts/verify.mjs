@@ -103,6 +103,34 @@ try {
   )
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
   const suite = selectSuite(stage, task);
+  let l2Prerequisite;
+  if (task === "L2-F01-01") {
+    const file = path.resolve(
+        app,
+        "../../docs/execution/learn/L1-G-F/attempt-02/gate.json",
+      ),
+      bytes = readFileSync(file),
+      gate = JSON.parse(bytes);
+    if (
+      stage !== "F" ||
+      digest(bytes) !==
+        "1ebc7cd04f73dc8293785de2326159d883605b940ec992c0d2866438bf2183f0" ||
+      gate.sha !== "039cd7331af6616e2c1eb9e3745164743489be14" ||
+      gate.result !== "PASS" ||
+      gate.admission !== "READY" ||
+      spawnSync("git", ["merge-base", "--is-ancestor", gate.sha, sha])
+        .status !== 0
+    )
+      throw Error("L2_SELF_PREDECESSOR_NOT_ACCEPTED");
+    l2Prerequisite = {
+      task: "L1-G-F",
+      sha: gate.sha,
+      result: gate.result,
+      admission: gate.admission,
+      sha256: digest(bytes),
+    };
+  }
+
   for (const file of suite.files)
     if (!existsSync(path.join(app, file)))
       throw new Error("MISSING_TEST_FILE:" + file);
@@ -174,6 +202,56 @@ try {
         .join("\n"),
     );
   receipt.sourceDigest = sourceDigest();
+  if (task === "L2-F01-01") {
+    receipt.predecessor = l2Prerequisite;
+    receipt.packageComplete = false;
+    receipt.nextTask = "L2-F01-02";
+    const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      encoding: "utf8",
+    }).trim();
+    const inputs = [
+      ...sourceRoots
+        .flatMap((dir) => sourceFiles(path.join(app, dir)))
+        .filter(
+          (file) => !file.endsWith("routeTree.gen.ts") && !file.endsWith(".md"),
+        ),
+      ...[
+        "package.json",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "tsconfig.json",
+        "../../packages/core/package.json",
+      ].map((f) => path.resolve(app, f)),
+    ]
+      .sort()
+      .map((file) => ({
+        file: path.relative(app, file),
+        sha256: digest(readFileSync(file)),
+      }));
+    receipt.sourceBound = inputs.every((x) => {
+      try {
+        return (
+          digest(
+            execFileSync(
+              "git",
+              [
+                "show",
+                sha + ":" + path.relative(gitRoot, path.resolve(app, x.file)),
+              ],
+              { stdio: ["ignore", "pipe", "ignore"] },
+            ),
+          ) === x.sha256
+        );
+      } catch {
+        return false;
+      }
+    });
+    writeFileSync(
+      path.join(output, "source-inputs.json"),
+      JSON.stringify(inputs, null, 2) + "\n",
+    );
+  }
+
   const configFiles = [
     "package.json",
     "vite.config.ts",
@@ -258,9 +336,46 @@ try {
         JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
         [...new Set([...suite.files, ...collected])],
       );
+      if (task === "L2-F01-01") {
+        const report = JSON.parse(
+            readFileSync(path.join(output, "vitest.json")),
+          ),
+          required = JSON.parse(readFileSync("acceptance/l20101-tests.json")),
+          names = report.testResults.flatMap((f) =>
+            f.assertionResults.map((a) => a.fullName),
+          );
+        if (!required.length || required.some((n) => !names.includes(n)))
+          throw Error("MISSING_SELF_ASSERTION");
+      }
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
+      if (task === "L2-F01-01") {
+        run("self-entitlements-browser", "scripts/run.mjs", ["test:self"]);
+        const location = JSON.parse(
+            readFileSync(".artifacts/self-entitlements-browser-latest.json"),
+          ),
+          proof = JSON.parse(readFileSync(location.receipt));
+        if (
+          proof.result !== "PASS_L20101_SELF_ENTITLEMENTS_BROWSER" ||
+          proof.verificationId !== receipt.verificationId ||
+          proof.checks.length !== 7 ||
+          proof.modelCalls ||
+          proof.realCloudCalls ||
+          proof.externalRequests ||
+          proof.pageErrors.length
+        )
+          throw Error("MISSING_CURRENT_SELF_BROWSER_PROOF");
+        writeFileSync(
+          path.join(output, "self-browser.json"),
+          JSON.stringify(proof, null, 2) + "\n",
+        );
+        writeFileSync(
+          path.join(output, "self-browser-artifacts.json"),
+          JSON.stringify(location, null, 2) + "\n",
+        );
+      }
+
       if (sourceDigest() !== receipt.sourceDigest)
         throw new Error("SOURCE_CHANGED_DURING_RUN");
       if (task === "L1-F08") receipt.closureEvidence = captureEvidence(output);

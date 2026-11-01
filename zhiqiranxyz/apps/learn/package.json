@@ -22,7 +22,8 @@
     "check:deployment": "node scripts/deployment-check.mjs",
     "test:db:local": "node scripts/run.mjs test",
     "test:e2e": "node scripts/run.mjs test:smoke",
-    "test:bundle": "node scripts/run.mjs test:smoke"
+    "test:bundle": "node scripts/run.mjs test:smoke",
+    "test:self": "node scripts/run.mjs test:self"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",

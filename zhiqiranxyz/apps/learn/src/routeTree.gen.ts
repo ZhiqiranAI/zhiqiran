@@ -9,126 +9,71 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceRouteImport } from './routes/workspace'
-import { Route as ApiAccountRouteImport } from './routes/api.account'
-import { Route as ApiHealthRouteImport } from './routes/api.health'
-import { Route as ApiWorkspaceRouteImport } from './routes/api.workspace'
-import { Route as AuthFixtureLoginRouteImport } from './routes/auth.fixture-login'
-import { Route as AuthFrontchannelLogoutRouteImport } from './routes/auth.frontchannel-logout'
-import { Route as AuthLoginRouteImport } from './routes/auth.login'
-import { Route as InvitationsTokenRouteImport } from './routes/invitations.$token'
-import { Route as ManageClassesRouteImport } from './routes/manage.classes'
-import { Route as ManageCoursesRouteImport } from './routes/manage.courses'
-import { Route as ManageOperationsRouteImport } from './routes/manage.operations'
-import { Route as WorkspaceAccountRouteImport } from './routes/workspace_.account'
-import { Route as WorkspaceClassesRouteImport } from './routes/workspace_.classes'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceTeachingRouteImport } from './routes/workspace_.teaching'
-import { Route as ApiAccountExportRouteImport } from './routes/api.account.export'
-import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
-import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
-import { Route as ApiInvitationsTokenRouteImport } from './routes/api.invitations.$token'
-import { Route as ApiLearnerClassesRouteImport } from './routes/api.learner.classes'
-import { Route as ApiLearnerPackagesRouteImport } from './routes/api.learner.packages'
-import { Route as ApiManageClassesRouteImport } from './routes/api.manage.classes'
-import { Route as ApiManageCoursesRouteImport } from './routes/api.manage.courses'
-import { Route as ApiManageOperationsRouteImport } from './routes/api.manage.operations'
-import { Route as ApiTeacherClassesRouteImport } from './routes/api.teacher.classes'
-import { Route as ApiTeacherPackagesRouteImport } from './routes/api.teacher.packages'
-import { Route as LearnCoursesSubjectIdRouteImport } from './routes/learn.courses.$subjectId'
-import { Route as TeachClassesClassIdRouteImport } from './routes/teach.classes.$classId'
+import { Route as WorkspaceCoursesRouteImport } from './routes/workspace_.courses'
+import { Route as WorkspaceClassesRouteImport } from './routes/workspace_.classes'
+import { Route as WorkspaceAccountRouteImport } from './routes/workspace_.account'
+import { Route as ManageOperationsRouteImport } from './routes/manage.operations'
+import { Route as ManageEnrollmentsRouteImport } from './routes/manage.enrollments'
+import { Route as ManageCoursesRouteImport } from './routes/manage.courses'
+import { Route as ManageClassesRouteImport } from './routes/manage.classes'
+import { Route as InvitationsTokenRouteImport } from './routes/invitations.$token'
+import { Route as AuthLoginRouteImport } from './routes/auth.login'
+import { Route as AuthFrontchannelLogoutRouteImport } from './routes/auth.frontchannel-logout'
+import { Route as AuthFixtureLoginRouteImport } from './routes/auth.fixture-login'
+import { Route as ApiWorkspaceRouteImport } from './routes/api.workspace'
+import { Route as ApiHealthRouteImport } from './routes/api.health'
+import { Route as ApiAccountRouteImport } from './routes/api.account'
 import { Route as TeachCoursesSubjectIdRouteImport } from './routes/teach.courses.$subjectId'
-import { Route as ApiAccountAssetsAssetIdRouteImport } from './routes/api.account.assets.$assetId'
-import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
-import { Route as ApiLearnerPackagesJobIdRouteImport } from './routes/api.learner.packages.$jobId'
-import { Route as ApiManageCoursesSubjectIdRouteImport } from './routes/api.manage.courses.$subjectId'
-import { Route as ApiTeacherCoursesSubjectIdRouteImport } from './routes/api.teacher.courses.$subjectId'
-import { Route as ApiTeacherPackagesJobIdRouteImport } from './routes/api.teacher.packages.$jobId'
+import { Route as TeachClassesClassIdRouteImport } from './routes/teach.classes.$classId'
+import { Route as LearnCoursesSubjectIdRouteImport } from './routes/learn.courses.$subjectId'
+import { Route as ApiTeacherPackagesRouteImport } from './routes/api.teacher.packages'
+import { Route as ApiTeacherClassesRouteImport } from './routes/api.teacher.classes'
+import { Route as ApiSelfCoursesRouteImport } from './routes/api.self.courses'
+import { Route as ApiSelfClaimRouteImport } from './routes/api.self.claim'
+import { Route as ApiManageOperationsRouteImport } from './routes/api.manage.operations'
+import { Route as ApiManageEnrollmentsRouteImport } from './routes/api.manage.enrollments'
+import { Route as ApiManageCoursesRouteImport } from './routes/api.manage.courses'
+import { Route as ApiManageClassesRouteImport } from './routes/api.manage.classes'
+import { Route as ApiLearnerPackagesRouteImport } from './routes/api.learner.packages'
+import { Route as ApiLearnerClassesRouteImport } from './routes/api.learner.classes'
+import { Route as ApiInvitationsTokenRouteImport } from './routes/api.invitations.$token'
+import { Route as ApiAuthSessionRouteImport } from './routes/api.auth.session'
+import { Route as ApiAuthLogoutRouteImport } from './routes/api.auth.logout'
+import { Route as ApiAccountExportRouteImport } from './routes/api.account.export'
 import { Route as ManageCoursesSubjectIdFileReviewsRouteImport } from './routes/manage.courses_.$subjectId.file-reviews'
-import { Route as ApiLearnerAssetsAssetIdDownloadRouteImport } from './routes/api.learner.assets.$assetId.download'
-import { Route as ApiLearnerPackagesJobIdDownloadRouteImport } from './routes/api.learner.packages.$jobId.download'
-import { Route as ApiManageCoursesSubjectIdArrangementRouteImport } from './routes/api.manage.courses.$subjectId.arrangement'
-import { Route as ApiManageCoursesSubjectIdFileReviewsRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews'
-import { Route as ApiManageCoursesSubjectIdPublicationRouteImport } from './routes/api.manage.courses.$subjectId.publication'
-import { Route as ApiTeacherAssetsAssetIdDownloadRouteImport } from './routes/api.teacher.assets.$assetId.download'
-import { Route as ApiTeacherClassesClassIdClassroomRouteImport } from './routes/api.teacher.classes.$classId.classroom'
-import { Route as ApiTeacherPackagesJobIdDownloadRouteImport } from './routes/api.teacher.packages.$jobId.download'
-import { Route as LearnClassesClassIdSessionsSessionIdRouteImport } from './routes/learn.classes.$classId.sessions.$sessionId'
+import { Route as ApiTeacherPackagesJobIdRouteImport } from './routes/api.teacher.packages.$jobId'
+import { Route as ApiTeacherCoursesSubjectIdRouteImport } from './routes/api.teacher.courses.$subjectId'
+import { Route as ApiManageCoursesSubjectIdRouteImport } from './routes/api.manage.courses.$subjectId'
+import { Route as ApiLearnerPackagesJobIdRouteImport } from './routes/api.learner.packages.$jobId'
+import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
+import { Route as ApiAccountAssetsAssetIdRouteImport } from './routes/api.account.assets.$assetId'
 import { Route as PresentClassesClassIdSessionsSessionIdRouteImport } from './routes/present.classes.$classId.sessions.$sessionId'
-import { Route as ApiLearnerClassesClassIdSessionsSessionIdRouteImport } from './routes/api.learner.classes.$classId.sessions.$sessionId'
-import { Route as ApiPresenterClassesClassIdSessionsSessionIdRouteImport } from './routes/api.presenter.classes.$classId.sessions.$sessionId'
-import { Route as ApiProjectionClassesClassIdSessionsSessionIdRouteImport } from './routes/api.projection.classes.$classId.sessions.$sessionId'
+import { Route as LearnClassesClassIdSessionsSessionIdRouteImport } from './routes/learn.classes.$classId.sessions.$sessionId'
+import { Route as ApiTeacherPackagesJobIdDownloadRouteImport } from './routes/api.teacher.packages.$jobId.download'
+import { Route as ApiTeacherClassesClassIdClassroomRouteImport } from './routes/api.teacher.classes.$classId.classroom'
+import { Route as ApiTeacherAssetsAssetIdDownloadRouteImport } from './routes/api.teacher.assets.$assetId.download'
+import { Route as ApiManageCoursesSubjectIdPublicationRouteImport } from './routes/api.manage.courses.$subjectId.publication'
+import { Route as ApiManageCoursesSubjectIdFileReviewsRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews'
+import { Route as ApiManageCoursesSubjectIdArrangementRouteImport } from './routes/api.manage.courses.$subjectId.arrangement'
+import { Route as ApiLearnerPackagesJobIdDownloadRouteImport } from './routes/api.learner.packages.$jobId.download'
+import { Route as ApiLearnerAssetsAssetIdDownloadRouteImport } from './routes/api.learner.assets.$assetId.download'
 import { Route as TeachClassesClassIdSessionsSessionIdPresenterRouteImport } from './routes/teach.classes.$classId_.sessions.$sessionId.presenter'
+import { Route as ApiProjectionClassesClassIdSessionsSessionIdRouteImport } from './routes/api.projection.classes.$classId.sessions.$sessionId'
+import { Route as ApiPresenterClassesClassIdSessionsSessionIdRouteImport } from './routes/api.presenter.classes.$classId.sessions.$sessionId'
+import { Route as ApiLearnerClassesClassIdSessionsSessionIdRouteImport } from './routes/api.learner.classes.$classId.sessions.$sessionId'
 import { Route as ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews.$reviewId.pages.$page'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WorkspaceRoute = WorkspaceRouteImport.update({
   id: '/workspace',
   path: '/workspace',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAccountRoute = ApiAccountRouteImport.update({
-  id: '/api/account',
-  path: '/api/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiHealthRoute = ApiHealthRouteImport.update({
-  id: '/api/health',
-  path: '/api/health',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
-  id: '/api/workspace',
-  path: '/api/workspace',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthFixtureLoginRoute = AuthFixtureLoginRouteImport.update({
-  id: '/auth/fixture-login',
-  path: '/auth/fixture-login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthFrontchannelLogoutRoute = AuthFrontchannelLogoutRouteImport.update({
-  id: '/auth/frontchannel-logout',
-  path: '/auth/frontchannel-logout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthLoginRoute = AuthLoginRouteImport.update({
-  id: '/auth/login',
-  path: '/auth/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InvitationsTokenRoute = InvitationsTokenRouteImport.update({
-  id: '/invitations/$token',
-  path: '/invitations/$token',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManageClassesRoute = ManageClassesRouteImport.update({
-  id: '/manage/classes',
-  path: '/manage/classes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManageCoursesRoute = ManageCoursesRouteImport.update({
-  id: '/manage/courses',
-  path: '/manage/courses',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ManageOperationsRoute = ManageOperationsRouteImport.update({
-  id: '/manage/operations',
-  path: '/manage/operations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkspaceAccountRoute = WorkspaceAccountRouteImport.update({
-  id: '/workspace_/account',
-  path: '/workspace/account',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WorkspaceClassesRoute = WorkspaceClassesRouteImport.update({
-  id: '/workspace_/classes',
-  path: '/workspace/classes',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceTeachingRoute = WorkspaceTeachingRouteImport.update({
@@ -136,69 +81,74 @@ const WorkspaceTeachingRoute = WorkspaceTeachingRouteImport.update({
   path: '/workspace/teaching',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAccountExportRoute = ApiAccountExportRouteImport.update({
-  id: '/export',
-  path: '/export',
-  getParentRoute: () => ApiAccountRoute,
-} as any)
-const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
-  id: '/api/auth/logout',
-  path: '/api/auth/logout',
+const WorkspaceCoursesRoute = WorkspaceCoursesRouteImport.update({
+  id: '/workspace_/courses',
+  path: '/workspace/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
-  id: '/api/auth/session',
-  path: '/api/auth/session',
+const WorkspaceClassesRoute = WorkspaceClassesRouteImport.update({
+  id: '/workspace_/classes',
+  path: '/workspace/classes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiInvitationsTokenRoute = ApiInvitationsTokenRouteImport.update({
-  id: '/api/invitations/$token',
-  path: '/api/invitations/$token',
+const WorkspaceAccountRoute = WorkspaceAccountRouteImport.update({
+  id: '/workspace_/account',
+  path: '/workspace/account',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiLearnerClassesRoute = ApiLearnerClassesRouteImport.update({
-  id: '/api/learner/classes',
-  path: '/api/learner/classes',
+const ManageOperationsRoute = ManageOperationsRouteImport.update({
+  id: '/manage/operations',
+  path: '/manage/operations',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiLearnerPackagesRoute = ApiLearnerPackagesRouteImport.update({
-  id: '/api/learner/packages',
-  path: '/api/learner/packages',
+const ManageEnrollmentsRoute = ManageEnrollmentsRouteImport.update({
+  id: '/manage/enrollments',
+  path: '/manage/enrollments',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiManageClassesRoute = ApiManageClassesRouteImport.update({
-  id: '/api/manage/classes',
-  path: '/api/manage/classes',
+const ManageCoursesRoute = ManageCoursesRouteImport.update({
+  id: '/manage/courses',
+  path: '/manage/courses',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiManageCoursesRoute = ApiManageCoursesRouteImport.update({
-  id: '/api/manage/courses',
-  path: '/api/manage/courses',
+const ManageClassesRoute = ManageClassesRouteImport.update({
+  id: '/manage/classes',
+  path: '/manage/classes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiManageOperationsRoute = ApiManageOperationsRouteImport.update({
-  id: '/api/manage/operations',
-  path: '/api/manage/operations',
+const InvitationsTokenRoute = InvitationsTokenRouteImport.update({
+  id: '/invitations/$token',
+  path: '/invitations/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTeacherClassesRoute = ApiTeacherClassesRouteImport.update({
-  id: '/api/teacher/classes',
-  path: '/api/teacher/classes',
+const AuthLoginRoute = AuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTeacherPackagesRoute = ApiTeacherPackagesRouteImport.update({
-  id: '/api/teacher/packages',
-  path: '/api/teacher/packages',
+const AuthFrontchannelLogoutRoute = AuthFrontchannelLogoutRouteImport.update({
+  id: '/auth/frontchannel-logout',
+  path: '/auth/frontchannel-logout',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LearnCoursesSubjectIdRoute = LearnCoursesSubjectIdRouteImport.update({
-  id: '/learn/courses/$subjectId',
-  path: '/learn/courses/$subjectId',
+const AuthFixtureLoginRoute = AuthFixtureLoginRouteImport.update({
+  id: '/auth/fixture-login',
+  path: '/auth/fixture-login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeachClassesClassIdRoute = TeachClassesClassIdRouteImport.update({
-  id: '/teach/classes/$classId',
-  path: '/teach/classes/$classId',
+const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
+  id: '/api/workspace',
+  path: '/api/workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountRoute = ApiAccountRouteImport.update({
+  id: '/api/account',
+  path: '/api/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeachCoursesSubjectIdRoute = TeachCoursesSubjectIdRouteImport.update({
@@ -206,38 +156,85 @@ const TeachCoursesSubjectIdRoute = TeachCoursesSubjectIdRouteImport.update({
   path: '/teach/courses/$subjectId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAccountAssetsAssetIdRoute = ApiAccountAssetsAssetIdRouteImport.update({
-  id: '/assets/$assetId',
-  path: '/assets/$assetId',
+const TeachClassesClassIdRoute = TeachClassesClassIdRouteImport.update({
+  id: '/teach/classes/$classId',
+  path: '/teach/classes/$classId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearnCoursesSubjectIdRoute = LearnCoursesSubjectIdRouteImport.update({
+  id: '/learn/courses/$subjectId',
+  path: '/learn/courses/$subjectId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTeacherPackagesRoute = ApiTeacherPackagesRouteImport.update({
+  id: '/api/teacher/packages',
+  path: '/api/teacher/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTeacherClassesRoute = ApiTeacherClassesRouteImport.update({
+  id: '/api/teacher/classes',
+  path: '/api/teacher/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSelfCoursesRoute = ApiSelfCoursesRouteImport.update({
+  id: '/api/self/courses',
+  path: '/api/self/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSelfClaimRoute = ApiSelfClaimRouteImport.update({
+  id: '/api/self/claim',
+  path: '/api/self/claim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiManageOperationsRoute = ApiManageOperationsRouteImport.update({
+  id: '/api/manage/operations',
+  path: '/api/manage/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiManageEnrollmentsRoute = ApiManageEnrollmentsRouteImport.update({
+  id: '/api/manage/enrollments',
+  path: '/api/manage/enrollments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiManageCoursesRoute = ApiManageCoursesRouteImport.update({
+  id: '/api/manage/courses',
+  path: '/api/manage/courses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiManageClassesRoute = ApiManageClassesRouteImport.update({
+  id: '/api/manage/classes',
+  path: '/api/manage/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLearnerPackagesRoute = ApiLearnerPackagesRouteImport.update({
+  id: '/api/learner/packages',
+  path: '/api/learner/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLearnerClassesRoute = ApiLearnerClassesRouteImport.update({
+  id: '/api/learner/classes',
+  path: '/api/learner/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiInvitationsTokenRoute = ApiInvitationsTokenRouteImport.update({
+  id: '/api/invitations/$token',
+  path: '/api/invitations/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSessionRoute = ApiAuthSessionRouteImport.update({
+  id: '/api/auth/session',
+  path: '/api/auth/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthLogoutRoute = ApiAuthLogoutRouteImport.update({
+  id: '/api/auth/logout',
+  path: '/api/auth/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAccountExportRoute = ApiAccountExportRouteImport.update({
+  id: '/export',
+  path: '/export',
   getParentRoute: () => ApiAccountRoute,
-} as any)
-const ApiLearnerCoursesSubjectIdRoute =
-  ApiLearnerCoursesSubjectIdRouteImport.update({
-    id: '/api/learner/courses/$subjectId',
-    path: '/api/learner/courses/$subjectId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiLearnerPackagesJobIdRoute = ApiLearnerPackagesJobIdRouteImport.update({
-  id: '/$jobId',
-  path: '/$jobId',
-  getParentRoute: () => ApiLearnerPackagesRoute,
-} as any)
-const ApiManageCoursesSubjectIdRoute =
-  ApiManageCoursesSubjectIdRouteImport.update({
-    id: '/$subjectId',
-    path: '/$subjectId',
-    getParentRoute: () => ApiManageCoursesRoute,
-  } as any)
-const ApiTeacherCoursesSubjectIdRoute =
-  ApiTeacherCoursesSubjectIdRouteImport.update({
-    id: '/api/teacher/courses/$subjectId',
-    path: '/api/teacher/courses/$subjectId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiTeacherPackagesJobIdRoute = ApiTeacherPackagesJobIdRouteImport.update({
-  id: '/$jobId',
-  path: '/$jobId',
-  getParentRoute: () => ApiTeacherPackagesRoute,
 } as any)
 const ManageCoursesSubjectIdFileReviewsRoute =
   ManageCoursesSubjectIdFileReviewsRouteImport.update({
@@ -245,22 +242,73 @@ const ManageCoursesSubjectIdFileReviewsRoute =
     path: '/manage/courses/$subjectId/file-reviews',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiLearnerAssetsAssetIdDownloadRoute =
-  ApiLearnerAssetsAssetIdDownloadRouteImport.update({
-    id: '/api/learner/assets/$assetId/download',
-    path: '/api/learner/assets/$assetId/download',
+const ApiTeacherPackagesJobIdRoute = ApiTeacherPackagesJobIdRouteImport.update({
+  id: '/$jobId',
+  path: '/$jobId',
+  getParentRoute: () => ApiTeacherPackagesRoute,
+} as any)
+const ApiTeacherCoursesSubjectIdRoute =
+  ApiTeacherCoursesSubjectIdRouteImport.update({
+    id: '/api/teacher/courses/$subjectId',
+    path: '/api/teacher/courses/$subjectId',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiLearnerPackagesJobIdDownloadRoute =
-  ApiLearnerPackagesJobIdDownloadRouteImport.update({
+const ApiManageCoursesSubjectIdRoute =
+  ApiManageCoursesSubjectIdRouteImport.update({
+    id: '/$subjectId',
+    path: '/$subjectId',
+    getParentRoute: () => ApiManageCoursesRoute,
+  } as any)
+const ApiLearnerPackagesJobIdRoute = ApiLearnerPackagesJobIdRouteImport.update({
+  id: '/$jobId',
+  path: '/$jobId',
+  getParentRoute: () => ApiLearnerPackagesRoute,
+} as any)
+const ApiLearnerCoursesSubjectIdRoute =
+  ApiLearnerCoursesSubjectIdRouteImport.update({
+    id: '/api/learner/courses/$subjectId',
+    path: '/api/learner/courses/$subjectId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiAccountAssetsAssetIdRoute = ApiAccountAssetsAssetIdRouteImport.update({
+  id: '/assets/$assetId',
+  path: '/assets/$assetId',
+  getParentRoute: () => ApiAccountRoute,
+} as any)
+const PresentClassesClassIdSessionsSessionIdRoute =
+  PresentClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/present/classes/$classId/sessions/$sessionId',
+    path: '/present/classes/$classId/sessions/$sessionId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LearnClassesClassIdSessionsSessionIdRoute =
+  LearnClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/learn/classes/$classId/sessions/$sessionId',
+    path: '/learn/classes/$classId/sessions/$sessionId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiTeacherPackagesJobIdDownloadRoute =
+  ApiTeacherPackagesJobIdDownloadRouteImport.update({
     id: '/download',
     path: '/download',
-    getParentRoute: () => ApiLearnerPackagesJobIdRoute,
+    getParentRoute: () => ApiTeacherPackagesJobIdRoute,
   } as any)
-const ApiManageCoursesSubjectIdArrangementRoute =
-  ApiManageCoursesSubjectIdArrangementRouteImport.update({
-    id: '/arrangement',
-    path: '/arrangement',
+const ApiTeacherClassesClassIdClassroomRoute =
+  ApiTeacherClassesClassIdClassroomRouteImport.update({
+    id: '/$classId/classroom',
+    path: '/$classId/classroom',
+    getParentRoute: () => ApiTeacherClassesRoute,
+  } as any)
+const ApiTeacherAssetsAssetIdDownloadRoute =
+  ApiTeacherAssetsAssetIdDownloadRouteImport.update({
+    id: '/api/teacher/assets/$assetId/download',
+    path: '/api/teacher/assets/$assetId/download',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiManageCoursesSubjectIdPublicationRoute =
+  ApiManageCoursesSubjectIdPublicationRouteImport.update({
+    id: '/publication',
+    path: '/publication',
     getParentRoute: () => ApiManageCoursesSubjectIdRoute,
   } as any)
 const ApiManageCoursesSubjectIdFileReviewsRoute =
@@ -269,52 +317,28 @@ const ApiManageCoursesSubjectIdFileReviewsRoute =
     path: '/file-reviews',
     getParentRoute: () => ApiManageCoursesSubjectIdRoute,
   } as any)
-const ApiManageCoursesSubjectIdPublicationRoute =
-  ApiManageCoursesSubjectIdPublicationRouteImport.update({
-    id: '/publication',
-    path: '/publication',
+const ApiManageCoursesSubjectIdArrangementRoute =
+  ApiManageCoursesSubjectIdArrangementRouteImport.update({
+    id: '/arrangement',
+    path: '/arrangement',
     getParentRoute: () => ApiManageCoursesSubjectIdRoute,
   } as any)
-const ApiTeacherAssetsAssetIdDownloadRoute =
-  ApiTeacherAssetsAssetIdDownloadRouteImport.update({
-    id: '/api/teacher/assets/$assetId/download',
-    path: '/api/teacher/assets/$assetId/download',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiTeacherClassesClassIdClassroomRoute =
-  ApiTeacherClassesClassIdClassroomRouteImport.update({
-    id: '/$classId/classroom',
-    path: '/$classId/classroom',
-    getParentRoute: () => ApiTeacherClassesRoute,
-  } as any)
-const ApiTeacherPackagesJobIdDownloadRoute =
-  ApiTeacherPackagesJobIdDownloadRouteImport.update({
+const ApiLearnerPackagesJobIdDownloadRoute =
+  ApiLearnerPackagesJobIdDownloadRouteImport.update({
     id: '/download',
     path: '/download',
-    getParentRoute: () => ApiTeacherPackagesJobIdRoute,
+    getParentRoute: () => ApiLearnerPackagesJobIdRoute,
   } as any)
-const LearnClassesClassIdSessionsSessionIdRoute =
-  LearnClassesClassIdSessionsSessionIdRouteImport.update({
-    id: '/learn/classes/$classId/sessions/$sessionId',
-    path: '/learn/classes/$classId/sessions/$sessionId',
+const ApiLearnerAssetsAssetIdDownloadRoute =
+  ApiLearnerAssetsAssetIdDownloadRouteImport.update({
+    id: '/api/learner/assets/$assetId/download',
+    path: '/api/learner/assets/$assetId/download',
     getParentRoute: () => rootRouteImport,
   } as any)
-const PresentClassesClassIdSessionsSessionIdRoute =
-  PresentClassesClassIdSessionsSessionIdRouteImport.update({
-    id: '/present/classes/$classId/sessions/$sessionId',
-    path: '/present/classes/$classId/sessions/$sessionId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiLearnerClassesClassIdSessionsSessionIdRoute =
-  ApiLearnerClassesClassIdSessionsSessionIdRouteImport.update({
-    id: '/$classId/sessions/$sessionId',
-    path: '/$classId/sessions/$sessionId',
-    getParentRoute: () => ApiLearnerClassesRoute,
-  } as any)
-const ApiPresenterClassesClassIdSessionsSessionIdRoute =
-  ApiPresenterClassesClassIdSessionsSessionIdRouteImport.update({
-    id: '/api/presenter/classes/$classId/sessions/$sessionId',
-    path: '/api/presenter/classes/$classId/sessions/$sessionId',
+const TeachClassesClassIdSessionsSessionIdPresenterRoute =
+  TeachClassesClassIdSessionsSessionIdPresenterRouteImport.update({
+    id: '/teach/classes/$classId_/sessions/$sessionId/presenter',
+    path: '/teach/classes/$classId/sessions/$sessionId/presenter',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiProjectionClassesClassIdSessionsSessionIdRoute =
@@ -323,11 +347,17 @@ const ApiProjectionClassesClassIdSessionsSessionIdRoute =
     path: '/api/projection/classes/$classId/sessions/$sessionId',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TeachClassesClassIdSessionsSessionIdPresenterRoute =
-  TeachClassesClassIdSessionsSessionIdPresenterRouteImport.update({
-    id: '/teach/classes/$classId_/sessions/$sessionId/presenter',
-    path: '/teach/classes/$classId/sessions/$sessionId/presenter',
+const ApiPresenterClassesClassIdSessionsSessionIdRoute =
+  ApiPresenterClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/api/presenter/classes/$classId/sessions/$sessionId',
+    path: '/api/presenter/classes/$classId/sessions/$sessionId',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiLearnerClassesClassIdSessionsSessionIdRoute =
+  ApiLearnerClassesClassIdSessionsSessionIdRouteImport.update({
+    id: '/$classId/sessions/$sessionId',
+    path: '/$classId/sessions/$sessionId',
+    getParentRoute: () => ApiLearnerClassesRoute,
   } as any)
 const ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute =
   ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport.update({
@@ -348,9 +378,11 @@ export interface FileRoutesByFullPath {
   '/invitations/$token': typeof InvitationsTokenRoute
   '/manage/classes': typeof ManageClassesRoute
   '/manage/courses': typeof ManageCoursesRoute
+  '/manage/enrollments': typeof ManageEnrollmentsRoute
   '/manage/operations': typeof ManageOperationsRoute
   '/workspace/account': typeof WorkspaceAccountRoute
   '/workspace/classes': typeof WorkspaceClassesRoute
+  '/workspace/courses': typeof WorkspaceCoursesRoute
   '/workspace/teaching': typeof WorkspaceTeachingRoute
   '/api/account/export': typeof ApiAccountExportRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
@@ -360,7 +392,10 @@ export interface FileRoutesByFullPath {
   '/api/learner/packages': typeof ApiLearnerPackagesRouteWithChildren
   '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
   '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/self/claim': typeof ApiSelfClaimRoute
+  '/api/self/courses': typeof ApiSelfCoursesRoute
   '/api/teacher/classes': typeof ApiTeacherClassesRouteWithChildren
   '/api/teacher/packages': typeof ApiTeacherPackagesRouteWithChildren
   '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
@@ -401,9 +436,11 @@ export interface FileRoutesByTo {
   '/invitations/$token': typeof InvitationsTokenRoute
   '/manage/classes': typeof ManageClassesRoute
   '/manage/courses': typeof ManageCoursesRoute
+  '/manage/enrollments': typeof ManageEnrollmentsRoute
   '/manage/operations': typeof ManageOperationsRoute
   '/workspace/account': typeof WorkspaceAccountRoute
   '/workspace/classes': typeof WorkspaceClassesRoute
+  '/workspace/courses': typeof WorkspaceCoursesRoute
   '/workspace/teaching': typeof WorkspaceTeachingRoute
   '/api/account/export': typeof ApiAccountExportRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
@@ -413,7 +450,10 @@ export interface FileRoutesByTo {
   '/api/learner/packages': typeof ApiLearnerPackagesRouteWithChildren
   '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
   '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/self/claim': typeof ApiSelfClaimRoute
+  '/api/self/courses': typeof ApiSelfCoursesRoute
   '/api/teacher/classes': typeof ApiTeacherClassesRouteWithChildren
   '/api/teacher/packages': typeof ApiTeacherPackagesRouteWithChildren
   '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
@@ -455,9 +495,11 @@ export interface FileRoutesById {
   '/invitations/$token': typeof InvitationsTokenRoute
   '/manage/classes': typeof ManageClassesRoute
   '/manage/courses': typeof ManageCoursesRoute
+  '/manage/enrollments': typeof ManageEnrollmentsRoute
   '/manage/operations': typeof ManageOperationsRoute
   '/workspace_/account': typeof WorkspaceAccountRoute
   '/workspace_/classes': typeof WorkspaceClassesRoute
+  '/workspace_/courses': typeof WorkspaceCoursesRoute
   '/workspace_/teaching': typeof WorkspaceTeachingRoute
   '/api/account/export': typeof ApiAccountExportRoute
   '/api/auth/logout': typeof ApiAuthLogoutRoute
@@ -467,7 +509,10 @@ export interface FileRoutesById {
   '/api/learner/packages': typeof ApiLearnerPackagesRouteWithChildren
   '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
+  '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
   '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/self/claim': typeof ApiSelfClaimRoute
+  '/api/self/courses': typeof ApiSelfCoursesRoute
   '/api/teacher/classes': typeof ApiTeacherClassesRouteWithChildren
   '/api/teacher/packages': typeof ApiTeacherPackagesRouteWithChildren
   '/learn/courses/$subjectId': typeof LearnCoursesSubjectIdRoute
@@ -510,9 +555,11 @@ export interface FileRouteTypes {
     | '/invitations/$token'
     | '/manage/classes'
     | '/manage/courses'
+    | '/manage/enrollments'
     | '/manage/operations'
     | '/workspace/account'
     | '/workspace/classes'
+    | '/workspace/courses'
     | '/workspace/teaching'
     | '/api/account/export'
     | '/api/auth/logout'
@@ -522,7 +569,10 @@ export interface FileRouteTypes {
     | '/api/learner/packages'
     | '/api/manage/classes'
     | '/api/manage/courses'
+    | '/api/manage/enrollments'
     | '/api/manage/operations'
+    | '/api/self/claim'
+    | '/api/self/courses'
     | '/api/teacher/classes'
     | '/api/teacher/packages'
     | '/learn/courses/$subjectId'
@@ -563,9 +613,11 @@ export interface FileRouteTypes {
     | '/invitations/$token'
     | '/manage/classes'
     | '/manage/courses'
+    | '/manage/enrollments'
     | '/manage/operations'
     | '/workspace/account'
     | '/workspace/classes'
+    | '/workspace/courses'
     | '/workspace/teaching'
     | '/api/account/export'
     | '/api/auth/logout'
@@ -575,7 +627,10 @@ export interface FileRouteTypes {
     | '/api/learner/packages'
     | '/api/manage/classes'
     | '/api/manage/courses'
+    | '/api/manage/enrollments'
     | '/api/manage/operations'
+    | '/api/self/claim'
+    | '/api/self/courses'
     | '/api/teacher/classes'
     | '/api/teacher/packages'
     | '/learn/courses/$subjectId'
@@ -616,9 +671,11 @@ export interface FileRouteTypes {
     | '/invitations/$token'
     | '/manage/classes'
     | '/manage/courses'
+    | '/manage/enrollments'
     | '/manage/operations'
     | '/workspace_/account'
     | '/workspace_/classes'
+    | '/workspace_/courses'
     | '/workspace_/teaching'
     | '/api/account/export'
     | '/api/auth/logout'
@@ -628,7 +685,10 @@ export interface FileRouteTypes {
     | '/api/learner/packages'
     | '/api/manage/classes'
     | '/api/manage/courses'
+    | '/api/manage/enrollments'
     | '/api/manage/operations'
+    | '/api/self/claim'
+    | '/api/self/courses'
     | '/api/teacher/classes'
     | '/api/teacher/packages'
     | '/learn/courses/$subjectId'
@@ -670,9 +730,11 @@ export interface RootRouteChildren {
   InvitationsTokenRoute: typeof InvitationsTokenRoute
   ManageClassesRoute: typeof ManageClassesRoute
   ManageCoursesRoute: typeof ManageCoursesRoute
+  ManageEnrollmentsRoute: typeof ManageEnrollmentsRoute
   ManageOperationsRoute: typeof ManageOperationsRoute
   WorkspaceAccountRoute: typeof WorkspaceAccountRoute
   WorkspaceClassesRoute: typeof WorkspaceClassesRoute
+  WorkspaceCoursesRoute: typeof WorkspaceCoursesRoute
   WorkspaceTeachingRoute: typeof WorkspaceTeachingRoute
   ApiAuthLogoutRoute: typeof ApiAuthLogoutRoute
   ApiAuthSessionRoute: typeof ApiAuthSessionRoute
@@ -681,7 +743,10 @@ export interface RootRouteChildren {
   ApiLearnerPackagesRoute: typeof ApiLearnerPackagesRouteWithChildren
   ApiManageClassesRoute: typeof ApiManageClassesRoute
   ApiManageCoursesRoute: typeof ApiManageCoursesRouteWithChildren
+  ApiManageEnrollmentsRoute: typeof ApiManageEnrollmentsRoute
   ApiManageOperationsRoute: typeof ApiManageOperationsRoute
+  ApiSelfClaimRoute: typeof ApiSelfClaimRoute
+  ApiSelfCoursesRoute: typeof ApiSelfCoursesRoute
   ApiTeacherClassesRoute: typeof ApiTeacherClassesRouteWithChildren
   ApiTeacherPackagesRoute: typeof ApiTeacherPackagesRouteWithChildren
   LearnCoursesSubjectIdRoute: typeof LearnCoursesSubjectIdRoute
@@ -701,13 +766,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/workspace': {
       id: '/workspace'
       path: '/workspace'
@@ -715,88 +773,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/account': {
-      id: '/api/account'
-      path: '/api/account'
-      fullPath: '/api/account'
-      preLoaderRoute: typeof ApiAccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/health': {
-      id: '/api/health'
-      path: '/api/health'
-      fullPath: '/api/health'
-      preLoaderRoute: typeof ApiHealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/workspace': {
-      id: '/api/workspace'
-      path: '/api/workspace'
-      fullPath: '/api/workspace'
-      preLoaderRoute: typeof ApiWorkspaceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/fixture-login': {
-      id: '/auth/fixture-login'
-      path: '/auth/fixture-login'
-      fullPath: '/auth/fixture-login'
-      preLoaderRoute: typeof AuthFixtureLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/frontchannel-logout': {
-      id: '/auth/frontchannel-logout'
-      path: '/auth/frontchannel-logout'
-      fullPath: '/auth/frontchannel-logout'
-      preLoaderRoute: typeof AuthFrontchannelLogoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth/login': {
-      id: '/auth/login'
-      path: '/auth/login'
-      fullPath: '/auth/login'
-      preLoaderRoute: typeof AuthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/invitations/$token': {
-      id: '/invitations/$token'
-      path: '/invitations/$token'
-      fullPath: '/invitations/$token'
-      preLoaderRoute: typeof InvitationsTokenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/manage/classes': {
-      id: '/manage/classes'
-      path: '/manage/classes'
-      fullPath: '/manage/classes'
-      preLoaderRoute: typeof ManageClassesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/manage/courses': {
-      id: '/manage/courses'
-      path: '/manage/courses'
-      fullPath: '/manage/courses'
-      preLoaderRoute: typeof ManageCoursesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/manage/operations': {
-      id: '/manage/operations'
-      path: '/manage/operations'
-      fullPath: '/manage/operations'
-      preLoaderRoute: typeof ManageOperationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/workspace_/account': {
-      id: '/workspace_/account'
-      path: '/workspace/account'
-      fullPath: '/workspace/account'
-      preLoaderRoute: typeof WorkspaceAccountRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/workspace_/classes': {
-      id: '/workspace_/classes'
-      path: '/workspace/classes'
-      fullPath: '/workspace/classes'
-      preLoaderRoute: typeof WorkspaceClassesRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace_/teaching': {
@@ -806,95 +787,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceTeachingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/account/export': {
-      id: '/api/account/export'
-      path: '/export'
-      fullPath: '/api/account/export'
-      preLoaderRoute: typeof ApiAccountExportRouteImport
-      parentRoute: typeof ApiAccountRoute
-    }
-    '/api/auth/logout': {
-      id: '/api/auth/logout'
-      path: '/api/auth/logout'
-      fullPath: '/api/auth/logout'
-      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+    '/workspace_/courses': {
+      id: '/workspace_/courses'
+      path: '/workspace/courses'
+      fullPath: '/workspace/courses'
+      preLoaderRoute: typeof WorkspaceCoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/auth/session': {
-      id: '/api/auth/session'
-      path: '/api/auth/session'
-      fullPath: '/api/auth/session'
-      preLoaderRoute: typeof ApiAuthSessionRouteImport
+    '/workspace_/classes': {
+      id: '/workspace_/classes'
+      path: '/workspace/classes'
+      fullPath: '/workspace/classes'
+      preLoaderRoute: typeof WorkspaceClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/invitations/$token': {
-      id: '/api/invitations/$token'
-      path: '/api/invitations/$token'
-      fullPath: '/api/invitations/$token'
-      preLoaderRoute: typeof ApiInvitationsTokenRouteImport
+    '/workspace_/account': {
+      id: '/workspace_/account'
+      path: '/workspace/account'
+      fullPath: '/workspace/account'
+      preLoaderRoute: typeof WorkspaceAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/learner/classes': {
-      id: '/api/learner/classes'
-      path: '/api/learner/classes'
-      fullPath: '/api/learner/classes'
-      preLoaderRoute: typeof ApiLearnerClassesRouteImport
+    '/manage/operations': {
+      id: '/manage/operations'
+      path: '/manage/operations'
+      fullPath: '/manage/operations'
+      preLoaderRoute: typeof ManageOperationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/learner/packages': {
-      id: '/api/learner/packages'
-      path: '/api/learner/packages'
-      fullPath: '/api/learner/packages'
-      preLoaderRoute: typeof ApiLearnerPackagesRouteImport
+    '/manage/enrollments': {
+      id: '/manage/enrollments'
+      path: '/manage/enrollments'
+      fullPath: '/manage/enrollments'
+      preLoaderRoute: typeof ManageEnrollmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/manage/classes': {
-      id: '/api/manage/classes'
-      path: '/api/manage/classes'
-      fullPath: '/api/manage/classes'
-      preLoaderRoute: typeof ApiManageClassesRouteImport
+    '/manage/courses': {
+      id: '/manage/courses'
+      path: '/manage/courses'
+      fullPath: '/manage/courses'
+      preLoaderRoute: typeof ManageCoursesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/manage/courses': {
-      id: '/api/manage/courses'
-      path: '/api/manage/courses'
-      fullPath: '/api/manage/courses'
-      preLoaderRoute: typeof ApiManageCoursesRouteImport
+    '/manage/classes': {
+      id: '/manage/classes'
+      path: '/manage/classes'
+      fullPath: '/manage/classes'
+      preLoaderRoute: typeof ManageClassesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/manage/operations': {
-      id: '/api/manage/operations'
-      path: '/api/manage/operations'
-      fullPath: '/api/manage/operations'
-      preLoaderRoute: typeof ApiManageOperationsRouteImport
+    '/invitations/$token': {
+      id: '/invitations/$token'
+      path: '/invitations/$token'
+      fullPath: '/invitations/$token'
+      preLoaderRoute: typeof InvitationsTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/teacher/classes': {
-      id: '/api/teacher/classes'
-      path: '/api/teacher/classes'
-      fullPath: '/api/teacher/classes'
-      preLoaderRoute: typeof ApiTeacherClassesRouteImport
+    '/auth/login': {
+      id: '/auth/login'
+      path: '/auth/login'
+      fullPath: '/auth/login'
+      preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/teacher/packages': {
-      id: '/api/teacher/packages'
-      path: '/api/teacher/packages'
-      fullPath: '/api/teacher/packages'
-      preLoaderRoute: typeof ApiTeacherPackagesRouteImport
+    '/auth/frontchannel-logout': {
+      id: '/auth/frontchannel-logout'
+      path: '/auth/frontchannel-logout'
+      fullPath: '/auth/frontchannel-logout'
+      preLoaderRoute: typeof AuthFrontchannelLogoutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/learn/courses/$subjectId': {
-      id: '/learn/courses/$subjectId'
-      path: '/learn/courses/$subjectId'
-      fullPath: '/learn/courses/$subjectId'
-      preLoaderRoute: typeof LearnCoursesSubjectIdRouteImport
+    '/auth/fixture-login': {
+      id: '/auth/fixture-login'
+      path: '/auth/fixture-login'
+      fullPath: '/auth/fixture-login'
+      preLoaderRoute: typeof AuthFixtureLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/teach/classes/$classId': {
-      id: '/teach/classes/$classId'
-      path: '/teach/classes/$classId'
-      fullPath: '/teach/classes/$classId'
-      preLoaderRoute: typeof TeachClassesClassIdRouteImport
+    '/api/workspace': {
+      id: '/api/workspace'
+      path: '/api/workspace'
+      fullPath: '/api/workspace'
+      preLoaderRoute: typeof ApiWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/account': {
+      id: '/api/account'
+      path: '/api/account'
+      fullPath: '/api/account'
+      preLoaderRoute: typeof ApiAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/teach/courses/$subjectId': {
@@ -904,39 +892,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeachCoursesSubjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/account/assets/$assetId': {
-      id: '/api/account/assets/$assetId'
-      path: '/assets/$assetId'
-      fullPath: '/api/account/assets/$assetId'
-      preLoaderRoute: typeof ApiAccountAssetsAssetIdRouteImport
-      parentRoute: typeof ApiAccountRoute
-    }
-    '/api/learner/courses/$subjectId': {
-      id: '/api/learner/courses/$subjectId'
-      path: '/api/learner/courses/$subjectId'
-      fullPath: '/api/learner/courses/$subjectId'
-      preLoaderRoute: typeof ApiLearnerCoursesSubjectIdRouteImport
+    '/teach/classes/$classId': {
+      id: '/teach/classes/$classId'
+      path: '/teach/classes/$classId'
+      fullPath: '/teach/classes/$classId'
+      preLoaderRoute: typeof TeachClassesClassIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/learner/packages/$jobId': {
-      id: '/api/learner/packages/$jobId'
-      path: '/$jobId'
-      fullPath: '/api/learner/packages/$jobId'
-      preLoaderRoute: typeof ApiLearnerPackagesJobIdRouteImport
-      parentRoute: typeof ApiLearnerPackagesRoute
+    '/learn/courses/$subjectId': {
+      id: '/learn/courses/$subjectId'
+      path: '/learn/courses/$subjectId'
+      fullPath: '/learn/courses/$subjectId'
+      preLoaderRoute: typeof LearnCoursesSubjectIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/api/manage/courses/$subjectId': {
-      id: '/api/manage/courses/$subjectId'
-      path: '/$subjectId'
-      fullPath: '/api/manage/courses/$subjectId'
-      preLoaderRoute: typeof ApiManageCoursesSubjectIdRouteImport
-      parentRoute: typeof ApiManageCoursesRoute
+    '/api/teacher/packages': {
+      id: '/api/teacher/packages'
+      path: '/api/teacher/packages'
+      fullPath: '/api/teacher/packages'
+      preLoaderRoute: typeof ApiTeacherPackagesRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/api/teacher/courses/$subjectId': {
-      id: '/api/teacher/courses/$subjectId'
-      path: '/api/teacher/courses/$subjectId'
-      fullPath: '/api/teacher/courses/$subjectId'
-      preLoaderRoute: typeof ApiTeacherCoursesSubjectIdRouteImport
+    '/api/teacher/classes': {
+      id: '/api/teacher/classes'
+      path: '/api/teacher/classes'
+      fullPath: '/api/teacher/classes'
+      preLoaderRoute: typeof ApiTeacherClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/self/courses': {
+      id: '/api/self/courses'
+      path: '/api/self/courses'
+      fullPath: '/api/self/courses'
+      preLoaderRoute: typeof ApiSelfCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/self/claim': {
+      id: '/api/self/claim'
+      path: '/api/self/claim'
+      fullPath: '/api/self/claim'
+      preLoaderRoute: typeof ApiSelfClaimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/manage/operations': {
+      id: '/api/manage/operations'
+      path: '/api/manage/operations'
+      fullPath: '/api/manage/operations'
+      preLoaderRoute: typeof ApiManageOperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/manage/enrollments': {
+      id: '/api/manage/enrollments'
+      path: '/api/manage/enrollments'
+      fullPath: '/api/manage/enrollments'
+      preLoaderRoute: typeof ApiManageEnrollmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/manage/courses': {
+      id: '/api/manage/courses'
+      path: '/api/manage/courses'
+      fullPath: '/api/manage/courses'
+      preLoaderRoute: typeof ApiManageCoursesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/manage/classes': {
+      id: '/api/manage/classes'
+      path: '/api/manage/classes'
+      fullPath: '/api/manage/classes'
+      preLoaderRoute: typeof ApiManageClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/packages': {
+      id: '/api/learner/packages'
+      path: '/api/learner/packages'
+      fullPath: '/api/learner/packages'
+      preLoaderRoute: typeof ApiLearnerPackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/classes': {
+      id: '/api/learner/classes'
+      path: '/api/learner/classes'
+      fullPath: '/api/learner/classes'
+      preLoaderRoute: typeof ApiLearnerClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/invitations/$token': {
+      id: '/api/invitations/$token'
+      path: '/api/invitations/$token'
+      fullPath: '/api/invitations/$token'
+      preLoaderRoute: typeof ApiInvitationsTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/session': {
+      id: '/api/auth/session'
+      path: '/api/auth/session'
+      fullPath: '/api/auth/session'
+      preLoaderRoute: typeof ApiAuthSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/logout': {
+      id: '/api/auth/logout'
+      path: '/api/auth/logout'
+      fullPath: '/api/auth/logout'
+      preLoaderRoute: typeof ApiAuthLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/account/export': {
+      id: '/api/account/export'
+      path: '/export'
+      fullPath: '/api/account/export'
+      preLoaderRoute: typeof ApiAccountExportRouteImport
+      parentRoute: typeof ApiAccountRoute
+    }
+    '/manage/courses_/$subjectId/file-reviews': {
+      id: '/manage/courses_/$subjectId/file-reviews'
+      path: '/manage/courses/$subjectId/file-reviews'
+      fullPath: '/manage/courses/$subjectId/file-reviews'
+      preLoaderRoute: typeof ManageCoursesSubjectIdFileReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/teacher/packages/$jobId': {
@@ -946,32 +1018,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTeacherPackagesJobIdRouteImport
       parentRoute: typeof ApiTeacherPackagesRoute
     }
-    '/manage/courses_/$subjectId/file-reviews': {
-      id: '/manage/courses_/$subjectId/file-reviews'
-      path: '/manage/courses/$subjectId/file-reviews'
-      fullPath: '/manage/courses/$subjectId/file-reviews'
-      preLoaderRoute: typeof ManageCoursesSubjectIdFileReviewsRouteImport
+    '/api/teacher/courses/$subjectId': {
+      id: '/api/teacher/courses/$subjectId'
+      path: '/api/teacher/courses/$subjectId'
+      fullPath: '/api/teacher/courses/$subjectId'
+      preLoaderRoute: typeof ApiTeacherCoursesSubjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/learner/assets/$assetId/download': {
-      id: '/api/learner/assets/$assetId/download'
-      path: '/api/learner/assets/$assetId/download'
-      fullPath: '/api/learner/assets/$assetId/download'
-      preLoaderRoute: typeof ApiLearnerAssetsAssetIdDownloadRouteImport
+    '/api/manage/courses/$subjectId': {
+      id: '/api/manage/courses/$subjectId'
+      path: '/$subjectId'
+      fullPath: '/api/manage/courses/$subjectId'
+      preLoaderRoute: typeof ApiManageCoursesSubjectIdRouteImport
+      parentRoute: typeof ApiManageCoursesRoute
+    }
+    '/api/learner/packages/$jobId': {
+      id: '/api/learner/packages/$jobId'
+      path: '/$jobId'
+      fullPath: '/api/learner/packages/$jobId'
+      preLoaderRoute: typeof ApiLearnerPackagesJobIdRouteImport
+      parentRoute: typeof ApiLearnerPackagesRoute
+    }
+    '/api/learner/courses/$subjectId': {
+      id: '/api/learner/courses/$subjectId'
+      path: '/api/learner/courses/$subjectId'
+      fullPath: '/api/learner/courses/$subjectId'
+      preLoaderRoute: typeof ApiLearnerCoursesSubjectIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/learner/packages/$jobId/download': {
-      id: '/api/learner/packages/$jobId/download'
+    '/api/account/assets/$assetId': {
+      id: '/api/account/assets/$assetId'
+      path: '/assets/$assetId'
+      fullPath: '/api/account/assets/$assetId'
+      preLoaderRoute: typeof ApiAccountAssetsAssetIdRouteImport
+      parentRoute: typeof ApiAccountRoute
+    }
+    '/present/classes/$classId/sessions/$sessionId': {
+      id: '/present/classes/$classId/sessions/$sessionId'
+      path: '/present/classes/$classId/sessions/$sessionId'
+      fullPath: '/present/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof PresentClassesClassIdSessionsSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learn/classes/$classId/sessions/$sessionId': {
+      id: '/learn/classes/$classId/sessions/$sessionId'
+      path: '/learn/classes/$classId/sessions/$sessionId'
+      fullPath: '/learn/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof LearnClassesClassIdSessionsSessionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/teacher/packages/$jobId/download': {
+      id: '/api/teacher/packages/$jobId/download'
       path: '/download'
-      fullPath: '/api/learner/packages/$jobId/download'
-      preLoaderRoute: typeof ApiLearnerPackagesJobIdDownloadRouteImport
-      parentRoute: typeof ApiLearnerPackagesJobIdRoute
+      fullPath: '/api/teacher/packages/$jobId/download'
+      preLoaderRoute: typeof ApiTeacherPackagesJobIdDownloadRouteImport
+      parentRoute: typeof ApiTeacherPackagesJobIdRoute
     }
-    '/api/manage/courses/$subjectId/arrangement': {
-      id: '/api/manage/courses/$subjectId/arrangement'
-      path: '/arrangement'
-      fullPath: '/api/manage/courses/$subjectId/arrangement'
-      preLoaderRoute: typeof ApiManageCoursesSubjectIdArrangementRouteImport
+    '/api/teacher/classes/$classId/classroom': {
+      id: '/api/teacher/classes/$classId/classroom'
+      path: '/$classId/classroom'
+      fullPath: '/api/teacher/classes/$classId/classroom'
+      preLoaderRoute: typeof ApiTeacherClassesClassIdClassroomRouteImport
+      parentRoute: typeof ApiTeacherClassesRoute
+    }
+    '/api/teacher/assets/$assetId/download': {
+      id: '/api/teacher/assets/$assetId/download'
+      path: '/api/teacher/assets/$assetId/download'
+      fullPath: '/api/teacher/assets/$assetId/download'
+      preLoaderRoute: typeof ApiTeacherAssetsAssetIdDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/manage/courses/$subjectId/publication': {
+      id: '/api/manage/courses/$subjectId/publication'
+      path: '/publication'
+      fullPath: '/api/manage/courses/$subjectId/publication'
+      preLoaderRoute: typeof ApiManageCoursesSubjectIdPublicationRouteImport
       parentRoute: typeof ApiManageCoursesSubjectIdRoute
     }
     '/api/manage/courses/$subjectId/file-reviews': {
@@ -981,60 +1102,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiManageCoursesSubjectIdFileReviewsRouteImport
       parentRoute: typeof ApiManageCoursesSubjectIdRoute
     }
-    '/api/manage/courses/$subjectId/publication': {
-      id: '/api/manage/courses/$subjectId/publication'
-      path: '/publication'
-      fullPath: '/api/manage/courses/$subjectId/publication'
-      preLoaderRoute: typeof ApiManageCoursesSubjectIdPublicationRouteImport
+    '/api/manage/courses/$subjectId/arrangement': {
+      id: '/api/manage/courses/$subjectId/arrangement'
+      path: '/arrangement'
+      fullPath: '/api/manage/courses/$subjectId/arrangement'
+      preLoaderRoute: typeof ApiManageCoursesSubjectIdArrangementRouteImport
       parentRoute: typeof ApiManageCoursesSubjectIdRoute
     }
-    '/api/teacher/assets/$assetId/download': {
-      id: '/api/teacher/assets/$assetId/download'
-      path: '/api/teacher/assets/$assetId/download'
-      fullPath: '/api/teacher/assets/$assetId/download'
-      preLoaderRoute: typeof ApiTeacherAssetsAssetIdDownloadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/teacher/classes/$classId/classroom': {
-      id: '/api/teacher/classes/$classId/classroom'
-      path: '/$classId/classroom'
-      fullPath: '/api/teacher/classes/$classId/classroom'
-      preLoaderRoute: typeof ApiTeacherClassesClassIdClassroomRouteImport
-      parentRoute: typeof ApiTeacherClassesRoute
-    }
-    '/api/teacher/packages/$jobId/download': {
-      id: '/api/teacher/packages/$jobId/download'
+    '/api/learner/packages/$jobId/download': {
+      id: '/api/learner/packages/$jobId/download'
       path: '/download'
-      fullPath: '/api/teacher/packages/$jobId/download'
-      preLoaderRoute: typeof ApiTeacherPackagesJobIdDownloadRouteImport
-      parentRoute: typeof ApiTeacherPackagesJobIdRoute
+      fullPath: '/api/learner/packages/$jobId/download'
+      preLoaderRoute: typeof ApiLearnerPackagesJobIdDownloadRouteImport
+      parentRoute: typeof ApiLearnerPackagesJobIdRoute
     }
-    '/learn/classes/$classId/sessions/$sessionId': {
-      id: '/learn/classes/$classId/sessions/$sessionId'
-      path: '/learn/classes/$classId/sessions/$sessionId'
-      fullPath: '/learn/classes/$classId/sessions/$sessionId'
-      preLoaderRoute: typeof LearnClassesClassIdSessionsSessionIdRouteImport
+    '/api/learner/assets/$assetId/download': {
+      id: '/api/learner/assets/$assetId/download'
+      path: '/api/learner/assets/$assetId/download'
+      fullPath: '/api/learner/assets/$assetId/download'
+      preLoaderRoute: typeof ApiLearnerAssetsAssetIdDownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/present/classes/$classId/sessions/$sessionId': {
-      id: '/present/classes/$classId/sessions/$sessionId'
-      path: '/present/classes/$classId/sessions/$sessionId'
-      fullPath: '/present/classes/$classId/sessions/$sessionId'
-      preLoaderRoute: typeof PresentClassesClassIdSessionsSessionIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/learner/classes/$classId/sessions/$sessionId': {
-      id: '/api/learner/classes/$classId/sessions/$sessionId'
-      path: '/$classId/sessions/$sessionId'
-      fullPath: '/api/learner/classes/$classId/sessions/$sessionId'
-      preLoaderRoute: typeof ApiLearnerClassesClassIdSessionsSessionIdRouteImport
-      parentRoute: typeof ApiLearnerClassesRoute
-    }
-    '/api/presenter/classes/$classId/sessions/$sessionId': {
-      id: '/api/presenter/classes/$classId/sessions/$sessionId'
-      path: '/api/presenter/classes/$classId/sessions/$sessionId'
-      fullPath: '/api/presenter/classes/$classId/sessions/$sessionId'
-      preLoaderRoute: typeof ApiPresenterClassesClassIdSessionsSessionIdRouteImport
+    '/teach/classes/$classId_/sessions/$sessionId/presenter': {
+      id: '/teach/classes/$classId_/sessions/$sessionId/presenter'
+      path: '/teach/classes/$classId/sessions/$sessionId/presenter'
+      fullPath: '/teach/classes/$classId/sessions/$sessionId/presenter'
+      preLoaderRoute: typeof TeachClassesClassIdSessionsSessionIdPresenterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/projection/classes/$classId/sessions/$sessionId': {
@@ -1044,12 +1137,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiProjectionClassesClassIdSessionsSessionIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/teach/classes/$classId_/sessions/$sessionId/presenter': {
-      id: '/teach/classes/$classId_/sessions/$sessionId/presenter'
-      path: '/teach/classes/$classId/sessions/$sessionId/presenter'
-      fullPath: '/teach/classes/$classId/sessions/$sessionId/presenter'
-      preLoaderRoute: typeof TeachClassesClassIdSessionsSessionIdPresenterRouteImport
+    '/api/presenter/classes/$classId/sessions/$sessionId': {
+      id: '/api/presenter/classes/$classId/sessions/$sessionId'
+      path: '/api/presenter/classes/$classId/sessions/$sessionId'
+      fullPath: '/api/presenter/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof ApiPresenterClassesClassIdSessionsSessionIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/classes/$classId/sessions/$sessionId': {
+      id: '/api/learner/classes/$classId/sessions/$sessionId'
+      path: '/$classId/sessions/$sessionId'
+      fullPath: '/api/learner/classes/$classId/sessions/$sessionId'
+      preLoaderRoute: typeof ApiLearnerClassesClassIdSessionsSessionIdRouteImport
+      parentRoute: typeof ApiLearnerClassesRoute
     }
     '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': {
       id: '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page'
@@ -1208,9 +1308,11 @@ const rootRouteChildren: RootRouteChildren = {
   InvitationsTokenRoute: InvitationsTokenRoute,
   ManageClassesRoute: ManageClassesRoute,
   ManageCoursesRoute: ManageCoursesRoute,
+  ManageEnrollmentsRoute: ManageEnrollmentsRoute,
   ManageOperationsRoute: ManageOperationsRoute,
   WorkspaceAccountRoute: WorkspaceAccountRoute,
   WorkspaceClassesRoute: WorkspaceClassesRoute,
+  WorkspaceCoursesRoute: WorkspaceCoursesRoute,
   WorkspaceTeachingRoute: WorkspaceTeachingRoute,
   ApiAuthLogoutRoute: ApiAuthLogoutRoute,
   ApiAuthSessionRoute: ApiAuthSessionRoute,
@@ -1219,7 +1321,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLearnerPackagesRoute: ApiLearnerPackagesRouteWithChildren,
   ApiManageClassesRoute: ApiManageClassesRoute,
   ApiManageCoursesRoute: ApiManageCoursesRouteWithChildren,
+  ApiManageEnrollmentsRoute: ApiManageEnrollmentsRoute,
   ApiManageOperationsRoute: ApiManageOperationsRoute,
+  ApiSelfClaimRoute: ApiSelfClaimRoute,
+  ApiSelfCoursesRoute: ApiSelfCoursesRoute,
   ApiTeacherClassesRoute: ApiTeacherClassesRouteWithChildren,
   ApiTeacherPackagesRoute: ApiTeacherPackagesRouteWithChildren,
   LearnCoursesSubjectIdRoute: LearnCoursesSubjectIdRoute,
@@ -1245,12 +1350,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

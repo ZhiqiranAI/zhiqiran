@@ -17,6 +17,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 ,public.learn_record_checkpoint(text,jsonb,text)
 ,public.learn_import_course_sources(jsonb,text,text,jsonb,text,text)
 ,public.learn_assert_actor(),public.learn_record_failure(text,text,text,integer),public.learn_account_data(boolean),public.learn_personal_resource(text),public.learn_privacy_command(jsonb),public.learn_support_command(jsonb,text),public.learn_operations_index()
+,public.learn_self_claim(text,bigint,text),public.learn_self_index(boolean),public.learn_self_command(jsonb,text)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint),public.learn_reserve_package_output(text,text,bigint) TO learn_worker_runtime;

@@ -12,6 +12,38 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F01-01": {
+      files: [
+        "tests/self-entitlements.test.ts",
+        "tests/ui/self-entitlements.test.tsx",
+      ],
+      assertions: [
+        "L20101-CLAIM",
+        "L20101-SEVEN-DAYS",
+        "L20101-MANUAL",
+        "L20101-REVOKE",
+        "L20101-EXPIRY",
+        "L20101-ROLE",
+        "L20101-IDEMPOTENCY",
+        "L20101-POLICY",
+        "L20101-PUBLICATION",
+        "L20101-PRIVATE",
+        "L20101-VALIDATION",
+        "L20101-RECOVERY",
+        "L20101-FORWARD",
+        "L20101-HTTP",
+        "L20101-JOB",
+        "L20101-SQL",
+        "L20101-UI-CLAIM",
+        "L20101-UI-UNKNOWN",
+        "L20101-UI-EXPIRED",
+        "L20101-UI-DENY",
+        "L20101-RUNNER",
+      ],
+      releaseScope: "L2-self-entitlement-only-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L1-F08-03": {
       files: [
         "tests/l1-closure.test.ts",

@@ -1,3 +1,4 @@
+import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
 import { withServerTiming } from "./measurements.server";
 import {
   accountData,
@@ -162,7 +163,20 @@ export function createRuntime(
               },
             ]
           : []),
-        { title: "课程学习", state: "尚未开放" },
+        {
+          title: "自学课程与个人权益",
+          state: "登录领取或查看本人授权",
+          href: "/workspace/courses",
+        },
+        ...(canManagePeople
+          ? [
+              {
+                title: "自学权益管理",
+                state: "配置领取规则、授予与撤销个人权益",
+                href: "/manage/enrollments",
+              },
+            ]
+          : []),
         { title: "教师工作入口", state: "尚未开放" },
         canManage
           ? {
@@ -313,6 +327,16 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
+  async function selfCourses(request: Request, manage = false) {
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await selfIndex(await database(), principal, manage)),
+      userId: principal.userId,
+      manage,
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -324,6 +348,66 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      if (
+        [
+          "/api/self/courses",
+          "/api/self/claim",
+          "/api/manage/enrollments",
+        ].includes(path)
+      ) {
+        const url = new URL(request.url);
+        if (url.search) throw new DataError("INVALID_SELF");
+        const principal = await adapter.session(request);
+        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+        const manage = path === "/api/manage/enrollments";
+        if (request.method === "GET" && path !== "/api/self/claim")
+          return json(await selfCourses(request, manage));
+        if (
+          request.method === "POST" &&
+          (manage || path === "/api/self/claim")
+        ) {
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            principal.sessionId,
+            config,
+          );
+          if (
+            !request.headers.get("content-type")?.startsWith("application/json")
+          )
+            throw new DataError("INVALID_SELF");
+          const reader = request.body?.getReader();
+          if (!reader) throw new DataError("INVALID_SELF");
+          let size = 0;
+          const chunks: Uint8Array[] = [];
+          for (;;) {
+            const x = await reader.read();
+            if (x.done) break;
+            size += x.value.length;
+            if (size > 16384) {
+              await reader.cancel();
+              throw new DataError("INVALID_SELF");
+            }
+            chunks.push(x.value);
+          }
+          let value: unknown;
+          try {
+            value = JSON.parse(
+              new TextDecoder("utf-8", { fatal: true }).decode(
+                Buffer.concat(chunks),
+              ),
+            );
+          } catch {
+            throw new DataError("INVALID_SELF");
+          }
+          return json(
+            manage
+              ? await commandSelf(await database(), principal, value)
+              : await claimSelf(await database(), principal, value),
+          );
+        }
+        return json({ error: "NOT_FOUND" }, 404);
+      }
       if (path === "/api/health" && request.method === "GET")
         return json({ service: "learn", mode: config.mode });
       if (path === "/api/auth/session" && request.method === "GET") {
@@ -855,6 +939,7 @@ export function createRuntime(
                   : error.code === "COURSE_NOT_FOUND"
                     ? 404
                     : [
+                          "INVALID_SELF",
                           "INVALID_OPERATIONS",
                           "INVALID_FILE_REVIEW",
                           "INVALID_PRESENTATION",
@@ -911,6 +996,7 @@ export function createRuntime(
   }
   return {
     api: withServerTiming(api),
+    selfCourses,
     account,
     operations,
     workspace,

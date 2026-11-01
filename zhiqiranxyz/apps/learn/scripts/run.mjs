@@ -34,6 +34,7 @@ const commands = {
   build: ["vite/package.json", "bin/vite.js", "build"],
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
+  "test:self": [null,"scripts/self-entitlements-browser.mjs"],
   "test:smoke": [null, "scripts/smoke.mjs"],
 };
 const name = process.argv[2];
@@ -61,7 +62,7 @@ Object.assign(env, {
   PORT: "3020",
   NODE_OPTIONS: `--import=${fileURLToPath(new URL("./fixture-guard.mjs", import.meta.url))}`,
 });
-if (["dev", "start", "test:smoke"].includes(name)) {
+if (["dev", "start", "test:smoke", "test:self"].includes(name)) {
   env.NODE_OPTIONS += ` --import=${fileURLToPath(new URL("./fixture-bootstrap.mjs", import.meta.url))}`;
   env.LEARN_FIXTURE_DIRECTORY =
     process.env.LEARN_FIXTURE_DIRECTORY ??
