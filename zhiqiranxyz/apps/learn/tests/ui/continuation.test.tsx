@@ -1,6 +1,6 @@
 import { courseSchema } from "@zhiqiranxyz/core/courses";
 import sourceCourse from "../../content/fixtures/study-media/course.json";
-import { continuationCommandSchema } from "../../../../packages/core/src/courses/continuation";
+import { continuationSessionCommandSchema } from "../../../../packages/core/src/courses/continuation";
 import "@testing-library/jest-dom/vitest";
 import { it, expect, vi, afterEach } from "vitest";
 import {
@@ -146,7 +146,7 @@ it("L20202-UI-UNKNOWN transport loss freezes draft and confirms the same seriali
   await waitFor(() => expect(bodies).toHaveLength(2));
   expect(bodies[1]).toBe(bodies[0]);
   expect(
-    continuationCommandSchema.safeParse(JSON.parse(bodies[0])).success,
+    continuationSessionCommandSchema.safeParse(JSON.parse(bodies[0])).success,
   ).toBe(true);
 });
 it("L20202-UI-MASK denied current session clears originals and private draft without exposing completion", async () => {

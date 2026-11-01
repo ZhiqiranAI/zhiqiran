@@ -36,6 +36,7 @@ export type CompletionItem = {
 };
 export type ContinuationView = {
   enrollmentId: string;
+  session?: ContinuationSession;
   lessons: LessonContinuation[];
   completion: {
     status: "unconfigured" | "held" | "ready";
@@ -61,3 +62,32 @@ export type CompletionAdmin = {
     policy: { requiredTaskIds: string[]; retestTaskIds: string[] } | null;
   }[];
 };
+
+const sessionRevision = z.number().int().min(0).max(2147483647);
+export const continuationSessionCommandSchema = z.union([
+  continuationCommandSchema.extend({
+    action: z.enum(["save", "pause"]).default("save"),
+    expectedSessionRevision: sessionRevision.default(0),
+  }),
+  z.strictObject({
+    action: z.enum(["pause", "resume"]),
+    requestId: z.string().uuid(),
+    expectedSessionRevision: sessionRevision,
+  }),
+]);
+export type ContinuationSession = {
+  state: "active" | "paused";
+  revision: number;
+  updatedAt: string | null;
+};
+export type ContinuationAcknowledgement = {
+  action: "save" | "pause" | "resume";
+  lessonId?: string;
+  revision?: number;
+  savedAt?: string;
+  replayed?: boolean;
+  session: ContinuationSession;
+};
+export type ContinuationRequest =
+  | { status: "not_found" }
+  | { status: "applied"; response: ContinuationAcknowledgement };

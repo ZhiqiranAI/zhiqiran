@@ -1,3 +1,4 @@
+import { clearAllRecovery } from "./continuation-recovery";
 import { useEffect, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 export type WorkspaceData = {
@@ -60,7 +61,11 @@ export function Workspace({ data }: { data: WorkspaceData }) {
         ))}
       </div>
       <p>登录只确认身份。课程授权与各岗位权限将由对应功能分别校验。</p>
-      <form method="post" action="/api/auth/logout">
+      <form
+        method="post"
+        action="/api/auth/logout"
+        onSubmit={() => clearAllRecovery(sessionStorage)}
+      >
         <input type="hidden" name="csrfToken" value={data.csrfToken} />
         <button>退出登录</button>
       </form>

@@ -1,3 +1,9 @@
+import {
+  readRecovery,
+  writeRecovery,
+  clearRecovery,
+  type RecoveryRecord,
+} from "./continuation-recovery";
 import { useEffect, useRef, useState } from "react";
 import type { LearnerCourseDTO } from "@zhiqiranxyz/core/courses";
 import type {
@@ -29,9 +35,11 @@ function toDraft(v: LessonContinuation | undefined): Draft {
 export function ContinuationPanel({
   course,
   enrollmentId,
+  recoveryScope,
 }: {
   course: LearnerCourseDTO;
   enrollmentId: string;
+  recoveryScope?: string;
 }) {
   const [view, setView] = useState<ContinuationView | null>(null),
     [lessonId, setLessonId] = useState(course.lessons[0]?.id ?? ""),
@@ -41,12 +49,21 @@ export function ContinuationPanel({
     [denied, setDenied] = useState(false),
     [busy, setBusy] = useState(false),
     [unknown, setUnknown] = useState(false),
-    [dirty, setDirty] = useState(false);
+    [dirty, setDirty] = useState(false),
+    [sessionRevision, setSessionRevision] = useState(0),
+    [conflict, setConflict] = useState(false),
+    [recovery, setRecovery] = useState<RecoveryRecord | null>(null);
   const pending = useRef<string | null>(null),
     csrf = useRef(""),
     epoch = useRef(0),
     mounted = useRef(false),
-    dirtyRef = useRef(false);
+    dirtyRef = useRef(false),
+    checkedRecovery = useRef(false),
+    revisionRef = useRef(0),
+    sessionRevisionRef = useRef(0),
+    restoring = useRef<RecoveryRecord | null>(null);
+  revisionRef.current = revision;
+  sessionRevisionRef.current = sessionRevision;
   dirtyRef.current = dirty;
   const url =
       "/api/learner/courses/" +
@@ -62,6 +79,8 @@ export function ContinuationPanel({
     setDraft(empty());
     setDirty(false);
     setUnknown(false);
+    if (recoveryScope) clearRecovery(sessionStorage, recoveryScope);
+    setRecovery(null);
     setDenied(true);
   }
   async function load(keepDraft = false, explicit = false) {
@@ -85,11 +104,43 @@ export function ContinuationPanel({
       }
       csrf.current = v.data.csrfToken;
       setView(v.data);
+      const currentSession = v.data.session ?? { state: "active", revision: 0 };
+      window.dispatchEvent(
+        new CustomEvent("learn:continuation-state", {
+          detail: { enrollmentId, state: currentSession.state },
+        }),
+      );
+      if (
+        keepDraft &&
+        !explicit &&
+        currentSession.revision !== sessionRevisionRef.current
+      )
+        setConflict(true);
+      if (!keepDraft || explicit) {
+        setSessionRevision(currentSession.revision);
+        if (explicit) setConflict(false);
+      }
+      if (recoveryScope && !checkedRecovery.current) {
+        checkedRecovery.current = true;
+        const old = readRecovery(sessionStorage, recoveryScope);
+        if (old && course.lessons.some((l) => l.id === old.lessonId))
+          setRecovery(old);
+        else clearRecovery(sessionStorage, recoveryScope);
+      }
+
       const saved = v.data.lessons.find(
         (l: LessonContinuation) => l.lessonId === lessonId,
       );
       if (!keepDraft || explicit) setRevision(saved?.revision ?? 0);
-      if (!keepDraft && !dirtyRef.current) {
+      if (
+        keepDraft &&
+        !explicit &&
+        saved &&
+        saved.revision !== revisionRef.current &&
+        dirtyRef.current
+      )
+        setConflict(true);
+      if (!keepDraft && (!dirtyRef.current || explicit)) {
         setDraft(toDraft(saved));
       }
       return v.data as ContinuationView;
@@ -108,7 +159,24 @@ export function ContinuationPanel({
       clearInterval(timer);
     };
   }, [url, lessonId]);
+  function applyRecovery(v: RecoveryRecord) {
+    dirtyRef.current = true;
+    setDraft(v.draft);
+    setRevision(v.revision);
+    setSessionRevision(v.sessionRevision);
+    pending.current = v.pending;
+    setUnknown(!!v.pending);
+    setDirty(true);
+    setRecovery(null);
+    setConflict((view?.session?.revision ?? 0) !== v.sessionRevision);
+  }
   useEffect(() => {
+    if (restoring.current) {
+      const v = restoring.current;
+      restoring.current = null;
+      applyRecovery(v);
+      return;
+    }
     const saved = view?.lessons.find((l) => l.lessonId === lessonId);
     setRevision(saved?.revision ?? 0);
     setDraft(toDraft(saved));
@@ -140,22 +208,109 @@ export function ContinuationPanel({
       window.removeEventListener("learn:position", event);
     };
   }, [lessonId, denied]);
+  useEffect(() => {
+    if (!recoveryScope || !view || denied || (!dirty && !pending.current))
+      return;
+    try {
+      writeRecovery(sessionStorage, {
+        version: 1,
+        scope: recoveryScope,
+        lessonId,
+        at: Date.now(),
+        revision,
+        sessionRevision,
+        draft,
+        pending: pending.current,
+      });
+    } catch {
+      setNotice(
+        "本标签页恢复副本未写入；当前填写仍在页面中，离开前请复制保留。",
+      );
+    }
+  }, [draft, dirty, unknown, revision, sessionRevision, recoveryScope]);
+  function persistPending() {
+    if (!recoveryScope) return;
+    try {
+      writeRecovery(sessionStorage, {
+        version: 1,
+        scope: recoveryScope,
+        lessonId,
+        at: Date.now(),
+        revision,
+        sessionRevision,
+        draft,
+        pending: pending.current,
+      });
+    } catch {
+      setNotice("恢复副本不可用，请保留当前页面。");
+    }
+  }
+  async function queryPending() {
+    if (!pending.current) return;
+    const token = epoch.current;
+    try {
+      const id = JSON.parse(pending.current).requestId;
+      const r = await fetch(
+        url.replace("/continuation?", "/continuation/requests/" + id + "?"),
+        { credentials: "same-origin", cache: "no-store" },
+      );
+      if (!mounted.current || token !== epoch.current) return;
+      if ([401, 403].includes(r.status)) {
+        deny();
+        return;
+      }
+      if (!r.ok) throw Error();
+      const v = (await r.json()).data;
+      if (!mounted.current || token !== epoch.current) return;
+      if (v.status === "applied") {
+        pending.current = null;
+        setUnknown(false);
+        setDirty(false);
+        setRecovery(null);
+        if (recoveryScope) clearRecovery(sessionStorage, recoveryScope);
+        await load(false, true);
+        setNotice("原请求已确认成功，已读取当前账号记录；未重复提交。");
+      } else
+        setNotice(
+          "当前未查到原请求；不推断成功或零次执行，请保留填写并确认原请求。",
+        );
+    } catch {
+      if (mounted.current && token === epoch.current)
+        setNotice("原请求结果仍未知，填写保留，请稍后查询。");
+    }
+  }
   function edit(p: Partial<Draft>) {
     if (unknown || busy) return;
     setDraft((v) => ({ ...v, ...p }));
     setDirty(true);
   }
-  async function save() {
-    if (!lesson?.study?.fingerprint || busy || denied) return;
+  async function save(action: "save" | "pause" | "resume" = "save") {
+    if (
+      busy ||
+      denied ||
+      (!pending.current && action !== "resume" && !lesson?.study?.fingerprint)
+    )
+      return;
     setBusy(true);
     const token = epoch.current;
-    pending.current ??= JSON.stringify({
-      requestId: crypto.randomUUID(),
-      lessonId,
-      expectedRevision: revision,
-      fingerprint: lesson.study.fingerprint,
-      ...draft,
-    });
+    pending.current ??= JSON.stringify(
+      action === "resume"
+        ? {
+            action,
+            requestId: crypto.randomUUID(),
+            expectedSessionRevision: sessionRevision,
+          }
+        : {
+            action,
+            expectedSessionRevision: sessionRevision,
+            requestId: crypto.randomUUID(),
+            lessonId,
+            expectedRevision: revision,
+            fingerprint: lesson?.study?.fingerprint,
+            ...draft,
+          },
+    );
+    persistPending();
     try {
       const r = await fetch(url, {
         method: "POST",
@@ -178,6 +333,7 @@ export function ContinuationPanel({
         } else {
           pending.current = null;
           setUnknown(false);
+          if (r.status === 409) setConflict(true);
           setNotice(
             r.status === 409
               ? "修订冲突，填写保留；读取最新修订后再明确保存。"
@@ -188,12 +344,25 @@ export function ContinuationPanel({
       }
       const v = (await r.json()).data;
       if (!mounted.current || token !== epoch.current) return;
+      const checkpoint =
+        JSON.parse(pending.current ?? "{}").lessonId !== undefined;
       pending.current = null;
       setUnknown(false);
-      setDirty(false);
-      setRevision(v.revision);
-      setNotice("已保存到本人账号；阅读、播放与准备状态不计任务达标。");
-      await load(true);
+      if (checkpoint) setDirty(false);
+      if (v.revision !== undefined) setRevision(v.revision);
+      setSessionRevision(v.session?.revision ?? sessionRevision);
+      setConflict(false);
+      setRecovery(null);
+      if (recoveryScope && (checkpoint || !dirtyRef.current))
+        clearRecovery(sessionStorage, recoveryScope);
+      setNotice(
+        v.action === "pause"
+          ? "已保存并暂停；没有制造欠课或失败。"
+          : v.action === "resume"
+            ? "账号续学已恢复，原草稿和待办保留。"
+            : "已保存到本人账号；阅读、播放与准备状态不计任务达标。",
+      );
+      await load(true, true);
     } catch {
       if (mounted.current && token === epoch.current) {
         setUnknown(true);
@@ -209,16 +378,58 @@ export function ContinuationPanel({
         账号或授权已变化，已清除私有草稿；请重新登录进入。
       </section>
     );
-  const completion = view?.completion;
+  const completion = view?.completion,
+    paused = view?.session?.state === "paused";
   return (
     <section className="continuation-panel" aria-label="账号续学与本轮任务">
       <h2>账号续学与本轮任务</h2>
       <p>
         接触记录、任务结果和复测分别保存；不宣称掌握，不颁发证书。草稿尚未提交评价。
       </p>
+      {recovery && (
+        <aside aria-label="本标签页中断恢复">
+          <p>
+            本标签页有中断填写，24小时内可恢复。先核对当前账号记录，不自动提交。
+          </p>
+          <button
+            disabled={dirty || busy || unknown}
+            onClick={() => {
+              const v = recovery;
+              if (v.lessonId === lessonId) applyRecovery(v);
+              else {
+                restoring.current = v;
+                setLessonId(v.lessonId);
+              }
+            }}
+          >
+            恢复中断填写（不提交）
+          </button>
+          <button
+            disabled={unknown || busy}
+            onClick={() => {
+              if (recoveryScope) clearRecovery(sessionStorage, recoveryScope);
+              setRecovery(null);
+            }}
+          >
+            丢弃本标签页恢复副本
+          </button>
+        </aside>
+      )}
       {!view && <button onClick={() => void load()}>读取本人账号记录</button>}
       {view && (
         <>
+          <p role="status">
+            {paused
+              ? "账号续学已暂停；原记录和待办保留，不计欠课或失败。"
+              : "账号续学进行中。"}{" "}
+            状态修订 {view.session?.revision ?? 0}
+          </p>
+          {conflict && (
+            <p role="alert">
+              另一设备或页面已保存新修订；当前填写保留。请比较账号记录后明确选择。
+            </p>
+          )}
+
           <label>
             续学课节
             <select
@@ -235,7 +446,13 @@ export function ContinuationPanel({
             </select>
           </label>
           <fieldset
-            disabled={unknown || busy || lesson?.study?.status !== "ready"}
+            disabled={
+              unknown ||
+              busy ||
+              paused ||
+              recovery !== null ||
+              lesson?.study?.status !== "ready"
+            }
           >
             <legend>接触与本人准备</legend>
             <label>
@@ -299,12 +516,38 @@ export function ContinuationPanel({
           </fieldset>
           <button
             disabled={
-              busy || !csrf.current || lesson?.study?.status !== "ready"
+              busy ||
+              recovery !== null ||
+              !csrf.current ||
+              (!unknown && (paused || conflict)) ||
+              lesson?.study?.status !== "ready"
             }
             onClick={() => void save()}
           >
             {unknown ? "确认原保存请求" : "保存阅读、播放与草稿"}
           </button>
+          {unknown && (
+            <button disabled={busy} onClick={() => void queryPending()}>
+              查询原保存结果（不提交）
+            </button>
+          )}
+          {!unknown && (
+            <button
+              disabled={busy || recovery !== null || conflict}
+              onClick={() => void save(paused ? "resume" : "pause")}
+            >
+              {paused ? "恢复账号续学" : "保存并暂停账号续学"}
+            </button>
+          )}
+          {conflict && (
+            <details>
+              <summary>查看账号最新记录以比较</summary>
+              <pre>
+                {view.lessons.find((l) => l.lessonId === lessonId)?.draft ??
+                  "本课节尚无账号草稿"}
+              </pre>
+            </details>
+          )}
           <button
             disabled={busy || unknown}
             onClick={() => void load(true, true)}
@@ -318,12 +561,15 @@ export function ContinuationPanel({
               setDraft(toDraft(v));
               setRevision(v?.revision ?? 0);
               setDirty(false);
+              setConflict(false);
+              setSessionRevision(view.session?.revision ?? 0);
+              if (recoveryScope) clearRecovery(sessionStorage, recoveryScope);
             }}
           >
             放弃本页未保存填写
           </button>
           <button
-            disabled={unknown || busy || dirty}
+            disabled={unknown || busy || dirty || paused || recovery !== null}
             onClick={() => {
               const saved = view.lessons.find((l) => l.lessonId === lessonId);
               if (

@@ -12,6 +12,12 @@ export type Ticket = {
   readerId?: string | null;
 };
 export type AccountData = {
+  continuationSessions?: {
+    enrollmentId: string;
+    state: string;
+    revision: number;
+    updatedAt: string;
+  }[];
   continuation?: (import("../../../../packages/core/src/courses/continuation").LessonContinuation & {
     enrollmentId: string;
   })[];
@@ -77,6 +83,12 @@ export async function accountData(
         await c.query<{ data: NonNullable<AccountData["continuation"]> }>(
           "SELECT public.learn_continuation_export()data",
         )
+      ).rows[0].data;
+    if (exporting)
+      data.continuationSessions = (
+        await c.query<{
+          data: NonNullable<AccountData["continuationSessions"]>;
+        }>("SELECT public.learn_continuation_lifecycle_export()data")
       ).rows[0].data;
     data.prerequisiteReceipts = (
       await c.query<{

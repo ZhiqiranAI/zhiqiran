@@ -459,11 +459,11 @@ export function createRuntime(
       }
 
       const continuationRoute =
-        /^\/api\/(learner|manage)\/courses\/([a-zA-Z0-9._-]{1,128})\/continuation$/.exec(
+        /^\/api\/(learner|manage)\/courses\/([a-zA-Z0-9._-]{1,128})\/continuation(?:\/requests\/([a-f0-9-]{36}))?$/.exec(
           path,
         );
       if (continuationRoute) {
-        const [, surface, subject] = continuationRoute,
+        const [, surface, subject, requestId] = continuationRoute,
           url = new URL(request.url),
           manage = surface === "manage";
         if (
@@ -477,6 +477,14 @@ export function createRuntime(
           throw new DataError("INVALID_CONTINUATION");
         const p = await adapter.session(request);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (requestId) {
+          if (manage) throw new DataError("INVALID_CONTINUATION");
+          return request.method === "GET"
+            ? json(
+                await continuation.request(p, subject, enrollment, requestId),
+              )
+            : json({ code: "METHOD_NOT_ALLOWED" }, 405);
+        }
         if (request.method === "GET")
           return json({
             ...(manage

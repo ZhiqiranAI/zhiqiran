@@ -18,6 +18,7 @@ export function LessonStudy({
     [rate, setRate] = useState("1"),
     [error, setError] = useState(""),
     [masked, setMasked] = useState(false),
+    [accountPaused, setAccountPaused] = useState(false),
     [task, setTask] = useState<Record<string, string> | null>(null);
   const pending = useRef<number | null>(null),
     continuePlaying = useRef(false),
@@ -109,6 +110,27 @@ export function LessonStudy({
     window.addEventListener("learn:resume", resume);
     return () => window.removeEventListener("learn:resume", resume);
   }, [lesson.id, index, masked]);
+  useEffect(() => {
+    function state(e: Event) {
+      const d = (e as CustomEvent).detail;
+      let enrollment = "";
+      try {
+        enrollment = JSON.parse(
+          new URL(view.taskUrl!, location.origin).searchParams.get("context") ??
+            "{}",
+        ).enrollmentId;
+      } catch {}
+      if (d?.enrollmentId !== enrollment) return;
+      const paused = d.state === "paused";
+      setAccountPaused(paused);
+      if (paused) {
+        continuePlaying.current = false;
+        video.current?.pause();
+      }
+    }
+    window.addEventListener("learn:continuation-state", state);
+    return () => window.removeEventListener("learn:continuation-state", state);
+  }, [view.taskUrl]);
   function currentStep() {
     return view.steps?.find(
       (s) =>
@@ -164,7 +186,10 @@ export function LessonStudy({
           <video
             aria-label="课节视频"
             ref={video}
-            controls={!error}
+            controls={!error && !accountPaused}
+            onPlay={() => {
+              if (accountPaused) video.current?.pause();
+            }}
             controlsList="nodownload"
             preload="metadata"
             playsInline
@@ -266,6 +291,9 @@ export function LessonStudy({
             定位到对应文字步骤
           </button>
         </section>
+      )}
+      {accountPaused && (
+        <p role="status">账号续学已暂停，请在续学区恢复后继续播放。</p>
       )}
       {error && <p role="alert">{error}</p>}
       {view.status === "ready" && (

@@ -1,5 +1,8 @@
 import {
-  continuationCommandSchema,
+  continuationSessionCommandSchema,
+  type ContinuationSession,
+  type ContinuationRequest,
+  type ContinuationAcknowledgement,
   completionPolicySchema,
   type ContinuationView,
   type CompletionAdmin,
@@ -22,32 +25,50 @@ export function createContinuation(database: () => Promise<LearnDatabase>) {
     );
   return {
     async read(p: Principal, subject: string, enrollment: string) {
+      return (await database()).withIdentity(p, "learner", async (c) => {
+        const data = (
+          await c.query<{ data: ContinuationView }>(
+            "SELECT public.learn_continuation_read($1,$2)data",
+            [subject, enrollment],
+          )
+        ).rows[0].data;
+        data.session = (
+          await c.query<{ data: ContinuationSession }>(
+            "SELECT public.learn_continuation_session($1,$2)data",
+            [subject, enrollment],
+          )
+        ).rows[0].data;
+        return data;
+      });
+    },
+    async request(
+      p: Principal,
+      subject: string,
+      enrollment: string,
+      requestId: string,
+    ) {
       return (await identity(
         p,
         "learner",
-        "SELECT public.learn_continuation_read($1,$2)data",
-        [subject, enrollment],
-      )) as ContinuationView;
+        "SELECT public.learn_continuation_request($1,$2,$3)data",
+        [subject, enrollment, requestId],
+      )) as ContinuationRequest;
     },
+
     async save(
       p: Principal,
       subject: string,
       enrollment: string,
       input: unknown,
     ) {
-      const v = continuationCommandSchema.safeParse(input);
+      const v = continuationSessionCommandSchema.safeParse(input);
       if (!v.success) throw new DataError("INVALID_CONTINUATION");
       return (await identity(
         p,
         "learner",
-        "SELECT public.learn_continuation_save($1,$2,$3::jsonb)data",
+        "SELECT public.learn_continuation_command($1,$2,$3::jsonb)data",
         [subject, enrollment, JSON.stringify(v.data)],
-      )) as {
-        lessonId: string;
-        revision: number;
-        savedAt: string;
-        replayed?: boolean;
-      };
+      )) as ContinuationAcknowledgement;
     },
     async admin(p: Principal, subject: string) {
       return (await identity(

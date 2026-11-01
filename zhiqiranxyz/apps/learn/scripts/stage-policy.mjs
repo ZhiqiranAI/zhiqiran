@@ -12,6 +12,57 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F02-03": {
+      files: [
+        "tests/continuation-recovery.test.ts",
+        "tests/continuation-recovery-storage.test.ts",
+        "tests/ui/continuation-recovery.test.tsx",
+      ],
+      assertions: [
+        "L20203-INITIAL",
+        "L20203-PAUSE",
+        "L20203-PAUSED",
+        "L20203-RESUME",
+        "L20203-OLD-DEVICE",
+        "L20203-MULTI-SAVE",
+        "L20203-MULTI-PAUSE",
+        "L20203-REPLAY",
+        "L20203-PAUSE-REPLAY",
+        "L20203-QUERY",
+        "L20203-UNKNOWN-CONTENT",
+        "L20203-IDENTITY",
+        "L20203-ROLLBACK",
+        "L20203-VALIDATION",
+        "L20203-RIGHTS",
+        "L20203-RESULT",
+        "L20203-EXPORT",
+        "L20203-ERASE",
+        "L20203-FORWARD",
+        "L20203-SQL",
+        "L20203-HTTP",
+        "L20203-RESTART",
+        "L20203-TRANSACTION",
+        "L20203-PRIVACY-REPLAY",
+        "L20203-LEGACY",
+        "L20203-RUNNER",
+        "L20203-RECOVERY-SCOPE",
+        "L20203-RECOVERY-BOUNDS",
+        "L20203-RECOVERY-REQUEST",
+        "L20203-RECOVERY-LOGOUT",
+        "L20203-UI-PAUSE",
+        "L20203-UI-CONFLICT",
+        "L20203-UI-ACK",
+        "L20203-UI-NOTFOUND",
+        "L20203-UI-RESTORE",
+        "L20203-UI-PENDING-RESTORE",
+        "L20203-UI-AUTH",
+        "L20203-UI-PAUSE-EVENT",
+      ],
+      releaseScope:
+        "L2-account-pause-resume-stale-client-conflict-and-interrupted-save-recovery-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F02-02": {
       files: ["tests/continuation.test.ts", "tests/ui/continuation.test.tsx"],
       assertions: [
@@ -897,6 +948,20 @@ suites.F["L2-F01"] = {
   ),
   releaseScope:
     "L2-personal-entitlements-study-media-prerequisite-contracts-controlled",
+  publicConsumer: false,
+  timeoutMs: 600000,
+};
+suites.F["L2-F02"] = {
+  files: [
+    ...new Set(
+      ["01", "02", "03"].flatMap((n) => suites.F["L2-F02-" + n].files),
+    ),
+  ],
+  assertions: ["01", "02", "03"].flatMap(
+    (n) => suites.F["L2-F02-" + n].assertions,
+  ),
+  releaseScope:
+    "L2-manual-goals-original-baselines-account-continuation-pause-recovery-controlled",
   publicConsumer: false,
   timeoutMs: 600000,
 };

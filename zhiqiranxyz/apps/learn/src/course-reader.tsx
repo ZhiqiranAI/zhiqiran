@@ -143,6 +143,7 @@ export function CourseReader({
           key={deviceScope}
           course={data}
           enrollmentId={delivery.context.enrollmentId}
+          recoveryScope={deviceScope}
         />
       )}
       {data.prerequisites && <PrerequisitePanel data={data.prerequisites} />}
