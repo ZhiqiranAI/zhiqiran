@@ -71,6 +71,9 @@ export function PrerequisiteManager({
   if (denied) return <main>个人前置配置权限已变化，请重新进入。</main>;
   return (
     <main>
+      <a href={"/manage/courses/" + data.subjectId + "/continuation"}>
+        配置本轮必修与复测
+      </a>
       <h1>个人前置图与结果契约</h1>
       <p>
         从尚无任何结果的新学员起点校验引用、循环和必需输入可达。提交不等于能力通过，导师确认不接受AI初评。

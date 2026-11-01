@@ -12,6 +12,9 @@ export type Ticket = {
   readerId?: string | null;
 };
 export type AccountData = {
+  continuation?: (import("../../../../packages/core/src/courses/continuation").LessonContinuation & {
+    enrollmentId: string;
+  })[];
   active: boolean;
   deletions: {
     id: string;
@@ -67,6 +70,12 @@ export async function accountData(
       data.personalGoalPlans = (
         await c.query<{ data: NonNullable<AccountData["personalGoalPlans"]> }>(
           "SELECT public.learn_goal_export()data",
+        )
+      ).rows[0].data;
+    if (exporting)
+      data.continuation = (
+        await c.query<{ data: NonNullable<AccountData["continuation"]> }>(
+          "SELECT public.learn_continuation_export()data",
         )
       ).rows[0].data;
     data.prerequisiteReceipts = (

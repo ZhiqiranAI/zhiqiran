@@ -12,6 +12,45 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F02-02": {
+      files: ["tests/continuation.test.ts", "tests/ui/continuation.test.tsx"],
+      assertions: [
+        "L20202-STABLE",
+        "L20202-POSITION",
+        "L20202-OWNER",
+        "L20202-CORRECTION",
+        "L20202-COMPLETION",
+        "L20202-RETEST",
+        "L20202-ADDED",
+        "L20202-SEMANTICS",
+        "L20202-HUMAN",
+        "L20202-REVOKED",
+        "L20202-VALIDATION",
+        "L20202-CAS",
+        "L20202-RIGHTS",
+        "L20202-EXPORT",
+        "L20202-ERASURE",
+        "L20202-FORWARD",
+        "L20202-SQL",
+        "L20202-HTTP",
+        "L20202-RESTART",
+        "L20202-CORRECT-RESULT",
+        "L20202-NEGATIVE",
+        "L20202-PRIVACY-REPLAY",
+        "L20202-RUNNER",
+        "L20202-LOCKED",
+        "L20202-UI-ACCOUNT",
+        "L20202-UI-CONFLICT",
+        "L20202-UI-UNKNOWN",
+        "L20202-UI-MASK",
+        "L20202-UI-COMPLETE",
+        "L20202-UI-POLICY",
+      ],
+      releaseScope:
+        "L2-stable-account-lesson-continuation-required-tasks-and-separate-retests-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F02-01": {
       files: [
         "tests/personal-goals.test.ts",

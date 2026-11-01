@@ -1,3 +1,4 @@
+import { createContinuation } from "./continuation.server";
 import { createPersonalGoals } from "./personal-goals.server";
 import { createPrerequisites } from "./prerequisites.server";
 import { createStudy } from "./study.server";
@@ -77,6 +78,7 @@ export function createRuntime(
   );
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
+  const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
   const prerequisites = createPrerequisites(database);
@@ -365,6 +367,14 @@ export function createRuntime(
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
+  async function completionManagement(request: Request, subject: string) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await continuation.admin(p, subject)),
+      csrfToken: csrfToken(p.sessionId, config),
+    };
+  }
   async function personalGoals(request: Request) {
     const p = await adapter.session(request);
     if (!p) throw new AuthError("AUTH_REQUIRED", 401);
@@ -448,6 +458,75 @@ export function createRuntime(
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
       }
 
+      const continuationRoute =
+        /^\/api\/(learner|manage)\/courses\/([a-zA-Z0-9._-]{1,128})\/continuation$/.exec(
+          path,
+        );
+      if (continuationRoute) {
+        const [, surface, subject] = continuationRoute,
+          url = new URL(request.url),
+          manage = surface === "manage";
+        if (
+          [...url.searchParams.keys()].some((k) => k !== "enrollmentId") ||
+          url.searchParams.getAll("enrollmentId").length > 1 ||
+          (manage && url.search)
+        )
+          throw new DataError("INVALID_CONTINUATION");
+        const enrollment = url.searchParams.get("enrollmentId") ?? "";
+        if (!manage && !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(enrollment))
+          throw new DataError("INVALID_CONTINUATION");
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (request.method === "GET")
+          return json({
+            ...(manage
+              ? await continuation.admin(p, subject)
+              : await continuation.read(p, subject, enrollment)),
+            csrfToken: csrfToken(p.sessionId, config),
+          });
+        if (request.method === "POST") {
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            p.sessionId,
+            config,
+          );
+          if (
+            !request.headers.get("content-type")?.startsWith("application/json")
+          )
+            throw new DataError("INVALID_CONTINUATION");
+          const reader = request.body?.getReader();
+          if (!reader) throw new DataError("INVALID_CONTINUATION");
+          const chunks: Uint8Array[] = [];
+          let size = 0;
+          for (;;) {
+            const x = await reader.read();
+            if (x.done) break;
+            size += x.value.length;
+            if (size > 65536) {
+              await reader.cancel();
+              throw new DataError("INVALID_CONTINUATION");
+            }
+            chunks.push(x.value);
+          }
+          let body: unknown;
+          try {
+            body = JSON.parse(
+              new TextDecoder("utf-8", { fatal: true }).decode(
+                Buffer.concat(chunks),
+              ),
+            );
+          } catch {
+            throw new DataError("INVALID_CONTINUATION");
+          }
+          return json(
+            manage
+              ? await continuation.policy(p, subject, body)
+              : await continuation.save(p, subject, enrollment, body),
+          );
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
       const prerequisiteRoute =
         /^\/api\/(manage|learner)\/courses\/([a-zA-Z0-9._-]{1,128})\/prerequisites(?:\/tasks\/([a-zA-Z0-9._-]{1,128}))?$/.exec(
           path,
@@ -1222,6 +1301,7 @@ export function createRuntime(
                     ? 404
                     : [
                           "INVALID_GOAL",
+                          "INVALID_CONTINUATION",
                           "INVALID_STUDY",
                           "INVALID_PREREQUISITE",
                           "INVALID_SELF",
@@ -1283,6 +1363,7 @@ export function createRuntime(
     api: withServerTiming(api),
     selfCourses,
     personalGoals,
+    completionManagement,
     studyManagement,
     prerequisiteManagement,
     account,

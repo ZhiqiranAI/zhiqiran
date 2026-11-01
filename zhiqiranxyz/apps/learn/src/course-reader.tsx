@@ -1,3 +1,4 @@
+import { ContinuationPanel } from "./continuation-panel";
 import { PrerequisitePanel } from "./prerequisite-panel";
 import { LessonStudy } from "./lesson-study";
 import { Presentation } from "./presentation";
@@ -137,6 +138,13 @@ export function CourseReader({
           ))}
         </ul>
       </nav>
+      {!teacher && delivery?.context.kind === "self_paced" && (
+        <ContinuationPanel
+          key={deviceScope}
+          course={data}
+          enrollmentId={delivery.context.enrollmentId}
+        />
+      )}
       {data.prerequisites && <PrerequisitePanel data={data.prerequisites} />}
       {data.nodes.map((node) => {
         const lesson = data.lessons.find((l) => l.id === node.lessonId);

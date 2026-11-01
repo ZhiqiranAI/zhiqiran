@@ -100,6 +100,15 @@ export function LessonStudy({
       pending.current = null;
     } else setIndex(next);
   }
+  useEffect(() => {
+    function resume(e: Event) {
+      const d = (e as CustomEvent).detail;
+      if (!masked && d?.lessonId === lesson.id && Number.isFinite(d.positionMs))
+        seek(d.positionMs);
+    }
+    window.addEventListener("learn:resume", resume);
+    return () => window.removeEventListener("learn:resume", resume);
+  }, [lesson.id, index, masked]);
   function currentStep() {
     return view.steps?.find(
       (s) =>
@@ -190,6 +199,11 @@ export function LessonStudy({
               const ms =
                 part.startMs + (video.current?.currentTime ?? 0) * 1000;
               setPosition(ms);
+              window.dispatchEvent(
+                new CustomEvent("learn:position", {
+                  detail: { lessonId: lesson.id, positionMs: ms },
+                }),
+              );
               if (key && Math.abs(ms - lastSaved.current) > 300) {
                 try {
                   localStorage.setItem(key, String(Math.floor(ms)));
@@ -236,7 +250,8 @@ export function LessonStudy({
           <p>
             当前位置 {(position / 1000).toFixed(1)} /{" "}
             {(view.video!.durationMs / 1000).toFixed(1)} 秒 · 片段 {index + 1}/
-            {parts.length}。本设备继续播放仅保存位置，不计任务达标。
+            {parts.length}
+            。本设备位置用于快速定位；账号继续位置需在续学区明确保存，不计任务达标。
           </p>
           <button
             disabled={!!error || !currentStep()}

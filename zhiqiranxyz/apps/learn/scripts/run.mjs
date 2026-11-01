@@ -34,6 +34,7 @@ const commands = {
   build: ["vite/package.json", "bin/vite.js", "build"],
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
+  "test:continuation": [null, "scripts/continuation-browser.mjs"],
   "test:goals": [null, "scripts/personal-goals-browser.mjs"],
   "test:prerequisites": [null, "scripts/prerequisites-browser.mjs"],
   "test:study": [null, "scripts/study-media-browser.mjs"],
@@ -72,6 +73,7 @@ if (
     "test:smoke",
     "test:self",
     "test:goals",
+    "test:continuation",
     "test:prerequisites",
     "test:study",
   ].includes(name)
