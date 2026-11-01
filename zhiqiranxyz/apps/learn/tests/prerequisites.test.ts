@@ -1,3 +1,8 @@
+import { createPrerequisiteResults } from "../src/server/prerequisite-results.server";
+import {
+  createDatabase,
+  type SqlConnection,
+} from "../src/server/platform/database.server";
 import { beforeAll, beforeEach, afterAll, it, expect } from "vitest";
 import { readFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
@@ -496,34 +501,32 @@ it("L20103-SQL Web and Worker cannot write results or call legacy bypasses; each
     const v = await view(),
       user =
         kind === "submission" ? "u1" : kind === "rule" ? "manager" : "teacher";
-    await f.db.withIdentity(
-      person(user),
-      kind === "submission" ? "learner" : "reviewer",
-      async (c) => {
-        await c.query("SET LOCAL ROLE learn_" + kind + "_runtime");
-        return c.query(
-          "SELECT public.learn_record_" + kind + "_result($1::jsonb)",
-          [
-            JSON.stringify({
-              enrollmentId: "study-u1",
-              taskId:
-                "study." +
-                { submission: "submit", rule: "rule", mentor: "mentor" }[kind],
-              graphFingerprint: v.fingerprint,
-              evidenceId: "role-" + kind,
-              evidenceDigest: "a".repeat(64),
-              requestId: randomUUID(),
-              result:
-                kind === "submission"
-                  ? "submitted"
-                  : kind === "rule"
-                    ? "passed"
-                    : "mentor_confirmed",
-            }),
-          ],
-        );
-      },
-    );
+    // Select the producer role BEFORE database identity initialization, matching
+    // an independent real connection rather than switching after owner checks.
+    const producer = createDatabase({
+      transaction: (work) =>
+        f.pg.transaction(async (tx) => {
+          await tx.query("SET LOCAL ROLE learn_" + kind + "_runtime");
+          return work(tx as SqlConnection);
+        }),
+    });
+    await createPrerequisiteResults(async () => producer).record(person(user), {
+      kind,
+      enrollmentId: "study-u1",
+      taskId:
+        "study." +
+        { submission: "submit", rule: "rule", mentor: "mentor" }[kind],
+      graphFingerprint: v.fingerprint,
+      evidenceId: "role-" + kind,
+      evidenceDigest: "a".repeat(64),
+      requestId: randomUUID(),
+      result:
+        kind === "submission"
+          ? "submitted"
+          : kind === "rule"
+            ? "passed"
+            : "mentor_confirmed",
+    });
   }
   await expect(read("mixed")).resolves.toHaveProperty("body");
 });
