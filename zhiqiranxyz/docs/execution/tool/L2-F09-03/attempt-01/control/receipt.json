@@ -1,0 +1,25 @@
+{
+  "task": "L2-F09-03",
+  "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+  "result": "PASS_F0903_HTTP_SSE_MANAGEMENT_LIFECYCLE",
+  "checks": [
+    "actual authenticated durable query/replay keeps original run, result and dispatch count",
+    "actual SSE id continuation and client disconnect neither re-executes nor cancels",
+    "actual role/CAS publication and a third synthetic tool use the same generic ledger and directory order",
+    "actual disable stops reads and current SSE; republish does not revive the retired parent",
+    "actual delete/restore is revision-bound, hides payload and preserves the original terminal/usage",
+    "actual source contract deletion blocks dependent run delivery without model dispatch",
+    "actual Chromium management SSR, 390px/keyboard ordering and user-without-role denial"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "externalRequests": 0,
+  "counts": {
+    "attempts": 2,
+    "successes": 2,
+    "transportInvocations": 2,
+    "modelCalls": 0,
+    "realCloudCalls": 0
+  },
+  "browser": "151.0.7922.34"
+}

@@ -1,0 +1,202 @@
+{
+  "source": "实施计划第3.2节 / L2-F09-03任务卡及F09包级验收",
+  "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+  "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+  "standards": [
+    {
+      "id": "F09-S01",
+      "definition": "未知任务、模式混用、空/失败/跳过/遗漏/重复断言拒绝；精确任务回执与源码前置",
+      "tests": [
+        "L2-F09-03:5baa84b283da",
+        "L2-F09-03:7189a107bcca",
+        "L2-F09-03:f08dd9bb6964",
+        "L2-F09-03:f28c3a54d313",
+        "L2-F09-03:7a6c212ae19a",
+        "L2-F09-03:792e145adec0"
+      ]
+    },
+    {
+      "id": "F09-S02",
+      "definition": "01当前SSO/路径/owner/tool/CSRF/委托/零出站回归",
+      "tests": [
+        "L2-F09-01:fe69b0bb1fcf",
+        "L2-F09-01:26563580073c",
+        "L2-F09-01:e3ed56bdad15",
+        "L2-F09-01:d2917c98cfba",
+        "L2-F09-01:94fd0b3996ba",
+        "L2-F09-01:ddcbc1772401",
+        "L2-F09-01:22a2685314c1",
+        "L2-F09-01:984199752540",
+        "L2-F09-01:566e7fb50c4d",
+        "L2-F09-01:6b1526388e3c",
+        "L2-F09-01:6edbcdfc2a2f",
+        "L2-F09-01:388c10ad5956",
+        "L2-F09-01:9cb2d1d739d3",
+        "L2-F09-01:c94ccadb09b6",
+        "L2-F09-01:d6c7ae323a82",
+        "L2-F09-01:3471f26d97f8",
+        "L2-F09-01:b524b74ba30f",
+        "L2-F09-01:a7a09908aea2",
+        "L2-F09-01:a9cdfae34fab"
+      ]
+    },
+    {
+      "id": "F09-S03",
+      "definition": "02当前正式SQL事务/幂等/额度/派发/重试/费用/租约/未知占用回归",
+      "tests": [
+        "L2-F09-02:20c3b27d1476",
+        "L2-F09-02:445e84ca805c",
+        "L2-F09-02:8cee27d34661",
+        "L2-F09-02:8712e56cd303",
+        "L2-F09-02:c6a52a1cb469",
+        "L2-F09-02:ee68449ecd2e",
+        "L2-F09-02:7ff59926d6c9",
+        "L2-F09-02:e4284b06573b",
+        "L2-F09-02:a8c8b9839d8b",
+        "L2-F09-02:13552f00e9e8",
+        "L2-F09-02:d7752ff54a97",
+        "L2-F09-02:21df85b84249",
+        "L2-F09-02:68d827978dee",
+        "L2-F09-02:876426eb51f9",
+        "L2-F09-02:f93dd8074c4c",
+        "L2-F09-02:246bcd662d6a",
+        "L2-F09-02:8e861e0b6f27",
+        "L2-F09-02:4a0b9ddeccc3",
+        "L2-F09-02:8a6d65b65d63",
+        "L2-F09-02:0d5d047e24db",
+        "L2-F09-02:96faa041877e",
+        "L2-F09-02:b5c7ac7eb845",
+        "L2-F09-02:925fe850434c",
+        "L2-F09-02:a2db63ca8adc",
+        "L2-F09-02:c8bcf0001ef5",
+        "L2-F09-02:f02989246027",
+        "L2-F09-02:ffdc100c0b7b",
+        "L2-F09-02:3de7b6d11e09",
+        "L2-F09-02:84574dc57910",
+        "L2-F09-02:798796e35d4c",
+        "L2-F09-02:ee160dfc9364",
+        "L2-F09-02:ad4f2885025e",
+        "L2-F09-02:7c8fe3cb4489",
+        "L2-F09-02:743ae60c173e",
+        "L2-F09-02:4b1567654865",
+        "L2-F09-02:702329e3c074"
+      ],
+      "processProof": "process/receipt.json"
+    },
+    {
+      "id": "F09-S04",
+      "definition": "持久查询/序号续订/断线不重发、游标拒绝及事件DTO过滤",
+      "prefixes": [
+        "F0903-QUERY",
+        "F0903-RESUME",
+        "F0903-CURSOR",
+        "F0903-DISCONNECT"
+      ],
+      "httpProof": "control/receipt.json",
+      "tests": [
+        "L2-F09-03:57cb5d1b5e3f",
+        "L2-F09-03:c920dc96274b",
+        "L2-F09-03:da36f92a4b38",
+        "L2-F09-03:70d887fac349"
+      ]
+    },
+    {
+      "id": "F09-S05",
+      "definition": "当前会话/权限/资源和目录修订拒绝旧流，迟到前端请求不复活私密内容",
+      "prefixes": [
+        "F0903-STREAM-REVOKE",
+        "F0903-UI-QUERY",
+        "F0903-UI-REVOKE"
+      ],
+      "tests": [
+        "L2-F09-03:2042ce411e83",
+        "L2-F09-03:ec322115ecaa",
+        "L2-F09-03:b2c03f2f7fe0"
+      ]
+    },
+    {
+      "id": "F09-S06",
+      "definition": "独立职责、CSRF、CAS、适配器就绪、排序及停用退役/重批不重跑",
+      "prefixes": [
+        "F0903-MANAGEMENT",
+        "F0903-PUBLISH",
+        "F0903-DISABLE",
+        "F0903-ATOMIC"
+      ],
+      "tests": [
+        "L2-F09-03:b02eb2995565",
+        "L2-F09-03:d8f7efa836b1",
+        "L2-F09-03:7e46eede7994",
+        "L2-F09-03:ed001755fc9b"
+      ]
+    },
+    {
+      "id": "F09-S07",
+      "definition": "第三合成工具无需修改通用账本即可发布/路由/结算，空目录合法",
+      "prefixes": [
+        "F0903-EXTEND",
+        "F0903-EMPTY"
+      ],
+      "sharedLedgerChanged": false,
+      "tests": [
+        "L2-F09-03:be3e079fc530",
+        "L2-F09-03:1203bb76b6ae"
+      ]
+    },
+    {
+      "id": "F09-S08",
+      "definition": "删除即拒读、30天/CAS恢复、不复活旧委托/边/作业",
+      "prefixes": [
+        "F0903-DELETE",
+        "F0903-RESTORE"
+      ],
+      "tests": [
+        "L2-F09-03:12f4f1e80ce2",
+        "L2-F09-03:745c1c90f500"
+      ]
+    },
+    {
+      "id": "F09-S09",
+      "definition": "源版本绑定、传递失效、同owner/tool/无环、非run只接契约样本",
+      "prefixes": [
+        "F0903-SOURCES",
+        "F0903-CONTRACT"
+      ],
+      "tests": [
+        "L2-F09-03:8635d064402d",
+        "L2-F09-03:afca33f884b7"
+      ]
+    },
+    {
+      "id": "F09-S10",
+      "definition": "到期+权威引用确认后才能清理，费用/墓碑保留；前向索引不复活旧删除",
+      "prefixes": [
+        "F0903-PURGE",
+        "F0903-FORWARD"
+      ],
+      "tests": [
+        "L2-F09-03:05043dac267a",
+        "L2-F09-03:fa4bdb9c39d1"
+      ]
+    },
+    {
+      "id": "F09-S11",
+      "definition": "实际SSR/浏览器管理、HTTP/SSE及旧www普通链接/410；独立持久进程恢复",
+      "proofs": [
+        "http-receipt.json",
+        "control-http-receipt.json",
+        "persistence-receipt.json",
+        "www-vitest.json"
+      ]
+    },
+    {
+      "id": "F09-S12",
+      "definition": "静态交付关闭，无云/镜像/发布动作；候选仅冻结已提交源码的F09局部包",
+      "proofs": [
+        "deployment-receipt.json",
+        "f09-candidate.json",
+        "handoff.json"
+      ]
+    }
+  ]
+}

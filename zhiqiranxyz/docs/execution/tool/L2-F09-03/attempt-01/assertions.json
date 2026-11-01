@@ -1,0 +1,2394 @@
+[
+  {
+    "assertionId": "L2-F09-01:fe69b0bb1fcf",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-CSRF protected writes require current central session, exact Origin and session token before mutation",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-CSRF protected writes require current central session, exact Origin and session token before mutation",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:26563580073c",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-DELEGATE exact actor/owner/tool/resource/version/audience/operation, bounded expiry and live revocation are rechecked",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-DELEGATE exact actor/owner/tool/resource/version/audience/operation, bounded expiry and live revocation are rechecked",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:e3ed56bdad15",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-DTO exact resource IDs and allowlisted fields prevent a faulty provider from returning another record or private metadata",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-DTO exact resource IDs and allowlisted fields prevent a faulty provider from returning another record or private metadata",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:d2917c98cfba",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-DTO list-port violations fail closed and public catalog excludes private definition fields",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-DTO list-port violations fail closed and public catalog excludes private definition fields",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:94fd0b3996ba",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-EGRESS actual sockets, DNS, UDP and fetch refuse before any remote connection",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+      "test": "F0901-EGRESS actual sockets, DNS, UDP and fetch refuse before any remote connection",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:ddcbc1772401",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-ENV launcher overwrites inherited NODE_OPTIONS and only forwards allowlisted noncredential variables",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+      "test": "F0901-ENV launcher overwrites inherited NODE_OPTIONS and only forwards allowlisted noncredential variables",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:22a2685314c1",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-LIVE revocation, deletion, expiry and storage outage affect the next request without positive auth/data fallback",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-LIVE revocation, deletion, expiry and storage outage affect the next request without positive auth/data fallback",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:984199752540",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-LOGOUT central logout preserves cookie semantics and revokes issued delegates; old browser and delegated replay deny",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-LOGOUT central logout preserves cookie semantics and revokes issued delegates; old browser and delegated replay deny",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:566e7fb50c4d",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-MODE production startup rejects fixture and missing durable ports before any app or Worker transport import",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/network.test.ts",
+      "test": "F0901-MODE production startup rejects fixture and missing durable ports before any app or Worker transport import",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:6b1526388e3c",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:6edbcdfc2a2f",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:388c10ad5956",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-REGISTRY fixed routes reject duplicates, reserved/encoded/nested paths and invalid sections",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-REGISTRY fixed routes reject duplicates, reserved/encoded/nested paths and invalid sections",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:9cb2d1d739d3",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-RETURN safe login return belongs to registered tool nesting; reserved paths/traversal/origin attacks never redirect",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-RETURN safe login return belongs to registered tool nesting; reserved paths/traversal/origin attacks never redirect",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:c94ccadb09b6",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-SSO malformed current identity cannot become a demo or administrator session",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/framework.test.ts",
+      "test": "F0901-SSO malformed current identity cannot become a demo or administrator session",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:d6c7ae323a82",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-UI pagehide and cross-window logout retire old private data; untrusted origins cannot inject a role or read",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+      "test": "F0901-UI pagehide and cross-window logout retire old private data; untrusted origins cannot inject a role or read",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:3471f26d97f8",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-UI unimplemented execution is explicit, native links stay nested, resource text cannot become HTML",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/ui/view.test.tsx",
+      "test": "F0901-UI unimplemented execution is explicit, native links stay nested, resource text cannot become HTML",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:b524b74ba30f",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-WORKER expired/revoked/foreign owner or tool refuses before execution and late revocation refuses completion",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+      "test": "F0901-WORKER expired/revoked/foreign owner or tool refuses before execution and late revocation refuses completion",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:a7a09908aea2",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-WORKER independent contract worker carries no cookie and completes only a current exact delegated probe",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+      "test": "F0901-WORKER independent contract worker carries no cookie and completes only a current exact delegated probe",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-01:a9cdfae34fab",
+    "task": "L2-F09-01",
+    "sourceDefinition": "F0901-WORKER shutdown stops new claims; callback errors and any model dispatch never report a probe success",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/worker.test.ts",
+      "test": "F0901-WORKER shutdown stops new claims; callback errors and any model dispatch never report a probe success",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/auth.server.ts",
+        "sha256": "7e35ad4fc7d97ca70a28173c12e941119debb4f3b57468981a27dc184cefd927"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/access.server.ts",
+        "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:20c3b27d1476",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-AB A/B are serial, share one success and max three attempts; successful A is never rerun",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-AB A/B are serial, share one success and max three attempts; successful A is never rerun",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:445e84ca805c",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-ABORT worker stop during transport cannot publish a late valid result or success charge",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-ABORT worker stop during transport cannot publish a late valid result or success charge",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:8cee27d34661",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-ATOMIC output, parent success and exactly one success charge roll back together on commit-path fault",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-ATOMIC output, parent success and exactly one success charge roll back together on commit-path fault",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:8712e56cd303",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-BUDGET mandatory budget, conservative unknown cost and positive end evidence protect later admissions",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-BUDGET mandatory budget, conservative unknown cost and positive end evidence protect later admissions",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:c6a52a1cb469",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-CANCEL cancel before delivery releases parent quota but retains provider seat and cost; late output never revives it",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-CANCEL cancel before delivery releases parent quota but retains provider seat and cost; late output never revives it",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:ee68449ecd2e",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty in the same authority",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty in the same authority",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:7ff59926d6c9",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-COMMIT-UNKNOWN lost commit acknowledgement replays by key and queries completed outcome without new attempt",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-COMMIT-UNKNOWN lost commit acknowledgement replays by key and queries completed outcome without new attempt",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:e4284b06573b",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:a8c8b9839d8b",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-DEADLINES queue timeout and execution timeout are fixed and retain outstanding seats/cost",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-DEADLINES queue timeout and execution timeout are fixed and retain outstanding seats/cost",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:13552f00e9e8",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-DISPATCH thirty actual attempts including failed requests are shared across tools and never refunded",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-DISPATCH thirty actual attempts including failed requests are shared across tools and never refunded",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:d7752ff54a97",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-EVALUATION explicit evaluation policy is separate, cannot be selected by browser input or bypass global held seats",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-EVALUATION explicit evaluation policy is separate, cannot be selected by browser input or bypass global held seats",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:21df85b84249",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-FENCE safe pre-send lease recovery increments epoch without extending execution deadline and rejects old workers/builds",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-FENCE safe pre-send lease recovery increments epoch without extending execution deadline and rejects old workers/builds",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:68d827978dee",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-GLOBAL five unresolved executions remain held across cancel, lease expiry and new tool requests",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-GLOBAL five unresolved executions remain held across cancel, lease expiry and new tool requests",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:876426eb51f9",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-GRANTS JSONB key order cannot invalidate an exact persistent delegate and logout issuer revocation survives store reconstruction",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-GRANTS JSONB key order cannot invalidate an exact persistent delegate and logout issuer revocation survives store reconstruction",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:f93dd8074c4c",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-HEARTBEAT renewal preserves epoch/deadline and allows only the current Worker to finish",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-HEARTBEAT renewal preserves epoch/deadline and allows only the current Worker to finish",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:246bcd662d6a",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-IDEMPOTENCY concurrent same input reuses one durable run and reservation; different input or operation rejects",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-IDEMPOTENCY concurrent same input reuses one durable run and reservation; different input or operation rejects",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:8e861e0b6f27",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-IDEMPOTENT-PROVIDER guaranteed safe transport resume holds original seat/cost and settles logical usage once",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-IDEMPOTENT-PROVIDER guaranteed safe transport resume holds original seat/cost and settles logical usage once",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:4a0b9ddeccc3",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-LEASE lease expiry with a send intent becomes durable uncertain, cannot requeue or reclaim, never frees provider capacity",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-LEASE lease expiry with a send intent becomes durable uncertain, cannot requeue or reclaim, never frees provider capacity",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:8a6d65b65d63",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-OVERRUN actual cost above conservative reserve is preserved and blocks later spending, never clamped to quota",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-OVERRUN actual cost above conservative reserve is preserved and blocks later spending, never clamped to quota",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:0d5d047e24db",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-OWNER API uses current SSO/Origin/CSRF and durable owner/tool runs; a browser cannot inject actor/snapshot",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-OWNER API uses current SSO/Origin/CSRF and durable owner/tool runs; a browser cannot inject actor/snapshot",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:96faa041877e",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-PARTIAL partial comparison preserves A and its cost, releases parent success, never repairs QA or comparison",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-PARTIAL partial comparison preserves A and its cost, releases parent success, never repairs QA or comparison",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:b5c7ac7eb845",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-PREFLIGHT durable intent explicitly abandoned before invoking transport releases only its proven unused reservation",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-PREFLIGHT durable intent explicitly abandoned before invoking transport releases only its proven unused reservation",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:925fe850434c",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-PRODUCTION PostgreSQL driver factory rejects fixture and insecure configuration before any transport; schema has no automatic DDL",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-PRODUCTION PostgreSQL driver factory rejects fixture and insecure configuration before any transport; schema has no automatic DDL",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:a2db63ca8adc",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-QUEUE 100 queued requests across users is a hard atomic global boundary",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-QUEUE 100 queued requests across users is a hard atomic global boundary",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:c8bcf0001ef5",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-QUOTA ten successes are shared across toolId and repeated terminal replay never consumes again",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-QUOTA ten successes are shared across toolId and repeated terminal replay never consumes again",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:f02989246027",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-RATE all tool IDs share per-minute rate and one active category; admission never leaks partial ledger",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-RATE all tool IDs share per-minute rate and one active category; admission never leaks partial ledger",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:ffdc100c0b7b",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-RECEIPT conflicting duplicate provider receipts cannot change cost or reopen an ended operation",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-RECEIPT conflicting duplicate provider receipts cannot change cost or reopen an ended operation",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:3de7b6d11e09",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-REGISTRY durable explicit registry, entitlement expiry/revocation and stable route conflicts fail closed",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-REGISTRY durable explicit registry, entitlement expiry/revocation and stable route conflicts fail closed",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:84574dc57910",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-REPAIR structure repair is a new dispatch bound to original output digest and shares the one retry budget",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-REPAIR structure repair is a new dispatch bound to original output digest and shares the one retry budget",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:798796e35d4c",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-RETRY confirmed temporary nonacceptance resumes same logical dispatch/provider key with one new attempt",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-RETRY confirmed temporary nonacceptance resumes same logical dispatch/provider key with one new attempt",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:ee160dfc9364",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-RETRY-GUARDS retry rechecks cost budget and parent deadline before consuming an additional attempt",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-RETRY-GUARDS retry rechecks cost budget and parent deadline before consuming an additional attempt",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:ad4f2885025e",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-REVOKE current entitlement/deletion blocks the next Worker step and owner query while known cost can still reconcile",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-REVOKE current entitlement/deletion blocks the next Worker step and owner query while known cost can still reconcile",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:7c8fe3cb4489",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-SEND platform invokes injected transport once per persisted attempt, stopped preflight sends nothing",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-SEND platform invokes injected transport once per persisted attempt, stopped preflight sends nothing",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:743ae60c173e",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-SHARED coach contract consumer uses the same tables/global seats with independent 20/60 category allowances",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-SHARED coach contract consumer uses the same tables/global seats with independent 20/60 category allowances",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:4b1567654865",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-SUCCESS cancel after committed success returns completed and never refunds its charge",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-SUCCESS cancel after committed success returns completed and never refunds its charge",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-02:702329e3c074",
+    "task": "L2-F09-02",
+    "sourceDefinition": "F0902-UNSAFE unknown, truncated and non-temporary failure cannot trigger automatic retry or repair",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/persistence.test.ts",
+      "test": "F0902-UNSAFE unknown, truncated and non-temporary failure cannot trigger automatic retry or repair",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/src/index.ts",
+        "sha256": "c21ac67d6059922d34c82f2aceee479c2112cde07ff749b07d3f421847735975"
+      },
+      {
+        "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+        "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:b02eb2995565",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-ATOMIC management and deletion rollback on fault with no partial audit, retirement or policy changes",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-ATOMIC management and deletion rollback on fault with no partial audit, retirement or policy changes",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/management.server.ts",
+        "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:8635d064402d",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-CONTRACT lifecycle metadata refuses foreign ownership, cross-tool sources, cycles and real asset fabrication",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-CONTRACT lifecycle metadata refuses foreign ownership, cross-tool sources, cycles and real asset fabrication",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/lifecycle.server.ts",
+        "sha256": "c5baedcd647be21aebef7981e89d03b46bbea4182ca9b46f5add00ac775b6ffa"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+        "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:57cb5d1b5e3f",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-CURSOR malformed, future and gapped event cursors fail closed and event DTO never returns arbitrary payload",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-CURSOR malformed, future and gapped event cursors fail closed and event DTO never returns arbitrary payload",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/sse.server.ts",
+        "sha256": "67dd89f21c4fd88685bc3358979f2da6767ee634addb18cb2765d32d3411914c"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:12f4f1e80ce2",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-DELETE deleting a run invalidates read/delegate/SSE and retires its parent without freeing unresolved capacity",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-DELETE deleting a run invalidates read/delegate/SSE and retires its parent without freeing unresolved capacity",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/lifecycle.server.ts",
+        "sha256": "c5baedcd647be21aebef7981e89d03b46bbea4182ca9b46f5add00ac775b6ffa"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+        "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:d8f7efa836b1",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-DISABLE disable retires jobs and old streams but retains unknown supplier seats; republish does not revive them",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-DISABLE disable retires jobs and old streams but retains unknown supplier seats; republish does not revive them",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/management.server.ts",
+        "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:c920dc96274b",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-DISCONNECT canceling or aborting an SSE connection does not cancel, replay or charge its parent",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-DISCONNECT canceling or aborting an SSE connection does not cancel, replay or charge its parent",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/sse.server.ts",
+        "sha256": "67dd89f21c4fd88685bc3358979f2da6767ee634addb18cb2765d32d3411914c"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:be3e079fc530",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-EMPTY catalog can be empty after all tools are unpublished and direct pages remain inaccessible",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-EMPTY catalog can be empty after all tools are unpublished and direct pages remain inaccessible",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/management.server.ts",
+        "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:1203bb76b6ae",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-EXTEND a synthetic third tool publishes, routes, runs and settles through the unchanged common ledger",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-EXTEND a synthetic third tool publishes, routes, runs and settles through the unchanged common ledger",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/management.server.ts",
+        "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:05043dac267a",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-FORWARD additive lifecycle indexing preserves existing deleted runs and never resets an unknown restore window",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-FORWARD additive lifecycle indexing preserves existing deleted runs and never resets an unknown restore window",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/lifecycle.server.ts",
+        "sha256": "c5baedcd647be21aebef7981e89d03b46bbea4182ca9b46f5add00ac775b6ffa"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+        "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:7e46eede7994",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-MANAGEMENT publisher duties are independent of global admin and browser actor/config injection is refused",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-MANAGEMENT publisher duties are independent of global admin and browser actor/config injection is refused",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/management.server.ts",
+        "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:ed001755fc9b",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-PUBLISH default adapter readiness fails closed; CAS publishing and order changes are audited atomically",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-PUBLISH default adapter readiness fails closed; CAS publishing and order changes are audited atomically",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/management.server.ts",
+        "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:fa4bdb9c39d1",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-PURGE physical payload purge requires retention expiry and authoritative reference clearance, preserves cost and tombstones",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-PURGE physical payload purge requires retention expiry and authoritative reference clearance, preserves cost and tombstones",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/lifecycle.server.ts",
+        "sha256": "c5baedcd647be21aebef7981e89d03b46bbea4182ca9b46f5add00ac775b6ffa"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+        "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:da36f92a4b38",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-QUERY store reconstruction and repeated GET preserve original ID, outputs and attempt counts without executing",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-QUERY store reconstruction and repeated GET preserve original ID, outputs and attempt counts without executing",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/sse.server.ts",
+        "sha256": "67dd89f21c4fd88685bc3358979f2da6767ee634addb18cb2765d32d3411914c"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:745c1c90f500",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RESTORE restore is revision-bound within 30 days and never revives grants, streams, jobs or old source edges",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-RESTORE restore is revision-bound within 30 days and never revives grants, streams, jobs or old source edges",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/lifecycle.server.ts",
+        "sha256": "c5baedcd647be21aebef7981e89d03b46bbea4182ca9b46f5add00ac775b6ffa"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+        "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:70d887fac349",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RESUME SSE uses contiguous persistent sequence and Last-Event-ID, reconnecting never re-dispatches",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-RESUME SSE uses contiguous persistent sequence and Last-Event-ID, reconnecting never re-dispatches",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/sse.server.ts",
+        "sha256": "67dd89f21c4fd88685bc3358979f2da6767ee634addb18cb2765d32d3411914c"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:5baa84b283da",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RUNNER-ADMISSION exact candidate, gates, trusted artifact, real tests and authorization are separately required",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+      "test": "F0903-RUNNER-ADMISSION exact candidate, gates, trusted artifact, real tests and authorization are separately required",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+        "sha256": "8d3368801ecb110e1f2851a269951caeb2d1b4d5e3620ac9f7c834373b04ddec"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+        "sha256": "e33a0e8378dab70805ba76580e541781abd32fa858eddf90e0d602a7db3964b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/acceptance/f09-tests.json",
+        "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:7189a107bcca",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RUNNER-CLI actual entrypoints reject malformed or unadmitted execution without running commands or external calls",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+      "test": "F0903-RUNNER-CLI actual entrypoints reject malformed or unadmitted execution without running commands or external calls",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+        "sha256": "8d3368801ecb110e1f2851a269951caeb2d1b4d5e3620ac9f7c834373b04ddec"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+        "sha256": "e33a0e8378dab70805ba76580e541781abd32fa858eddf90e0d602a7db3964b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/acceptance/f09-tests.json",
+        "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:f08dd9bb6964",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RUNNER-COLLECTION empty, skipped, failed, omitted, duplicate and wrong-phase collections cannot become PASS",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+      "test": "F0903-RUNNER-COLLECTION empty, skipped, failed, omitted, duplicate and wrong-phase collections cannot become PASS",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+        "sha256": "8d3368801ecb110e1f2851a269951caeb2d1b4d5e3620ac9f7c834373b04ddec"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+        "sha256": "e33a0e8378dab70805ba76580e541781abd32fa858eddf90e0d602a7db3964b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/acceptance/f09-tests.json",
+        "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:f28c3a54d313",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RUNNER-MODE fixture/real and production environment mixing is rejected before provider or credential loading",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+      "test": "F0903-RUNNER-MODE fixture/real and production environment mixing is rejected before provider or credential loading",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+        "sha256": "8d3368801ecb110e1f2851a269951caeb2d1b4d5e3620ac9f7c834373b04ddec"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+        "sha256": "e33a0e8378dab70805ba76580e541781abd32fa858eddf90e0d602a7db3964b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/acceptance/f09-tests.json",
+        "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:7a6c212ae19a",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RUNNER-PREDECESSORS historical source-bound receipts admit only their declared F prerequisites",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+      "test": "F0903-RUNNER-PREDECESSORS historical source-bound receipts admit only their declared F prerequisites",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+        "sha256": "8d3368801ecb110e1f2851a269951caeb2d1b4d5e3620ac9f7c834373b04ddec"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+        "sha256": "e33a0e8378dab70805ba76580e541781abd32fa858eddf90e0d602a7db3964b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/acceptance/f09-tests.json",
+        "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:792e145adec0",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-RUNNER-SELECT registered package and subtasks reject unknown IDs, stage mismatch, duplicate flags and release",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/stage-runner.test.ts",
+      "test": "F0903-RUNNER-SELECT registered package and subtasks reject unknown IDs, stage mismatch, duplicate flags and release",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+        "sha256": "8d3368801ecb110e1f2851a269951caeb2d1b4d5e3620ac9f7c834373b04ddec"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+        "sha256": "e33a0e8378dab70805ba76580e541781abd32fa858eddf90e0d602a7db3964b5"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/acceptance/f09-tests.json",
+        "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:afca33f884b7",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-SOURCES source deletion blocks bound runs/transitive records and current resource generation protects model ingress",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-SOURCES source deletion blocks bound runs/transitive records and current resource generation protects model ingress",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/lifecycle.server.ts",
+        "sha256": "c5baedcd647be21aebef7981e89d03b46bbea4182ca9b46f5add00ac775b6ffa"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+        "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:2042ce411e83",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-STREAM-REVOKE before first pull and between pulls current entitlement or SSO revocation emits no private content",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/control.test.ts",
+      "test": "F0903-STREAM-REVOKE before first pull and between pulls current entitlement or SSO revocation emits no private content",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/sse.server.ts",
+        "sha256": "67dd89f21c4fd88685bc3358979f2da6767ee634addb18cb2765d32d3411914c"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+        "sha256": "8531678d4e1f7cc4c03ca30a4ce3fb7907ef9533285fd63ad9fa7befc36e1098"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+        "sha256": "04c64c923d7495b7bfead1d7e276ab66813c1d00d0d424d053ec72bab0f65e95"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:ec322115ecaa",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-UI-QUERY completed output survives terminal notification, reconnect only GETs original run and replays no model request",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/ui/run-panel.test.tsx",
+      "test": "F0903-UI-QUERY completed output survives terminal notification, reconnect only GETs original run and replays no model request",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/run-panel.tsx",
+        "sha256": "d01c405ea13027effcaef91f36749469c4334d05f35ce666c52b147f87c410cd"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/tool-view.tsx",
+        "sha256": "14852c38c803c12522ba2fe4b8d63ab0de08477880634cfea4c9fd6fc4be1c2a"
+      }
+    ]
+  },
+  {
+    "assertionId": "L2-F09-03:b2c03f2f7fe0",
+    "task": "L2-F09-03",
+    "sourceDefinition": "F0903-UI-REVOKE stream access change or failed current query masks previous output and retires the surrounding private view",
+    "stage": "F",
+    "scope": "current controlled F09 common package only; policy simulations do not grant real I/P",
+    "result": "PASS_CURRENT_CONTROLLED",
+    "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+    "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+    "proof": {
+      "report": "vitest.json",
+      "file": "zhiqiranxyz/apps/tool/tests/ui/run-panel.test.tsx",
+      "test": "F0903-UI-REVOKE stream access change or failed current query masks previous output and retires the surrounding private view",
+      "status": "passed"
+    },
+    "implementationRefs": [
+      {
+        "file": "zhiqiranxyz/apps/tool/src/run-panel.tsx",
+        "sha256": "d01c405ea13027effcaef91f36749469c4334d05f35ce666c52b147f87c410cd"
+      },
+      {
+        "file": "zhiqiranxyz/apps/tool/src/tool-view.tsx",
+        "sha256": "14852c38c803c12522ba2fe4b8d63ab0de08477880634cfea4c9fd6fc4be1c2a"
+      }
+    ]
+  }
+]

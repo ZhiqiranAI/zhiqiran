@@ -1,0 +1,66 @@
+{
+  "task": "L2-F09-02",
+  "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+  "result": "PASS_F0902_DURABLE_PROCESS_RESTART",
+  "phases": [
+    {
+      "phase": "create",
+      "exit": 0,
+      "signal": null,
+      "id": "cf5a0fa3-c570-4f89-a80f-25ada74fe382",
+      "state": "queued"
+    },
+    {
+      "phase": "complete",
+      "exit": 0,
+      "signal": null,
+      "id": "cf5a0fa3-c570-4f89-a80f-25ada74fe382",
+      "state": "succeeded",
+      "transportInvocations": 1,
+      "attemptId": "e50881bd-97d5-453e-b47a-02ee2caf507a"
+    },
+    {
+      "phase": "inspect",
+      "exit": 0,
+      "signal": null,
+      "id": "cf5a0fa3-c570-4f89-a80f-25ada74fe382",
+      "replayState": "succeeded",
+      "successes": 1,
+      "attempts": 1
+    },
+    {
+      "phase": "crash",
+      "exit": null,
+      "signal": "SIGKILL",
+      "id": "aaef67d5-1c48-4fc4-a7e5-313ace6ec1e7",
+      "attemptId": "490e1241-9653-4386-9f83-3e5490f52e88",
+      "sendIntentDurable": true,
+      "transportInvocations": 0,
+      "readyForKill": true
+    },
+    {
+      "phase": "recover",
+      "exit": 0,
+      "signal": null,
+      "id": "aaef67d5-1c48-4fc4-a7e5-313ace6ec1e7",
+      "state": "uncertain",
+      "successReserved": false,
+      "successCharged": false,
+      "providerSeats": 1
+    },
+    {
+      "phase": "reconcile",
+      "exit": 0,
+      "signal": null,
+      "id": "aaef67d5-1c48-4fc4-a7e5-313ace6ec1e7",
+      "state": "uncertain",
+      "successCharged": false,
+      "providerSeats": 0,
+      "evidenceSource": "explicit fixture provider end receipt"
+    }
+  ],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "scope": "actual local PostgreSQL-compatible persistence and independent processes; synthetic provider only",
+  "gate": "NOT_RUN"
+}

@@ -1,0 +1,26 @@
+{
+  "result": "PASS_TOOL_F0901_LOCAL_HTTP_BROWSER_WORKER",
+  "scope": "L2-F09-01",
+  "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+  "checks": [
+    "actual public SSR and protected nested-route SSO return",
+    "actual SSR/hydration and API owner/tool isolation with uniform private no-store denial",
+    "actual POST Origin/CSRF and short-lived exact-resource delegation transport",
+    "actual Chromium fixture login, 390px/keyboard, nested tool page and stale protected-view clearing",
+    "central fixture logout denies both old cookie and outstanding delegated replay",
+    "client output excludes auth/crypto secrets, server fixture records and database configuration",
+    "independent built Worker starts and completes a delegated contract probe after Web process stops"
+  ],
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "browser": "151.0.7922.34",
+  "worker": {
+    "result": "PASS_INDEPENDENT_TOOL_WORKER_PROBE",
+    "identity": "fixture-worker",
+    "completedProbes": 1,
+    "modelCalls": 0,
+    "realCloudCalls": 0,
+    "cookiesRetained": false
+  }
+}

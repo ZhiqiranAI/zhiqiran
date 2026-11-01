@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.32<br>
-**日期：** 2026-10-31（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；26个子任务DONE、0个子任务FIX_REQUIRED、88个子任务NOT_STARTED；L1-F01—F08八包DONE、L2-F09 IN_PROGRESS、其余29包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
+**版本：** v2.3.33<br>
+**日期：** 2026-11-01（Asia/Shanghai）<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；27个子任务DONE、0个子任务FIX_REQUIRED、87个子任务NOT_STARTED；L1-F01—F08及L2-F09九包DONE、其余29包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.28](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.29](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -46,7 +46,7 @@
 
 每卡包含责任岗位、依赖、需求、实施路径、交付及验收、验证入口和移交。PM为产品，BE为后端，FE为前端，CE为内容工程，TE为教学，AI为模型工程，QA为测试，OPS为运维；L1-F01已登记岗位席位、逐包责任及实名/容量未分配项和到期影响；后续执行回执据实填写人员，不虚构已有人手或独立签收。评审按本项目职责进行，不继承参考文件的签字流程。
 
-任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F08共24子任务、L2-F09-01/02共2子任务DONE，原GF-003已受控修复；G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留；其余88子任务未开始，不能以单包完成标记阶段Gate通过。
+任务状态：`NOT_STARTED → IN_PROGRESS → IN_REVIEW → DONE`，缺陷为`FIX_REQUIRED`；阻塞原因另记。Gate：`NOT_RUN / PASS / FAIL / BLOCKED`；准入：`NOT_ASSESSED / READY / BLOCKED`。当前L1-F01—F08共24子任务、L2-F09共3子任务DONE，原GF-003已受控修复；G-F新候选PASS/READY，旧FAIL/BLOCKED原回执保留；其余87子任务未开始，不能以单包完成标记阶段Gate通过。
 
 回执至少包含任务/子任务/原子断言ID、来源条款、阶段、责任/复核人、releaseScope、代码SHA及dirty状态、锁文件/内容/规则/模型/fixture摘要、镜像与环境配置、实际命令/退出码、预期/实测、原始证据、缺陷、移交、时间和结论。拟存于`zhiqiranxyz/docs/execution/learn/<task>/<attempt>/`；规范、L1-F02/L1-F03整包证据已建立；runner由L1-F02-03交付，后续任务逐项登记适用集合。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F09-02受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及最小本地验证入口已建立，完整阶段runner留03。**L1-F01—F08八包DONE；F09 IN_PROGRESS、01/02 DONE；下一项L2-F09-03（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F09整包受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F09九包DONE；下一项L2-F10-01（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -447,21 +447,22 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F09 / L2 / F`
 - owner / reviewer：BE+FE+OPS / QA及对应产品或技术负责人；具体人员待登记
 - depends_on：`["L1-G-F"]`；additional_subtask_depends_on：`{}`
-- task_status：`IN_PROGRESS`；stage_admission：`READY`（L1-G-F精确源码PASS，仅F）；evidence：[01受控回执](./execution/tool/L2-F09-01/attempt-01/review.md)、[02受控回执](./execution/tool/L2-F09-02/attempt-01/review.md)
+- task_status：`DONE`；stage_admission：`READY`（三子任务及F09整包本地受控验收完成，仅F）；evidence：[01受控回执](./execution/tool/L2-F09-01/attempt-01/review.md)、[02受控回执](./execution/tool/L2-F09-02/attempt-01/review.md)、[03及整包回执](./execution/tool/L2-F09-03/attempt-01/review.md)
 - 需求依据：R-TOOL-01/02/03/06/09/15/16；R-OPS-01/03/05。
 - 实施路径（相对zhiqiranxyz）：apps/tool；packages/tool-contracts与ai-execution；www导航/旧接口；api认证接点。
 - 工作量：首轮规划7—11人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
 - [x] <a id="task-l2-f09-01"></a>**L2-F09-01** 新建apps/tool（拟包名@zhiqiranxyz/tool）的React/Start/Nitro页面/API、独立Tool Worker及配置构建；同步建立check/test/build、fixture模式、凭据隔离及零云出站检查，登记tool工具链与core兼容待验证项；实现各工具唯一routeBase及嵌套子页规则、保留路径冲突拒绝、页面与API的owner/toolId一致性检查；实现中央SSO、回跳/Origin/CSRF/注销、限定操作资源的委托和逐次资源鉴权。注册/资源端口先用契约样本，02接持久实现、03回归；www只链接，旧/api/skills/launch停止生产执行，不保留模型代理。
 - [x] <a id="task-l2-f09-02"></a>**L2-F09-02** 实现tool注册清单、权益、持久tool_runs/steps/events与共享xyz_ai_*事务账本及dispatch_attempts；成功额度跨toolId共用，派发/费用独立预留结算，含幂等、取消、租约、uncertain、全局预算和仅一次受限重试；实际传输尝试与供应商逻辑操作分开记账；取消/超时/uncertain只释放父请求额度，供应商未确认结束仍占实际执行席位，不能靠租约到期释放。L3教练复用共同执行域，不另造账本。
-- [ ] <a id="task-l2-f09-03"></a>**L2-F09-03** 在01建立的本地检查上补齐tool分阶段runner、任务准入及回执，回归01/02的fixture出站拒绝与全部适用断言；交付同源状态/SSE恢复、运行及资产生命周期公共端口、受控管理和发布停用；用合成工具定义与契约样本验证注册、适配和生命周期接点，不等待F11提示词资产或F04资料问答附件实现。F验证正式代码与本地事务，不实际建云资源或调用模型。
+- [x] <a id="task-l2-f09-03"></a>**L2-F09-03** 在01建立的本地检查上补齐tool分阶段runner、任务准入及回执，回归01/02的fixture出站拒绝与全部适用断言；交付同源状态/SSE恢复、运行及资产生命周期公共端口、受控管理和发布停用；用合成工具定义与契约样本验证注册、适配和生命周期接点，不等待F11提示词资产或F04资料问答附件实现。F验证正式代码与本地事务，不实际建云资源或调用模型。
 
 - 01执行状态：`DONE / PASS_F0901_CONTROLLED`；L2-F09-01已完成本地受控公共框架：tool Web/API、独立Worker、固定路由/本人资源鉴权、中央SSO协议与限定资源委托；www改普通链接，旧执行返回410。tool19测试/4文件、Web及Worker构建、7组HTTP/Chromium、www21测试及构建通过；真实云和模型调用均0。两工具准备中，不可实际优化/问答。F09包IN_PROGRESS，01 DONE、02/03 NOT_STARTED；下一L2-F09-02（持久运行/共享账本/正式端口）。L2-G-F/I/P/RELEASE及真实SSO、干净安装/Node22、core/镜像/CI/性能/教学仍NOT_RUN。 [回执](./execution/tool/L2-F09-01/attempt-01/review.md)。
 - 02执行状态：`DONE / PASS_F0902_CONTROLLED`；L2-F09-02 DONE / PASS_F0902_CONTROLLED：tool注册/权益、持久runs/steps/events和委托已接正式事务，tool与教练复用同一xyz_ai_*权威执行域；两工具共用每日成功10/派发30，教练20/60及用户频率/排队/全局执行/费用预算分别保护。成功保存与结算原子完成，传输恢复/格式修复共用一次追加上限，dispatch与attempt分开；取消/超时/uncertain/撤权释放父预留但保留未知供应商席位/费用。55测试/5文件、Web/独立Worker构建、7组HTTP/Chromium、www21及6阶段实际独立进程/SIGKILL恢复通过，真实云/模型调用均0。F09包IN_PROGRESS，01/02 DONE，03 NOT_STARTED；下一L2-F09-03。 [回执](./execution/tool/L2-F09-02/attempt-01/review.md)。
-- 03执行状态：`NOT_STARTED`；完整阶段runner/SSE/管理与生命周期留03；01样本边界是其当轮历史，02当前正式持久实现不等于实际模型或生产已验。
+- 03及整包执行状态：`DONE / PASS_F_CONTROLLED`；L2-F09-03及F09整包 DONE / PASS_F_CONTROLLED：分阶段runner与精确任务/前置/模式/非空断言门禁已建立；本轮回归01/02并完成持久查询、SSE序号续订/断开不重发、独立职责目录发布/排序/停用、第三合成工具与生命周期公共契约。80测试/8文件（01/02/03各19/36/25）、www21、Web/独立Worker构建、原7+新增7组HTTP/Chromium、6阶段进程恢复及交付静态检查通过；真实云/模型调用均0。F09三个子任务与包级验收完成，当前9包/27子任务DONE，下一L2-F10-01仅F准入READY。 [回执](./execution/tool/L2-F09-03/attempt-01/review.md)。
+- 历史01/02各保留当轮标准/下一项，不替代03整包回归；全部真实服务与具体工具业务仍移交后续F/I/P。
 
 - 包级验收：独立工具用户无需课程/班级/目标；公共运行和额度由tool/shared执行域权威持有，重启/撤权/删除/重复/未知结果反例通过；两工具目录以发布清单排序，不动态发布开发Skill。
-- 验证与移交：`verify:f -- --task L2-F09`（L2-F09建立tool runner后）；真实服务/质量交L2-I01/I02，性能与真实使用交L2-P01/P02；未验保持NOT_RUN，回执遵循第2.1节。
+- 验证与移交：`node zhiqiranxyz/apps/tool/scripts/verify.mjs F --task L2-F09`（实际存在；亦支持01/02/03精确选择）；真实服务/质量交L2-I01/I02，性能与真实使用交L2-P01/P02；未验保持NOT_RUN，回执遵循第2.1节。
 
 <a id="task-l2-f10"></a>
 #### L2-F10：提示词引擎适配、固定构建与上游升级
@@ -469,7 +470,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F10 / L2 / F`
 - owner / reviewer：BE+AI / QA及对应产品或技术负责人；具体人员待登记
 - depends_on：`["L2-F09"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`NOT_ASSESSED`；evidence：`[]`
+- task_status：`NOT_STARTED`；stage_admission：`READY`（F09整包受控DONE；仅F，F10尚未实施）；evidence：`[]`
 - 需求依据：R-TOOL-10/11/15/16；AC-TOOL-08/11/12。
 - 实施路径（相对zhiqiranxyz）：packages/prompt-optimizer-adapter；内部core固定产物与上游镜像；tool服务端。
 - 工作量：首轮规划6—10人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
@@ -1164,7 +1165,7 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 
 | 风险或缺口 | 处理与责任 |
 | --- | --- |
-| tool实际模型与完整阶段/管理尚未实现 | 01/02公共框架及持久账本受控通过；03补全runner/SSE/管理，F10接core；生产Worker缺模型适配器时拒绝 |
+| tool实际core/业务UI/资产与真实环境尚未实现 | F09公共包受控DONE；F10固定引擎/桥接，F11原创提示词业务，F04问答；I/P/发布仍单独准入 |
 | 上游核心/Node/模板变更 | L2-F10固定构建与最小补丁，内部升级分支按受影响范围回归，历史及在途兼容；已确认闭源授权不列许可阻断 |
 | learn公共框架与runner受控完成，完整教学业务/真实环境仍未验 | F02整包回执覆盖公共服务、工作台SQL贯通及静态门禁；F03—F08接续业务/发布配置，真实I/P仍NOT_RUN |
 | 三样章完整发布物及受控演练已本地贯通，平台发布权及真实实测未完成 | 见[03及整包验收](./execution/learn/L1-F07-03/attempt-01/review.md)；原SOURCE_IMPORT_ONLY保留，另设LOCAL_CONTROLLED_ONLY课程和逐用途审批；14项P定义冻结NOT_RUN，真实工具、独立复做和试讲留I/P |
@@ -1175,9 +1176,9 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08八包DONE；26子任务DONE、0子任务FIX_REQUIRED、88子任务NOT_STARTED；L2-F09 IN_PROGRESS、其余29包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08及L2-F09九包DONE；27子任务DONE、0子任务FIX_REQUIRED、87子任务NOT_STARTED；其余29包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
 
-下一可执行 **L2-F09-03**：01/02已DONE，补齐任务/阶段准入runner、持久查询/SSE恢复、管理发布/停用与生命周期契约，回归01/02全部适用断言。保持fixture/零云出站，I/P/真实模型和发布均未准入。 [本轮受控回执](./execution/tool/L2-F09-02/attempt-01/review.md)。
+下一可执行 **L2-F10-01**：F09整包已受控DONE，按已授权复用路线准备本地上游历史镜像、固定SHA/锁/补丁与core构建，验证上游Node条件；仅F，不连接真实云/模型、不外部发布。当前L2-G-F仍NOT_RUN；L1-I也不得把当前L2 HEAD冒充已批准L1源码。 [F09整包回执](./execution/tool/L2-F09-03/attempt-01/review.md)。
 
 转换父端独立SQL/对象角色，子进程仅本任务文件、白名单环境和标准管道；本机沙箱拒绝私有文件、父进程探测与网络，CPU/文件/FD限制及聚合RSS/进程数/截止监控实际触发拒绝，无原件回退。Linux提供固定镜像摘要、pull=never、无网络/只读根/非root/能力/内存/PID限制的命令及镜像定义，但本机无容器运行时，容器实测与SAE兼容受控执行端仍NOT_RUN；不因本次增加云服务或放宽隔离。真实RDS并发/序列化重试、既有数据前向SQL及独立身份、对象/元数据策略与回收生产准入留I，容量/恢复/性能和真实教学留P，外部发布须RELEASE。本轮无真实云、推送或部署，下一项F08-03修复。
 
@@ -1268,3 +1269,9 @@ L2-F09-01已完成本地受控公共框架：tool Web/API、独立Worker、固�
 L2-F09-02 DONE / PASS_F0902_CONTROLLED：tool注册/权益、持久runs/steps/events和委托已接正式事务，tool与教练复用同一xyz_ai_*权威执行域；两工具共用每日成功10/派发30，教练20/60及用户频率/排队/全局执行/费用预算分别保护。成功保存与结算原子完成，传输恢复/格式修复共用一次追加上限，dispatch与attempt分开；取消/超时/uncertain/撤权释放父预留但保留未知供应商席位/费用。55测试/5文件、Web/独立Worker构建、7组HTTP/Chromium、www21及6阶段实际独立进程/SIGKILL恢复通过，真实云/模型调用均0。F09包IN_PROGRESS，01/02 DONE，03 NOT_STARTED；下一L2-F09-03。 [回执](./execution/tool/L2-F09-02/attempt-01/review.md)。
 
 本轮源码5fcd9ac92b60f0234608554aac0a1c3e1e64bd12，verificationId=5d432768-49a2-443d-a33f-5939e7420ff5。先保存发送意图，确认发送与逻辑供应商用量另记；未知窗口保守占次数/席位/费用，不冒充0次或已确认发送。生产Web已组装显式PostgreSQL/TLS驱动，无自动DDL/种子/预算；生产Worker在F10适配器缺失时拒绝。PGlite本地真实事务不替代原生PG/RLS/角色/并发、真实SSO/身份投递、真实provider证据；Node22/干净安装/镜像/CI/core/性能/教学/外部发布仍NOT_RUN。根锁未改，旧回执/原94定义/49项未验清单与来源素材字节保留；L1-G-F仍只绑定039cd733及原候选，不重绑到L2 HEAD。
+
+## 2026-11-01 L2-F09-03及整包收口（v2.3.33）
+
+L2-F09-03及F09整包 DONE / PASS_F_CONTROLLED：分阶段runner与精确任务/前置/模式/非空断言门禁已建立；本轮回归01/02并完成持久查询、SSE序号续订/断开不重发、独立职责目录发布/排序/停用、第三合成工具与生命周期公共契约。80测试/8文件（01/02/03各19/36/25）、www21、Web/独立Worker构建、原7+新增7组HTTP/Chromium、6阶段进程恢复及交付静态检查通过；真实云/模型调用均0。F09三个子任务与包级验收完成，当前9包/27子任务DONE，下一L2-F10-01仅F准入READY。 [回执](./execution/tool/L2-F09-03/attempt-01/review.md)。
+
+本轮源码b7f48ced589c996ac91e8372e2bb82a91c4cb46f，verificationId=9cc0ac98-2304-4c3c-b2f2-479583f121e4；局部F09候选SHA256=86bb580235317457828ca62208294fe411bb12fdf5c1328e9504aacf18d25b2f，仅F09_COMMON_PACKAGE_ONLY。所有可执行输入与已提交SHA相符才冻结；未提交开发回执保留原范围。I/P实际测试和授权未注册，入口在加载真实配置/任意准入文件前拒绝；纯政策单元测试不算真实I/P。工具实际引擎/资产/问答、跨域引用权威、原生PG/多实例/SSO/provider/干净安装/Node兼容/镜像/CI/时限/质量/教学与外部发布仍NOT_RUN。生产未就绪适配器不能发布；清理缺外部引用确认时拒绝。L2-G-F及其余I/P/RELEASE均NOT_RUN，L1-G-F继续仅绑定039cd733及原候选；原94定义、49项未验、旧回执及素材字节保留，不重绑到L2源码。

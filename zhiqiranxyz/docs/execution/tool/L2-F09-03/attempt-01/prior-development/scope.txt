@@ -1,0 +1,1 @@
+Uncommitted development run only: sourceBound=false and no frozen candidate. Original79 assertions, before added forward-deletion compatibility proof. ORIGINAL_SCOPE_ONLY; not rebound to final80 or Git source.

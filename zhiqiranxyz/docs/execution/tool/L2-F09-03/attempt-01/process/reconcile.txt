@@ -1,0 +1,1 @@
+{"phase":"reconcile","id":"aaef67d5-1c48-4fc4-a7e5-313ace6ec1e7","state":"uncertain","successCharged":false,"providerSeats":0,"evidenceSource":"explicit fixture provider end receipt"}

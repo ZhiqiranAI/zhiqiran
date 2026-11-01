@@ -1,0 +1,1 @@
+{"result":"PASS_STATIC_CONFIGURATION_ONLY","verificationId":"9cc0ac98-2304-4c3c-b2f2-479583f121e4","units":["tool-web","tool-worker"],"enabled":false,"imageBuilt":false,"cloudCalls":0,"automaticDDL":false,"baseImage":"tag only; digest/build verification NOT_RUN_I","cleanInstall":"NOT_RUN","gate":"NOT_RUN"}

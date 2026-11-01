@@ -1,0 +1,54 @@
+{
+  "scope": "F09 common framework only; not full L2 G-F",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "id": "F09-N01",
+      "target": "L2-F10 / L2-F11 / L2-F04",
+      "status": "NOT_RUN",
+      "missing": "actual core build, provider bridge, prompt and QA domains/schema/quality; no real model executed"
+    },
+    {
+      "id": "F09-N02",
+      "target": "L2-I01 / L2-I02",
+      "status": "NOT_RUN",
+      "missing": "native PostgreSQL concurrent replicas, TLS/roles/RLS, same physical shared ledger and real SSO/central identity event delivery"
+    },
+    {
+      "id": "F09-N03",
+      "target": "L2-I02",
+      "status": "NOT_RUN",
+      "missing": "real provider idempotency/termination/cancellation/usage and SDK retry proof; controlled receipts are synthetic"
+    },
+    {
+      "id": "F09-N04",
+      "target": "L2-F05 / L2-F11 / L2-F04 / L2-I02",
+      "status": "NOT_RUN",
+      "missing": "actual prompt/attachment payload owners, cross-domain source/restore/purge reference authority and mentor/evidence contracts; default purge rejects unknown references"
+    },
+    {
+      "id": "F09-N05",
+      "target": "L2-I01",
+      "status": "NOT_RUN",
+      "missing": "Node22/core Node compatibility, clean standalone install/supply-chain metadata, image digest/build/CI/Flow and deployment role configuration"
+    },
+    {
+      "id": "F09-N06",
+      "target": "L2-I01",
+      "status": "NOT_RUN",
+      "missing": "forward compatibility on existing native databases and explicit production policy/budget/role/adapter readiness setup; no automatic DDL or production seeds"
+    },
+    {
+      "id": "F09-N07",
+      "target": "L2-P01 / L2-P02 / L2-RELEASE",
+      "status": "NOT_RUN",
+      "missing": "global lock/SSE polling throughput, all timing/load/recovery/quality/real teaching and external release; no Gate signature"
+    },
+    {
+      "id": "F09-N08",
+      "target": "L1-I01",
+      "status": "NOT_RUN",
+      "missing": "use isolated approved039cd733 L1 source/candidate; current L2 source does not rebind L1 Gate or replace original49 unverified obligations"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "result": "PASS_TASK_EVIDENCE_ONLY",
+  "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f",
+  "verificationId": "9cc0ac98-2304-4c3c-b2f2-479583f121e4",
+  "candidateSha256": "86bb580235317457828ca62208294fe411bb12fdf5c1328e9504aacf18d25b2f",
+  "sourceInputs": 149,
+  "tests": 80,
+  "wwwTests": 21,
+  "standards": 12,
+  "legacyFilesPreserved": 1711,
+  "builtFiles": 99,
+  "evidenceFiles": 49,
+  "rawLogs": 59,
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F10-01",
+  "nextAdmission": "READY_F_ONLY",
+  "scope": "read-only metadata verification; original execution not rebound"
+}
