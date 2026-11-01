@@ -99,6 +99,7 @@ export function validateRegistry(list: readonly ToolDefinition[]) {
   );
 }
 export function resolveToolPath(path: string, list: readonly ToolDefinition[]) {
+  if (!list.length) throw new ToolError("NOT_FOUND", 404);
   validateRegistry(list);
   if (!/^\/[a-z0-9-]+(?:\/[a-zA-Z0-9_-]+){0,2}$/.test(path))
     throw new ToolError("NOT_FOUND", 404);

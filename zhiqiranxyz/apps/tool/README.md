@@ -1,6 +1,6 @@
 # 知其然工具应用
 
-L2-F09-01/02交付React/TanStack Start/Nitro Web/API和独立Worker公共框架。`/`为工具目录；`/prompt-optimizer`及runs/prompts、`/document-qa`及runs/assets绑定清单中的toolId。页面与API逐次核对当前SSO、本人/工具/资源与有效权益；匿名跳转登录，跨用户/工具统一拒绝。两个工具均为准备中，默认只有明确演示记录，不能优化提示词、执行问答或保存真实成果。
+L2-F09-01/02/03交付React/TanStack Start/Nitro Web/API和独立Worker公共框架。`/`为工具目录；`/prompt-optimizer`及runs/prompts、`/document-qa`及runs/assets绑定清单中的toolId。页面与API逐次核对当前SSO、本人/工具/资源与有效权益；匿名跳转登录，跨用户/工具统一拒绝。两个工具均为准备中，默认只有明确演示记录，不能优化提示词、执行问答或保存真实成果。
 
 从仓库根执行：
 
@@ -16,7 +16,7 @@ node zhiqiranxyz/apps/tool/scripts/run.mjs worker
 node zhiqiranxyz/apps/tool/scripts/verify-local.mjs
 ```
 
-默认fixture，工具Web只监听127.0.0.1:3040；`start`需先build。Worker使用`.output/worker/index.mjs`，独立进程完成一项受限契约探针后退出，Web停止时仍可运行。02已接同一PostgreSQL事务路径的持久定义/权益、运行/步骤/事件、委托与共享执行域，独立进程创建/执行/重启/SIGKILL恢复见[数据库边界](./db/README.md)；03补齐阶段runner、管理和SSE。`verify-local`是01/02最小本地校验入口，不签发F09整包、I/P或RELEASE通过。
+默认fixture，工具Web只监听127.0.0.1:3040；`start`需先build。Worker使用`.output/worker/index.mjs`，独立进程完成一项受限契约探针后退出，Web停止时仍可运行。02已接同一PostgreSQL事务路径的持久定义/权益、运行/步骤/事件、委托与共享执行域，独立进程创建/执行/重启/SIGKILL恢复见[数据库边界](./db/README.md)；03已补齐阶段runner、职责管理、SSE续订及生命周期公共契约。`verify-local`现为完整F09阶段runner的整包兼容入口，不签发F09整包、I/P或RELEASE通过。
 
 F启动器拒绝real/生产模式，白名单转发环境并重置NODE_OPTIONS，预加载TCP/TLS/fetch/DNS/UDP及Unix socket出站防护；所有真实账号/云/模型凭据均不进入F子进程。Vite/Nitro禁用dotenv。原生生产Web/Worker入口在导入产物前校验配置，Web在real模式接显式TOOL_DATABASE_URL/TLS正式驱动；缺数据库/预算/权益时拒绝，无自动DDL或seed。生产Worker因F10模型适配器未配置明确拒绝，不回退演示数据。不要直接用裸Nitro产物代替生产启动器。
 
@@ -31,3 +31,5 @@ SSO使用既有中央`/api/auth/session`、`/api/auth/logout`和`/login?returnTo
 [工具链登记](./toolchain.json)区分本机Node24.12.0、声明Node>=22.12.0、锁定框架和上游声明^24.22.1；真实core构建兼容留F10-01，不借此全仓升级。Node22、干净安装、镜像/CI、真实SSO/云、模型、性能、教学与发布均NOT_RUN。运行单元见[配置](./deploy/units.json)，deploymentEnabled=false。本轮验收见[执行证据](../../docs/execution/tool/L2-F09-01/attempt-01/review.md)。
 
 L2-F09-02完成事务与故障注入后，[共享执行域](../../packages/ai-execution/README.md)说明额度、attempt/逻辑dispatch、费用/席位、重试及unknown发送窗口的区别。当前默认工具仍准备中；合成provider只在明确F测试内注入。真实执行/core/模板/质量留F10/F11/F04及I/P，不把SQL账本当实际工具已上线。最新验收见[02回执](../../docs/execution/tool/L2-F09-02/attempt-01/review.md)，旧01回执保留原源码范围。
+
+F09整包的当前入口、精确子任务选择和I/P拒绝条件见[验证说明](./verification.md)。目录管理并非外部部署发布；生产适配器未接入前仍不能开放实际工具。新证据见[03及整包回执](../../docs/execution/tool/L2-F09-03/attempt-01/review.md)，01/02旧回执保持原源码范围；下一L2-F10-01。

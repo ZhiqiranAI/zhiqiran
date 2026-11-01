@@ -1,0 +1,26 @@
+{
+  "scope": "historical F predecessor admission only; not a current-source or real-service PASS",
+  "items": [
+    {
+      "task": "L1-G-F",
+      "file": "docs/execution/learn/L1-G-F/attempt-02/gate.json",
+      "sha": "039cd7331af6616e2c1eb9e3745164743489be14",
+      "result": "PASS",
+      "sha256": "1ebc7cd04f73dc8293785de2326159d883605b940ec992c0d2866438bf2183f0"
+    },
+    {
+      "task": "L2-F09-01",
+      "file": "docs/execution/tool/L2-F09-01/attempt-01/receipt.json",
+      "sha": "28104f40990c48c9fb8f86d9adea7fb35530056b",
+      "result": "PASS_F0901_CONTROLLED",
+      "sha256": "73af18e54b5a46f4d96590452b212935d3c6215f1c1d60a3ac27d1687c5d19ad"
+    },
+    {
+      "task": "L2-F09-02",
+      "file": "docs/execution/tool/L2-F09-02/attempt-01/receipt.json",
+      "sha": "5fcd9ac92b60f0234608554aac0a1c3e1e64bd12",
+      "result": "PASS_F0902_CONTROLLED",
+      "sha256": "fb850080617b895ed6fdf9b5d4e6b70fe84aaa06b082c3802416dacd99bac002"
+    }
+  ]
+}

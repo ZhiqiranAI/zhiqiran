@@ -1,3 +1,4 @@
+import { randomUUID, createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -10,6 +11,11 @@ if (
   process.env.TOOL_LOCAL_FIXTURE !== "1"
 )
   throw Error("SMOKE_FIXTURE_ONLY");
+process.env.TOOL_VERIFICATION_ID ??= randomUUID();
+process.env.TOOL_FIXTURE_DIRECTORY = path.resolve(
+  ".artifacts/fixture-db",
+  createHash("sha256").update(process.env.TOOL_VERIFICATION_ID).digest("hex"),
+);
 const origin = "http://127.0.0.1:3040",
   out = ".artifacts/f0901-http";
 await mkdir(out, { recursive: true });

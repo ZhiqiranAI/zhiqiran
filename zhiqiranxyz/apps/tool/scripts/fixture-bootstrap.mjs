@@ -23,7 +23,9 @@ globalThis.__toolFixtureDriver = async () => {
           import.meta.url,
         ),
         new URL("../db/forward/001-tool-runtime.sql", import.meta.url),
+        new URL("../db/forward/002-control-lifecycle.sql", import.meta.url),
         new URL("./fixture-seed.sql", import.meta.url),
+        new URL("./fixture-seed-03.sql", import.meta.url),
       ].map((u) => readFile(u, "utf8")),
     );
     const sourceDigest = createHash("sha256")
@@ -61,7 +63,19 @@ globalThis.__toolFixtureDriver = async () => {
         ),
       );
       await pg.exec(
+        await readFile(
+          new URL("../db/forward/002-control-lifecycle.sql", import.meta.url),
+          "utf8",
+        ),
+      );
+      await pg.exec(
         await readFile(new URL("./fixture-seed.sql", import.meta.url), "utf8"),
+      );
+      await pg.exec(
+        await readFile(
+          new URL("./fixture-seed-03.sql", import.meta.url),
+          "utf8",
+        ),
       );
     } else if (!recorded) {
       await pg.close();

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "enabled": false,
+  "installBoundary": "apps/tool: pnpm install --ignore-workspace --frozen-lockfile",
+  "stages": {
+    "F": "node scripts/verify.mjs F --task L2-F09",
+    "I": "node scripts/verify.mjs I --task L2-I01 --mode real",
+    "P": "node scripts/verify.mjs P --task L2-P01 --mode real"
+  },
+  "units": ["tool-web", "tool-worker"],
+  "automaticDDL": false,
+  "automaticCloudCreation": false,
+  "automaticPublication": false,
+  "imageBuilt": false,
+  "imageDigest": "NOT_RUN_I",
+  "flowRun": "NOT_RUN_I",
+  "realAdmission": "NOT_RUN; no trusted real admission artifacts or test suites registered",
+  "rollback": "same compatible source/config/schema; no data reset or model replay"
+}

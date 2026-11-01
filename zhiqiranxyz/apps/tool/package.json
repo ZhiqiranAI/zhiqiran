@@ -18,7 +18,12 @@
     "worker:fixture": "node scripts/run.mjs worker",
     "worker:production": "node scripts/production-worker.mjs",
     "verify:local": "node scripts/verify-local.mjs",
-    "test:persistence": "node scripts/run.mjs test:persistence"
+    "test:persistence": "node scripts/run.mjs test:persistence",
+    "verify:f": "node scripts/verify.mjs F",
+    "verify:i": "node scripts/verify.mjs I",
+    "verify:p": "node scripts/verify.mjs P",
+    "test:control": "node scripts/run.mjs test:control",
+    "check:deployment": "node scripts/run.mjs check:deployment"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",

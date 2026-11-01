@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -34,6 +35,8 @@ const commands = {
   worker: [null, "scripts/fixture-worker.mjs"],
   "test:smoke": [null, "scripts/smoke.mjs"],
   "test:persistence": [null, "scripts/persistence-smoke.mjs"],
+  "test:control": [null, "scripts/control-smoke.mjs"],
+  "check:deployment": [null, "scripts/deployment-check.mjs"],
 };
 const name = process.argv[2];
 if (!Object.hasOwn(commands, name)) throw Error("UNKNOWN_TOOL_COMMAND");
@@ -78,6 +81,18 @@ function run([pkg, rel, ...args]) {
 }
 if (["check", "build", "test"].includes(name)) run(commands.routes);
 run([...commands[name], ...extra]);
+if (name === "check")
+  for (const f of readdirSync(path.join(app, "scripts")).filter((f) =>
+    f.endsWith(".mjs"),
+  )) {
+    const checked = spawnSync(
+      process.execPath,
+      ["--check", path.join(app, "scripts", f)],
+      { cwd: app, env, stdio: "inherit" },
+    );
+    if (checked.error || checked.status !== 0)
+      process.exit(checked.status ?? 1);
+  }
 if (name === "build")
   run([
     "vite/package.json",

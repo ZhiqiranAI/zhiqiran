@@ -1,3 +1,4 @@
+import { RunPanel, type RunRecord } from "./run-panel";
 import { useEffect, useState } from "react";
 import type { Resource, ToolDefinition } from "@zhiqiranxyz/tool-contracts";
 export type PageData = {
@@ -7,6 +8,7 @@ export type PageData = {
   items: Resource[];
   csrfToken: string;
   fixture: boolean;
+  run?: RunRecord | null;
 };
 export function ToolView({ data }: { data: PageData }) {
   const [visible, setVisible] = useState(true),
@@ -105,27 +107,38 @@ export function ToolView({ data }: { data: PageData }) {
           </a>
         ))}
       </nav>
-      <section>
-        <h2>{data.section ? "本人演示记录" : "从公共入口开始"}</h2>
-        <p>
-          当前尚未开放真实工具执行。
-          {data.fixture ? "下列是演示记录，不代表工具实际运行或真实成果。" : ""}
-        </p>
-        {data.items.length ? (
-          <ul>
-            {data.items.map((r) => (
-              <li key={r.id}>
-                <strong>{r.label}</strong>
-                <p>
-                  示例版本 {r.revision} · {r.sample ? "演示" : "记录"}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>暂无可读取的记录。</p>
-        )}
-      </section>
+      {data.run && (
+        <RunPanel
+          initial={data.run}
+          csrf={data.csrfToken}
+          onAccessChanged={() => setVisible(false)}
+        />
+      )}
+      {!data.run && (
+        <section>
+          <h2>{data.section ? "本人演示记录" : "从公共入口开始"}</h2>
+          <p>
+            当前尚未开放真实工具执行。
+            {data.fixture
+              ? "下列是演示记录，不代表工具实际运行或真实成果。"
+              : ""}
+          </p>
+          {data.items.length ? (
+            <ul>
+              {data.items.map((r) => (
+                <li key={r.id}>
+                  <strong>{r.label}</strong>
+                  <p>
+                    示例版本 {r.revision} · {r.sample ? "演示" : "记录"}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>暂无可读取的记录。</p>
+          )}
+        </section>
+      )}
     </main>
   );
 }

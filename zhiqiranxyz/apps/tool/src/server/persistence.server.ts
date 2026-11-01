@@ -1,7 +1,8 @@
+import { createLifecycle } from "./lifecycle.server";
+import { createManagement, assertConfiguration } from "./management.server";
 import { randomUUID } from "node:crypto";
 import {
   createExecution,
-  lock,
   fail,
   canonical,
   digest,
@@ -64,25 +65,33 @@ async function event(
     [r.id, type, JSON.stringify(payload), at],
   );
 }
-export function createToolPersistence(driver: Driver, now = () => Date.now()) {
+export function createToolPersistence(
+  driver: Driver,
+  now = () => Date.now(),
+  options: {
+    adapterAvailable?: (tool: string, cfg: ToolConfig) => Promise<boolean>;
+    externalReferencesClear?: (c: Connection, id: string) => Promise<boolean>;
+  } = {},
+) {
+  let lifecycle: ReturnType<typeof createLifecycle>;
+  async function authorizeTool(c: Connection, owner: string, tool: string) {
+    const ok = (
+      await c.query(
+        "SELECT p.id FROM tool_principals p JOIN tool_entitlements e ON e.owner_id=p.id JOIN tool_definitions d ON d.id=e.tool_id WHERE p.id=$1 AND e.tool_id=$2 AND p.active AND p.expires_at>$3 AND e.active AND e.expires_at>$3 AND d.status<>'disabled' AND d.published",
+        [owner, tool, now()],
+      )
+    ).rows[0];
+    if (!ok) fail("NOT_FOUND", 404);
+  }
   const one = async <T>(c: Connection, sql: string, args: unknown[] = []) =>
     (await c.query<T>(sql, args)).rows[0];
   async function authorize(
     c: Connection,
     r: Pick<RequestRow, "owner_id" | "entity_id" | "id" | "state">,
   ) {
-    const ok = await one(
-      c,
-      "SELECT p.id FROM tool_principals p JOIN tool_entitlements e ON e.owner_id=p.id JOIN tool_definitions d ON d.id=e.tool_id WHERE p.id=$1 AND e.tool_id=$2 AND p.active AND p.expires_at>$3 AND e.active AND e.expires_at>$3 AND d.status<>'disabled'",
-      [r.owner_id, r.entity_id, now()],
-    );
-    if (!ok) fail("NOT_FOUND", 404);
-    const prior = await one<{ deleted: boolean }>(
-      c,
-      "SELECT deleted FROM tool_runs WHERE id=$1",
-      [r.id],
-    );
-    if (prior?.deleted) fail("NOT_FOUND", 404);
+    await authorizeTool(c, r.owner_id, r.entity_id);
+    const prior = await one(c, "SELECT id FROM tool_runs WHERE id=$1", [r.id]);
+    if (prior) await lifecycle.live(c, r.id);
   }
   const execution = createExecution(
     driver,
@@ -100,6 +109,10 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
         await c.query(
           "INSERT INTO tool_runs(id,owner_id,tool_id,input,label) VALUES($1,$2,$3,$4,$5)",
           [r.id, r.owner_id, r.entity_id, JSON.stringify(input), "工具运行"],
+        );
+        await c.query(
+          "INSERT INTO tool_lifecycle_resources(id,owner_id,tool_id,kind,revision,label,content_digest) VALUES($1,$2,$3,'run',1,$4,$5)",
+          [r.id, r.owner_id, r.entity_id, "工具运行", r.input_digest],
         );
         for (const [i, s] of (r.operation === "compare"
           ? ["A", "B"]
@@ -158,6 +171,20 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
     },
     now,
   );
+  lifecycle = createLifecycle(
+    driver,
+    execution.transaction,
+    (work) => execution.authorizationChange("tool", work),
+    authorizeTool,
+    now,
+    options.externalReferencesClear,
+  );
+  const management = createManagement(
+    execution.transaction,
+    (work) => execution.authorizationChange("tool", work),
+    now,
+    options.adapterAvailable,
+  );
   async function own(c: Connection, owner: string, tool: string, id: string) {
     const r = await one<RequestRow>(
       c,
@@ -169,35 +196,21 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
     return r;
   }
   async function metadata(c: Connection, id: string): Promise<Resource | null> {
-    const r = await one<{
-      id: string;
-      tool_id: string;
-      owner_id: string;
-      revision: number;
-      deleted: boolean;
-      label: string;
-      sample: boolean;
-    }>(c, "SELECT * FROM tool_runs WHERE id=$1", [id]);
-    return r
-      ? {
-          id: r.id,
-          toolId: r.tool_id,
-          ownerId: r.owner_id,
-          kind: "run",
-          revision: r.revision,
-          deleted: r.deleted,
-          label: r.label,
-          sample: r.sample,
-        }
-      : null;
+    try {
+      return lifecycle.dto(await lifecycle.live(c, id));
+    } catch (e) {
+      if ((e as { code?: string }).code === "NOT_FOUND") return null;
+      throw e;
+    }
   }
   const ports: ToolPorts = {
     registry: () =>
       driver.transaction(async (c) =>
-        validateRegistry(
+        ((list: ToolDefinition[]) =>
+          list.length ? validateRegistry(list) : [])(
           (
             await c.query<DefinitionRow>(
-              "SELECT * FROM tool_definitions ORDER BY display_order,id",
+              "SELECT * FROM tool_definitions WHERE published ORDER BY display_order,id",
             )
           ).rows.map(def),
         ),
@@ -222,14 +235,15 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
       ),
     resources: (owner, tool, kind) =>
       driver.transaction(async (c) => {
-        if (kind !== "run") return [];
         const ids = (
           await c.query<{ id: string }>(
-            "SELECT id FROM tool_runs WHERE owner_id=$1 AND tool_id=$2 AND NOT deleted ORDER BY id",
-            [owner, tool],
+            "SELECT id FROM tool_lifecycle_resources WHERE owner_id=$1 AND tool_id=$2 AND kind=$3 AND deleted_at IS NULL AND NOT purged ORDER BY id",
+            [owner, tool, kind],
           )
         ).rows;
-        return Promise.all(ids.map(async (x) => (await metadata(c, x.id))!));
+        return (
+          await Promise.all(ids.map(async (x) => await metadata(c, x.id)))
+        ).filter((r): r is Resource => r !== null);
       }),
     resource: (id) => driver.transaction((c) => metadata(c, id)),
   };
@@ -290,28 +304,7 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
         if (d.status !== "enabled" || !d.operations.includes(input.operation))
           fail("TOOL_OPERATION_NOT_AVAILABLE", 501);
         const cfg = d.configuration;
-        if (
-          !cfg ||
-          ![
-            "engineBuild",
-            "adapterVersion",
-            "upstreamCommit",
-            "templateVersion",
-            "modelConfigDigest",
-            "messageAssemblyVersion",
-            "schemaVersion",
-            "provider",
-            "priceVersion",
-          ].every(
-            (k) =>
-              typeof cfg[k as keyof ToolConfig] === "string" &&
-              String(cfg[k as keyof ToolConfig]).length > 0,
-          ) ||
-          typeof cfg.safeIdempotency !== "boolean" ||
-          !Number.isSafeInteger(cfg.maxCost) ||
-          cfg.maxCost <= 0
-        )
-          fail("PROVIDER_NOT_CONFIGURED", 501);
+        assertConfiguration(cfg);
         return cfg;
       });
       return publicRun(
@@ -337,10 +330,86 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
         ).rows;
         return {
           ...publicRun(r),
+          revision: (await lifecycle.live(c, id)).revision,
+          sample: (await lifecycle.live(c, id)).sample,
           steps,
           partial:
             r.state !== "succeeded" &&
             steps.some((s) => s.state === "succeeded"),
+        };
+      }),
+    events: (
+      owner: string,
+      tool: string,
+      id: string,
+      after: number,
+      guard?: { resourceRevision: number; toolRevision: number },
+    ) =>
+      driver.transaction(async (c) => {
+        if (!Number.isSafeInteger(after) || after < 0)
+          fail("INVALID_EVENT_CURSOR", 400);
+        const r = await own(c, owner, tool, id),
+          n = await lifecycle.live(c, id);
+        const d = await one<{ revision: number }>(
+          c,
+          "SELECT revision FROM tool_definitions WHERE id=$1",
+          [tool],
+        );
+        if (
+          guard &&
+          (n.revision !== guard.resourceRevision ||
+            d.revision !== guard.toolRevision)
+        )
+          fail("STREAM_ACCESS_CHANGED", 403);
+        const max = Number(
+          (
+            await one<{ seq: number }>(
+              c,
+              "SELECT COALESCE(max(seq),0) seq FROM tool_run_events WHERE run_id=$1",
+              [id],
+            )
+          ).seq,
+        );
+        if (after > max) fail("EVENT_CURSOR_AHEAD");
+        const rows = (
+          await c.query<{
+            seq: number;
+            event_type: string;
+            payload: { step?: string; code?: string };
+          }>(
+            "SELECT seq,event_type,payload FROM tool_run_events WHERE run_id=$1 AND seq>$2 ORDER BY seq LIMIT 1",
+            [id, after],
+          )
+        ).rows;
+        if (rows[0] && rows[0].seq !== after + 1)
+          fail("EVENT_SEQUENCE_GAP", 503);
+        const events = rows.map((e) => ({
+          seq: e.seq,
+          type: [
+            "queued",
+            "claimed",
+            "dispatching",
+            "step_completed",
+            "succeeded",
+            "failed",
+            "canceled",
+            "timed_out",
+            "uncertain",
+          ].includes(e.event_type)
+            ? e.event_type
+            : "updated",
+          ...(["A", "B", "main"].includes(e.payload?.step ?? "")
+            ? { step: e.payload.step }
+            : {}),
+          ...(/^[A-Z_]{1,80}$/.test(e.payload?.code ?? "")
+            ? { code: e.payload.code }
+            : {}),
+        }));
+        return {
+          events,
+          guard: { resourceRevision: n.revision, toolRevision: d.revision },
+          terminal: !["queued", "running", "dispatching"].includes(r.state),
+          last: max,
         };
       }),
     cancel: async (owner: string, tool: string, id: string) => {
@@ -356,7 +425,7 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
       })[],
     ) => {
       validateRegistry(list);
-      return lock(driver, async (c) => {
+      return execution.authorizationChange("tool", async (c) => {
         for (const d of list) {
           const prior = await one<{ route_base: string }>(
             c,
@@ -373,7 +442,7 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
           )
             fail("INVALID_OPERATIONS");
           await c.query(
-            "INSERT INTO tool_definitions(id,route_base,title,display_order,status,sections,operations,configuration) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(id) DO UPDATE SET title=EXCLUDED.title,display_order=EXCLUDED.display_order,status=EXCLUDED.status,sections=EXCLUDED.sections,operations=EXCLUDED.operations,configuration=EXCLUDED.configuration,revision=tool_definitions.revision+1",
+            "INSERT INTO tool_definitions(id,route_base,title,display_order,status,sections,operations,configuration,published) VALUES($1,$2,$3,$4,$5,$6,$7,$8,false) ON CONFLICT(id) DO UPDATE SET title=EXCLUDED.title,display_order=EXCLUDED.display_order,status=EXCLUDED.status,sections=EXCLUDED.sections,operations=EXCLUDED.operations,configuration=EXCLUDED.configuration,revision=tool_definitions.revision+1",
             [
               d.id,
               d.routeBase,
@@ -418,6 +487,8 @@ export function createToolPersistence(driver: Driver, now = () => Date.now()) {
     own,
     now,
     administration,
+    lifecycle,
+    management,
   };
 }
 export function publicRun(r: RequestRow) {

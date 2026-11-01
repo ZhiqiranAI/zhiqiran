@@ -1,8 +1,11 @@
+import { eventResponse } from "./sse.server";
 import { ExecutionError } from "@zhiqiranxyz/ai-execution";
 import {
   configuredPorts,
   configuredGrants,
   configuredRuns,
+  configuredManagement,
+  configuredLifecycle,
 } from "./configured-persistence.server";
 import type { ToolPersistence } from "./persistence.server";
 import { randomBytes } from "node:crypto";
@@ -74,6 +77,12 @@ export function createRuntime(
   options: {
     ports?: ToolPorts;
     runs?: ToolPersistence["runs"];
+    management?: ToolPersistence["management"];
+    lifecycle?: Pick<
+      ToolPersistence["lifecycle"],
+      "read" | "remove" | "restore"
+    >;
+    streamWait?: (signal: AbortSignal) => Promise<void>;
     store?: GrantStore;
     transport?: Transport;
     authority?: ReturnType<typeof createFixtureAuthority>;
@@ -129,7 +138,9 @@ export function createRuntime(
     return p;
   }
   async function catalog() {
-    return validateRegistry(await ports.registry())
+    const list = await ports.registry();
+    if (!list.length) return [];
+    return validateRegistry(list)
       .filter((d) => d.status !== "disabled")
       .map(publicTool);
   }
@@ -151,7 +162,19 @@ export function createRuntime(
       items,
       csrfToken: csrfToken(p.sessionId, config),
       fixture: config.mode === "fixture",
+      run:
+        options.runs && kind === "run" && resolved.id
+          ? await options.runs.read(p.userId, resolved.tool.id, resolved.id)
+          : null,
     };
+  }
+  async function loginUrl(target: string | null) {
+    return createAuthAdapter(
+      config,
+      authority?.transport ?? options.transport ?? fetch,
+      await ports.registry(),
+      options.now,
+    ).loginUrl(target);
   }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex"),
@@ -183,16 +206,16 @@ export function createRuntime(
         request.method === "GET"
       ) {
         if (config.mode !== "fixture") {
-          const loginUrl = auth.loginUrl(url.searchParams.get("returnTo"));
+          const target = await loginUrl(url.searchParams.get("returnTo"));
           return path === "/api/login-info"
-            ? json({ loginUrl })
+            ? json({ loginUrl: target })
             : new Response(null, {
                 status: 303,
-                headers: { ...headers, Location: loginUrl },
+                headers: { ...headers, Location: target },
               });
         }
         const target = new URL(
-          auth.loginUrl(url.searchParams.get("returnTo")),
+          await loginUrl(url.searchParams.get("returnTo")),
         ).searchParams.get("returnTo")!;
         return json({
           fixture: true,
@@ -265,18 +288,36 @@ export function createRuntime(
           ),
         );
       }
-      const runMatch = path.match(/^\/api\/runs\/([a-zA-Z0-9_-]+)(\/cancel)?$/);
+      const runMatch = path.match(
+        /^\/api\/runs\/([a-zA-Z0-9_-]+)(\/(?:cancel|events))?$/,
+      );
       if (runMatch && options.runs) {
         const p = await principal(request),
           toolId = url.searchParams.get("expectedToolId");
         if (
           !identifier(toolId) ||
-          [...url.searchParams.keys()].some((k) => k !== "expectedToolId")
+          [...url.searchParams.keys()].some(
+            (k) =>
+              ![
+                "expectedToolId",
+                ...(runMatch[2] === "/events" ? ["after"] : []),
+              ].includes(k),
+          )
         )
           throw new ToolError("NOT_FOUND", 404);
+        if (runMatch[2] === "/events" && request.method === "GET")
+          return await eventResponse(
+            request,
+            p.userId,
+            toolId,
+            runMatch[1],
+            options.runs,
+            () => principal(request),
+            options.streamWait,
+          );
         if (!runMatch[2] && request.method === "GET")
           return json(await options.runs.read(p.userId, toolId, runMatch[1]));
-        if (runMatch[2] && request.method === "POST") {
+        if (runMatch[2] === "/cancel" && request.method === "POST") {
           checkWrite(
             request,
             request.headers.get("x-csrf-token") ?? "",
@@ -287,6 +328,54 @@ export function createRuntime(
         }
         throw new ToolError("NOT_FOUND", 404);
       }
+      const resourceMatch = path.match(
+        /^\/api\/resources\/([a-zA-Z0-9_-]+)(\/restore)?$/,
+      );
+      if (resourceMatch && options.lifecycle) {
+        const p = await principal(request),
+          tool = url.searchParams.get("expectedToolId");
+        if (
+          !identifier(tool) ||
+          [...url.searchParams.keys()].some((k) => k !== "expectedToolId")
+        )
+          throw new ToolError("NOT_FOUND", 404);
+        if (!resourceMatch[2] && request.method === "GET")
+          return json(
+            await options.lifecycle.read(p.userId, tool, resourceMatch[1]),
+          );
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          p.sessionId,
+          config,
+        );
+        const v = await body(request);
+        if (
+          !exact(v, ["expectedRevision"]) ||
+          !Number.isSafeInteger(v.expectedRevision) ||
+          v.expectedRevision < 1
+        )
+          throw new ToolError("INVALID_REQUEST");
+        if (!resourceMatch[2] && request.method === "DELETE")
+          return json(
+            await options.lifecycle.remove(
+              p.userId,
+              tool,
+              resourceMatch[1],
+              v.expectedRevision,
+            ),
+          );
+        if (resourceMatch[2] && request.method === "POST")
+          return json(
+            await options.lifecycle.restore(
+              p.userId,
+              tool,
+              resourceMatch[1],
+              v.expectedRevision,
+            ),
+          );
+        throw new ToolError("NOT_FOUND", 404);
+      }
       const match = path.match(
         /^\/api\/tools\/([a-zA-Z0-9_-]+)\/(runs|assets|prompts)(?:\/([a-zA-Z0-9_-]+))?$/,
       );
@@ -294,7 +383,9 @@ export function createRuntime(
         const p = await principal(request);
         const [, toolId, section, id] = match;
         const kind = resourceKind(section);
-        await access.tool(p.userId, toolId);
+        const definition = await access.tool(p.userId, toolId);
+        if (!definition.sections.includes(section as never))
+          throw new ToolError("NOT_FOUND", 404);
         if (request.method === "GET") {
           if (
             [...url.searchParams.keys()].some((k) => k !== "expectedToolId") ||
@@ -360,9 +451,30 @@ export function createRuntime(
           expiresIn: 60,
         });
       }
-      if (path === "/api/manage/tools") {
-        await principal(request);
-        throw new ToolError("MANAGEMENT_NOT_AVAILABLE", 403);
+      const manage = path.match(
+        /^\/api\/manage\/tools(?:\/([a-zA-Z0-9_-]+))?$/,
+      );
+      if (manage) {
+        const p = await principal(request);
+        if (!options.management)
+          throw new ToolError("MANAGEMENT_NOT_AVAILABLE", 403);
+        if (!manage[1] && request.method === "GET")
+          return json(await options.management.list(p.userId));
+        checkWrite(
+          request,
+          request.headers.get("x-csrf-token") ?? "",
+          p.sessionId,
+          config,
+        );
+        if (manage[1] && request.method === "POST")
+          return json(
+            await options.management.update(
+              p.userId,
+              manage[1],
+              await body(request),
+            ),
+          );
+        throw new ToolError("NOT_FOUND", 404);
       }
       throw new ToolError("NOT_FOUND", 404);
     } catch (e) {
@@ -386,6 +498,16 @@ export function createRuntime(
     api,
     page,
     catalog,
+    managePage: async (request: Request) => {
+      const p = await principal(request);
+      if (!options.management)
+        throw new ToolError("MANAGEMENT_NOT_AVAILABLE", 403);
+      return {
+        items: await options.management.list(p.userId),
+        csrfToken: csrfToken(p.sessionId, config),
+        userId: p.userId,
+      };
+    },
     auth,
     access,
     delegates,
@@ -398,4 +520,6 @@ export const runtime = createRuntime(readConfig(process.env), {
   ports: configuredPorts,
   store: configuredGrants,
   runs: configuredRuns,
+  management: configuredManagement,
+  lifecycle: configuredLifecycle,
 });

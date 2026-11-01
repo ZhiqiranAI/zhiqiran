@@ -91,9 +91,41 @@ export const configuredRuns = {
       ReturnType<typeof createToolPersistence>["runs"]["read"]
     >
   ) => (await configuredPersistence()).runs.read(...args),
+  events: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["runs"]["events"]
+    >
+  ) => (await configuredPersistence()).runs.events(...args),
   cancel: async (
     ...args: Parameters<
       ReturnType<typeof createToolPersistence>["runs"]["cancel"]
     >
   ) => (await configuredPersistence()).runs.cancel(...args),
+};
+
+export const configuredManagement = {
+  list: async (actor: string) =>
+    (await configuredPersistence()).management.list(actor),
+  update: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["management"]["update"]
+    >
+  ) => (await configuredPersistence()).management.update(...args),
+};
+export const configuredLifecycle = {
+  read: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["lifecycle"]["read"]
+    >
+  ) => (await configuredPersistence()).lifecycle.read(...args),
+  remove: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["lifecycle"]["remove"]
+    >
+  ) => (await configuredPersistence()).lifecycle.remove(...args),
+  restore: async (
+    ...args: Parameters<
+      ReturnType<typeof createToolPersistence>["lifecycle"]["restore"]
+    >
+  ) => (await configuredPersistence()).lifecycle.restore(...args),
 };

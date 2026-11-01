@@ -1,0 +1,9 @@
+**/node_modules
+**/.artifacts
+**/.output
+**/.tanstack
+**/.env*
+**/.git
+apps/learn/content
+apps/learn/artifacts
+docs/execution

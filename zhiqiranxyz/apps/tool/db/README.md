@@ -13,3 +13,15 @@ L2-F09-02交付tool定义/权益、tool_runs/steps/events和持久委托撤销�
 执行`node zhiqiranxyz/apps/tool/scripts/run.mjs test:persistence`可实际启动6个独立本地进程：创建→Worker完成→重启查询→持久发送意图后SIGKILL→恢复uncertain并保留席位→注入明确fixture结束证据后回收席位。只有1次受控传输调用，无真实模型。旧01独立探针也保留回归。F证明本地持久状态，不证明PGlite可供多进程同时打开同目录；生产并发依赖同一原生PG数据库和行锁，交I验证。
 
 数据库角色/预算值、配置版本、跨应用相同数据库指纹及前向SQL审批须在I显式登记，禁止在本轮连接RDS或创建资源。F10/F11/F04之前不把本框架称为实际优化/问答业务上线。
+
+## F09-03 控制与生命周期
+
+显式前向应用`002-control-lifecycle.sql`添加目录发布标记、工具管理职责、审计和统一资源/来源索引；已有run在受控前向SQL中登记索引，不清库、不增迁移历史表。F新库只在已确认fixture模式下应用SQL/seed；生产仍由I显式评估和准备，不能把本地PGlite结果当原生PG权限/并发验证。
+
+`management`按独立catalog:read/publish/disable/order职责核查当前账号，忽略中央全局admin。API写入要求Origin/CSRF与expectedRevision；目录顺序/发布停用及审计原子提交。发布必须有完整冻结配置和可信适配器就绪端口；默认生产端口返回未就绪，不能通过填几个字符串提前开放F10/F11。合成第三工具通过注册/发布/原通用账本证明扩展，不改变共享额度。停用/撤权同时退役活动父请求，重发放不重启旧作业，未知供应商席位/费用仍保守保留。
+
+`GET /api/runs/$id/events?expectedToolId=...`每次pull重核当前SSO/owner/tool、资源/目录修订。Last-Event-ID优先于初始after游标，严格检查数值、越界和缺口；单次只交一条最小安全事件，不把输出、原始错误或配置塞入SSE。断开仅结束连接，绝不取消或重新创建run；已结束运行继续低频授权心跳，权限变化发access_changed并关闭。页面先清内容，再查询原运行，连接/查询代数防止迟到响应恢复旧内容；实际传播/吞吐/时限仍交I/P。
+
+`lifecycle`提供run及prompt/asset的通用索引、来源版本绑定、删除/恢复/受控purge端口；本期非run只接显式contract sample，不冒充F11提示词版本或F04附件/对象存储。删除立即不可读/不可进模型，来源撤销使依赖项拒绝，恢复产生新修订且不复活旧边/委托/流/作业。30天内按CAS与当前权限恢复；清理保留费用/审计/墓碑，剔除私有正文。真实跨域引用权威端口缺省拒绝purge，不能因本地没看到引用就删对象。绑定只允许同owner/tool且无环，run首次派发后不可换源。
+
+资源HTTP入口为`GET/DELETE /api/resources/$id?expectedToolId=...`、`POST /api/resources/$id/restore?expectedToolId=...`，写体仅expectedRevision。管理入口为`GET /api/manage/tools`和`POST /api/manage/tools/$id`；域创建/来源绑定/物理清理仍是可信内部端口，浏览器不能伪造“无外部引用”或供应商结束证据。

@@ -10,7 +10,9 @@ export function createAccess(ports: ToolPorts) {
   async function tool(owner: string, toolId: string) {
     if (!identifier(toolId) || !(await ports.identityActive(owner)))
       throw new ToolError("NOT_FOUND", 404);
-    const d = validateRegistry(await ports.registry()).find(
+    const registry = await ports.registry();
+    if (!registry.length) throw new ToolError("NOT_FOUND", 404);
+    const d = validateRegistry(registry).find(
       (d) => d.id === toolId && d.status !== "disabled",
     );
     if (!d || !(await ports.entitled(owner, toolId)))
