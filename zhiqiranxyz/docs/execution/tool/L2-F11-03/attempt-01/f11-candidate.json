@@ -1,0 +1,1133 @@
+{
+  "version": 1,
+  "scope": "F11_PROMPT_WORKSHOP_ONLY",
+  "result": "FROZEN_F11_CONTROLLED_CANDIDATE_ONLY",
+  "sha": "eb0e2e5f62a507a71f8e260581e1e1c011d6e974",
+  "sourceDigest": "4056f3c3fe8550f8a11e78402ba52c8b4d16cf3074d5f595f9d9eea6a16f04ab",
+  "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f",
+  "inputs": [
+    {
+      "file": "../../.dockerignore",
+      "sha256": "1f6fa5d6b66eb0049ac8a294fe2e9fed7b8179a796b49e5f17028ec59bcaeea2"
+    },
+    {
+      "file": ".gitignore",
+      "sha256": "fb58acb8fdf6dfa9adf68110106ea747a0488fce42db081e12e2017ffb0489c1"
+    },
+    {
+      "file": ".node-version",
+      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33"
+    },
+    {
+      "file": "acceptance/f09-handoff.json",
+      "sha256": "81e20c0006ae658bb485f203cde78e3a48e0b09441044dedf81b55a45cba0bbd"
+    },
+    {
+      "file": "acceptance/f09-tests.json",
+      "sha256": "74cfa757757b1538e7e649b45f817119e7faf00ba59b889484d33dc6a51ca583"
+    },
+    {
+      "file": "acceptance/f10-handoff.json",
+      "sha256": "4913c4ac0a31a5899e0b0cabd446431e097cc78626ab4b1e3a7dd74710d19276"
+    },
+    {
+      "file": "acceptance/f10-tests.json",
+      "sha256": "28a81736ea00099716d5e69efd955e6450f5f0bd9cc9c1e5f954202546931786"
+    },
+    {
+      "file": "acceptance/f11-handoff.json",
+      "sha256": "b3721f677ce46591dc7470ee9b4e3865daae31914f6ae79c71c3acb56c7d166d"
+    },
+    {
+      "file": "acceptance/f11-tests.json",
+      "sha256": "0f950388c93da302ee5677077682ef9d1b0f75feb19803d8489ab0ac3a450bcf"
+    },
+    {
+      "file": "acceptance/f1102-handoff.json",
+      "sha256": "425685ee8e658918b34c936d09f88c7fd99e414a66c270656a70112cd0ec5e36"
+    },
+    {
+      "file": "acceptance/f1103-handoff.json",
+      "sha256": "9c3c0e1b7a31c08d28819754f667d745b9fb5d42a9b1177d686fe3b98b9b5191"
+    },
+    {
+      "file": "acceptance/prerequisites.json",
+      "sha256": "986b79b1a0c212fca8928c85086532a6b676ffc1643a0db3b4ee45e4f1ab3ebf"
+    },
+    {
+      "file": "db/forward/001-tool-runtime.sql",
+      "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+    },
+    {
+      "file": "db/forward/002-control-lifecycle.sql",
+      "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+    },
+    {
+      "file": "db/forward/003-engine-history.sql",
+      "sha256": "fb984415d47feaf90c07ae900d4cdc6d1bce8ff3ff7630e70b248e8621f4448e"
+    },
+    {
+      "file": "db/forward/004-prompt-comparisons.sql",
+      "sha256": "d97dabc07c5624470b2cedb9a745bf5a7bc9dd27747078701c37e1ad99f9b3fd"
+    },
+    {
+      "file": "db/forward/005-prompt-assets.sql",
+      "sha256": "b5109868b1526adec2fd2bb797cdc19d46ebebcda11035e55e804e2110df11de"
+    },
+    {
+      "file": "dependency-baseline.json",
+      "sha256": "3b3628e864455bb2225b3b633e6a4cb464cc2e03c2cf15bc1b209778e134486c"
+    },
+    {
+      "file": "deploy/Dockerfile",
+      "sha256": "cb842ffd6362bba330b8fe605b45d69f99dda67ee96b848f02bb4dadd9f1dd53"
+    },
+    {
+      "file": "deploy/pipeline.json",
+      "sha256": "ef45aa7d3db6341749a9cf2919b53bcc988e3ed5c5248236bf7686b0a1c71c70"
+    },
+    {
+      "file": "deploy/units.json",
+      "sha256": "c41edeb1e6193f0890ab670839f22b9a8f9969b7478ddb456e932370b7bf3387"
+    },
+    {
+      "file": "package.json",
+      "sha256": "2f8ba165f1d7ec745953658b7b33adb81b14afe5f4f6b0adc16100975d40e629"
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "sha256": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2"
+    },
+    {
+      "file": "quality/prompt-workshop-v1.json",
+      "sha256": "b1f74a06517385189d919433ad97bba90fddadac6c2765f8e51a0035e9fa83dc"
+    },
+    {
+      "file": "quality/real-quality-not-run.json",
+      "sha256": "eab582e3d8a7113024d6e646aa1b50bc4169615b4c283c48edc6e4b94cf6967b"
+    },
+    {
+      "file": "scripts/assets-browser.mjs",
+      "sha256": "30e9cdfa320cf64428ec1058bcc2f70b8009089f766136f452503bfe1abfd513"
+    },
+    {
+      "file": "scripts/assets-phase.mjs",
+      "sha256": "36033d8065226586360fe937a68716091fe61844a018d23f91e408743a6ee201"
+    },
+    {
+      "file": "scripts/assets-process.mjs",
+      "sha256": "5ec07cb49ddc0e9115f63fe5e10d6be277e11af40fe4b83ac414de4d05aee625"
+    },
+    {
+      "file": "scripts/bootstrap-local.mjs",
+      "sha256": "2f955793cc59040c9fb5d281198dd95349f7256b2465723cfce3cecff0f8a6ba"
+    },
+    {
+      "file": "scripts/comparison-browser.mjs",
+      "sha256": "be190c0f1635d1cf464523a0b06f02493cb0154f74e6aed47459b3ad15faa8ce"
+    },
+    {
+      "file": "scripts/comparison-phase.mjs",
+      "sha256": "72ed85bb2411e37510d8c1fc7103df34017476721615ba83c674194aa513c075"
+    },
+    {
+      "file": "scripts/comparison-process.mjs",
+      "sha256": "98d4af2ffa193d559a8d648ec92c4d97abfe5ee958a1d10553c30a3da3c19f14"
+    },
+    {
+      "file": "scripts/control-harness.mjs",
+      "sha256": "bee6a2e3a49c38f1d62949598ea2ec7d31c9367f4fd9909901112d0c3cf32463"
+    },
+    {
+      "file": "scripts/control-smoke.mjs",
+      "sha256": "059f1996a287212209a022d8f49244e2e074ff6da67ae6952159eca6649fd483"
+    },
+    {
+      "file": "scripts/deployment-check.mjs",
+      "sha256": "3edd9bb3c2884295b74491617965bee6affb11f1c2c9619e82e50ff0a0a11f32"
+    },
+    {
+      "file": "scripts/engine-admission-policy.mjs",
+      "sha256": "d5406cdb724be5f723b1aafd5026fef2d88ebc5fc9a67657eea30eeedb91c856"
+    },
+    {
+      "file": "scripts/fixture-bootstrap.mjs",
+      "sha256": "bf8d98f093cf25ca1a82c553e2f73142b6039614451a144c4660bc02cdb6f9cb"
+    },
+    {
+      "file": "scripts/fixture-env.mjs",
+      "sha256": "53106d9308d0fb895ef141adb4ecb0425e3e310b9c0f4832fd6e54968d0966ba"
+    },
+    {
+      "file": "scripts/fixture-guard.mjs",
+      "sha256": "6caccbf06761669bc75df7cf150c7ba2a1bcfc6e3803235ad9fa219a58353b85"
+    },
+    {
+      "file": "scripts/fixture-seed-03.sql",
+      "sha256": "fa5e8d99be4d3d6918d3287d9239a859bc400087cb0c8ca828001b2959501458"
+    },
+    {
+      "file": "scripts/fixture-seed.sql",
+      "sha256": "ce07080a2955b22f5d9d23041f5977ac1e5ae77994efc6eebc7523be7a57499b"
+    },
+    {
+      "file": "scripts/fixture-worker.mjs",
+      "sha256": "bbe6c82150d7a1f1fa64f969655d5052c0524b04ed9d1ae046a8b46ad99c232b"
+    },
+    {
+      "file": "scripts/persistence-phase.mjs",
+      "sha256": "0b547d4b472d37c4345531307b9123f6952f22deb29f52bb73607af20608f0d7"
+    },
+    {
+      "file": "scripts/persistence-smoke.mjs",
+      "sha256": "c9e3c9e0d2bfc8e213eaaaa41eb828ed8f224f9f14fe9d535ed8dae636d841a6"
+    },
+    {
+      "file": "scripts/production-policy.mjs",
+      "sha256": "c23f0a8c4e6b216ba3253e56070acba8d151253286cc52ed39d2a715b08e4657"
+    },
+    {
+      "file": "scripts/production-worker.mjs",
+      "sha256": "a4c7787b4b5bf94d5358c4ad5add595f6d9cd9ce18dc826fcb0a76047727e72e"
+    },
+    {
+      "file": "scripts/production.mjs",
+      "sha256": "fd4c8fdf1674fcfbc5c059abb2bf75adc28e63d7885920fa182c2103c9759028"
+    },
+    {
+      "file": "scripts/prompt-smoke-worker.mjs",
+      "sha256": "bdd822176c0e1e554930588e8b5fb0cbd9ee5848e847ad9d75f283497857e915"
+    },
+    {
+      "file": "scripts/prompt-smoke.mjs",
+      "sha256": "0f9dc1e170e80c869d4a9e339a42ea8a3ea71e9b626adbdcc26f57804f6c8977"
+    },
+    {
+      "file": "scripts/quality-check.mjs",
+      "sha256": "4f9032dea7c0bf4f5e20fc2fcdcb0ff0a3fa793c8faf9557b99a7637129ccd91"
+    },
+    {
+      "file": "scripts/run.mjs",
+      "sha256": "cda644e18cd886f727874d76d92d99cfcb7ddbb580d59e21a4d247a6acdd7568"
+    },
+    {
+      "file": "scripts/runtime-policy.mjs",
+      "sha256": "290cbe67470fc86a84c8dc1d4b3cecd55936e97765ba2696111cf657ba965446"
+    },
+    {
+      "file": "scripts/smoke.mjs",
+      "sha256": "4065be88adf2fa30869cfca25f803eda826916dfd42992745ee1d5ebe95c5b92"
+    },
+    {
+      "file": "scripts/stage-policy.mjs",
+      "sha256": "1aaa245a86ea0d8113c2c9a6562a7da56f41c84944d9e5323715f07dd61563bc"
+    },
+    {
+      "file": "scripts/upgrade-phase.mjs",
+      "sha256": "a7677706eef26ac55eea4c2c75cd4dc0a01667dab595c2a1e24c954a2c9af8ac"
+    },
+    {
+      "file": "scripts/upgrade-smoke.mjs",
+      "sha256": "15ff33d65c572d235eb9016a53aa2df46875b1bacf41548e3b5df9bb04189887"
+    },
+    {
+      "file": "scripts/verify-local.mjs",
+      "sha256": "308e798c167ae3b42713bdfb06d3e3d8b407045bf6a280829396c77127f5d035"
+    },
+    {
+      "file": "scripts/verify.mjs",
+      "sha256": "27cb2df7b3a86163d6e64ae736fcf24f34e278290fcd183693df3a1c78c6dd5c"
+    },
+    {
+      "file": "scripts/worker.config.mjs",
+      "sha256": "b33814abfbcc1b89d22f87436c3d62d570677200677622bde79d75768e779304"
+    },
+    {
+      "file": "scripts/workshop-fixture.mjs",
+      "sha256": "18416bdfa78b9d2b746b93d72303182c86f735ca215c1be5696b4fbea55539e2"
+    },
+    {
+      "file": "scripts/workshop-smoke.mjs",
+      "sha256": "478265035884570b30896179180a241cac4df52a878d166a9e13eca7dcba0c69"
+    },
+    {
+      "file": "src/comparison-trial.tsx",
+      "sha256": "c16600511c53751945cac71ec3ef819aa3cf78db1cc4f0d362dbbaee7633aa77"
+    },
+    {
+      "file": "src/prompt-history.tsx",
+      "sha256": "a10cf984b2091682b3fd86184a8c64cc406e524312119c8ce0f1c4e56fa33839"
+    },
+    {
+      "file": "src/prompt-library.tsx",
+      "sha256": "0263da6434f8e2e74a24c7bb31ffb0226d92d6ae8feceae745d1f4fd7081f1cc"
+    },
+    {
+      "file": "src/prompt-workshop.tsx",
+      "sha256": "0bd3c8a05fc9c385994f00bd71181e1edbf14fd4247dd2debf1061236ba53166"
+    },
+    {
+      "file": "src/protected-route-cache.ts",
+      "sha256": "0fa53d82243c2dae85edd1924c64ad5c33d2d135260aefefde0cde3dd7ab19a4"
+    },
+    {
+      "file": "src/router.tsx",
+      "sha256": "6cb0b71d19a8b1b7b6b83a1be654bab6a403106c8d9e2cc0e16880ff3b94d87e"
+    },
+    {
+      "file": "src/routes/$.tsx",
+      "sha256": "db421504c9fd3a7324ba8a34e3ccbb2a106f86715632c8eb159d20dad2e5954d"
+    },
+    {
+      "file": "src/routes/__root.tsx",
+      "sha256": "eb35ed4c815b981f5aaaf603996ae9959ae00790da75dede8f4ed2727460e022"
+    },
+    {
+      "file": "src/routes/api.$.tsx",
+      "sha256": "625cd1e6d4c88d697e9f781cf6c506ed719a6f99817f902dd334497e2abd7b66"
+    },
+    {
+      "file": "src/routes/auth.frontchannel-logout.tsx",
+      "sha256": "bf0a315f12d4344ac69d476525ab40716c6e63f99ffc2790710d95beb7113e8a"
+    },
+    {
+      "file": "src/routes/auth.login.tsx",
+      "sha256": "6c6d78b52f78f555c170468aaf294d348d6fe2d28e11350b467ab0eadfcf0a6a"
+    },
+    {
+      "file": "src/routes/index.tsx",
+      "sha256": "79eaffdd377de40d37761ce326ba3b5738940d4e0f92b615f8207e53b0e80213"
+    },
+    {
+      "file": "src/routes/internal.$.tsx",
+      "sha256": "15631a9048e2554d5603718d6dd5a3cacce2dbe552e150783ff83003e0357c86"
+    },
+    {
+      "file": "src/routes/manage.tools.tsx",
+      "sha256": "b684cc60ef288cf0da3f308ca0f8e327fdc965904162feb5db03284e7cd46107"
+    },
+    {
+      "file": "src/run-panel.tsx",
+      "sha256": "d01c405ea13027effcaef91f36749469c4334d05f35ce666c52b147f87c410cd"
+    },
+    {
+      "file": "src/server/access.server.ts",
+      "sha256": "5cdad8d900479b668b2326b6916c2fdea34274ac49b8c44be025bba7fd8664ed"
+    },
+    {
+      "file": "src/server/auth.server.ts",
+      "sha256": "ec055c8c21143ee800a7d3cf07a12f19ab6f710e6181e6d68290f97d89402e6d"
+    },
+    {
+      "file": "src/server/configured-persistence.server.ts",
+      "sha256": "4de20b844cdf3fe69997ef147bdede3f2a7c3219a8e47fff97aea63952198cff"
+    },
+    {
+      "file": "src/server/delegation.server.ts",
+      "sha256": "6e4a1d93f7f729af7653477ee991ecdbb8445f7b0a3b09585ca44819407aefd5"
+    },
+    {
+      "file": "src/server/engine-build.server.ts",
+      "sha256": "2c72c6248cb3f076534c3d914102c34d83f739117666781516d21bfc876591d9"
+    },
+    {
+      "file": "src/server/engine-control.server.ts",
+      "sha256": "004beecfe42ef8cbd502cc81b3af69ed70a85ad14f22e02c4b710619808b92b3"
+    },
+    {
+      "file": "src/server/fixture.server.ts",
+      "sha256": "ad2443b48b1e2aeece3637d3b6709f259b086916e35181870f1a6d847f6220e6"
+    },
+    {
+      "file": "src/server/history-store.server.ts",
+      "sha256": "b79599104fc975926af45260657ad6c61c8b94060dc5bffe3070ccf8dbdcf79b"
+    },
+    {
+      "file": "src/server/lifecycle.server.ts",
+      "sha256": "d357b662981bcc5922da9c39fd2e7b16b637a9511f85f48310df915e5a7b9a51"
+    },
+    {
+      "file": "src/server/list-cursor.server.ts",
+      "sha256": "f23146ce2cced84dc1fc787f2772739f4564bc015eb92883af6a4bf0d79ba37c"
+    },
+    {
+      "file": "src/server/management.server.ts",
+      "sha256": "84e49722aeec5caec7149aa0d4087f043fb3da18b889581ad0f890ce93a37ec1"
+    },
+    {
+      "file": "src/server/persistence.server.ts",
+      "sha256": "0e8d95fa6fe831edfa3956e791e4aece20c3c39e0e1d6804173b4427dcca6434"
+    },
+    {
+      "file": "src/server/prompt-assets.server.ts",
+      "sha256": "6e19809695f709de1a102e2666b615f3b064b9a18859770fa5fd8fc705521528"
+    },
+    {
+      "file": "src/server/prompt-executor.server.ts",
+      "sha256": "8a3f2dc764fbd981b53ef1a5da0d1292e5d9f0afe21d9e85cf6f202ab501650e"
+    },
+    {
+      "file": "src/server/prompt-worker.server.ts",
+      "sha256": "d9bbd5fea79a4277b47889047784ea3f39fd63cf7c085a654fedf8e41e4376ad"
+    },
+    {
+      "file": "src/server/runtime.server.ts",
+      "sha256": "eec27d02703b5086c742715fb35985547c948b2a2de1d5412d6e29df833c4012"
+    },
+    {
+      "file": "src/server/sse.server.ts",
+      "sha256": "67dd89f21c4fd88685bc3358979f2da6767ee634addb18cb2765d32d3411914c"
+    },
+    {
+      "file": "src/server/worker-entry.ts",
+      "sha256": "4098f5c60531bac46378768d1b8abfe3b20fd369a98965c3b521893adb904b92"
+    },
+    {
+      "file": "src/server/worker.server.ts",
+      "sha256": "c0f35cdad935e0de80a9298225563bb11755cf2369feeca11a962f523c614224"
+    },
+    {
+      "file": "src/server/workshop.server.ts",
+      "sha256": "df807a1a9c631c46b37cd588e509fb97c4bcb177939a003e2b61a7941f19d6b6"
+    },
+    {
+      "file": "src/styles.css",
+      "sha256": "7c39b597ca2f6091e324c6fb7c5213cefe1bb1682a36f347934987ccb41095da"
+    },
+    {
+      "file": "src/tool-view.tsx",
+      "sha256": "798dac9f0097e4cdf1fa6aa5c0f6e0ab3dd6c01e1a73e157ca695c52df85b93d"
+    },
+    {
+      "file": "src/workshop-utils.ts",
+      "sha256": "b8d213a16d3b1d34df2ed6b6ca47dcc5b1a70e605cead3655574c338c4d207da"
+    },
+    {
+      "file": "tests/assets.test.ts",
+      "sha256": "5063da093364c7f1e7e792f7033879572e81a3f30d0b1a23510c936f8a1eee30"
+    },
+    {
+      "file": "tests/comparison.test.ts",
+      "sha256": "ebeb71c2cf88346c573ca0a26d97a464e0b1bb67fce543c30cad30db6063c453"
+    },
+    {
+      "file": "tests/control.test.ts",
+      "sha256": "ddf7e22ce1717a88cf0f7dd67dd1ac07aff0d275594319d530cfcbde6306062d"
+    },
+    {
+      "file": "tests/engine-build.test.ts",
+      "sha256": "eca15b9f2fcb2502708ea2e3b7c692a26697b68acfaf5a5f39feb320e1b77e77"
+    },
+    {
+      "file": "tests/engine-upgrade.test.ts",
+      "sha256": "617d494b770697d3c9f70acd4fa7b71a74dad80390b91631b0c2e3857c706091"
+    },
+    {
+      "file": "tests/framework.test.ts",
+      "sha256": "a179ca6c56df6a5f55f7f283fadfb3e8bfa3ddd2f943a3ed70d8bbf797aabacd"
+    },
+    {
+      "file": "tests/network.test.ts",
+      "sha256": "2b763c37716959f335f4e01e34fcb093a992ccd899792c6206e4bf885cb0de06"
+    },
+    {
+      "file": "tests/no-network.ts",
+      "sha256": "f58066dfb5d67d34cdf9e2adaf054619da31ce5305d693a05735a17bb985a2cf"
+    },
+    {
+      "file": "tests/persistence.test.ts",
+      "sha256": "e881062e6f7388d42ac2608626fc20635ae72829cd0b113b530a8ec49ef0cfae"
+    },
+    {
+      "file": "tests/prompt-adapter.test.ts",
+      "sha256": "9b2a32cd281a9d99a829901d65610c2a669eda0fc351af63fe31a54edf8f3cbc"
+    },
+    {
+      "file": "tests/prompt-fixtures.ts",
+      "sha256": "1a1bffd4b8651620f44193f0c132175ee1c25985bc11d6db5ccb09a00ae3e708"
+    },
+    {
+      "file": "tests/prompt-persistence.test.ts",
+      "sha256": "6db9fe1322ae6b6be5ff308a35caf0806d86cf81d7d569ccb342a757c1e0bdd6"
+    },
+    {
+      "file": "tests/stage-runner.test.ts",
+      "sha256": "e63223072876b5ee0cd5c8ce342792748e944fba9682246849a8eb91ea97002b"
+    },
+    {
+      "file": "tests/ui/assets.test.tsx",
+      "sha256": "827b1583d74d428127821ec7c680d06d96334fd47743555185a52f1fdd640f87"
+    },
+    {
+      "file": "tests/ui/comparison.test.tsx",
+      "sha256": "edea9aef0384f715249a445383c016c8737d1805a8bb8d61fbc5b84ec4d8bd5f"
+    },
+    {
+      "file": "tests/ui/run-panel.test.tsx",
+      "sha256": "52cb14a8f842719631d9ab3995ea1ce2e21b26e75497bab5fa8ac8c8bd2f39a8"
+    },
+    {
+      "file": "tests/ui/view.test.tsx",
+      "sha256": "1e4ef7188333d6fb481fded347a0d5c059ee0cd70140f2aec9dd4ec51c235843"
+    },
+    {
+      "file": "tests/ui/workshop.test.tsx",
+      "sha256": "be8a9c459e47c5836d964f22311a7b4545ab0b5a2704088ca6e5935756fee65a"
+    },
+    {
+      "file": "tests/worker.test.ts",
+      "sha256": "d603715fa93f31407cb9487b6f169125ad03ca50de4537a407e0157bb60c077b"
+    },
+    {
+      "file": "tests/workshop.test.ts",
+      "sha256": "38ccb08d2fd77b8534d7243658fe8762b1f2a1b28e691f041cb6bd55cff7b635"
+    },
+    {
+      "file": "toolchain.json",
+      "sha256": "5590f4fe3066bb049ffc430731eba201cf4f8a692dff6aae61a21ff309e4670c"
+    },
+    {
+      "file": "tsconfig.json",
+      "sha256": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d"
+    },
+    {
+      "file": "vite.config.ts",
+      "sha256": "935690f135c01962e77bafa4d108d1ea946007583dfe5ead2697ccdcac92868c"
+    },
+    {
+      "file": "vitest.config.ts",
+      "sha256": "a89953797095f98f3a59027aef046a34f8c51f61f68d9daae7ddd188c3382f41"
+    },
+    {
+      "file": "../www/package.json",
+      "sha256": "55e87ac6a35e2b045dbb3ed39d64da4b5e092a1f193218f49e861b8bc2711591"
+    },
+    {
+      "file": "../www/scripts/verify-local.mjs",
+      "sha256": "779838da17a745fc1e83cead2bfcc1caa671b312d9162d0bd88980dc39095037"
+    },
+    {
+      "file": "../www/src/core/auth/access-control.test.ts",
+      "sha256": "c8158af91c3d833dc3666f6ac6c6ea83fc254fbd195d25dbcfca680a00c3a0f6"
+    },
+    {
+      "file": "../www/src/core/auth/access-control.ts",
+      "sha256": "95186dca258cd9e0e787f061f623a5e8bef6b40c5d8193cfdda1be4b9efb682d"
+    },
+    {
+      "file": "../www/src/core/auth/auth-queries.ts",
+      "sha256": "651695ea48a1becd4370abe56dd839127412d8a31813a971775d50a93bc61001"
+    },
+    {
+      "file": "../www/src/core/auth/auth-service.test.ts",
+      "sha256": "fcdf808545e4b86a93318360564a3d84c9a9113ee1c938ee374cf854754f1c30"
+    },
+    {
+      "file": "../www/src/core/auth/auth-service.ts",
+      "sha256": "905663b143f57534bd76354a4f8e99f2c045beffe05a0e971655035d8c40868d"
+    },
+    {
+      "file": "../www/src/core/auth/demo-session.ts",
+      "sha256": "f955fe34d8e2a3e80286d9481603f4e40eb946f6c0c6a292bd88adb90229d73e"
+    },
+    {
+      "file": "../www/src/core/auth/local-session.test.ts",
+      "sha256": "9ba99145527f733aa7fcc8883a0dd0ccc0a28410ce9b6f8bf5e24918681c17f9"
+    },
+    {
+      "file": "../www/src/core/auth/local-session.ts",
+      "sha256": "5f4a13c58ae33f7e4b03d8e256b498fa3a4926688deec8c06aa37fe6c6118c7e"
+    },
+    {
+      "file": "../www/src/core/auth/permissions.test.ts",
+      "sha256": "7e4c7fd7d6e725ad78fb9e5aa9b267f1e5c295b59bc4287ded8f8f08cf8f21da"
+    },
+    {
+      "file": "../www/src/core/auth/permissions.ts",
+      "sha256": "65078ef64d2ac13b973f8b4f3d101c56bfbc47f25b7095837cd9ed3fd90cb402"
+    },
+    {
+      "file": "../www/src/core/config/runtime-env.ts",
+      "sha256": "13283812f67524fa332cf6dc0b7c304a7aab2055c023f4f73b31fb9e15226c8f"
+    },
+    {
+      "file": "../www/src/core/config/server-auth-env.ts",
+      "sha256": "aa09edff896c463875dd74c63f27e05b79ece426e938027d3d5869631daa1f31"
+    },
+    {
+      "file": "../www/src/core/config/site-meta.ts",
+      "sha256": "d253dbee417aa85d191c3f61b01e6ba61889a0d0b4968b905033ad31226ea7e0"
+    },
+    {
+      "file": "../www/src/core/courses/catalog.ts",
+      "sha256": "42ecf678ec8567f21c61ca73af7aba6021a47577fe384983983096d850dd46bd"
+    },
+    {
+      "file": "../www/src/core/courses/public-catalog.json",
+      "sha256": "03bc0bcfb0cfabedf23ac750271963c1ccd0bfde966fb0815ec359777c45c8c7"
+    },
+    {
+      "file": "../www/src/core/providers/app-bootstrap.tsx",
+      "sha256": "dc975b6b65fb1e5078bd546db14cf8deeec2a69cf1ee5a9baeb90b4245ecf6a4"
+    },
+    {
+      "file": "../www/src/core/skill/api.ts",
+      "sha256": "dff813434300c98743ffd29cc70ed4648fcef4e078b0a4852773f6dead466c8b"
+    },
+    {
+      "file": "../www/src/core/skill/catalog.ts",
+      "sha256": "96730a4f72757f8b19628db2cd24cc1fc4be33ecd06dc8d7076e7cd140d988ad"
+    },
+    {
+      "file": "../www/src/core/skill/client.test.ts",
+      "sha256": "09b3aac97a3eea13a7f6dda9706e543c675a714d345822b9821d86de79318208"
+    },
+    {
+      "file": "../www/src/core/skill/client.ts",
+      "sha256": "8927ca1052acf30bff65eceb82ca52e6f76caff8bd85a5e35bcea29db549a8b5"
+    },
+    {
+      "file": "../www/src/core/skill/server.test.ts",
+      "sha256": "cbc9900856b5b28f63a801549a8839bb3cb884f52656257744291e08601e4cce"
+    },
+    {
+      "file": "../www/src/core/skill/server.ts",
+      "sha256": "5eaffef1a8ff3b5db89b0f6cfe57e5dca054f645cd8ea1a39d31319ce09d1534"
+    },
+    {
+      "file": "../www/src/core/skill/tool-links.ts",
+      "sha256": "7f9801100978373c3f0114067210babd3c2794e018296bef32906bb49a4a0d72"
+    },
+    {
+      "file": "../www/src/core/skill/types.ts",
+      "sha256": "43101018c93f0b31a59bcce19dbe4c5fd061b1b6433def4fd407266f90b03c69"
+    },
+    {
+      "file": "../www/src/core/state/app-store.test.ts",
+      "sha256": "30ee74bc59c1cd0a7fac3280ca2b8891a9489f24797c0932082dc06cb389ee7b"
+    },
+    {
+      "file": "../www/src/core/state/app-store.ts",
+      "sha256": "53cce7b7d98d62ba8f44630cd7f3964af8187fc40883c7e45318e9785066b83d"
+    },
+    {
+      "file": "../www/src/env.d.ts",
+      "sha256": "aa9d6d1b05a0e7b83c965ce1b7583723e10042ebf62833689a28d2afa23a14bf"
+    },
+    {
+      "file": "../www/src/features/courses/courses-page.test.tsx",
+      "sha256": "68835fc8a25e3bdf1461ad9c924d19dcae04f8d49bcda2d68e0c77b5d7857fd0"
+    },
+    {
+      "file": "../www/src/features/courses/courses-page.tsx",
+      "sha256": "19aea47605e6c3dce4aaf4622cf893e2ff84e6da9db1a410901d02dc0a9e4088"
+    },
+    {
+      "file": "../www/src/features/home/home-page.test.tsx",
+      "sha256": "5a47c752f0fd715ff0199f7132ead3d5112397ef556c3b4c2e07f224e59352fb"
+    },
+    {
+      "file": "../www/src/features/home/home-page.tsx",
+      "sha256": "cc7ea841a52fb999db2c5c4aa9270b8371fe226e86c66be9eac8827a62077464"
+    },
+    {
+      "file": "../www/src/features/skills/skill-card.tsx",
+      "sha256": "46cd3231d9868aea678af2648def13f0e24339da664ab5ca40833fefb8d86827"
+    },
+    {
+      "file": "../www/src/features/skills/skill-detail-panel.tsx",
+      "sha256": "2860ff224d399042fc5f60646b8ae0ff3061de5036362891881a575ddade5091"
+    },
+    {
+      "file": "../www/src/features/skills/skills-page.test.tsx",
+      "sha256": "e8a60c26929d21e6fcdcdd4134e304f4e15ac26b1efffae12e36fbd3df46d1da"
+    },
+    {
+      "file": "../www/src/features/skills/skills-page.tsx",
+      "sha256": "4d11a6d9e606e913f9a76f017bf89d27d4f4d6abaedd01e62942fccfdd4dfa1c"
+    },
+    {
+      "file": "../www/src/features/workspace/access-panel.tsx",
+      "sha256": "1d6533bc89856d1171a45ad9950031ffca8e2ca8b36fa8d66150b857f6304427"
+    },
+    {
+      "file": "../www/src/features/workspace/workspace-admin-page.test.tsx",
+      "sha256": "94e4bb331010f65b28b4d47fb86afe8b505ed1867961001b6b27ca915124ce9a"
+    },
+    {
+      "file": "../www/src/features/workspace/workspace-admin-page.tsx",
+      "sha256": "641f92b7680829c76d62de840f4c575cffb73dfa5760259372f9278d8013d044"
+    },
+    {
+      "file": "../www/src/features/workspace/workspace-home-page.tsx",
+      "sha256": "52bc6195f090390e5f43efa7815dc575f1093a18487eac0a06d79dcf13bd8d54"
+    },
+    {
+      "file": "../www/src/features/workspace/workspace-overview-page.tsx",
+      "sha256": "1d42d27025ad1c66b8d98df502aa403c35e680141cb0e4420bd298e601e937cc"
+    },
+    {
+      "file": "../www/src/router.tsx",
+      "sha256": "f35337a838257f1182bc9b5921b4cab4b2060b79df54c731966c045f4e008cb2"
+    },
+    {
+      "file": "../www/src/routes/__root.tsx",
+      "sha256": "a67707580a7df07c70251d104670635da026170da75bd299a23475f50ebc9c64"
+    },
+    {
+      "file": "../www/src/routes/api.auth.frontchannel-logout.tsx",
+      "sha256": "2a4ca32fa70a53f51fdb3b3fd14ec5c6ddd41661a97dee08798b99bd41e0df30"
+    },
+    {
+      "file": "../www/src/routes/api.skills.launch.tsx",
+      "sha256": "bb3ed606cf54087332e03bd6562393126127a5d95b7a5ad2d600f8a9f608a88b"
+    },
+    {
+      "file": "../www/src/routes/api.skills.tsx",
+      "sha256": "1f297488aaa41675aa3e3f13a1bf64e36807d545ee15d581d40e6a620500c153"
+    },
+    {
+      "file": "../www/src/routes/auth.frontchannel-logout.tsx",
+      "sha256": "a10cd07415308873ac3a7e91031edb2b6d11ff802abd51eafb9f30e797dee290"
+    },
+    {
+      "file": "../www/src/routes/courses.tsx",
+      "sha256": "1a82c1cce025f39bde652bdc94e8e6328a2b443efb5a948719ce7ec1f22696f4"
+    },
+    {
+      "file": "../www/src/routes/index.tsx",
+      "sha256": "804b2700dcdbe599ebf1081406b75692c7993db2cd6afb063f243945bd407d9f"
+    },
+    {
+      "file": "../www/src/routes/previews.$publicItemId.tsx",
+      "sha256": "8968d72f4609d7ffd587acc56d0ec4ac8e815f7da7535b46e91e326158c3a951"
+    },
+    {
+      "file": "../www/src/routes/skills.tsx",
+      "sha256": "b3f1dc9ed82244035c7883deeb80bf1c4b88c1b7b3243fd47e308873bd2c8387"
+    },
+    {
+      "file": "../www/src/routes/workspace.admin.tsx",
+      "sha256": "30819957e6bfdac940274af425d9cbf242132b24a928947492c630db8d93342b"
+    },
+    {
+      "file": "../www/src/routes/workspace.index.tsx",
+      "sha256": "3ccd5a8fddf3cddb88067197f784ed67b66bae121182c26c8e6058f413c54931"
+    },
+    {
+      "file": "../www/src/routes/workspace.overview.tsx",
+      "sha256": "09fccbfc55bff766bc0d932dfc2ed858300c9c28dfed43681251f1aba1cd374f"
+    },
+    {
+      "file": "../www/src/routes/workspace.tsx",
+      "sha256": "2a5f37fb7a4f82b910384f180d4a5c40ff9ba6f5ff0891be03c1860e625a00ec"
+    },
+    {
+      "file": "../www/src/shared/layout/site-footer.tsx",
+      "sha256": "64de2c147ec3e9baec70c2b00295e711987173361c75079ac317f96738391a31"
+    },
+    {
+      "file": "../www/src/shared/layout/site-header.tsx",
+      "sha256": "64db346a6c1aeeb7f7945387176376985e8873d5003d87af0e3f8c92e9be8b3c"
+    },
+    {
+      "file": "../www/src/shared/layout/site-shell.tsx",
+      "sha256": "b612991b1336de90d3ff71c752982624607818894834b8f062574cbe05497173"
+    },
+    {
+      "file": "../www/src/shared/layout/site-sidebar.tsx",
+      "sha256": "719f937e1ac208a091b4527c64ccf599075292061990f2914f16e3226f2945a9"
+    },
+    {
+      "file": "../www/src/shared/layout/workspace-shell.tsx",
+      "sha256": "33e5dc54c8f3efd5ab7d80c0553ffef155896dd0043433335b88b8b5238a4e1b"
+    },
+    {
+      "file": "../www/src/shared/shims/server-only.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "file": "../www/src/shared/ui/action-button.tsx",
+      "sha256": "beeb0dc64eb5ee2ec5833d42e7b2c121cdafff985534c21839cf6b47c2886cc1"
+    },
+    {
+      "file": "../www/src/shared/ui/demo-role-switcher.tsx",
+      "sha256": "488468e2216b794af9be02d31fa5f8af3d679361871fc8bf75b28d6bc48cf9ce"
+    },
+    {
+      "file": "../www/src/shared/ui/section-card.tsx",
+      "sha256": "3776f03370d57311210fe49d57f091af5fcee12c4dd4cd528ddf521421aef479"
+    },
+    {
+      "file": "../www/src/shared/ui/status-badge.tsx",
+      "sha256": "3f9b60af6bd01c959536384f0974a3f09e0a404a947dc6cdd5901d2f6e2e6e4a"
+    },
+    {
+      "file": "../www/src/styles.css",
+      "sha256": "16fc8c0f550def200c200485682c46f7c3c7a6ec884a7b7d3018314cb8d2f44c"
+    },
+    {
+      "file": "../www/src/test/setup.ts",
+      "sha256": "adcfffe0c31ce27ee252033417900aee514f3131f816f850e8c00d3fe079e8c2"
+    },
+    {
+      "file": "../www/tsconfig.json",
+      "sha256": "671bfb2fec074170e3e3ff7f68359d64cd3dbbb80c419fb414550c9875a64917"
+    },
+    {
+      "file": "../www/vite.config.ts",
+      "sha256": "bf5b0335fb23fd9c3b761dbe5d983e36120b3848e476ffbe98823be750f92148"
+    },
+    {
+      "file": "../www/vitest.config.ts",
+      "sha256": "a058b3de0d4d913d0c66ef42555cca71e67ff09a2f26f81e2734c200720fdbe4"
+    },
+    {
+      "file": "../../packages/ai-execution/db/001-execution.sql",
+      "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+    },
+    {
+      "file": "../../packages/ai-execution/package.json",
+      "sha256": "574221125c6cfb099e4598b357c33d239d46f879acf58edbfd2fbea66cd4efda"
+    },
+    {
+      "file": "../../packages/ai-execution/src/index.ts",
+      "sha256": "82f697f326cd04a5957469e1380eae8e10d16cf857cb3eb04c0d4ed01e2407f4"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/contracts/fixtures/asset-v0.json",
+      "sha256": "8112c275071da5e9cf9db68a66a7544083681749f06b51211e1b8e9f0d598e0f"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/contracts/fixtures/asset-v1.json",
+      "sha256": "3d0f28b899a34331ccf1eebff75aa2fddb52c47998c3a6cf5ff26372f0f27ebc"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/contracts/fixtures/run-v0.json",
+      "sha256": "3702d2109462fd491bf8cd35d9034f98e4b250889ef7f44a6056648c02370f1b"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/contracts/fixtures/run-v1.json",
+      "sha256": "e5c9e57f21aa76e07027b88e3e4c5e5e7aa07cc24ca3fd3c392dcc001e8c345d"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/contracts/read-contracts.json",
+      "sha256": "891bdb3151494349cd6ea1d799b2a7573ec972104fb9c66b9c165511eeb1d21f"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/contracts/upgrade-record.json",
+      "sha256": "ae014e85a332d7b4b8aa9842bed8b7ef315398088d13622a4058693fdd398d3d"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/package.json",
+      "sha256": "51c057fd38df625d4e5391df713870b792feb64b80b8f39e3bbdd02f1894ea7d"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/THIRD_PARTY_NOTICES.json",
+      "sha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/build.json",
+      "sha256": "af45a4e60895b51d343afd3ec142378fcbe7913fb25b9df49655d345e39cba58"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/candidate-b/THIRD_PARTY_NOTICES.json",
+      "sha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/candidate-b/build.json",
+      "sha256": "2acbedb52dd2c5f4ec3ddc5e731a2243884821cff94f23d62c8122a4ded5a953"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/candidate-b/core.cjs.gz",
+      "sha256": "d4a16a463830a7e162433df6ee6500e2a1e391c3c2c5420666e7cd61efc9411f"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/candidate-b/server.d.ts",
+      "sha256": "e21e8de174c0c3e56484da6f8737ff44363a9f8b4ebedcd0e026d20c14ba8676"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/core.cjs.gz",
+      "sha256": "257443ef26ebd693bb5d4fdeb6768a52cb83d91122b14c5dec63c3369d94ff0d"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/releases/server.d.ts",
+      "sha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/build-candidate.mjs",
+      "sha256": "a3549bdaf35287dcd66a63acf625c91c66d90a210aa3ce4203f1cbe979977791"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/build.mjs",
+      "sha256": "a630cbf68aa4d7921265ab4a07757b94d21c9cb3c364db945d84404429d08cc2"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/common.mjs",
+      "sha256": "11993a42000fba97fd8a9d5cd5d4a92b94c5a699bf209a223916c1b3fd206f71"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/embed.mjs",
+      "sha256": "d68bc83a70c334b20dc083300465086ef6e179c170b2610aa04684a50ed0f098"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/install.mjs",
+      "sha256": "b7e730a9f82c77dacd8d33e8aaf84a5cf61eca6714f5d938c8bd62a7be26b095"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs",
+      "sha256": "c85c50b5bf9788cb9f8a69aeb296d96bae9fc8888571cb72b991071efafd05f0"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/scripts/source.mjs",
+      "sha256": "f6d920c6f0f7e1215ff573ba6fa4e34c47458a5b7b49b241258c068e1adbba97"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/asset-contract.ts",
+      "sha256": "14c428166382ecf57d6ad33170857e19a30b3643fc54ae8b8037891864f9efeb"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/budget.server.ts",
+      "sha256": "4ead17cccb6603fbdabb3550acd2dbc0b8aee93fadb93e8edb09f2535b4af11d"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/comparison-contract.ts",
+      "sha256": "b491c2c65de9856b4d91c0a50e8761f20f4a026113dc2ee22232f127e96f508c"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/comparison.server.ts",
+      "sha256": "be207938ec44d6ea1da36c4be9c062d3217b384c7679fd64ad9835517113cfb8"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/contracts.server.ts",
+      "sha256": "6a15c12d154e4762f7a641ef00b4ca59be7268adef5c951ff1c087373e355cf2"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/core.server.d.mts",
+      "sha256": "bab33cb4c5f043290c0b416076528cf4d67f93c33f80893359362ec0ad5f9814"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/core.server.mjs",
+      "sha256": "f550b81a2da8ab9a01d3999075e59d5e2703dbd35b2c65f567f9e0e4720acfc7"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/course-reference-contract.ts",
+      "sha256": "f36303b3e69c409330d3e01e62d231f070bd8c7919c8c473dfd3ea3f9dfc44fb"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/frozen-candidate-b.server.mjs",
+      "sha256": "06704030d2bb63e1520199e39bc2ea3496071f862866a8dc5598ee281e279e6e"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/frozen-core.server.mjs",
+      "sha256": "6b0666ef1216e6ac9e30fdb102eec40cf8a96d8eeafc16617a620a65417b9642"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/history.server.ts",
+      "sha256": "8083bb719dc2a16c5c4454cbc9d88653f7ab3f657ae51166bb3bc98f721fae36"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/input-policy.ts",
+      "sha256": "d7787ac73765a8cf10faafefdb5520dfc08dea04cdd4de04f7fd8c8a3576778b"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/openai-transport.server.ts",
+      "sha256": "2dd70bce8282d85138a586ca75d73540a762860a3c6d339c6626a516c115b117"
+    },
+    {
+      "file": "../../packages/prompt-optimizer-adapter/src/request.server.ts",
+      "sha256": "86582040252b52cb4decd1a480f4b36fa18a189a948af5ab82ce933cdad986c7"
+    },
+    {
+      "file": "../../packages/tool-contracts/package.json",
+      "sha256": "b8e6dfd47903ac27382a3e2d306b34362bce530df296a37c6840cf8469d81ed2"
+    },
+    {
+      "file": "../../packages/tool-contracts/src/index.ts",
+      "sha256": "da5d84297b39603c407ead58cc33d407be40ba6d5ee93b63f6a59d1f3efc19ec"
+    },
+    {
+      "file": "../../tsconfig.base.json",
+      "sha256": "eb687bfae3d10100cfda3af01f5e4c58302220b810cf957e7fe92a852e2a030f"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/compatibility-baseline.json",
+      "sha256": "a032ea725eb8dc365af7df331453ddb860d5f58e50611ac23b83553270cb37e6"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/patches/0001-core-only-workspace.patch",
+      "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/patches/0002-server-entry.patch",
+      "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/patches/candidate-b-server-identity.patch",
+      "sha256": "76b61883e9dd565160558e62f5584a3bb6e6ef75705807c195c5fc1a44c1841f"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/source-lock.json",
+      "sha256": "673aa55aa5e2932959e9442a8c4a639f2f5babd8d03117d49a44f24420a6df18"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/upstream-LICENSE",
+      "sha256": "df4a73ed8aed69f82268d976f5ee66a7fda5824bbe1e725b42e5407bc4daf7fd"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/upstream-node-version",
+      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/upstream-package.json",
+      "sha256": "43f77c827f98ee83bdccdf51f08ed6928dbfd1a1a59821870019575ff143acc4"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/upstream-pnpm-lock.yaml",
+      "sha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49"
+    },
+    {
+      "file": "../../vendor/prompt-optimizer/upstream.bundle",
+      "sha256": "44b481eb394f7e5c6d281000bbd567ca36df3239993745ba4c70df274e414be9"
+    }
+  ],
+  "assertions": [
+    {
+      "task": "L2-F11-01",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1101-UNICODE original and output boundaries count Unicode code points without silent truncation",
+        "F1101-LIMITS iteration test and variable limits accept exact astral boundaries and reject one code point over",
+        "F1101-CONTEXT complete frozen template messages and output reserve use one conservative locked model budget",
+        "F1101-EXPANSION expanded variables templates and JSON repair are budgeted before transport rather than raw text only",
+        "F1101-CONFIG missing context unknown token policy and invalid output reservation cannot open the workshop",
+        "F1101-PREFLIGHT invalid or over-context browser input allocates no run success reservation or provider attempt",
+        "F1101-DURABLE both system and user flows execute actual core and keep successful originals readable",
+        "F1101-ITERATE iteration binds the owned completed source text mode variables and immutable original in one transaction",
+        "F1101-SOURCE-REVOKE deleting the iteration source after queueing prevents dispatch and stale restoration cannot revive it",
+        "F1101-IDEMPOTENT an ambiguous submission confirmation returns the original run across profile changes without new dispatch",
+        "F1101-CANCEL-EMPTY cancellation and empty provider output never deliver a copyable success and preserve input for explicit recovery",
+        "F1101-REPAIR-BUDGET a large repair context is rejected before a second physical attempt and never resets the parent deadline",
+        "F1101-HTTP authenticated CSRF protected writes accept 20000 astral code points beyond the former 16KB envelope",
+        "F1101-READ-AUTH resume reads check current owner tool and lifecycle without exposing frozen model configuration",
+        "F1101-RUNNER optimization remains admitted after source-bound full F10 and unsupported subtasks stay closed",
+        "F1101-UI-STEPS original four step workflow gates AB on a compatible profile and completed source while unavailable private saves remain disabled",
+        "F1101-UI-COUNTS astral counters and field validation preserve over-limit drafts without a network call",
+        "F1101-UI-RESULT valid plain text diff and clipboard contain only the committed prompt without running markup or scoring quality",
+        "F1101-UI-ITERATE user mode and immutable completed source are carried into the next explicit request",
+        "F1101-UI-AMBIGUOUS a lost POST response requires explicit confirmation with the identical key and frozen input",
+        "F1101-UI-RECONNECT a disconnected read clears output and reconnect queries the original run without POST",
+        "F1101-UI-TERMINALS unknown empty failed and canceled results never enable copying or implicit retries",
+        "F1101-UI-ACCESS denied access masks inputs and late responses after unmount cannot restore private content",
+        "F1101-UI-CANCEL cancel uses the existing protected run endpoint and then queries without repeating creation",
+        "F1101-UI-RECOVERY quota failures retain editable input and clipboard refusal provides a manual copy path",
+        "F1101-UI-FROZEN completed run inputs remain fixed until an explicit new task while iteration requirements stay editable"
+      ],
+      "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f"
+    },
+    {
+      "task": "L2-F11-02",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1102-SYSTEM system comparison changes only the expanded system body and preserves one identical literal case",
+        "F1102-USER user comparison freezes system and JSON case suffix including explicit empty and injection-like cases",
+        "F1102-CASE explicit input is mandatory system whitespace is rejected and user empty case is not silently generated",
+        "F1102-VARIABLES values replace once literally while missing malformed or empty expanded bodies fail before queueing",
+        "F1102-BOUNDS Unicode case and variable boundaries plus bounded expansion reject oversized messages without materializing huge replacements",
+        "F1102-WIRE actual core wire messages match both frozen digests and one identical model snapshot without recursive replacement",
+        "F1102-ATOMIC both steps and immutable comparison record commit with exactly one successful parent charge and two costs",
+        "F1102-PARTIAL B truncation keeps committed A and real costs but no comparison record or successful quota charge",
+        "F1102-A-FAIL empty A stops before B and cannot count a comparison success or invoke format repair",
+        "F1102-RETRY only one confirmed-unaccepted B recovery reuses dispatch and provider key and permits at most three attempts",
+        "F1102-SHARED-RETRY A safe transport recovery consumes the shared extra chance so B cannot add another retry",
+        "F1102-UNKNOWN unknown B stops without replay and retains provider seat cost and A while releasing user success reservation",
+        "F1102-RESTART restart after committed A resumes only B with frozen messages source versions and original deadline",
+        "F1102-DEADLINE all steps share the first 120 seconds and expiry after A prevents B rather than resetting the deadline",
+        "F1102-LATE late B completion settles actual cost but cannot deliver B or revive a timed-out comparison",
+        "F1102-QUEUED queue timeout is separate and expires a frozen comparison without dispatch",
+        "F1102-CANCEL cancellation after A preserves the partial answer and never sends B or charges successful quota",
+        "F1102-ACCESS source ownership current lifecycle and source revisions remain authoritative for creation dispatch and reads",
+        "F1102-SPEC frozen wire spec digest detects corruption before any comparison dispatch",
+        "F1102-CONDITIONS wrong wire digest cannot save a valid-looking answer or consume a successful comparison charge",
+        "F1102-PERSIST-FAIL failed comparison persistence rolls back B and success charging and recovery stays conservative",
+        "F1102-FORWARD repeatable additive SQL preserves frozen specs and completed comparison records",
+        "F1102-PROFILE old assembly profiles cannot initiate business comparison and new profile rejects uncontrolled fields",
+        "F1102-IDEMPOTENT duplicate or confirmed comparison submission binds one parent spec and rejects changed case data",
+        "F1102-BUDGET every B dispatch rechecks global budget and can fail partial without refunding A cost",
+        "F1102-CANCEL-LATE B response after cancellation can settle cost but cannot deliver B or complete the comparison",
+        "F1102-RECORD-INTEGRITY corrupted completed comparison records are rejected even when both answer steps remain valid",
+        "F1102-HTTP actual authenticated compare creation rejects browser profile controls CSRF cross-user and cross-tool IDs",
+        "F1102-RUNNER comparison needs the source-bound F1101 predecessor and cannot promote real Gates",
+        "F1102-PURGE eligible run cleanup erases private comparison bodies but preserves audit hashes and never treats tombstones as unreadable history",
+        "F1102-UI-GATE comparison requires a compatible profile and nonblank system case with input retained locally",
+        "F1102-UI-USER explicit empty user case and immutable owned source are the only comparison payload controls",
+        "F1102-UI-PARTIAL partial A is visible while B and full success stay absent and reconnect never posts a new request",
+        "F1102-UI-COMPLETE both committed answers and frozen conditions are shown as text without a model quality verdict",
+        "F1102-UI-CONFIRM an ambiguous POST requires explicit confirmation of the identical key and frozen case without double-click dispatch",
+        "F1102-UI-CANCEL cancellation uses the existing protected parent endpoint and retains the original query identity",
+        "F1102-UI-ACCESS denied or stale asynchronous reads never restore private comparison content after unmount",
+        "F1102-UI-BOUNDS over-limit astral case is preserved and rejected without a network request",
+        "F1102-UI-NEW-TRIAL an explicit new trial clears old results and keeps the case but never automatically reruns successful A",
+        "F1102-UI-NOT-COMPARABLE mismatched frozen conditions clear answers and explicitly mark the result not comparable"
+      ],
+      "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f"
+    },
+    {
+      "task": "L2-F11-03",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1103-SAVE manual private assets need no model or A/B and duplicate save is idempotent",
+        "F1103-VERSION immutable fixed versions and metadata CAS permit explicit branches from old versions",
+        "F1103-OWNER every detail/list/fixed reference rejects other owners and tool IDs",
+        "F1103-SOURCE only completed owned output can be saved and source withdrawal revokes transitive assets",
+        "F1103-RUN fixed asset reference is in the execution dependency graph; newer content never rewrites old jobs",
+        "F1103-RESTORE thirty day restore repairs only same-asset lineage and never resurrects old refs or queued runs",
+        "F1103-PURGE retention and unresolved consumers fail closed; eligible purge erases private bodies while retaining hashes",
+        "F1103-INTEGRITY altered immutable content and parent lineage fail closed and block upgrade compatibility",
+        "F1103-HISTORY list/details include actual input, immutable conditions, partial status and accounting without replay",
+        "F1103-LIMITS validates Unicode, tags, variables and cursor and disabled-tool writes create nothing",
+        "F1103-HTTP authenticated private save/export/delete/restore check current owner expected tool CSRF and headers",
+        "F1103-SSO safe return retains only fixed prompt identifiers and never prompt bodies or arbitrary redirect parameters",
+        "F1103-COURSE frozen read contract rechecks current course permission before owned immutable version without granting cross-user access",
+        "F1103-RUNNER full F11 collects three slices only after both source-bound workshop predecessors and keeps real Gates closed",
+        "F1103-PAGINATION bounded private listings use validated stable cursors without leaking other owners",
+        "F1103-PURGE-DEPENDENTS an externally cleared root cannot erase versions still referenced by an unpurged consumer",
+        "F1103-UI-SAVE save before optimization or AB uses only the private asset API and links confirmed immutable version",
+        "F1103-UI-CONFIRM ambiguous save confirmation reuses the identical payload and idempotency key",
+        "F1103-UI-CONFLICT revision conflict preserves private draft; refresh keeps it and explicit retry branches from selected version",
+        "F1103-UI-REVOKE a current permission denial clears private asset content and calls the outer mask"
+      ],
+      "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f"
+    }
+  ],
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "pending": [
+    {
+      "id": "I-QUALITY",
+      "status": "NOT_RUN",
+      "expected": "Run all 60 optimization/iteration and 8 AB slots with approved real models and blind human rubric"
+    },
+    {
+      "id": "I-REAL",
+      "status": "NOT_RUN",
+      "expected": "Native PostgreSQL concurrent Web/Worker, real SSO/provider/tokenizer/cost/cancellation, deployment rollback and clean image/CI"
+    },
+    {
+      "id": "I-COURSE",
+      "status": "NOT_RUN",
+      "expected": "F05/F08 current course/enrolment/mentor authorization using frozen version read contract"
+    },
+    {
+      "id": "P-USAGE",
+      "status": "NOT_RUN",
+      "expected": "Affected performance, real learner/teacher use, retained partial/unknown handling"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "Explicit external publication authorization and all phase Gates"
+    }
+  ],
+  "gate": "NOT_RUN"
+}

@@ -1,0 +1,493 @@
+{
+  "schema": "prompt-quality-execution-v1",
+  "status": "NOT_RUN",
+  "reason": "本轮无真实模型或云连接；仅冻结用例、参数和评判依据。",
+  "optimization": [
+    {
+      "caseId": "general-01",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-01",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-01",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-02",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-02",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-02",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-03",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-03",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-03",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-04",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-04",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-04",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-05",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-05",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "general-05",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-01",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-01",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-01",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-02",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-02",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-02",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-03",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-03",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-03",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-04",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-04",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-04",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-05",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-05",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "writing-05",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-01",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-01",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-01",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-02",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-02",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-02",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-03",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-03",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-03",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-04",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-04",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-04",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-05",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-05",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "research-05",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-01",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-01",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-01",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-02",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-02",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-02",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-03",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-03",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-03",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-04",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-04",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-04",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-05",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-05",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    },
+    {
+      "caseId": "coding-05",
+      "model": "qwen-turbo",
+      "status": "NOT_RUN",
+      "output": null,
+      "scores": null
+    }
+  ],
+  "comparison": [
+    {
+      "caseId": "ab-system-1",
+      "side": "A",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-system-1",
+      "side": "B",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-system-2",
+      "side": "A",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-system-2",
+      "side": "B",
+      "model": "qwen-max",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-user-1",
+      "side": "A",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-user-1",
+      "side": "B",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-user-2",
+      "side": "A",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    },
+    {
+      "caseId": "ab-user-2",
+      "side": "B",
+      "model": "qwen-plus",
+      "status": "NOT_RUN",
+      "answer": null,
+      "scores": null
+    }
+  ]
+}

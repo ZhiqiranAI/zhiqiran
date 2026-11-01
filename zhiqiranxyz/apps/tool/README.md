@@ -86,3 +86,10 @@ SQL004在同一创建事务保存私有spec及现有来源修订边；每步派�
 页面保持原改写 `?run=`，比较另用 `&compare=` 标识恢复；刷新/查询仅GET原记录。新试跑必须显式操作，提示将重测两侧并单独计费，原run恢复不重跑已成功A。资产保存仍待F11-03，不要求先完成比较才能保存。标准模型固定输出上限4,096，model/temperature/输出预留/engine/adapter/assembly均按同一快照，两侧实际消息摘要可展开核对；当前不支持seed。
 
 `test:comparison-process`以3个独立进程顺序打开同一本地PGlite目录，真实source优化→A提交后SIGKILL→新Worker只发B；3次localhost HTTP、比较2次attempt/1次成功，连source合计2次成功/60合成成本，无未知席位。`test:comparison-browser`用已构建SSR/异步Worker模块和隔离单个PGlite驱动验证system/user/partial三组业务；9次localhost HTTP、5次成功/180合成成本，两次完整比较、一次B截断partial。两者及原F10/F11-01回归数据库分开记账，不把合成SSE计入真实质量成绩，也不冒充原生PG多实例。部署镜像仍不复制fixture preloader、无自动DDL/种子或上线动作。
+
+
+## 当前：L2-F11-03及完整提示词工作坊
+
+L2-F11-03 DONE / PASS_F1103_CONTROLLED，整包L2-F11 PASS_F_CONTROLLED：本人私有提示词/历史列表与详情、变量、不可变版本/旧版分支、CAS冲突保留草稿、复制/JSON与TXT导出、删除/30天恢复和来源撤回已贯通；手工或优化/迭代结果可直接保存，不要求A/B，不派发模型。固定引用按当前用户/工具/来源及生命周期代次复验，恢复只修复同资产内部版本树，不复活旧任务或下游授权；purge遇未确认引用拒绝。SQL005仅增量。223测试/18文件（20项F1103、203回归）、16命令通过；实际资产浏览器2次localhost合成模型HTTP（优化/迭代）、2次成功/40合成费用/无席位；实际资产固定A/B升级回退5阶段含1次SIGKILL，8次localhost HTTP、7次成功/160合成费用，A不重跑、原期限/spec不变，旧资产/历史可重开。20例质量集（12首次system/user各6、8迭代）及4个A/B、评判依据和入门/失败案例已冻结；60优化/迭代槽与8回答槽真实质量全NOT_RUN。固定版本课程/导师只读契约已冻结，F05/F08实际贯通待后续。共11包/33子任务DONE，下一L2-F01-01仅F；F04仍受F02约束。L1-G-F仍绑定039cd733原候选，其余8Gate及真实云/SSO/PG/provider/tokenizer/质量/部署回退/性能/教学/发布NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F11-03/attempt-01/review.md)。
+
+完整验收命令：`node scripts/verify.mjs F --task L2-F11`。资产API、CAS/生命周期、课程引用边界见[资产契约](./docs/prompt-assets.md)。数据集结构检查不产生真实质量成绩。历史段落描述各自当轮范围，以本段为当前能力说明；目录仍默认准备中。

@@ -1,0 +1,32 @@
+{
+  "task": "L2-F11",
+  "gate": "NOT_RUN",
+  "scope": "F11 controlled asset/workshop package only",
+  "items": [
+    {
+      "id": "I-QUALITY",
+      "status": "NOT_RUN",
+      "expected": "Run all 60 optimization/iteration and 8 AB slots with approved real models and blind human rubric"
+    },
+    {
+      "id": "I-REAL",
+      "status": "NOT_RUN",
+      "expected": "Native PostgreSQL concurrent Web/Worker, real SSO/provider/tokenizer/cost/cancellation, deployment rollback and clean image/CI"
+    },
+    {
+      "id": "I-COURSE",
+      "status": "NOT_RUN",
+      "expected": "F05/F08 current course/enrolment/mentor authorization using frozen version read contract"
+    },
+    {
+      "id": "P-USAGE",
+      "status": "NOT_RUN",
+      "expected": "Affected performance, real learner/teacher use, retained partial/unknown handling"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "Explicit external publication authorization and all phase Gates"
+    }
+  ]
+}

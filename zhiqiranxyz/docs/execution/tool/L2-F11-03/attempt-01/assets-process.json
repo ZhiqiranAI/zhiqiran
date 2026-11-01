@@ -1,0 +1,212 @@
+{
+  "result": "PASS_F1103_ASSET_UPGRADE_RESTART_ROLLBACK",
+  "task": "L2-F11-03",
+  "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f",
+  "phases": [
+    {
+      "phase": "seed",
+      "exit": 0,
+      "signal": null,
+      "engineA": "po-01170aaa4bde-c0e3934b3cea",
+      "engineB": "po-controlled-b-70f3791b2c1f5af7",
+      "assetVersion": "bee02712-f4a4-4cf3-a14d-8b6c157cb960",
+      "legacySchema": "tool-run-v0"
+    },
+    {
+      "phase": "crash-after-A",
+      "exit": null,
+      "signal": "SIGKILL",
+      "readyForKill": true,
+      "checkpoint": "A_COMMITTED_B_NOT_SENT",
+      "deadline": 1793512920000
+    },
+    {
+      "phase": "upgrade",
+      "exit": 0,
+      "signal": null,
+      "actualAssetsReopened": true,
+      "oldQueuedA": "succeeded",
+      "businessComparison": "succeeded",
+      "aNotRepeated": true,
+      "deadlineUnchanged": true,
+      "specUnchanged": true,
+      "BExecutableIdentity": "candidate-b-v1"
+    },
+    {
+      "phase": "rollback",
+      "exit": 0,
+      "signal": null,
+      "actualAssetsReopened": true,
+      "oldAndNewHistoriesReadable": true,
+      "queuedBDrainedAfterRollback": true,
+      "totalSuccesses": 7,
+      "providerSeats": 0,
+      "costActual": 160
+    },
+    {
+      "phase": "lifecycle",
+      "exit": 0,
+      "signal": null,
+      "restoreDoesNotReviveOldReferences": true,
+      "sourceWithdrawalTransitive": true
+    }
+  ],
+  "actualLoopbackModelRequests": 8,
+  "requests": [
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "A",
+      "messages": [
+        {
+          "role": "system",
+          "content": "PROCESS original value {{opaque}}"
+        },
+        {
+          "role": "user",
+          "content": "PROCESS case"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "B",
+      "messages": [
+        {
+          "role": "system",
+          "content": "PROCESS revised value {{opaque}}"
+        },
+        {
+          "role": "user",
+          "content": "PROCESS case"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-assets-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    }
+  ],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "gate": "NOT_RUN"
+}

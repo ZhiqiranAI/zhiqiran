@@ -1,0 +1,33 @@
+{
+  "task": "L2-F11-03",
+  "verificationTask": "L2-F11",
+  "taskResult": "PASS_F1103_CONTROLLED",
+  "taskResultBasis": "Derived from the current source-bound full F11 run selecting 01/02/03; not a separately rerun subtask receipt",
+  "package": "L2-F11",
+  "stage": "F",
+  "owner": "Codex implementation agent in FE/BE/AI role",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "releaseScope": "F11_PROMPT_WORKSHOP_ONLY",
+  "sha": "eb0e2e5f62a507a71f8e260581e1e1c011d6e974",
+  "sourceBound": true,
+  "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f",
+  "sourceDigest": "4056f3c3fe8550f8a11e78402ba52c8b4d16cf3074d5f595f9d9eea6a16f04ab",
+  "packageResult": "PASS_F_CONTROLLED",
+  "packageComplete": true,
+  "node": "v24.22.1",
+  "time": "2026-11-01T16:39:08.319567+08:00",
+  "expected": "Actual private assets/immutable versions/history/export/delete/restore/source revocation; fixed A/B actual asset reopen/old histories/queued and in-flight restart/rollback; quality dataset only; source-bound full workshop regression",
+  "actual": "223 assertions in18files,20 F1103 +203 regression;16 commands;assets browser2 loopback HTTP/2 successes/40 synthetic cost;5 sequential independent asset processes with1 SIGKILL,8 HTTP/7 successes/160 synthetic cost;both no seats;historical F10/F1101/F1102 regressions included",
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F01-01",
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "notClaimed": [
+    "L2-G-F or any new stage Gate PASS",
+    "60 real model optimization/iteration slots or8 real AB answers/quality scores",
+    "Native PG multi-instance concurrency, real SSO/provider/tokenizer/pricing/cancellation or deployment rollback",
+    "F05/F08 actual course submission/mentor integration",
+    "Performance/teaching/release or external publishing"
+  ],
+  "developmentFailures": "Initial type/syntax and obsolete UI/runner assertions, corrected test expectations, and sandbox loopback EPERM logs retained; no production credentials or external services used"
+}

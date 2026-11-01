@@ -1,0 +1,38 @@
+{
+  "sha": "eb0e2e5f62a507a71f8e260581e1e1c011d6e974",
+  "verificationId": "04f9eaad-6727-40d4-9591-9cd34514906f",
+  "clientFilesChecked": 7,
+  "coreAInClient": false,
+  "coreBInClient": false,
+  "fixtureCredentialInClient": false,
+  "files": [
+    {
+      "file": "assets/jsx-runtime-bzQ4Vb5N.js",
+      "sha256": "9039edd820efc5fa29a0b5c5d75828e8315e8c08d739e4f4be2ae61d094e949f"
+    },
+    {
+      "file": "assets/_-Cbmftf_2.js",
+      "sha256": "d594d285160d59a496783be0c6fe8463672c6cf459d927e9fef26db2352e9264"
+    },
+    {
+      "file": "assets/routes-C79ANwJH.js",
+      "sha256": "3586626d7485a041d67e4a04d4d7aae7dc7b54045370748d0570cb3ec87dcf56"
+    },
+    {
+      "file": "assets/manage.tools-_YnFDW_u.js",
+      "sha256": "491a39c9ada4fa92554ceff00e33434a0ed697604584b675c11529d882f135b6"
+    },
+    {
+      "file": "assets/auth.frontchannel-logout-a0jFWUfa.js",
+      "sha256": "8f18f7afa156a349973ad664809257d0a3e771670710a75fe4b6cbed8c3e6f24"
+    },
+    {
+      "file": "assets/index-DqfZIPEN.js",
+      "sha256": "17ca5a70f42fbdb4ac0a2e5d2541b1f2824305aeffd20a3b6626d43538164b3c"
+    },
+    {
+      "file": "assets/auth.login-szv_44R8.js",
+      "sha256": "8cc3fdb138d3211d978d3dd6d0df2df4b25679a178d8e25b962782706de3598e"
+    }
+  ]
+}

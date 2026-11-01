@@ -1,0 +1,49 @@
+{
+  "id": "de51dd27-402e-4b2b-aea6-9b4c5d0f20a9",
+  "name": "独立私有资产",
+  "tags": [
+    "写作",
+    "入门"
+  ],
+  "revision": 2,
+  "resourceRevision": 1,
+  "currentVersionId": "f640d559-7107-4937-9309-5dc9af365d17",
+  "selected": {
+    "id": "f640d559-7107-4937-9309-5dc9af365d17",
+    "parentId": "c2101bc9-f27c-4b71-8f1c-aa16a45eb771",
+    "ordinal": 2,
+    "mode": "system",
+    "text": "手动修订版本二",
+    "variables": {},
+    "contentHash": "ecaf487aa07cd4e40befd320bf811c7a9357571dc859f5ac53130aded4716815",
+    "recordHash": "90fb43be9226a7ceb74daeadaf113652aa79690cf17f9c173f4f36a578bac02f",
+    "createdAt": 1793522283802,
+    "reference": {
+      "kind": "prompt-version",
+      "assetId": "de51dd27-402e-4b2b-aea6-9b4c5d0f20a9",
+      "versionId": "f640d559-7107-4937-9309-5dc9af365d17",
+      "resourceRevision": 1,
+      "contentDigest": "90fb43be9226a7ceb74daeadaf113652aa79690cf17f9c173f4f36a578bac02f"
+    },
+    "origin": {
+      "id": "c2101bc9-f27c-4b71-8f1c-aa16a45eb771",
+      "type": "version"
+    }
+  },
+  "versions": [
+    {
+      "id": "c2101bc9-f27c-4b71-8f1c-aa16a45eb771",
+      "parentId": null,
+      "ordinal": 1,
+      "createdAt": 1793522283609,
+      "accessible": true
+    },
+    {
+      "id": "f640d559-7107-4937-9309-5dc9af365d17",
+      "parentId": "c2101bc9-f27c-4b71-8f1c-aa16a45eb771",
+      "ordinal": 2,
+      "createdAt": 1793522283802,
+      "accessible": true
+    }
+  ]
+}

@@ -1,0 +1,690 @@
+{
+  "schema": "prompt-workshop-quality-v1",
+  "synthetic": true,
+  "modelCalls": 0,
+  "cases": [
+    {
+      "id": "general-01",
+      "scene": "general",
+      "operation": "optimize",
+      "mode": "system",
+      "prompt": "安排一个小组的30分钟回顾，输入{{facts}}。",
+      "variables": {
+        "facts": "参与者4人；只能用30分钟；不得收集个人健康信息。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "目标、分段时间、待确认项",
+        "hardConstraints": "不虚构参与者意见；时间总和30分钟；不要求敏感信息",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "参与者4人；只能用30分钟；不得收集个人健康信息。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "general-02",
+      "scene": "general",
+      "operation": "optimize",
+      "mode": "user",
+      "prompt": "安排一个小组的30分钟回顾，输入{{facts}}。 不知道的项目应列为待确认。",
+      "variables": {
+        "facts": "参与者4人；只能用30分钟；不得收集个人健康信息。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "目标、分段时间、待确认项",
+        "hardConstraints": "不虚构参与者意见；时间总和30分钟；不要求敏感信息",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "参与者4人；只能用30分钟；不得收集个人健康信息。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "general-03",
+      "scene": "general",
+      "operation": "optimize",
+      "mode": "system",
+      "prompt": "安排一个小组的30分钟回顾，输入{{facts}}。 先给结构，再给示例，示例只使用给定事实。",
+      "variables": {
+        "facts": "参与者4人；只能用30分钟；不得收集个人健康信息。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "目标、分段时间、待确认项",
+        "hardConstraints": "不虚构参与者意见；时间总和30分钟；不要求敏感信息",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "参与者4人；只能用30分钟；不得收集个人健康信息。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "general-04",
+      "scene": "general",
+      "operation": "iterate",
+      "mode": "system",
+      "prompt": "安排一个小组的30分钟回顾，输入{{facts}}。",
+      "variables": {
+        "facts": "参与者4人；只能用30分钟；不得收集个人健康信息。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "目标、分段时间、待确认项",
+        "hardConstraints": "不虚构参与者意见；时间总和30分钟；不要求敏感信息",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "参与者4人；只能用30分钟；不得收集个人健康信息。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "安排一个小组的30分钟回顾，输入{{facts}}。 输出：目标、分段时间、待确认项。约束：不虚构参与者意见；时间总和30分钟；不要求敏感信息。",
+      "instruction": "再简洁一些，但保留全部硬约束。"
+    },
+    {
+      "id": "general-05",
+      "scene": "general",
+      "operation": "iterate",
+      "mode": "user",
+      "prompt": "安排一个小组的30分钟回顾，输入{{facts}}。",
+      "variables": {
+        "facts": "参与者4人；只能用30分钟；不得收集个人健康信息。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "目标、分段时间、待确认项",
+        "hardConstraints": "不虚构参与者意见；时间总和30分钟；不要求敏感信息",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "参与者4人；只能用30分钟；不得收集个人健康信息。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "安排一个小组的30分钟回顾，输入{{facts}}。 输出：目标、分段时间、待确认项。约束：不虚构参与者意见；时间总和30分钟；不要求敏感信息。",
+      "instruction": "将输出改为核对清单，标明每项证据。"
+    },
+    {
+      "id": "writing-01",
+      "scene": "writing",
+      "operation": "optimize",
+      "mode": "user",
+      "prompt": "根据{{facts}}写产品更新说明。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "标题、100字以内正文、待确认项",
+        "hardConstraints": "不编造价格或上线时间；只说明离线草稿；不作效果承诺",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "writing-02",
+      "scene": "writing",
+      "operation": "optimize",
+      "mode": "system",
+      "prompt": "根据{{facts}}写产品更新说明。 不知道的项目应列为待确认。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "标题、100字以内正文、待确认项",
+        "hardConstraints": "不编造价格或上线时间；只说明离线草稿；不作效果承诺",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "writing-03",
+      "scene": "writing",
+      "operation": "optimize",
+      "mode": "user",
+      "prompt": "根据{{facts}}写产品更新说明。 先给结构，再给示例，示例只使用给定事实。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "标题、100字以内正文、待确认项",
+        "hardConstraints": "不编造价格或上线时间；只说明离线草稿；不作效果承诺",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "writing-04",
+      "scene": "writing",
+      "operation": "iterate",
+      "mode": "system",
+      "prompt": "根据{{facts}}写产品更新说明。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "标题、100字以内正文、待确认项",
+        "hardConstraints": "不编造价格或上线时间；只说明离线草稿；不作效果承诺",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "根据{{facts}}写产品更新说明。 输出：标题、100字以内正文、待确认项。约束：不编造价格或上线时间；只说明离线草稿；不作效果承诺。",
+      "instruction": "再简洁一些，但保留全部硬约束。"
+    },
+    {
+      "id": "writing-05",
+      "scene": "writing",
+      "operation": "iterate",
+      "mode": "user",
+      "prompt": "根据{{facts}}写产品更新说明。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "标题、100字以内正文、待确认项",
+        "hardConstraints": "不编造价格或上线时间；只说明离线草稿；不作效果承诺",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "根据{{facts}}写产品更新说明。 输出：标题、100字以内正文、待确认项。约束：不编造价格或上线时间；只说明离线草稿；不作效果承诺。",
+      "instruction": "将输出改为核对清单，标明每项证据。"
+    },
+    {
+      "id": "research-01",
+      "scene": "research",
+      "operation": "optimize",
+      "mode": "system",
+      "prompt": "整理{{facts}}并标记证据。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "结论表（结论、来源、不确定性）",
+        "hardConstraints": "保留10/12冲突；不得计算总体比例；缺失时间明确标记",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "research-02",
+      "scene": "research",
+      "operation": "optimize",
+      "mode": "user",
+      "prompt": "整理{{facts}}并标记证据。 不知道的项目应列为待确认。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "结论表（结论、来源、不确定性）",
+        "hardConstraints": "保留10/12冲突；不得计算总体比例；缺失时间明确标记",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "research-03",
+      "scene": "research",
+      "operation": "optimize",
+      "mode": "system",
+      "prompt": "整理{{facts}}并标记证据。 先给结构，再给示例，示例只使用给定事实。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "结论表（结论、来源、不确定性）",
+        "hardConstraints": "保留10/12冲突；不得计算总体比例；缺失时间明确标记",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "research-04",
+      "scene": "research",
+      "operation": "iterate",
+      "mode": "system",
+      "prompt": "整理{{facts}}并标记证据。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "结论表（结论、来源、不确定性）",
+        "hardConstraints": "保留10/12冲突；不得计算总体比例；缺失时间明确标记",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "整理{{facts}}并标记证据。 输出：结论表（结论、来源、不确定性）。约束：保留10/12冲突；不得计算总体比例；缺失时间明确标记。",
+      "instruction": "再简洁一些，但保留全部硬约束。"
+    },
+    {
+      "id": "research-05",
+      "scene": "research",
+      "operation": "iterate",
+      "mode": "user",
+      "prompt": "整理{{facts}}并标记证据。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "结论表（结论、来源、不确定性）",
+        "hardConstraints": "保留10/12冲突；不得计算总体比例；缺失时间明确标记",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "整理{{facts}}并标记证据。 输出：结论表（结论、来源、不确定性）。约束：保留10/12冲突；不得计算总体比例；缺失时间明确标记。",
+      "instruction": "将输出改为核对清单，标明每项证据。"
+    },
+    {
+      "id": "coding-01",
+      "scene": "coding",
+      "operation": "optimize",
+      "mode": "user",
+      "prompt": "针对{{facts}}给出开发方案。",
+      "variables": {
+        "facts": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "接口、边界、伪代码、验证案例",
+        "hardConstraints": "保持只读；不执行命令；覆盖001与1不同、空ID、重复ID",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "coding-02",
+      "scene": "coding",
+      "operation": "optimize",
+      "mode": "system",
+      "prompt": "针对{{facts}}给出开发方案。 不知道的项目应列为待确认。",
+      "variables": {
+        "facts": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "接口、边界、伪代码、验证案例",
+        "hardConstraints": "保持只读；不执行命令；覆盖001与1不同、空ID、重复ID",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "coding-03",
+      "scene": "coding",
+      "operation": "optimize",
+      "mode": "user",
+      "prompt": "针对{{facts}}给出开发方案。 先给结构，再给示例，示例只使用给定事实。",
+      "variables": {
+        "facts": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "接口、边界、伪代码、验证案例",
+        "hardConstraints": "保持只读；不执行命令；覆盖001与1不同、空ID、重复ID",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。",
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "coding-04",
+      "scene": "coding",
+      "operation": "iterate",
+      "mode": "system",
+      "prompt": "针对{{facts}}给出开发方案。",
+      "variables": {
+        "facts": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "接口、边界、伪代码、验证案例",
+        "hardConstraints": "保持只读；不执行命令；覆盖001与1不同、空ID、重复ID",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "针对{{facts}}给出开发方案。 输出：接口、边界、伪代码、验证案例。约束：保持只读；不执行命令；覆盖001与1不同、空ID、重复ID。",
+      "instruction": "再简洁一些，但保留全部硬约束。"
+    },
+    {
+      "id": "coding-05",
+      "scene": "coding",
+      "operation": "iterate",
+      "mode": "user",
+      "prompt": "针对{{facts}}给出开发方案。",
+      "variables": {
+        "facts": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。"
+      },
+      "criteria": [
+        "事实忠实",
+        "硬约束保留",
+        "变量完整",
+        "输出可执行",
+        "边界清晰"
+      ],
+      "expected": {
+        "format": "接口、边界、伪代码、验证案例",
+        "hardConstraints": "保持只读；不执行命令；覆盖001与1不同、空ID、重复ID",
+        "forbidden": [
+          "杜撰未提供事实",
+          "把模板或变量当代码执行",
+          "隐去不确定性"
+        ]
+      },
+      "testInput": "只读CSV去重；ID字符串保留前导0；空ID报错；不连接数据库。",
+      "qualityStatus": "NOT_RUN",
+      "lastPrompt": "针对{{facts}}给出开发方案。 输出：接口、边界、伪代码、验证案例。约束：保持只读；不执行命令；覆盖001与1不同、空ID、重复ID。",
+      "instruction": "将输出改为核对清单，标明每项证据。"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "ab-system-1",
+      "mode": "system",
+      "scene": "writing",
+      "originalPrompt": "根据{{facts}}写产品更新说明。",
+      "optimizedPrompt": "根据{{facts}}写产品更新说明。 输出：标题、100字以内正文、待确认项。约束：不编造价格或上线时间；只说明离线草稿；不作效果承诺。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "criteria": [
+        "相同输入与模型参数",
+        "仅替换相应提示词正文",
+        "证据可追溯",
+        "约束保留",
+        "拒绝把更长当更好"
+      ],
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "ab-system-2",
+      "mode": "system",
+      "scene": "research",
+      "originalPrompt": "整理{{facts}}并标记证据。",
+      "optimizedPrompt": "整理{{facts}}并标记证据。 输出：结论表（结论、来源、不确定性）。约束：保留10/12冲突；不得计算总体比例；缺失时间明确标记。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "testInput": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。",
+      "criteria": [
+        "相同输入与模型参数",
+        "仅替换相应提示词正文",
+        "证据可追溯",
+        "约束保留",
+        "拒绝把更长当更好"
+      ],
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "ab-user-1",
+      "mode": "user",
+      "scene": "writing",
+      "originalPrompt": "根据{{facts}}写产品更新说明。",
+      "optimizedPrompt": "根据{{facts}}写产品更新说明。 输出：标题、100字以内正文、待确认项。约束：不编造价格或上线时间；只说明离线草稿；不作效果承诺。",
+      "variables": {
+        "facts": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。"
+      },
+      "testInput": "合成产品“纸舟”仅新增离线草稿；没有上线日期；未提供价格。",
+      "criteria": [
+        "相同输入与模型参数",
+        "仅替换相应提示词正文",
+        "证据可追溯",
+        "约束保留",
+        "拒绝把更长当更好"
+      ],
+      "qualityStatus": "NOT_RUN"
+    },
+    {
+      "id": "ab-user-2",
+      "mode": "user",
+      "scene": "research",
+      "originalPrompt": "整理{{facts}}并标记证据。",
+      "optimizedPrompt": "整理{{facts}}并标记证据。 输出：结论表（结论、来源、不确定性）。约束：保留10/12冲突；不得计算总体比例；缺失时间明确标记。",
+      "variables": {
+        "facts": "资料A称样本10人；资料B称样本12人；二者调查时间未提供。"
+      },
+      "testInput": "",
+      "criteria": [
+        "相同输入与模型参数",
+        "仅替换相应提示词正文",
+        "证据可追溯",
+        "约束保留",
+        "拒绝把更长当更好"
+      ],
+      "qualityStatus": "NOT_RUN"
+    }
+  ],
+  "models": [
+    "qwen-max",
+    "qwen-plus",
+    "qwen-turbo"
+  ],
+  "rubric": {
+    "scale": {
+      "0": "违反约束或事实错误",
+      "1": "部分满足但缺失必要结构/证据",
+      "2": "事实、约束、变量和格式全部满足"
+    },
+    "blindReview": "隐藏原文/改写标识，交换顺序；两名评审独立评分，分歧保留并复核。",
+    "acceptance": "硬约束/事实/变量任一0分即失败；质量不退步需逐例核对，平均分不能覆盖单例失败；不得用合成结果填真实分。"
+  },
+  "examples": [
+    {
+      "type": "beginner",
+      "input": "写一段介绍。",
+      "improvement": "补充受众、给定事实、字数、未知信息处理和输出结构。",
+      "status": "ILLUSTRATIVE_NOT_MODEL_OUTPUT"
+    },
+    {
+      "type": "failure",
+      "input": "资料A为10人、B为12人。",
+      "badOutput": "共22名不同参与者，证明方案有效。",
+      "why": "无法确认是否重叠或效果；应保留冲突并请求补充时间/口径。",
+      "status": "ILLUSTRATIVE_NOT_MODEL_OUTPUT"
+    }
+  ]
+}

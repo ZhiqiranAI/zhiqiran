@@ -1,0 +1,67 @@
+{
+  "comparison": null,
+  "run": {
+    "id": "7a36aa7e-040b-4549-9628-23449015b739",
+    "toolId": "prompt-optimizer",
+    "operation": "iterate",
+    "state": "succeeded",
+    "createdAt": 1793522285497,
+    "queueDeadline": 1793522405497,
+    "executionDeadline": 1793522405520,
+    "result": [
+      {
+        "step": "main",
+        "output": {
+          "text": "请分步完成任务，逐项核对约束。"
+        }
+      }
+    ],
+    "errorCode": "OK",
+    "revision": 1,
+    "sample": false,
+    "partial": false,
+    "steps": [
+      {
+        "step": "main",
+        "state": "succeeded",
+        "output": {
+          "text": "请分步完成任务，逐项核对约束。"
+        }
+      }
+    ]
+  },
+  "input": {
+    "mode": "system",
+    "prompt": "手动保存，无需先试跑",
+    "assetRef": {
+      "kind": "prompt-version",
+      "assetId": "de51dd27-402e-4b2b-aea6-9b4c5d0f20a9",
+      "versionId": "c2101bc9-f27c-4b71-8f1c-aa16a45eb771",
+      "contentDigest": "62c98acbceae673ad0c707eab0fb191e4c83555ec860a75501bb1b73539f42ca",
+      "resourceRevision": 1
+    },
+    "operation": "iterate",
+    "variables": {},
+    "lastPrompt": "请明确任务目标、依据与输出形式，并核对约束。",
+    "instruction": "请分步核对",
+    "sourceRunId": "ebb047ba-a4f6-43c9-8a6f-c4fbc0745d64"
+  },
+  "compatibleLegacy": false,
+  "versions": {
+    "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+    "adapterVersion": "prompt-adapter-v1",
+    "upstreamCommit": "01170aaa4bded3e17d259888552777099799f7a5",
+    "templateVersion": "c497aba0c5be5d603e5bff1cbbb7517f3f6457d0e87b6d60803de16f31e1aa76",
+    "modelConfigDigest": "206469688bb414ac4c5721ed4e3520ed1de79de3c648272f36de111e7be684db",
+    "messageAssemblyVersion": "prompt-workshop-ab-v1",
+    "schemaVersion": "prompt-result-v1"
+  },
+  "createdAt": 1793522285497,
+  "accounting": {
+    "attempts": 1,
+    "costActualKnown": 20,
+    "costReserved": 0,
+    "costUnknown": false,
+    "successCharged": true
+  }
+}
