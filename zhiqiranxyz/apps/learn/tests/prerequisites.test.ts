@@ -374,6 +374,10 @@ it("L20103-FORWARD repeated additive SQL preserves validated graph and recovery 
       "utf8",
     ),
   );
+  const { assertClassroomFixtureSchema } = await import(
+    new URL("../scripts/fixture-schema.mjs", import.meta.url).href
+  );
+  await assertClassroomFixtureSchema(f.pg);
   expect((await view()).fingerprint).toBe(before.fingerprint);
   await f.pg.exec("UPDATE learn_recovery_boundary SET quarantined=true");
   expect(
