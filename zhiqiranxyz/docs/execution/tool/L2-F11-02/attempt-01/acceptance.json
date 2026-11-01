@@ -1,0 +1,36 @@
+{
+  "task": "L2-F11-02",
+  "package": "L2-F11",
+  "stage": "F",
+  "owner": "Codex implementation agent in FE/BE/AI role",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "releaseScope": "F1102_SAME_CONDITION_COMPARISON_ONLY",
+  "sha": "02e2b5055003f66cebe796f1d1b7e5a88932c8ea",
+  "dirty": true,
+  "sourceBound": true,
+  "verificationId": "1a76b1ce-433f-46a5-8294-5f0e38d3c569",
+  "sourceDigest": "872c319ee0b9dea9e91bc9c299f85923a2abacb44e8a3224f0864eb779914e30",
+  "result": "PASS_F1102_CONTROLLED",
+  "node": "v24.22.1",
+  "time": "2026-11-01T15:55:56.561197+08:00",
+  "sources": [
+    "plan L2-F11-02 / section2.1 / section3.3 / F11 task card",
+    "workshop design section7 frozen messages/quotas/retries/unknown",
+    "AC-TOOL-05/08/09/12 controlled A/B slices only"
+  ],
+  "expected": "Frozen single-case system/user message assembly; same model/variables/case; one120s parent and one extra attempt; immutable successful A; partial failures/unknown; atomic final comparison and one success charge",
+  "actual": "203 passed,16 files;40 F1102+163 regression;13 commands exit0;actual browser system/user/partial with9 local model HTTP and5 successes/9 attempts/180 synthetic cost;separate3-phase business process restart with1 SIGKILL and3 HTTP requests;original F10/F1101 regressions retained",
+  "realCloudCalls": 0,
+  "realProviderCalls": 0,
+  "gate": "NOT_RUN",
+  "packageComplete": false,
+  "nextTask": "L2-F11-03",
+  "notClaimed": [
+    "F11 whole package or full workshop business closure",
+    "Actual prompt asset save/immutable versions/reopen/history list/export and complete quality datasets",
+    "Exact universal tokenization, actual provider compatibility or model fact/constraint fidelity",
+    "Independent native PostgreSQL concurrent Web/Worker production correctness",
+    "Any L2 Gate acceptance; real clouds/SSO/clean install/images/CI/deployment rollback/performance/teaching/release"
+  ],
+  "developmentFailures": "Initial syntax/type and stale-lease deadline assertion failures retained; preliminary201-test uncommitted pass predates added private-content purge and not-comparable checks; final203-test source committed before formal acceptance"
+}

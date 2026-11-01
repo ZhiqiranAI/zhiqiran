@@ -1,0 +1,80 @@
+{
+  "result": "PASS_F1002_FIXED_CORE_HTTP_WORKER",
+  "verificationId": "b72d849b-0f75-4fd9-b7fa-8168c679c936",
+  "worker": {
+    "result": "PASS_F1002_BUILT_WORKER_CONTROLLED",
+    "verificationId": "b72d849b-0f75-4fd9-b7fa-8168c679c936",
+    "node": "v24.22.1",
+    "coreReal": true,
+    "transport": "actual loopback HTTP/SSE; no SDK",
+    "durableRuns": 3,
+    "successes": 2,
+    "attempts": 4,
+    "dispatches": 4,
+    "actualCost": 60,
+    "unknownCostReserved": 100,
+    "heldProviderSeats": 1,
+    "directCoreTestProbe": 1,
+    "directProbeIsUserRun": false,
+    "credentialReads": 5,
+    "realCloudCalls": 0,
+    "realModelCalls": 0,
+    "runIds": [
+      "a11fac09-7ae1-492e-9676-124108347c2d",
+      "e7d97bbe-7a5d-47fc-ae7d-f8d7e5addd8d",
+      "e49f89ba-0ed9-4a13-9c1e-30b97f08e790"
+    ]
+  },
+  "child": {
+    "code": 0,
+    "signal": null
+  },
+  "requests": [
+    {
+      "id": 1,
+      "model": "fixture-f1002",
+      "maxOutputTokens": 2048,
+      "kind": "valid"
+    },
+    {
+      "id": 2,
+      "model": "fixture-f1002",
+      "maxOutputTokens": 2048,
+      "kind": "invalid-structure"
+    },
+    {
+      "id": 3,
+      "model": "fixture-f1002",
+      "maxOutputTokens": 2048,
+      "kind": "valid"
+    },
+    {
+      "id": 4,
+      "model": "fixture-f1002",
+      "maxOutputTokens": 2048,
+      "kind": "cancel"
+    },
+    {
+      "id": 5,
+      "model": "fixture-f1002",
+      "maxOutputTokens": 2048,
+      "kind": "test"
+    }
+  ],
+  "actualLoopbackHttpRequests": 5,
+  "providerSdkRetries": 0,
+  "clientFilesChecked": 7,
+  "coreInWorker": true,
+  "coreInClient": false,
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "gate": "NOT_RUN",
+  "checks": [
+    "built-worker-import",
+    "durable-real-core-and-HTTP",
+    "one-format-repair-two-attempts",
+    "abort-retains-provider-seat-and-cost",
+    "formal-core-test-probe",
+    "client-core-and-credential-boundary"
+  ]
+}

@@ -70,3 +70,19 @@ L2-F11-01 DONE / PASS_F1101_CONTROLLED：原创四步页面接通system/user优�
 模糊POST结果须显式“确认提交”，保留原key/input；并发点击只提交一次。同一请求确认返回原快照，即使profile已切换也不新派发。断线清除正文，查询原运行仅GET；取消后查询权威终态，空/失败/未知片段不能复制或视作成功。失败/取消/超时可显式保留输入开始新任务，unknown不自动重发。本人来源删除或撤权使后续迭代/读取拒绝，恢复源版本不会复活旧依赖。
 
 `node scripts/run.mjs test:workshop`只在明确F guard下临时启用隔离数据库的合成工作坊，真实默认配置/公共目录/部署开关不改。脚本运行已构建SSR与异步Worker模块，共享一个本地PGlite驱动；localhost SSE合成供应商产生5个attempt、3个成功、1个空结果失败、1个取消。取消后仍保留1席位/100合成预留，成本80另记；这不是生产原生PG独立进程并发证明。production镜像不复制该fixture preloader，没有自动初始化/种子或上线入口。本轮真实provider/tokenizer/计费/取消、SSO/PG/镜像/部署回退、质量、性能和发布均NOT_RUN。
+
+
+## 当前：L2-F11-02同条件A/B与部分恢复
+
+L2-F11-02 DONE / PASS_F1102_CONTROLLED：业务compare按prompt-workshop-ab-v1冻结本人来源、模型条件、单案例/变量及A/B最终消息摘要；system只换system正文，user固定system并附同一JSON案例，user显式空案例可用、system空白拒绝，变量单次字面替换且展开预限额。A→B顺序，共用120秒和一次追加（最多3次尝试）；两回答/比较记录/成功次数原子提交，B失败或未知保留A与真实费用，不重跑A，条件损坏明确不可比。SQL004仅增量扩展，30天后合格purge同时擦除比较私有正文、保留审计摘要。203测试/16文件（新增40、回归163），固定A/B重建、tool检查/构建、原HTTP/升级恢复、工作坊及A/B浏览器、业务独立进程和静态交付共13命令通过。实际A/B浏览器9次localhost合成模型HTTP，3个source+3个compare，2个完整比较/1个partial，5次成功、9个attempt、180合成成本、无残留席位；另3阶段独立进程含1次预期SIGKILL，重启只发B、期限/spec/A不变。真实云/模型调用0。共10包/32子任务DONE，F11 IN_PROGRESS，01/02 DONE、03 NOT_STARTED，下一L2-F11-03仅F。L1-G-F仍只绑定039cd733及原候选，其余8Gate与真实云/质量/部署回退/性能/教学/发布NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F11-02/attempt-01/review.md)。
+
+使用Node24.22.1执行 `node scripts/verify.mjs F --task L2-F11-02`；只登记01/02，F11整包/03明确拒绝。组装版本与字面消息契约见[适配包](../../packages/prompt-optimizer-adapter/README.md)。工具默认仍准备中，真实I/P及发布开关不变。
+
+
+`POST /api/prompt-workshop/runs`的compare输入只接 `operation / sourceRunId / testInput / variables`，外层仍为operation/idempotencyKey/input；浏览器不能提供两侧消息、模型、owner、比较成功结论或凭据。sourceRunId必须是本人当前可读、已完成的optimize/iterate，原版从该源input.prompt取得、改写版从已校验输出取得。测试变量值与原资产草稿分开录入，两侧共享同一份值；案例必须显式提供，系统模式非空白，用户模式允许空字符串。
+
+SQL004在同一创建事务保存私有spec及现有来源修订边；每步派发前校验冻结来源/配置/spec，实际core消息与各自digest完全一致。`GET /api/prompt-workshop/runs/:id`对compare返回经完整性检查的部分/完整步骤和安全条件摘要，不返回内部profile/密钥。只在A/B两份有效输出及比较记录原子保存后结算一次比较成功。B失败/unknown/取消/超时保留A，缺失B明确显示无确认回答，不能视作完整比较；条件或摘要损坏清除正文并标不可比。不用相同模型自评输出质量。
+
+页面保持原改写 `?run=`，比较另用 `&compare=` 标识恢复；刷新/查询仅GET原记录。新试跑必须显式操作，提示将重测两侧并单独计费，原run恢复不重跑已成功A。资产保存仍待F11-03，不要求先完成比较才能保存。标准模型固定输出上限4,096，model/temperature/输出预留/engine/adapter/assembly均按同一快照，两侧实际消息摘要可展开核对；当前不支持seed。
+
+`test:comparison-process`以3个独立进程顺序打开同一本地PGlite目录，真实source优化→A提交后SIGKILL→新Worker只发B；3次localhost HTTP、比较2次attempt/1次成功，连source合计2次成功/60合成成本，无未知席位。`test:comparison-browser`用已构建SSR/异步Worker模块和隔离单个PGlite驱动验证system/user/partial三组业务；9次localhost HTTP、5次成功/180合成成本，两次完整比较、一次B截断partial。两者及原F10/F11-01回归数据库分开记账，不把合成SSE计入真实质量成绩，也不冒充原生PG多实例。部署镜像仍不复制fixture preloader、无自动DDL/种子或上线动作。

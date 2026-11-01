@@ -1,0 +1,24 @@
+{
+  "result": "PASS_F1002_BUILT_WORKER_CONTROLLED",
+  "verificationId": "1a76b1ce-433f-46a5-8294-5f0e38d3c569",
+  "node": "v24.22.1",
+  "coreReal": true,
+  "transport": "actual loopback HTTP/SSE; no SDK",
+  "durableRuns": 3,
+  "successes": 2,
+  "attempts": 4,
+  "dispatches": 4,
+  "actualCost": 60,
+  "unknownCostReserved": 100,
+  "heldProviderSeats": 1,
+  "directCoreTestProbe": 1,
+  "directProbeIsUserRun": false,
+  "credentialReads": 5,
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "runIds": [
+    "17ba18ca-aa59-4abe-9679-f83b7d246a2c",
+    "60d5b8b6-887c-4765-9117-090f49b77d22",
+    "efb793a5-4c5d-4293-bb46-a87e9b06331e"
+  ]
+}

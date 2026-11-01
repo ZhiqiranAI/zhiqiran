@@ -1,0 +1,62 @@
+{
+  "scope": "F1102 same-condition A/B controlled slice only",
+  "gate": "NOT_RUN",
+  "items": [
+    {
+      "assertionId": "F1102-ASSETS",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "F",
+      "targetTask": "L2-F11-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Actual immutable prompt assets/reopen/history/export/lifecycle and quality datasets"
+    },
+    {
+      "assertionId": "F1102-MODEL",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "I",
+      "targetTask": "L2-I02-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Approved actual provider tokenizer/context framing and quality; conservative UTF8-byte policy is not an exact universal tokenizer"
+    },
+    {
+      "assertionId": "F1102-INFRA",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "I",
+      "targetTask": "L2-I01-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-F/L1-RELEASE and explicit external authorization; native PG/TLS/SSO/independent production Web and Worker"
+    },
+    {
+      "assertionId": "F1102-PROVIDER",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "I",
+      "targetTask": "L2-I02-03",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Real provider usage/pricing/cancellation/idempotency and real upgrade/rollback"
+    },
+    {
+      "assertionId": "F1102-SUPPLY",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "I",
+      "targetTask": "L2-I01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "Clean tool install/image digest/CI/deployment"
+    },
+    {
+      "assertionId": "F1102-PERFORMANCE",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "P",
+      "targetTask": "L2-P01-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-I and isolated performance suite; long-input rendering/recovery/load"
+    },
+    {
+      "assertionId": "F1102-RELEASE",
+      "sourceTask": "L2-F11-02",
+      "targetStage": "RELEASE",
+      "targetTask": "L2-RELEASE-02",
+      "status": "NOT_RUN",
+      "missingPrerequisite": "G-P, teaching/trial/operations and explicit publication authorization"
+    }
+  ]
+}

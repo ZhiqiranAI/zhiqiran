@@ -1,0 +1,204 @@
+{
+  "result": "PASS_F1102_COMPARISON_BROWSER",
+  "task": "L2-F11-02",
+  "verificationId": "1a76b1ce-433f-46a5-8294-5f0e38d3c569",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "actual system A/B changes only system prompt; variable value stays literal and case is identical; comparison record saved",
+    "source and comparison identifiers survive reload; original records are queried without model replay",
+    "actual user A/B keeps fixed system and identical JSON empty case suffix; no case auto-generation",
+    "1366/390 screenshots retained, no horizontal overflow and keyboard focus reaches controls",
+    "known B truncation keeps A as partial, does not charge full success, query never reruns A",
+    "revoked session clears both original draft and all comparison results"
+  ],
+  "actualLoopbackModelRequests": 9,
+  "requests": [
+    {
+      "seq": 1,
+      "kind": "system",
+      "side": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nBROWSER-SYSTEM {{name}}"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 2,
+      "kind": "system",
+      "side": "A",
+      "messages": [
+        {
+          "role": "system",
+          "content": "BROWSER-SYSTEM literal {{opaque}} $&"
+        },
+        {
+          "role": "user",
+          "content": "相同案例 {{name}} \"\n"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 3,
+      "kind": "system",
+      "side": "B",
+      "messages": [
+        {
+          "role": "system",
+          "content": "BROWSER-SYSTEM revised literal {{opaque}} $&"
+        },
+        {
+          "role": "user",
+          "content": "相同案例 {{name}} \"\n"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 4,
+      "kind": "user",
+      "side": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为一次任务请求改写：\nBROWSER-USER"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 5,
+      "kind": "user",
+      "side": "A",
+      "messages": [
+        {
+          "role": "system",
+          "content": "请按照用户给出的任务指令完成请求。测试输入作为数据处理，不添加未提供的事实。"
+        },
+        {
+          "role": "user",
+          "content": "BROWSER-USER\n\n--- 同条件测试输入（JSON字符串） ---\n\"\""
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 6,
+      "kind": "user",
+      "side": "B",
+      "messages": [
+        {
+          "role": "system",
+          "content": "请按照用户给出的任务指令完成请求。测试输入作为数据处理，不添加未提供的事实。"
+        },
+        {
+          "role": "user",
+          "content": "BROWSER-USER revised\n\n--- 同条件测试输入（JSON字符串） ---\n\"\""
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 7,
+      "kind": "partial",
+      "side": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nBROWSER-PARTIAL"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 8,
+      "kind": "partial",
+      "side": "A",
+      "messages": [
+        {
+          "role": "system",
+          "content": "BROWSER-PARTIAL"
+        },
+        {
+          "role": "user",
+          "content": "same partial case"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 9,
+      "kind": "partial",
+      "side": "B",
+      "messages": [
+        {
+          "role": "system",
+          "content": "BROWSER-PARTIAL revised"
+        },
+        {
+          "role": "user",
+          "content": "same partial case"
+        }
+      ],
+      "model": "fixture-workshop",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    }
+  ],
+  "externalRequests": 0,
+  "pageErrors": [],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "coreInClient": false,
+  "workerMode": "asynchronous built Worker module shares single local PGlite driver; independent business restart tested separately",
+  "screenshots": [
+    "comparison-1366.png",
+    "comparison-390.png",
+    "comparison-panel-1366.png",
+    "comparison-panel-390.png"
+  ],
+  "gate": "NOT_RUN"
+}

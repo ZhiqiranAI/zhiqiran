@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "buildId": "po-01170aaa4bde-c0e3934b3cea",
+  "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+  "coreTree": "8e6ec15e9f6fa15ce879440f327aba42489e76f9",
+  "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+  "patches": [
+    {
+      "file": "patches/0001-core-only-workspace.patch",
+      "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+      "purpose": "Limit build workspace to core; preserve upstream lock"
+    },
+    {
+      "file": "patches/0002-server-entry.patch",
+      "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+      "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+    }
+  ],
+  "node": "24.22.1",
+  "pnpm": "10.6.1",
+  "recipeSha256": "a630cbf68aa4d7921265ab4a07757b94d21c9cb3c364db945d84404429d08cc2",
+  "tsup": "8.5.1",
+  "esbuild": "0.28.1",
+  "scope": "SERVER_PROMPT_TEMPLATE_CORE_ONLY; ILLMService bridge NOT_IMPLEMENTED_F10_02",
+  "artifact": "core.cjs.gz",
+  "artifactSha256": "257443ef26ebd693bb5d4fdeb6768a52cb83d91122b14c5dec63c3369d94ff0d",
+  "contentSha256": "b25229077dc6ccd95b82df7e25291992218802a19b54dc7a249055aa6d8ffd02",
+  "typesSha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb",
+  "exports": [
+    "ALL_TEMPLATES",
+    "MemoryStorageProvider",
+    "PromptService",
+    "TemplateLanguageService",
+    "TemplateManager",
+    "TemplateProcessor",
+    "createPromptService"
+  ],
+  "bundledDependencies": [
+    {
+      "name": "mustache",
+      "version": "4.2.0",
+      "license": "MIT"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT"
+    }
+  ],
+  "noticesSha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7",
+  "runtimeDependencies": "self-contained; Node builtins only",
+  "externalPublication": false
+}

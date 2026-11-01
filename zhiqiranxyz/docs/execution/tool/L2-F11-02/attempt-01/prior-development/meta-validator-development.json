@@ -1,0 +1,8 @@
+{
+  "scope": "Metadata checker development only; source execution receipt and203 business tests unaffected",
+  "error": "KeyError: purged",
+  "cause": "Browser ledger intentionally projects spec/hash fields but not the SQL purged column",
+  "resolution": "Verify the actually frozen spec/hash/contract and source content instead of reading an absent projection field",
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN"
+}

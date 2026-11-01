@@ -1,0 +1,39 @@
+{
+  "sha": "02e2b5055003f66cebe796f1d1b7e5a88932c8ea",
+  "verificationId": "1a76b1ce-433f-46a5-8294-5f0e38d3c569",
+  "clientFilesChecked": 7,
+  "coreAInClient": false,
+  "coreBInClient": false,
+  "fixtureCredentialInClient": false,
+  "files": [
+    {
+      "file": "assets/jsx-runtime-bzQ4Vb5N.js",
+      "sha256": "9039edd820efc5fa29a0b5c5d75828e8315e8c08d739e4f4be2ae61d094e949f"
+    },
+    {
+      "file": "assets/index-BEHLWNCD.js",
+      "sha256": "2731fec77f9706eafd2039454ad7f0fa6fd1a48ea27a36c34322de869152210d"
+    },
+    {
+      "file": "assets/auth.frontchannel-logout-a0jFWUfa.js",
+      "sha256": "8f18f7afa156a349973ad664809257d0a3e771670710a75fe4b6cbed8c3e6f24"
+    },
+    {
+      "file": "assets/routes-DZsJEwS6.js",
+      "sha256": "cb9f2611f3d8437db6f44fa9245d31b4f6420771fad156a4e41ab004c5ee29ba"
+    },
+    {
+      "file": "assets/_-BkpkZOwo.js",
+      "sha256": "530c3516bb6439a4204e039b06fdc7404ea905a9b5d79c5f2b8dd3be360edb76"
+    },
+    {
+      "file": "assets/manage.tools-C1pIFD24.js",
+      "sha256": "3d749cc6319b0c1b86cec27f4c8e1a129d5ff72eb84312942f2f5ff13c095281"
+    },
+    {
+      "file": "assets/auth.login-szv_44R8.js",
+      "sha256": "8cc3fdb138d3211d978d3dd6d0df2df4b25679a178d8e25b962782706de3598e"
+    }
+  ],
+  "scope": "Actual current formal client JS marker scan; only text-only contracts and UI ship to browser"
+}
