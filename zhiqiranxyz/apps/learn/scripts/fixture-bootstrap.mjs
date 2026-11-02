@@ -331,6 +331,15 @@ globalThis.__learnFixtureDriver = async () => {
         "utf8",
       ),
     );
+    await pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/025-attempt-transitions.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
       securityArchive: createFileSecurityArchive(

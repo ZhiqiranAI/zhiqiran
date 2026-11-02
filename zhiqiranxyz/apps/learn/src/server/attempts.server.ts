@@ -21,6 +21,7 @@ export type AttemptIndex = {
     goalId: string;
     taskId: string | null;
     state: string;
+    mode?: AttemptView["mode"];
     createdAt: string;
   }[];
 };

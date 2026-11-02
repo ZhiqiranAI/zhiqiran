@@ -84,6 +84,18 @@ export const attemptCommand = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("remove"), ...base, fileId: uuid }),
   z.strictObject({ action: z.literal("reset"), ...base, fileId: uuid }),
   z.strictObject({
+    action: z.literal("migrate"),
+    ...base,
+    targetFingerprint: digest,
+    confirm: z.literal("MIGRATE_OWN_DRAFT"),
+  }),
+  z.strictObject({
+    action: z.literal("reference"),
+    ...base,
+    sourceAttemptId: uuid.nullable(),
+    confirm: z.literal("REFERENCE_OWN_EVIDENCE"),
+  }),
+  z.strictObject({
     action: z.literal("submit"),
     ...base,
     confirm: z.literal("SUBMIT_ORIGINAL_EVIDENCE"),
@@ -109,6 +121,8 @@ export type AttemptSnapshot = {
   rubric: string;
   allowedAssistance: string;
   graphFingerprint: string | null;
+  offlineFingerprint?: string;
+  offline?: { classId: string; sessionId: string; lessonId: string };
   materialDigests: { id: string; digest: string }[];
 };
 export type AttemptView = {
@@ -121,6 +135,14 @@ export type AttemptView = {
   state: "draft" | "submitted";
   snapshot: AttemptSnapshot | null;
   snapshotRestricted: boolean;
+  held?: boolean;
+  conditionsChanged?: boolean;
+  migrationFingerprint?: string | null;
+  migrationRule?: import("./reviews").ReviewStatus["rule"];
+  migrationTarget?: Omit<AttemptSnapshot, "goal"> | null;
+  migratedFrom?: string | null;
+  referenceAttemptId?: string | null;
+  mode?: "personal" | "self_paced_online" | "offline_cohort";
   canWrite: boolean;
   text: string;
   links: z.infer<typeof evidenceLink>[];

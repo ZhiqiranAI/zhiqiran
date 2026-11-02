@@ -447,6 +447,26 @@ export function SessionMaterialList({
           </a>
         </p>
       )}
+      {data.delivery &&
+        data.materials.some(
+          (m) => m.kind === "content" && m.purpose === "read",
+        ) &&
+        "enrollmentId" in data.delivery.context && (
+          <p>
+            <a
+              href={
+                "/workspace/attempts?" +
+                new URLSearchParams({
+                  offlineSubject: data.subjectId,
+                  offlineEnrollment: data.delivery.context.enrollmentId,
+                  offlineSession: data.sessionId,
+                })
+              }
+            >
+              开始本人课次尝试
+            </a>
+          </p>
+        )}
       {refresh && <button onClick={() => void update()}>刷新当前材料</button>}
       {data.materials.map((m) => (
         <section key={m.bindingId}>

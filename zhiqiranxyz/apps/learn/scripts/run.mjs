@@ -35,6 +35,11 @@ const commands = {
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
   "test:reviews": [null, "scripts/reviews-browser.mjs"],
+  "test:attempt-transitions": [
+    null,
+    "scripts/attempts-browser.mjs",
+    "--transitions",
+  ],
   "test:attempts": [null, "scripts/attempts-browser.mjs"],
   "test:continuation:recovery": [
     null,
@@ -82,6 +87,7 @@ if (
     "test:continuation",
     "test:continuation:recovery",
     "test:attempts",
+    "test:attempt-transitions",
     "test:reviews",
     "test:prerequisites",
     "test:study",

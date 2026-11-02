@@ -9,6 +9,33 @@ await import("./study-media-fixture.mjs");
 const { writeFile } = await import("node:fs/promises"),
   path = await import("node:path"),
   driver = await globalThis.__learnFixtureDriver();
+if (process.env.LEARN_ATTEMPT_TRANSITIONS === "1") {
+  const setup = `
+    INSERT INTO learn_offerings VALUES('study.offline','study','offline_cohort') ON CONFLICT DO NOTHING;
+    INSERT INTO learn_classes(id,subject_id,offering_id,access_until)
+    VALUES('study-class','study','study.offline','2099-01-01') ON CONFLICT DO NOTHING;
+    INSERT INTO learn_memberships(class_id,user_id,access_until)
+    VALUES('study-class','fixture-learner','2099-01-01') ON CONFLICT DO NOTHING;
+    INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,class_id,valid_until)
+    VALUES('study-offline-u1','fixture-learner','study','study.offline','offline_cohort','study-class','2099-01-01')
+    ON CONFLICT DO NOTHING;
+    INSERT INTO learn_sessions(id,class_id,subject_id,offering_id,lesson_id,opened)
+    VALUES('study-session','study-class','study','study.offline','study.text',true) ON CONFLICT DO NOTHING;
+    INSERT INTO learn_access_bindings(
+      id,subject_id,content_id,node_id,lesson_id,site_state,access_scope,offering_id,delivery_mode,
+      audience,purpose,release_mode,condition_digest,release_nonce
+    ) VALUES('study.offline.read','study','study.text.body','study.text.node','study.text','published',
+      'learner_delivery','study.offline','offline_cohort','learner','read','inherit_lesson','condition','nonce')
+    ON CONFLICT DO NOTHING;
+  `;
+  await driver.transaction(async (c) => {
+    for (const statement of setup
+      .split(";")
+      .map((part) => part.trim())
+      .filter(Boolean))
+      await c.query(statement);
+  });
+}
 process.on("message", async (cmd) => {
   try {
     const result = await driver.transaction(async (c) => {
@@ -22,7 +49,7 @@ process.on("message", async (cmd) => {
       return {
         attempts: (
           await c.query(
-            "SELECT id,user_id,task_id,revision,state,evidence_digest,submitted_at,snapshot#>>'{task,kind}'kind FROM learn_attempts ORDER BY id",
+            "SELECT id,user_id,task_id,revision,state,evidence_digest,submitted_at,enrollment_id,migrated_from,evidence_reference,snapshot#>>'{task,kind}'kind FROM learn_attempts ORDER BY id",
           )
         ).rows,
         files: (
@@ -33,6 +60,11 @@ process.on("message", async (cmd) => {
         receipts: (
           await c.query(
             "SELECT enrollment_id,task_id,kind,result,evidence_id,evidence_digest FROM learn_prerequisite_receipts",
+          )
+        ).rows,
+        historical: (
+          await c.query(
+            "SELECT attempt_id,result,receipt_id FROM learn_reviews WHERE historical_only ORDER BY attempt_id",
           )
         ).rows,
         outcomes: (

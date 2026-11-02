@@ -199,6 +199,7 @@ export type ReviewFeedback = {
   createdAt: string;
   supersedesId: string | null;
   valid: boolean;
+  historicalOnly?: boolean;
   ruleReport?: { check: string; passed: boolean }[];
 };
 export type ReviewStatus = {
@@ -266,6 +267,7 @@ export type ReviewEvidence = {
     sourceKind: string;
   };
   evidenceDigest: string;
+  historicalOnly?: boolean;
   files: { id: string; name: string; size: number; sha256: string }[];
   rule: z.infer<typeof reviewRule> | null;
   feedback: (ReviewFeedback & { internalNote: string })[];

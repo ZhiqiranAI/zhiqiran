@@ -17,6 +17,7 @@ type Initial = {
     goalId: string;
     taskId: string | null;
     state: string;
+    mode?: AttemptView["mode"];
     createdAt: string;
   }[];
 };
@@ -33,6 +34,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     [busy, setBusy] = useState(false),
     [masked, setMasked] = useState(false),
     [dirty, setDirty] = useState(false),
+    [referenceId, setReferenceId] = useState(""),
     [selectedFile, setSelectedFile] = useState<File | null>(null),
     [retryable, setRetryable] = useState(false),
     [cursor, setCursor] = useState<string | null>(null);
@@ -50,6 +52,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     enrollmentId: string;
     taskId: string;
     graphFingerprint: string;
+    offline?: true;
   } | null>(null);
   const endpoint = (id: string | null) =>
     "/api/personal/attempts" + (id ? "/" + id : "");
@@ -89,6 +92,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     setAttempt(a);
     setSnapshot(null);
     if (replace) {
+      setReferenceId(a.referenceAttemptId ?? "");
       setText(a.text);
       setLinks(a.links);
       setAssistance(a.assistance);
@@ -135,6 +139,19 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
             graphFingerprint: u.searchParams.get("v") ?? "",
           };
         }
+      }
+      const subjectId = params.get("offlineSubject"),
+        enrollmentId = params.get("offlineEnrollment"),
+        taskId = params.get("offlineSession");
+      if (!raw && subjectId && enrollmentId && taskId) {
+        setCourseEntry(true);
+        task.current = {
+          subjectId,
+          enrollmentId,
+          taskId,
+          graphFingerprint: "",
+          offline: true,
+        };
       }
     } catch {
       /* Invalid task links never become a writable context. */
@@ -203,10 +220,19 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
   }
   async function prepare() {
     if (!task.current || !goal) return;
-    const q = new URLSearchParams({ ...task.current, goalId: goal });
-    q.delete("graphFingerprint");
+    const { subjectId, enrollmentId, taskId } = task.current;
+    const q = new URLSearchParams({
+      subjectId,
+      enrollmentId,
+      taskId,
+      goalId: goal,
+    });
     const s = await readJson("/api/personal/attempt-context?" + q);
-    if (s.graphFingerprint !== task.current.graphFingerprint)
+    if (
+      task.current.offline
+        ? !s.offlineFingerprint
+        : s.graphFingerprint !== task.current.graphFingerprint
+    )
       throw Error("任务条件已变化，请回课程刷新任务入口");
     setSnapshot(s);
   }
@@ -215,7 +241,11 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     const ack = await mutate(null, {
       action: "create",
       requestId: crypto.randomUUID(),
-      ...task.current,
+      subjectId: task.current.subjectId,
+      enrollmentId: task.current.enrollmentId,
+      taskId: task.current.taskId,
+      graphFingerprint:
+        snapshot.offlineFingerprint ?? snapshot.graphFingerprint,
       goalId: goal,
     });
     await open(ack.attemptId);
@@ -452,6 +482,130 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       )}
       {attempt && (
         <section aria-label="尝试原始成果">
+          {attempt.mode === "offline_cohort" && <p>线下课次成果</p>}
+          {attempt.conditionsChanged && attempt.state === "submitted" && (
+            <p>当前条件或访问已变化。此处保留原件与历史反馈。</p>
+          )}
+          {attempt.held && (
+            <section aria-label="内容更新与迁移">
+              <p>本次尝试已暂停提交。已保存原文仍可查看。</p>
+              {attempt.migrationTarget && attempt.migrationFingerprint && (
+                <>
+                  <p>
+                    确认后将已保存的文本、链接和辅助声明复制到新草稿。附件保留在旧尝试，可按需重新上传。
+                  </p>
+                  <p>新任务：{attempt.migrationTarget.instructions}</p>
+                  <p>成果要求：{attempt.migrationTarget.requirements}</p>
+                  <p>评价标准：{attempt.migrationTarget.rubric}</p>
+                  <p>任务判定条件：{attempt.migrationTarget.task.criterion}</p>
+                  <p>允许辅助：{attempt.migrationTarget.allowedAssistance}</p>
+                  {attempt.migrationRule && (
+                    <p>
+                      新确定规则：文本至少 {attempt.migrationRule.textMinChars}{" "}
+                      个字符。 必含项{" "}
+                      {attempt.migrationRule.textIncludes.join("、") || "无"}。
+                      附件后缀{" "}
+                      {attempt.migrationRule.fileExtensions.join("、") || "无"}
+                      。
+                      {attempt.migrationRule.aiAllowed
+                        ? "允许申报的 AI 辅助"
+                        : "不允许 AI 辅助"}
+                      。 来源 {attempt.migrationRule.sourceKinds.join("、")}。
+                    </p>
+                  )}
+                  <button
+                    disabled={busy || dirty || retryable}
+                    onClick={() =>
+                      void act(async () => {
+                        if (!window.confirm("确认按当前条件创建新草稿？"))
+                          return;
+                        const ack = await mutate(attempt.id, {
+                          action: "migrate",
+                          requestId: crypto.randomUUID(),
+                          expectedRevision: attempt.revision,
+                          targetFingerprint: attempt.migrationFingerprint,
+                          confirm: "MIGRATE_OWN_DRAFT",
+                        });
+                        await open(ack.attemptId);
+                        history.replaceState(
+                          null,
+                          "",
+                          "/workspace/attempts?attemptId=" + ack.attemptId,
+                        );
+                        setList((await readJson(endpoint(null))).attempts);
+                        setNotice("新草稿已创建，请按新条件核对后提交。");
+                      })
+                    }
+                  >
+                    确认迁移到新草稿
+                  </button>
+                </>
+              )}
+            </section>
+          )}
+          {attempt.migratedFrom && (
+            <p>
+              <a href={"/workspace/attempts?attemptId=" + attempt.migratedFrom}>
+                查看迁移前原稿
+              </a>
+            </p>
+          )}
+          {attempt.referenceAttemptId && (
+            <p>
+              <a
+                href={
+                  "/workspace/attempts?attemptId=" + attempt.referenceAttemptId
+                }
+              >
+                查看引用的本人原件
+              </a>
+            </p>
+          )}
+          {attempt.canWrite && (
+            <section aria-label="引用其他模式成果">
+              <label>
+                本人已提交原件
+                <select
+                  value={referenceId}
+                  onChange={(e) => setReferenceId(e.target.value)}
+                >
+                  <option value="">选择原件</option>
+                  {list
+                    .filter(
+                      (item) =>
+                        item.state === "submitted" &&
+                        item.mode !== attempt.mode,
+                    )
+                    .map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.taskId ?? "个人实践"} · {item.createdAt}
+                      </option>
+                    ))}
+                </select>
+              </label>
+              <p>引用只记录来源。本次仍需提交自己的原件并按本次条件判定。</p>
+              <button
+                disabled={busy || dirty || retryable}
+                onClick={() =>
+                  void act(async () => {
+                    const ack = await mutate(attempt.id, {
+                      action: "reference",
+                      requestId: crypto.randomUUID(),
+                      expectedRevision: attempt.revision,
+                      sourceAttemptId: referenceId || null,
+                      confirm: "REFERENCE_OWN_EVIDENCE",
+                    });
+                    await open(ack.attemptId);
+                    setNotice(
+                      referenceId ? "已记录原件引用。" : "已移除原件引用。",
+                    );
+                  })
+                }
+              >
+                确认引用
+              </button>
+            </section>
+          )}
           <AttemptFeedback
             key={attempt.id}
             attemptId={attempt.id}

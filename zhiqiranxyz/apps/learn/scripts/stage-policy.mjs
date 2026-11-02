@@ -1072,6 +1072,36 @@ suites.F["L2-F02"] = {
   publicConsumer: false,
   timeoutMs: 600000,
 };
+const attemptTransitionsSuite = {
+  files: ["tests/attempt-transitions.test.ts"],
+  assertions: [
+    "L20303-ORDINARY",
+    "L20303-MIGRATE",
+    "L20303-STALE",
+    "L20303-LATE",
+    "L20303-OFFLINE",
+    "L20303-REFERENCE",
+    "L20303-FORWARD",
+    "L20303-HISTORY",
+  ],
+  releaseScope:
+    "L2-attempt-transitions-historical-feedback-offline-evidence-controlled",
+  publicConsumer: false,
+  timeoutMs: 600000,
+};
+suites.F["L2-F03-03"] = attemptTransitionsSuite;
+const attemptSuites = [
+  suites.F["L2-F03-01"],
+  suites.F["L2-F03-02"],
+  attemptTransitionsSuite,
+];
+suites.F["L2-F03"] = {
+  ...attemptTransitionsSuite,
+  files: [...new Set(attemptSuites.flatMap((suite) => suite.files))],
+  assertions: attemptSuites.flatMap((suite) => suite.assertions),
+  releaseScope:
+    "L2-full-immutable-attempts-reviews-transitions-offline-evidence-controlled",
+};
 export function selectSuite(stage, task, registry = suites) {
   if (!["F", "I", "P", "RELEASE"].includes(stage))
     throw new Error("UNKNOWN_STAGE");

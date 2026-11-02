@@ -46,6 +46,8 @@ try {
     stage === "RELEASE" ? `${options["--phase"]}-RELEASE` : options["--task"];
   if (stage === "RELEASE" ? !!options["--task"] : !!options["--phase"])
     throw new Error("MIXED_TASK_SELECTOR");
+  const transitionTasks = ["L2-F03-03", "L2-F03"];
+  const isTransition = transitionTasks.includes(task);
   if (
     !(
       stage === "RELEASE"
@@ -112,6 +114,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      ...transitionTasks,
       "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
@@ -152,6 +155,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      ...transitionTasks,
       "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
@@ -190,6 +194,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      ...transitionTasks,
       "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
@@ -226,6 +231,7 @@ try {
     [
       "L2-F02-01",
       "L2-F02-02",
+      ...transitionTasks,
       "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
@@ -266,9 +272,14 @@ try {
   }
   let continuationPredecessor;
   if (
-    ["L2-F02-02", "L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(
-      task,
-    )
+    [
+      ...transitionTasks,
+      "L2-F02-02",
+      "L2-F03-02",
+      "L2-F03-01",
+      "L2-F02-03",
+      "L2-F02",
+    ].includes(task)
   ) {
     const bytes = readFileSync(
         path.resolve(
@@ -297,7 +308,15 @@ try {
     };
   }
   let recoveryPredecessor;
-  if (["L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
+  if (
+    [
+      ...transitionTasks,
+      "L2-F03-02",
+      "L2-F03-01",
+      "L2-F02-03",
+      "L2-F02",
+    ].includes(task)
+  ) {
     const bytes = readFileSync(
         path.resolve(
           app,
@@ -325,7 +344,7 @@ try {
     };
   }
   let attemptPredecessor;
-  if (["L2-F03-01", "L2-F03-02"].includes(task)) {
+  if ([...transitionTasks, "L2-F03-01", "L2-F03-02"].includes(task)) {
     const folder = path.resolve(
         app,
         "../../docs/execution/learn/L2-F02-03/attempt-01/full-f02",
@@ -359,7 +378,7 @@ try {
     };
   }
   let decisionPredecessor;
-  if (task === "L2-F03-02") {
+  if (isTransition || task === "L2-F03-02") {
     const bytes = readFileSync(
         path.resolve(
           app,
@@ -383,6 +402,31 @@ try {
       task: prior.task,
       sha: prior.sha,
       sha256: digest(bytes),
+      verificationId: prior.verificationId,
+    };
+  }
+  let transitionPredecessor;
+  if (isTransition) {
+    const bytes = readFileSync(
+      "../../docs/execution/learn/L2-F03-02/attempt-01/receipt.json",
+    );
+    const prior = JSON.parse(bytes);
+    const sha256 = digest(bytes);
+    if (
+      sha256 !==
+        "2c949f6cc56188b49365c03d26fe1723989a0de1d3dbad70c45aaa968cd2a06b" ||
+      prior.task !== "L2-F03-02" ||
+      prior.result !== "PASS_F_CONTROLLED" ||
+      !prior.sourceBound ||
+      prior.packageComplete !== false ||
+      spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha])
+        .status !== 0
+    )
+      throw Error("MISSING_SOURCE_BOUND_F0302_PREDECESSOR");
+    transitionPredecessor = {
+      task: prior.task,
+      sha: prior.sha,
+      sha256,
       verificationId: prior.verificationId,
     };
   }
@@ -465,6 +509,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      ...transitionTasks,
       "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
@@ -472,6 +517,8 @@ try {
     ].includes(task)
   ) {
     receipt.predecessor = l2Prerequisite;
+    if (transitionPredecessor)
+      receipt.transitionPredecessor = transitionPredecessor;
     if (decisionPredecessor) receipt.decisionPredecessor = decisionPredecessor;
     if (attemptPredecessor) receipt.attemptPredecessor = attemptPredecessor;
     if (entitlementPredecessor)
@@ -481,9 +528,10 @@ try {
     if (continuationPredecessor)
       receipt.continuationPredecessor = continuationPredecessor;
     if (recoveryPredecessor) receipt.recoveryPredecessor = recoveryPredecessor;
-    receipt.packageComplete = ["L2-F01", "L2-F02"].includes(task);
-    receipt.nextTask =
-      task === "L2-F03-02"
+    receipt.packageComplete = ["L2-F01", "L2-F02", "L2-F03"].includes(task);
+    receipt.nextTask = isTransition
+      ? "L2-F04-01"
+      : task === "L2-F03-02"
         ? "L2-F03-03"
         : task === "L2-F03-01"
           ? "L2-F03-02"
@@ -500,6 +548,7 @@ try {
                         "L2-F01",
                         "L2-F02-01",
                         "L2-F02-02",
+                        ...transitionTasks,
                         "L2-F03-02",
                         "L2-F03-01",
                         "L2-F02-03",
@@ -647,6 +696,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          ...transitionTasks,
           "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
@@ -656,8 +706,14 @@ try {
         const report = JSON.parse(
             readFileSync(path.join(output, "vitest.json")),
           ),
-          required =
-            task === "L2-F03-02"
+          required = isTransition
+            ? (task === "L2-F03" ? ["01", "02", "03"] : ["03"]).flatMap(
+                (part) =>
+                  JSON.parse(
+                    readFileSync("acceptance/l203" + part + "-tests.json"),
+                  ),
+              )
+            : task === "L2-F03-02"
               ? JSON.parse(readFileSync("acceptance/l20302-tests.json"))
               : task === "L2-F03-01"
                 ? JSON.parse(readFileSync("acceptance/l20301-tests.json"))
@@ -709,6 +765,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          ...transitionTasks,
           "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
@@ -747,6 +804,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          ...transitionTasks,
           "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
@@ -783,6 +841,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          ...transitionTasks,
           "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
@@ -817,6 +876,7 @@ try {
         [
           "L2-F02-01",
           "L2-F02-02",
+          ...transitionTasks,
           "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
@@ -848,9 +908,14 @@ try {
         );
       }
       if (
-        ["L2-F02-02", "L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(
-          task,
-        )
+        [
+          ...transitionTasks,
+          "L2-F02-02",
+          "L2-F03-02",
+          "L2-F03-01",
+          "L2-F02-03",
+          "L2-F02",
+        ].includes(task)
       ) {
         run("account-continuation-browser", "scripts/run.mjs", [
           "test:continuation",
@@ -878,7 +943,15 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
-      if (["L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
+      if (
+        [
+          ...transitionTasks,
+          "L2-F03-02",
+          "L2-F03-01",
+          "L2-F02-03",
+          "L2-F02",
+        ].includes(task)
+      ) {
         run("continuation-recovery-browser", "scripts/run.mjs", [
           "test:continuation:recovery",
         ]);
@@ -907,16 +980,21 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
-      if (["L2-F03-01", "L2-F03-02"].includes(task)) {
-        run("attempts-browser", "scripts/run.mjs", ["test:attempts"]);
+      if ([...transitionTasks, "L2-F03-01", "L2-F03-02"].includes(task)) {
+        run("attempts-browser", "scripts/run.mjs", [
+          isTransition ? "test:attempt-transitions" : "test:attempts",
+        ]);
         const location = JSON.parse(
             readFileSync(".artifacts/attempts-browser-latest.json"),
           ),
           proof = JSON.parse(readFileSync(location.receipt));
         if (
-          proof.result !== "PASS_L20301_ATTEMPTS_BROWSER" ||
+          proof.result !==
+            (isTransition
+              ? "PASS_L20303_TRANSITIONS_BROWSER"
+              : "PASS_L20301_ATTEMPTS_BROWSER") ||
           proof.verificationId !== receipt.verificationId ||
-          proof.checks.length !== 7 ||
+          proof.checks.length !== (isTransition ? 11 : 7) ||
           proof.modelCalls ||
           proof.realCloudCalls ||
           proof.externalRequests ||
@@ -932,7 +1010,7 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
-      if (task === "L2-F03-02") {
+      if (isTransition || task === "L2-F03-02") {
         run("reviews-browser", "scripts/run.mjs", ["test:reviews"]);
         const location = JSON.parse(
             readFileSync(".artifacts/reviews-browser-latest.json"),
@@ -969,6 +1047,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          ...transitionTasks,
           "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
@@ -996,6 +1075,23 @@ try {
         );
         writeFileSync(
           ".artifacts/l2-f01-candidate.json",
+          JSON.stringify(candidate, null, 2) + "\n",
+        );
+      }
+      if (task === "L2-F03") {
+        const candidate = {
+          task,
+          sha,
+          verificationId: receipt.verificationId,
+          sourceDigest: receipt.sourceDigest,
+          sourceBound: receipt.sourceBound,
+          result: "PASS_F_CONTROLLED",
+          packageComplete: true,
+          gate: "NOT_RUN",
+          scope: receipt.releaseScope,
+        };
+        writeFileSync(
+          path.join(output, "f03-candidate.json"),
           JSON.stringify(candidate, null, 2) + "\n",
         );
       }

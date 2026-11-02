@@ -668,6 +668,15 @@ it("L20302-IDEMPOTENT-MIGRATION reapplying SQL024 keeps pending deadlines frozen
       "utf8",
     ),
   );
+  await f.pg.exec(
+    await readFile(
+      new URL(
+        "../db/initialization/025-attempt-transitions.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
   expect(await api.reviews.status(person(), id)).toEqual(before);
   await f.pg.close();
   f = await fixture(path.join(dir, "db"), false);

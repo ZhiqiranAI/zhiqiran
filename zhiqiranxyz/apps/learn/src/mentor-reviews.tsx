@@ -110,6 +110,9 @@ export function MentorReviews({
             {evidence.assistance.elapsedMinutes ?? "未知"}分钟；来源
             {evidence.assistance.sourceKind}
           </p>
+          {evidence.historicalOnly && (
+            <p>条件已更新。本次反馈只写入该原提交的历史。</p>
+          )}
           <p>固定原件校验：{evidence.evidenceDigest}</p>
           <fieldset disabled={!enabled}>
             <legend>本次判断实际依据（仅限这份提交）</legend>

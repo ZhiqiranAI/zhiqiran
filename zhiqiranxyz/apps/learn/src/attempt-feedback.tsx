@@ -176,9 +176,11 @@ export function AttemptFeedback({
             <p>{f.publicFeedback}</p>
             <p>依据与纠正理由：{f.reason}</p>
             <p>
-              {f.valid
-                ? "保留的有效记录"
-                : "原结论已失效，保留历史；不计当前达标"}{" "}
+              {f.historicalOnly
+                ? "迟到反馈，仅关联原提交"
+                : f.valid
+                  ? "保留的有效记录"
+                  : "原结论已失效，保留历史；不计当前达标"}{" "}
               · {f.createdAt}
             </p>
             {f.supersedesId && <p>追加纠正，前记录：{f.supersedesId}</p>}

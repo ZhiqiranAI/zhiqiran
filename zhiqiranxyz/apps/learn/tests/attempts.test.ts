@@ -739,7 +739,7 @@ it("L20301-RUNNER only this F03 subtask is executable with exact full F02 predec
         .href
     );
   expect(m.selectSuite("F", "L2-F03-01").assertions).toContain("L20301-BUDGET");
-  for (const task of ["L2-F03-03", "L2-F03"])
+  for (const task of ["L2-F04-01", "L2-F05"])
     expect(() => m.selectSuite("F", task)).toThrow();
   expect(require.resolve("@electric-sql/pglite")).toBeTruthy();
   const runner = await readFile(

@@ -11,6 +11,7 @@ if (
   process.env.LEARN_LOCAL_FIXTURE !== "1"
 )
   throw Error("ATTEMPTS_BROWSER_ONLY");
+const transitions = process.argv.includes("--transitions");
 const id = process.env.LEARN_VERIFICATION_ID ?? randomUUID(),
   out = path.resolve(".artifacts/attempts-browser", id),
   origin = "http://127.0.0.1:3020";
@@ -81,6 +82,7 @@ async function start() {
       LEARN_FIXTURE_DIRECTORY: path.join(out, "db"),
       LEARN_STUDY_REHEARSAL: "1",
       LEARN_ATTEMPTS_REHEARSAL: "1",
+      LEARN_ATTEMPT_TRANSITIONS: transitions ? "1" : "0",
       LEARN_STUDY_FOLDER: out,
       NODE_OPTIONS:
         process.env.NODE_OPTIONS +
@@ -432,6 +434,145 @@ try {
   checks.push(
     "real UI displays an actual deterministic rule failure and a pending mentor submission; observer proves no passing result mentor confirmation or legacy outcome was fabricated",
   );
+  if (transitions) {
+    const draftId = await create("study.rule");
+    await draft("核对完成，实质更新前的原文");
+    const rule = graph.tasks.find((item) => item.id === "study.rule");
+    async function publishGraph() {
+      await admin.goto(origin + "/manage/courses/study/prerequisites");
+      await admin.getByLabel("前置图（JSON）").fill(JSON.stringify(graph));
+      await admin.getByText("校验并发布前置图", { exact: true }).click();
+      await expect(admin.getByText(/个人前置图已发布/)).toBeVisible();
+    }
+    rule.title = "更新展示标题";
+    await publishGraph();
+    await a.reload();
+    await expect(
+      a.getByRole("heading", { name: "本人草稿", exact: true }),
+    ).toBeVisible();
+    await expect(
+      a.getByRole("button", { name: "确认迁移到新草稿" }),
+    ).toHaveCount(0);
+    await expect(a.getByLabel("原始成果文本")).toHaveValue(
+      "核对完成，实质更新前的原文",
+    );
+    checks.push(
+      "display-only republish preserves the actual saved draft and its original conditions",
+    );
+
+    rule.criterion = "新版本必须核对边界和输出";
+    graph.tasks.find((item) => item.id === "study.mentor").criterion =
+      "新导师标准";
+    await publishGraph();
+    await a.reload();
+    await expect(a.getByText(/本次尝试已暂停提交/)).toBeVisible();
+    await expect(
+      a.getByText(/任务判定条件：新版本必须核对边界和输出/),
+    ).toBeVisible();
+    await a.getByRole("button", { name: "确认迁移到新草稿" }).click();
+    await expect(a.getByText(/新草稿已创建/)).toBeVisible();
+    const migrated = new URL(a.url()).searchParams.get("attemptId");
+    assert(migrated && migrated !== draftId);
+    await expect(a.getByLabel("原始成果文本")).toHaveValue(
+      "核对完成，实质更新前的原文",
+    );
+    await expect(
+      a.getByRole("link", { name: "查看迁移前原稿" }),
+    ).toHaveAttribute("href", "/workspace/attempts?attemptId=" + draftId);
+    const newDraft = (await api(a, "/api/personal/attempts/" + migrated)).data
+      .data;
+    assert.equal(newDraft.decision, "not_submitted");
+    assert.deepEqual(newDraft.review.feedback, []);
+    checks.push(
+      "material criteria update holds the old draft; explicit browser confirmation creates a clean linked draft",
+    );
+
+    const mentor = await login("fixture-reviewer", "/mentor/reviews");
+    await mentor.getByRole("button", { name: /study.mentor/ }).click();
+    await expect(
+      mentor.getByText(/本次反馈只写入该原提交的历史/),
+    ).toBeVisible();
+    await mentor.getByLabel("本次结论").selectOption("mentor_confirmed");
+    await mentor.getByLabel("引用已提交原始文本").check();
+    await mentor.getByLabel("向本人公开的反馈").fill("迟到反馈仍对应旧原件");
+    await mentor.getByLabel("判断或纠正理由").fill("核对原件所冻结的旧标准");
+    await mentor
+      .getByLabel("已核对所选原件及固定标准，确认追加人工结论")
+      .check();
+    await mentor.getByRole("button", { name: "确认并追加人工结论" }).click();
+    await expect(
+      mentor.getByText("人工结论已追加；原反馈和原件保留。"),
+    ).toBeVisible();
+    const oldMentor = ledger.attempts.find(
+      (item) => item.task_id === "study.mentor",
+    ).id;
+    await a.goto(origin + "/workspace/attempts?attemptId=" + oldMentor);
+    await expect(a.getByText(/迟到反馈，仅关联原提交/)).toBeVisible();
+    checks.push(
+      "assigned mentor writes late feedback to the old immutable submission without a current prerequisite receipt",
+    );
+
+    await a.goto(
+      origin +
+        "/learn/classes/study-class/sessions/study-session?enrollmentId=study-offline-u1",
+    );
+    await a.getByRole("link", { name: "开始本人课次尝试" }).click();
+    await expect(
+      a.getByRole("button", { name: "核对当前任务条件" }),
+    ).toBeVisible();
+    await a
+      .getByLabel("关联本人目标")
+      .selectOption(independent.data.data.goalId);
+    await a.getByRole("button", { name: "核对当前任务条件" }).click();
+    await expect(a.getByLabel("尝试条件快照")).toContainText("独立个人实践");
+    await a.getByRole("button", { name: "确认并创建本人尝试" }).click();
+    await expect(a.getByText("线下课次成果", { exact: true })).toBeVisible();
+    const offlineId = new URL(a.url()).searchParams.get("attemptId");
+    await a.getByLabel("本人已提交原件").selectOption(attemptId);
+    await a.getByRole("button", { name: "确认引用" }).click();
+    await expect(
+      a.getByRole("link", { name: "查看引用的本人原件" }),
+    ).toBeVisible();
+    await expect(a.getByLabel("原始成果文本")).toHaveValue("");
+    await draft("线下课次本人新原件");
+    await a
+      .getByLabel("已核对原始成果、实际帮助、用时和来源，确认提交当前保存版本")
+      .check();
+    await a.getByRole("button", { name: "提交当前原始成果" }).click();
+    await expect(
+      a.getByRole("heading", { name: "不可改写的已提交成果", exact: true }),
+    ).toBeVisible();
+    const final = await control("ledger");
+    assert.equal(final.attempts.length, 7);
+    assert.equal(final.receipts.length, 2);
+    assert.deepEqual(final.historical, [
+      { attempt_id: oldMentor, result: "mentor_confirmed", receipt_id: null },
+    ]);
+    assert(
+      final.attempts.some(
+        (item) =>
+          item.id === offlineId &&
+          item.state === "submitted" &&
+          item.enrollment_id === "study-offline-u1" &&
+          item.evidence_reference === attemptId,
+      ),
+    );
+    assert(
+      final.attempts.some(
+        (item) =>
+          item.id === migrated &&
+          item.migrated_from === draftId &&
+          item.state === "draft",
+      ),
+    );
+    writeFileSync(
+      path.join(out, "transitions-ledger.json"),
+      JSON.stringify(final, null, 2) + "\n",
+    );
+    checks.push(
+      "actual class session entry submits through the same pipeline; cross-mode reference carries no text or passing result",
+    );
+  }
   await a.goto(origin + "/workspace/attempts?attemptId=" + attemptId);
   await expect(a.getByLabel("原始成果文本")).toBeVisible();
   await a.screenshot({
@@ -461,7 +602,9 @@ try {
   checks.push(
     "desktop and390 layouts pass; revoked material snapshot is masked while original evidence remains owned; invalid session clears the view with zero external model or cloud calls",
   );
-  result = "PASS_L20301_ATTEMPTS_BROWSER";
+  result = transitions
+    ? "PASS_L20303_TRANSITIONS_BROWSER"
+    : "PASS_L20301_ATTEMPTS_BROWSER";
 } finally {
   if (result === "FAIL")
     for (let i = 0; i < pages.length; i++) {
@@ -485,7 +628,7 @@ try {
   }
   writeFileSync(path.join(out, "server.log"), logs);
   const proof = {
-    task: "L2-F03-01",
+    task: transitions ? "L2-F03-03" : "L2-F03-01",
     result,
     verificationId: id,
     checks,
@@ -494,8 +637,9 @@ try {
     realCloudCalls: 0,
     modelCalls: 0,
     gate: "NOT_RUN",
-    producerScope:
-      "Actual local personal attempt UI/API and immutable submission with persisted rule check; assigned human queue is separately covered by F03-02",
+    producerScope: transitions
+      ? "Actual draft transition, historical mentor feedback and offline submission"
+      : "Actual local personal attempt UI/API and immutable submission with persisted rule check; assigned human queue is separately covered by F03-02",
   };
   writeFileSync(
     path.join(out, "receipt.json"),

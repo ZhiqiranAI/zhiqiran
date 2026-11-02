@@ -483,7 +483,7 @@ it("L20102-RUNNER media subtask and completed F01 stay source-bound; account pro
   expect(policy.selectSuite("F", "L2-F01-02").assertions).toContain(
     "L20102-FORMS",
   );
-  for (const task of ["L2-F03-03"])
+  for (const task of ["L2-F04-01"])
     expect(() => policy.selectSuite("F", task)).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => policy.selectSuite(stage, "L2-F01-02")).toThrow();

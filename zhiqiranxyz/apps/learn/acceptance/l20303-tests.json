@@ -1,0 +1,10 @@
+[
+  "L20303-ORDINARY a display-only graph revision keeps the frozen draft and evaluates its actual evidence",
+  "L20303-MIGRATE changed criteria hold the old draft and confirmed migration creates one clean successor",
+  "L20303-STALE migration rejects an older preview and a stale saved draft without changing either attempt",
+  "L20303-LATE assigned mentor feedback stays historical on its old submission and creates no new receipt",
+  "L20303-OFFLINE an enrolled class member submits via the shared immutable pipeline without an online outcome",
+  "L20303-REFERENCE a cross-mode reference carries identity only and the destination still needs its own submission",
+  "L20303-FORWARD reapplying SQL025 preserves existing submitted originals and migration lineage",
+  "L20303-HISTORY a changed rule preserves the completed result as history and invalidates its use under new criteria"
+]
