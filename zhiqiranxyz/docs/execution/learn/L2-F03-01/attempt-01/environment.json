@@ -1,0 +1,22 @@
+{
+  "node": "v24.22.1",
+  "adapterMode": "fixture",
+  "credentialSourcesLoaded": false,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "externalBrowserRequests": 0,
+  "dependencyChanges": false,
+  "cachedSDKLinks": {
+    "credentials": "2.4.5",
+    "aliOss": "6.23.0",
+    "types": "6.23.3",
+    "networkInstall": false
+  },
+  "nativePostgres": "NOT_RUN",
+  "cleanInstall": "NOT_RUN",
+  "targetContainer": "NOT_RUN",
+  "realSSO": "NOT_RUN",
+  "independentQA": "NOT_RUN",
+  "unsavedInputRecovery": "No guarantee across focus/background changes,page close or device loss; only acknowledged server originals persist",
+  "fileInspection": "Bounded type/signature/DOCX checks; no malware scan,source execution,rendering or link fetch"
+}

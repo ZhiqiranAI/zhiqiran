@@ -1,0 +1,211 @@
+{
+  "result": "PASS_STATIC_CLIENT_BOUNDARY_ONLY",
+  "sha": "0ddcd956c0a281d703c1de67be9db92b394f3d76",
+  "verificationId": "21068fc8-35cf-4f03-bbf3-35fd85345efa",
+  "markers": [
+    "learn_attempt_command",
+    "learn_attempt_files",
+    "learn_attempt_file",
+    "learn_attempts",
+    "LEARN_DATABASE_URL",
+    "__learnFixtureDriver",
+    "PGlite"
+  ],
+  "files": [
+    {
+      "file": ".output/public/assets/auth.frontchannel-logout-DHDlCsZc.js",
+      "sha256": "84927c03a67138533d71d6ceb160f1a6f18d95fe79058d9e44d4a06cc40dd3c6",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/classroom-_4C0fARQ.js",
+      "sha256": "e3f374c4225559d31b8fd2e885d2b95ac242730c04f94407daa384814460baf7",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/continuation-recovery-YC_OU3s1.js",
+      "sha256": "c6375494343f9d425aa8b29ee9b2f4b6c032046cd055e8618257e960fb9fdf07",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/course-access-boundary-CM_nIqHH.js",
+      "sha256": "e6696373eb98daaeef4633973f6861f45554dd218b4434cc29404a63597faabf",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/course-reader-BtotYeic.js",
+      "sha256": "62cbef9bdced04e31d1485a26e058d4ef4ad6d0e6c21f93826c6858ef8716b25",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/download-panel-C6wKHgQV.js",
+      "sha256": "afad136c604b9d10de8cb69ab0ff85472746c8ad344991898d5687d97c43782a",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/experience-FrUJAW7S.js",
+      "sha256": "feeb6fd2834884837b21ed3b7b3e80b40418fbbbbffcde48a35936a304441882",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/index-BnIXQqfO.js",
+      "sha256": "bdd49fc34d74daf7206168d170db8433d1c4bb635b5e042df6dcec8c7c77eb53",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/invitations._token-C3LIchCK.js",
+      "sha256": "c69bfef3bb1fd524f672f8a1e39c4b598fbaf44729d8c5797e7062a5490be890",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/jsx-runtime-DGeXAQPT.js",
+      "sha256": "c2d44aaf9f8fb72cd9cdab2793140bcf8ca534918e10ead6e78d59535cc9ab36",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/learn.classes._classId.sessions._sessionId-Bo8Mw68M.js",
+      "sha256": "060ec1d65bb8d8e245772645829d087db5a519b43a1f222cf1e6f6a85cae228c",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/learn.courses._subjectId-4j-uIgh2.js",
+      "sha256": "f5a2b2908062c85978ae546355ecfe11c20790f183d3ddaa8470ac73590c2729",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.classes-CYPOsjCw.js",
+      "sha256": "d67f788df8e1329aa8f55dcd8c2278834d9f3b5b70cc88d3de628645228ac010",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.courses-CWcPpUG0.js",
+      "sha256": "d7b71de6e72134f821a6875a05e5ad8f737caa06704b6266bdccf9dd582cec52",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.courses_._subjectId.continuation-CFttSpzd.js",
+      "sha256": "642d037fca7938d61bdfdbbc9e3987a0de14f5914f3c82f8ea47eba6a78b5b5c",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.courses_._subjectId.file-reviews-BuSs1mPK.js",
+      "sha256": "15a2634f87984d7bd81cbad4bc534de2f2add2d6543a5b2e8fafdc01328a634d",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.courses_._subjectId.prerequisites-BWC4Scxg.js",
+      "sha256": "04982c574048cd774ce7bb64cdaa44309b315b289343ed5c11e6b71ae089dbe3",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.courses_._subjectId.study-BWHRTox7.js",
+      "sha256": "fbbdc9936d89928357819787e3dbb08c65c363b12628cd115e5455e778fa76af",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.enrollments-CpjkKUc2.js",
+      "sha256": "0a686d943c29020c386b427c5c2e90910e9c5489d325d77f82513b593d267425",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/manage.operations-DV_2dbWb.js",
+      "sha256": "d902fb86c1883126b480c88cbee44bc569e2c294354cfde9a24b33fdd3cb7d20",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/operations-panel-BkjO6N0j.js",
+      "sha256": "3b0b5e7cdcdcf47e6e4f8c9075aee6c6da616ff681cd8232a4f77f0467f7a5da",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/people-manager-CyIuXhGZ.js",
+      "sha256": "595ebd88060200e46c407535bef21535b896e1cd5528d86c0db55e5646c59a5f",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/present.classes._classId.sessions._sessionId-vlgzupD-.js",
+      "sha256": "c0277a4fe39610b4eabf4fae27020a04625e9b5d9284b2af1305f535109271a5",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/presentation-CRD_iMGk.js",
+      "sha256": "07df2eab041c82cb3904a6e1c1fc3cc5d93ac85e5ee363238de66ab1cebb24a7",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/react-3W8R1pOO.js",
+      "sha256": "3cd67301be8247e232eab8710072fcdceea47765fbb9a13609932c596b6d5350",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/routes-DxRw4XQO.js",
+      "sha256": "c812464b58c8a383199aa10da05b2e18e4971c8b082a0570141bafcc8c88dd5e",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/safe-markdown-DzI_drRp.js",
+      "sha256": "dabb1168a783c9d93e33ff3246e9ff63bb50b94230e0a33d4091ff4517cf3099",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/schemas-CXUJGNVL.js",
+      "sha256": "5cb41e11a0ca611ef651425d12ba4207fac9f440b780f4d5e8b2f7b0777b1c74",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/self-courses-BGsmwyOT.js",
+      "sha256": "d449876769a138aa57c948789062c7fa77b8646e0ca2f9c8cb8a2df63f2a2a93",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/teach.classes._classId-0vof0gw-.js",
+      "sha256": "c9806d51dcbe9d283b6388dbfea1502ce814f506b2cb6ce0e8f6ac759ff2fdcb",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/teach.classes._classId_.sessions._sessionId.presenter-FIWbk0oX.js",
+      "sha256": "1ebd81be048df6c26aaf2ec701a79c09bb83f99d78b0b92d9c45178a068b150a",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/teach.courses._subjectId-Bo3SMF-q.js",
+      "sha256": "6d3ae0126520073792903a10600a7c47bbe94cddfc50e26f3104d050c8d60f42",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace-CfXFsOaF.js",
+      "sha256": "ed35c23ef6d92013eef03013aa7e686b880f5675ad33950d957f23fb08221d25",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace_.account-CQf7MarV.js",
+      "sha256": "7f4a59b7516984acb100dcdbcea76db8e951975798d0e16ffe54545904778527",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace_.attempts-DgL34yIK.js",
+      "sha256": "0c7bb94a5bb6e8eb1a76b345a8b6805ca37b6fbf82319925feb3fc4de31b126c",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace_.classes-CYU7RVO4.js",
+      "sha256": "78edcb5833a9a68995964087ce0de0d2b5ce88887fed9b2cde94f55c0f5e3b52",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace_.courses-0IB846Qh.js",
+      "sha256": "85a5c86463ba48feb968a7bb80c8ff745b99f7462ea71554cb1a4887acc3aade",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace_.goals-JnVeM4A6.js",
+      "sha256": "d9918e1d1b1ecd53a4955f032ee4e5755f7eca9660cd1752422aca734dc89ba6",
+      "forbiddenMatches": []
+    },
+    {
+      "file": ".output/public/assets/workspace_.teaching-CaE6j5Lz.js",
+      "sha256": "96e40cc83f67998d352f53fe610e5a53b90b4faa82a1fe954da082f426c82414",
+      "forbiddenMatches": []
+    }
+  ]
+}

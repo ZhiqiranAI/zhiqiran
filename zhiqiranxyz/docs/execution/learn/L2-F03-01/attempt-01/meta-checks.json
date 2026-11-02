@@ -1,0 +1,8 @@
+{
+  "result": "PASS_TASK_EVIDENCE_ONLY",
+  "checks": 3612,
+  "sha": "0ddcd956c0a281d703c1de67be9db92b394f3d76",
+  "verificationId": "21068fc8-35cf-4f03-bbf3-35fd85345efa",
+  "manifestSha256": "03482d8cffc37b45239d81e44338dbda1fa6380e7c7663e7294a4c35a934b2f1",
+  "scope": "Receipt,case IDs,hashes,source/observer bindings,scope and preserved-input checks; not independent functional tests or a new Gate"
+}

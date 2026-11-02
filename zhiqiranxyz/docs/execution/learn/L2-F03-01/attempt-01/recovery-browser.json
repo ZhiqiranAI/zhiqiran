@@ -1,0 +1,20 @@
+{
+  "task": "L2-F02-03",
+  "result": "PASS_L20203_CONTINUATION_RECOVERY_BROWSER",
+  "verificationId": "21068fc8-35cf-4f03-bbf3-35fd85345efa",
+  "checks": [
+    "two independent current-owner clients interleave stale edits; loser keeps exact input and explicitly refreshes revision before saving; both converge to revision2 without last-writer-wins",
+    "pause atomically checkpoints revision3 and generation1, stops real playing video and freezes another client; explicit resume generation2 rejects old-device generation0 even with latest lesson revision",
+    "real POST commits then response is deliberately lost; same-tab reload restores frozen original request only after authorized read, read-only lookup confirms success with no second POST",
+    "transport lost before dispatch survives tab reload, not-found remains unknown without claiming zero execution, explicit retry uses byte-identical UUID/body and creates exactly one new revision",
+    "other owner cannot query state or known acknowledgement using A enrollment; second same-owner context explicitly adopts latest record and converges to recovered revision5",
+    "actual server and PGlite close reopen preserve paused generation3 exact draft revision6 and request history; fresh authenticated client resumes generation4 without changing original record, task result or pending completion",
+    "desktop and390 layout, explicit tab-only recovery lifecycle and invalid-session clearing pass; no private localStorage, external requests, model/cloud calls, ability completion or synchronization-latency claim"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "gate": "NOT_RUN",
+  "producerScope": "Local independent typed SQL receipt seam; no actual F03 submission,evaluator or mentor queue acceptance"
+}

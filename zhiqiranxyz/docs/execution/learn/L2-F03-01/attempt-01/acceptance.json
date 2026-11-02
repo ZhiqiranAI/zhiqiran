@@ -1,0 +1,31 @@
+{
+  "task": "L2-F03-01",
+  "stage": "F",
+  "package": "L2-F03",
+  "packageComplete": false,
+  "sha": "0ddcd956c0a281d703c1de67be9db92b394f3d76",
+  "verificationId": "21068fc8-35cf-4f03-bbf3-35fd85345efa",
+  "sourceDigest": "0262f0778d844be8c54e1fe80ea9958dc3b1129bad8f3b565a2ef1a3cbb55cfc",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F03-02",
+  "owner": "Codex implementation BE/FE",
+  "reviewer": "Codex self-review; independent human QA not assigned",
+  "sourceClauses": [
+    "plan L2-F03-01",
+    "PRD R-EVID-01..04 and R-SELF-03/09",
+    "technical personal attempt enrollment/template optional and private storage/file boundaries"
+  ],
+  "actual": "571 tests/63 files,53 task assertions plus518 regressions,11 commands exit0,7 browser suites. Independent personal practice with no fabricated enrollment and owned course attempt snapshot/text/file/annotatedURL/aids/save/explicit immutable submit; submission-only receipt versus pending rule/mentor. Actual20MiB upload,aggregate100MiB reservation and actual stream/hash checks; no source execution; private owned download,revocation redaction,restart,legacy22 populated upgrade,unknown finish query-only,account cleanup/replay.",
+  "failuresPreserved": "Initial launcher/path mistakes,3 stale future-task/link-order assertions,and non-idempotent fixture SQL023 restart failure retained in raw logs. Compatibility and fixture install guard corrected; optional personal attempt path added before final freeze. Final source-bound run has zero skips.",
+  "notRun": [
+    "Full F03 and F03-02 evaluator/mentor queue/F03-03 migration/offline",
+    "Native PostgreSQL migration/concurrent clients/40001 retry/multi-instance/real SSO/private OSS immutability/independent restore/erasure",
+    "Malware scan,full binary document semantics,clean install,target containers,independent human QA,performance and teaching effectiveness",
+    "Any new phase Gate,I/P/RELEASE or external publication"
+  ],
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "date": "2026-11-02T08:42:52.762376+08:00"
+}

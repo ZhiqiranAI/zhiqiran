@@ -1,0 +1,68 @@
+{
+  "attempts": [
+    {
+      "id": "0edb783a-4102-47bf-b953-fd9fd86db5de",
+      "user_id": "fixture-learner",
+      "task_id": "study.rule",
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "e072af88d86e38d87801165698483496a694d52c4955d690dad58b059b42658d",
+      "submitted_at": "2026-11-02T00:41:39.243Z",
+      "kind": "rule"
+    },
+    {
+      "id": "b36c1384-7aa9-4956-a2a5-70c8e5403230",
+      "user_id": "fixture-learner",
+      "task_id": null,
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "a9d4b3e1f180b937dce849877fc993b084f1370ced7bab8f4077b2aa583127db",
+      "submitted_at": "2026-11-02T00:41:38.139Z",
+      "kind": "submission"
+    },
+    {
+      "id": "ebe33905-126b-4f59-9b20-a947d51e6550",
+      "user_id": "fixture-learner",
+      "task_id": "study.submit",
+      "revision": 6,
+      "state": "submitted",
+      "evidence_digest": "0ab12a97ede94e828c210a3e7102f047c40e9dfba6b6fc221f4abe40c9ea33b5",
+      "submitted_at": "2026-11-02T00:41:38.854Z",
+      "kind": "submission"
+    },
+    {
+      "id": "f336d54f-b3fb-44eb-ba68-329744c9fd30",
+      "user_id": "fixture-learner",
+      "task_id": "study.mentor",
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "7dd476e18f2f44b29dd329e2dbfd4c73f21a3a237e0f1969eb03c652df555677",
+      "submitted_at": "2026-11-02T00:41:39.610Z",
+      "kind": "mentor"
+    }
+  ],
+  "files": [
+    {
+      "id": "917f6839-b5e3-4d8b-bc9b-d27a31cedaed",
+      "attempt_id": "ebe33905-126b-4f59-9b20-a947d51e6550",
+      "name": "example.js",
+      "size": 52,
+      "sha256": "f7a56da94457d6f5cac9d481e0f5f18659bf6d05decf1ce85efc253cdae71443",
+      "state": "ready"
+    }
+  ],
+  "receipts": [
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.submit",
+      "kind": "submission",
+      "result": "submitted",
+      "evidence_id": "ebe33905-126b-4f59-9b20-a947d51e6550",
+      "evidence_digest": "0ab12a97ede94e828c210a3e7102f047c40e9dfba6b6fc221f4abe40c9ea33b5"
+    }
+  ],
+  "outcomes": [],
+  "commands": 13,
+  "modelCalls": 0,
+  "realCloudCalls": 0
+}

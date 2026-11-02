@@ -1,0 +1,20 @@
+{
+  "task": "L2-F02-02",
+  "result": "PASS_L20202_ACCOUNT_CONTINUATION_BROWSER",
+  "verificationId": "21068fc8-35cf-4f03-bbf3-35fd85345efa",
+  "checks": [
+    "actual current owner explicitly saves reading exact draft preparation to account, without producing any task or human result",
+    "two independent browser contexts for the same stable account restore private draft and reading while another account remains empty and cannot reuse enrollment",
+    "actual fixture video decodes and plays and explicit save persists cumulative milliseconds separately from rule or mentor completion",
+    "real correction of current text followed by explicit media and graph revalidation preserves stable account reading playback draft preparation and revisions",
+    "rule result alone cannot replace designated current human confirmation; all required typed contracts show course tasks complete while independent retest stays pending",
+    "newly published required item keeps earlier completion history and unchanged task contracts while showing only the supplement pending without mastery or certification",
+    "actual server and persistent engine restart with fresh login restores exact account records and video resume; own export, desktop/mobile layout and invalid-session draft clearing pass"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "gate": "NOT_RUN",
+  "producerScope": "Local independent typed SQL receipt seam; no actual F03 submission,evaluator or mentor queue acceptance"
+}
