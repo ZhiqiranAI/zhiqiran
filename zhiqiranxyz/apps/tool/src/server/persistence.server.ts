@@ -1,3 +1,5 @@
+import { createDocumentQa } from "./document-qa.server";
+import { documentQaIntake, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
 import { decodeCursor, encodeCursor } from "./list-cursor.server";
 import { createPromptAssets } from "./prompt-assets.server";
 import {
@@ -101,6 +103,7 @@ export function createToolPersistence(
   driver: Driver,
   now = () => Date.now(),
   options: {
+    requireDocumentQa?: boolean;
     adapterAvailable?: (tool: string, cfg: ToolConfig) => Promise<boolean>;
     externalReferencesClear?: (c: Connection, id: string) => Promise<boolean>;
     readerReferences?: (
@@ -215,6 +218,9 @@ export function createToolPersistence(
     {
       authorize,
       async beforeClaim(c, r) {
+        if (r.entity_id === documentQaTool &&
+            (options.requireDocumentQa || (r.snapshot as unknown as ToolConfig).adapterVersion === documentQaIntake))
+          fail("DOCUMENT_QA_WORKER_PENDING", 501);
         if (r.entity_id === "prompt-optimizer")
           await assertEngineDispatch(c, r.snapshot);
       },
@@ -227,18 +233,24 @@ export function createToolPersistence(
         );
         if (d.status !== "enabled" || !d.operations.includes(r.operation))
           fail("TOOL_OPERATION_NOT_AVAILABLE", 501);
+        if (r.entity_id === documentQaTool && options.requireDocumentQa &&
+            (r.operation !== "qa" || d.configuration.adapterVersion !== documentQaIntake))
+          fail("DOCUMENT_QA_INTAKE_NOT_CONFIGURED", 501);
         if (digest(r.snapshot) !== digest(d.configuration as unknown as Json))
           fail("ENGINE_CONFIGURATION_CHANGED");
         if (r.entity_id === "prompt-optimizer")
           await assertEngineDispatch(c, r.snapshot);
+        const qaIntake = r.entity_id === documentQaTool && d.configuration.adapterVersion === documentQaIntake;
+        const label = qaIntake ? "资料问答" : "工具运行";
         await c.query(
           "INSERT INTO tool_runs(id,owner_id,tool_id,input,label,read_schema) VALUES($1,$2,$3,$4,$5,'tool-run-v1')",
-          [r.id, r.owner_id, r.entity_id, JSON.stringify(input), "工具运行"],
+          [r.id, r.owner_id, r.entity_id, JSON.stringify(input), label],
         );
         await c.query(
           "INSERT INTO tool_lifecycle_resources(id,owner_id,tool_id,kind,revision,label,content_digest) VALUES($1,$2,$3,'run',1,$4,$5)",
-          [r.id, r.owner_id, r.entity_id, "工具运行", r.input_digest],
+          [r.id, r.owner_id, r.entity_id, label, r.input_digest],
         );
+        if (qaIntake) await documentQa.bind(c, r.owner_id, r.id, input);
         if (
           r.entity_id === "prompt-optimizer" &&
           r.operation === "iterate" &&
@@ -453,6 +465,9 @@ export function createToolPersistence(
       changed: (c, id, action) => assets.lifecycleChanged(c, id, action),
       beforePurge: (c, id) => assets.preparePurge(c, id),
     },
+  );
+  const documentQa = createDocumentQa(
+    execution.transaction, (work) => execution.authorizationChange("tool", work), authorizeTool, now,
   );
   const management = createManagement(
     execution.transaction,
@@ -1077,6 +1092,7 @@ export function createToolPersistence(
       }),
   };
   return {
+    documentQa,
     assets,
     engines,
     workshop,

@@ -23,7 +23,7 @@ function Home() {
         {definitions.map((d, i) => (
           <section key={d.id}>
             <span className="number">0{i + 1}</span>
-            <p className="status">准备中</p>
+            <p className="status">{d.id === "document-qa" && d.status === "enabled" ? "资料准备" : "准备中"}</p>
             <h2>{d.title}</h2>
             <p>
               {i === 0
@@ -36,7 +36,7 @@ function Home() {
           </section>
         ))}
       </div>
-      <aside>当前建立公共框架，真实优化、问答与保存功能尚未开放。</aside>
+      <aside>进入各工具查看当前可用能力和运行记录。</aside>
     </main>
   );
 }

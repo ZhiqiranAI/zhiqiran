@@ -75,6 +75,7 @@ function ReaderRoute() {
         data={data}
         deviceScope={data.deviceScope}
         delivery={data.delivery}
+        documentQaLinks={data.documentQaLinks}
         teacher={false}
       />
     </CourseAccessBoundary>

@@ -11,6 +11,7 @@ const page = createServerFn({ method: "GET" })
       compareId?: string;
       assetId?: string;
       versionId?: string;
+      courseRef?: string;
     };
     if (
       v.compareId !== undefined &&
@@ -26,9 +27,10 @@ const page = createServerFn({ method: "GET" })
     for (const id of [v.assetId, v.versionId])
       if (id !== undefined && !/^[a-zA-Z0-9_-]{1,120}$/.test(id))
         throw Error("INVALID_PATH");
+    if (v.courseRef !== undefined && (typeof v.courseRef !== "string" || v.courseRef.length > 1100)) throw Error("INVALID_PATH");
     return v;
   })
-  .handler(async ({ data: { path, runId, compareId, assetId, versionId } }) => {
+  .handler(async ({ data: { path, runId, compareId, assetId, versionId, courseRef } }) => {
     setResponseHeader("Cache-Control", "private, no-store");
     const { runtime, failureCode } = await import("../server/runtime.server");
     try {
@@ -40,6 +42,7 @@ const page = createServerFn({ method: "GET" })
           compareId,
           assetId,
           versionId,
+          courseRef,
         ),
         code: null,
       };
@@ -60,8 +63,11 @@ export const Route = createFileRoute("/$")({
         new URLSearchParams(location.searchStr).get("asset") ?? undefined,
       versionId =
         new URLSearchParams(location.searchStr).get("version") ?? undefined;
+    const params = new URLSearchParams(location.searchStr);
+    const courseRef = params.get("course") ?? undefined;
+    if (courseRef !== undefined && (location.pathname !== "/document-qa" || [...params.keys()].join(",") !== "course")) throw notFound();
     const result = await page({
-      data: { path: location.pathname, runId, compareId, assetId, versionId },
+      data: { path: location.pathname, runId, compareId, assetId, versionId, courseRef },
     });
     if (!result.data) {
       if (result.code === "AUTH_REQUIRED")

@@ -94,6 +94,7 @@ import { Route as ApiLearnerCoursesSubjectIdContinuationRequestsRequestIdRouteIm
 import { Route as ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImport } from './routes/api.manage.courses.$subjectId.file-reviews.$reviewId.pages.$page'
 import { Route as ApiLearnerCoursesSubjectIdStudyLessonIdPartsPartIdRouteImport } from './routes/api.learner.courses.$subjectId.study.$lessonId.parts.$partId'
 
+import { Route as ApiInternalDocumentQaSourceRouteImport } from './routes/api.internal.document-qa.source'
 const WorkspaceRoute = WorkspaceRouteImport.update({
   id: '/workspace',
   path: '/workspace',
@@ -553,7 +554,14 @@ const ApiLearnerCoursesSubjectIdStudyLessonIdPartsPartIdRoute =
     getParentRoute: () => ApiLearnerCoursesSubjectIdStudyLessonIdRoute,
   } as any)
 
+const ApiInternalDocumentQaSourceRoute =
+  ApiInternalDocumentQaSourceRouteImport.update({
+    id: '/api/internal/document-qa/source',
+    path: '/api/internal/document-qa/source',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 export interface FileRoutesByFullPath {
+  '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
   '/': typeof IndexRoute
   '/workspace': typeof WorkspaceRoute
   '/api/account': typeof ApiAccountRouteWithChildren
@@ -640,6 +648,7 @@ export interface FileRoutesByFullPath {
   '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRoutesByTo {
+  '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
   '/': typeof IndexRoute
   '/workspace': typeof WorkspaceRoute
   '/api/account': typeof ApiAccountRouteWithChildren
@@ -726,6 +735,7 @@ export interface FileRoutesByTo {
   '/api/manage/courses/$subjectId/file-reviews/$reviewId/pages/$page': typeof ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRoute
 }
 export interface FileRoutesById {
+  '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/workspace': typeof WorkspaceRoute
@@ -850,6 +860,7 @@ export interface FileRouteTypes {
     | '/api/mentor/reviews'
     | '/api/personal/attempt-context'
     | '/api/personal/attempts'
+    | '/api/internal/document-qa/source'
     | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
@@ -936,6 +947,7 @@ export interface FileRouteTypes {
     | '/api/mentor/reviews'
     | '/api/personal/attempt-context'
     | '/api/personal/attempts'
+    | '/api/internal/document-qa/source'
     | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
@@ -1022,6 +1034,7 @@ export interface FileRouteTypes {
     | '/api/mentor/reviews'
     | '/api/personal/attempt-context'
     | '/api/personal/attempts'
+    | '/api/internal/document-qa/source'
     | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
@@ -1074,6 +1087,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  ApiInternalDocumentQaSourceRoute: typeof ApiInternalDocumentQaSourceRoute
   IndexRoute: typeof IndexRoute
   WorkspaceRoute: typeof WorkspaceRoute
   ApiAccountRoute: typeof ApiAccountRouteWithChildren
@@ -1133,6 +1147,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/api/internal/document-qa/source': {
+      id: '/api/internal/document-qa/source'
+      path: '/api/internal/document-qa/source'
+      fullPath: '/api/internal/document-qa/source'
+      preLoaderRoute: typeof ApiInternalDocumentQaSourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/workspace': {
       id: '/workspace'
       path: '/workspace'
@@ -2004,6 +2025,7 @@ const ApiLearnerCoursesSubjectIdRouteWithChildren =
   )
 
 const rootRouteChildren: RootRouteChildren = {
+  ApiInternalDocumentQaSourceRoute: ApiInternalDocumentQaSourceRoute,
   IndexRoute: IndexRoute,
   WorkspaceRoute: WorkspaceRoute,
   ApiAccountRoute: ApiAccountRouteWithChildren,

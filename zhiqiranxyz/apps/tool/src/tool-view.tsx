@@ -1,3 +1,4 @@
+import { DocumentQa, type DocumentQaPage } from "./document-qa";
 import { PromptLibrary } from "./prompt-library";
 import { PromptHistory } from "./prompt-history";
 import { PromptWorkshop, type WorkshopCapability } from "./prompt-workshop";
@@ -11,6 +12,7 @@ export type PageData = {
   items: Resource[];
   csrfToken: string;
   fixture: boolean;
+  documentQa?: DocumentQaPage | null;
   promptRoute?: { section: "prompts" | "runs"; id: string | null } | null;
   run?: RunRecord | null;
   workshop?: WorkshopCapability | null;
@@ -101,7 +103,7 @@ export function ToolView({ data }: { data: PageData }) {
       </div>
       <p>
         {data.user.name} ·{" "}
-        {data.workshop?.ready || data.promptRoute
+        {data.documentQa ? "资料与运行记录" : data.workshop?.ready || data.promptRoute
           ? data.fixture
             ? "本地受控演练 · 合成结果，不代表模型质量"
             : data.promptRoute
@@ -135,6 +137,10 @@ export function ToolView({ data }: { data: PageData }) {
           onAccessChanged={() => setVisible(false)}
         />
       )}
+      {data.documentQa && !data.run && (
+        <DocumentQa page={data.documentQa} section={data.section} items={data.items}
+          csrf={data.csrfToken} onAccessChanged={() => setVisible(false)} />
+      )}
       {data.run && (
         <RunPanel
           initial={data.run}
@@ -149,7 +155,7 @@ export function ToolView({ data }: { data: PageData }) {
           onAccessChanged={() => setVisible(false)}
         />
       )}
-      {!data.promptRoute &&
+      {!data.documentQa && !data.promptRoute &&
         !data.run &&
         !(data.tool.id === "prompt-optimizer" && !data.section) && (
           <section>

@@ -1,3 +1,4 @@
+import { decodeCourseSource } from "../../../../packages/tool-contracts/src/document-qa";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import {
   resolveToolPath,
@@ -113,6 +114,8 @@ export function safeReturnTo(
     }
   }
   if (url.search) {
+    if (url.pathname === "/document-qa" && [...url.searchParams.keys()].join(",") === "course" &&
+        decodeCourseSource(url.searchParams.get("course"))) return url.toString();
     const allowed =
       url.pathname === "/prompt-optimizer"
         ? ["run", "compare", "asset", "version"]

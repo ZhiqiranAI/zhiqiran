@@ -59,9 +59,9 @@ export function configuredPersistence() {
         !globalThis.__toolFixtureDriver
       )
         throw Error("TOOL_FIXTURE_DRIVER_NOT_CONFIGURED");
-      return createToolPersistence(await globalThis.__toolFixtureDriver());
+      return createToolPersistence(await globalThis.__toolFixtureDriver(), Date.now, { requireDocumentQa: true });
     }
-    return createToolPersistence(await createPostgresDriver(process.env));
+    return createToolPersistence(await createPostgresDriver(process.env), Date.now, { requireDocumentQa: true });
   })());
 }
 export const configuredPorts: ToolPorts = {
@@ -194,4 +194,12 @@ export const configuredHistory = {
       ReturnType<typeof createToolPersistence>["history"]["detail"]
     >
   ) => (await configuredPersistence()).history.detail(...args),
+};
+
+type QaPort = ReturnType<typeof createToolPersistence>["documentQa"];
+export const configuredDocumentQa = {
+  list: async (...args: Parameters<QaPort["list"]>) => (await configuredPersistence()).documentQa.list(...args),
+  upload: async (...args: Parameters<QaPort["upload"]>) => (await configuredPersistence()).documentQa.upload(...args),
+  download: async (...args: Parameters<QaPort["download"]>) => (await configuredPersistence()).documentQa.download(...args),
+  remove: async (...args: Parameters<QaPort["remove"]>) => (await configuredPersistence()).documentQa.remove(...args),
 };

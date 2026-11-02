@@ -35,6 +35,7 @@ const commands = {
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
   worker: [null, "scripts/fixture-worker.mjs"],
+  "test:document-qa": [null, "scripts/document-qa-browser.mjs"],
   "test:smoke": [null, "scripts/smoke.mjs"],
   "test:persistence": [null, "scripts/persistence-smoke.mjs"],
   "test:control": [null, "scripts/control-smoke.mjs"],

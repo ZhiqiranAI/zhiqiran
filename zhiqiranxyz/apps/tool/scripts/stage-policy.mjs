@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 export const tasks = {
   F: [
+    "L2-F04-01",
     "L2-F09",
     "L2-F09-01",
     "L2-F09-02",
@@ -97,6 +98,7 @@ export function validateReport(
   expectedFiles,
   requiredNames,
   allowExtra = false,
+  namesScopedByFile = false,
 ) {
   if (
     !expectedFiles.length ||
@@ -111,6 +113,7 @@ export function validateReport(
   )
     throw Error("EMPTY_FAILED_SKIPPED_TESTS");
   const names = [];
+  const caseNames = [];
   for (const f of report.testResults) {
     if (
       !expectedFiles.includes(f.name) ||
@@ -118,13 +121,16 @@ export function validateReport(
       f.assertionResults.some((t) => t.status !== "passed")
     )
       throw Error("WRONG_STAGE_OR_EMPTY_TEST_FILE");
-    for (const t of f.assertionResults) names.push(t.fullName);
+    for (const t of f.assertionResults) {
+      names.push(t.fullName);
+      caseNames.push(namesScopedByFile ? f.name + "#" + t.fullName : t.fullName);
+    }
   }
   if (
     expectedFiles.some((f) => !report.testResults.some((r) => r.name === f)) ||
     requiredNames.some((n) => !names.includes(n)) ||
     (!allowExtra && names.some((n) => !requiredNames.includes(n))) ||
-    new Set(names).size !== names.length ||
+    new Set(caseNames).size !== caseNames.length ||
     names.length !== report.numTotalTests
   )
     throw Error("OMITTED_DUPLICATE_OR_UNREGISTERED_ASSERTIONS");
@@ -168,7 +174,9 @@ export function admitReal(selection, context) {
   return { mode: "real", stage: selection.stage, task: selection.task };
 }
 export function assertPrerequisites(registry, read, isAncestor, task) {
-  const needed = ["L2-F11", "L2-F11-03"].includes(task)
+  const needed = task === "L2-F04-01"
+    ? ["L1-G-F", "L2-F09", "L2-F02", "L2-F11"]
+    : ["L2-F11", "L2-F11-03"].includes(task)
     ? ["L1-G-F", "L2-F09", "L2-F10", "L2-F11-01", "L2-F11-02"]
     : task === "L2-F11-02"
       ? ["L1-G-F", "L2-F09", "L2-F10", "L2-F11-01"]
@@ -197,7 +205,7 @@ export function assertPrerequisites(registry, read, isAncestor, task) {
       r.result !== p.result ||
       !isAncestor(r.sha) ||
       (id === "L1-G-F" && r.admission !== "READY") ||
-      (["L2-F09", "L2-F10"].includes(id) &&
+      (["L2-F09", "L2-F10", "L2-F02", "L2-F11"].includes(id) &&
         (!r.packageComplete || !r.sourceBound)) ||
       (["L2-F10-01", "L2-F10-02", "L2-F11-01", "L2-F11-02"].includes(id) &&
         !r.sourceBound)

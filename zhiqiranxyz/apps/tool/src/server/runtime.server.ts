@@ -1,3 +1,7 @@
+import { prepareQa, uploadText } from "./document-qa.server";
+import { createCourseQaResolver } from "./qa-course.server";
+import { decodeCourseSource, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
+import { configuredDocumentQa } from "./configured-persistence.server";
 import { eventResponse } from "./sse.server";
 import { ExecutionError } from "@zhiqiranxyz/ai-execution";
 import {
@@ -81,6 +85,8 @@ export function createRuntime(
   config: AuthConfig = readConfig(process.env),
   options: {
     ports?: ToolPorts;
+    documentQa?: typeof configuredDocumentQa;
+    resolveQaCourse?: ReturnType<typeof createCourseQaResolver>;
     assets?: Pick<
       ToolPersistence["assets"],
       "describe" | "create" | "version" | "read" | "root" | "list" | "reference"
@@ -165,6 +171,7 @@ export function createRuntime(
     compareId?: string,
     assetId?: string,
     versionId?: string,
+    courseRef?: string,
   ) {
     const p = await principal(request);
     const list = await ports.registry();
@@ -176,7 +183,15 @@ export function createRuntime(
       options.assets &&
       options.history &&
       ["prompts", "runs"].includes(resolved.section ?? "");
-    const items = promptRoute
+    const qaRoute = resolved.tool.id === documentQaTool && !!options.documentQa;
+    if (courseRef !== undefined && (!qaRoute || resolved.section || !decodeCourseSource(courseRef)))
+      throw new ToolError("NOT_FOUND", 404);
+    const qaAssets = qaRoute && (!resolved.section || resolved.section === "assets")
+      ? await options.documentQa!.list(p.userId)
+      : [];
+    if (qaRoute && resolved.section === "assets" && resolved.id && !qaAssets.some((a) => a.id === resolved.id))
+      throw new ToolError("NOT_FOUND", 404);
+    const items = promptRoute || (qaRoute && resolved.section === "assets")
       ? []
       : kind
         ? resolved.id
@@ -190,6 +205,9 @@ export function createRuntime(
       items,
       csrfToken: csrfToken(p.sessionId, config),
       fixture: config.mode === "fixture",
+      documentQa: qaRoute
+        ? { ready: resolved.tool.status === "enabled", assets: qaAssets, courseRef: courseRef ?? null }
+        : null,
       promptRoute: promptRoute
         ? {
             section: resolved.section as "prompts" | "runs",
@@ -285,7 +303,7 @@ export function createRuntime(
           config,
         );
         const v = await body(request);
-        if (!exact(v, ["userId"]) || !["u1", "u2"].includes(v.userId))
+        if (!exact(v, ["userId"]) || !["u1", "u2", "fixture-learner"].includes(v.userId))
           throw new ToolError("INVALID_REQUEST");
         const token = authority.login(v.userId);
         return Response.json(
@@ -509,6 +527,35 @@ export function createRuntime(
         }
         throw new ToolError("NOT_FOUND", 404);
       }
+      const qaAsset = /^\/api\/tools\/document-qa\/assets(?:\/([a-zA-Z0-9_-]+))?$/.exec(path);
+      if (qaAsset && options.documentQa) {
+        const p = await principal(request);
+        await access.tool(p.userId, documentQaTool);
+        const id = qaAsset[1];
+        if (request.method === "GET" && !url.search) {
+          if (!id) return json(await options.documentQa.list(p.userId));
+          const asset = await options.documentQa.download(p.userId, id);
+          return new Response(asset.text, { headers: {
+            ...headers, "content-type": "text/plain; charset=utf-8",
+            "content-disposition": "attachment; filename=document.txt; filename*=UTF-8''" +
+              encodeURIComponent(asset.name).replace(/['()*]/g, (c) => "%" + c.charCodeAt(0).toString(16)),
+            "x-content-type-options": "nosniff",
+            "content-security-policy": "sandbox",
+          } });
+        }
+        checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+        if (request.method === "POST" && !id && [...url.searchParams.keys()].join(",") === "name") {
+          const name = url.searchParams.get("name")!;
+          const text = await uploadText(request, name);
+          return json(await options.documentQa.upload(p.userId, name, text), 201);
+        }
+        if (request.method === "DELETE" && id && !url.search) {
+          const v = await body(request);
+          if (!exact(v, ["expectedRevision"])) throw new ToolError("INVALID_REQUEST");
+          return json(await options.documentQa.remove(p.userId, id, v.expectedRevision));
+        }
+        throw new ToolError("NOT_FOUND", 404);
+      }
       const resourceMatch = path.match(
         /^\/api\/resources\/([a-zA-Z0-9_-]+)(\/restore)?$/,
       );
@@ -537,6 +584,9 @@ export function createRuntime(
           v.expectedRevision < 1
         )
           throw new ToolError("INVALID_REQUEST");
+        if (request.method === "DELETE" && tool === documentQaTool && options.documentQa &&
+            (await options.lifecycle.read(p.userId, tool, resourceMatch[1])).kind === "asset")
+          throw new ToolError("USE_DOCUMENT_ASSET_GATEWAY", 409);
         if (!resourceMatch[2] && request.method === "DELETE")
           return json(
             await options.lifecycle.remove(
@@ -588,6 +638,19 @@ export function createRuntime(
           p.sessionId,
           config,
         );
+        if (options.runs && toolId === documentQaTool && options.documentQa &&
+            kind === "run" && !id && request.method === "POST") {
+          if (url.search) throw new ToolError("INVALID_REQUEST");
+          const value = await body(request, 180000);
+          if (!exact(value, ["operation", "idempotencyKey", "input"]) || value.operation !== "qa" ||
+              !identifier(value.idempotencyKey)) throw new ToolError("INVALID_REQUEST");
+          const input = await prepareQa(value.input, (source) =>
+            (options.resolveQaCourse ?? createCourseQaResolver(config.mode, process.env))(p.userId, source),
+          );
+          return json(await options.runs.create(p.userId, toolId, {
+            operation: "qa", idempotencyKey: value.idempotencyKey, input,
+          }), 202);
+        }
         if (options.runs && kind === "run" && !id && request.method === "POST")
           return json(
             await options.runs.create(
@@ -706,6 +769,7 @@ export function createRuntime(
 }
 export const runtime = createRuntime(readConfig(process.env), {
   ports: configuredPorts,
+  documentQa: configuredDocumentQa,
   assets: configuredAssets,
   history: configuredHistory,
   workshop: configuredWorkshop,

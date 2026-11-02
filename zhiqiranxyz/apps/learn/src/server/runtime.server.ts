@@ -1,3 +1,5 @@
+import { createLearnDocumentQa } from "./document-qa-source.server";
+import { courseSourcePath } from "../../../../packages/tool-contracts/src/document-qa-auth.server";
 import { createReviews } from "./reviews.server";
 import { createAttempts } from "./attempts.server";
 import { boundedBytes } from "./attempt-files.server";
@@ -82,6 +84,7 @@ export function createRuntime(
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
   const attempts = createAttempts(database, objects);
+  const documentQa = createLearnDocumentQa(config.mode, process.env, database);
   const reviews = createReviews(database, objects);
   const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
@@ -330,6 +333,9 @@ export function createRuntime(
       throw new DataError("COURSE_NOT_FOUND");
     return {
       ...data,
+      documentQaLinks: surface === "learner"
+        ? documentQa.links(subjectId, data.lessons.filter((l) => l.availability !== "blocked").flatMap((l) => l.blocks), context)
+        : {},
       deviceScope: JSON.stringify([
         principal.userId,
         surface,
@@ -459,6 +465,7 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      if (path === courseSourcePath) return json(await documentQa.read(request));
       const reviewRoute =
           /^\/api\/mentor\/reviews(?:\/([a-f0-9-]{36})(?:\/files\/([a-f0-9-]{36}))?)?$/.exec(
             path,

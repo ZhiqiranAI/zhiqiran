@@ -41,6 +41,7 @@ function Login() {
           <p>不连接真实账号服务。</p>
           <button onClick={() => login("u1")}>使用测试账号一</button>
           <button onClick={() => login("u2")}>使用测试账号二</button>
+          {new URL(info.returnTo).pathname === "/document-qa" && <button onClick={() => login("fixture-learner")}>使用本地课程账号</button>}
         </section>
       ) : (
         <p>{error || "正在确认登录入口…"}</p>

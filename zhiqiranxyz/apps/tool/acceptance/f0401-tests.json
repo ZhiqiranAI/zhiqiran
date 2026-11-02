@@ -1,0 +1,10 @@
+{
+  "L2-F04-01": [
+    "F0401-RUN independent input uses shared persisted run history idempotency and cancellation without model dispatch",
+    "F0401-ASSET private upload download ownership and atomic reclaim revoke dependent run",
+    "F0401-LIMIT bytes formats encoding aggregate and context are rejected without truncation",
+    "F0401-COURSE canonical practice link is verified by the authority and only source identity is persisted",
+    "F0401-BOUNDARY csrf publishing entitlement and worker guards fail closed",
+    "F0401-STREAM actual upload stream byte limit and split UTF-8 hold across chunk boundaries"
+  ]
+}

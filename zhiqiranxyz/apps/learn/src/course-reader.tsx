@@ -14,11 +14,13 @@ export function CourseReader({
   teacher = false,
   delivery,
   deviceScope,
+  documentQaLinks = {},
 }: {
   data: LearnerCourseDTO;
   teacher?: boolean;
   delivery?: DownloadPanelData;
   deviceScope?: string;
+  documentQaLinks?: Record<string, string>;
 }) {
   const [missingLink, setMissingLink] = useState(false),
     [slidesView, setSlidesView] = useState(false);
@@ -190,6 +192,9 @@ export function CourseReader({
                     );
                   })
                 )}
+                {lesson.blocks.filter((block) => documentQaLinks[block.id]).map((block) => (
+                  <p key={block.id}><a href={documentQaLinks[block.id]}>用「{block.title}」进入资料问答实践</a></p>
+                ))}
               </>
             )}
           </article>

@@ -8,7 +8,7 @@ import {
   admitReal,
 } from "./stage-policy.mjs";
 import { spawnSync, execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -29,6 +29,7 @@ try {
   );
   process.exit(1);
 }
+const isDocumentQa = selection.task === "L2-F04-01";
 const id = randomUUID(),
   out = path.join(
     app,
@@ -68,6 +69,12 @@ const files = () =>
       "tsconfig.json",
       "vitest.config.ts",
     ].map((f) => path.resolve(app, "../www", f)),
+    ...(isDocumentQa ? [
+      ...["src","scripts","db","content","tests"].flatMap((dir) => walk(path.resolve(app, "../learn", dir))),
+      ...["package.json","vite.config.ts","vitest.config.ts","tsconfig.json","toolchain.json"]
+        .map((file) => path.resolve(app, "../learn", file)).filter((file) => existsSync(file)),
+      ...walk(path.resolve(app, "../../packages/core")),
+    ] : []),
     path.resolve(app, "../../.dockerignore"),
     path.resolve(app, "../../tsconfig.base.json"),
   ]
@@ -106,7 +113,7 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope: ["L2-F11", "L2-F11-03"].includes(selection.task)
+  scope: isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "F11_PROMPT_WORKSHOP_ASSETS_HISTORY_ONLY"
     : selection.task === "L2-F11-02"
       ? "F1102_SAME_CONDITION_COMPARISON_ONLY"
@@ -148,7 +155,7 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: ["L2-F11", "L2-F11-03"].includes(selection.task)
+  nextTask: isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "L2-F01-01"
     : selection.task === "L2-F11-02"
       ? "L2-F11-03"
@@ -185,7 +192,7 @@ function run(label, args) {
     cwd: app,
     env,
     encoding: "utf8",
-    timeout: 180000,
+    timeout: label === "learn-test" ? 600000 : 180000,
     maxBuffer: 16 * 1024 * 1024,
   });
   writeFileSync(
@@ -202,7 +209,7 @@ function run(label, args) {
   if (c.error || c.status !== 0) throw Error("COMMAND_FAILED:" + label);
 }
 try {
-  if (selection.task === "L2-F11" && !sourceBound)
+  if ((selection.task === "L2-F11" || isDocumentQa) && !sourceBound)
     throw Error("SOURCE_NOT_COMMITTED");
   const suiteFiles = collection(selection.stage, [
     ...walk(path.join(app, "tests")),
@@ -274,6 +281,7 @@ try {
       ...JSON.parse(readFileSync("acceptance/f09-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f10-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f11-tests.json")),
+      ...JSON.parse(readFileSync("acceptance/f0401-tests.json")),
     };
   const requiredNames = selectedSubtasks(selection.task).flatMap(
     (t) => obligations[t] ?? [],
@@ -287,6 +295,50 @@ try {
   }));
   receipt.testCount = tests.numPassedTests;
   run("build", ["scripts/run.mjs", "build"]);
+  if (isDocumentQa) {
+    run("learn-check", ["../learn/scripts/run.mjs", "check"]);
+    run("learn-test", ["../learn/scripts/run.mjs", "test", "--reporter=json", "--outputFile=" + path.join(out, "learn-vitest.json")]);
+    const learnReport = JSON.parse(readFileSync(path.join(out, "learn-vitest.json")));
+    const learnFiles = collection("F", [
+      ...walk(path.resolve(app, "../learn/src")),
+      ...walk(path.resolve(app, "../learn/tests")),
+    ]);
+    const learnAssertions = [
+      "F0401-LEARN current authorized learner block returns only owned source metadata and a canonical tool link",
+      "F0401-LEARN-REVOKE wrong owner unsigned stale or withdrawn learn content is unavailable",
+    ];
+    validateReport(learnReport, learnFiles, learnAssertions, true, true);
+    receipt.learnTestCount = learnReport.numPassedTests;
+    receipt.learnAssertions = learnAssertions;
+    run("learn-build", ["../learn/scripts/run.mjs", "build"]);
+    run("tool-http", ["scripts/run.mjs", "test:smoke"]);
+    run("document-qa-browser", ["scripts/run.mjs", "test:document-qa"]);
+    const location = JSON.parse(readFileSync(".artifacts/document-qa-browser-latest.json"));
+    const proof = JSON.parse(readFileSync(location.receipt));
+    if (proof.result !== "PASS_F0401_DOCUMENT_QA_BROWSER" || proof.verificationId !== id ||
+        proof.checks.length !== 4 || proof.externalRequests || proof.modelCalls || proof.realCloudCalls ||
+        proof.pageErrors.length) throw Error("MISSING_CURRENT_DOCUMENT_QA_BROWSER_PROOF");
+    writeFileSync(path.join(out, "document-qa-browser.json"), JSON.stringify(proof, null, 2) + "\n");
+    writeFileSync(path.join(out, "document-qa-browser-artifacts.json"), JSON.stringify(location, null, 2) + "\n");
+    writeFileSync(path.join(out, "tool-http.json"), readFileSync(".artifacts/f0901-http/receipt.json"));
+    run("deployment", ["scripts/run.mjs", "check:deployment"]);
+    if (digest() !== receipt.sourceDigest) throw Error("SOURCE_CHANGED_DURING_RUN");
+    writeFileSync(path.join(out, "source-inputs.json"), JSON.stringify(initial, null, 2) + "\n");
+    receipt.result = "PASS_F_CONTROLLED";
+    receipt.packageComplete = false;
+    receipt.gate = "NOT_RUN";
+    receipt.realCloudCalls = 0;
+    receipt.modelCalls = 0;
+    receipt.notRun = ["F04-02_EXECUTION", "F04-03_QUALITY_BUDGET_ACCEPTANCE", "REAL_CLOUD", "I", "P", "RELEASE"];
+    save();
+    console.log(JSON.stringify({
+      result: receipt.result, task: receipt.task,
+      receipt: path.relative(app, path.join(out, "receipt.json")),
+      toolTests: receipt.testCount, learnTests: receipt.learnTestCount, next: receipt.nextTask,
+    }));
+    process.exit(0);
+  }
+
   if (
     selection.task.startsWith("L2-F10") ||
     selection.task.startsWith("L2-F11")
