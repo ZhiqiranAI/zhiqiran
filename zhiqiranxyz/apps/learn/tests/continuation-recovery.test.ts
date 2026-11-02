@@ -702,7 +702,7 @@ it("L20203-RUNNER current subtask and complete F02 collect all exact assertions 
   const all = m.selectSuite("F", "L2-F02");
   for (const id of ["L20201-MINIMAL", "L20202-RETEST", "L20203-PAUSE"])
     expect(all.assertions).toContain(id);
-  expect(() => m.selectSuite("F", "L2-F03-02")).toThrow();
+  expect(() => m.selectSuite("F", "L2-F03-03")).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => m.selectSuite(stage, "L2-F02")).toThrow();
 });

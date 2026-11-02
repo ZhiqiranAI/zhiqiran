@@ -1,3 +1,4 @@
+import { createReviews } from "./reviews.server";
 import { runtimeDatabase } from "./workspace.server";
 import { deliveryObjects } from "./delivery-objects.server";
 import { createPackageWorker } from "./package-worker.server";
@@ -10,6 +11,10 @@ const worker = createPackageWorker(
   () => runtimeDatabase("real"),
   deliveryObjects("real"),
 );
+const reviews = createReviews(
+  () => runtimeDatabase("real"),
+  deliveryObjects("real"),
+);
 let stopped = false;
 process.once("SIGTERM", () => {
   stopped = true;
@@ -19,6 +24,7 @@ process.once("SIGINT", () => {
 });
 while (!stopped) {
   try {
+    await reviews.sweep();
     const result = await worker.tick(
       process.env.LEARN_WORKER_ID ?? "package-worker",
     );

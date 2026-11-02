@@ -412,22 +412,25 @@ try {
     await expect(
       a.getByText(
         kind === "rule"
-          ? "判定状态：已提交，规则评价尚待后续功能"
-          : "判定状态：已提交，导师确认尚待后续功能",
+          ? "判定状态：确定规则未通过"
+          : "判定状态：已提交，等待导师确认",
       ),
     ).toBeVisible();
   }
   const ledger = await control("ledger");
   assert.equal(ledger.attempts.length, 4);
-  assert.equal(ledger.receipts.length, 1);
-  assert.equal(ledger.receipts[0].kind, "submission");
+  assert.equal(ledger.receipts.length, 2);
+  assert(ledger.receipts.some((r) => r.kind === "submission"));
+  assert(
+    ledger.receipts.some((r) => r.kind === "rule" && r.result === "failed"),
+  );
   assert.equal(ledger.outcomes.length, 0);
   writeFileSync(
     path.join(out, "ledger.json"),
     JSON.stringify(ledger, null, 2) + "\n",
   );
   checks.push(
-    "real UI rule and mentor submissions remain pending; database observer proves no rule pass mentor confirmation or legacy outcome was fabricated",
+    "real UI displays an actual deterministic rule failure and a pending mentor submission; observer proves no passing result mentor confirmation or legacy outcome was fabricated",
   );
   await a.goto(origin + "/workspace/attempts?attemptId=" + attemptId);
   await expect(a.getByLabel("原始成果文本")).toBeVisible();
@@ -492,7 +495,7 @@ try {
     modelCalls: 0,
     gate: "NOT_RUN",
     producerScope:
-      "Actual local personal attempt UI/API and immutable submission; independent rule evaluator and mentor queue NOT_RUN",
+      "Actual local personal attempt UI/API and immutable submission with persisted rule check; assigned human queue is separately covered by F03-02",
   };
   writeFileSync(
     path.join(out, "receipt.json"),

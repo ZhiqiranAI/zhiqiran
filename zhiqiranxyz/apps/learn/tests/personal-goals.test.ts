@@ -633,7 +633,7 @@ it("L20201-RUNNER manual-goal subtask requires source-bound full F01 evidence wh
   expect(policy.selectSuite("F", "L2-F02-01").assertions).toContain(
     "L20201-MINIMAL",
   );
-  for (const task of ["L2-F03-02"])
+  for (const task of ["L2-F03-03"])
     expect(() => policy.selectSuite("F", task)).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => policy.selectSuite(stage, "L2-F02-01")).toThrow();

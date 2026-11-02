@@ -320,3 +320,34 @@ footer {
   min-width: 0;
   margin: 1rem 0;
 }
+
+.evidence-reviews {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.evidence-reviews textarea,
+.evidence-reviews select,
+.evidence-reviews input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.evidence-reviews textarea {
+  min-height: 7rem;
+}
+.evidence-reviews button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin: 0.3rem;
+}
+.evidence-reviews fieldset {
+  min-width: 0;
+  margin: 1rem 0;
+}
+.evidence-reviews pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}

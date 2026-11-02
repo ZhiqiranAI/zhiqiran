@@ -173,6 +173,39 @@ export async function seedStudy(f: Awaited<ReturnType<typeof fixture>>) {
     "INSERT INTO learn_current_courses VALUES('study',$1,repeat('d',64))",
     [JSON.stringify(course)],
   );
+  if (
+    (
+      await f.pg.query<{ name: string | null }>(
+        "SELECT to_regclass('public.learn_review_policies')name",
+      )
+    ).rows[0].name
+  ) {
+    const policies = JSON.parse(
+      await readFile(
+        new URL(
+          "../content/fixtures/study-media/review-policies.json",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    for (const policy of policies) {
+      if (policy.kind === "mentor") {
+        policy.mentorId = "teacher";
+        policy.supervisorId = "manager";
+      }
+      await f.pg.query(
+        "INSERT INTO learn_review_policies VALUES($1,$2,$3,$4,1,$5::jsonb)",
+        [
+          policy.id,
+          policy.subjectId,
+          policy.offeringId,
+          policy.taskId,
+          JSON.stringify(policy),
+        ],
+      );
+    }
+  }
   const objects: DeliveryObjects = {
     headObject: async (key) => {
       const bytes = files.get(key);

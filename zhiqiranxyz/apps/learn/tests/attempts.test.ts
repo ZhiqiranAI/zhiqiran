@@ -266,16 +266,18 @@ it("L20301-SUBMIT submission is immutable, explicit, idempotent and produces onl
     ).rows,
   ).toHaveLength(1);
 });
-it("L20301-DECISION rule and mentor submissions retain pending decisions without fabricated passing outcomes", async () => {
+it("L20301-DECISION real deterministic rule results remain distinct from pending mentor confirmation", async () => {
   for (const kind of ["rule", "mentor"]) {
     const id = await start("study." + kind);
     await save(id);
     await submit(id);
-    expect((await api.read(person(), id)).decision).toBe("pending_" + kind);
+    expect((await api.read(person(), id)).decision).toBe(
+      kind === "rule" ? "failed" : "pending_mentor",
+    );
   }
   expect(
     (await f.pg.query("SELECT * FROM learn_prerequisite_receipts")).rows,
-  ).toEqual([]);
+  ).toHaveLength(1);
   expect(
     (
       await f.pg.query(
@@ -737,7 +739,7 @@ it("L20301-RUNNER only this F03 subtask is executable with exact full F02 predec
         .href
     );
   expect(m.selectSuite("F", "L2-F03-01").assertions).toContain("L20301-BUDGET");
-  for (const task of ["L2-F03-02", "L2-F03-03", "L2-F03"])
+  for (const task of ["L2-F03-03", "L2-F03"])
     expect(() => m.selectSuite("F", task)).toThrow();
   expect(require.resolve("@electric-sql/pglite")).toBeTruthy();
   const runner = await readFile(

@@ -1,3 +1,4 @@
+import { AttemptFeedback } from "./attempt-feedback";
 import { useEffect, useRef, useState } from "react";
 import type {
   AttemptView,
@@ -451,6 +452,37 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       )}
       {attempt && (
         <section aria-label="尝试原始成果">
+          <AttemptFeedback
+            key={attempt.id}
+            attemptId={attempt.id}
+            initial={attempt.review}
+            personal={attempt.enrollmentId === null}
+            csrfToken={initial.csrfToken}
+            submitted={attempt.state === "submitted"}
+            onDenied={() => {
+              epoch.current++;
+              setMasked(true);
+            }}
+            onStatus={(status) =>
+              setAttempt((previous) =>
+                previous
+                  ? {
+                      ...previous,
+                      review: status,
+                      decision:
+                        previous.state === "draft"
+                          ? "not_submitted"
+                          : (status.currentResult ??
+                            (status.requiredKind === "mentor"
+                              ? "pending_mentor"
+                              : status.requiredKind === "rule"
+                                ? "pending_rule"
+                                : "pending_submission")),
+                    }
+                  : previous,
+              )
+            }
+          />
           <h2>
             {attempt.state === "draft" ? "本人草稿" : "不可改写的已提交成果"}
           </h2>
@@ -462,8 +494,13 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
                 submitted: attempt.enrollmentId
                   ? "已提交，仅满足提交型条件"
                   : "已提交，个人实践不计课程达标",
-                pending_rule: "已提交，规则评价尚待后续功能",
-                pending_mentor: "已提交，导师确认尚待后续功能",
+                pending_rule: "已提交，等待规则评价",
+                pending_submission: "原件已提交，当前提交条件待重新核验",
+                passed: "确定规则通过",
+                failed: "确定规则未通过",
+                mentor_confirmed: "导师已确认",
+                rejected: "需修订，历史保留",
+                pending_mentor: "已提交，等待导师确认",
               }[attempt.decision]
             }
           </p>

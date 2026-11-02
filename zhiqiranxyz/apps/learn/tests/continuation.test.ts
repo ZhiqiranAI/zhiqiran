@@ -273,6 +273,24 @@ it("L20202-RETEST course tasks complete keeps independent retest pending and doe
     requiredBlockIds: ["study.text.body"],
     requires: [],
   });
+  const { createReviews } = await import("../src/server/reviews.server");
+  const reviews = createReviews(
+      async () => f.db,
+      async () => objects,
+    ),
+    template = (await reviews.admin(person("manager"))).policies.find(
+      (p) => p.policy.kind === "rule",
+    )!;
+  await reviews.configure(person("manager"), {
+    action: "policy",
+    requestId: randomUUID(),
+    expectedRevision: 0,
+    policy: {
+      ...template.policy,
+      id: "study.retest.policy",
+      taskId: "study.retest",
+    },
+  });
   await publish(g);
   await policy(
     ["study.submit", "study.rule", "study.mentor"],
@@ -649,7 +667,7 @@ it("L20202-RUNNER registers only current source-bound subtask while full F02 nex
   expect(m.selectSuite("F", "L2-F02-02").assertions).toContain(
     "L20202-RESTART",
   );
-  for (const task of ["L2-F03-02"])
+  for (const task of ["L2-F03-03"])
     expect(() => m.selectSuite("F", task)).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => m.selectSuite(stage, "L2-F02-02")).toThrow();

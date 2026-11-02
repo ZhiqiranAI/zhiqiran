@@ -29,7 +29,8 @@
     "test:goals": "node scripts/run.mjs test:goals",
     "test:continuation": "node scripts/run.mjs test:continuation",
     "test:continuation:recovery": "node scripts/run.mjs test:continuation:recovery",
-    "test:attempts": "node scripts/run.mjs test:attempts"
+    "test:attempts": "node scripts/run.mjs test:attempts",
+    "test:reviews": "node scripts/run.mjs test:reviews"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",

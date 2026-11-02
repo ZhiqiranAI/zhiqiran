@@ -224,6 +224,16 @@ export async function fixture(path?: string, initialize = true) {
         "utf8",
       ),
     );
+  if (initialize)
+    await pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/024-evidence-reviews.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });
@@ -278,4 +288,14 @@ export async function reset(pg: PGlite) {
  INSERT INTO learn_download_targets VALUES('target','file-download','course-file',repeat('b',64),'cd','a1',true);
  INSERT INTO learn_download_approvals VALUES('target','a1',true);
  `);
+  if (
+    (
+      await pg.query<{ name: string | null }>(
+        "SELECT to_regclass('public.learn_review_clock')name",
+      )
+    ).rows[0].name
+  )
+    await pg.exec(
+      "INSERT INTO learn_review_clock VALUES(true,NULL)ON CONFLICT DO NOTHING",
+    );
 }

@@ -112,6 +112,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
@@ -151,6 +152,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
@@ -188,6 +190,7 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
@@ -220,9 +223,14 @@ try {
   }
   let goalPredecessor;
   if (
-    ["L2-F02-01", "L2-F02-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(
-      task,
-    )
+    [
+      "L2-F02-01",
+      "L2-F02-02",
+      "L2-F03-02",
+      "L2-F03-01",
+      "L2-F02-03",
+      "L2-F02",
+    ].includes(task)
   ) {
     const folder = path.resolve(
         app,
@@ -257,7 +265,11 @@ try {
     };
   }
   let continuationPredecessor;
-  if (["L2-F02-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
+  if (
+    ["L2-F02-02", "L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(
+      task,
+    )
+  ) {
     const bytes = readFileSync(
         path.resolve(
           app,
@@ -285,7 +297,7 @@ try {
     };
   }
   let recoveryPredecessor;
-  if (["L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
+  if (["L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
     const bytes = readFileSync(
         path.resolve(
           app,
@@ -313,7 +325,7 @@ try {
     };
   }
   let attemptPredecessor;
-  if (task === "L2-F03-01") {
+  if (["L2-F03-01", "L2-F03-02"].includes(task)) {
     const folder = path.resolve(
         app,
         "../../docs/execution/learn/L2-F02-03/attempt-01/full-f02",
@@ -343,6 +355,34 @@ try {
       sha: prior.sha,
       sha256: digest(bytes),
       candidateSha256: digest(candidateBytes),
+      verificationId: prior.verificationId,
+    };
+  }
+  let decisionPredecessor;
+  if (task === "L2-F03-02") {
+    const bytes = readFileSync(
+        path.resolve(
+          app,
+          "../../docs/execution/learn/L2-F03-01/attempt-01/receipt.json",
+        ),
+      ),
+      prior = JSON.parse(bytes);
+    if (
+      digest(bytes) !==
+        "2bf1475520c5188ba3e94bd6f5d32b46cfc87fd1dbbf2c75fd6b83fa4e0bc773" ||
+      prior.sha !== "0ddcd956c0a281d703c1de67be9db92b394f3d76" ||
+      !prior.sourceBound ||
+      prior.result !== "PASS_F_CONTROLLED" ||
+      prior.packageComplete !== false ||
+      prior.task !== "L2-F03-01" ||
+      spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha])
+        .status !== 0
+    )
+      throw Error("MISSING_SOURCE_BOUND_F0301_PREDECESSOR");
+    decisionPredecessor = {
+      task: prior.task,
+      sha: prior.sha,
+      sha256: digest(bytes),
       verificationId: prior.verificationId,
     };
   }
@@ -425,12 +465,14 @@ try {
       "L2-F01",
       "L2-F02-01",
       "L2-F02-02",
+      "L2-F03-02",
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
     ].includes(task)
   ) {
     receipt.predecessor = l2Prerequisite;
+    if (decisionPredecessor) receipt.decisionPredecessor = decisionPredecessor;
     if (attemptPredecessor) receipt.attemptPredecessor = attemptPredecessor;
     if (entitlementPredecessor)
       receipt.entitlementPredecessor = entitlementPredecessor;
@@ -441,29 +483,32 @@ try {
     if (recoveryPredecessor) receipt.recoveryPredecessor = recoveryPredecessor;
     receipt.packageComplete = ["L2-F01", "L2-F02"].includes(task);
     receipt.nextTask =
-      task === "L2-F03-01"
-        ? "L2-F03-02"
-        : task === "L2-F02"
-          ? "L2-F03-01"
-          : task === "L2-F02-03"
-            ? "L2-F02"
-            : task === "L2-F02-02"
-              ? "L2-F02-03"
-              : task === "L2-F02-01"
-                ? "L2-F02-02"
-                : [
-                      "L2-F01-03",
-                      "L2-F01",
-                      "L2-F02-01",
-                      "L2-F02-02",
-                      "L2-F03-01",
-                      "L2-F02-03",
-                      "L2-F02",
-                    ].includes(task)
-                  ? "L2-F02-01"
-                  : task === "L2-F01-02"
-                    ? "L2-F01-03"
-                    : "L2-F01-02";
+      task === "L2-F03-02"
+        ? "L2-F03-03"
+        : task === "L2-F03-01"
+          ? "L2-F03-02"
+          : task === "L2-F02"
+            ? "L2-F03-01"
+            : task === "L2-F02-03"
+              ? "L2-F02"
+              : task === "L2-F02-02"
+                ? "L2-F02-03"
+                : task === "L2-F02-01"
+                  ? "L2-F02-02"
+                  : [
+                        "L2-F01-03",
+                        "L2-F01",
+                        "L2-F02-01",
+                        "L2-F02-02",
+                        "L2-F03-02",
+                        "L2-F03-01",
+                        "L2-F02-03",
+                        "L2-F02",
+                      ].includes(task)
+                    ? "L2-F02-01"
+                    : task === "L2-F01-02"
+                      ? "L2-F01-03"
+                      : "L2-F01-02";
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
     }).trim();
@@ -602,6 +647,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
           "L2-F02",
@@ -611,37 +657,41 @@ try {
             readFileSync(path.join(output, "vitest.json")),
           ),
           required =
-            task === "L2-F03-01"
-              ? JSON.parse(readFileSync("acceptance/l20301-tests.json"))
-              : task === "L2-F02-03"
-                ? JSON.parse(readFileSync("acceptance/l20203-tests.json"))
-                : task === "L2-F02"
-                  ? ["01", "02", "03"].flatMap((n) =>
-                      JSON.parse(
-                        readFileSync(
-                          "acceptance/l2020" + n.slice(-1) + "-tests.json",
+            task === "L2-F03-02"
+              ? JSON.parse(readFileSync("acceptance/l20302-tests.json"))
+              : task === "L2-F03-01"
+                ? JSON.parse(readFileSync("acceptance/l20301-tests.json"))
+                : task === "L2-F02-03"
+                  ? JSON.parse(readFileSync("acceptance/l20203-tests.json"))
+                  : task === "L2-F02"
+                    ? ["01", "02", "03"].flatMap((n) =>
+                        JSON.parse(
+                          readFileSync(
+                            "acceptance/l2020" + n.slice(-1) + "-tests.json",
+                          ),
                         ),
-                      ),
-                    )
-                  : task === "L2-F02-02"
-                    ? JSON.parse(readFileSync("acceptance/l20202-tests.json"))
-                    : task === "L2-F02-01"
-                      ? JSON.parse(readFileSync("acceptance/l20201-tests.json"))
-                      : task === "L2-F01"
-                        ? ["01", "02", "03"].flatMap((s) =>
-                            JSON.parse(
+                      )
+                    : task === "L2-F02-02"
+                      ? JSON.parse(readFileSync("acceptance/l20202-tests.json"))
+                      : task === "L2-F02-01"
+                        ? JSON.parse(
+                            readFileSync("acceptance/l20201-tests.json"),
+                          )
+                        : task === "L2-F01"
+                          ? ["01", "02", "03"].flatMap((s) =>
+                              JSON.parse(
+                                readFileSync(
+                                  "acceptance/l201" + s + "-tests.json",
+                                ),
+                              ),
+                            )
+                          : JSON.parse(
                               readFileSync(
-                                "acceptance/l201" + s + "-tests.json",
+                                "acceptance/l2010" +
+                                  task.slice(-1) +
+                                  "-tests.json",
                               ),
                             ),
-                          )
-                        : JSON.parse(
-                            readFileSync(
-                              "acceptance/l2010" +
-                                task.slice(-1) +
-                                "-tests.json",
-                            ),
-                          ),
           names = report.testResults.flatMap((f) =>
             f.assertionResults.map((a) => a.fullName),
           );
@@ -659,6 +709,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
           "L2-F02",
@@ -696,6 +747,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
           "L2-F02",
@@ -731,6 +783,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
           "L2-F02",
@@ -761,9 +814,14 @@ try {
         );
       }
       if (
-        ["L2-F02-01", "L2-F02-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(
-          task,
-        )
+        [
+          "L2-F02-01",
+          "L2-F02-02",
+          "L2-F03-02",
+          "L2-F03-01",
+          "L2-F02-03",
+          "L2-F02",
+        ].includes(task)
       ) {
         run("personal-goals-browser", "scripts/run.mjs", ["test:goals"]);
         const location = JSON.parse(
@@ -789,7 +847,11 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
-      if (["L2-F02-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
+      if (
+        ["L2-F02-02", "L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(
+          task,
+        )
+      ) {
         run("account-continuation-browser", "scripts/run.mjs", [
           "test:continuation",
         ]);
@@ -816,7 +878,7 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
-      if (["L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
+      if (["L2-F03-02", "L2-F03-01", "L2-F02-03", "L2-F02"].includes(task)) {
         run("continuation-recovery-browser", "scripts/run.mjs", [
           "test:continuation:recovery",
         ]);
@@ -845,7 +907,7 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
-      if (task === "L2-F03-01") {
+      if (["L2-F03-01", "L2-F03-02"].includes(task)) {
         run("attempts-browser", "scripts/run.mjs", ["test:attempts"]);
         const location = JSON.parse(
             readFileSync(".artifacts/attempts-browser-latest.json"),
@@ -870,6 +932,31 @@ try {
           JSON.stringify(location, null, 2) + "\n",
         );
       }
+      if (task === "L2-F03-02") {
+        run("reviews-browser", "scripts/run.mjs", ["test:reviews"]);
+        const location = JSON.parse(
+            readFileSync(".artifacts/reviews-browser-latest.json"),
+          ),
+          proof = JSON.parse(readFileSync(location.receipt));
+        if (
+          proof.result !== "PASS_L20302_REVIEWS_BROWSER" ||
+          proof.verificationId !== receipt.verificationId ||
+          proof.checks.length !== 8 ||
+          proof.modelCalls ||
+          proof.realCloudCalls ||
+          proof.externalRequests ||
+          proof.pageErrors.length
+        )
+          throw Error("MISSING_CURRENT_REVIEWS_BROWSER");
+        writeFileSync(
+          path.join(output, "reviews-browser.json"),
+          JSON.stringify(proof, null, 2) + "\n",
+        );
+        writeFileSync(
+          path.join(output, "reviews-browser-artifacts.json"),
+          JSON.stringify(location, null, 2) + "\n",
+        );
+      }
       if (sourceDigest() !== receipt.sourceDigest)
         throw new Error("SOURCE_CHANGED_DURING_RUN");
       if (task === "L1-F08") receipt.closureEvidence = captureEvidence(output);
@@ -882,6 +969,7 @@ try {
           "L2-F01",
           "L2-F02-01",
           "L2-F02-02",
+          "L2-F03-02",
           "L2-F03-01",
           "L2-F02-03",
           "L2-F02",

@@ -88,6 +88,34 @@ await driver.transaction(async (c) => {
     "INSERT INTO learn_current_courses VALUES('study',$1,repeat('d',64))",
     [JSON.stringify(course)],
   );
+  const policies = JSON.parse(
+    await readFile(
+      new URL(
+        "../content/fixtures/study-media/review-policies.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  await c.query(
+    "INSERT INTO learn_accounts(user_id)VALUES('fixture-mentor'),('fixture-reviewer')ON CONFLICT DO NOTHING",
+  );
+  for (const policy of policies) {
+    if (policy.kind === "mentor") {
+      policy.mentorId = "fixture-reviewer";
+      policy.supervisorId = "fixture-publisher";
+    }
+    await c.query(
+      "INSERT INTO learn_review_policies VALUES($1,$2,$3,$4,1,$5::jsonb)",
+      [
+        policy.id,
+        policy.subjectId,
+        policy.offeringId,
+        policy.taskId,
+        JSON.stringify(policy),
+      ],
+    );
+  }
 });
 process.on("SIGUSR1", async () => {
   const cmd = JSON.parse(

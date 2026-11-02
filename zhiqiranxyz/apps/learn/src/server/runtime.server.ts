@@ -1,3 +1,4 @@
+import { createReviews } from "./reviews.server";
 import { createAttempts } from "./attempts.server";
 import { boundedBytes } from "./attempt-files.server";
 import { createContinuation } from "./continuation.server";
@@ -81,6 +82,7 @@ export function createRuntime(
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
   const attempts = createAttempts(database, objects);
+  const reviews = createReviews(database, objects);
   const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
@@ -137,11 +139,38 @@ export function createRuntime(
       )
         throw e;
     }
+    let mentorCount = 0,
+      canManageReviews = false;
+    try {
+      mentorCount = (await reviews.queue(principal)).length;
+    } catch {}
+    try {
+      await reviews.admin(principal);
+      canManageReviews = true;
+    } catch {}
     return {
       user: { userId: principal.userId, displayName: principal.displayName },
       csrfToken: csrfToken(principal.sessionId, config),
       summary: await workspaceSummary(db, principal),
       entries: [
+        ...(mentorCount
+          ? [
+              {
+                title: "导师个人复核队列",
+                state: "仅明确分配的已提交原件与评价依据",
+                href: "/mentor/reviews",
+              },
+            ]
+          : []),
+        ...(canManageReviews
+          ? [
+              {
+                title: "导师责任与超时分配",
+                state: "公布工作日历、服务配置和逐提交分配",
+                href: "/manage/reviews",
+              },
+            ]
+          : []),
         {
           title: "个人尝试与成果",
           state: "条件快照、本人草稿、文件与提交记录",
@@ -401,6 +430,24 @@ export function createRuntime(
       userId: p.userId,
     };
   }
+  async function mentorReviews(request: Request) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      queue: await reviews.queue(p),
+      userId: p.userId,
+      csrfToken: csrfToken(p.sessionId, config),
+    };
+  }
+  async function reviewManagement(request: Request) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await reviews.admin(p)),
+      userId: p.userId,
+      csrfToken: csrfToken(p.sessionId, config),
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -412,6 +459,91 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      const reviewRoute =
+          /^\/api\/mentor\/reviews(?:\/([a-f0-9-]{36})(?:\/files\/([a-f0-9-]{36}))?)?$/.exec(
+            path,
+          ),
+        feedbackRoute =
+          /^\/api\/personal\/attempts\/([a-f0-9-]{36})\/feedback$/.exec(path);
+      if (reviewRoute || feedbackRoute || path === "/api/manage/reviews") {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (new URL(request.url).search) throw new DataError("INVALID_REVIEW");
+        const id = reviewRoute?.[1] ?? feedbackRoute?.[1],
+          fid = reviewRoute?.[2],
+          manage = path === "/api/manage/reviews";
+        if (fid && id) {
+          if (!["GET", "HEAD"].includes(request.method))
+            return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+          if (request.headers.has("range"))
+            return new Response(null, { status: 416, headers });
+          const d = await reviews.download(p, id, fid);
+          return new Response(
+            request.method === "HEAD" ? null : new Uint8Array(d.bytes),
+            {
+              headers: {
+                ...headers,
+                "Content-Type": "application/octet-stream",
+                "Content-Length": String(d.file.size),
+                "Content-Disposition":
+                  "attachment; filename=artifact.bin; filename*=UTF-8''" +
+                  encodeURIComponent(d.file.name),
+                "Content-Security-Policy": "sandbox; default-src 'none'",
+                "Accept-Ranges": "none",
+              },
+            },
+          );
+        }
+        if (request.method === "GET")
+          return json({
+            ...(manage
+              ? await reviews.admin(p)
+              : feedbackRoute
+                ? await reviews.status(p, id!)
+                : id
+                  ? await reviews.read(p, id)
+                  : { queue: await reviews.queue(p) }),
+            csrfToken: csrfToken(p.sessionId, config),
+            userId: p.userId,
+          });
+        if (request.method === "POST") {
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            p.sessionId,
+            config,
+          );
+          if (manage) await reviews.admin(p);
+          else if (feedbackRoute) await reviews.status(p, id!);
+          else if (id) await reviews.read(p, id);
+          if (
+            !request.headers.get("content-type")?.startsWith("application/json")
+          )
+            throw new DataError("INVALID_REVIEW");
+          let body: unknown;
+          try {
+            body = JSON.parse(
+              new TextDecoder("utf-8", { fatal: true }).decode(
+                await boundedBytes(request.body, 512000),
+              ),
+            );
+          } catch {
+            throw new DataError("INVALID_REVIEW");
+          }
+          return json(
+            manage
+              ? await reviews.configure(p, body)
+              : feedbackRoute
+                ? await reviews.request(p, id!, body)
+                : id
+                  ? await reviews.decide(p, id, body)
+                  : (() => {
+                      throw new DataError("INVALID_REVIEW");
+                    })(),
+          );
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
       const goalRoute =
         /^\/api\/personal\/goals(?:\/([a-zA-Z0-9._-]{1,128}))?$/.exec(path);
       if (goalRoute) {
@@ -1443,6 +1575,7 @@ export function createRuntime(
                     : [
                           "INVALID_GOAL",
                           "INVALID_ATTEMPT",
+                          "INVALID_REVIEW",
                           "ATTEMPT_LIMIT",
                           "INVALID_CONTINUATION",
                           "INVALID_STUDY",
@@ -1507,6 +1640,8 @@ export function createRuntime(
     selfCourses,
     personalGoals,
     personalAttempts,
+    mentorReviews,
+    reviewManagement,
     completionManagement,
     studyManagement,
     prerequisiteManagement,

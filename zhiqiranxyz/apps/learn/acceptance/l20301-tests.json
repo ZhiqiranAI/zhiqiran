@@ -23,7 +23,7 @@
   "L20301-DRAFT exact original text, annotated links, source and actual assistance survive a new service instance and export",
   "L20301-CAS stale saves cannot overwrite original drafts and identical request replay has one effect",
   "L20301-SUBMIT submission is immutable, explicit, idempotent and produces only the submission-kind receipt",
-  "L20301-DECISION rule and mentor submissions retain pending decisions without fabricated passing outcomes",
+  "L20301-DECISION real deterministic rule results remain distinct from pending mentor confirmation",
   "L20301-INCOMPLETE empty or link-only submission and missing actual assistance cannot be acknowledged as submitted",
   "L20301-FILE private verified original source upload and forced original retrieval never execute source",
   "L20301-UPLOAD pending, failed, uploading or removed file slots cannot fake a saved submission",

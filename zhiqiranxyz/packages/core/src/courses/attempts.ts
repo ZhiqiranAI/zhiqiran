@@ -129,7 +129,17 @@ export type AttemptView = {
   createdAt: string;
   submittedAt: string | null;
   evidenceDigest: string | null;
-  decision: "not_submitted" | "submitted" | "pending_rule" | "pending_mentor";
+  review?: import("./reviews").ReviewStatus;
+  decision:
+    | "not_submitted"
+    | "submitted"
+    | "pending_rule"
+    | "pending_submission"
+    | "pending_mentor"
+    | "passed"
+    | "failed"
+    | "mentor_confirmed"
+    | "rejected";
 };
 export type AttemptAck = {
   attemptId: string;

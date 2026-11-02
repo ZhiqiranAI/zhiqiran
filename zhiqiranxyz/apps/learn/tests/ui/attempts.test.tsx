@@ -147,9 +147,7 @@ it("L20301-UI-IMMUTABLE submitted mentor evidence remains read only and cannot m
     decision: "pending_mentor",
   });
   expect(screen.getByLabelText("原始成果文本")).toBeDisabled();
-  expect(
-    screen.getByText("判定状态：已提交，导师确认尚待后续功能"),
-  ).toBeVisible();
+  expect(screen.getByText("判定状态：已提交，等待导师确认")).toBeVisible();
   expect(
     screen.getByRole("button", { name: "保存原始成果草稿" }),
   ).toBeDisabled();
