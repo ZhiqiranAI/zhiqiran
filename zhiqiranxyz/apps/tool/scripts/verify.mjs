@@ -73,7 +73,9 @@ const files = () =>
       ...["src","scripts","db","content","tests"].flatMap((dir) => walk(path.resolve(app, "../learn", dir))),
       ...["package.json","vite.config.ts","vitest.config.ts","tsconfig.json","toolchain.json"]
         .map((file) => path.resolve(app, "../learn", file)).filter((file) => existsSync(file)),
-      ...walk(path.resolve(app, "../../packages/core")),
+      ...walk(path.resolve(app, "../../packages/core")).filter(
+        (file) => !file.startsWith(path.resolve(app, "../../packages/core/dist") + path.sep),
+      ),
     ] : []),
     path.resolve(app, "../../.dockerignore"),
     path.resolve(app, "../../tsconfig.base.json"),
