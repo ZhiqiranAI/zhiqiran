@@ -19,7 +19,7 @@ export type AttemptIndex = {
   attempts: {
     id: string;
     goalId: string;
-    taskId: string;
+    taskId: string | null;
     state: string;
     createdAt: string;
   }[];
@@ -98,7 +98,8 @@ export function createAttempts(
       const parsed = attemptCommand.safeParse(input);
       if (
         !parsed.success ||
-        (parsed.data.action === "create") !== (id === null) ||
+        ["create", "create_personal"].includes(parsed.data.action) !==
+          (id === null) ||
         (id !== null && !validId(id))
       )
         throw new DataError("INVALID_ATTEMPT");

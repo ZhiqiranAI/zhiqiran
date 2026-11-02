@@ -186,3 +186,42 @@ it("L20301-UI-KNOWN a definitive rejected save releases its request while retain
     screen.queryByRole("button", { name: "查询后确认并重试同一请求" }),
   ).not.toBeInTheDocument();
 });
+it("L20301-UI-PERSONAL independent practice requires manual frozen conditions and never asks for a fabricated course enrollment", async () => {
+  history.replaceState(null, "", "/workspace/attempts");
+  vi.stubGlobal("crypto", webcrypto);
+  const mock = vi.fn(async (_url: string, opts?: RequestInit) =>
+    opts?.method === "POST"
+      ? response({ attemptId: id, revision: 1, state: "draft" })
+      : response({
+          ...a,
+          enrollmentId: null,
+          subjectId: null,
+          taskId: null,
+          userId: "u1",
+        }),
+  );
+  vi.stubGlobal("fetch", mock);
+  render(<PersonalAttempts initial={initial} />);
+  fireEvent.change(screen.getByLabelText("关联本人目标"), {
+    target: { value: "g1" },
+  });
+  for (const label of [
+    "个人实践说明",
+    "个人预期成果",
+    "个人检查标准",
+    "个人允许辅助",
+  ])
+    fireEvent.change(screen.getByLabelText(label), {
+      target: { value: "本人填写 " + label },
+    });
+  fireEvent.click(
+    screen.getByRole("button", { name: "固定本人条件并开始个人实践" }),
+  );
+  await screen.findByText(/本人个人实践条件已固定/);
+  const p = JSON.parse(
+    mock.mock.calls.find(([, o]) => o?.method === "POST")![1]!.body as string,
+  );
+  expect(p.action).toBe("create_personal");
+  expect(p.enrollmentId).toBeUndefined();
+  expect(p.rubric).toBe("本人填写 个人检查标准");
+});

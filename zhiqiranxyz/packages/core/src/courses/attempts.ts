@@ -56,6 +56,15 @@ const base = {
 };
 export const attemptCommand = z.discriminatedUnion("action", [
   z.strictObject({
+    action: z.literal("create_personal"),
+    requestId: uuid,
+    goalId: id,
+    instructions: z.string().trim().min(1).max(2000),
+    requirements: z.string().trim().min(1).max(2000),
+    rubric: z.string().trim().min(1).max(2000),
+    allowedAssistance: z.string().trim().min(1).max(2000),
+  }),
+  z.strictObject({
     action: z.literal("create"),
     requestId: uuid,
     goalId: id,
@@ -99,15 +108,15 @@ export type AttemptSnapshot = {
   requirements: string;
   rubric: string;
   allowedAssistance: string;
-  graphFingerprint: string;
+  graphFingerprint: string | null;
   materialDigests: { id: string; digest: string }[];
 };
 export type AttemptView = {
   id: string;
   goalId: string;
-  subjectId: string;
-  enrollmentId: string;
-  taskId: string;
+  subjectId: string | null;
+  enrollmentId: string | null;
+  taskId: string | null;
   revision: number;
   state: "draft" | "submitted";
   snapshot: AttemptSnapshot | null;

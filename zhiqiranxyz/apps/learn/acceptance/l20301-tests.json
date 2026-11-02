@@ -40,11 +40,16 @@
   "L20301-COLLECTOR verified attachments remain referenced and account closure immediately denies all owned reads",
   "L20301-RUNNER only this F03 subtask is executable with exact full F02 predecessor and no full package or future task promotion",
   "L20301-UNKNOWN upload finish committed before a lost acknowledgement stays query-only and never deletes or resends known bytes",
+  "L20301-PERSONAL independent goal creates a real personal attempt without enrollment task template or fabricated course outcome",
+  "L20301-PERSONAL-SNAPSHOT manual personal conditions stay fixed across goal edits and request replay while foreign goals and injected enrollment are denied",
+  "L20301-PERSONAL-PRIVACY original personal drafts obey goal soft deletion restoration and final erasure without a course",
+  "L20301-UPGRADE applying SQL023 to a populated SQL022 database retains existing goals enrollments and courses and enables personal attempts",
   "L20301-UI-SNAPSHOT frozen task and original source display separately from submitted or passing decisions",
   "L20301-UI-SAVE explicit draft save retains exact original and self reported assistance with CSRF",
   "L20301-UI-CONFLICT rejected or unknown save preserves typed original and retries only identical explicit request",
   "L20301-UI-IMMUTABLE submitted mentor evidence remains read only and cannot masquerade as mentor approval",
   "L20301-UI-RESTRICT old course snapshot is masked while own saved original remains visible",
   "L20301-UI-AUTH expired identity masks original immediately and stale in flight responses cannot repopulate it",
-  "L20301-UI-KNOWN a definitive rejected save releases its request while retaining editable original for correction"
+  "L20301-UI-KNOWN a definitive rejected save releases its request while retaining editable original for correction",
+  "L20301-UI-PERSONAL independent practice requires manual frozen conditions and never asks for a fabricated course enrollment"
 ]

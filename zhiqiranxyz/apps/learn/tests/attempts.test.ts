@@ -786,3 +786,132 @@ it("L20301-UNKNOWN upload finish committed before a lost acknowledgement stays q
   await expect(api.upload(person(), id, fid, stream(bytes))).rejects.toThrow();
   expect(puts).toBe(1);
 });
+const personalCreation = () => ({
+  action: "create_personal",
+  requestId: randomUUID(),
+  goalId: "g1",
+  instructions: "自行核对虚构数据",
+  requirements: "本人原始核对表",
+  rubric: "说明输入和限制",
+  allowedAssistance: "可用编辑器，须说明AI帮助",
+});
+it("L20301-PERSONAL independent goal creates a real personal attempt without enrollment task template or fabricated course outcome", async () => {
+  await f.pg.exec(
+    "UPDATE learn_enrollments SET active=false WHERE user_id='u1'",
+  );
+  const id = (await api.command(person(), null, personalCreation())).attemptId;
+  await save(id);
+  const b = Buffer.from("independent original"),
+    fid = await reserve(id, b, "personal.txt");
+  await api.upload(person(), id, fid, stream(b));
+  await submit(id);
+  const a = await api.read(person(), id);
+  expect(a.enrollmentId).toBeNull();
+  expect(a.subjectId).toBeNull();
+  expect(a.taskId).toBeNull();
+  expect(a.snapshot?.allowedAssistance).toBe("可用编辑器，须说明AI帮助");
+  expect(a.decision).toBe("submitted");
+  expect(a.snapshotRestricted).toBe(false);
+  expect(
+    (await f.pg.query("SELECT * FROM learn_prerequisite_receipts")).rows,
+  ).toEqual([]);
+  expect((await accountData(f.db, person(), true)).attempts?.[0].text).toBe(
+    a.text,
+  );
+});
+it("L20301-PERSONAL-SNAPSHOT manual personal conditions stay fixed across goal edits and request replay while foreign goals and injected enrollment are denied", async () => {
+  const p = personalCreation(),
+    one = await api.command(person(), null, p);
+  await f.pg.exec(
+    "UPDATE learn_goals SET objective='edited objective',revision=revision+1 WHERE id='g1'",
+  );
+  expect((await api.command(person(), null, p)).attemptId).toBe(one.attemptId);
+  const a = await api.read(person(), one.attemptId);
+  expect(a.snapshot?.goal.objective).toBe("private goal");
+  expect(a.snapshot?.rubric).toBe("说明输入和限制");
+  await expect(
+    api.command(person(), null, { ...personalCreation(), goalId: "g2" }),
+  ).rejects.toThrow();
+  await expect(
+    api.command(person(), null, {
+      ...personalCreation(),
+      enrollmentId: "study-u1",
+    }),
+  ).rejects.toThrow();
+  await expect(
+    api.command(person(), null, { ...p, rubric: "changed" }),
+  ).rejects.toThrow();
+});
+it("L20301-PERSONAL-PRIVACY original personal drafts obey goal soft deletion restoration and final erasure without a course", async () => {
+  const id = (await api.command(person(), null, personalCreation())).attemptId;
+  await save(id);
+  await f.pg.exec("UPDATE learn_goals SET deleted=true WHERE id='g1'");
+  await expect(api.read(person(), id)).rejects.toThrow();
+  await f.pg.exec("UPDATE learn_goals SET deleted=false WHERE id='g1'");
+  expect((await api.read(person(), id)).text).toContain("本人原始文本");
+  await f.pg.exec(
+    "UPDATE learn_goals SET objective='',deleted=true WHERE id='g1'",
+  );
+  expect(
+    (
+      await f.pg.query<{ text_body: string }>(
+        "SELECT text_body FROM learn_attempts WHERE id=$1",
+        [id],
+      )
+    ).rows[0].text_body,
+  ).toBe("");
+});
+it("L20301-UPGRADE applying SQL023 to a populated SQL022 database retains existing goals enrollments and courses and enables personal attempts", async () => {
+  const old = await fixture(undefined, false);
+  try {
+    const directory = new URL("../db/initialization/", import.meta.url);
+    const { readdir } = await import("node:fs/promises");
+    for (const name of (await readdir(directory))
+      .filter((n) => /^\d{3}-.*\.sql$/.test(n) && Number(n.slice(0, 3)) <= 22)
+      .sort())
+      await old.pg.exec(await readFile(new URL(name, directory), "utf8"));
+    await reset(old.pg);
+    await seedStudy(old);
+    const before = (
+      await old.pg.query(
+        "SELECT to_jsonb(e)data FROM learn_enrollments e ORDER BY id",
+      )
+    ).rows;
+    const goals = (
+      await old.pg.query(
+        "SELECT to_jsonb(g)data FROM learn_goals g ORDER BY id",
+      )
+    ).rows;
+    await old.pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/023-personal-attempts.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    expect(
+      (
+        await old.pg.query(
+          "SELECT to_jsonb(e)data FROM learn_enrollments e ORDER BY id",
+        )
+      ).rows,
+    ).toEqual(before);
+    expect(
+      (
+        await old.pg.query(
+          "SELECT to_jsonb(g)data FROM learn_goals g ORDER BY id",
+        )
+      ).rows,
+    ).toEqual(goals);
+    const client = createAttempts(
+        async () => old.db,
+        async () => objects,
+      ),
+      id = (await client.command(person(), null, personalCreation())).attemptId;
+    expect((await client.read(person(), id)).enrollmentId).toBeNull();
+  } finally {
+    await old.pg.close();
+  }
+}, 20000);

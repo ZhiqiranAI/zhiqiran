@@ -199,6 +199,54 @@ try {
   });
   assert.equal(goalResult.status, 200);
   const goalId = goalResult.data.data.goalId;
+  const independent = await api(a, "/api/personal/goals", "POST", {
+    action: "create",
+    requestId: randomUUID(),
+    enrollmentId: null,
+    profile: {
+      objective: "独立个人实践，无课程绑定",
+      minutesPerWeek: null,
+      scenario: "虚构数据",
+      audience: "本人",
+      deliverable: "个人原件",
+      criteria: "自行检查",
+      timeNotes: "",
+    },
+  });
+  assert.equal(independent.status, 200);
+  await a.goto(origin + "/workspace/attempts");
+  await a.getByLabel("关联本人目标").selectOption(independent.data.data.goalId);
+  for (const label of [
+    "个人实践说明",
+    "个人预期成果",
+    "个人检查标准",
+    "个人允许辅助",
+  ])
+    await a.getByLabel(label).fill("本人填写：" + label);
+  await a.getByRole("button", { name: "固定本人条件并开始个人实践" }).click();
+  await expect(
+    a.getByRole("heading", { name: "本人草稿", exact: true }),
+  ).toBeVisible();
+  const standaloneId = new URL(a.url()).searchParams.get("attemptId");
+  await a.getByLabel("原始成果文本").fill("独立个人原始成果，不伪造课程任务");
+  await a.getByLabel("实际工具（未使用请填写“无”）").fill("无");
+  await a.getByLabel("实际用时（分钟）").fill("0");
+  await a.getByRole("button", { name: "保存原始成果草稿" }).click();
+  await expect(
+    a.getByText("原始成果草稿已保存。", { exact: true }),
+  ).toBeVisible();
+  await a
+    .getByLabel("已核对原始成果、实际帮助、用时和来源，确认提交当前保存版本")
+    .check();
+  await a.getByRole("button", { name: "提交当前原始成果" }).click();
+  await expect(
+    a.getByText("判定状态：已提交，个人实践不计课程达标"),
+  ).toBeVisible();
+  assert.equal(
+    (await api(a, "/api/personal/attempts/" + standaloneId)).data.data
+      .enrollmentId,
+    null,
+  );
   const view = await api(
     a,
     "/api/learner/courses/study/prerequisites?context=" +
@@ -232,7 +280,7 @@ try {
   const attemptId = await create("study.submit"),
     attemptUrl = "/api/personal/attempts/" + attemptId;
   checks.push(
-    "real UI chooses an owned manual goal, reauthorizes task inputs and freezes requirements rubric assistance and source digests; no result is produced by creation",
+    "real UI submits an independent personal attempt without course enrollment, then chooses an owned manual goal for a course task, reauthorizes task inputs and freezes requirements rubric assistance and source digests; no result is produced by creation",
   );
   await a
     .getByLabel("原始成果文本")
@@ -370,7 +418,7 @@ try {
     ).toBeVisible();
   }
   const ledger = await control("ledger");
-  assert.equal(ledger.attempts.length, 3);
+  assert.equal(ledger.attempts.length, 4);
   assert.equal(ledger.receipts.length, 1);
   assert.equal(ledger.receipts[0].kind, "submission");
   assert.equal(ledger.outcomes.length, 0);

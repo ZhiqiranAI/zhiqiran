@@ -54,6 +54,11 @@ export const suites = {
         "L20301-RUNNER",
         "L20301-UNKNOWN",
         "L20301-UI-KNOWN",
+        "L20301-PERSONAL",
+        "L20301-PERSONAL-SNAPSHOT",
+        "L20301-PERSONAL-PRIVACY",
+        "L20301-UI-PERSONAL",
+        "L20301-UPGRADE",
       ],
       releaseScope:
         "L2-personal-attempt-frozen-conditions-original-drafts-bounded-private-files-and-immutable-submission-controlled",

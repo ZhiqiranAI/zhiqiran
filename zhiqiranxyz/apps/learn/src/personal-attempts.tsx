@@ -14,7 +14,7 @@ type Initial = {
   attempts: {
     id: string;
     goalId: string;
-    taskId: string;
+    taskId: string | null;
     state: string;
     createdAt: string;
   }[];
@@ -35,6 +35,13 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     [selectedFile, setSelectedFile] = useState<File | null>(null),
     [retryable, setRetryable] = useState(false),
     [cursor, setCursor] = useState<string | null>(null);
+  const [courseEntry, setCourseEntry] = useState(false),
+    [personalBrief, setPersonalBrief] = useState({
+      instructions: "",
+      requirements: "",
+      rubric: "",
+      allowedAssistance: "",
+    });
   const pending = useRef<{ id: string | null; body: object } | null>(null),
     epoch = useRef(0);
   const task = useRef<{
@@ -118,13 +125,15 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
           m &&
           c?.kind === "self_paced" &&
           typeof c.enrollmentId === "string"
-        )
+        ) {
+          setCourseEntry(true);
           task.current = {
             subjectId: m[1],
             taskId: m[2],
             enrollmentId: c.enrollmentId,
             graphFingerprint: u.searchParams.get("v") ?? "",
           };
+        }
       }
     } catch {
       /* Invalid task links never become a writable context. */
@@ -317,8 +326,8 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
                   })
                 }
               >
-                {a.taskId} · {a.state === "draft" ? "草稿" : "已提交"} ·{" "}
-                {a.createdAt}
+                {a.taskId ?? "个人实践"} ·{" "}
+                {a.state === "draft" ? "草稿" : "已提交"} · {a.createdAt}
               </button>
             </li>
           ))}
@@ -347,7 +356,9 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       {!attempt && (
         <section aria-label="开始尝试">
           <h2>固定条件后开始</h2>
-          <p>从课程的“开始本人尝试”进入；先选择本人目标，再核对快照。</p>
+          <p>
+            个人实践可直接选择本人目标并填写条件；课程任务请从课程的“开始本人尝试”进入并核对快照。
+          </p>
           <label>
             关联本人目标
             <select
@@ -365,12 +376,66 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
               ))}
             </select>
           </label>
-          <button
-            disabled={!goal || busy || retryable}
-            onClick={() => void act(prepare)}
-          >
-            核对当前任务条件
-          </button>
+          {courseEntry ? (
+            <button
+              disabled={!goal || busy || retryable}
+              onClick={() => void act(prepare)}
+            >
+              核对当前任务条件
+            </button>
+          ) : (
+            <fieldset disabled={busy || retryable}>
+              <legend>个人实践条件（本人填写，不计课程达标）</legend>
+              {(
+                [
+                  ["instructions", "个人实践说明"],
+                  ["requirements", "个人预期成果"],
+                  ["rubric", "个人检查标准"],
+                  ["allowedAssistance", "个人允许辅助"],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key}>
+                  {label}
+                  <textarea
+                    maxLength={2000}
+                    value={personalBrief[key]}
+                    onChange={(e) =>
+                      setPersonalBrief({
+                        ...personalBrief,
+                        [key]: e.target.value,
+                      })
+                    }
+                  />
+                </label>
+              ))}
+              <button
+                disabled={
+                  !goal || !Object.values(personalBrief).every((v) => v.trim())
+                }
+                onClick={() =>
+                  void act(async () => {
+                    const ack = await mutate(null, {
+                      action: "create_personal",
+                      requestId: crypto.randomUUID(),
+                      goalId: goal,
+                      ...personalBrief,
+                    });
+                    await open(ack.attemptId);
+                    history.replaceState(
+                      null,
+                      "",
+                      "/workspace/attempts?attemptId=" + ack.attemptId,
+                    );
+                    setNotice(
+                      "本人个人实践条件已固定，无需课程授权，也不写课程达标。",
+                    );
+                  })
+                }
+              >
+                固定本人条件并开始个人实践
+              </button>
+            </fieldset>
+          )}
           {snapshot && (
             <>
               <Snapshot data={snapshot} />
@@ -394,7 +459,9 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
             {
               {
                 not_submitted: "尚未提交",
-                submitted: "已提交，仅满足提交型条件",
+                submitted: attempt.enrollmentId
+                  ? "已提交，仅满足提交型条件"
+                  : "已提交，个人实践不计课程达标",
                 pending_rule: "已提交，规则评价尚待后续功能",
                 pending_mentor: "已提交，导师确认尚待后续功能",
               }[attempt.decision]
