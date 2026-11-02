@@ -12,6 +12,15 @@ const { writeFile } = await import("node:fs/promises"),
   driver = await globalThis.__learnFixtureDriver();
 let receipts = {};
 await driver.transaction(async (c) => {
+  // This scenario publishes an additional rule task. Seed its actual rule
+  // configuration, never a result, before the manager publishes that graph.
+  await c.query(
+    `INSERT INTO learn_review_policies(id,subject_id,offering_id,task_id,revision,config)
+     SELECT 'study.retest.policy',subject_id,offering_id,'study.retest',1,
+       jsonb_set(jsonb_set(config,'{id}','"study.retest.policy"'),'{taskId}','"study.retest"')
+     FROM learn_review_policies WHERE offering_id='study.online' AND task_id='study.rule'
+     ON CONFLICT DO NOTHING`,
+  );
   await c.query(
     "INSERT INTO learn_accounts(user_id)VALUES('fixture-mentor')ON CONFLICT DO NOTHING",
   );
