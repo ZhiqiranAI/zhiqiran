@@ -538,17 +538,22 @@ it("F0402-UNKNOWN unknown send remains query-only after worker restart", async (
 });
 
 it("F0402-CANCEL cancellation fences a late complete response and keeps one dispatch", async () => {
-  const reached = Promise.withResolvers<void>();
-  const resume = Promise.withResolvers<void>();
+  let reached!: () => void, resume!: () => void;
+  const sending = new Promise<void>((resolve) => {
+    reached = resolve;
+  });
+  const release = new Promise<void>((resolve) => {
+    resume = resolve;
+  });
   const { worker } = await execution(async function* () {
-    reached.resolve();
-    await resume.promise;
+    reached();
+    await release;
     yield* completion(cited);
   });
   const id = await runId();
   const running = worker().tick();
   await Promise.race([
-    reached.promise,
+    sending,
     running.then((state) => {
       throw Error("early worker exit: " + state);
     }),
@@ -557,7 +562,7 @@ it("F0402-CANCEL cancellation fences a late complete response and keeps one disp
     expect((await detail(id)).state).toBe("running");
     await store.runs.cancel("u1", "document-qa", id);
   } finally {
-    resume.resolve();
+    resume();
   }
   expect(await running).toBe("canceled");
   expect((await detail(id)).steps[0].output).toBeNull();
@@ -604,6 +609,7 @@ it("F0402-COURSE source permissions are rechecked before dispatch and before res
   allowed = false;
   expect(await worker().tick()).toBe("failed");
   expect(calls).toBe(0);
+  expect((await detail(blocked)).state).toBe("failed");
   allowed = true;
   const revokedDuringSend = await runId(ref);
   expect(await worker().tick()).toBe("failed");
