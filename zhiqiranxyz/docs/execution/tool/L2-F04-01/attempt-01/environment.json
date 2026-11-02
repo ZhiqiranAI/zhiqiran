@@ -1,0 +1,16 @@
+{
+  "node": "v24.22.1",
+  "mode": "fixture",
+  "toolOrigin": "http://127.0.0.1:3040",
+  "learnOrigin": "http://127.0.0.1:3020",
+  "browserExternalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "productionCredentialsLoaded": false,
+  "nativePostgres": "NOT_RUN",
+  "realSSO": "NOT_RUN",
+  "targetContainer": "NOT_RUN",
+  "cleanInstall": "NOT_RUN",
+  "performance": "NOT_RUN",
+  "realTeaching": "NOT_RUN"
+}

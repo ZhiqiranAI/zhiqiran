@@ -176,3 +176,10 @@ SQL024为显式幂等增量并升级角色授权，真实Web/Worker不执行DDL�
 L2-F03-03及完整L2-F03已完成本机受控验收。仅展示标题或图修订号变化保留冻结条件。实质变化暂停旧草稿提交。本人确认后按新条件创建关联草稿，原稿及附件保留。迟到反馈只关联原提交，另一模式成果只记录来源。有效课次由同一管线保存草稿、校验附件并确认提交。L2-F03包为DONE，累计14包和42个子任务DONE，下一项L2-F04-01（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](./docs/execution/learn/L2-F03-03/attempt-01/review.md)。
 
 SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线下按当前课次权限进入共用提交管线。 [操作与边界](./apps/learn/docs/attempt-transitions.md)。
+
+
+## L2-F04-01 资料问答入口与私有资料
+
+L2-F04-01已完成本机受控验收。资料问答复用公共队列与本人历史，支持独立入口及 learn 课次或课程正文链接。课程资料在 learn 复核授权，tool 保存引用、长度和摘要。私有文本附件通过受限网关上传、下载、删除及事务回收。执行资料数量、单份及总大小、UTF-8 编码和上下文限制。F04 包为IN_PROGRESS，累计14包和43个子任务DONE。下一项L2-F04-02（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](./docs/execution/tool/L2-F04-01/attempt-01/review.md)。
+
+SQL006 增加资料对象、附件和运行来源，按独立迁移流程应用。 [操作与权限边界](./apps/tool/docs/document-qa-intake.md)。

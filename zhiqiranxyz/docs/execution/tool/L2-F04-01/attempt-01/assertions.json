@@ -1,0 +1,50 @@
+[
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#0",
+    "testName": "F0401-RUN independent input uses shared persisted run history idempotency and cancellation without model dispatch",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#1",
+    "testName": "F0401-ASSET private upload download ownership and atomic reclaim revoke dependent run",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#2",
+    "testName": "F0401-LIMIT bytes formats encoding aggregate and context are rejected without truncation",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#3",
+    "testName": "F0401-COURSE canonical practice link is verified by the authority and only source identity is persisted",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#4",
+    "testName": "F0401-BOUNDARY csrf publishing entitlement and worker guards fail closed",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#5",
+    "testName": "F0401-STREAM actual upload stream byte limit and split UTF-8 hold across chunk boundaries",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/learn/tests/document-qa-source.test.ts#0",
+    "testName": "F0401-LEARN current authorized learner block returns only owned source metadata and a canonical tool link",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/learn/tests/document-qa-source.test.ts#1",
+    "testName": "F0401-LEARN-REVOKE wrong owner unsigned stale or withdrawn learn content is unavailable",
+    "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+    "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772"
+  }
+]

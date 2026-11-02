@@ -1,0 +1,14 @@
+{
+  "result": "PASS_F0401_DOCUMENT_QA_BROWSER",
+  "verificationId": "63c8c920-56d0-4c11-a7f6-49ed77b01772",
+  "checks": [
+    "independent real UI uploads and downloads exact private UTF-8 bytes",
+    "shared run creation and nested history/detail reject foreign account and tool IDs",
+    "actual learn course link survives tool login and real signed loopback source revalidation",
+    "deletion revokes dependent run, reclaims private bytes, and survives disk reopen with zero provider dispatch"
+  ],
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "pageErrors": []
+}
