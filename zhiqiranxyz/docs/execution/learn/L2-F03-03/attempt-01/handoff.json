@@ -1,0 +1,15 @@
+{
+  "task": "L2-F03-03",
+  "package": "L2-F03",
+  "packageComplete": true,
+  "packageStatus": "DONE",
+  "nextTask": "L2-F04-01",
+  "nextStage": "F",
+  "gate": "NOT_RUN",
+  "followups": {
+    "L2-F04-01": "Second tool for document QA with independent history, course reference and object ownership",
+    "L2-F05": "Full evidence version comparisons, deletion and tool evidence lifecycle",
+    "I": "Native PG concurrent and recovery checks, SSO, private OSS, images and multi-instance",
+    "P": "Independent QA, real teaching and performance"
+  }
+}

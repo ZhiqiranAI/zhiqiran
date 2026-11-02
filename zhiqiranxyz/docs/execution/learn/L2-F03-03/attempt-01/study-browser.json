@@ -1,0 +1,182 @@
+{
+  "task": "L2-F01-02",
+  "result": "PASS_L20102_ACTUAL_STUDY_MEDIA_BROWSER",
+  "verificationId": "11ed0605-980a-4a2e-ae1f-4e6df5d6b912",
+  "checks": [
+    "editor validates actual text/video/mixed entries; all three open the same server task brief without writing outcomes",
+    "actual decoded WebM frames, pause/play,1.5 rate and native authenticated VTT cues; synthetic clip not model/teaching/performance evidence",
+    "stable step/timestamp navigation works text to actual segment and video to current text; offset timeline preserves segment boundaries",
+    "same-device resume keeps only owner/fingerprint scoped position and never marks watched as passed",
+    "segment0/1,poster and captions require current owner even HEAD; byte ranges exact and multirange denied; no raw download permission",
+    "changed mixed source blocks only affected task/media; actual editor revalidation restores current entry while old locator stays denied",
+    "390 layout has no overflow; entitlement revoke stops all fresh media/task reads and actively masks/removes players"
+  ],
+  "mediaRequests": [
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-1",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-1",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-1",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-1",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-1",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-1",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-1",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-1",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/poster",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.video/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": "bytes=0-"
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/segment-0",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/caption-1",
+      "range": null
+    },
+    {
+      "path": "/api/learner/courses/study/study/study.mixed/parts/poster",
+      "range": null
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "gate": "NOT_RUN",
+  "fixtureScope": "Actual four-second canvas WebM/VTT/poster; not production media,performance,real teaching or full F01"
+}

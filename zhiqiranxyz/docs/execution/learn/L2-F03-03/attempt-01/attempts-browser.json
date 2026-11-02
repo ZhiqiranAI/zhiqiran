@@ -1,0 +1,24 @@
+{
+  "task": "L2-F03-03",
+  "result": "PASS_L20303_TRANSITIONS_BROWSER",
+  "verificationId": "11ed0605-980a-4a2e-ae1f-4e6df5d6b912",
+  "checks": [
+    "real UI submits an independent personal attempt without course enrollment, then chooses an owned manual goal for a course task, reauthorizes task inputs and freezes requirements rubric assistance and source digests; no result is produced by creation",
+    "explicit UI draft save and reload preserve exact raw text annotated inert link and actual assistance; external links are never fetched",
+    "real browser uploads and downloads verified inert JavaScript as a private attachment, with exact original bytes and no execution or preview",
+    "cross-owner detail/index, stale revision overwrite, forged passing result and invalid CSRF are rejected through actual HTTP routes",
+    "explicit UI confirmation creates one immutable submission and only its submission-kind prerequisite is satisfied",
+    "real UI displays an actual deterministic rule failure and a pending mentor submission; observer proves no passing result mentor confirmation or legacy outcome was fabricated",
+    "display-only republish preserves the actual saved draft and its original conditions",
+    "material criteria update holds the old draft; explicit browser confirmation creates a clean linked draft",
+    "assigned mentor writes late feedback to the old immutable submission without a current prerequisite receipt",
+    "actual class session entry submits through the same pipeline; cross-mode reference carries no text or passing result",
+    "desktop and390 layouts pass; revoked material snapshot is masked while original evidence remains owned; invalid session clears the view with zero external model or cloud calls"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "gate": "NOT_RUN",
+  "producerScope": "Actual draft transition, historical mentor feedback and offline submission"
+}

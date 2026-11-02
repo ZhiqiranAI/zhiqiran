@@ -1,0 +1,32 @@
+{
+  "baselineSha": "e546bd38e7d7e08598ba1e98225db31e3995d6b2",
+  "sourceSha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755",
+  "files": [
+    "zhiqiranxyz/apps/learn/acceptance/l20303-tests.json",
+    "zhiqiranxyz/apps/learn/db/initialization/025-attempt-transitions.sql",
+    "zhiqiranxyz/apps/learn/docs/attempt-transitions.md",
+    "zhiqiranxyz/apps/learn/scripts/attempts-browser.mjs",
+    "zhiqiranxyz/apps/learn/scripts/attempts-fixture.mjs",
+    "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+    "zhiqiranxyz/apps/learn/scripts/run.mjs",
+    "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+    "zhiqiranxyz/apps/learn/scripts/verify.mjs",
+    "zhiqiranxyz/apps/learn/src/attempt-feedback.tsx",
+    "zhiqiranxyz/apps/learn/src/classroom.tsx",
+    "zhiqiranxyz/apps/learn/src/mentor-reviews.tsx",
+    "zhiqiranxyz/apps/learn/src/personal-attempts.tsx",
+    "zhiqiranxyz/apps/learn/src/server/attempts.server.ts",
+    "zhiqiranxyz/apps/learn/tests/attempt-transitions.test.ts",
+    "zhiqiranxyz/apps/learn/tests/attempts.test.ts",
+    "zhiqiranxyz/apps/learn/tests/continuation-recovery.test.ts",
+    "zhiqiranxyz/apps/learn/tests/continuation.test.ts",
+    "zhiqiranxyz/apps/learn/tests/personal-goals.test.ts",
+    "zhiqiranxyz/apps/learn/tests/platform-fixture.ts",
+    "zhiqiranxyz/apps/learn/tests/prerequisites.test.ts",
+    "zhiqiranxyz/apps/learn/tests/reviews.test.ts",
+    "zhiqiranxyz/apps/learn/tests/self-entitlements.test.ts",
+    "zhiqiranxyz/apps/learn/tests/study.test.ts",
+    "zhiqiranxyz/packages/core/src/courses/attempts.ts",
+    "zhiqiranxyz/packages/core/src/courses/reviews.ts"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "result": "PASS_LOCAL_EDITION_HTTP_BROWSER",
+  "verificationId": "11ed0605-980a-4a2e-ae1f-4e6df5d6b912",
+  "checks": [
+    "F0702-HTTP D02 saved V0 then explicit M04; HEAD and Range",
+    "F0702-HTTP X01 saved inquiry then R01; wrong branches HEAD denied",
+    "F0702-HTTP D16 eleven current objects and independent native reviewer",
+    "F0702-BROWSER real teacher checkpoint form and learner X02 isolated SSR/hydration"
+  ],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "teacherAttestation": "SYNTHETIC_LOCAL_ONLY",
+  "saved": [
+    {
+      "file": "G-V0.md",
+      "sha256": "608d95a760b0d213e861957cdd09e6a2901dbdc24a6c916af7cba8a2f00c163f"
+    },
+    {
+      "file": "X01-inquiry.md",
+      "sha256": "5c5a76e5f7429ba05de21664ca03018757945140a8bd1187b3fa2ae27ed41db1"
+    }
+  ]
+}

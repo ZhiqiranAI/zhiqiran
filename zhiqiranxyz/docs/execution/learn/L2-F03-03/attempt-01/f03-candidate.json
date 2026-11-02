@@ -1,0 +1,11 @@
+{
+  "task": "L2-F03",
+  "sha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755",
+  "verificationId": "11ed0605-980a-4a2e-ae1f-4e6df5d6b912",
+  "sourceDigest": "d0cca11e7be733829975c363add3ce53207007eec5f906960497f2b3353a393f",
+  "sourceBound": true,
+  "result": "PASS_F_CONTROLLED",
+  "packageComplete": true,
+  "gate": "NOT_RUN",
+  "scope": "L2-full-immutable-attempts-reviews-transitions-offline-evidence-controlled"
+}

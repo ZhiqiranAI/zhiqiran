@@ -1,0 +1,17 @@
+{
+  "node": "v24.22.1",
+  "adapterMode": "fixture",
+  "browserOrigin": "http://127.0.0.1:3020",
+  "productionCredentialsLoaded": false,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "externalBrowserRequests": 0,
+  "SDKRestore": "existing fixture symlink targets restored from local npm cache with --offline and --ignore-scripts",
+  "cleanInstall": "NOT_RUN",
+  "nativePostgres": "NOT_RUN",
+  "realSSO": "NOT_RUN",
+  "independentQA": "NOT_RUN",
+  "targetContainer": "NOT_RUN",
+  "performance": "NOT_RUN",
+  "realTeaching": "NOT_RUN"
+}

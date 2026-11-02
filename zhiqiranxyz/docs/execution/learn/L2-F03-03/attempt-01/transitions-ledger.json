@@ -1,0 +1,134 @@
+{
+  "attempts": [
+    {
+      "id": "180421aa-52b9-45ce-96ea-c741d608f220",
+      "user_id": "fixture-learner",
+      "task_id": "study.rule",
+      "revision": 2,
+      "state": "draft",
+      "evidence_digest": null,
+      "submitted_at": null,
+      "enrollment_id": "study-u1",
+      "migrated_from": "9d38a653-3329-4404-89c0-aa5b1ad518f2",
+      "evidence_reference": null,
+      "kind": "rule"
+    },
+    {
+      "id": "32721445-6031-4877-b2b0-ce8bbdcf97b6",
+      "user_id": "fixture-learner",
+      "task_id": "study-session",
+      "revision": 4,
+      "state": "submitted",
+      "evidence_digest": "a7db3ab7d4a8bb53adf70efc8222aaad2356e05d7e6cf0fed92d5d70fbaf0cde",
+      "submitted_at": "2026-11-02T23:12:26.081Z",
+      "enrollment_id": "study-offline-u1",
+      "migrated_from": null,
+      "evidence_reference": "9b625041-c143-4f35-afa3-fd7b142bfd49",
+      "kind": "submission"
+    },
+    {
+      "id": "6814dab4-0852-4fb7-a2a9-e51003fb187e",
+      "user_id": "fixture-learner",
+      "task_id": null,
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "e3ad3524d77ca423cfb262f30a4af88a8e528a6c8fd153c3d52628e9053504d7",
+      "submitted_at": "2026-11-02T23:12:22.656Z",
+      "enrollment_id": null,
+      "migrated_from": null,
+      "evidence_reference": null,
+      "kind": "submission"
+    },
+    {
+      "id": "9b625041-c143-4f35-afa3-fd7b142bfd49",
+      "user_id": "fixture-learner",
+      "task_id": "study.submit",
+      "revision": 6,
+      "state": "submitted",
+      "evidence_digest": "8bf866f02cf481c0a68da7656d57547ae23a4b1a4bdffa76badbf4961aef5c28",
+      "submitted_at": "2026-11-02T23:12:23.411Z",
+      "enrollment_id": "study-u1",
+      "migrated_from": null,
+      "evidence_reference": null,
+      "kind": "submission"
+    },
+    {
+      "id": "9d38a653-3329-4404-89c0-aa5b1ad518f2",
+      "user_id": "fixture-learner",
+      "task_id": "study.rule",
+      "revision": 2,
+      "state": "draft",
+      "evidence_digest": null,
+      "submitted_at": null,
+      "enrollment_id": "study-u1",
+      "migrated_from": null,
+      "evidence_reference": null,
+      "kind": "rule"
+    },
+    {
+      "id": "9dfb97ea-afec-471b-9d15-a7cb45fcdf8d",
+      "user_id": "fixture-learner",
+      "task_id": "study.rule",
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "22a219c82075addb2fba539124c1f98b3b9f6131bdd98c49980825faa8265bcc",
+      "submitted_at": "2026-11-02T23:12:23.815Z",
+      "enrollment_id": "study-u1",
+      "migrated_from": null,
+      "evidence_reference": null,
+      "kind": "rule"
+    },
+    {
+      "id": "e4ce759a-959d-45f7-b14d-182a39b283e4",
+      "user_id": "fixture-learner",
+      "task_id": "study.mentor",
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "d4bbffb3107d5456d8150abd647e140837e8d67e8725e5774a95577c6ecaefc9",
+      "submitted_at": "2026-11-02T23:12:24.191Z",
+      "enrollment_id": "study-u1",
+      "migrated_from": null,
+      "evidence_reference": null,
+      "kind": "mentor"
+    }
+  ],
+  "files": [
+    {
+      "id": "dfb14891-7986-44d9-943a-f6e71c436fe8",
+      "attempt_id": "9b625041-c143-4f35-afa3-fd7b142bfd49",
+      "name": "example.js",
+      "size": 52,
+      "sha256": "f7a56da94457d6f5cac9d481e0f5f18659bf6d05decf1ce85efc253cdae71443",
+      "state": "ready"
+    }
+  ],
+  "receipts": [
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.submit",
+      "kind": "submission",
+      "result": "submitted",
+      "evidence_id": "9b625041-c143-4f35-afa3-fd7b142bfd49",
+      "evidence_digest": "8bf866f02cf481c0a68da7656d57547ae23a4b1a4bdffa76badbf4961aef5c28"
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.rule",
+      "kind": "rule",
+      "result": "failed",
+      "evidence_id": "9dfb97ea-afec-471b-9d15-a7cb45fcdf8d",
+      "evidence_digest": "22a219c82075addb2fba539124c1f98b3b9f6131bdd98c49980825faa8265bcc"
+    }
+  ],
+  "historical": [
+    {
+      "attempt_id": "e4ce759a-959d-45f7-b14d-182a39b283e4",
+      "result": "mentor_confirmed",
+      "receipt_id": null
+    }
+  ],
+  "outcomes": [],
+  "commands": 20,
+  "modelCalls": 0,
+  "realCloudCalls": 0
+}
