@@ -38,7 +38,8 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     [selectedFile, setSelectedFile] = useState<File | null>(null),
     [retryable, setRetryable] = useState(false),
     [cursor, setCursor] = useState<string | null>(null);
-  const [courseEntry, setCourseEntry] = useState(false),
+  const [hydrated, setHydrated] = useState(false),
+    [courseEntry, setCourseEntry] = useState(false),
     [personalBrief, setPersonalBrief] = useState({
       instructions: "",
       requirements: "",
@@ -115,6 +116,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
   }
   useEffect(() => {
     let active = true;
+    setHydrated(true);
     const params = new URLSearchParams(location.search),
       raw = params.get("task");
     try {
@@ -393,6 +395,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
           <label>
             关联本人目标
             <select
+              disabled={!hydrated}
               value={goal}
               onChange={(e) => {
                 setGoal(e.target.value);
