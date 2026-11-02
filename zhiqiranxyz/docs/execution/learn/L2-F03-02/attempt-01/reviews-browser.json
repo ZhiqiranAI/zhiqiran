@@ -1,0 +1,21 @@
+{
+  "task": "L2-F03-02",
+  "result": "PASS_L20302_REVIEWS_BROWSER",
+  "verificationId": "5d99bea8-9203-46a1-beb5-ccf63cf3de7d",
+  "checks": [
+    "actual scoped manager UI saves responsibility and published calendar; supervisor configuration does not grant original evidence or a forced-pass control",
+    "real owner UI obtains an actual frozen deterministic rule pass and failure from saved evidence; the client never supplies a passing result",
+    "only the assigned mentor can open the submitted original and verified source attachment; ordinary teacher/supervisor and another learner cannot read originals or drafts",
+    "explicit human UI confirmation records selected immutable evidence reason and separated public/internal feedback; only the assigned confirmation satisfies the mentor prerequisite",
+    "two real mentor contexts enforce stale-head CAS and retain losing input; an explicit evidence-based correction appends history and withdraws the former effective prerequisite",
+    "Friday submission with a published holiday is due on the second working day; actual server/database restart retains it, exact-boundary escalation is persistent and unique, and supervisor UI reassignment never resets the deadline",
+    "independent personal practice requires explicit owner service selection and consent before sharing; real human confirmation creates no invented course enrollment or course receipt",
+    "live assignment revocation clears mentor originals and effective result while retaining history; desktop/390 layouts, session expiry, no fake class/outcome and zero external model/cloud requests pass"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "gate": "NOT_RUN",
+  "producerScope": "Actual immutable evidence rule evaluation and scoped human review, correction, published-calendar SLA and station escalation; no final result producer seam"
+}

@@ -1,0 +1,21 @@
+{
+  "rule": null,
+  "queue": {
+    "dueAt": "2026-11-11T04:15:00+00:00",
+    "state": "waiting",
+    "timezone": "Asia/Shanghai",
+    "escalatedAt": null,
+    "submittedAt": "2026-11-06T04:15:00+00:00",
+    "workingDays": 2,
+    "calendarTitle": "受控公布日历：周一至周五，11月9日样例休息",
+    "initialFeedbackAt": null,
+    "assignmentRevision": 1
+  },
+  "headId": null,
+  "feedback": [],
+  "revision": 0,
+  "services": [],
+  "attemptId": "e36cd1cd-c4f3-4859-b834-d1ca65a05497",
+  "requiredKind": "mentor",
+  "currentResult": null
+}

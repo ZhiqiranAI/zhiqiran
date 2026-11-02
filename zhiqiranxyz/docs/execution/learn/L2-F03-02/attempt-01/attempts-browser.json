@@ -1,0 +1,20 @@
+{
+  "task": "L2-F03-01",
+  "result": "PASS_L20301_ATTEMPTS_BROWSER",
+  "verificationId": "5d99bea8-9203-46a1-beb5-ccf63cf3de7d",
+  "checks": [
+    "real UI submits an independent personal attempt without course enrollment, then chooses an owned manual goal for a course task, reauthorizes task inputs and freezes requirements rubric assistance and source digests; no result is produced by creation",
+    "explicit UI draft save and reload preserve exact raw text annotated inert link and actual assistance; external links are never fetched",
+    "real browser uploads and downloads verified inert JavaScript as a private attachment, with exact original bytes and no execution or preview",
+    "cross-owner detail/index, stale revision overwrite, forged passing result and invalid CSRF are rejected through actual HTTP routes",
+    "explicit UI confirmation creates one immutable submission and only its submission-kind prerequisite is satisfied",
+    "real UI displays an actual deterministic rule failure and a pending mentor submission; observer proves no passing result mentor confirmation or legacy outcome was fabricated",
+    "desktop and390 layouts pass; revoked material snapshot is masked while original evidence remains owned; invalid session clears the view with zero external model or cloud calls"
+  ],
+  "pageErrors": [],
+  "externalRequests": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "gate": "NOT_RUN",
+  "producerScope": "Actual local personal attempt UI/API and immutable submission with persisted rule check; assigned human queue is separately covered by F03-02"
+}

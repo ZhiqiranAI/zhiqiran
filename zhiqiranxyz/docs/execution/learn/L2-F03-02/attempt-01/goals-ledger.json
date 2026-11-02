@@ -1,0 +1,78 @@
+{
+  "goals": [
+    {
+      "id": "fe073154-b707-4fd9-b4b2-15e380b19217",
+      "user_id": "fixture-other",
+      "enrollment_id": "ab7ede96-a6d8-4774-a3fa-3fde3a405988",
+      "objective": "MANUAL_GOAL 调整后的目标",
+      "revision": 4,
+      "minutes_per_week": 0,
+      "scenario": "人工核对资料",
+      "audience": "本人",
+      "deliverable": "一张可核对的事实表",
+      "criteria": "每项结论附原始出处",
+      "time_notes": ""
+    }
+  ],
+  "baselines": [
+    {
+      "id": "d90e86d7-b184-4549-8024-1dcb41726e96",
+      "goal_id": "fe073154-b707-4fd9-b4b2-15e380b19217",
+      "goal_revision": 1,
+      "goal_snapshot": {
+        "audience": "",
+        "criteria": "",
+        "scenario": "",
+        "objective": "MANUAL_GOAL 原始目标",
+        "timeNotes": "",
+        "deliverable": "",
+        "enrollmentId": null,
+        "minutesPerWeek": null
+      },
+      "prompt": "独立列出事实与待核对项",
+      "state": "incomplete",
+      "work": "本人原始首版\n<img src=\"https://unsafe.invalid/private\" onerror=\"alert(1)\">\n保留换行与原始内容。",
+      "elapsed_minutes": null,
+      "allowed_tools": "查原文；AI不得代写基线",
+      "used_tools": "",
+      "entry_method": "self_reported_manual"
+    },
+    {
+      "id": "2c304e07-d29e-48c7-9344-f4371f14dc9c",
+      "goal_id": "fe073154-b707-4fd9-b4b2-15e380b19217",
+      "goal_revision": 1,
+      "goal_snapshot": {
+        "audience": "",
+        "criteria": "",
+        "scenario": "",
+        "objective": "MANUAL_GOAL 原始目标",
+        "timeNotes": "",
+        "deliverable": "",
+        "enrollmentId": null,
+        "minutesPerWeek": null
+      },
+      "prompt": "暂时不会完成的任务",
+      "state": "unable",
+      "work": "",
+      "elapsed_minutes": null,
+      "allowed_tools": "尚不使用辅助工具",
+      "used_tools": "",
+      "entry_method": "self_reported_manual"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "ab7ede96-a6d8-4774-a3fa-3fde3a405988",
+      "user_id": "fixture-other",
+      "active": false,
+      "class_id": null
+    }
+  ],
+  "classes": 0,
+  "sessions": 0,
+  "taskOutcomes": 0,
+  "prerequisiteReceipts": 0,
+  "commands": 6,
+  "realCloudCalls": 0,
+  "modelCalls": 0
+}

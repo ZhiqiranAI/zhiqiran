@@ -1,0 +1,35 @@
+{
+  "task": "L2-F03-02",
+  "package": "L2-F03",
+  "packageComplete": false,
+  "packageStatus": "IN_PROGRESS",
+  "gate": "NOT_RUN",
+  "nextTask": "L2-F03-03",
+  "items": [
+    {
+      "id": "L2-F03-03",
+      "status": "NOT_RUN",
+      "expected": "Ordinary/substantive update distinction,hold and explicit confirmed migration,late feedback isolation,cross-mode references without copied pass,offline same pipeline"
+    },
+    {
+      "id": "L2-F05",
+      "status": "NOT_RUN",
+      "expected": "Full personal evidence version/delete and cross-tool references"
+    },
+    {
+      "id": "L2-I",
+      "status": "NOT_RUN",
+      "expected": "Native PG concurrent/40001/multi-instance/role migration,real SSO/private-object immutability/recovery/erasure,clean install and target containers"
+    },
+    {
+      "id": "L2-P",
+      "status": "NOT_RUN",
+      "expected": "Independent human QA,real teaching/effectiveness,two working days and performance"
+    },
+    {
+      "id": "RELEASE",
+      "status": "NOT_RUN",
+      "expected": "Applicable phase Gates and explicit external publication authorization"
+    }
+  ]
+}

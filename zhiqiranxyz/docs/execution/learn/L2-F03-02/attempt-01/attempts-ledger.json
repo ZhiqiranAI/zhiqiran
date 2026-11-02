@@ -1,0 +1,76 @@
+{
+  "attempts": [
+    {
+      "id": "2e0bbb60-6962-4fe6-8b7c-4ab9e63f19f5",
+      "user_id": "fixture-learner",
+      "task_id": "study.mentor",
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "bbd975b806bfeea7bab2e8f26661353b5415379d68da7963c753d5f05a615fb8",
+      "submitted_at": "2026-11-02T02:34:13.801Z",
+      "kind": "mentor"
+    },
+    {
+      "id": "e01b73fe-3f1d-4236-a1cd-598cec74b2d3",
+      "user_id": "fixture-learner",
+      "task_id": null,
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "2f2cab23bcd968e215ce91b65361177c73fc50cc8b0847b6da62fca3f9c838a8",
+      "submitted_at": "2026-11-02T02:34:12.323Z",
+      "kind": "submission"
+    },
+    {
+      "id": "e13fddf0-b836-48fa-854f-5f168b5a0906",
+      "user_id": "fixture-learner",
+      "task_id": "study.rule",
+      "revision": 3,
+      "state": "submitted",
+      "evidence_digest": "203aa6e2d8061fb7870e25e908e4cc8c9b093ccedf779f89366eaab6299cc2e0",
+      "submitted_at": "2026-11-02T02:34:13.437Z",
+      "kind": "rule"
+    },
+    {
+      "id": "e2e6f483-6879-45b3-b40a-c632e72cf58d",
+      "user_id": "fixture-learner",
+      "task_id": "study.submit",
+      "revision": 6,
+      "state": "submitted",
+      "evidence_digest": "5e984d9be6dde5205f9291f1876897ce4ed64fefcfe792b408bd50410356542f",
+      "submitted_at": "2026-11-02T02:34:13.049Z",
+      "kind": "submission"
+    }
+  ],
+  "files": [
+    {
+      "id": "0a02ff8e-3c47-43ca-98d0-4c6fa3564bbb",
+      "attempt_id": "e2e6f483-6879-45b3-b40a-c632e72cf58d",
+      "name": "example.js",
+      "size": 52,
+      "sha256": "f7a56da94457d6f5cac9d481e0f5f18659bf6d05decf1ce85efc253cdae71443",
+      "state": "ready"
+    }
+  ],
+  "receipts": [
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.submit",
+      "kind": "submission",
+      "result": "submitted",
+      "evidence_id": "e2e6f483-6879-45b3-b40a-c632e72cf58d",
+      "evidence_digest": "5e984d9be6dde5205f9291f1876897ce4ed64fefcfe792b408bd50410356542f"
+    },
+    {
+      "enrollment_id": "study-u1",
+      "task_id": "study.rule",
+      "kind": "rule",
+      "result": "failed",
+      "evidence_id": "e13fddf0-b836-48fa-854f-5f168b5a0906",
+      "evidence_digest": "203aa6e2d8061fb7870e25e908e4cc8c9b093ccedf779f89366eaab6299cc2e0"
+    }
+  ],
+  "outcomes": [],
+  "commands": 13,
+  "modelCalls": 0,
+  "realCloudCalls": 0
+}

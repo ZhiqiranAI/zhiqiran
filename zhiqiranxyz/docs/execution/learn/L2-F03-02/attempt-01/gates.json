@@ -1,0 +1,18 @@
+{
+  "L1-G-F": {
+    "result": "PASS",
+    "admission": "READY",
+    "scopeSha": "039cd7331af6616e2c1eb9e3745164743489be14"
+  },
+  "L1-G-I": "NOT_RUN",
+  "L1-G-P": "NOT_RUN",
+  "L2-G-F": "NOT_RUN",
+  "L2-G-I": "NOT_RUN",
+  "L2-G-P": "NOT_RUN",
+  "L3-G-F": "NOT_RUN",
+  "L3-G-I": "NOT_RUN",
+  "L3-G-P": "NOT_RUN",
+  "L1-RELEASE": "NOT_RUN",
+  "L2-RELEASE": "NOT_RUN",
+  "L3-RELEASE": "NOT_RUN"
+}

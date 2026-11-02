@@ -1,0 +1,237 @@
+{
+  "attempts": [
+    {
+      "id": "e5e30762-9763-483b-8e13-e2d5c17b2204",
+      "enrollment_id": "study-u1",
+      "subject_id": "study",
+      "task_id": "study.rule",
+      "state": "submitted",
+      "evidence_digest": "40502935f5396cca2cd379c75d3674ca1a28a5b3ece8446da5ceee36dfd00fff",
+      "submitted_at": "2026-11-02T02:34:28.172Z"
+    },
+    {
+      "id": "4efc1554-9929-4540-b278-dabc2d7a6823",
+      "enrollment_id": "study-u1",
+      "subject_id": "study",
+      "task_id": "study.rule",
+      "state": "submitted",
+      "evidence_digest": "bdf3cd49e86c860b67aee2067f8c4a0e4d025ed3a25656c0ad7c2dff1dd502b3",
+      "submitted_at": "2026-11-02T02:34:28.537Z"
+    },
+    {
+      "id": "2f0624f2-c05a-47f6-9942-2245ddc827ea",
+      "enrollment_id": "study-u1",
+      "subject_id": "study",
+      "task_id": "study.mentor",
+      "state": "draft",
+      "evidence_digest": null,
+      "submitted_at": null
+    },
+    {
+      "id": "9c5353ba-ff9d-47cc-baa3-e0bc05dc1654",
+      "enrollment_id": "study-u1",
+      "subject_id": "study",
+      "task_id": "study.mentor",
+      "state": "submitted",
+      "evidence_digest": "c1e09578e0aa5a959277bb88f0b885c71257087ce0190e3c515f568fb2c82246",
+      "submitted_at": "2026-11-02T02:34:29.431Z"
+    },
+    {
+      "id": "e36cd1cd-c4f3-4859-b834-d1ca65a05497",
+      "enrollment_id": "study-u1",
+      "subject_id": "study",
+      "task_id": "study.mentor",
+      "state": "submitted",
+      "evidence_digest": "cddc2ac4b9a1c944c9983956110670a0a0d4d3d229c069efaeea11d43fa2406b",
+      "submitted_at": "2026-11-06T04:15:00.000Z"
+    },
+    {
+      "id": "bd3afedf-c4ef-4bf5-bf17-4a58d54beadf",
+      "enrollment_id": null,
+      "subject_id": null,
+      "task_id": null,
+      "state": "submitted",
+      "evidence_digest": "edf1b7a6f1b67478de261b8255a226918e1f6e57de9b4b3febc3079c1f75c279",
+      "submitted_at": "2026-11-11T04:15:00.000Z"
+    }
+  ],
+  "assignments": [
+    {
+      "attempt_id": "9c5353ba-ff9d-47cc-baa3-e0bc05dc1654",
+      "user_id": "fixture-reviewer",
+      "recipient_id": "fixture-publisher",
+      "revision": 1,
+      "expires_at": "2026-12-04T02:34:29.431Z",
+      "revoked": false,
+      "created_at": "2026-11-02T02:34:29.431Z",
+      "first_due_at": "2026-11-04T02:34:29.431Z",
+      "initial_feedback_at": "2026-11-02T02:34:29.834Z",
+      "escalated_at": null
+    },
+    {
+      "attempt_id": "bd3afedf-c4ef-4bf5-bf17-4a58d54beadf",
+      "user_id": "fixture-reviewer",
+      "recipient_id": "fixture-publisher",
+      "revision": 2,
+      "expires_at": "2026-12-13T04:15:00.000Z",
+      "revoked": true,
+      "created_at": "2026-11-11T04:15:00.000Z",
+      "first_due_at": "2026-11-13T04:15:00.000Z",
+      "initial_feedback_at": "2026-11-11T04:15:00.000Z",
+      "escalated_at": null
+    },
+    {
+      "attempt_id": "e36cd1cd-c4f3-4859-b834-d1ca65a05497",
+      "user_id": "fixture-other",
+      "recipient_id": "fixture-publisher",
+      "revision": 2,
+      "expires_at": "2026-12-15T00:00:00.000Z",
+      "revoked": false,
+      "created_at": "2026-11-06T04:15:00.000Z",
+      "first_due_at": "2026-11-11T04:15:00.000Z",
+      "initial_feedback_at": null,
+      "escalated_at": "2026-11-11T04:15:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "3c75a9f8-8290-47d9-b8e8-c10c5fcc1cb7",
+      "attempt_id": "e5e30762-9763-483b-8e13-e2d5c17b2204",
+      "method": "rule",
+      "result": "passed",
+      "reviewer_id": "fixture-learner",
+      "public_digest": "ce388c3eafe183a174998155fd62ad999606fc4fff21a41386e0143f7de83351",
+      "internal_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "supersedes_id": null,
+      "created_at": "2026-11-02T02:34:28.172Z",
+      "valid": true,
+      "receipt_id": "ab6afb87-b6c7-4d75-9f9e-82d458ccc554",
+      "review_seq": 1
+    },
+    {
+      "id": "d2ee9fe2-1c71-465a-be9f-0b055d2b360a",
+      "attempt_id": "4efc1554-9929-4540-b278-dabc2d7a6823",
+      "method": "rule",
+      "result": "failed",
+      "reviewer_id": "fixture-learner",
+      "public_digest": "9f0935219243597f711a79fadbd02e7e684722d20219b6bbb1eaf01a55969f3e",
+      "internal_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "supersedes_id": null,
+      "created_at": "2026-11-02T02:34:28.537Z",
+      "valid": true,
+      "receipt_id": "9a6b068b-24d7-45ea-a9e4-e0ba7393d27a",
+      "review_seq": 2
+    },
+    {
+      "id": "1aaa1dbb-f0da-48d1-80d7-243382f0d1bc",
+      "attempt_id": "9c5353ba-ff9d-47cc-baa3-e0bc05dc1654",
+      "method": "mentor",
+      "result": "mentor_confirmed",
+      "reviewer_id": "fixture-reviewer",
+      "public_digest": "14bb0ddf987bed893d548fa463d12c07d6310e8c0ec68575d9200d738136ca4e",
+      "internal_digest": "e0d6f7f174ab313ab507cf91dd89447c7029cddd9788b5237da156cf7c90d85c",
+      "supersedes_id": null,
+      "created_at": "2026-11-02T02:34:29.834Z",
+      "valid": true,
+      "receipt_id": "3abce023-8531-468e-b195-34e64a46b246",
+      "review_seq": 3
+    },
+    {
+      "id": "bd665a2c-cd36-4d30-b0ee-e016b7a2e821",
+      "attempt_id": "9c5353ba-ff9d-47cc-baa3-e0bc05dc1654",
+      "method": "mentor",
+      "result": "rejected",
+      "reviewer_id": "fixture-reviewer",
+      "public_digest": "1a1fb236df4527d31fc126b69bdc1cd7ef555a2cd7353cabbfc59dfa68d58a0a",
+      "internal_digest": "e0d6f7f174ab313ab507cf91dd89447c7029cddd9788b5237da156cf7c90d85c",
+      "supersedes_id": "1aaa1dbb-f0da-48d1-80d7-243382f0d1bc",
+      "created_at": "2026-11-02T02:34:30.216Z",
+      "valid": true,
+      "receipt_id": "073c4426-2646-4dd7-8a41-316f541a1a78",
+      "review_seq": 4
+    },
+    {
+      "id": "cd7f12d7-e6fb-4acc-8930-1eaf553eee33",
+      "attempt_id": "bd3afedf-c4ef-4bf5-bf17-4a58d54beadf",
+      "method": "submission",
+      "result": "submitted",
+      "reviewer_id": "fixture-learner",
+      "public_digest": "dbb2766bd1e9a9512a6f29ab5413a9c5b08a2688c14fae7c6ae20c2f02d7b55e",
+      "internal_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "supersedes_id": null,
+      "created_at": "2026-11-11T04:15:00.000Z",
+      "valid": true,
+      "receipt_id": null,
+      "review_seq": 5
+    },
+    {
+      "id": "09996736-1277-4cc5-9e7a-f01af5c91c7c",
+      "attempt_id": "bd3afedf-c4ef-4bf5-bf17-4a58d54beadf",
+      "method": "mentor",
+      "result": "mentor_confirmed",
+      "reviewer_id": "fixture-reviewer",
+      "public_digest": "b22726d2dfef6c0d80fcd7bfcb05f78ae29f0a402d4e8fb7240212cf8af91b6b",
+      "internal_digest": "e0d6f7f174ab313ab507cf91dd89447c7029cddd9788b5237da156cf7c90d85c",
+      "supersedes_id": "cd7f12d7-e6fb-4acc-8930-1eaf553eee33",
+      "created_at": "2026-11-11T04:15:00.000Z",
+      "valid": false,
+      "receipt_id": null,
+      "review_seq": 6
+    }
+  ],
+  "receipts": [
+    {
+      "id": "ab6afb87-b6c7-4d75-9f9e-82d458ccc554",
+      "enrollment_id": "study-u1",
+      "task_id": "study.rule",
+      "kind": "rule",
+      "result": "passed",
+      "evidence_id": "e5e30762-9763-483b-8e13-e2d5c17b2204",
+      "evidence_digest": "40502935f5396cca2cd379c75d3674ca1a28a5b3ece8446da5ceee36dfd00fff",
+      "revoked": false
+    },
+    {
+      "id": "9a6b068b-24d7-45ea-a9e4-e0ba7393d27a",
+      "enrollment_id": "study-u1",
+      "task_id": "study.rule",
+      "kind": "rule",
+      "result": "failed",
+      "evidence_id": "4efc1554-9929-4540-b278-dabc2d7a6823",
+      "evidence_digest": "bdf3cd49e86c860b67aee2067f8c4a0e4d025ed3a25656c0ad7c2dff1dd502b3",
+      "revoked": false
+    },
+    {
+      "id": "3abce023-8531-468e-b195-34e64a46b246",
+      "enrollment_id": "study-u1",
+      "task_id": "study.mentor",
+      "kind": "mentor",
+      "result": "mentor_confirmed",
+      "evidence_id": "9c5353ba-ff9d-47cc-baa3-e0bc05dc1654",
+      "evidence_digest": "c1e09578e0aa5a959277bb88f0b885c71257087ce0190e3c515f568fb2c82246",
+      "revoked": true
+    },
+    {
+      "id": "073c4426-2646-4dd7-8a41-316f541a1a78",
+      "enrollment_id": "study-u1",
+      "task_id": "study.mentor",
+      "kind": "mentor",
+      "result": "rejected",
+      "evidence_id": "9c5353ba-ff9d-47cc-baa3-e0bc05dc1654",
+      "evidence_digest": "c1e09578e0aa5a959277bb88f0b885c71257087ce0190e3c515f568fb2c82246",
+      "revoked": false
+    }
+  ],
+  "notifications": [
+    {
+      "attempt_id": "e36cd1cd-c4f3-4859-b834-d1ca65a05497",
+      "recipient_id": "fixture-publisher",
+      "state": "open",
+      "created_at": "2026-11-11T04:15:00.000Z"
+    }
+  ],
+  "outcomes": [],
+  "enrollments": 2,
+  "classes": 0,
+  "realCloudCalls": 0,
+  "modelCalls": 0
+}

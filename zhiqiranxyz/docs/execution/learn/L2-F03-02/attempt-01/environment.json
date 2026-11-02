@@ -1,0 +1,23 @@
+{
+  "node": "v24.22.1",
+  "adapterMode": "fixture",
+  "credentialSourcesLoaded": false,
+  "realCloudCalls": 0,
+  "modelCalls": 0,
+  "externalBrowserRequests": 0,
+  "dependencyChanges": false,
+  "cachedSDKLinks": {
+    "credentials": "2.4.5",
+    "aliOss": "6.23.0",
+    "types": "6.23.3",
+    "networkInstall": false
+  },
+  "nativePostgres": "NOT_RUN",
+  "cleanInstall": "NOT_RUN",
+  "targetContainer": "NOT_RUN",
+  "realSSO": "NOT_RUN",
+  "independentQA": "NOT_RUN",
+  "clock": "Explicit private local fixture clock only; real semantic checks use local PGlite with no real connection",
+  "calendar": "Synthetic published sample; Nov9 holiday not an official holiday claim",
+  "unsavedMentorInput": "No guarantee across page close/background/device loss; only acknowledged immutable records persist"
+}
