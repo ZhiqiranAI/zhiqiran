@@ -98,7 +98,7 @@ export function validateReport(
   expectedFiles,
   requiredNames,
   allowExtra = false,
-  namesScopedByFile = false,
+  useCaseOrdinals = false,
 ) {
   if (
     !expectedFiles.length ||
@@ -121,14 +121,14 @@ export function validateReport(
       f.assertionResults.some((t) => t.status !== "passed")
     )
       throw Error("WRONG_STAGE_OR_EMPTY_TEST_FILE");
-    for (const t of f.assertionResults) {
+    for (const [index, t] of f.assertionResults.entries()) {
       names.push(t.fullName);
-      caseNames.push(namesScopedByFile ? f.name + "#" + t.fullName : t.fullName);
+      caseNames.push(useCaseOrdinals ? f.name + "#" + index : t.fullName);
     }
   }
   if (
     expectedFiles.some((f) => !report.testResults.some((r) => r.name === f)) ||
-    requiredNames.some((n) => !names.includes(n)) ||
+    requiredNames.some((n) => names.filter((name) => name === n).length !== 1) ||
     (!allowExtra && names.some((n) => !requiredNames.includes(n))) ||
     new Set(caseNames).size !== caseNames.length ||
     names.length !== report.numTotalTests
