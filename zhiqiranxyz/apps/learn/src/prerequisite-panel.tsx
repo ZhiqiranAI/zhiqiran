@@ -87,6 +87,15 @@ export function PrerequisitePanel({ data }: { data: PrerequisiteView }) {
             {data.tasks.map((t) => (
               <li key={t.id}>
                 <h3>{t.title}</h3>
+                {t.available && (
+                  <a
+                    href={
+                      "/workspace/attempts?task=" + encodeURIComponent(t.url)
+                    }
+                  >
+                    开始本人尝试
+                  </a>
+                )}
                 <p>
                   指定结果：{t.requiredResult} ·{" "}
                   {t.satisfied ? "已满足当前契约" : "尚未满足"}
@@ -128,7 +137,7 @@ export function PrerequisitePanel({ data }: { data: PrerequisiteView }) {
           <p>{detail.criterion}</p>
           <p>
             需要 {detail.requiredResult}
-            。完整提交、规则执行与导师审核流程由后续任务开放。
+            。可从本人尝试入口保存并提交原始成果；规则评价与导师审核由后续任务开放。
           </p>
         </aside>
       )}

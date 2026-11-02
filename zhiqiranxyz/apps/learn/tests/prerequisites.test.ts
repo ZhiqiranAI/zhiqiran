@@ -645,7 +645,7 @@ it("L20103-RUNNER complete F01 registers all66 applicable assertions while accou
   expect(full.assertions).toHaveLength(66);
   for (const id of ["L20101-CLAIM", "L20102-FORMS", "L20103-SQL"])
     expect(full.assertions).toContain(id);
-  expect(() => policy.selectSuite("F", "L2-F03-01")).toThrow();
+  expect(() => policy.selectSuite("F", "L2-F03-02")).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => policy.selectSuite(stage, "L2-F01")).toThrow();
 });

@@ -1,3 +1,5 @@
+import { createAttempts } from "./attempts.server";
+import { boundedBytes } from "./attempt-files.server";
 import { createContinuation } from "./continuation.server";
 import { createPersonalGoals } from "./personal-goals.server";
 import { createPrerequisites } from "./prerequisites.server";
@@ -78,6 +80,7 @@ export function createRuntime(
   );
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);
+  const attempts = createAttempts(database, objects);
   const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
@@ -139,6 +142,11 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
       summary: await workspaceSummary(db, principal),
       entries: [
+        {
+          title: "个人尝试与成果",
+          state: "条件快照、本人草稿、文件与提交记录",
+          href: "/workspace/attempts",
+        },
         {
           title: "个人目标与原始基线",
           state: "本人填写目标、可用时间和原始记录；无需课程授权",
@@ -383,6 +391,16 @@ export function createRuntime(
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
+  async function personalAttempts(request: Request) {
+    const p = await adapter.session(request);
+    if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    return {
+      ...(await attempts.index(p)),
+      goals: (await goals.index(p)).goals,
+      csrfToken: csrfToken(p.sessionId, config),
+      userId: p.userId,
+    };
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -458,6 +476,121 @@ export function createRuntime(
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
       }
 
+      const attemptRoute =
+        /^\/api\/personal\/attempts(?:\/([a-f0-9-]{36})(?:\/files\/([a-f0-9-]{36}))?)?$/.exec(
+          path,
+        );
+      if (attemptRoute || path === "/api/personal/attempt-context") {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const url = new URL(request.url),
+          id = attemptRoute?.[1] ?? null,
+          fid = attemptRoute?.[2];
+        if (path === "/api/personal/attempt-context") {
+          const keys = ["subjectId", "enrollmentId", "taskId", "goalId"];
+          if (
+            request.method !== "GET" ||
+            [...url.searchParams.keys()].some((k) => !keys.includes(k)) ||
+            keys.some(
+              (k) =>
+                url.searchParams.getAll(k).length !== 1 ||
+                !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(
+                  url.searchParams.get(k) ?? "",
+                ),
+            )
+          )
+            throw new DataError("INVALID_ATTEMPT");
+          return json(
+            await attempts.context(p, {
+              subjectId: url.searchParams.get("subjectId")!,
+              enrollmentId: url.searchParams.get("enrollmentId")!,
+              taskId: url.searchParams.get("taskId")!,
+              goalId: url.searchParams.get("goalId")!,
+            }),
+          );
+        }
+        if (
+          (id && url.search) ||
+          (!id && [...url.searchParams.keys()].some((k) => k !== "before")) ||
+          url.searchParams.getAll("before").length > 1
+        )
+          throw new DataError("INVALID_ATTEMPT");
+        if (fid && id) {
+          if (request.method === "PUT") {
+            checkWrite(
+              request,
+              request.headers.get("x-csrf-token") ?? "",
+              p.sessionId,
+              config,
+            );
+            if (
+              request.headers.get("content-type") !== "application/octet-stream"
+            )
+              throw new DataError("INVALID_ATTEMPT");
+            return json(await attempts.upload(p, id, fid, request.body));
+          }
+          if (request.method === "GET" || request.method === "HEAD") {
+            if (request.headers.has("range"))
+              return new Response(null, { status: 416, headers });
+            const d = await attempts.download(p, id, fid);
+            return new Response(
+              request.method === "HEAD" ? null : new Uint8Array(d.bytes),
+              {
+                headers: {
+                  ...headers,
+                  "Content-Type": "application/octet-stream",
+                  "Content-Length": String(d.file.size),
+                  "Content-Disposition":
+                    "attachment; filename=artifact.bin; filename*=UTF-8''" +
+                    encodeURIComponent(d.file.name),
+                  "Content-Security-Policy": "sandbox; default-src 'none'",
+                  "Accept-Ranges": "none",
+                },
+              },
+            );
+          }
+          return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+        }
+        if (request.method === "GET")
+          return json(
+            id
+              ? {
+                  ...(await attempts.read(p, id)),
+                  csrfToken: csrfToken(p.sessionId, config),
+                  userId: p.userId,
+                }
+              : {
+                  ...(await attempts.index(p, url.searchParams.get("before"))),
+                  goals: (await goals.index(p)).goals,
+                  csrfToken: csrfToken(p.sessionId, config),
+                  userId: p.userId,
+                },
+          );
+        if (request.method === "POST") {
+          checkWrite(
+            request,
+            request.headers.get("x-csrf-token") ?? "",
+            p.sessionId,
+            config,
+          );
+          if (
+            url.search ||
+            !request.headers.get("content-type")?.startsWith("application/json")
+          )
+            throw new DataError("INVALID_ATTEMPT");
+          const bytes = await boundedBytes(request.body, 512000);
+          let body: unknown;
+          try {
+            body = JSON.parse(
+              new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+            );
+          } catch {
+            throw new DataError("INVALID_ATTEMPT");
+          }
+          return json(await attempts.command(p, id, body));
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
       const continuationRoute =
         /^\/api\/(learner|manage)\/courses\/([a-zA-Z0-9._-]{1,128})\/continuation(?:\/requests\/([a-f0-9-]{36}))?$/.exec(
           path,
@@ -1309,6 +1442,8 @@ export function createRuntime(
                     ? 404
                     : [
                           "INVALID_GOAL",
+                          "INVALID_ATTEMPT",
+                          "ATTEMPT_LIMIT",
                           "INVALID_CONTINUATION",
                           "INVALID_STUDY",
                           "INVALID_PREREQUISITE",
@@ -1371,6 +1506,7 @@ export function createRuntime(
     api: withServerTiming(api),
     selfCourses,
     personalGoals,
+    personalAttempts,
     completionManagement,
     studyManagement,
     prerequisiteManagement,

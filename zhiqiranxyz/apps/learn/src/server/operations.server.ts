@@ -12,6 +12,7 @@ export type Ticket = {
   readerId?: string | null;
 };
 export type AccountData = {
+  attempts?: import("../../../../packages/core/src/courses/attempts").AttemptView[];
   continuationSessions?: {
     enrollmentId: string;
     state: string;
@@ -89,6 +90,12 @@ export async function accountData(
         await c.query<{
           data: NonNullable<AccountData["continuationSessions"]>;
         }>("SELECT public.learn_continuation_lifecycle_export()data")
+      ).rows[0].data;
+    if (exporting)
+      data.attempts = (
+        await c.query<{ data: NonNullable<AccountData["attempts"]> }>(
+          "SELECT public.learn_attempt_export()data",
+        )
       ).rows[0].data;
     data.prerequisiteReceipts = (
       await c.query<{

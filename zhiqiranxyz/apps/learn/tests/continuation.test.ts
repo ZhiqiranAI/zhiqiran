@@ -649,7 +649,7 @@ it("L20202-RUNNER registers only current source-bound subtask while full F02 nex
   expect(m.selectSuite("F", "L2-F02-02").assertions).toContain(
     "L20202-RESTART",
   );
-  for (const task of ["L2-F03-01"])
+  for (const task of ["L2-F03-02"])
     expect(() => m.selectSuite("F", task)).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => m.selectSuite(stage, "L2-F02-02")).toThrow();

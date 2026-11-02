@@ -12,6 +12,55 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F03-01": {
+      files: [
+        "tests/attempts.test.ts",
+        "tests/attempt-files.test.ts",
+        "tests/ui/attempts.test.tsx",
+      ],
+      assertions: [
+        "L20301-SNAPSHOT",
+        "L20301-OWNERSHIP",
+        "L20301-DRAFT",
+        "L20301-CAS",
+        "L20301-SUBMIT",
+        "L20301-DECISION",
+        "L20301-INCOMPLETE",
+        "L20301-FILE",
+        "L20301-UPLOAD",
+        "L20301-LEASE",
+        "L20301-STORAGE",
+        "L20301-BUDGET",
+        "L20301-CONTENT",
+        "L20301-PRIVACY",
+        "L20301-SQL",
+        "L20301-HTTP",
+        "L20301-RESTART",
+        "L20301-TYPES",
+        "L20301-TYPE-DENY",
+        "L20301-BYTES",
+        "L20301-BINARY",
+        "L20301-STREAM",
+        "L20301-LINKS",
+        "L20301-UI-SNAPSHOT",
+        "L20301-UI-SAVE",
+        "L20301-UI-CONFLICT",
+        "L20301-UI-IMMUTABLE",
+        "L20301-UI-RESTRICT",
+        "L20301-UI-AUTH",
+        "L20301-ROLLBACK",
+        "L20301-FORWARD",
+        "L20301-COLLECTOR",
+        "L20301-RUNNER",
+        "L20301-UNKNOWN",
+        "L20301-UI-KNOWN",
+      ],
+      releaseScope:
+        "L2-personal-attempt-frozen-conditions-original-drafts-bounded-private-files-and-immutable-submission-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
+
     "L2-F02-03": {
       files: [
         "tests/continuation-recovery.test.ts",

@@ -214,6 +214,16 @@ export async function fixture(path?: string, initialize = true) {
         "utf8",
       ),
     );
+  if (initialize)
+    await pg.exec(
+      await readFile(
+        new URL(
+          "../db/initialization/023-personal-attempts.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });

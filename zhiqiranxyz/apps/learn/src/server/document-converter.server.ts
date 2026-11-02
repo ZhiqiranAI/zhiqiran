@@ -25,8 +25,8 @@ const fail = () => {
   throw new DataError("DOCUMENT_CONVERSION_BLOCKED");
 };
 // ZIP central/local headers are checked before decompression or LibreOffice.
-export function validateDocx(bytes: Buffer) {
-  if (bytes.length > 5 * 1024 * 1024 || bytes.length < 22) fail();
+export function validateDocx(bytes: Buffer, maxFileBytes = 5 * 1024 * 1024) {
+  if (bytes.length > maxFileBytes || bytes.length < 22) fail();
   let eocd = -1;
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--)
     if (bytes.readUInt32LE(i) === 0x06054b50) {

@@ -688,7 +688,9 @@ it("L20203-LEGACY pre-session accepted save receipt is never re-executed by a re
     api.save(person(), "study", "study-u1", p),
   ).rejects.toMatchObject({ code: "DATA_CONFLICT" });
   expect((await read()).lessons[0].revision).toBe(1);
-  expect((await api.request(person(),"study","study-u1",p.requestId)).status).toBe("applied");
+  expect(
+    (await api.request(person(), "study", "study-u1", p.requestId)).status,
+  ).toBe("applied");
 });
 it("L20203-RUNNER current subtask and complete F02 collect all exact assertions and later F03 and real stages stay closed", async () => {
   const m = await import(
@@ -700,7 +702,7 @@ it("L20203-RUNNER current subtask and complete F02 collect all exact assertions 
   const all = m.selectSuite("F", "L2-F02");
   for (const id of ["L20201-MINIMAL", "L20202-RETEST", "L20203-PAUSE"])
     expect(all.assertions).toContain(id);
-  expect(() => m.selectSuite("F", "L2-F03-01")).toThrow();
+  expect(() => m.selectSuite("F", "L2-F03-02")).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => m.selectSuite(stage, "L2-F02")).toThrow();
 });
