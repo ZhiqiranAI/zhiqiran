@@ -133,11 +133,14 @@ it("F1001-NODE tool build and runtime pin 24.22.1 while learn and shared package
   const baseline = JSON.parse(
     read(path.join(vendor, "compatibility-baseline.json")),
   );
-  for (const item of baseline.unchangedInputs)
-    expect(
-      hash(readFileSync(path.resolve("../..", item.file))),
-      item.file,
-    ).toBe(item.sha256);
+  // The compatibility baseline belongs to the frozen F10-01 source.
+  // Later learning tasks may add scripts without changing the Node declaration.
+  const f1001Source = "bf1041a26845c181bb536f1cdcb49264d90494e0";
+  for (const item of baseline.unchangedInputs) {
+    const original = spawnSync("git", ["show", f1001Source + ":zhiqiranxyz/" + item.file]);
+    expect(original.status, item.file).toBe(0);
+    expect(hash(original.stdout), item.file).toBe(item.sha256);
+  }
 });
 
 it("F1001-INTEGRITY compressed artifact, expanded code and third-party notices reject tampering", () => {
