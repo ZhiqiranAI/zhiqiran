@@ -154,6 +154,8 @@ beforeEach(async () => {
     ports: store.ports,
     runs: store.runs,
     lifecycle: store.lifecycle,
+    assets: store.assets,
+    history: store.history,
     documentQa: store.documentQa,
     resolveQaCourse: createCourseQaResolver("fixture", {}, transport),
   });
@@ -182,6 +184,10 @@ it("F0401-RUN independent input uses shared persisted run history idempotency an
   expect(list.data.some((item: { id: string }) => item.id === data.id)).toBe(
     true,
   );
+  const page = new Request(config.origin + "/prompt-optimizer/runs/" + data.id, {
+    headers: { cookie: "zr_xyz_session=" + authority.login("u1") },
+  });
+  await expect(runtime.page(page, "/prompt-optimizer/runs/" + data.id)).rejects.toThrow("NOT_FOUND");
   const read = await store.runs.read("u1", "document-qa", data.id);
   expect(read.state).toBe("queued");
   expect(await sql("SELECT id FROM xyz_ai_dispatches")).toEqual([]);

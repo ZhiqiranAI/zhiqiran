@@ -183,6 +183,14 @@ export function createRuntime(
       options.assets &&
       options.history &&
       ["prompts", "runs"].includes(resolved.section ?? "");
+    if (promptRoute && resolved.id) {
+      if (resolved.section === "prompts") {
+        // The owner may open the asset tombstone to restore it.
+        await options.assets!.root(p.userId, resolved.id);
+      } else {
+        await access.read(p.userId, resolved.tool.id, "run", resolved.id);
+      }
+    }
     const qaRoute = resolved.tool.id === documentQaTool && !!options.documentQa;
     if (courseRef !== undefined && (!qaRoute || resolved.section || !decodeCourseSource(courseRef)))
       throw new ToolError("NOT_FOUND", 404);

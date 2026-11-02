@@ -204,7 +204,9 @@ try {
   ).toBeVisible();
   await page.getByRole("button", { name: "使用测试账号一" }).click();
   await page.waitForURL("**/prompt-optimizer/runs");
-  await expect(page.getByText("提示词演示记录（非真实执行）")).toBeVisible();
+  const sample = page.getByRole("link", { name: "查看运行 sample-prompt-run" });
+  await expect(sample).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ has: sample })).toContainText("演示样本");
   assert.ok(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -224,7 +226,7 @@ try {
   await expect(
     page.getByRole("heading", { name: "请重新确认访问权限" }),
   ).toBeVisible();
-  await expect(page.getByText("提示词演示记录（非真实执行）")).toHaveCount(0);
+  await expect(sample).toHaveCount(0);
   receipt.checks.push(
     "actual Chromium fixture login, 390px/keyboard, nested tool page and stale protected-view clearing",
   );
