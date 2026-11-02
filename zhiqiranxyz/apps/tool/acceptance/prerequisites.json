@@ -77,6 +77,13 @@
       "result": "PASS_F_CONTROLLED",
       "file": "docs/execution/learn/L2-F02-03/attempt-01/full-f02/receipt.json",
       "sha256": "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287"
+    },
+    {
+      "task": "L2-F04-01",
+      "file": "docs/execution/tool/L2-F04-01/attempt-01/receipt.json",
+      "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
+      "result": "PASS_F_CONTROLLED",
+      "sha256": "d954cf7d586b5a9341e265d8a31c6c741373c8fc8a1f2acaedc41ae0c5a1b95d"
     }
   ]
 }

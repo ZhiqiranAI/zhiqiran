@@ -4,7 +4,7 @@ export { createAccess } from "./access.server";
 export { createFixturePorts } from "./fixture.server";
 
 export { createToolPersistence, sendOnce } from "./persistence.server";
-export { createExecution } from "@zhiqiranxyz/ai-execution";
+export { createExecution, digest } from "@zhiqiranxyz/ai-execution";
 export { createPostgresDriver } from "./configured-persistence.server";
 
 export { createRuntime } from "./runtime.server";
@@ -26,3 +26,7 @@ export {
 } from "../../../../packages/prompt-optimizer-adapter/src/history.server";
 
 export { workshopConfiguration } from "./workshop.server";
+
+export { assertQaConfiguration, createDocumentQaWorker } from "./document-qa-worker.server";
+export { createCourseQaResolver } from "./qa-course.server";
+export { documentQaExecution } from "../../../../packages/tool-contracts/src/document-qa";

@@ -120,7 +120,7 @@ function validMetadata(value: Metadata) {
     /^[a-f0-9]{64}$/.test(value.sha256)
   );
 }
-function parseInput(input: unknown, prepared: boolean): PreparedQa {
+export function parseDocumentQaInput(input: unknown, prepared: boolean): PreparedQa {
   if (
     !exact(input, ["question", "sources"]) ||
     typeof input.question !== "string" ||
@@ -174,7 +174,7 @@ export async function prepareQa(
   input: unknown,
   resolveCourse: (ref: CourseSource) => Promise<Metadata>,
 ): Promise<PreparedQa> {
-  const parsed = parseInput(input, false);
+  const parsed = parseDocumentQaInput(input, false);
   return {
     question: parsed.question,
     sources: await Promise.all(
@@ -291,7 +291,7 @@ export function createDocumentQa(
       return { id, reclaimed: true };
     },
     async bind(c: Connection, owner: string, runId: string, input: Json) {
-      const parsed = parseInput(input, true);
+      const parsed = parseDocumentQaInput(input, true);
       const sources = [];
       for (const source of parsed.sources) {
         if (source.kind === "asset") {

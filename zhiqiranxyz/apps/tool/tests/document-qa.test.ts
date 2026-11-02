@@ -1,9 +1,18 @@
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
-import type { Driver } from "@zhiqiranxyz/ai-execution";
+import { randomUUID, createHash } from "node:crypto";
+import { digest, type Driver } from "@zhiqiranxyz/ai-execution";
 import {
+  createDocumentQaWorker,
+  readQaCitations,
+} from "../src/server/document-qa-worker.server";
+import type {
+  EngineTransport,
+  TransportEvent,
+} from "../../../packages/prompt-optimizer-adapter/src/contracts.server";
+import {
+  documentQaExecution,
   encodeCourseSource,
   maxDocumentBytes,
 } from "../../../packages/tool-contracts/src/document-qa";
@@ -184,10 +193,15 @@ it("F0401-RUN independent input uses shared persisted run history idempotency an
   expect(list.data.some((item: { id: string }) => item.id === data.id)).toBe(
     true,
   );
-  const page = new Request(config.origin + "/prompt-optimizer/runs/" + data.id, {
-    headers: { cookie: "zr_xyz_session=" + authority.login("u1") },
-  });
-  await expect(runtime.page(page, "/prompt-optimizer/runs/" + data.id)).rejects.toThrow("NOT_FOUND");
+  const page = new Request(
+    config.origin + "/prompt-optimizer/runs/" + data.id,
+    {
+      headers: { cookie: "zr_xyz_session=" + authority.login("u1") },
+    },
+  );
+  await expect(
+    runtime.page(page, "/prompt-optimizer/runs/" + data.id),
+  ).rejects.toThrow("NOT_FOUND");
   const read = await store.runs.read("u1", "document-qa", data.id);
   expect(read.state).toBe("queued");
   expect(await sql("SELECT id FROM xyz_ai_dispatches")).toEqual([]);
@@ -346,4 +360,266 @@ it("F0401-STREAM actual upload stream byte limit and split UTF-8 hold across chu
       "a.txt",
     ),
   ).rejects.toThrow("DOCUMENT_TOO_LARGE");
+});
+
+async function execution(
+  send: EngineTransport["send"],
+  course = async (): Promise<{
+    text: string;
+    size: number;
+    sha256: string;
+  }> => {
+    throw Error("unexpected course read");
+  },
+) {
+  const model = {
+    provider: "qa-fixture",
+    modelId: "qa-model",
+    temperature: 0,
+    maxOutputTokens: 1024,
+    contextWindowTokens: 32768,
+    tokenBudgetVersion: "utf8-bytes-v1" as const,
+    price: {
+      version: "fixture-price-v1",
+      inputMicrosPerMillion: 0,
+      outputMicrosPerMillion: 0,
+    },
+  };
+  const configuration = {
+    engineBuild: "qa-extract-v1",
+    adapterVersion: documentQaExecution,
+    upstreamCommit: "local",
+    templateVersion: "qa-extract-v1",
+    modelConfigDigest: digest(model),
+    messageAssemblyVersion: documentQaExecution,
+    schemaVersion: "document-qa-result-v1",
+    provider: model.provider,
+    safeIdempotency: false,
+    priceVersion: model.price.version,
+    maxCost: 1,
+    model,
+  };
+  await pg.query(
+    "UPDATE tool_definitions SET configuration=$1::jsonb WHERE id='document-qa'",
+    [JSON.stringify(configuration)],
+  );
+  const workerStore = createToolPersistence(driver, Date.now, {
+    requireDocumentQa: true,
+    documentQaWorker: true,
+  });
+  const worker = () =>
+    createDocumentQaWorker(
+      workerStore,
+      configuration,
+      { provider: model.provider, safeIdempotency: false, sdkRetries: 0, send },
+      course,
+      "worker-test",
+    );
+  return {
+    worker,
+    citations: (owner: string, id: string) =>
+      readQaCitations(store, owner, id, course),
+  };
+}
+
+async function* completion(value: unknown): AsyncGenerator<TransportEvent> {
+  yield { type: "sent", physicalAttempt: 1 };
+  yield { type: "delta", text: JSON.stringify(value) };
+  yield { type: "finish", reason: "stop" };
+  yield { type: "end", requestId: "request-qa", operationId: "operation-qa" };
+}
+const quote = "合成课程材料";
+const cited = { status: "answered", citations: [{ source: 1, quote }] };
+async function runId(sources: unknown[] = [source()]) {
+  const r = await create(sources);
+  expect(r.status).toBe(202);
+  return (await r.json()).data.id as string;
+}
+async function detail(id: string) {
+  return (await (await request(tool + "/runs/" + id)).json()).data;
+}
+
+it("F0402-ANSWER persists verified citation positions and reads excerpts only for the owner", async () => {
+  const intake = await create([source()], randomUUID(), "u2");
+  const intakeId = (await intake.json()).data.id;
+  let calls = 0;
+
+  const { worker, citations } = await execution(async function* (request) {
+    calls++;
+    expect(JSON.parse(request.messages[1].content).documents).toEqual([
+      { source: 1, text: quote },
+    ]);
+    yield* completion(cited);
+  });
+  const key = randomUUID();
+  const created = await create([source()], key);
+  expect(created.status).toBe(202);
+  const id = (await created.json()).data.id;
+  const replay = await create([source()], key);
+  expect((await replay.json()).data.id).toBe(id);
+  expect((await detail(id)).state).toBe("queued");
+  expect(await worker().tick()).toBe("succeeded");
+  expect(await worker().tick()).toBe("IDLE");
+  const result = await detail(id);
+  expect(result.steps[0].output).toEqual({
+    schema: "document-qa-result-v1",
+    status: "answered",
+    citations: [{ source: 1, start: 0, end: quote.length }],
+  });
+  expect(JSON.stringify(result.steps[0].output)).not.toContain(quote);
+  expect(await citations("u1", id)).toEqual([{ source: 1, text: quote }]);
+  await expect(citations("u2", id)).rejects.toMatchObject({
+    code: "NOT_FOUND",
+  });
+  expect(
+    (
+      await (
+        await request(tool + "/runs/" + intakeId, "GET", undefined, "u2")
+      ).json()
+    ).data.state,
+  ).toBe("queued");
+  expect(calls).toBe(1);
+});
+
+it.each([
+  ["insufficient", { status: "insufficient", citations: [] }, "succeeded"],
+  [
+    "conflict",
+    {
+      status: "conflict",
+      citations: [
+        { source: 1, quote },
+        { source: 2, quote: "相反材料" },
+      ],
+    },
+    "succeeded",
+  ],
+  [
+    "fabrication",
+    { status: "answered", citations: [{ source: 1, quote: "无此原文" }] },
+    "failed",
+  ],
+  [
+    "single source conflict",
+    {
+      status: "conflict",
+      citations: [
+        { source: 1, quote },
+        { source: 1, quote: "材料" },
+      ],
+    },
+    "failed",
+  ],
+  ["extra answer", { ...cited, answer: "unverified" }, "failed"],
+] as const)(
+  "F0402-RESULT %s uses strict extractive result validation",
+  async (_, result, state) => {
+    const { worker } = await execution(() => completion(result));
+    const id = await runId([source(), source("相反材料")]);
+    expect(await worker().tick()).toBe(state);
+    expect((await detail(id)).steps[0].output?.status ?? null).toBe(
+      state === "succeeded" ? result.status : null,
+    );
+  },
+);
+
+it("F0402-UNKNOWN unknown send remains query-only after worker restart", async () => {
+  let calls = 0;
+  const { worker } = await execution(async function* () {
+    calls++;
+    yield { type: "sent", physicalAttempt: 1 };
+    yield { type: "delta", text: JSON.stringify(cited) };
+  });
+  const id = await runId();
+  expect(await worker().tick()).toBe("uncertain");
+  expect(await worker().tick()).toBe("IDLE");
+  expect((await detail(id)).steps[0].output).toBeNull();
+  expect(calls).toBe(1);
+});
+
+it("F0402-CANCEL cancellation fences a late complete response and keeps one dispatch", async () => {
+  const reached = Promise.withResolvers<void>();
+  const resume = Promise.withResolvers<void>();
+  const { worker } = await execution(async function* () {
+    reached.resolve();
+    await resume.promise;
+    yield* completion(cited);
+  });
+  const id = await runId();
+  const running = worker().tick();
+  await Promise.race([
+    reached.promise,
+    running.then((state) => {
+      throw Error("early worker exit: " + state);
+    }),
+  ]);
+  try {
+    expect((await detail(id)).state).toBe("running");
+    await store.runs.cancel("u1", "document-qa", id);
+  } finally {
+    resume.resolve();
+  }
+  expect(await running).toBe("canceled");
+  expect((await detail(id)).steps[0].output).toBeNull();
+  expect(await sql("SELECT id FROM xyz_ai_dispatches")).toHaveLength(1);
+});
+
+it("F0402-SOURCE deleted private asset cannot be read as a citation", async () => {
+  const { worker, citations } = await execution(() => completion(cited));
+  const asset = (await (await upload("private.txt", quote)).json()).data;
+  const id = await runId([{ kind: "asset", id: asset.id }]);
+  expect(await worker().tick()).toBe("succeeded");
+  expect(await citations("u1", id)).toEqual([{ source: 1, text: quote }]);
+  await store.documentQa.remove("u1", asset.id, asset.revision);
+  await expect(citations("u1", id)).rejects.toMatchObject({
+    code: "NOT_FOUND",
+  });
+  expect(await worker().tick()).toBe("IDLE");
+});
+
+it("F0402-COURSE source permissions are rechecked before dispatch and before result delivery", async () => {
+  let calls = 0;
+  const live = () =>
+    allowed
+      ? Promise.resolve({
+          text: quote,
+          size: Buffer.byteLength(quote),
+          sha256: createHash("sha256").update(quote).digest("hex"),
+        })
+      : Promise.reject(new Error("revoked"));
+  runtime = createRuntime(config, {
+    authority,
+    ports: store.ports,
+    runs: store.runs,
+    documentQa: store.documentQa,
+    resolveQaCourse: live,
+  });
+  const { worker, citations } = await execution(async function* () {
+    calls++;
+    allowed = false;
+    yield* completion(cited);
+  }, live);
+  const ref = [{ kind: "course", ref: reference }];
+  const blocked = await runId(ref);
+  allowed = false;
+  expect(await worker().tick()).toBe("failed");
+  expect(calls).toBe(0);
+  allowed = true;
+  const revokedDuringSend = await runId(ref);
+  expect(await worker().tick()).toBe("failed");
+  expect(calls).toBe(1);
+  expect((await detail(revokedDuringSend)).steps[0].output).toBeNull();
+  await expect(citations("u1", revokedDuringSend)).rejects.toMatchObject({
+    code: "NOT_FOUND",
+  });
+});
+
+it("F0402-CONTEXT escaped request over the frozen model limit fails before dispatch", async () => {
+  const { worker } = await execution(async function* () {
+    throw Error("unexpected dispatch");
+  });
+  const id = await runId([source("\\".repeat(20000))]);
+  expect(await worker().tick()).toBe("failed");
+  expect(await sql("SELECT id FROM xyz_ai_dispatches")).toHaveLength(0);
+  expect((await detail(id)).steps[0].output).toBeNull();
 });

@@ -1,4 +1,5 @@
 export const documentQaTool = "document-qa";
+export const documentQaExecution = "document-qa-execution-v1";
 export const documentQaIntake = "document-qa-intake-v1";
 export const maxDocumentBytes = 5 * 1024 * 1024;
 export const maxDocumentTotalBytes = 12 * 1024 * 1024;
@@ -58,3 +59,9 @@ export function decodeCourseSource(encoded: unknown) {
     return null;
   }
 }
+
+export type QaResult = {
+  schema: "document-qa-result-v1";
+  status: "answered" | "insufficient" | "conflict";
+  citations: { source: number; start: number; end: number }[];
+};

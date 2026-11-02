@@ -1,5 +1,5 @@
 import { createDocumentQa } from "./document-qa.server";
-import { documentQaIntake, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
+import { documentQaExecution, documentQaIntake, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
 import { decodeCursor, encodeCursor } from "./list-cursor.server";
 import { createPromptAssets } from "./prompt-assets.server";
 import {
@@ -104,6 +104,7 @@ export function createToolPersistence(
   now = () => Date.now(),
   options: {
     requireDocumentQa?: boolean;
+    documentQaWorker?: boolean;
     adapterAvailable?: (tool: string, cfg: ToolConfig) => Promise<boolean>;
     externalReferencesClear?: (c: Connection, id: string) => Promise<boolean>;
     readerReferences?: (
@@ -218,8 +219,11 @@ export function createToolPersistence(
     {
       authorize,
       async beforeClaim(c, r) {
+        const version = (r.snapshot as unknown as ToolConfig).adapterVersion;
         if (r.entity_id === documentQaTool &&
-            (options.requireDocumentQa || (r.snapshot as unknown as ToolConfig).adapterVersion === documentQaIntake))
+            (version === documentQaIntake ||
+             (version === documentQaExecution && !options.documentQaWorker) ||
+             (options.requireDocumentQa && version !== documentQaExecution)))
           fail("DOCUMENT_QA_WORKER_PENDING", 501);
         if (r.entity_id === "prompt-optimizer")
           await assertEngineDispatch(c, r.snapshot);
@@ -234,13 +238,13 @@ export function createToolPersistence(
         if (d.status !== "enabled" || !d.operations.includes(r.operation))
           fail("TOOL_OPERATION_NOT_AVAILABLE", 501);
         if (r.entity_id === documentQaTool && options.requireDocumentQa &&
-            (r.operation !== "qa" || d.configuration.adapterVersion !== documentQaIntake))
+            (r.operation !== "qa" || ![documentQaIntake, documentQaExecution].includes(d.configuration.adapterVersion)))
           fail("DOCUMENT_QA_INTAKE_NOT_CONFIGURED", 501);
         if (digest(r.snapshot) !== digest(d.configuration as unknown as Json))
           fail("ENGINE_CONFIGURATION_CHANGED");
         if (r.entity_id === "prompt-optimizer")
           await assertEngineDispatch(c, r.snapshot);
-        const qaIntake = r.entity_id === documentQaTool && d.configuration.adapterVersion === documentQaIntake;
+        const qaIntake = r.entity_id === documentQaTool && [documentQaIntake, documentQaExecution].includes(d.configuration.adapterVersion);
         const label = qaIntake ? "资料问答" : "工具运行";
         await c.query(
           "INSERT INTO tool_runs(id,owner_id,tool_id,input,label,read_schema) VALUES($1,$2,$3,$4,$5,'tool-run-v1')",

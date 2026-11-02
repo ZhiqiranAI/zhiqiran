@@ -165,7 +165,7 @@ export function DocumentQa({
         <>
           <h2>选择资料并提交问题</h2>
           <p>最多 3 份资料，每份 5 MiB，合计 12 MiB。提交时校验上下文范围。</p>
-          <p>当前支持资料准备和运行入队。问答执行适配器待接入。</p>
+          <p>提交后可在历史查看运行状态和引用。执行依赖已配置的资料问答 Worker。</p>
           <fieldset disabled={!ready || busy || unknown || !page.ready}>
             <label>
               问题

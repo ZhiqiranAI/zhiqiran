@@ -1,3 +1,4 @@
+import type { QaResult } from "../../../packages/tool-contracts/src/document-qa";
 import { useEffect, useRef, useState } from "react";
 export type RunRecord = {
   id: string;
@@ -10,6 +11,70 @@ export type RunRecord = {
   partial: boolean;
   sample?: boolean;
 };
+function QaEvidence({ id, result }: { id: string; result: QaResult }) {
+  const [quotes, setQuotes] = useState<{ source: number; text: string }[]>([]);
+  const [status, setStatus] = useState("");
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => {
+    const clear = () => {
+      pending.current?.abort();
+      setQuotes([]);
+      setStatus("");
+    };
+    window.addEventListener("blur", clear);
+    return () => {
+      pending.current?.abort();
+      window.removeEventListener("blur", clear);
+    };
+  }, []);
+  async function read() {
+    pending.current?.abort();
+    const request = new AbortController();
+    pending.current = request;
+    setQuotes([]);
+    setStatus("正在核对引用。");
+    try {
+      const response = await fetch(
+        "/api/tools/document-qa/runs/" + encodeURIComponent(id) + "/citations",
+        {
+          cache: "no-store",
+          signal: request.signal,
+        },
+      );
+      if (!response.ok) throw Error();
+      const { data } = await response.json();
+      if (!request.signal.aborted) {
+        setQuotes(data);
+        setStatus("");
+      }
+    } catch {
+      if (!request.signal.aborted)
+        setStatus("引用无法核对，请确认资料仍可访问。");
+    }
+  }
+  return (
+    <section aria-label="资料问答结果">
+      <p>
+        {
+          {
+            answered: "找到相关资料",
+            insufficient: "资料不足",
+            conflict: "资料存在冲突",
+          }[result.status]
+        }
+      </p>
+      {result.citations.length > 0 && (
+        <button onClick={() => void read()}>核对引用</button>
+      )}
+      {status && <p role="status">{status}</p>}
+      {quotes.map(({ source, text }, index) => (
+        <blockquote key={index}>
+          来源 {source}：{text}
+        </blockquote>
+      ))}
+    </section>
+  );
+}
 export function RunPanel({
   initial,
   csrf,
@@ -163,8 +228,18 @@ export function RunPanel({
               <h3>
                 步骤 {s.step}：{s.state}
               </h3>
-              {s.output !== null && (
-                <pre>{JSON.stringify(s.output, null, 2)}</pre>
+              {record.toolId === "document-qa" &&
+              (s.output as QaResult | null)?.schema ===
+                "document-qa-result-v1" ? (
+                <QaEvidence
+                  key={record.id}
+                  id={record.id}
+                  result={s.output as QaResult}
+                />
+              ) : (
+                s.output !== null && (
+                  <pre>{JSON.stringify(s.output, null, 2)}</pre>
+                )
               )}
             </div>
           ))}

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import {
   encodeCourseSource,
   maxDocumentBytes,
+  documentQaContext,
   parseCourseSource,
   type CourseSource,
 } from "../../../../packages/tool-contracts/src/document-qa";
@@ -132,7 +133,13 @@ export function createLearnDocumentQa(
       if (
         !source ||
         !eligible(source) ||
-        Object.keys(envelope).sort().join(",") !== "issuedAt,ownerId,source" ||
+        !(
+          Object.keys(envelope).sort().join(",") ===
+            "issuedAt,ownerId,source" ||
+          (Object.keys(envelope).sort().join(",") ===
+            "issuedAt,ownerId,purpose,source" &&
+            envelope.purpose === "qa-execute")
+        ) ||
         typeof envelope.ownerId !== "string" ||
         !/^[\w.-]{1,128}$/.test(envelope.ownerId) ||
         !Number.isSafeInteger(envelope.issuedAt) ||
@@ -191,10 +198,15 @@ export function createLearnDocumentQa(
       )
         throw forbidden();
       const bytes = Buffer.from(resource.body);
-      if (bytes.length > maxDocumentBytes) throw forbidden();
+      const execution = envelope.purpose === "qa-execute";
+      if (
+        bytes.length > (execution ? documentQaContext.window : maxDocumentBytes)
+      )
+        throw forbidden();
       return {
         ownerId: principal.userId,
         size: bytes.length,
+        ...(execution ? { text: resource.body } : {}),
         sha256: createHash("sha256").update(bytes).digest("hex"),
       };
     },

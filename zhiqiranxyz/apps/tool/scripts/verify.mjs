@@ -29,7 +29,8 @@ try {
   );
   process.exit(1);
 }
-const isDocumentQa = selection.task === "L2-F04-01";
+const isQaExecution = selection.task === "L2-F04-02";
+const isDocumentQa = selection.task === "L2-F04-01" || isQaExecution;
 const id = randomUUID(),
   out = path.join(
     app,
@@ -115,7 +116,7 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope: isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
+  scope: isQaExecution ? "F0402_DOCUMENT_QA_EXECUTION_ONLY" : isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "F11_PROMPT_WORKSHOP_ASSETS_HISTORY_ONLY"
     : selection.task === "L2-F11-02"
       ? "F1102_SAME_CONDITION_COMPARISON_ONLY"
@@ -157,7 +158,7 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
+  nextTask: isQaExecution ? "L2-F04-03" : isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "L2-F01-01"
     : selection.task === "L2-F11-02"
       ? "L2-F11-03"
@@ -284,6 +285,7 @@ try {
       ...JSON.parse(readFileSync("acceptance/f10-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f11-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f0401-tests.json")),
+      ...JSON.parse(readFileSync("acceptance/f0402-tests.json")),
     };
   const requiredNames = selectedSubtasks(selection.task).flatMap(
     (t) => obligations[t] ?? [],
@@ -322,6 +324,18 @@ try {
         proof.pageErrors.length) throw Error("MISSING_CURRENT_DOCUMENT_QA_BROWSER_PROOF");
     writeFileSync(path.join(out, "document-qa-browser.json"), JSON.stringify(proof, null, 2) + "\n");
     writeFileSync(path.join(out, "document-qa-browser-artifacts.json"), JSON.stringify(location, null, 2) + "\n");
+    if (isQaExecution) {
+      run("document-qa-execution", ["scripts/run.mjs", "test:document-qa-execution"]);
+      const executionLocation = JSON.parse(readFileSync(".artifacts/document-qa-execution-latest.json"));
+      const workerProof = JSON.parse(readFileSync(executionLocation.receipt));
+      if (workerProof.result !== "PASS_F0402_DOCUMENT_QA_WORKER" || workerProof.verificationId !== id ||
+          workerProof.checks.length !== 5 || workerProof.fixtureCalls !== 2 || workerProof.externalRequests ||
+          workerProof.modelCalls || workerProof.realCloudCalls || workerProof.pageErrors.length)
+        throw Error("MISSING_CURRENT_DOCUMENT_QA_EXECUTION_PROOF");
+      writeFileSync(path.join(out, "document-qa-execution.json"), JSON.stringify(workerProof, null, 2) + "\n");
+      writeFileSync(path.join(out, "document-qa-execution-artifacts.json"), JSON.stringify(executionLocation, null, 2) + "\n");
+      receipt.fixtureProviderCalls = workerProof.fixtureCalls;
+    }
     writeFileSync(path.join(out, "tool-http.json"), readFileSync(".artifacts/f0901-http/receipt.json"));
     run("deployment", ["scripts/run.mjs", "check:deployment"]);
     if (digest() !== receipt.sourceDigest) throw Error("SOURCE_CHANGED_DURING_RUN");
@@ -331,7 +345,7 @@ try {
     receipt.gate = "NOT_RUN";
     receipt.realCloudCalls = 0;
     receipt.modelCalls = 0;
-    receipt.notRun = ["F04-02_EXECUTION", "F04-03_QUALITY_BUDGET_ACCEPTANCE", "REAL_CLOUD", "I", "P", "RELEASE"];
+    receipt.notRun = [...(!isQaExecution ? ["F04-02_EXECUTION"] : []), "F04-03_QUALITY_BUDGET_ACCEPTANCE", "REAL_CLOUD", "I", "P", "RELEASE"];
     save();
     console.log(JSON.stringify({
       result: receipt.result, task: receipt.task,

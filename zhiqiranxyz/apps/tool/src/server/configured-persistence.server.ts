@@ -1,3 +1,4 @@
+import { readQaCitations } from "./document-qa-worker.server";
 import { createToolPersistence } from "./persistence.server";
 import type { Driver, Connection } from "@zhiqiranxyz/ai-execution";
 import type { ToolPorts } from "@zhiqiranxyz/tool-contracts";
@@ -203,3 +204,7 @@ export const configuredDocumentQa = {
   download: async (...args: Parameters<QaPort["download"]>) => (await configuredPersistence()).documentQa.download(...args),
   remove: async (...args: Parameters<QaPort["remove"]>) => (await configuredPersistence()).documentQa.remove(...args),
 };
+
+export const configuredQaCitations = async (
+  owner: string, id: string, course: Parameters<typeof readQaCitations>[3],
+) => readQaCitations(await configuredPersistence(), owner, id, course);

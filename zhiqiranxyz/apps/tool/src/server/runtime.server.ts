@@ -1,7 +1,7 @@
 import { prepareQa, uploadText } from "./document-qa.server";
 import { createCourseQaResolver } from "./qa-course.server";
 import { decodeCourseSource, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
-import { configuredDocumentQa } from "./configured-persistence.server";
+import { configuredDocumentQa, configuredQaCitations } from "./configured-persistence.server";
 import { eventResponse } from "./sse.server";
 import { ExecutionError } from "@zhiqiranxyz/ai-execution";
 import {
@@ -86,6 +86,7 @@ export function createRuntime(
   options: {
     ports?: ToolPorts;
     documentQa?: typeof configuredDocumentQa;
+    qaCitations?: typeof configuredQaCitations;
     resolveQaCourse?: ReturnType<typeof createCourseQaResolver>;
     assets?: Pick<
       ToolPersistence["assets"],
@@ -535,6 +536,13 @@ export function createRuntime(
         }
         throw new ToolError("NOT_FOUND", 404);
       }
+      const qaCitations = /^\/api\/tools\/document-qa\/runs\/([a-zA-Z0-9_-]+)\/citations$/.exec(path);
+      if (qaCitations && options.qaCitations && request.method === "GET" && !url.search) {
+        const p = await principal(request);
+        await access.tool(p.userId, documentQaTool);
+        return json(await options.qaCitations(p.userId, qaCitations[1],
+          options.resolveQaCourse ?? createCourseQaResolver(config.mode, process.env)));
+      }
       const qaAsset = /^\/api\/tools\/document-qa\/assets(?:\/([a-zA-Z0-9_-]+))?$/.exec(path);
       if (qaAsset && options.documentQa) {
         const p = await principal(request);
@@ -778,6 +786,7 @@ export function createRuntime(
 export const runtime = createRuntime(readConfig(process.env), {
   ports: configuredPorts,
   documentQa: configuredDocumentQa,
+  qaCitations: configuredQaCitations,
   assets: configuredAssets,
   history: configuredHistory,
   workshop: configuredWorkshop,

@@ -13,7 +13,7 @@ export function createCourseQaResolver(
   transport: typeof fetch = fetch,
   now = Date.now,
 ) {
-  return async (ownerId: string, source: CourseSource) => {
+  return async (ownerId: string, source: CourseSource, execution = false) => {
     const origin = documentQaOrigin(
       env.TOOL_DOCUMENT_QA_LEARN_ORIGIN,
       mode,
@@ -22,7 +22,12 @@ export function createCourseQaResolver(
     const secret = documentQaBridgeSecret(mode, env.DOCUMENT_QA_BRIDGE_SECRET);
     if (!origin || secret.length < 32)
       return fail("COURSE_SOURCE_UNAVAILABLE", 503);
-    const payload = JSON.stringify({ ownerId, source, issuedAt: now() });
+    const payload = JSON.stringify({
+      ownerId,
+      source,
+      issuedAt: now(),
+      ...(execution ? { purpose: "qa-execute" } : {}),
+    });
     try {
       const response = await transport(origin + courseSourcePath, {
         method: "POST",
@@ -39,7 +44,11 @@ export function createCourseQaResolver(
       const { data } = await response.json();
       if (data.ownerId !== ownerId)
         return fail("COURSE_SOURCE_UNAVAILABLE", 403);
-      return { size: data.size, sha256: data.sha256 };
+      return {
+        size: data.size,
+        sha256: data.sha256,
+        ...(execution ? { text: data.text } : {}),
+      };
     } catch {
       return fail("COURSE_SOURCE_UNAVAILABLE", 403);
     }

@@ -34,7 +34,15 @@ const transport = runtime.createOpenAITransport({
   credential: () => process.env.TOOL_MODEL_API_KEY ?? "",
 });
 // Validate every fixed profile field before opening a database connection.
-runtime.createRequestEngine(profile.configuration, transport);
+const qa = profile.configuration.adapterVersion === runtime.documentQaExecution;
+if (qa) {
+  runtime.assertQaConfiguration(profile.configuration);
+  if (
+    profile.configuration.provider === "qa-fixture" ||
+    profile.configuration.upstreamCommit === "local"
+  )
+    throw Error("FIXTURE_QA_PROFILE_FORBIDDEN");
+} else runtime.createRequestEngine(profile.configuration, transport);
 if (runtime.engineBuilds[profile.configuration.engineBuild]?.controlledOnly) {
   validateEngineAdmission(
     readFileSync(process.env.TOOL_ENGINE_ADMISSION_FILE),
@@ -48,12 +56,23 @@ if (runtime.engineBuilds[profile.configuration.engineBuild]?.controlledOnly) {
 if (!/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,119}$/.test(profile.workerId ?? ""))
   throw Error("INVALID_WORKER_ID");
 const driver = await runtime.createPostgresDriver(process.env);
-const worker = runtime.createPromptWorker(
-  runtime.createToolPersistence(driver),
-  profile.configuration,
-  transport,
-  profile.workerId,
-);
+const worker = qa
+  ? runtime.createDocumentQaWorker(
+      runtime.createToolPersistence(driver, Date.now, {
+        requireDocumentQa: true,
+        documentQaWorker: true,
+      }),
+      profile.configuration,
+      transport,
+      runtime.createCourseQaResolver("real", process.env),
+      profile.workerId,
+    )
+  : runtime.createPromptWorker(
+      runtime.createToolPersistence(driver),
+      profile.configuration,
+      transport,
+      profile.workerId,
+    );
 const stop = new AbortController();
 const close = () => stop.abort();
 process.once("SIGTERM", close);

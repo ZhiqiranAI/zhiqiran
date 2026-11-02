@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { spawn } from "node:child_process";
+import { spawn, execFile } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { promisify } from "node:util";
 import { homedir } from "node:os";
 import path from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
@@ -13,7 +15,9 @@ if (
 )
   throw Error("DOCUMENT_QA_BROWSER_FIXTURE_ONLY");
 const verificationId = process.env.TOOL_VERIFICATION_ID ?? randomUUID();
-const out = path.resolve(".artifacts/document-qa-browser", verificationId);
+const execute = process.argv[2] === "--execute";
+const artifact = execute ? "document-qa-execution" : "document-qa-browser";
+const out = path.resolve(".artifacts", artifact, verificationId);
 const tool = "http://127.0.0.1:3040";
 const learn = "http://127.0.0.1:3020";
 const learnDir = path.resolve("../learn");
@@ -30,7 +34,7 @@ const receipt = {
 };
 const processes = [];
 const logs = { learn: "", tool: "" };
-let browser;
+let browser, provider;
 async function server(name, cwd, origin, env) {
   const child = spawn(process.execPath, [".output/server/index.mjs"], {
     cwd,
@@ -88,7 +92,16 @@ const learnEnv = {
     .map((f) => "--import=" + path.join(learnDir, "scripts", f))
     .join(" "),
 };
+async function worker(...args) {
+  const { stdout } = await promisify(execFile)(
+    process.execPath,
+    ["scripts/document-qa-worker-fixture.mjs", ...args],
+    { env: toolEnv, timeout: 30000 },
+  );
+  return stdout.trim();
+}
 try {
+  if (execute) await worker("configure");
   await server("learn", learnDir, learn, learnEnv);
   let toolProcess = await server("tool", process.cwd(), tool, toolEnv);
   const require = createRequire(
@@ -203,6 +216,86 @@ try {
     "actual learn course link survives tool login and real signed loopback source revalidation",
   );
 
+  if (execute) {
+    let fixtureCalls = 0;
+    provider = createServer(async (req, res) => {
+      try {
+        assert.equal(req.url, "/v1/chat/completions");
+        assert.equal(req.headers.authorization, "Bearer synthetic-local-only");
+        let input = "";
+        for await (const chunk of req) input += chunk;
+        const payload = JSON.parse(input);
+        assert.equal(payload.model, "deterministic-qa");
+        const { documents } = JSON.parse(payload.messages[1].content);
+        const quote = documents[0].text.slice(0, 20);
+        assert(quote.trim());
+        const call = ++fixtureCalls;
+        res.writeHead(200, {
+          "content-type": "text/event-stream",
+          "x-request-id": "qa-request-" + call,
+        });
+        res.end(
+          "data: " +
+            JSON.stringify({
+              id: "qa-operation-" + call,
+              choices: [
+                {
+                  index: 0,
+                  delta: {
+                    content: JSON.stringify({
+                      status: "answered",
+                      citations: [{ source: 1, quote }],
+                    }),
+                  },
+                  finish_reason: "stop",
+                },
+              ],
+            }) +
+            "\n\ndata: [DONE]\n\n",
+        );
+      } catch {
+        res.writeHead(500).end();
+      }
+    });
+    await new Promise((resolve, reject) =>
+      provider.listen(0, "127.0.0.1", resolve).once("error", reject),
+    );
+    await stop(toolProcess);
+    assert.deepEqual(
+      JSON.parse(
+        await worker("execute", "http://127.0.0.1:" + provider.address().port),
+      ).states,
+      ["succeeded", "succeeded", "IDLE"],
+    );
+    assert.equal(fixtureCalls, 2);
+    receipt.fixtureCalls = fixtureCalls;
+    toolProcess = await server("tool", process.cwd(), tool, toolEnv);
+    for (const [page, landing, account] of [
+      [owner, tool + "/document-qa", "使用测试账号一"],
+      [student, practiceLink, "使用本地课程账号"],
+      [other, tool + "/document-qa/runs", "使用测试账号二"],
+    ]) {
+      await page.goto(landing);
+      await page.getByRole("button", { name: account }).click();
+      await page.waitForURL(landing);
+    }
+    for (const [page, id] of [
+      [owner, runId],
+      [student, courseId],
+    ]) {
+      await page.goto(tool + "/document-qa/runs/" + id);
+      await expect(page.getByText("找到相关资料")).toBeVisible();
+      await page.getByRole("button", { name: "核对引用" }).click();
+      await expect(page.locator("blockquote")).toContainText("来源 1");
+    }
+    const citations =
+      tool + "/api/tools/document-qa/runs/" + runId + "/citations";
+    assert.equal((await other.request.get(citations)).status(), 404);
+    receipt.checks.push(
+      "independent worker streams two synthetic responses, durable offsets and authorized snippets survive web restart",
+    );
+  }
+
   await owner.goto(tool + "/document-qa/assets");
   await owner.getByRole("button", { name: "删除 私有资料.md" }).click();
   await expect(owner.getByText("私有资料已删除并回收。")).toBeVisible();
@@ -213,6 +306,12 @@ try {
     ).status(),
     404,
   );
+  if (execute) {
+    const revoked = await owner.request.get(
+      tool + "/api/tools/document-qa/runs/" + runId + "/citations",
+    );
+    assert.equal(revoked.status(), 404);
+  }
   await owner.goto(tool + "/document-qa");
   await owner.setViewportSize({ width: 390, height: 844 });
   await owner.screenshot({
@@ -252,14 +351,23 @@ try {
   assert(
     ledger.sources.some((s) => s.run_id === courseId && s.kind === "course"),
   );
-  assert(ledger.runs.some((r) => r.id === courseId && r.state === "queued"));
   assert(
     ledger.runs.some(
-      (r) => r.id === runId && r.error_code === "AUTHORIZATION_REVOKED",
+      (r) =>
+        r.id === courseId && r.state === (execute ? "succeeded" : "queued"),
+    ),
+  );
+  assert(
+    ledger.runs.some(
+      (r) =>
+        r.id === runId &&
+        (execute
+          ? r.state === "succeeded"
+          : r.error_code === "AUTHORIZATION_REVOKED"),
     ),
   );
   assert.deepEqual(ledger.objects, []);
-  assert.deepEqual(ledger.dispatches, []);
+  assert.equal(ledger.dispatches.length, execute ? 2 : 0);
   assert.deepEqual(receipt.pageErrors, []);
   assert.equal(receipt.externalRequests, 0);
   await db.close();
@@ -268,10 +376,13 @@ try {
     JSON.stringify(ledger, null, 2) + "\n",
   );
   receipt.checks.push(
-    "deletion revokes dependent run, reclaims private bytes, and survives disk reopen with zero provider dispatch",
+    "deletion revokes dependent access and reclaims private bytes across disk reopen",
   );
-  receipt.result = "PASS_F0401_DOCUMENT_QA_BROWSER";
+  receipt.result = execute
+    ? "PASS_F0402_DOCUMENT_QA_WORKER"
+    : "PASS_F0401_DOCUMENT_QA_BROWSER";
 } finally {
+  provider?.close();
   await browser?.close();
   await Promise.all(processes.map(stop));
   await writeFile(
@@ -281,7 +392,7 @@ try {
   await writeFile(path.join(out, "tool.log"), logs.tool);
   await writeFile(path.join(out, "learn.log"), logs.learn);
   await writeFile(
-    ".artifacts/document-qa-browser-latest.json",
+    ".artifacts/" + artifact + "-latest.json",
     JSON.stringify({ receipt: path.join(out, "receipt.json") }) + "\n",
   );
 }
