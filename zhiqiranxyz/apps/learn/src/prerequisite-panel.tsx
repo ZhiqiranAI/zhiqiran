@@ -87,15 +87,6 @@ export function PrerequisitePanel({ data }: { data: PrerequisiteView }) {
             {data.tasks.map((t) => (
               <li key={t.id}>
                 <h3>{t.title}</h3>
-                {t.available && (
-                  <a
-                    href={
-                      "/workspace/attempts?task=" + encodeURIComponent(t.url)
-                    }
-                  >
-                    开始本人尝试
-                  </a>
-                )}
                 <p>
                   指定结果：{t.requiredResult} ·{" "}
                   {t.satisfied ? "已满足当前契约" : "尚未满足"}
@@ -116,6 +107,15 @@ export function PrerequisitePanel({ data }: { data: PrerequisiteView }) {
                 <button disabled={!t.available} onClick={() => void open(t)}>
                   查看“{t.title}”契约
                 </button>
+                {t.available && (
+                  <a
+                    href={
+                      "/workspace/attempts?task=" + encodeURIComponent(t.url)
+                    }
+                  >
+                    开始本人尝试
+                  </a>
+                )}
               </li>
             ))}
           </ol>
