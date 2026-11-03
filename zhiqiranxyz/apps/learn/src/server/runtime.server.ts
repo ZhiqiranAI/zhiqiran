@@ -1,4 +1,4 @@
-import { createPracticeSessions, readPracticeReport } from "./practice-session.server";
+import { createPracticeSessions, readPracticeReport, practiceReview } from "./practice-session.server";
 import { createQuestionBank } from "./question-bank.server";
 import { ownerEvidenceExport } from "./owner-evidence-export.server";
 import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
@@ -845,11 +845,18 @@ export function createRuntime(
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
         if (surface === "learner" && !task && url.searchParams.get("practice") === "1") {
           const keys = [...url.searchParams.keys()];
-          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session", "report"].includes(key)))
+          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session", "report", "review", "point"].includes(key)))
             throw new DataError("INVALID_REVIEW");
           let context: unknown;
           try { context = JSON.parse(url.searchParams.get("context") ?? "null"); }
           catch { throw new DataError("ACCESS_DENIED"); }
+          const review = url.searchParams.get("review") === "1";
+          if (review && (url.searchParams.has("session") || url.searchParams.has("report")))
+            throw new DataError("INVALID_REVIEW");
+          if (!review && (url.searchParams.has("review") || url.searchParams.has("point")))
+            throw new DataError("INVALID_REVIEW");
+          if (review && request.method === "GET")
+            return json(await practiceReview(await database(), p, subject, context, { target: url.searchParams.get("point") }));
           if (url.searchParams.has("report")) {
             if (request.method !== "GET" || url.searchParams.get("report") !== "1")
               throw new DataError("INVALID_REVIEW");
@@ -867,7 +874,9 @@ export function createRuntime(
             try {
               body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 4096)));
             } catch { throw new DataError("INVALID_REVIEW"); }
-            return json(await practiceSessions(p, subject, context, null, body));
+            return json(review
+              ? await practiceReview(await database(), p, subject, context, body)
+              : await practiceSessions(p, subject, context, null, body));
           }
           return json({ code: "METHOD_NOT_ALLOWED" }, 405);
         }

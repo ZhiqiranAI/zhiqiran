@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { createPracticeSessions, readPracticeReport } from "../src/server/practice-session.server";
-import type { PracticeSession } from "../../../packages/core/src/courses/practice-session";
+import { createPracticeSessions, readPracticeReport, practiceReview } from "../src/server/practice-session.server";
+import { submittedMockReportPath, type PracticeSession } from "../../../packages/core/src/courses/practice-session";
 import { beforeAll, beforeEach, afterAll, expect, it } from "vitest";
 import { fixture, reset, person } from "./platform-fixture";
 import { createQuestionBank } from "../src/server/question-bank.server";
@@ -458,4 +458,54 @@ it("L21302-REPORT uses persisted counts, first and seen evidence, and scopes rev
   const { data } = await response.json();
   expect(data.points.find((p: { id: string }) => p.id === "kp.model-basics")).toMatchObject({ answered: 20, correct: 20, sufficient: true });
   expect(JSON.stringify(data)).not.toContain("ANSWER_SENTINEL");
+});
+
+it("L21303-REVIEW preserves original mistakes, isolates marks, and drills from the practice pool only", async () => {
+  const manifest = await publishPracticeFixture();
+  const start = startPractice("focused", "kp.model-basics");
+  const session = await learnerWrite(start);
+  const run = (body: unknown, actor = person(), scope = context) =>
+    practiceReview(f.db, actor, subject, scope, body);
+  const source = { sourceId: session.id, position: 1 };
+  const drill = { action: "drill", sessionId: randomUUID(), ...source };
+  await expect(run(drill)).rejects.toThrow("ACCESS_DENIED");
+  await learnerWrite({ action: "answer", sessionId: session.id, requestId: randomUUID(),
+    position: 1, selected: ["a"] });
+  expect(await run({ target: "kp.finance" })).toMatchObject({ errors: [] });
+  const history = await run({ target: "kp.model-basics" });
+  expect(history).toMatchObject({ errors: [{ ...source, pointId: "kp.model-basics", available: true }] });
+  expect(JSON.stringify(history)).not.toContain("ANSWER_SENTINEL");
+  const next = await run(drill) as PracticeSession;
+  expect(next).toMatchObject({ id: drill.sessionId, mode: "focused", answered: 0 });
+  expect(await run(drill)).toEqual(next);
+  expect(next.questions.every((q) => !q.response)).toBe(true);
+  const mark = { action: "mark", enabled: true };
+  await run({ ...mark, kind: "question", ...source });
+  await run({ ...mark, kind: "lesson", target: resourceIds("01-01").lessonId });
+  await run({ ...mark, kind: "self", target: "kp.model-basics" });
+  expect(await run({ target: null })).toMatchObject({
+    errors: [{ ...source }], marks: [{kind:"lesson"}, {kind:"question"}, {kind:"self"}],
+  });
+  expect((await learnerRead(session.id)).questions[0].response?.correct).toBe(false);
+  await f.pg.exec(`INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until)
+    VALUES('fde-review-other','u2','adp-fde','fde-online','self_paced_online','2099-01-01')`);
+  const other = { ...context, enrollmentId: "fde-review-other" };
+  expect(await run({ target: null }, person("u2"), other)).toMatchObject({ errors: [], marks: [] });
+  await expect(run(drill, person("u2"), other)).rejects.toThrow("ACCESS_DENIED");
+  // Frozen mock report reference: it can navigate only to its own report contract,
+  // and neither mock question IDs nor report IDs can create practice or favorites.
+  const mockReport = { id: randomUUID(), owner: "u1", subject, submitted: true, question: manifest.m1[0] };
+  const scope = { owner: "u1", subject, allowed: true };
+  expect(submittedMockReportPath(mockReport, scope)).toBe("/learn/assessments/" + mockReport.id + "/report");
+  expect(submittedMockReportPath(mockReport, { ...scope, owner: "u2" })).toBeNull();
+  expect(submittedMockReportPath(mockReport, { ...scope, allowed: false })).toBeNull();
+  expect(submittedMockReportPath({ ...mockReport, submitted: false }, scope)).toBeNull();
+  await expect(run({ ...drill, sourceId: mockReport.id })).rejects.toThrow("ACCESS_DENIED");
+  await expect(run({ ...mark, kind: "question", target: mockReport.question.id })).rejects.toThrow("INVALID_REVIEW");
+  const ref = (await f.pg.query<{ ref: object }>("SELECT refs->0 ref FROM learn_practice_sessions WHERE id=$1", [session.id])).rows[0].ref;
+  await bank.writeBlueprint(author, subject, { action: "retire_revision", ref });
+  await expect(run(drill)).rejects.toThrow("ACCESS_DENIED");
+  expect(await run({ target: null })).toMatchObject({ errors: [{ ...source, available: false }] });
+  await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
+  await expect(run({ target: null })).rejects.toThrow("ACCESS_DENIED");
 });

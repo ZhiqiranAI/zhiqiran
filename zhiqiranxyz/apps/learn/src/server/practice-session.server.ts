@@ -1,4 +1,4 @@
-import { practiceCommand, type PracticeReport } from "../../../../packages/core/src/courses/practice-session";
+import { practiceCommand, practiceReviewCommand, type PracticeReport } from "../../../../packages/core/src/courses/practice-session";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { adpCertification } from "./certification.server";
 import type { Principal } from "./auth.server";
@@ -76,4 +76,17 @@ export async function readPracticeReport(
       lessonIds: [...new Set(point.resources.map((ref) => ref.lessonId).filter((id) => allowed.has(id)))],
     })),
   };
+}
+
+export async function practiceReview(
+  database: LearnDatabase, p: Principal, subject: string, context: unknown, input: unknown,
+) {
+  const scope = selfStudyContext.safeParse(context);
+  const command = practiceReviewCommand.safeParse(input);
+  if (subject !== adpCertification.spec.subjectId || !scope.success) throw new DataError("ACCESS_DENIED");
+  if (!command.success) throw new DataError("INVALID_REVIEW");
+  return database.withIdentity(p, "learner", async (c) =>
+    (await c.query<{ data: unknown }>("SELECT public.learn_practice_review($1,$2,$3,$4,$5) data",
+      [subject, JSON.stringify(scope.data), JSON.stringify(command.data),
+        JSON.stringify(adpCertification.spec.points.map((point) => point.id)), adpCertification.digest])).rows[0].data);
 }

@@ -50,3 +50,26 @@ export type PracticeReport = {
   domains: PracticePerformance[];
   points: (PracticePerformance & { lessonIds: string[] })[];
 };
+
+const source = { sourceId: uuid, position: z.number().int().min(1).max(20) };
+export const practiceReviewCommand = z.union([
+  z.strictObject({ action: z.literal("drill"), sessionId: uuid, ...source }),
+  z.strictObject({ action: z.literal("mark"), kind: z.literal("question"), enabled: z.boolean(), ...source }),
+  z.strictObject({ action: z.literal("mark"), kind: z.enum(["lesson","self"]), enabled: z.boolean(), target }),
+  z.strictObject({ target: target.nullable() }),
+]);
+export type PracticeReview = {
+  errors: { sourceId: string; position: number; questionId: string; pointId: string; answeredAt: string; available: boolean }[];
+  marks: { kind: "question" | "lesson" | "self"; target: string; sourceId: string | null; position: number | null }[];
+  lessonIds: string[];
+};
+
+export function submittedMockReportPath(
+  report: { id: string; owner: string; subject: string; submitted: boolean },
+  scope: { owner: string; subject: string; allowed: boolean },
+) {
+  return scope.allowed && report.submitted && report.owner === scope.owner &&
+    report.subject === scope.subject && uuid.safeParse(report.id).success
+    ? "/learn/assessments/" + report.id + "/report"
+    : null;
+}

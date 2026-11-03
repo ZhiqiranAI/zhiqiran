@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { PracticePerformance, PracticeReport, PracticeSession } from "../../../packages/core/src/courses/practice-session";
+import type { PracticePerformance, PracticeReport, PracticeReview, PracticeSession } from "../../../packages/core/src/courses/practice-session";
 import { useReviewIO } from "./review-io";
 
 type Summary = Pick<PracticeSession, "id" | "mode"> & { createdAt: string };
@@ -15,6 +15,8 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
   const [target, setTarget] = useState("");
   const [session, setSession] = useState<PracticeSession | null>(null);
   const [report, setReport] = useState<PracticeReport | null>(null);
+  const [review, setReview] = useState<PracticeReview | null>(null);
+  const [filter, setFilter] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const io = useReviewIO(csrf);
   const url = "/api/learner/courses/adp-fde/prerequisites?practice=1&context=" +
@@ -38,6 +40,14 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
   async function write(command: object) {
     show(await io.write(url, command) as unknown as PracticeSession);
     await refresh();
+  }
+  const reviewUrl = url + "&review=1";
+  async function refreshReview() {
+    setReview(await io.read<PracticeReview>(reviewUrl + (filter ? "&point=" + encodeURIComponent(filter) : "")));
+  }
+  async function mark(command: object) {
+    await io.write(reviewUrl, { action: "mark", ...command });
+    await refreshReview();
   }
   if (io.blocked) return <p>诊断与练习访问已停止。</p>;
   return <section aria-label="诊断与练习">
@@ -65,6 +75,53 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
       <ul>{list.map((s) => <li key={s.id}>
         <button onClick={() => void io.act(() => open(s.id))}>{modeLabels[s.mode]} · {s.createdAt}</button>
       </li>)}</ul>
+      <label>错题考点筛选
+        <input value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="kp.model-basics" />
+      </label>
+      <button onClick={() => void io.act(refreshReview)}>查询错题与收藏</button>
+      {review && <>
+        <h3>错题历史</h3>
+        <ul>{review.errors.map((item) => <li key={item.sourceId + ":" + item.position}>
+          {item.pointId} · 第 {item.position} 题 · {item.answeredAt}
+          {item.available ? <>
+            <button onClick={() => void io.act(() => open(item.sourceId))}>查看原会话</button>
+            <button onClick={() => void io.act(async () => {
+              show(await io.write(reviewUrl, { action: "drill", sessionId: crypto.randomUUID(),
+                sourceId: item.sourceId, position: item.position }) as unknown as PracticeSession);
+              await refresh();
+            })}>同考点复练</button>
+            <button onClick={() => void io.act(() => mark({
+              kind: "question", sourceId: item.sourceId, position: item.position,
+              enabled: !review.marks.some((entry) => entry.kind === "question" && entry.target === item.questionId),
+            }))}>切换题目收藏</button>
+          </> : <span>原会话已暂停</span>}
+        </li>)}</ul>
+        <h3>收藏与自评</h3>
+        <ul>{review.marks.map((entry) => <li key={entry.kind + ":" + entry.target}>
+          {entry.kind === "self" ? "自评掌握" : "已收藏"} · {entry.target}
+          {entry.kind === "question" && entry.sourceId &&
+            <button onClick={() => void io.act(() => open(entry.sourceId!))}>查看收藏题会话</button>}
+          {entry.kind === "lesson" && review.lessonIds.includes(entry.target) &&
+            <a href={"#lesson-" + encodeURIComponent(entry.target)}>打开收藏课节</a>}
+        </li>)}</ul>
+        <label>收藏课节
+          <select value={mode === "chapter" ? target : ""} onChange={(event) => {
+            setMode("chapter"); setTarget(event.target.value);
+          }}>
+            <option value="">选择当前可读课节</option>
+            {lessons.filter((l) => review.lessonIds.includes(l.id)).map((l) =>
+              <option key={l.id} value={l.id}>{l.title}</option>)}
+          </select>
+        </label>
+        <button disabled={mode !== "chapter" || !review.lessonIds.includes(target)}
+          onClick={() => void io.act(() => mark({ kind: "lesson", target,
+            enabled: !review.marks.some((entry) => entry.kind === "lesson" && entry.target === target),
+          }))}>切换课节收藏</button>
+        <button disabled={!filter.trim()} onClick={() => void io.act(() => mark({
+          kind: "self", target: filter.trim(),
+          enabled: !review.marks.some((entry) => entry.kind === "self" && entry.target === filter.trim()),
+        }))}>切换考点自评掌握</button>
+      </>}
       {session && <>
         <button onClick={() => void io.act(async () => {
           setReport(null);
@@ -94,7 +151,9 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
     </fieldset>
     {io.pending && <button disabled={io.busy} onClick={() => void io.act(async () => {
       await refresh();
-      show(await io.retry() as unknown as PracticeSession);
+      const result = await io.retry();
+      if ("id" in result) show(result as unknown as PracticeSession);
+      if (review) await refreshReview();
       await refresh();
     })}>查询后确认重试同一请求</button>}
     {io.notice && <p role="status">{io.notice}</p>}
