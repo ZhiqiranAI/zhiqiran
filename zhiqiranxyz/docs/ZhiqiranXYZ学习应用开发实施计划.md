@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.56<br>
+**版本：** v2.3.57<br>
 **日期：** 2026-11-03（Asia/Shanghai）<br>
-**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；50个子任务DONE、0个子任务FIX_REQUIRED、64个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F09/F10/F11十六包DONE、L2-F06 IN_PROGRESS、其余21包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
+**清单：** 3期、38个工作包、114个执行子任务、9个阶段Gate；51个子任务DONE、0个子任务FIX_REQUIRED、63个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11十七包DONE、其余21包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.52](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.53](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F06-02受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F01/F02/F03/F04/F05/F09/F10/F11十六包DONE，L2-F06 IN_PROGRESS，下一项L2-F06-03（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F06-03及整包受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11十七包DONE，现行认证扩展计划下一项L2-F12-01（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -644,21 +644,23 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F06 / L2 / F`
 - owner / reviewer：BE+FE+TE / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L2-F03","L2-F05"]`；additional_subtask_depends_on：`{}`
-- task_status：`IN_PROGRESS`（01/02 DONE，03 NOT_STARTED）；stage_admission：`READY`（仅F，下一03）；evidence：`["docs/execution/learn/L2-F06-01/attempt-01/review.md","docs/execution/learn/L2-F06-02/attempt-01/review.md"]`
+- task_status：`DONE`（01/02/03受控通过）；stage_admission：`READY`（仅F）；evidence：`["docs/execution/learn/L2-F06-01/attempt-01/review.md","docs/execution/learn/L2-F06-02/attempt-01/review.md","docs/execution/learn/L2-F06-03/attempt-01/review.md"]`
 - 需求依据：R-EVID-05—07；R-SELF-05/07。
 - 实施路径（相对zhiqiranxyz）：learn复测/任务变式/持久调度。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
 - [x] <a id="task-l2-f06-01"></a>**L2-F06-01** 最终判定和可见反馈就绪后，用户确认首次复测；同源尝试最多一个当前有效首次计划，导师型任务的AI初评不触发。
 - [x] <a id="task-l2-f06-02"></a>**L2-F06-02** 实现平行题、允许帮助、时区、延期/取消/暂停和待重排；纠正结论使旧待办失效，确认后更新同计划revision，不复制班级日期。
-- [ ] <a id="task-l2-f06-03"></a>**L2-F06-03** 实现持久领取、租约、重启、去重及恢复，并将实际复测/迁移业务记录接入F05比较视图；假时钟证明到期规则、逾期不判失败和不集中补发，迁移条件不可比时不宣称提升。
+- [x] <a id="task-l2-f06-03"></a>**L2-F06-03** 实现持久领取、租约、重启、去重及恢复，并将实际复测/迁移业务记录接入F05比较视图；假时钟证明到期规则、逾期不判失败和不集中补发，迁移条件不可比时不宣称提升。
 
 - 01执行状态为 `DONE / PASS_F_CONTROLLED`。 [首次确认验收](./execution/learn/L2-F06-01/attempt-01/review.md)。
 
 - 02执行状态为 `DONE / PASS_F_CONTROLLED`。 [排期与重排验收](./execution/learn/L2-F06-02/attempt-01/review.md)。
 
+- 03及整包执行状态为 `DONE / PASS_F_CONTROLLED`。 [持久待办与整包验收](./execution/learn/L2-F06-03/attempt-01/review.md)。
+
 - 包级验收：关闭浏览器仍可由受控Worker推进状态，个人计划互不影响；真实调度5/10分钟及恢复时限只在P验证。
-- 验证与移交：`verify:f -- --task L2-F06-01` 与 `verify:f -- --task L2-F06-02` 已通过；整包 `verify:f -- --task L2-F06` 待03完成；真实服务/质量交L2-I01/I02，性能和真实教学交L2-P01/P02，未验保持NOT_RUN。回执使用第2.1节目录。
+- 验证与移交：`verify:f -- --task L2-F06-01` 与 `verify:f -- --task L2-F06-02` 已通过；整包 `verify:f -- --task L2-F06` 已通过并覆盖01/02/03；真实服务/质量交L2-I01/I02，性能和真实教学交L2-P01/P02，未验保持NOT_RUN。回执使用第2.1节目录。
 
 <a id="task-l2-f07"></a>
 #### L2-F07：线上小课与工具案例发布物
@@ -1228,7 +1230,7 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F09/F10/F11十六包DONE；50子任务DONE、0子任务FIX_REQUIRED、64子任务NOT_STARTED；L2-F06 IN_PROGRESS、其余21包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11十七包DONE；51子任务DONE、0子任务FIX_REQUIRED、63子任务NOT_STARTED；其余21包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
 
 下一可执行 **L2-F03-01**：尝试创建时固定条件快照，成果草稿、文本/文件/附说明链接、辅助条件及提交；20MiB单文件/100MiB总量与类型边界，源码不执行。完整F02已受控DONE；仅F，不连接真实云；L2-G-F仍NOT_RUN。 [本项回执](./execution/learn/L2-F02-03/attempt-01/review.md)。
 
@@ -1482,3 +1484,7 @@ L2-F06-01 已完成本机受控验收。本人在当前最终判定和可见反�
 ## 2026-11-03 L2-F06-02 个人复测排期与重排
 
 L2-F06-02 已完成本机受控验收。本人确认平行任务、辅助规则和带偏移的个人到期时间；延期、暂停、恢复、取消和纠正后的重排使用同一计划 ID，旧修订失效。L2-F06 为 IN_PROGRESS，01/02 DONE、03 NOT_STARTED；累计16包和50个子任务DONE。下一项 L2-F06-03（F）。 [执行证据](./execution/learn/L2-F06-02/attempt-01/review.md)。
+
+## 2026-11-03 L2-F06-03 持久待办与复测整包验收
+
+L2-F06-03 及 L2-F06 整包已完成本机受控验收。按当前计划修订领取和投递站内待办，假时钟验证到期、租约重领、撤权与恢复围栏；逾期保留原结论。实际复测和迁移提交纳入本人比较，条件变化仅并列展示。累计17包和51个子任务DONE。现行认证扩展计划下一项 L2-F12-01（F）。 [执行证据](./execution/learn/L2-F06-03/attempt-01/review.md)。

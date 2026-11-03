@@ -1,0 +1,67 @@
+[
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20601-OWNER explicit confirmation through the feedback API survives retries and database reopen",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20601-FINAL mentor preliminary feedback and blank visible feedback cannot authorize confirmation",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20601-STALE correction fences stale offers and keeps one plan across later revisions",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/reviews.test.tsx",
+    "name": "L20601-UI confirms only the offered review revision after an explicit click",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20602-TIME validates a personal offset, DST gaps and overlaps, and freezes the original criterion",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20602-LIFECYCLE postpones, pauses, resumes and cancels on the same ID using revision checks",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20602-REPLAN a corrected conclusion retires the old revision and HTTP confirms only the current one",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/reviews.test.tsx",
+    "name": "L20602-UI explicit replan sends current plan and feedback revisions with the parallel task",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-LEASE fake clock proves due boundary, lease recovery across reopen and one visible todo",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-RECOVERY suppresses old reminders and invalidates claimed revisions without grading overdue work",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-REVOKE changes of schedule and enrollment prevent an old lease from posting",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-EVIDENCE compares actual immutable retest and transfer submissions through the owner API",
+    "status": "passed"
+  },
+  {
+    "file": "tests/tool-evidence-panel.test.tsx",
+    "name": "L20603-UI shows real practice rows and labels changed transfer conditions without asserting improvement",
+    "status": "passed"
+  }
+]
