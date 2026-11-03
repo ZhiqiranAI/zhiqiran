@@ -1,0 +1,22 @@
+[
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20601-OWNER explicit confirmation through the feedback API survives retries and database reopen",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20601-FINAL mentor preliminary feedback and blank visible feedback cannot authorize confirmation",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20601-STALE correction fences stale offers and keeps one plan across later revisions",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/reviews.test.tsx",
+    "name": "L20601-UI confirms only the offered review revision after an explicit click",
+    "status": "passed"
+  }
+]
