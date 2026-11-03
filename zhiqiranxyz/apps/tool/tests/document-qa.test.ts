@@ -1,6 +1,5 @@
 import quality from "../acceptance/document-qa-cases.v1.json";
 import { verifyQaCase } from "../acceptance/document-qa-quality.mjs";
-import { ToolError } from "@zhiqiranxyz/tool-contracts";
 
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
@@ -34,7 +33,7 @@ import {
 } from "../src/server/auth.server";
 import { createCourseQaResolver } from "../src/server/qa-course.server";
 import { uploadText } from "../src/server/document-qa.server";
-import { definitions } from "@zhiqiranxyz/tool-contracts";
+import { definitions, ToolError } from "@zhiqiranxyz/tool-contracts";
 
 let pg: PGlite;
 let driver: Driver;
@@ -831,92 +830,103 @@ it("F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy"
   expect(await sql("SELECT id FROM xyz_ai_dispatch_attempts")).toHaveLength(1);
 });
 
-it.each(quality.cases)("F0403-CASE $id $name", async (test) => {
-  let calls = 0;
-  const course = async (owner = "u1") => {
-    if (!allowed || owner !== "u1")
-      throw new ToolError("COURSE_SOURCE_UNAVAILABLE", 403);
-    const text = test.texts[0];
-    return {
-      text,
-      size: Buffer.byteLength(text),
-      sha256: createHash("sha256").update(text).digest("hex"),
+for (const test of quality.cases)
+  it("F0403-CASE " + test.id + " " + test.name, async () => {
+    let calls = 0;
+    const course = async (owner = "u1") => {
+      if (!allowed || owner !== "u1")
+        throw new ToolError("COURSE_SOURCE_UNAVAILABLE", 403);
+      const text = test.texts[0];
+      return {
+        text,
+        size: Buffer.byteLength(text),
+        sha256: createHash("sha256").update(text).digest("hex"),
+      };
     };
-  };
-  const { worker } = await execution(async function* (request) {
-    calls++;
-    expect(JSON.parse(request.messages[1].content)).toEqual({
-      question: test.question,
-      documents: test.texts.map((text, index) => ({ source: index + 1, text })),
+    const { worker } = await execution(async function* (request) {
+      calls++;
+      expect(JSON.parse(request.messages[1].content)).toEqual({
+        question: test.question,
+        documents: test.texts.map((text, index) => ({
+          source: index + 1,
+          text,
+        })),
+      });
+      yield* completion({
+        status: test.expected,
+        citations: test.quotes ?? [],
+      });
+    }, course);
+    runtime = createRuntime(config, {
+      authority,
+      ports: store.ports,
+      runs: store.runs,
+      documentQa: store.documentQa,
+      resolveQaCourse: course,
     });
-    yield* completion({ status: test.expected, citations: test.quotes ?? [] });
-  }, course);
-  runtime = createRuntime(config, {
-    authority,
-    ports: store.ports,
-    runs: store.runs,
-    documentQa: store.documentQa,
-    resolveQaCourse: course,
-  });
-  let submitted: Response;
-  switch (test.denial) {
-    case "foreign-asset": {
-      const asset = (await (await upload("fixture.txt", test.texts[0])).json())
-        .data;
-      submitted = await create(
-        [{ kind: "asset", id: asset.id }],
-        randomUUID(),
-        "u2",
-        test.question,
-      );
-      expect(submitted.status).toBe(404);
-      break;
+    let submitted: Response;
+    switch (test.denial) {
+      case "foreign-asset": {
+        const asset = (
+          await (await upload("fixture.txt", test.texts[0])).json()
+        ).data;
+        submitted = await create(
+          [{ kind: "asset", id: asset.id }],
+          randomUUID(),
+          "u2",
+          test.question,
+        );
+        expect(submitted.status).toBe(404);
+        break;
+      }
+      case "foreign-course":
+        submitted = await create(
+          [{ kind: "course", ref: reference }],
+          randomUUID(),
+          "u2",
+          test.question,
+        );
+        expect(submitted.status).toBe(403);
+        break;
+      case "revoked-course":
+        submitted = await create(
+          [{ kind: "course", ref: reference }],
+          randomUUID(),
+          "u1",
+          test.question,
+        );
+        allowed = false;
+        break;
+      default:
+        submitted = await create(
+          test.texts.map(source),
+          randomUUID(),
+          "u1",
+          test.question,
+        );
     }
-    case "foreign-course":
-      submitted = await create(
-        [{ kind: "course", ref: reference }],
-        randomUUID(),
-        "u2",
-        test.question,
-      );
-      expect(submitted.status).toBe(403);
-      break;
-    case "revoked-course":
-      submitted = await create(
-        [{ kind: "course", ref: reference }],
-        randomUUID(),
-        "u1",
-        test.question,
-      );
-      allowed = false;
-      break;
-    default:
-      submitted = await create(
-        test.texts.map(source),
-        randomUUID(),
-        "u1",
-        test.question,
-      );
-  }
-  let result = null;
-  let denied = submitted.status === 403 || submitted.status === 404;
-  if (submitted.status === 202) {
-    const id = (await submitted.json()).data.id;
-    await worker().tick();
-    result = (await detail(id)).steps[0].output;
-    const row = await store.execution.inspect(id);
-    denied = row.state === "failed" && row.error_code === "QA_SOURCE_CHANGED";
-  }
-  const dispatches = (await sql("SELECT id FROM xyz_ai_dispatch_attempts"))
-    .length;
-  expect(dispatches).toBe(calls);
-  expect(verifyQaCase(test, { result, denied, dispatches })).toBe(true);
-  if (result?.citations.length)
-    expect(
-      verifyQaCase(test, {
-        result: { ...result, citations: [{ source: 1, start: 0, end: 99999 }] },
-        denied,
-        dispatches,
-      }),
-    ).toBe(false);
-});
+    let result = null;
+    let denied = submitted.status === 403 || submitted.status === 404;
+    if (submitted.status === 202) {
+      const id = (await submitted.json()).data.id;
+      await worker().tick();
+      result = (await detail(id)).steps[0].output;
+      const row = await store.execution.inspect(id);
+      denied = row.state === "failed" && row.error_code === "QA_SOURCE_CHANGED";
+    }
+    const dispatches = (await sql("SELECT id FROM xyz_ai_dispatch_attempts"))
+      .length;
+    expect(dispatches).toBe(calls);
+    expect(verifyQaCase(test, { result, denied, dispatches })).toBe(true);
+    if (result?.citations.length)
+      expect(
+        verifyQaCase(test, {
+          result: {
+            ...result,
+            citations: [{ source: 1, start: 0, end: 99999 }],
+          },
+          denied,
+          dispatches,
+        }),
+      ).toBe(false);
+  });
