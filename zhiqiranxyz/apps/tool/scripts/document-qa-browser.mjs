@@ -306,6 +306,13 @@ try {
     );
     assert.equal(unsigned.status(), 403);
     receipt.artifactRouteChecks = 3;
+    const deniedExport = await fetch(
+      learn + "/api/account/export?attemptId=" + runId,
+    );
+    assert.equal(deniedExport.status, 401);
+    assert.equal(deniedExport.headers.get("content-disposition"), null);
+    receipt.ownerExportRoute = "AUTH_REQUIRED";
+
     const citations =
       tool + "/api/tools/document-qa/runs/" + runId + "/citations";
     assert.equal((await other.request.get(citations)).status(), 404);

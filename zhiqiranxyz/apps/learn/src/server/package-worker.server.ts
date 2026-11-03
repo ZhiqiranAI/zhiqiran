@@ -14,12 +14,13 @@ function updateCrc(crc: number, data: Buffer) {
 }
 export async function* zipEntries(
   entries: AsyncIterable<{ name: string; bytes: AsyncIterable<Buffer> }>,
+  limits = { entries: 17, dataBytes: 68157440 },
 ) {
   const central: Buffer[] = [];
   let offset = 0,
     count = 0;
   for await (const entry of entries) {
-    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$/.test(entry.name) || ++count > 17)
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$/.test(entry.name) || ++count > limits.entries)
       throw new DataError("PACKAGE_LIMIT");
     const name = Buffer.from(entry.name),
       start = offset,
@@ -37,7 +38,7 @@ export async function* zipEntries(
     for await (const data of entry.bytes) {
       size += data.length;
       offset += data.length;
-      if (offset > 68157440) throw new DataError("PACKAGE_LIMIT");
+      if (offset > limits.dataBytes) throw new DataError("PACKAGE_LIMIT");
       crc = updateCrc(crc, data);
       yield data;
     }

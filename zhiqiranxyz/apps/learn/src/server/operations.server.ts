@@ -97,6 +97,46 @@ export async function accountData(
           "SELECT public.learn_attempt_export()data",
         )
       ).rows[0].data;
+    const excludedAssets = new Set<string>();
+    for (const attempt of data.attempts ?? []) {
+      const scope = (
+        await c.query<{
+          data: { files: { id: string }[]; restrictedWork: boolean };
+        }>("SELECT public.learn_owner_evidence_export($1) data", [attempt.id])
+      ).rows[0].data;
+      const eligible = new Set(scope.files.map((f) => f.id));
+      attempt.files = attempt.files.filter((f) => {
+        if (eligible.has(f.id)) return true;
+        excludedAssets.add(f.id);
+        return false;
+      });
+      attempt.snapshot = null;
+      attempt.snapshotRestricted = true;
+      delete attempt.migrationRule;
+      delete attempt.migrationTarget;
+      if (scope.restrictedWork) {
+        attempt.text = "";
+        attempt.links = [];
+        attempt.assistance = {
+          ...attempt.assistance,
+          toolsUsed: "",
+          helpNotes: "",
+        };
+      }
+      if (attempt.review) {
+        attempt.review.rule = null;
+        attempt.review.feedback = attempt.review.feedback.map((item) => ({
+          ...item,
+          reason: "",
+          evidenceRefs: [],
+          ruleReport: [],
+        }));
+      }
+    }
+    if (data.assets)
+      data.assets = data.assets.filter(
+        (asset) => !excludedAssets.has(asset.id),
+      );
     data.prerequisiteReceipts = (
       await c.query<{
         data: NonNullable<AccountData["prerequisiteReceipts"]>;

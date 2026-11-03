@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 export const tasks = {
   F: [
     "L2-F05-01",
+    "L2-F05-02",
     "L2-F04-01",
     "L2-F04-02",
     "L2-F04-03",
@@ -179,7 +180,9 @@ export function admitReal(selection, context) {
   return { mode: "real", stage: selection.stage, task: selection.task };
 }
 export function assertPrerequisites(registry, read, isAncestor, task) {
-  const needed = task === "L2-F05-01"
+  const needed = task === "L2-F05-02"
+    ? ["L1-G-F","L2-F03","L2-F04","L2-F11","L2-F05-01"]
+    : task === "L2-F05-01"
     ? ["L1-G-F","L2-F03","L2-F04","L2-F11"]
     : ["L2-F04","L2-F04-03"].includes(task)
     ? ["L1-G-F", "L2-F09", "L2-F02", "L2-F11", "L2-F04-01", "L2-F04-02"]
@@ -218,7 +221,7 @@ export function assertPrerequisites(registry, read, isAncestor, task) {
       (id === "L1-G-F" && r.admission !== "READY") ||
       (["L2-F09", "L2-F10", "L2-F02", "L2-F11", "L2-F04", "L2-F03"].includes(id) &&
         (!r.packageComplete || !r.sourceBound)) ||
-      (["L2-F10-01", "L2-F10-02", "L2-F11-01", "L2-F11-02", "L2-F04-01", "L2-F04-02"].includes(id) &&
+      (["L2-F10-01", "L2-F10-02", "L2-F11-01", "L2-F11-02", "L2-F04-01", "L2-F04-02", "L2-F05-01"].includes(id) &&
         !r.sourceBound)
     )
       throw Error("PREDECESSOR_NOT_ACCEPTED");

@@ -119,6 +119,27 @@ export function createToolEvidence(
         return fail("NOT_FOUND", 404);
       return result;
     },
+    async export(owner: string, value: unknown) {
+      const ref = artifactRef(value);
+      if (!ref) return fail("INVALID_ARTIFACT");
+      const eligible = async () => {
+        if (ref.toolId !== "document-qa") return;
+        await store.driver.transaction(async (c) => {
+          await store.own(c, owner, ref.toolId, ref.runId);
+          const restricted = (
+            await c.query(
+              "SELECT 1 FROM tool_qa_run_sources WHERE run_id=$1 AND kind='course' LIMIT 1",
+              [ref.runId],
+            )
+          ).rows.length;
+          if (restricted) fail("NOT_FOUND", 404);
+        });
+      };
+      await eligible();
+      const result = await this.fixed(owner, ref);
+      await eligible();
+      return result;
+    },
     async revise(
       owner: string,
       tool: ArtifactRef["toolId"],

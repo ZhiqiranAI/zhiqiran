@@ -165,3 +165,7 @@ SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线�
 ## SQL026 工具成果固定引用
 
 显式执行 SQL026，再应用当前 `permissions.sql`。SQL026 只新增 learn 引用表和具名函数，正式提交时将引用纳入原提交摘要。SQL 角色无直接引用表权限。 [使用与迁移说明](../docs/tool-evidence.md)
+
+## SQL027 本人成果导出
+
+显式执行 SQL027 后应用当前 `permissions.sql`。导出函数只返回本人的安全投影和可导出附件元数据。 [导出与清单格式](../docs/owner-evidence-export.md)

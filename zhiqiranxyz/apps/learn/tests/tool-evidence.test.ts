@@ -1,6 +1,22 @@
+import { createCourseQaResolver } from "../../tool/src/server/qa-course.server";
+import { encodeCourseSource } from "../../../packages/tool-contracts/src/document-qa";
+import { ownerEvidenceExport } from "../src/server/owner-evidence-export.server";
+
+import { createHash } from "node:crypto";
+import { crc32 } from "node:zlib";
+import { Readable } from "node:stream";
+import { EMPTY_ASSISTANCE } from "../../../packages/core/src/courses/attempts";
+
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
@@ -69,6 +85,7 @@ const transport: typeof fetch = async (target, init) => {
   if (origin === configL.origin) return learn.api(r);
   throw Error("NON_LOOPBACK_EVIDENCE_REQUEST");
 };
+const resolveCourse = createCourseQaResolver("fixture", {}, transport);
 beforeAll(async () => {
   folder = await mkdtemp(join(tmpdir(), "learn-tool-evidence-"));
   learnDb = await fixture(join(folder, "learn"));
@@ -117,6 +134,7 @@ beforeEach(async () => {
     ports: store.ports,
     evidenceStore: async () => store,
     evidenceTransport: transport,
+    resolveQaCourse: resolveCourse,
   });
   learn = learnRuntime(
     configL,
@@ -162,14 +180,29 @@ async function value(r: Response) {
   expect(r.ok, JSON.stringify(json)).toBe(true);
   return json.data;
 }
-async function toolRun(kind: ArtifactRef["toolId"] = "prompt-optimizer") {
+async function toolRun(
+  kind: ArtifactRef["toolId"] = "prompt-optimizer",
+  course = false,
+) {
   const isQa = kind === "document-qa";
   const input = isQa
     ? await prepareQa(
-        { question: "原文?", sources: [{ kind: "text", text: "证据不转存" }] },
-        async () => {
-          throw Error();
+        {
+          question: "原文?",
+          sources: course
+            ? [
+                {
+                  kind: "course",
+                  ref: encodeCourseSource({
+                    subjectId: "study",
+                    blockId: "study.text.body",
+                    enrollmentId: "study-u1",
+                  }),
+                },
+              ]
+            : [{ kind: "text", text: "证据不转存" }],
         },
+        (source) => resolveCourse("u1", source),
       )
     : { text: "fixture" };
   const run = await store.runs.create("u1", kind, {
@@ -425,4 +458,226 @@ it("F0501-ROLE learn web role can call the scoped functions without direct refer
       return c.query("SELECT * FROM learn_tool_evidence_links");
     }),
   ).rejects.toThrow(/permission denied/);
+});
+
+const exportPath = (id: string) => "/api/account/export?attemptId=" + id;
+async function uploadEvidence(id: string, name: string, bytes: Buffer) {
+  const current = await seed.attempts.read(person(), id);
+  const file = await seed.attempts.command(person(), id, {
+    action: "reserve",
+    requestId: randomUUID(),
+    expectedRevision: current.revision,
+    file: {
+      name,
+      size: bytes.length,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+    },
+  });
+  await seed.attempts.upload(
+    person(),
+    id,
+    file.fileId!,
+    new Response(new Uint8Array(bytes)).body,
+  );
+  return file.fileId!;
+}
+async function readExport(response: Response) {
+  expect(response.status).toBe(200);
+  expect(response.headers.get("content-type")).toBe("application/zip");
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  const zip = Buffer.from(await response.arrayBuffer());
+  const end = zip.length - 22;
+  expect(zip.readUInt32LE(end)).toBe(0x06054b50);
+  let offset = zip.readUInt32LE(end + 16);
+  const files = new Map<string, Buffer>();
+  for (let i = 0; i < zip.readUInt16LE(end + 10); i++) {
+    expect(zip.readUInt32LE(offset)).toBe(0x02014b50);
+    const length = zip.readUInt16LE(offset + 28);
+    const name = zip.subarray(offset + 46, offset + 46 + length).toString();
+    const size = zip.readUInt32LE(offset + 24);
+    const local = zip.readUInt32LE(offset + 42);
+    expect(zip.readUInt32LE(local)).toBe(0x04034b50);
+    expect(zip.subarray(local + 30, local + 30 + length).toString()).toBe(name);
+    const bytes = zip.subarray(local + 30 + length, local + 30 + length + size);
+    expect(crc32(bytes)).toBe(zip.readUInt32LE(offset + 16));
+    expect(files.has(name)).toBe(false);
+    files.set(name, bytes);
+    offset += 46 + length;
+  }
+  expect(offset).toBe(end);
+  const manifest = JSON.parse(files.get("manifest.json")!.toString()) as {
+    entries: {
+      path: string;
+      size: number;
+      sha256: string;
+      origin: string;
+      originalName?: string;
+    }[];
+    omissions: { category: string; reason: string }[];
+  };
+  expect(manifest.entries.map((e) => e.path)).toEqual(
+    [...files.keys()].filter((n) => n !== "manifest.json"),
+  );
+  for (const e of manifest.entries) {
+    const bytes = files.get(e.path)!;
+    expect(bytes.length).toBe(e.size);
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe(e.sha256);
+  }
+  return {
+    zip,
+    manifest,
+    files,
+    record: JSON.parse(files.get("record.json")!.toString()),
+  };
+}
+
+it("F0502-EXPORT expired enrollment keeps own text uploads and tool output with exact ZIP inventory", async () => {
+  const id = await seed.start();
+  const first: Artifact = await value(await request("tool", await toolRun()));
+  await value(await confirm(id, "first", first.ref));
+  const original = Buffer.from("仅本人原创\n");
+  await uploadEvidence(id, "原稿.txt", original);
+  const restricted = await uploadEvidence(
+    id,
+    "受限文件.txt",
+    Buffer.from("受限正文不进入归档"),
+  );
+  await seed.submit(id, "本人原创内容仍可取回");
+  await seed.reviews.decide(person("teacher"), id, await seed.decision(id));
+  await learnDb.pg.query(
+    "INSERT INTO learn_artifact_dependencies VALUES($1,'content','study.text.body','restricted')",
+    [restricted],
+  );
+  await learnDb.pg.exec(
+    "UPDATE learn_enrollments SET active=false WHERE id='study-u1'",
+  );
+  const { zip, manifest, files, record } = await readExport(
+    await request("learn", exportPath(id)),
+  );
+  expect(record.text).toBe("本人原创内容仍可取回");
+  expect(JSON.stringify(record.feedback)).toContain(
+    "已依据提交原件核对关键事实",
+  );
+  expect(JSON.stringify(record)).not.toMatch(
+    /内部复核提示|objectKey|materialDigests|rubric/,
+  );
+  const upload = manifest.entries.find((e) => e.origin === "owner_upload")!;
+  expect(upload.originalName).toBe("原稿.txt");
+  expect(files.get(upload.path)).toEqual(original);
+  expect(JSON.parse(files.get("tool-first.json")!.toString()).ref).toEqual(
+    first.ref,
+  );
+  expect(manifest.omissions).toContainEqual({
+    category: "uploads",
+    reason: "restricted_or_unavailable:1",
+  });
+  expect(JSON.stringify(manifest)).not.toContain("受限文件");
+  expect((await request("learn", exportPath(id), "u2")).status).toBe(403);
+  expect((await request("learn", exportPath(id), "teacher")).status).toBe(403);
+  expect(
+    (await request("learn", exportPath(id) + "&attemptId=" + id)).status,
+  ).toBe(400);
+  const account = await value(await request("learn", "/api/account/export"));
+  expect(account.attempts[0].snapshot).toBeNull();
+  expect(
+    account.attempts[0].files.map((f: { name: string }) => f.name),
+  ).toEqual(["原稿.txt"]);
+  const proofId = process.env.LEARN_OWNER_EXPORT_PROOF_ID;
+  if (proofId && /^[a-f0-9-]{36}$/.test(proofId)) {
+    const directory = new URL("../.artifacts/owner-evidence/", import.meta.url);
+    await mkdir(directory, { recursive: true });
+    await writeFile(new URL(proofId + ".zip", directory), zip);
+  }
+});
+
+it("F0502-FAIL-CLOSED changed bytes or authorization never return a partial ZIP", async () => {
+  const id = await seed.start();
+  const file = await uploadEvidence(id, "work.txt", Buffer.from("correct"));
+  const row = (
+    await learnDb.pg.query<{ object_key: string }>(
+      "SELECT object_key FROM learn_attempt_files WHERE id=$1",
+      [file],
+    )
+  ).rows[0];
+  await seed.objects.deleteObject!(row.object_key);
+  await seed.objects.putObject(
+    row.object_key,
+    Readable.from([Buffer.from("corrupt")]),
+    { contentType: "application/octet-stream", maxBytes: 7 },
+  );
+  const corrupt = await request("learn", exportPath(id));
+  expect(corrupt.ok).toBe(false);
+  expect(corrupt.headers.get("content-disposition")).toBeNull();
+  await learnDb.pg.exec("UPDATE learn_goals SET deleted=true WHERE id='g1'");
+  const revoked = await request("learn", exportPath(id));
+  expect(revoked.status).toBe(403);
+  expect(revoked.headers.get("content-disposition")).toBeNull();
+});
+
+it("F0502-SOURCE teacher examples and course-derived QA versions are filtered from the owner archive", async () => {
+  const id = await seed.start();
+  const current = await seed.attempts.read(person(), id);
+  await seed.attempts.command(person(), id, {
+    action: "save",
+    requestId: randomUUID(),
+    expectedRevision: current.revision,
+    text: "教师示例内容不得导出",
+    links: [],
+    assistance: {
+      ...EMPTY_ASSISTANCE,
+      sourceKind: "teacher_example",
+      elapsedMinutes: 1,
+      toolsUsed: "无",
+    },
+  });
+  await uploadEvidence(id, "teacher-example.txt", Buffer.from("示例文件"));
+  const example = await readExport(await request("learn", exportPath(id)));
+  expect(example.record.text).toBeNull();
+  expect(example.files.size).toBe(2);
+  expect(example.manifest.omissions).toContainEqual({
+    category: "work",
+    reason: "non_original_or_unknown_source",
+  });
+  const qaId = await seed.start();
+  const first: Artifact = await value(
+    await request("tool", await toolRun("document-qa", true)),
+  );
+  await value(await confirm(qaId, "first", first.ref));
+  const comparison = await value(
+    await request("learn", attemptPath(qaId) + "?evidence=1"),
+  );
+  expect(comparison.items[0].state).toBe("available");
+  const archive = await readExport(await request("learn", exportPath(qaId)));
+  expect(archive.files.has("tool-first.json")).toBe(false);
+  expect(archive.manifest.omissions).toContainEqual({
+    category: "tool-first",
+    reason: "restricted_or_unavailable",
+  });
+});
+
+it("F0502-RACE rechecks the export projection after file collection and before emitting bytes", async () => {
+  const id = await seed.start();
+  const fileId = await uploadEvidence(id, "work.txt", Buffer.from("own work"));
+  await expect(
+    ownerEvidenceExport(
+      learnDb.db,
+      person(),
+      id,
+      {
+        async download(p, attempt, file) {
+          const data = await seed.attempts.download(p, attempt, file);
+          await learnDb.pg.query(
+            "INSERT INTO learn_artifact_dependencies VALUES($1,'content','study.text.body','restricted')",
+            [fileId],
+          );
+          return data;
+        },
+      },
+      {
+        async view() {
+          return { items: [], conditionDigest: "test", assistance: {} };
+        },
+      },
+    ),
+  ).rejects.toMatchObject({ code: "DATA_CONFLICT" });
 });

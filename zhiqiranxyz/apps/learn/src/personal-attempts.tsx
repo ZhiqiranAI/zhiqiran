@@ -610,6 +610,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
               </button>
             </section>
           )}
+          <a href={"/api/account/export?attemptId="+encodeURIComponent(attempt.id)}>导出本人这份成果 ZIP</a>
           <ToolEvidencePanel key={attempt.id} attemptId={attempt.id} csrf={initial.csrfToken}
             revision={attempt.state === "draft" && attempt.canWrite && !dirty && !busy ? attempt.revision : undefined}
             onConfirmed={async () => { await open(attempt.id); }}/>

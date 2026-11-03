@@ -1,0 +1,6 @@
+[
+  "F0502-EXPORT expired enrollment keeps own text uploads and tool output with exact ZIP inventory",
+  "F0502-FAIL-CLOSED changed bytes or authorization never return a partial ZIP",
+  "F0502-RACE rechecks the export projection after file collection and before emitting bytes",
+  "F0502-SOURCE teacher examples and course-derived QA versions are filtered from the owner archive"
+]

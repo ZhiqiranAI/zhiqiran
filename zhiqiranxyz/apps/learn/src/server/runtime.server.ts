@@ -1,3 +1,4 @@
+import { ownerEvidenceExport } from "./owner-evidence-export.server";
 import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
 import { createLearnEvidence } from "./tool-evidence.server";
 import { createLearnDocumentQa } from "./document-qa-source.server";
@@ -482,7 +483,7 @@ export function createRuntime(
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
         if (reviewRoute?.[1] && !reviewRoute[2] && request.method === "GET" &&
             new URL(request.url).search === "?evidence=1")
-          return json(await evidence.view(p,reviewRoute[1],true));
+          return json(await evidence.view(p,reviewRoute[1],"mentor"));
         if (new URL(request.url).search) throw new DataError("INVALID_REVIEW");
         const id = reviewRoute?.[1] ?? feedbackRoute?.[1],
           fid = reviewRoute?.[2],
@@ -1084,6 +1085,22 @@ export function createRuntime(
           "/api/manage/operations",
         ].includes(path)
       ) {
+        const query = new URL(request.url).searchParams;
+        const attemptId = query.get("attemptId");
+        if (path === "/api/account/export" && request.method === "GET" &&
+            attemptId && [...query.keys()].join(",") === "attemptId") {
+          const p = await adapter.session(request);
+          if (!p) throw new AuthError("AUTH_REQUIRED",401);
+          const body = await ownerEvidenceExport(await database(),p,attemptId,attempts,evidence);
+          const current = await adapter.session(request);
+          if (!current || current.userId !== p.userId || current.sessionId !== p.sessionId)
+            throw new AuthError("AUTH_REQUIRED",401);
+          return new Response(body as ReadableStream<Uint8Array>,{headers:{
+            ...headers,"Content-Type":"application/zip",
+            "Content-Disposition":"attachment; filename=personal-evidence.zip",
+            "Content-Security-Policy":"sandbox; default-src 'none'",
+          }});
+        }
         if (new URL(request.url).search)
           throw new DataError("INVALID_OPERATIONS");
         const p = await adapter.session(request);

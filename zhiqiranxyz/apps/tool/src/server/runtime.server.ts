@@ -280,6 +280,8 @@ export function createRuntime(
         if (grant.operation === "evidence:read") {
           const check = await bridge.call(learnEvidencePath,grant).catch(denied) as {allowed?:boolean};
           if (check?.allowed !== true) return denied();
+        } else if (grant.operation === "evidence:export") {
+          return json(await (await evidence()).export(grant.ownerId,grant.ref));
         } else if (grant.operation !== "evidence:owner") return denied();
         return json(await (await evidence()).fixed(grant.ownerId,grant.ref));
       }

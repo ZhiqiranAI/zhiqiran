@@ -135,7 +135,12 @@ export function createLearnEvidence(
           ).rows[0].data,
       );
     },
-    async view(p: Principal, id: string, mentor = false) {
+    async view(
+      p: Principal,
+      id: string,
+      mode: "owner" | "mentor" | "export" = "owner",
+    ) {
+      const mentor = mode === "mentor";
       const current = await links(p, id, mentor);
       const items = await Promise.all(
         evidenceSlots.map(async (slot) => {
@@ -156,14 +161,23 @@ export function createLearnEvidence(
                     slot,
                     ref,
                   }
-                : { operation: "evidence:owner", ownerId: p.userId, ref },
+                : {
+                    operation:
+                      mode === "export" ? "evidence:export" : "evidence:owner",
+                    ownerId: p.userId,
+                    ref,
+                  },
             );
             if (same(artifactRef(result?.ref), ref))
               return { slot, state: "available" as const, artifact: result };
           } catch {
             /* Access failures leave a missing comparison item. */
           }
-          return { slot, state: "missing" as const };
+          return {
+            slot,
+            state: "missing" as const,
+            ...(mode === "export" ? { filtered: true } : {}),
+          };
         }),
       );
       const latest = await links(p, id, mentor);
