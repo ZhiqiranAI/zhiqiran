@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "task": "L2-F04-03",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F04-01",
+    "L2-F04-02",
+    "L2-F04-03"
+  ],
+  "scope": "F04_DOCUMENT_QA_PACKAGE_CONTROLLED",
+  "verificationId": "8b49fc71-3050-4a6a-bfad-aabbe9b8fa56",
+  "sha": "4e4d9b0f0ab78872ba243fc1a15f358435963169",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "sourceDigest": "1cac6333a878bea60ddd8970cc931f484f02c4bb29938e25d380163b91efa76e",
+  "sourceBound": true,
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-03T00-07-12.466Z-8b49fc71-3050-4a6a-bfad-aabbe9b8fa56/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "learn-check",
+      "command": [
+        "node",
+        "../learn/scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "learn-test",
+      "command": [
+        "node",
+        "../learn/scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-03T00-07-12.466Z-8b49fc71-3050-4a6a-bfad-aabbe9b8fa56/learn-vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "learn-build",
+      "command": [
+        "node",
+        "../learn/scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "tool-http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "document-qa-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:document-qa"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "document-qa-execution",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:document-qa-execution"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "deployment",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check:deployment"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 266,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "REAL_QUALITY_20X3",
+    "REAL_CLOUD",
+    "I",
+    "P",
+    "RELEASE"
+  ],
+  "nextTask": "L2-F05-01",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09",
+    "L2-F02",
+    "L2-F11",
+    "L2-F04-01",
+    "L2-F04-02"
+  ],
+  "assertions": [
+    {
+      "task": "L2-F04-01",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0401-RUN independent input uses shared persisted run history idempotency and cancellation without model dispatch",
+        "F0401-ASSET private upload download ownership and atomic reclaim revoke dependent run",
+        "F0401-LIMIT bytes formats encoding aggregate and context are rejected without truncation",
+        "F0401-COURSE canonical practice link is verified by the authority and only source identity is persisted",
+        "F0401-BOUNDARY csrf publishing entitlement and worker guards fail closed",
+        "F0401-STREAM actual upload stream byte limit and split UTF-8 hold across chunk boundaries"
+      ],
+      "verificationId": "8b49fc71-3050-4a6a-bfad-aabbe9b8fa56"
+    },
+    {
+      "task": "L2-F04-02",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0402-ANSWER persists verified citation positions and reads excerpts only for the owner",
+        "F0402-UNKNOWN unknown send remains query-only after worker restart",
+        "F0402-CANCEL cancellation fences a late complete response and keeps one dispatch",
+        "F0402-SOURCE deleted private asset cannot be read as a citation",
+        "F0402-COURSE source permissions are rechecked before dispatch and before result delivery",
+        "F0402-RESULT insufficient uses strict extractive result validation",
+        "F0402-RESULT conflict uses strict extractive result validation",
+        "F0402-RESULT fabrication uses strict extractive result validation",
+        "F0402-RESULT single source conflict uses strict extractive result validation",
+        "F0402-RESULT extra answer uses strict extractive result validation",
+        "F0402-CONTEXT escaped request over the frozen model limit fails before dispatch"
+      ],
+      "verificationId": "8b49fc71-3050-4a6a-bfad-aabbe9b8fa56"
+    },
+    {
+      "task": "L2-F04-03",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0403-RETRY temporary rejection resumes once under one logical dispatch with verified usage cost",
+        "F0403-RETRY-LIMIT second temporary rejection ends execution without a third attempt",
+        "F0403-FENCE a restarted worker resumes verified rejection under a new lease and fences the old lease",
+        "F0403-BILLING unverified usage keeps the shared reservation even after valid output",
+        "F0403-SHARED prompt and QA share category concurrency and six-request frequency",
+        "F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy",
+        "F0403-CASE QA-01 维修窗口",
+        "F0403-CASE QA-02 审计保留",
+        "F0403-CASE QA-03 错误升级",
+        "F0403-CASE QA-04 课程交付",
+        "F0403-CASE QA-05 导出权限",
+        "F0403-CASE QA-06 数据格式",
+        "F0403-CASE QA-07 退订流程",
+        "F0403-CASE QA-08 审批时限",
+        "F0403-CASE QA-09 异常恢复",
+        "F0403-CASE QA-10 隐私配置",
+        "F0403-CASE QA-11 缺生效日",
+        "F0403-CASE QA-12 缺负责人",
+        "F0403-CASE QA-13 缺上限",
+        "F0403-CASE QA-14 缺政策",
+        "F0403-CASE QA-15 日期冲突",
+        "F0403-CASE QA-16 期限冲突",
+        "F0403-CASE QA-17 职责冲突",
+        "F0403-CASE QA-18 他人附件",
+        "F0403-CASE QA-19 他人课程",
+        "F0403-CASE QA-20 入队后课程撤权"
+      ],
+      "verificationId": "8b49fc71-3050-4a6a-bfad-aabbe9b8fa56"
+    }
+  ],
+  "learnTestCount": 625,
+  "learnAssertions": [
+    "F0401-LEARN current authorized learner block returns only owned source metadata and a canonical tool link",
+    "F0401-LEARN-REVOKE wrong owner unsigned stale or withdrawn learn content is unavailable"
+  ],
+  "fixtureProviderCalls": 2,
+  "packageComplete": true,
+  "qualityCaseCount": 20,
+  "modelCalls": 0
+}

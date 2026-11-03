@@ -1,0 +1,17 @@
+{
+  "baselineSha": "3a6b5969d275b57d17b445aad45bd2d7268f5cff",
+  "sourceSha": "4e4d9b0f0ab78872ba243fc1a15f358435963169",
+  "files": [
+    "zhiqiranxyz/apps/tool/acceptance/document-qa-cases.v1.json",
+    "zhiqiranxyz/apps/tool/acceptance/document-qa-quality.d.mts",
+    "zhiqiranxyz/apps/tool/acceptance/document-qa-quality.md",
+    "zhiqiranxyz/apps/tool/acceptance/document-qa-quality.mjs",
+    "zhiqiranxyz/apps/tool/acceptance/f0403-tests.json",
+    "zhiqiranxyz/apps/tool/acceptance/prerequisites.json",
+    "zhiqiranxyz/apps/tool/docs/document-qa-execution.md",
+    "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+    "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+    "zhiqiranxyz/apps/tool/src/server/document-qa-worker.server.ts",
+    "zhiqiranxyz/apps/tool/tests/document-qa.test.ts"
+  ]
+}

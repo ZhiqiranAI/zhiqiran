@@ -1,0 +1,13 @@
+{
+  "task": "L2-F04-03",
+  "package": "L2-F04",
+  "packageComplete": true,
+  "packageStatus": "DONE",
+  "nextTask": "L2-F05-01",
+  "nextStage": "F",
+  "gate": "NOT_RUN",
+  "pending": {
+    "L2-F05-01": "versioned artifact references, evidence delegation and comparison view",
+    "I/P": "native PG, SSO, live model/cloud, independent restore and performance"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "task": "L2-F04-02",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F04-02"
+  ],
+  "scope": "F0402_DOCUMENT_QA_EXECUTION_ONLY",
+  "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277",
+  "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "sourceDigest": "b3696261d6a72508e0ee462da59d5b870aea18a94ed461f7a5adbf7d1f9edca8",
+  "sourceBound": true,
+  "rootLockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-02T23-58-44.507Z-b532a89a-1621-4c37-aaa4-6b96d633a277/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "learn-check",
+      "command": [
+        "node",
+        "../learn/scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "learn-test",
+      "command": [
+        "node",
+        "../learn/scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-02T23-58-44.507Z-b532a89a-1621-4c37-aaa4-6b96d633a277/learn-vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "learn-build",
+      "command": [
+        "node",
+        "../learn/scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "tool-http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "document-qa-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:document-qa"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "document-qa-execution",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:document-qa-execution"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "deployment",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check:deployment"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 240,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "F04-03_QUALITY_BUDGET_ACCEPTANCE",
+    "REAL_CLOUD",
+    "I",
+    "P",
+    "RELEASE"
+  ],
+  "nextTask": "L2-F04-03",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09",
+    "L2-F02",
+    "L2-F11",
+    "L2-F04-01"
+  ],
+  "assertions": [
+    {
+      "task": "L2-F04-02",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0402-ANSWER persists verified citation positions and reads excerpts only for the owner",
+        "F0402-UNKNOWN unknown send remains query-only after worker restart",
+        "F0402-CANCEL cancellation fences a late complete response and keeps one dispatch",
+        "F0402-SOURCE deleted private asset cannot be read as a citation",
+        "F0402-COURSE source permissions are rechecked before dispatch and before result delivery",
+        "F0402-RESULT insufficient uses strict extractive result validation",
+        "F0402-RESULT conflict uses strict extractive result validation",
+        "F0402-RESULT fabrication uses strict extractive result validation",
+        "F0402-RESULT single source conflict uses strict extractive result validation",
+        "F0402-RESULT extra answer uses strict extractive result validation",
+        "F0402-CONTEXT escaped request over the frozen model limit fails before dispatch"
+      ],
+      "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+    }
+  ],
+  "learnTestCount": 625,
+  "learnAssertions": [
+    "F0401-LEARN current authorized learner block returns only owned source metadata and a canonical tool link",
+    "F0401-LEARN-REVOKE wrong owner unsigned stale or withdrawn learn content is unavailable"
+  ],
+  "fixtureProviderCalls": 2,
+  "packageComplete": false,
+  "modelCalls": 0
+}
