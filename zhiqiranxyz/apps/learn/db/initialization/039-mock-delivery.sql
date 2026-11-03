@@ -66,20 +66,23 @@ CREATE FUNCTION public.learn_mock_block_matches(
   END
 $$;
 
--- Restricted event intake. The owning transaction must hold the affected account,
--- enrollment or subject lock so the observation and fence are ordered with answer writes.
-CREATE FUNCTION public.learn_mock_record_block(p_id uuid,p_scope text,p_target text,p_effective timestamptz)
+-- The scope row must receive a new MVCC version. A lock alone would let a
+-- repeatable-read start with an older snapshot miss a just-committed marker.
+-- Triggers on account/enrollment updates already have a new scope row version.
+CREATE FUNCTION public.learn_mock_record_block(
+  p_id uuid,p_scope text,p_target text,p_effective timestamptz,p_touch_scope boolean DEFAULT true
+)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE b public.learn_mock_blocks; now_at timestamptz;
 BEGIN
   IF p_scope='account' THEN
-    PERFORM 1 FROM public.learn_accounts WHERE user_id=p_target FOR UPDATE;
+    IF p_touch_scope THEN UPDATE public.learn_accounts SET user_id=user_id WHERE user_id=p_target; END IF;
     p_target := public.learn_private_id(p_target);
   ELSIF p_scope IN ('enrollment','expiry') THEN
-    PERFORM 1 FROM public.learn_enrollments WHERE id=p_target FOR UPDATE;
+    IF p_touch_scope THEN UPDATE public.learn_enrollments SET id=id WHERE id=p_target; END IF;
   ELSIF p_scope IN ('paper','question') THEN
     p_target := p_target::jsonb::text;
-    PERFORM 1 FROM public.learn_subjects WHERE id=p_target::jsonb->>0 FOR UPDATE;
+    UPDATE public.learn_subjects SET qa_generation=qa_generation WHERE id=p_target::jsonb->>0;
   ELSE
     RAISE EXCEPTION 'INVALID_MOCK_BLOCK' USING ERRCODE='22023';
   END IF;
@@ -114,16 +117,16 @@ BEGIN
       public.learn_mock_question_key(NEW.subject_id,NEW.id,NEW.revision),public.learn_mock_now());
   ELSIF TG_TABLE_NAME='learn_accounts' THEN
     IF OLD.active AND NOT NEW.active THEN
-      PERFORM public.learn_mock_record_block(gen_random_uuid(),'account',NEW.user_id,public.learn_mock_now());
+      PERFORM public.learn_mock_record_block(gen_random_uuid(),'account',NEW.user_id,public.learn_mock_now(),false);
     END IF;
   ELSIF (OLD.active AND NOT NEW.active) OR NEW.valid_from>OLD.valid_from THEN
-    PERFORM public.learn_mock_record_block(gen_random_uuid(),'enrollment',NEW.id,public.learn_mock_now());
+    PERFORM public.learn_mock_record_block(gen_random_uuid(),'enrollment',NEW.id,public.learn_mock_now(),false);
   END IF;
   IF TG_TABLE_NAME='learn_enrollments' THEN
     IF NEW.valid_until<OLD.valid_until AND NEW.valid_until<=public.learn_mock_now() THEN
-      PERFORM public.learn_mock_record_block(gen_random_uuid(),'expiry',NEW.id,NEW.valid_until);
+      PERFORM public.learn_mock_record_block(gen_random_uuid(),'expiry',NEW.id,NEW.valid_until,false);
     ELSIF OLD.valid_until<NEW.valid_until AND OLD.valid_until<public.learn_mock_now() THEN
-      PERFORM public.learn_mock_record_block(gen_random_uuid(),'expiry',NEW.id,OLD.valid_until);
+      PERFORM public.learn_mock_record_block(gen_random_uuid(),'expiry',NEW.id,OLD.valid_until,false);
     END IF;
   END IF;
   RETURN NULL;
@@ -418,7 +421,7 @@ END $$;
 
 REVOKE ALL ON FUNCTION public.learn_mock_now(),public.learn_mock_paper_key(text,text,bigint),
   public.learn_mock_question_key(text,text,bigint),public.learn_mock_block_matches(public.learn_mock_attempts,public.learn_mock_blocks),
-  public.learn_mock_record_block(uuid,text,text,timestamptz),public.learn_mock_capture_block(),
+  public.learn_mock_record_block(uuid,text,text,timestamptz,boolean),public.learn_mock_capture_block(),
   public.learn_mock_lock(uuid),public.learn_mock_settle(public.learn_mock_attempts,timestamptz,boolean),
   public.learn_mock_delivery(text,jsonb,uuid,jsonb),public.learn_mock_snapshot(text,jsonb,uuid,text,jsonb,text,bigint),
   public.learn_mock_sweep(),public.learn_mock_identity_event(text,bigint,text,timestamptz) FROM PUBLIC;

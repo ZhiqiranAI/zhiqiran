@@ -769,7 +769,7 @@ it("L21402-HOLD fences unknown and immediate emergency markers and reconciles th
     has_function_privilege('learn_web_runtime','learn_mock_sweep()','EXECUTE') AS web_sweep,
     has_function_privilege('learn_worker_runtime','learn_mock_delivery(text,jsonb,uuid,jsonb)','EXECUTE') AS worker_delivery,
     has_function_privilege('learn_web_runtime','learn_mock_snapshot_internal(text,jsonb,uuid,text,jsonb,text,bigint)','EXECUTE') AS raw_snapshot,
-    has_function_privilege('learn_web_runtime','learn_mock_record_block(uuid,text,text,timestamptz)','EXECUTE') AS write_block,
+    has_function_privilege('learn_web_runtime','learn_mock_record_block(uuid,text,text,timestamptz,boolean)','EXECUTE') AS write_block,
     has_table_privilege('learn_web_runtime','learn_mock_attempts','SELECT') AS raw_read,
     has_function_privilege('learn_identity_runtime','learn_mock_identity_event(text,bigint,text,timestamptz)','EXECUTE') AS identity_intake`);
   expect(grants.rows).toEqual([{ sweep: true, web_sweep: false, worker_delivery: false, raw_snapshot: false,
