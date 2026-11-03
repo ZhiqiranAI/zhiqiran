@@ -4,6 +4,7 @@ import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { webcrypto } from "node:crypto";
 import { MentorReviews } from "../../src/mentor-reviews";
 import { ReviewManager } from "../../src/review-manager";
+import { RetestScheduleForm } from "../../src/retest-schedule-form";
 import { AttemptFeedback } from "../../src/attempt-feedback";
 import type {
   ReviewEvidence,
@@ -375,4 +376,24 @@ it("L20601-UI confirms only the offered review revision after an explicit click"
   });
   expect(mock.mock.calls.filter(([, o]) => o?.method === "POST")).toHaveLength(1);
   expect(screen.queryByRole("button", { name: "确认首次复测" })).toBeNull();
+});
+
+it("L20602-UI explicit replan sends current plan and feedback revisions with the parallel task", () => {
+  const onUpdate = vi.fn();
+  render(<RetestScheduleForm disabled={false} onUpdate={onUpdate} plan={{
+    planId: id, revision: 3, state: "replan_pending", variant: null, assistance: null,
+    dueAt: null, timezone: "Asia/Shanghai", reviewId: id, reviewRevision: 4,
+    criterion: "依据日志核对处置理由", originalAssistance: "只允许查阅公开手册",
+  }} />);
+  expect(screen.getByText("待重排，旧安排已失效")).toBeInTheDocument();
+  expect(screen.getByText("原评价标准 依据日志核对处置理由")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText(/平行任务/), { target: { value: "用新日志核对处置理由" } });
+  fireEvent.change(screen.getByLabelText(/计划时间/), { target: { value: "2030-03-04T19:30+08:00" } });
+  expect(onUpdate).not.toHaveBeenCalled();
+  fireEvent.submit(screen.getByRole("button", { name: "确认重排" }).closest("form")!);
+  expect(onUpdate).toHaveBeenCalledWith({
+    confirm: "UPDATE_FIRST_RETEST", action: "replan", planId: id, expectedRevision: 3,
+    reviewId: id, reviewRevision: 4, variant: "用新日志核对处置理由", assistance: "independent",
+    dueAt: "2030-03-04T19:30+08:00", timezone: "Asia/Shanghai",
+  });
 });

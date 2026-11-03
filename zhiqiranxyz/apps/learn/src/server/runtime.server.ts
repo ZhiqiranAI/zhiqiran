@@ -546,18 +546,22 @@ export function createRuntime(
           } catch {
             throw new DataError("INVALID_REVIEW");
           }
+          if (feedbackRoute && id) {
+            const confirm = (body as { confirm?: unknown } | null)?.confirm;
+            if (confirm === "CONFIRM_FIRST_RETEST")
+              return json(await reviews.confirmFirstRetest(p, id, body));
+            if (confirm === "UPDATE_FIRST_RETEST")
+              return json(await reviews.scheduleRetest(p, id, body));
+            return json(await reviews.request(p, id, body));
+          }
           return json(
             manage
               ? await reviews.configure(p, body)
-              : feedbackRoute
-                ? (body as { confirm?: unknown } | null)?.confirm === "CONFIRM_FIRST_RETEST"
-                  ? await reviews.confirmFirstRetest(p, id!, body)
-                  : await reviews.request(p, id!, body)
-                : id
-                  ? await reviews.decide(p, id, body)
-                  : (() => {
-                      throw new DataError("INVALID_REVIEW");
-                    })(),
+              : id
+                ? await reviews.decide(p, id, body)
+                : (() => {
+                    throw new DataError("INVALID_REVIEW");
+                  })(),
           );
         }
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);

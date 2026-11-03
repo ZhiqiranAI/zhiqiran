@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReviewStatus } from "../../../packages/core/src/courses/reviews";
+import { RetestScheduleForm } from "./retest-schedule-form";
 import { useReviewIO } from "./review-io";
 export const reviewResultLabels = {
   submitted: "已提交，仅证明原件收到",
@@ -215,10 +216,21 @@ export function AttemptFeedback({
           确认首次复测
         </button>
       )}
-      {status?.firstRetest?.state === "confirmed" && (
+      {status?.retestSchedule && (
+        <RetestScheduleForm
+          key={status.retestSchedule.planId}
+          plan={status.retestSchedule}
+          disabled={io.busy || io.pending}
+          onUpdate={(body) => void io.act(async () => {
+            await io.write(url, body);
+            await query();
+          })}
+        />
+      )}
+      {!status?.retestSchedule && status?.firstRetest?.state === "confirmed" && (
         <p>已确认首次复测，等待安排复测任务和时间。</p>
       )}
-      {status?.firstRetest?.state === "needs_review" && (
+      {!status?.retestSchedule && status?.firstRetest?.state === "needs_review" && (
         <p>原首次复测所依据的结论或条件已变化，等待重新安排。</p>
       )}
       <button disabled={io.busy} onClick={() => void io.act(query)}>

@@ -126,3 +126,119 @@ it("L20601-STALE correction fences stale offers and keeps one plan across later 
   await f.pg.query("UPDATE learn_enrollments SET active=false WHERE id='study-u1'");
   await expect(api.reviews.confirmFirstRetest(person(), id, current)).rejects.toThrow("DATA_CONFLICT");
 });
+
+async function confirmedSchedule(id: string) {
+  await api.reviews.confirmFirstRetest(person(), id, await payload(id));
+  const plan = (await api.reviews.status(person(), id)).retestSchedule!;
+  expect(plan.state).toBe("awaiting_schedule");
+  return plan;
+}
+
+const shanghai = { dueAt: "2030-03-01T19:30+08:00", timezone: "Asia/Shanghai" };
+const variant = { variant: "用另一组故障告警核对事实与处置理由", assistance: "independent" };
+
+it("L20602-TIME validates a personal offset, DST gaps and overlaps, and freezes the original criterion", async () => {
+  const id = await api.start("study.rule");
+  await api.submit(id);
+  const initial = await confirmedSchedule(id);
+  const command = {
+    confirm: "UPDATE_FIRST_RETEST", planId: initial.planId, expectedRevision: initial.revision,
+    action: "schedule", reviewId: initial.reviewId, reviewRevision: initial.reviewRevision,
+    ...variant,
+  };
+  const submit = (dueAt: string, timezone: string) =>
+    api.reviews.scheduleRetest(person(), id, { ...command, dueAt, timezone });
+  await expect(submit("2030-03-10T02:30-05:00", "America/New_York")).rejects.toThrow();
+  await expect(submit("2030-03-10T10:30+09:00", "Asia/Shanghai")).rejects.toThrow();
+  await expect(submit("2030-03-10T10:30+08:00", "Unknown/Zone")).rejects.toThrow();
+  await expect(submit("2000-03-10T10:30+08:00", "Asia/Shanghai")).rejects.toThrow();
+  await expect(api.reviews.scheduleRetest(person(), id, {
+    ...command, ...shanghai, variant: (await api.attempts.read(person(), id)).snapshot!.instructions,
+  })).rejects.toThrow();
+  expect((await api.reviews.status(person(), id)).retestSchedule).toEqual(initial);
+  const plan = await submit("2030-11-03T01:30-05:00", "America/New_York");
+  expect(plan).toMatchObject({
+    planId: initial.planId, state: "scheduled", revision: initial.revision + 1,
+    dueAt: "2030-11-03T06:30:00Z", timezone: "America/New_York", ...variant,
+    criterion: (await api.attempts.read(person(), id)).snapshot!.rubric,
+  });
+  expect(await submit("2030-11-03T01:30-05:00", "America/New_York")).toEqual(plan);
+});
+
+it("L20602-LIFECYCLE postpones, pauses, resumes and cancels on the same ID using revision checks", async () => {
+  const id = await api.start("study.rule");
+  await api.submit(id);
+  const first = await confirmedSchedule(id);
+  const base = {
+    confirm: "UPDATE_FIRST_RETEST", planId: first.planId,
+    reviewId: first.reviewId, reviewRevision: first.reviewRevision,
+  };
+  const send = (expectedRevision: number, extra: object) =>
+    api.reviews.scheduleRetest(person(), id, { ...base, expectedRevision, ...extra });
+  const scheduled = await send(first.revision, { action: "schedule", ...variant, ...shanghai });
+  await expect(send(scheduled.revision, { action: "postpone", ...shanghai })).rejects.toThrow();
+  const later = await send(scheduled.revision, { action: "postpone", ...shanghai, dueAt: "2030-03-03T19:30+08:00" });
+  const pause = { confirm: base.confirm, planId: first.planId, expectedRevision: later.revision, action: "pause" };
+  const paused = await api.reviews.scheduleRetest(person(), id, pause);
+  expect(paused).toMatchObject({ ...variant, state: "paused", dueAt: later.dueAt });
+  expect(await api.reviews.scheduleRetest(person(), id, pause)).toEqual(paused);
+  await expect(send(later.revision, { action: "resume", ...shanghai })).rejects.toThrow();
+  const resumed = await send(paused.revision, { action: "resume", ...shanghai });
+  const cancel = { ...pause, expectedRevision: resumed.revision, action: "cancel" };
+  const cancelled = await api.reviews.scheduleRetest(person(), id, cancel);
+  expect(cancelled).toMatchObject({ planId: first.planId, state: "cancelled", revision: 6 });
+  expect(await api.reviews.scheduleRetest(person(), id, cancel)).toEqual(cancelled);
+  await expect(send(cancelled.revision, { action: "schedule", ...variant, ...shanghai })).rejects.toThrow();
+  expect(await count()).toBe(1);
+});
+
+it("L20602-REPLAN a corrected conclusion retires the old revision and HTTP confirms only the current one", async () => {
+  const id = await api.start();
+  await api.submit(id);
+  await api.reviews.decide(person("teacher"), id, await api.decision(id));
+  const first = await confirmedSchedule(id);
+  const schedule = {
+    confirm: "UPDATE_FIRST_RETEST", planId: first.planId, expectedRevision: first.revision,
+    reviewId: first.reviewId, reviewRevision: first.reviewRevision,
+    action: "schedule", ...shanghai, ...variant,
+  };
+  const old = await api.reviews.scheduleRetest(person(), id, schedule);
+  await api.reviews.decide(person("teacher"), id, await api.decision(id, "teacher", { result: "rejected" }));
+  const pending = (await api.reviews.status(person(), id)).retestSchedule!;
+  expect(pending).toMatchObject({ planId: old.planId, state: "replan_pending", revision: old.revision + 1 });
+  expect(pending.reviewId).not.toBe(old.reviewId);
+  const origin = "http://127.0.0.1:3020";
+  const authority = createFixtureAuthority();
+  const runtime = createRuntime(
+    readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    authority, fetch, async () => f.db, undefined, async () => api.objects,
+  );
+  const url = origin + "/api/personal/attempts/" + id + "/feedback";
+  const cookie = "zr_xyz_session=" + authority.login("u1");
+  const { csrfToken } = (await (await runtime.api(new Request(url, { headers: { cookie } }))).json()).data;
+  const post = (body: object, token = csrfToken) =>
+    runtime.api(new Request(url, {
+      method: "POST", headers: { cookie, origin, "Content-Type": "application/json", "X-CSRF-Token": token },
+      body: JSON.stringify(body),
+    }));
+  const replan = {
+    ...schedule, action: "replan", expectedRevision: pending.revision, reviewId: pending.reviewId,
+    reviewRevision: pending.reviewRevision, dueAt: "2030-03-04T19:30+08:00",
+    variant: "在另一套日志样本中标注证据与不确定性", assistance: "original_limits",
+  };
+  expect((await post(schedule)).status).toBe(409);
+  expect((await post(replan, "bad")).status).toBe(403);
+  await expect(api.reviews.scheduleRetest(person("u2"), id, replan)).rejects.toThrow("ACCESS_DENIED");
+  const response = await post(replan);
+  expect(response.status).toBe(200);
+  const { data } = await response.json();
+  expect(data).toMatchObject({
+    planId: old.planId, revision: pending.revision + 1, state: "scheduled",
+    variant: replan.variant, assistance: replan.assistance, dueAt: "2030-03-04T11:30:00Z",
+  });
+  expect(await count()).toBe(1);
+  await f.pg.close();
+  f = await fixture(path.join(dir, "db"), false);
+  const reopened = createReviews(async () => f.db, async () => api.objects);
+  expect((await reopened.status(person(), id)).retestSchedule).toEqual(data);
+});

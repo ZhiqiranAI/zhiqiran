@@ -3,6 +3,8 @@ import {
   reviewDecisionCommand,
   personalReviewRequest,
   firstRetestConfirmation,
+  retestScheduleCommand,
+  type RetestSchedule,
   type FirstRetestStatus,
   type ReviewAdmin,
   type ReviewEvidence,
@@ -82,6 +84,17 @@ export function createReviews(
         "learner",
         "SELECT public.learn_confirm_first_retest($1,$2,$3)data",
         [id, parsed.data.reviewId, parsed.data.reviewRevision],
+      );
+    },
+    async scheduleRetest(p: Principal, id: string, input: unknown) {
+      valid(id);
+      const parsed = retestScheduleCommand.safeParse(input);
+      if (!parsed.success) throw new DataError("INVALID_REVIEW");
+      return rpc<RetestSchedule>(
+        p,
+        "learner",
+        "SELECT public.learn_retest_schedule_command($1,$2::jsonb)data",
+        [id, JSON.stringify(parsed.data)],
       );
     },
     async request(p: Principal, id: string, input: unknown) {

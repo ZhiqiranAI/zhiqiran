@@ -212,8 +212,52 @@ export type FirstRetestStatus =
   | { state: "ready"; reviewId: string; reviewRevision: number }
   | { state: "confirmed"; planId: string; confirmedAt: string };
 
+const scheduleIdentity = {
+  confirm: z.literal("UPDATE_FIRST_RETEST"),
+  planId: uuid,
+  expectedRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+};
+const scheduleTime = {
+  reviewId: uuid,
+  reviewRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+  dueAt: z.iso.datetime({ offset: true }).refine((value) => !value.includes(".")),
+  timezone: z.string().min(1).max(100).refine((timeZone) => {
+    try {
+      new Intl.DateTimeFormat("en", { timeZone });
+      return true;
+    } catch {
+      return false;
+    }
+  }),
+};
+export const retestScheduleCommand = z.union([
+  z.strictObject({ ...scheduleIdentity, action: z.enum(["pause", "cancel"]) }),
+  z.strictObject({
+    ...scheduleIdentity, ...scheduleTime, action: z.enum(["resume", "postpone"]),
+  }),
+  z.strictObject({
+    ...scheduleIdentity, ...scheduleTime, action: z.enum(["schedule", "replan"]),
+    variant: z.string().trim().min(1).max(2000),
+    assistance: z.enum(["independent", "original_limits"]),
+  }),
+]);
+export type RetestSchedule = {
+  planId: string;
+  revision: number;
+  state: "awaiting_schedule" | "scheduled" | "paused" | "replan_pending" | "cancelled";
+  variant: string | null;
+  assistance: "independent" | "original_limits" | null;
+  dueAt: string | null;
+  timezone: string | null;
+  reviewId: string | null;
+  reviewRevision: number | null;
+  criterion: string | null;
+  originalAssistance: string | null;
+};
+
 export type ReviewStatus = {
   firstRetest?: FirstRetestStatus;
+  retestSchedule?: RetestSchedule | null;
   rule?: z.infer<typeof reviewRule> | null;
   attemptId: string;
   revision: number;

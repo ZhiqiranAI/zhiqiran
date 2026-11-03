@@ -48,7 +48,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isFirstRetest = task === "L2-F06-01";
+  const isRetestSchedule = task === "L2-F06-02";
+  const isRetestTask = task === "L2-F06-01" || isRetestSchedule;
   if (
     !(
       stage === "RELEASE"
@@ -106,16 +107,19 @@ try {
   )
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
   const suite = selectSuite(stage, task);
-  const retestPredecessors = isFirstRetest
+  const retestPredecessors = isRetestTask
     ? [
         ["L2-F03", "learn/L2-F03-03", "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"],
         ["L2-F05-03", "tool/L2-F05-03", "9f23d46327da2c9e33a151b1b4addd9552fd4bad228f7069987d4a4a6b6152a2"],
+        ...(isRetestSchedule
+          ? [["L2-F06-01", "learn/L2-F06-01", "3c6c40fb55a38e7890babf0f63ab1447f2bacbeff03a6a5472239427ed8f65ba"]]
+          : []),
       ].map(([id, directory, expected]) => {
         const bytes = readFileSync(path.resolve(app, "../../docs/execution", directory, "attempt-01/receipt.json"));
         const prior = JSON.parse(bytes);
         if (
           digest(bytes) !== expected || prior.task !== id || !prior.sourceBound ||
-          prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== true ||
+          prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== (id !== "L2-F06-01") ||
           spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0
         ) throw Error("FIRST_RETEST_PREDECESSOR_NOT_ACCEPTED");
         return { task: id, sha: prior.sha, sha256: expected };
@@ -530,7 +534,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task) || isFirstRetest
+    ].includes(task) || isRetestTask
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -574,9 +578,9 @@ try {
                     : task === "L2-F01-02"
                       ? "L2-F01-03"
                       : "L2-F01-02";
-    if (isFirstRetest) {
+    if (isRetestTask) {
       receipt.predecessors = retestPredecessors;
-      receipt.nextTask = "L2-F06-02";
+      receipt.nextTask = isRetestSchedule ? "L2-F06-03" : "L2-F06-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
@@ -775,7 +779,7 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isFirstRetest) {
+      if (isRetestTask) {
         if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {

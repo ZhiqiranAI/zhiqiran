@@ -12,6 +12,13 @@ export const foundationFiles = [
 ];
 export const suites = {
   F: {
+    "L2-F06-02": {
+      files: ["tests/first-retests.test.ts", "tests/ui/reviews.test.tsx"],
+      assertions: ["L20602-TIME", "L20602-LIFECYCLE", "L20602-REPLAN", "L20602-UI"],
+      releaseScope: "L2-first-retest-personal-scheduling-and-revision-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F06-01": {
       files: ["tests/first-retests.test.ts", "tests/ui/reviews.test.tsx"],
       assertions: ["L20601-OWNER", "L20601-FINAL", "L20601-STALE", "L20601-UI"],
