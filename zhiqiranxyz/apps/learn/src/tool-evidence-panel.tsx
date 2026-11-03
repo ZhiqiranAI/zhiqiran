@@ -4,9 +4,22 @@ import {
   type Artifact,
   type EvidenceSlot,
 } from "../../../packages/tool-contracts/src/evidence";
-import { compareEvidence } from "./evidence-comparison";
+import type { ReviewFeedback } from "../../../packages/core/src/courses/reviews";
+import { compareEvidence, compareText } from "./evidence-comparison";
 
+type Practice = {
+  kind: "retest" | "transfer";
+  state: "missing" | "available";
+  attemptId?: string;
+  text?: string;
+  sourceText?: string;
+  assistance?: Comparison["assistance"];
+  feedback?: ReviewFeedback[];
+  conditionsChanged?: boolean;
+  historical?: boolean;
+};
 type Comparison = {
+  practice?: Practice[];
   items: {
     slot: EvidenceSlot;
     state: "missing" | "available";
@@ -162,6 +175,25 @@ export function ToolEvidencePanel({
               : ""}
           </p>
           {evidenceSlots.map((slot) => {
+            const practice = view.practice?.find((p) => p.kind === slot);
+            if (practice) {
+              const diff = compareText(practice.sourceText ?? "", practice.text ?? "");
+              return (
+              <section key={slot} aria-label={labels[slot]}>
+                <h4>{labels[slot]}</h4>
+                {practice.state === "missing" ? <p>缺失或当前不可访问</p> : <>
+                  <p>本人提交 {practice.attemptId}</p>
+                  {practice.historical && <p>原计划已变化，保留历史成果。</p>}
+                  <pre aria-label="原尝试">{practice.sourceText}</pre>
+                  <pre aria-label="本次成果">{practice.text}</pre>
+                  {diff.state === "changed" && <p>文本从第 {diff.line} 行起有差异。</p>}
+                  <p>{practice.conditionsChanged ? "评价或材料条件有变化，仅并列核对。" : "并列核对实际成果，评价以有效反馈为准。"}</p>
+                  <p>辅助声明 {practice.assistance?.toolsUsed} {practice.assistance?.helpNotes}</p>
+                  {practice.feedback?.map((f) => <p key={f.id}>{f.valid ? "有效反馈" : "历史反馈"} · {f.publicFeedback}</p>)}
+                </>}
+              </section>
+            );
+            }
             const current = item(slot);
             const comparison =
               slot === "first"

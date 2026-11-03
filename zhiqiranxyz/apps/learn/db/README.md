@@ -181,3 +181,7 @@ SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线�
 ## SQL030 首次复测排期
 
 在 SQL029 后显式应用 SQL030，再应用 `permissions.sql`。原首次确认保留计划 ID，初始状态为待排期。反馈修订触发同一事务内的排期修订失效。 [排期接口及状态](../docs/first-retest.md)
+
+## SQL031 复测待办与实际成果
+
+在 SQL030 后应用 SQL031，再应用 `permissions.sql`。Worker 可领取与投递，Web 可读本人待办及关联成果，运行角色通过受限函数访问。 [复测说明](../docs/first-retest.md)

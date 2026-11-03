@@ -255,7 +255,14 @@ export type RetestSchedule = {
   originalAssistance: string | null;
 };
 
+export const practiceEvidenceCommand = z.strictObject({
+  confirm: z.literal("RECORD_PRACTICE_EVIDENCE"),
+  targetAttemptId: uuid,
+  kind: z.enum(["retest", "transfer"]),
+  planRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).nullable(),
+});
 export type ReviewStatus = {
+  retestTodo?: { state: "inactive" | "due" | "open" | "recorded" } | null;
   firstRetest?: FirstRetestStatus;
   retestSchedule?: RetestSchedule | null;
   rule?: z.infer<typeof reviewRule> | null;

@@ -29,6 +29,7 @@ export function AttemptFeedback({
   const io = useReviewIO(csrfToken),
     [status, setStatus] = useState(initial ?? null),
     [service, setService] = useState(""),
+    [practiceTarget, setPracticeTarget] = useState(""),
     [confirm, setConfirm] = useState(false),
     handlers = useRef({ onStatus, onDenied });
   handlers.current = { onStatus, onDenied };
@@ -216,7 +217,7 @@ export function AttemptFeedback({
           确认首次复测
         </button>
       )}
-      {status?.retestSchedule && (
+      {status?.retestSchedule && status.retestTodo?.state !== "recorded" && (
         <RetestScheduleForm
           key={status.retestSchedule.planId}
           plan={status.retestSchedule}
@@ -232,6 +233,33 @@ export function AttemptFeedback({
       )}
       {!status?.retestSchedule && status?.firstRetest?.state === "needs_review" && (
         <p>原首次复测所依据的结论或条件已变化，等待重新安排。</p>
+      )}
+      {status?.retestTodo?.state === "open" && <p role="status">复测待办已到期，可提交成果。</p>}
+      {status?.retestTodo?.state === "due" && <p>已到复测时间，仍可完成。</p>}
+      {status?.retestTodo?.state === "recorded" && <p>已关联复测成果，详见成果比较。</p>}
+      {submitted && status && (
+        <fieldset disabled={io.busy || io.pending}>
+          <legend>关联已提交的本人实践成果</legend>
+          <label>成果尝试 ID
+            <input maxLength={36} value={practiceTarget} onChange={(e) => setPracticeTarget(e.target.value)} />
+          </label>
+          {(["retest", "transfer"] as const).map((kind) => {
+            if (kind === "retest" && !["due", "open"].includes(status.retestTodo?.state ?? "")) return null;
+            return <button key={kind} disabled={!practiceTarget.trim()} onClick={() =>
+              void io.act(async () => {
+                await io.write(url, {
+                  confirm: "RECORD_PRACTICE_EVIDENCE",
+                  targetAttemptId: practiceTarget.trim(),
+                  kind,
+                  planRevision: kind === "retest" ? status.retestSchedule?.revision : null,
+                });
+                setPracticeTarget("");
+                await query();
+                io.setNotice("已关联本人提交，成果比较可查询。");
+              })
+            }>{kind === "retest" ? "确认此成果完成了平行任务" : "确认关联迁移成果"}</button>;
+          })}
+        </fieldset>
       )}
       <button disabled={io.busy} onClick={() => void io.act(query)}>
         查询本次反馈状态

@@ -436,6 +436,7 @@ export function createRuntime(
     if (!p) throw new AuthError("AUTH_REQUIRED", 401);
     return {
       ...(await attempts.index(p)),
+      retestTodos: await reviews.retestInbox(p),
       goals: (await goals.index(p)).goals,
       csrfToken: csrfToken(p.sessionId, config),
       userId: p.userId,
@@ -552,6 +553,8 @@ export function createRuntime(
               return json(await reviews.confirmFirstRetest(p, id, body));
             if (confirm === "UPDATE_FIRST_RETEST")
               return json(await reviews.scheduleRetest(p, id, body));
+            if (confirm === "RECORD_PRACTICE_EVIDENCE")
+              return json(await reviews.recordPracticeEvidence(p, id, body));
             return json(await reviews.request(p, id, body));
           }
           return json(
@@ -717,6 +720,7 @@ export function createRuntime(
                 }
               : {
                   ...(await attempts.index(p, url.searchParams.get("before"))),
+                  retestTodos: await reviews.retestInbox(p),
                   goals: (await goals.index(p)).goals,
                   csrfToken: csrfToken(p.sessionId, config),
                   userId: p.userId,

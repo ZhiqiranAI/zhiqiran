@@ -4,6 +4,7 @@ import {
   personalReviewRequest,
   firstRetestConfirmation,
   retestScheduleCommand,
+  practiceEvidenceCommand,
   type RetestSchedule,
   type FirstRetestStatus,
   type ReviewAdmin,
@@ -66,12 +67,17 @@ export function createReviews(
     };
   }
   return {
+    async retestInbox(p: Principal) {
+      return rpc<{ attemptId: string; dueAt: string; timezone: string }[]>(
+        p, "learner", "SELECT public.learn_retest_inbox() data",
+      );
+    },
     async status(p: Principal, id: string) {
       valid(id);
       return rpc<ReviewStatus>(
         p,
         "learner",
-        "SELECT public.learn_first_retest_feedback($1)data",
+        "SELECT public.learn_first_retest_feedback($1) || jsonb_build_object('retestTodo',public.learn_retest_todo_view($1)) data",
         [id],
       );
     },
@@ -95,6 +101,17 @@ export function createReviews(
         "learner",
         "SELECT public.learn_retest_schedule_command($1,$2::jsonb)data",
         [id, JSON.stringify(parsed.data)],
+      );
+    },
+    async recordPracticeEvidence(p: Principal, id: string, input: unknown) {
+      valid(id);
+      const parsed = practiceEvidenceCommand.safeParse(input);
+      if (!parsed.success) throw new DataError("INVALID_REVIEW");
+      const { targetAttemptId, kind, planRevision } = parsed.data;
+      return rpc<{ attemptId: string; kind: string }>(
+        p, "learner",
+        "SELECT public.learn_record_practice_evidence($1,$2,$3,$4)data",
+        [id, targetAttemptId, kind, planRevision],
       );
     },
     async request(p: Principal, id: string, input: unknown) {

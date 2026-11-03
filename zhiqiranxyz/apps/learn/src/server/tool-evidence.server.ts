@@ -215,8 +215,16 @@ export function createLearnEvidence(
         })
       )
         return deny();
+      const practice = mode === "owner"
+        ? await (await database()).withIdentity(p, "learner", async (c) =>
+            (await c.query<{ data: unknown }>(
+              "SELECT public.learn_practice_comparison($1) data", [id],
+            )).rows[0].data,
+          )
+        : undefined;
       return {
         items,
+        ...(practice === undefined ? {} : { practice }),
         conditionDigest: current.conditionDigest,
         assistance: current.assistance,
       };

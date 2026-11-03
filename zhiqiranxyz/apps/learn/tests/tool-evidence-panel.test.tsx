@@ -56,3 +56,24 @@ it("F0501-VIEW comparison renders actual line changes and masks evidence when fo
   fireEvent.blur(window);
   expect(screen.queryByLabelText("新版本差异")).toBeNull();
 });
+
+it("L20603-UI shows real practice rows and labels changed transfer conditions without asserting improvement", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ data: {
+    conditionDigest: "conditions", assistance: {}, items: [],
+    practice: [
+      { kind: "retest", state: "missing" },
+      {
+        kind: "transfer", state: "available", attemptId: "actual-attempt",
+        sourceText: "相同开头\n旧环境", text: "相同开头\n新环境",
+        conditionsChanged: true,
+        feedback: [{ id: "feedback", valid: true, publicFeedback: "迁移材料不同" }],
+      },
+    ],
+  } })));
+  render(<ToolEvidencePanel attemptId="source-attempt" />);
+  fireEvent.click(screen.getByRole("button", { name: "核对固定引用" }));
+  expect(await screen.findByText("评价或材料条件有变化，仅并列核对。")).toBeTruthy();
+  expect(screen.getByText("文本从第 2 行起有差异。")).toBeTruthy();
+  expect(screen.getByText(/有效反馈.*迁移材料不同/)).toBeTruthy();
+  expect(screen.getByRole("region", { name: "复测" }).textContent).toContain("缺失");
+});

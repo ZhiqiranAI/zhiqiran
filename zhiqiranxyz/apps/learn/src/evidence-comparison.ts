@@ -12,8 +12,12 @@ export function compareEvidence(
     first.artifact.ref.toolId !== next.artifact.ref.toolId
   )
     return { state: "incomparable" as const };
-  const before = first.artifact.content.split("\n");
-  const after = next.artifact.content.split("\n");
+  return compareText(first.artifact.content, next.artifact.content);
+}
+
+export function compareText(source: string, target: string) {
+  const before = source.split("\n");
+  const after = target.split("\n");
   let start = 0;
   while (
     start < before.length &&

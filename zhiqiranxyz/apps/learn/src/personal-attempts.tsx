@@ -13,6 +13,7 @@ type Initial = {
   userId: string;
   csrfToken: string;
   goals: PersonalGoal[];
+  retestTodos?: { attemptId: string; dueAt: string; timezone: string }[];
   attempts: {
     id: string;
     goalId: string;
@@ -24,6 +25,7 @@ type Initial = {
 };
 export function PersonalAttempts({ initial }: { initial: Initial }) {
   const [list, setList] = useState(initial.attempts),
+    [todos, setTodos] = useState(initial.retestTodos ?? []),
     [goal, setGoal] = useState(""),
     [snapshot, setSnapshot] = useState<AttemptSnapshot | null>(null),
     [attempt, setAttempt] = useState<AttemptView | null>(null),
@@ -107,6 +109,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     try {
       const d = await readJson(endpoint(null));
       setList(d.attempts);
+      setTodos(d.retestTodos ?? []);
       if (attempt) await open(attempt.id, false);
       setNotice(
         "已查询服务器记录。未保存输入仍留在本页；需要时可手动重载已保存原文。",
@@ -342,6 +345,17 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       </p>
       <a href="/workspace">返回工作台</a> ·{" "}
       <a href="/workspace/goals">填写本人目标</a>
+      {todos.length > 0 && <section aria-label="本人复测待办">
+        <h2>复测待办</h2>
+        <ul>{todos.map((todo) => <li key={todo.attemptId}>
+          <button disabled={busy || dirty || retryable}
+            onClick={() => void act(async () => { await open(todo.attemptId); })}>
+            查看复测 · {new Intl.DateTimeFormat("zh-CN", {
+              dateStyle: "medium", timeStyle: "short", timeZone: todo.timezone,
+            }).format(new Date(todo.dueAt))}
+          </button>
+        </li>)}</ul>
+      </section>}
       <section aria-label="本人尝试列表">
         <h2>已保存尝试</h2>
         <ul>
@@ -614,6 +628,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
           <ToolEvidencePanel key={attempt.id} attemptId={attempt.id} csrf={initial.csrfToken}
             revision={attempt.state === "draft" && attempt.canWrite && !dirty && !busy ? attempt.revision : undefined}
             onConfirmed={async () => { await open(attempt.id); }}/>
+          <p>尝试 ID <code>{attempt.id}</code></p>
           <AttemptFeedback
             key={attempt.id}
             attemptId={attempt.id}
@@ -625,7 +640,9 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
               epoch.current++;
               setMasked(true);
             }}
-            onStatus={(status) =>
+            onStatus={(status) => {
+              if (status.retestTodo?.state !== "open")
+                setTodos((old) => old.filter((todo) => todo.attemptId !== status.attemptId));
               setAttempt((previous) =>
                 previous
                   ? {
@@ -642,8 +659,8 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
                                 : "pending_submission")),
                     }
                   : previous,
-              )
-            }
+              );
+            }}
           />
           <h2>
             {attempt.state === "draft" ? "本人草稿" : "不可改写的已提交成果"}
@@ -806,7 +823,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
                 <option value="own_work">本人制作</option>
                 <option value="tool_output">工具输出</option>
                 <option value="teacher_example">教师示例</option>
-                <option value="independent_retest">本人声明独立重做</option>
+                <option value="independent_retest">本人声明按计划复测</option>
               </select>
             </label>
           </fieldset>

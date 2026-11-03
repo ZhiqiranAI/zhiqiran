@@ -49,7 +49,8 @@ try {
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
   const isRetestSchedule = task === "L2-F06-02";
-  const isRetestTask = task === "L2-F06-01" || isRetestSchedule;
+  const isRetestDelivery = ["L2-F06-03", "L2-F06"].includes(task);
+  const isRetestTask = task === "L2-F06-01" || isRetestSchedule || isRetestDelivery;
   if (
     !(
       stage === "RELEASE"
@@ -111,15 +112,18 @@ try {
     ? [
         ["L2-F03", "learn/L2-F03-03", "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"],
         ["L2-F05-03", "tool/L2-F05-03", "9f23d46327da2c9e33a151b1b4addd9552fd4bad228f7069987d4a4a6b6152a2"],
-        ...(isRetestSchedule
+        ...(isRetestSchedule || isRetestDelivery
           ? [["L2-F06-01", "learn/L2-F06-01", "3c6c40fb55a38e7890babf0f63ab1447f2bacbeff03a6a5472239427ed8f65ba"]]
+          : []),
+        ...(isRetestDelivery
+          ? [["L2-F06-02", "learn/L2-F06-02", "f4526d6eedddb1576a3a469d454b21b6768ebc6cdbdb84971ad4b4495a720807"]]
           : []),
       ].map(([id, directory, expected]) => {
         const bytes = readFileSync(path.resolve(app, "../../docs/execution", directory, "attempt-01/receipt.json"));
         const prior = JSON.parse(bytes);
         if (
           digest(bytes) !== expected || prior.task !== id || !prior.sourceBound ||
-          prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== (id !== "L2-F06-01") ||
+          prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== !id.startsWith("L2-F06-") ||
           spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0
         ) throw Error("FIRST_RETEST_PREDECESSOR_NOT_ACCEPTED");
         return { task: id, sha: prior.sha, sha256: expected };
@@ -580,7 +584,10 @@ try {
                       : "L2-F01-02";
     if (isRetestTask) {
       receipt.predecessors = retestPredecessors;
-      receipt.nextTask = isRetestSchedule ? "L2-F06-03" : "L2-F06-02";
+      receipt.packageComplete = task === "L2-F06";
+      receipt.nextTask = isRetestDelivery
+        ? "L2-F12-01"
+        : isRetestSchedule ? "L2-F06-03" : "L2-F06-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",

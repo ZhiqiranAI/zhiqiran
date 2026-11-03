@@ -10,8 +10,30 @@ export const foundationFiles = [
   "tests/runtime.test.ts",
   "tests/runner.test.ts",
 ];
+const deliveryAssertions = [
+  "L20603-LEASE", "L20603-RECOVERY", "L20603-REVOKE", "L20603-EVIDENCE", "L20603-UI",
+];
+const deliveryFiles = ["tests/first-retests.test.ts", "tests/tool-evidence-panel.test.tsx"];
 export const suites = {
   F: {
+    "L2-F06-03": {
+      files: deliveryFiles,
+      assertions: deliveryAssertions,
+      releaseScope: "L2-persistent-retest-delivery-and-practice-comparison-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
+    "L2-F06": {
+      files: [...deliveryFiles, "tests/ui/reviews.test.tsx"],
+      assertions: [
+        "L20601-OWNER", "L20601-FINAL", "L20601-STALE", "L20601-UI",
+        "L20602-TIME", "L20602-LIFECYCLE", "L20602-REPLAN", "L20602-UI",
+        ...deliveryAssertions,
+      ],
+      releaseScope: "L2-retest-package-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F06-02": {
       files: ["tests/first-retests.test.ts", "tests/ui/reviews.test.tsx"],
       assertions: ["L20602-TIME", "L20602-LIFECYCLE", "L20602-REPLAN", "L20602-UI"],

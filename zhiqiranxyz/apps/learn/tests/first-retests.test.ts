@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import { EMPTY_ASSISTANCE } from "../../../packages/core/src/courses/attempts";
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -241,4 +243,157 @@ it("L20602-REPLAN a corrected conclusion retires the old revision and HTTP confi
   f = await fixture(path.join(dir, "db"), false);
   const reopened = createReviews(async () => f.db, async () => api.objects);
   expect((await reopened.status(person(), id)).retestSchedule).toEqual(data);
+});
+
+async function clock(at: string) {
+  await f.pg.query(
+    "INSERT INTO learn_review_clock VALUES(true,$1) ON CONFLICT (id) DO UPDATE SET fixture_now=excluded.fixture_now",
+    [at],
+  );
+}
+async function duePlan(dueAt: string, task = "study.rule") {
+  const id = await api.start(task);
+  await api.submit(id);
+  if (task === "study.mentor")
+    await api.reviews.decide(person("teacher"), id, await api.decision(id));
+  const initial = await confirmedSchedule(id);
+  const plan = await api.reviews.scheduleRetest(person(), id, {
+    confirm: "UPDATE_FIRST_RETEST", planId: initial.planId, expectedRevision: initial.revision,
+    action: "schedule", reviewId: initial.reviewId, reviewRevision: initial.reviewRevision,
+    ...variant, dueAt, timezone: "UTC",
+  });
+  return { id, plan };
+}
+
+it("L20603-LEASE fake clock proves due boundary, lease recovery across reopen and one visible todo", async () => {
+  const { createRetestWorker } = await import("../src/server/retest-worker.server");
+  await clock("2026-01-01T12:00:00Z");
+  const { id } = await duePlan("2026-01-01T12:05:00Z");
+  const worker = createRetestWorker(async () => f.db);
+  await clock("2026-01-01T12:04:59Z");
+  expect(await worker.claim()).toBeNull();
+  await clock("2026-01-01T12:05:00Z");
+  const first = (await worker.claim())!;
+  expect(first).not.toBeNull();
+  expect((await api.reviews.status(person(), id)).retestTodo?.state).toBe("due");
+  await f.pg.close();
+  f = await fixture(path.join(dir, "db"), false);
+  const reopened = createRetestWorker(async () => f.db);
+  expect(await reopened.claim()).toBeNull();
+  await clock("2026-01-01T12:06:00Z");
+  const retried = (await reopened.claim())!;
+  expect(retried).toMatchObject({ planId: first.planId, revision: first.revision });
+  expect(retried.lease).not.toBe(first.lease);
+  expect(await reopened.deliver(first)).toBe(false);
+  expect(await reopened.deliver(retried)).toBe(true);
+  expect(await reopened.deliver(retried)).toBe(false);
+  expect(await reopened.claim()).toBeNull();
+  const reviews = createReviews(async () => f.db, async () => api.objects);
+  expect((await reviews.status(person(), id)).retestTodo?.state).toBe("open");
+  expect(await reviews.retestInbox(person())).toEqual([{
+    attemptId: id, dueAt: "2026-01-01T12:05:00+00:00", timezone: "UTC",
+  }]);
+  expect(await reviews.retestInbox(person("u2"))).toEqual([]);
+});
+
+it("L20603-RECOVERY suppresses old reminders and invalidates claimed revisions without grading overdue work", async () => {
+  const { createRetestWorker } = await import("../src/server/retest-worker.server");
+  await clock("2026-11-01T12:00:00Z");
+  const old = await duePlan("2026-11-01T12:05:00Z");
+  const recent = await duePlan("2026-11-03T12:00:00Z", "study.mentor");
+  const worker = createRetestWorker(async () => f.db);
+  const before = (await api.reviews.status(person(), old.id)).currentResult;
+  await clock("2026-11-03T12:00:00Z");
+  const claim = (await worker.claim())!;
+  expect(claim.planId).toBe(recent.plan.planId);
+  await api.reviews.decide(person("teacher"), recent.id, await api.decision(recent.id, "teacher", { result: "rejected" }));
+  expect(await worker.deliver(claim)).toBe(false);
+  expect(await worker.claim()).toBeNull();
+  const overdue = await api.reviews.status(person(), old.id);
+  expect(overdue.retestTodo?.state).toBe("due");
+  expect(overdue.currentResult).toBe(before);
+  await f.pg.exec("UPDATE learn_recovery_boundary SET quarantined=true");
+  expect(await worker.claim()).toBeNull();
+  await f.pg.exec("UPDATE learn_recovery_boundary SET quarantined=false");
+  expect((await api.reviews.status(person(), old.id)).retestSchedule?.state).toBe("replan_pending");
+  expect(await worker.claim()).toBeNull();
+});
+
+it("L20603-REVOKE changes of schedule and enrollment prevent an old lease from posting", async () => {
+  const { createRetestWorker } = await import("../src/server/retest-worker.server");
+  await clock("2026-01-01T12:00:00Z");
+  const { id, plan } = await duePlan("2026-01-01T12:05:00Z");
+  await clock("2026-01-01T12:05:00Z");
+  const worker = createRetestWorker(async () => f.db);
+  const job = (await worker.claim())!;
+  await api.reviews.scheduleRetest(person(), id, {
+    confirm: "UPDATE_FIRST_RETEST", planId: plan.planId, expectedRevision: plan.revision,
+    action: "postpone", reviewId: plan.reviewId, reviewRevision: plan.reviewRevision,
+    dueAt: "2026-01-01T12:06:00Z", timezone: "UTC",
+  });
+  expect(await worker.deliver(job)).toBe(false);
+  await clock("2026-01-01T12:06:00Z");
+  const next = (await worker.claim())!;
+  await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='study-u1'");
+  expect(await worker.deliver(next)).toBe(false);
+  await f.pg.exec("UPDATE learn_enrollments SET active=true WHERE id='study-u1'");
+  expect((await api.reviews.status(person(), id)).retestSchedule?.state).toBe("replan_pending");
+  expect(await worker.claim()).toBeNull();
+});
+
+it("L20603-EVIDENCE compares actual immutable retest and transfer submissions through the owner API", async () => {
+  const due = new Date(Date.now() - 1000).toISOString().replace(/\.\d{3}Z$/, "Z");
+  await clock(new Date(Date.now() - 60_000).toISOString());
+  const { id, plan } = await duePlan(due);
+  await clock(new Date().toISOString());
+  const target = await api.start("study.rule");
+  const command = {
+    confirm: "RECORD_PRACTICE_EVIDENCE", kind: "retest",
+    targetAttemptId: target, planRevision: plan.revision,
+  };
+  await expect(api.reviews.recordPracticeEvidence(person(), id, command)).rejects.toThrow("DATA_CONFLICT");
+  const draft = await api.attempts.read(person(), target);
+  const saved = await api.attempts.command(person(), target, {
+    action: "save", expectedRevision: draft.revision, requestId: randomUUID(),
+    text: "核对另一组告警\n记录新的异常处置证据", links: [],
+    assistance: { ...EMPTY_ASSISTANCE, elapsedMinutes: 9, toolsUsed: "无", sourceKind: "independent_retest" },
+  });
+  await api.attempts.command(person(), target, {
+    action: "submit", expectedRevision: saved.revision, requestId: randomUUID(),
+    confirm: "SUBMIT_ORIGINAL_EVIDENCE",
+  });
+  await expect(api.reviews.recordPracticeEvidence(person(), id, { ...command, planRevision: plan.revision + 1 })).rejects.toThrow("DATA_CONFLICT");
+  await expect(api.reviews.recordPracticeEvidence(person("u2"), id, command)).rejects.toThrow("ACCESS_DENIED");
+  expect(await api.reviews.recordPracticeEvidence(person(), id, command)).toMatchObject({ attemptId: target });
+  expect(await api.reviews.recordPracticeEvidence(person(), id, command)).toMatchObject({ attemptId: target });
+  const transfer = await api.attempts.command(person(), null, {
+    action: "create_personal", requestId: randomUUID(), goalId: "g1",
+    instructions: "在离线环境采用纸面记录", requirements: "提交跨情境记录",
+    rubric: "确认实际变化", allowedAssistance: "公开手册",
+  });
+  await api.submit(transfer.attemptId, "纸面迁移的真实输出");
+  await api.reviews.recordPracticeEvidence(person(), id, {
+    ...command, kind: "transfer", targetAttemptId: transfer.attemptId, planRevision: null,
+  });
+  const origin = "http://127.0.0.1:3020";
+  const authority = createFixtureAuthority();
+  const runtime = createRuntime(
+    readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    authority, fetch, async () => f.db, undefined, async () => api.objects,
+  );
+  const get = (user = "u1") => runtime.api(new Request(origin + "/api/personal/attempts/" + id + "?evidence=1", {
+    headers: { cookie: "zr_xyz_session=" + authority.login(user) },
+  }));
+  const response = await get();
+  expect(response.status).toBe(200);
+  const { data } = await response.json();
+  expect(data.practice).toMatchObject([
+    { kind: "retest", state: "available", attemptId: target, text: "核对另一组告警\n记录新的异常处置证据", conditionsChanged: false, feedback: [{ method: "rule" }] },
+    { kind: "transfer", state: "available", attemptId: transfer.attemptId, text: "纸面迁移的真实输出", conditionsChanged: true },
+  ]);
+  expect((await get("u2")).status).toBe(403);
+  expect((await api.reviews.status(person(), id)).retestTodo?.state).toBe("recorded");
+  await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='study-u1'");
+  const masked = await (await get()).json();
+  expect(masked.data.practice).toEqual([{ kind: "retest", state: "missing" }, { kind: "transfer", state: "missing" }]);
 });

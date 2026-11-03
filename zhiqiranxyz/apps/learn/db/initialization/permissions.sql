@@ -23,13 +23,14 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 ,public.learn_continuation_read(text,text),public.learn_continuation_session(text,text),public.learn_continuation_request(text,text,text),public.learn_continuation_command(text,text,jsonb),public.learn_continuation_lifecycle_export(),public.learn_completion_admin(text),public.learn_completion_apply(text,jsonb),public.learn_continuation_export()
  ,public.learn_attempt_index(text),public.learn_attempt_read(text),public.learn_attempt_snapshot(text,text,text,text),public.learn_attempt_command(text,jsonb),public.learn_attempt_file(text,text,text,text),public.learn_attempt_export()
  ,public.learn_review_owner_status(text),public.learn_review_request(text,jsonb),public.learn_review_read(text,boolean),public.learn_review_file(text,text),public.learn_review_decide(text,jsonb),public.learn_review_queue(boolean),public.learn_review_admin(),public.learn_review_admin_command(jsonb)
+ ,public.learn_retest_inbox(),public.learn_retest_todo_view(text),public.learn_record_practice_evidence(text,text,text,bigint),public.learn_practice_comparison(text)
  ,public.learn_retest_schedule_command(text,jsonb)
  ,public.learn_first_retest_feedback(text),public.learn_confirm_first_retest(text,text,bigint)
  ,public.learn_owner_evidence_export(text),public.learn_qa_generation(text,text),public.learn_tool_purge_clear(text,integer)
  ,public.learn_tool_evidence(text),public.learn_confirm_tool_evidence(text,bigint,text,jsonb)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
- public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint),public.learn_reserve_package_output(text,text,bigint),public.learn_review_escalate() TO learn_worker_runtime;
+ public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint),public.learn_reserve_package_output(text,text,bigint),public.learn_review_escalate(),public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid) TO learn_worker_runtime;
 -- Separate trusted preview publisher: no approval/table privilege. Never injected into converter.
 DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_preview_runtime') THEN
  GRANT USAGE ON SCHEMA public TO learn_preview_runtime;
