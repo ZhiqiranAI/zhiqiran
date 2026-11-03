@@ -550,7 +550,9 @@ export function createRuntime(
             manage
               ? await reviews.configure(p, body)
               : feedbackRoute
-                ? await reviews.request(p, id!, body)
+                ? (body as { confirm?: unknown } | null)?.confirm === "CONFIRM_FIRST_RETEST"
+                  ? await reviews.confirmFirstRetest(p, id!, body)
+                  : await reviews.request(p, id!, body)
                 : id
                   ? await reviews.decide(p, id, body)
                   : (() => {

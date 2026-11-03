@@ -202,7 +202,18 @@ export type ReviewFeedback = {
   historicalOnly?: boolean;
   ruleReport?: { check: string; passed: boolean }[];
 };
+export const firstRetestConfirmation = z.strictObject({
+  confirm: z.literal("CONFIRM_FIRST_RETEST"),
+  reviewId: uuid,
+  reviewRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+});
+export type FirstRetestStatus =
+  | { state: "unavailable" | "needs_review" }
+  | { state: "ready"; reviewId: string; reviewRevision: number }
+  | { state: "confirmed"; planId: string; confirmedAt: string };
+
 export type ReviewStatus = {
+  firstRetest?: FirstRetestStatus;
   rule?: z.infer<typeof reviewRule> | null;
   attemptId: string;
   revision: number;

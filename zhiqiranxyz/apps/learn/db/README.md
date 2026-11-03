@@ -173,3 +173,7 @@ SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线�
 ## SQL028 成果撤销与保留任务
 
 显式执行 SQL028 并重新应用 `permissions.sql`。该迁移扩展现有回收入口及恢复围栏。 [成果撤销、恢复和回收](../docs/evidence-lifecycle.md)
+
+## SQL029 首次复测确认
+
+在 SQL028 后显式应用 SQL029，再重新应用 `permissions.sql`。新表只允许受限 Web 函数访问，已有成果无需回填。迁移后，符合条件的既有提交也要由本人确认。 [首次复测确认](../docs/first-retest.md)

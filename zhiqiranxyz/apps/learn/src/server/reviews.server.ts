@@ -2,6 +2,8 @@ import {
   reviewAdminCommand,
   reviewDecisionCommand,
   personalReviewRequest,
+  firstRetestConfirmation,
+  type FirstRetestStatus,
   type ReviewAdmin,
   type ReviewEvidence,
   type ReviewQueueItem,
@@ -67,8 +69,19 @@ export function createReviews(
       return rpc<ReviewStatus>(
         p,
         "learner",
-        "SELECT public.learn_review_owner_status($1)data",
+        "SELECT public.learn_first_retest_feedback($1)data",
         [id],
+      );
+    },
+    async confirmFirstRetest(p: Principal, id: string, input: unknown) {
+      valid(id);
+      const parsed = firstRetestConfirmation.safeParse(input);
+      if (!parsed.success) throw new DataError("INVALID_REVIEW");
+      return rpc<FirstRetestStatus>(
+        p,
+        "learner",
+        "SELECT public.learn_confirm_first_retest($1,$2,$3)data",
+        [id, parsed.data.reviewId, parsed.data.reviewRevision],
       );
     },
     async request(p: Principal, id: string, input: unknown) {

@@ -196,6 +196,31 @@ export function AttemptFeedback({
           </li>
         ))}
       </ol>
+      {status?.firstRetest?.state === "ready" && (
+        <button
+          disabled={io.busy || io.pending}
+          onClick={() => {
+            const offer = status.firstRetest;
+            if (offer?.state !== "ready") return;
+            void io.act(async () => {
+              await io.write(url, {
+                confirm: "CONFIRM_FIRST_RETEST",
+                reviewId: offer.reviewId,
+                reviewRevision: offer.reviewRevision,
+              });
+              await query();
+            });
+          }}
+        >
+          确认首次复测
+        </button>
+      )}
+      {status?.firstRetest?.state === "confirmed" && (
+        <p>已确认首次复测，等待安排复测任务和时间。</p>
+      )}
+      {status?.firstRetest?.state === "needs_review" && (
+        <p>原首次复测所依据的结论或条件已变化，等待重新安排。</p>
+      )}
       <button disabled={io.busy} onClick={() => void io.act(query)}>
         查询本次反馈状态
       </button>
@@ -206,11 +231,11 @@ export function AttemptFeedback({
             void io.act(async () => {
               await io.retry();
               await query();
-              io.setNotice("已确认同一导师申请请求。");
+              io.setNotice("已核对同一请求的服务器状态。");
             })
           }
         >
-          查询后确认重试同一导师申请
+          查询后确认重试同一请求
         </button>
       )}
       {io.notice && <p role="status">{io.notice}</p>}

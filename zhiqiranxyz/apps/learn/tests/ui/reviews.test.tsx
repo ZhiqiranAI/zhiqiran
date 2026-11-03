@@ -348,3 +348,31 @@ it("L20302-UI-ADMIN metadata reassignment uses its current CAS and reason withou
   expect(p.dueAt).toBeUndefined();
   expect(p.result).toBeUndefined();
 });
+
+it("L20601-UI confirms only the offered review revision after an explicit click", async () => {
+  const offer = { state: "ready", reviewId: id, reviewRevision: 4 } as const;
+  const mock = vi.fn(async (_url: string, options?: RequestInit) =>
+    options?.method === "POST"
+      ? response({ state: "confirmed" })
+      : response({ ...status, firstRetest: { state: "confirmed", planId: id } }),
+  );
+  vi.stubGlobal("fetch", mock);
+  const props = {
+    attemptId: id, csrfToken: "current-csrf", submitted: true, personal: false,
+    onStatus: vi.fn(), onDenied: vi.fn(),
+  };
+  const { unmount } = render(
+    <AttemptFeedback {...props} initial={{ ...status, firstRetest: { state: "unavailable" } }} />,
+  );
+  expect(screen.queryByRole("button", { name: "确认首次复测" })).toBeNull();
+  unmount();
+  render(<AttemptFeedback {...props} initial={{ ...status, firstRetest: offer }} />);
+  expect(mock).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "确认首次复测" }));
+  await screen.findByText("已确认首次复测，等待安排复测任务和时间。");
+  expect(JSON.parse(String(mock.mock.calls[0][1]?.body))).toEqual({
+    confirm: "CONFIRM_FIRST_RETEST", reviewId: id, reviewRevision: 4,
+  });
+  expect(mock.mock.calls.filter(([, o]) => o?.method === "POST")).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: "确认首次复测" })).toBeNull();
+});

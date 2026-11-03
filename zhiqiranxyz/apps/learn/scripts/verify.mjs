@@ -48,6 +48,7 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
+  const isFirstRetest = task === "L2-F06-01";
   if (
     !(
       stage === "RELEASE"
@@ -105,6 +106,21 @@ try {
   )
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
   const suite = selectSuite(stage, task);
+  const retestPredecessors = isFirstRetest
+    ? [
+        ["L2-F03", "learn/L2-F03-03", "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"],
+        ["L2-F05-03", "tool/L2-F05-03", "9f23d46327da2c9e33a151b1b4addd9552fd4bad228f7069987d4a4a6b6152a2"],
+      ].map(([id, directory, expected]) => {
+        const bytes = readFileSync(path.resolve(app, "../../docs/execution", directory, "attempt-01/receipt.json"));
+        const prior = JSON.parse(bytes);
+        if (
+          digest(bytes) !== expected || prior.task !== id || !prior.sourceBound ||
+          prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== true ||
+          spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0
+        ) throw Error("FIRST_RETEST_PREDECESSOR_NOT_ACCEPTED");
+        return { task: id, sha: prior.sha, sha256: expected };
+      })
+    : undefined;
   let l2Prerequisite;
   if (
     [
@@ -514,7 +530,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task)
+    ].includes(task) || isFirstRetest
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -558,6 +574,10 @@ try {
                     : task === "L2-F01-02"
                       ? "L2-F01-03"
                       : "L2-F01-02";
+    if (isFirstRetest) {
+      receipt.predecessors = retestPredecessors;
+      receipt.nextTask = "L2-F06-02";
+    }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
     }).trim();
@@ -684,8 +704,9 @@ try {
             /\.test\.tsx?$/.test(f) &&
             !/(?:integration|performance)(?:\/|\.test)/.test(f),
         );
+      const testReport = JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8"));
       receipt.testCount = validateTestReport(
-        JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
+        testReport,
         [...new Set([...suite.files, ...collected])],
       );
       if (
@@ -753,6 +774,15 @@ try {
           );
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
+      }
+      if (isFirstRetest) {
+        if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
+        const tests = testReport.testResults.flatMap((f) => f.assertionResults);
+        for (const id of suite.assertions) {
+          const matches = tests.filter((a) => a.title.startsWith(id + " "));
+          if (matches.length !== 1 || matches[0].status !== "passed")
+            throw Error("MISSING_FIRST_RETEST_ASSERTION:" + id);
+        }
       }
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
