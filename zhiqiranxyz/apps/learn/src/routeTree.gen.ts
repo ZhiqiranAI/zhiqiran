@@ -95,6 +95,7 @@ import { Route as ApiManageCoursesSubjectIdFileReviewsReviewIdPagesPageRouteImpo
 import { Route as ApiLearnerCoursesSubjectIdStudyLessonIdPartsPartIdRouteImport } from './routes/api.learner.courses.$subjectId.study.$lessonId.parts.$partId'
 
 import { Route as ApiInternalDocumentQaSourceRouteImport } from './routes/api.internal.document-qa.source'
+import { Route as ApiInternalEvidenceRouteImport } from './routes/api.internal.evidence'
 const WorkspaceRoute = WorkspaceRouteImport.update({
   id: '/workspace',
   path: '/workspace',
@@ -560,8 +561,14 @@ const ApiInternalDocumentQaSourceRoute =
     path: '/api/internal/document-qa/source',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiInternalEvidenceRoute = ApiInternalEvidenceRouteImport.update({
+  id: '/api/internal/evidence',
+  path: '/api/internal/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
 export interface FileRoutesByFullPath {
   '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
+  '/api/internal/evidence': typeof ApiInternalEvidenceRoute
   '/': typeof IndexRoute
   '/workspace': typeof WorkspaceRoute
   '/api/account': typeof ApiAccountRouteWithChildren
@@ -649,6 +656,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
+  '/api/internal/evidence': typeof ApiInternalEvidenceRoute
   '/': typeof IndexRoute
   '/workspace': typeof WorkspaceRoute
   '/api/account': typeof ApiAccountRouteWithChildren
@@ -736,6 +744,7 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
+  '/api/internal/evidence': typeof ApiInternalEvidenceRoute
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/workspace': typeof WorkspaceRoute
@@ -861,6 +870,7 @@ export interface FileRouteTypes {
     | '/api/personal/attempt-context'
     | '/api/personal/attempts'
     | '/api/internal/document-qa/source'
+    | '/api/internal/evidence'
     | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
@@ -948,6 +958,7 @@ export interface FileRouteTypes {
     | '/api/personal/attempt-context'
     | '/api/personal/attempts'
     | '/api/internal/document-qa/source'
+    | '/api/internal/evidence'
     | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
@@ -1035,6 +1046,7 @@ export interface FileRouteTypes {
     | '/api/personal/attempt-context'
     | '/api/personal/attempts'
     | '/api/internal/document-qa/source'
+    | '/api/internal/evidence'
     | '/api/personal/goals'
     | '/api/self/claim'
     | '/api/self/courses'
@@ -1088,6 +1100,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   ApiInternalDocumentQaSourceRoute: typeof ApiInternalDocumentQaSourceRoute
+  ApiInternalEvidenceRoute: typeof ApiInternalEvidenceRoute
   IndexRoute: typeof IndexRoute
   WorkspaceRoute: typeof WorkspaceRoute
   ApiAccountRoute: typeof ApiAccountRouteWithChildren
@@ -1152,6 +1165,13 @@ declare module '@tanstack/react-router' {
       path: '/api/internal/document-qa/source'
       fullPath: '/api/internal/document-qa/source'
       preLoaderRoute: typeof ApiInternalDocumentQaSourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/internal/evidence': {
+      id: '/api/internal/evidence'
+      path: '/api/internal/evidence'
+      fullPath: '/api/internal/evidence'
+      preLoaderRoute: typeof ApiInternalEvidenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/workspace': {
@@ -2026,6 +2046,7 @@ const ApiLearnerCoursesSubjectIdRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   ApiInternalDocumentQaSourceRoute: ApiInternalDocumentQaSourceRoute,
+  ApiInternalEvidenceRoute: ApiInternalEvidenceRoute,
   IndexRoute: IndexRoute,
   WorkspaceRoute: WorkspaceRoute,
   ApiAccountRoute: ApiAccountRouteWithChildren,

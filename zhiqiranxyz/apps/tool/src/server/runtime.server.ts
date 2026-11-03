@@ -1,3 +1,6 @@
+import { evidenceBridge, learnEvidencePath, toolEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
+import { evidenceId, type ArtifactRef } from "../../../../packages/tool-contracts/src/evidence";
+import { createToolEvidence } from "./evidence.server";
 import { prepareQa, uploadText } from "./document-qa.server";
 import { createCourseQaResolver } from "./qa-course.server";
 import { decodeCourseSource, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
@@ -6,6 +9,7 @@ import { eventResponse } from "./sse.server";
 import { ExecutionError } from "@zhiqiranxyz/ai-execution";
 import {
   configuredPorts,
+  configuredPersistence,
   configuredAssets,
   configuredHistory,
   configuredWorkshop,
@@ -87,6 +91,8 @@ export function createRuntime(
     ports?: ToolPorts;
     documentQa?: typeof configuredDocumentQa;
     qaCitations?: typeof configuredQaCitations;
+    evidenceStore?: typeof configuredPersistence;
+    evidenceTransport?: typeof fetch;
     resolveQaCourse?: ReturnType<typeof createCourseQaResolver>;
     assets?: Pick<
       ToolPersistence["assets"],
@@ -111,6 +117,9 @@ export function createRuntime(
     delegationSecret?: string;
   } = {},
 ) {
+  const bridge = evidenceBridge(config.mode,process.env,options.evidenceTransport);
+  const evidence = async () => createToolEvidence(await options.evidenceStore!(),
+    options.resolveQaCourse ?? createCourseQaResolver(config.mode,process.env));
   const fixture = config.mode === "fixture" ? createFixturePorts() : null;
   const authority =
     config.mode === "fixture"
@@ -261,6 +270,36 @@ export function createRuntime(
       url = new URL(request.url),
       path = url.pathname;
     try {
+      if (path === toolEvidencePath && options.evidenceStore) {
+        const denied = () => { throw new ToolError("NOT_FOUND",404); };
+        const grant = await bridge.read(request,toolEvidencePath).catch(denied) as {
+          operation:string; ownerId:string; ref:unknown;
+        };
+        if (typeof grant?.ownerId !== "string" || !/^[\w.:-]{1,128}$/.test(grant.ownerId))
+          return denied();
+        if (grant.operation === "evidence:read") {
+          const check = await bridge.call(learnEvidencePath,grant).catch(denied) as {allowed?:boolean};
+          if (check?.allowed !== true) return denied();
+        } else if (grant.operation !== "evidence:owner") return denied();
+        return json(await (await evidence()).fixed(grant.ownerId,grant.ref));
+      }
+      const artifact = /^\/api\/runs\/([a-zA-Z0-9_-]+)\/artifact$/.exec(path);
+      if (artifact && options.evidenceStore) {
+        const p = await principal(request);
+        const tool = url.searchParams.get("expectedToolId") as ArtifactRef["toolId"];
+        const version = url.searchParams.get("version") ?? "original";
+        if (!["prompt-optimizer","document-qa"].includes(tool) || !evidenceId(version) ||
+            [...url.searchParams.keys()].some((k) => k !== "expectedToolId" && k !== "version") ||
+            url.searchParams.getAll("expectedToolId").length !== 1 || url.searchParams.getAll("version").length > 1)
+          throw new ToolError("NOT_FOUND",404);
+        const service = await evidence();
+        if (request.method === "GET") return json(await service.read(p.userId,tool,artifact[1],version));
+        if (request.method === "POST" && !url.searchParams.has("version")) {
+          checkWrite(request,request.headers.get("x-csrf-token") ?? "",p.sessionId,config);
+          return json(await service.revise(p.userId,tool,artifact[1],await body(request,150000)),201);
+        }
+        throw new ToolError("NOT_FOUND",404);
+      }
       if (path === "/api/tools" && request.method === "GET")
         return json(await catalog());
       if (path === "/api/health" && request.method === "GET")
@@ -787,6 +826,7 @@ export const runtime = createRuntime(readConfig(process.env), {
   ports: configuredPorts,
   documentQa: configuredDocumentQa,
   qaCitations: configuredQaCitations,
+  evidenceStore: configuredPersistence,
   assets: configuredAssets,
   history: configuredHistory,
   workshop: configuredWorkshop,

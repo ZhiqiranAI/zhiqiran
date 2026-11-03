@@ -1,0 +1,8 @@
+[
+  "F0501-COMPARE frozen retest and transfer examples distinguish differences from incomparable and missing conditions",
+  "F0501-DELEGATE tool rechecks exact submitted scope and current assignment on every mentor read",
+  "F0501-FREEZE owner confirms fixed versions and submission stores only references under the evidence digest",
+  "F0501-QA authorization loss hides confirmed references and structured output never includes source bytes",
+  "F0501-ROLE learn web role can call the scoped functions without direct reference table access",
+  "F0501-VIEW comparison renders actual line changes and masks evidence when focus leaves"
+]

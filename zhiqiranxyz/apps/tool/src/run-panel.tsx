@@ -1,3 +1,4 @@
+import { ArtifactControls } from "./artifact-controls";
 import type { QaResult } from "../../../packages/tool-contracts/src/document-qa";
 import { useEffect, useRef, useState } from "react";
 export type RunRecord = {
@@ -243,6 +244,9 @@ export function RunPanel({
               )}
             </div>
           ))}
+          {record.state === "succeeded" && !record.sample &&
+            ["qa","optimize","iterate"].includes(record.operation) &&
+            <ArtifactControls key={record.id} id={record.id} tool={record.toolId} csrf={csrf}/>}
           {["queued", "running", "dispatching"].includes(record.state) && (
             <button onClick={() => action("cancel")}>取消运行</button>
           )}

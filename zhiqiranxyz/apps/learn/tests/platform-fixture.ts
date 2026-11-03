@@ -244,6 +244,8 @@ export async function fixture(path?: string, initialize = true) {
         "utf8",
       ),
     );
+  if (initialize)
+    await pg.exec(await readFile(new URL("../db/initialization/026-tool-evidence.sql",import.meta.url),"utf8"));
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });

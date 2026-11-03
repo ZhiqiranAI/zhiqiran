@@ -91,6 +91,20 @@
       "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
       "result": "PASS_F_CONTROLLED",
       "sha256": "b2e5f8cbc2d28d38df55f10811c293e6d721e06755e6f6f8d8f230ee1008b274"
+    },
+    {
+      "task": "L2-F03",
+      "file": "docs/execution/learn/L2-F03-03/attempt-01/receipt.json",
+      "sha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755",
+      "result": "PASS_F_CONTROLLED",
+      "sha256": "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"
+    },
+    {
+      "task": "L2-F04",
+      "file": "docs/execution/tool/L2-F04-03/attempt-01/receipt.json",
+      "sha": "4e4d9b0f0ab78872ba243fc1a15f358435963169",
+      "result": "PASS_F_CONTROLLED",
+      "sha256": "62a90e6a1de6349609ae3b1dbd67366b2080e4a526a8df852778e12d6febb7cb"
     }
   ]
 }

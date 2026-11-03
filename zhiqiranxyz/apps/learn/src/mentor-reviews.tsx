@@ -1,3 +1,4 @@
+import { ToolEvidencePanel } from "./tool-evidence-panel";
 import { useEffect, useRef, useState } from "react";
 import type {
   ReviewEvidence,
@@ -102,6 +103,8 @@ export function MentorReviews({
             {evidence.snapshot.task.criterion}
           </p>
           <p>允许辅助：{evidence.snapshot.allowedAssistance}</p>
+          <ToolEvidencePanel key={evidence.attemptId + ":" + evidence.assignmentRevision}
+            attemptId={evidence.attemptId} mentor/>
           <pre aria-label="已提交原始文本">{evidence.text}</pre>
           <p>
             实际辅助声明：{evidence.assistance.toolsUsed}；

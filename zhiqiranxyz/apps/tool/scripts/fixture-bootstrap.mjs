@@ -31,6 +31,7 @@ globalThis.__toolFixtureDriver = async () => {
         new URL("./fixture-seed-03.sql", import.meta.url),
         new URL("../db/forward/006-document-qa.sql", import.meta.url),
         new URL("./fixture-seed-qa.sql", import.meta.url),
+        new URL("../db/forward/007-evidence-versions.sql",import.meta.url),
       ].map((u) => readFile(u, "utf8")),
     );
     const sourceDigest = createHash("sha256")
@@ -95,6 +96,7 @@ globalThis.__toolFixtureDriver = async () => {
           "utf8",
         ),
       );
+      await pg.exec(sources.at(-3));
       await pg.exec(sources.at(-2));
       await pg.exec(sources.at(-1));
     } else if (!recorded) {

@@ -1,3 +1,4 @@
+import { ToolEvidencePanel } from "./tool-evidence-panel";
 import { AttemptFeedback } from "./attempt-feedback";
 import { useEffect, useRef, useState } from "react";
 import type {
@@ -609,6 +610,9 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
               </button>
             </section>
           )}
+          <ToolEvidencePanel key={attempt.id} attemptId={attempt.id} csrf={initial.csrfToken}
+            revision={attempt.state === "draft" && attempt.canWrite && !dirty && !busy ? attempt.revision : undefined}
+            onConfirmed={async () => { await open(attempt.id); }}/>
           <AttemptFeedback
             key={attempt.id}
             attemptId={attempt.id}

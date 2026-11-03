@@ -288,6 +288,24 @@ try {
       await page.getByRole("button", { name: "核对引用" }).click();
       await expect(page.locator("blockquote")).toContainText("来源 1");
     }
+    await owner.getByRole("button", { name: "读取工具原输出引用" }).click();
+    const ref = JSON.parse(
+      await owner.getByLabel("复制固定引用到学习应用").inputValue(),
+    );
+    assert.equal(ref.runId, runId);
+    assert.equal(ref.version, "original");
+    assert.match(ref.digest, /^[a-f0-9]{64}$/);
+    await owner.getByLabel("人工修订").fill("本机人工修订样本");
+    await owner.getByRole("button", { name: "保存独立修订版本" }).click();
+    await expect(owner.getByLabel("复制固定引用到学习应用")).toHaveValue(
+      /"version":"[a-f0-9-]{36}"/,
+    );
+    const unsigned = await student.request.post(
+      learn + "/api/internal/evidence",
+      { data: {} },
+    );
+    assert.equal(unsigned.status(), 403);
+    receipt.artifactRouteChecks = 3;
     const citations =
       tool + "/api/tools/document-qa/runs/" + runId + "/citations";
     assert.equal((await other.request.get(citations)).status(), 404);

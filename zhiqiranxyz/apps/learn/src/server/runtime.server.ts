@@ -1,3 +1,5 @@
+import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
+import { createLearnEvidence } from "./tool-evidence.server";
 import { createLearnDocumentQa } from "./document-qa-source.server";
 import { courseSourcePath } from "../../../../packages/tool-contracts/src/document-qa-auth.server";
 import { createReviews } from "./reviews.server";
@@ -71,6 +73,7 @@ export function createRuntime(
   database: () => Promise<LearnDatabase> = () => runtimeDatabase(config.mode),
   reviewDependencies?: FileReviewDependencies,
   downloadObjects?: () => Promise<DeliveryObjects>,
+  evidenceTransport = fetch,
 ) {
   const adapter = createAuthAdapter(
     config,
@@ -86,6 +89,7 @@ export function createRuntime(
   const attempts = createAttempts(database, objects);
   const documentQa = createLearnDocumentQa(config.mode, process.env, database);
   const reviews = createReviews(database, objects);
+  const evidence = createLearnEvidence(database,evidenceBridge(config.mode,process.env,evidenceTransport));
   const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
@@ -465,6 +469,7 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      if (path === learnEvidencePath) return json(await evidence.verify(request));
       if (path === courseSourcePath) return json(await documentQa.read(request));
       const reviewRoute =
           /^\/api\/mentor\/reviews(?:\/([a-f0-9-]{36})(?:\/files\/([a-f0-9-]{36}))?)?$/.exec(
@@ -475,6 +480,9 @@ export function createRuntime(
       if (reviewRoute || feedbackRoute || path === "/api/manage/reviews") {
         const p = await adapter.session(request);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (reviewRoute?.[1] && !reviewRoute[2] && request.method === "GET" &&
+            new URL(request.url).search === "?evidence=1")
+          return json(await evidence.view(p,reviewRoute[1],true));
         if (new URL(request.url).search) throw new DataError("INVALID_REVIEW");
         const id = reviewRoute?.[1] ?? feedbackRoute?.[1],
           fid = reviewRoute?.[2],
@@ -648,6 +656,8 @@ export function createRuntime(
             }),
           );
         }
+        if (id && !fid && request.method === "GET" && url.search === "?evidence=1")
+          return json(await evidence.view(p,id));
         if (
           (id && url.search) ||
           (!id && [...url.searchParams.keys()].some((k) => k !== "before")) ||
@@ -726,6 +736,8 @@ export function createRuntime(
           } catch {
             throw new DataError("INVALID_ATTEMPT");
           }
+          if (id && (body as {action?:string})?.action === "confirm_artifact")
+            return json(await evidence.confirm(p,id,body));
           return json(await attempts.command(p, id, body));
         }
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);

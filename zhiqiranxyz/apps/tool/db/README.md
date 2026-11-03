@@ -57,3 +57,7 @@ L2-F09-02交付tool定义/权益、tool_runs/steps/events和持久委托撤销�
 L2-F04-01已完成本机受控验收。资料问答复用公共队列与本人历史，支持独立入口及 learn 课次或课程正文链接。课程资料在 learn 复核授权，tool 保存引用、长度和摘要。私有文本附件通过受限网关上传、下载、删除及事务回收。执行资料数量、单份及总大小、UTF-8 编码和上下文限制。F04 包为IN_PROGRESS，累计14包和43个子任务DONE。下一项L2-F04-02（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](../../../docs/execution/tool/L2-F04-01/attempt-01/review.md)。
 
 SQL006 增加资料对象、附件和运行来源，按独立迁移流程应用。 [操作与权限边界](../docs/document-qa-intake.md)。
+
+## SQL007 运行人工修订
+
+显式执行 `007-evidence-versions.sql`，保留原运行输出及提示词资产版本。人工修订按运行与版本写入，运行清理时回收。 [使用与迁移说明](../../learn/docs/tool-evidence.md)
