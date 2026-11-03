@@ -1,0 +1,22 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21301-RESUME freezes questions and rules, reopens persisted answers, and rejects duplicate or out-of-order writes",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21301-MODES draws only frozen practice references and reveals only submitted practice items",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21301-ACCESS enforces owner, enrollment, retirement and no-cache HTTP access",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/practice-session.test.tsx",
+    "name": "L21301-UI does not count a lost answer response until the server confirms the same request",
+    "status": "passed"
+  }
+]
