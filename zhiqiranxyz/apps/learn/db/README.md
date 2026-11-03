@@ -189,3 +189,7 @@ SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线�
 ## SQL032 认证课程映射核查
 
 在 SQL031 后应用 SQL032 和当前 `permissions.sql`。管理查询复用课程编辑权限，以当前学习步骤和前置图计算映射缺项。 [认证规格与资源映射](../docs/certification-specification.md)
+
+## SQL033 认证题库
+
+在 SQL032 后应用 SQL033 及当前 `permissions.sql`。题目正文、答案及复核记录保存在受限表中，Web 角色仅执行分权函数。审核席位由受信任管理员按课程、角色和有效期登记，应用内没有自授入口。 [题库操作](../docs/question-bank.md)

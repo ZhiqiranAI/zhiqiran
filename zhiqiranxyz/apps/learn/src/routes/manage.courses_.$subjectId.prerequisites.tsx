@@ -3,6 +3,7 @@ import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { CourseAccessBoundary } from "../course-access-boundary";
+import { QuestionBankManager } from "../question-bank-manager";
 import { PrerequisiteManager } from "../prerequisite-manager";
 const load = createServerFn({ method: "GET" })
   .inputValidator((v: unknown) => {
@@ -59,7 +60,10 @@ function Page() {
       recheck={recheck}
       label="正在重新确认个人前置配置权限…"
     >
-      <PrerequisiteManager data={data} />
+      <>
+        <PrerequisiteManager data={data} />
+        {data.subjectId === "adp-fde" && <QuestionBankManager subjectId={data.subjectId} csrf={data.csrfToken} />}
+      </>
     </CourseAccessBoundary>
   );
 }

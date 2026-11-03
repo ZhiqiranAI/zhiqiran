@@ -1,3 +1,4 @@
+import { createQuestionBank } from "./question-bank.server";
 import { ownerEvidenceExport } from "./owner-evidence-export.server";
 import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
 import { createLearnEvidence } from "./tool-evidence.server";
@@ -95,6 +96,7 @@ export function createRuntime(
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
   const prerequisites = createPrerequisites(database);
+  const questionBank = createQuestionBank(database);
   const packageWorker = createPackageWorker(database, objects);
   let fixtureWorkerRunning = false;
   function wakeFixtureWorker() {
@@ -839,6 +841,41 @@ export function createRuntime(
           p = await adapter.session(request),
           url = new URL(request.url);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (!task && url.searchParams.get("questionBank") === "1") {
+          const allowed = surface === "manage" ? ["questionBank", "id"] : ["questionBank", "context"];
+          const keys = [...url.searchParams.keys()];
+          if (new Set(keys).size !== keys.length || keys.some((key) => !allowed.includes(key)))
+            throw new DataError("INVALID_REVIEW");
+          if (surface === "manage") {
+            if (request.method === "GET") return json({
+              bank: await questionBank.read(p, subject, url.searchParams.get("id")),
+              csrfToken: csrfToken(p.sessionId, config),
+            });
+            if (request.method === "POST" && !url.searchParams.has("id")) {
+              checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+              if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+                throw new DataError("INVALID_REVIEW");
+              let body: unknown;
+              try {
+                body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(
+                  await boundedBytes(request.body, 512000),
+                ));
+              } catch {
+                throw new DataError("INVALID_REVIEW");
+              }
+              return json(await questionBank.write(p, subject, body));
+            }
+          } else if (request.method === "GET") {
+            let context: unknown;
+            try {
+              context = selfStudyContext.parse(JSON.parse(url.searchParams.get("context") ?? "null"));
+            } catch {
+              throw new DataError("ACCESS_DENIED");
+            }
+            return json(await questionBank.practice(p, subject, context));
+          }
+          return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+        }
         if (surface === "manage" && !task) {
           if (request.method === "GET" && url.search === "?certification=1") {
             const { readCertification } = await import("./certification.server");

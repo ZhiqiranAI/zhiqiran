@@ -48,7 +48,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isCertification = task === "L2-F12-01";
+  const isQuestionBank = task === "L2-F12-02";
+  const isCertification = task === "L2-F12-01" || isQuestionBank;
   const isRetestSchedule = task === "L2-F06-02";
   const isRetestDelivery = ["L2-F06-03", "L2-F06"].includes(task);
   const isRetestTask = task === "L2-F06-01" || isRetestSchedule || isRetestDelivery;
@@ -132,11 +133,16 @@ try {
     : undefined;
   let certificationPredecessor;
   if (isCertification) {
-    const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F01-03/attempt-01/full-f01/receipt.json"));
+    const bytes = readFileSync(path.resolve(app, isQuestionBank
+      ? "../../docs/execution/learn/L2-F12-01/attempt-01/receipt.json"
+      : "../../docs/execution/learn/L2-F01-03/attempt-01/full-f01/receipt.json"));
     const prior = JSON.parse(bytes);
     const sha256 = digest(bytes);
-    if (sha256 !== "9344e76450187df89ecc9e5904b7e171f23cfc0b717734f1e28c9119e8e7e92c" ||
-        prior.task !== "L2-F01" || !prior.sourceBound || !prior.packageComplete ||
+    if (sha256 !== (isQuestionBank
+        ? "3ee1f3849af8da395377e02ff454f714ae9c3bda3903365a5ca240b029563ea9"
+        : "9344e76450187df89ecc9e5904b7e171f23cfc0b717734f1e28c9119e8e7e92c") ||
+        prior.task !== (isQuestionBank ? "L2-F12-01" : "L2-F01") ||
+        !prior.sourceBound || prior.packageComplete !== !isQuestionBank ||
         prior.result !== "PASS_F_CONTROLLED" ||
         spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
       throw Error("CERTIFICATION_PREDECESSOR_NOT_ACCEPTED");
@@ -604,7 +610,7 @@ try {
     }
     if (isCertification) {
       receipt.predecessors = [certificationPredecessor];
-      receipt.nextTask = "L2-F12-02";
+      receipt.nextTask = isQuestionBank ? "L2-F12-03" : "L2-F12-02";
       receipt.certificationDigest = JSON.parse(readFileSync("acceptance/l21201-certification.json", "utf8")).specDigest;
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
