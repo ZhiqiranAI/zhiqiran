@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "verificationId": "737053a0-5769-4780-afda-49c9c6918319",
+  "task": "L2-F06-02",
+  "stage": "F",
+  "sha": "05f76ea170b7cf722898084e5b1edc4ca18b1b1c",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "assertions": [
+    "L20602-TIME",
+    "L20602-LIFECYCLE",
+    "L20602-REPLAN",
+    "L20602-UI"
+  ],
+  "adapterMode": "fixture",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F06-02/2026-11-03T11-16-35.227Z-5b7fe83a-28b1-4d6a-9959-b25214bb83bb/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 649,
+  "suiteDigest": "9e9efced358573d9c40af0b1ffb8996469c6064237bf264b7397d32c8a6c3e95",
+  "releaseScope": "L2-first-retest-personal-scheduling-and-revision-controlled",
+  "sourceDigest": "9fe44931fe759f9049a4d1eede2d6cbb9089942b288e26b488e11daac0e3475e",
+  "packageComplete": false,
+  "nextTask": "L2-F06-03",
+  "predecessors": [
+    {
+      "task": "L2-F03",
+      "sha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755",
+      "sha256": "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"
+    },
+    {
+      "task": "L2-F05-03",
+      "sha": "8489d097982ea6a5dc0096ebbf85b9cb0782dd95",
+      "sha256": "9f23d46327da2c9e33a151b1b4addd9552fd4bad228f7069987d4a4a6b6152a2"
+    },
+    {
+      "task": "L2-F06-01",
+      "sha": "ba8cdee9c9a53e1603d439705ec175ef6686a552",
+      "sha256": "3c6c40fb55a38e7890babf0f63ab1447f2bacbeff03a6a5472239427ed8f65ba"
+    }
+  ],
+  "sourceBound": true,
+  "configDigests": {
+    "package.json": "f501000060bec42de155a8d0a2af3499b20a430e98ab181c2caa59541bcc6d29",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+  },
+  "fixtureDigest": "122201d4f6bd57648630be299b5a81c9489f0cae6a0fc6ed26f953ca029de8cb",
+  "deployment": {
+    "result": "PASS_STATIC_ONLY",
+    "flowEnabled": false,
+    "unit": "learn-web",
+    "unitRegistry": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www",
+      "tool-web",
+      "tool-worker"
+    ],
+    "deliveryPolicy": "LOCAL_ONLY",
+    "imageBuilt": false,
+    "cloudCalls": 0
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

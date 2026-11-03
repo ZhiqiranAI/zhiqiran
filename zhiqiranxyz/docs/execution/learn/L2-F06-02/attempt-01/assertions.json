@@ -1,0 +1,22 @@
+[
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20602-TIME validates a personal offset, DST gaps and overlaps, and freezes the original criterion",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20602-LIFECYCLE postpones, pauses, resumes and cancels on the same ID using revision checks",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20602-REPLAN a corrected conclusion retires the old revision and HTTP confirms only the current one",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/reviews.test.tsx",
+    "name": "L20602-UI explicit replan sends current plan and feedback revisions with the parallel task",
+    "status": "passed"
+  }
+]
