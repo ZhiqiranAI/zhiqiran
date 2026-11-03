@@ -1,0 +1,37 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21401-SNAPSHOT verifies both papers, exposure and stable frozen question revisions without answer data",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21401-ACCESS denies short entitlement and concurrent revoke, accepts exactly ninety minutes, and hides expired paper",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-SAVE confirms durable answers, rejects stale and invalid writes, and resumes after reconnect and DB reopen",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-SUBMIT serializes manual and deadline submissions and scores only the persisted version",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-ORDER uses effective time, exact-expiry and blocker tie rules, including a late validity correction",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-HOLD fences unknown and immediate emergency markers and reconciles the held attempt",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/mock-delivery.test.tsx",
+    "name": "L21402-UI restores the last attempt, retries the same save, and shows a confirmed score without questions",
+    "status": "passed"
+  }
+]
