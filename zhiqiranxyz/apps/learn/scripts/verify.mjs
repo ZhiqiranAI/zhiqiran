@@ -48,6 +48,7 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
+  const isPracticeSession = task === "L2-F13-01";
   const isCertificationPackage = task === "L2-F12";
   const isQuestionBank = task === "L2-F12-02";
   const isCertification = task === "L2-F12-01" || isQuestionBank || isCertificationPackage;
@@ -153,6 +154,18 @@ try {
       throw Error("CERTIFICATION_PREDECESSOR_NOT_ACCEPTED");
     certificationPredecessor = { task: prior.task, sha: prior.sha, sha256 };
   }
+  const practicePredecessors = isPracticeSession ? [
+    ["L2-F12", "docs/execution/learn/L2-F12-03/attempt-01/receipt.json", "94a0897337c92cef9408ce408ffbc5ebd7c0f2aaa1325da5ac2de4ef772e90aa"],
+    ["L2-F02", "docs/execution/learn/L2-F02-03/attempt-01/full-f02/receipt.json", "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287"],
+  ].map(([id, file, expected]) => {
+    const bytes = readFileSync(path.resolve(app, "../..", file));
+    const prior = JSON.parse(bytes);
+    if (digest(bytes) !== expected || prior.task !== id || !prior.sourceBound || !prior.packageComplete ||
+        prior.result !== "PASS_F_CONTROLLED" ||
+        spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
+      throw Error("PRACTICE_PREDECESSOR_NOT_ACCEPTED");
+    return { task: id, sha: prior.sha, sha256: expected };
+  }) : undefined;
   let l2Prerequisite;
   if (
     [
@@ -562,7 +575,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task) || isRetestTask || isCertification
+    ].includes(task) || isRetestTask || isCertification || isPracticeSession
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -618,6 +631,10 @@ try {
       receipt.packageComplete = isCertificationPackage;
       receipt.nextTask = isCertificationPackage ? "L2-F13-01" : isQuestionBank ? "L2-F12-03" : "L2-F12-02";
       receipt.certificationDigest = JSON.parse(readFileSync("acceptance/l21201-certification.json", "utf8")).specDigest;
+    }
+    if (isPracticeSession) {
+      receipt.predecessors = practicePredecessors;
+      receipt.nextTask = "L2-F13-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
@@ -816,7 +833,7 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isRetestTask || isCertification) {
+      if (isRetestTask || isCertification || isPracticeSession) {
         if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {

@@ -1,3 +1,9 @@
+import { randomUUID } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { createPracticeSessions } from "../src/server/practice-session.server";
+import type { PracticeSession } from "../../../packages/core/src/courses/practice-session";
 import { beforeAll, beforeEach, afterAll, expect, it } from "vitest";
 import { fixture, reset, person } from "./platform-fixture";
 import { createQuestionBank } from "../src/server/question-bank.server";
@@ -21,8 +27,15 @@ const row = (id = "q.model", pool: QuestionRow["pool"] = "practice"): QuestionRo
   source: { url: "https://cloud.tencent.com/document/product/658/137832", locator: "知识域与考核重点" },
 });
 
-beforeAll(async () => { f = await fixture(); }, 20000);
-afterAll(async () => f.pg.close());
+let directory: string;
+beforeAll(async () => {
+  directory = await mkdtemp(path.join(tmpdir(), "learn-question-bank-"));
+  f = await fixture(directory);
+}, 20000);
+afterAll(async () => {
+  await f.pg.close();
+  await rm(directory, { recursive: true, force: true });
+});
 beforeEach(async () => {
   await reset(f.pg);
   await f.pg.exec(`
@@ -239,10 +252,7 @@ it("L21203-ISOLATION rejects repeated IDs, normalized stems, wrong revisions and
   expect(() => validateBlueprint(manifest, duplicates)).toThrow("DATA_CONFLICT");
 });
 
-it("L21203-SNAPSHOT publishes immutable scoped metadata and holds it after emergency retirement", async () => {
-  const { candidates, manifest } = blueprintFixture();
-  const publish = { action: "publish_blueprint", expectedRevision: null, manifest };
-  await expect(bank.writeBlueprint(author, subject, publish)).rejects.toThrow("DATA_CONFLICT");
+async function seedBlueprintRows(candidates: ReturnType<typeof blueprintFixture>["candidates"]) {
   await f.pg.query(`INSERT INTO learn_questions(subject_id,id,revision,state,published_source_digest)
     SELECT $1,x->>'id',1,'published',public.learn_prerequisite_source($1)->>'digest'
     FROM jsonb_array_elements($2::jsonb) x`, [subject, JSON.stringify(candidates)]);
@@ -254,6 +264,14 @@ it("L21203-SNAPSHOT publishes immutable scoped metadata and holds it after emerg
   await f.pg.query(`INSERT INTO learn_question_revisions(subject_id,id,revision,author,spec_digest,body)
     SELECT $1,x->>'id',1,'manager',$2,x FROM jsonb_array_elements($3::jsonb) x`,
     [subject, adpCertification.digest, JSON.stringify(fixtureRows)]);
+  return fixtureRows;
+}
+
+it("L21203-SNAPSHOT publishes immutable scoped metadata and holds it after emergency retirement", async () => {
+  const { candidates, manifest } = blueprintFixture();
+  const publish = { action: "publish_blueprint", expectedRevision: null, manifest };
+  await expect(bank.writeBlueprint(author, subject, publish)).rejects.toThrow("DATA_CONFLICT");
+  const fixtureRows = await seedBlueprintRows(candidates);
   expect(await bank.writeBlueprint(author, subject, publish)).toEqual({ revision: 1 });
   await expect(bank.writeBlueprint(author, subject, publish)).rejects.toThrow("DATA_CONFLICT");
   const first = await bank.readBlueprint(author, subject, 1);
@@ -287,4 +305,113 @@ it("L21203-SNAPSHOT publishes immutable scoped metadata and holds it after emerg
   await write(transition("retire", manifest.m2[0].id));
   await expect(bank.writeBlueprint(author, subject, { ...publish, expectedRevision: 1 })).rejects.toThrow("DATA_CONFLICT");
   expect((await f.pg.query("SELECT count(*)::int n FROM learn_question_blueprints")).rows).toEqual([{ n: 1 }]);
+});
+
+const practice = createPracticeSessions(async () => f.db);
+async function publishPracticeFixture() {
+  const { candidates, manifest } = blueprintFixture();
+  candidates[0].type = "multiple";
+  candidates[1].type = "multiple";
+  await seedBlueprintRows(candidates);
+  await bank.writeBlueprint(author, subject, { action: "publish_blueprint", expectedRevision: null, manifest });
+  return manifest;
+}
+const startPractice = (mode = "diagnostic", target: string | null = null) => ({
+  action: "start", sessionId: randomUUID(), mode, target,
+});
+const learnerWrite = async (command: object) =>
+  await practice(person(), subject, context, null, command) as PracticeSession;
+const learnerRead = async (id: string) =>
+  await practice(person(), subject, context, id) as PracticeSession;
+
+it("L21301-RESUME freezes questions and rules, reopens persisted answers, and rejects duplicate or out-of-order writes", async () => {
+  const manifest = await publishPracticeFixture();
+  const start = startPractice();
+  const fresh = await learnerWrite(start);
+  expect(fresh).toMatchObject({ total: 20, answered: 0, score: null, rules: { pointsPerCorrect: 1, multipleChoice: "all-or-nothing" } });
+  expect(JSON.stringify(fresh)).not.toContain("ANSWER_SENTINEL");
+  expect(await learnerWrite(start)).toEqual(fresh);
+  const answer = { action: "answer", sessionId: start.sessionId, requestId: randomUUID(), position: 1, selected: ["a"] };
+  await expect(learnerWrite({ ...answer, position: 2 })).rejects.toThrow("DATA_CONFLICT");
+  await expect(learnerWrite({ ...answer, selected: ["a","a"] })).rejects.toThrow("DATA_CONFLICT");
+  const partial = await learnerWrite(answer);
+  expect(partial.answered).toBe(1);
+  expect(partial.questions[0].response).toBeUndefined();
+  expect(await learnerWrite(answer)).toEqual(partial);
+  await expect(learnerWrite({ ...answer, selected: ["b"] })).rejects.toThrow("DATA_CONFLICT");
+  await expect(learnerWrite({ ...answer, requestId: randomUUID() })).rejects.toThrow("DATA_CONFLICT");
+
+  const old = manifest.diagnostic[0];
+  await write({ action: "edit", expectedRevision: 1, row: {
+    ...row(old.id), stem: "已经编辑的下一版", explanation: "新的解析",
+  } });
+  await f.pg.close();
+  f = await fixture(directory, false);
+  expect(await learnerRead(start.sessionId)).toEqual(partial);
+  for (let position = 2; position <= 20; position++) {
+    await learnerWrite({ ...answer, position, selected: position === 2 ? ["b","a"] : ["b"], requestId: randomUUID() });
+  }
+  const complete = await learnerRead(start.sessionId);
+  expect(complete).toMatchObject({ complete: true, answered: 20, score: 19 });
+  expect(complete.questions[0].response).toMatchObject({ selected: ["a"], correct: false, answer: ["a","b"], explanation: expect.stringContaining("ANSWER_SENTINEL") });
+  expect(complete.questions[0].stem).toBe(fresh.questions[0].stem);
+  expect(complete.questions[1].response).toMatchObject({ selected: ["a","b"], correct: true });
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_practice_answers")).rows).toEqual([{ n: 20 }]);
+});
+
+it("L21301-MODES draws only frozen practice references and reveals only submitted practice items", async () => {
+  await publishPracticeFixture();
+  for (const [mode,target] of [["random",null],["chapter",resourceIds("01-01").lessonId],["focused","kp.model-basics"]] as const) {
+    const start = startPractice(mode,target);
+    const session = await learnerWrite(start);
+    expect(session).toMatchObject({ mode, total: 5, answered: 0 });
+    expect(JSON.stringify(session)).not.toMatch(/ANSWER_SENTINEL|explanation/);
+    const q = session.questions[0];
+    const next = await learnerWrite({ action: "answer", sessionId: session.id, requestId: randomUUID(),
+      position: 1, selected: q.type === "multiple" ? ["b","a"] : ["b"] });
+    expect(next.score).toBe(1);
+    expect(next.questions[0].response?.correct).toBe(true);
+    expect(next.questions.slice(1).every((item) => !item.response)).toBe(true);
+  }
+  await expect(learnerWrite(startPractice("focused","kp.finance"))).rejects.toThrow("DATA_CONFLICT");
+  await expect(learnerWrite(startPractice("m1"))).rejects.toThrow("INVALID_REVIEW");
+  const refs = await f.pg.query<{ eligible: boolean }>(`SELECT bool_and(r.body->>'pool'='practice') eligible
+    FROM learn_practice_sessions s CROSS JOIN LATERAL jsonb_array_elements(s.refs) x
+    JOIN learn_question_revisions r ON r.subject_id=s.subject_id AND r.id=x->>'id' AND r.revision=(x->>'revision')::bigint`);
+  expect(refs.rows[0].eligible).toBe(true);
+});
+
+it("L21301-ACCESS enforces owner, enrollment, retirement and no-cache HTTP access", async () => {
+  const manifest = await publishPracticeFixture();
+  const start = startPractice();
+  await learnerWrite(start);
+  await f.pg.exec(`INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until)
+    VALUES('fde-other','u2','adp-fde','fde-online','self_paced_online','2099-01-01')`);
+  const other = { ...context, enrollmentId: "fde-other" };
+  expect(await practice(person("u2"), subject, other, null)).toEqual([]);
+  await expect(practice(person("u2"), subject, other, start.sessionId)).rejects.toThrow("ACCESS_DENIED");
+  await expect(practice(person("u2"), subject, other, null, start)).rejects.toThrow("ACCESS_DENIED");
+
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    auth, fetch, async () => f.db);
+  const url = origin + "/api/learner/courses/adp-fde/prerequisites?practice=1&context=" + encodeURIComponent(JSON.stringify(context));
+  const cookie = "zr_xyz_session=" + auth.login("u1");
+  const get = await runtime.api(new Request(url + "&session=" + start.sessionId, { headers: { cookie } }));
+  expect(get.status).toBe(200);
+  expect(get.headers.get("cache-control")).toContain("no-store");
+  const { csrfToken, practice: data } = (await get.json()).data;
+  expect(JSON.stringify(data)).not.toContain("ANSWER_SENTINEL");
+  const post = (token: string) => runtime.api(new Request(url, { method: "POST",
+    headers: { cookie, origin, "x-csrf-token": token, "content-type": "application/json" },
+    body: JSON.stringify({ action: "answer", sessionId: start.sessionId, requestId: randomUUID(), position: 1, selected: ["a","b"] }),
+  }));
+  expect((await post("bad")).status).toBe(403);
+  expect((await post(csrfToken)).status).toBe(200);
+  await bank.writeBlueprint(author, subject, { action: "retire_revision", ref: manifest.diagnostic[0] });
+  await expect(learnerRead(start.sessionId)).rejects.toThrow("DATA_CONFLICT");
+  await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
+  await f.pg.exec("UPDATE learn_enrollments SET active=true WHERE id='fde-user'");
+  await expect(learnerRead(start.sessionId)).rejects.toThrow("ACCESS_DENIED");
 });

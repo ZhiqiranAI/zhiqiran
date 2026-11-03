@@ -4,6 +4,8 @@ export const Route = createFileRoute(
 )({
   server: {
     handlers: {
+      POST: async ({ request }: { request: Request }) =>
+        (await import("../server/runtime.server")).runtime.api(request),
       GET: async ({ request }: { request: Request }) =>
         (await import("../server/runtime.server")).runtime.api(request),
     },

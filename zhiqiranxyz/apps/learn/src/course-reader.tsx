@@ -1,3 +1,4 @@
+import { PracticeSessionPanel } from "./practice-session-panel";
 import { ContinuationPanel } from "./continuation-panel";
 import { PrerequisitePanel } from "./prerequisite-panel";
 import { LessonStudy } from "./lesson-study";
@@ -147,6 +148,9 @@ export function CourseReader({
           enrollmentId={delivery.context.enrollmentId}
           recoveryScope={deviceScope}
         />
+      )}
+      {!teacher && data.subject.id === "adp-fde" && delivery?.context.kind === "self_paced" && (
+        <PracticeSessionPanel key={delivery.context.enrollmentId} enrollmentId={delivery.context.enrollmentId} lessons={data.lessons} />
       )}
       {data.prerequisites && <PrerequisitePanel data={data.prerequisites} />}
       {data.nodes.map((node) => {

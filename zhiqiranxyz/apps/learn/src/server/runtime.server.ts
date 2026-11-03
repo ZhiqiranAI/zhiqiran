@@ -1,3 +1,4 @@
+import { createPracticeSessions } from "./practice-session.server";
 import { createQuestionBank } from "./question-bank.server";
 import { ownerEvidenceExport } from "./owner-evidence-export.server";
 import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
@@ -96,6 +97,7 @@ export function createRuntime(
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
   const prerequisites = createPrerequisites(database);
+  const practiceSessions = createPracticeSessions(database);
   const questionBank = createQuestionBank(database);
   const packageWorker = createPackageWorker(database, objects);
   let fixtureWorkerRunning = false;
@@ -841,6 +843,29 @@ export function createRuntime(
           p = await adapter.session(request),
           url = new URL(request.url);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (surface === "learner" && !task && url.searchParams.get("practice") === "1") {
+          const keys = [...url.searchParams.keys()];
+          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session"].includes(key)))
+            throw new DataError("INVALID_REVIEW");
+          let context: unknown;
+          try { context = JSON.parse(url.searchParams.get("context") ?? "null"); }
+          catch { throw new DataError("ACCESS_DENIED"); }
+          if (request.method === "GET") return json({
+            practice: await practiceSessions(p, subject, context, url.searchParams.get("session")),
+            csrfToken: csrfToken(p.sessionId, config),
+          });
+          if (request.method === "POST" && !url.searchParams.has("session")) {
+            checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+            if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+              throw new DataError("INVALID_REVIEW");
+            let body: unknown;
+            try {
+              body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 4096)));
+            } catch { throw new DataError("INVALID_REVIEW"); }
+            return json(await practiceSessions(p, subject, context, null, body));
+          }
+          return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+        }
         if (!task && url.searchParams.get("questionBank") === "1") {
           const allowed = surface === "manage" ? ["questionBank", "id", "blueprint", "revision"] : ["questionBank", "context"];
           const keys = [...url.searchParams.keys()];
