@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { PracticeSession } from "../../../packages/core/src/courses/practice-session";
+import type { PracticePerformance, PracticeReport, PracticeSession } from "../../../packages/core/src/courses/practice-session";
 import { useReviewIO } from "./review-io";
 
 type Summary = Pick<PracticeSession, "id" | "mode"> & { createdAt: string };
@@ -14,6 +14,7 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
   const [mode, setMode] = useState<PracticeSession["mode"]>("diagnostic");
   const [target, setTarget] = useState("");
   const [session, setSession] = useState<PracticeSession | null>(null);
+  const [report, setReport] = useState<PracticeReport | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const io = useReviewIO(csrf);
   const url = "/api/learner/courses/adp-fde/prerequisites?practice=1&context=" +
@@ -26,6 +27,7 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
   }
   function show(next: PracticeSession) {
     setSession(next);
+    setReport(null);
     setSelected([]);
   }
   async function open(id: string) {
@@ -64,6 +66,11 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
         <button onClick={() => void io.act(() => open(s.id))}>{modeLabels[s.mode]} · {s.createdAt}</button>
       </li>)}</ul>
       {session && <>
+        <button onClick={() => void io.act(async () => {
+          setReport(null);
+          setReport(await io.read<PracticeReport>(url + "&report=1&session=" + encodeURIComponent(session.id)));
+        })}>查看本次表现</button>
+        {report && <PracticeReportView report={report} lessons={lessons} />}
         <p>已保存 {session.answered} / {session.total} 题。每题答对得 1 分，多选须完全匹配。</p>
         {session.mode === "diagnostic" && <p>诊断全部提交后显示解析。</p>}
         {session.score !== null && <p>得分 {session.score}</p>}
@@ -91,5 +98,33 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
       await refresh();
     })}>查询后确认重试同一请求</button>}
     {io.notice && <p role="status">{io.notice}</p>}
+  </section>;
+}
+
+
+function Performance({ row }: { row: PracticePerformance }) {
+  return <>{row.label} · 作答 {row.answered} · 已见作答 {row.seenAnswered}
+    {row.correct !== null && <> · 答对 {row.correct}</>}
+    {!row.sufficient && <> · 证据不足</>}
+  </>;
+}
+
+function PracticeReportView({ report, lessons }: {
+  report: PracticeReport;
+  lessons: { id: string; title: string }[];
+}) {
+  const titles = new Map(lessons.map((lesson) => [lesson.id, lesson.title]));
+  return <section aria-label="本次作答表现">
+    <h3>本次作答表现</h3>
+    <p>{report.first ? "首次" : "重复"} · 实际作答 {report.answered} / {report.total}
+      · 已见题 {report.seen} · 至最后一次保存 {report.elapsedSeconds} 秒</p>
+    <h4>知识域</h4>
+    <ul>{report.domains.map((row) => <li key={row.id}><Performance row={row} /></li>)}</ul>
+    <h4>考点与复习</h4>
+    <ul>{report.points.map((row) => <li key={row.id}>
+      <Performance row={row} />
+      {row.lessonIds.filter((id) => titles.has(id)).map((id) =>
+        <a key={id} href={"#lesson-" + encodeURIComponent(id)}>复习 {titles.get(id)}</a>)}
+    </li>)}</ul>
   </section>;
 }

@@ -1,4 +1,4 @@
-import { practiceCommand } from "../../../../packages/core/src/courses/practice-session";
+import { practiceCommand, type PracticeReport } from "../../../../packages/core/src/courses/practice-session";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { adpCertification } from "./certification.server";
 import type { Principal } from "./auth.server";
@@ -31,5 +31,49 @@ export function createPracticeSessions(database: () => Promise<LearnDatabase>) {
           command === null ? null : JSON.stringify(command), JSON.stringify(points), adpCertification.digest],
       )).rows[0].data,
     );
+  };
+}
+
+type ReportItem = { pointId: string; answered: boolean; correct: boolean | null; seen: boolean };
+type ReportInput = Pick<PracticeReport, "mode" | "answered" | "total" | "elapsedSeconds" | "first"> & {
+  items: ReportItem[];
+  lessons: { lessonId: string; allowed: boolean }[];
+};
+
+export async function readPracticeReport(
+  database: LearnDatabase, p: Principal, subject: string, context: unknown, id: string | null,
+): Promise<PracticeReport> {
+  const scope = selfStudyContext.safeParse(context);
+  if (subject !== adpCertification.spec.subjectId || !scope.success ||
+      !id || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)) {
+    throw new DataError("ACCESS_DENIED");
+  }
+  const data = await database.withIdentity(p, "learner", async (c) =>
+    (await c.query<{ data: ReportInput }>("SELECT public.learn_practice_report($1,$2,$3) data",
+      [subject, JSON.stringify(scope.data), id])).rows[0].data);
+  const { items, lessons, ...summary } = data;
+  const allowed = new Set(lessons.filter((l) => l.allowed).map((l) => l.lessonId));
+  const spec = adpCertification.spec;
+  function summarize(id: string, label: string, rows: ReportItem[]) {
+    const answered = rows.filter((item) => item.answered);
+    const scored = answered.filter((item) => item.correct !== null);
+    return {
+      id, label, answered: answered.length,
+      correct: scored.length ? scored.filter((item) => item.correct).length : null,
+      seenAnswered: answered.filter((item) => item.seen).length,
+      sufficient: scored.filter((item) => !item.seen).length >= 3,
+    };
+  }
+  return {
+    ...summary,
+    seen: items.filter((item) => item.seen).length,
+    domains: spec.domains.map((domain) => {
+      const points = new Set(spec.points.filter((point) => point.domain === domain.id).map((point) => point.id));
+      return summarize(domain.id, domain.label, items.filter((item) => points.has(item.pointId)));
+    }),
+    points: spec.points.map((point) => ({
+      ...summarize(point.id, point.label, items.filter((item) => item.pointId === point.id)),
+      lessonIds: [...new Set(point.resources.map((ref) => ref.lessonId).filter((id) => allowed.has(id)))],
+    })),
   };
 }

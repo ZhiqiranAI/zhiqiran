@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { createPracticeSessions } from "../src/server/practice-session.server";
+import { createPracticeSessions, readPracticeReport } from "../src/server/practice-session.server";
 import type { PracticeSession } from "../../../packages/core/src/courses/practice-session";
 import { beforeAll, beforeEach, afterAll, expect, it } from "vitest";
 import { fixture, reset, person } from "./platform-fixture";
@@ -414,4 +414,48 @@ it("L21301-ACCESS enforces owner, enrollment, retirement and no-cache HTTP acces
   await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
   await f.pg.exec("UPDATE learn_enrollments SET active=true WHERE id='fde-user'");
   await expect(learnerRead(start.sessionId)).rejects.toThrow("ACCESS_DENIED");
+});
+
+it("L21302-REPORT uses persisted counts, first and seen evidence, and scopes review links and report access", async () => {
+  await publishPracticeFixture();
+  const start = startPractice();
+  await learnerWrite(start);
+  const report = (id = start.sessionId) => readPracticeReport(f.db, person(), subject, context, id);
+  expect(await report()).toMatchObject({ answered: 0, elapsedSeconds: 0, first: true, seen: 0 });
+  await learnerWrite({ action: "answer", sessionId: start.sessionId, requestId: randomUUID(), position: 1, selected: ["a","b"] });
+  await f.pg.query(`UPDATE learn_practice_answers SET answered_at=
+    (SELECT created_at+interval '37 seconds' FROM learn_practice_sessions WHERE id=$1)
+    WHERE session_id=$1`, [start.sessionId]);
+  const partial = await report();
+  expect(partial).toMatchObject({ answered: 1, elapsedSeconds: 37, first: true });
+  expect(partial.points.find((p) => p.id === "kp.model-basics")).toMatchObject({
+    answered: 1, correct: null, sufficient: false, lessonIds: ["adp-fde.lesson.01-01","adp-fde.lesson.01-02"],
+  });
+  expect(partial.domains.find((p) => p.id === "responsible-ai")).toMatchObject({ answered: 0, sufficient: false });
+  expect(partial.points.find((p) => p.id === "kp.privacy-controls")?.lessonIds).toEqual([]);
+  const second = startPractice();
+  await learnerWrite(second);
+  expect(await report(second.sessionId)).toMatchObject({ first: false, seen: 20, answered: 0 });
+  expect(await report()).toEqual(partial);
+  await f.pg.exec(`INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until)
+    VALUES('fde-report-other','u2','adp-fde','fde-online','self_paced_online','2099-01-01')`);
+  await expect(readPracticeReport(f.db, person("u2"), subject, { ...context, enrollmentId: "fde-report-other" }, start.sessionId))
+    .rejects.toThrow("ACCESS_DENIED");
+  for (let position = 2; position <= 20; position++) {
+    await learnerWrite({ action: "answer", sessionId: start.sessionId, requestId: randomUUID(),
+      position, selected: position === 2 ? ["a","b"] : ["b"] });
+  }
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    auth, fetch, async () => f.db);
+  const query = new URLSearchParams({ practice: "1", report: "1", session: start.sessionId, context: JSON.stringify(context) });
+  const response = await runtime.api(new Request(origin + "/api/learner/courses/adp-fde/prerequisites?" + query, {
+    headers: { cookie: "zr_xyz_session=" + auth.login("u1") },
+  }));
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  const { data } = await response.json();
+  expect(data.points.find((p: { id: string }) => p.id === "kp.model-basics")).toMatchObject({ answered: 20, correct: 20, sufficient: true });
+  expect(JSON.stringify(data)).not.toContain("ANSWER_SENTINEL");
 });

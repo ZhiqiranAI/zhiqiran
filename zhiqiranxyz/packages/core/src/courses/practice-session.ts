@@ -31,3 +31,22 @@ export type PracticeSession = {
     response?: { selected: string[]; correct: boolean; answer: string[]; explanation: string };
   }[];
 };
+
+export type PracticePerformance = {
+  id: string;
+  label: string;
+  answered: number;
+  correct: number | null;
+  seenAnswered: number;
+  sufficient: boolean;
+};
+export type PracticeReport = {
+  mode: PracticeSession["mode"];
+  answered: number;
+  total: number;
+  elapsedSeconds: number;
+  first: boolean;
+  seen: number;
+  domains: PracticePerformance[];
+  points: (PracticePerformance & { lessonIds: string[] })[];
+};

@@ -1,4 +1,4 @@
-import { createPracticeSessions } from "./practice-session.server";
+import { createPracticeSessions, readPracticeReport } from "./practice-session.server";
 import { createQuestionBank } from "./question-bank.server";
 import { ownerEvidenceExport } from "./owner-evidence-export.server";
 import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
@@ -845,11 +845,16 @@ export function createRuntime(
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
         if (surface === "learner" && !task && url.searchParams.get("practice") === "1") {
           const keys = [...url.searchParams.keys()];
-          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session"].includes(key)))
+          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session", "report"].includes(key)))
             throw new DataError("INVALID_REVIEW");
           let context: unknown;
           try { context = JSON.parse(url.searchParams.get("context") ?? "null"); }
           catch { throw new DataError("ACCESS_DENIED"); }
+          if (url.searchParams.has("report")) {
+            if (request.method !== "GET" || url.searchParams.get("report") !== "1")
+              throw new DataError("INVALID_REVIEW");
+            return json(await readPracticeReport(await database(), p, subject, context, url.searchParams.get("session")));
+          }
           if (request.method === "GET") return json({
             practice: await practiceSessions(p, subject, context, url.searchParams.get("session")),
             csrfToken: csrfToken(p.sessionId, config),

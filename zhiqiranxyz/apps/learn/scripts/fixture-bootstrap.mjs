@@ -350,6 +350,7 @@ globalThis.__learnFixtureDriver = async () => {
     await pg.exec(await readFile(new URL("../db/initialization/033-question-bank.sql",import.meta.url),"utf8"));
     await pg.exec(await readFile(new URL("../db/initialization/034-question-blueprints.sql",import.meta.url),"utf8"));
     await pg.exec(await readFile(new URL("../db/initialization/035-practice-sessions.sql",import.meta.url),"utf8"));
+    await pg.exec(await readFile(new URL("../db/initialization/036-practice-report.sql",import.meta.url),"utf8"));
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
       securityArchive: createFileSecurityArchive(

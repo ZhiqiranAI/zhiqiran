@@ -48,7 +48,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isPracticeSession = task === "L2-F13-01";
+  const isPracticeReport = task === "L2-F13-02";
+  const isPracticeSession = task === "L2-F13-01" || isPracticeReport;
   const isCertificationPackage = task === "L2-F12";
   const isQuestionBank = task === "L2-F12-02";
   const isCertification = task === "L2-F12-01" || isQuestionBank || isCertificationPackage;
@@ -157,10 +158,11 @@ try {
   const practicePredecessors = isPracticeSession ? [
     ["L2-F12", "docs/execution/learn/L2-F12-03/attempt-01/receipt.json", "94a0897337c92cef9408ce408ffbc5ebd7c0f2aaa1325da5ac2de4ef772e90aa"],
     ["L2-F02", "docs/execution/learn/L2-F02-03/attempt-01/full-f02/receipt.json", "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287"],
+    ...(isPracticeReport ? [["L2-F13-01", "docs/execution/learn/L2-F13-01/attempt-01/receipt.json", "6b34507831486c21944dcddaaa32bbfe448373be36b6bb7488f308ffd0549680"]] : []),
   ].map(([id, file, expected]) => {
     const bytes = readFileSync(path.resolve(app, "../..", file));
     const prior = JSON.parse(bytes);
-    if (digest(bytes) !== expected || prior.task !== id || !prior.sourceBound || !prior.packageComplete ||
+    if (digest(bytes) !== expected || prior.task !== id || !prior.sourceBound || prior.packageComplete !== (id !== "L2-F13-01") ||
         prior.result !== "PASS_F_CONTROLLED" ||
         spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
       throw Error("PRACTICE_PREDECESSOR_NOT_ACCEPTED");
@@ -634,7 +636,7 @@ try {
     }
     if (isPracticeSession) {
       receipt.predecessors = practicePredecessors;
-      receipt.nextTask = "L2-F13-02";
+      receipt.nextTask = isPracticeReport ? "L2-F13-03" : "L2-F13-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",

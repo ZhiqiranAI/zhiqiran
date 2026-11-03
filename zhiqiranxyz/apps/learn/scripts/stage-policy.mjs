@@ -16,6 +16,13 @@ const deliveryAssertions = [
 const deliveryFiles = ["tests/first-retests.test.ts", "tests/tool-evidence-panel.test.tsx"];
 export const suites = {
   F: {
+    "L2-F13-02": {
+      files: ["tests/question-bank.test.ts"],
+      assertions: ["L21302-REPORT"],
+      releaseScope: "L2-personal-practice-performance-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F13-01": {
       files: ["tests/question-bank.test.ts", "tests/ui/practice-session.test.tsx"],
       assertions: ["L21301-RESUME", "L21301-MODES", "L21301-ACCESS", "L21301-UI"],
