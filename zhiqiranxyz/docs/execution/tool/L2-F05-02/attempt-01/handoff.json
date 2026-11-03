@@ -1,0 +1,14 @@
+{
+  "task": "L2-F05-02",
+  "package": "L2-F05",
+  "packageComplete": false,
+  "packageStatus": "IN_PROGRESS",
+  "nextTask": "L2-F05-03",
+  "nextStage": "F",
+  "gate": "NOT_RUN",
+  "pending": {
+    "L2-F05-03": "lifecycle package closeout",
+    "L2-F06/F08": "live retest and transfer associations and actual tool-learning workflow",
+    "I/P": "native PG, SSO, live model/cloud, independent restore and performance"
+  }
+}

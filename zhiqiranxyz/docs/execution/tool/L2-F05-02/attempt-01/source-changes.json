@@ -1,0 +1,28 @@
+{
+  "baselineSha": "96774c099fd3491141a45f7598db05f1eb54a885",
+  "sourceSha": "58897911ce5468c71d2adbf2eb4a83028fd8046a",
+  "files": [
+    "zhiqiranxyz/apps/learn/db/README.md",
+    "zhiqiranxyz/apps/learn/db/initialization/027-owner-evidence-export.sql",
+    "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+    "zhiqiranxyz/apps/learn/docs/owner-evidence-export.md",
+    "zhiqiranxyz/apps/learn/scripts/fixture-bootstrap.mjs",
+    "zhiqiranxyz/apps/learn/scripts/run.mjs",
+    "zhiqiranxyz/apps/learn/src/personal-attempts.tsx",
+    "zhiqiranxyz/apps/learn/src/server/operations.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/owner-evidence-export.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/package-worker.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/runtime.server.ts",
+    "zhiqiranxyz/apps/learn/src/server/tool-evidence.server.ts",
+    "zhiqiranxyz/apps/learn/tests/document-qa-source.test.ts",
+    "zhiqiranxyz/apps/learn/tests/platform-fixture.ts",
+    "zhiqiranxyz/apps/learn/tests/tool-evidence.test.ts",
+    "zhiqiranxyz/apps/tool/acceptance/f0502-learn-tests.json",
+    "zhiqiranxyz/apps/tool/acceptance/prerequisites.json",
+    "zhiqiranxyz/apps/tool/scripts/document-qa-browser.mjs",
+    "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+    "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+    "zhiqiranxyz/apps/tool/src/server/evidence.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/runtime.server.ts"
+  ]
+}

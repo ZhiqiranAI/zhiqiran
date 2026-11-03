@@ -115,3 +115,8 @@ L2-F04-03及L2-F04整包已完成本机受控验收。问答复用F09的成功�
 ## L2-F05-01 固定成果、导师证据与比较
 
 L2-F05-01已完成本机受控验收。tool 权威保存原输出和人工修订，learn 本人确认后仅保存固定版本引用，正式提交将其纳入证据摘要。导师仅在当前分配下读取该提交的确切引用，tool 逐次复核，撤销和越版本拒绝。比较页显示首版、修订、来源、辅助条件和行差异，复测与迁移以冻结样本验证。L2-F05 包为IN_PROGRESS，累计15包和46个子任务DONE。下一项L2-F05-02（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F05-01/attempt-01/review.md)。 [使用与迁移](../learn/docs/tool-evidence.md)。
+
+
+## L2-F05-02 本人成果导出
+
+L2-F05-02已完成本机受控验收。本人尝试可导出 ZIP，保留原创与公开给本人的反馈，课程到期仍可导出。当前依赖过滤课程材料、教师示例及不可拆分来源，已确认工具引用由 tool 重验。清单列出实际条目、大小和 SHA-256。L2-F05 包为IN_PROGRESS，累计15包和47个子任务DONE。下一项L2-F05-03（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](../../docs/execution/tool/L2-F05-02/attempt-01/review.md)。 [导出与清单格式](../learn/docs/owner-evidence-export.md)。
