@@ -237,6 +237,7 @@ export async function applyIdentityEvent(
     userId: string;
     revision: number;
     status: "active" | "disabled" | "deleted";
+    effectiveAt?: string;
   },
   relay?: (event: {userId:string;revision:number;status:"active"|"disabled"|"deleted"})=>Promise<unknown>,
 ) {
@@ -245,6 +246,8 @@ export async function applyIdentityEvent(
     event.userId.length > 128 ||
     !Number.isSafeInteger(event.revision) ||
     event.revision < 1 ||
+    (event.effectiveAt !== undefined && (!/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/.test(event.effectiveAt) ||
+      !Number.isFinite(Date.parse(event.effectiveAt)))) ||
     !["active", "disabled", "deleted"].includes(event.status)
   )
     throw new DataError("INVALID_IDENTITY_EVENT");
@@ -252,12 +255,12 @@ export async function applyIdentityEvent(
     async (c) =>
       (
         await c.query<{ data: unknown }>(
-          "SELECT public.learn_identity_event($1,$2,$3) data",
-          [event.userId, event.revision, event.status],
+          "SELECT public.learn_mock_identity_event($1,$2,$3,$4) data",
+          [event.userId, event.revision, event.status, event.effectiveAt ?? null],
         )
       ).rows[0].data,
   );
-  await relay?.(event);
+  await relay?.({ userId: event.userId, revision: event.revision, status: event.status });
   return result;
 }
 export function toolIdentityRelay(bridge:ReturnType<typeof evidenceBridge>) {

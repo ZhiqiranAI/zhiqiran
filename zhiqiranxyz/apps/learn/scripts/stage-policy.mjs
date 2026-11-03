@@ -16,6 +16,13 @@ const deliveryAssertions = [
 const deliveryFiles = ["tests/first-retests.test.ts", "tests/tool-evidence-panel.test.tsx"];
 export const suites = {
   F: {
+    "L2-F14-02": {
+      files: ["tests/question-bank.test.ts", "tests/ui/mock-delivery.test.tsx"],
+      assertions: ["L21401-SNAPSHOT", "L21401-ACCESS", "L21402-SAVE", "L21402-SUBMIT", "L21402-ORDER", "L21402-HOLD", "L21402-UI"],
+      releaseScope: "L2-timed-mock-delivery-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F14-01": {
       files: ["tests/question-bank.test.ts"],
       assertions: ["L21401-SNAPSHOT", "L21401-ACCESS"],

@@ -11,7 +11,7 @@
 
 ## 统一账号与数据生命周期
 
-`applyIdentityEvent(db,{userId,revision,status})`是独立受信消费者，status为active/disabled/deleted，单用户修订号单调、同修订同状态幂等；不是公开HTTP接口。生产提供方必须先验证事件来源/签名/重放约束，再用`learn_identity_runtime`调用具名SQL函数。中央SSO每次请求重新检查；本地停用即使旧Cookie仍有效，也不能继续课程、文件、投屏或后台交付。active事件只确认身份，不重新激活账号或恢复课程授权。
+`applyIdentityEvent(db,{userId,revision,status,effectiveAt?})`是独立受信消费者，status为active/disabled/deleted，单用户修订号单调、同修订同状态幂等；不是公开HTTP接口。生产提供方必须先验证事件来源/签名/重放约束，再用`learn_identity_runtime`调用具名SQL函数。中央SSO每次请求重新检查；本地停用即使旧Cookie仍有效，也不能继续课程、文件、投屏或后台交付。active事件只确认身份，不重新激活账号或恢复课程授权。停用或删除事件的可信生效时间用于模考顺序核对，缺少时间时可用同一来源修订补录。
 
 账号停用/注销会撤销成员、权益、课程/班级职责、运营和试用职责，取消持久作业/ZIP及待处理文件审阅。个人目标删除立即退出阅读、导出及相关作业；源依赖也阻止个人文件继续交付。30天恢复需本人当前SSO及数据库状态允许，中央停用/已清理账号不能自行恢复。账号恢复后仍须新授权。
 

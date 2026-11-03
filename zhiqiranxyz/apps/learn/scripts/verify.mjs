@@ -48,7 +48,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isMockSnapshot = task === "L2-F14-01";
+  const isMockDelivery = task === "L2-F14-02";
+  const isMockTask = task === "L2-F14-01" || isMockDelivery;
   const isPracticePackage = task === "L2-F13";
   const isPracticeReport = task === "L2-F13-02";
   const isPracticeSession = task === "L2-F13-01" || isPracticeReport || isPracticePackage;
@@ -172,12 +173,15 @@ try {
     return { task: id, sha: prior.sha, sha256: expected };
   }) : undefined;
   let mockPredecessor;
-  if (isMockSnapshot) {
-    const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F13-03/attempt-01/receipt.json"));
+  if (isMockTask) {
+    const [file, priorTask, expectedHash] = isMockDelivery
+      ? ["L2-F14-01", "L2-F14-01", "57c358c4fc1149a514c83570381a6202cc524528c2c38cc701f5482e9e6c62bb"]
+      : ["L2-F13-03", "L2-F13", "c610aa9bde7465b422e66745d2cece110267e0b8ec88d6367bb132c3c6b81e4f"];
+    const bytes = readFileSync(path.resolve(app, `../../docs/execution/learn/${file}/attempt-01/receipt.json`));
     const prior = JSON.parse(bytes);
     const sha256 = digest(bytes);
-    if (sha256 !== "c610aa9bde7465b422e66745d2cece110267e0b8ec88d6367bb132c3c6b81e4f" ||
-        prior.task !== "L2-F13" || !prior.sourceBound || !prior.packageComplete ||
+    if (sha256 !== expectedHash ||
+        prior.task !== priorTask || !prior.sourceBound || prior.packageComplete !== !isMockDelivery ||
         prior.result !== "PASS_F_CONTROLLED" ||
         spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
       throw Error("MOCK_PREDECESSOR_NOT_ACCEPTED");
@@ -592,7 +596,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task) || isRetestTask || isCertification || isPracticeSession || isMockSnapshot
+    ].includes(task) || isRetestTask || isCertification || isPracticeSession || isMockTask
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -654,9 +658,9 @@ try {
       receipt.packageComplete = isPracticePackage;
       receipt.nextTask = isPracticePackage ? "L2-F14-01" : isPracticeReport ? "L2-F13-03" : "L2-F13-02";
     }
-    if (isMockSnapshot) {
+    if (isMockTask) {
       receipt.predecessors = [mockPredecessor];
-      receipt.nextTask = "L2-F14-02";
+      receipt.nextTask = isMockDelivery ? "L2-F14-03" : "L2-F14-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
@@ -855,7 +859,7 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isRetestTask || isCertification || isPracticeSession || isMockSnapshot) {
+      if (isRetestTask || isCertification || isPracticeSession || isMockTask) {
         if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {

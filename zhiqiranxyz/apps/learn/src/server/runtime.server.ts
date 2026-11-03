@@ -1,4 +1,4 @@
-import { readMockSnapshot } from "./mock-snapshot.server";
+import { readMockSnapshot, writeMockDelivery } from "./mock-snapshot.server";
 import { createPracticeSessions, readPracticeReport, practiceReview } from "./practice-session.server";
 import { createQuestionBank } from "./question-bank.server";
 import { ownerEvidenceExport } from "./owner-evidence-export.server";
@@ -885,9 +885,12 @@ export function createRuntime(
               body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 4096)));
             } catch { throw new DataError("INVALID_REVIEW"); }
             if (mock) {
+              if (url.searchParams.has("paper")) throw new DataError("INVALID_REVIEW");
+              if (body && typeof body === "object" && "action" in body)
+                return json(await writeMockDelivery(await database(), p, subject, context, body));
               const start = body as { id?: unknown; paper?: unknown; expected?: unknown } | null;
               if (typeof start?.id !== "string" || typeof start.paper !== "string" ||
-                  typeof start.expected !== "number" || url.searchParams.has("paper"))
+                  typeof start.expected !== "number")
                 throw new DataError("INVALID_REVIEW");
               return json(await readMockSnapshot(await database(), p, subject, context,
                 start.paper, start.id, start.expected));

@@ -1,6 +1,8 @@
-import { readMockSnapshot } from "../src/server/mock-snapshot.server";
+import { applyIdentityEvent } from "../src/server/operations.server";
+import { sweepMockDelivery } from "../src/server/mock-delivery-worker.server";
+import { readMockSnapshot, writeMockDelivery } from "../src/server/mock-snapshot.server";
 import { randomUUID } from "node:crypto";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { createPracticeSessions, readPracticeReport, practiceReview } from "../src/server/practice-session.server";
@@ -543,7 +545,7 @@ it("L21401-SNAPSHOT verifies both papers, exposure and stable frozen question re
   await expect(snapshot("m2", id, 1)).rejects.toThrow("DATA_CONFLICT");
   await expect(snapshot("practice", randomUUID(), 1)).rejects.toThrow("INVALID_REVIEW");
   await bank.writeBlueprint(author, subject, { action: "retire_revision", ref: manifest.m1[0] });
-  await expect(snapshot(null, id)).rejects.toThrow("DATA_CONFLICT");
+  expect(await snapshot(null, id)).toMatchObject({ validity: "interrupted", questions: null, scoreUnits: null });
 });
 
 it("L21401-ACCESS denies short entitlement and concurrent revoke, accepts exactly ninety minutes, and hides expired paper", async () => {
@@ -583,4 +585,193 @@ it("L21401-ACCESS denies short entitlement and concurrent revoke, accepts exactl
   await revoke;
   await refused;
   expect((await f.pg.query("SELECT count(*)::int n FROM learn_mock_attempts")).rows).toEqual([{ n: 2 }]);
+});
+
+const mockRead = (id: string) => readMockSnapshot(f.db, person(), subject, context, null, id);
+const mockWrite = (body: object) => writeMockDelivery(f.db, person(), subject, context, body);
+const mockStart = (id = randomUUID(), paper = "m1") =>
+  readMockSnapshot(f.db, person(), subject, context, paper, id, 1);
+const clock = () => f.pg.exec(`SET learn.runtime_mode='fixture'; INSERT INTO learn_review_clock VALUES(true,statement_timestamp())
+  ON CONFLICT(id) DO UPDATE SET fixture_now=excluded.fixture_now`);
+const advance = (elapsed: string) =>
+  f.pg.query("UPDATE learn_review_clock SET fixture_now=fixture_now+$1::interval", [elapsed]);
+const setMockExpiry = (elapsed: string) => f.pg.query(`UPDATE learn_enrollments
+  SET valid_until=(SELECT fixture_now FROM learn_review_clock)+$1::interval WHERE id='fde-user'`, [elapsed]);
+const mockBlock = (id: string, scope: string, target: string, effective: string | null) =>
+  f.pg.query("SELECT public.learn_mock_record_block($1,$2,$3,$4)", [id, scope, target, effective]);
+
+it("L21402-SAVE confirms durable answers, rejects stale and invalid writes, and resumes after reconnect and DB reopen", async () => {
+  await publishPracticeFixture();
+  await clock();
+  const id = randomUUID();
+  const initial = await mockStart(id);
+  const single = initial.questions!.find((q) => q.type === "single")!.position;
+  const multiple = initial.questions!.find((q) => q.type === "multiple")!.position;
+  const save = { action: "save", id, expected: 0, position: single, selected: ["b"] };
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    auth, fetch, async () => f.db);
+  const url = origin + "/api/learner/courses/adp-fde/prerequisites?" +
+    new URLSearchParams({ practice: "1", mock: "1", context: JSON.stringify(context) });
+  const restore = url + "&session=" + id;
+  const cookie = "zr_xyz_session=" + auth.login("u1");
+  const { data } = await (await runtime.api(new Request(restore, { headers: { cookie } }))).json();
+  const post = (token: string) => runtime.api(new Request(url, { method: "POST", headers: {
+    cookie, origin, "content-type": "application/json", "x-csrf-token": token,
+  }, body: JSON.stringify(save) }));
+  expect((await post("wrong")).status).toBe(403);
+  const response = await post(data.csrfToken);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  const confirmed = (await response.json()).data;
+  expect(confirmed).toMatchObject({ outcome: "confirmed", answerRevision: 1, answers: { [single]: ["b"] } });
+  expect(await mockWrite(save)).toEqual(confirmed);
+  const stale = { ...save, selected: ["a"] };
+  expect(await mockWrite(stale)).toMatchObject({ outcome: "conflict", answerRevision: 1, answers: { [single]: ["b"] } });
+  await expect(mockWrite({ ...save, expected: 1, selected: ["a", "b"] })).rejects.toThrow("DATA_CONFLICT");
+  await expect(mockWrite({ ...save, expected: 1, selected: ["unknown"] })).rejects.toThrow("DATA_CONFLICT");
+  expect(await mockWrite({ ...save, expected: 1, position: multiple, selected: ["b", "a"] }))
+    .toMatchObject({ answerRevision: 2 });
+  expect(await mockWrite(save)).toMatchObject({ outcome: "conflict", answerRevision: 2 });
+  await expect(writeMockDelivery(f.db, person("u2"), subject, context, save)).rejects.toThrow("ACCESS_DENIED");
+
+  expect((await runtime.api(new Request(restore))).status).toBe(401);
+  await f.pg.close();
+  f = await fixture(directory, false);
+  await advance("15 minutes");
+  const reconnected = await runtime.api(new Request(restore, { headers: { cookie: "zr_xyz_session=" + auth.login("u1") } }));
+  expect(reconnected.status).toBe(200);
+  const resumed = (await reconnected.json()).data.snapshot;
+  expect(resumed).toMatchObject({ deadline: initial.deadline, answerRevision: 2,
+    answers: { [single]: ["b"], [multiple]: ["a", "b"] } });
+  expect(JSON.stringify(resumed)).not.toMatch(/ANSWER_SENTINEL|explanation/);
+});
+
+it("L21402-SUBMIT serializes manual and deadline submissions and scores only the persisted version", async () => {
+  await publishPracticeFixture();
+  await clock();
+  const first = await mockStart();
+  const id = first.id!;
+  const single = first.questions!.find((q) => q.type === "single")!.position;
+  const multiple = first.questions!.find((q) => q.type === "multiple")!.position;
+  await mockWrite({ action: "save", id, position: single, selected: ["b"], expected: 0 });
+  await mockWrite({ action: "save", id, position: multiple, selected: ["a"], expected: 1 });
+  expect(await mockWrite({ action: "submit", id, expected: 1 })).toMatchObject({ outcome: "conflict" });
+  const submit = { action: "submit", id, expected: 2 };
+  const [submitted, retry] = await Promise.all([mockWrite(submit), mockWrite(submit)]);
+  expect(submitted).toEqual(retry);
+  expect(submitted).toMatchObject({ validity: "valid", closeReason: "manual", scoreUnits: 3,
+    answers: null, questions: null });
+  expect(await mockWrite({ action: "save", id, position: single, selected: [], expected: 2 }))
+    .toMatchObject({ outcome: "closed", scoreUnits: 3 });
+
+  await setMockExpiry("90 minutes");
+  const timed = await mockStart();
+  await mockWrite({ action: "save", id: timed.id, position: multiple, selected: ["a", "b"], expected: 0 });
+  await f.pg.close();
+  f = await fixture(directory, false);
+  await advance("90 minutes");
+  // No learner identity on the worker path, even after the account is stopped later.
+  const [late] = await Promise.all([
+    mockWrite({ action: "save", id: timed.id, position: multiple, selected: [], expected: 1 }),
+    mockWrite({ action: "submit", id: timed.id, expected: 1 }),
+    sweepMockDelivery(f.db),
+  ]);
+  expect(late).toMatchObject({ outcome: "closed", validity: "valid", scoreUnits: 4,
+    closedAt: timed.deadline, closeReason: "timeout", answers: null, questions: null });
+  expect((await f.pg.query(`SELECT count(*)::int n FROM learn_mock_validity_log WHERE validity='valid'`)).rows)
+    .toEqual([{ n: 2 }]);
+  expect(await sweepMockDelivery(f.db)).toBe(false);
+});
+
+it("L21402-ORDER uses effective time, exact-expiry and blocker tie rules, including a late validity correction", async () => {
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const first = await mockStart();
+  const id = first.id!;
+  const position = first.questions!.find((q) => q.type === "single")!.position;
+  await mockWrite({ action: "save", id, position, selected: ["b"], expected: 0 });
+  const submitted = await mockWrite({ action: "submit", id, expected: 1 });
+  expect(submitted).toMatchObject({ scoreUnits: 3, validity: "valid" });
+  await advance("1 second");
+  const blockId = randomUUID();
+  await mockBlock(blockId, "question", JSON.stringify([subject, manifest.m1[0].id, 1]), submitted.closedAt);
+  expect(await sweepMockDelivery(f.db)).toBe(true);
+  expect(await mockRead(id)).toMatchObject({ validity: "invalidated", scoreUnits: null, questions: null, answers: null });
+  const stored = (await f.pg.query(`SELECT a.score_units, a.answers, l.effective_at=l.observed_at AS same,
+      l.processed_at>=l.observed_at AS ordered
+    FROM learn_mock_attempts a JOIN learn_mock_validity_log l ON l.attempt_id=a.id
+    WHERE a.id=$1 AND l.block_id=$2`, [id, blockId])).rows;
+  expect(stored).toEqual([{ score_units: 3, answers: { [position]: ["b"] }, same: false, ordered: true }]);
+
+  const revoked = await mockStart(randomUUID(), "m2");
+  await advance("20 minutes");
+  await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
+  expect(await mockRead(revoked.id!)).toMatchObject({ validity: "interrupted", scoreUnits: null, questions: null });
+  await f.pg.exec("UPDATE learn_enrollments SET active=true WHERE id='fde-user'");
+  const tied = await mockStart(randomUUID(), "m2");
+  await advance("90 minutes");
+  await f.pg.exec("UPDATE learn_accounts SET active=false WHERE user_id='u1'");
+  while (await sweepMockDelivery(f.db)) { /* Drain durable due and dirty records. */ }
+  expect((await f.pg.query("SELECT validity,closed_at FROM learn_mock_attempts WHERE id=$1", [tied.id])).rows)
+    .toEqual([{ validity: "interrupted", closed_at: null }]);
+  await expect(mockRead(tied.id!)).rejects.toThrow("ACCESS_DENIED");
+
+  await f.pg.exec(`UPDATE learn_accounts SET active=true WHERE user_id='u1';
+    UPDATE learn_enrollments SET active=true WHERE id='fde-user'`);
+  const elapsed = await mockStart(randomUUID(), "m2");
+  await advance("91 minutes");
+  const identity = { userId: "u1", revision: 1, status: "disabled" } as const;
+  await applyIdentityEvent(f.db, identity);
+  while (await sweepMockDelivery(f.db)) { /* Unknown effective time holds the grade. */ }
+  expect((await f.pg.query("SELECT validity,score_units FROM learn_mock_attempts WHERE id=$1", [elapsed.id])).rows)
+    .toEqual([{ validity: "pending_review", score_units: null }]);
+  const effectiveAt = new Date(Date.parse(elapsed.deadline!) + 30_000).toISOString();
+  await applyIdentityEvent(f.db, { ...identity, effectiveAt });
+  while (await sweepMockDelivery(f.db)) { /* Drain durable due and dirty records. */ }
+  expect((await f.pg.query("SELECT validity,close_reason,closed_at=deadline AS exact FROM learn_mock_attempts WHERE id=$1", [elapsed.id])).rows)
+    .toEqual([{ validity: "valid", close_reason: "timeout", exact: true }]);
+});
+
+it("L21402-HOLD fences unknown and immediate emergency markers and reconciles the held attempt", async () => {
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const pending = await mockStart();
+  const id = pending.id!;
+  const unknown = randomUUID();
+  await mockBlock(unknown, "enrollment", context.enrollmentId, null);
+  expect(await mockRead(id)).toMatchObject({ validity: "pending_review", questions: null, scoreUnits: null });
+  expect(await mockWrite({ action: "submit", id, expected: 0 })).toMatchObject({ outcome: "closed" });
+  await expect(mockStart()).rejects.toThrow("DATA_CONFLICT");
+  await advance("91 minutes");
+  const observedAfterDeadline = new Date(Date.parse(pending.deadline!) + 30_000).toISOString();
+  await mockBlock(unknown, "enrollment", context.enrollmentId, observedAfterDeadline);
+  expect(await sweepMockDelivery(f.db)).toBe(true);
+  expect(await mockRead(id)).toMatchObject({ validity: "valid", closeReason: "timeout", closedAt: pending.deadline });
+
+  const m1 = await mockStart();
+  const m2 = await mockStart(randomUUID(), "m2");
+  // These markers are effective before the worker has processed the dirty attempts.
+  await mockBlock(randomUUID(), "paper", JSON.stringify([subject, "m1", 1]), m1.startedAt);
+  await bank.writeBlueprint(author, subject, { action: "retire_revision", ref: manifest.m2[0] });
+  expect(await mockWrite({ action: "save", id: m1.id, position: 1, selected: ["b"], expected: 0 }))
+    .toMatchObject({ outcome: "closed", validity: "interrupted", questions: null, answerRevision: 0 });
+  expect(await mockWrite({ action: "submit", id: m2.id, expected: 0 }))
+    .toMatchObject({ outcome: "closed", validity: "interrupted", questions: null, scoreUnits: null });
+  await expect(mockStart()).rejects.toThrow("DATA_CONFLICT");
+  await expect(mockStart(randomUUID(), "m2")).rejects.toThrow("DATA_CONFLICT");
+
+  await f.pg.exec("CREATE ROLE learn_web_runtime; CREATE ROLE learn_worker_runtime; CREATE ROLE learn_identity_runtime");
+  await f.pg.exec(await readFile(new URL("../db/initialization/permissions.sql", import.meta.url), "utf8"));
+  const grants = await f.pg.query(`SELECT
+    has_function_privilege('learn_worker_runtime','learn_mock_sweep()','EXECUTE') AS sweep,
+    has_function_privilege('learn_web_runtime','learn_mock_sweep()','EXECUTE') AS web_sweep,
+    has_function_privilege('learn_worker_runtime','learn_mock_delivery(text,jsonb,uuid,jsonb)','EXECUTE') AS worker_delivery,
+    has_function_privilege('learn_web_runtime','learn_mock_snapshot_internal(text,jsonb,uuid,text,jsonb,text,bigint)','EXECUTE') AS raw_snapshot,
+    has_function_privilege('learn_web_runtime','learn_mock_record_block(uuid,text,text,timestamptz)','EXECUTE') AS write_block,
+    has_table_privilege('learn_web_runtime','learn_mock_attempts','SELECT') AS raw_read,
+    has_function_privilege('learn_identity_runtime','learn_mock_identity_event(text,bigint,text,timestamptz)','EXECUTE') AS identity_intake`);
+  expect(grants.rows).toEqual([{ sweep: true, web_sweep: false, worker_delivery: false, raw_snapshot: false,
+    write_block: false, raw_read: false, identity_intake: true }]);
 });

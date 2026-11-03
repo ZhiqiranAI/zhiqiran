@@ -1,3 +1,4 @@
+import { sweepMockDelivery } from "./mock-delivery-worker.server";
 import { createRetestWorker } from "./retest-worker.server";
 import { createReviews } from "./reviews.server";
 import { runtimeDatabase } from "./workspace.server";
@@ -28,6 +29,7 @@ while (!stopped) {
   try {
     await reviews.sweep();
     await retests.tick();
+    await sweepMockDelivery(await runtimeDatabase("real"));
     const result = await worker.tick(
       process.env.LEARN_WORKER_ID ?? "package-worker",
     );
