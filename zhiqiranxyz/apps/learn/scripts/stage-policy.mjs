@@ -16,6 +16,13 @@ const deliveryAssertions = [
 const deliveryFiles = ["tests/first-retests.test.ts", "tests/tool-evidence-panel.test.tsx"];
 export const suites = {
   F: {
+    "L2-F12-01": {
+      files: ["tests/certification.test.ts", "tests/prerequisites.test.ts"],
+      assertions: ["L21201-SOURCE", "L21201-INVALID", "L21201-MAPPING", "L21201-EXTENSION", "L21201-AUTH"],
+      releaseScope: "L2-certification-specification-and-resource-mapping-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F06-03": {
       files: deliveryFiles,
       assertions: deliveryAssertions,

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "certificationId": "adp-fde",
+  "revision": 1,
+  "specDigest": "e68d962e3c88d8aade97f3fddd1d75c9cc08ab4e9c918309dc7220b0798571a0",
+  "checks": [
+    {
+      "requirements": [
+        "R-CERT-01",
+        "AC-CERT-01"
+      ],
+      "F": [
+        "L21201-SOURCE",
+        "L21201-INVALID",
+        "L21201-MAPPING",
+        "L21201-EXTENSION",
+        "L21201-AUTH"
+      ],
+      "I": "L2-I02 当前课节与授权传播",
+      "P": "L2-P02 内容与考点覆盖复核"
+    },
+    {
+      "requirements": [
+        "R-CERT-02",
+        "AC-CERT-02"
+      ],
+      "F": [],
+      "deferredF": "L2-F12-02",
+      "I": "L2-I02 导入事务与独立审核",
+      "P": "L2-P02 实际题目复核"
+    },
+    {
+      "requirements": [
+        "R-CERT-05",
+        "AC-CERT-05"
+      ],
+      "F": [
+        "L21201-SOURCE"
+      ],
+      "deferredF": "L2-F12-03 / L2-F14 蓝图和试卷",
+      "I": "L2-I02 组卷和题池隔离",
+      "P": "L2-P02 真实样本校验"
+    },
+    {
+      "requirements": [
+        "R-CERT-09",
+        "AC-CERT-09"
+      ],
+      "F": [
+        "L21201-SOURCE",
+        "L21201-MAPPING"
+      ],
+      "deferredF": "L2-F15 作答快照及生命周期",
+      "I": "L2-I02 更新和纠错事务",
+      "P": "L2-P01 恢复时限"
+    },
+    {
+      "requirements": [
+        "R-CERT-10",
+        "AC-CERT-10"
+      ],
+      "F": [
+        "L21201-SOURCE",
+        "L21201-AUTH"
+      ],
+      "deferredF": "L2-F07 / L2-F15 内容及问题反馈",
+      "I": "L2-I02 内容与运营审计",
+      "P": "L2-P02 真实试点"
+    }
+  ],
+  "I": "NOT_RUN",
+  "P": "NOT_RUN"
+}

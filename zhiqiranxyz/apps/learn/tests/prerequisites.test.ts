@@ -649,3 +649,43 @@ it("L20103-RUNNER complete F01 registers all66 applicable assertions while accou
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => policy.selectSuite(stage, "L2-F01")).toThrow();
 });
+
+it("L21201-AUTH certification inventory reuses course editor authority and distinguishes stale study graphs", async () => {
+  await publish();
+  const inventory = () => f.db.withIdentity(person("manager"), "management", async (c) =>
+    (await c.query<{ data: { steps: unknown[]; offerings: { state: string }[] } }>(
+      "SELECT public.learn_certification_inventory('study') data",
+    )).rows[0].data,
+  );
+  const first = await inventory();
+  expect(first.steps).toContainEqual({
+    lessonId: "study.text", stepId: "study.text.step-1", blockId: "study.text.body",
+  });
+  expect(first.offerings[0].state).toBe("validated");
+  await f.pg.exec("UPDATE learn_prerequisite_graphs SET source_digest=repeat('0',64)");
+  expect((await inventory()).offerings[0].state).toBe("stale");
+  const origin = "http://127.0.0.1:3020";
+  const authority = createFixtureAuthority();
+  const runtime = createRuntime(
+    readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    authority, fetch, async () => f.db, undefined, async () => objects,
+  );
+  const url = origin + "/api/manage/courses/study/prerequisites?certification=1";
+  const get = (user?: string) => runtime.api(new Request(url, {
+    headers: user ? { cookie: "zr_xyz_session=" + authority.login(user) } : {},
+  }));
+  expect((await get()).status).toBe(401);
+  expect((await get("u1")).status).toBe(403);
+  expect((await get("manager")).status).toBe(404);
+  await f.pg.exec(`
+    INSERT INTO learn_subjects VALUES('adp-fde','认证课程空壳','fixture');
+    INSERT INTO learn_course_editors VALUES('manager','adp-fde','2099-01-01',false);
+  `);
+  const shell = await runtime.api(new Request(url.replace("/study/", "/adp-fde/"), {
+    headers: { cookie: "zr_xyz_session=" + authority.login("manager") },
+  }));
+  expect(shell.status).toBe(200);
+  expect((await shell.json()).data).toMatchObject({
+    ready: false, sourceDigest: null, spec: { certificationId: "adp-fde" },
+  });
+});

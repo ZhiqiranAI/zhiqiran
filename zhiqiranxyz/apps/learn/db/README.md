@@ -185,3 +185,7 @@ SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线�
 ## SQL031 复测待办与实际成果
 
 在 SQL030 后应用 SQL031，再应用 `permissions.sql`。Worker 可领取与投递，Web 可读本人待办及关联成果，运行角色通过受限函数访问。 [复测说明](../docs/first-retest.md)
+
+## SQL032 认证课程映射核查
+
+在 SQL031 后应用 SQL032 和当前 `permissions.sql`。管理查询复用课程编辑权限，以当前学习步骤和前置图计算映射缺项。 [认证规格与资源映射](../docs/certification-specification.md)

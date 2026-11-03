@@ -840,6 +840,10 @@ export function createRuntime(
           url = new URL(request.url);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
         if (surface === "manage" && !task) {
+          if (request.method === "GET" && url.search === "?certification=1") {
+            const { readCertification } = await import("./certification.server");
+            return json(await readCertification(await database(), p, subject));
+          }
           if (url.search) throw new DataError("INVALID_PREREQUISITE");
           if (request.method === "GET")
             return json(await prerequisiteManagement(request, subject));

@@ -256,6 +256,8 @@ export async function fixture(path?: string, initialize = true) {
     await pg.exec(await readFile(new URL("../db/initialization/030-retest-schedules.sql",import.meta.url),"utf8"));
   if (initialize)
     await pg.exec(await readFile(new URL("../db/initialization/031-retest-delivery.sql",import.meta.url),"utf8"));
+  if (initialize)
+    await pg.exec(await readFile(new URL("../db/initialization/032-certification-mapping.sql",import.meta.url),"utf8"));
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });

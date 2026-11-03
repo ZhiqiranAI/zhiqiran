@@ -48,6 +48,7 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
+  const isCertification = task === "L2-F12-01";
   const isRetestSchedule = task === "L2-F06-02";
   const isRetestDelivery = ["L2-F06-03", "L2-F06"].includes(task);
   const isRetestTask = task === "L2-F06-01" || isRetestSchedule || isRetestDelivery;
@@ -129,6 +130,18 @@ try {
         return { task: id, sha: prior.sha, sha256: expected };
       })
     : undefined;
+  let certificationPredecessor;
+  if (isCertification) {
+    const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F01-03/attempt-01/full-f01/receipt.json"));
+    const prior = JSON.parse(bytes);
+    const sha256 = digest(bytes);
+    if (sha256 !== "9344e76450187df89ecc9e5904b7e171f23cfc0b717734f1e28c9119e8e7e92c" ||
+        prior.task !== "L2-F01" || !prior.sourceBound || !prior.packageComplete ||
+        prior.result !== "PASS_F_CONTROLLED" ||
+        spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
+      throw Error("CERTIFICATION_PREDECESSOR_NOT_ACCEPTED");
+    certificationPredecessor = { task: prior.task, sha: prior.sha, sha256 };
+  }
   let l2Prerequisite;
   if (
     [
@@ -538,7 +551,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task) || isRetestTask
+    ].includes(task) || isRetestTask || isCertification
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -588,6 +601,11 @@ try {
       receipt.nextTask = isRetestDelivery
         ? "L2-F12-01"
         : isRetestSchedule ? "L2-F06-03" : "L2-F06-02";
+    }
+    if (isCertification) {
+      receipt.predecessors = [certificationPredecessor];
+      receipt.nextTask = "L2-F12-02";
+      receipt.certificationDigest = JSON.parse(readFileSync("acceptance/l21201-certification.json", "utf8")).specDigest;
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
@@ -786,13 +804,13 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isRetestTask) {
+      if (isRetestTask || isCertification) {
         if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {
           const matches = tests.filter((a) => a.title.startsWith(id + " "));
           if (matches.length !== 1 || matches[0].status !== "passed")
-            throw Error("MISSING_FIRST_RETEST_ASSERTION:" + id);
+            throw Error("MISSING_TASK_ASSERTION:" + id);
         }
       }
       run("build", "scripts/run.mjs", ["build"]);
