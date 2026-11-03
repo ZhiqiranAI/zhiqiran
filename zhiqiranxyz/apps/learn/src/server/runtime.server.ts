@@ -842,16 +842,27 @@ export function createRuntime(
           url = new URL(request.url);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
         if (!task && url.searchParams.get("questionBank") === "1") {
-          const allowed = surface === "manage" ? ["questionBank", "id"] : ["questionBank", "context"];
+          const allowed = surface === "manage" ? ["questionBank", "id", "blueprint", "revision"] : ["questionBank", "context"];
           const keys = [...url.searchParams.keys()];
           if (new Set(keys).size !== keys.length || keys.some((key) => !allowed.includes(key)))
             throw new DataError("INVALID_REVIEW");
           if (surface === "manage") {
+            const blueprint = url.searchParams.get("blueprint") === "1";
+            const rawRevision = url.searchParams.get("revision");
+            const revision = rawRevision === null ? null : Number(rawRevision);
+            if ((blueprint && url.searchParams.has("id")) ||
+                (!blueprint && (rawRevision !== null || url.searchParams.has("blueprint"))) ||
+                (revision !== null && (!/^[1-9]\d*$/.test(rawRevision!) || !Number.isSafeInteger(revision))))
+              throw new DataError("INVALID_REVIEW");
+            if (blueprint && request.method === "GET") return json({
+              blueprint: await questionBank.readBlueprint(p, subject, revision),
+              csrfToken: csrfToken(p.sessionId, config),
+            });
             if (request.method === "GET") return json({
               bank: await questionBank.read(p, subject, url.searchParams.get("id")),
               csrfToken: csrfToken(p.sessionId, config),
             });
-            if (request.method === "POST" && !url.searchParams.has("id")) {
+            if (request.method === "POST" && !url.searchParams.has("id") && revision === null) {
               checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
               if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
                 throw new DataError("INVALID_REVIEW");
@@ -863,7 +874,9 @@ export function createRuntime(
               } catch {
                 throw new DataError("INVALID_REVIEW");
               }
-              return json(await questionBank.write(p, subject, body));
+              return json(blueprint
+                ? await questionBank.writeBlueprint(p, subject, body)
+                : await questionBank.write(p, subject, body));
             }
           } else if (request.method === "GET") {
             let context: unknown;

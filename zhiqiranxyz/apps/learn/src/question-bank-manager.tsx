@@ -29,6 +29,9 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
   const [selected, setSelected] = useState<Detail | null>(null);
   const [draft, setDraft] = useState("");
   const [batch, setBatch] = useState("");
+  const [retirement, setRetirement] = useState("");
+  const [blueprintDraft, setBlueprintDraft] = useState("");
+  const [blueprint, setBlueprint] = useState<{ revision: number; state: string } | null>(null);
   const [note, setNote] = useState("");
   const [role, setRole] = useState("technical");
   const [issues, setIssues] = useState<Result["issues"]>([]);
@@ -50,6 +53,11 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
         : "row" in body ? (body.row as { id: string }).id : null;
       if (id) await open(id);
     }
+  }
+  const blueprintEndpoint = endpoint + "&blueprint=1";
+  async function refreshBlueprint() {
+    const data = await io.read<{ blueprint: { revision: number; state: string } | null }>(blueprintEndpoint);
+    setBlueprint(data.blueprint);
   }
   if (io.blocked) return <p>题库访问已停止。</p>;
   const transition = (action: string, extra: object = {}) => {
@@ -87,6 +95,27 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
           <button onClick={() => transition("publish")}>发布到题库</button>
           <button onClick={() => transition("retire")}>下架题目</button>
         </>}
+        <h3>用途池与试卷蓝图</h3>
+        <button onClick={() => void io.act(refreshBlueprint)}>查询当前蓝图</button>
+        {blueprint && <p>蓝图 r{blueprint.revision} · {blueprint.state}</p>}
+        <label>蓝图清单 JSON
+          <textarea value={blueprintDraft} onChange={(e) => setBlueprintDraft(e.target.value)} maxLength={128000} />
+        </label>
+        <button onClick={() => void io.act(async () => {
+          await io.write(blueprintEndpoint, {
+            action: "publish_blueprint", expectedRevision: blueprint?.revision ?? null,
+            manifest: JSON.parse(blueprintDraft),
+          });
+          await refreshBlueprint();
+        })}>确认发布蓝图</button>
+        <label>紧急退役修订 JSON
+          <input value={retirement} onChange={(e) => setRetirement(e.target.value)} maxLength={256} />
+        </label>
+        <button disabled={!retirement.trim()} onClick={() => void io.act(async () => {
+          await io.write(blueprintEndpoint, { action: "retire_revision", ref: JSON.parse(retirement) });
+          await refreshBlueprint();
+          await refresh();
+        })}>确认紧急退役</button>
         <p>制表符表格列顺序如下。选项、答案、来源使用单行 JSON。</p>
         <code>{columns.join(" · ")}</code>
         <label>批量表格或 JSON 数组

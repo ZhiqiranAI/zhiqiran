@@ -181,3 +181,110 @@ it("L21202-HTTP rejects CSRF and cross-course attempts and serves authorized det
   expect(body).toContain("q.model");
   expect(body).not.toMatch(/ANSWER_SENTINEL|answer|explanation|source/);
 });
+
+function blueprintFixture() {
+  const candidates: import("../src/server/question-blueprint.server").BlueprintCandidate[] = [];
+  function add(pool: string, pointId: string, type: "single" | "multiple") {
+    const id = "q.blueprint-" + (candidates.length + 1);
+    candidates.push({ id, revision: 1, pointId, type, pool, stem: "合成蓝图题 " + id });
+    return { id, revision: 1 };
+  }
+  const practice = Array.from({ length: 240 }, () => add("practice", "kp.model-basics", "single"));
+  const quotas = [
+    ["ai-foundations",4,2], ["platform-boundaries",2,2], ["application-building",8,5],
+    ["solution-design",10,5], ["industry-delivery",6,3], ["operations",6,1], ["responsible-ai",4,2],
+  ] as const;
+  const mock = (pool: string) => quotas.flatMap(([domain, single, multiple]) => {
+    const points = adpCertification.spec.points.filter((p) => p.domain === domain);
+    return Array.from({ length: single + multiple }, (_, index) =>
+      add(pool, points[index % points.length].id, index < single ? "single" : "multiple"));
+  });
+  const manifest = { practice, diagnostic: practice.slice(0,20), m1: mock("m1"), m2: mock("m2") };
+  return { candidates, manifest };
+}
+
+it("L21203-QUOTAS requires 240 practice, 20 pinned diagnostic entries and two disjoint 40+20 blueprints with every industry", async () => {
+  const { validateBlueprint } = await import("../src/server/question-blueprint.server");
+  const { candidates, manifest } = blueprintFixture();
+  expect(validateBlueprint(manifest, candidates)).toEqual(manifest);
+  const badCounts = { ...manifest, practice: manifest.practice.slice(1) };
+  expect(() => validateBlueprint(badCounts, candidates)).toThrow("DATA_CONFLICT");
+  const wrongDomain = candidates.map((q) => q.id === manifest.m1[0].id
+    ? { ...q, pointId: "kp.requirements" } : q);
+  expect(() => validateBlueprint(manifest, wrongDomain)).toThrow("DATA_CONFLICT");
+  const noLegal = candidates.map((q) => q.pool === "m1" && q.pointId === "kp.legal"
+    ? { ...q, pointId: "kp.finance" } : q);
+  expect(() => validateBlueprint(manifest, noLegal)).toThrow("DATA_CONFLICT");
+  const { mockBlueprint } = await import("../../../packages/core/src/courses/question-blueprint");
+  expect(Object.entries(mockBlueprint.domains).map(([id,[s,m]]) => ({
+    id, weight: (s * mockBlueprint.scoreUnits.single + m * mockBlueprint.scoreUnits.multiple) / 2,
+  }))).toEqual(adpCertification.spec.domains.map(({ id, weight }) => ({ id, weight })));
+});
+
+it("L21203-ISOLATION rejects repeated IDs, normalized stems, wrong revisions and cross-purpose selections", async () => {
+  const { validateBlueprint } = await import("../src/server/question-blueprint.server");
+  const { candidates, manifest } = blueprintFixture();
+  const duplicated = structuredClone(manifest);
+  duplicated.m2[0] = duplicated.m1[0];
+  expect(() => validateBlueprint(duplicated, candidates)).toThrow("DATA_CONFLICT");
+  const crosses = structuredClone(manifest);
+  [crosses.m2[0], crosses.practice[30]] = [crosses.practice[30], crosses.m2[0]];
+  expect(() => validateBlueprint(crosses, candidates)).toThrow("DATA_CONFLICT");
+  const wrongDiagnostic = structuredClone(manifest);
+  wrongDiagnostic.diagnostic[0] = { ...manifest.practice[0], revision: 2 };
+  expect(() => validateBlueprint(wrongDiagnostic, candidates)).toThrow("DATA_CONFLICT");
+  wrongDiagnostic.diagnostic[0] = manifest.m1[0];
+  expect(() => validateBlueprint(wrongDiagnostic, candidates)).toThrow("DATA_CONFLICT");
+  const duplicates = candidates.map((q, i) => i === 1 ? { ...q, stem: "  合成蓝图题　Q.BLUEPRINT-1 " } : q);
+  expect(() => validateBlueprint(manifest, duplicates)).toThrow("DATA_CONFLICT");
+});
+
+it("L21203-SNAPSHOT publishes immutable scoped metadata and holds it after emergency retirement", async () => {
+  const { candidates, manifest } = blueprintFixture();
+  const publish = { action: "publish_blueprint", expectedRevision: null, manifest };
+  await expect(bank.writeBlueprint(author, subject, publish)).rejects.toThrow("DATA_CONFLICT");
+  await f.pg.query(`INSERT INTO learn_questions(subject_id,id,revision,state,published_source_digest)
+    SELECT $1,x->>'id',1,'published',public.learn_prerequisite_source($1)->>'digest'
+    FROM jsonb_array_elements($2::jsonb) x`, [subject, JSON.stringify(candidates)]);
+  const fixtureRows = candidates.map((q) => ({
+    ...row(q.id, q.pool as QuestionRow["pool"]),
+    pointId: q.pointId, type: q.type, stem: q.stem, answer: q.type === "single" ? ["b"] : ["a","b"],
+  }));
+  // Synthetic catalog for this contract; question review/publication is separately exercised above.
+  await f.pg.query(`INSERT INTO learn_question_revisions(subject_id,id,revision,author,spec_digest,body)
+    SELECT $1,x->>'id',1,'manager',$2,x FROM jsonb_array_elements($3::jsonb) x`,
+    [subject, adpCertification.digest, JSON.stringify(fixtureRows)]);
+  expect(await bank.writeBlueprint(author, subject, publish)).toEqual({ revision: 1 });
+  await expect(bank.writeBlueprint(author, subject, publish)).rejects.toThrow("DATA_CONFLICT");
+  const first = await bank.readBlueprint(author, subject, 1);
+  expect(first).toMatchObject({ revision: 1, state: "available", manifest, rules: { minutes: 90, maxUnits: 200 } });
+  expect(JSON.stringify(first)).not.toMatch(/ANSWER_SENTINEL|explanation|answer/);
+  await expect(bank.readBlueprint(person(), subject, 1)).rejects.toThrow("ACCESS_DENIED");
+  await expect(bank.readBlueprint(author, "s1", 1)).rejects.toThrow("ACCESS_DENIED");
+
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    auth, fetch, async () => f.db);
+  const url = origin + "/api/manage/courses/adp-fde/prerequisites?questionBank=1&blueprint=1&revision=1";
+  const get = (path: string, user: string) => runtime.api(new Request(path, {
+    headers: { cookie: "zr_xyz_session=" + auth.login(user) },
+  }));
+  const response = await get(url, "manager");
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect((await response.json()).data.blueprint).toEqual(first);
+  expect((await get(url, "u1")).status).toBe(403);
+  expect((await get(url.replace("/manage/", "/learner/"), "u1")).status).toBe(400);
+
+  const edited = fixtureRows[0];
+  await expect(write({ action: "edit", expectedRevision: 1, row: { ...edited, pool: "m2" } })).rejects.toThrow("DATA_CONFLICT");
+  await write({ action: "edit", expectedRevision: 1, row: { ...edited, stem: "新修订的合成题" } });
+  expect(await bank.readBlueprint(author, subject, 1)).toEqual(first);
+  await expect(bank.writeBlueprint(author, subject, { ...publish, expectedRevision: 1 })).rejects.toThrow("DATA_CONFLICT");
+  await bank.writeBlueprint(author, subject, { action: "retire_revision", ref: manifest.practice[0] });
+  await bank.writeBlueprint(author, subject, { action: "retire_revision", ref: manifest.practice[0] });
+  expect(await bank.readBlueprint(author, subject, 1)).toMatchObject({ state: "held", manifest });
+  await write(transition("retire", manifest.m2[0].id));
+  await expect(bank.writeBlueprint(author, subject, { ...publish, expectedRevision: 1 })).rejects.toThrow("DATA_CONFLICT");
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_question_blueprints")).rows).toEqual([{ n: 1 }]);
+});

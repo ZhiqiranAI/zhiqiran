@@ -16,6 +16,17 @@ const deliveryAssertions = [
 const deliveryFiles = ["tests/first-retests.test.ts", "tests/tool-evidence-panel.test.tsx"];
 export const suites = {
   F: {
+    "L2-F12": {
+      files: ["tests/certification.test.ts", "tests/prerequisites.test.ts", "tests/question-bank.test.ts", "tests/ui/question-bank.test.tsx"],
+      assertions: [
+        "L21201-SOURCE", "L21201-INVALID", "L21201-MAPPING", "L21201-EXTENSION", "L21201-AUTH",
+        "L21202-IMPORT", "L21202-REVIEW", "L21202-VISIBILITY", "L21202-HTTP", "L21202-UI",
+        "L21203-QUOTAS", "L21203-ISOLATION", "L21203-SNAPSHOT",
+      ],
+      releaseScope: "L2-certification-and-question-bank-package-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F12-02": {
       files: ["tests/question-bank.test.ts", "tests/ui/question-bank.test.tsx"],
       assertions: ["L21202-IMPORT", "L21202-REVIEW", "L21202-VISIBILITY", "L21202-HTTP", "L21202-UI"],

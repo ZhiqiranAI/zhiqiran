@@ -1,3 +1,5 @@
+import { blueprintCommand, mockBlueprint } from "../../../../packages/core/src/courses/question-blueprint";
+import { validateBlueprint, type BlueprintCandidate, type BlueprintSnapshot } from "./question-blueprint.server";
 import {
   questionBankCommand, questionId, questionRow, type QuestionRow,
 } from "../../../../packages/core/src/courses/question-bank";
@@ -34,6 +36,32 @@ export function createQuestionBank(database: () => Promise<LearnDatabase>) {
       return manage(p, subject, async (c) => {
         if (id !== null && !questionId.safeParse(id).success) throw new DataError("INVALID_REVIEW");
         return id ? detail(c, subject, id) : list(c, subject);
+      });
+    },
+    readBlueprint(p: Principal, subject: string, revision: number | null = null) {
+      return manage(p, subject, async (c) => {
+        const result = await query<BlueprintSnapshot | null>(c, "SELECT public.learn_blueprint_read($1,$2) data", [subject, revision]);
+        if (result && result.specDigest !== adpCertification.digest) result.state = "held";
+        return result;
+      });
+    },
+    writeBlueprint(p: Principal, subject: string, body: unknown) {
+      return manage(p, subject, async (c) => {
+        const parsed = blueprintCommand.safeParse(body);
+        if (!parsed.success) throw new DataError("INVALID_REVIEW");
+        const command = parsed.data;
+        if (command.action === "retire_revision") {
+          await c.query("SELECT public.learn_retire_question_revision($1,$2,$3)", [subject, command.ref.id, command.ref.revision]);
+          return { state: "retired" };
+        }
+        const { practice, m1, m2 } = command.manifest;
+        const digest = adpCertification.digest;
+        const candidates = await query<BlueprintCandidate[]>(c, "SELECT public.learn_blueprint_candidates($1,$2,$3) data",
+          [subject, JSON.stringify([...practice, ...m1, ...m2]), digest]);
+        const manifest = validateBlueprint(command.manifest, candidates);
+        const revision = await query<number>(c, "SELECT to_jsonb(public.learn_blueprint_publish($1,$2,$3,$4,$5)) data",
+          [subject, command.expectedRevision, digest, JSON.stringify(manifest), JSON.stringify(mockBlueprint)]);
+        return { revision };
       });
     },
     write(p: Principal, subject: string, body: unknown) {
