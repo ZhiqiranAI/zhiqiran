@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "run_id": "29892a71-3894-44c4-912f-1eac17c0d7d4",
+      "kind": "asset",
+      "size_bytes": 49,
+      "sha256": "1fd681885e11021bebf2d5c330d4962338f1220e86beb9f8f842e7529501d0ba"
+    },
+    {
+      "run_id": "e8ba2def-1b3d-4fb0-b4df-71d9382a7528",
+      "kind": "course",
+      "size_bytes": 42,
+      "sha256": "6de1d0500f24947d8875b10b2cd355802ba57f925e3a656a543604c88b93b57f"
+    }
+  ],
+  "runs": [
+    {
+      "id": "e8ba2def-1b3d-4fb0-b4df-71d9382a7528",
+      "state": "succeeded",
+      "owner_id": "fixture-learner",
+      "error_code": "OK"
+    },
+    {
+      "id": "29892a71-3894-44c4-912f-1eac17c0d7d4",
+      "state": "succeeded",
+      "owner_id": "u1",
+      "error_code": "OK"
+    }
+  ],
+  "objects": [],
+  "dispatches": [
+    {
+      "id": "5196f068-e9f7-41fe-96ec-1ddf45ddbe79"
+    },
+    {
+      "id": "4fa82369-b362-40b8-b6dc-8a83835197e1"
+    }
+  ]
+}

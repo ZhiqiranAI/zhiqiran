@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.47｜制定日期：2026-10-19｜修订日期：2026-11-03\
+> 文档版本：2.1.48｜制定日期：2026-10-19｜修订日期：2026-11-03\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool Web/API及独立Worker的01公共框架已建立\
-> 配套文件：[开发实施计划 v2.3.51](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 状态为15包和45个子任务受控DONE。L2-F04整包受控通过，下一项L2-F05-01（F）。L1-G-F仅原039cd733候选PASS/READY，其余8个Gate和发布为NOT_RUN。
+> 配套文件：[开发实施计划 v2.3.52](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 状态为15包和46个子任务受控DONE。L2-F05-01受控通过，L2-F05包IN_PROGRESS，下一项L2-F05-02（F）。L1-G-F仅原039cd733候选PASS/READY，其余8个Gate和发布为NOT_RUN。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -302,7 +302,7 @@ authorizeAndRead({
 | 工具与运行（tool所有） | `tool_definitions`、`tool_entitlements`、`tool_runs(id, user_id, tool_id, operation, config_digest, idempotency_key, state, input_refs, output_refs, usage, error_code)`、`tool_run_steps`、`tool_run_events` | 运行可无课程/任务关联；关联任务时核验同一用户与当前权限，生产运行不得以mock或prompt-preview充数 |
 | AI请求、派发及账本 | `xyz_ai_requests`、`xyz_ai_dispatches`、`xyz_ai_dispatch_attempts`、`xyz_ai_usage_ledger` | 工具与教练均关联权威请求记录；区分用户请求、实际派发与成功次数/成本预留结算，持久保存幂等键、类别、日界、截止时间及租约代次。请求预留、派发上限和费用预算以数据库事务/锁原子判定，Worker重启不能重置计数或丢失未知消耗 |
 
-新增`tool_prompt_assets / tool_prompt_versions / tool_prompt_test_cases / tool_prompt_comparisons`保存私有资产、不可变版本、变量、A/B条件和结果；所有者、来源依赖及删除状态在每次读取/再用/导出检查。learn只保留`tool_run_id`及必要关联摘要，不复制第二份权威输出。原learn_tool_*与learn_ai_*尚属设计，本轮仅调整规划归属；如实施时已有记录，须采用前向兼容方案，不能据此清库。共享xyz_ai_*的DDL由共同执行域维护，tool_*由tool维护，learn_*由learn维护，运行角色仅获对应表及受控共同函数权限。
+新增`tool_prompt_assets / tool_prompt_versions / tool_prompt_test_cases / tool_prompt_comparisons`保存私有资产、不可变版本、变量、A/B条件和结果；所有者、来源依赖及删除状态在每次读取/再用/导出检查。learn 的 `learn_tool_evidence_links` 保存本人确认的固定引用，含运行 ID、版本、生命周期代次和摘要。提交时同一引用纳入证据摘要。原输出及独立人工修订由 tool 保存，导师读时由 tool 回查当前分配及引用。现有数据使用前向兼容迁移。共享xyz_ai_*的DDL由共同执行域维护，tool_*由tool维护，learn_*由learn维护，运行角色仅获对应表及受控共同函数权限。
 
 成果本体与课程受限资料分开存储和分类。个人原创作品、已向其开放的反馈和学习状态按平台PRD保留与导出；任务快照附带的教材原文、模板、教师资料和评分答案继续按当前资源权限过滤，不因保留证据而放宽。导出按条目保留来源及限制说明，无法分离的受限原文不进入成果包。
 
@@ -1130,3 +1130,10 @@ L2-F04-02已完成本机受控验收。独立 Worker 按冻结配置执行，问
 L2-F04-03及L2-F04整包已完成本机受控验收。问答复用F09的成功额度、跨工具频率与并发、派发及费用账本。供应商明确临时未受理时最多重试一次，未知结果仅查询。可核验用量按冻结价格结算，其余保留预留。冻结20题及引用核验管线，真实60次输出移交L2-I02。累计15包和45个子任务DONE，下一项L2-F05-01（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [执行证据](./execution/tool/L2-F04-03/attempt-01/review.md)。
 
 验收绑定源码 `4e4d9b0f0ab78872ba243fc1a15f358435963169`、verificationId `8b49fc71-3050-4a6a-bfad-aabbe9b8fa56`。tool 266 项与 learn 625 项通过，双应用构建和浏览器链路通过。固定 20 题逐题执行本机确定性验证，其中 3 个越权样本均无派发。
+
+
+## 2026-11-03 L2-F05-01 固定成果、导师证据与比较验收
+
+L2-F05-01已完成本机受控验收。tool 权威保存原输出和人工修订，learn 本人确认后仅保存固定版本引用，正式提交将其纳入证据摘要。导师仅在当前分配下读取该提交的确切引用，tool 逐次复核，撤销和越版本拒绝。比较页显示首版、修订、来源、辅助条件和行差异，复测与迁移以冻结样本验证。L2-F05 包为IN_PROGRESS，累计15包和46个子任务DONE。下一项L2-F05-02（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [执行证据](./execution/tool/L2-F05-01/attempt-01/review.md)。
+
+验收绑定源码 `3f9e8e709bb6d803ca6c0746281f5aa6adbd0a60`、verificationId `4d2c3549-5128-4143-a590-bafb10741670`。tool 266 项和 learn 631 项通过。双 PGlite API 测试验证同一提交和当前导师委托，浏览器验证固定引用和人工修订。导出、回收整包和实际复测迁移依次留 F05-02、F05-03 和 F06。
