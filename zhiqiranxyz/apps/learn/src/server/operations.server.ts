@@ -1,3 +1,4 @@
+import { evidenceBridge, toolEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
 import type { GoalExport } from "../../../../packages/core/src/courses/personal-goals";
 import { randomUUID } from "node:crypto";
 import type { Principal } from "./auth.server";
@@ -237,6 +238,7 @@ export async function applyIdentityEvent(
     revision: number;
     status: "active" | "disabled" | "deleted";
   },
+  relay?: (event: {userId:string;revision:number;status:"active"|"disabled"|"deleted"})=>Promise<unknown>,
 ) {
   if (
     !event.userId ||
@@ -246,7 +248,7 @@ export async function applyIdentityEvent(
     !["active", "disabled", "deleted"].includes(event.status)
   )
     throw new DataError("INVALID_IDENTITY_EVENT");
-  return db.transaction(
+  const result = await db.transaction(
     async (c) =>
       (
         await c.query<{ data: unknown }>(
@@ -255,4 +257,12 @@ export async function applyIdentityEvent(
         )
       ).rows[0].data,
   );
+  await relay?.(event);
+  return result;
+}
+export function toolIdentityRelay(bridge:ReturnType<typeof evidenceBridge>) {
+  return async (event: Parameters<typeof applyIdentityEvent>[1]) => {
+    const reply = await bridge.call(toolEvidencePath,{operation:"lifecycle:identity",event}) as {applied?:boolean};
+    if (reply?.applied !== true) throw new DataError("TOOL_IDENTITY_UNCONFIRMED");
+  };
 }

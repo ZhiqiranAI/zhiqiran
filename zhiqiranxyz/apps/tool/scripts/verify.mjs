@@ -29,7 +29,8 @@ try {
   );
   process.exit(1);
 }
-const isOwnerExport = selection.task === "L2-F05-02";
+const isEvidencePackage = ["L2-F05","L2-F05-03"].includes(selection.task);
+const isOwnerExport = selection.task === "L2-F05-02" || isEvidencePackage;
 const isEvidence = selection.task === "L2-F05-01" || isOwnerExport;
 const isQaPackage = ["L2-F04","L2-F04-03"].includes(selection.task);
 const isQaExecution = selection.task === "L2-F04-02" || isQaPackage;
@@ -119,7 +120,7 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope: isOwnerExport ? "F0502_OWNER_EXPORT_ONLY" : isEvidence ? "F0501_VERSIONED_EVIDENCE_ONLY" : isQaPackage ? "F04_DOCUMENT_QA_PACKAGE_CONTROLLED" : isQaExecution ? "F0402_DOCUMENT_QA_EXECUTION_ONLY" : isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
+  scope: isEvidencePackage ? "F05_EVIDENCE_LIFECYCLE_PACKAGE_CONTROLLED" : isOwnerExport ? "F0502_OWNER_EXPORT_ONLY" : isEvidence ? "F0501_VERSIONED_EVIDENCE_ONLY" : isQaPackage ? "F04_DOCUMENT_QA_PACKAGE_CONTROLLED" : isQaExecution ? "F0402_DOCUMENT_QA_EXECUTION_ONLY" : isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "F11_PROMPT_WORKSHOP_ASSETS_HISTORY_ONLY"
     : selection.task === "L2-F11-02"
       ? "F1102_SAME_CONDITION_COMPARISON_ONLY"
@@ -161,7 +162,7 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: isOwnerExport ? "L2-F05-03" : isEvidence ? "L2-F05-02" : isQaPackage ? "L2-F05-01" : isQaExecution ? "L2-F04-03" : isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
+  nextTask: isEvidencePackage ? "L2-F06-01" : isOwnerExport ? "L2-F05-03" : isEvidence ? "L2-F05-02" : isQaPackage ? "L2-F05-01" : isQaExecution ? "L2-F04-03" : isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "L2-F01-01"
     : selection.task === "L2-F11-02"
       ? "L2-F11-03"
@@ -330,6 +331,7 @@ try {
     ];
     if (isEvidence) learnAssertions.push(...JSON.parse(readFileSync("acceptance/f0501-learn-tests.json")));
     if (isOwnerExport) learnAssertions.push(...JSON.parse(readFileSync("acceptance/f0502-learn-tests.json")));
+    if (isEvidencePackage) learnAssertions.push(...JSON.parse(readFileSync("acceptance/f0503-learn-tests.json")));
     validateReport(learnReport, learnFiles, learnAssertions, true, true);
     if (isOwnerExport) {
       const archive = readFileSync(path.resolve(app,"../learn/.artifacts/owner-evidence",id+".zip"));
@@ -371,7 +373,7 @@ try {
     if (digest() !== receipt.sourceDigest) throw Error("SOURCE_CHANGED_DURING_RUN");
     writeFileSync(path.join(out, "source-inputs.json"), JSON.stringify(initial, null, 2) + "\n");
     receipt.result = "PASS_F_CONTROLLED";
-    receipt.packageComplete = isQaPackage;
+    receipt.packageComplete = isQaPackage || isEvidencePackage;
     if (quality) {
       const cases = quality.cases.map((c,i) => ({
         id:c.id, expected:c.expected, assertion:qualityNames[i], result:"PASS_FIXTURE",
@@ -387,7 +389,7 @@ try {
     receipt.realCloudCalls = 0;
     receipt.modelCalls = 0;
     receipt.notRun = [...(!isQaExecution ? ["F04-02_EXECUTION"] : []), ...(!isQaPackage ? ["F04-03_QUALITY_BUDGET_ACCEPTANCE"] : ["REAL_QUALITY_20X3"]), "REAL_CLOUD", "I", "P", "RELEASE"];
-    if (isEvidence) receipt.notRun = [...(isOwnerExport ? [] : ["F05-02_EXPORT"]),"F05-03_LIFECYCLE_PACKAGE","F06_LIVE_RETEST_TRANSFER","REAL_CLOUD","I","P","RELEASE"];
+    if (isEvidence) receipt.notRun = [...(isOwnerExport ? [] : ["F05-02_EXPORT"]),...(isEvidencePackage ? [] : ["F05-03_LIFECYCLE_PACKAGE"]),"F06_LIVE_RETEST_TRANSFER","REAL_CLOUD","I","P","RELEASE"];
     save();
     console.log(JSON.stringify({
       result: receipt.result, task: receipt.task,

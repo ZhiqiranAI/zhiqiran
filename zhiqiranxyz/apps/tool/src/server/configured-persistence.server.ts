@@ -1,3 +1,4 @@
+import { evidenceBridge, learnEvidencePath } from "../../../../packages/tool-contracts/src/evidence-bridge.server";
 import { readQaCitations } from "./document-qa-worker.server";
 import { createToolPersistence } from "./persistence.server";
 import type { Driver, Connection } from "@zhiqiranxyz/ai-execution";
@@ -50,19 +51,34 @@ export async function createPostgresDriver(
 declare global {
   var __toolFixtureDriver: undefined | (() => Promise<Driver>);
 }
+export function toolReferenceClearance(mode:"fixture"|"real", env:NodeJS.ProcessEnv,
+  transport = fetch): NonNullable<NonNullable<Parameters<typeof createToolPersistence>[2]>["externalReferencesClear"]> {
+  const bridge = evidenceBridge(mode,env,transport);
+  return async (c,id,revision) => {
+    const generation = revision ?? (await c.query<{revision:number}>(
+      "SELECT revision FROM tool_lifecycle_resources WHERE id=$1",[id],
+    )).rows[0]?.revision;
+    if (!generation) return false;
+    try {
+      const result = await bridge.call(learnEvidencePath,{operation:"evidence:purge-check",runId:id,revision:generation}) as {allowed?:boolean};
+      return result?.allowed === true;
+    } catch { return false; }
+  };
+}
 let singleton: Promise<ReturnType<typeof createToolPersistence>> | undefined;
 export function configuredPersistence() {
   return (singleton ??= (async () => {
     const fixture = (process.env.TOOL_ADAPTER_MODE ?? "fixture") === "fixture";
+    const externalReferencesClear = toolReferenceClearance(fixture ? "fixture" : "real",process.env);
     if (fixture) {
       if (
         process.env.TOOL_LOCAL_FIXTURE !== "1" ||
         !globalThis.__toolFixtureDriver
       )
         throw Error("TOOL_FIXTURE_DRIVER_NOT_CONFIGURED");
-      return createToolPersistence(await globalThis.__toolFixtureDriver(), Date.now, { requireDocumentQa: true });
+      return createToolPersistence(await globalThis.__toolFixtureDriver(), Date.now, { requireDocumentQa: true, externalReferencesClear });
     }
-    return createToolPersistence(await createPostgresDriver(process.env), Date.now, { requireDocumentQa: true });
+    return createToolPersistence(await createPostgresDriver(process.env), Date.now, { requireDocumentQa: true, externalReferencesClear });
   })());
 }
 export const configuredPorts: ToolPorts = {

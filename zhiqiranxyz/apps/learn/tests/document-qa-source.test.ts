@@ -60,6 +60,7 @@ it("F0401-LEARN current authorized learner block returns only owned source metad
   expect(await bridge.read(request())).toEqual({
     ownerId: "u1",
     size: Buffer.byteLength(text),
+    generation: expect.stringMatching(/^[a-f0-9]{64}$/),
     sha256: createHash("sha256").update(text).digest("hex"),
   });
 });

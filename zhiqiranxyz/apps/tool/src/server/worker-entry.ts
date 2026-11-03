@@ -30,3 +30,6 @@ export { workshopConfiguration } from "./workshop.server";
 export { assertQaConfiguration, createDocumentQaWorker } from "./document-qa-worker.server";
 export { createCourseQaResolver } from "./qa-course.server";
 export { documentQaExecution } from "../../../../packages/tool-contracts/src/document-qa";
+
+export { runToolRetention } from "./retention.server";
+export { toolReferenceClearance } from "./configured-persistence.server";

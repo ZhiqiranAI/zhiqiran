@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { Readable } from "node:stream";
+import { addAbortSignal, Readable } from "node:stream";
 import {
   FILE_LIMIT,
   fileMetadata,
@@ -88,10 +88,12 @@ export function validateAttemptBytes(input: unknown, bytes: Buffer) {
 export async function boundedBytes(
   input: ReadableStream<Uint8Array> | Readable | null,
   limit = FILE_LIMIT,
+  signal?: AbortSignal,
 ): Promise<Buffer> {
   if (!input) throw new DataError("INVALID_ATTEMPT");
   const stream =
     input instanceof Readable ? input : Readable.fromWeb(input as never);
+  if (signal) addAbortSignal(signal,stream);
   const chunks: Buffer[] = [];
   let n = 0;
   for await (const c of stream) {

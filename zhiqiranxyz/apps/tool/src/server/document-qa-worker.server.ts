@@ -33,7 +33,7 @@ type CourseReader = (
   owner: string,
   source: CourseSource,
   execution: true,
-) => Promise<{ size: number; sha256: string; text?: unknown }>;
+) => Promise<{ size: number; sha256: string; text?: unknown; generation?: string }>;
 const qaBuild = "qa-extract-v1";
 export type QaConfiguration = ToolConfig & { model: ModelSnapshot };
 const active = (r: RequestRow) =>
@@ -127,7 +127,7 @@ export async function loadQaSources(
           decodeCourseSource(source.ref)!,
           true,
         );
-        if (live.sha256 !== source.sha256 || live.size !== source.size)
+        if (live.sha256 !== source.sha256 || live.size !== source.size || live.generation !== source.generation)
           return fail("QA_SOURCE_CHANGED");
         text = live.text;
       }

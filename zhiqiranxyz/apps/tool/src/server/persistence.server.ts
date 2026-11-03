@@ -1,3 +1,4 @@
+import { invalidateToolRights, recordToolIdentity } from "./identity-lifecycle.server";
 import { createDocumentQa } from "./document-qa.server";
 import { documentQaExecution, documentQaIntake, documentQaTool } from "../../../../packages/tool-contracts/src/document-qa";
 import { decodeCursor, encodeCursor } from "./list-cursor.server";
@@ -106,7 +107,7 @@ export function createToolPersistence(
     requireDocumentQa?: boolean;
     documentQaWorker?: boolean;
     adapterAvailable?: (tool: string, cfg: ToolConfig) => Promise<boolean>;
-    externalReferencesClear?: (c: Connection, id: string) => Promise<boolean>;
+    externalReferencesClear?: (c: Connection, id: string, revision?: number) => Promise<boolean>;
     readerReferences?: (
       schema: string,
     ) => Promise<{ complete: boolean; references: number }>;
@@ -452,6 +453,9 @@ export function createToolPersistence(
     now,
     options.externalReferencesClear,
     async (c, id) => {
+      if ((await lifecycle.node(c,id))?.tool_id === documentQaTool &&
+          (await one<{name:string|null}>(c,"SELECT to_regclass('public.tool_qa_run_sources') name")).name)
+        await c.query("DELETE FROM tool_qa_run_sources WHERE run_id=$1",[id]);
       // Older schemas have no comparison content. Schema discovery never runs DDL.
       if (
         (
@@ -467,7 +471,11 @@ export function createToolPersistence(
     },
     {
       changed: (c, id, action) => assets.lifecycleChanged(c, id, action),
-      beforePurge: (c, id) => assets.preparePurge(c, id),
+      beforePurge: async (c,id) => {
+        await assets.preparePurge(c,id);
+        if ((await lifecycle.node(c,id))?.tool_id === documentQaTool)
+          await documentQa.reclaim(c,id);
+      },
     },
   );
   const documentQa = createDocumentQa(
@@ -791,12 +799,21 @@ export function createToolPersistence(
         }
       });
     },
+    identity: (event: unknown) =>
+      execution.authorizationChange("tool",async (c) => { await recordToolIdentity(c,event,now()); }),
     principal: (id: string, enabled: boolean, expiresAt: number) =>
       execution.authorizationChange("tool", async (c) => {
+        const prior = await one<{active:boolean;expires_at:number}>(c,
+          "SELECT active,expires_at FROM tool_principals WHERE id=$1",[id]);
+        if (enabled && (await one<{name:string|null}>(c,"SELECT to_regclass('public.tool_identity_events') name")).name) {
+          const event = await one<{status:string}>(c,"SELECT status FROM tool_identity_events WHERE owner_id=$1",[id]);
+          if (event && event.status !== "active") fail("IDENTITY_NOT_ACTIVE",403);
+        }
         await c.query(
           "INSERT INTO tool_principals VALUES($1,$2,$3) ON CONFLICT(id) DO UPDATE SET active=EXCLUDED.active,expires_at=EXCLUDED.expires_at",
           [id, enabled, expiresAt],
         );
+        if (!enabled || (prior?.active && Number(prior.expires_at)<=now())) await invalidateToolRights(c,id,null,now());
       }),
     entitlement: (
       owner: string,
@@ -805,10 +822,13 @@ export function createToolPersistence(
       expiresAt: number,
     ) =>
       execution.authorizationChange("tool", async (c) => {
+        const prior = await one<{active:boolean;expires_at:number}>(c,
+          "SELECT active,expires_at FROM tool_entitlements WHERE owner_id=$1 AND tool_id=$2",[owner,tool]);
         await c.query(
           "INSERT INTO tool_entitlements(owner_id,tool_id,active,expires_at) VALUES($1,$2,$3,$4) ON CONFLICT(owner_id,tool_id) DO UPDATE SET active=EXCLUDED.active,expires_at=EXCLUDED.expires_at,revision=tool_entitlements.revision+1",
           [owner, tool, enabled, expiresAt],
         );
+        if (!enabled || (prior?.active && Number(prior.expires_at)<=now())) await invalidateToolRights(c,owner,tool,now());
       }),
   };
   async function readWorkshop(c: Connection, owner: string, id: string) {

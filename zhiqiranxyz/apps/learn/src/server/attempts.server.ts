@@ -128,8 +128,9 @@ export function createAttempts(
       // Acquire a persisted unique lease before consuming untrusted bytes; failures never become ready.
       const f = await file(p, id, fid, "begin");
       let putSucceeded = false;
+      const signal = AbortSignal.timeout(5*60*1000);
       try {
-        const bytes = await boundedBytes(input);
+        const bytes = await boundedBytes(input,undefined,signal);
         validateAttemptBytes(
           { name: f.name, size: f.size, sha256: f.sha256 },
           bytes,
@@ -139,6 +140,7 @@ export function createAttempts(
         ).putObject(f.objectKey, Readable.from(bytes), {
           contentType: "application/octet-stream",
           maxBytes: f.size,
+          signal,
         });
         if (result.size !== f.size || result.sha256 !== f.sha256)
           throw new DataError("OBJECT_UNAVAILABLE");

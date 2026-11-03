@@ -275,6 +275,10 @@ export function createRuntime(
         const grant = await bridge.read(request,toolEvidencePath).catch(denied) as {
           operation:string; ownerId:string; ref:unknown;
         };
+        if (grant?.operation === "lifecycle:identity") {
+          await (await options.evidenceStore()).administration.identity((grant as {event?:unknown}).event);
+          return json({applied:true});
+        }
         if (typeof grant?.ownerId !== "string" || !/^[\w.:-]{1,128}$/.test(grant.ownerId))
           return denied();
         if (grant.operation === "evidence:read") {

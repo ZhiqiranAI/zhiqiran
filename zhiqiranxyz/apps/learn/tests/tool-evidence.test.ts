@@ -1,3 +1,11 @@
+import {
+  applyIdentityEvent,
+  operationsCommand,
+  toolIdentityRelay,
+} from "../src/server/operations.server";
+import { runRetention } from "../src/server/recovery.server";
+import { runToolRetention } from "../../tool/src/server/retention.server";
+import { learnEvidencePath } from "../../../packages/tool-contracts/src/evidence-bridge.server";
 import { createCourseQaResolver } from "../../tool/src/server/qa-course.server";
 import { encodeCourseSource } from "../../../packages/tool-contracts/src/document-qa";
 import { ownerEvidenceExport } from "../src/server/owner-evidence-export.server";
@@ -54,6 +62,8 @@ let seed: Awaited<ReturnType<typeof seedReviews>>;
 let tool: ReturnType<typeof toolRuntime>,
   learn: ReturnType<typeof learnRuntime>;
 let store: ReturnType<typeof createToolPersistence>;
+let clock: number;
+const day = 86400000;
 let ownerTool: ReturnType<typeof toolAuth>,
   ownerLearn: ReturnType<typeof learnAuth>;
 const configT = toolConfig({ TOOL_ADAPTER_MODE: "fixture" }),
@@ -105,7 +115,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   seed = await seedReviews(learnDb, folder);
   await toolDb.exec(
-    "TRUNCATE tool_principals,tool_definitions,xyz_ai_requests,xyz_ai_policies,xyz_ai_usage_ledger CASCADE",
+    "TRUNCATE tool_identity_events,tool_principals,tool_definitions,xyz_ai_requests,xyz_ai_policies,xyz_ai_usage_ledger CASCADE",
   );
   for (const file of scripts)
     await toolDb.exec(
@@ -123,9 +133,31 @@ beforeEach(async () => {
     transaction: (work) =>
       toolDb.transaction((c) => work({ query: (q, p) => c.query(q, p) })),
   };
-  store = createToolPersistence(driver, Date.now, {
+  clock = Date.now();
+  await toolDb.query("UPDATE tool_principals SET expires_at=$1", [
+    clock + 365 * day,
+  ]);
+  await toolDb.query("UPDATE tool_entitlements SET expires_at=$1", [
+    clock + 365 * day,
+  ]);
+  store = createToolPersistence(driver, () => clock, {
     requireDocumentQa: true,
     documentQaWorker: true,
+    externalReferencesClear: async (c, id, revision) => {
+      const fence =
+        revision ??
+        (
+          await c.query<{ revision: number }>(
+            "SELECT revision FROM tool_lifecycle_resources WHERE id=$1",
+            [id],
+          )
+        ).rows[0]?.revision;
+      const result = (await evidenceBridge("fixture", {}, transport).call(
+        learnEvidencePath,
+        { operation: "evidence:purge-check", runId: id, revision: fence },
+      )) as { allowed: boolean };
+      return result.allowed;
+    },
   });
   ownerTool = toolAuth();
   ownerLearn = learnAuth();
@@ -680,4 +712,416 @@ it("F0502-RACE rechecks the export projection after file collection and before e
       },
     ),
   ).rejects.toMatchObject({ code: "DATA_CONFLICT" });
+});
+
+it("F0503-IDENTITY shared identity replay revokes tool jobs grants and fixed generations without restoring rights", async () => {
+  const path = await toolRun();
+  const old: Artifact = await value(await request("tool", path));
+  const queued = await store.runs.create("u1", "prompt-optimizer", {
+    idempotencyKey: randomUUID(),
+    operation: "optimize",
+    input: { text: "待取消" },
+  });
+  const grant = {
+    version: 1 as const,
+    id: "identity-grant",
+    ownerId: "u1",
+    actorId: "u1",
+    toolId: "prompt-optimizer",
+    kind: "run" as const,
+    resourceId: old.ref.runId,
+    revision: old.ref.revision,
+    operation: "resource:read" as const,
+    audience: "tool-internal" as const,
+    expiresAt: clock + 30000,
+  };
+  await store.grants.put(grant, "fixture-issuer");
+  const relay = toolIdentityRelay(evidenceBridge("fixture", {}, transport));
+  const disabled = { userId: "u1", revision: 2, status: "disabled" as const };
+  await expect(
+    applyIdentityEvent(learnDb.db, disabled, async () => {
+      throw Error("relay unavailable");
+    }),
+  ).rejects.toThrow("relay unavailable");
+  await applyIdentityEvent(learnDb.db, disabled, relay);
+  await applyIdentityEvent(learnDb.db, disabled, relay);
+  expect(await store.grants.get(grant.id)).toBeNull();
+  expect((await store.execution.inspect(queued.id)).error_code).toBe(
+    "AUTHORIZATION_REVOKED",
+  );
+  expect((await request("tool", path)).status).toBe(404);
+  await expect(
+    relay({ userId: "u1", revision: 1, status: "active" }),
+  ).rejects.toThrow();
+  await applyIdentityEvent(
+    learnDb.db,
+    { userId: "u1", revision: 3, status: "active" },
+    relay,
+  );
+  expect((await request("tool", path)).status).toBe(404);
+  await store.administration.principal("u1", true, clock + day);
+  expect((await request("tool", path)).status).toBe(404);
+  await store.administration.entitlement(
+    "u1",
+    "prompt-optimizer",
+    true,
+    clock + day,
+  );
+  const current: Artifact = await value(await request("tool", path));
+  expect(current.ref.revision).toBe(old.ref.revision + 1);
+  await expect(
+    evidenceBridge("fixture", {}, transport).call(toolEvidencePath, {
+      operation: "evidence:owner",
+      ownerId: "u1",
+      ref: old.ref,
+    }),
+  ).rejects.toThrow();
+});
+
+it("F0503-RESTORE goal restore keeps originals and never restores submitted tool or mentor grants", async () => {
+  const id = await seed.start();
+  const first: Artifact = await value(await request("tool", await toolRun()));
+  await value(await confirm(id, "first", first.ref));
+  await seed.submit(id);
+  const old = await seed.reviews.read(person("teacher"), id);
+  const grant = {
+    operation: "evidence:read",
+    ownerId: "u1",
+    actorId: "teacher",
+    attemptId: id,
+    assignmentRevision: old.assignmentRevision,
+    slot: "first",
+    ref: first.ref,
+  };
+  const bridge = evidenceBridge("fixture", {}, transport);
+  expect(await bridge.call(toolEvidencePath, grant)).toMatchObject({
+    ref: first.ref,
+  });
+  await operationsCommand(learnDb.db, person(), "account", {
+    action: "delete_goal",
+    id: "g1",
+    revision: 1,
+    confirm: "DELETE_AFTER_30_DAYS",
+  });
+  const deleted = (
+    await learnDb.pg.query<{ id: string }>(
+      "SELECT id FROM learn_privacy_deletions WHERE target_id='g1'",
+    )
+  ).rows[0];
+  expect((await request("learn", exportPath(id))).status).toBe(403);
+  await operationsCommand(learnDb.db, person(), "account", {
+    action: "restore",
+    id: deleted.id,
+  });
+  expect((await seed.attempts.read(person(), id)).text).toContain(
+    "本人核对完成",
+  );
+  const view = await value(
+    await request("learn", attemptPath(id) + "?evidence=1"),
+  );
+  expect(view.items[0]).toEqual({ slot: "first", state: "missing" });
+  await expect(bridge.call(toolEvidencePath, grant)).rejects.toThrow();
+  expect((await request("learn", mentorPath(id), "teacher")).status).toBe(403);
+  expect(
+    (await readExport(await request("learn", exportPath(id)))).files.has(
+      "tool-first.json",
+    ),
+  ).toBe(false);
+});
+
+it("F0503-COURSE reactivation and recovery keep same-content old course runs fenced", async () => {
+  const path = await toolRun("document-qa", true);
+  const old: Artifact = await value(await request("tool", path));
+  await learnDb.pg.exec(
+    "UPDATE learn_enrollments SET active=false WHERE id='study-u1'",
+  );
+  expect((await request("tool", path)).ok).toBe(false);
+  await learnDb.pg.exec(
+    "UPDATE learn_enrollments SET active=true WHERE id='study-u1'",
+  );
+  expect((await request("tool", path)).ok).toBe(false);
+  const fresh = await toolRun("document-qa", true);
+  const current: Artifact = await value(await request("tool", fresh));
+  expect(current.content).toBe(old.content);
+  await learnDb.pg.exec("SELECT public.learn_recovery_lock()");
+  expect((await request("tool", fresh)).ok).toBe(false);
+  await learnDb.pg.exec(
+    "UPDATE learn_recovery_boundary SET quarantined=false WHERE id",
+  );
+  expect((await request("tool", fresh)).ok).toBe(false);
+});
+
+it("F0503-TOOL-RETENTION expired runs revisions prompt versions and QA objects are reclaimed with signed clearance", async () => {
+  const path = await toolRun();
+  const original: Artifact = await value(await request("tool", path));
+  const edit = await value(
+    await request("tool", path, "u1", {
+      version: randomUUID(),
+      original: original.ref,
+      content: "需要回收",
+    }),
+  );
+  await toolDb.query(
+    "INSERT INTO tool_prompt_comparisons(run_id,assembly_version,spec,spec_digest,comparison,comparison_digest,created_at) VALUES($1,'fixture','{\"private\":true}','digest','{\"private\":true}','digest',$2)",
+    [original.ref.runId, clock],
+  );
+  await toolDb.query(
+    "INSERT INTO tool_management_audit VALUES('old-tool-log','u1','prompt-optimizer','fixture',1,2,$1)",
+    [clock],
+  );
+  const prompt = await store.assets.create("u1", {
+    name: "私有待清理",
+    text: "作者输入",
+    variables: {},
+    tags: [],
+    idempotencyKey: randomUUID(),
+    mode: "user",
+  });
+  const qaAsset = await store.documentQa.upload(
+    "u1",
+    "owner.txt",
+    "私有临时问答材料",
+  );
+  const id = await seed.start();
+  await value(await confirm(id, "first", original.ref));
+  await seed.submit(id);
+  const relay = toolIdentityRelay(evidenceBridge("fixture", {}, transport));
+  await applyIdentityEvent(
+    learnDb.db,
+    { userId: "u1", revision: 1, status: "deleted" },
+    relay,
+  );
+  clock += 30 * day - 1;
+  expect((await runToolRetention(store)).purged).toBe(0);
+  clock++;
+  expect((await runToolRetention(store)).purged).toBeGreaterThanOrEqual(4);
+  expect(
+    (
+      await toolDb.query("SELECT * FROM tool_evidence_versions WHERE id=$1", [
+        edit.ref.version,
+      ])
+    ).rows,
+  ).toEqual([]);
+  expect(
+    (await toolDb.query("SELECT id FROM tool_storage_objects")).rows,
+  ).toEqual([]);
+  expect(
+    (
+      await toolDb.query(
+        "SELECT snapshot,purged FROM tool_prompt_versions WHERE id=$1",
+        [prompt.versionId],
+      )
+    ).rows,
+  ).toEqual([{ snapshot: {}, purged: true }]);
+  expect(
+    (
+      await toolDb.query(
+        "SELECT purged FROM tool_lifecycle_resources WHERE id=$1",
+        [qaAsset.id],
+      )
+    ).rows,
+  ).toEqual([{ purged: true }]);
+  expect(
+    (
+      await toolDb.query("SELECT output FROM tool_run_steps WHERE run_id=$1", [
+        original.ref.runId,
+      ])
+    ).rows,
+  ).toEqual([{ output: null }]);
+  expect((await runToolRetention(store)).purged).toBe(0);
+  expect(
+    (
+      await toolDb.query(
+        "SELECT spec,comparison,purged FROM tool_prompt_comparisons WHERE run_id=$1",
+        [original.ref.runId],
+      )
+    ).rows,
+  ).toEqual([{ spec: {}, comparison: null, purged: true }]);
+  clock += 60 * day - 1;
+  await runToolRetention(store);
+  expect(
+    (
+      await toolDb.query(
+        "SELECT id FROM tool_management_audit WHERE id='old-tool-log'",
+      )
+    ).rows,
+  ).toHaveLength(1);
+  clock++;
+  await runToolRetention(store);
+  expect(
+    (
+      await toolDb.query(
+        "SELECT id FROM tool_management_audit WHERE id='old-tool-log'",
+      )
+    ).rows,
+  ).toHaveLength(0);
+});
+
+it("F0503-LEARN-RETENTION removed uploads and orphan leases respect seven days and old logs respect ninety days", async () => {
+  const id = await seed.start();
+  const live = await uploadEvidence(id, "live.txt", Buffer.from("retained"));
+  const removed = await uploadEvidence(id, "old.txt", Buffer.from("removed"));
+  await seed.attempts.command(person(), id, {
+    action: "remove",
+    requestId: randomUUID(),
+    expectedRevision: (await seed.attempts.read(person(), id)).revision,
+    fileId: removed,
+  });
+  const removedObject = (
+    await learnDb.pg.query<{ object_key: string }>(
+      "SELECT object_key FROM learn_attempt_files WHERE id=$1",
+      [removed],
+    )
+  ).rows[0].object_key;
+  const ready = await seed.attempts.command(person(), id, {
+    action: "reserve",
+    requestId: randomUUID(),
+    expectedRevision: (await seed.attempts.read(person(), id)).revision,
+    file: {
+      name: "late.txt",
+      size: 4,
+      sha256: createHash("sha256").update("late").digest("hex"),
+    },
+  });
+  const orphan = await learnDb.db.withIdentity(
+    person(),
+    "learner",
+    async (c) =>
+      (
+        await c.query<{ data: { objectKey: string; lease: string } }>(
+          "SELECT public.learn_attempt_file($1,$2,'begin',NULL) data",
+          [id, ready.fileId],
+        )
+      ).rows[0].data,
+  );
+  await seed.objects.putObject(
+    orphan.objectKey,
+    Readable.from([Buffer.from("late")]),
+    { maxBytes: 4, contentType: "application/octet-stream" },
+  );
+  const mark = new Date();
+  await learnDb.pg.query(
+    "UPDATE learn_storage_registration SET created_at=$1 WHERE object_key IN($2,$3)",
+    [mark.toISOString(), removedObject, orphan.objectKey],
+  );
+  await learnDb.pg.query(
+    "INSERT INTO learn_failure_requests(request_id,user_id,code,status,occurred_at) VALUES('f050300000000000','u1','TEST',400,$1)",
+    [mark.toISOString()],
+  );
+  const collect = (now: number) =>
+    runRetention(
+      learnDb.db,
+      (key) => seed.objects.deleteObject!(key),
+      () => new Date(now),
+    );
+  expect((await collect(+mark + 7 * day - 1)).deletedObjects).toBe(0);
+  expect((await collect(+mark + 7 * day)).deletedObjects).toBe(2);
+  await expect(seed.objects.headObject(orphan.objectKey)).rejects.toThrow();
+  await expect(seed.objects.headObject(removedObject)).rejects.toThrow();
+  await expect(
+    learnDb.db.withIdentity(person(), "learner", (c) =>
+      c.query("SELECT public.learn_attempt_file($1,$2,'finish',$3)", [
+        id,
+        ready.fileId,
+        orphan.lease,
+      ]),
+    ),
+  ).rejects.toThrow();
+  expect(
+    (await seed.attempts.download(person(), id, live)).bytes.toString(),
+  ).toBe("retained");
+  const liveObject = (
+    await learnDb.pg.query<{ object_key: string }>(
+      "SELECT object_key FROM learn_attempt_files WHERE id=$1",
+      [live],
+    )
+  ).rows[0].object_key;
+  await operationsCommand(learnDb.db, person(), "account", {
+    action: "delete_goal",
+    id: "g1",
+    revision: 1,
+    confirm: "DELETE_AFTER_30_DAYS",
+  });
+  const tombstone = (
+    await learnDb.pg.query<{ id: string; due: number }>(
+      "SELECT id,(extract(epoch from purge_at)*1000)::bigint due FROM learn_privacy_deletions WHERE target_id='g1'",
+    )
+  ).rows[0];
+  await collect(Number(tombstone.due) - 1);
+  expect((await seed.objects.headObject(liveObject)).size).toBe(8);
+  // PostgreSQL timestamps may retain sub-millisecond precision.
+  await collect(Number(tombstone.due) + 1);
+  await expect(seed.objects.headObject(liveObject)).rejects.toThrow();
+  await expect(
+    operationsCommand(learnDb.db, person(), "account", {
+      action: "restore",
+      id: tombstone.id,
+    }),
+  ).rejects.toThrow();
+  await collect(+mark + 90 * day - 1);
+  expect(
+    (
+      await learnDb.pg.query(
+        "SELECT request_id FROM learn_failure_requests WHERE request_id='f050300000000000'",
+      )
+    ).rows,
+  ).toHaveLength(1);
+  await collect(+mark + 90 * day);
+  expect(
+    (
+      await learnDb.pg.query(
+        "SELECT request_id FROM learn_failure_requests WHERE request_id='f050300000000000'",
+      )
+    ).rows,
+  ).toHaveLength(0);
+});
+
+it("F0503-PENDING deletion defers tool purge until late provider end evidence releases the seat", async () => {
+  const request = await store.runs.create("u1", "prompt-optimizer", {
+    operation: "optimize",
+    idempotencyKey: randomUUID(),
+    input: { text: "late" },
+  });
+  const lease = await store.execution.claim(
+    request.id,
+    "fixture-worker",
+    cfg.engineBuild,
+    cfg.adapterVersion,
+  );
+  const intent = await store.execution.prepare(lease, {
+    step: "main",
+    mode: "normal",
+  });
+  const node = await store.lifecycle.read("u1", "prompt-optimizer", request.id);
+  await store.lifecycle.remove(
+    "u1",
+    "prompt-optimizer",
+    request.id,
+    node.revision,
+  );
+  clock += 30 * day;
+  expect(await runToolRetention(store)).toEqual({ purged: 0, deferred: 1 });
+  await store.execution.reconcile(intent.attemptId, {
+    completion: "completed",
+    quality: "valid",
+    receiptId: randomUUID(),
+    providerOperationId: randomUUID(),
+    cost: 2,
+    output: { text: "迟到不可复活" },
+  });
+  await learnDb.pg.exec("SELECT public.learn_recovery_lock()");
+  expect(await runToolRetention(store)).toEqual({ purged: 0, deferred: 1 });
+  await learnDb.pg.exec(
+    "UPDATE learn_recovery_boundary SET quarantined=false WHERE id",
+  );
+  expect(await runToolRetention(store)).toEqual({ purged: 1, deferred: 0 });
+  expect((await store.execution.inspect(request.id)).state).toBe("failed");
+  expect(
+    (
+      await toolDb.query(
+        "SELECT response,cost_actual::int cost FROM xyz_ai_dispatches WHERE id=$1",
+        [intent.dispatchId],
+      )
+    ).rows,
+  ).toEqual([{ response: null, cost: 2 }]);
 });

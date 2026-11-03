@@ -169,3 +169,7 @@ SQL025接在SQL024之后执行。迁移保留旧原件并创建新草稿。线�
 ## SQL027 本人成果导出
 
 显式执行 SQL027 后应用当前 `permissions.sql`。导出函数只返回本人的安全投影和可导出附件元数据。 [导出与清单格式](../docs/owner-evidence-export.md)
+
+## SQL028 成果撤销与保留任务
+
+显式执行 SQL028 并重新应用 `permissions.sql`。该迁移扩展现有回收入口及恢复围栏。 [成果撤销、恢复和回收](../docs/evidence-lifecycle.md)

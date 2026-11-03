@@ -10,7 +10,7 @@ import {
   type CourseSource,
 } from "../../../../packages/tool-contracts/src/document-qa";
 
-type Metadata = { size: number; sha256: string };
+type Metadata = { size: number; sha256: string; generation?: string };
 type InputSource =
   | { kind: "text"; text: string }
   | { kind: "asset"; id: string }
@@ -117,7 +117,8 @@ function validMetadata(value: Metadata) {
     value.size > 0 &&
     value.size <= maxDocumentBytes &&
     typeof value.sha256 === "string" &&
-    /^[a-f0-9]{64}$/.test(value.sha256)
+    /^[a-f0-9]{64}$/.test(value.sha256) &&
+    (value.generation === undefined || (typeof value.generation === "string" && /^[a-f0-9]{64}$/.test(value.generation)))
   );
 }
 export function parseDocumentQaInput(input: unknown, prepared: boolean): PreparedQa {
@@ -154,7 +155,9 @@ export function parseDocumentQaInput(input: unknown, prepared: boolean): Prepare
     if (
       exact(
         source,
-        prepared ? ["kind", "ref", "size", "sha256"] : ["kind", "ref"],
+        prepared && (source as {generation?:string})?.generation !== undefined
+          ? ["kind","ref","size","sha256","generation"]
+          : prepared ? ["kind", "ref", "size", "sha256"] : ["kind", "ref"],
       ) &&
       source.kind === "course" &&
       typeof source.ref === "string" &&
@@ -183,7 +186,8 @@ export async function prepareQa(
         const metadata = await resolveCourse(decodeCourseSource(source.ref)!);
         if (!validMetadata(metadata))
           return fail("COURSE_SOURCE_UNAVAILABLE", 403);
-        return { ...source, size: metadata.size, sha256: metadata.sha256 };
+        return { ...source, size: metadata.size, sha256: metadata.sha256,
+          ...(metadata.generation === undefined ? {} : {generation:metadata.generation}) };
       }),
     ),
   };
@@ -206,6 +210,14 @@ function assetDto(row: StoredAsset) {
   };
 }
 
+async function reclaim(c:Connection,id:string,at:number) {
+  const asset = (await c.query<{object_id:string|null;owner_id:string}>(
+    "SELECT object_id,owner_id FROM tool_assets WHERE id=$1",[id],
+  )).rows[0];
+  if (!asset?.object_id) return;
+  await c.query("UPDATE tool_assets SET object_id=NULL,reclaimed_at=$2,file_name='[removed]' WHERE id=$1",[id,at]);
+  await c.query("DELETE FROM tool_storage_objects WHERE id=$1 AND owner_id=$2",[asset.object_id,asset.owner_id]);
+}
 export function createDocumentQa(
   transaction: <T>(work: (c: Connection) => Promise<T>) => Promise<T>,
   retire: (work: (c: Connection) => Promise<void>) => Promise<void>,
@@ -279,17 +291,11 @@ export function createDocumentQa(
           "UPDATE tool_lifecycle_resources SET revision=revision+1,deleted_at=$2,purged=true,label='[removed]',content_digest='' WHERE id=$1",
           [id, now()],
         );
-        await c.query(
-          "UPDATE tool_assets SET object_id=NULL,reclaimed_at=$2,file_name='[removed]' WHERE id=$1",
-          [id, now()],
-        );
-        await c.query(
-          "DELETE FROM tool_storage_objects WHERE id=$1 AND owner_id=$2",
-          [asset.object_id, owner],
-        );
+        await reclaim(c,id,now());
       });
       return { id, reclaimed: true };
     },
+    reclaim: (c:Connection,id:string) => reclaim(c,id,now()),
     async bind(c: Connection, owner: string, runId: string, input: Json) {
       const parsed = parseDocumentQaInput(input, true);
       const sources = [];

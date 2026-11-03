@@ -42,11 +42,12 @@ export function createCourseQaResolver(
       });
       if (!response.ok) return fail("COURSE_SOURCE_UNAVAILABLE", 403);
       const { data } = await response.json();
-      if (data.ownerId !== ownerId)
+      if (data.ownerId !== ownerId || (mode === "real" && !/^[a-f0-9]{64}$/.test(data.generation ?? "")))
         return fail("COURSE_SOURCE_UNAVAILABLE", 403);
       return {
         size: data.size,
         sha256: data.sha256,
+        ...(typeof data.generation === "string" ? {generation:data.generation as string} : {}),
         ...(execution ? { text: data.text } : {}),
       };
     } catch {

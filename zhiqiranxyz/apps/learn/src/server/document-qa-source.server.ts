@@ -162,7 +162,7 @@ export function createLearnDocumentQa(
         expiresAt: new Date(envelope.issuedAt + 15000).toISOString(),
       };
       const db = await database();
-      const resource = await db.withIdentity(
+      const {resource,generation} = await db.withIdentity(
         principal,
         "learner",
         async (c) => {
@@ -183,12 +183,17 @@ export function createLearnDocumentQa(
             )
           )
             throw forbidden();
-          return resolveAccess(c, {
+          const resource = await resolveAccess(c, {
             kind: "content",
             action: "read",
             resourceId: source.blockId,
             context,
           });
+          const generation = (await c.query<{generation:string|null}>(
+            "SELECT public.learn_qa_generation($1,$2) generation",[source.enrollmentId,source.subjectId],
+          )).rows[0]?.generation;
+          if (!generation) throw forbidden();
+          return {resource,generation};
         },
       );
       if (
@@ -206,6 +211,7 @@ export function createLearnDocumentQa(
       return {
         ownerId: principal.userId,
         size: bytes.length,
+        generation,
         ...(execution ? { text: resource.body } : {}),
         sha256: createHash("sha256").update(bytes).digest("hex"),
       };

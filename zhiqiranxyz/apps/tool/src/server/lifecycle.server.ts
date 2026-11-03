@@ -32,6 +32,7 @@ export function createLifecycle(
   externalReferencesClear: (
     c: Connection,
     id: string,
+    revision?: number,
   ) => Promise<boolean> = async () => false,
   purgeRunContent: (
     c: Connection,
@@ -267,6 +268,9 @@ export function createLifecycle(
         if (!r || r.revision !== revision) fail("RESOURCE_REVISION_CONFLICT");
         if (r.deleted_at === null || Number(r.restore_until) > now())
           fail("RETENTION_WINDOW_ACTIVE");
+        if (r.kind === "run" && (await c.query(
+          "SELECT 1 FROM xyz_ai_dispatch_attempts WHERE request_id=$1 AND seat_held LIMIT 1",[id],
+        )).rows.length) fail("RESOURCE_PROVIDER_UNCONFIRMED");
         await domainHooks.beforePurge?.(c, id);
         if (
           (
@@ -275,7 +279,7 @@ export function createLifecycle(
               [id],
             )
           ).rows.length ||
-          !(await externalReferencesClear(c, id))
+          !(await externalReferencesClear(c, id, r.revision))
         )
           fail("RESOURCE_REFERENCES_UNCONFIRMED");
         if (r.kind === "run") {

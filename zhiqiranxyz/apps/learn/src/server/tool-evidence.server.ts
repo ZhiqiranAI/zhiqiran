@@ -62,6 +62,8 @@ export function createLearnEvidence(
   return {
     async verify(request: Request) {
       const g = (await bridge.read(request, learnEvidencePath).catch(deny)) as {
+        runId?: string;
+        revision?: number;
         actorId: string;
         ownerId: string;
         attemptId: string;
@@ -70,6 +72,27 @@ export function createLearnEvidence(
         operation: string;
         ref: unknown;
       };
+      if (g?.operation === "evidence:purge-check") {
+        if (
+          typeof g.runId !== "string" ||
+          !/^[\w-]{1,120}$/.test(g.runId) ||
+          !Number.isSafeInteger(g.revision) ||
+          g.revision! < 1
+        )
+          return deny();
+        const clear = await (
+          await database()
+        ).transaction(
+          async (c) =>
+            (
+              await c.query<{ clear: boolean }>(
+                "SELECT public.learn_tool_purge_clear($1,$2) clear",
+                [g.runId, g.revision],
+              )
+            ).rows[0]?.clear,
+        );
+        return { allowed: clear === true };
+      }
       const ref = artifactRef(g?.ref);
       if (
         g?.operation !== "evidence:read" ||
@@ -183,7 +206,13 @@ export function createLearnEvidence(
       const latest = await links(p, id, mentor);
       if (
         latest.attemptRevision !== current.attemptRevision ||
-        latest.assignmentRevision !== current.assignmentRevision
+        latest.assignmentRevision !== current.assignmentRevision ||
+        (["first", "revision"] as const).some((slot) => {
+          const ref = current.links[slot];
+          return ref
+            ? !same(latest.links[slot], ref)
+            : latest.links[slot] !== undefined;
+        })
       )
         return deny();
       return {
