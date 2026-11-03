@@ -29,7 +29,8 @@ try {
   );
   process.exit(1);
 }
-const isQaExecution = selection.task === "L2-F04-02";
+const isQaPackage = ["L2-F04","L2-F04-03"].includes(selection.task);
+const isQaExecution = selection.task === "L2-F04-02" || isQaPackage;
 const isDocumentQa = selection.task === "L2-F04-01" || isQaExecution;
 const id = randomUUID(),
   out = path.join(
@@ -116,7 +117,7 @@ const receipt = {
   mode: selection.mode,
   selectedSubtasks:
     selection.stage === "F" ? selectedSubtasks(selection.task) : [],
-  scope: isQaExecution ? "F0402_DOCUMENT_QA_EXECUTION_ONLY" : isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
+  scope: isQaPackage ? "F04_DOCUMENT_QA_PACKAGE_CONTROLLED" : isQaExecution ? "F0402_DOCUMENT_QA_EXECUTION_ONLY" : isDocumentQa ? "F0401_DOCUMENT_QA_INTAKE_ONLY" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "F11_PROMPT_WORKSHOP_ASSETS_HISTORY_ONLY"
     : selection.task === "L2-F11-02"
       ? "F1102_SAME_CONDITION_COMPARISON_ONLY"
@@ -158,7 +159,7 @@ const receipt = {
     "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
     "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release",
   ],
-  nextTask: isQaExecution ? "L2-F04-03" : isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
+  nextTask: isQaPackage ? "L2-F05-01" : isQaExecution ? "L2-F04-03" : isDocumentQa ? "L2-F04-02" : ["L2-F11", "L2-F11-03"].includes(selection.task)
     ? "L2-F01-01"
     : selection.task === "L2-F11-02"
       ? "L2-F11-03"
@@ -279,6 +280,16 @@ try {
     "--reporter=json",
     "--outputFile=" + path.join(out, "vitest.json"),
   ]);
+  const qualityFile = "acceptance/document-qa-cases.v1.json";
+  const qualityBytes = isQaPackage ? readFileSync(qualityFile) : null;
+  const quality = qualityBytes ? JSON.parse(qualityBytes) : null;
+  const qualityNames = quality?.cases.map((c) => "F0403-CASE " + c.id + " " + c.name) ?? [];
+  if (quality && (quality.version !== "document-qa-quality-v1" ||
+      quality.cases.length !== 20 ||
+      quality.cases.some((c,i) => c.id !== "QA-" + String(i+1).padStart(2,"0")) ||
+      JSON.stringify(["answered","insufficient","conflict","denied"].map((status) =>
+        quality.cases.filter((c) => c.expected === status).length)) !== "[10,4,3,3]"))
+    throw Error("INVALID_QA_QUALITY_INVENTORY");
   const tests = JSON.parse(readFileSync(path.join(out, "vitest.json"))),
     obligations = {
       ...JSON.parse(readFileSync("acceptance/f09-tests.json")),
@@ -286,7 +297,9 @@ try {
       ...JSON.parse(readFileSync("acceptance/f11-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f0401-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f0402-tests.json")),
+      ...JSON.parse(readFileSync("acceptance/f0403-tests.json")),
     };
+  if (quality) obligations["L2-F04-03"].push(...qualityNames);
   const requiredNames = selectedSubtasks(selection.task).flatMap(
     (t) => obligations[t] ?? [],
   );
@@ -341,11 +354,22 @@ try {
     if (digest() !== receipt.sourceDigest) throw Error("SOURCE_CHANGED_DURING_RUN");
     writeFileSync(path.join(out, "source-inputs.json"), JSON.stringify(initial, null, 2) + "\n");
     receipt.result = "PASS_F_CONTROLLED";
-    receipt.packageComplete = false;
+    receipt.packageComplete = isQaPackage;
+    if (quality) {
+      const cases = quality.cases.map((c,i) => ({
+        id:c.id, expected:c.expected, assertion:qualityNames[i], result:"PASS_FIXTURE",
+      }));
+      writeFileSync(path.join(out,"document-qa-quality.json"),JSON.stringify({
+        stage:"F", mode:"fixture", sha:receipt.sha, verificationId:id,
+        dataset:{file:qualityFile,version:quality.version,sha256:hash(qualityBytes)},
+        cases, realQuality:"NOT_RUN", realModelCalls:0,
+      },null,2)+"\n");
+      receipt.qualityCaseCount = cases.length;
+    }
     receipt.gate = "NOT_RUN";
     receipt.realCloudCalls = 0;
     receipt.modelCalls = 0;
-    receipt.notRun = [...(!isQaExecution ? ["F04-02_EXECUTION"] : []), "F04-03_QUALITY_BUDGET_ACCEPTANCE", "REAL_CLOUD", "I", "P", "RELEASE"];
+    receipt.notRun = [...(!isQaExecution ? ["F04-02_EXECUTION"] : []), ...(!isQaPackage ? ["F04-03_QUALITY_BUDGET_ACCEPTANCE"] : ["REAL_QUALITY_20X3"]), "REAL_CLOUD", "I", "P", "RELEASE"];
     save();
     console.log(JSON.stringify({
       result: receipt.result, task: receipt.task,

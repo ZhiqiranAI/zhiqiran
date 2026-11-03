@@ -14,6 +14,8 @@ import {
 } from "../../../../packages/tool-contracts/src/document-qa";
 import {
   assertTransport,
+  usageCost,
+  type Usage,
   validId,
   type EngineTransport,
   type ModelSnapshot,
@@ -206,6 +208,8 @@ async function providerReport(
 ): Promise<Report> {
   const receiptId = "qa-" + request.attemptId;
   const unknown: Report = { completion: "unknown", receiptId, cost: null };
+  let usage: Usage | undefined;
+  let duplicateUsage = false;
   let sent = false,
     finish = "",
     end = "",
@@ -233,10 +237,17 @@ async function providerReport(
     else if (
       event.type === "not_accepted" &&
       !text &&
+      !oversized &&
+      !usage &&
       !finish &&
       validId(event.requestId)
     )
-      return { completion: "not_accepted", receiptId, cost: null };
+      return {
+        completion: "not_accepted",
+        temporary: event.temporary === true,
+        receiptId,
+        cost: 0,
+      };
     else if (
       event.type === "canceled" &&
       validId(event.operationId) &&
@@ -246,17 +257,25 @@ async function providerReport(
         completion: "canceled",
         receiptId,
         providerOperationId: event.operationId,
-        cost: null,
+        cost: duplicateUsage ? null : usageCost(usage, request.model),
       };
-    else if (event.type !== "usage") return unknown;
+    else if (event.type === "usage") {
+      duplicateUsage ||= usage !== undefined;
+      usage = event.usage;
+    } else return unknown;
   }
   if (!end) return unknown;
-  // F04-03 verifies usage/prices. Preserve the conservative reservation until then.
+  const cost = duplicateUsage ? null : usageCost(usage, request.model);
+  const evidence: Record<string, Json> =
+    cost !== null && usage
+      ? { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens }
+      : {};
   const completed: Report = {
     completion: "completed",
     receiptId,
     providerOperationId: end,
-    cost: null,
+    cost,
+    evidence,
   };
   if (finish === "length" || oversized)
     return { ...completed, quality: "truncated" };
@@ -273,6 +292,7 @@ async function providerReport(
       ...completed,
       quality: "invalid_structure",
       evidence: {
+        ...evidence,
         code: [
           "QA_SOURCE_CHANGED",
           "COURSE_SOURCE_UNAVAILABLE",
@@ -336,46 +356,74 @@ export function createDocumentQaWorker(
           throw error;
         }
       }
-      let frozen;
       try {
-        frozen = await loadQaSources(store, run, course);
-      } catch {
-        return reject("QA_SOURCE_CHANGED");
-      }
-      const messages: TransportRequest["messages"] = [
-        { role: "system", content: system },
-        {
-          role: "user",
-          content: JSON.stringify({
-            question: frozen.question,
-            documents: frozen.texts.map((text, i) => ({ source: i + 1, text })),
-          }),
-        },
-      ];
-      if (
-        Buffer.byteLength(JSON.stringify(messages)) +
-          profile.model.maxOutputTokens >
-        profile.model.contextWindowTokens!
-      )
-        return reject("DOCUMENT_CONTEXT_LIMIT");
-      try {
-        await sendOnce(
-          store,
-          lease,
-          { step: "main", mode: "normal" },
-          (intent, combined) =>
-            providerReport(
-              transport,
-              { ...intent, model: profile.model, messages },
-              combined,
-              async (raw) => {
-                const parsed = decodeQaResult(raw, frozen.texts);
-                await loadQaSources(store, run, course);
-                return parsed;
-              },
-            ),
-          signal,
-        );
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const state = await store.execution.inspect(run.id);
+          if (!active(state)) return state.state;
+          const previous = await store.driver.transaction(
+            async (c) =>
+              (
+                await c.query<{ id: string; last_outcome: string }>(
+                  "SELECT id,last_outcome FROM xyz_ai_dispatches WHERE request_id=$1 AND step='main'",
+                  [run.id],
+                )
+              ).rows[0],
+          );
+          if (
+            previous &&
+            (state.retry_used ||
+              previous.last_outcome !== "not_accepted_temporary")
+          )
+            return reject("QA_ATTEMPT_NOT_RECOVERABLE");
+          let frozen;
+          try {
+            frozen = await loadQaSources(store, run, course);
+          } catch {
+            return reject("QA_SOURCE_CHANGED");
+          }
+          const messages: TransportRequest["messages"] = [
+            { role: "system", content: system },
+            {
+              role: "user",
+              content: JSON.stringify({
+                question: frozen.question,
+                documents: frozen.texts.map((text, i) => ({
+                  source: i + 1,
+                  text,
+                })),
+              }),
+            },
+          ];
+          if (
+            Buffer.byteLength(JSON.stringify(messages)) +
+              profile.model.maxOutputTokens >
+            profile.model.contextWindowTokens!
+          )
+            return reject("DOCUMENT_CONTEXT_LIMIT");
+          await sendOnce(
+            store,
+            lease,
+            previous
+              ? {
+                  step: "main",
+                  mode: "resume",
+                  previousDispatchId: previous.id,
+                }
+              : { step: "main", mode: "normal" },
+            (intent, combined) =>
+              providerReport(
+                transport,
+                { ...intent, model: profile.model, messages },
+                combined,
+                async (raw) => {
+                  const parsed = decodeQaResult(raw, frozen.texts);
+                  await loadQaSources(store, run, course);
+                  return parsed;
+                },
+              ),
+            signal,
+          );
+        }
       } catch (error) {
         const code = errorCode(error) ?? "";
         if (
@@ -387,6 +435,8 @@ export function createDocumentQaWorker(
             "WORKER_STOPPED",
             "NOT_FOUND",
             "STEP_ALREADY_DISPATCHED",
+            "UNSAFE_RETRY",
+            "RETRY_EXHAUSTED",
             "PRICE_MISMATCH",
             "DAILY_BUDGET",
             "DISPATCH_QUOTA",

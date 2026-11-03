@@ -1,3 +1,7 @@
+import quality from "../acceptance/document-qa-cases.v1.json";
+import { verifyQaCase } from "../acceptance/document-qa-quality.mjs";
+import { ToolError } from "@zhiqiranxyz/tool-contracts";
+
 import { afterAll, beforeAll, beforeEach, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
@@ -38,6 +42,8 @@ let store: ReturnType<typeof createToolPersistence>;
 let runtime: ReturnType<typeof createRuntime>;
 let authority: ReturnType<typeof createFixtureAuthority>;
 let allowed = true;
+let clock: number;
+const now = () => clock;
 const config = readConfig({ TOOL_ADAPTER_MODE: "fixture" });
 const tool = "/api/tools/document-qa";
 const reference = encodeCourseSource({
@@ -131,7 +137,8 @@ beforeEach(async () => {
     await pg.exec(
       await readFile(new URL("../scripts/" + file, import.meta.url), "utf8"),
     );
-  store = createToolPersistence(driver, Date.now, { requireDocumentQa: true });
+  clock = Date.now();
+  store = createToolPersistence(driver, now, { requireDocumentQa: true });
   authority = createFixtureAuthority();
   allowed = true;
   const transport: typeof fetch = async (url, init) => {
@@ -381,8 +388,8 @@ async function execution(
     tokenBudgetVersion: "utf8-bytes-v1" as const,
     price: {
       version: "fixture-price-v1",
-      inputMicrosPerMillion: 0,
-      outputMicrosPerMillion: 0,
+      inputMicrosPerMillion: 1000000,
+      outputMicrosPerMillion: 2000000,
     },
   };
   const configuration = {
@@ -396,14 +403,14 @@ async function execution(
     provider: model.provider,
     safeIdempotency: false,
     priceVersion: model.price.version,
-    maxCost: 1,
+    maxCost: 10,
     model,
   };
   await pg.query(
     "UPDATE tool_definitions SET configuration=$1::jsonb WHERE id='document-qa'",
     [JSON.stringify(configuration)],
   );
-  const workerStore = createToolPersistence(driver, Date.now, {
+  const workerStore = createToolPersistence(driver, now, {
     requireDocumentQa: true,
     documentQaWorker: true,
   });
@@ -417,6 +424,8 @@ async function execution(
     );
   return {
     worker,
+    workerStore,
+    configuration,
     citations: (owner: string, id: string) =>
       readQaCitations(store, owner, id, course),
   };
@@ -628,4 +637,286 @@ it("F0402-CONTEXT escaped request over the frozen model limit fails before dispa
   expect(await worker().tick()).toBe("failed");
   expect(await sql("SELECT id FROM xyz_ai_dispatches")).toHaveLength(0);
   expect((await detail(id)).steps[0].output).toBeNull();
+});
+
+async function* temporarilyRejected(): AsyncGenerator<TransportEvent> {
+  yield { type: "sent", physicalAttempt: 1 };
+  yield { type: "not_accepted", temporary: true, requestId: "rate-limited" };
+}
+
+it("F0403-RETRY temporary rejection resumes once under one logical dispatch with verified usage cost", async () => {
+  let calls = 0;
+  const keys: string[] = [];
+  const { worker } = await execution(async function* (req) {
+    keys.push(req.providerKey);
+    if (++calls === 1) yield* temporarilyRejected();
+    else
+      for await (const event of completion(cited)) {
+        if (event.type === "end")
+          yield {
+            type: "usage",
+            usage: { inputTokens: 3, outputTokens: 2, totalTokens: 5 },
+          };
+        yield event;
+      }
+  });
+  await runId();
+  expect(await worker().tick()).toBe("succeeded");
+  expect(calls).toBe(2);
+  expect(keys[0]).toBe(keys[1]);
+  expect(
+    await sql(
+      "SELECT safe_resume,outcome FROM xyz_ai_dispatch_attempts ORDER BY safe_resume",
+    ),
+  ).toEqual([
+    { safe_resume: false, outcome: "not_accepted_temporary" },
+    { safe_resume: true, outcome: "valid" },
+  ]);
+  const rows = await sql(
+    "SELECT cost_actual::int AS cost,cost_reserved::int AS reserved FROM xyz_ai_dispatches",
+  );
+  expect(rows).toEqual([{ cost: 7, reserved: 0 }]);
+  expect(
+    await sql("SELECT id FROM xyz_ai_requests WHERE success_charged"),
+  ).toHaveLength(1);
+});
+
+it("F0403-RETRY-LIMIT second temporary rejection ends execution without a third attempt", async () => {
+  const { worker } = await execution(temporarilyRejected);
+  await runId();
+  expect(await worker().tick()).toBe("failed");
+  expect(await worker().tick()).toBe("IDLE");
+  expect(await sql("SELECT id FROM xyz_ai_dispatch_attempts")).toHaveLength(2);
+  expect(
+    await sql("SELECT id FROM xyz_ai_requests WHERE success_charged"),
+  ).toHaveLength(0);
+});
+
+it("F0403-FENCE a restarted worker resumes verified rejection under a new lease and fences the old lease", async () => {
+  const { worker, workerStore, configuration } = await execution(() =>
+    completion(cited),
+  );
+  const id = await runId();
+  const lease = await workerStore.execution.claim(
+    id,
+    "old-qa",
+    configuration.engineBuild,
+    configuration.adapterVersion,
+  );
+  const attempt = await workerStore.execution.prepare(lease, {
+    step: "main",
+    mode: "normal",
+  });
+  await workerStore.execution.record(lease, attempt.attemptId, {
+    completion: "not_accepted",
+    temporary: true,
+    cost: 0,
+    receiptId: "rejection",
+  });
+  clock += 16000;
+  expect(await worker().tick()).toBe("succeeded");
+  await expect(workerStore.execution.heartbeat(lease)).rejects.toMatchObject({
+    code: "STALE_LEASE",
+  });
+  expect(
+    await sql(
+      "SELECT lease_epoch,safe_resume FROM xyz_ai_dispatch_attempts ORDER BY lease_epoch",
+    ),
+  ).toEqual([
+    { lease_epoch: 1, safe_resume: false },
+    { lease_epoch: 2, safe_resume: true },
+  ]);
+});
+
+it("F0403-BILLING unverified usage keeps the shared reservation even after valid output", async () => {
+  const { worker } = await execution(async function* () {
+    for await (const event of completion(cited)) {
+      if (event.type === "end")
+        yield {
+          type: "usage",
+          usage: { inputTokens: 3, outputTokens: 2, pricingUnverified: true },
+        };
+      yield event;
+    }
+  });
+  await runId();
+  expect(await worker().tick()).toBe("succeeded");
+  expect(
+    await sql(
+      "SELECT cost_actual::int AS cost,cost_reserved::int AS reserved FROM xyz_ai_dispatches",
+    ),
+  ).toEqual([{ cost: null, reserved: 10 }]);
+});
+
+async function promptRun() {
+  await pg.query(
+    "UPDATE tool_definitions SET status='enabled',configuration=$1::jsonb WHERE id='prompt-optimizer'",
+    [
+      JSON.stringify({
+        engineBuild: "fixture-prompt",
+        adapterVersion: "fixture-prompt-v1",
+        upstreamCommit: "fixture-only",
+        templateVersion: "v1",
+        modelConfigDigest: "model-v1",
+        messageAssemblyVersion: "v1",
+        schemaVersion: "v1",
+        provider: "fixture-prompt",
+        safeIdempotency: false,
+        priceVersion: "fixture-price-v1",
+        maxCost: 10,
+      }),
+    ],
+  );
+  return store.runs.create("u1", "prompt-optimizer", {
+    operation: "optimize",
+    idempotencyKey: randomUUID(),
+    input: { text: "synthetic" },
+  });
+}
+
+it("F0403-SHARED prompt and QA share category concurrency and six-request frequency", async () => {
+  await execution(() => completion(cited));
+  const prompt = await promptRun();
+  expect((await (await create([source()])).json()).error.code).toBe(
+    "CATEGORY_CONCURRENCY",
+  );
+  await store.runs.cancel("u1", "prompt-optimizer", prompt.id);
+  for (let i = 0; i < 5; i++) {
+    const id = await runId();
+    await store.runs.cancel("u1", "document-qa", id);
+  }
+  expect((await (await create([source()])).json()).error.code).toBe(
+    "REQUEST_RATE",
+  );
+});
+
+it("F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy", async () => {
+  const { worker } = await execution(() => completion(cited));
+  const prompt = await promptRun();
+  const lease = await store.execution.claim(
+    prompt.id,
+    "fixture-prompt-worker",
+    "fixture-prompt",
+    "fixture-prompt-v1",
+  );
+  const intent = await store.execution.prepare(lease, {
+    step: "main",
+    mode: "normal",
+  });
+  await store.execution.record(lease, intent.attemptId, {
+    completion: "completed",
+    quality: "valid",
+    receiptId: "prompt-receipt",
+    providerOperationId: "prompt-operation",
+    cost: 10,
+    output: { text: "fixture" },
+  });
+  await pg.exec("UPDATE xyz_ai_policies SET tool_success=1");
+  expect((await (await create([source()])).json()).error.code).toBe(
+    "SUCCESS_QUOTA",
+  );
+  await pg.exec("UPDATE xyz_ai_policies SET tool_success=10");
+  const id = await runId();
+  await pg.exec("UPDATE xyz_ai_policies SET daily_budget=10");
+  expect(await worker().tick()).toBe("failed");
+  expect((await store.execution.inspect(id)).error_code).toBe("DAILY_BUDGET");
+  await pg.exec(
+    "UPDATE xyz_ai_policies SET daily_budget=1000, tool_attempts=1",
+  );
+  const blocked = await runId();
+  expect(await worker().tick()).toBe("failed");
+  expect((await store.execution.inspect(blocked)).error_code).toBe(
+    "DISPATCH_QUOTA",
+  );
+  expect(await sql("SELECT id FROM xyz_ai_dispatch_attempts")).toHaveLength(1);
+});
+
+it.each(quality.cases)("F0403-CASE $id $name", async (test) => {
+  let calls = 0;
+  const course = async (owner = "u1") => {
+    if (!allowed || owner !== "u1")
+      throw new ToolError("COURSE_SOURCE_UNAVAILABLE", 403);
+    const text = test.texts[0];
+    return {
+      text,
+      size: Buffer.byteLength(text),
+      sha256: createHash("sha256").update(text).digest("hex"),
+    };
+  };
+  const { worker } = await execution(async function* (request) {
+    calls++;
+    expect(JSON.parse(request.messages[1].content)).toEqual({
+      question: test.question,
+      documents: test.texts.map((text, index) => ({ source: index + 1, text })),
+    });
+    yield* completion({ status: test.expected, citations: test.quotes ?? [] });
+  }, course);
+  runtime = createRuntime(config, {
+    authority,
+    ports: store.ports,
+    runs: store.runs,
+    documentQa: store.documentQa,
+    resolveQaCourse: course,
+  });
+  let submitted: Response;
+  switch (test.denial) {
+    case "foreign-asset": {
+      const asset = (await (await upload("fixture.txt", test.texts[0])).json())
+        .data;
+      submitted = await create(
+        [{ kind: "asset", id: asset.id }],
+        randomUUID(),
+        "u2",
+        test.question,
+      );
+      expect(submitted.status).toBe(404);
+      break;
+    }
+    case "foreign-course":
+      submitted = await create(
+        [{ kind: "course", ref: reference }],
+        randomUUID(),
+        "u2",
+        test.question,
+      );
+      expect(submitted.status).toBe(403);
+      break;
+    case "revoked-course":
+      submitted = await create(
+        [{ kind: "course", ref: reference }],
+        randomUUID(),
+        "u1",
+        test.question,
+      );
+      allowed = false;
+      break;
+    default:
+      submitted = await create(
+        test.texts.map(source),
+        randomUUID(),
+        "u1",
+        test.question,
+      );
+  }
+  let result = null;
+  let denied = submitted.status === 403 || submitted.status === 404;
+  if (submitted.status === 202) {
+    const id = (await submitted.json()).data.id;
+    await worker().tick();
+    result = (await detail(id)).steps[0].output;
+    const row = await store.execution.inspect(id);
+    denied = row.state === "failed" && row.error_code === "QA_SOURCE_CHANGED";
+  }
+  const dispatches = (await sql("SELECT id FROM xyz_ai_dispatch_attempts"))
+    .length;
+  expect(dispatches).toBe(calls);
+  expect(verifyQaCase(test, { result, denied, dispatches })).toBe(true);
+  if (result?.citations.length)
+    expect(
+      verifyQaCase(test, {
+        result: { ...result, citations: [{ source: 1, start: 0, end: 99999 }] },
+        denied,
+        dispatches,
+      }),
+    ).toBe(false);
 });

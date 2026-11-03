@@ -84,6 +84,13 @@
       "sha": "2f3827b5f878581b0be6fd2c91f3d2e0b0ef7593",
       "result": "PASS_F_CONTROLLED",
       "sha256": "d954cf7d586b5a9341e265d8a31c6c741373c8fc8a1f2acaedc41ae0c5a1b95d"
+    },
+    {
+      "task": "L2-F04-02",
+      "file": "docs/execution/tool/L2-F04-02/attempt-01/receipt.json",
+      "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+      "result": "PASS_F_CONTROLLED",
+      "sha256": "b2e5f8cbc2d28d38df55f10811c293e6d721e06755e6f6f8d8f230ee1008b274"
     }
   ]
 }

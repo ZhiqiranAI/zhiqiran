@@ -1,0 +1,10 @@
+{
+  "L2-F04-03": [
+    "F0403-RETRY temporary rejection resumes once under one logical dispatch with verified usage cost",
+    "F0403-RETRY-LIMIT second temporary rejection ends execution without a third attempt",
+    "F0403-FENCE a restarted worker resumes verified rejection under a new lease and fences the old lease",
+    "F0403-BILLING unverified usage keeps the shared reservation even after valid output",
+    "F0403-SHARED prompt and QA share category concurrency and six-request frequency",
+    "F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy"
+  ]
+}
