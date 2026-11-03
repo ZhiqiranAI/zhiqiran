@@ -1,0 +1,27 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21202-IMPORT validates rows without leaking payload and rolls back the complete batch",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21202-REVIEW binds distinct roles to the exact revision and requires a separate mock reviewer",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21202-VISIBILITY only current practice questions are visible and answer fields never enter learner or list DTOs",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21202-HTTP rejects CSRF and cross-course attempts and serves authorized detail without cache",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/question-bank.test.tsx",
+    "name": "L21202-UI submits pasted table preview and displays safe row issues",
+    "status": "passed"
+  }
+]
