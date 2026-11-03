@@ -1,3 +1,4 @@
+import { readMockSnapshot } from "../src/server/mock-snapshot.server";
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -508,4 +509,78 @@ it("L21303-REVIEW preserves original mistakes, isolates marks, and drills from t
   expect(await run({ target: null })).toMatchObject({ errors: [{ ...source, available: false }] });
   await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
   await expect(run({ target: null })).rejects.toThrow("ACCESS_DENIED");
+});
+
+it("L21401-SNAPSHOT verifies both papers, exposure and stable frozen question revisions without answer data", async () => {
+  const manifest = await publishPracticeFixture();
+  const snapshot = (paper: string | null, id: string | null, expected?: number) =>
+    readMockSnapshot(f.db, person(), subject, context, paper, id, expected);
+  const preview = await snapshot("m1", null);
+  expect(preview).toMatchObject({ id: null, blueprintRevision: 1, seen: 0, questions: null,
+    rules: { minutes: 90, maxUnits: 200, unitsPerPoint: 2, scoreUnits: { single: 3, multiple: 4 } } });
+  await expect(snapshot("m1", randomUUID(), 2)).rejects.toThrow("DATA_CONFLICT");
+  const id = randomUUID();
+  const m1 = await snapshot("m1", id, 1);
+  const m2 = await snapshot("m2", randomUUID(), 1);
+  for (const paper of [m1, m2]) {
+    expect(paper.domains.map((d) => [d.single, d.multiple, d.count, d.points])).toEqual([
+      [4,2,6,10],[2,2,4,7],[8,5,13,22],[10,5,15,25],[6,3,9,15],[6,1,7,11],[4,2,6,10],
+    ]);
+    expect(paper.questions).toHaveLength(60);
+    expect(Date.parse(String(paper.deadline)) - Date.parse(String(paper.startedAt))).toBe(90 * 60_000);
+    expect(JSON.stringify(paper.questions)).not.toMatch(/ANSWER_SENTINEL|explanation|pointId|catalog/);
+  }
+  expect(await snapshot("m1", id, 1)).toEqual(m1);
+  expect((await snapshot("m1", null)).seen).toBe(60);
+  expect(m2.seen).toBe(0);
+  await f.pg.exec(`INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until)
+    VALUES('fde-mock-other','u2','adp-fde','fde-online','self_paced_online','2099-01-01')`);
+  await expect(readMockSnapshot(f.db, person("u2"), subject, { ...context, enrollmentId: "fde-mock-other" }, null, id))
+    .rejects.toThrow("ACCESS_DENIED");
+  await write({ action: "edit", expectedRevision: 1,
+    row: { ...row(manifest.m1[0].id, "m1"), stem: "新稿" } });
+  expect(await snapshot(null, id)).toEqual(m1);
+  await expect(snapshot("m2", id, 1)).rejects.toThrow("DATA_CONFLICT");
+  await expect(snapshot("practice", randomUUID(), 1)).rejects.toThrow("INVALID_REVIEW");
+  await bank.writeBlueprint(author, subject, { action: "retire_revision", ref: manifest.m1[0] });
+  await expect(snapshot(null, id)).rejects.toThrow("DATA_CONFLICT");
+});
+
+it("L21401-ACCESS denies short entitlement and concurrent revoke, accepts exactly ninety minutes, and hides expired paper", async () => {
+  await publishPracticeFixture();
+  await f.pg.exec(`INSERT INTO learn_review_clock(id,fixture_now) VALUES(true,statement_timestamp())
+    ON CONFLICT(id) DO UPDATE SET fixture_now=excluded.fixture_now`);
+  const expiry = (interval: string) => f.pg.query(
+    "UPDATE learn_enrollments SET valid_until=(SELECT fixture_now FROM learn_review_clock)+$1::interval WHERE id='fde-user'",
+    [interval],
+  );
+  const start = (id: string) => readMockSnapshot(f.db, person(), subject, context, "m1", id, 1);
+  await expiry("89 minutes 59 seconds");
+  expect((await readMockSnapshot(f.db, person(), subject, context, "m1", null)).canStart).toBe(false);
+  await expect(start(randomUUID())).rejects.toThrow("DATA_CONFLICT");
+  await expiry("90 minutes");
+  const id = randomUUID();
+  expect((await start(id)).questions).toHaveLength(60);
+  // Extend the account only after starting a separate test attempt with a later expiry.
+  await expiry("91 minutes");
+  const expiring = randomUUID();
+  await start(expiring);
+  await f.pg.exec("UPDATE learn_review_clock SET fixture_now=fixture_now+interval '90 minutes'");
+  expect((await readMockSnapshot(f.db, person(), subject, context, null, expiring)).questions).toBeNull();
+
+  let release!: () => void;
+  let locked!: () => void;
+  const proceed = new Promise<void>((resolve) => { release = resolve; });
+  const ready = new Promise<void>((resolve) => { locked = resolve; });
+  const revoke = f.pg.transaction(async (tx) => {
+    await tx.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
+    locked();
+    await proceed;
+  });
+  await ready;
+  const refused = expect(start(randomUUID())).rejects.toThrow("ACCESS_DENIED");
+  release();
+  await revoke;
+  await refused;
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_mock_attempts")).rows).toEqual([{ n: 2 }]);
 });

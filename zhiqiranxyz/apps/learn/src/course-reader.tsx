@@ -1,3 +1,4 @@
+import { MockSnapshotPanel } from "./mock-snapshot-panel";
 import { PracticeSessionPanel } from "./practice-session-panel";
 import { ContinuationPanel } from "./continuation-panel";
 import { PrerequisitePanel } from "./prerequisite-panel";
@@ -150,7 +151,10 @@ export function CourseReader({
         />
       )}
       {!teacher && data.subject.id === "adp-fde" && delivery?.context.kind === "self_paced" && (
-        <PracticeSessionPanel key={delivery.context.enrollmentId} enrollmentId={delivery.context.enrollmentId} lessons={data.lessons} />
+        <div key={delivery.context.enrollmentId}>
+          <PracticeSessionPanel enrollmentId={delivery.context.enrollmentId} lessons={data.lessons} />
+          <MockSnapshotPanel enrollmentId={delivery.context.enrollmentId} />
+        </div>
       )}
       {data.prerequisites && <PrerequisitePanel data={data.prerequisites} />}
       {data.nodes.map((node) => {

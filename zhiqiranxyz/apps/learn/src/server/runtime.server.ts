@@ -1,3 +1,4 @@
+import { readMockSnapshot } from "./mock-snapshot.server";
 import { createPracticeSessions, readPracticeReport, practiceReview } from "./practice-session.server";
 import { createQuestionBank } from "./question-bank.server";
 import { ownerEvidenceExport } from "./owner-evidence-export.server";
@@ -845,11 +846,20 @@ export function createRuntime(
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
         if (surface === "learner" && !task && url.searchParams.get("practice") === "1") {
           const keys = [...url.searchParams.keys()];
-          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session", "report", "review", "point"].includes(key)))
+          if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session", "report", "review", "point", "mock", "paper"].includes(key)))
             throw new DataError("INVALID_REVIEW");
           let context: unknown;
           try { context = JSON.parse(url.searchParams.get("context") ?? "null"); }
           catch { throw new DataError("ACCESS_DENIED"); }
+          const mock = url.searchParams.get("mock") === "1";
+          if (url.searchParams.has("mock") && !mock || !mock && url.searchParams.has("paper") ||
+              mock && keys.some((key) => !["practice", "context", "mock", "paper", "session"].includes(key)))
+            throw new DataError("INVALID_REVIEW");
+          if (mock && request.method === "GET") return json({
+            snapshot: await readMockSnapshot(await database(), p, subject, context,
+              url.searchParams.get("paper"), url.searchParams.get("session")),
+            csrfToken: csrfToken(p.sessionId, config),
+          });
           const review = url.searchParams.get("review") === "1";
           if (review && (url.searchParams.has("session") || url.searchParams.has("report")))
             throw new DataError("INVALID_REVIEW");
@@ -874,6 +884,14 @@ export function createRuntime(
             try {
               body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 4096)));
             } catch { throw new DataError("INVALID_REVIEW"); }
+            if (mock) {
+              const start = body as { id?: unknown; paper?: unknown; expected?: unknown } | null;
+              if (typeof start?.id !== "string" || typeof start.paper !== "string" ||
+                  typeof start.expected !== "number" || url.searchParams.has("paper"))
+                throw new DataError("INVALID_REVIEW");
+              return json(await readMockSnapshot(await database(), p, subject, context,
+                start.paper, start.id, start.expected));
+            }
             return json(review
               ? await practiceReview(await database(), p, subject, context, body)
               : await practiceSessions(p, subject, context, null, body));
