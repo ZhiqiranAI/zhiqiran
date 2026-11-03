@@ -11,7 +11,7 @@ import {
 } from "../../../packages/tool-contracts/src/document-qa-auth.server";
 
 let f: Awaited<ReturnType<typeof fixture>>;
-const now = () => Date.parse("2026-11-03T05:00:00Z");
+const now = Date.now;
 const source = {
   subjectId: "study",
   blockId: "study.text.body",

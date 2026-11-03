@@ -114,7 +114,9 @@ export async function accountData(
       attempt.snapshotRestricted = true;
       delete attempt.migrationRule;
       delete attempt.migrationTarget;
-      if (scope.restrictedWork) {
+      // Preserve the legacy JSON record of owner-entered text and its assistance declaration.
+      // The ZIP uses the narrower byte-export projection for tool-sourced work.
+      if (scope.restrictedWork && attempt.assistance.sourceKind !== "tool_output") {
         attempt.text = "";
         attempt.links = [];
         attempt.assistance = {
