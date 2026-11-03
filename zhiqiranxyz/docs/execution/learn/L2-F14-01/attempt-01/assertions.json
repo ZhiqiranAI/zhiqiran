@@ -1,0 +1,12 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21401-SNAPSHOT verifies both papers, exposure and stable frozen question revisions without answer data",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21401-ACCESS denies short entitlement and concurrent revoke, accepts exactly ninety minutes, and hides expired paper",
+    "status": "passed"
+  }
+]
