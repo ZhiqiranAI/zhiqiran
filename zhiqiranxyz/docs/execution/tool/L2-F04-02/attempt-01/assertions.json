@@ -1,0 +1,80 @@
+[
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#6",
+    "testName": "F0402-ANSWER persists verified citation positions and reads excerpts only for the owner",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#7",
+    "testName": "F0402-RESULT insufficient uses strict extractive result validation",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#8",
+    "testName": "F0402-RESULT conflict uses strict extractive result validation",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#9",
+    "testName": "F0402-RESULT fabrication uses strict extractive result validation",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#10",
+    "testName": "F0402-RESULT single source conflict uses strict extractive result validation",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#11",
+    "testName": "F0402-RESULT extra answer uses strict extractive result validation",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#12",
+    "testName": "F0402-UNKNOWN unknown send remains query-only after worker restart",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#13",
+    "testName": "F0402-CANCEL cancellation fences a late complete response and keeps one dispatch",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#14",
+    "testName": "F0402-SOURCE deleted private asset cannot be read as a citation",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#15",
+    "testName": "F0402-COURSE source permissions are rechecked before dispatch and before result delivery",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts#16",
+    "testName": "F0402-CONTEXT escaped request over the frozen model limit fails before dispatch",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/learn/tests/document-qa-source.test.ts#0",
+    "testName": "F0401-LEARN current authorized learner block returns only owned source metadata and a canonical tool link",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  },
+  {
+    "caseId": "zhiqiranxyz/apps/learn/tests/document-qa-source.test.ts#1",
+    "testName": "F0401-LEARN-REVOKE wrong owner unsigned stale or withdrawn learn content is unavailable",
+    "sha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+    "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277"
+  }
+]

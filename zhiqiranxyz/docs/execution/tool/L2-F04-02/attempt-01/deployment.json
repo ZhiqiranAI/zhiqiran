@@ -1,0 +1,15 @@
+{
+  "result": "PASS_STATIC_CONFIGURATION_ONLY",
+  "verificationId": "b532a89a-1621-4c37-aaa4-6b96d633a277",
+  "units": [
+    "tool-web",
+    "tool-worker"
+  ],
+  "enabled": false,
+  "imageBuilt": false,
+  "cloudCalls": 0,
+  "automaticDDL": false,
+  "baseImage": "tag only; digest/build verification NOT_RUN_I",
+  "cleanInstall": "NOT_RUN",
+  "gate": "NOT_RUN"
+}

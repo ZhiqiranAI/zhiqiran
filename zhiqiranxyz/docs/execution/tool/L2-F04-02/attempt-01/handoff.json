@@ -1,0 +1,13 @@
+{
+  "task": "L2-F04-02",
+  "package": "L2-F04",
+  "packageComplete": false,
+  "packageStatus": "IN_PROGRESS",
+  "nextTask": "L2-F04-03",
+  "nextStage": "F",
+  "gate": "NOT_RUN",
+  "pending": {
+    "L2-F04-03": "actual budget and usage integration, frozen quality cases",
+    "I/P": "native PG, SSO, live model/cloud, independent restore and performance"
+  }
+}

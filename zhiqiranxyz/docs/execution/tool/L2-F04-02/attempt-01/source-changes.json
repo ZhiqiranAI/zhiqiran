@@ -1,0 +1,28 @@
+{
+  "baselineSha": "e983419414c7d150caa011d61a9c8cebabf89e41",
+  "sourceSha": "eadc98cfac6e302de96bb8ec936dc19c7d4317bf",
+  "files": [
+    "zhiqiranxyz/apps/learn/src/server/document-qa-source.server.ts",
+    "zhiqiranxyz/apps/tool/acceptance/f0402-tests.json",
+    "zhiqiranxyz/apps/tool/acceptance/prerequisites.json",
+    "zhiqiranxyz/apps/tool/docs/document-qa-execution.md",
+    "zhiqiranxyz/apps/tool/docs/document-qa-intake.md",
+    "zhiqiranxyz/apps/tool/scripts/document-qa-browser.mjs",
+    "zhiqiranxyz/apps/tool/scripts/document-qa-worker-fixture.mjs",
+    "zhiqiranxyz/apps/tool/scripts/production-worker.mjs",
+    "zhiqiranxyz/apps/tool/scripts/run.mjs",
+    "zhiqiranxyz/apps/tool/scripts/stage-policy.mjs",
+    "zhiqiranxyz/apps/tool/scripts/verify.mjs",
+    "zhiqiranxyz/apps/tool/src/document-qa.tsx",
+    "zhiqiranxyz/apps/tool/src/run-panel.tsx",
+    "zhiqiranxyz/apps/tool/src/server/configured-persistence.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/document-qa-worker.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/document-qa.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/persistence.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/qa-course.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/runtime.server.ts",
+    "zhiqiranxyz/apps/tool/src/server/worker-entry.ts",
+    "zhiqiranxyz/apps/tool/tests/document-qa.test.ts",
+    "zhiqiranxyz/packages/tool-contracts/src/document-qa.ts"
+  ]
+}
