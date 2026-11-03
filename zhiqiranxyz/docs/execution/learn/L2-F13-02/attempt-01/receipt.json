@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "verificationId": "386addf2-feec-4350-93d6-8e81c4dd2c13",
+  "task": "L2-F13-02",
+  "stage": "F",
+  "sha": "4aba778099e88e4afe8ee9a0fd502742a5975473",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "assertions": [
+    "L21302-REPORT"
+  ],
+  "adapterMode": "fixture",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F13-02/2026-11-03T12-40-30.085Z-3f7b9ab7-6c28-47ca-8ab9-fa20baa7bc1a/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 672,
+  "suiteDigest": "7b3751b513ea0c21ce12f945cc3142fa748e8de316630c21235c24b01a0d3fb9",
+  "releaseScope": "L2-personal-practice-performance-controlled",
+  "sourceDigest": "9f92222ca38d169773eb84d510d964472b05744178ecffd85e7539adc9dc37c9",
+  "packageComplete": false,
+  "nextTask": "L2-F13-03",
+  "predecessors": [
+    {
+      "task": "L2-F12",
+      "sha": "80c362d2f879a31e0001831695faa06f7a3c97d5",
+      "sha256": "94a0897337c92cef9408ce408ffbc5ebd7c0f2aaa1325da5ac2de4ef772e90aa"
+    },
+    {
+      "task": "L2-F02",
+      "sha": "85ce60e8ee9f71b882386c7904268b7aa28f8b19",
+      "sha256": "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287"
+    },
+    {
+      "task": "L2-F13-01",
+      "sha": "af47b4370c2b8aa95117278d1006cb6fb4e368bc",
+      "sha256": "6b34507831486c21944dcddaaa32bbfe448373be36b6bb7488f308ffd0549680"
+    }
+  ],
+  "sourceBound": true,
+  "configDigests": {
+    "package.json": "f501000060bec42de155a8d0a2af3499b20a430e98ab181c2caa59541bcc6d29",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+  },
+  "fixtureDigest": "5845def795fe75aa2df18e4415b4de713d49687fcf0247ff199bfe371b9ed088",
+  "deployment": {
+    "result": "PASS_STATIC_ONLY",
+    "flowEnabled": false,
+    "unit": "learn-web",
+    "unitRegistry": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www",
+      "tool-web",
+      "tool-worker"
+    ],
+    "deliveryPolicy": "LOCAL_ONLY",
+    "imageBuilt": false,
+    "cloudCalls": 0
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

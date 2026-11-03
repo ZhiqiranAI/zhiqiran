@@ -1,0 +1,7 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21302-REPORT uses persisted counts, first and seen evidence, and scopes review links and report access",
+    "status": "passed"
+  }
+]
