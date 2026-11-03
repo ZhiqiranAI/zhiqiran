@@ -1,0 +1,27 @@
+[
+  {
+    "file": "tests/certification.test.ts",
+    "name": "L21201-SOURCE freezes the verified official facts and independent stable point IDs",
+    "status": "passed"
+  },
+  {
+    "file": "tests/certification.test.ts",
+    "name": "L21201-INVALID rejects bad weights, duplicate/free-text IDs, missing prerequisites and cycles",
+    "status": "passed"
+  },
+  {
+    "file": "tests/certification.test.ts",
+    "name": "L21201-MAPPING checks lesson, learner step, task membership, source staleness and course scope",
+    "status": "passed"
+  },
+  {
+    "file": "tests/certification.test.ts",
+    "name": "L21201-EXTENSION supports a separately scoped synthetic certification without registry publication",
+    "status": "passed"
+  },
+  {
+    "file": "tests/prerequisites.test.ts",
+    "name": "L21201-AUTH certification inventory reuses course editor authority and distinguishes stale study graphs",
+    "status": "passed"
+  }
+]
