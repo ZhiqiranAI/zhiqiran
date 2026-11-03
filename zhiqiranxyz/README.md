@@ -203,3 +203,8 @@ L2-F05-01已完成本机受控验收。tool 权威保存原输出和人工修订
 ## L2-F05-02 本人成果导出
 
 L2-F05-02已完成本机受控验收。本人尝试可导出 ZIP，保留原创与公开给本人的反馈，课程到期仍可导出。当前依赖过滤课程材料、教师示例及不可拆分来源，已确认工具引用由 tool 重验。清单列出实际条目、大小和 SHA-256。L2-F05 包为IN_PROGRESS，累计15包和47个子任务DONE。下一项L2-F05-03（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](./docs/execution/tool/L2-F05-02/attempt-01/review.md)。 [导出与清单格式](./apps/learn/docs/owner-evidence-export.md)。
+
+
+## L2-F05-03 成果撤销与生命周期整包
+
+L2-F05-03及L2-F05整包已完成本机受控验收。撤权事件按单调修订送至两个域，恢复后的旧导师委托、固定成果和课程资料引用仍失效。受控时钟验证孤立上传7天、成果恢复窗30天和日志90天。tool 回收须核实后继引用、跨应用确认及供应商席位。累计16包和48个子任务DONE，下一项L2-F06-01（F）。L1-G-F PASS/READY仅绑定039cd733原候选，其余8个Gate及发布为NOT_RUN。 [验收证据](./docs/execution/tool/L2-F05-03/attempt-01/review.md)。 [回收与迁移](./apps/learn/docs/evidence-lifecycle.md)。

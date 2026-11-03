@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "verificationId": "11ed0605-980a-4a2e-ae1f-4e6df5d6b912",
+  "task": "L2-F03",
+  "stage": "F",
+  "sha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "assertions": [
+    "L20301-SNAPSHOT",
+    "L20301-OWNERSHIP",
+    "L20301-DRAFT",
+    "L20301-CAS",
+    "L20301-SUBMIT",
+    "L20301-DECISION",
+    "L20301-INCOMPLETE",
+    "L20301-FILE",
+    "L20301-UPLOAD",
+    "L20301-LEASE",
+    "L20301-STORAGE",
+    "L20301-BUDGET",
+    "L20301-CONTENT",
+    "L20301-PRIVACY",
+    "L20301-SQL",
+    "L20301-HTTP",
+    "L20301-RESTART",
+    "L20301-TYPES",
+    "L20301-TYPE-DENY",
+    "L20301-BYTES",
+    "L20301-BINARY",
+    "L20301-STREAM",
+    "L20301-LINKS",
+    "L20301-UI-SNAPSHOT",
+    "L20301-UI-SAVE",
+    "L20301-UI-CONFLICT",
+    "L20301-UI-IMMUTABLE",
+    "L20301-UI-RESTRICT",
+    "L20301-UI-AUTH",
+    "L20301-ROLLBACK",
+    "L20301-FORWARD",
+    "L20301-COLLECTOR",
+    "L20301-RUNNER",
+    "L20301-UNKNOWN",
+    "L20301-UI-KNOWN",
+    "L20301-PERSONAL",
+    "L20301-PERSONAL-SNAPSHOT",
+    "L20301-PERSONAL-PRIVACY",
+    "L20301-UI-PERSONAL",
+    "L20301-UPGRADE",
+    "L20302-BOOT",
+    "L20302-RULE",
+    "L20302-MENTOR",
+    "L20302-DECISION",
+    "L20302-SLA",
+    "L20302-PRIVACY",
+    "L20302-CORRECTION",
+    "L20302-REASSIGN",
+    "L20302-REVOKE",
+    "L20302-REFS",
+    "L20302-INITIAL",
+    "L20302-POLICY",
+    "L20302-FROZEN",
+    "L20302-SCOPE",
+    "L20302-ROLLBACK",
+    "L20302-CALENDAR",
+    "L20302-DST",
+    "L20302-PERSONAL",
+    "L20302-ACCOUNT",
+    "L20302-RECOVERY",
+    "L20302-REPLAY-ERASE",
+    "L20302-EXPORT",
+    "L20302-IDEMPOTENT-MIGRATION",
+    "L20302-CLOCK",
+    "L20302-RULE-CORRECTION",
+    "L20302-CONTENT",
+    "L20302-SQL",
+    "L20302-FILES",
+    "L20302-HTTP",
+    "L20302-PERSONAL-SLA",
+    "L20302-LATE",
+    "L20302-NO-SELF",
+    "L20302-OWNER-STOP",
+    "L20302-GOAL-DELETE",
+    "L20302-SUBMISSION",
+    "L20302-REAL-BOUNDARY",
+    "L20302-UI-EVIDENCE",
+    "L20302-UI-HUMAN",
+    "L20302-UI-UNKNOWN",
+    "L20302-UI-CAS",
+    "L20302-UI-REVOKED",
+    "L20302-UI-OWNER",
+    "L20302-UI-PERSONAL",
+    "L20302-UI-ADMIN",
+    "L20303-ORDINARY",
+    "L20303-MIGRATE",
+    "L20303-STALE",
+    "L20303-LATE",
+    "L20303-OFFLINE",
+    "L20303-REFERENCE",
+    "L20303-FORWARD",
+    "L20303-HISTORY"
+  ],
+  "adapterMode": "fixture",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F03/2026-11-02T23-06-26.464Z-152481f9-6020-40a4-a1bd-06c82903d802/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "self-entitlements-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:self"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "study-media-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:study"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "prerequisites-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:prerequisites"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "personal-goals-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:goals"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "account-continuation-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:continuation"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "continuation-recovery-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:continuation:recovery"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "attempts-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:attempt-transitions"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "reviews-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:reviews"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 623,
+  "suiteDigest": "6256abb7fc17154e359f0c4987b8b0a5c636914e17eb30cf7a3ea55d0875e827",
+  "releaseScope": "L2-full-immutable-attempts-reviews-transitions-offline-evidence-controlled",
+  "sourceDigest": "d0cca11e7be733829975c363add3ce53207007eec5f906960497f2b3353a393f",
+  "predecessor": {
+    "task": "L1-G-F",
+    "sha": "039cd7331af6616e2c1eb9e3745164743489be14",
+    "result": "PASS",
+    "admission": "READY",
+    "sha256": "1ebc7cd04f73dc8293785de2326159d883605b940ec992c0d2866438bf2183f0"
+  },
+  "transitionPredecessor": {
+    "task": "L2-F03-02",
+    "sha": "b8b5aef2d4ab841d232ce261104655c9f13e92e9",
+    "sha256": "2c949f6cc56188b49365c03d26fe1723989a0de1d3dbad70c45aaa968cd2a06b",
+    "verificationId": "5d99bea8-9203-46a1-beb5-ccf63cf3de7d"
+  },
+  "decisionPredecessor": {
+    "task": "L2-F03-01",
+    "sha": "0ddcd956c0a281d703c1de67be9db92b394f3d76",
+    "sha256": "2bf1475520c5188ba3e94bd6f5d32b46cfc87fd1dbbf2c75fd6b83fa4e0bc773",
+    "verificationId": "21068fc8-35cf-4f03-bbf3-35fd85345efa"
+  },
+  "attemptPredecessor": {
+    "task": "L2-F02",
+    "sha": "85ce60e8ee9f71b882386c7904268b7aa28f8b19",
+    "sha256": "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287",
+    "candidateSha256": "842d84b11dbebcbc4cb17d019bc8dddf11f936b56865c4c524557d7dba5a2bf4",
+    "verificationId": "867fb606-df4f-4e45-83f0-b32a4b5120c0"
+  },
+  "entitlementPredecessor": {
+    "task": "L2-F01-01",
+    "sha": "1a13d191609eabba59e5bccd9c542d6678a8a883",
+    "sha256": "3b822df2c72e869d5472055b079575111ed1f289f805609815b6abde2f03db02",
+    "verificationId": "9fd86084-a526-48be-a874-6a31bb592aae"
+  },
+  "mediaPredecessor": {
+    "task": "L2-F01-02",
+    "sha": "b79ce55761b891ebb34b8124c5ad36fd06db9f46",
+    "sha256": "ecaedd493a81f7190c6d74310454af9b7f48c507de8d749b4161fe6196a986a2",
+    "verificationId": "cd8d76d7-373c-48b9-85dc-a5e683d8eb51"
+  },
+  "goalPredecessor": {
+    "task": "L2-F01",
+    "sha": "56cbe2d7bc5b086e81a73a9c27df7b57f61d53f0",
+    "sha256": "9344e76450187df89ecc9e5904b7e171f23cfc0b717734f1e28c9119e8e7e92c",
+    "candidateSha256": "a0d4c4edd61f9c08db0cd78523ef1185b677ffdcaf6b4f5d19584d74cb815cfb",
+    "verificationId": "ea57afd1-64f8-4990-a286-878b4a9795d7"
+  },
+  "continuationPredecessor": {
+    "task": "L2-F02-01",
+    "sha": "1e6c8d8d3bd4ecb8468d5a7579a87fb4a3df1dc9",
+    "sha256": "c0b64edf50e6a3490adeabebcd1520bd45111401a84a1883cc11fd5419f4310a",
+    "verificationId": "076031a9-462e-40c7-bdc7-1032f940da92"
+  },
+  "recoveryPredecessor": {
+    "task": "L2-F02-02",
+    "sha": "749aac46a6082a6ea02dc6caef29547fa74b3bb8",
+    "sha256": "6d54c93efd8d86aa44cc26d87827c63435680ad6c98f15c41c3c0b473a066589",
+    "verificationId": "7ffd80b3-8f09-4498-844a-06935cbf2269"
+  },
+  "packageComplete": true,
+  "nextTask": "L2-F04-01",
+  "sourceBound": true,
+  "configDigests": {
+    "package.json": "f501000060bec42de155a8d0a2af3499b20a430e98ab181c2caa59541bcc6d29",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+  },
+  "fixtureDigest": "122201d4f6bd57648630be299b5a81c9489f0cae6a0fc6ed26f953ca029de8cb",
+  "deployment": {
+    "result": "PASS_STATIC_ONLY",
+    "flowEnabled": false,
+    "unit": "learn-web",
+    "unitRegistry": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www",
+      "tool-web",
+      "tool-worker"
+    ],
+    "deliveryPolicy": "LOCAL_ONLY",
+    "imageBuilt": false,
+    "cloudCalls": 0
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

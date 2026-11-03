@@ -1,0 +1,50 @@
+[
+  {
+    "task": "L1-G-F",
+    "file": "docs/execution/learn/L1-G-F/attempt-02/gate.json",
+    "sha": "039cd7331af6616e2c1eb9e3745164743489be14",
+    "result": "PASS",
+    "sha256": "1ebc7cd04f73dc8293785de2326159d883605b940ec992c0d2866438bf2183f0",
+    "sealedFile": "predecessor-L1-G-F.json"
+  },
+  {
+    "task": "L2-F03",
+    "file": "docs/execution/learn/L2-F03-03/attempt-01/receipt.json",
+    "sha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755",
+    "result": "PASS_F_CONTROLLED",
+    "sha256": "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128",
+    "sealedFile": "predecessor-L2-F03.json"
+  },
+  {
+    "task": "L2-F04",
+    "file": "docs/execution/tool/L2-F04-03/attempt-01/receipt.json",
+    "sha": "4e4d9b0f0ab78872ba243fc1a15f358435963169",
+    "result": "PASS_F_CONTROLLED",
+    "sha256": "62a90e6a1de6349609ae3b1dbd67366b2080e4a526a8df852778e12d6febb7cb",
+    "sealedFile": "predecessor-L2-F04.json"
+  },
+  {
+    "task": "L2-F11",
+    "sha": "eb0e2e5f62a507a71f8e260581e1e1c011d6e974",
+    "result": "PASS_F_CONTROLLED",
+    "file": "docs/execution/tool/L2-F11-03/attempt-01/receipt.json",
+    "sha256": "fcb93a621197142c5f0890d0842b20c4437cfac918bf81095ef463f04fc18c6f",
+    "sealedFile": "predecessor-L2-F11.json"
+  },
+  {
+    "task": "L2-F05-01",
+    "file": "docs/execution/tool/L2-F05-01/attempt-01/receipt.json",
+    "sha": "3f9e8e709bb6d803ca6c0746281f5aa6adbd0a60",
+    "result": "PASS_F_CONTROLLED",
+    "sha256": "37038ee38f01d485b979afd7ea0091817c5305be5c7a7278aaa52c32c9bb116f",
+    "sealedFile": "predecessor-L2-F05-01.json"
+  },
+  {
+    "task": "L2-F05-02",
+    "file": "docs/execution/tool/L2-F05-02/attempt-01/receipt.json",
+    "sha": "58897911ce5468c71d2adbf2eb4a83028fd8046a",
+    "result": "PASS_F_CONTROLLED",
+    "sha256": "461b2211e200eb00e425b91ad905e107dccc40672cccbcb59e41d60dc2d9d458",
+    "sealedFile": "predecessor-L2-F05-02.json"
+  }
+]

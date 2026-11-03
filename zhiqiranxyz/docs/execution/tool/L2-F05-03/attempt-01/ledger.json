@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "run_id": "2dc0da6d-24da-4081-8815-d945bcc866c0",
+      "kind": "asset",
+      "size_bytes": 49,
+      "sha256": "1fd681885e11021bebf2d5c330d4962338f1220e86beb9f8f842e7529501d0ba"
+    },
+    {
+      "run_id": "46a26814-4396-4da6-83e9-608873a24214",
+      "kind": "course",
+      "size_bytes": 42,
+      "sha256": "6de1d0500f24947d8875b10b2cd355802ba57f925e3a656a543604c88b93b57f"
+    }
+  ],
+  "runs": [
+    {
+      "id": "46a26814-4396-4da6-83e9-608873a24214",
+      "state": "queued",
+      "owner_id": "fixture-learner",
+      "error_code": null
+    },
+    {
+      "id": "2dc0da6d-24da-4081-8815-d945bcc866c0",
+      "state": "failed",
+      "owner_id": "u1",
+      "error_code": "AUTHORIZATION_REVOKED"
+    }
+  ],
+  "objects": [],
+  "dispatches": []
+}
