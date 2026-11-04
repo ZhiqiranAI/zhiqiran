@@ -1,0 +1,57 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21503-FLOW traverses the synthetic course and closes feedback with the frozen revision and isolated operations counts",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21503-METRICS separates registered test accounts and learner starting bands without counting pre-migration submissions",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/certification-feedback.test.tsx",
+    "name": "L21503-UI exposes feedback only for reviewable positions and resolves cases through the explicit management detail",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21501-PLAN explains actual mistakes, explicitly creates or reuses a same-course goal, and persists personal schedule decisions",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21501-CORRECT fences old work and reuses one plan and goal after correction, cancellation and a database reopen",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/assessment-remediation.test.tsx",
+    "name": "L21501-UI requires explicit confirmation and shows the same plan in personal todos",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21502-CORRECTION records an independent correction, preserves submitted answers and scores, and reopens only a replacement blueprint",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21502-LIFECYCLE rechecks owner export and fences the old retest across goal restore, expiry, account restore and erasure",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21502-RECOVERY replays a later retirement and correction onto a real older local database snapshot",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21502-PRACTICE invalidates a retest whose practice revision is retired and keeps the unaffected mock grade",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/question-corrections.test.tsx",
+    "name": "L21502-UI shows the exact revision impact before explicit independent correction",
+    "status": "passed"
+  }
+]

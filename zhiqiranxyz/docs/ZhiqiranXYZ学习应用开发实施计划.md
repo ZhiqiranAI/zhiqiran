@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.68<br>
+**版本：** v2.3.69<br>
 **日期：** 2026-11-04（Asia/Shanghai）<br>
-**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；62个子任务DONE、0个子任务FIX_REQUIRED、64个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14二十包DONE、L2-F15 IN_PROGRESS、其余21包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
+**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；63个子任务DONE、0个子任务FIX_REQUIRED、63个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE、其余21包NOT_STARTED；L1-G-F为PASS/READY、其余8个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.64](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.65](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -126,7 +126,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F15-02受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14二十包DONE，L2-F15 IN_PROGRESS，下一项L2-F15-03（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
+以下是现有任务的执行视图，不新增任务、Gate或另一份状态台账。当前按L2-F15整包受控验收更新；L1-G-F已对039cd733候选PASS/READY，apps/tool及阶段runner/持久查询/SSE/管理/生命周期公共端口已建立。**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE，下一项L2-F07-01（F）**。F05已贯通真实本地审批图片、单文件/ZIP、拒绝/撤销/重批和旧nonce拒绝、跨科目独立批准及共享回收、独立转换父端与无凭据子进程隔离。Linux容器实际执行、SAE适配及真实云/性能/教学/发布仍分别留I/P/RELEASE，不由本地包级复核代验。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -740,21 +740,23 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F15 / L2 / F`
 - owner / reviewer：BE+FE+TE+PM / QA及产品、教学负责人；具体人员待登记
 - depends_on：`["L2-F14","L2-F03","L2-F06"]`；additional_subtask_depends_on：`{}`
-- task_status：`IN_PROGRESS`（01/02 DONE，03 NOT_STARTED）；stage_admission：`READY`（仅F，下一03）；evidence：`["docs/execution/learn/L2-F15-01/attempt-01/review.md","docs/execution/learn/L2-F15-02/attempt-01/review.md"]`
+- task_status：`DONE`（01/02/03 DONE）；stage_admission：`READY`（仅F）；evidence：`["docs/execution/learn/L2-F15-01/attempt-01/review.md","docs/execution/learn/L2-F15-02/attempt-01/review.md","docs/execution/learn/L2-F15/attempt-01/review.md"]`
 - 需求依据：R-CERT-04/07/08/09/10；AC-CERT-04/07/08/09/10；R-EVID适用切片。
 - 实施路径（相对zhiqiranxyz）：apps/learn补弱清单、个人复测关联、题目反馈/纠错、撤权/保留/运营视图；复用Learn Worker。
 - 工作量：新增范围，待规则与样板闭环验证后估算；不新增AI推荐/自适应算法或外部认证对接。
 
 - [x] <a id="task-l2-f15-01"></a>**L2-F15-01** 按错误知识点给出可解释的课节/视频片段/文字步骤与复练清单，用户选择后进入个人待办；复用F06延期/取消/恢复与实际间隔，不新建班级排程；以带类型来源区分实践attempt与assessment，确认时选择同课程已有目标或明确创建备考目标，客观题组与实践变式分开。纯理论用户没有实践attempt也能确认、延期、取消及在成绩纠正后重排，不伪造实践提交或导师通过。仅从240练习池选择同考点题，优先未见的平行题，题量不足明确重复暴露；120模考题只在本人已交卷报告复盘，不加入补弱抽题；即时重做记补练，不计延迟保持。实践线按原任务与导师标准单独复测，不以选择题得分抵扣。
 - [x] <a id="task-l2-f15-02"></a>**L2-F15-02** 接F12与F14实际记录完成题目纠错/影响清单：普通修订保留在途快照；严重错误紧急下架阻止新取题，并使受影响未交卷模考失效，保留答案、不计失败/达标且可在权益有效时重开有效卷，题库不足则暂停开卷。已交卷只追加带原因/复核人/影响的纠正记录，保留原成绩；补弱计划同步失效或重排。到期/撤权/停用/删除/恢复与导出全链路重新鉴权，恢复不复活旧权限。
-- [ ] <a id="task-l2-f15-03"></a>**L2-F15-03** 完成管理审核/纠错闭环和必要运营事件：开始、提交、复练、首次/复做、失效/中止、反馈和版本；按个人起点、明确分母统计，模考指标不代替实践达标。以合成完整课程验证诊断—学习—练习—错题—补弱—模考—报告及反馈关闭、收藏/导出不泄露未开放答案；真实40节/360题由F07-03接入后F08收口。AI教练未启用时全部闭环可运行。
+- [x] <a id="task-l2-f15-03"></a>**L2-F15-03** 完成管理审核/纠错闭环和必要运营事件：开始、提交、复练、首次/复做、失效/中止、反馈和版本；按个人起点、明确分母统计，模考指标不代替实践达标。以合成完整课程验证诊断—学习—练习—错题—补弱—模考—报告及反馈关闭、收藏/导出不泄露未开放答案；真实40节/360题由F07-03接入后F08收口。AI教练未启用时全部闭环可运行。
 
 - 01执行状态为 `DONE / PASS_F_CONTROLLED`。 [补弱与复测验收](./execution/learn/L2-F15-01/attempt-01/review.md)。
 
 - 02执行状态为 `DONE / PASS_F_CONTROLLED`。 [纠错、影响与恢复验收](./execution/learn/L2-F15-02/attempt-01/review.md)。
 
+- 03及整包执行状态为 `DONE / PASS_F_CONTROLLED`。 [反馈、运营与整包验收](./execution/learn/L2-F15/attempt-01/review.md)。
+
 - 包级验收：规则补弱与个人证据一致，题目更新/下架及权益变化不会篡改历史或产生越权待办，真实内容验收与教学成效不由合成流程代替。
-- 验证与移交：`verify:f -- --task L2-F15-01` 与 `verify:f -- --task L2-F15-02` 已通过；整包 runner 随03完成登记；真实作业/权限/纠正记录交L2-I02，时限/恢复交L2-P01，目标学员补弱与实践观察交L2-P02，未验NOT_RUN。
+- 验证与移交：`verify:f -- --task L2-F15` 已通过，覆盖01/02/03断言并核对前序回执；真实作业/权限/纠正记录交L2-I02，时限/恢复交L2-P01，目标学员补弱与实践观察交L2-P02，未验NOT_RUN。
 
 <a id="task-l2-f07"></a>
 #### L2-F07：线上小课与工具案例发布物
@@ -1324,7 +1326,7 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14二十包DONE；62子任务DONE、0子任务FIX_REQUIRED、64子任务NOT_STARTED；L2-F15 IN_PROGRESS、其余21包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE；63子任务DONE、0子任务FIX_REQUIRED、63子任务NOT_STARTED；其余21包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，其余8Gate NOT_RUN；3次RELEASE未执行**。
 
 下一可执行 **L2-F03-01**：尝试创建时固定条件快照，成果草稿、文本/文件/附说明链接、辅助条件及提交；20MiB单文件/100MiB总量与类型边界，源码不执行。完整F02已受控DONE；仅F，不连接真实云；L2-G-F仍NOT_RUN。 [本项回执](./execution/learn/L2-F02-03/attempt-01/review.md)。
 
@@ -1626,3 +1628,7 @@ L2-F15-01 通过本机受控验收。有效模考错题按考点生成补弱清�
 ## 2026-11-04 L2-F15-02 题目纠错与生命周期重检
 
 L2-F15-02 通过本机受控验收。精确题目修订支持独立纠错、影响清单和紧急下架，已交卷记录追加有效性纠正并保留原答案与原分数。受影响补弱计划待重排，恢复旧库、恢复账号和恢复目标均已验证旧权限围栏。L2-F15 为 IN_PROGRESS，01/02 DONE，03 NOT_STARTED。累计20包和62个子任务DONE。下一项 L2-F15-03（F）。 [执行证据](./execution/learn/L2-F15-02/attempt-01/review.md)。
+
+## 2026-11-04 L2-F15-03 认证反馈审核、运营与整包验收
+
+L2-F15-03 与 L2-F15 整包通过本机受控验收。反馈固定作答时的题目修订，认领、独立纠错及关闭可追溯。运营按测试与学员、首次完成诊断的个人起点及实际分母汇总。AI教练关闭，合成课程覆盖诊断、学习、练习、错题复练、补弱待办与复测、模考报告和反馈关闭。累计21包和63个子任务DONE。下一项 L2-F07-01（F），按内容准入接收样板素材、来源、许可及双审记录。 [执行证据](./execution/learn/L2-F15/attempt-01/review.md)。
