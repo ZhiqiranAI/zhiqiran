@@ -1,0 +1,47 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21501-PLAN explains actual mistakes, explicitly creates or reuses a same-course goal, and persists personal schedule decisions",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21501-CORRECT fences old work and reuses one plan and goal after correction, cancellation and a database reopen",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/assessment-remediation.test.tsx",
+    "name": "L21501-UI requires explicit confirmation and shows the same plan in personal todos",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21403-REVIEW links actual mock mistakes only to current practice-pool drills and shared lesson favorites",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-LEASE fake clock proves due boundary, lease recovery across reopen and one visible todo",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-RECOVERY suppresses old reminders and invalidates claimed revisions without grading overdue work",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-REVOKE changes of schedule and enrollment prevent an old lease from posting",
+    "status": "passed"
+  },
+  {
+    "file": "tests/first-retests.test.ts",
+    "name": "L20603-EVIDENCE compares actual immutable retest and transfer submissions through the owner API",
+    "status": "passed"
+  },
+  {
+    "file": "tests/tool-evidence-panel.test.tsx",
+    "name": "L20603-UI shows real practice rows and labels changed transfer conditions without asserting improvement",
+    "status": "passed"
+  }
+]
