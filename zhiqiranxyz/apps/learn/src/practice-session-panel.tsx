@@ -1,3 +1,4 @@
+import { QuestionFeedback } from "./certification-feedback";
 import { useState } from "react";
 import type { PracticePerformance, PracticeReport, PracticeReview, PracticeSession } from "../../../packages/core/src/courses/practice-session";
 import { useReviewIO } from "./review-io";
@@ -126,6 +127,8 @@ export function PracticeSessionPanel({ enrollmentId, lessons, reportSessionId }:
           enabled: !review.marks.some((entry) => entry.kind === "self" && entry.target === filter.trim()),
         }))}>切换考点自评掌握</button>
       </>}
+      <QuestionFeedback key={session?.id ?? "history"} sourceKind="practice" sourceId={session?.id} csrf={csrf}
+        positions={session?.questions.filter((item) => item.response).map((item) => item.position) ?? []} />
       {session && <>
         <button onClick={() => void io.act(async () => {
           setReport(null);

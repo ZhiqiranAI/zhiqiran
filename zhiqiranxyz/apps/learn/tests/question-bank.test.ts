@@ -64,7 +64,7 @@ beforeEach(async () => {
   const refs = ["01-01","01-02"].map(resourceIds);
   const course = {
     subject: { id: subject, title: "合成题库课程", deliveryModes: ["self_paced"] },
-    lessons: refs.map((r) => ({ id: r.lessonId, blocks: [{ id: r.blockId, audience: "learner" }] })),
+    lessons: refs.map((r) => ({ id: r.lessonId, format: "text", unit: { knowledge: "合成起点", baseline: "合成基线" }, blocks: [{ id: r.blockId, kind: "text", audience: "learner" }] })),
     nodes: refs.map((r) => ({ id: r.lessonId + ".node", lessonId: r.lessonId, audience: "learner", hidden: false })),
   };
   await f.pg.query("INSERT INTO learn_current_courses VALUES($1,$2,repeat('1',64))", [subject, JSON.stringify(course)]);
@@ -1293,4 +1293,175 @@ it("L21502-PRACTICE invalidates a retest whose practice revision is retired and 
   expect(fresh.sessionId).not.toBe(old.sessionId);
   expect((await f.pg.query("SELECT refs @> $2::jsonb AS retired FROM learn_practice_sessions WHERE id=$1",
     [fresh.sessionId, JSON.stringify([ref])])).rows).toEqual([{ retired: false }]);
+});
+
+it("L21503-FLOW traverses the synthetic course and closes feedback with the frozen revision and isolated operations counts", async () => {
+  await f.pg.exec(`UPDATE learn_study_maps SET manifest_digest=encode(sha256(convert_to(
+    manifest::text||source_digest||revision::text,'UTF8')),'hex') WHERE subject_id='adp-fde';
+    UPDATE learn_prerequisite_graphs SET source_digest=learn_prerequisite_source('adp-fde')->>'digest',state='validated'
+      WHERE offering_id='fde-online'`);
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }), auth, fetch, async () => f.db);
+  const endpoint = (surface: string) => origin + "/api/" + surface + "/courses/adp-fde/prerequisites?certificationFeedback=1";
+  const cookies = Object.fromEntries(["u1", "u2", "manager", "teacher"].map((user) =>
+    [user, "zr_xyz_session=" + auth.login(user)]));
+  const get = (url: string, user = "u1") => runtime.api(new Request(url, { headers: { cookie: cookies[user] } }));
+  const learnerUrl = endpoint("learner"), manageUrl = endpoint("manage");
+  const payload = async (response: Response) => {
+    const body = await response.json();
+    expect(response.status, JSON.stringify(body)).toBe(200);
+    return body.data;
+  };
+  const tokens = Object.fromEntries(await Promise.all([
+    ["u1", learnerUrl], ["u2", manageUrl], ["manager", manageUrl], ["teacher", manageUrl],
+  ].map(async ([user, url]) => [user, (await payload(await get(url, user))).csrfToken])));
+  const post = (url: string, body: object, user = "u1", token = tokens[user]) =>
+    runtime.api(new Request(url, { method: "POST", headers: {
+      cookie: cookies[user], origin, "content-type": "application/json", "x-csrf-token": token,
+    }, body: JSON.stringify(body) }));
+
+  const diagnostic = await learnerWrite(startPractice());
+  const diagnosticFeedback = { action: "submit", id: randomUUID(), sourceKind: "practice",
+    sourceId: diagnostic.id, position: 1, message: "合成反馈，诊断已开放后复核" };
+  for (const q of diagnostic.questions) {
+    const updated = await learnerWrite({ action: "answer", sessionId: diagnostic.id, position: q.position,
+      requestId: randomUUID(), selected: ["a"] });
+    if (q.position === 1) {
+      expect(updated.questions[0].response).toBeUndefined();
+      expect((await post(learnerUrl, diagnosticFeedback)).status).toBe(403);
+    }
+  }
+  expect(await readPracticeReport(f.db, person(), subject, context, diagnostic.id)).toMatchObject({ mode: "diagnostic", answered: 20 });
+  await payload(await post(learnerUrl, diagnosticFeedback));
+  const mapped = resourceIds("01-01");
+  const lesson = await get(origin + "/api/learner/courses/adp-fde/study/" + mapped.lessonId +
+    "?context=" + encodeURIComponent(JSON.stringify(context)));
+  expect(JSON.stringify(await payload(lesson))).toContain(mapped.stepId);
+
+  const practiceSession = await learnerWrite(startPractice("focused", pointId));
+  const source = { sourceId: practiceSession.id, position: 1 };
+  await learnerWrite({ action: "answer", sessionId: practiceSession.id, position: 1,
+    requestId: randomUUID(), selected: ["a"] });
+  const reviewPractice = (body: object) => practiceReview(f.db, person(), subject, context, body);
+  expect(await reviewPractice({ target: pointId })).toMatchObject({ errors: expect.arrayContaining([expect.objectContaining(source)]) });
+  const drill = { ...source, action: "drill", sessionId: randomUUID() };
+  expect(await reviewPractice(drill)).toEqual(await reviewPractice(drill));
+  await reviewPractice({ ...source, action: "mark", kind: "question", enabled: true });
+  const marks = await reviewPractice({ target: pointId });
+  expect(marks).toMatchObject({ marks: [{ kind: "question" }] });
+  expect(JSON.stringify(marks)).not.toMatch(/ANSWER_SENTINEL|explanation/);
+
+  const first = await wrongAssessment();
+  const grade = await reportFor(first.id);
+  expect(grade).toMatchObject({ answered: 1, reviewAllowed: true, scoreUnits: 0 });
+  const suggested = (await recommendations(first.id)).suggestions.find((item) => item.pointId === pointId);
+  expect(suggested).toMatchObject({ wrong: 1, available: 240 });
+  const planId = randomUUID();
+  await rem({ action: "confirm", planId, sourceId: first.id, pointId,
+    goal: { objective: "合成个人补弱" }, ...timeAfter(first.closedAt, 600) });
+  await advance("601 seconds");
+  const retest = await assessmentRemediation(f.db, person(), null,
+    { action: "start", planId, expectedRevision: 1 }) as { sessionId: string };
+  const refs = (await f.pg.query<{ refs: typeof manifest.practice }>(
+    "SELECT refs FROM learn_practice_sessions WHERE id=$1", [retest.sessionId])).rows[0].refs;
+  expect(refs).toHaveLength(5);
+  expect(refs.every((ref) => manifest.practice.some((item) => item.id === ref.id))).toBe(true);
+  for (const q of (await learnerRead(retest.sessionId)).questions) {
+    await learnerWrite({ action: "answer", sessionId: retest.sessionId, position: q.position,
+      requestId: randomUUID(), selected: q.type === "multiple" ? ["a","b"] : ["b"] });
+  }
+  expect((await remediationTodos())[0]).toMatchObject({ state: "recorded", result: { score: 5 } });
+
+  const second = await mockStart();
+  expect(second).toMatchObject({ seen: 60 });
+  expect(await reportFor(second.id!)).toMatchObject({ repeated: true });
+  expect(JSON.stringify(second)).not.toMatch(/ANSWER_SENTINEL|explanation/);
+  const feedback = { action: "submit", id: randomUUID(), sourceKind: "mock",
+    sourceId: first.id, position: 1, message: "PRIVATE_FEEDBACK_SENTINEL" };
+  expect((await post(learnerUrl, { ...feedback, sourceId: second.id })).status).toBe(403);
+  expect((await post(learnerUrl, feedback, "u1", "bad")).status).toBe(403);
+  const opened = await payload(await post(learnerUrl, feedback));
+  expect(opened).toMatchObject({ state: "open", revision: 1 });
+  expect(await payload(await post(learnerUrl, feedback))).toEqual(opened);
+  expect((await post(learnerUrl, { ...feedback, id: randomUUID() })).status).toBe(409);
+  expect((await get(manageUrl)).status).toBe(403);
+  expect((await payload(await get(learnerUrl + "&source=" + first.id, "u2"))).feedback).toEqual([]);
+  expect((await post(learnerUrl, { ...feedback, id: randomUUID() }, "u2",
+    (await payload(await get(learnerUrl, "u2"))).csrfToken)).status).toBe(403);
+  const dashboard = await payload(await get(manageUrl, "u2"));
+  expect(dashboard.feedback).toMatchObject({ pending: 2,
+    cases: expect.arrayContaining([expect.objectContaining({ id: feedback.id, ref: manifest.m1[0] })]) });
+  expect(JSON.stringify(dashboard.feedback)).not.toMatch(/PRIVATE_FEEDBACK_SENTINEL|ANSWER_SENTINEL|ownerId|sourceId/);
+  expect((await payload(await get(manageUrl + "&case=" + feedback.id, "u2"))).feedback).toMatchObject({ message: feedback.message });
+  const claim = { action: "claim", id: feedback.id, expectedRevision: 1 };
+  expect(await payload(await post(manageUrl, claim, "manager"))).toMatchObject({ state: "reviewing" });
+  expect((await post(manageUrl, claim, "u2")).status).toBe(409);
+  const close = { action: "close", id: feedback.id, expectedRevision: 2,
+    disposition: "corrected", message: "PRIVATE_REVIEW_SENTINEL" };
+  expect((await post(manageUrl, close, "manager")).status).toBe(403);
+  await f.pg.exec("UPDATE learn_course_editors SET revoked=true WHERE user_id='manager' AND subject_id='adp-fde'");
+  expect(await payload(await post(manageUrl, { ...claim, expectedRevision: 2 }, "u2"))).toMatchObject({ revision: 3 });
+  expect((await post(manageUrl, close, "u2")).status).toBe(409);
+  const final = { ...close, expectedRevision: 3 };
+  const closed = await payload(await post(manageUrl, final, "u2"));
+  expect(closed).toMatchObject({ state: "closed", disposition: "corrected", correctionId: feedback.id });
+  expect(await payload(await post(manageUrl, final, "u2"))).toEqual(closed);
+  await payload(await post(manageUrl, { ...claim, id: diagnosticFeedback.id }, "teacher"));
+  expect(await payload(await post(manageUrl, { ...close, id: diagnosticFeedback.id, disposition: "no_issue" }, "teacher")))
+    .toMatchObject({ state: "closed", correctionId: null });
+
+  expect(await reportFor(first.id)).toMatchObject({ validity: "invalidated", reviewAllowed: false });
+  expect(await mockRead(second.id!)).toMatchObject({ validity: "interrupted", questions: null });
+  expect((await remediationTodos())[0]).toMatchObject({ state: "replan_pending" });
+  const history = (await payload(await get(learnerUrl + "&source=" + first.id))).feedback;
+  expect(history).toMatchObject([{ state: "closed", disposition: "corrected" }]);
+  expect(JSON.stringify(history)).not.toMatch(/PRIVATE_|ANSWER_SENTINEL|correctionId|questionId/);
+  const exported = await accountData(f.db, person(), true);
+  expect(exported.assessment?.reports).toEqual(expect.arrayContaining([expect.objectContaining(
+    { id: first.id, validity: "invalidated", originalScoreUnits: 0 })]));
+  expect(JSON.stringify(exported)).not.toMatch(/PRIVATE_|ANSWER_SENTINEL|explanation|selected/);
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_attempts")).rows).toEqual([{ n: 0 }]);
+
+  const { feedback: overview } = await payload(await get(manageUrl, "u2"));
+  expect(overview).toMatchObject({ pending: 0, metrics: {
+    cohorts: [{ cohort: "test", starting: "below_half", people: 1,
+      diagnosticStarted: 1, diagnosticSubmitted: 1, practiceStarted: 3, practiceSubmitted: 1,
+      drillsStarted: 1, retestsStarted: 1, retestsSubmitted: 1,
+      mockStarted: 2, firstMockStarted: 1, repeatMockStarted: 1, mockSubmitted: 1,
+      mockInvalidated: 1, mockInterrupted: 1, feedbackOpened: 2, feedbackClosed: 2 }],
+    catalog: { blueprint_published: 1, question_version: 360, question_corrected: 1, question_retired: 1 },
+  } });
+  await operationsCommand(f.db, person(), "account", { action: "close_account", confirm: "DELETE_AFTER_30_DAYS" });
+  await f.pg.exec("SELECT learn_retention_run(statement_timestamp()+interval '31 days')");
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_question_feedback")).rows).toEqual([{ n: 0 }]);
+  expect((await payload(await get(manageUrl, "u2"))).feedback.metrics.cohorts).toEqual([]);
+}, 20000);
+
+it("L21503-METRICS separates registered test accounts and learner starting bands without counting pre-migration submissions", async () => {
+  // Exercise classification in the same local PGlite fixture, including the production label input.
+  await f.pg.exec(`
+    INSERT INTO learn_trial_test_accounts(user_id,expires_at) VALUES('teacher','2099-01-01');
+    DO $$ BEGIN
+      PERFORM set_config('learn.runtime_mode','real',true);
+      PERFORM learn_certification_event('adp-fde','diag-a','practice_started','u1','diagnostic',1);
+      PERFORM learn_certification_event('adp-fde','diag-a','practice_submitted','u1','diagnostic',1,8,20);
+      PERFORM learn_certification_event('adp-fde','diag-b','practice_started','u2','diagnostic',1);
+      PERFORM learn_certification_event('adp-fde','diag-b','practice_submitted','u2','diagnostic',1,15,20);
+      PERFORM learn_certification_event('adp-fde','pre-migration','mock_submitted','u2','m2',1,160,200);
+      PERFORM learn_certification_event('adp-fde','teacher-mock','mock_started','teacher','m1',1,NULL,NULL,false);
+      PERFORM set_config('learn.runtime_mode','',true);
+      PERFORM learn_certification_event('adp-fde','unknown','mock_started','manager','m1',1,NULL,NULL,false);
+    END $$;`);
+  const { rows: [{ metrics }] } = await f.pg.query<{ metrics: unknown }>("SELECT learn_certification_metrics('adp-fde') metrics");
+  expect(metrics).toMatchObject({ cohorts: [
+    { cohort: "learner", starting: "below_half", people: 1, diagnosticStarted: 1, diagnosticSubmitted: 1 },
+    { cohort: "learner", starting: "half_or_more", people: 1, diagnosticStarted: 1, diagnosticSubmitted: 1,
+      mockStarted: 0, mockSubmitted: 0 },
+    { cohort: "test", starting: "unmeasured", people: 1, mockStarted: 1 },
+    { cohort: "unclassified", starting: "unmeasured", people: 1, mockStarted: 1 },
+  ], catalog: {} });
+  expect(JSON.stringify(metrics)).not.toMatch(/u1|u2|teacher|manager|pre-migration/);
 });

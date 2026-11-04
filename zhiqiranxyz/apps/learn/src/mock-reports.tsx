@@ -1,3 +1,4 @@
+import { QuestionFeedback } from "./certification-feedback";
 import { AssessmentRemediationPanel } from "./assessment-remediation-panel";
 import { useEffect, useState } from "react";
 import { CourseAccessBoundary } from "./course-access-boundary";
@@ -127,6 +128,8 @@ function MockReportsReader({ attemptId }: { attemptId?: string }) {
             {" · "}答对 {row.correct} · 得分 {row.units / (data.unitsPerPoint ?? 2)} / {row.maximum / (data.unitsPerPoint ?? 2)}</li>)}</ul></section>)}
     </>}
     {data.reviewAllowed && <button disabled={io.busy || io.pending} onClick={() => void io.act(readReview)}>读取本人题目复盘</button>}
+    <QuestionFeedback key={data.id} sourceKind="mock" sourceId={data.id} csrf={csrf}
+      positions={data.reviewAllowed ? review?.items.map((item) => item.position) ?? [] : []} />
     {data.reviewAllowed && <AssessmentRemediationPanel source={data.id} />}
     {!data.reviewAllowed && <p>本次记录当前不开放题面或解析。</p>}
     {review && <section aria-label="题目复盘">

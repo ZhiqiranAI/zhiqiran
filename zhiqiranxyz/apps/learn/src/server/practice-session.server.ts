@@ -85,8 +85,12 @@ export async function practiceReview(
   const command = practiceReviewCommand.safeParse(input);
   if (subject !== adpCertification.spec.subjectId || !scope.success) throw new DataError("ACCESS_DENIED");
   if (!command.success) throw new DataError("INVALID_REVIEW");
-  return database.withIdentity(p, "learner", async (c) =>
-    (await c.query<{ data: unknown }>("SELECT public.learn_practice_review($1,$2,$3,$4,$5) data",
+  return database.withIdentity(p, "learner", async (c) => {
+    const result = (await c.query<{ data: unknown }>("SELECT public.learn_practice_review($1,$2,$3,$4,$5) data",
       [subject, JSON.stringify(scope.data), JSON.stringify(command.data),
-        JSON.stringify(adpCertification.spec.points.map((point) => point.id)), adpCertification.digest])).rows[0].data);
+        JSON.stringify(adpCertification.spec.points.map((point) => point.id)), adpCertification.digest])).rows[0].data;
+    if ("action" in command.data && command.data.action === "drill")
+      await c.query("SELECT public.learn_certification_drill($1)", [command.data.sessionId]);
+    return result;
+  });
 }

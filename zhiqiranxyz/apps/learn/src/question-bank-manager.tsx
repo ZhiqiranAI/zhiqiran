@@ -1,3 +1,4 @@
+import { CertificationOperationsPanel } from "./certification-feedback";
 import type { QuestionImpact } from "../../../packages/core/src/courses/question-blueprint";
 import { useState } from "react";
 import { useReviewIO } from "./review-io";
@@ -76,6 +77,7 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
   return (
     <section aria-label="认证题库管理">
       <h2>认证题库</h2>
+      <CertificationOperationsPanel subject={subjectId} csrf={csrf} />
       <fieldset disabled={io.busy || io.pending}>
         <button onClick={() => void io.act(refresh)}>查询题目列表</button>
         <ul>{list.map((q) => <li key={q.id}>

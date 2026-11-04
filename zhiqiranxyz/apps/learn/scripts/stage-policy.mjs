@@ -19,8 +19,20 @@ const mockReportAssertions = ["L21403-SCORE", "L21403-SCOPE", "L21403-REVIEW", "
 const mockSnapshotAssertions = ["L21401-SNAPSHOT", "L21401-ACCESS"];
 const mockDeliveryAssertions = ["L21402-SAVE", "L21402-SUBMIT", "L21402-ORDER", "L21402-HOLD", "L21402-UI"];
 
+const certificationOperations = {
+  files: ["tests/question-bank.test.ts", "tests/ui/certification-feedback.test.tsx",
+    "tests/ui/assessment-remediation.test.tsx", "tests/ui/question-corrections.test.tsx", "tests/recovery.test.ts", ...deliveryFiles],
+  assertions: ["L21503-FLOW", "L21503-METRICS", "L21503-UI", "L21501-PLAN", "L21501-CORRECT", "L21501-UI",
+    "L21502-CORRECTION", "L21502-LIFECYCLE", "L21502-RECOVERY", "L21502-PRACTICE", "L21502-UI"],
+  releaseScope: "L2-certification-remediation-governance-and-operations-controlled",
+  publicConsumer: false,
+  timeoutMs: 600000,
+};
+
 export const suites = {
   F: {
+    "L2-F15": certificationOperations,
+    "L2-F15-03": certificationOperations,
     "L2-F15-02": {
       files: ["tests/question-bank.test.ts", "tests/ui/question-corrections.test.tsx", "tests/recovery.test.ts"],
       assertions: ["L21502-CORRECTION", "L21502-LIFECYCLE", "L21502-RECOVERY", "L21502-PRACTICE", "L21502-UI",

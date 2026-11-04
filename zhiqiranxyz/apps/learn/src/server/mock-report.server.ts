@@ -62,11 +62,15 @@ export async function mockReport(
 ) {
   if (id !== null && !uuid.test(id) || id === null && (review || input !== undefined))
     throw new DataError("INVALID_REVIEW");
-  const command = input === undefined ? null : JSON.stringify(parseCommand(input));
-  const data = await database.withIdentity(principal, "learner", async (c) =>
-    (await c.query<{ data: MockHistoryEntry[] | MockReport | MockReview | object | null }>(
+  const command = input === undefined ? null : parseCommand(input);
+  const data = await database.withIdentity(principal, "learner", async (c) => {
+    const result = (await c.query<{ data: MockHistoryEntry[] | MockReport | MockReview | object | null }>(
       "SELECT public.learn_mock_report($1,$2,$3,$4,$5) data",
-      [id, review, command, JSON.stringify(points), adpCertification.digest])).rows[0].data);
+      [id, review, command && JSON.stringify(command), JSON.stringify(points), adpCertification.digest])).rows[0].data;
+    if (result && command?.action === "drill")
+      await c.query("SELECT public.learn_certification_drill($1)", [command.sessionId]);
+    return result;
+  });
   if (data === null) throw new DataError("ACCESS_DENIED");
   return data;
 }

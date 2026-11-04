@@ -1,3 +1,4 @@
+import { certificationOperations } from "./certification-operations.server";
 import { assessmentRemediation } from "./assessment-remediation.server";
 import { mockReport } from "./mock-report.server";
 import { readMockSnapshot, writeMockDelivery } from "./mock-snapshot.server";
@@ -893,6 +894,28 @@ export function createRuntime(
           p = await adapter.session(request),
           url = new URL(request.url);
         if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        if (!task && url.searchParams.has("certificationFeedback")) {
+          const query = url.searchParams;
+          const filter = surface === "manage" ? "case" : "source";
+          const keys = [...query.keys()];
+          if (query.get("certificationFeedback") !== "1" || new Set(keys).size !== keys.length ||
+              keys.some((key) => key !== filter && key !== "certificationFeedback")) throw new DataError("INVALID_REVIEW");
+          if (request.method === "GET") return json({
+            feedback: await certificationOperations(await database(), p, surface === "manage" ? "manage" : "learner", subject, query.get(filter)),
+            csrfToken: csrfToken(p.sessionId, config),
+          });
+          if (request.method === "POST" && !query.has(filter)) {
+            checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+            if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+              throw new DataError("INVALID_REVIEW");
+            let body: unknown;
+            try {
+              body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 8192)));
+            } catch { throw new DataError("INVALID_REVIEW"); }
+            return json(await certificationOperations(await database(), p, surface === "manage" ? "manage" : "learner", subject, null, body));
+          }
+          return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+        }
         if (surface === "learner" && !task && url.searchParams.get("practice") === "1") {
           const keys = [...url.searchParams.keys()];
           if (new Set(keys).size !== keys.length || keys.some((key) => !["practice", "context", "session", "report", "review", "point", "mock", "paper"].includes(key)))
