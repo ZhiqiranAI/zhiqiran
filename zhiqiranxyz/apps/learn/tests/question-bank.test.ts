@@ -1,3 +1,4 @@
+import { mockReport, type MockHistoryEntry, type MockReport, type MockReview } from "../src/server/mock-report.server";
 import { applyIdentityEvent } from "../src/server/operations.server";
 import { sweepMockDelivery } from "../src/server/mock-delivery-worker.server";
 import { readMockSnapshot, writeMockDelivery } from "../src/server/mock-snapshot.server";
@@ -262,6 +263,9 @@ async function seedBlueprintRows(candidates: ReturnType<typeof blueprintFixture>
   const fixtureRows = candidates.map((q) => ({
     ...row(q.id, q.pool as QuestionRow["pool"]),
     pointId: q.pointId, type: q.type, stem: q.stem, answer: q.type === "single" ? ["b"] : ["a","b"],
+    ...(q.type === "multiple" && q.pool !== "practice" && {
+      options: [...row().options, { id: "c", text: "合成干扰项 C" }],
+    }),
   }));
   // Synthetic catalog for this contract; question review/publication is separately exercised above.
   await f.pg.query(`INSERT INTO learn_question_revisions(subject_id,id,revision,author,spec_digest,body)
@@ -774,4 +778,162 @@ it("L21402-HOLD fences unknown and immediate emergency markers and reconciles th
     has_function_privilege('learn_identity_runtime','learn_mock_identity_event(text,bigint,text,timestamptz)','EXECUTE') AS identity_intake`);
   expect(grants.rows).toEqual([{ sweep: true, web_sweep: false, worker_delivery: false, raw_snapshot: false,
     write_block: false, raw_read: false, identity_intake: true }]);
+});
+
+const reportFor = (id: string) => mockReport(f.db, person(), id, false) as Promise<MockReport>;
+const reviewMock = (id: string) => mockReport(f.db, person(), id, true) as Promise<MockReview>;
+
+it("L21403-SCORE reports 100 and 0, exact group totals, elapsed time and frozen answer edge cases", async () => {
+  const manifest = await publishPracticeFixture();
+  await clock();
+  for (const paper of ["m1", "m2"] as const) {
+    const attempt = await mockStart(randomUUID(), paper);
+    const id = attempt.id!;
+    let expected = 0;
+    for (const q of attempt.questions!) {
+      const selected = paper === "m1" ? q.type === "single" ? ["b"] : ["a", "b"]
+        : q.type === "single" ? ["a"] : expected % 2 === 0 ? ["a"] : ["a", "b", "c"];
+      const result = await mockWrite({ action: "save", id, position: q.position, selected, expected });
+      expect(result.answerRevision).toBe(++expected);
+    }
+    await advance("21 seconds");
+    const submitted = await mockWrite({ action: "submit", id, expected });
+    const result = await reportFor(id);
+    expect(result).toMatchObject({ scoreUnits: paper === "m1" ? 200 : 0, unitsPerPoint: 2,
+      maxUnits: 200, answered: 60, elapsedSeconds: 21, validity: "valid", repeated: false });
+    expect(submitted.scoreUnits).toBe(result.scoreUnits);
+    expect(result.domains!.map((d) => [d.total,d.maximum])).toEqual([[6,20],[4,14],[13,44],[15,50],[9,30],[7,22],[6,20]]);
+    expect(result.types!.map((d) => [d.id,d.total,d.maximum])).toEqual([["single",40,120],["multiple",20,80]]);
+    expect(result.domains!.reduce((sum, d) => sum + d.units, 0)).toBe(result.scoreUnits);
+    expect(result.types!.reduce((sum, d) => sum + d.units, 0)).toBe(result.scoreUnits);
+    expect(JSON.stringify(result)).not.toMatch(/ANSWER_SENTINEL|explanation|selected|合成蓝图题|q\.blueprint/);
+  }
+  const retake = await mockStart();
+  const id = retake.id!;
+  expect(await reportFor(id)).toMatchObject({ repeated: true, seen: 60, validity: "open" });
+  const single = retake.questions!.find((q) => q.type === "single")!.position;
+  const multi = retake.questions!.filter((q) => q.type === "multiple").map((q) => q.position);
+  for (const [index, [position, selected]] of ([[single, ["b"]], [multi[0], []],
+    [multi[1], ["a"]], [multi[2], ["a", "b", "c"]], [multi[3], ["b", "a"]]] as const).entries()) {
+    await mockWrite({ action: "save", id, position, selected, expected: index });
+  }
+  // An ordinary edit makes a new draft and leaves the previous report's stem and key frozen.
+  await write({ action: "edit", expectedRevision: 1,
+    row: { ...row(manifest.m1[0].id, "m1"), stem: "新稿", answer: ["a"] } });
+  await advance("90 minutes");
+  const result = await reportFor(id);
+  expect(result).toMatchObject({ scoreUnits: 7, answered: 4, elapsedSeconds: 5400, closeReason: "timeout",
+    repeated: true, seen: 60, blueprintRevision: 1 });
+  const review = await reviewMock(id);
+  expect(review.items[single - 1]).toMatchObject({ stem: retake.questions![single - 1].stem, selected: ["b"], answer: ["b"], correct: true });
+  expect(multi.slice(0,4).map((position) => review.items[position - 1].correct)).toEqual([false,false,false,true]);
+  expect(review.items[multi[0] - 1].selected).toEqual([]);
+});
+
+it("L21403-SCOPE preserves owner-only summaries and closes restricted review on expiry, revoke and emergency markers", async () => {
+  await publishPracticeFixture();
+  await clock();
+  await setMockExpiry("90 minutes");
+  const timed = await mockStart();
+  await expect(reviewMock(timed.id!)).rejects.toThrow("ACCESS_DENIED");
+  await advance("90 minutes");
+  const summary = await reportFor(timed.id!);
+  expect(summary).toMatchObject({ scoreUnits: 0, elapsedSeconds: 5400, validity: "valid", reviewAllowed: false });
+  await expect(reviewMock(timed.id!)).rejects.toThrow("ACCESS_DENIED");
+  await expect(mockReport(f.db, person("u2"), timed.id!, false)).rejects.toThrow("ACCESS_DENIED");
+  expect(await mockReport(f.db, person("u2"), null, false)).toEqual([]);
+
+  await advance("1 second");
+  await setMockExpiry("3 hours");
+  const next = await mockStart();
+  const id = next.id!;
+  await mockWrite({ action: "submit", id, expected: 0 });
+  expect((await reviewMock(id)).items).toHaveLength(60);
+  await advance("1 second");
+  await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='fde-user'");
+  expect(await reportFor(id)).toMatchObject({ validity: "valid", scoreUnits: 0, reviewAllowed: false });
+  await expect(reviewMock(id)).rejects.toThrow("ACCESS_DENIED");
+  await f.pg.exec("UPDATE learn_enrollments SET active=true WHERE id='fde-user'");
+  await expect(reviewMock(id)).rejects.toThrow("ACCESS_DENIED");
+
+  const pending = await mockStart(randomUUID(), "m2");
+  const unknown = randomUUID();
+  await mockBlock(unknown, "paper", JSON.stringify([subject,"m2",1]), null);
+  expect(await reportFor(pending.id!)).toMatchObject({ validity: "pending_review", reviewAllowed: false });
+  await expect(reviewMock(pending.id!)).rejects.toThrow("ACCESS_DENIED");
+  await mockBlock(unknown, "paper", JSON.stringify([subject,"m2",1]), pending.startedAt);
+  expect(await reportFor(pending.id!)).toMatchObject({ validity: "interrupted", reviewAllowed: false });
+  await advance("1 second");
+  const after = await mockStart();
+  const manual = await mockWrite({ action: "submit", id: after.id, expected: 0 });
+  await advance("1 second");
+  await mockBlock(randomUUID(), "paper", JSON.stringify([subject,"m1",1]), manual.closedAt);
+  // A marker after an older submission preserves its summary but stops all review.
+  expect(await reportFor(id)).toMatchObject({ validity: "valid", reviewAllowed: false });
+  await expect(reviewMock(id)).rejects.toThrow("ACCESS_DENIED");
+  await expect(reviewMock(after.id!)).rejects.toThrow("ACCESS_DENIED");
+  expect(await reportFor(after.id!)).toMatchObject({ validity: "invalidated", reviewAllowed: false });
+  expect(await reportFor(after.id!)).not.toHaveProperty("scoreUnits");
+
+  const history = await mockReport(f.db, person(), null, false) as MockHistoryEntry[];
+  expect(history.map(({id, repeated}) => [id,repeated])).toEqual([
+    [after.id,true],[pending.id,false],[next.id,true],[timed.id,false],
+  ]);
+  await f.pg.exec("UPDATE learn_accounts SET active=false WHERE user_id='u1'");
+  await expect(reportFor(id)).rejects.toThrow("ACCESS_DENIED");
+  await expect(mockReport(f.db, person(), null, false)).rejects.toThrow("ACCESS_DENIED");
+});
+
+it("L21403-REVIEW links actual mock mistakes only to current practice-pool drills and shared lesson favorites", async () => {
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const attempt = await mockStart();
+  const id = attempt.id!;
+  const position = (await f.pg.query<{ position: number }>(`SELECT x.n::int position FROM learn_mock_attempts a
+    CROSS JOIN LATERAL jsonb_array_elements(a.refs) WITH ORDINALITY x(ref,n)
+    JOIN learn_question_revisions q ON q.subject_id=a.subject_id AND q.id=x.ref->>'id' AND q.revision=(x.ref->>'revision')::int
+    WHERE a.id=$1 AND q.body->>'pointId'='kp.model-basics' AND q.body->>'type'='single' LIMIT 1`, [id])).rows[0].position;
+  await mockWrite({ action: "save", id, position, selected: ["a"], expected: 0 });
+  await mockWrite({ action: "submit", id, expected: 1 });
+  const item = (await reviewMock(id)).items[position - 1];
+  expect(item).toMatchObject({ canDrill: true, correct: false, pointId: "kp.model-basics",
+    explanation: expect.stringContaining("ANSWER_SENTINEL") });
+  expect(item.lessonIds).toContain(resourceIds("01-01").lessonId);
+  const lessonId = item.lessonIds[0];
+  const sessionId = randomUUID();
+  const command = { action: "drill", position, sessionId };
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }), auth, fetch, async () => f.db);
+  const url = origin + "/api/learner/assessments?attempt=" + id;
+  const cookie = "zr_xyz_session=" + auth.login("u1");
+  const summary = await runtime.api(new Request(url, { headers: { cookie } }));
+  expect(summary.status).toBe(200);
+  expect(summary.headers.get("cache-control")).toContain("no-store");
+  const payload = (await summary.json()).data;
+  expect(JSON.stringify(payload)).not.toMatch(/ANSWER_SENTINEL|合成蓝图题/);
+  const post = (token: string, input: object) => runtime.api(new Request(url, { method: "POST", headers: {
+    cookie, origin, "x-csrf-token": token, "content-type": "application/json",
+  }, body: JSON.stringify(input) }));
+  expect((await post("wrong", command)).status).toBe(403);
+  for (let n=0; n<2; n++) {
+    const response = await post(payload.csrfToken, command);
+    expect(response.status).toBe(200);
+    expect((await response.json()).data).toEqual({ sessionId, enrollmentId: context.enrollmentId });
+  }
+  const actual = (await f.pg.query<{ refs: { id: string; revision: number }[] }>(
+    "SELECT refs FROM learn_practice_sessions WHERE id=$1", [sessionId])).rows[0].refs;
+  expect(actual).toHaveLength(5);
+  expect(actual.every((ref) => manifest.practice.some((candidate) => candidate.id === ref.id))).toBe(true);
+  await expect(practiceReview(f.db, person(), subject, context,
+    { action: "drill", position, sourceId: id, sessionId: randomUUID() })).rejects.toThrow("ACCESS_DENIED");
+  await expect(practiceReview(f.db, person(), subject, context,
+    { action: "mark", kind: "question", enabled: true, position, sourceId: id })).rejects.toThrow("ACCESS_DENIED");
+  expect((await post(payload.csrfToken, { action: "favorite", position, lessonId, enabled: true })).status).toBe(200);
+  expect((await reviewMock(id)).favoriteLessonIds).toEqual([lessonId]);
+  expect(await practiceReview(f.db, person(), subject, context, { target: null }))
+    .toMatchObject({ marks: [{ kind: "lesson", target: lessonId }] });
+  expect((await post(payload.csrfToken, { action: "favorite", position, lessonId: "arbitrary.lesson", enabled: true })).status).toBe(403);
+  expect((await post(payload.csrfToken, { action: "favorite", position, lessonId, enabled: false })).status).toBe(200);
+  expect((await reviewMock(id)).favoriteLessonIds).toEqual([]);
 });

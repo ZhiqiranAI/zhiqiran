@@ -52,6 +52,7 @@ try {
   assert.equal(home.status, 200);
   assert.match(await home.text(), /从理解，到独立完成/);
   assert.equal((await call("/api/workspace")).status, 401);
+  assert.equal((await call("/api/learner/assessments")).status, 401);
   const anonymous = await call("/workspace");
   assert.ok([302, 303, 307].includes(anonymous.status));
   const first = await call("/auth/login?returnTo=%2Fworkspace");
@@ -80,6 +81,18 @@ try {
   ).json();
   assert.equal(session.data.authenticated, true);
   assert.equal(session.data.isAdmin, undefined);
+  const mockHistory = await call("/api/learner/assessments", { headers: { cookie } });
+  assert.equal(mockHistory.status, 200);
+  assert.match(mockHistory.headers.get("cache-control"), /no-store/);
+  assert.deepEqual((await mockHistory.json()).data.report, []);
+  const unknownMock = "11111111-1111-4111-8111-111111111111";
+  assert.equal((await call("/api/learner/assessments?attempt=" + unknownMock, { headers: { cookie } })).status, 403);
+  for (const route of ["/learn/assessments", "/learn/assessments/" + unknownMock + "/report"]) {
+    const shell = await call(route, { headers: { cookie } });
+    assert.equal(shell.status, 200);
+    assert.match(await shell.text(), /正在读取本人记录/);
+  }
+
   const denied = await call("/api/auth/logout", {
     method: "POST",
     headers: { cookie, origin: "https://wrong.example" },
@@ -2009,6 +2022,7 @@ try {
         "fixture login with CSRF",
         "authenticated SSR and no-store",
         "same-origin session/workspace",
+        "mock history and report routes, owner-only no-store API",
         "cross-origin logout refusal",
         "central logout and old-cookie replay refusal",
         "unknown route 404",

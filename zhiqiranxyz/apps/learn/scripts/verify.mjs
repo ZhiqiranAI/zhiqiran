@@ -49,7 +49,9 @@ try {
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
   const isMockDelivery = task === "L2-F14-02";
-  const isMockTask = task === "L2-F14-01" || isMockDelivery;
+  const isMockPackage = task === "L2-F14";
+  const isMockReport = task === "L2-F14-03" || isMockPackage;
+  const isMockTask = task === "L2-F14-01" || isMockDelivery || isMockReport;
   const isPracticePackage = task === "L2-F13";
   const isPracticeReport = task === "L2-F13-02";
   const isPracticeSession = task === "L2-F13-01" || isPracticeReport || isPracticePackage;
@@ -174,14 +176,16 @@ try {
   }) : undefined;
   let mockPredecessor;
   if (isMockTask) {
-    const [file, priorTask, expectedHash] = isMockDelivery
+    const [file, priorTask, expectedHash] = isMockReport
+      ? ["L2-F14-02", "L2-F14-02", "857bbc2a24421240bd629eacb389e06de4abeeb28c4c187efb72535c96681de4"]
+      : isMockDelivery
       ? ["L2-F14-01", "L2-F14-01", "57c358c4fc1149a514c83570381a6202cc524528c2c38cc701f5482e9e6c62bb"]
       : ["L2-F13-03", "L2-F13", "c610aa9bde7465b422e66745d2cece110267e0b8ec88d6367bb132c3c6b81e4f"];
     const bytes = readFileSync(path.resolve(app, `../../docs/execution/learn/${file}/attempt-01/receipt.json`));
     const prior = JSON.parse(bytes);
     const sha256 = digest(bytes);
     if (sha256 !== expectedHash ||
-        prior.task !== priorTask || !prior.sourceBound || prior.packageComplete !== !isMockDelivery ||
+        prior.task !== priorTask || !prior.sourceBound || prior.packageComplete !== (priorTask === "L2-F13") ||
         prior.result !== "PASS_F_CONTROLLED" ||
         spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
       throw Error("MOCK_PREDECESSOR_NOT_ACCEPTED");
@@ -660,7 +664,8 @@ try {
     }
     if (isMockTask) {
       receipt.predecessors = [mockPredecessor];
-      receipt.nextTask = isMockDelivery ? "L2-F14-03" : "L2-F14-02";
+      receipt.packageComplete = isMockPackage;
+      receipt.nextTask = isMockPackage ? "L2-F15-01" : isMockReport ? "L2-F14" : isMockDelivery ? "L2-F14-03" : "L2-F14-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",

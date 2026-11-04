@@ -36,8 +36,9 @@ export function MockSnapshotPanel({ enrollmentId }: { enrollmentId: string }) {
   if (io.blocked) return <p>模考访问已停止。</p>;
   const dirty = Object.keys(draft).some((key) =>
     JSON.stringify(draft[key]) !== JSON.stringify(snapshot?.answers?.[key] ?? []));
-  return <section aria-label="固定模考试卷">
+  return <section id="certification-mock" aria-label="固定模考试卷">
     <h2>模考试卷</h2>
+    <a href="/learn/assessments">本人模考历史</a>
     <fieldset disabled={io.busy || io.pending}>
       {["m1", "m2"].map((paper) => <button key={paper} onClick={() =>
         void io.act(() => read("&paper=" + paper))}>查看 {paper.toUpperCase()} 规则</button>)}
@@ -58,6 +59,8 @@ export function MockSnapshotPanel({ enrollmentId }: { enrollmentId: string }) {
         {!snapshot.id && !snapshot.canStart && <p>当前授权剩余时间不足 90 分钟。</p>}
         {snapshot.deadline && <p>截止时间 {new Date(snapshot.deadline).toLocaleString()}。退出和断线期间计时继续。</p>}
         {snapshot.validity && <p>{states[snapshot.validity]}</p>}
+        {snapshot.id && snapshot.validity !== "open" &&
+          <a href={"/learn/assessments/" + encodeURIComponent(snapshot.id) + "/report"}>查看模考报告</a>}
         {snapshot.closeReason === "timeout" && <p>系统按截止时已保存的答案交卷。</p>}
         {snapshot.scoreUnits !== null && <p>得分 {snapshot.scoreUnits / snapshot.rules.unitsPerPoint} / 100</p>}
         {snapshot.questions && <ol>{snapshot.questions.map((q) => {

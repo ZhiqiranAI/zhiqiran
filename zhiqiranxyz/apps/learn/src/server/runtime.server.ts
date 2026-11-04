@@ -1,3 +1,4 @@
+import { mockReport } from "./mock-report.server";
 import { readMockSnapshot, writeMockDelivery } from "./mock-snapshot.server";
 import { createPracticeSessions, readPracticeReport, practiceReview } from "./practice-session.server";
 import { createQuestionBank } from "./question-bank.server";
@@ -832,6 +833,30 @@ export function createRuntime(
               ? await continuation.policy(p, subject, body)
               : await continuation.save(p, subject, enrollment, body),
           );
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
+      if (path === "/api/learner/assessments") {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const query = new URL(request.url).searchParams;
+        const keys = [...query.keys()];
+        if (new Set(keys).size !== keys.length || keys.some((key) => !["attempt", "review"].includes(key)) ||
+            query.has("review") && query.get("review") !== "1") throw new DataError("INVALID_REVIEW");
+        const id = query.get("attempt");
+        if (request.method === "GET") return json({
+          report: await mockReport(await database(), p, id, query.has("review")),
+          csrfToken: csrfToken(p.sessionId, config),
+        });
+        if (request.method === "POST" && id && !query.has("review")) {
+          checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+          if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+            throw new DataError("INVALID_REVIEW");
+          let body: unknown;
+          try {
+            body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 4096)));
+          } catch { throw new DataError("INVALID_REVIEW"); }
+          return json(await mockReport(await database(), p, id, true, body));
         }
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
       }

@@ -35,7 +35,12 @@ const load = createServerFn({ method: "GET" })
     }
   });
 export const Route = createFileRoute("/learn/courses/$subjectId")({
-  validateSearch: normalizeCourseReaderSearch,
+  validateSearch: (search: Record<string, unknown>) => ({
+    ...normalizeCourseReaderSearch(search),
+    practiceSession: typeof search.practiceSession === "string" &&
+      /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(search.practiceSession)
+      ? search.practiceSession : undefined,
+  }),
   loaderDeps: ({ search }) => search,
   loader: async ({ params, deps }) => {
     const result = await load({
@@ -66,6 +71,7 @@ export const Route = createFileRoute("/learn/courses/$subjectId")({
   component: ReaderRoute,
 });
 function ReaderRoute() {
+  const { practiceSession } = Route.useSearch();
   const data = Route.useLoaderData(),
     router = useRouter();
   const recheck = useCallback(() => router.invalidate(), [router]);
@@ -76,6 +82,7 @@ function ReaderRoute() {
         deviceScope={data.deviceScope}
         delivery={data.delivery}
         documentQaLinks={data.documentQaLinks}
+        practiceSession={practiceSession}
         teacher={false}
       />
     </CourseAccessBoundary>

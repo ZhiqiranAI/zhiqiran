@@ -5,8 +5,9 @@ import { useReviewIO } from "./review-io";
 type Summary = Pick<PracticeSession, "id" | "mode"> & { createdAt: string };
 const modeLabels = { diagnostic: "入学诊断", random: "随机练习", chapter: "课节练习", focused: "考点专项" };
 
-export function PracticeSessionPanel({ enrollmentId, lessons }: {
+export function PracticeSessionPanel({ enrollmentId, lessons, reportSessionId }: {
   enrollmentId: string;
+  reportSessionId?: string;
   lessons: { id: string; title: string }[];
 }) {
   const [csrf, setCsrf] = useState("");
@@ -50,8 +51,11 @@ export function PracticeSessionPanel({ enrollmentId, lessons }: {
     await refreshReview();
   }
   if (io.blocked) return <p>诊断与练习访问已停止。</p>;
-  return <section aria-label="诊断与练习">
+  return <section id="certification-practice" aria-label="诊断与练习">
     <h2>诊断与练习</h2>
+    {reportSessionId && <button disabled={io.busy || io.pending} onClick={() => void io.act(() => open(reportSessionId))}>
+      打开报告发起的复练
+    </button>}
     <button disabled={io.busy} onClick={() => void io.act(refresh)}>查询本人会话</button>
     <fieldset disabled={io.busy || io.pending}>
       <label>练习方式

@@ -16,18 +16,21 @@ export function CourseReader({
   teacher = false,
   delivery,
   deviceScope,
+  practiceSession,
   documentQaLinks = {},
 }: {
   data: LearnerCourseDTO;
   teacher?: boolean;
   delivery?: DownloadPanelData;
   deviceScope?: string;
+  practiceSession?: string;
   documentQaLinks?: Record<string, string>;
 }) {
   const [missingLink, setMissingLink] = useState(false),
     [slidesView, setSlidesView] = useState(false);
   useEffect(() => {
     const allowed = [
+      ...(data.subject.id === "adp-fde" ? ["certification-practice", "certification-mock"] : []),
       ...data.nodes.map((n) => n.id),
       ...data.lessons.flatMap((l) => l.blocks.map((b) => b.id)),
       ...data.lessons.map((l) => "lesson-" + l.id),
@@ -152,7 +155,8 @@ export function CourseReader({
       )}
       {!teacher && data.subject.id === "adp-fde" && delivery?.context.kind === "self_paced" && (
         <div key={delivery.context.enrollmentId}>
-          <PracticeSessionPanel enrollmentId={delivery.context.enrollmentId} lessons={data.lessons} />
+          <PracticeSessionPanel enrollmentId={delivery.context.enrollmentId} lessons={data.lessons}
+            reportSessionId={practiceSession} />
           <MockSnapshotPanel enrollmentId={delivery.context.enrollmentId} />
         </div>
       )}

@@ -118,6 +118,7 @@ export function SelfCourses({ initial }: { initial: Data }) {
         <a href="/workspace">我的工作台</a>
       </p>
       <h1>{data.manage ? "自学权益管理" : "自学课程与个人权益"}</h1>
+      {!data.manage && <a href="/learn/assessments">本人模考历史</a>}
       <p>
         个人领取，无需班级或课次；到期/撤销停止受限学习，保留本人原创记录。恢复授权由管理员处理，重复领取不会延长有效期。
       </p>

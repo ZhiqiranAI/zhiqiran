@@ -356,6 +356,8 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/038-mock-snapshots.sql",import.meta.url),"utf8"));
     if (!(await pg.query("SELECT to_regclass('public.learn_mock_blocks') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/039-mock-delivery.sql",import.meta.url),"utf8"));
+    if (!(await pg.query("SELECT to_regprocedure('public.learn_mock_report(uuid,boolean,jsonb,jsonb,text)') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/040-mock-reports.sql",import.meta.url),"utf8"));
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
       securityArchive: createFileSecurityArchive(

@@ -14,18 +14,37 @@ const deliveryAssertions = [
   "L20603-LEASE", "L20603-RECOVERY", "L20603-REVOKE", "L20603-EVIDENCE", "L20603-UI",
 ];
 const deliveryFiles = ["tests/first-retests.test.ts", "tests/tool-evidence-panel.test.tsx"];
+const mockReportFiles = ["tests/question-bank.test.ts", "tests/ui/mock-report.test.tsx"];
+const mockReportAssertions = ["L21403-SCORE", "L21403-SCOPE", "L21403-REVIEW", "L21403-UI"];
+const mockSnapshotAssertions = ["L21401-SNAPSHOT", "L21401-ACCESS"];
+const mockDeliveryAssertions = ["L21402-SAVE", "L21402-SUBMIT", "L21402-ORDER", "L21402-HOLD", "L21402-UI"];
+
 export const suites = {
   F: {
+    "L2-F14": {
+      files: [...mockReportFiles, "tests/ui/mock-delivery.test.tsx"],
+      assertions: [...mockSnapshotAssertions, ...mockDeliveryAssertions, ...mockReportAssertions],
+      releaseScope: "L2-timed-mock-assessment-package-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
+    "L2-F14-03": {
+      files: mockReportFiles,
+      assertions: mockReportAssertions,
+      releaseScope: "L2-owner-mock-report-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F14-02": {
       files: ["tests/question-bank.test.ts", "tests/ui/mock-delivery.test.tsx"],
-      assertions: ["L21401-SNAPSHOT", "L21401-ACCESS", "L21402-SAVE", "L21402-SUBMIT", "L21402-ORDER", "L21402-HOLD", "L21402-UI"],
+      assertions: [...mockSnapshotAssertions, ...mockDeliveryAssertions],
       releaseScope: "L2-timed-mock-delivery-controlled",
       publicConsumer: false,
       timeoutMs: 600000,
     },
     "L2-F14-01": {
       files: ["tests/question-bank.test.ts"],
-      assertions: ["L21401-SNAPSHOT", "L21401-ACCESS"],
+      assertions: mockSnapshotAssertions,
       releaseScope: "L2-fixed-mock-snapshot-controlled",
       publicConsumer: false,
       timeoutMs: 600000,

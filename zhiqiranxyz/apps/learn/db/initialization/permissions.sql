@@ -23,6 +23,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 ,public.learn_continuation_read(text,text),public.learn_continuation_session(text,text),public.learn_continuation_request(text,text,text),public.learn_continuation_command(text,text,jsonb),public.learn_continuation_lifecycle_export(),public.learn_completion_admin(text),public.learn_completion_apply(text,jsonb),public.learn_continuation_export()
  ,public.learn_attempt_index(text),public.learn_attempt_read(text),public.learn_attempt_snapshot(text,text,text,text),public.learn_attempt_command(text,jsonb),public.learn_attempt_file(text,text,text,text),public.learn_attempt_export()
  ,public.learn_review_owner_status(text),public.learn_review_request(text,jsonb),public.learn_review_read(text,boolean),public.learn_review_file(text,text),public.learn_review_decide(text,jsonb),public.learn_review_queue(boolean),public.learn_review_admin(),public.learn_review_admin_command(jsonb)
+ ,public.learn_mock_report(uuid,boolean,jsonb,jsonb,text)
  ,public.learn_mock_delivery(text,jsonb,uuid,jsonb)
  ,public.learn_mock_snapshot(text,jsonb,uuid,text,jsonb,text,bigint)
  ,public.learn_practice_review(text,jsonb,jsonb,jsonb,text)
