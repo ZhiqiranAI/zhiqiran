@@ -1,7 +1,10 @@
+import { PGlite } from "@electric-sql/pglite";
+import { createDatabase } from "../src/server/platform/database.server";
+import { securityCheckpoint } from "../src/server/recovery.server";
 import { assessmentRemediation } from "../src/server/assessment-remediation.server";
 import type { AssessmentPlan, AssessmentSuggestions } from "../../../packages/core/src/courses/assessment-remediation";
 import { mockReport, type MockHistoryEntry, type MockReport, type MockReview } from "../src/server/mock-report.server";
-import { applyIdentityEvent } from "../src/server/operations.server";
+import { accountData, applyIdentityEvent, operationsCommand } from "../src/server/operations.server";
 import { sweepMockDelivery } from "../src/server/mock-delivery-worker.server";
 import { readMockSnapshot, writeMockDelivery } from "../src/server/mock-snapshot.server";
 import { randomUUID } from "node:crypto";
@@ -1100,4 +1103,194 @@ it("L21501-CORRECT fences old work and reuses one plan and goal after correction
   await advance("30 minutes");
   await expect(rem({ action: "start", planId: id, expectedRevision: 4 })).rejects.toThrow("DATA_CONFLICT");
   expect((await f.pg.query("SELECT count(*)::int n FROM learn_assessment_retests")).rows).toEqual([{ n: 1 }]);
+});
+
+it("L21502-CORRECTION records an independent correction, preserves submitted answers and scores, and reopens only a replacement blueprint", async () => {
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const overdue = await mockStart();
+  await mockWrite({ action: "save", id: overdue.id, expected: 0, position: 1, selected: ["b"] });
+  await advance("90 minutes");
+  const started = await mockStart();
+  const planSource = await wrongAssessment();
+  const planId = randomUUID();
+  await rem({ action: "confirm", planId, sourceId: planSource.id, pointId,
+    goal: { objective: "用于纠错回归" }, ...timeAfter(planSource.closedAt, 600) });
+  await mockWrite({ action: "save", id: started.id, position: 1, selected: ["b"], expected: 0 });
+
+  const ref = manifest.m1[0];
+  const original = await bank.read(author, subject, ref.id) as { row: QuestionRow };
+  await write({ action: "edit", expectedRevision: 1, row: { ...original.row, stem: "替代修订题干" } });
+  expect((await mockRead(started.id!)).questions![0].stem).toBe(started.questions![0].stem);
+  await advance("1 second");
+  const correctionId = randomUUID();
+  const command = { action: "correct_revision", ref, reason: "复核确认本修订题意歧义", correctionId };
+  await expect(bank.writeBlueprint(author, subject, command)).rejects.toThrow("ACCESS_DENIED");
+  await expect(bank.readImpact(person(), subject, ref.id, 1)).rejects.toThrow("ACCESS_DENIED");
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }), auth, fetch, async () => f.db);
+  const url = origin + "/api/manage/courses/adp-fde/prerequisites?questionBank=1&blueprint=1";
+  const cookie = "zr_xyz_session=" + auth.login("u2");
+  const preview = await runtime.api(new Request(url + "&impact=" + ref.id + "&revision=1", { headers: { cookie } }));
+  expect(preview.status).toBe(200);
+  expect(preview.headers.get("cache-control")).toContain("no-store");
+  expect((await preview.json()).data.impact).toMatchObject({ retired: false,
+    blueprints: [{ revision: 1, pool: "m1" }], counts: { submitted: 1, unsubmitted: 2, plans: 1 } });
+  const csrf = (await (await runtime.api(new Request(url, { headers: { cookie } }))).json()).data.csrfToken;
+  const post = (token: string) => runtime.api(new Request(url, { method: "POST", headers: {
+    cookie, origin, "content-type": "application/json", "x-csrf-token": token,
+  }, body: JSON.stringify(command) }));
+  expect((await post("bad")).status).toBe(403);
+  const response = await post(csrf);
+  expect(response.status).toBe(200);
+  const result = (await response.json()).data;
+  expect(result).toMatchObject({ retired: true,
+    correction: { id: correctionId, reviewer: "u2", reason: command.reason,
+      impactAtCorrection: { submitted: 2, unsubmitted: 1, plans: 1 } } });
+  expect(JSON.stringify(result)).not.toMatch(/ANSWER_SENTINEL|scoreUnits|selected|ownerId|u1/);
+  expect((await (await post(csrf)).json()).data).toEqual(result);
+  await expect(bank.writeBlueprint(independent, subject, { ...command, reason: "替换已归档原因" })).rejects.toThrow("DATA_CONFLICT");
+  expect(await mockRead(started.id!)).toMatchObject({ validity: "interrupted", questions: null, scoreUnits: null });
+  expect(await reportFor(overdue.id!)).toMatchObject({ validity: "invalidated", closeReason: "timeout" });
+  expect(await reportFor(planSource.id)).not.toHaveProperty("scoreUnits");
+  await expect(reviewMock(planSource.id)).rejects.toThrow("ACCESS_DENIED");
+  expect((await remediationTodos()).find((p) => p.id===planId)).toMatchObject({ state: "replan_pending" });
+  const preserved = (await f.pg.query(`SELECT validity,answers,score_units FROM learn_mock_attempts WHERE id=$1`, [overdue.id])).rows;
+  expect(preserved).toEqual([{ validity: "invalidated", answers: { "1": ["b"] }, score_units: 3 }]);
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_mock_validity_log WHERE correction_id=$1", [correctionId])).rows)
+    .toEqual([{ n: 3 }]);
+  await expect(mockStart()).rejects.toThrow("DATA_CONFLICT");
+  expect((await bank.readBlueprint(author, subject))?.state).toBe("held");
+  expect((await mockStart(randomUUID(), "m2")).questions).toHaveLength(60);
+
+  await write(transition("submit", ref.id, 2));
+  await write(review("technical", ref.id, 2), reviewer);
+  await write(review("teaching", ref.id, 2), reviewer);
+  await write(review("independent", ref.id, 2), independent);
+  await write(transition("publish", ref.id, 2));
+  const updated = { ...manifest, m1: [{ id: ref.id, revision: 2 }, ...manifest.m1.slice(1)] };
+  expect(await bank.writeBlueprint(author, subject, { action: "publish_blueprint", expectedRevision: 1, manifest: updated }))
+    .toEqual({ revision: 2 });
+  const reopened = await readMockSnapshot(f.db, person(), subject, context, "m1", randomUUID(), 2);
+  expect(reopened.questions![0].stem).toBe("替代修订题干");
+  expect(await reportFor(overdue.id!)).toMatchObject({ validity: "invalidated" });
+});
+
+it("L21502-LIFECYCLE rechecks owner export and fences the old retest across goal restore, expiry, account restore and erasure", async () => {
+  await publishPracticeFixture();
+  await clock();
+  const source = await wrongAssessment();
+  const planId = randomUUID();
+  const plan = await rem({ action: "confirm", planId, sourceId: source.id, pointId,
+    goal: { objective: "生命周期测试目标" }, ...timeAfter(source.closedAt, 600) });
+  await advance("601 seconds");
+  const started = await assessmentRemediation(f.db, person(), null,
+    { action: "start", planId, expectedRevision: 1 }) as { sessionId: string };
+  const before = await accountData(f.db, person(), true);
+  expect(before.assessment?.reports).toMatchObject([{ id: source.id, scoreUnits: 0, originalScoreUnits: 0 }]);
+  expect(JSON.stringify(before.assessment)).not.toMatch(/ANSWER_SENTINEL|q\.blueprint|selected|explanation|sessionId/);
+  expect((await accountData(f.db, person("u2"), true)).assessment).toEqual({ reports: [], plans: [] });
+  const privacy = (cmd: object) => operationsCommand(f.db, person(), "account", cmd);
+  await privacy({ action: "delete_goal", id: plan.goalId, revision: 1, confirm: "DELETE_AFTER_30_DAYS" });
+  const deleted = await accountData(f.db, person(), true);
+  expect(deleted.assessment?.plans).toEqual([]);
+  await expect(learnerRead(started.sessionId)).rejects.toThrow("ACCESS_DENIED");
+  await privacy({ action: "restore", id: deleted.deletions.find((d) => d.kind === "goal")!.id });
+  expect((await remediationTodos())[0]).toMatchObject({ state: "replan_pending", revision: 2 });
+  await expect(learnerRead(started.sessionId)).rejects.toThrow("ACCESS_DENIED");
+
+  // Natural expiry only revokes restricted use, while the valid owner's summary remains exportable.
+  await setMockExpiry("1 second");
+  await advance("2 seconds");
+  expect((await accountData(f.db, person(), true)).assessment?.reports).toMatchObject([{ id: source.id, validity: "valid" }]);
+  await expect(reviewMock(source.id)).rejects.toThrow("ACCESS_DENIED");
+  await setMockExpiry("90 minutes");
+  await expect(reviewMock(source.id)).rejects.toThrow("ACCESS_DENIED");
+  await expect(learnerRead(started.sessionId)).rejects.toThrow("ACCESS_DENIED");
+
+  await privacy({ action: "close_account", confirm: "DELETE_AFTER_30_DAYS" });
+  await expect(accountData(f.db, person(), true)).rejects.toThrow("ACCESS_DENIED");
+  const closed = await accountData(f.db, person());
+  await privacy({ action: "restore", id: closed.deletions.find((d) => d.kind === "account")!.id });
+  expect((await accountData(f.db, person(), true)).assessment?.reports).toHaveLength(1);
+  await expect(reviewMock(source.id)).rejects.toThrow("ACCESS_DENIED");
+  await privacy({ action: "close_account", confirm: "DELETE_AFTER_30_DAYS" });
+  await f.pg.exec("SELECT learn_retention_run(statement_timestamp()+interval '31 days')");
+  for (const table of ["learn_mock_attempts","learn_assessment_plans","learn_assessment_retests","learn_practice_sessions"]) {
+    expect((await f.pg.query("SELECT count(*)::int n FROM " + table)).rows).toEqual([{ n: 0 }]);
+  }
+  await expect(accountData(f.db, person(), true)).rejects.toThrow("ACCESS_DENIED");
+});
+
+it("L21502-RECOVERY replays a later retirement and correction onto a real older local database snapshot", async () => {
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const source = await wrongAssessment();
+  const old = await f.pg.dumpDataDir();
+  const ref = manifest.m1[0];
+  await advance("2 seconds");
+  const command = { action: "correct_revision", ref, reason: "恢复前已复核的私有原因", correctionId: randomUUID() };
+  await bank.writeBlueprint(independent, subject, command);
+  const { checkpoint } = await securityCheckpoint(f.db);
+  const journal = checkpoint.events.filter((e) => e.event.table === "learn_question_safety");
+  expect(journal.at(-1)?.event.row).toMatchObject({ questionId: ref.id, correctionId: command.correctionId });
+  expect(JSON.stringify(journal)).not.toContain(command.reason);
+
+  const recovered = new PGlite({ loadDataDir: old });
+  try {
+    await recovered.waitReady;
+    const db = createDatabase({ transaction: (work) => recovered.transaction(work) });
+    // The restore clock must be at least as recent as the trusted restrictive events.
+    await recovered.exec(`SET learn.runtime_mode='fixture';
+      UPDATE learn_review_clock SET fixture_now=fixture_now+interval '2 seconds';
+      SELECT learn_recovery_lock()`);
+    await recovered.query("SELECT learn_recovery_replay($1)", [JSON.stringify(checkpoint)]);
+    await recovered.query("SELECT learn_recovery_replay($1)", [JSON.stringify(checkpoint)]);
+    expect((await recovered.query("SELECT state FROM learn_questions WHERE id=$1",[ref.id])).rows)
+      .toEqual([{ state: "retired" }]);
+    expect((await recovered.query("SELECT count(*)::int n FROM learn_mock_validity_log WHERE correction_id=$1",
+      [command.correctionId])).rows).toEqual([{ n: 1 }]);
+    await recovered.exec("SELECT learn_recovery_open(repeat('a',64))");
+    await expect(mockReport(db, person(), source.id, false)).rejects.toThrow("ACCESS_DENIED");
+    await applyIdentityEvent(db, { userId: "u1", revision: 1, status: "active" });
+    await recovered.exec("SELECT learn_recovery_confirm_actor('u1')");
+    expect((await accountData(db, person(), true)).assessment?.reports).toMatchObject([
+      { id: source.id, validity: "invalidated", originalScoreUnits: 0, scoreUnits: null },
+    ]);
+    await expect(mockReport(db, person(), source.id, true)).rejects.toThrow("ACCESS_DENIED");
+    // Even a fresh enrollment confirmation cannot revive the retired blueprint.
+    await recovered.exec("UPDATE learn_enrollments SET active=true WHERE id='fde-user'");
+    await expect(readMockSnapshot(db, person(), subject, context, "m1", randomUUID(), 1)).rejects.toThrow("DATA_CONFLICT");
+  } finally {
+    await recovered.close();
+  }
+});
+
+it("L21502-PRACTICE invalidates a retest whose practice revision is retired and keeps the unaffected mock grade", async () => {
+  await publishPracticeFixture();
+  await clock();
+  const source = await wrongAssessment();
+  const id = randomUUID();
+  await rem({ action: "confirm", planId: id, sourceId: source.id, pointId,
+    goal: { objective: "保留模考源成绩" }, ...timeAfter(source.closedAt, 60) });
+  await advance("61 seconds");
+  const old = await assessmentRemediation(f.db, person(), null, { action: "start", planId: id, expectedRevision: 1 }) as { sessionId: string };
+  const ref = (await f.pg.query<{ ref: { id: string; revision: number } }>(
+    "SELECT refs->0 ref FROM learn_practice_sessions WHERE id=$1", [old.sessionId])).rows[0].ref;
+  const result = await bank.writeBlueprint(independent, subject, {
+    action: "correct_revision", ref, correctionId: randomUUID(), reason: "练习解析需重新审定",
+  });
+  expect(result).toMatchObject({ counts: { submitted: 0, practice: 1, plans: 1 },
+    plans: [{ id, state: "replan_pending" }] });
+  expect(await reportFor(source.id)).toMatchObject({ validity: "valid", scoreUnits: 0 });
+  await expect(learnerRead(old.sessionId)).rejects.toThrow("ACCESS_DENIED");
+  expect(await rem({ action: "replan", planId: id, sourceId: source.id, expectedRevision: 2,
+    ...timeAfter(source.closedAt, 120) })).toMatchObject({ state: "scheduled", revision: 3 });
+  await advance("60 seconds");
+  const fresh = await assessmentRemediation(f.db, person(), null,
+    { action: "start", planId: id, expectedRevision: 3 }) as { sessionId: string };
+  expect(fresh.sessionId).not.toBe(old.sessionId);
+  expect((await f.pg.query("SELECT refs @> $2::jsonb AS retired FROM learn_practice_sessions WHERE id=$1",
+    [fresh.sessionId, JSON.stringify([ref])])).rows).toEqual([{ retired: false }]);
 });

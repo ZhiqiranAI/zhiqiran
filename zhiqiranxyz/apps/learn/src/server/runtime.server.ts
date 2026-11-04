@@ -951,7 +951,7 @@ export function createRuntime(
           return json({ code: "METHOD_NOT_ALLOWED" }, 405);
         }
         if (!task && url.searchParams.get("questionBank") === "1") {
-          const allowed = surface === "manage" ? ["questionBank", "id", "blueprint", "revision"] : ["questionBank", "context"];
+          const allowed = surface === "manage" ? ["questionBank", "id", "blueprint", "revision", "impact"] : ["questionBank", "context"];
           const keys = [...url.searchParams.keys()];
           if (new Set(keys).size !== keys.length || keys.some((key) => !allowed.includes(key)))
             throw new DataError("INVALID_REVIEW");
@@ -963,6 +963,10 @@ export function createRuntime(
                 (!blueprint && (rawRevision !== null || url.searchParams.has("blueprint"))) ||
                 (revision !== null && (!/^[1-9]\d*$/.test(rawRevision!) || !Number.isSafeInteger(revision))))
               throw new DataError("INVALID_REVIEW");
+            if (url.searchParams.has("impact")) {
+              if (!blueprint || revision === null || request.method !== "GET") throw new DataError("INVALID_REVIEW");
+              return json({ impact: await questionBank.readImpact(p, subject, url.searchParams.get("impact")!, revision) });
+            }
             if (blueprint && request.method === "GET") return json({
               blueprint: await questionBank.readBlueprint(p, subject, revision),
               csrfToken: csrfToken(p.sessionId, config),

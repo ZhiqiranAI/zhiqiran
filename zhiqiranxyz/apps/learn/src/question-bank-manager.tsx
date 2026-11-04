@@ -1,3 +1,4 @@
+import type { QuestionImpact } from "../../../packages/core/src/courses/question-blueprint";
 import { useState } from "react";
 import { useReviewIO } from "./review-io";
 
@@ -30,6 +31,8 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
   const [draft, setDraft] = useState("");
   const [batch, setBatch] = useState("");
   const [retirement, setRetirement] = useState("");
+  const [reason, setReason] = useState("");
+  const [impact, setImpact] = useState<QuestionImpact | null>(null);
   const [blueprintDraft, setBlueprintDraft] = useState("");
   const [blueprint, setBlueprint] = useState<{ revision: number; state: string } | null>(null);
   const [note, setNote] = useState("");
@@ -58,6 +61,12 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
   async function refreshBlueprint() {
     const data = await io.read<{ blueprint: { revision: number; state: string } | null }>(blueprintEndpoint);
     setBlueprint(data.blueprint);
+  }
+  async function readImpact() {
+    const ref = JSON.parse(retirement) as QuestionImpact["ref"];
+    const data = await io.read<{ impact: QuestionImpact }>(blueprintEndpoint +
+      "&impact=" + encodeURIComponent(ref.id) + "&revision=" + encodeURIComponent(ref.revision));
+    setImpact(data.impact);
   }
   if (io.blocked) return <p>题库访问已停止。</p>;
   const transition = (action: string, extra: object = {}) => {
@@ -108,14 +117,42 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
           });
           await refreshBlueprint();
         })}>确认发布蓝图</button>
-        <label>紧急退役修订 JSON
-          <input value={retirement} onChange={(e) => setRetirement(e.target.value)} maxLength={256} />
+        <h3>题目纠错与影响清单</h3>
+        <label>纠错题目修订 JSON
+          <input value={retirement} onChange={(e) => { setRetirement(e.target.value); setImpact(null); }} maxLength={256} />
         </label>
-        <button disabled={!retirement.trim()} onClick={() => void io.act(async () => {
-          await io.write(blueprintEndpoint, { action: "retire_revision", ref: JSON.parse(retirement) });
-          await refreshBlueprint();
-          await refresh();
-        })}>确认紧急退役</button>
+        <button disabled={!retirement.trim()} onClick={() => void io.act(readImpact)}>查询修订影响</button>
+        {impact && <>
+          <p>{impact.ref.id} · r{impact.ref.revision} · {impact.retired ? "已下架" : "未下架"}</p>
+          <p>已交卷 {impact.counts.submitted} · 未交卷 {impact.counts.unsubmitted} · 练习 {impact.counts.practice}
+            {" · "}补弱计划 {impact.counts.plans}</p>
+          <p>受影响蓝图 {impact.blueprints.map((b) => "r" + b.revision + "/" + b.pool).join("、") || "无"}</p>
+          <details><summary>受影响记录（每类最多 100 条）</summary><ul>
+            {impact.attempts.map((a) => <li key={a.id}>模考 {a.id} · {a.paper.toUpperCase()} · {a.validity}</li>)}
+            {impact.practice.map((a) => <li key={a.id}>练习 {a.id} · {a.mode}</li>)}
+            {impact.plans.map((a) => <li key={a.id}>补弱 {a.id} · {a.state}</li>)}
+          </ul></details>
+          {impact.correction ? <>
+            <p>复核 {impact.correction.reviewer} · {impact.correction.recordedAt}
+              {" · "}{impact.correction.reason ?? "恢复记录摘要 " + impact.correction.reasonDigest}</p>
+            {impact.correction.impactAtCorrection && <p>确认时影响
+              {" · "}已交卷 {impact.correction.impactAtCorrection.submitted}
+              {" · "}未交卷 {impact.correction.impactAtCorrection.unsubmitted}
+              {" · "}练习 {impact.correction.impactAtCorrection.practice}
+              {" · "}补弱计划 {impact.correction.impactAtCorrection.plans}
+            </p>}
+          </> : <>
+            <label>独立复核原因 <textarea value={reason} onChange={(e) => setReason(e.target.value)} maxLength={1200} /></label>
+            <button disabled={!reason.trim()} onClick={() => void io.act(async () => {
+              await io.write(blueprintEndpoint, {
+                action: "correct_revision", ref: impact.ref, reason: reason.trim(), correctionId: crypto.randomUUID(),
+              });
+              await readImpact();
+              await refreshBlueprint();
+              await refresh();
+            })}>确认纠错并紧急下架</button>
+          </>}
+        </>}
         <p>制表符表格列顺序如下。选项、答案、来源使用单行 JSON。</p>
         <code>{columns.join(" · ")}</code>
         <label>批量表格或 JSON 数组
@@ -127,6 +164,7 @@ export function QuestionBankManager({ subjectId, csrf }: { subjectId: string; cs
       {io.pending && <button disabled={io.busy} onClick={() => void io.act(async () => {
         await refresh();
         await io.retry();
+        if (impact) await readImpact();
         await refresh();
       })}>查询后重试原请求</button>}
       <ul aria-label="行级错误">{issues?.map((i, index) => <li key={index}>第 {i.row} 行 · {i.field} · {i.code}</li>)}</ul>

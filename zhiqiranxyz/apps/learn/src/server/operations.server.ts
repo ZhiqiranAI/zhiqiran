@@ -13,6 +13,10 @@ export type Ticket = {
   readerId?: string | null;
 };
 export type AccountData = {
+  assessment?: {
+    reports: { id: string; paper: string; validity: string; scoreUnits: number | null; originalScoreUnits: number | null }[];
+    plans: Omit<import("../../../../packages/core/src/courses/assessment-remediation").AssessmentPlan, "result">[];
+  };
   attempts?: import("../../../../packages/core/src/courses/attempts").AttemptView[];
   continuationSessions?: {
     enrollmentId: string;
@@ -97,6 +101,10 @@ export async function accountData(
         await c.query<{ data: NonNullable<AccountData["attempts"]> }>(
           "SELECT public.learn_attempt_export()data",
         )
+      ).rows[0].data;
+    if (exporting)
+      data.assessment = (
+        await c.query<{ data: NonNullable<AccountData["assessment"]> }>("SELECT public.learn_assessment_export() data")
       ).rows[0].data;
     const excludedAssets = new Set<string>();
     for (const attempt of data.attempts ?? []) {

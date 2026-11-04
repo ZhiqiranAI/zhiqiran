@@ -126,6 +126,7 @@ try {
   const exported = await req(owner, "/api/account/export");
   assert.equal(exported.status, 200);
   const exportBytes = Buffer.from(await exported.arrayBuffer());
+  assert.deepEqual(JSON.parse(exportBytes.toString()).data.assessment, { reports: [], plans: [] });
   assert.ok(!exportBytes.includes("不可返回其他账号"));
   await writeFile(out + "/personal-data.json", exportBytes);
   assert.equal(

@@ -48,7 +48,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isRemediation = task === "L2-F15-01";
+  const isQuestionCorrection = task === "L2-F15-02";
+  const isRemediation = task === "L2-F15-01" || isQuestionCorrection;
   const isMockDelivery = task === "L2-F14-02";
   const isMockPackage = task === "L2-F14";
   const isMockReport = task === "L2-F14-03" || isMockPackage;
@@ -196,11 +197,14 @@ try {
     ["L2-F03", "L2-F03-03", "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"],
     ["L2-F06", "L2-F06-03", "6caed59f7ab65005de3d292b92ca5fcec7163bf84cbf13f09d48186ff0ce350a"],
     ["L2-F14", "L2-F14-03", "e317e90c252e91a0f60b25a76235295e638ead2fc2b072f0611dfca27faa36c1"],
+    ...(isQuestionCorrection ? [
+      ["L2-F15-01", "L2-F15-01", "f6de3b3c1d90e24341021393f53cf1134cdd4843da8aea858f19d7a9d540535d"],
+    ] : []),
   ].map(([task, pathPart, sha256]) => {
     const bytes = readFileSync(path.resolve(app, `../../docs/execution/learn/${pathPart}/attempt-01/receipt.json`));
     const prior = JSON.parse(bytes);
     if (digest(bytes) !== sha256 || prior.task !== task || prior.result !== "PASS_F_CONTROLLED" ||
-        !prior.sourceBound || !prior.packageComplete ||
+        !prior.sourceBound || prior.packageComplete !== (task !== "L2-F15-01") ||
         spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
       throw Error("REMEDIATION_PREDECESSOR_NOT_ACCEPTED");
     return { task, sha: prior.sha, sha256 };
@@ -684,7 +688,7 @@ try {
     if (isRemediation) {
       receipt.predecessors = remediationPredecessors;
       receipt.packageComplete = false;
-      receipt.nextTask = "L2-F15-02";
+      receipt.nextTask = isQuestionCorrection ? "L2-F15-03" : "L2-F15-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",

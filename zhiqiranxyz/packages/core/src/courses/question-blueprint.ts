@@ -16,6 +16,8 @@ export const blueprintCommand = z.discriminatedUnion("action", [
     manifest: blueprintManifest,
   }),
   z.strictObject({ action: z.literal("retire_revision"), ref }),
+  z.strictObject({ action: z.literal("correct_revision"), ref,
+    correctionId: z.uuid(), reason: z.string().trim().min(1).max(1200) }),
 ]);
 export type BlueprintManifest = z.infer<typeof blueprintManifest>;
 
@@ -35,3 +37,16 @@ export const mockBlueprint = {
     "responsible-ai": [4, 2],
   },
 } as const;
+
+
+export type QuestionImpact = {
+  ref: { id: string; revision: number };
+  retired: boolean;
+  correction: { id: string; recordedAt: string; reviewer: string; reason: string | null; reasonDigest: string;
+    impactAtCorrection: QuestionImpact["counts"] | null } | null;
+  blueprints: { revision: number; pool: string }[];
+  counts: { submitted: number; unsubmitted: number; practice: number; plans: number };
+  attempts: { id: string; paper: string; validity: string; submitted: boolean }[];
+  practice: { id: string; mode: string }[];
+  plans: { id: string; state: string }[];
+};

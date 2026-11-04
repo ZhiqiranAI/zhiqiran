@@ -1,4 +1,4 @@
-import { blueprintCommand, mockBlueprint } from "../../../../packages/core/src/courses/question-blueprint";
+import { blueprintCommand, mockBlueprint, type QuestionImpact } from "../../../../packages/core/src/courses/question-blueprint";
 import { validateBlueprint, type BlueprintCandidate, type BlueprintSnapshot } from "./question-blueprint.server";
 import {
   questionBankCommand, questionId, questionRow, type QuestionRow,
@@ -45,6 +45,13 @@ export function createQuestionBank(database: () => Promise<LearnDatabase>) {
         return result;
       });
     },
+    readImpact(p: Principal, subject: string, id: string, revision: number) {
+      return manage(p, subject, async (c) => {
+        if (!questionId.safeParse(id).success || !Number.isSafeInteger(revision) || revision < 1)
+          throw new DataError("INVALID_REVIEW");
+        return query<QuestionImpact>(c, "SELECT public.learn_question_impact($1,$2,$3) data", [subject, id, revision]);
+      });
+    },
     writeBlueprint(p: Principal, subject: string, body: unknown) {
       return manage(p, subject, async (c) => {
         const parsed = blueprintCommand.safeParse(body);
@@ -53,6 +60,10 @@ export function createQuestionBank(database: () => Promise<LearnDatabase>) {
         if (command.action === "retire_revision") {
           await c.query("SELECT public.learn_retire_question_revision($1,$2,$3)", [subject, command.ref.id, command.ref.revision]);
           return { state: "retired" };
+        }
+        if (command.action === "correct_revision") {
+          return query<QuestionImpact>(c, "SELECT public.learn_question_correct($1,$2,$3,$4,$5) data",
+            [subject, command.ref.id, command.ref.revision, command.correctionId, command.reason]);
         }
         const { practice, m1, m2 } = command.manifest;
         const digest = adpCertification.digest;
