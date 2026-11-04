@@ -48,6 +48,7 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
+  const isRemediation = task === "L2-F15-01";
   const isMockDelivery = task === "L2-F14-02";
   const isMockPackage = task === "L2-F14";
   const isMockReport = task === "L2-F14-03" || isMockPackage;
@@ -191,6 +192,19 @@ try {
       throw Error("MOCK_PREDECESSOR_NOT_ACCEPTED");
     mockPredecessor = { task: prior.task, sha: prior.sha, sha256 };
   }
+  const remediationPredecessors = isRemediation ? [
+    ["L2-F03", "L2-F03-03", "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"],
+    ["L2-F06", "L2-F06-03", "6caed59f7ab65005de3d292b92ca5fcec7163bf84cbf13f09d48186ff0ce350a"],
+    ["L2-F14", "L2-F14-03", "e317e90c252e91a0f60b25a76235295e638ead2fc2b072f0611dfca27faa36c1"],
+  ].map(([task, pathPart, sha256]) => {
+    const bytes = readFileSync(path.resolve(app, `../../docs/execution/learn/${pathPart}/attempt-01/receipt.json`));
+    const prior = JSON.parse(bytes);
+    if (digest(bytes) !== sha256 || prior.task !== task || prior.result !== "PASS_F_CONTROLLED" ||
+        !prior.sourceBound || !prior.packageComplete ||
+        spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
+      throw Error("REMEDIATION_PREDECESSOR_NOT_ACCEPTED");
+    return { task, sha: prior.sha, sha256 };
+  }) : undefined;
   let l2Prerequisite;
   if (
     [
@@ -600,7 +614,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task) || isRetestTask || isCertification || isPracticeSession || isMockTask
+    ].includes(task) || isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -666,6 +680,11 @@ try {
       receipt.predecessors = [mockPredecessor];
       receipt.packageComplete = isMockPackage;
       receipt.nextTask = isMockPackage ? "L2-F15-01" : isMockReport ? "L2-F14" : isMockDelivery ? "L2-F14-03" : "L2-F14-02";
+    }
+    if (isRemediation) {
+      receipt.predecessors = remediationPredecessors;
+      receipt.packageComplete = false;
+      receipt.nextTask = "L2-F15-02";
     }
     const gitRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], {
       encoding: "utf8",
@@ -864,7 +883,7 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isRetestTask || isCertification || isPracticeSession || isMockTask) {
+      if (isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation) {
         if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {

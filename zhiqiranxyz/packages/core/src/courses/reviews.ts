@@ -217,9 +217,7 @@ const scheduleIdentity = {
   planId: uuid,
   expectedRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
 };
-const scheduleTime = {
-  reviewId: uuid,
-  reviewRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
+export const retestTimeFields = {
   dueAt: z.iso.datetime({ offset: true }).refine((value) => !value.includes(".")),
   timezone: z.string().min(1).max(100).refine((timeZone) => {
     try {
@@ -229,6 +227,11 @@ const scheduleTime = {
       return false;
     }
   }),
+};
+const scheduleTime = {
+  ...retestTimeFields,
+  reviewId: uuid,
+  reviewRevision: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
 };
 export const retestScheduleCommand = z.union([
   z.strictObject({ ...scheduleIdentity, action: z.enum(["pause", "cancel"]) }),

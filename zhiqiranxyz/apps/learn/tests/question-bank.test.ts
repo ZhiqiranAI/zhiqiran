@@ -1,3 +1,5 @@
+import { assessmentRemediation } from "../src/server/assessment-remediation.server";
+import type { AssessmentPlan, AssessmentSuggestions } from "../../../packages/core/src/courses/assessment-remediation";
 import { mockReport, type MockHistoryEntry, type MockReport, type MockReview } from "../src/server/mock-report.server";
 import { applyIdentityEvent } from "../src/server/operations.server";
 import { sweepMockDelivery } from "../src/server/mock-delivery-worker.server";
@@ -60,7 +62,7 @@ beforeEach(async () => {
   const course = {
     subject: { id: subject, title: "合成题库课程", deliveryModes: ["self_paced"] },
     lessons: refs.map((r) => ({ id: r.lessonId, blocks: [{ id: r.blockId, audience: "learner" }] })),
-    nodes: refs.map((r) => ({ id: r.lessonId + ".node", lessonId: r.lessonId, audience: "learner" })),
+    nodes: refs.map((r) => ({ id: r.lessonId + ".node", lessonId: r.lessonId, audience: "learner", hidden: false })),
   };
   await f.pg.query("INSERT INTO learn_current_courses VALUES($1,$2,repeat('1',64))", [subject, JSON.stringify(course)]);
   for (const r of refs) {
@@ -936,4 +938,166 @@ it("L21403-REVIEW links actual mock mistakes only to current practice-pool drill
   expect((await post(payload.csrfToken, { action: "favorite", position, lessonId: "arbitrary.lesson", enabled: true })).status).toBe(403);
   expect((await post(payload.csrfToken, { action: "favorite", position, lessonId, enabled: false })).status).toBe(200);
   expect((await reviewMock(id)).favoriteLessonIds).toEqual([]);
+});
+
+const rem = (body: object) => assessmentRemediation(f.db, person(), null, body) as Promise<AssessmentPlan>;
+const recommendations = (id: string) => assessmentRemediation(f.db, person(), id) as Promise<AssessmentSuggestions>;
+const remediationTodos = () => assessmentRemediation(f.db, person(), null) as Promise<AssessmentPlan[]>;
+const pointId = "kp.model-basics";
+const timeAfter = (time: string, seconds: number) => ({
+  dueAt: new Date(Date.parse(time) + seconds * 1000).toISOString().replace(/\.\d+Z$/, "Z"), timezone: "UTC",
+});
+async function wrongAssessment(paper = "m1") {
+  const attempt = await mockStart(randomUUID(), paper);
+  await mockWrite({ action: "save", id: attempt.id, position: 1, selected: ["a"], expected: 0 });
+  const submitted = await mockWrite({ action: "submit", id: attempt.id, expected: 1 });
+  return { id: submitted.id!, closedAt: submitted.closedAt! };
+}
+
+it("L21501-PLAN explains actual mistakes, explicitly creates or reuses a same-course goal, and persists personal schedule decisions", async () => {
+  const mapped = resourceIds("01-01");
+  for (const [name, mime, duration] of [["segment", "video/webm", 4000], ["caption", "text/vtt", null],
+      ["poster", "image/png", null]] as const) {
+    const asset = "remediation." + name;
+    const key = "learn/remediation-fixtures/" + name;
+    await f.pg.query("INSERT INTO learn_storage_objects VALUES($1,'course','adp-fde',repeat('a',64),100,'ready')", [key]);
+    await f.pg.query(`INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,play_ready,classification)
+      VALUES($1,'adp-fde',$2,repeat('a',64),$3,$4,'learner')`, [asset, key, mime, duration !== null]);
+    await f.pg.query("SELECT learn_register_study_media($1,repeat('a',64),$2)", [asset, duration]);
+  }
+  await f.pg.query(`INSERT INTO learn_access_bindings
+    (id,subject_id,asset_id,node_id,lesson_id,site_state,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce)
+    VALUES('remediation.play','adp-fde','remediation.segment',$1,$2,'published','learner_delivery','fde-online',
+      'self_paced_online','learner','play','self_paced_prerequisite','condition','nonce')`, [mapped.lessonId + ".node", mapped.lessonId]);
+  await f.pg.query("UPDATE learn_study_maps SET manifest=$1 WHERE lesson_id=$2", [JSON.stringify({
+    schema: "lesson-study-v1",
+    steps: [{ id: mapped.stepId, blockId: mapped.blockId, title: "合成步骤", startMs: 1000, endMs: 3000 }],
+    video: { blockId: mapped.blockId, posterAssetId: "remediation.poster",
+      segments: [{ assetId: "remediation.segment", captionAssetId: "remediation.caption" }] },
+  }), mapped.lessonId]);
+  await f.pg.exec(`WITH current AS (SELECT lesson_id,learn_study_source(subject_id,lesson_id,manifest)->>'sourceDigest' digest
+      FROM learn_study_maps WHERE subject_id='adp-fde')
+    UPDATE learn_study_maps m SET source_digest=c.digest,state='validated',manifest_digest=encode(sha256(convert_to(
+      m.manifest::text||c.digest||m.revision::text,'UTF8')),'hex') FROM current c WHERE m.lesson_id=c.lesson_id;
+    UPDATE learn_prerequisite_graphs SET source_digest=learn_prerequisite_source('adp-fde')->>'digest',state='validated'
+      WHERE offering_id='fde-online'`);
+  const manifest = await publishPracticeFixture();
+  await clock();
+  const assessment = await wrongAssessment();
+  const current = await recommendations(assessment.id);
+  expect(current.source).toEqual({ kind: "assessment", id: assessment.id });
+  const weak = current.suggestions.find((item) => item.pointId === pointId)!;
+  expect(weak).toMatchObject({ wrong: 1, available: 240, unseen: 240,
+    resources: expect.arrayContaining([expect.objectContaining({
+      lessonId: mapped.lessonId, stepId: mapped.stepId, stepTitle: "合成步骤", videoStartMs: 1000, videoEndMs: 3000,
+    })]) });
+  expect(JSON.stringify(current)).not.toMatch(/ANSWER_SENTINEL|合成蓝图题|q\.blueprint/);
+  expect(await remediationTodos()).toEqual([]);
+
+  const id = randomUUID();
+  const initial = { action: "confirm", planId: id, sourceId: assessment.id, pointId,
+    goal: { objective: "复习模型基础" }, ...timeAfter(assessment.closedAt, 600) };
+  await expect(rem({ ...initial, timezone: "Asia/Shanghai" })).rejects.toThrow("DATA_CONFLICT");
+  await expect(rem({ ...initial, goal: { id: "g1" } })).rejects.toThrow("ACCESS_DENIED");
+  const origin = "http://127.0.0.1:3020";
+  const auth = createFixtureAuthority();
+  const runtime = createRuntime(readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }), auth, fetch, async () => f.db);
+  const url = origin + "/api/learner/remediation";
+  const cookie = "zr_xyz_session=" + auth.login("u1");
+  const response = await runtime.api(new Request(url + "?source=" + assessment.id, { headers: { cookie } }));
+  expect(response.status).toBe(200);
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  const csrf = (await response.json()).data.csrfToken;
+  const post = (token: string) => runtime.api(new Request(url, { method: "POST", headers: {
+    origin, cookie, "content-type": "application/json", "x-csrf-token": token,
+  }, body: JSON.stringify(initial) }));
+  expect((await post("wrong")).status).toBe(403);
+  const confirmed = await post(csrf);
+  expect(confirmed.status).toBe(200);
+  const plan = (await confirmed.json()).data as AssessmentPlan;
+  expect(plan).toMatchObject({ id, state: "scheduled", revision: 1, source: current.source });
+  expect(await rem(initial)).toEqual(plan);
+  expect((await recommendations(assessment.id)).goals).toContainEqual({ id: plan.goalId, objective: "复习模型基础" });
+  await expect(rem({ ...initial, planId: randomUUID() })).rejects.toThrow("DATA_CONFLICT");
+  const otherPoint = current.suggestions.find((item) => item.available < 5)!;
+  await expect(rem({ ...initial, planId: randomUUID(), pointId: otherPoint.pointId })).rejects.toThrow("DATA_CONFLICT");
+  expect(await rem({ action: "decline", planId: randomUUID(), sourceId: assessment.id, pointId: otherPoint.pointId }))
+    .toMatchObject({ state: "declined", goalId: null });
+
+  const writePlan = (action: string, expectedRevision: number, time = {}) => rem({ action, planId: id, expectedRevision, ...time });
+  await expect(writePlan("start", 1)).rejects.toThrow("DATA_CONFLICT");
+  expect(await writePlan("pause", 1)).toMatchObject({ revision: 2, state: "paused" });
+  expect(await writePlan("resume", 2, timeAfter(assessment.closedAt, 900))).toMatchObject({ revision: 3, state: "scheduled" });
+  expect(await writePlan("postpone", 3, timeAfter(assessment.closedAt, 1200))).toMatchObject({ revision: 4, state: "scheduled" });
+  await expect(writePlan("cancel", 3)).rejects.toThrow("DATA_CONFLICT");
+
+  // Deliver all but two practice questions as prior exposure, independently of correctness.
+  await f.pg.query(`INSERT INTO learn_practice_sessions(id,subject_id,enrollment_id,owner_id,access_generation,
+    blueprint_revision,mode,refs,rules)
+    SELECT gen_random_uuid(),'adp-fde','fde-user','u1',p.generation,1,'random',refs,
+      '{"version":1,"pointsPerCorrect":1,"multipleChoice":"all-or-nothing"}'
+    FROM learn_assessment_plans p CROSS JOIN LATERAL (
+      SELECT jsonb_agg(value ORDER BY n) refs FROM jsonb_array_elements($1::jsonb) WITH ORDINALITY x(value,n)
+      GROUP BY (n-1)/5
+    ) exposure WHERE p.id=$2`, [JSON.stringify(manifest.practice.slice(0,-2)), id]);
+  expect((await recommendations(assessment.id)).suggestions.find((item) => item.pointId === pointId))
+    .toMatchObject({ available: 240, unseen: 2 });
+
+  await advance("1201 seconds");
+  const start = { action: "start", planId: id, expectedRevision: 4 };
+  const result = await assessmentRemediation(f.db, person(), null, start) as { sessionId: string };
+  expect(await assessmentRemediation(f.db, person(), null, start)).toEqual(result);
+  const refs = (await f.pg.query<{ refs: { id: string }[] }>("SELECT refs FROM learn_practice_sessions WHERE id=$1", [result.sessionId])).rows[0].refs;
+  expect(refs).toHaveLength(5);
+  expect(refs.slice(0,2)).toEqual(manifest.practice.slice(-2));
+  expect(refs.every((r) => manifest.practice.some((q) => q.id === r.id))).toBe(true);
+  for (const q of (await learnerRead(result.sessionId)).questions) {
+    await learnerWrite({ action: "answer", sessionId: result.sessionId, position: q.position,
+      requestId: randomUUID(), selected: q.type === "multiple" ? ["a","b"] : ["b"] });
+  }
+  expect((await remediationTodos()).find((p) => p.id === id)).toMatchObject({
+    state: "recorded", result: { seen: 3, score: 5, intervalSeconds: 1201 },
+  });
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_attempts")).rows).toEqual([{ n: 0 }]);
+});
+
+it("L21501-CORRECT fences old work and reuses one plan and goal after correction, cancellation and a database reopen", async () => {
+  await publishPracticeFixture();
+  await clock();
+  const source = await wrongAssessment();
+  const alternative = await wrongAssessment("m2");
+  await f.pg.exec("INSERT INTO learn_goals(id,user_id,enrollment_id,objective) VALUES('fde-existing','u1','fde-user','原备考目标')");
+  const id = randomUUID();
+  const plan = await rem({ action: "confirm", planId: id, sourceId: source.id, pointId,
+    goal: { id: "fde-existing" }, ...timeAfter(source.closedAt, 600) });
+  expect(plan.goalId).toBe("fde-existing");
+  await advance("601 seconds");
+  const start = await assessmentRemediation(f.db, person(), null, { action: "start", planId: id, expectedRevision: 1 }) as { sessionId: string };
+  await mockBlock(randomUUID(), "paper", JSON.stringify([subject, "m1", 1]), source.closedAt);
+  expect((await remediationTodos())[0]).toMatchObject({ state: "replan_pending", result: null });
+  await expect(learnerWrite({ action: "answer", sessionId: start.sessionId, position: 1,
+    requestId: randomUUID(), selected: ["b"] })).rejects.toThrow("DATA_CONFLICT");
+  await expect(recommendations(source.id)).rejects.toThrow("DATA_CONFLICT");
+  expect(await reportFor(source.id)).toMatchObject({ validity: "invalidated" });
+
+  await f.pg.close();
+  f = await fixture(directory, false);
+  const pending = (await remediationTodos())[0];
+  expect(pending).toMatchObject({ id, state: "replan_pending", revision: 2 });
+  await expect(rem({ action: "confirm", planId: randomUUID(), sourceId: alternative.id, pointId,
+    goal: { id: "fde-existing" }, ...timeAfter(source.closedAt, 1800) })).rejects.toThrow("DATA_CONFLICT");
+  const replan = { action: "replan", planId: id, sourceId: alternative.id, expectedRevision: pending.revision,
+    ...timeAfter(source.closedAt, 1800) };
+  const amended = await rem(replan);
+  expect(amended).toMatchObject({ id, goalId: "fde-existing", state: "scheduled", revision: 3,
+    source: { kind: "assessment", id: alternative.id } });
+  expect(await rem(replan)).toEqual(amended);
+  expect(await remediationTodos()).toHaveLength(1);
+  expect(await assessmentRemediation(f.db, person("u2"), null)).toEqual([]);
+  await expect(assessmentRemediation(f.db, person("u2"), alternative.id)).rejects.toThrow("ACCESS_DENIED");
+  await expect(rem({ action: "start", planId: id, expectedRevision: 1 })).rejects.toThrow("DATA_CONFLICT");
+  expect(await rem({ action: "cancel", planId: id, expectedRevision: 3 })).toMatchObject({ state: "cancelled", revision: 4 });
+  await advance("30 minutes");
+  await expect(rem({ action: "start", planId: id, expectedRevision: 4 })).rejects.toThrow("DATA_CONFLICT");
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_assessment_retests")).rows).toEqual([{ n: 1 }]);
 });

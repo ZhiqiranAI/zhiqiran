@@ -47,6 +47,7 @@ import { Route as ApiManageOperationsRouteImport } from './routes/api.manage.ope
 import { Route as ApiManageEnrollmentsRouteImport } from './routes/api.manage.enrollments'
 import { Route as ApiManageCoursesRouteImport } from './routes/api.manage.courses'
 import { Route as ApiManageClassesRouteImport } from './routes/api.manage.classes'
+import { Route as ApiLearnerRemediationRouteImport } from './routes/api.learner.remediation'
 import { Route as ApiLearnerPackagesRouteImport } from './routes/api.learner.packages'
 import { Route as ApiLearnerClassesRouteImport } from './routes/api.learner.classes'
 import { Route as ApiLearnerAssessmentsRouteImport } from './routes/api.learner.assessments'
@@ -288,6 +289,11 @@ const ApiManageCoursesRoute = ApiManageCoursesRouteImport.update({
 const ApiManageClassesRoute = ApiManageClassesRouteImport.update({
   id: '/api/manage/classes',
   path: '/api/manage/classes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLearnerRemediationRoute = ApiLearnerRemediationRouteImport.update({
+  id: '/api/learner/remediation',
+  path: '/api/learner/remediation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiLearnerPackagesRoute = ApiLearnerPackagesRouteImport.update({
@@ -615,6 +621,7 @@ export interface FileRoutesByFullPath {
   '/api/learner/assessments': typeof ApiLearnerAssessmentsRoute
   '/api/learner/classes': typeof ApiLearnerClassesRouteWithChildren
   '/api/learner/packages': typeof ApiLearnerPackagesRouteWithChildren
+  '/api/learner/remediation': typeof ApiLearnerRemediationRoute
   '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
@@ -706,6 +713,7 @@ export interface FileRoutesByTo {
   '/api/learner/assessments': typeof ApiLearnerAssessmentsRoute
   '/api/learner/classes': typeof ApiLearnerClassesRouteWithChildren
   '/api/learner/packages': typeof ApiLearnerPackagesRouteWithChildren
+  '/api/learner/remediation': typeof ApiLearnerRemediationRoute
   '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
@@ -798,6 +806,7 @@ export interface FileRoutesById {
   '/api/learner/assessments': typeof ApiLearnerAssessmentsRoute
   '/api/learner/classes': typeof ApiLearnerClassesRouteWithChildren
   '/api/learner/packages': typeof ApiLearnerPackagesRouteWithChildren
+  '/api/learner/remediation': typeof ApiLearnerRemediationRoute
   '/api/manage/classes': typeof ApiManageClassesRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
@@ -891,6 +900,7 @@ export interface FileRouteTypes {
     | '/api/learner/assessments'
     | '/api/learner/classes'
     | '/api/learner/packages'
+    | '/api/learner/remediation'
     | '/api/manage/classes'
     | '/api/manage/courses'
     | '/api/manage/enrollments'
@@ -982,6 +992,7 @@ export interface FileRouteTypes {
     | '/api/learner/assessments'
     | '/api/learner/classes'
     | '/api/learner/packages'
+    | '/api/learner/remediation'
     | '/api/manage/classes'
     | '/api/manage/courses'
     | '/api/manage/enrollments'
@@ -1073,6 +1084,7 @@ export interface FileRouteTypes {
     | '/api/learner/assessments'
     | '/api/learner/classes'
     | '/api/learner/packages'
+    | '/api/learner/remediation'
     | '/api/manage/classes'
     | '/api/manage/courses'
     | '/api/manage/enrollments'
@@ -1164,6 +1176,7 @@ export interface RootRouteChildren {
   ApiLearnerAssessmentsRoute: typeof ApiLearnerAssessmentsRoute
   ApiLearnerClassesRoute: typeof ApiLearnerClassesRouteWithChildren
   ApiLearnerPackagesRoute: typeof ApiLearnerPackagesRouteWithChildren
+  ApiLearnerRemediationRoute: typeof ApiLearnerRemediationRoute
   ApiManageClassesRoute: typeof ApiManageClassesRoute
   ApiManageCoursesRoute: typeof ApiManageCoursesRouteWithChildren
   ApiManageEnrollmentsRoute: typeof ApiManageEnrollmentsRoute
@@ -1464,6 +1477,13 @@ declare module '@tanstack/react-router' {
       path: '/api/manage/classes'
       fullPath: '/api/manage/classes'
       preLoaderRoute: typeof ApiManageClassesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/learner/remediation': {
+      id: '/api/learner/remediation'
+      path: '/api/learner/remediation'
+      fullPath: '/api/learner/remediation'
+      preLoaderRoute: typeof ApiLearnerRemediationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/learner/packages': {
@@ -2134,6 +2154,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLearnerAssessmentsRoute: ApiLearnerAssessmentsRoute,
   ApiLearnerClassesRoute: ApiLearnerClassesRouteWithChildren,
   ApiLearnerPackagesRoute: ApiLearnerPackagesRouteWithChildren,
+  ApiLearnerRemediationRoute: ApiLearnerRemediationRoute,
   ApiManageClassesRoute: ApiManageClassesRoute,
   ApiManageCoursesRoute: ApiManageCoursesRouteWithChildren,
   ApiManageEnrollmentsRoute: ApiManageEnrollmentsRoute,

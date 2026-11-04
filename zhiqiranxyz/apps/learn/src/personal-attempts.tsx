@@ -1,3 +1,4 @@
+import { AssessmentRemediationPanel } from "./assessment-remediation-panel";
 import { ToolEvidencePanel } from "./tool-evidence-panel";
 import { AttemptFeedback } from "./attempt-feedback";
 import { useEffect, useRef, useState } from "react";
@@ -345,7 +346,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       </p>
       <a href="/workspace">返回工作台</a> ·{" "}
       <a href="/workspace/goals">填写本人目标</a>
-      {todos.length > 0 && <section aria-label="本人复测待办">
+      <section id="personal-retest-todos" aria-label="本人复测待办">
         <h2>复测待办</h2>
         <ul>{todos.map((todo) => <li key={todo.attemptId}>
           <button disabled={busy || dirty || retryable}
@@ -355,7 +356,8 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
             }).format(new Date(todo.dueAt))}
           </button>
         </li>)}</ul>
-      </section>}
+        <AssessmentRemediationPanel />
+      </section>
       <section aria-label="本人尝试列表">
         <h2>已保存尝试</h2>
         <ul>

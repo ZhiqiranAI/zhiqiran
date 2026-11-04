@@ -21,6 +21,13 @@ const mockDeliveryAssertions = ["L21402-SAVE", "L21402-SUBMIT", "L21402-ORDER", 
 
 export const suites = {
   F: {
+    "L2-F15-01": {
+      files: ["tests/question-bank.test.ts", "tests/ui/assessment-remediation.test.tsx", ...deliveryFiles],
+      assertions: ["L21501-PLAN", "L21501-CORRECT", "L21501-UI", "L21403-REVIEW", ...deliveryAssertions],
+      releaseScope: "L2-assessment-remediation-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F14": {
       files: [...mockReportFiles, "tests/ui/mock-delivery.test.tsx"],
       assertions: [...mockSnapshotAssertions, ...mockDeliveryAssertions, ...mockReportAssertions],

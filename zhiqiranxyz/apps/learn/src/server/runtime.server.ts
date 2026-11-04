@@ -1,3 +1,4 @@
+import { assessmentRemediation } from "./assessment-remediation.server";
 import { mockReport } from "./mock-report.server";
 import { readMockSnapshot, writeMockDelivery } from "./mock-snapshot.server";
 import { createPracticeSessions, readPracticeReport, practiceReview } from "./practice-session.server";
@@ -833,6 +834,29 @@ export function createRuntime(
               ? await continuation.policy(p, subject, body)
               : await continuation.save(p, subject, enrollment, body),
           );
+        }
+        return json({ code: "METHOD_NOT_ALLOWED" }, 405);
+      }
+      if (path === "/api/learner/remediation") {
+        const p = await adapter.session(request);
+        if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+        const query = new URL(request.url).searchParams;
+        const keys = [...query.keys()];
+        if (keys.length > 1 || keys.some((key) => key !== "source"))
+          throw new DataError("INVALID_REVIEW");
+        if (request.method === "GET") return json({
+          remediation: await assessmentRemediation(await database(), p, query.get("source")),
+          csrfToken: csrfToken(p.sessionId, config),
+        });
+        if (request.method === "POST" && !query.has("source")) {
+          checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+          if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+            throw new DataError("INVALID_REVIEW");
+          let body: unknown;
+          try {
+            body = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(await boundedBytes(request.body, 4096)));
+          } catch { throw new DataError("INVALID_REVIEW"); }
+          return json(await assessmentRemediation(await database(), p, null, body));
         }
         return json({ code: "METHOD_NOT_ALLOWED" }, 405);
       }

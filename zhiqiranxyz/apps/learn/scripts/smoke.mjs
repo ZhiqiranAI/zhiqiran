@@ -53,6 +53,7 @@ try {
   assert.match(await home.text(), /从理解，到独立完成/);
   assert.equal((await call("/api/workspace")).status, 401);
   assert.equal((await call("/api/learner/assessments")).status, 401);
+  assert.equal((await call("/api/learner/remediation")).status, 401);
   const anonymous = await call("/workspace");
   assert.ok([302, 303, 307].includes(anonymous.status));
   const first = await call("/auth/login?returnTo=%2Fworkspace");
@@ -85,6 +86,10 @@ try {
   assert.equal(mockHistory.status, 200);
   assert.match(mockHistory.headers.get("cache-control"), /no-store/);
   assert.deepEqual((await mockHistory.json()).data.report, []);
+  const remediation = await call("/api/learner/remediation", { headers: { cookie } });
+  assert.equal(remediation.status, 200);
+  assert.match(remediation.headers.get("cache-control"), /no-store/);
+  assert.deepEqual((await remediation.json()).data.remediation, []);
   const unknownMock = "11111111-1111-4111-8111-111111111111";
   assert.equal((await call("/api/learner/assessments?attempt=" + unknownMock, { headers: { cookie } })).status, 403);
   for (const route of ["/learn/assessments", "/learn/assessments/" + unknownMock + "/report"]) {
@@ -2023,6 +2028,7 @@ try {
         "authenticated SSR and no-store",
         "same-origin session/workspace",
         "mock history and report routes, owner-only no-store API",
+        "assessment remediation personal todos route requires a session and uses no-store",
         "cross-origin logout refusal",
         "central logout and old-cookie replay refusal",
         "unknown route 404",
