@@ -1,0 +1,57 @@
+[
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21401-SNAPSHOT verifies both papers, exposure and stable frozen question revisions without answer data",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21401-ACCESS denies short entitlement and concurrent revoke, accepts exactly ninety minutes, and hides expired paper",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-SAVE confirms durable answers, rejects stale and invalid writes, and resumes after reconnect and DB reopen",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-SUBMIT serializes manual and deadline submissions and scores only the persisted version",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-ORDER uses effective time, exact-expiry and blocker tie rules, including a late validity correction",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21402-HOLD fences unknown and immediate emergency markers and reconciles the held attempt",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/mock-delivery.test.tsx",
+    "name": "L21402-UI restores the last attempt, retries the same save, and shows a confirmed score without questions",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21403-SCORE reports 100 and 0, exact group totals, elapsed time and frozen answer edge cases",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21403-SCOPE preserves owner-only summaries and closes restricted review on expiry, revoke and emergency markers",
+    "status": "passed"
+  },
+  {
+    "file": "tests/question-bank.test.ts",
+    "name": "L21403-REVIEW links actual mock mistakes only to current practice-pool drills and shared lesson favorites",
+    "status": "passed"
+  },
+  {
+    "file": "tests/ui/mock-report.test.tsx",
+    "name": "L21403-UI renders summary separately and removes restricted review on focus after rights change",
+    "status": "passed"
+  }
+]

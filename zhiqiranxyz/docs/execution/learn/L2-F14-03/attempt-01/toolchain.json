@@ -1,0 +1,35 @@
+{
+  "method": "npm cache offline install plus byte-identical workspace platform copy",
+  "packages": {
+    "ali-oss": "6.23.0",
+    "@alicloud/credentials": "2.4.5",
+    "@types/ali-oss": "6.23.3"
+  },
+  "platformFiles": {
+    "admin.ts": "8b693d6276e8e798fe49ec49239024b948d08155016500240f110f3e4b4f54fa",
+    "auth.ts": "200463d03eb231f6a55cc9981b20956ce6ed45f239c08d9aea58367b2bd439b4",
+    "browser-auth.ts": "bf8360586f6e1543ffd4153a07b18af4dfe1a5d98bdf94701b238b20455e77d9",
+    "client-entry.ts": "86ac5914142e598e6d69b0521b68e7c47931e8bd037019daae78bbab5e946283",
+    "config-base.ts": "d1e96f70c0c17dcedf6064832eafc8452eddc8e939c2667ea3ffa6e41d6692ea",
+    "config.ts": "6ff90f6984126dcd4f977dd46e1c533c227e85d53c42d8d7249b26104e0f0a09",
+    "database.ts": "7bc648771626461e06b100179f25c96e273c3d30466be209ef3a4529aaa016b1",
+    "delivery.ts": "a8524cfd1784abd7fcdaf6d7623fe8c5e95f07407e98ece03d07382659eb13a4",
+    "index.ts": "5ac4776e16f868b5dbc55f1dc9e9b810a965f9825389b066d6489c4b4f24d574",
+    "node-entry.ts": "7b333d582b21c23a78d48579b6d9d3a3b4916d4c83b0ba2e12c5e3d06f2d4605",
+    "oss-config.ts": "93c608cb1c141ca67559c9cb18e0374c2e1a9b0a4a01d05e798ceba900c46a62",
+    "oss-node.ts": "489123ea1a17afdd1a19442416ed35ae255b6dd9f927dd9e058fa9add2748074",
+    "oss.test.ts": "cca3b5ff49367e47af77fd22a99d62a882f933d5af97c4abeaab8e6cb7f4f246",
+    "oss.ts": "6eabbf4870bb4e488f7c7acf2d7d365fdfde4c9b2b497a5c05ce8888bc495e64",
+    "package.json": "d1515c0345ed602be2b8d25f5a6bc41971952e06925cecec447502fd96dc892d",
+    "relational-bootstrap.ts": "70ee9d8089e9812a99bd6cdedd195e8a9ee488444ccf6ac5f965ac56f774dfaa",
+    "relational-server.ts": "67b8524b6a669a8f4b125afcadafb9977493b9fd527d7c7c501f96fb725cff70",
+    "relational-types.ts": "7fb104b15d6767922a45368a64ee826816c4fc4f693715ec6eed8948443728ba",
+    "runtime-config.ts": "84c594362707e25e23e64df3b9a53bf0827dfb3a796a9639067773c73e51369c",
+    "server-auth.ts": "4ad16a8840c9c8b3bbf72a71fc368c132c3e8ff712e4c5dbcb69529d7ad2da3c",
+    "server-config.ts": "201f0a1f5fee00a1f5d1351d969fa5ff6331ec534774882f53a1fb6ecad506c7",
+    "server-entry.ts": "ff1201d9a3f41254aeeb7abfb6a7d90442b8f7f86f303699d5c623a70b142d4e",
+    "server-only.d.ts": "faa682543e5e545ef29952c3e02a8ea2b77dca1d819a2e8ef521ce232f305dc5",
+    "storage.ts": "b6ded2708aa61f69cbe6e2616d421b42e7cece7ecb83aa53e4824df3786ef25c"
+  },
+  "remoteRequests": 0
+}
