@@ -1,0 +1,12 @@
+{
+  "admission-check.json": "e22799d323d9cb6c540b4499ec230e7e022df4e74238ddcb2dd4b302649e18ae",
+  "audit.py": "2f05e8bb53b894d1a5a44755db121dc3e9a0f4982ad597cec97939a6dd898add",
+  "check-admission.mjs": "021636e18b996097738d340d3dcf97db05ca35d8a2f00d0b6fb8b8b42814d184",
+  "checks.json": "6011103fe35eadf79799d170908e3433f1a93897b93deb610216fd9129d14865",
+  "gate.json": "68101dff86a228feef81661f3c6d471822fba308c8da5220d434fc597904ac64",
+  "raw-targeted.tar.gz": "df1f7bda9ec6aa2404f49661fa981abacd7067edc75be94cbc7873beed9ac0b9",
+  "recheck.sh": "ab5f9bdb92a5be40fdec03202f809d1771f979e9d4f834c3537475ae37b51bb4",
+  "report.md": "4f5dc3423bcf8e2c6659787e30925817dceaaae2f3694a179e02701334469f2e",
+  "sql-role-probe.test.ts": "04370f895b05e56af56763a1f727c058db0b4ffbd9cfdd910fbc4749c9e3ad94",
+  "targeted.json": "ffe068caaa9acfec12547f1c02154dfee392c3ab68032c032b097d7b7b55e3d8"
+}

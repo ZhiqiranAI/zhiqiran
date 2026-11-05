@@ -1,0 +1,62 @@
+{
+  "result": "PASS_FROZEN_EVIDENCE_INTEGRITY",
+  "sha": "43fb4d889c4c9e91a8ff9e09b36310b143e41ab3",
+  "evidenceSha": "426d63f9f0fb468fc15c98ebf1284b6791da1b10",
+  "candidateSha256": "78171e7811e1e3dd39fc39d3148703bec4da66556e4dd15187b2e3eaf0a89472",
+  "verificationId": "ecb114b7-7561-48a2-9fb2-65c86ba7776c",
+  "inputFiles": 1405,
+  "manifestFiles": 19,
+  "retainedBuildFiles": {
+    "learn": 203,
+    "tool": 40,
+    "www": 60,
+    "api": 59
+  },
+  "archivedPassingTests": {
+    "learn": 703,
+    "tool": 267,
+    "www": 21,
+    "api": 21,
+    "shared": 8
+  },
+  "mappedSelectors": {
+    "L2-F01": 66,
+    "L2-F02": 94,
+    "L2-F03": 92,
+    "L2-F04": 45,
+    "L2-F05": 29,
+    "L2-F06": 13,
+    "L2-F08": 25,
+    "L2-F09": 80,
+    "L2-F10": 57,
+    "L2-F11": 86
+  },
+  "distinctMappedTests": 571,
+  "sameRunSupplementalReceipts": 8,
+  "handoffNotRun": 10,
+  "repair": {
+    "finding": "L2-GF-001",
+    "currentAssertions": [
+      "L20801-GOAL-FENCE",
+      "L20801-HISTORICAL-GOAL"
+    ],
+    "priorFailure": {
+      "file": "docs/execution/learn/L2-G-F/attempt-01/gate.json",
+      "sha": "3158131e2a17d20a6677cbabf398239418545dcd",
+      "sha256": "d9b37e8f1999e67c253b1c6289feb99d42334e04ecb09825f2b27a828142ebf3",
+      "result": "FAIL",
+      "admission": "BLOCKED"
+    },
+    "repairReceipt": {
+      "file": "docs/execution/learn/L2-F08-01/attempt-02/receipt.json",
+      "sha": "57b6d16fbffc3d392723f0e9bc01a920d578876c",
+      "sha256": "050942c34867cbd44a9b9fcac67ccc874a32dda0a49848a2ee5981bf074c8129",
+      "verificationId": "6e98ffe1-b114-4436-b3ec-a588b9336f73"
+    },
+    "migration": {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/046-first-batch-attempt-provenance.sql",
+      "sha256": "1288d0a6497a07d665ec5b3cdc0f21b108e9017e3dabfad44216e30cd4d5ec32"
+    },
+    "archivedOriginalProbe": "PASS_ORIGINAL_GATE_PROBE"
+  }
+}

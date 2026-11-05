@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.76<br>
+**版本：** v2.3.77<br>
 **日期：** 2026-11-05（Asia/Shanghai）<br>
-**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；66个子任务DONE、0个子任务FIX_REQUIRED、60个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F08/F09/F10/F11/F12/F13/F14/F15二十二包DONE、其余20包NOT_STARTED；L1-G-F原候选PASS/READY、L2-G-F新候选NOT_RUN（原3158131 FAIL/BLOCKED）、其余7个Gate为NOT_RUN<br>
+**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；66个子任务DONE、0个子任务FIX_REQUIRED、60个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F08/F09/F10/F11/F12/F13/F14/F15二十二包DONE、其余20包NOT_STARTED；L1-G-F原候选PASS/READY、L2-G-F 43fb4d8 PASS/READY（原3158131 FAIL/BLOCKED）、其余7个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.72](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.73](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -131,7 +131,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。22 包及 66 个子任务 DONE，L2-F08 整包复验通过。L1-G-F 仅对 `039cd733` PASS/READY。新候选 `43fb4d8` 的 L2-G-F 待复审，原 `3158131` 保留 FAIL/BLOCKED。下一项为 **L2-G-F 正式复审**。L2-F07-01 暂缓，L1-I01-01 仍可做本地准入核对。 [重冻证据](./execution/learn/L2-F08-03/attempt-02/review.md)。
+当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。22 包及 66 个子任务 DONE，L2-F08 整包复验通过。L1-G-F 仅对 `039cd733` PASS/READY。L2-G-F 复审对 `43fb4d8` PASS/READY（仅 F），原 `3158131` 保留 FAIL/BLOCKED。下一项为 **L1-I01-01 本地准入核对**。L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。 [正式复审](./execution/learn/L2-G-F/attempt-02/report.md)。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -789,7 +789,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F08 / L2 / F`
 - owner / reviewer：BE+FE+QA+PM / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L2-F05","L2-F06","L2-F11"]`；additional_subtask_depends_on：`{}`
-- task_status：`DONE`（01—03 DONE）；stage_admission：`READY`（仅 F，移交 L2-G-F 复审）；evidence：`["docs/execution/learn/L2-F08-01/attempt-01/review.md","docs/execution/learn/L2-F08-02/attempt-01/review.md","docs/execution/learn/L2-F08-03/attempt-01/review.md","docs/execution/learn/L2-G-F/attempt-01/report.md","docs/execution/learn/L2-F08-01/attempt-02/review.md","docs/execution/learn/L2-F08-03/attempt-02/review.md"]`
+- task_status：`DONE`（01—03 DONE）；stage_admission：`READY`（仅 F，L2-G-F 已复审通过）；evidence：`["docs/execution/learn/L2-F08-01/attempt-01/review.md","docs/execution/learn/L2-F08-02/attempt-01/review.md","docs/execution/learn/L2-F08-03/attempt-01/review.md","docs/execution/learn/L2-G-F/attempt-01/report.md","docs/execution/learn/L2-F08-01/attempt-02/review.md","docs/execution/learn/L2-F08-03/attempt-02/review.md","docs/execution/learn/L2-G-F/attempt-02/report.md"]`
 - 需求依据：R-SELF-01—10、R-TOOL-01—16、R-EVID-01—09 和 R-OPS-01—07 的首批适用项；ADP 测评只作封闭反例与既有功能回归。
 - 实施路径（相对zhiqiranxyz）：learn/tool管理及www导航、服务指标与候选回执。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
@@ -819,7 +819,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-I01 / L2 / I`
 - owner / reviewer：BE+OPS+QA / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L2-G-F","L1-RELEASE"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`BLOCKED`（新候选 L2-G-F 待复审且待实际 L1-RELEASE）；evidence：`["docs/execution/learn/L2-G-F/attempt-01/report.md"]`
+- task_status：`NOT_STARTED`；stage_admission：`BLOCKED`（L2-G-F 已通过，待实际 L1-RELEASE 和明确外部授权）；evidence：`["docs/execution/learn/L2-G-F/attempt-02/report.md"]`
 - 需求依据：R-OPS-05/07；技术V01—V07的I切片。
 - 实施路径（相对zhiqiranxyz）：专用RDS/OSS；SAE Learn Web/Worker/转换器、Tool Web/Worker；受影响www；受影响api；Flow/ACR。
 - 工作量：首轮规划3—5人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
@@ -1090,7 +1090,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 | L1-G-F | `L1-F01`、`L1-F02`、`L1-F03`、`L1-F04`、`L1-F05`、`L1-F06`、`L1-F07`、`L1-F08` | 本期完整业务F断言100%通过，正式实现齐备；真实云与性能独立待验 | PASS / READY（[复审](./execution/learn/L1-G-F/attempt-02/report.md)，源码039cd733） |
 | L1-G-I | `L1-I01`、`L1-I02` | 本期真实服务/业务/权限/数据/模型质量通过；无性能替代结论 | NOT_RUN / NOT_ASSESSED |
 | L1-G-P | `L1-P01`、`L1-P02` | 本期性能/教学/安全与交接通过；后期未开放项明确待验 | NOT_RUN / NOT_ASSESSED |
-| L2-G-F | `L2-F01`、`L2-F02`、`L2-F03`、`L2-F04`、`L2-F05`、`L2-F06`、`L2-F08`、`L2-F09`、`L2-F10`、`L2-F11` | 首批适用 F 断言 100% 通过，同候选证明 ADP 关闭；F07 和认证业务验收留后续课程。 | 新候选 43fb4d8 为 NOT_RUN / NOT_ASSESSED（[待复审证据](./execution/learn/L2-F08-03/attempt-02/review.md)），原候选 FAIL / BLOCKED（[3158131 回执](./execution/learn/L2-G-F/attempt-01/gate.json)，L2-GF-001） |
+| L2-G-F | `L2-F01`、`L2-F02`、`L2-F03`、`L2-F04`、`L2-F05`、`L2-F06`、`L2-F08`、`L2-F09`、`L2-F10`、`L2-F11` | 首批适用 F 断言 100% 通过，同候选证明 ADP 关闭；F07 和认证业务验收留后续课程。 | PASS / READY（仅 F，[43fb4d8 复审回执](./execution/learn/L2-G-F/attempt-02/gate.json)，L2-GF-001 关闭），原候选 FAIL / BLOCKED（[3158131 回执](./execution/learn/L2-G-F/attempt-01/gate.json)，L2-GF-001） |
 | L2-G-I | `L2-I01`、`L2-I02` | 首批真实服务、功能、权限、数据、两工具质量和 ADP 关闭通过。 | NOT_RUN / NOT_ASSESSED |
 | L2-G-P | `L2-P01`、`L2-P02` | 首批适用性能、真实试点、素材许可、关闭 ADP 与回退交接通过。 | NOT_RUN / NOT_ASSESSED |
 | L3-G-F | `L3-F01`、`L3-F02`、`L3-F03`、`L3-F04` | 本期完整业务F断言100%通过，正式实现齐备；真实云与性能独立待验 | NOT_RUN / NOT_ASSESSED |
@@ -1349,7 +1349,7 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F08/F09/F10/F11/F12/F13/F14/F15二十二包DONE；66子任务DONE、0子任务FIX_REQUIRED、60子任务NOT_STARTED；其余20包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，L2-G-F新候选NOT_RUN（原3158131 FAIL/BLOCKED）、其余7Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F08/F09/F10/F11/F12/F13/F14/F15二十二包DONE；66子任务DONE、0子任务FIX_REQUIRED、60子任务NOT_STARTED；其余20包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，L2-G-F 43fb4d8 PASS/READY（原3158131 FAIL/BLOCKED）、其余7Gate NOT_RUN；3次RELEASE未执行**。
 
 下一可执行 **L2-F03-01**：尝试创建时固定条件快照，成果草稿、文本/文件/附说明链接、辅助条件及提交；20MiB单文件/100MiB总量与类型边界，源码不执行。完整F02已受控DONE；仅F，不连接真实云；L2-G-F仍NOT_RUN。 [本项回执](./execution/learn/L2-F02-03/attempt-01/review.md)。
 
@@ -1683,3 +1683,7 @@ L2-F08-01 修复 L2-GF-001，通过本机受控验收。SQL046 按目标的课�
 ## 2026-11-05 L2-F08-03 修复后重冻首批候选
 
 L2-F08-03 与 L2-F08 整包重新通过受控验收，01—03 全部 DONE。新候选 43fb4d8 绑定 L2-GF-001 原失败 Gate、修复回执、SQL046 和同候选断言。旧 ADP FDE 关联目标及历史成果继续受限，普通无课目标可完成实践。累计 22 包和 66 个子任务 DONE。下一项复审 L2-G-F。新候选 NOT_RUN / NOT_ASSESSED，原 3158131 保留 FAIL/BLOCKED。 [重冻证据](./execution/learn/L2-F08-03/attempt-02/review.md)。
+
+## 2026-11-05 L2-G-F 正式复审
+
+L2-G-F 正式复审对候选 43fb4d8 为 PASS / READY（仅首批 F）。首批十包的 1,020 项同候选结果及 587 条适用断言映射复核通过，L2-GF-001 原探针及旧目标、历史成果和普通无课实践的定向复验通过。原 3158131 的 FAIL/BLOCKED 证据保留。L2-I01 继续等待实际 L1-RELEASE 和明确授权，下一可执行 L1-I01-01 本地准入核对。真实联调、性能、试点和发布仍为 NOT_RUN。 [复审证据](./execution/learn/L2-G-F/attempt-02/report.md)。

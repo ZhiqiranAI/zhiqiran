@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用技术方案
 
-> 文档版本：2.1.72｜制定日期：2026-10-19｜修订日期：2026-11-05\
+> 文档版本：2.1.73｜制定日期：2026-10-19｜修订日期：2026-11-05\
 > 平台需求基线：[ZhiqiranXYZ平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)\
 > 线下教学规则：[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)\
 > 开发目录：`zhiqiranxyz/apps/learn`（学习）及新增`zhiqiranxyz/apps/tool`（工具）；learn公共框架已受控实施，tool Web/API及独立Worker的01公共框架已建立\
-> 配套文件：[开发实施计划 v2.3.76](./ZhiqiranXYZ学习应用开发实施计划.md)\
-> 22 包及 66 个子任务受控 DONE。L2-F08 整包复验通过。新候选 43fb4d8 的 L2-G-F 待复审，原 3158131 保留 FAIL/BLOCKED。下一项 L2-G-F 正式复审。L2-F07-01 暂缓。L1-G-F 仅原候选 PASS/READY，其余七个 Gate 和发布为 NOT_RUN。[首批范围与后续 ADP 准入](./release/first-batch.md)。
+> 配套文件：[开发实施计划 v2.3.77](./ZhiqiranXYZ学习应用开发实施计划.md)\
+> 22 包及 66 个子任务受控 DONE。L2-F08 整包复验通过。L2-G-F 复审对 43fb4d8 为 PASS/READY（仅 F），原 3158131 保留 FAIL/BLOCKED。下一项 L1-I01-01 本地准入核对，L2-I01 等待实际 L1-RELEASE 与明确外部授权。L2-F07-01 暂缓。L1-G-F 仅原候选 PASS/READY，其余七个 Gate 和发布为 NOT_RUN。[首批范围与后续 ADP 准入](./release/first-batch.md)。
 
 > 历史记录 2026-10-21 平台数据库调整：数据库统一为阿里云 RDS PostgreSQL，复用服务端标准 PostgreSQL 连接和事务。当时未购买 RDS，该轮只同步设计与平台代码，不转移旧数据、不创建迁移记录表，不以初始化、连接、业务或权限运行验证作为该轮完成条件。真实环境验证义务仍保留，现按第1.2节移交对应I/P阶段，不在F功能开发时执行。配置依据：[RDS 环境指南](../../docs/阿里云RDS-PostgreSQL环境配置指南.md)。
 
@@ -1271,3 +1271,7 @@ L2-F08-01 修复 L2-GF-001，通过本机受控验收。SQL046 按目标的课�
 ## 2026-11-05 L2-F08-03 修复后重冻首批候选
 
 L2-F08-03 与 L2-F08 整包重新通过受控验收，01—03 全部 DONE。新候选 43fb4d8 绑定 L2-GF-001 原失败 Gate、修复回执、SQL046 和同候选断言。旧 ADP FDE 关联目标及历史成果继续受限，普通无课目标可完成实践。累计 22 包和 66 个子任务 DONE。下一项复审 L2-G-F。新候选 NOT_RUN / NOT_ASSESSED，原 3158131 保留 FAIL/BLOCKED。 [重冻证据](./execution/learn/L2-F08-03/attempt-02/review.md)。
+
+## 2026-11-05 L2-G-F 正式复审
+
+L2-G-F 正式复审对候选 43fb4d8 为 PASS / READY（仅首批 F）。首批十包的 1,020 项同候选结果及 587 条适用断言映射复核通过，L2-GF-001 原探针及旧目标、历史成果和普通无课实践的定向复验通过。原 3158131 的 FAIL/BLOCKED 证据保留。L2-I01 继续等待实际 L1-RELEASE 和明确授权，下一可执行 L1-I01-01 本地准入核对。真实联调、性能、试点和发布仍为 NOT_RUN。 [复审证据](./execution/learn/L2-G-F/attempt-02/report.md)。

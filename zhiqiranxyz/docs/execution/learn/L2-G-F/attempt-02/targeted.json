@@ -1,0 +1,61 @@
+{
+  "sha": "43fb4d889c4c9e91a8ff9e09b36310b143e41ab3",
+  "realCloudCalls": 0,
+  "runs": {
+    "learn-targeted": {
+      "exit": 0,
+      "passed": [
+        "L20801-SELF admits only the registered digest and audience through study and assigned mentor feedback",
+        "L20801-CLOSED rejects old ADP grants, direct certification paths and privileged mutations before dispatch",
+        "L20801-ROLES keeps prior SQL bodies private and leaves recovery closed until admission is re-entered",
+        "L20801-GOAL-FENCE denies creation from an old ADP goal without leaving an attempt or an idempotency receipt",
+        "L20801-HISTORICAL-GOAL fences old personal attempts in detail, paging and both exports while preserving ordinary work",
+        "L20603-REVOKE changes of schedule and enrollment prevent an old lease from posting",
+        "L20801-OLD-MOCK keeps preexisting scores and expired attempts inaccessible without worker settlement",
+        "F0503-IDENTITY shared identity replay revokes tool jobs grants and fixed generations without restoring rights",
+        "F0503-RESTORE goal restore keeps originals and never restores submitted tool or mentor grants",
+        "F0503-PENDING deletion defers tool purge until late provider end evidence releases the seat",
+        "L20802-JOURNEY exercises the first batch with two learners, two classes, two modes and both tool ledgers",
+        "L20802-RECOVERY reopens persisted apps without resurrecting admission, old QA references or mentor delegation"
+      ],
+      "outsideFilter": 50
+    },
+    "tool-targeted": {
+      "exit": 0,
+      "passed": [
+        "F1102-LATE late B completion settles actual cost but cannot deliver B or revive a timed-out comparison",
+        "L20801-TOOL-ORDER admits document QA publication only after the prompt workshop is published",
+        "F0401-RUN independent input uses shared persisted run history idempotency and cancellation without model dispatch",
+        "F0402-CANCEL cancellation fences a late complete response and keeps one dispatch",
+        "F0402-COURSE source permissions are rechecked before dispatch and before result delivery",
+        "F0403-SHARED prompt and QA share category concurrency and six-request frequency",
+        "F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy",
+        "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin"
+      ],
+      "outsideFilter": 94
+    },
+    "original-probe": {
+      "exit": 0,
+      "passed": [
+        "L2-GF-001 a hidden ADP goal must not be recoverable through a personal attempt"
+      ],
+      "outsideFilter": 0,
+      "observation": {
+        "postStatus": 403,
+        "detailStatus": null,
+        "detailContainsHiddenGoal": false,
+        "exportContainsHiddenGoal": false,
+        "stored": []
+      },
+      "probeSha256": "9a3b1e5a8cd1ded67535e08b556894544c40ca2467619011ab827b10b706d638"
+    },
+    "sql-role-probe": {
+      "exit": 0,
+      "passed": [
+        "L2-GF-REREVIEW real SQL mode fences deferred goal provenance for the web role"
+      ],
+      "outsideFilter": 0,
+      "probeSha256": "04370f895b05e56af56763a1f727c058db0b4ffbd9cfdd910fbc4749c9e3ad94"
+    }
+  }
+}

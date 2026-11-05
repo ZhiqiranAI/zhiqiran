@@ -1,0 +1,13 @@
+{
+  "result": "PASS_ADMISSION_REJECTIONS",
+  "checks": [
+    "valid new F Gate still requires actual L1-RELEASE",
+    "old FAIL rejected",
+    "tampered receipt rejected",
+    "new PASS cannot admit an older SHA"
+  ],
+  "gateSha": "43fb4d889c4c9e91a8ff9e09b36310b143e41ab3",
+  "gateResult": "PASS",
+  "actualAdmissionCreated": false,
+  "realCloudCalls": 0
+}
