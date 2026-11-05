@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.78<br>
+**版本：** v2.3.79<br>
 **日期：** 2026-11-05（Asia/Shanghai）<br>
 **清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；66个子任务DONE、0个子任务FIX_REQUIRED、60个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F08/F09/F10/F11/F12/F13/F14/F15二十二包DONE、其余20包NOT_STARTED；L1-G-F原候选PASS/READY、L2-G-F 43fb4d8 PASS/READY（原3158131 FAIL/BLOCKED）、其余7个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.74](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.75](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -131,7 +131,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。22 包及 66 个子任务 DONE。L1-I01-01 本地核对完成，`039cd733` 匹配原 L1-G-F，实际准入 BLOCKED。下一步为 **L1-I01-01 本地补齐隔离授权包与 I 测试登记方案**。L2-G-F 对 `43fb4d8` PASS/READY（仅 F），原 `3158131` 保留 FAIL/BLOCKED。L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。 [本地准入核对](./execution/learn/L1-I01-01/attempt-01/report.md)。
+当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。22 包及 66 个子任务 DONE。L1-I01-01 授权包和 I 测试登记方案已齐备，实际准入 BLOCKED。**下一步填写复核隔离授权包，再按方案实施 I 测试及受影响 F 复验，重新绑定候选 Gate**。原 L1-G-F 只适用 `039cd733`。L2-G-F 对 `43fb4d8` PASS/READY（仅 F），L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。 [本地准备](./execution/learn/L1-I01-01/attempt-02/report.md)。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -353,7 +353,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L1-I01 / L1 / I`
 - owner / reviewer：BE+OPS+QA / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L1-G-F"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`BLOCKED`（缺实际资源与角色证据、明确授权和 I 测试集合）；evidence：`["docs/execution/learn/L1-I01-01/attempt-01/report.md"]`
+- task_status：`NOT_STARTED`；stage_admission：`BLOCKED`（授权包及登记方案齐备，待实际资源、审批和 I 测试实施）；evidence：`["docs/execution/learn/L1-I01-01/attempt-01/report.md","docs/execution/learn/L1-I01-01/attempt-02/report.md"]`
 - 需求依据：R-OPS-05/07；技术V01—V07的I切片。
 - 实施路径（相对zhiqiranxyz）：专用RDS/OSS；SAE Web/Worker/转换器；www实际服务；受影响api；Flow/ACR。
 - 工作量：首轮规划3—5人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
@@ -363,6 +363,8 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - [ ] <a id="task-l1-i01-03"></a>**L1-I01-03** 验证已部署候选的HTTPS/Origin/注销、RDS权限与事务、OSS哈希/HEAD/Range/分片/回收、Worker生产身份与隔离转换；核对learn与www实际镜像/服务版本、拒绝fixture、健康与错误处理。不把环境接通当业务闭环通过，不采性能成绩。
 
 - 01 本地核对为 `PASS_DOCUMENT_ONLY`。原 L1-G-F 只适用 `039cd733`。实际联调 `NOT_RUN`，01 准入 `BLOCKED`，02/03 尚未开始。先准备隔离目标、分项权限和操作授权、I 测试登记，变更候选须复验受影响 F。 [本地核对](./execution/learn/L1-I01-01/attempt-01/report.md)。
+
+- 01 本地准备为 `PASS_DOCUMENT_ONLY`。[隔离授权包](./admission/l1-i01/authorization-request.json)与[七文件十八断言登记方案](./admission/l1-i01/integration-registration-plan.json)已齐备。实际 I 测试仍待登记与执行，按授权补录、测试实施、受影响 F 复验及 Gate 绑定的顺序推进。 [准备证据](./execution/learn/L1-I01-01/attempt-02/report.md)。
 
 - 包级验收：真实服务与生产适配协议有功能证据，当前候选部署在受限环境；不作并发容量、耗时、RPO/RTO结论。
 - 验证与移交：`verify:i -- --task L1-I01`（L1-F02建立后）；全部性能/时效及真实用户试点交L1-P01/P02。回执使用第2.1节目录。
@@ -1693,3 +1695,7 @@ L2-G-F 正式复审对候选 43fb4d8 为 PASS / READY（仅首批 F）。首批�
 ## 2026-11-05 L1-I01-01 本地准入核对
 
 L1-I01-01 本地准入核对完成。039cd733 的首批线下候选与原 L1-G-F 回执精确匹配，核对基线 910816f 不能沿用该回执。SSO、RDS、OSS/RAM/STS、独立安全归档、隔离环境与授权证据待登记，L1-I01 专用 I 测试集合缺失。实际 L1-I01-01 仍为 NOT_STARTED / BLOCKED。下一步继续本地准备隔离授权包及同候选 I 测试登记方案。真实联调及发布未执行。 [核对证据](./execution/learn/L1-I01-01/attempt-01/report.md)。
+
+## 2026-11-05 L1-I01-01 隔离授权包与 I 测试登记方案
+
+L1-I01-01 本地准备交付八项隔离操作授权请求和七文件十八断言的 I 测试登记方案。十二项本机包校验与八项准入策略检查通过，本轮候选输入未改。授权包待负责人补录实际环境、角色和审批回执，I 测试仍待实施，实际准入 BLOCKED、联调 NOT_RUN。下一步补录和复核授权包，再按方案实施 I 测试并重验受影响 F、重新绑定 Gate，有效准入后进入 L1-I01-02。 [本地准备证据](./execution/learn/L1-I01-01/attempt-02/report.md)。

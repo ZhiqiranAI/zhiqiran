@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "documentKind": "L1_I01_AUTHORIZATION_REQUEST",
+  "status": "DRAFT",
+  "actualAdmission": "BLOCKED",
+  "candidate": {
+    "sourceSha": "039cd7331af6616e2c1eb9e3745164743489be14",
+    "gateFile": "docs/execution/learn/L1-G-F/attempt-02/gate.json",
+    "gateSha256": "1ebc7cd04f73dc8293785de2326159d883605b940ec992c0d2866438bf2183f0",
+    "scope": "L1-offline-only",
+    "samples": [
+      "D02",
+      "D06",
+      "D16"
+    ],
+    "units": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www"
+    ],
+    "revisionDecision": null
+  },
+  "environment": {
+    "id": null,
+    "isolationEvidence": null,
+    "accountProjectRef": null,
+    "region": null,
+    "networkRef": null,
+    "learnOrigin": null,
+    "wwwOrigin": null,
+    "authOrigin": null,
+    "centralApiRevision": null,
+    "tlsEvidence": null
+  },
+  "responsibility": {
+    "owner": null,
+    "operator": null,
+    "reviewer": null,
+    "incidentContact": null
+  },
+  "window": {
+    "timezone": "Asia/Shanghai",
+    "startsAt": null,
+    "endsAt": null
+  },
+  "resources": {
+    "sso": {
+      "testIdentityMatrixRef": null,
+      "returnToAndCookieContractRef": null,
+      "identityEventAuthorityRef": null,
+      "csrfSecretRef": null
+    },
+    "rds": {
+      "instanceDatabaseRef": null,
+      "majorVersion": null,
+      "stateAttestation": null,
+      "sqlReviewRef": null,
+      "caRef": null,
+      "roleGrantMatrixRef": null,
+      "runtimeSecretRefs": null
+    },
+    "oss": {
+      "bucketEndpointRef": null,
+      "testPrefix": null,
+      "policyEvidenceRef": null,
+      "cleanupScopeRef": null
+    },
+    "sts": {
+      "workloadRoleMatrixRef": null,
+      "trustPolicyRef": null,
+      "tokenMountPlanRef": null
+    },
+    "archive": {
+      "independentArchiveRef": null,
+      "backupTargetRef": null,
+      "ownershipAndRecoveryApprovalRef": null
+    },
+    "delivery": {
+      "nodeBaseDigest": null,
+      "converterBaseDigest": null,
+      "perUnitImageManifestRef": null,
+      "isolatedDeploymentMapRef": null,
+      "wwwArtifactAdapterRef": null,
+      "rollbackPlanRef": null
+    }
+  },
+  "constraints": {
+    "credentialMaterial": "SECRET_REFERENCES_ONLY",
+    "ddl": "SEPARATE_ADMIN_APPROVAL",
+    "cleanup": "APPROVED_RUN_PREFIX_ONLY",
+    "unknownWrite": "QUERY_ONLY",
+    "productionTraffic": false,
+    "publicRelease": false,
+    "adpFdeOpen": false,
+    "flowAutoEnable": false
+  },
+  "actions": [
+    {
+      "id": "AUTH-SSO",
+      "resourceGap": "I01-SSO",
+      "covers": [
+        "SSO-01",
+        "SSO-02",
+        "SSO-03"
+      ],
+      "requestedOperations": [
+        "use approved synthetic accounts",
+        "session and logout requests",
+        "disable and restore approved test identity"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-RDS",
+      "resourceGap": "I01-RDS",
+      "covers": [
+        "RDS-01",
+        "RDS-02",
+        "RDS-03"
+      ],
+      "requestedOperations": [
+        "connect to isolated database",
+        "bounded test transactions",
+        "read granted catalog and permission facts"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-DDL",
+      "resourceGap": "I01-RDS",
+      "covers": [
+        "PRE-02"
+      ],
+      "requestedOperations": [
+        "independent administrator applies reviewed SQL to approved database"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-OSS",
+      "resourceGap": "I01-OSS",
+      "covers": [
+        "OSS-01",
+        "OSS-02",
+        "OSS-03"
+      ],
+      "requestedOperations": [
+        "HEAD and read approved private objects",
+        "write and abort uploads under dedicated test prefix"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-DELETE",
+      "resourceGap": "I01-OSS",
+      "covers": [
+        "OSS-04"
+      ],
+      "requestedOperations": [
+        "delete only objects created by this approved run under its cleanup prefix"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-STS",
+      "resourceGap": "I01-RAM-STS",
+      "covers": [
+        "STS-01",
+        "STS-02"
+      ],
+      "requestedOperations": [
+        "assume approved workload roles",
+        "exercise temporary credential expiry and refresh"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-ARCHIVE",
+      "resourceGap": "I01-ARCHIVE",
+      "covers": [
+        "ARC-01",
+        "ARC-02"
+      ],
+      "requestedOperations": [
+        "use approved independent archive and backup volumes",
+        "exercise isolated restrictive state and unknown acknowledgement handling"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    },
+    {
+      "id": "AUTH-DEPLOY",
+      "resourceGap": "I01-RUNNER",
+      "covers": [
+        "PRE-01",
+        "ENV-01",
+        "ENV-02"
+      ],
+      "requestedOperations": [
+        "build reviewed images and promote only to isolated target after L1-I01-02 admission"
+      ],
+      "resourceScopeRef": null,
+      "approvalStatus": "NOT_GRANTED",
+      "approver": null,
+      "approvalReceiptRef": null,
+      "approvalReceiptSha256": null,
+      "authorizedStartsAt": null,
+      "authorizedEndsAt": null
+    }
+  ],
+  "executionEvidence": {
+    "iSuiteRegistrationRef": null,
+    "candidateFRevalidationRef": null,
+    "admissionReceiptRef": null
+  },
+  "attachments": {
+    "registrationPlan": "integration-registration-plan.json",
+    "completionGuide": "README.md"
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "zhiqiranxyz/docs/admission/l1-i01/README.md",
+    "sha256": "85ef35e7ce90d943d91834139b21516f1c4992db757127cec6ab5f6453aa1de1"
+  },
+  {
+    "file": "zhiqiranxyz/docs/admission/l1-i01/authorization-request.json",
+    "sha256": "1dbaa696d133846b8ee62b68db575625899cdc9dcecff9a0e7a30376a08fd2c2"
+  },
+  {
+    "file": "zhiqiranxyz/docs/admission/l1-i01/integration-registration-plan.json",
+    "sha256": "3aae7bb950b749c30590c72caecd3e683573c5f5ce849230f8e1b66327b00fde"
+  }
+]

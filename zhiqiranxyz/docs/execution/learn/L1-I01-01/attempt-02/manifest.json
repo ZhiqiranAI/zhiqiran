@@ -1,0 +1,9 @@
+{
+  "admission-check.json": "085d0564f31bea33c6a92524b8031f0ba57380029bb67e0b3050affb4548a4aa",
+  "candidate-check.json": "4f36536fadb021a37fa8d7f2daf14305818eed07f8fda2de120b0fd499d51b40",
+  "materials.json": "a1b1c59248e7bbdbb40e76b21432c46f8761f3bcf998b4a5adc57629da057bf1",
+  "package-check.json": "39d88ff0c33128d10b56ac4e50dd4289aff180c0b514c9e20e23996f9f097102",
+  "receipt.json": "7f1de1615f866d84d79eb3188bbbc78ba1ed4d3f221b5b8c2a852ca403c7d79c",
+  "report.md": "5e63e26e8b43445c60b0c18d4108a4f41888728eaa20eda840bd283d21da05b5",
+  "verify-preparation.py": "6a451b580d60fa44ee76e8983e77438697a96ea4c5c281fdd98fb8a743442d2e"
+}
