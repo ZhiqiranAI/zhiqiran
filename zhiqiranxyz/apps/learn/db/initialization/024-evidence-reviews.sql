@@ -15,7 +15,14 @@ CREATE INDEX IF NOT EXISTS learn_reviews_attempt ON public.learn_reviews(attempt
 CREATE TABLE IF NOT EXISTS public.learn_review_requests(actor_id text NOT NULL,request_id text NOT NULL,digest text NOT NULL,response jsonb NOT NULL,PRIMARY KEY(actor_id,request_id));
 CREATE TABLE IF NOT EXISTS public.learn_review_notifications(attempt_id text PRIMARY KEY REFERENCES public.learn_attempts(id),recipient_id text NOT NULL REFERENCES public.learn_accounts(user_id),state text NOT NULL DEFAULT 'open',created_at timestamptz NOT NULL);
 CREATE OR REPLACE FUNCTION public.learn_review_now()RETURNS timestamptz LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$SELECT CASE WHEN current_setting('learn.runtime_mode',true)='fixture'THEN coalesce((SELECT fixture_now FROM public.learn_review_clock WHERE id),statement_timestamp())ELSE statement_timestamp()END$$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_manage(p_subject text)RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$SELECT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=current_setting('learn.actor_id',true)AND active)AND CASE WHEN p_subject IS NULL THEN EXISTS(SELECT 1 FROM public.learn_operations_grants WHERE user_id=current_setting('learn.actor_id',true)AND NOT revoked AND expires_at>statement_timestamp())ELSE EXISTS(SELECT 1 FROM public.learn_course_editors WHERE user_id=current_setting('learn.actor_id',true)AND subject_id=p_subject AND NOT revoked AND expires_at>statement_timestamp())END$$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_review_due(p_time timestamptz,c jsonb)RETURNS timestamptz LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE local_time timestamp;d date;first_day date;last_day date;BEGIN
  IF NOT EXISTS(SELECT 1 FROM pg_timezone_names WHERE name=c->>'timezone')OR jsonb_typeof(c->'days')IS DISTINCT FROM'array'OR jsonb_array_length(c->'days')NOT BETWEEN 3 AND 730 OR EXISTS(SELECT 1 FROM jsonb_array_elements(c->'days')WITH ORDINALITY t(v,n)WHERE jsonb_typeof(v->'working')IS DISTINCT FROM'boolean'OR(v->>'date')::date<>((c#>>'{days,0,date}')::date+(n-1)::integer))THEN RAISE EXCEPTION'INVALID_CALENDAR' USING ERRCODE='22023';END IF;
  local_time:=p_time AT TIME ZONE(c->>'timezone');first_day:=(c#>>'{days,0,date}')::date;last_day:=(c->'days'->-1->>'date')::date;
@@ -23,12 +30,19 @@ CREATE OR REPLACE FUNCTION public.learn_review_due(p_time timestamptz,c jsonb)RE
  IF local_time::date<first_day OR local_time::date>last_day OR d IS NULL THEN RAISE EXCEPTION'CALENDAR_COVERAGE_REQUIRED' USING ERRCODE='23505';END IF;
  RETURN(d+local_time::time)AT TIME ZONE(c->>'timezone');
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_context_valid(a public.learn_attempts)RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE actor text:=current_setting('learn.actor_id',true);surface text:=current_setting('learn.surface',true);s jsonb;ok boolean:=false;BEGIN
  IF a.state<>'submitted'OR NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=a.user_id AND active)OR NOT EXISTS(SELECT 1 FROM public.learn_goals WHERE id=a.goal_id AND user_id=a.user_id AND NOT deleted)THEN RETURN false;END IF;
  IF a.enrollment_id IS NULL THEN RETURN true;END IF;
  BEGIN PERFORM set_config('learn.actor_id',a.user_id,true);PERFORM set_config('learn.surface','learner',true);s:=public.learn_attempt_snapshot(a.subject_id,a.enrollment_id,a.task_id,a.goal_id);ok:=(s-'goal')=(a.snapshot-'goal');EXCEPTION WHEN insufficient_privilege OR unique_violation THEN ok:=false;END;
  PERFORM set_config('learn.actor_id',actor,true);PERFORM set_config('learn.surface',surface,true);RETURN ok;
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_review_policy_check(p jsonb)RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  IF jsonb_typeof(p)IS DISTINCT FROM'object'OR EXISTS(SELECT 1 FROM jsonb_object_keys(p)k WHERE k NOT IN('id','subjectId','offeringId','taskId','title','kind','enabled','rule','calendar','mentorId','supervisorId'))OR coalesce(p->>'id','')!~'^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$'OR length(btrim(coalesce(p->>'title','')))NOT BETWEEN 1 AND 120 OR jsonb_typeof(p->'enabled')IS DISTINCT FROM'boolean'OR(p->>'subjectId'IS NULL)IS DISTINCT FROM(p->>'offeringId'IS NULL)OR(p->>'subjectId'IS NULL)IS DISTINCT FROM(p->>'taskId'IS NULL)OR(p->>'subjectId'IS NOT NULL AND NOT EXISTS(SELECT 1 FROM public.learn_offerings WHERE id=p->>'offeringId'AND subject_id=p->>'subjectId'AND mode='self_paced_online'))THEN RAISE EXCEPTION'INVALID_REVIEW_POLICY' USING ERRCODE='22023';END IF;
  IF p->>'kind'='rule'THEN
@@ -51,7 +65,14 @@ DROP TRIGGER IF EXISTS learn_review_admission ON public.learn_prerequisite_graph
 CREATE TRIGGER learn_review_admission BEFORE INSERT OR UPDATE ON public.learn_prerequisite_graphs FOR EACH ROW EXECUTE FUNCTION public.learn_review_admission();
 DROP TRIGGER IF EXISTS learn_review_admission ON public.learn_current_courses;
 CREATE TRIGGER learn_review_admission BEFORE INSERT OR UPDATE ON public.learn_current_courses FOR EACH ROW EXECUTE FUNCTION public.learn_review_admission();
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_assignment_valid(p_id text)RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$SELECT EXISTS(SELECT 1 FROM public.learn_review_assignments q JOIN public.learn_accounts m ON m.user_id=q.user_id AND m.active JOIN public.learn_accounts s ON s.user_id=q.recipient_id AND s.active WHERE q.attempt_id=p_id AND NOT q.revoked AND q.expires_at>public.learn_review_now())$$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_review_retire(p_id text)RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  UPDATE public.learn_reviews SET valid=false WHERE attempt_id=p_id AND method='mentor'AND valid;
  UPDATE public.learn_prerequisite_receipts SET revoked=true WHERE id IN(SELECT receipt_id FROM public.learn_reviews WHERE attempt_id=p_id AND method='mentor')AND NOT revoked;
@@ -124,11 +145,18 @@ CREATE OR REPLACE FUNCTION public.learn_review_link_submission()RETURNS trigger 
 END $$;
 DROP TRIGGER IF EXISTS learn_review_link_submission ON public.learn_prerequisite_receipts;
 CREATE TRIGGER learn_review_link_submission AFTER INSERT ON public.learn_prerequisite_receipts FOR EACH ROW EXECUTE FUNCTION public.learn_review_link_submission();
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_escalate()RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE n integer;BEGIN
  IF EXISTS(SELECT 1 FROM public.learn_recovery_boundary WHERE quarantined)THEN RETURN 0;END IF;
  WITH changed AS(UPDATE public.learn_review_assignments q SET escalated_at=public.learn_review_now()WHERE q.initial_feedback_at IS NULL AND q.escalated_at IS NULL AND q.first_due_at<=public.learn_review_now()AND NOT q.revoked AND EXISTS(SELECT 1 FROM public.learn_attempts a JOIN public.learn_accounts u ON u.user_id=a.user_id AND u.active JOIN public.learn_goals g ON g.id=a.goal_id AND NOT g.deleted JOIN public.learn_accounts s ON s.user_id=q.recipient_id AND s.active WHERE a.id=q.attempt_id AND a.state='submitted')RETURNING *)INSERT INTO public.learn_review_notifications SELECT attempt_id,recipient_id,'open',escalated_at FROM changed ON CONFLICT(attempt_id)DO NOTHING;
  GET DIAGNOSTICS n=ROW_COUNT;RETURN n;
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_review_owner_status(p_id text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE a public.learn_attempts;q public.learn_review_assignments;s public.learn_review_states;r public.learn_reviews;BEGIN
  a:=public.learn_attempt_owner(p_id);PERFORM public.learn_review_escalate();SELECT * INTO q FROM public.learn_review_assignments WHERE attempt_id=p_id;SELECT * INTO s FROM public.learn_review_states WHERE attempt_id=p_id;SELECT * INTO r FROM public.learn_reviews WHERE id=s.head_id;
  RETURN jsonb_build_object('attemptId',p_id,'revision',coalesce(s.revision,0),'headId',s.head_id,'requiredKind',CASE WHEN q.attempt_id IS NOT NULL AND a.enrollment_id IS NULL THEN'mentor'ELSE a.snapshot#>>'{task,kind}'END,'currentResult',CASE WHEN r.valid AND(r.method='submission'OR public.learn_review_context_valid(a))AND(r.method<>'mentor'OR public.learn_review_assignment_valid(p_id))AND(r.receipt_id IS NULL OR EXISTS(SELECT 1 FROM public.learn_prerequisite_receipts WHERE id=r.receipt_id AND NOT revoked))THEN s.current_result WHEN r.id IS NULL AND a.state='submitted'AND a.snapshot#>>'{task,kind}'='submission'AND(a.enrollment_id IS NULL OR EXISTS(SELECT 1 FROM public.learn_prerequisite_receipts WHERE evidence_id=a.id AND evidence_digest=a.evidence_digest AND NOT revoked))THEN'submitted'ELSE NULL END,'queue',CASE WHEN q.attempt_id IS NULL THEN NULL ELSE jsonb_build_object('state',CASE WHEN NOT public.learn_review_assignment_valid(p_id)THEN'unassigned'WHEN q.initial_feedback_at IS NOT NULL THEN'answered'WHEN q.escalated_at IS NOT NULL THEN'escalated'ELSE'waiting'END,'submittedAt',q.created_at,'dueAt',q.first_due_at,'calendarTitle',q.calendar->>'title','timezone',q.calendar->>'timezone','workingDays',2,'escalatedAt',q.escalated_at,'initialFeedbackAt',q.initial_feedback_at,'assignmentRevision',q.revision)END,'rule',CASE WHEN NOT(public.learn_attempt_read_v1(p_id)->>'snapshotRestricted')::boolean THEN(SELECT policy_snapshot->'rule'FROM public.learn_review_contexts WHERE attempt_id=p_id)ELSE NULL END,'feedback',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',x.id,'method',x.method,'result',x.result,'publicFeedback',x.public_feedback,'reason',x.reason,'evidenceRefs',x.evidence_refs,'ruleReport',x.rule_report,'createdAt',x.created_at,'supersedesId',x.supersedes_id,'valid',x.id=s.head_id AND x.valid AND(x.method<>'mentor'OR public.learn_review_assignment_valid(p_id))AND(x.receipt_id IS NULL OR EXISTS(SELECT 1 FROM public.learn_prerequisite_receipts WHERE id=x.receipt_id AND NOT revoked)))ORDER BY x.review_seq),'[]')FROM public.learn_reviews x WHERE x.attempt_id=p_id),'services',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',p.id,'title',p.config->>'title','timezone',p.config#>>'{calendar,timezone}','calendarTitle',p.config#>>'{calendar,title}','workingDays',2)),'[]')FROM public.learn_review_policies p WHERE p.subject_id IS NULL AND p.config->>'enabled'='true'AND p.config->>'mentorId'<>a.user_id AND EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=p.config->>'mentorId'AND active)AND EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=p.config->>'supervisorId'AND active)));
@@ -142,6 +170,10 @@ CREATE OR REPLACE FUNCTION public.learn_review_request(p_id text,p jsonb)RETURNS
  PERFORM public.learn_review_assign(a,jsonb_build_object('mentorId',c.config->>'mentorId','supervisorId',c.config->>'supervisorId','expiresAt',public.learn_review_due(public.learn_review_now(),c.config->'calendar')+interval'30 days','reason','本人明确申请独立个人导师复核'),c.config->'calendar');
  UPDATE public.learn_review_states SET current_result=NULL,revision=revision+1 WHERE attempt_id=p_id;result:=jsonb_build_object('attemptId',p_id,'state','waiting');INSERT INTO public.learn_review_requests VALUES(a.user_id,p->>'requestId',h,result);RETURN result;
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_read(p_id text,p_private boolean DEFAULT false)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE a public.learn_attempts;q public.learn_review_assignments;s public.learn_review_states;kind text;BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)<>'reviewer'THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  SELECT * INTO a FROM public.learn_attempts WHERE id=p_id;SELECT * INTO q FROM public.learn_review_assignments WHERE attempt_id=p_id;SELECT * INTO s FROM public.learn_review_states WHERE attempt_id=p_id;
@@ -149,12 +181,19 @@ CREATE OR REPLACE FUNCTION public.learn_review_read(p_id text,p_private boolean 
  kind:=CASE WHEN a.enrollment_id IS NULL THEN'mentor'ELSE a.snapshot#>>'{task,kind}'END;
  RETURN jsonb_build_object('attemptId',p_id,'revision',coalesce(s.revision,0),'headId',s.head_id,'assignmentRevision',q.revision,'requiredKind',kind,'allowedResults',CASE kind WHEN'submission'THEN'["submitted","rejected"]'::jsonb WHEN'rule'THEN'["passed","failed"]'::jsonb ELSE'["mentor_confirmed","rejected"]'::jsonb END,'snapshot',(a.submission->'snapshot')-'goal'-'materialDigests'-'graphFingerprint','text',a.submission->>'text','links',a.submission->'links','assistance',a.submission->'assistance','evidenceDigest',a.evidence_digest,'files',(SELECT coalesce(jsonb_agg(f-'objectKey'),'[]')FROM jsonb_array_elements(a.submission->'files')f),'rule',(SELECT policy_snapshot->'rule'FROM public.learn_review_contexts WHERE attempt_id=p_id),'feedback',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',r.id,'method',r.method,'result',r.result,'publicFeedback',r.public_feedback,'internalNote',r.internal_note,'reason',r.reason,'evidenceRefs',r.evidence_refs,'ruleReport',r.rule_report,'createdAt',r.created_at,'supersedesId',r.supersedes_id,'valid',r.id=s.head_id AND r.valid)ORDER BY r.review_seq),'[]')FROM public.learn_reviews r WHERE r.attempt_id=p_id));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_review_file(p_id text,p_file text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE a public.learn_attempts;f public.learn_attempt_files;BEGIN
  PERFORM public.learn_review_read(p_id);SELECT * INTO a FROM public.learn_attempts WHERE id=p_id;
  SELECT * INTO f FROM public.learn_attempt_files WHERE id=p_file AND attempt_id=p_id AND state='ready'AND EXISTS(SELECT 1 FROM jsonb_array_elements(a.submission->'files')x WHERE x->>'id'=p_file AND x->>'sha256'=learn_attempt_files.sha256 AND(x->>'size')::bigint=learn_attempt_files.size);
  IF NOT FOUND OR NOT EXISTS(SELECT 1 FROM public.learn_storage_objects WHERE object_key=f.object_key AND state='ready'AND owner_scope='personal'AND owner_id=a.user_id AND sha256=f.sha256 AND size=f.size)THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN jsonb_build_object('id',f.id,'name',f.name,'size',f.size,'sha256',f.sha256,'objectKey',f.object_key);
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_decide(p_id text,p jsonb)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE a public.learn_attempts;q public.learn_review_assignments;s public.learn_review_states;v jsonb;ref jsonb;prior public.learn_review_requests;h text:=public.learn_publish_hash(jsonb_build_array(p_id,p));r jsonb;BEGIN
  PERFORM public.learn_assert_actor();SELECT * INTO a FROM public.learn_attempts WHERE id=p_id;PERFORM 1 FROM public.learn_subjects WHERE id=a.subject_id FOR UPDATE;
  PERFORM 1 FROM public.learn_accounts WHERE user_id IN(a.user_id,current_setting('learn.actor_id',true))ORDER BY user_id FOR UPDATE;PERFORM 1 FROM public.learn_enrollments WHERE id=a.enrollment_id FOR UPDATE;PERFORM 1 FROM public.learn_attempts WHERE id=p_id FOR UPDATE;SELECT * INTO q FROM public.learn_review_assignments WHERE attempt_id=p_id FOR UPDATE;
@@ -171,10 +210,20 @@ CREATE OR REPLACE FUNCTION public.learn_review_decide(p_id text,p jsonb)RETURNS 
  r:=public.learn_review_insert(a,'mentor',p->>'result',p->>'publicFeedback',p->>'internalNote',p->>'reason',p->'evidenceRefs',p->>'requestId');UPDATE public.learn_review_assignments SET initial_feedback_at=coalesce(initial_feedback_at,public.learn_review_now())WHERE attempt_id=p_id;UPDATE public.learn_review_notifications SET state='answered'WHERE attempt_id=p_id;
  INSERT INTO public.learn_review_requests VALUES(current_setting('learn.actor_id',true),p->>'requestId',h,r);RETURN r;
 END $$;
+$definition$;
+ END IF;
+END $replay$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_review_queue(p_manage boolean DEFAULT false)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)IS DISTINCT FROM(CASE WHEN p_manage THEN'management'ELSE'reviewer'END)THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;PERFORM public.learn_review_escalate();
  RETURN(SELECT coalesce(jsonb_agg(jsonb_build_object('attemptId',a.id,'taskId',a.task_id,'subjectId',a.subject_id,'submittedAt',q.created_at,'dueAt',q.first_due_at,'state',CASE WHEN NOT public.learn_review_assignment_valid(a.id)THEN'unassigned'WHEN q.initial_feedback_at IS NOT NULL THEN'answered'WHEN q.escalated_at IS NOT NULL THEN'escalated'ELSE'waiting'END,'revision',coalesce(s.revision,0),'assignmentRevision',q.revision,'mentorId',q.user_id,'supervisorId',q.recipient_id,'escalatedAt',q.escalated_at,'initialFeedbackAt',q.initial_feedback_at)ORDER BY q.first_due_at,a.id),'[]')FROM public.learn_review_assignments q JOIN public.learn_attempts a ON a.id=q.attempt_id JOIN public.learn_goals g ON g.id=a.goal_id AND NOT g.deleted JOIN public.learn_accounts u ON u.user_id=a.user_id AND u.active LEFT JOIN public.learn_review_states s ON s.attempt_id=a.id WHERE a.state='submitted'AND CASE WHEN p_manage THEN(public.learn_review_manage(a.subject_id)OR(q.recipient_id=current_setting('learn.actor_id',true)))ELSE(q.user_id=current_setting('learn.actor_id',true)AND public.learn_review_assignment_valid(a.id)AND public.learn_review_context_valid(a))END);
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_review_admin()RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)<>'management'OR NOT(public.learn_review_manage(NULL)OR EXISTS(SELECT 1 FROM public.learn_course_editors WHERE user_id=current_setting('learn.actor_id',true)AND NOT revoked AND expires_at>statement_timestamp())OR EXISTS(SELECT 1 FROM public.learn_review_assignments WHERE recipient_id=current_setting('learn.actor_id',true)))THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN jsonb_build_object('scopes',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',s.id,'title',s.title)),'[]')FROM public.learn_subjects s WHERE public.learn_review_manage(s.id)),'personalAdministration',public.learn_review_manage(NULL),'policies',(SELECT coalesce(jsonb_agg(jsonb_build_object('revision',p.revision,'policy',p.config)),'[]')FROM public.learn_review_policies p WHERE public.learn_review_manage(p.subject_id)),'queue',public.learn_review_queue(true));

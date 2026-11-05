@@ -170,6 +170,12 @@ it("L20801-ROLES keeps prior SQL bodies private and leaves recovery closed until
     has_function_privilege('learn_web_runtime','learn_mock_report_pre_batch(uuid,boolean,jsonb,jsonb,text)','EXECUTE') raw_report,
     has_function_privilege('learn_worker_runtime','learn_mock_sweep_pre_batch()','EXECUTE') raw_sweep`)).rows)
     .toEqual([{ web_register: false, worker_list: false, raw_report: false, raw_sweep: false }]);
+  for (const name of ["017-self-entitlements", "019-personal-prerequisites", "021-account-continuation", "022-continuation-recovery"]) {
+    await f.pg.exec(await readFile(new URL("../db/initialization/" + name + ".sql", import.meta.url), "utf8"));
+  }
+  await expect(claimSelf(f.db, person("u2"), { offeringId: approved.offeringId, expectedPolicyRevision: 1 }))
+    .rejects.toThrow("ACCESS_DENIED");
+  expect(JSON.stringify(await accountData(f.db, person(), true))).not.toMatch(/PRIVATE_ADP_|old-adp/);
   await f.pg.exec("UPDATE learn_recovery_boundary SET quarantined=true; UPDATE learn_recovery_boundary SET quarantined=false");
   expect((await f.pg.query("SELECT count(*)::int n FROM learn_first_batch_audience")).rows).toEqual([{ n: 0 }]);
   await expect(currentCourse(f.db, person(), "learner", approved.subjectId, studyContext)).rejects.toThrow("ACCESS_DENIED");

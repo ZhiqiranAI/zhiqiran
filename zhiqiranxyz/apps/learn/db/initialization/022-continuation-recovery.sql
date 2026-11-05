@@ -39,10 +39,17 @@ CREATE OR REPLACE FUNCTION public.learn_continuation_command(p_subject text,p_en
  result:=result||jsonb_build_object('action',a,'session',jsonb_build_object('state',coalesce(s.state,'active'),'revision',coalesce(s.revision,0),'updatedAt',s.updated_at));
  INSERT INTO public.learn_continuation_requests VALUES(current_setting('learn.actor_id',true),p->>'requestId',p_enrollment,h,result);RETURN result;
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_continuation_lifecycle_export()RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)<>'account'OR NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=current_setting('learn.actor_id',true)AND active)THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN(SELECT coalesce(jsonb_agg(jsonb_build_object('enrollmentId',s.enrollment_id,'state',s.state,'revision',s.revision,'updatedAt',s.updated_at)ORDER BY s.enrollment_id),'[]')FROM public.learn_continuation_sessions s JOIN public.learn_enrollments e ON e.id=s.enrollment_id WHERE e.user_id=current_setting('learn.actor_id',true));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_continuation_recovery_erase()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN DELETE FROM public.learn_continuation_sessions WHERE enrollment_id=OLD.id;UPDATE public.learn_continuation_requests SET digest='',response='{}'WHERE enrollment_id=OLD.id;END IF;RETURN NULL;
 END $$;

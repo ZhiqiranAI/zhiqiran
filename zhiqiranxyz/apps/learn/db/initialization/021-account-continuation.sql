@@ -66,10 +66,17 @@ CREATE OR REPLACE FUNCTION public.learn_continuation_read(p_subject text,p_enrol
  RETURN jsonb_build_object('enrollmentId',e.id,'lessons',(SELECT coalesce(jsonb_agg(jsonb_build_object('lessonId',c.lesson_id,'revision',c.revision,'readingBlockId',c.reading_block_id,'positionMs',c.position_ms,'draft',c.draft,'preparation',c.preparation,'updatedAt',c.updated_at)ORDER BY c.lesson_id),'[]')FROM public.learn_lesson_continuations c WHERE c.enrollment_id=e.id AND EXISTS(SELECT 1 FROM public.learn_access_bindings b WHERE b.subject_id=p_subject AND b.lesson_id=c.lesson_id AND b.content_id IS NOT NULL AND public.learn_read_course_block(b.content_id,jsonb_build_object('kind','self_paced','enrollmentId',e.id))IS NOT NULL)),
  'completion',jsonb_build_object('status',CASE WHEN p.offering_id IS NULL THEN'unconfigured'WHEN coalesce(ready,false)THEN'ready'ELSE'held'END,'revision',coalesce(p.revision,0),'courseTasksComplete',coalesce(ready AND jsonb_array_length(required)>0 AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements(required)x WHERE x->>'satisfied'<>'true'),false),'required',required,'retests',retests,'history',(SELECT coalesce(jsonb_agg(x),'[]')FROM(SELECT jsonb_build_object('receiptId',hist.id,'taskId',hist.task_id,'result',hist.result,'revoked',hist.revoked,'createdAt',hist.created_at)x FROM public.learn_prerequisite_receipts hist WHERE hist.enrollment_id=e.id ORDER BY hist.created_at DESC,hist.id DESC LIMIT 100)h)));
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_continuation_export()RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)<>'account'OR NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=current_setting('learn.actor_id',true)AND active)THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN(SELECT coalesce(jsonb_agg(jsonb_build_object('enrollmentId',e.id,'lessonId',c.lesson_id,'revision',c.revision,'readingBlockId',c.reading_block_id,'positionMs',c.position_ms,'draft',c.draft,'preparation',c.preparation,'updatedAt',c.updated_at)ORDER BY e.id,c.lesson_id),'[]')FROM public.learn_lesson_continuations c JOIN public.learn_enrollments e ON e.id=c.enrollment_id WHERE e.user_id=current_setting('learn.actor_id',true));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_continuation_erase()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN DELETE FROM public.learn_lesson_continuations WHERE enrollment_id=OLD.id;UPDATE public.learn_continuation_commands SET digest='',response='{}'WHERE enrollment_id=OLD.id;END IF;RETURN NULL;
 END $$;

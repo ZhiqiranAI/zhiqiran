@@ -32,12 +32,19 @@ BEGIN
  SELECT coalesce(jsonb_agg(jsonb_build_object('id',r.id,'sha256',a.current_sha256,'mime',a.mime,'size',o.size,'durationMs',m.duration_ms,'registeredSha256',m.sha256,'ready',coalesce(a.subject_id=p_subject AND a.classification='learner' AND o.state='ready' AND o.sha256=a.current_sha256 AND m.sha256=a.current_sha256 AND public.learn_course_object_owned(o.object_key,p_subject,'learner'),false),'objectKey',a.object_key)ORDER BY r.id),'[]')INTO assets FROM public.learn_study_refs(p_manifest)r LEFT JOIN public.learn_assets a ON a.id=r.id LEFT JOIN public.learn_storage_objects o ON o.object_key=a.object_key LEFT JOIN public.learn_study_media_catalog m ON m.asset_id=a.id;
  RETURN jsonb_build_object('lesson',lesson,'assets',assets,'lessonDigest',encode(sha256(convert_to(result::text,'UTF8')),'hex'),'sourceDigest',encode(sha256(convert_to((result||jsonb_build_object('assets',assets))::text,'UTF8')),'hex'));
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_study_admin(p_subject text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE actor text:=current_setting('learn.actor_id',true);BEGIN
  PERFORM public.learn_assert_actor();
  IF current_setting('learn.surface',true)<>'management' OR NOT EXISTS(SELECT 1 FROM public.learn_course_editors e JOIN public.learn_accounts a USING(user_id)WHERE e.subject_id=p_subject AND e.user_id=actor AND a.active AND NOT e.revoked AND e.expires_at>statement_timestamp())THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN jsonb_build_object('subjectId',p_subject,'lessons',(SELECT coalesce(jsonb_agg(jsonb_build_object('source',public.learn_study_source(p_subject,l->>'id',coalesce(m.manifest,'{}')),'revision',coalesce(m.revision,0),'manifest',m.manifest,'state',m.state)ORDER BY l->>'id'),'[]')FROM public.learn_current_courses c CROSS JOIN LATERAL jsonb_array_elements(c.payload->'lessons')l LEFT JOIN public.learn_study_maps m ON m.subject_id=p_subject AND m.lesson_id=l->>'id' WHERE c.subject_id=p_subject),'assets',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',a.id,'sha256',a.current_sha256,'mime',a.mime,'size',o.size,'durationMs',m.duration_ms,'ready',o.state='ready' AND m.sha256=a.current_sha256 AND o.sha256=a.current_sha256)ORDER BY a.id),'[]')FROM public.learn_study_media_catalog m JOIN public.learn_assets a ON a.id=m.asset_id JOIN public.learn_storage_objects o ON o.object_key=a.object_key WHERE a.subject_id=p_subject AND a.classification='learner'));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_study_prepare(p_subject text,p_lesson text,p_manifest jsonb)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN PERFORM public.learn_study_admin(p_subject);RETURN public.learn_study_source(p_subject,p_lesson,p_manifest);END $$;
 CREATE OR REPLACE FUNCTION public.learn_study_apply(p_subject text,p jsonb,p_source text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE actor text:=current_setting('learn.actor_id',true);prior public.learn_study_commands;m public.learn_study_maps;s jsonb;hash text:=encode(sha256(convert_to(p::text,'UTF8')),'hex');result jsonb;

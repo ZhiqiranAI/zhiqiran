@@ -30,6 +30,10 @@ END $$;
 DROP TRIGGER IF EXISTS learn_self_stop_jobs ON public.learn_enrollments;
 CREATE TRIGGER learn_self_stop_jobs AFTER UPDATE ON public.learn_enrollments FOR EACH ROW EXECUTE FUNCTION public.learn_self_stop_jobs();
 REVOKE ALL ON FUNCTION public.learn_self_stop_jobs() FROM PUBLIC;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_self_available(p_offering text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
  SELECT EXISTS(SELECT 1 FROM public.learn_offerings o JOIN public.learn_current_courses cc ON cc.subject_id=o.subject_id
  WHERE o.id=p_offering AND o.mode='self_paced_online' AND cc.payload#>'{subject,deliveryModes}'?'self_paced'
@@ -37,6 +41,9 @@ CREATE OR REPLACE FUNCTION public.learn_self_available(p_offering text) RETURNS 
   WHERE b.offering_id=o.id AND b.delivery_mode='self_paced_online' AND b.access_scope='learner_delivery' AND b.audience='learner' AND b.purpose='read' AND b.site_state='published' AND b.personal_condition='[]' AND i.site_state='published' AND NOT i.deleted
   AND EXISTS(WITH RECURSIVE path AS(SELECT n.*,ARRAY[n.id] seen,false cycle FROM public.learn_nodes n WHERE n.id=b.node_id UNION ALL SELECT n.*,p.seen||n.id,n.id=ANY(p.seen) FROM public.learn_nodes n JOIN path p ON n.id=p.parent_id WHERE NOT p.cycle)SELECT 1 FROM path HAVING bool_and(NOT hidden AND NOT cycle) AND bool_or(parent_id IS NULL))))
 $$;
+$definition$;
+ END IF;
+END $replay$;
 -- Owner-only clock seam for controlled acceptance. Web receives only the facade without p_now.
 CREATE OR REPLACE FUNCTION public.learn_self_claim_at(p_offering text,p_revision bigint,p_id text,p_now timestamptz) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE actor text:=current_setting('learn.actor_id',true);policy public.learn_self_policies;e public.learn_enrollments;subject text;
@@ -61,6 +68,10 @@ BEGIN
  RETURN jsonb_build_object('enrollmentId',e.id,'revision',e.self_revision,'validFrom',e.valid_from,'validUntil',e.valid_until);
 END $$;
 CREATE OR REPLACE FUNCTION public.learn_self_claim(p_offering text,p_revision bigint,p_id text) RETURNS jsonb LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$SELECT public.learn_self_claim_at(p_offering,p_revision,p_id,statement_timestamp())$$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_self_index(p_manage boolean) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE actor text:=current_setting('learn.actor_id',true);BEGIN
  PERFORM public.learn_assert_actor();
@@ -68,6 +79,13 @@ DECLARE actor text:=current_setting('learn.actor_id',true);BEGIN
  IF p_manage AND NOT EXISTS(SELECT 1 FROM public.learn_offerings o WHERE o.mode='self_paced_online' AND public.learn_people_allowed(o.subject_id,actor)) THEN RAISE EXCEPTION 'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN jsonb_build_object('offerings',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',o.id,'subjectId',o.subject_id,'title',s.title,'available',public.learn_self_available(o.id),'claimMode',coalesce(p.claim_mode,'manual_only'),'durationDays',p.duration_days,'policyRevision',coalesce(p.revision,0),'enrollments',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',e.id,'userId',CASE WHEN p_manage THEN e.user_id ELSE NULL END,'revision',e.self_revision,'active',e.active,'validFrom',e.valid_from,'validUntil',e.valid_until,'status',CASE WHEN NOT e.active THEN 'revoked' WHEN e.valid_from>statement_timestamp() THEN 'scheduled' WHEN e.valid_until<=statement_timestamp() THEN 'expired' ELSE 'active' END)ORDER BY e.id),'[]')FROM public.learn_enrollments e WHERE e.offering_id=o.id AND e.mode='self_paced_online' AND (p_manage OR e.user_id=actor)))ORDER BY o.id),'[]')FROM public.learn_offerings o JOIN public.learn_subjects s ON s.id=o.subject_id LEFT JOIN public.learn_self_policies p ON p.offering_id=o.id WHERE o.mode='self_paced_online' AND CASE WHEN p_manage THEN public.learn_people_allowed(o.subject_id,actor) ELSE public.learn_self_available(o.id) OR EXISTS(SELECT 1 FROM public.learn_enrollments e WHERE e.user_id=actor AND e.offering_id=o.id AND e.mode='self_paced_online') END));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_self_command(p jsonb,p_id text) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE actor text:=current_setting('learn.actor_id',true);o public.learn_offerings;policy public.learn_self_policies;e public.learn_enrollments;prior public.learn_self_commands;result jsonb;action text:=p->>'action';hash text:=encode(sha256(convert_to(p::text,'UTF8')),'hex');
 BEGIN
@@ -102,5 +120,8 @@ BEGIN
  INSERT INTO public.learn_self_commands VALUES(actor,p->>'requestId',hash,result);
  INSERT INTO public.learn_audit_events(actor_user_id,action,target_id)VALUES(actor,'self.'||action,coalesce(e.id,o.id));RETURN result;
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 REVOKE ALL ON FUNCTION public.learn_self_available(text),public.learn_self_claim_at(text,bigint,text,timestamptz),public.learn_self_claim(text,bigint,text),public.learn_self_index(boolean),public.learn_self_command(jsonb,text),public.learn_self_recovery_stop() FROM PUBLIC;
 COMMIT;

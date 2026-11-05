@@ -62,10 +62,17 @@ BEGIN
  END LOOP;
  IF cardinality(completed)<>jsonb_array_length(g->'tasks')THEN RAISE EXCEPTION'CYCLIC_OR_UNREACHABLE_GRAPH' USING ERRCODE='22023';END IF;
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_admin(p_subject text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE source jsonb;BEGIN
  PERFORM public.learn_study_admin(p_subject);source:=public.learn_prerequisite_source(p_subject);
  RETURN jsonb_build_object('subjectId',p_subject,'sourceDigest',source->>'digest','lessons',(SELECT jsonb_agg(jsonb_build_object('id',l->>'id','title',l->>'title','blocks',(SELECT jsonb_agg(b->>'id')FROM jsonb_array_elements(l->'blocks')b WHERE b->>'audience'='learner')))FROM jsonb_array_elements(source#>'{course,lessons}')l),'offerings',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',o.id,'revision',coalesce(g.revision,0),'state',g.state,'graph',g.graph)ORDER BY o.id),'[]')FROM public.learn_offerings o LEFT JOIN public.learn_prerequisite_graphs g ON g.offering_id=o.id WHERE o.subject_id=p_subject AND o.mode='self_paced_online'));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_apply(p_subject text,p jsonb)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE g public.learn_prerequisite_graphs;prior public.learn_prerequisite_commands;h text:=public.learn_publish_hash(p);s jsonb;r jsonb;actor text:=current_setting('learn.actor_id',true);BEGIN
  PERFORM 1 FROM public.learn_subjects WHERE id=p_subject FOR UPDATE;PERFORM public.learn_prerequisite_admin(p_subject);
  SELECT * INTO prior FROM public.learn_prerequisite_commands WHERE actor_id=actor AND request_id=p->>'requestId';IF FOUND THEN IF prior.digest<>h THEN RAISE EXCEPTION'IDEMPOTENCY_CONFLICT' USING ERRCODE='23505';END IF;RETURN prior.response||'{"replayed":true}'::jsonb;END IF;
@@ -83,6 +90,10 @@ CREATE OR REPLACE FUNCTION public.learn_prerequisite_satisfied(p_enrollment text
  SELECT 1 FROM closure c JOIN LATERAL jsonb_array_elements(g.graph->'tasks')t ON t->>'id'=c.id WHERE NOT EXISTS(
  SELECT 1 FROM public.learn_prerequisite_receipts r JOIN public.learn_accounts a ON a.user_id=r.issuer_id AND a.active WHERE r.enrollment_id=e.id AND r.task_id=c.id AND r.graph_fingerprint=g.fingerprint AND r.kind=t->>'kind' AND r.result=CASE t->>'kind'WHEN'submission'THEN'submitted'WHEN'rule'THEN'passed'ELSE'mentor_confirmed'END AND NOT r.revoked AND(r.kind<>'mentor'OR EXISTS(SELECT 1 FROM public.learn_prerequisite_mentors m WHERE m.enrollment_id=e.id AND m.task_id=c.id AND m.user_id=r.issuer_id AND NOT m.revoked AND m.expires_at>statement_timestamp()))));
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_allowed(p_subject text,p_lesson text,p_context jsonb)RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE e public.learn_enrollments;g public.learn_prerequisite_graphs;BEGIN
  PERFORM public.learn_assert_actor();
  SELECT * INTO e FROM public.learn_enrollments WHERE id=p_context->>'enrollmentId' AND user_id=current_setting('learn.actor_id',true)AND subject_id=p_subject AND mode='self_paced_online'AND active AND valid_from<=statement_timestamp()AND valid_until>statement_timestamp();
@@ -91,8 +102,15 @@ CREATE OR REPLACE FUNCTION public.learn_prerequisite_allowed(p_subject text,p_le
  IF g.state<>'validated' OR g.source_digest IS DISTINCT FROM public.learn_prerequisite_source(p_subject)->>'digest' THEN RETURN false;END IF;
  RETURN NOT EXISTS(SELECT 1 FROM jsonb_array_elements(g.graph->'lessonGates')gt CROSS JOIN LATERAL jsonb_array_elements_text(gt->'taskIds')t WHERE gt->>'lessonId'=p_lesson AND NOT public.learn_prerequisite_satisfied(e.id,t,'{}'));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 -- Wrap the lowest private authorizer too: dependencies/jobs cannot bypass the graph.
 DO $$BEGIN IF to_regprocedure('public.learn_resolve_access_pre_graph(text,text,text,jsonb)')IS NULL THEN ALTER FUNCTION public.learn_resolve_access_base(text,text,text,jsonb)RENAME TO learn_resolve_access_pre_graph;END IF;END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_resolve_access_base(p_kind text,p_id text,p_action text,p_context jsonb)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE b public.learn_access_bindings;sub text;BEGIN
  IF current_setting('learn.surface',true)<>'learner' OR p_context->>'kind'IS DISTINCT FROM'self_paced' OR p_kind NOT IN('content','object')THEN RETURN public.learn_resolve_access_pre_graph(p_kind,p_id,p_action,p_context);END IF;
  IF p_kind='object' AND EXISTS(SELECT 1 FROM public.learn_assets WHERE id=p_id AND classification='personal')THEN RETURN public.learn_resolve_access_pre_graph(p_kind,p_id,p_action,p_context);END IF;
@@ -100,6 +118,13 @@ CREATE OR REPLACE FUNCTION public.learn_resolve_access_base(p_kind text,p_id tex
   IF public.learn_prerequisite_allowed(b.subject_id,b.lesson_id,p_context)THEN BEGIN RETURN public.learn_resolve_access_pre_graph(p_kind,p_id,p_action,p_context||jsonb_build_object('bindingId',b.id));EXCEPTION WHEN insufficient_privilege THEN CONTINUE;END;END IF;
  END LOOP;RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';
 END $$;
+$definition$;
+ END IF;
+END $replay$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_task(p_subject text,p_task text,p_context jsonb)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE g public.learn_prerequisite_graphs;t jsonb;b text;BEGIN
  PERFORM public.learn_read_current_course(p_subject,p_context);SELECT g0.* INTO g FROM public.learn_prerequisite_graphs g0 JOIN public.learn_enrollments e ON e.offering_id=g0.offering_id WHERE e.id=p_context->>'enrollmentId' AND e.user_id=current_setting('learn.actor_id',true);
  SELECT x INTO t FROM jsonb_array_elements(g.graph->'tasks')x WHERE x->>'id'=p_task;
@@ -107,6 +132,9 @@ CREATE OR REPLACE FUNCTION public.learn_prerequisite_task(p_subject text,p_task 
  FOR b IN SELECT jsonb_array_elements_text(t->'requiredBlockIds')LOOP PERFORM public.learn_resolve_access('content',b,'read',p_context);END LOOP;
  RETURN jsonb_build_object('task',t,'graphFingerprint',g.fingerprint,'workflow','contract-only-F03-pending','requiredResult',CASE t->>'kind' WHEN'submission'THEN'submitted' WHEN'rule'THEN'passed' ELSE'mentor_confirmed'END);
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_result(p jsonb,p_kind text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE actor text:=current_setting('learn.actor_id',true);e public.learn_enrollments;g public.learn_prerequisite_graphs;t jsonb;existing public.learn_prerequisite_commands;h text:=public.learn_publish_hash(jsonb_build_array(p,p_kind));r jsonb;rid text;BEGIN
  PERFORM public.learn_assert_actor();SELECT * INTO e FROM public.learn_enrollments WHERE id=p->>'enrollmentId' AND mode='self_paced_online'AND active AND valid_from<=statement_timestamp()AND valid_until>statement_timestamp();IF NOT FOUND THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  -- Serialize producer commits against identity/enrollment/mentor mutations.
@@ -159,10 +187,17 @@ CREATE OR REPLACE FUNCTION public.learn_prerequisite_stop()RETURNS trigger LANGU
   UPDATE public.learn_package_jobs SET state='canceled',lease_until=NULL WHERE context->>'enrollmentId'IN(SELECT id FROM public.learn_enrollments WHERE offering_id=rowdata->>'offering_id')AND state IN('queued','running','succeeded');
  ELSE e:=rowdata->>'enrollment_id';UPDATE public.learn_jobs SET state='canceled',lease_until=NULL WHERE input#>>'{context,enrollmentId}'=e AND state IN('queued','running','succeeded');UPDATE public.learn_package_jobs SET state='canceled',lease_until=NULL WHERE context->>'enrollmentId'=e AND state IN('queued','running','succeeded');END IF;RETURN NULL;
 END $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_account_data()RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)<>'account'THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN(SELECT coalesce(jsonb_agg(jsonb_build_object('id',r.id,'enrollmentId',r.enrollment_id,'taskId',r.task_id,'kind',r.kind,'result',r.result,'graphFingerprint',r.graph_fingerprint,'evidenceId',r.evidence_id,'evidenceDigest',r.evidence_digest,'revoked',r.revoked,'createdAt',r.created_at)ORDER BY r.created_at),'[]')FROM public.learn_prerequisite_receipts r JOIN public.learn_enrollments e ON e.id=r.enrollment_id WHERE e.user_id=current_setting('learn.actor_id',true));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 CREATE OR REPLACE FUNCTION public.learn_prerequisite_erase()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE pseudonym text:='erased.'||public.learn_private_id(OLD.user_id);BEGIN
  -- Called after the existing purge has created its tombstone/pseudonym and
  -- anonymized enrollment ownership. Preserve referential integrity, not PII.

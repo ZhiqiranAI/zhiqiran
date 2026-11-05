@@ -10,17 +10,35 @@ END $$;
 CREATE OR REPLACE FUNCTION public.learn_goal_data(p_goal text)RETURNS jsonb LANGUAGE sql SECURITY DEFINER SET search_path=pg_catalog AS $$
  SELECT jsonb_build_object('id',g.id,'revision',g.revision,'enrollmentId',g.enrollment_id,'objective',g.objective,'profile',CASE WHEN p.goal_id IS NULL THEN NULL ELSE jsonb_build_object('objective',g.objective,'minutesPerWeek',p.minutes_per_week,'scenario',p.scenario,'audience',p.audience,'deliverable',p.deliverable,'criteria',p.criteria,'timeNotes',p.time_notes)END,'baselineCount',(SELECT count(*)FROM public.learn_goal_baselines b WHERE b.goal_id=g.id))FROM public.learn_goals g LEFT JOIN public.learn_goal_plans p ON p.goal_id=g.id WHERE g.id=p_goal
 $$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_goal_index(p_before text)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE actor text:=public.learn_goal_actor();ids text[];BEGIN
  IF p_before IS NOT NULL AND(length(p_before)>128 OR p_before!~'^[a-zA-Z0-9][a-zA-Z0-9._-]*$')THEN RAISE EXCEPTION'INVALID_CURSOR' USING ERRCODE='22023';END IF;
  SELECT array_agg(id ORDER BY id DESC)INTO ids FROM(SELECT id FROM public.learn_goals WHERE user_id=actor AND NOT deleted AND(p_before IS NULL OR id<p_before)ORDER BY id DESC LIMIT 51)s;
  RETURN jsonb_build_object('userId',actor,'goals',(SELECT coalesce(jsonb_agg(public.learn_goal_data(id)ORDER BY id DESC),'[]')FROM unnest(ids[1:50])id),'nextCursor',CASE WHEN cardinality(ids)>50 THEN ids[50]END,'courses',(SELECT coalesce(jsonb_agg(jsonb_build_object('enrollmentId',e.id,'subjectId',e.subject_id,'title',s.title)ORDER BY e.id),'[]')FROM(SELECT * FROM public.learn_enrollments WHERE user_id=actor AND active AND mode='self_paced_online'AND valid_from<=statement_timestamp()AND valid_until>statement_timestamp()ORDER BY id LIMIT 100)e JOIN public.learn_subjects s ON s.id=e.subject_id JOIN public.learn_current_courses c ON c.subject_id=e.subject_id));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_goal_detail(p_goal text,p_before bigint)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE actor text:=public.learn_goal_actor();page jsonb;cursor bigint;BEGIN
  IF NOT EXISTS(SELECT 1 FROM public.learn_goals WHERE id=p_goal AND user_id=actor AND NOT deleted)THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  IF p_before IS NOT NULL AND p_before<=0 THEN RAISE EXCEPTION'INVALID_CURSOR' USING ERRCODE='22023';END IF;
  SELECT coalesce(jsonb_agg(jsonb_build_object('id',b.id,'seq',b.seq,'goalRevision',b.goal_revision,'goalSnapshot',b.goal_snapshot,'prompt',b.prompt,'state',b.state,'work',b.work,'elapsedMinutes',b.elapsed_minutes,'allowedTools',b.allowed_tools,'usedTools',b.used_tools,'entryMethod',b.entry_method,'createdAt',b.created_at)ORDER BY b.seq DESC),'[]'),min(b.seq)INTO page,cursor FROM(SELECT * FROM public.learn_goal_baselines WHERE goal_id=p_goal AND(p_before IS NULL OR seq<p_before)ORDER BY seq DESC LIMIT 20)b;
  RETURN public.learn_goal_data(p_goal)||jsonb_build_object('baselines',page,'nextBefore',CASE WHEN EXISTS(SELECT 1 FROM public.learn_goal_baselines WHERE goal_id=p_goal AND seq<cursor)THEN cursor END);
 END $$;
+$definition$;
+ END IF;
+END $replay$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_goal_command(p jsonb)RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE actor text:=public.learn_goal_actor();a text:=p->>'action';g public.learn_goals;prior public.learn_goal_commands;h text:=public.learn_publish_hash(p);profile jsonb:=p->'profile';entry jsonb:=p->'entry';r jsonb;bid text;new_goal text;enrollment text;
 BEGIN
@@ -52,10 +70,20 @@ BEGIN
  END IF;
  INSERT INTO public.learn_goal_commands VALUES(actor,p->>'requestId',h,g.id,r);INSERT INTO public.learn_audit_events(actor_user_id,action,target_id)VALUES(actor,'goal.'||a,g.id);RETURN r;
 END $$;
+$definition$;
+ END IF;
+END $replay$;
+-- Preserve the later first-batch authorization facade on a compatibility replay.
+DO $replay$ BEGIN
+ IF to_regclass('public.learn_first_batch_offerings') IS NULL THEN
+  EXECUTE $definition$
 CREATE OR REPLACE FUNCTION public.learn_goal_export()RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$DECLARE actor text:=current_setting('learn.actor_id',true);BEGIN
  PERFORM public.learn_assert_actor();IF current_setting('learn.surface',true)IS DISTINCT FROM'account'OR NOT EXISTS(SELECT 1 FROM public.learn_accounts WHERE user_id=actor AND active)THEN RAISE EXCEPTION'ACCESS_DENIED' USING ERRCODE='42501';END IF;
  RETURN jsonb_build_object('plans',(SELECT coalesce(jsonb_agg(public.learn_goal_data(g.id)ORDER BY g.id),'[]')FROM public.learn_goals g WHERE g.user_id=actor AND NOT g.deleted),'baselines',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',b.id,'seq',b.seq,'goalId',b.goal_id,'goalRevision',b.goal_revision,'goalSnapshot',b.goal_snapshot,'prompt',b.prompt,'state',b.state,'work',b.work,'elapsedMinutes',b.elapsed_minutes,'allowedTools',b.allowed_tools,'usedTools',b.used_tools,'entryMethod',b.entry_method,'createdAt',b.created_at)ORDER BY b.seq),'[]')FROM public.learn_goal_baselines b JOIN public.learn_goals g ON g.id=b.goal_id WHERE g.user_id=actor AND NOT g.deleted));
 END $$;
+$definition$;
+ END IF;
+END $replay$;
 -- Soft deletion preserves the30-day restore window. Physical privacy purge
 -- clears original work/snapshots and commands, without blocking account erasure.
 CREATE OR REPLACE FUNCTION public.learn_goal_plan_purge()RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN
