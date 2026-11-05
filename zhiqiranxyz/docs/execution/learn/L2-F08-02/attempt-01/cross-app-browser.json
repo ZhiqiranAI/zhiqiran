@@ -1,0 +1,18 @@
+{
+  "result": "PASS_F0402_DOCUMENT_QA_WORKER",
+  "verificationId": "34a26afb-6b1f-41f9-b446-eb796efe2670",
+  "checks": [
+    "independent real UI uploads and downloads exact private UTF-8 bytes",
+    "shared run creation and nested history/detail reject foreign account and tool IDs",
+    "actual learn course link survives tool login and real signed loopback source revalidation",
+    "independent worker streams two synthetic responses, durable offsets and authorized snippets survive web restart",
+    "deletion revokes dependent access and reclaims private bytes across disk reopen"
+  ],
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "pageErrors": [],
+  "fixtureCalls": 2,
+  "artifactRouteChecks": 3,
+  "ownerExportRoute": "AUTH_REQUIRED"
+}
