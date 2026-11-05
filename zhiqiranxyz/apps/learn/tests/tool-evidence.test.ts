@@ -1,3 +1,6 @@
+import { createStudy } from "../src/server/study.server";
+import { manifestFor } from "./study-fixture";
+import { createRetestWorker } from "../src/server/retest-worker.server";
 import {
   applyIdentityEvent,
   operationsCommand,
@@ -164,6 +167,8 @@ beforeEach(async () => {
   tool = toolRuntime(configT, {
     authority: ownerTool,
     ports: store.ports,
+    runs: store.runs,
+    documentQa: store.documentQa,
     evidenceStore: async () => store,
     evidenceTransport: transport,
     resolveQaCourse: resolveCourse,
@@ -242,8 +247,12 @@ async function toolRun(
     idempotencyKey: randomUUID(),
     input,
   });
+  return finishFixtureRun(run.id, kind);
+}
+async function finishFixtureRun(id: string, kind: ArtifactRef["toolId"]) {
+  const isQa = kind === "document-qa";
   const lease = await store.execution.claim(
-    run.id,
+    id,
     "fixture-worker",
     cfg.engineBuild,
     isQa ? qa.adapterVersion : cfg.adapterVersion,
@@ -266,7 +275,7 @@ async function toolRun(
         }
       : { text: "保留行\n初版工具原文\n最后一行" },
   });
-  return "/api/runs/" + run.id + "/artifact?expectedToolId=" + kind;
+  return "/api/runs/" + id + "/artifact?expectedToolId=" + kind;
 }
 const attemptPath = (id: string) => "/api/personal/attempts/" + id;
 const mentorPath = (id: string) => "/api/mentor/reviews/" + id + "?evidence=1";
@@ -1125,3 +1134,236 @@ it("F0503-PENDING deletion defers tool purge until late provider end evidence re
     ).rows,
   ).toEqual([{ response: null, cost: 2 }]);
 });
+
+async function enableFirstBatch() {
+  await learnDb.pg.exec(`
+    INSERT INTO learn_people_admins VALUES('manager','study','2099-01-01',false);
+    UPDATE learn_subjects SET current_digest=(SELECT content_digest FROM learn_current_courses WHERE subject_id='study') WHERE id='study';
+    INSERT INTO learn_first_batch_offerings SELECT 'study.online',content_digest,'F0802 fixture only','2099-01-01'
+      FROM learn_current_courses WHERE subject_id='study';
+    INSERT INTO learn_first_batch_audience VALUES('study.online','u1','2099-01-01'),('study.online','u2','2099-01-01');
+    INSERT INTO learn_self_policies VALUES('study.online','manual_only',7,1);
+    UPDATE learn_runtime_boundary SET allow_local_controlled=false;
+  `);
+}
+
+const sourceBody = (enrollmentId: string) => ({
+  operation: "qa", idempotencyKey: randomUUID(),
+  input: { question: "原文依据是什么？", sources: [{
+    kind: "course", ref: encodeCourseSource({
+      subjectId: "study", blockId: "study.text.body", enrollmentId,
+    }),
+  }] },
+});
+const promptBody = () => ({ operation: "optimize", idempotencyKey: randomUUID(), input: { text: "合成指令" } });
+const runsPath = (kind: ArtifactRef["toolId"]) => "/api/tools/" + kind + "/runs";
+const feedbackPath = (id: string) => attemptPath(id) + "/feedback";
+
+async function submitOnHttp(id: string, user: string, text: string, retest = false) {
+  const draft = await value(await request("learn", attemptPath(id), user));
+  const saved = await value(await request("learn", attemptPath(id), user, {
+    action: "save", expectedRevision: draft.revision, requestId: randomUUID(), text, links: [],
+    assistance: { ...EMPTY_ASSISTANCE, elapsedMinutes: 12, toolsUsed: "无",
+      ...(retest ? { sourceKind: "independent_retest" } : {}) },
+  }));
+  await value(await request("learn", attemptPath(id), user, {
+    action: "submit", expectedRevision: saved.revision, requestId: randomUUID(), confirm: "SUBMIT_ORIGINAL_EVIDENCE",
+  }));
+}
+async function createCourseAttempt(user: string, enrollmentId: string, taskId: string) {
+  const input = { subjectId: "study", enrollmentId, taskId, goalId: user === "u1" ? "g1" : "g2" };
+  const context = await value(await request("learn", "/api/personal/attempt-context?" + new URLSearchParams(input), user));
+  return (await value(await request("learn", "/api/personal/attempts", user, {
+    ...input, action: "create", requestId: randomUUID(),
+    graphFingerprint: context.offlineFingerprint ?? context.graphFingerprint,
+  }))).attemptId as string;
+}
+
+it("L20802-JOURNEY exercises the first batch with two learners, two classes, two modes and both tool ledgers", async () => {
+  await learnDb.pg.exec(`
+    INSERT INTO learn_offerings VALUES('study.offline','study','offline_cohort');
+    INSERT INTO learn_classes(id,subject_id,offering_id,access_until) VALUES
+      ('batch-a','study','study.offline','2099-01-01'),('batch-b','study','study.offline','2099-01-01');
+    INSERT INTO learn_memberships(class_id,user_id,access_until) VALUES
+      ('batch-a','u1','2099-01-01'),('batch-b','u2','2099-01-01');
+    INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,class_id,valid_until) VALUES
+      ('batch-u1','u1','study','study.offline','offline_cohort','batch-a','2099-01-01'),
+      ('batch-u2','u2','study','study.offline','offline_cohort','batch-b','2099-01-01');
+    INSERT INTO learn_sessions(id,class_id,subject_id,offering_id,lesson_id,opened) VALUES
+      ('batch-session-a','batch-a','study','study.offline','study.text',false),
+      ('batch-session-b','batch-b','study','study.offline','study.text',false);
+    INSERT INTO learn_class_teachers VALUES('batch-a','teacher','2099-01-01',false),('batch-b','teacher','2099-01-01',false);
+    INSERT INTO learn_subject_grants(user_id,subject_id,surface,capability,expires_at)
+      VALUES('teacher','study','teacher','read','2099-01-01') ON CONFLICT DO NOTHING;
+    INSERT INTO learn_access_bindings(
+      id,subject_id,content_id,node_id,lesson_id,site_state,access_scope,offering_id,delivery_mode,
+      audience,purpose,release_mode,condition_digest,release_nonce
+    ) VALUES('batch.offline.read','study','study.text.body','study.text.node','study.text','published',
+      'learner_delivery','study.offline','offline_cohort','learner','read','inherit_lesson','condition','nonce');
+  `);
+  const study = createStudy(async () => learnDb.db, async () => seed.objects);
+  const map = (await study.admin(person("manager"), "study")).lessons.find((l) => l.lessonId === "study.text")!;
+  await study.save(person("manager"), "study", {
+    lessonId: map.lessonId, expectedRevision: map.revision, expectedLessonDigest: map.lessonDigest,
+    requestId: randomUUID(), manifest: manifestFor("text"),
+  });
+  const admin = await seed.pre.admin(person("manager"), "study");
+  await seed.pre.save(person("manager"), "study", {
+    requestId: randomUUID(), expectedRevision: admin.offerings[0].revision,
+    expectedSourceDigest: admin.sourceDigest, graph: admin.offerings[0].graph,
+  });
+  await enableFirstBatch();
+
+  const classPath = (id: string, user: string) =>
+    "/api/learner/classes/batch-" + id + "/sessions/batch-session-" + id + "?enrollmentId=batch-" + user;
+  for (const [user, other, cls] of [["u1","u2","a"], ["u2","u1","b"]]) {
+    const clsPath = "/api/teacher/classes/batch-" + cls + "/classroom";
+    const state = await value(await request("learn", clsPath, "teacher"));
+    expect((await request("learn", classPath(cls,user), user)).status).toBe(403);
+    await value(await request("learn", clsPath, "teacher", {
+      requestId: randomUUID(), expectedRevision: state.revision, expectedPolicy: state.policyFingerprint,
+      action: "open_initial", sessionId: "batch-session-" + cls,
+    }));
+    expect((await value(await request("learn", classPath(cls,user), user))).materials)
+      .toEqual(expect.arrayContaining([expect.objectContaining({ bindingId: "batch.offline.read" })]));
+    expect((await request("learn", classPath(cls,user), other)).status).toBe(403);
+    const self = encodeURIComponent(JSON.stringify({ kind: "self_paced", enrollmentId: "study-" + user }));
+    const prereq = "/api/learner/courses/study/prerequisites?context=" + self;
+    expect((await value(await request("learn", prereq, user))).tasks)
+      .toEqual(expect.arrayContaining([expect.objectContaining({ id: "study.submit", satisfied: false })]));
+    expect((await request("learn", prereq, other)).status).toBe(403);
+    const offline = await createCourseAttempt(user, "batch-" + user, "batch-session-" + cls);
+    await submitOnHttp(offline, user, "本班线下原始证据 " + cls);
+    expect(await value(await request("learn", attemptPath(offline), user))).toMatchObject({
+      mode: "offline_cohort", state: "submitted", decision: "submitted",
+    });
+    expect((await value(await request("learn", prereq, user))).tasks)
+      .toEqual(expect.arrayContaining([expect.objectContaining({ id: "study.submit", satisfied: false })]));
+  }
+
+  const otherOnline = await createCourseAttempt("u2", "study-u2", "study.submit");
+  await submitOnHttp(otherOnline, "u2", "第二位学员独立的无班提交");
+  expect(await value(await request("learn", attemptPath(otherOnline), "u2"))).toMatchObject({
+    mode: "self_paced_online", state: "submitted", decision: "submitted",
+  });
+  expect((await request("learn", attemptPath(otherOnline), "u1")).status).toBe(403);
+
+  const prompt = await value(await request("tool", runsPath("prompt-optimizer"), "u1", promptBody()));
+  const blockedWhileQueued = await request("tool", runsPath("document-qa"), "u1", sourceBody("study-u1"));
+  expect((await blockedWhileQueued.json()).error.code).toBe("CATEGORY_CONCURRENCY");
+  const first = await value(await request("tool", await finishFixtureRun(prompt.id, "prompt-optimizer")));
+  const edited = await value(await request("tool", "/api/runs/" + prompt.id + "/artifact?expectedToolId=prompt-optimizer",
+    "u1", { original: first.ref, version: randomUUID(), content: "人工修订后的自学成果" }));
+  await toolDb.exec("UPDATE xyz_ai_policies SET tool_success=1");
+  expect((await (await request("tool", runsPath("document-qa"), "u1", sourceBody("study-u1"))).json()).error.code)
+    .toBe("SUCCESS_QUOTA");
+  expect((await request("tool", runsPath("document-qa"), "u2", sourceBody("study-u1"))).status).toBe(403);
+  const independent = await value(await request("tool", runsPath("document-qa"), "u2", {
+    operation: "qa", idempotencyKey: randomUUID(), input: { question: "依据？", sources: [{ kind: "text", text: "本人资料" }] },
+  }));
+  await finishFixtureRun(independent.id, "document-qa");
+  await toolDb.exec("UPDATE xyz_ai_policies SET tool_success=10");
+  const courseQa = await value(await request("tool", runsPath("document-qa"), "u1", sourceBody("study-u1")));
+  const qaPath = await finishFixtureRun(courseQa.id, "document-qa");
+  expect((await request("tool", qaPath, "u1")).status).toBe(200);
+
+  const now = new Date();
+  const clockAt = (at: Date) => learnDb.pg.query(
+    "INSERT INTO learn_review_clock VALUES(true,$1) ON CONFLICT(id) DO UPDATE SET fixture_now=excluded.fixture_now",
+    [at.toISOString()],
+  );
+  await clockAt(new Date(now.getTime() - 60_000));
+  const id = await createCourseAttempt("u1", "study-u1", "study.mentor");
+  await value(await confirm(id, "first", first.ref));
+  await value(await confirm(id, "revision", edited.ref));
+  await submitOnHttp(id, "u1", "核对自学原始成果与修订条件");
+  expect((await request("learn", mentorPath(id), "u2")).status).toBe(403);
+  expect((await value(await request("learn", mentorPath(id), "teacher"))).items.slice(0,2))
+    .toMatchObject([{ state: "available", artifact: { ref: first.ref } },{ state: "available", artifact: { ref: edited.ref } }]);
+  await value(await request("learn", "/api/mentor/reviews/" + id, "teacher", await seed.decision(id)));
+  const feedback = await value(await request("learn", feedbackPath(id)));
+  expect(feedback).toMatchObject({ currentResult: "mentor_confirmed" });
+  await value(await request("learn", feedbackPath(id), "u1", {
+    confirm: "CONFIRM_FIRST_RETEST", reviewId: feedback.headId, reviewRevision: feedback.revision,
+  }));
+  const { retestSchedule: plan } = await value(await request("learn", feedbackPath(id)));
+  const due = new Date(now.getTime() - 1000).toISOString().replace(/\.\d+Z$/, "Z");
+  const schedule = await value(await request("learn", feedbackPath(id), "u1", {
+    confirm: "UPDATE_FIRST_RETEST", action: "schedule", planId: plan.planId, expectedRevision: plan.revision,
+    reviewId: plan.reviewId, reviewRevision: plan.reviewRevision, dueAt: due, timezone: "UTC",
+    variant: "核对另一份合成记录", assistance: "independent",
+  }));
+  await clockAt(now);
+  const worker = createRetestWorker(async () => learnDb.db);
+  const claim = await worker.claim();
+  expect(claim).toMatchObject({ planId: plan.planId });
+  expect(await worker.deliver(claim!)).toBe(true);
+  expect(await worker.deliver(claim!)).toBe(false);
+  const retest = await createCourseAttempt("u1", "study-u1", "study.mentor");
+  await submitOnHttp(retest, "u1", "另一份独立复测的原始记录", true);
+  await value(await request("learn", feedbackPath(id), "u1", {
+    confirm: "RECORD_PRACTICE_EVIDENCE", kind: "retest", targetAttemptId: retest, planRevision: schedule.revision,
+  }));
+  expect((await value(await request("learn", attemptPath(id) + "?evidence=1"))).practice)
+    .toMatchObject([{ kind: "retest", attemptId: retest, state: "available" }]);
+  expect((await readExport(await request("learn", exportPath(id)))).files.has("tool-first.json")).toBe(true);
+  expect((await request("learn", exportPath(id), "u2")).status).toBe(403);
+}, 20000);
+
+it("L20802-RECOVERY reopens persisted apps without resurrecting admission, old QA references or mentor delegation", async () => {
+  await enableFirstBatch();
+  const qaPath = await toolRun("document-qa", true);
+  const old: Artifact = await value(await request("tool", qaPath));
+  const id = await seed.start();
+  await value(await confirm(id, "first", old.ref));
+  await seed.submit(id);
+  expect((await request("learn", mentorPath(id), "teacher")).status).toBe(200);
+
+  // Removing and re-adding an audience row previously re-exposed old QA generations.
+  await learnDb.pg.exec("DELETE FROM learn_first_batch_audience WHERE offering_id='study.online' AND user_id='u1'");
+  expect((await request("tool", qaPath)).ok).toBe(false);
+  await learnDb.pg.exec("INSERT INTO learn_first_batch_audience VALUES('study.online','u1','2099-01-01')");
+  expect((await request("tool", qaPath)).ok).toBe(false);
+  expect((await request("learn", mentorPath(id), "teacher")).status).toBe(403);
+  expect((await request("tool", qaPath, "u2")).status).toBe(404);
+
+  const enrolled = (await learnDb.pg.query<{ self_revision: number }>(
+    "SELECT self_revision FROM learn_enrollments WHERE id='study-u1'",
+  )).rows[0];
+  await value(await request("learn", "/api/manage/enrollments", "manager", {
+    action: "grant", requestId: randomUUID(), offeringId: "study.online", userId: "u1",
+    expectedRevision: Number(enrolled.self_revision), validFrom: "2020-01-01T00:00:00Z", validUntil: "2098-01-01T00:00:00Z",
+  }));
+  expect((await request("learn", mentorPath(id), "teacher")).status).toBe(403);
+  expect((await request("tool", qaPath)).ok).toBe(false);
+  const newQaPath = await toolRun("document-qa", true);
+  expect((await request("tool", newQaPath)).status).toBe(200);
+
+  await operationsCommand(learnDb.db, person(), "account", {
+    action: "delete_goal", id: "g1", revision: 1, confirm: "DELETE_AFTER_30_DAYS",
+  });
+  expect((await request("learn", exportPath(id))).status).toBe(403);
+  const deletion = (await learnDb.pg.query<{ id: string }>(
+    "SELECT id FROM learn_privacy_deletions WHERE target_id='g1'",
+  )).rows[0];
+  await operationsCommand(learnDb.db, person(), "account", { action: "restore", id: deletion.id });
+  expect((await value(await request("learn", attemptPath(id)))).text).toContain("本人核对完成");
+
+  await learnDb.pg.exec("SELECT public.learn_recovery_lock()");
+  await Promise.all([learnDb.pg.close(), toolDb.close()]);
+  learnDb = await fixture(join(folder,"learn"), false);
+  toolDb = new PGlite(join(folder,"tool"));
+  await toolDb.waitReady;
+  await learnDb.pg.exec("UPDATE learn_recovery_boundary SET quarantined=false WHERE id");
+  expect((await learnDb.pg.query("SELECT offering_id FROM learn_first_batch_offerings")).rows).toEqual([]);
+  expect((await request("learn", mentorPath(id), "teacher")).status).toBe(403);
+  expect((await request("tool", qaPath)).ok).toBe(false);
+  expect((await request("tool", newQaPath)).ok).toBe(false);
+  for (const user of ["u1","u2"]) {
+    for (const path of ["/api/learner/courses/adp-fde", "/api/learner/assessments",
+      "/api/learner/courses/adp-fde/prerequisites?practice=1&mock=1&paper=m1"]) {
+      expect((await request("learn", path, user)).status).toBe(403);
+    }
+  }
+  expect((await request("learn", "/api/manage/courses/adp-fde/prerequisites?questionBank=1", "manager")).status).toBe(403);
+}, 20000);

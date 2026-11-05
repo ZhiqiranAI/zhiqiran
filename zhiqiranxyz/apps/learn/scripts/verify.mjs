@@ -48,7 +48,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isFirstBatch = task === "L2-F08-01";
+  const isFirstBatchEndToEnd = task === "L2-F08-02";
+  const isFirstBatch = task === "L2-F08-01" || isFirstBatchEndToEnd;
   const isQuestionCorrection = task === "L2-F15-02";
   const isRemediationPackage = task === "L2-F15";
   const isCertificationOperations = task === "L2-F15-03" || isRemediationPackage;
@@ -695,11 +696,22 @@ try {
     }
     if (isFirstBatch) {
       receipt.packageComplete = false;
-      receipt.nextTask = "L2-F08-02";
+      receipt.nextTask = isFirstBatchEndToEnd ? "L2-F08-03" : "L2-F08-02";
       const scope = path.resolve(app, "../../docs/release/first-batch.md");
       const committedScope = execFileSync("git", ["show", sha + ":zhiqiranxyz/docs/release/first-batch.md"]);
       receipt.releaseScopeDigest = digest(readFileSync(scope));
       if (receipt.releaseScopeDigest !== digest(committedScope)) throw Error("FIRST_BATCH_SCOPE_NOT_COMMITTED");
+      if (isFirstBatchEndToEnd) {
+        const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F08-01/attempt-01/receipt.json"));
+        const prior = JSON.parse(bytes);
+        const sha256 = digest(bytes);
+        if (sha256 !== "367759a1e9c7983d5c48f8fccf2c1fded647e5683335287bb32a2e6b6f03844c" ||
+            prior.task !== "L2-F08-01" || prior.result !== "PASS_F_CONTROLLED" || !prior.sourceBound ||
+            prior.releaseScopeDigest !== receipt.releaseScopeDigest || prior.packageComplete !== false ||
+            spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
+          throw Error("FIRST_BATCH_PREDECESSOR_NOT_ACCEPTED");
+        receipt.predecessor = { task: prior.task, sha: prior.sha, sha256 };
+      }
     }
     if (isRemediation) {
       receipt.predecessors = remediationPredecessors;
@@ -932,6 +944,24 @@ try {
         }
         run("tool-build", toolRunner, ["build"]);
         run("tool-http", toolRunner, ["test:smoke"]);
+        if (isFirstBatchEndToEnd) {
+          for (const [label, command, folder, result] of [
+            ["cross-app-browser", "test:document-qa-execution", "document-qa-execution", "PASS_F0402_DOCUMENT_QA_WORKER"],
+            ["prompt-comparison-process", "test:comparison-process", "comparison-process", "PASS_F1102_BUSINESS_PROCESS_RESTART"],
+          ]) {
+            run(label, toolRunner, [command]);
+            const location = JSON.parse(readFileSync(path.resolve(app, "../tool/.artifacts", folder + "-latest.json"), "utf8"));
+            const proof = JSON.parse(readFileSync(location.receipt, "utf8"));
+            if (proof.result !== result || proof.verificationId !== receipt.verificationId ||
+                proof.realCloudCalls !== 0 || proof.externalRequests || proof.realModelCalls || proof.modelCalls ||
+                proof.pageErrors?.length || (label === "cross-app-browser"
+                  ? proof.fixtureCalls !== 2 || proof.checks.length !== 5
+                  : proof.actualLoopbackModelRequests !== 3 || proof.phases.length !== 3 ||
+                    proof.phases.filter((phase) => phase.signal === "SIGKILL").length !== 1))
+              throw Error("MISSING_CURRENT_FIRST_BATCH_PROOF:" + label);
+            writeFileSync(path.join(output, label + ".json"), JSON.stringify(proof, null, 2) + "\n");
+          }
+        }
       }
 
       if (
