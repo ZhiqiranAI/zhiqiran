@@ -27,7 +27,7 @@ export {
 
 export { workshopConfiguration } from "./workshop.server";
 
-export { assertQaConfiguration, createDocumentQaWorker } from "./document-qa-worker.server";
+export { assertQaConfiguration, createDocumentQaWorker, documentQaBuild } from "./document-qa-worker.server";
 export { createCourseQaResolver } from "./qa-course.server";
 export { documentQaExecution } from "../../../../packages/tool-contracts/src/document-qa";
 

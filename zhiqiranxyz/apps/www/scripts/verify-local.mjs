@@ -29,6 +29,7 @@ Object.assign(env, {
   NODE_OPTIONS: `--import=${guard}`,
 });
 mkdirSync(".artifacts/f0301", { recursive: true });
+const reportFile = process.argv[2] ?? ".artifacts/f0301/vitest.json";
 const commands = [
   ["@tanstack/router-cli/package.json", "bin/tsr.cjs", "generate"],
   ["typescript/package.json", "bin/tsc", "--noEmit", "-p", "tsconfig.json"],
@@ -39,7 +40,7 @@ const commands = [
     "--config",
     "vitest.config.ts",
     "--reporter=json",
-    "--outputFile=.artifacts/f0301/vitest.json",
+    "--outputFile=" + reportFile,
   ],
   ["vite/package.json", "bin/vite.js", "build"],
 ];
@@ -52,7 +53,7 @@ for (const [pkg, rel, ...args] of commands) {
   if (result.error || result.status !== 0)
     throw new Error("WWW_COMMAND_FAILED:" + rel);
 }
-const report = JSON.parse(readFileSync(".artifacts/f0301/vitest.json", "utf8"));
+const report = JSON.parse(readFileSync(reportFile, "utf8"));
 if (
   !report.success ||
   !report.numTotalTests ||

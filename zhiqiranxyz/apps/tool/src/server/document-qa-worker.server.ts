@@ -34,7 +34,7 @@ type CourseReader = (
   source: CourseSource,
   execution: true,
 ) => Promise<{ size: number; sha256: string; text?: unknown; generation?: string }>;
-const qaBuild = "qa-extract-v1";
+export const documentQaBuild = "qa-extract-v1";
 export type QaConfiguration = ToolConfig & { model: ModelSnapshot };
 const active = (r: RequestRow) =>
   ["queued", "running", "dispatching"].includes(r.state);
@@ -50,8 +50,8 @@ export function assertQaConfiguration(config: QaConfiguration) {
     config.messageAssemblyVersion !== documentQaExecution ||
     config.schemaVersion !== "document-qa-result-v1" ||
     config.safeIdempotency ||
-    config.engineBuild !== qaBuild ||
-    config.templateVersion !== qaBuild ||
+    config.engineBuild !== documentQaBuild ||
+    config.templateVersion !== documentQaBuild ||
     !validId(config.upstreamCommit) ||
     !validId(config.provider) ||
     !validId(config.priceVersion) ||

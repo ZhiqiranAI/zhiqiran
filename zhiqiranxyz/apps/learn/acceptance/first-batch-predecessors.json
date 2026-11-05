@@ -1,0 +1,79 @@
+[
+  {
+    "task": "L2-F01",
+    "package": "L2-F01",
+    "application": "learn",
+    "file": "docs/execution/learn/L2-F01-03/attempt-01/full-f01/receipt.json",
+    "sha256": "9344e76450187df89ecc9e5904b7e171f23cfc0b717734f1e28c9119e8e7e92c"
+  },
+  {
+    "task": "L2-F02",
+    "package": "L2-F02",
+    "application": "learn",
+    "file": "docs/execution/learn/L2-F02-03/attempt-01/full-f02/receipt.json",
+    "sha256": "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287"
+  },
+  {
+    "task": "L2-F03",
+    "package": "L2-F03",
+    "application": "learn",
+    "file": "docs/execution/learn/L2-F03-03/attempt-01/receipt.json",
+    "sha256": "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"
+  },
+  {
+    "task": "L2-F04-03",
+    "package": "L2-F04",
+    "application": "tool",
+    "file": "docs/execution/tool/L2-F04-03/attempt-01/receipt.json",
+    "sha256": "62a90e6a1de6349609ae3b1dbd67366b2080e4a526a8df852778e12d6febb7cb"
+  },
+  {
+    "task": "L2-F05-03",
+    "package": "L2-F05",
+    "application": "tool",
+    "file": "docs/execution/tool/L2-F05-03/attempt-01/receipt.json",
+    "sha256": "9f23d46327da2c9e33a151b1b4addd9552fd4bad228f7069987d4a4a6b6152a2"
+  },
+  {
+    "task": "L2-F06",
+    "package": "L2-F06",
+    "application": "learn",
+    "file": "docs/execution/learn/L2-F06-03/attempt-01/receipt.json",
+    "sha256": "6caed59f7ab65005de3d292b92ca5fcec7163bf84cbf13f09d48186ff0ce350a"
+  },
+  {
+    "task": "L2-F08-01",
+    "package": "L2-F08",
+    "application": "learn",
+    "file": "docs/execution/learn/L2-F08-01/attempt-01/receipt.json",
+    "sha256": "367759a1e9c7983d5c48f8fccf2c1fded647e5683335287bb32a2e6b6f03844c"
+  },
+  {
+    "task": "L2-F08-02",
+    "package": "L2-F08",
+    "application": "learn",
+    "file": "docs/execution/learn/L2-F08-02/attempt-01/receipt.json",
+    "sha256": "8e164294e0da08ee8f224564173b94dc8eabecbc59a729ec3b0c3e773bed8d39"
+  },
+  {
+    "task": "L2-F09",
+    "package": "L2-F09",
+    "application": "tool",
+    "file": "docs/execution/tool/L2-F09-03/attempt-01/receipt.json",
+    "sha256": "d0fd0da37203afba696618c01ae79cb1e771bd3e17809301efcb0bdd70ca0687"
+  },
+  {
+    "task": "L2-F10",
+    "package": "L2-F10",
+    "application": "tool",
+    "file": "docs/execution/tool/L2-F10-03/attempt-01/receipt.json",
+    "sha256": "895baffe00813ba3899036aa6bd596e1921ac602d70ac67f22719d4e90b41c40"
+  },
+  {
+    "task": "L2-F11",
+    "package": "L2-F11",
+    "application": "tool",
+    "file": "docs/execution/tool/L2-F11-03/attempt-01/receipt.json",
+    "sha256": "fcb93a621197142c5f0890d0842b20c4437cfac918bf81095ef463f04fc18c6f"
+  }
+]

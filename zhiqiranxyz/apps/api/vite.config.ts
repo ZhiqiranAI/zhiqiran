@@ -7,14 +7,15 @@ import { nitro } from "nitro/vite";
 import { applyXyzServerEnv } from "../../scripts/server-env";
 
 export default defineConfig(({ mode }) => {
-  const serverEnv = loadEnv(
+  const fixture = process.env.XYZ_ADAPTER_MODE === "fixture";
+  const serverEnv = fixture ? {} : loadEnv(
     mode,
     fileURLToPath(new URL("../../", import.meta.url)),
     "",
   );
   applyXyzServerEnv(serverEnv);
   return {
-    envDir: "../..",
+    envDir: fixture ? false : "../..",
     server: {
       fs: {
         allow: [fileURLToPath(new URL("../../..", import.meta.url))],

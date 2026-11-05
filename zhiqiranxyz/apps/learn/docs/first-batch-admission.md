@@ -18,3 +18,15 @@ LEARN_ADAPTER_MODE=fixture TOOL_ADAPTER_MODE=fixture node apps/learn/scripts/ver
 ```
 
 第二条命令在同一候选绑定首批准入回执和发布范围。业务测试用两个账号、两个班、两种模式共享一组持久化夹具，通过 Learn 与 Tool 的服务端入口验证成果、反馈、复测、共享额度和撤权恢复。回环浏览器覆盖课程资料问答，独立工具进程验证提示词 A/B 中断后恢复。ADP 保持关闭，并回归旧作答与 Worker。真实环境的 SQL 前向应用、兼容回退及内容与受众登记由 I/P 验收。
+
+## L2-F08 整包冻结
+
+```sh
+LEARN_ADAPTER_MODE=fixture TOOL_ADAPTER_MODE=fixture node apps/learn/scripts/verify.mjs F --task L2-F08
+```
+
+`--task L2-F08-03` 也运行同一套验收。入口要求受控模式，候选从当前提交读取。忽略本机生成的路由文件，运行期间检查受影响源码、锁文件、配置和 SQL 是否变化。所有报告通过且适用断言齐全后才写出候选和整包通过回执。
+
+- `candidate.json` 固定四应用本机构建字节、Learn/Tool Worker、两个已注册提示词核心及生产默认项、工作坊模板版本与问答装配版本、兼容 SQL、试用清单和受控证据摘要。候选 B 仅用于受控兼容演练。实际提供方、价格、镜像和目标配置由 I 固定。
+- `candidate-inputs.json` 固定代码和配置等输入，包含只读共享依赖。 `assertions.json` 逐条记录本次运行测试以及首批十包历史选择器在本次结果中的对应项。历史回执保留原候选。
+- `handoff.json` 登记 I/P 及正式准入未验事项。I 确认实际前期基线后再制定前向 SQL，兼容回退期间保留 SQL044/045，避免旧课程或权限重新可见。正式内容、受众和许可待核验，ADP FDE 保持关闭。

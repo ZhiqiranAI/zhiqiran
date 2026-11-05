@@ -16,6 +16,7 @@ import {
   validateTestReport,
   digest,
 } from "./stage-policy.mjs";
+import { firstBatchInputs, firstBatchPredecessors, freezeFirstBatch } from "./first-batch-freeze.mjs";
 import { validateProduction } from "./production-policy.mjs";
 import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
@@ -48,7 +49,8 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
-  const isFirstBatchEndToEnd = task === "L2-F08-02";
+  const isFirstBatchClosure = ["L2-F08-03", "L2-F08"].includes(task);
+  const isFirstBatchEndToEnd = task === "L2-F08-02" || isFirstBatchClosure;
   const isFirstBatch = task === "L2-F08-01" || isFirstBatchEndToEnd;
   const isQuestionCorrection = task === "L2-F15-02";
   const isRemediationPackage = task === "L2-F15";
@@ -124,6 +126,10 @@ try {
   )
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
   const suite = selectSuite(stage, task);
+  const closureInputs = isFirstBatchClosure ? firstBatchInputs(sha) : undefined;
+  let closurePredecessors;
+  const closureProofs = {};
+
   const retestPredecessors = isRetestTask
     ? [
         ["L2-F03", "learn/L2-F03-03", "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128"],
@@ -696,12 +702,15 @@ try {
     }
     if (isFirstBatch) {
       receipt.packageComplete = false;
-      receipt.nextTask = isFirstBatchEndToEnd ? "L2-F08-03" : "L2-F08-02";
+      receipt.nextTask = isFirstBatchClosure ? "L2-G-F" : isFirstBatchEndToEnd ? "L2-F08-03" : "L2-F08-02";
       const scope = path.resolve(app, "../../docs/release/first-batch.md");
       const committedScope = execFileSync("git", ["show", sha + ":zhiqiranxyz/docs/release/first-batch.md"]);
       receipt.releaseScopeDigest = digest(readFileSync(scope));
       if (receipt.releaseScopeDigest !== digest(committedScope)) throw Error("FIRST_BATCH_SCOPE_NOT_COMMITTED");
-      if (isFirstBatchEndToEnd) {
+      if (isFirstBatchClosure) {
+        closurePredecessors = firstBatchPredecessors(sha, receipt.releaseScopeDigest);
+        receipt.predecessors = closurePredecessors.map(({ row, sha }) => ({ ...row, sha }));
+      } else if (isFirstBatchEndToEnd) {
         const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F08-01/attempt-01/receipt.json"));
         const prior = JSON.parse(bytes);
         const sha256 = digest(bytes);
@@ -929,7 +938,12 @@ try {
       }
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
-      if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
+      if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs",
+        isFirstBatchClosure ? [path.join(output, "www-vitest.json")] : []);
+      if (isFirstBatchClosure) {
+        for (const label of ["api", "shared"])
+          run(label, "scripts/first-batch-local.mjs", [label, path.join(output, label + "-vitest.json")]);
+      }
       if (isFirstBatch) {
         const toolRunner = "../tool/scripts/run.mjs";
         run("tool-check", toolRunner, ["check"]);
@@ -959,8 +973,33 @@ try {
                   : proof.actualLoopbackModelRequests !== 3 || proof.phases.length !== 3 ||
                     proof.phases.filter((phase) => phase.signal === "SIGKILL").length !== 1))
               throw Error("MISSING_CURRENT_FIRST_BATCH_PROOF:" + label);
-            writeFileSync(path.join(output, label + ".json"), JSON.stringify(proof, null, 2) + "\n");
+            const bytes = JSON.stringify(proof, null, 2) + "\n";
+            writeFileSync(path.join(output, label + ".json"), bytes);
+            closureProofs[label] = { result, sha256: digest(bytes) };
+
           }
+        }
+        if (isFirstBatchClosure) {
+          for (const [label, command, file, result, calls] of [
+            ["upgrade-process", "test:upgrade", "f1003-process/latest.json", "PASS_F1003_PERSISTENT_UPGRADE_ROLLBACK", 7],
+            ["workshop-browser", "test:workshop", "workshop-latest.json", "PASS_F1101_BROWSER_WORKSHOP", 5],
+            ["comparison-browser", "test:comparison-browser", "comparison-browser-latest.json", "PASS_F1102_COMPARISON_BROWSER", 9],
+            ["assets-process", "test:assets-process", "assets-process-latest.json", "PASS_F1103_ASSET_UPGRADE_RESTART_ROLLBACK", 8],
+            ["assets-browser", "test:assets-browser", "assets-browser-latest.json", "PASS_F1103_ASSET_HISTORY_BROWSER", 2],
+            ["quality-dataset", "test:quality", "quality-check.json", "PASS_F1103_QUALITY_DATASET_STRUCTURE_ONLY", 0],
+          ]) {
+            run(label, toolRunner, [command]);
+            const location = JSON.parse(readFileSync(path.resolve(app, "../tool/.artifacts", file)));
+            const proof = location.receipt ? JSON.parse(readFileSync(location.receipt)) : location;
+            if (proof.result !== result || proof.verificationId !== receipt.verificationId || proof.realCloudCalls !== 0 ||
+                proof.realModelCalls || proof.modelCalls || proof.externalRequests || proof.pageErrors?.length ||
+                proof.coreInClient || (proof.actualLoopbackModelRequests ?? 0) !== calls)
+              throw Error("MISSING_CURRENT_FIRST_BATCH_PROOF:" + label);
+            const bytes = JSON.stringify(proof, null, 2) + "\n";
+            writeFileSync(path.join(output, label + ".json"), bytes);
+            closureProofs[label] = { result, sha256: digest(bytes) };
+          }
+          run("profiles", "scripts/first-batch-local.mjs", ["profiles", path.join(output, "profiles.json")]);
         }
       }
 
@@ -1245,6 +1284,10 @@ try {
       if (sourceDigest() !== receipt.sourceDigest)
         throw new Error("SOURCE_CHANGED_DURING_RUN");
       if (task === "L1-F08") receipt.closureEvidence = captureEvidence(output);
+      if (isFirstBatchClosure) {
+        receipt.candidate = freezeFirstBatch(output, receipt, closureInputs, closurePredecessors, closureProofs);
+        receipt.packageComplete = true;
+      }
       receipt.result = "PASS_F_CONTROLLED";
       receipt.realCloudCalls = 0;
       receipt.gateResult = "NOT_RUN";
