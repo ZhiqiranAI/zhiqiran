@@ -16,7 +16,7 @@ import {
   validateTestReport,
   digest,
 } from "./stage-policy.mjs";
-import { firstBatchInputs, firstBatchPredecessors, freezeFirstBatch } from "./first-batch-freeze.mjs";
+import { firstBatchInputs, firstBatchPredecessors, firstBatchRepair, freezeFirstBatch } from "./first-batch-freeze.mjs";
 import { validateProduction } from "./production-policy.mjs";
 import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
@@ -721,6 +721,7 @@ try {
       } else if (isFirstBatchClosure) {
         closurePredecessors = firstBatchPredecessors(sha, receipt.releaseScopeDigest);
         receipt.predecessors = closurePredecessors.map(({ row, sha }) => ({ ...row, sha }));
+        receipt.repair = firstBatchRepair(sha, receipt.releaseScopeDigest);
       } else if (isFirstBatchEndToEnd) {
         const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F08-01/attempt-01/receipt.json"));
         const prior = JSON.parse(bytes);

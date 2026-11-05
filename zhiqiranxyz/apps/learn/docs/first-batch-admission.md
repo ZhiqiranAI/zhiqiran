@@ -31,4 +31,5 @@ LEARN_ADAPTER_MODE=fixture TOOL_ADAPTER_MODE=fixture node apps/learn/scripts/ver
 
 - `candidate.json` 固定四应用本机构建字节、Learn/Tool Worker、两个已注册提示词核心及生产默认项、工作坊模板版本与问答装配版本、兼容 SQL、试用清单和受控证据摘要。候选 B 仅用于受控兼容演练。实际提供方、价格、镜像和目标配置由 I 固定。
 - `candidate-inputs.json` 固定代码和配置等输入，包含只读共享依赖。 `assertions.json` 逐条记录本次运行测试以及首批十包历史选择器在本次结果中的对应项。历史回执保留原候选。
+- 重冻时，`candidate.json` 的 `repair` 绑定 `L2-GF-001` 的原失败 Gate、修复回执与本轮两项同候选断言。新候选的 Gate 待独立复审。
 - `handoff.json` 登记 I/P 及正式准入未验事项。I 确认实际前期基线后再制定前向 SQL，兼容回退期间保留 SQL044–046，避免旧课程或权限重新可见。正式内容、受众和许可待核验，ADP FDE 保持关闭。

@@ -54,11 +54,49 @@ export function firstBatchPredecessors(sha, releaseScopeDigest) {
   });
 }
 
+export function firstBatchRepair(sha, releaseScopeDigest) {
+  const finding = "L2-GF-001";
+  const gateFile = "docs/execution/learn/L2-G-F/attempt-01/gate.json";
+  const receiptFile = "docs/execution/learn/L2-F08-01/attempt-02/receipt.json";
+  const gateBytes = read("zhiqiranxyz/" + gateFile);
+  const receiptBytes = read("zhiqiranxyz/" + receiptFile);
+  const gate = JSON.parse(gateBytes);
+  const receipt = JSON.parse(receiptBytes);
+  const gateSha256 = digest(gateBytes);
+  const receiptSha256 = digest(receiptBytes);
+  const assertions = ["L20801-GOAL-FENCE", "L20801-HISTORICAL-GOAL"];
+  if (gateSha256 !== "d9b37e8f1999e67c253b1c6289feb99d42334e04ecb09825f2b27a828142ebf3" ||
+      receiptSha256 !== "050942c34867cbd44a9b9fcac67ccc874a32dda0a49848a2ee5981bf074c8129" ||
+      gate.id !== "L2-G-F" || gate.result !== "FAIL" || gate.admission !== "BLOCKED" ||
+      !gate.openBlockingFindings.includes(finding) ||
+      receipt.task !== "L2-F08-01" || receipt.result !== "PASS_F_CONTROLLED" || !receipt.sourceBound ||
+      receipt.packageComplete !== false || receipt.nextTask !== "L2-F08-03" ||
+      receipt.releaseScopeDigest !== releaseScopeDigest ||
+      receipt.repair.finding !== finding || receipt.repair.rejectedCandidate !== gate.sha ||
+      receipt.repair.gateSha256 !== gateSha256 ||
+      !assertions.every((id) => receipt.assertions.includes(id)))
+    throw Error("FIRST_BATCH_REPAIR_NOT_ACCEPTED:" + finding);
+  git("merge-base", "--is-ancestor", gate.sha, receipt.sha);
+  git("merge-base", "--is-ancestor", receipt.sha, sha);
+  const migration = "zhiqiranxyz/apps/learn/db/initialization/046-first-batch-attempt-provenance.sql";
+  const migrationSha256 = digest(read(migration));
+  const committedMigration = (revision) =>
+    digest(execFileSync("git", ["show", revision + ":" + migration], { cwd: root }));
+  if (migrationSha256 !== committedMigration(receipt.sha) || migrationSha256 !== committedMigration(sha))
+    throw Error("FIRST_BATCH_REPAIR_MIGRATION_CHANGED");
+  return {
+    finding, assertions,
+    rejectedGate: { file: gateFile, sha: gate.sha, sha256: gateSha256, result: gate.result, admission: gate.admission },
+    repairReceipt: { file: receiptFile, sha: receipt.sha, sha256: receiptSha256, verificationId: receipt.verificationId },
+    migration: { file: migration, sha256: migrationSha256 },
+  };
+}
+
 const reports = {
   learn: "vitest.json", tool: "tool-vitest.json", www: "www-vitest.json",
   api: "api-vitest.json", shared: "shared-vitest.json",
 };
-function collectAssertions(output, inputs, predecessors) {
+function collectAssertions(output, inputs, predecessors, repair) {
   const appResults = Object.fromEntries(Object.entries(reports).map(([app, file]) => {
     const base = "zhiqiranxyz/" + (app === "shared" ? "" : "apps/" + app + "/");
     const expected = inputs.filter(({ file }) =>
@@ -81,8 +119,20 @@ function collectAssertions(output, inputs, predecessors) {
       return { app, title, tests: matches.map((test) => test.name) };
     }),
   }));
-  write(output, "assertions.json", { coverage, applications: appResults });
-  return Object.fromEntries(Object.entries(appResults).map(([app, tests]) => [app, tests.length]));
+  const repairCoverage = {
+    ...repair,
+    current: repair.assertions.map((id) => {
+      const matches = appResults.learn.filter((test) => test.title.startsWith(id + " "));
+      if (matches.length !== 1 || matches[0].status !== "passed")
+        throw Error("FIRST_BATCH_MISSING_REPAIR_ASSERTION:" + id);
+      return { id, ...matches[0] };
+    }),
+  };
+  write(output, "assertions.json", { coverage, repair: repairCoverage, applications: appResults });
+  return {
+    assertions: Object.fromEntries(Object.entries(appResults).map(([app, tests]) => [app, tests.length])),
+    repairCoverage,
+  };
 }
 
 function tree(directory) {
@@ -96,7 +146,7 @@ function tree(directory) {
 export function freezeFirstBatch(output, receipt, before, predecessors, proofs) {
   if (digest(JSON.stringify(firstBatchInputs(receipt.sha))) !== digest(JSON.stringify(before)))
     throw Error("FIRST_BATCH_INPUTS_CHANGED");
-  const assertions = collectAssertions(output, before, predecessors);
+  const { assertions, repairCoverage } = collectAssertions(output, before, predecessors, receipt.repair);
   const engines = Object.values(engineBuilds).map((manifest) => {
     const prefix = "zhiqiranxyz/packages/prompt-optimizer-adapter/releases/" +
       (manifest.buildId === engineBuild.buildId ? "" : "candidate-b/");
@@ -128,7 +178,7 @@ export function freezeFirstBatch(output, receipt, before, predecessors, proofs) 
     sha: receipt.sha, verificationId: receipt.verificationId, scopeDigest: receipt.releaseScopeDigest,
     node: receipt.node, scope: "FIRST_BATCH_F_CONTROLLED_ONLY",
     inputDigest: digest(JSON.stringify(before)), builds, assertions, proofs,
-    packages,
+    packages, repair: repairCoverage,
     engines: { default: engineBuild.buildId, registered: engines, profiles },
     sql: { learn: sql("learn/db/initialization/"), tool: sql("tool/db/forward/"), api: sql("api/scripts/auth/sql/"),
       execution: before.filter(({ file }) => file.startsWith("zhiqiranxyz/packages/ai-execution/db/") && file.endsWith(".sql")) },
