@@ -1,0 +1,10 @@
+{
+  "result": "PASS_ADMISSION_REJECTIONS",
+  "checks": [
+    "current FAIL rejects L2-I01",
+    "missing L1-RELEASE rejects hypothetical F pass",
+    "foreign candidate rejected"
+  ],
+  "gateResult": "FAIL",
+  "realCloudCalls": 0
+}

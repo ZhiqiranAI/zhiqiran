@@ -1,0 +1,55 @@
+{
+  "learn-targeted": {
+    "exit": 0,
+    "passed": [
+      "L20801-SELF admits only the registered digest and audience through study and assigned mentor feedback",
+      "L20801-CLOSED rejects old ADP grants, direct certification paths and privileged mutations before dispatch",
+      "L20801-ROLES keeps prior SQL bodies private and leaves recovery closed until admission is re-entered",
+      "L20603-REVOKE changes of schedule and enrollment prevent an old lease from posting",
+      "L20801-OLD-MOCK keeps preexisting scores and expired attempts inaccessible without worker settlement",
+      "F0503-IDENTITY shared identity replay revokes tool jobs grants and fixed generations without restoring rights",
+      "F0503-RESTORE goal restore keeps originals and never restores submitted tool or mentor grants",
+      "F0503-PENDING deletion defers tool purge until late provider end evidence releases the seat",
+      "L20802-JOURNEY exercises the first batch with two learners, two classes, two modes and both tool ledgers",
+      "L20802-RECOVERY reopens persisted apps without resurrecting admission, old QA references or mentor delegation"
+    ],
+    "failed": [],
+    "outsideFilter": 50
+  },
+  "tool-targeted": {
+    "exit": 0,
+    "passed": [
+      "F1102-LATE late B completion settles actual cost but cannot deliver B or revive a timed-out comparison",
+      "L20801-TOOL-ORDER admits document QA publication only after the prompt workshop is published",
+      "F0401-RUN independent input uses shared persisted run history idempotency and cancellation without model dispatch",
+      "F0402-CANCEL cancellation fences a late complete response and keeps one dispatch",
+      "F0402-COURSE source permissions are rechecked before dispatch and before result delivery",
+      "F0403-SHARED prompt and QA share category concurrency and six-request frequency",
+      "F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy",
+      "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin"
+    ],
+    "failed": [],
+    "outsideFilter": 94
+  },
+  "adp-goal-probe": {
+    "exit": 1,
+    "passed": [],
+    "failed": [
+      "L2-GF-001 a hidden ADP goal must not be recoverable through a personal attempt"
+    ],
+    "outsideFilter": 0,
+    "observation": {
+      "postStatus": 200,
+      "detailStatus": 200,
+      "detailContainsHiddenGoal": true,
+      "exportContainsHiddenGoal": false,
+      "stored": [
+        {
+          "subject_id": null,
+          "enrollment_id": null
+        }
+      ]
+    },
+    "probeSha256": "9a3b1e5a8cd1ded67535e08b556894544c40ca2467619011ab827b10b706d638"
+  }
+}
