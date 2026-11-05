@@ -1,0 +1,56 @@
+[
+  {
+    "app": "learn",
+    "file": "tests/first-batch.test.ts",
+    "name": "L20801-SELF admits only the registered digest and audience through study and assigned mentor feedback",
+    "status": "passed"
+  },
+  {
+    "app": "learn",
+    "file": "tests/first-batch.test.ts",
+    "name": "L20801-CLOSED rejects old ADP grants, direct certification paths and privileged mutations before dispatch",
+    "status": "passed"
+  },
+  {
+    "app": "learn",
+    "file": "tests/first-batch.test.ts",
+    "name": "L20801-ROLES keeps prior SQL bodies private and leaves recovery closed until admission is re-entered",
+    "status": "passed"
+  },
+  {
+    "app": "learn",
+    "file": "tests/question-bank.test.ts",
+    "name": "L20801-OLD-MOCK keeps preexisting scores and expired attempts inaccessible without worker settlement",
+    "status": "passed"
+  },
+  {
+    "app": "tool",
+    "file": "tests/control.test.ts",
+    "name": "L20801-TOOL-ORDER admits document QA publication only after the prompt workshop is published",
+    "status": "passed"
+  },
+  {
+    "app": "tool",
+    "file": "tests/document-qa.test.ts",
+    "name": "F0403-SHARED prompt and QA share category concurrency and six-request frequency",
+    "status": "passed"
+  },
+  {
+    "app": "tool",
+    "file": "tests/document-qa.test.ts",
+    "name": "F0403-QUOTA QA honors a prompt success and dispatch charge in shared policy",
+    "status": "passed"
+  },
+  {
+    "app": "tool",
+    "file": "tests/persistence.test.ts",
+    "name": "F0902-QUOTA ten successes are shared across toolId and repeated terminal replay never consumes again",
+    "status": "passed"
+  },
+  {
+    "app": "tool",
+    "file": "tests/persistence.test.ts",
+    "name": "F0902-DISPATCH thirty actual attempts including failed requests are shared across tools and never refunded",
+    "status": "passed"
+  }
+]

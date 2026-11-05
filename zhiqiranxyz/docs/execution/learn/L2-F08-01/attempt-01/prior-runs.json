@@ -1,0 +1,16 @@
+[
+  {
+    "sha": "160236da76615e2127dd697ee4b4d3c3755513de",
+    "verificationId": "87617d9d-56c7-420b-b73f-0be61c67bd07",
+    "result": "FAIL",
+    "failedAssertion": "F0402-FIXTURE refuses outdated persistent fixture schemas without clearing or silently using old authorization",
+    "correction": "validate the added SQL044 facade in persisted fixtures"
+  },
+  {
+    "sha": "f00e04ef1917cbe4e7a313aa78f16d4fb0c1f8d5",
+    "verificationId": "88659a60-8d7a-42a1-b3b4-b483ecc0c253",
+    "result": "FAIL",
+    "failedAssertion": "L20103-FORWARD repeated additive SQL preserves validated graph and recovery holds it without deleting results",
+    "correction": "keep current authorization facades during earlier SQL compatibility replays"
+  }
+]
