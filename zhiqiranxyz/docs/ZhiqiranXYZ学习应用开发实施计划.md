@@ -1,11 +1,11 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.3.74<br>
+**版本：** v2.3.75<br>
 **日期：** 2026-11-05（Asia/Shanghai）<br>
-**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；64个子任务DONE、2个子任务FIX_REQUIRED、60个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE、L2-F08 FIX_REQUIRED、其余20包NOT_STARTED；L1-G-F原候选PASS/READY、L2-G-F为FAIL/BLOCKED、其余7个Gate为NOT_RUN<br>
+**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate；65个子任务DONE、1个子任务FIX_REQUIRED、60个子任务NOT_STARTED；L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE、L2-F08 FIX_REQUIRED、其余20包NOT_STARTED；L1-G-F原候选PASS/READY、L2-G-F为FAIL/BLOCKED、其余7个Gate为NOT_RUN<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
-依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.70](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
+依据：[平台PRD v1.4.1](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.1.71](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。本轮新增[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)，按用户确认的当前及未来版本闭源授权复用prompt-optimizer。新增apps/tool，提示词工作坊为首个工具，资料问答为第二个工具；原教学范围、权限及既有验收阈值保留。全面复核结果见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。
 
 格式参考用户指定的[CLOUD_EXECUTION_PLAN.md](/Users/anray/Documents/project/HyperOI/hyperOI/docs/CLOUD_EXECUTION_PLAN.md)，采用“范围—规则—顺序—任务卡—Gate—验收—追踪—估算—风险”结构。参考文件是结构素材，不继承其产品、技术选型、人员、任务状态、专属脚本、性能数值或发布授权。当前平台不因参考文件或用户举例新增Tair、Redis、消息队列或其他服务。
 
@@ -131,7 +131,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。21 包及 64 个子任务 DONE，L2-F08 整包及 01/03 为 FIX_REQUIRED。L1-G-F 仅对 `039cd733` PASS/READY。L2-G-F 对 `3158131` 为 FAIL/BLOCKED。下一项为 **L2-F08-01（F）修复 L2-GF-001**，随后由 L2-F08-03 重冻并复审。L2-F07-01 暂缓。L1-I01-01 仍可做本地准入核对。 [Gate 评审](./execution/learn/L2-G-F/attempt-01/report.md)。
+当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。21 包及 65 个子任务 DONE，L2-F08-01 的 L2-GF-001 修复通过受控验收。L2-F08 整包及 03 为 FIX_REQUIRED。L1-G-F 仅对 `039cd733` PASS/READY。L2-G-F 对 `3158131` 为 FAIL/BLOCKED。下一项为 **L2-F08-03（F）复验并冻结新候选**，随后复审 L2-G-F。L2-F07-01 暂缓。L1-I01-01 仍可做本地准入核对。 [修复验收](./execution/learn/L2-F08-01/attempt-02/review.md)。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -789,12 +789,12 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L2-F08 / L2 / F`
 - owner / reviewer：BE+FE+QA+PM / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L2-F05","L2-F06","L2-F11"]`；additional_subtask_depends_on：`{}`
-- task_status：`FIX_REQUIRED`（01/03 FIX_REQUIRED，02 DONE）；stage_admission：`READY`（仅 F 修复，L2-G-F 已阻断联调）；evidence：`["docs/execution/learn/L2-F08-01/attempt-01/review.md","docs/execution/learn/L2-F08-02/attempt-01/review.md","docs/execution/learn/L2-F08-03/attempt-01/review.md","docs/execution/learn/L2-G-F/attempt-01/report.md"]`
+- task_status：`FIX_REQUIRED`（01/02 DONE，03 FIX_REQUIRED）；stage_admission：`READY`（仅 F，下一 03 重冻；L2-G-F 已阻断联调）；evidence：`["docs/execution/learn/L2-F08-01/attempt-01/review.md","docs/execution/learn/L2-F08-02/attempt-01/review.md","docs/execution/learn/L2-F08-03/attempt-01/review.md","docs/execution/learn/L2-G-F/attempt-01/report.md","docs/execution/learn/L2-F08-01/attempt-02/review.md"]`
 - 需求依据：R-SELF-01—10、R-TOOL-01—16、R-EVID-01—09 和 R-OPS-01—07 的首批适用项；ADP 测评只作封闭反例与既有功能回归。
 - 实施路径（相对zhiqiranxyz）：learn/tool管理及www导航、服务指标与候选回执。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
-- [ ] <a id="task-l2-f08-01"></a>**L2-F08-01** 贯通个人权益、三种课节、导师分配、两工具共享额度和发布顺序、个人开始时间与复测统计；运营默认仅必要汇总。实现或补齐 ADP 关闭策略，覆盖导航、直接 URL/API、授权/领取、题目/蓝图、开卷/报告、下载/导出及 Worker，使用显式允许清单与服务端拒绝。冻结首批试用内容、受众和验收矩阵，缺实际内容或许可时标记待补。
+- [x] <a id="task-l2-f08-01"></a>**L2-F08-01** 贯通个人权益、三种课节、导师分配、两工具共享额度和发布顺序、个人开始时间与复测统计；运营默认仅必要汇总。实现或补齐 ADP 关闭策略，覆盖导航、直接 URL/API、授权/领取、题目/蓝图、开卷/报告、下载/导出及 Worker，使用显式允许清单与服务端拒绝。冻结首批试用内容、受众和验收矩阵，缺实际内容或许可时标记待补。
 - [x] <a id="task-l2-f08-02"></a>**L2-F08-02** 用两名无班身份及双班、双模式覆盖自学、成果、人工反馈、复测、导出、删除与撤权，贯通两个独立工具、提示词 A/B、共享账本及失败恢复。回归 L1 教学，并验证匿名、普通学员、课程编辑及旧授权对延后范围的直达拒绝和重启/回退后的权限。
 - [ ] <a id="task-l2-f08-03"></a>**L2-F08-03** 冻结同候选的 learn、tool Web/Worker、受影响 www/api、引擎/模板版本、兼容 SQL/配置、获准内容/受众与 I/P 清单。登记实际可执行 runner 与全量适用断言，核对无课工具无需 enrollment/attempt、迟到结果不越权以及 ADP 服务端封闭。首批适用十个 F 包齐备才评 L2-G-F。
 
@@ -804,7 +804,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 
 - 03 及整包历史受控结果为 `DONE / PASS_F_CONTROLLED`。 [候选及整包验收证据](./execution/learn/L2-F08-03/attempt-01/review.md)。
 
-- 当前修复项 `L2-GF-001`。按目标来源封住 ADP 关联目标的个人实践创建和历史成果详情、列表、导出。保留普通独立目标实践。先修复 01，再由 03 复验并冻结新候选。 [Gate 评审](./execution/learn/L2-G-F/attempt-01/report.md)。
+- 01 修复状态为 `DONE / PASS_F_CONTROLLED`。SQL046 封住 L2-GF-001，已验证旧 ADP 关联目标创建和历史成果详情、分页、复测待办及导出，普通无课目标使用通过。03 仍须复验并冻结新候选。 [修复验收](./execution/learn/L2-F08-01/attempt-02/review.md)。
 
 - 包级验收：首批 F 适用断言全部通过，ADP 正式数据和开放路径关闭。按[首批范围与后续 ADP 准入](./release/first-batch.md)移交未验项。
 - 验证与移交：`verify:f -- --task L2-F08-01` 和 `verify:f -- --task L2-F08-02` 已通过；整包 `verify:f -- --task L2-F08` 在 3158131 的原受控运行通过，修复后须重跑，`--task L2-F08-03` 使用同一验收入口；真实服务/质量交L2-I01/I02，性能和真实教学交L2-P01/P02，未验保持NOT_RUN。回执使用第2.1节目录。
@@ -1347,7 +1347,7 @@ AC-CLASS-05中的“接入平台个人成果仅一套记录”在L2-F03/F05与L2
 | 真实学习观察与发布互为前置 | P01后以明确trial_access开展P02，不要求RELEASE先完成；真实日期与间隔保留原始证据 |
 | 老任务/历史回执误作本期放行 | 第8.4节统一映射，新Gate与候选单独记录；复用证据须证明版本、环境和范围一致 |
 
-当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE；64子任务DONE、2子任务FIX_REQUIRED、60子任务NOT_STARTED；L2-F08 FIX_REQUIRED、其余20包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，L2-G-F FAIL/BLOCKED、其余7Gate NOT_RUN；3次RELEASE未执行**。
+当前**L1-F01—F08及L2-F01/F02/F03/F04/F05/F06/F09/F10/F11/F12/F13/F14/F15二十一包DONE；65子任务DONE、1子任务FIX_REQUIRED、60子任务NOT_STARTED；L2-F08 FIX_REQUIRED、其余20包NOT_STARTED；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED保留，L2-G-F FAIL/BLOCKED、其余7Gate NOT_RUN；3次RELEASE未执行**。
 
 下一可执行 **L2-F03-01**：尝试创建时固定条件快照，成果草稿、文本/文件/附说明链接、辅助条件及提交；20MiB单文件/100MiB总量与类型边界，源码不执行。完整F02已受控DONE；仅F，不连接真实云；L2-G-F仍NOT_RUN。 [本项回执](./execution/learn/L2-F02-03/attempt-01/review.md)。
 
@@ -1673,3 +1673,7 @@ L2-F08-03 与 L2-F08 整包受控验收通过，01—03 全部 DONE。已冻结�
 ## 2026-11-05 L2-G-F 正式评审
 
 L2-G-F 正式评审对候选 3158131 判定 FAIL / BLOCKED。已独立核对首批十包的 1,018 项原通过结果与 587 条断言映射。补验发现旧 ADP FDE 关联目标可经个人实践创建和详情取回，记为 L2-GF-001。L2-F08 整包及 01/03 为 FIX_REQUIRED，02 DONE。先在 L2-F08-01 修复，再由 03 冻结新候选并复审。L2-I01 准入阻断，I/P 和发布未执行。L2-F07-01 继续暂缓。 [评审报告](./execution/learn/L2-G-F/attempt-01/report.md)。
+
+## 2026-11-05 L2-F08-01 修复 L2-GF-001
+
+L2-F08-01 修复 L2-GF-001，通过本机受控验收。SQL046 按目标的课程权益来源阻止旧 ADP 关联目标创建个人实践，隔离历史成果详情、分页、复测待办和两类导出，普通无课目标可提交和导出。L2-F08 整包及 03 仍为 FIX_REQUIRED，01/02 DONE。下一项 L2-F08-03 复验并冻结新候选。原 3158131 的 L2-G-F 保留 FAIL/BLOCKED，L2 联调仍阻断。 [修复验收](./execution/learn/L2-F08-01/attempt-02/review.md)。
