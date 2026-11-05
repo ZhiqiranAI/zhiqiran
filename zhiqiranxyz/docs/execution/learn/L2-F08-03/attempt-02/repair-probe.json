@@ -1,0 +1,16 @@
+{
+  "result": "PASS_ORIGINAL_GATE_PROBE",
+  "sha": "43fb4d889c4c9e91a8ff9e09b36310b143e41ab3",
+  "tests": 1,
+  "probeFile": "docs/execution/learn/L2-G-F/attempt-01/adp-goal-probe.test.ts",
+  "probeSha256": "9a3b1e5a8cd1ded67535e08b556894544c40ca2467619011ab827b10b706d638",
+  "expectedPriorResult": "FAIL",
+  "observed": {
+    "postStatus": 403,
+    "detailStatus": null,
+    "detailContainsHiddenGoal": false,
+    "exportContainsHiddenGoal": false,
+    "stored": []
+  },
+  "realCloudCalls": 0
+}

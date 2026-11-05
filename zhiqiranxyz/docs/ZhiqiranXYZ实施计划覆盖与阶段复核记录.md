@@ -687,3 +687,7 @@ L2-G-F 正式评审对候选 3158131 判定 FAIL / BLOCKED。已独立核对首�
 ## 2026-11-05 L2-F08-01 修复 L2-GF-001
 
 L2-F08-01 修复 L2-GF-001，通过本机受控验收。SQL046 按目标的课程权益来源阻止旧 ADP 关联目标创建个人实践，隔离历史成果详情、分页、复测待办和两类导出，普通无课目标可提交和导出。L2-F08 整包及 03 仍为 FIX_REQUIRED，01/02 DONE。下一项 L2-F08-03 复验并冻结新候选。原 3158131 的 L2-G-F 保留 FAIL/BLOCKED，L2 联调仍阻断。 [修复验收](./execution/learn/L2-F08-01/attempt-02/review.md)。
+
+## 2026-11-05 L2-F08-03 修复后重冻首批候选
+
+L2-F08-03 与 L2-F08 整包重新通过受控验收，01—03 全部 DONE。新候选 43fb4d8 绑定 L2-GF-001 原失败 Gate、修复回执、SQL046 和同候选断言。旧 ADP FDE 关联目标及历史成果继续受限，普通无课目标可完成实践。累计 22 包和 66 个子任务 DONE。下一项复审 L2-G-F。新候选 NOT_RUN / NOT_ASSESSED，原 3158131 保留 FAIL/BLOCKED。 [重冻证据](./execution/learn/L2-F08-03/attempt-02/review.md)。

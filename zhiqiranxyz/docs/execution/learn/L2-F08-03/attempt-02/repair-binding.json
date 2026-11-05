@@ -1,0 +1,35 @@
+{
+  "result": "PASS_REPAIR_BINDING",
+  "sha": "43fb4d889c4c9e91a8ff9e09b36310b143e41ab3",
+  "repair": {
+    "finding": "L2-GF-001",
+    "assertions": [
+      "L20801-GOAL-FENCE",
+      "L20801-HISTORICAL-GOAL"
+    ],
+    "rejectedGate": {
+      "file": "docs/execution/learn/L2-G-F/attempt-01/gate.json",
+      "sha": "3158131e2a17d20a6677cbabf398239418545dcd",
+      "sha256": "d9b37e8f1999e67c253b1c6289feb99d42334e04ecb09825f2b27a828142ebf3",
+      "result": "FAIL",
+      "admission": "BLOCKED"
+    },
+    "repairReceipt": {
+      "file": "docs/execution/learn/L2-F08-01/attempt-02/receipt.json",
+      "sha": "57b6d16fbffc3d392723f0e9bc01a920d578876c",
+      "sha256": "050942c34867cbd44a9b9fcac67ccc874a32dda0a49848a2ee5981bf074c8129",
+      "verificationId": "6e98ffe1-b114-4436-b3ec-a588b9336f73"
+    },
+    "migration": {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/046-first-batch-attempt-provenance.sql",
+      "sha256": "1288d0a6497a07d665ec5b3cdc0f21b108e9017e3dabfad44216e30cd4d5ec32"
+    }
+  },
+  "checks": [
+    "bound repair and migration",
+    "rejects changed scope",
+    "rejects original candidate without fix",
+    "both selectors use the same F suite"
+  ],
+  "realCloudCalls": 0
+}

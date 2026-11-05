@@ -1,0 +1,21 @@
+{
+  "assertions.json": "05ffac7527577e79a611540bfb3ba0589b738c0b4d29a43edf622007efbbbe34",
+  "assets-browser.json": "fd99ffab123307e6a06cc12f5d4b9cde9f0e11041607fb5be20a6b846dd33062",
+  "assets-process.json": "9a2a3fe3f043ba13e24fd6477715b809c001c2816f2d1f1606b14f366cd795fb",
+  "candidate-inputs.json": "bb81e0bd7e79815aa5c59938a81fd08615347de1bc66780ffb2407ae5cb60ed2",
+  "candidate.json": "78171e7811e1e3dd39fc39d3148703bec4da66556e4dd15187b2e3eaf0a89472",
+  "comparison-browser.json": "b2b25516dbe9c38485437b5c55518a0720466322d575be0e5798d7b80866f92d",
+  "cross-app-browser.json": "3a08acebaf3867b023b8e1444769d593e0f87c2c6c329273b2c09e2d07582ec1",
+  "handoff.json": "6e6564c15a67d2f6b1c792b674bad86d1cf8373412eee37388476927953a5230",
+  "profiles.json": "b11ada5b064dfee3dd810a8e82c08a20c813ab60660e3b0d5b4acd25646af212",
+  "prompt-comparison-process.json": "ed59c2ea586484db3dbc7a1fbcdd42fff97d2979d36c200c626a31eba673a160",
+  "quality-dataset.json": "4912c4a749d6450ecd7ac901336dfcfe2f1db4d66dd54bc60f5cd9eb82f9cb9a",
+  "raw-results.tar.gz": "f6888fd62f577ab8c3a741776e72e9f2ae280914fe3a8df1c06ea670833a4d7d",
+  "receipt.json": "11fcf3b3776b719f413ec3700ead8c6432e5d313bc3e98107c2e521ec40c8202",
+  "repair-binding.json": "1418871f126878ada41f7babcf0a3d063e21401b9796f248cb5cad210d7e153b",
+  "repair-probe.json": "3d23eb8f5a57941724f1ae3aaff03affda2df316680add9750f4da55a7f09de3",
+  "review.md": "93b1789cacdec3afaf35154fc43926af9bd8b72030e6a369fc7aeacb9ea85a50",
+  "source-inputs.json": "2c0e797834ecd87705bfcbb346da7cbf5d5263a7e5cbfbb3c64c5900d0216d01",
+  "upgrade-process.json": "27512720b37928b6a0a58e18a95e3e298174790a2b478dbe721ace1f1b54acee",
+  "workshop-browser.json": "5be95fc1409e8d14dd558193a20a43197491deed8772ce875e59ae5d9e877903"
+}

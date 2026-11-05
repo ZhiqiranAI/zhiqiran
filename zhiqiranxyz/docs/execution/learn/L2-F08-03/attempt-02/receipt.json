@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "verificationId": "ecb114b7-7561-48a2-9fb2-65c86ba7776c",
+  "task": "L2-F08",
+  "stage": "F",
+  "sha": "43fb4d889c4c9e91a8ff9e09b36310b143e41ab3",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "assertions": [
+    "L20802-JOURNEY",
+    "L20802-RECOVERY",
+    "L20801-CLOSED",
+    "L20801-OLD-MOCK",
+    "F0403-TWO-CLASSES",
+    "F0403-REPLAY",
+    "L20603-LEASE",
+    "L20603-REVOKE",
+    "L20603-EVIDENCE",
+    "F0503-IDENTITY",
+    "F0503-RESTORE",
+    "L20801-GOAL-FENCE",
+    "L20801-HISTORICAL-GOAL"
+  ],
+  "adapterMode": "fixture",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-05T03-25-02.788Z-1894d51c-dc65-4d8a-b4e9-05de49198906/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "www",
+      "command": [
+        "node",
+        "../www/scripts/verify-local.mjs",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-05T03-25-02.788Z-1894d51c-dc65-4d8a-b4e9-05de49198906/www-vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "api",
+      "command": [
+        "node",
+        "scripts/first-batch-local.mjs",
+        "api",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-05T03-25-02.788Z-1894d51c-dc65-4d8a-b4e9-05de49198906/api-vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "shared",
+      "command": [
+        "node",
+        "scripts/first-batch-local.mjs",
+        "shared",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-05T03-25-02.788Z-1894d51c-dc65-4d8a-b4e9-05de49198906/shared-vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "tool-check",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "tool-test",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-05T03-25-02.788Z-1894d51c-dc65-4d8a-b4e9-05de49198906/tool-vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "tool-build",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "tool-http",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "cross-app-browser",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:document-qa-execution"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "prompt-comparison-process",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:comparison-process"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "upgrade-process",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:upgrade"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "workshop-browser",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:workshop"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "comparison-browser",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:comparison-browser"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "assets-process",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:assets-process"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "assets-browser",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:assets-browser"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "quality-dataset",
+      "command": [
+        "node",
+        "../tool/scripts/run.mjs",
+        "test:quality"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "profiles",
+      "command": [
+        "node",
+        "scripts/first-batch-local.mjs",
+        "profiles",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-05T03-25-02.788Z-1894d51c-dc65-4d8a-b4e9-05de49198906/profiles.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 703,
+  "suiteDigest": "337491e4d8e329546f56b628dd984876aec933e5064b01b2ff0cadade6ed201d",
+  "releaseScope": "L2-first-batch-frozen-candidate-controlled",
+  "sourceDigest": "3bae0a8f39172ce7ad2200369c2287d50546b53c7517c9924ab785139070d527",
+  "packageComplete": true,
+  "nextTask": "L2-G-F",
+  "releaseScopeDigest": "7dc525b0d2c845161aa1dfa74b20b9a3fdf7fe0e30ba4ffb30f8367d63bf1ddb",
+  "predecessors": [
+    {
+      "task": "L2-F01",
+      "package": "L2-F01",
+      "application": "learn",
+      "file": "docs/execution/learn/L2-F01-03/attempt-01/full-f01/receipt.json",
+      "sha256": "9344e76450187df89ecc9e5904b7e171f23cfc0b717734f1e28c9119e8e7e92c",
+      "sha": "56cbe2d7bc5b086e81a73a9c27df7b57f61d53f0"
+    },
+    {
+      "task": "L2-F02",
+      "package": "L2-F02",
+      "application": "learn",
+      "file": "docs/execution/learn/L2-F02-03/attempt-01/full-f02/receipt.json",
+      "sha256": "5167275971dfce99aaf72dcb7acb7e94f8add02b1482b47aa3aa5a4083f1f287",
+      "sha": "85ce60e8ee9f71b882386c7904268b7aa28f8b19"
+    },
+    {
+      "task": "L2-F03",
+      "package": "L2-F03",
+      "application": "learn",
+      "file": "docs/execution/learn/L2-F03-03/attempt-01/receipt.json",
+      "sha256": "24703a840dbecdcfd3489c275b615fe0608b7d7c8028ff6b0431a7a9fb061128",
+      "sha": "2c3ab1425106e99098b1529bb4fe9e4188ef3755"
+    },
+    {
+      "task": "L2-F04-03",
+      "package": "L2-F04",
+      "application": "tool",
+      "file": "docs/execution/tool/L2-F04-03/attempt-01/receipt.json",
+      "sha256": "62a90e6a1de6349609ae3b1dbd67366b2080e4a526a8df852778e12d6febb7cb",
+      "sha": "4e4d9b0f0ab78872ba243fc1a15f358435963169"
+    },
+    {
+      "task": "L2-F05-03",
+      "package": "L2-F05",
+      "application": "tool",
+      "file": "docs/execution/tool/L2-F05-03/attempt-01/receipt.json",
+      "sha256": "9f23d46327da2c9e33a151b1b4addd9552fd4bad228f7069987d4a4a6b6152a2",
+      "sha": "8489d097982ea6a5dc0096ebbf85b9cb0782dd95"
+    },
+    {
+      "task": "L2-F06",
+      "package": "L2-F06",
+      "application": "learn",
+      "file": "docs/execution/learn/L2-F06-03/attempt-01/receipt.json",
+      "sha256": "6caed59f7ab65005de3d292b92ca5fcec7163bf84cbf13f09d48186ff0ce350a",
+      "sha": "2cb860eaa9105f38e7a1c8599a3da29ae7f69eae"
+    },
+    {
+      "task": "L2-F08-01",
+      "package": "L2-F08",
+      "application": "learn",
+      "file": "docs/execution/learn/L2-F08-01/attempt-01/receipt.json",
+      "sha256": "367759a1e9c7983d5c48f8fccf2c1fded647e5683335287bb32a2e6b6f03844c",
+      "sha": "9ff85d97dd64ece11d918ecea30d1eb02f2f3f6b"
+    },
+    {
+      "task": "L2-F08-02",
+      "package": "L2-F08",
+      "application": "learn",
+      "file": "docs/execution/learn/L2-F08-02/attempt-01/receipt.json",
+      "sha256": "8e164294e0da08ee8f224564173b94dc8eabecbc59a729ec3b0c3e773bed8d39",
+      "sha": "09d38739967138761356e6080a01de44abf2100e"
+    },
+    {
+      "task": "L2-F09",
+      "package": "L2-F09",
+      "application": "tool",
+      "file": "docs/execution/tool/L2-F09-03/attempt-01/receipt.json",
+      "sha256": "d0fd0da37203afba696618c01ae79cb1e771bd3e17809301efcb0bdd70ca0687",
+      "sha": "b7f48ced589c996ac91e8372e2bb82a91c4cb46f"
+    },
+    {
+      "task": "L2-F10",
+      "package": "L2-F10",
+      "application": "tool",
+      "file": "docs/execution/tool/L2-F10-03/attempt-01/receipt.json",
+      "sha256": "895baffe00813ba3899036aa6bd596e1921ac602d70ac67f22719d4e90b41c40",
+      "sha": "f05f79ecb223630851c7defe6ae8d5dd370a0767"
+    },
+    {
+      "task": "L2-F11",
+      "package": "L2-F11",
+      "application": "tool",
+      "file": "docs/execution/tool/L2-F11-03/attempt-01/receipt.json",
+      "sha256": "fcb93a621197142c5f0890d0842b20c4437cfac918bf81095ef463f04fc18c6f",
+      "sha": "eb0e2e5f62a507a71f8e260581e1e1c011d6e974"
+    }
+  ],
+  "repair": {
+    "finding": "L2-GF-001",
+    "assertions": [
+      "L20801-GOAL-FENCE",
+      "L20801-HISTORICAL-GOAL"
+    ],
+    "rejectedGate": {
+      "file": "docs/execution/learn/L2-G-F/attempt-01/gate.json",
+      "sha": "3158131e2a17d20a6677cbabf398239418545dcd",
+      "sha256": "d9b37e8f1999e67c253b1c6289feb99d42334e04ecb09825f2b27a828142ebf3",
+      "result": "FAIL",
+      "admission": "BLOCKED"
+    },
+    "repairReceipt": {
+      "file": "docs/execution/learn/L2-F08-01/attempt-02/receipt.json",
+      "sha": "57b6d16fbffc3d392723f0e9bc01a920d578876c",
+      "sha256": "050942c34867cbd44a9b9fcac67ccc874a32dda0a49848a2ee5981bf074c8129",
+      "verificationId": "6e98ffe1-b114-4436-b3ec-a588b9336f73"
+    },
+    "migration": {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/046-first-batch-attempt-provenance.sql",
+      "sha256": "1288d0a6497a07d665ec5b3cdc0f21b108e9017e3dabfad44216e30cd4d5ec32"
+    }
+  },
+  "sourceBound": true,
+  "configDigests": {
+    "package.json": "f501000060bec42de155a8d0a2af3499b20a430e98ab181c2caa59541bcc6d29",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d",
+    "../www/package.json": "55e87ac6a35e2b045dbb3ed39d64da4b5e092a1f193218f49e861b8bc2711591",
+    "../www/vite.config.ts": "bf5b0335fb23fd9c3b761dbe5d983e36120b3848e476ffbe98823be750f92148",
+    "../www/vitest.config.ts": "a058b3de0d4d913d0c66ef42555cca71e67ff09a2f26f81e2734c200720fdbe4",
+    "../www/tsconfig.json": "671bfb2fec074170e3e3ff7f68359d64cd3dbbb80c419fb414550c9875a64917"
+  },
+  "fixtureDigest": "a81fd6b7b645d1072264707abd98f1c1b904b8bff3773193a6eb3ed16f66f382",
+  "deployment": {
+    "result": "PASS_STATIC_ONLY",
+    "flowEnabled": false,
+    "unit": "learn-web",
+    "unitRegistry": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www",
+      "tool-web",
+      "tool-worker"
+    ],
+    "deliveryPolicy": "LOCAL_ONLY",
+    "imageBuilt": false,
+    "cloudCalls": 0
+  },
+  "toolTestCount": 267,
+  "toolAssertions": [
+    "L20801-TOOL-ORDER",
+    "F0403-SHARED",
+    "F0403-QUOTA",
+    "F0902-QUOTA",
+    "F0902-DISPATCH"
+  ],
+  "candidate": {
+    "sha256": "78171e7811e1e3dd39fc39d3148703bec4da66556e4dd15187b2e3eaf0a89472",
+    "assertions": {
+      "learn": 703,
+      "tool": 267,
+      "www": 21,
+      "api": 21,
+      "shared": 8
+    }
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

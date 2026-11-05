@@ -1,0 +1,96 @@
+{
+  "result": "PASS_F1102_BUSINESS_PROCESS_RESTART",
+  "task": "L2-F11-02",
+  "verificationId": "ecb114b7-7561-48a2-9fb2-65c86ba7776c",
+  "phases": [
+    {
+      "phase": "seed",
+      "exit": 0,
+      "signal": null,
+      "sourceId": "4ee63deb-308b-4749-8f16-880811949289",
+      "id": "e9b382b4-2171-498a-afd9-546c9f6401ab",
+      "assemblyVersion": "prompt-workshop-ab-v1"
+    },
+    {
+      "phase": "crash-after-A",
+      "exit": null,
+      "signal": "SIGKILL",
+      "readyForKill": true,
+      "checkpoint": "BUSINESS_A_COMMITTED_B_NOT_SENT",
+      "deadline": 1793512920000
+    },
+    {
+      "phase": "resume-B",
+      "exit": 0,
+      "signal": null,
+      "result": "PASS_F1102_BUSINESS_RESTART",
+      "aNotRepeated": true,
+      "deadlineUnchanged": true,
+      "specUnchanged": true,
+      "comparisonPersisted": true,
+      "attempts": 2,
+      "comparisonSuccessCharges": 1,
+      "totalSuccesses": 2,
+      "providerSeats": 0,
+      "costActual": 60
+    }
+  ],
+  "actualLoopbackModelRequests": 3,
+  "requests": [
+    {
+      "step": "source",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\nPROCESS original {{name}}"
+        }
+      ],
+      "model": "fixture-comparison-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "A",
+      "messages": [
+        {
+          "role": "system",
+          "content": "PROCESS original value {{opaque}}"
+        },
+        {
+          "role": "user",
+          "content": "PROCESS case"
+        }
+      ],
+      "model": "fixture-comparison-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    },
+    {
+      "step": "B",
+      "messages": [
+        {
+          "role": "system",
+          "content": "PROCESS revised value {{opaque}}"
+        },
+        {
+          "role": "user",
+          "content": "PROCESS case"
+        }
+      ],
+      "model": "fixture-comparison-process",
+      "temperature": 0.2,
+      "maxOutputTokens": 4096
+    }
+  ],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "gate": "NOT_RUN"
+}
