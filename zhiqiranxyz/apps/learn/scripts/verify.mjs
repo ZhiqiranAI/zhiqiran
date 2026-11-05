@@ -707,7 +707,18 @@ try {
       const committedScope = execFileSync("git", ["show", sha + ":zhiqiranxyz/docs/release/first-batch.md"]);
       receipt.releaseScopeDigest = digest(readFileSync(scope));
       if (receipt.releaseScopeDigest !== digest(committedScope)) throw Error("FIRST_BATCH_SCOPE_NOT_COMMITTED");
-      if (isFirstBatchClosure) {
+      if (task === "L2-F08-01") {
+        const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-G-F/attempt-01/gate.json"));
+        const rejected = JSON.parse(bytes);
+        const sha256 = digest(bytes);
+        if (sha256 !== "d9b37e8f1999e67c253b1c6289feb99d42334e04ecb09825f2b27a828142ebf3" ||
+            rejected.id !== "L2-G-F" || rejected.result !== "FAIL" || rejected.admission !== "BLOCKED" ||
+            !rejected.openBlockingFindings.includes("L2-GF-001") ||
+            spawnSync("git", ["merge-base", "--is-ancestor", rejected.sha, sha]).status !== 0)
+          throw Error("FIRST_BATCH_REJECTED_CANDIDATE_NOT_BOUND");
+        receipt.repair = { finding: "L2-GF-001", rejectedCandidate: rejected.sha, gateSha256: sha256 };
+        receipt.nextTask = "L2-F08-03";
+      } else if (isFirstBatchClosure) {
         closurePredecessors = firstBatchPredecessors(sha, receipt.releaseScopeDigest);
         receipt.predecessors = closurePredecessors.map(({ row, sha }) => ({ ...row, sha }));
       } else if (isFirstBatchEndToEnd) {

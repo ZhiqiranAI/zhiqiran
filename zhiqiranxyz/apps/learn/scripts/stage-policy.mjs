@@ -29,12 +29,13 @@ const certificationOperations = {
   timeoutMs: 600000,
 };
 
+const firstBatchGoalAssertions = ["L20801-GOAL-FENCE", "L20801-HISTORICAL-GOAL"];
 const firstBatchRegression = {
   files: ["tests/tool-evidence.test.ts", "tests/first-batch.test.ts", "tests/question-bank.test.ts",
     "tests/classroom-flow.test.ts", "tests/first-retests.test.ts"],
   assertions: ["L20802-JOURNEY", "L20802-RECOVERY", "L20801-CLOSED", "L20801-OLD-MOCK",
     "F0403-TWO-CLASSES", "F0403-REPLAY", "L20603-LEASE", "L20603-REVOKE", "L20603-EVIDENCE",
-    "F0503-IDENTITY", "F0503-RESTORE"],
+    "F0503-IDENTITY", "F0503-RESTORE", ...firstBatchGoalAssertions],
   releaseScope: "L2-first-batch-cross-application-regression-controlled",
   publicConsumer: true,
   timeoutMs: 600000,
@@ -50,7 +51,7 @@ export const suites = {
     "L2-F08-02": firstBatchRegression,
     "L2-F08-01": {
       files: ["tests/first-batch.test.ts", "tests/question-bank.test.ts"],
-      assertions: ["L20801-SELF", "L20801-CLOSED", "L20801-ROLES", "L20801-OLD-MOCK"],
+      assertions: ["L20801-SELF", "L20801-CLOSED", "L20801-ROLES", "L20801-OLD-MOCK", ...firstBatchGoalAssertions],
       releaseScope: "L2-first-batch-scope-and-common-workflows-controlled",
       publicConsumer: true,
       timeoutMs: 600000,

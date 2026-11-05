@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it } from "vitest";
+import { EMPTY_ASSISTANCE } from "../../../packages/core/src/courses/attempts";
 import manifest from "../content/fixtures/first-batch.json";
 import { fixture, person } from "./platform-fixture";
 import { seedReviews } from "./reviews-fixture";
@@ -179,4 +180,119 @@ it("L20801-ROLES keeps prior SQL bodies private and leaves recovery closed until
   await f.pg.exec("UPDATE learn_recovery_boundary SET quarantined=true; UPDATE learn_recovery_boundary SET quarantined=false");
   expect((await f.pg.query("SELECT count(*)::int n FROM learn_first_batch_audience")).rows).toEqual([{ n: 0 }]);
   await expect(currentCourse(f.db, person(), "learner", approved.subjectId, studyContext)).rejects.toThrow("ACCESS_DENIED");
+});
+
+const attemptPath = "/api/personal/attempts";
+const personalAttempt = (goalId: string) => ({
+  action: "create_personal", requestId: randomUUID(), goalId,
+  instructions: "核对合成记录", requirements: "保留证据", rubric: "说明限制", allowedAssistance: "无",
+});
+
+async function attemptHttp() {
+  const authority = createFixtureAuthority();
+  const runtime = createRuntime(
+    readConfig({ LEARN_ADAPTER_MODE: "fixture", LEARN_ORIGIN: origin }),
+    authority, fetch, async () => f.db, undefined, async () => app.objects,
+  );
+  const cookie = "zr_xyz_session=" + authority.login("u1");
+  const get = (path: string) => runtime.api(new Request(origin + path, { headers: { cookie } }));
+  const session = (await (await get("/api/auth/session")).json()).data;
+  return {
+    get,
+    post: (path: string, body: unknown) => runtime.api(new Request(origin + path, {
+      method: "POST",
+      headers: { cookie, origin, "content-type": "application/json", "x-csrf-token": session.csrfToken },
+      body: JSON.stringify(body),
+    })),
+  };
+}
+
+async function submitPersonalAttempt(
+  http: Awaited<ReturnType<typeof attemptHttp>>, id: string, revision: number, text: string,
+) {
+  const save = await http.post(attemptPath + "/" + id, {
+    action: "save", requestId: randomUUID(), expectedRevision: revision,
+    text, links: [], assistance: { ...EMPTY_ASSISTANCE, toolsUsed: "无", elapsedMinutes: 12 },
+  });
+  expect(save.status).toBe(200);
+  const saved = (await save.json()).data;
+  const submit = await http.post(attemptPath + "/" + id, {
+    action: "submit", requestId: randomUUID(), expectedRevision: saved.revision, confirm: "SUBMIT_ORIGINAL_EVIDENCE",
+  });
+  expect(submit.status).toBe(200);
+}
+
+it("L20801-GOAL-FENCE denies creation from an old ADP goal without leaving an attempt or an idempotency receipt", async () => {
+  const http = await attemptHttp();
+  const command = personalAttempt("old-adp-goal");
+  const denied = await http.post(attemptPath, command);
+  expect(denied.status).toBe(403);
+  expect(await denied.text()).not.toContain("PRIVATE_ADP_GOAL");
+  expect((await f.pg.query("SELECT id FROM learn_attempts WHERE goal_id=$1", [command.goalId])).rows).toEqual([]);
+  expect((await f.pg.query("SELECT request_id FROM learn_attempt_commands WHERE request_id=$1", [command.requestId])).rows).toEqual([]);
+});
+
+it("L20801-HISTORICAL-GOAL fences old personal attempts in detail, paging and both exports while preserving ordinary work", async () => {
+  const http = await attemptHttp();
+  const restricted = personalAttempt("old-adp-goal");
+  // Create a historical row with the same missing course fields as the original defect.
+  await f.pg.exec("UPDATE learn_runtime_boundary SET allow_local_controlled=true");
+  const previous = await http.post(attemptPath, restricted);
+  expect(previous.status).toBe(200);
+  const oldId = (await previous.json()).data.attemptId as string;
+  expect((await f.pg.query("SELECT subject_id,enrollment_id FROM learn_attempts WHERE id=$1", [oldId])).rows)
+    .toEqual([{ subject_id: null, enrollment_id: null }]);
+  const oldDraft = (await (await http.get(attemptPath + "/" + oldId)).json()).data;
+  await submitPersonalAttempt(http, oldId, oldDraft.revision, "PRIVATE_ADP_WORK");
+  await f.pg.query(`UPDATE learn_reviews SET public_feedback='合成旧反馈' WHERE attempt_id=$1`, [oldId]);
+  await f.pg.query(`WITH planned AS (
+    INSERT INTO learn_first_retests(attempt_id,review_id,review_revision,schedule_state,due_at,timezone)
+    SELECT attempt_id,head_id,revision,'scheduled',statement_timestamp(),'UTC'
+    FROM learn_review_states WHERE attempt_id=$1
+    RETURNING id,revision
+  ) INSERT INTO learn_retest_todos(plan_id,revision,lease,lease_until,delivered_at)
+    SELECT id,revision,gen_random_uuid(),statement_timestamp(),statement_timestamp() FROM planned`, [oldId]);
+  const before = (await (await http.get(attemptPath)).json()).data;
+  expect(before.retestTodos).toEqual([expect.objectContaining({ attemptId: oldId })]);
+  await f.pg.query(`INSERT INTO learn_attempts(id,user_id,goal_id,snapshot)
+    SELECT 'ffffffff-ffff-ffff-ffff-'||lpad(n::text,12,'0'),a.user_id,a.goal_id,a.snapshot
+    FROM learn_attempts a CROSS JOIN generate_series(1,50) n WHERE a.id=$1`, [oldId]);
+  await f.pg.exec("UPDATE learn_runtime_boundary SET allow_local_controlled=false");
+  // Applying the forward patch again must preserve the old evidence and the current permissions.
+  await f.pg.exec(await readFile(new URL("../db/initialization/046-first-batch-attempt-provenance.sql", import.meta.url), "utf8"));
+  expect((await http.post(attemptPath, restricted)).status).toBe(403);
+
+  await f.pg.exec("INSERT INTO learn_goals(id,user_id,objective) VALUES('independent-goal','u1','普通无课目标')");
+  const creation = await http.post(attemptPath, personalAttempt("independent-goal"));
+  expect(creation.status).toBe(200);
+  const id = (await creation.json()).data.attemptId as string;
+  const detail = await http.get(attemptPath + "/" + id);
+  expect(detail.status).toBe(200);
+  const draft = (await detail.json()).data;
+  expect(draft).toMatchObject({ goalId: "independent-goal", enrollmentId: null, subjectId: null });
+  await submitPersonalAttempt(http, id, draft.revision, "普通无课成果");
+
+  for (const path of [attemptPath + "/" + oldId, "/api/account/export?attemptId=" + oldId]) {
+    const response = await http.get(path);
+    expect(response.status, path).toBe(403);
+    expect(await response.text()).not.toContain("PRIVATE_ADP_GOAL");
+  }
+  const list = await http.get(attemptPath);
+  expect(list.status).toBe(200);
+  expect((await list.json()).data).toMatchObject({
+    attempts: [expect.objectContaining({ id, goalId: "independent-goal", state: "submitted" })],
+    retestTodos: [],
+  });
+  const exported = await http.get("/api/account/export");
+  expect(exported.status).toBe(200);
+  const raw = await exported.text();
+  expect(raw).not.toMatch(/PRIVATE_ADP_GOAL|PRIVATE_ADP_WORK|old-adp-goal/);
+  expect(raw).not.toContain(oldId);
+  expect(JSON.parse(raw).data.attempts).toEqual([expect.objectContaining({ id, text: "普通无课成果" })]);
+  const zip = await http.get("/api/account/export?attemptId=" + id);
+  expect(zip.status).toBe(200);
+  expect(zip.headers.get("content-type")).toBe("application/zip");
+  expect((await zip.arrayBuffer()).byteLength).toBeGreaterThan(0);
+  expect((await f.pg.query("SELECT count(*)::int n FROM learn_attempts WHERE goal_id='old-adp-goal'")).rows)
+    .toEqual([{ n: 51 }]);
 });
