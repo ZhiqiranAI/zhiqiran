@@ -280,6 +280,8 @@ export async function fixture(path?: string, initialize = true) {
     await pg.exec(await readFile(new URL("../db/initialization/042-question-corrections.sql",import.meta.url),"utf8"));
   if (initialize)
     await pg.exec(await readFile(new URL("../db/initialization/043-certification-operations.sql",import.meta.url),"utf8"));
+  if (initialize)
+    await pg.exec(await readFile(new URL("../db/initialization/044-first-batch.sql",import.meta.url),"utf8"));
   const db = createDatabase({
     transaction: (work) => pg.transaction((tx) => work(tx as SqlConnection)),
   });

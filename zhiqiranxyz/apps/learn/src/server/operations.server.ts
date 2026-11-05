@@ -51,6 +51,14 @@ export type AccountData = {
   assets?: { id: string; mime: string; sha256: string }[];
 };
 export type OperationsData = {
+  firstBatch?: {
+    learners: number;
+    started: number;
+    startsByDay: { day: string; learners: number }[];
+    confirmedRetests: number;
+    scheduledRetests: number;
+    recordedRetests: number;
+  };
   maintenance?: { day: string; state: string; attempts: number }[];
   tickets: Ticket[];
   audit: {
@@ -163,7 +171,7 @@ export async function operationsData(db: LearnDatabase, p: Principal) {
     async (c) =>
       (
         await c.query<{ data: OperationsData }>(
-          "SELECT public.learn_operations_index() data",
+          `SELECT public.learn_operations_index()||jsonb_build_object('firstBatch',public.learn_first_batch_metrics()) data`,
         )
       ).rows[0].data,
   );

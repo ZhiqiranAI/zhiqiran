@@ -16,7 +16,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
 ,public.learn_projection_scope(text,text)
 ,public.learn_record_checkpoint(text,jsonb,text)
 ,public.learn_import_course_sources(jsonb,text,text,jsonb,text,text)
-,public.learn_assert_actor(),public.learn_record_failure(text,text,text,integer),public.learn_account_data(boolean),public.learn_personal_resource(text),public.learn_privacy_command(jsonb),public.learn_support_command(jsonb,text),public.learn_operations_index()
+,public.learn_assert_actor(),public.learn_record_failure(text,text,text,integer),public.learn_account_data(boolean),public.learn_first_batch_metrics(),public.learn_personal_resource(text),public.learn_privacy_command(jsonb),public.learn_support_command(jsonb,text),public.learn_operations_index()
 ,public.learn_self_claim(text,bigint,text),public.learn_self_index(boolean),public.learn_self_command(jsonb,text)
 ,public.learn_study_prepare(text,text,jsonb),public.learn_study_admin(text),public.learn_study_apply(text,jsonb,text),public.learn_study_read(text,text,jsonb),public.learn_study_task_access(text,text,jsonb,text)
 ,public.learn_goal_index(text),public.learn_goal_detail(text,bigint),public.learn_goal_command(jsonb),public.learn_goal_export(),public.learn_prerequisite_account_data(),public.learn_prerequisite_admin(text),public.learn_prerequisite_apply(text,jsonb),public.learn_prerequisite_view(text,jsonb),public.learn_prerequisite_task(text,text,jsonb)

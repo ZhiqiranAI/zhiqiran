@@ -1,0 +1,35 @@
+{
+  "scope": "L2-F08-01_FIRST_BATCH_FIXTURE",
+  "releaseAdmission": "NOT_ASSESSED",
+  "rights": "FIXTURE_ONLY",
+  "selfStudy": {
+    "subjectId": "study",
+    "offeringId": "study.online",
+    "learnerIds": [
+      "u1"
+    ],
+    "excludedLearnerIds": [
+      "u2"
+    ],
+    "managerId": "manager",
+    "mentorId": "teacher",
+    "lessonKinds": [
+      "text",
+      "video",
+      "mixed"
+    ],
+    "reviewRef": "F0801 local synthetic study fixture",
+    "sources": {
+      "fixtures/sample-inquiry.json": "9dadad88296a38748866a45807a0edbb02917d5c8e67146766bd6f3e2d2b193a",
+      "fixtures/study-media/manifest.json": "9e5f6aa3e6677ad92b56b98b3f1ac1bd3b5fc521dc4e6cf0ff7769410c9a627d",
+      "fixtures/study-media/prerequisites.json": "9ee23692c4ceb70ac86ca0a27fa9527e609d75888d91b355bd49dc80d49d7579"
+    }
+  },
+  "tools": [
+    "prompt-optimizer",
+    "document-qa"
+  ],
+  "deferredSubjectId": "adp-fde",
+  "formalContent": [],
+  "formalAudience": []
+}

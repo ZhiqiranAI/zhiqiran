@@ -102,12 +102,15 @@ export function createManagement(
             revision: number;
             operations: string[];
             configuration: ToolConfig;
-          }>("SELECT * FROM tool_definitions WHERE id=$1", [id])
+          }>("SELECT * FROM tool_definitions WHERE id=$1 FOR UPDATE", [id])
         ).rows[0];
         if (!d) fail("NOT_FOUND", 404);
         if (d.revision !== input.expectedRevision)
           fail("CATALOG_REVISION_CONFLICT");
         if (input.action === "publish") {
+          if (id === "document-qa" && !(await c.query(
+            "SELECT id FROM tool_definitions WHERE id='prompt-optimizer' AND published AND status='enabled' FOR SHARE",
+          )).rows[0]) fail("PROMPT_PUBLICATION_REQUIRED", 409);
           assertConfiguration(d.configuration);
           if (
             !d.operations.length ||

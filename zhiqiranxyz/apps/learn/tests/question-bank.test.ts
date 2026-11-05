@@ -1465,3 +1465,20 @@ it("L21503-METRICS separates registered test accounts and learner starting bands
   ], catalog: {} });
   expect(JSON.stringify(metrics)).not.toMatch(/u1|u2|teacher|manager|pre-migration/);
 });
+
+it("L20801-OLD-MOCK keeps preexisting scores and expired attempts inaccessible without worker settlement", async () => {
+  await publishPracticeFixture();
+  await clock();
+  const completed = await wrongAssessment();
+  const open = await mockStart();
+  await advance("91 minutes");
+  await f.pg.exec("UPDATE learn_runtime_boundary SET allow_local_controlled=false");
+  await expect(reportFor(completed.id)).rejects.toThrow("ACCESS_DENIED");
+  await expect(mockRead(open.id!)).rejects.toThrow("ACCESS_DENIED");
+  expect(await sweepMockDelivery(f.db)).toBe(false);
+  expect((await f.pg.query("SELECT closed_at,score_units FROM learn_mock_attempts WHERE id=$1", [open.id])).rows)
+    .toEqual([{ closed_at: null, score_units: null }]);
+  expect((await f.pg.query("SELECT score_units FROM learn_mock_attempts WHERE id=$1", [completed.id])).rows)
+    .toEqual([{ score_units: 0 }]);
+  expect((await accountData(f.db, person(), true)).assessment).toEqual({ reports: [], plans: [] });
+});

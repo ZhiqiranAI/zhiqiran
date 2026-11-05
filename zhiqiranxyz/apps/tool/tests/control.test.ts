@@ -774,3 +774,18 @@ it("F0903-FORWARD additive lifecycle indexing preserves existing deleted runs an
     await legacy.close();
   }
 });
+
+it("L20801-TOOL-ORDER admits document QA publication only after the prompt workshop is published", async () => {
+  await store.management.update("u2", "prompt-optimizer", { action: "disable", expectedRevision: 1 });
+  await store.management.update("u2", "document-qa", { action: "disable", expectedRevision: 1 });
+  await expect(store.management.update("u2", "document-qa", {
+    action: "publish", expectedRevision: 2,
+  })).rejects.toThrow("PROMPT_PUBLICATION_REQUIRED");
+  expect(await runtime.catalog()).toEqual([]);
+  expect(await count("SELECT count(*) n FROM tool_management_audit")).toBe(2);
+  await store.management.update("u2", "prompt-optimizer", { action: "publish", expectedRevision: 2 });
+  expect((await runtime.catalog()).map((item) => item.id)).toEqual(["prompt-optimizer"]);
+  await store.management.update("u2", "document-qa", { action: "publish", expectedRevision: 2 });
+  expect((await runtime.catalog()).map((item) => item.id)).toEqual(["prompt-optimizer","document-qa"]);
+  expect(await count("SELECT count(*) n FROM tool_management_audit")).toBe(4);
+});

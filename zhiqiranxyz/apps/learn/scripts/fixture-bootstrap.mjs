@@ -364,6 +364,8 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/042-question-corrections.sql",import.meta.url),"utf8"));
     if (!(await pg.query("SELECT to_regclass('public.learn_question_feedback') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/043-certification-operations.sql",import.meta.url),"utf8"));
+    if (!(await pg.query("SELECT to_regclass('public.learn_first_batch_offerings') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/044-first-batch.sql",import.meta.url),"utf8"));
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
       securityArchive: createFileSecurityArchive(

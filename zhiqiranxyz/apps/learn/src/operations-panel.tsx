@@ -199,6 +199,15 @@ export function OperationsPanel({
           </section>
         </>
       )}
+      {ops?.firstBatch && <section aria-label="首批自学汇总">
+        <h2>首批自学汇总</h2>
+        <p>已开始 {ops.firstBatch.started} / 名单内报名学员 {ops.firstBatch.learners} 人</p>
+        <p>复测已记录 {ops.firstBatch.recordedRetests} / 已确认 {ops.firstBatch.confirmedRetests} 项
+          {" · "}当前待复测 {ops.firstBatch.scheduledRetests} 项</p>
+        <p>最近 30 天首次保存学习记录或建立课程实践（北京时间）</p>
+        <ul>{ops.firstBatch.startsByDay.map((item) =>
+          <li key={item.day}>{item.day} · {item.learners} 人</li>)}</ul>
+      </section>}
       {ops && (
         <>
           <section>

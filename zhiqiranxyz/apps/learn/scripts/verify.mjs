@@ -48,6 +48,7 @@ try {
     throw new Error("MIXED_TASK_SELECTOR");
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
+  const isFirstBatch = task === "L2-F08-01";
   const isQuestionCorrection = task === "L2-F15-02";
   const isRemediationPackage = task === "L2-F15";
   const isCertificationOperations = task === "L2-F15-03" || isRemediationPackage;
@@ -596,6 +597,8 @@ try {
     "../../packages/core/src/courses",
   ];
   if (suite.publicConsumer) sourceRoots.push("../www/src", "../www/scripts");
+  if (isFirstBatch) sourceRoots.push("../tool/src", "../tool/tests", "../tool/scripts", "../tool/db",
+    "../../packages/ai-execution/src", "../../packages/tool-contracts/src");
   const sourceDigest = () =>
     digest(
       sourceRoots
@@ -623,7 +626,7 @@ try {
       "L2-F03-01",
       "L2-F02-03",
       "L2-F02",
-    ].includes(task) || isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation
+    ].includes(task) || isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation || isFirstBatch
   ) {
     receipt.predecessor = l2Prerequisite;
     if (transitionPredecessor)
@@ -690,6 +693,14 @@ try {
       receipt.packageComplete = isMockPackage;
       receipt.nextTask = isMockPackage ? "L2-F15-01" : isMockReport ? "L2-F14" : isMockDelivery ? "L2-F14-03" : "L2-F14-02";
     }
+    if (isFirstBatch) {
+      receipt.packageComplete = false;
+      receipt.nextTask = "L2-F08-02";
+      const scope = path.resolve(app, "../../docs/release/first-batch.md");
+      const committedScope = execFileSync("git", ["show", sha + ":zhiqiranxyz/docs/release/first-batch.md"]);
+      receipt.releaseScopeDigest = digest(readFileSync(scope));
+      if (receipt.releaseScopeDigest !== digest(committedScope)) throw Error("FIRST_BATCH_SCOPE_NOT_COMMITTED");
+    }
     if (isRemediation) {
       receipt.predecessors = remediationPredecessors;
       receipt.packageComplete = isRemediationPackage;
@@ -711,6 +722,7 @@ try {
         "vitest.config.ts",
         "tsconfig.json",
         "../../packages/core/package.json",
+        ...(isFirstBatch ? ["../tool/package.json","../tool/vite.config.ts","../tool/vitest.config.ts","../tool/tsconfig.json"] : []),
       ].map((f) => path.resolve(app, f)),
     ]
       .sort()
@@ -777,7 +789,8 @@ try {
     const cmd = [script, ...extra];
     const child = spawnSync(process.execPath, cmd, {
       cwd: app,
-      env: { ...process.env, LEARN_VERIFICATION_ID: receipt.verificationId },
+      env: { ...process.env, LEARN_VERIFICATION_ID: receipt.verificationId,
+        ...(isFirstBatch ? { TOOL_ADAPTER_MODE: "fixture", TOOL_VERIFICATION_ID: receipt.verificationId } : {}) },
       encoding: "utf8",
       timeout: suite.timeoutMs ?? 180000,
       maxBuffer: 16 * 1024 * 1024,
@@ -893,7 +906,7 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation) {
+      if (isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation || isFirstBatch) {
         if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {
@@ -905,6 +918,22 @@ try {
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs");
+      if (isFirstBatch) {
+        const toolRunner = "../tool/scripts/run.mjs";
+        run("tool-check", toolRunner, ["check"]);
+        const reportPath = path.join(output, "tool-vitest.json");
+        run("tool-test", toolRunner, ["test", "--reporter=json", "--outputFile=" + reportPath]);
+        const tool = JSON.parse(readFileSync(reportPath, "utf8"));
+        receipt.toolTestCount = validateTestReport(tool, ["tests/control.test.ts","tests/document-qa.test.ts","tests/persistence.test.ts"]);
+        receipt.toolAssertions = ["L20801-TOOL-ORDER","F0403-SHARED","F0403-QUOTA","F0902-QUOTA","F0902-DISPATCH"];
+        for (const id of receipt.toolAssertions) {
+          const matches = tool.testResults.flatMap((f) => f.assertionResults).filter((a) => a.title.startsWith(id + " "));
+          if (matches.length !== 1 || matches[0].status !== "passed") throw Error("MISSING_TOOL_ASSERTION:" + id);
+        }
+        run("tool-build", toolRunner, ["build"]);
+        run("tool-http", toolRunner, ["test:smoke"]);
+      }
+
       if (
         [
           "L2-F01-01",

@@ -31,6 +31,13 @@ const certificationOperations = {
 
 export const suites = {
   F: {
+    "L2-F08-01": {
+      files: ["tests/first-batch.test.ts", "tests/question-bank.test.ts"],
+      assertions: ["L20801-SELF", "L20801-CLOSED", "L20801-ROLES", "L20801-OLD-MOCK"],
+      releaseScope: "L2-first-batch-scope-and-common-workflows-controlled",
+      publicConsumer: true,
+      timeoutMs: 600000,
+    },
     "L2-F15": certificationOperations,
     "L2-F15-03": certificationOperations,
     "L2-F15-02": {
