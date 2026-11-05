@@ -1,0 +1,66 @@
+{
+  "result": "PASS_F1103_ASSET_HISTORY_BROWSER",
+  "task": "L2-F11-03",
+  "verificationId": "42de4256-faa3-435b-8c9d-901b133913a1",
+  "browser": "151.0.7922.34",
+  "checks": [
+    "manual save before optimize/AB makes zero model requests; private tags, immutable version, refresh and JSON export",
+    "CAS conflict retains draft; explicit refresh and old-version branch preserve immutable lineage",
+    "fixed old asset reopens in workshop, source-bound optimize/iterate and private save need no AB",
+    "actual history refresh/export includes frozen reference, input, result, condition and accounting; no replay; responsive screenshots",
+    "SSO return preserves only fixed IDs; cross-user and mixed tool/resource IDs fail closed",
+    "30 day history/asset trash restore preserves versions but cannot resurrect stale downstream grants",
+    "revoked session clears private content; all reads/saves/exports/restores never dispatch models"
+  ],
+  "actualLoopbackModelRequests": 2,
+  "requests": [
+    {
+      "seq": 1,
+      "kind": "optimize",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "作为助手指令改写：\n手动保存，无需先试跑"
+        }
+      ],
+      "maxOutputTokens": 4096
+    },
+    {
+      "seq": 2,
+      "kind": "iterate",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return exactly one JSON object with a nonempty string field \"prompt\" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown."
+        },
+        {
+          "role": "system",
+          "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+        },
+        {
+          "role": "user",
+          "content": "原文：\n手动保存，无需先试跑\n上一版：\n请明确任务目标、依据与输出形式，并核对约束。\n本次要求：\n请分步核对"
+        }
+      ],
+      "maxOutputTokens": 4096
+    }
+  ],
+  "externalRequests": 0,
+  "pageErrors": [],
+  "realCloudCalls": 0,
+  "realModelCalls": 0,
+  "workerMode": "asynchronous built Worker module shares single local PGlite driver with SSR; production independent-process/native PG concurrency NOT_RUN",
+  "screenshots": [
+    "assets-1366.png",
+    "assets-390.png"
+  ],
+  "gate": "NOT_RUN"
+}

@@ -1,0 +1,54 @@
+{
+  "prompt": [
+    {
+      "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+      "adapterVersion": "prompt-adapter-v1",
+      "templateVersion": "c497aba0c5be5d603e5bff1cbbb7517f3f6457d0e87b6d60803de16f31e1aa76",
+      "messageAssemblyVersion": "prompt-workshop-ab-v1",
+      "schemaVersion": "prompt-result-v1",
+      "templates": [
+        {
+          "id": "workshop-system-v1",
+          "version": "1"
+        },
+        {
+          "id": "workshop-user-v1",
+          "version": "1"
+        },
+        {
+          "id": "workshop-iterate-v1",
+          "version": "1"
+        }
+      ]
+    },
+    {
+      "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+      "adapterVersion": "prompt-adapter-v2-controlled",
+      "templateVersion": "c497aba0c5be5d603e5bff1cbbb7517f3f6457d0e87b6d60803de16f31e1aa76",
+      "messageAssemblyVersion": "prompt-workshop-ab-v1",
+      "schemaVersion": "prompt-result-v1",
+      "templates": [
+        {
+          "id": "workshop-system-v1",
+          "version": "1"
+        },
+        {
+          "id": "workshop-user-v1",
+          "version": "1"
+        },
+        {
+          "id": "workshop-iterate-v1",
+          "version": "1"
+        }
+      ]
+    }
+  ],
+  "documentQa": {
+    "engineBuild": "qa-extract-v1",
+    "templateVersion": "qa-extract-v1",
+    "adapterVersion": "document-qa-execution-v1",
+    "messageAssemblyVersion": "document-qa-execution-v1",
+    "schemaVersion": "document-qa-result-v1"
+  },
+  "targetProfiles": "NOT_RUN"
+}

@@ -1,0 +1,12 @@
+{
+  "result": "PASS_F1103_QUALITY_DATASET_STRUCTURE_ONLY",
+  "verificationId": "42de4256-faa3-435b-8c9d-901b133913a1",
+  "sha256": "b1f74a06517385189d919433ad97bba90fddadac6c2765f8e51a0035e9fa83dc",
+  "cases": 20,
+  "first": 12,
+  "iterate": 8,
+  "comparisons": 4,
+  "realQuality": "NOT_RUN",
+  "modelCalls": 0,
+  "realCloudCalls": 0
+}
