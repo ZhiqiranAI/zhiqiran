@@ -1,0 +1,9 @@
+{
+  "admission-check.json": "085d0564f31bea33c6a92524b8031f0ba57380029bb67e0b3050affb4548a4aa",
+  "audit.py": "15259fc508dfc5740613043d456c7e079e6db36931061a820afd95fa9e38193f",
+  "candidate-check.json": "4f36536fadb021a37fa8d7f2daf14305818eed07f8fda2de120b0fd499d51b40",
+  "check-admission.mjs": "552124ffca1ea3f304d1dd6fa6ac12fa95cdec94fc33c0daf3d1bad486247df8",
+  "receipt.json": "8943e31ec90f7ee90d177ced9969f4601d6959e8fe5332bc2889c04599ed507e",
+  "report.md": "c7bd6c1890bca939a0a3c94c57e868be89dd001055fb043a23a0b12596649c38",
+  "resource-matrix.json": "6c71e4e5eb02dbad2e5bca7ccadf464436311a48d0754c006cb0ddbb383294c8"
+}
