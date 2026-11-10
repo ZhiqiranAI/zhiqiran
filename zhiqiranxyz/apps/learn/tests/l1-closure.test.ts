@@ -304,7 +304,7 @@ it("F0803-FREEZE package suite is precisely the union of 01/02/03 and defaults c
     ]);
   for (const [s, t] of [
     ["F", "L2-F09-01"],
-    ["I", "L1-I01"],
+    ["I", "L1-I02"],
     ["P", "L1-P01"],
     ["RELEASE", "L1-RELEASE"],
   ])
