@@ -7,6 +7,8 @@
 - `packages/*` 放置可复用基础能力包
 - `apps/*` 放置面向运行态或演示态的应用
 
+环境配置统一使用根目录 [`.env.example`](./.env.example)，复制为同目录 `.env.local` 后填写。数据库使用代码已有的 `DATABASE_URL`，Learn 存储使用 `LEARN_OSS_*`；API/www 原共享存储的 `FDE_OSS_*` 契约保留在同一模板内。优先填写第 1、2 节，其余由执行人整理。API/www 的非 fixture Vite 配置从工程根读取环境文件，Learn/Tool 仍按服务注入环境变量，不自动加载 dotenv；不能把管理连接或多服务凭据整体注入普通运行服务。详细填写及旧字段迁移见[简化填写入口](./docs/admission/l1-i01/README.md#简化填写入口)。
+
 当前提供了一个最小接入闭环：
 
 - `@zhiqiranxyz/core`：基础模块包

@@ -12,6 +12,7 @@ coverage
 **/coverage
 .artifacts
 **/.artifacts
+.certs
 
 .env
 .env.local
