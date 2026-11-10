@@ -1154,7 +1154,7 @@ export function requiredReceipts(stage, task) {
   const list = [];
   if (stage === "I") {
     list.push(`${phase}-G-F`);
-    if (task.endsWith("I02")) list.push(`${phase}-I01`);
+    if (/^L[123]-I02(?:-0[123])?$/.test(task)) list.push(`${phase}-I01`);
   }
   if (stage === "P") {
     list.push(`${phase}-G-I`);

@@ -191,6 +191,9 @@ it("checks exact candidates, prerequisite evidence and P isolation without runni
     { ...receipt, imageDigest: "" },
   ])
     expect(() => p.validateAdmission("I", "L1-I01", r, context)).toThrow();
+  for (const task of ["L1-I02", "L1-I02-01", "L1-I02-02", "L1-I02-03"])
+    expect(() => p.validateAdmission("I", task, { ...receipt, task }, context))
+      .toThrow("MISSING_ADMISSION_RECEIPT:L1-I01");
   expect(() =>
     p.validateAdmission("I", "L1-I01", receipt, { ...context, dirty: true }),
   ).toThrow();

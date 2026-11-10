@@ -12,6 +12,7 @@ import { createProductionSecurityArchive } from "../../../scripts/security-archi
 import {
   createDatabase,
   DataError,
+  platformSqlConnection,
   type TransactionDriver,
   type SecurityArchive,
 } from "./database.server";
@@ -46,12 +47,8 @@ export async function productionTransaction<T>(
     throw new DataError("REAL_DATABASE_DISABLED");
   const { withPlatformTransaction } =
     await import("@zhiqiran/platform/database");
-  return withPlatformTransaction(async (tx) =>
-    work({
-      query: async (text, params = []) => ({
-        rows: Array.from(await tx.unsafe(text, params as never[])) as never[],
-      }),
-    }),
+  return withPlatformTransaction((tx) =>
+    work(platformSqlConnection(tx)),
   ) as Promise<T>;
 }
 export async function configuredProductionDatabase(

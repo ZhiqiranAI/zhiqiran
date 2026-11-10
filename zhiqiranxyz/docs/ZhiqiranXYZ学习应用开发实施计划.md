@@ -1,8 +1,8 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.4.59<br>
+**版本：** v2.4.60<br>
 **日期：** 2026-11-10（Asia/Shanghai）<br>
-**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate。69个子任务DONE、0个FIX_REQUIRED、57个NOT_STARTED。23包DONE，其余19包NOT_STARTED。L1-G-F对正式测试候选884a85b为PASS/READY，原039cd733回执按历史范围保留。L2-G-F对43fb4d8为PASS/READY（原3158131为FAIL/BLOCKED），其余7个Gate为NOT_RUN。<br>
+**清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate。69个子任务DONE、L1-I02-01为IN_PROGRESS、0个FIX_REQUIRED、56个NOT_STARTED。23包DONE，L1-I02为IN_PROGRESS，其余18包NOT_STARTED。L1-G-F对正式测试候选884a85b为PASS/READY，原039cd733回执按历史范围保留。L2-G-F对43fb4d8为PASS/READY（原3158131为FAIL/BLOCKED），其余7个Gate为NOT_RUN。<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
 依据：[平台PRD v1.5.2](./ZhiqiranXYZ平台PRD.md)、[学习应用技术方案 v2.2.57](./ZhiqiranXYZ学习应用技术方案.md)、[线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md)。重构前仓库HEAD为`2cc1695`。[提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md)继续适用：按用户确认的当前及未来版本闭源授权复用prompt-optimizer，提示词工作坊为首个工具、资料问答为第二个工具。2026-10-30按用户决定，将ADP FDE定为首门线上课程，以[课程大纲 v1.3](/Users/anray/Documents/知其然AI实验室/腾讯云ADP-FDE认证课程大纲-v1.0.md)统一[备考系统策划 v1.3](/Users/anray/Documents/知其然AI实验室/腾讯云ADP_FDE认证备考系统策划方案.md)，增加认证测评与补弱工作包；原知识问答六单元转为该课实践支线，原线下教学、两工具、权限及既有验收阈值保留。复核见[覆盖与阶段复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md)。本次只修改文档，不实施新增能力，不回填历史运行证据或改变已有完成状态。
@@ -136,7 +136,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。L1-I01 及三个子任务均已完成。候选 `884a85b` 的资源准入为 `READY`，11 项正式 I 实测与清理回执已归档，结论为 `PASS_I`。下一项为 L1-I02。[L1-I01-03 证据归档](./execution/learn/L1-I01-03/attempt-01/report.md) L2-G-F 对 `43fb4d8` PASS/READY（仅 F），L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。
+当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。L1-I01 及三个子任务均已完成，候选 `884a85b` 的 11 项正式 I 实测与清理回执已归档。[L1-I01-03 证据归档](./execution/learn/L1-I01-03/attempt-01/report.md) L1-I02-01 已完成本机受控演练，实际准入 `BLOCKED`，正式联调 `NOT_RUN`。[L1-I02-01 证据与前置](./execution/learn/L1-I02-01/attempt-01/report.md) L2-G-F 对 `43fb4d8` PASS/READY（仅 F），L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -378,12 +378,13 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - task_id / phase / stage：`L1-I02 / L1 / I`
 - owner / reviewer：BE+FE+QA+TE / QA及对应产品、技术或教学负责人；具体人员待登记
 - depends_on：`["L1-I01"]`；additional_subtask_depends_on：`{}`
-- task_status：`NOT_STARTED`；stage_admission：`NOT_ASSESSED`；evidence：`[]`
+- task_status：`IN_PROGRESS`；stage_admission：`BLOCKED`；正式联调：`NOT_RUN`
+- subtask_status：`{"L1-I02-01":"IN_PROGRESS","L1-I02-02":"NOT_STARTED","L1-I02-03":"NOT_STARTED"}`
 - 需求依据：AC-CLASS及线下18AC的I子项；RV01—RV09。
 - 实施路径（相对zhiqiranxyz）：真实隔离候选；固定内容/模型/身份及功能回执。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
-- [ ] <a id="task-l1-i02-01"></a>**L1-I02-01** 在本机候选上以受控合成身份接入真实 RDS 和 OSS，走通编辑→审批→两班发放→教师/学员访问→单文件/ZIP→结课撤销；核对事务回滚和不同身份直调拒绝。
+- [ ] <a id="task-l1-i02-01"></a>**L1-I02-01** 在本机候选上以受控合成身份接入真实 RDS 和 OSS，走通编辑→审批→两班发放→教师/学员访问→单文件/ZIP→结课撤销；核对事务回滚和不同身份直调拒绝。[本机演练、正式准入与移交](./execution/learn/L1-I02-01/attempt-01/report.md)
 - [ ] <a id="task-l1-i02-02"></a>**L1-I02-02** 执行RV01—RV09适用真实子项：SSR/缓存/预览泄漏、A→B→A、旧派生件、发布冲突、跨科目回收、任务委托及取消/重启后的结果正确；仅受控数量与事件交错，不做容量压测。
 - [ ] <a id="task-l1-i02-03"></a>**L1-I02-03** 核对三样章文件哈希/格式、初始与阶段材料、教师原件隔离及受控停用事件后旧会话和委托拒绝。验证本人数据导出和到期清理，登记合成样本的构造方式。中央认证实际停用/注销、独立归档及恢复、部署回滚移交发布准备。
 
@@ -1727,3 +1728,7 @@ L1-I01-01 本地准备交付八项隔离操作授权请求和七文件十八断�
 ## 2026-11-10 L1-I01-03 正式 I 证据归档
 
 候选 `884a85b` 的 11 项正式 I 断言与同 SHA F Gate、实测及清理回执逐项复核通过。L1-I01-03 与 L1-I01 均为 DONE，资源准入为 `READY`，结果为 `PASS_I`。下一项 L1-I02，L1-G-I 仍为 `NOT_RUN / NOT_ASSESSED`。[03 复核及归档](./execution/learn/L1-I01-03/attempt-01/report.md)
+
+## 2026-11-10 L1-I02-01 本机业务演练
+
+以合成身份、PGlite 和本地对象完成双班教学与下载撤销演练，验证独立审批、不同身份直调拒绝及发布晚失败回滚。主分支接入已在隔离候选验证的 PostgreSQL JSON 参数修复，I02 子任务准入也要求 I01 回执。正式 RDS、OSS 和同候选准入待落实，L1-I02-01 与 L1-I02 均为 `IN_PROGRESS`，准入 `BLOCKED`，正式联调 `NOT_RUN`。下一项为 L1-I02-01 正式准入准备，L1-G-I 仍为 `NOT_RUN / NOT_ASSESSED`。[本机证据与待办](./execution/learn/L1-I02-01/attempt-01/report.md)
