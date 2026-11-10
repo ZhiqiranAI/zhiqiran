@@ -19,14 +19,14 @@
       "learn-converter",
       "www"
     ],
-    "revisionDecision": null
+    "revisionDecision": "Proposed: use 039cd733 as the L1 offline baseline, register the I suite in an isolated revision, revalidate affected F checks, and bind a new candidate and Gate before real stage admission. See README.md; no revised candidate selected yet."
   },
   "environment": {
-    "id": null,
+    "id": "L1-I01-local-workstation",
     "isolationEvidence": null,
     "accountProjectRef": null,
     "region": null,
-    "networkRef": null,
+    "networkRef": "Owner-confirmed public endpoint and workstation allowlist; verify-full and read-only catalog query succeeded at 19:11 Asia/Shanghai on 2026-11-09 (README.md, RDS read-only receipt).",
     "learnOrigin": null,
     "wwwOrigin": null,
     "authOrigin": null,
@@ -34,10 +34,10 @@
     "tlsEvidence": null
   },
   "responsibility": {
-    "owner": null,
-    "operator": null,
-    "reviewer": null,
-    "incidentContact": null
+    "owner": "Anray",
+    "operator": "Howell",
+    "reviewer": "Anray",
+    "incidentContact": "Anray"
   },
   "window": {
     "timezone": "Asia/Shanghai",
@@ -47,21 +47,21 @@
   "resources": {
     "sso": {
       "testIdentityMatrixRef": null,
-      "returnToAndCookieContractRef": null,
+      "returnToAndCookieContractRef": "README.md#拟采用的运行配置 (proposed local HTTPS origins, returnTo allowlist and cookie isolation; not deployed)",
       "identityEventAuthorityRef": null,
       "csrfSecretRef": null
     },
     "rds": {
-      "instanceDatabaseRef": null,
-      "majorVersion": null,
-      "stateAttestation": null,
-      "sqlReviewRef": null,
-      "caRef": null,
-      "roleGrantMatrixRef": null,
+      "instanceDatabaseRef": "pgm-uf6hs61s4ln82yw1; zhiqiranxyz/.env.local#DATABASE_URL (target confirmed by read-only session; current login owns database and has public schema CREATE)",
+      "majorVersion": 18,
+      "stateAttestation": "2026-11-09 21:01 Asia/Shanghai: approved development-only initialization committed as zhiqiranxyztest. Independent read-only verification found 84 Learn tables, 168 routines, zero occupied candidate runtime roles and zero non-owner ACL entries. Database ACL unchanged. See sql-review/owner-init-receipt.json.",
+      "sqlReviewRef": "README.md#单账号初始化审批单; sql-review/01-initialize.sql; sql-review/render-owner-init.py; sql-review/candidate-sql.sha256 (development-only scope; 039cd733 schema; approved and verified)",
+      "caRef": "zhiqiranxyz/.env.local#DB_SSL_CA_FILE (updated CA used for live verify-full; certificate chain and hostname passed, TLS 1.3)",
+      "roleGrantMatrixRef": "sql-review/02-verify-roles.sql (future formal I scope; deferred for single-account development)",
       "runtimeSecretRefs": null
     },
     "oss": {
-      "bucketEndpointRef": null,
+      "bucketEndpointRef": "zhiqiranxyz/.env.local#LEARN_OSS_BUCKET,LEARN_OSS_REGION,LEARN_OSS_ENDPOINT (owner confirms dedicated empty private bucket with public access blocked; API and role verification pending)",
       "testPrefix": null,
       "policyEvidenceRef": null,
       "cleanupScopeRef": null
@@ -257,6 +257,23 @@
   },
   "attachments": {
     "registrationPlan": "integration-registration-plan.json",
-    "completionGuide": "README.md"
+    "completionGuide": "README.md",
+    "boundedPreflightAndFixtureDecision": "README.md#集中确认清单",
+    "latestReadonlyPreflight": "README.md#zhiqiranxyztest-只读预检回执",
+    "developmentOwnerInitializationReview": "README.md#单账号初始化审批单",
+    "developmentOwnerInitializationReceipt": "sql-review/owner-init-receipt.json",
+    "developmentOwnerInitializationReceiptSha256": "cc80abb70a7600740c73abceb48936d88e29dac2c7b4545adc03ca6b8818307f",
+    "developmentDatabaseProbeReview": "README.md#真实库探针审批与执行",
+    "developmentDatabaseProbeReceipt": "development/rds-probe-receipt.json",
+    "developmentDatabaseProbeReceiptSha256": "e136c1694ce240bdc7f41477ca58b9dc181f071b6fe5c7eeff6503f4da34a050",
+    "localHybridHttpReceipt": "development/local-hybrid-http-receipt.json",
+    "localHybridHttpReceiptSha256": "5d3c23d4855fb77d7014caeb89abdf435ee4b3a103b942d2c60531c354bcc11c",
+    "hybridRealDatabaseOperationReview": "README.md#真实测试库混合联调审批与执行",
+    "hybridRealDatabaseReceipt": "development/hybrid-rds-http-receipt.json",
+    "hybridRealDatabaseReceiptSha256": "e52b42c7981aaf2c5adf78d8be6b056e8ba7a953e0a966c46f7e8dd40ea18993",
+    "developmentCloseoutReceipt": "formal-preparation/closeout-receipt.json",
+    "developmentCloseoutReceiptSha256": "3765cb12a4479809233c4a39c78c6b3458032ad3c6204af9ca14f430592a8529",
+    "formalOssStsScopeDraft": "formal-preparation/oss-sts-probe-draft.json",
+    "formalOssStsScopeDraftSha256": "022383e77dff094cd245b7d03f21294ae26839a24ee7d15fb448554345e4287a"
   }
 }

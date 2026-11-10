@@ -1,0 +1,69 @@
+{
+  "id": "L1-I01-DEV-DDL-20261109-01",
+  "scope": "DEVELOPMENT_OWNER_INITIALIZATION_ONLY",
+  "approval": {
+    "status": "APPROVED",
+    "approver": "Anray",
+    "operator": "Howell",
+    "authorizedFrom": "USER_APPROVAL_MESSAGE",
+    "executionNotBefore": "2026-11-09T20:56:42+08:00",
+    "authorizedUntil": "2026-11-10T20:00:00+08:00",
+    "sqlSha256": "2fee83241de9f5107efad2b9ca208eb96552872408b6d1c20219177b03e7c385"
+  },
+  "target": {
+    "instance": "pgm-uf6hs61s4ln82yw1",
+    "connectionRef": "zhiqiranxyz/.env.local#DATABASE_URL",
+    "hostPortDatabaseSha256": "d456188d38bd209ed7ba2bb1fd1f55ce38ea98f4006d0a58e969540d0058a8f4",
+    "databaseRole": "zhiqiranxyztest"
+  },
+  "execution": {
+    "status": "COMMIT_ACKNOWLEDGED",
+    "startedAt": "2026-11-09T13:00:27.371Z",
+    "dispatchedAt": "2026-11-09T13:00:40.240Z",
+    "commitAcknowledgedAt": "2026-11-09T13:01:07.997Z",
+    "previouslyInterruptedClient": "Initial client stalled while reserving the database connection. It was stopped, and the read-only audit verified zero Learn tables and routines and zero other initialization sessions before the SQL was submitted."
+  },
+  "verification": {
+    "status": "PASS_READ_ONLY",
+    "finishedAt": "2026-11-09T13:01:14.077Z",
+    "before": {
+      "database_matches": true,
+      "identity_matches": true,
+      "database_owner": true,
+      "read_only": true,
+      "postgres_version": "18.6",
+      "tls": true,
+      "tls_version": "TLSv1.3",
+      "database_acl_fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "tables": 0,
+      "indexes": 0,
+      "rls_tables": 0,
+      "routines": 0,
+      "user_triggers": 0,
+      "owner_mismatches": 0,
+      "non_owner_acl_entries": 0,
+      "other_init_sessions": 0,
+      "occupied_runtime_roles": 0
+    },
+    "after": {
+      "database_matches": true,
+      "identity_matches": true,
+      "database_owner": true,
+      "read_only": true,
+      "postgres_version": "18.6",
+      "tls": true,
+      "tls_version": "TLSv1.3",
+      "database_acl_fingerprint": "d41d8cd98f00b204e9800998ecf8427e",
+      "tables": 84,
+      "indexes": 109,
+      "rls_tables": 84,
+      "routines": 168,
+      "user_triggers": 96,
+      "owner_mismatches": 0,
+      "non_owner_acl_entries": 0,
+      "other_init_sessions": 0,
+      "occupied_runtime_roles": 0,
+      "databaseAclUnchanged": true
+    }
+  }
+}

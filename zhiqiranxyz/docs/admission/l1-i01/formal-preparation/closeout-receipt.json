@@ -1,0 +1,76 @@
+{
+  "id": "L1-I01-DEV-CLOSEOUT-20261110-01",
+  "date": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "scope": "DEVELOPMENT_CLOSEOUT_AND_FORMAL_I_OFFLINE_PREPARATION",
+  "developmentDisposition": "CLOSED_WITH_AUDIT_AND_GENERATION_RETAINED",
+  "ownerDecision": {
+    "actor": "Anray",
+    "bindingId": "hybrid-download",
+    "action": "RETAIN",
+    "observedGeneration": 6,
+    "databaseActionPerformedInCloseout": false
+  },
+  "codeSnapshot": {
+    "baseline": "039cd7331af6616e2c1eb9e3745164743489be14",
+    "path": ".artifacts/learn-i01-hybrid-closeout/039cd733-development.patch",
+    "sha256": "53445601cd086d1f76c1646cbf9de07d2dd6b5e1d156cc1c5cebadbe61c65b12",
+    "files": 8,
+    "replayedOnBaseline": true
+  },
+  "localChecks": {
+    "pinnedFSourceInputs": 630,
+    "pinnedFBundleFiles": 15,
+    "pinnedFOriginalEvidenceFiles": 8,
+    "pureAdmissionChecks": 8,
+    "packageChecks": 12,
+    "focusedFixtureTests": {
+      "runner": 7,
+      "auth": 19,
+      "objects": 8,
+      "productionOperations": 15,
+      "total": 49
+    },
+    "scopeAndReadiness": {
+      "result": "PASS_OFFLINE_PREPARATION_ONLY",
+      "baseline": "039cd7331af6616e2c1eb9e3745164743489be14",
+      "priorDevelopment": {
+        "result": "PASS_DEVELOPMENT_HYBRID_HTTP_WITH_AUDIT_RETAINED",
+        "sampleRows": 0,
+        "retainedDeliveryGeneration": 6,
+        "sourceEvidenceFilesVerified": 4
+      },
+      "runner": {
+        "formalFilesMissing": 7,
+        "plannedAssertions": 18,
+        "ungrantedFormalActions": [
+          "AUTH-SSO",
+          "AUTH-RDS",
+          "AUTH-DDL",
+          "AUTH-OSS",
+          "AUTH-DELETE",
+          "AUTH-STS",
+          "AUTH-ARCHIVE",
+          "AUTH-DEPLOY"
+        ],
+        "acceptsSyntheticPrebuildReceiptWithoutPerActionApproval": true
+      },
+      "draftScope": {
+        "prefix": "learn/i01/l1-i01-20261110-01/",
+        "ownedKeys": [
+          "learn/i01/l1-i01-20261110-01/owned/fixture.txt",
+          "learn/i01/l1-i01-20261110-01/owned/cancel.bin",
+          "learn/i01/l1-i01-20261110-01/owned/multipart.bin"
+        ],
+        "negativeControlKey": "learn/i01/l1-i01-20261110-01/deny/known.txt"
+      },
+      "realCloudCalls": 0,
+      "actualAdmission": "BLOCKED",
+      "actualIntegration": "NOT_RUN"
+    }
+  },
+  "formalISuite": "PROPOSED_NOT_REGISTERED",
+  "realOssSts": "NOT_RUN",
+  "actualIIntegration": "NOT_RUN",
+  "stageAdmission": "BLOCKED"
+}

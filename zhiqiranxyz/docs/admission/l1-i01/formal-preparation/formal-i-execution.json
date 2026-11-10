@@ -1,0 +1,49 @@
+{
+  "task": "L1-I01",
+  "stage": "I",
+  "runId": "9a8089d7b426e9e7e5d94b1d",
+  "candidateSha": "7bb066d59758457b575aa02890a37ea83d7618b7",
+  "gateSha256": "dfa0f13dfbb36016e6b78c76d1419b1b7fd9d7ffef0bea161ca6d5ba909c51f5",
+  "result": "EXECUTED_PARTIAL_NOT_PASSED",
+  "stageAdmission": "BLOCKED",
+  "completeStageRunnerResult": "NOT_RUN",
+  "evidence": {
+    "admission": {
+      "path": "zhiqiranxyz/.artifacts/learn-i01-formal-run.JCvTLK/admission.json",
+      "sha256": "363f8e87e5785264a203a05a6f30369f26ca71fa7d0768cdb0ab8236ae4c253f"
+    },
+    "databaseReport": {
+      "path": "zhiqiranxyz/.artifacts/learn-i01-formal-run.JCvTLK/database-vitest.json",
+      "sha256": "51bb98944cd7fb137d06bc7391a3b894b4b41128fa7e47be8e942c3b4991ad19"
+    },
+    "databaseCleanup": {
+      "path": "zhiqiranxyz/.artifacts/learn-i01-formal-run.JCvTLK/rds-reconciliation.log",
+      "sha256": "0b497f56b7e8bf5fd4fd349fa4bc04706b3372e55ac062c7885cc00b4824f5de"
+    },
+    "saeCloudTrace": "CONSOLE_OBSERVATIONS_ONLY_NO_COMPLETE_TRACE"
+  },
+  "caseResults": {
+    "L1I01-PRE-01": "PASS",
+    "L1I01-PRE-02": "PASS",
+    "L1I01-RDS-01": "PASS",
+    "L1I01-RDS-02": "PASS",
+    "L1I01-RDS-03": "PASS",
+    "L1I01-OSS-01": "OBSERVED_NO_RUNNER_PASS",
+    "L1I01-OSS-02": "FAIL_PROBE",
+    "L1I01-OSS-03": "PARTIAL_NO_RUNNER_PASS",
+    "L1I01-OSS-04": "OBSERVED_NO_RUNNER_PASS",
+    "L1I01-STS-01": "FAIL_PROBE",
+    "L1I01-STS-02": "NOT_RUN"
+  },
+  "cleanup": {
+    "rds": "PASS_NO_TEST_ROWS_EIGHT_NOLOGIN_BIDIRECTIONAL_ACL",
+    "oss": "PASS_TWO_OWNED_KEYS_DELETED_FOUR_KEYS_ABSENT",
+    "saeRunningInstances": {
+      "learn-i01-read": 0,
+      "learni01ossops": 0
+    },
+    "temporaryRamAttachment": "DETACHED_AUTHORIZATION_TABLE_EMPTY",
+    "temporaryRamPolicyDefinition": "RETAINED_UNBOUND",
+    "localTransientDatabaseSecretFile": "REMOVED"
+  }
+}

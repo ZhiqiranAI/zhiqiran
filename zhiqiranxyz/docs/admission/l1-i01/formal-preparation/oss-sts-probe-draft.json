@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "scope": "DIRECT_OSS_STS_PROBES_ONLY",
+  "runId": "l1-i01-20261110-01",
+  "bucketRef": "zhiqiranxyz/.env.local#LEARN_OSS_BUCKET",
+  "regionRef": "zhiqiranxyz/.env.local#LEARN_OSS_REGION",
+  "endpointRef": "zhiqiranxyz/.env.local#LEARN_OSS_ENDPOINT",
+  "prefix": "learn/i01/l1-i01-20261110-01/",
+  "ownedPrefix": "learn/i01/l1-i01-20261110-01/owned/",
+  "window": {
+    "startsAt": null,
+    "endsAt": null,
+    "timezone": "Asia/Shanghai"
+  },
+  "workload": {
+    "isolatedSaeTargetRef": null,
+    "oidcProviderRef": null,
+    "tokenMountRef": null,
+    "readRoleRef": null,
+    "writeRoleRef": null,
+    "deleteRoleRef": null,
+    "negativeTrustCaseRef": null
+  },
+  "objects": {
+    "fixture": {
+      "key": "learn/i01/l1-i01-20261110-01/owned/fixture.txt",
+      "bodyUtf8": "L1-I01 private OSS fixture\n",
+      "sizeBytes": 27,
+      "sha256": "4b34f53f1eeaf8bb554d246b5af5a95846e8f3e31348336201db35f6c164ff91",
+      "range": "bytes=0-5",
+      "rangeBodyUtf8": "L1-I01"
+    },
+    "cancelledPut": {
+      "key": "learn/i01/l1-i01-20261110-01/owned/cancel.bin",
+      "maxBytes": 65536
+    },
+    "multipartAbort": {
+      "key": "learn/i01/l1-i01-20261110-01/owned/multipart.bin",
+      "maxUploadIds": 1,
+      "maxBytes": 1048576,
+      "publishCompletedObject": false
+    },
+    "negativeControl": {
+      "key": "learn/i01/l1-i01-20261110-01/deny/known.txt",
+      "preexistingPrivateCanaryRequired": true,
+      "createdBy": "storage owner under separate scope",
+      "readRoleAllowed": false
+    }
+  },
+  "actions": {
+    "AUTH-STS": {
+      "approvalStatus": "NOT_GRANTED",
+      "operations": [
+        "approved workload exchange",
+        "authorized negative issuer/audience/subject or controlled denied role",
+        "expiry and refresh",
+        "deny after revocation or missing mount"
+      ],
+      "evidence": [
+        "redacted identity and policy references",
+        "credential lifetime and refresh timestamps",
+        "no default credential or metadata fallback"
+      ]
+    },
+    "AUTH-OSS": {
+      "approvalStatus": "NOT_GRANTED",
+      "operations": [
+        "private HEAD/GET/Range for fixture",
+        "negative reads for the known canary and anonymous fixture access",
+        "bounded fixture PUT and cancelled PUT",
+        "initiate and abort only the recorded multipart upload",
+        "permission or token failure denies access"
+      ],
+      "evidence": [
+        "provider request IDs with secret-free logs",
+        "bytes/hash/range and negative response",
+        "upload ID inventory and abort evidence"
+      ]
+    },
+    "AUTH-DELETE": {
+      "approvalStatus": "NOT_GRANTED",
+      "allowExactKeys": [
+        "learn/i01/l1-i01-20261110-01/owned/fixture.txt",
+        "learn/i01/l1-i01-20261110-01/owned/cancel.bin",
+        "learn/i01/l1-i01-20261110-01/owned/multipart.bin"
+      ],
+      "requiresRunOwnershipAndActualInventory": true,
+      "negativeControlExcluded": true,
+      "evidence": [
+        "before/after inventory",
+        "remaining items and failed operations"
+      ]
+    }
+  },
+  "constraints": {
+    "credentials": "SECRET_REFERENCES_ONLY",
+    "unknownWrite": "QUERY_ONLY",
+    "bucketWideListing": false,
+    "productionObjects": false,
+    "publicAclChanges": false,
+    "ramPolicyChanges": "SEPARATE_REVIEW_REQUIRED",
+    "applicationObjectKeys": "SEPARATE_EXACT_JOB_KEYS_REQUIRED"
+  },
+  "actualResult": "NOT_RUN"
+}
