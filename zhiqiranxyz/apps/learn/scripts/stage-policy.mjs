@@ -526,7 +526,22 @@ export const suites = {
       ],
     },
   },
-  I: {},
+  I: {
+    "L1-I01": {
+      files: [
+        "tests/integration/l1-i01-admission.test.ts",
+        "tests/integration/l1-i01-database.test.ts",
+        "tests/integration/l1-i01-objects.test.ts",
+        "tests/integration/l1-i01-identity.test.ts",
+      ],
+      assertions: [
+        "L1I01-PRE-01", "L1I01-PRE-02", "L1I01-RDS-01", "L1I01-RDS-02",
+        "L1I01-RDS-03", "L1I01-OSS-01", "L1I01-OSS-02", "L1I01-OSS-03",
+        "L1I01-OSS-04", "L1I01-STS-01", "L1I01-STS-02",
+      ],
+      timeoutMs: 1800000,
+    },
+  },
   P: {},
   RELEASE: {},
 };

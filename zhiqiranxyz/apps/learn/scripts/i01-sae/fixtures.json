@@ -1,0 +1,14 @@
+{
+  "objects": {
+    "learn/i01/l1-i01-20261110-01/deny/known.txt": {
+      "file": "known.txt",
+      "sha256": "83863fc4bd0a1f8e65c139c1663bab45438c28ff4ae2762cd29bfad5589f0596",
+      "sizeBytes": 29
+    },
+    "learn/i01/l1-i01-20261110-01/owned/fixture.txt": {
+      "file": "fixture.txt",
+      "sha256": "4b34f53f1eeaf8bb554d246b5af5a95846e8f3e31348336201db35f6c164ff91",
+      "sizeBytes": 27
+    }
+  }
+}

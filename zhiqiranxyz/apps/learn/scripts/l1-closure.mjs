@@ -354,6 +354,7 @@ export function freeze(directory) {
     "zhiqiranxyz/apps/learn/package.json",
     "zhiqiranxyz/apps/learn/vite.config.ts",
     "zhiqiranxyz/apps/learn/vitest.config.ts",
+    "zhiqiranxyz/apps/learn/vitest.real.config.ts",
     "zhiqiranxyz/apps/learn/tsconfig.json",
     "zhiqiranxyz/apps/www/src",
     "zhiqiranxyz/apps/www/scripts",

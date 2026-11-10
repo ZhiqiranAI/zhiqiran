@@ -17,7 +17,8 @@ import {
   digest,
 } from "./stage-policy.mjs";
 import { validateProduction } from "./production-policy.mjs";
-import { captureEvidence, freeze } from "./l1-closure.mjs";
+import { captureEvidence, freeze, verifyFrozen } from "./l1-closure.mjs";
+import { readI01, checkI01Assertions } from "./i01-admission.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
@@ -70,7 +71,7 @@ try {
       {
         sha,
         dirty,
-        prebuild: options["--validate-only"] === true,
+        prebuild: options["--validate-only"] === true || task === "L1-I01",
         checkEvidence: (id, gate) => {
           try {
             const file = path.resolve(
@@ -102,6 +103,8 @@ try {
     options["--phase"]
   )
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
+  const i01 = stage === "I" && task === "L1-I01";
+  if (i01) readI01({ admission: options["--admission"], sha, env: process.env, verifyFrozen });
   const suite = selectSuite(stage, task);
   for (const file of suite.files)
     if (!existsSync(path.join(app, file)))
@@ -113,7 +116,7 @@ try {
       );
       process.exit(0);
     }
-    validateProduction(process.env);
+    if (!i01) validateProduction(process.env);
   }
   output = path.join(
     app,
@@ -209,7 +212,9 @@ try {
     const cmd = [script, ...extra];
     const child = spawnSync(process.execPath, cmd, {
       cwd: app,
-      env: { ...process.env, LEARN_VERIFICATION_ID: receipt.verificationId },
+      env: { ...process.env, LEARN_VERIFICATION_ID: receipt.verificationId,
+        ...(i01 ? { LEARN_I01_ADMISSION: path.resolve(options["--admission"]) } : {}),
+      },
       encoding: "utf8",
       timeout: suite.timeoutMs ?? 180000,
       maxBuffer: 16 * 1024 * 1024,
@@ -275,10 +280,9 @@ try {
         ...suite.files,
         "--outputFile=" + path.join(output, "vitest.json"),
       ]);
-      receipt.testCount = validateTestReport(
-        JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
-        suite.files,
-      );
+      const report = JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8"));
+      if (i01) checkI01Assertions(report, suite.assertions);
+      receipt.testCount = validateTestReport(report, suite.files);
       receipt.result = "PASS_" + stage;
     }
     if (task === "L1-F08") receipt.candidateFile = "l1-candidate.json";

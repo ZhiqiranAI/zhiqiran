@@ -14,6 +14,12 @@ if (
 )
   throw new Error("INVALID_REAL_SUITE");
 const require = createRequire(import.meta.url);
+const env = process.env.LEARN_I01_ADMISSION
+  ? Object.fromEntries(["PATH", "HOME", "TMPDIR", "LANG", "LEARN_I01_ADMISSION",
+      "LEARN_VERIFICATION_ID", "LEARN_ADAPTER_MODE"]
+      .filter((key) => process.env[key] !== undefined)
+      .map((key) => [key, process.env[key]]))
+  : process.env;
 const result = spawnSync(
   process.execPath,
   [
@@ -29,7 +35,7 @@ const result = spawnSync(
   ],
   {
     stdio: "inherit",
-    env: { ...process.env, LEARN_VERIFICATION_STAGE: stage },
+    env: { ...env, LEARN_VERIFICATION_STAGE: stage },
   },
 );
 process.exit(result.status ?? 1);
