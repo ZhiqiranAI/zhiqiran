@@ -1,0 +1,34 @@
+{
+  "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+  "candidateSql": {
+    "zhiqiranxyz/apps/learn/db/initialization/001-foundation.sql": "fb0224b85478860b987e12d34c1c4b34e51ce015045d8c235b4a4a8010a8e796",
+    "zhiqiranxyz/apps/learn/db/initialization/002-workspace.sql": "b4f3b3de04c7500e239fc57e08f1ef0115083c641a15ff7175593b4d1d812c57",
+    "zhiqiranxyz/apps/learn/db/initialization/003-courses.sql": "55d8425ab04c9b5ad72e5e8ccb158a528191e2e8245582a7047af7dacd328b73",
+    "zhiqiranxyz/apps/learn/db/initialization/004-publishing.sql": "1c8d51420a06b5cd780260d9a2cac72d79eabb5e06633457cb77e62517975222",
+    "zhiqiranxyz/apps/learn/db/initialization/005-arrangement.sql": "67a7c377b98dad9947ec5d55f38c4c7e25c60673ce95f78b3b88d006fd405c7f",
+    "zhiqiranxyz/apps/learn/db/initialization/006-people.sql": "be57b7bf838d5be5abe2aa1d13028d24e1eae3e1f164c47ce4c5234f8a6a2241",
+    "zhiqiranxyz/apps/learn/db/initialization/007-classroom.sql": "de8a15728cff933282690b83b7d15996a840d8b241fbf4a16e5a8a4a52fdbf1d",
+    "zhiqiranxyz/apps/learn/db/initialization/008-offline-facts.sql": "3c43d71251cda577c06bf45a23feb093b46b27c60b5ddc6f6143f67c4efb5b7e",
+    "zhiqiranxyz/apps/learn/db/initialization/009-file-review.sql": "25252b91926c27f06a41b48ea59b398591e37f697b2e96f07b7df708abc1a382",
+    "zhiqiranxyz/apps/learn/db/initialization/010-download-packages.sql": "073054e830be261e2ae768c69506555229a23c5b17aa3a1f2e1368cc62ee1daf",
+    "zhiqiranxyz/apps/learn/db/initialization/011-file-lifecycle.sql": "29943219f714cef7ab0c2a1f3f3280114720097375c191b92f4e32b24f92d727",
+    "zhiqiranxyz/apps/learn/db/initialization/012-classroom-reading.sql": "5559c5b6d462852d8acbc4644ff88e4b1f1c08e665c916b7002dec229e5d06e9",
+    "zhiqiranxyz/apps/learn/db/initialization/013-generated-documents.sql": "1c4e75086517d1440abd6e6b25dfd7d24fa0c95a86eaf2e917d5889b6ce95663",
+    "zhiqiranxyz/apps/learn/db/initialization/014-course-sources.sql": "00db618a912d298b830442e916d1f12e2169ff58e3ae9d63b8dde53421f20f60",
+    "zhiqiranxyz/apps/learn/db/initialization/015-controlled-teaching.sql": "b721c991e31d1f728098da400d9cec23d74e646173db2b78dfc83913145849f4",
+    "zhiqiranxyz/apps/learn/db/initialization/016-operations-lifecycle.sql": "01c60b3ad9b20dc40baa704405d8b8829a8e204b9f5fa6fdae290be624e22cad",
+    "zhiqiranxyz/apps/learn/db/initialization/permissions.sql": "c0b3423b995f9a32de60a16bfb874ecaf99921b8c3853b4ee9fb66821341b0e4",
+    "zhiqiranxyz/apps/learn/tests/i02-accounts.sql": "5dc52b9f8c23e154ae852ff97bb0ca4c996d4ba25214363bc1737f1f754be2bf",
+    "zhiqiranxyz/apps/learn/tests/i02-asset.sql": "6eef8cd598b02c20355e6e7ab2a59d68bcc51554f6b20901487a02bac0df81b8",
+    "zhiqiranxyz/apps/learn/tests/i02-seed.sql": "aee501fdd9d96128d65301a71ac021153c5017082386402ef2e7ca26aff86299"
+  },
+  "approvalSql": {
+    "sql/audit.sql": "e61186277947e8a2638795955f494191194169f43519c931308bbe34e6a11175",
+    "sql/cleanup.sql": "0a3a78fbd39bdc438942d3441115aff626c84072307bd0c7cd922177f9d69703",
+    "sql/initialize.psql": "bf00b585aab5b3446fb60d433c331b7c5e09a24a98752f9924cc44a2f75e3937",
+    "sql/preflight.sql": "265e63b7fc76611346001566ee765da4b71a91dcf042a47cd30289a2b2783dfb",
+    "sql/provision.psql": "3c5ab1f2ffb328ca557d6caa7be2250e99da245d8a32669271b163a82ce83ffc",
+    "sql/reconcile.sql": "723adf692b7fe0e34fd8363ff6d73a0740391c5577226eb1cecb8a04079e6c9d",
+    "sql/verify-scratch.sql": "280b3fde676dd477c28c99abd1e4e8ebae98883759eefb5ac8b9a7eafedb29a9"
+  }
+}

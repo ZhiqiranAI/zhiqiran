@@ -1,0 +1,101 @@
+{
+  "task": "L1-I02-01",
+  "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+  "admission": "BLOCKED",
+  "actualIntegration": "NOT_RUN",
+  "historicalI01": {
+    "candidateSha": "884a85bec72050d94a1e1c4df195fac63feb79df",
+    "result": "PASS_I",
+    "testCount": 11,
+    "runnerReceiptPath": "zhiqiranxyz/docs/execution/learn/L1-I01-03/attempt-01/evidence/formal-runner-receipt.json",
+    "runnerSha256": "6b42ca8141526d4a12c5504937c724a557209e3280c67ac386451eaf2259ff78",
+    "executionReceiptPath": "zhiqiranxyz/docs/execution/learn/L1-I01-03/attempt-01/evidence/formal-i-expiry-execution.json",
+    "executionSha256": "e69a3160fcef0ff88f97e5e6aedb7631244f414706f4621386ce504cdbaa43f9"
+  },
+  "currentI01": {
+    "requiredResult": "DONE",
+    "resourceVerificationRequired": "PASS_APPROVED_SCOPE_READONLY",
+    "status": "PENDING_APPROVED_RESOURCE_RECHECK"
+  },
+  "assertions": [
+    {
+      "id": "L1I0201-PRE",
+      "source": "tests/integration/l1-i02-01.test.ts",
+      "result": "NOT_RUN",
+      "expected": "Native verify-full PostgreSQL, distinct scratch-only roles, 84 RLS tables, empty scratch scope, exact OSS input hash and absent output"
+    },
+    {
+      "id": "L1I0201-JOURNEY",
+      "source": "tests/integration/l1-i02-01.test.ts",
+      "result": "NOT_RUN",
+      "expected": "Independent edit/review/publish, two cohort releases and identity denials, exact HEAD/Range/GET, worker ZIP with independent CRC and manifest, late transaction rollback, archived cohort revocation"
+    }
+  ],
+  "fixture": {
+    "path": "zhiqiranxyz/apps/learn/content/fixtures/publishing/input.txt",
+    "sha256": "ca8f117440fd437b23dcd3eb6380ead5aff0a4bdb4352ff7dd851dd4c78d61a1",
+    "bytes": 128
+  },
+  "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
+  "ossPolicyDraftSha256": "7ad556e374db43df0ab8ba97f4a80fc1422bc8dbef22e6ad1f868669513b52fc",
+  "realCloudCalls": 0,
+  "productionCredentialsUsed": false,
+  "deployOrRelease": false,
+  "proposedApproval": {
+    "status": "NOT_GRANTED",
+    "operator": "Howell",
+    "timeZone": "Asia/Shanghai",
+    "durationMinutes": 60,
+    "actions": [
+      "RDS_PREFLIGHT",
+      "SCRATCH_INIT_AND_SEED",
+      "EXACT_OSS",
+      "BUSINESS_AND_ROLLBACK",
+      "CLEANUP"
+    ],
+    "database": "learn_i0201_01",
+    "rdsControlDatabase": "postgres",
+    "rdsTls": "verify-full",
+    "loginRoles": [
+      "learn_i0201_owner",
+      "learn_i0201_web",
+      "learn_i0201_worker"
+    ],
+    "ossBucket": "zhiqiranxyz",
+    "ossKeys": [
+      "learn/i02/l1-i02-01-01/original.txt",
+      "learn/i02/l1-i02-01-01/result.zip"
+    ],
+    "realRunnerTimeoutMinutes": 8
+  },
+  "fGate": {
+    "path": "f-gate.json",
+    "sha256": "97239d62da4d40095dfcbaf94e7994ae92a433f1a6f8396edcdab7e5c0785d55",
+    "result": "PASS",
+    "admission": "READY",
+    "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+    "localBundleDigest": "6a4a3de0931da1cbc5537ea1c48900d5c146f727a347d1e3c745a21f5b45f8cb",
+    "learnTests": 360,
+    "wwwTests": 21,
+    "httpChecks": 58,
+    "affectedCandidatePaths": [
+      "zhiqiranxyz/apps/learn/scripts/i02-admission.d.mts",
+      "zhiqiranxyz/apps/learn/scripts/i02-admission.mjs",
+      "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+      "zhiqiranxyz/apps/learn/scripts/verify.mjs",
+      "zhiqiranxyz/apps/learn/tests/i02-accounts.sql",
+      "zhiqiranxyz/apps/learn/tests/i02-asset.sql",
+      "zhiqiranxyz/apps/learn/tests/i02-journey.ts",
+      "zhiqiranxyz/apps/learn/tests/i02-seed.sql",
+      "zhiqiranxyz/apps/learn/tests/integration/l1-i02-01.test.ts",
+      "zhiqiranxyz/apps/learn/tests/l1-i02-01-local.test.ts",
+      "zhiqiranxyz/apps/learn/tests/runner.test.ts"
+    ],
+    "evidenceSha256": {
+      "f-frozen-candidate.json": "6a4a3de0931da1cbc5537ea1c48900d5c146f727a347d1e3c745a21f5b45f8cb",
+      "f-http-output.txt": "fb1b5f66c300faec99155459a75f3e09dd550b96a64f9d234dab7050dcb3a3e2",
+      "f-runner-receipt.json": "fbd1ed5d5c9dccd6a887848f6e08a5fa5d772cb4eece11e5d78baa07ad41a0dc"
+    }
+  },
+  "offlineAdmissionGuard": "FAIL_CLOSED:MISSING_ADMISSION_RECEIPT:L1-I01"
+}
