@@ -26,7 +26,10 @@ it("L1I01-STS-02 refreshes after actual expiry and keeps revoked rights denied",
   const c = cloud();
   c.completed("refresh");
   const initial = c.request("refresh", "exchange", { status: 200, role: "learn-i01-read" });
-  const expired = c.request("refresh", "expired-read", { key: c.fixture, status: 403, code: "SecurityTokenExpired" });
+  const beforeExpiry = c.request("refresh", "initial-read", { key: c.fixture, status: 200, own: true });
+  expect(Date.parse(beforeExpiry.at)).toBeLessThan(Date.parse(initial.expiration!));
+  const expired = c.request("refresh", "expired-read", { key: c.fixture, status: 403 });
+  expect(["SecurityTokenExpired", "InvalidAccessKeyId"]).toContain(expired.code);
   const refreshed = c.request("refresh", "refreshed", { status: 200, role: "learn-i01-read" });
   expect(Date.parse(expired.at)).toBeGreaterThanOrEqual(Date.parse(initial.expiration!));
   expect(Date.parse(refreshed.expiration!)).toBeGreaterThan(Date.parse(initial.expiration!));

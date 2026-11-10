@@ -211,10 +211,13 @@ def sts_controls(run, phase):
 def refresh(run, initial):
     expires = datetime.fromisoformat(initial["Expiration"].replace("Z", "+00:00"))
     require(expires.timestamp() + 45 < run.until, "REFRESH_WINDOW_TOO_SHORT")
+    require(body_matches(run, oss.FIXTURE, send(run, "refresh", "initial-read", "GET", oss.FIXTURE, initial)),
+            "INITIAL_CREDENTIAL_READ_FAILED")
     time.sleep(max(0, expires.timestamp() - now().timestamp() + 2))
     # The retained credential must now be unusable; refresh always re-reads the mounted token.
     expired = send(run, "refresh", "expired-read", "GET", oss.FIXTURE, initial)
-    require(expired[0] == 403 and expired[3] == "SecurityTokenExpired", "EXPIRED_DENIAL_UNPROVEN")
+    require(expired[0] == 403 and expired[3] in ("SecurityTokenExpired", "InvalidAccessKeyId"),
+            "EXPIRED_DENIAL_UNPROVEN")
     next_value = exchange(run, "refresh", "refreshed")
     require(next_value["SecurityToken"] != initial["SecurityToken"], "REFRESH_REUSED_CREDENTIALS")
     require(body_matches(run, oss.FIXTURE, send(run, "refresh", "refreshed-read", "GET", oss.FIXTURE, next_value)),

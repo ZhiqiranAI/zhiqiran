@@ -14,5 +14,7 @@ export default defineConfig({
         ? ["tests/integration/**/*.test.ts"]
         : ["tests/performance/**/*.test.ts"],
     passWithNoTests: false,
+    // Each I worker verifies the frozen candidate and its evidence before its first assertion.
+    ...(stage === "I" ? { testTimeout: 30_000 } : {}),
   },
 });
