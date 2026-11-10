@@ -1,4 +1,5 @@
 import type { Principal } from "../auth.server";
+import type { PlatformPgTransaction } from "@zhiqiran/platform/database";
 
 export type Row = Record<string, unknown>;
 export interface SqlConnection {
@@ -149,6 +150,27 @@ export function createDatabase(
 }
 export type LearnDatabase = ReturnType<typeof createDatabase>;
 
+export function platformSqlConnection(tx: PlatformPgTransaction): SqlConnection {
+  return {
+    async query<T extends Row>(text: string, params: unknown[] = []) {
+      const jsonTextParameters = new Set(
+        Array.from(
+          text.matchAll(/\$(\d+)\s*::\s*jsonb?\b/gi),
+          ([, index]) => Number(index) - 1,
+        ),
+      );
+      // Learn callers supply JSON text. Bind it as text and let the explicit
+      // SQL cast decode it without a second JSON serialization by postgres.js.
+      const bound = params.map((value, index) =>
+        typeof value === "string" && jsonTextParameters.has(index)
+          ? tx.typed(value, 25)
+          : value,
+      );
+      return { rows: Array.from(await tx.unsafe(text, bound as never[])) as T[] };
+    },
+  };
+}
+
 // No env read, pool, SDK or remote probe on import/construction in fixture mode.
 export function createRealDatabase(
   mode: "fixture" | "real",
@@ -162,16 +184,7 @@ export function createRealDatabase(
           throw new DataError("REAL_DATABASE_DISABLED");
         const { withPlatformTransaction } =
           await import("@zhiqiran/platform/database");
-        return withPlatformTransaction(async (tx) =>
-          work({
-            query: async <T extends Row>(
-              text: string,
-              params: unknown[] = [],
-            ) => ({
-              rows: Array.from(await tx.unsafe(text, params as never[])) as T[],
-            }),
-          }),
-        );
+        return withPlatformTransaction((tx) => work(platformSqlConnection(tx)));
       },
     },
     "real",
