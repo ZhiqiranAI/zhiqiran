@@ -83,6 +83,9 @@ def send(run, phase, check, method, key, credentials, *, body=None, headers=None
     require(key in ALLOWED_KEYS or (key is None and query == "versioning"), "KEY_OUT_OF_SCOPE")
     path = "/" if key is None else quote("/" + key, safe="/")
     headers = dict(headers or {})
+    # urllib otherwise adds an unsigned form content type for body requests.
+    if body is not None:
+        headers.setdefault("content-type", "application/octet-stream")
     if credentials is not None:
         headers.update({"x-oss-date": now().strftime("%Y%m%dT%H%M%SZ"),
                         "x-oss-security-token": credentials["SecurityToken"],
@@ -174,9 +177,11 @@ def sts_controls(run, phase):
     own = EXPECTED["role"]
     foreign = own.rsplit("/", 1)[0] + "/" + (OPS_ROLE if own.endswith(READ_ROLE) else READ_ROLE)
     status, request_id, code, _ = sts(read_token(), foreign, run)
-    require(status in (400, 403), "FOREIGN_ROLE_ACCEPTED")
     emit(run, phase, "foreign-role", status=status, requestId=request_id, code=code,
          target=foreign.rsplit("/", 1)[-1])
+    require(status != 200, "FOREIGN_ROLE_ACCEPTED")
+    require(status in (400, 403) or (status, code) == (401, "AuthenticationFail.NoPermission"),
+            "FOREIGN_ROLE_UNEXPECTED_STATUS")
     token_var = "ALIBABA_CLOUD_OIDC_TOKEN_FILE"
     token_path = os.environ.pop(token_var)
     try:

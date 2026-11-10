@@ -11,8 +11,12 @@ it("L1I01-STS-01 exchanges real RRSA identities and rejects mismatched claims, r
     const exchange = c.request(phase, "exchange", { status: 200, role: own });
     expect(Date.parse(exchange.expiration!)).toBeGreaterThan(Date.parse(exchange.at));
     const denied = c.request(phase, "foreign-role", { target: other });
-    expect([400, 403]).toContain(denied.status);
-    expect(denied.code).toMatch(/Role|OIDC|Unauthorized|NoPermission|Denied/i);
+    if (denied.status === 401) {
+      expect(denied.code).toBe("AuthenticationFail.NoPermission");
+    } else {
+      expect([400, 403]).toContain(denied.status);
+      expect(denied.code).toMatch(/Role|OIDC|Unauthorized|NoPermission|Denied/i);
+    }
     for (const check of ["wrong-audience", "wrong-subject", "missing-mount"])
       expect(c.event(phase, check).rejected).toBe(true);
   }
