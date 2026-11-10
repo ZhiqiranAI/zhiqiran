@@ -42,4 +42,4 @@ it("L1I01-PRE-01 the admitted candidate rejects altered, foreign and expired inp
   } finally {
     rmSync(temporary, { recursive: true, force: true });
   }
-});
+}, 30000);

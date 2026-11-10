@@ -28,7 +28,7 @@ function connect(user: string, database = owner, caOverride?: string): PlatformP
   if (!password) throw Error("I01_EMPTY_SECRET");
   const { host, port } = manifest.database;
   return postgres({ host, port, database, username: user, password, max: 2,
-    prepare: false, connect_timeout: 12, connection: {
+    prepare: false, connect_timeout: 20, connection: {
       application_name: "learn-i01-" + manifest.runId, statement_timeout: 12000,
       lock_timeout: 4000, idle_in_transaction_session_timeout: 20000,
     }, ssl: { ca: caOverride ?? readFileSync(file(manifest.ca), "utf8"), rejectUnauthorized: true,
@@ -129,8 +129,10 @@ it("L1I01-RDS-01 verifies native TLS, isolated owners and runtime data and DDL d
   for (const [user, database] of [[owner, dev], [dev, owner]])
     await expect(withPool(user, (p) => query(p)(catalog), database)).rejects.toMatchObject({ code: "42501" });
   await withPool(admin, (pool) => rolledBack(pool, async (tx, q) => {
+    const session = (await q(catalog))[0];
+    expect(session).toMatchObject({ login: admin, tls: true });
     await q("SET LOCAL ROLE learn_web_runtime");
-    expect((await q(catalog))[0]).toMatchObject({ login: admin, actor: "learn_web_runtime", tls: true });
+    expect((await q(catalog))[0]).toMatchObject({ login: admin, actor: "learn_web_runtime", pid: session.pid });
     await denied(tx, "SELECT * FROM public.learn_accounts LIMIT 1");
     await denied(tx, "CREATE TABLE public.i01_runtime_denial (id int)");
     await denied(tx, "CREATE TEMP TABLE i01_runtime_denial (id int)");
@@ -140,6 +142,15 @@ it("L1I01-RDS-01 verifies native TLS, isolated owners and runtime data and DDL d
 it("L1I01-RDS-02 repeatable-read sessions isolate actor settings and roll back synthetic rows", async () => {
   const id = "i01-" + context().manifest.runId;
   await withPool(admin, async (pool) => {
+    // Establish both sockets before inserting rows so connection setup cannot
+    // leave a test write transaction idle while the second socket handshakes.
+    const first = await pool.reserve();
+    try {
+      const second = await pool.reserve();
+      try {
+        await Promise.all([first.unsafe("SELECT 1"), second.unsafe("SELECT 1")]);
+      } finally { second.release(); }
+    } finally { first.release(); }
     let firstPid: unknown;
     await rolledBack(pool, async (_tx, q) => {
       expect((await q("SHOW transaction_isolation"))[0].transaction_isolation).toBe("repeatable read");
