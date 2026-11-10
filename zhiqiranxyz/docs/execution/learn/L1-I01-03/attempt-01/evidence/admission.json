@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "task": "L1-I01",
+  "stage": "I",
+  "candidateSha": "884a85bec72050d94a1e1c4df195fac63feb79df",
+  "environmentDigest": "b66e05fcbb0f962625ebdccaaefaf54af82fa2787bbc23d431c46f4706cb3c4a",
+  "configDigest": "05ad7793f8bcfd148da649d81e2b62e89adc817526f45a224886981289f697a8",
+  "releaseScope": "L1-I01 real integration",
+  "i01": {
+    "manifest": "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/.artifacts/learn-i01-expiry.HZOgYt/manifest.json"
+  },
+  "receipts": {
+    "L1-G-F": {
+      "result": "PASS",
+      "sha": "884a85bec72050d94a1e1c4df195fac63feb79df",
+      "evidence": "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/.artifacts/learn-i01-expiry.HZOgYt/gate.json",
+      "evidenceDigest": "7b9b3c45226e1fa224a99500b0ea8ddac8b9e8e3fe2dd2b8f01d56cfafc35952"
+    }
+  }
+}

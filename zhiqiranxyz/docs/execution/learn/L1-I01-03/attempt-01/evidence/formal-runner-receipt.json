@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "verificationId": "6dcf1103-bb01-4386-94c4-bd0ab8047d41",
+  "task": "L1-I01",
+  "stage": "I",
+  "sha": "884a85bec72050d94a1e1c4df195fac63feb79df",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L1I01-PRE-01",
+    "L1I01-PRE-02",
+    "L1I01-RDS-01",
+    "L1I01-RDS-02",
+    "L1I01-RDS-03",
+    "L1I01-OSS-01",
+    "L1I01-OSS-02",
+    "L1I01-OSS-03",
+    "L1I01-OSS-04",
+    "L1I01-STS-01",
+    "L1I01-STS-02"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "tests/integration/l1-i01-admission.test.ts",
+        "tests/integration/l1-i01-database.test.ts",
+        "tests/integration/l1-i01-objects.test.ts",
+        "tests/integration/l1-i01-identity.test.ts",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/.artifacts/learn-i01-formal-candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L1-I01/2026-11-10T10-14-17.443Z-bb968924-b999-428e-af09-bafbb0a8ebda/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 11,
+  "suiteDigest": "a8caad6b48b733d438d93d4d2ceef48cefb160e5aea4132f140e8dba7300fe88",
+  "releaseScope": "L1-I01 real integration",
+  "sourceDigest": "357c42d3cff69dfc7a41bc0d9d700eed8c5d75dcea724e51b2d53684c9dfa142",
+  "configDigests": {
+    "package.json": "b91399af4d852ae852e81f2a30b2034508e7f10c7647f2df2df4b7355c475302",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+  },
+  "fixtureDigest": "911ff3f369330d0393f84256f67120a2d0572006734ddce17e93994c327aff5c"
+}

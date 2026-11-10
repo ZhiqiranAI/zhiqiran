@@ -2,13 +2,13 @@
 
 平台、教学子需求、技术设计及实施计划统一维护在本目录。原 `docs/fde` 三份文档已迁入，不保留第二份可编辑副本；三份文档已按线下教学规范、学习应用技术方案及开发实施计划命名。
 
-当前执行状态（2026-11-05）为 22 包及 66 子任务 DONE。L1-I01-01 的授权包与 I 测试登记方案已齐备，待补录实际资源与审批并实施测试，实际准入 BLOCKED。下一步填写复核授权包，再按方案实施 I 测试及受影响 F 复验。L2-G-F 对 43fb4d8 为 PASS/READY（仅 F），原 3158131 保留 FAIL/BLOCKED。L2-I01 等待实际 L1-RELEASE 与授权，其余七个 Gate 和发布为 NOT_RUN。 [本地准备](./execution/learn/L1-I01-01/attempt-02/report.md)。
+当前执行状态（2026-11-10）为 23 包及 69 子任务 DONE。L1-I01 已完成，候选 `884a85b` 的 11 项正式资源实测与清理回执已归档，结果为 `READY / PASS_I`。下一项为 L1-I02。L2-G-F 对 `43fb4d8` 为 PASS/READY（仅 F），原 `3158131` 保留 FAIL/BLOCKED。L2-I01 等待实际 L1-RELEASE 与授权，其余七个 Gate 和发布为 NOT_RUN。[L1-I01 实测归档](./execution/learn/L1-I01-03/attempt-01/report.md)
 
 | 阅读顺序 | 文档 | 用途 |
 | --- | --- | --- |
-| 1 | [平台 PRD v1.4.1](./ZhiqiranXYZ平台PRD.md) | 平台范围、线上自学、线下教学、工具、教练、67项需求、首版及50项验收 |
-| 2 | [学习应用技术方案 v2.1.75](./ZhiqiranXYZ学习应用技术方案.md) | apps/learn与apps/tool边界、权限、数据、执行流程、部署与验证设计 |
-| 3 | [开发实施计划 v2.3.79](./ZhiqiranXYZ学习应用开发实施计划.md) | 3期、42工作包、126子任务、9阶段Gate；F→I→P→RELEASE及原39包迁移映射 |
+| 1 | [平台 PRD v1.5.2](./ZhiqiranXYZ平台PRD.md) | 平台范围、线上自学、线下教学、工具、教练、77项需求、认证备考、首版及60项验收 |
+| 2 | [学习应用技术方案 v2.2.57](./ZhiqiranXYZ学习应用技术方案.md) | apps/learn与apps/tool边界、权限、数据、执行流程、部署与验证设计 |
+| 3 | [开发实施计划 v2.4.59](./ZhiqiranXYZ学习应用开发实施计划.md) | 3期、42工作包、126子任务、9阶段Gate；F→I→P→RELEASE及原39包迁移映射 |
 | 工具专题 | [提示词工作坊与工具应用设计 v1.1.2](./ZhiqiranXYZ提示词工作坊与工具应用设计.md) | 闭源授权依据、原创交互、独立tool应用、core复用、费用/资产及上游升级策略 |
 | 4 | [线下教学需求规范 v1.5.1](./ZhiqiranXYZ线下教学需求规范.md) | 班级课次、讲义、资料审批、发放及原三样章规则 |
 | 参考 | [平台初步方案](./ZhiqiranXYZ平台初步方案.md) | 产品定位和方法论背景；详细规则以PRD为准 |
@@ -17,9 +17,13 @@
 
 线上自学不要求班级；必要学习顺序依据个人任务结果，个人进度与复测独立。线下按班级、课次及教师发放管理。未来线上训练营另行启用班级能力。
 
-工具扩展顺序为`L2-F09 → L2-F10 → L2-F11 → L2-F04`：先apps/tool公共能力、授权引擎适配、提示词工作坊，再接第二个资料问答工具。www只作普通导航；两工具均保留首版范围，原资料问答六单元留后续 ADP 课程实践支线。L1-F01—F08受控DONE；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED回执保留，F09整包受控DONE；当时下一项L2-F10-01（F），F09前置已满足，F04还须等待L2-F02。逐项前置和验收见[工具启动与验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
+工具扩展顺序为`L2-F09 → L2-F10 → L2-F11 → L2-F04`：先apps/tool公共能力、授权引擎适配、提示词工作坊，再接第二个资料问答工具。www只作普通导航；两工具均保留首版范围，ADP FDE为首门线上课，原资料问答六单元复用为其实践支线。L1-F01—F08受控DONE；L1-G-F新候选PASS/READY，旧FAIL/BLOCKED回执保留，F09整包受控DONE；当时下一项L2-F10-01（F），F09前置已满足，F04还须等待L2-F02。逐项前置和验收见[工具启动与验收](./ZhiqiranXYZ学习应用开发实施计划.md#tool-startup)。
 
-平台PRD统领公共范围，线下教学需求规范只细化线下子范围。平台50项验收与原FDE 18项验收分别追踪，课堂子范围通过不能代替整个平台验收。
+认证增量为L2-F12—F15共4包12子任务，均NOT_STARTED，纳入原L2唯一Gate/RELEASE。课程基线见[ADP FDE大纲 v1.3](/Users/anray/Documents/知其然AI实验室/腾讯云ADP-FDE认证课程大纲-v1.0.md)及[备考系统策划 v1.3](/Users/anray/Documents/知其然AI实验室/腾讯云ADP_FDE认证备考系统策划方案.md)：40节580分钟、40篇图文、240练习＋120模考、20诊断复用；实际运行、导师反馈、两个平行复测与迁移义务保留。
+
+平台PRD统领公共范围，线下教学需求规范只细化线下子范围。平台60项验收与原FDE 18项验收分别追踪，课堂子范围通过不能代替整个平台验收。
+
+2026-10-30课程内容专项审核已纠正官方40单选/20多选和多选错选/漏选不得分的来源，补齐七行业、MCP/Schema等显式考点及实操/课时条件；见[课程大纲v1.3内容审核](/Users/anray/Documents/知其然AI实验室/腾讯云ADP-FDE认证课程大纲-v1.0.md#content-audit-v13)。原七份文档交叉审查记录保留历史边界，不代表这轮已制作教材或通过真实教学验收。
 
 开发F阶段不连接真实阿里云服务、不做性能测试；I执行真实业务联调，全部性能与实际时限在正式发布前P验收。下一期F可在上期G-F后开始，真实I/P/发布必须等待前一期RELEASE，按期串行。
 
@@ -27,9 +31,11 @@
 
 执行基线：[L1-F01-01三期范围、职责与来源](./execution/learn/L1-F01-01/attempt-01/baseline.md) · [复核回执](./execution/learn/L1-F01-01/attempt-01/review.md)。规范任务完成不等于功能或Gate通过。
 
+以下回执按历史执行顺序保留当轮版本、数量和“下一项”，不覆盖顶部的当前状态；本轮认证文档交叉审查见[复核记录](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#adp-cross-review-20261030)。
+
 业务契约与旧包/阶段移交：[L1-F01-02契约](./execution/learn/L1-F01-02/attempt-01/contracts.md) · [复核回执](./execution/learn/L1-F01-02/attempt-01/review.md)。
 
-规范包收口：[L1-F01-03登记及整包复核](./execution/learn/L1-F01-03/attempt-01/review.md)；外部源稿已定位，尚未导入/完成平台发布转换或真实教学验收。
+规范包收口：[L1-F01-03登记及整包复核](./execution/learn/L1-F01-03/attempt-01/review.md)；当轮只完成外部源稿定位。后续F07已完成受控导入与发布物，正式使用权、真实教学和发布状态见顶部及F07历史回执。
 
 学习应用首个功能切片：[L1-F02-01受控回执](./execution/learn/L1-F02-01/attempt-01/review.md)，SSR/API/认证fixture已验证；[L1-F02-02受控回执](./execution/learn/L1-F02-02/attempt-01/review.md)补齐SQL/事务、AccessService、对象及持久作业端口。[L1-F02-03及整包回执](./execution/learn/L1-F02-03/attempt-01/review.md)完成runner、模式/部署静态门禁及工作台SQL贯通；真实I/P/发布仍NOT_RUN。
 
