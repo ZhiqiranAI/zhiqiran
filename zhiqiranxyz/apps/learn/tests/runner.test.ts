@@ -39,6 +39,10 @@ it("isolates F/I/P modes and rejects unknown, unimplemented or cross-stage asser
     expect(() => p.selectSuite(stage, task)).toThrow();
   expect(p.selectSuite("I", "L1-I01").files).toHaveLength(4);
   expect(new Set(p.selectSuite("I", "L1-I01").assertions).size).toBe(11);
+  expect(p.selectSuite("I", "L1-I02-01").assertions).toEqual(["L1I0201-PRE", "L1I0201-JOURNEY"]);
+  expect(p.requiredReceipts("I", "L1-I02-01")).toEqual(["L1-G-F", "L1-I01"]);
+  expect(() => p.selectSuite("I", "L1-I02")).toThrow("MISSING_STAGE_ASSERTIONS");
+
   expect(p.selectSuite("F", "L1-F08").assertions).toEqual(
     expect.arrayContaining(["F0801-RECOVERY", "F0802-CAS", "F0803-FREEZE"]),
   );
@@ -166,6 +170,18 @@ it("checks exact candidates, prerequisite evidence and P isolation without runni
   };
   const context = { sha, dirty: false, isAncestor: () => true };
   expect(p.validateAdmission("I", "L1-I01", receipt, context)).toBe(receipt);
+  const localI02 = { ...receipt, task: "L1-I02-01", imageDigest: undefined,
+    i02: {localBundleDigest:"d".repeat(64)} };
+  expect(() => p.validateAdmission("I", localI02.task, localI02, context))
+    .toThrow("MISSING_ADMISSION_RECEIPT:L1-I01");
+  expect(() => p.validateAdmission("I", localI02.task, {
+    ...localI02, i02:undefined,
+  }, context)).toThrow("MISSING_LOCAL_BUNDLE_DIGEST");
+  const i02 = await load("i02-admission.mjs");
+  const startsAt = "2026-11-10T09:00:00Z", endsAt = "2026-11-10T10:00:00Z";
+  expect(() => i02.checkI02Window({startsAt, endsAt},Date.parse(startsAt))).not.toThrow();
+  expect(() => i02.checkI02Window({startsAt, endsAt},Date.parse(endsAt))).toThrow("I0201_WINDOW");
+
   expect(() =>
     p.validateAdmission("I", "L1-I01", receipt, {
       ...context,

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { i02Assertions } from "./i02-admission.mjs";
 export const foundationFiles = [
   "src/server/workspace.test.ts",
   "tests/auth.test.ts",
@@ -527,6 +528,12 @@ export const suites = {
     },
   },
   I: {
+    "L1-I02-01": {
+      files: ["tests/integration/l1-i02-01.test.ts"],
+      assertions: i02Assertions,
+      releaseScope: "L1-I02-01 local candidate with scoped non-production resources",
+      timeoutMs: 480000,
+    },
     "L1-I01": {
       files: [
         "tests/integration/l1-i01-admission.test.ts",
@@ -673,7 +680,7 @@ export function requiredReceipts(stage, task) {
   const list = [];
   if (stage === "I") {
     list.push(`${phase}-G-F`);
-    if (task.endsWith("I02")) list.push(`${phase}-I01`);
+    if (/^L[123]-I02(?:-0[123])?$/.test(task)) list.push(`${phase}-I01`);
   }
   if (stage === "P") {
     list.push(`${phase}-G-I`);
@@ -699,7 +706,11 @@ export function validateAdmission(stage, task, receipt, context) {
       throw new Error("MISSING_CANDIDATE_FIELD");
   const prebuild =
     context.prebuild === true && stage === "I" && task.endsWith("I01");
-  if (!prebuild && !/^sha256:[a-f0-9]{64}$/.test(receipt.imageDigest ?? ""))
+  // L1-I02-01 runs in a local process and binds the reviewed F bundle.
+  const localI02 = stage === "I" && task === "L1-I02-01";
+  if (localI02 && !/^[a-f0-9]{64}$/.test(receipt.i02?.localBundleDigest ?? ""))
+    throw new Error("MISSING_LOCAL_BUNDLE_DIGEST");
+  if (!prebuild && !localI02 && !/^sha256:[a-f0-9]{64}$/.test(receipt.imageDigest ?? ""))
     throw new Error("MISSING_IMAGE_DIGEST");
   for (const id of requiredReceipts(stage, task)) {
     const gate = receipt.receipts?.[id];
@@ -723,7 +734,7 @@ export function validateAdmission(stage, task, receipt, context) {
     } else if (
       gate.sha !== context.sha ||
       gate.environmentDigest !== receipt.environmentDigest ||
-      gate.imageDigest !== receipt.imageDigest ||
+      (localI02 ? gate.localBundleDigest !== receipt.i02.localBundleDigest : gate.imageDigest !== receipt.imageDigest) ||
       gate.configDigest !== receipt.configDigest
     )
       throw new Error("STALE_ADMISSION_RECEIPT:" + id);
