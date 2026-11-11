@@ -34,7 +34,7 @@ const check = (name: string) => console.log(JSON.stringify({task:"L1-I02-01",che
 function connect(user: string, password: string): PlatformPgPool {
   return postgres({
     host:i02Scope.host, port:5432, database:i02Scope.database, username:user, password,
-    max:1, prepare:false, connect_timeout:10,
+    max:1, prepare:false, connect_timeout:20,
     connection:{application_name:"learn-i0201", statement_timeout:10000, lock_timeout:3000,
       idle_in_transaction_session_timeout:12000},
     ssl:{ca:approved.ca.toString(), rejectUnauthorized:true,
@@ -143,8 +143,9 @@ it("L1I0201-PRE verifies native TLS, isolated roles, an empty scratch database a
   await verifyAbsent();
   preflightPassed=true;
   check("native-tls-role-and-exact-oss-preflight");
-}, 60_000);
+}, 120_000);
 
+// Remote calls took nearly four minutes through the second cohort's session creation.
 it("L1I0201-JOURNEY executes the two-cohort business chain, original, ZIP, rollback and revocation", async () => {
   if (!preflightPassed) throw Error("I0201_PREFLIGHT_REQUIRED");
   inWindow();
@@ -185,4 +186,4 @@ it("L1I0201-JOURNEY executes the two-cohort business chain, original, ZIP, rollb
     },
     onCheck:check,
   });
-}, 240_000);
+}, 17 * 60_000);

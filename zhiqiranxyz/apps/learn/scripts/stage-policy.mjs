@@ -532,7 +532,7 @@ export const suites = {
       files: ["tests/integration/l1-i02-01.test.ts"],
       assertions: i02Assertions,
       releaseScope: "L1-I02-01 local candidate with scoped non-production resources",
-      timeoutMs: 480000,
+      timeoutMs: 20 * 60_000,
     },
     "L1-I01": {
       files: [
