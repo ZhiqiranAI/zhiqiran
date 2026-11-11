@@ -2,10 +2,10 @@ BEGIN READ ONLY;
 SET LOCAL statement_timeout='10s';
 DO $scope$
 BEGIN
- IF current_database() <> 'learn_i0202_c' OR session_user <> 'learn_i0202_c_owner'
+ IF current_database() <> 'learn_i0202_nc' OR session_user <> 'learn_i0202_nc_owner'
     OR NOT EXISTS (SELECT FROM pg_stat_ssl WHERE pid=pg_backend_pid() AND ssl)
     OR (SELECT shobj_description(oid,'pg_database') FROM pg_database WHERE datname=current_database())
-       IS DISTINCT FROM 'L1-I02-02/l1-i02-02-01/c'
+       IS DISTINCT FROM 'L1-I02-02/l1-i02-02-independent/n-c'
  THEN RAISE EXCEPTION 'I0202_AUDIT_SCOPE'; END IF;
 END
 $scope$;

@@ -15,7 +15,7 @@
       }
     ]
   },
-  "signerPolicyName": "learn-i0202-b-assume",
+  "signerPolicyName": "learn-i0202-nb-assume",
   "signerPolicy": {
     "Version": "1",
     "Statement": [
@@ -25,11 +25,8 @@
           "sts:AssumeRole"
         ],
         "Resource": [
-          "acs:ram::1786229472300889:role/learn-i0202-b-operator",
-          "acs:ram::1786229472300889:role/learn-i0202-b-web",
-          "acs:ram::1786229472300889:role/learn-i0202-b-worker",
-          "acs:ram::1786229472300889:role/learn-i0202-b-document",
-          "acs:ram::1786229472300889:role/learn-i0202-b-conversion"
+          "acs:ram::1786229472300889:role/learn-i0202-nb-operator",
+          "acs:ram::1786229472300889:role/learn-i0202-nb-web"
         ],
         "Condition": {
           "DateLessThan": {
@@ -41,8 +38,8 @@
   },
   "roles": {
     "operator": {
-      "roleName": "learn-i0202-b-operator",
-      "policyName": "learn-i0202-b-operator-policy",
+      "roleName": "learn-i0202-nb-operator",
+      "policyName": "learn-i0202-nb-operator-policy",
       "policy": {
         "Version": "1",
         "Statement": [
@@ -66,12 +63,8 @@
               "oss:GetObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-a.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-b.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-old.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-current.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-old.zip",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-current.zip"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-b.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -85,8 +78,8 @@
               "oss:PutObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-a.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-b.txt"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-b.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -100,12 +93,8 @@
               "oss:DeleteObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-a.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-b.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-old.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-current.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-old.zip",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-current.zip"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-b.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -117,8 +106,8 @@
       }
     },
     "web": {
-      "roleName": "learn-i0202-b-web",
-      "policyName": "learn-i0202-b-web-policy",
+      "roleName": "learn-i0202-nb-web",
+      "policyName": "learn-i0202-nb-web-policy",
       "policy": {
         "Version": "1",
         "Statement": [
@@ -128,99 +117,8 @@
               "oss:GetObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-a.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/file-b.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-old.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-current.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-old.zip",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-current.zip"
-            ],
-            "Condition": {
-              "DateLessThan": {
-                "acs:CurrentTime": "${ENDS_AT_UTC}"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "worker": {
-      "roleName": "learn-i0202-b-worker",
-      "policyName": "learn-i0202-b-worker-policy",
-      "policy": {
-        "Version": "1",
-        "Statement": [
-          {
-            "Effect": "Allow",
-            "Action": [
-              "oss:GetObject"
-            ],
-            "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-old.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-current.pdf"
-            ],
-            "Condition": {
-              "DateLessThan": {
-                "acs:CurrentTime": "${ENDS_AT_UTC}"
-              }
-            }
-          },
-          {
-            "Effect": "Allow",
-            "Action": [
-              "oss:PutObject"
-            ],
-            "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-old.zip",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/package-current.zip"
-            ],
-            "Condition": {
-              "DateLessThan": {
-                "acs:CurrentTime": "${ENDS_AT_UTC}"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "document": {
-      "roleName": "learn-i0202-b-document",
-      "policyName": "learn-i0202-b-document-policy",
-      "policy": {
-        "Version": "1",
-        "Statement": [
-          {
-            "Effect": "Allow",
-            "Action": [
-              "oss:PutObject"
-            ],
-            "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-old.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-current.pdf"
-            ],
-            "Condition": {
-              "DateLessThan": {
-                "acs:CurrentTime": "${ENDS_AT_UTC}"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "conversion": {
-      "roleName": "learn-i0202-b-conversion",
-      "policyName": "learn-i0202-b-conversion-policy",
-      "policy": {
-        "Version": "1",
-        "Statement": [
-          {
-            "Effect": "Allow",
-            "Action": [
-              "oss:GetObject"
-            ],
-            "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-old.pdf",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/b/derived-current.pdf"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-b/file-b.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -231,5 +129,6 @@
         ]
       }
     }
-  }
+  },
+  "slice": "N-B"
 }

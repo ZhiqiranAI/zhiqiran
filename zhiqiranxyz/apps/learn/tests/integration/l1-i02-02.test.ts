@@ -50,7 +50,7 @@ beforeAll(async()=>{
     if(!text(secret.passwords[role]))throw Error("I0202_LOGIN_SECRET");
     if(role==="owner")continue;
     const s=secret.oss[role];
-    if(!s || ![s.accessKeyId,s.accessKeySecret,s.securityToken].every(text) || !(Date.parse(s.expiresAt)>stop))throw Error("I0202_STS_EXPIRY");
+    if(!s || ![s.accessKeyId,s.accessKeySecret,s.securityToken].every(text) || !(Date.parse(s.expiresAt)>stop && Date.parse(s.expiresAt)<=Date.parse(approved.manifest.endsAt)))throw Error("I0202_STS_EXPIRY");
   }
   const connect = (role:Role):PlatformPgPool => postgres({host:scopeI0202.host,port:5432,database:batch.database,
     username:batch.loginRoles[role]!.login,password:secret.passwords[role],max:1,prepare:false,connect_timeout:20,
@@ -61,7 +61,7 @@ beforeAll(async()=>{
     if(role==="owner")continue;
     const s=secret.oss[role];
     const storage=await createPrivateObjectAdapter({bucket:scopeI0202.bucket,region:scopeI0202.ossRegion,endpoint:scopeI0202.ossEndpoint,
-      provider:"aliyun_oss",rootPrefix:`learn/i02/l1-i02-02-01/${batch.batch.toLowerCase()}/`},
+      provider:"aliyun_oss",rootPrefix:`learn/i02/l1-i02-02-independent/${batch.slice.toLowerCase()}/`},
       {id:`i0202-${batch.batch}-${role}`,getCredential:async()=>{
         inWindow();if(Date.parse(s.expiresAt)<=Date.now())throw Error("I0202_STS_EXPIRED");
         return {accessKeyId:s.accessKeyId,accessKeySecret:s.accessKeySecret,securityToken:s.securityToken};
@@ -155,7 +155,7 @@ it("L1I0202-PRE verifies native TLS, scratch roles, bounded input hashes and out
   const inputs=await fixtureInputs(batch);
   for(const f of inputs){
     const name=f.key.split("/").at(-1)!;
-    const role=batch.batch==="A"?"conversion":"web";
+    const role="web";
     const bytes=await ports.physical(role,name);
     expect(bytes.length).toBe(f.bytes);expect(sha256(bytes)).toBe(f.sha256);
   }

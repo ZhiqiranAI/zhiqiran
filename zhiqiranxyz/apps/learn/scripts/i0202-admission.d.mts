@@ -1,8 +1,8 @@
 export const taskI0202: "L1-I02-02";
-export type BatchName = "A" | "B" | "C";
+export type BatchName = "B" | "C";
 export type Role = "owner" | "web" | "worker" | "conversion" | "document" | "collector";
 export type Batch = {
-  batch: BatchName; database: string; resourceMarker: string;
+  batch: BatchName; slice: "N-B" | "N-C"; database: string; resourceMarker: string;
   loginRoles: Partial<Record<Role, {login: string; role: string | null}>>;
   keys: string[]; ossPermissionDraft: Record<string, Record<string, string[]>>;
 };

@@ -5,8 +5,8 @@ BEGIN
  IF current_database() <> 'postgres'
     OR current_setting('server_version_num')::int < 160000
     OR NOT EXISTS (SELECT FROM pg_stat_ssl WHERE pid=pg_backend_pid() AND ssl)
-    OR EXISTS (SELECT FROM pg_database WHERE datname='learn_i0202_b')
-    OR EXISTS (SELECT FROM pg_roles WHERE rolname IN ('learn_i0202_b_owner','learn_i0202_b_web','learn_i0202_b_worker','learn_i0202_b_document','learn_i0202_b_conversion'))
+    OR EXISTS (SELECT FROM pg_database WHERE datname='learn_i0202_nb')
+    OR EXISTS (SELECT FROM pg_roles WHERE rolname IN ('learn_i0202_nb_owner','learn_i0202_nb_web'))
     OR (SELECT count(*) FROM pg_database WHERE datname IN ('zhiqiranxyz','zhiqiranxyztest')) <> 2
     OR (SELECT count(*) FROM pg_roles
         WHERE rolname IN ('learn_web_runtime','learn_worker_runtime','learn_preview_runtime','learn_conversion_runtime',
@@ -16,7 +16,7 @@ BEGIN
           AND NOT has_database_privilege(oid,'zhiqiranxyztest','CONNECT')) <> 8
     OR NOT EXISTS (SELECT FROM pg_roles WHERE rolname=current_user AND rolcreatedb AND rolcreaterole)
     OR (SELECT count(*) FROM pg_auth_members m JOIN pg_roles r ON r.oid=m.roleid
-        WHERE m.member=(SELECT oid FROM pg_roles WHERE rolname=current_user) AND m.admin_option AND r.rolname IN ('learn_web_runtime','learn_worker_runtime','learn_document_runtime','learn_conversion_runtime')) <> 4
+        WHERE m.member=(SELECT oid FROM pg_roles WHERE rolname=current_user) AND m.admin_option AND r.rolname IN ('learn_web_runtime')) <> 1
     OR has_database_privilege('zhiqiranxyztest','zhiqiranxyz','CONNECT')
     OR has_database_privilege('zhiqiranxyz','zhiqiranxyztest','CONNECT')
  THEN RAISE EXCEPTION 'I0202_PREFLIGHT_SCOPE_CONFLICT'; END IF;
@@ -27,6 +27,6 @@ SELECT rolcreatedb, rolcreaterole, rolsuper FROM pg_roles WHERE rolname=current_
 SELECT r.rolname, m.admin_option
 FROM pg_auth_members m JOIN pg_roles r ON r.oid=m.roleid
 WHERE m.member=(SELECT oid FROM pg_roles WHERE rolname=current_user)
-  AND r.rolname IN ('learn_web_runtime','learn_worker_runtime','learn_document_runtime','learn_conversion_runtime')
+  AND r.rolname IN ('learn_web_runtime')
 ORDER BY r.rolname;
 ROLLBACK;

@@ -9,9 +9,8 @@ const bytes = (name) => readFileSync(new URL(name, packet));
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 export const scopeI0202 = JSON.parse(bytes("scope.json"));
 export const assertionsI0202 = Object.freeze({
-  A: ["L1I0202-PRE", "L1I0202-RV01", "L1I0202-RV02", "L1I0202-RV07"],
-  B: ["L1I0202-PRE", "L1I0202-RV03", "L1I0202-RV04", "L1I0202-RV05"],
-  C: ["L1I0202-PRE", "L1I0202-RV08", "L1I0202-RV06", "L1I0202-RV09"],
+  B: ["L1I0202-PRE", "L1I0202-RV03", "L1I0202-RV05"],
+  C: ["L1I0202-PRE", "L1I0202-RV08", "L1I0202-RV09", "L1I0202-RV06"],
 });
 const previousDigest = "695fe3bfbc16c947585c543f2225e0607c3b735c764fd40ef03340f40b89bde7";
 const previousRunnerDigest = "be12f8c20cd76d422b0a0057ff482eb630ade01af0c01b6eca5b4077403e5ef6";
@@ -35,7 +34,7 @@ export function readI0202({ admission, sha, env, verifyFrozen, isAncestor, now =
   assert.ok(isAncestor(scopeI0202.referenceCandidateSha, sha), "I0202_BASELINE");
   const m = json(receipt.i0202.manifest, receipt.configDigest);
   const batch = scopeI0202.batches.find((b) => b.batch === m.batch);
-  assert.ok(batch && m.candidateSha === sha && receipt.releaseScope === `${taskI0202}/${batch.batch}`, "I0202_BATCH");
+  assert.ok(batch && m.candidateSha === sha && m.slice === batch.slice && receipt.releaseScope === `${taskI0202}/${batch.slice}`, "I0202_BATCH");
   const scopeSha256 = digest(bytes("scope.json"));
   const plan = JSON.parse(bytes("plan.json"));
   for (const [name, hash] of Object.entries(plan.files))
@@ -44,12 +43,12 @@ export function readI0202({ admission, sha, env, verifyFrozen, isAncestor, now =
   assert.equal(receipt.environmentDigest, digest(JSON.stringify({ scopeSha256, batch: m.batch })), "I0202_ENVIRONMENT");
   checkI0202Window(m, now);
   assert.deepEqual(json(m.approval, m.approvalSha256), {
-    result: "APPROVED", task: taskI0202, candidateSha: sha, batch: m.batch,
+    result: "APPROVED", task: taskI0202, candidateSha: sha, batch: m.batch, slice: batch.slice,
     startsAt: m.startsAt, endsAt: m.endsAt, runnerStopsAt: m.runnerStopsAt,
     planSha256: m.planSha256, scopeSha256, actions: scopeI0202.approvalActions,
   }, "I0202_APPROVAL");
   const pre = json(m.preflight, m.preflightSha256);
-  assert.deepEqual(pre, { batch: m.batch, result: "PASS_APPROVED_SCOPE_READONLY",
+  assert.deepEqual(pre, { batch: m.batch, slice: batch.slice, result: "PASS_APPROVED_SCOPE_READONLY",
     database: batch.database, bucket: scopeI0202.bucket, versioning: "DISABLED", initialAbsent: batch.keys }, "I0202_PREFLIGHT_RECEIPT");
   const prev = json(m.previous, previousDigest);
   const old = json(m.previousRunner, previousRunnerDigest);

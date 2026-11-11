@@ -30,134 +30,26 @@
   },
   "batches": [
     {
-      "batch": "A",
-      "assertions": [
-        "RV01",
-        "RV02",
-        "RV07"
-      ],
-      "database": "learn_i0202_a",
-      "resourceMarker": "L1-I02-02/l1-i02-02-01/a",
-      "loginRoles": {
-        "owner": {
-          "login": "learn_i0202_a_owner",
-          "role": null
-        },
-        "web": {
-          "login": "learn_i0202_a_web",
-          "role": "learn_web_runtime"
-        },
-        "conversion": {
-          "login": "learn_i0202_a_conversion",
-          "role": "learn_conversion_runtime"
-        },
-        "worker": {
-          "login": "learn_i0202_a_worker",
-          "role": "learn_worker_runtime"
-        }
-      },
-      "keys": [
-        "learn/i02/l1-i02-02-01/a/preview-a.pdf",
-        "learn/i02/l1-i02-02-01/a/preview-b.pdf",
-        "learn/i02/l1-i02-02-01/a/preview.docx",
-        "learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
-        "learn/i02/l1-i02-02-01/a/preview-invalid.pdf",
-        "learn/i02/l1-i02-02-01/a/learner.zip"
-      ],
-      "ossPermissionDraft": {
-        "operator": {
-          "oss:GetBucketVersioning": [
-            "zhiqiranxyz"
-          ],
-          "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/a/preview-a.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-b.pdf",
-            "learn/i02/l1-i02-02-01/a/preview.docx",
-            "learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-invalid.pdf",
-            "learn/i02/l1-i02-02-01/a/learner.zip"
-          ],
-          "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/a/preview-a.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-b.pdf",
-            "learn/i02/l1-i02-02-01/a/preview.docx",
-            "learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-invalid.pdf"
-          ],
-          "oss:DeleteObject": [
-            "learn/i02/l1-i02-02-01/a/preview-a.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-b.pdf",
-            "learn/i02/l1-i02-02-01/a/preview.docx",
-            "learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-invalid.pdf",
-            "learn/i02/l1-i02-02-01/a/learner.zip"
-          ]
-        },
-        "web": {
-          "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/a/preview-a.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-b.pdf",
-            "learn/i02/l1-i02-02-01/a/preview.docx",
-            "learn/i02/l1-i02-02-01/a/learner.zip"
-          ]
-        },
-        "conversion": {
-          "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/a/preview-a.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-b.pdf",
-            "learn/i02/l1-i02-02-01/a/preview.docx",
-            "learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
-            "learn/i02/l1-i02-02-01/a/preview-invalid.pdf"
-          ]
-        },
-        "worker": {
-          "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/a/preview.docx"
-          ],
-          "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/a/learner.zip"
-          ]
-        }
-      }
-    },
-    {
       "batch": "B",
       "assertions": [
         "RV03",
-        "RV04",
         "RV05"
       ],
-      "database": "learn_i0202_b",
-      "resourceMarker": "L1-I02-02/l1-i02-02-01/b",
+      "database": "learn_i0202_nb",
+      "resourceMarker": "L1-I02-02/l1-i02-02-independent/n-b",
       "loginRoles": {
         "owner": {
-          "login": "learn_i0202_b_owner",
+          "login": "learn_i0202_nb_owner",
           "role": null
         },
         "web": {
-          "login": "learn_i0202_b_web",
+          "login": "learn_i0202_nb_web",
           "role": "learn_web_runtime"
-        },
-        "worker": {
-          "login": "learn_i0202_b_worker",
-          "role": "learn_worker_runtime"
-        },
-        "document": {
-          "login": "learn_i0202_b_document",
-          "role": "learn_document_runtime"
-        },
-        "conversion": {
-          "login": "learn_i0202_b_conversion",
-          "role": "learn_conversion_runtime"
         }
       },
       "keys": [
-        "learn/i02/l1-i02-02-01/b/file-a.txt",
-        "learn/i02/l1-i02-02-01/b/file-b.txt",
-        "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-        "learn/i02/l1-i02-02-01/b/derived-current.pdf",
-        "learn/i02/l1-i02-02-01/b/package-old.zip",
-        "learn/i02/l1-i02-02-01/b/package-current.zip"
+        "learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+        "learn/i02/l1-i02-02-independent/n-b/file-b.txt"
       ],
       "ossPermissionDraft": {
         "operator": {
@@ -165,90 +57,58 @@
             "zhiqiranxyz"
           ],
           "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/b/file-a.txt",
-            "learn/i02/l1-i02-02-01/b/file-b.txt",
-            "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-            "learn/i02/l1-i02-02-01/b/derived-current.pdf",
-            "learn/i02/l1-i02-02-01/b/package-old.zip",
-            "learn/i02/l1-i02-02-01/b/package-current.zip"
+            "learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+            "learn/i02/l1-i02-02-independent/n-b/file-b.txt"
           ],
           "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/b/file-a.txt",
-            "learn/i02/l1-i02-02-01/b/file-b.txt"
+            "learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+            "learn/i02/l1-i02-02-independent/n-b/file-b.txt"
           ],
           "oss:DeleteObject": [
-            "learn/i02/l1-i02-02-01/b/file-a.txt",
-            "learn/i02/l1-i02-02-01/b/file-b.txt",
-            "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-            "learn/i02/l1-i02-02-01/b/derived-current.pdf",
-            "learn/i02/l1-i02-02-01/b/package-old.zip",
-            "learn/i02/l1-i02-02-01/b/package-current.zip"
+            "learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+            "learn/i02/l1-i02-02-independent/n-b/file-b.txt"
           ]
         },
         "web": {
           "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/b/file-a.txt",
-            "learn/i02/l1-i02-02-01/b/file-b.txt",
-            "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-            "learn/i02/l1-i02-02-01/b/derived-current.pdf",
-            "learn/i02/l1-i02-02-01/b/package-old.zip",
-            "learn/i02/l1-i02-02-01/b/package-current.zip"
-          ]
-        },
-        "worker": {
-          "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-            "learn/i02/l1-i02-02-01/b/derived-current.pdf"
-          ],
-          "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/b/package-old.zip",
-            "learn/i02/l1-i02-02-01/b/package-current.zip"
-          ]
-        },
-        "document": {
-          "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-            "learn/i02/l1-i02-02-01/b/derived-current.pdf"
-          ]
-        },
-        "conversion": {
-          "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/b/derived-old.pdf",
-            "learn/i02/l1-i02-02-01/b/derived-current.pdf"
+            "learn/i02/l1-i02-02-independent/n-b/file-a.txt",
+            "learn/i02/l1-i02-02-independent/n-b/file-b.txt"
           ]
         }
-      }
+      },
+      "slice": "N-B"
     },
     {
       "batch": "C",
       "assertions": [
-        "RV06",
-        "RV08"
+        "RV08",
+        "RV09",
+        "RV06"
       ],
-      "database": "learn_i0202_c",
-      "resourceMarker": "L1-I02-02/l1-i02-02-01/c",
+      "database": "learn_i0202_nc",
+      "resourceMarker": "L1-I02-02/l1-i02-02-independent/n-c",
       "loginRoles": {
         "owner": {
-          "login": "learn_i0202_c_owner",
+          "login": "learn_i0202_nc_owner",
           "role": null
         },
         "web": {
-          "login": "learn_i0202_c_web",
+          "login": "learn_i0202_nc_web",
           "role": "learn_web_runtime"
         },
         "worker": {
-          "login": "learn_i0202_c_worker",
+          "login": "learn_i0202_nc_worker",
           "role": "learn_worker_runtime"
         },
         "collector": {
-          "login": "learn_i0202_c_collector",
+          "login": "learn_i0202_nc_collector",
           "role": "learn_collector_runtime"
         }
       },
       "keys": [
-        "learn/i02/l1-i02-02-01/c/shared.txt",
-        "learn/i02/l1-i02-02-01/c/replacement.txt",
-        "learn/i02/l1-i02-02-01/c/package-current.zip"
+        "learn/i02/l1-i02-02-independent/n-c/shared.txt",
+        "learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+        "learn/i02/l1-i02-02-independent/n-c/package-current.zip"
       ],
       "ossPermissionDraft": {
         "operator": {
@@ -256,42 +116,43 @@
             "zhiqiranxyz"
           ],
           "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/c/shared.txt",
-            "learn/i02/l1-i02-02-01/c/replacement.txt",
-            "learn/i02/l1-i02-02-01/c/package-current.zip"
+            "learn/i02/l1-i02-02-independent/n-c/shared.txt",
+            "learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+            "learn/i02/l1-i02-02-independent/n-c/package-current.zip"
           ],
           "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/c/shared.txt",
-            "learn/i02/l1-i02-02-01/c/replacement.txt"
+            "learn/i02/l1-i02-02-independent/n-c/shared.txt",
+            "learn/i02/l1-i02-02-independent/n-c/replacement.txt"
           ],
           "oss:DeleteObject": [
-            "learn/i02/l1-i02-02-01/c/shared.txt",
-            "learn/i02/l1-i02-02-01/c/replacement.txt",
-            "learn/i02/l1-i02-02-01/c/package-current.zip"
+            "learn/i02/l1-i02-02-independent/n-c/shared.txt",
+            "learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+            "learn/i02/l1-i02-02-independent/n-c/package-current.zip"
           ]
         },
         "web": {
           "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/c/shared.txt",
-            "learn/i02/l1-i02-02-01/c/replacement.txt",
-            "learn/i02/l1-i02-02-01/c/package-current.zip"
+            "learn/i02/l1-i02-02-independent/n-c/shared.txt",
+            "learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+            "learn/i02/l1-i02-02-independent/n-c/package-current.zip"
           ]
         },
         "worker": {
           "oss:GetObject": [
-            "learn/i02/l1-i02-02-01/c/shared.txt",
-            "learn/i02/l1-i02-02-01/c/replacement.txt"
+            "learn/i02/l1-i02-02-independent/n-c/shared.txt",
+            "learn/i02/l1-i02-02-independent/n-c/replacement.txt"
           ],
           "oss:PutObject": [
-            "learn/i02/l1-i02-02-01/c/package-current.zip"
+            "learn/i02/l1-i02-02-independent/n-c/package-current.zip"
           ]
         },
         "collector": {
           "oss:DeleteObject": [
-            "learn/i02/l1-i02-02-01/c/shared.txt"
+            "learn/i02/l1-i02-02-independent/n-c/shared.txt"
           ]
         }
-      }
+      },
+      "slice": "N-C"
     }
   ],
   "separateTargetApprovals": [
@@ -306,7 +167,7 @@
     "RDS_PREFLIGHT",
     "SCRATCH_INIT_AND_SEED",
     "EXACT_OSS",
-    "BATCH_ASSERTIONS",
+    "INDEPENDENT_SLICE_ASSERTIONS",
     "CLEANUP"
   ]
 }

@@ -15,7 +15,7 @@
       }
     ]
   },
-  "signerPolicyName": "learn-i0202-c-assume",
+  "signerPolicyName": "learn-i0202-nc-assume",
   "signerPolicy": {
     "Version": "1",
     "Statement": [
@@ -25,10 +25,10 @@
           "sts:AssumeRole"
         ],
         "Resource": [
-          "acs:ram::1786229472300889:role/learn-i0202-c-operator",
-          "acs:ram::1786229472300889:role/learn-i0202-c-web",
-          "acs:ram::1786229472300889:role/learn-i0202-c-worker",
-          "acs:ram::1786229472300889:role/learn-i0202-c-collector"
+          "acs:ram::1786229472300889:role/learn-i0202-nc-operator",
+          "acs:ram::1786229472300889:role/learn-i0202-nc-web",
+          "acs:ram::1786229472300889:role/learn-i0202-nc-worker",
+          "acs:ram::1786229472300889:role/learn-i0202-nc-collector"
         ],
         "Condition": {
           "DateLessThan": {
@@ -40,8 +40,8 @@
   },
   "roles": {
     "operator": {
-      "roleName": "learn-i0202-c-operator",
-      "policyName": "learn-i0202-c-operator-policy",
+      "roleName": "learn-i0202-nc-operator",
+      "policyName": "learn-i0202-nc-operator-policy",
       "policy": {
         "Version": "1",
         "Statement": [
@@ -65,9 +65,9 @@
               "oss:GetObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/package-current.zip"
             ],
             "Condition": {
               "DateLessThan": {
@@ -81,8 +81,8 @@
               "oss:PutObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/replacement.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -96,9 +96,9 @@
               "oss:DeleteObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/package-current.zip"
             ],
             "Condition": {
               "DateLessThan": {
@@ -110,8 +110,8 @@
       }
     },
     "web": {
-      "roleName": "learn-i0202-c-web",
-      "policyName": "learn-i0202-c-web-policy",
+      "roleName": "learn-i0202-nc-web",
+      "policyName": "learn-i0202-nc-web-policy",
       "policy": {
         "Version": "1",
         "Statement": [
@@ -121,9 +121,9 @@
               "oss:GetObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/replacement.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/package-current.zip"
             ],
             "Condition": {
               "DateLessThan": {
@@ -135,8 +135,8 @@
       }
     },
     "worker": {
-      "roleName": "learn-i0202-c-worker",
-      "policyName": "learn-i0202-c-worker-policy",
+      "roleName": "learn-i0202-nc-worker",
+      "policyName": "learn-i0202-nc-worker-policy",
       "policy": {
         "Version": "1",
         "Statement": [
@@ -146,8 +146,8 @@
               "oss:GetObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/replacement.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -161,7 +161,7 @@
               "oss:PutObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/package-current.zip"
             ],
             "Condition": {
               "DateLessThan": {
@@ -173,8 +173,8 @@
       }
     },
     "collector": {
-      "roleName": "learn-i0202-c-collector",
-      "policyName": "learn-i0202-c-collector-policy",
+      "roleName": "learn-i0202-nc-collector",
+      "policyName": "learn-i0202-nc-collector-policy",
       "policy": {
         "Version": "1",
         "Statement": [
@@ -184,7 +184,7 @@
               "oss:DeleteObject"
             ],
             "Resource": [
-              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt"
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-independent/n-c/shared.txt"
             ],
             "Condition": {
               "DateLessThan": {
@@ -195,5 +195,6 @@
         ]
       }
     }
-  }
+  },
+  "slice": "N-C"
 }

@@ -1,12 +1,12 @@
 \set ON_ERROR_STOP on
--- Connect as learn_i0202_b_owner with verify-full; directory must be from the approved candidate.
+-- Connect as learn_i0202_nb_owner with verify-full; directory must be from the approved candidate.
 \getenv sql_dir I0202_SQL_DIRECTORY
 DO $scope$
 BEGIN
- IF current_database() <> 'learn_i0202_b' OR session_user <> 'learn_i0202_b_owner'
+ IF current_database() <> 'learn_i0202_nb' OR session_user <> 'learn_i0202_nb_owner'
     OR NOT EXISTS (SELECT FROM pg_stat_ssl WHERE pid=pg_backend_pid() AND ssl)
     OR (SELECT shobj_description(oid,'pg_database') FROM pg_database WHERE datname=current_database())
-       IS DISTINCT FROM 'L1-I02-02/l1-i02-02-01/b'
+       IS DISTINCT FROM 'L1-I02-02/l1-i02-02-independent/n-b'
     OR EXISTS (SELECT FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
                WHERE n.nspname='public' AND c.relname LIKE 'learn\_%')
  THEN RAISE EXCEPTION 'I0202_INIT_SCOPE_OR_STATE'; END IF;

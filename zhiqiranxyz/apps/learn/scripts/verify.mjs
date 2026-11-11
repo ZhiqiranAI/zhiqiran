@@ -142,7 +142,7 @@ try {
     dirty,
     result: "FAIL",
     assertions: suite.assertions,
-    ...(scope0202 ? { batch: scope0202.batch.batch } : {}),
+    ...(scope0202 ? { batch: scope0202.batch.batch, slice: scope0202.batch.slice } : {}),
     adapterMode: stage === "F" ? "fixture" : "real",
     node: process.version,
     lockDigest: digest(readFileSync(path.join(app, "../../../pnpm-lock.yaml"))),
@@ -298,7 +298,7 @@ try {
       const report = JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8"));
       if (i01 || i02 || i0202) checkI01Assertions(report, suite.assertions);
       receipt.testCount = validateTestReport(report, suite.files);
-      receipt.result = "PASS_" + stage;
+      receipt.result = i0202 ? "PASS_I_SLICE" : "PASS_" + stage;
     }
     if (task === "L1-F08") receipt.candidateFile = "l1-candidate.json";
     save();
