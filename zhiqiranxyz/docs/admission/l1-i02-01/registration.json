@@ -1,8 +1,8 @@
 {
   "task": "L1-I02-01",
-  "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+  "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
   "admission": "BLOCKED",
-  "actualIntegration": "NOT_RUN",
+  "actualIntegration": "FAIL",
   "historicalI01": {
     "candidateSha": "884a85bec72050d94a1e1c4df195fac63feb79df",
     "result": "PASS_I",
@@ -16,19 +16,20 @@
     "requiredResult": "DONE",
     "resourceVerificationRequired": "PASS_APPROVED_SCOPE_READONLY",
     "status": "PASS_APPROVED_SCOPE_READONLY_RESOURCES_CLEANED",
-    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/evidence/current-i01-2cd1fce.json"
+    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-09/evidence/current-i01.json",
+    "receiptSha256": "c7b471fc66d6d19c96fa5e5f7106ff7160ca32ee79cbe8adbc20e231500ac952"
   },
   "assertions": [
     {
       "id": "L1I0201-PRE",
       "source": "tests/integration/l1-i02-01.test.ts",
-      "result": "FAIL",
+      "result": "PASS",
       "expected": "Native verify-full PostgreSQL, distinct scratch-only roles, 84 RLS tables, empty scratch scope, exact OSS input hash and absent output"
     },
     {
       "id": "L1I0201-JOURNEY",
       "source": "tests/integration/l1-i02-01.test.ts",
-      "result": "NOT_RUN_PRECONDITION_FAILED",
+      "result": "FAIL",
       "expected": "Independent edit/review/publish, two cohort releases and identity denials, exact HEAD/Range/GET, worker ZIP with independent CRC and manifest, late transaction rollback, archived cohort revocation"
     }
   ],
@@ -69,76 +70,189 @@
     "realRunnerTimeoutMinutes": 8
   },
   "fGate": {
-    "path": "f-gate.json",
-    "sha256": "97239d62da4d40095dfcbaf94e7994ae92a433f1a6f8396edcdab7e5c0785d55",
+    "path": "../../execution/learn/L1-I02-01/attempt-04/f-gate-0297e35.json",
+    "sha256": "e51d6d7aa45e4659e3204cde2acfff1d4fd0ca71cece40f5a2da4b9fdd348432",
     "result": "PASS",
     "admission": "READY",
-    "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
-    "localBundleDigest": "6a4a3de0931da1cbc5537ea1c48900d5c146f727a347d1e3c745a21f5b45f8cb",
-    "learnTests": 360,
-    "wwwTests": 21,
-    "httpChecks": 58,
-    "affectedCandidatePaths": [
-      "zhiqiranxyz/apps/learn/scripts/i02-admission.d.mts",
-      "zhiqiranxyz/apps/learn/scripts/i02-admission.mjs",
-      "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
-      "zhiqiranxyz/apps/learn/scripts/verify.mjs",
-      "zhiqiranxyz/apps/learn/tests/i02-accounts.sql",
-      "zhiqiranxyz/apps/learn/tests/i02-asset.sql",
-      "zhiqiranxyz/apps/learn/tests/i02-journey.ts",
-      "zhiqiranxyz/apps/learn/tests/i02-seed.sql",
-      "zhiqiranxyz/apps/learn/tests/integration/l1-i02-01.test.ts",
-      "zhiqiranxyz/apps/learn/tests/l1-i02-01-local.test.ts",
-      "zhiqiranxyz/apps/learn/tests/runner.test.ts"
-    ],
-    "evidenceSha256": {
-      "f-frozen-candidate.json": "6a4a3de0931da1cbc5537ea1c48900d5c146f727a347d1e3c745a21f5b45f8cb",
-      "f-http-output.txt": "fb1b5f66c300faec99155459a75f3e09dd550b96a64f9d234dab7050dcb3a3e2",
-      "f-runner-receipt.json": "fbd1ed5d5c9dccd6a887848f6e08a5fa5d772cb4eece11e5d78baa07ad41a0dc"
-    }
+    "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+    "localBundleDigest": "4f7fe61d47cee283043e3495f0f15d3ab1f7ecd83899e109f79e33e17e6923ab"
   },
   "offlineAdmissionGuard": "FAIL_CLOSED:MISSING_ADMISSION_RECEIPT:L1-I01",
   "latestExecution": {
-    "attempt": 5,
+    "attempt": 9,
     "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
-    "originalWindowEndsAt": "2026-11-11T12:33:42.939+08:00",
+    "startsAt": "2026-11-11T12:30:04.008+08:00",
+    "endsAt": "2026-11-11T13:30:04.008+08:00",
     "a1": "PASS",
     "a2": "PASS",
-    "a3": "STS_PASS_SAMPLE_NOT_RUN",
-    "a4": "NOT_RUN",
+    "a3": "PASS",
+    "a4": "FAIL",
     "a5": "PASS",
-    "remainingBlocker": "NEW_EXECUTION_WINDOW",
-    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-05/receipt.json",
-    "receiptSha256": "3e7bdeba8bd05fdc8e008d537f5c469408492e5227567f9a766ff282b869be8a"
+    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-09/receipt.json",
+    "receiptSha256": "6284ec506c67063e41f9fbf523209ebb87b5091506ae19fa41402502eaa453c6",
+    "runnerReceiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-09/evidence/formal-runner-receipt.json",
+    "runnerReceiptSha256": "4fa1934ccbf487b2a02956ecca54c4c30e70d644a6f60969d7406f83de4936e4",
+    "remainingBlocker": "APPROVAL_FOR_TIMEOUT_ADJUSTMENT_AND_NEW_WINDOW",
+    "formalAssertions": {
+      "L1I0201-PRE": {
+        "result": "PASS",
+        "durationMs": 42552
+      },
+      "L1I0201-JOURNEY": {
+        "result": "FAIL",
+        "durationMs": 240008,
+        "failure": "TEST_TIMEOUT_240_SECONDS"
+      }
+    }
   },
-  "formalRunner": "FAIL_CLOSED",
+  "formalRunner": "FAIL",
   "fixCandidate": {
     "sha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
     "fGatePath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/f-gate-0297e35.json",
     "fGateSha256": "e51d6d7aa45e4659e3204cde2acfff1d4fd0ca71cece40f5a2da4b9fdd348432",
     "fGate": "PASS / READY",
-    "actualIntegration": "NOT_RUN",
-    "approval": "APPROVED_ORIGINAL_WINDOW_ONLY",
+    "actualIntegration": "FAIL",
+    "approval": "EXECUTED_APPROVED_WINDOW",
     "newWindowRequired": true,
     "assertions": {
-      "L1I0201-PRE": "NOT_RUN",
-      "L1I0201-JOURNEY": "NOT_RUN"
+      "L1I0201-PRE": "PASS",
+      "L1I0201-JOURNEY": "FAIL"
     },
-    "currentI01": "NOT_ISSUED_FOR_THIS_RUN"
+    "currentI01": "PASS_APPROVED_SCOPE_READONLY"
   },
   "realCloudCallsPerformed": true,
-  "previousExecution": {
-    "attempt": 4,
+  "taskStatus": "IN_PROGRESS",
+  "executionHistory": [
+    {
+      "attempt": 4,
+      "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+      "startsAt": "2026-11-11T11:33:42.939+08:00",
+      "endsAt": "2026-11-11T12:33:42.939+08:00",
+      "a1": "PASS",
+      "a2": "PASS",
+      "a3": "PASS",
+      "a4": "FAIL_CLOSED",
+      "a5": "PASS",
+      "remainingBlocker": "APPROVAL_FOR_FIXED_CANDIDATE",
+      "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/receipt.json",
+      "receiptSha256": "21f42131dd1b995a6a097f18b735693ce465786447efde1c40cf7a1e8c04fca4"
+    },
+    {
+      "attempt": 5,
+      "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+      "originalWindowEndsAt": "2026-11-11T12:33:42.939+08:00",
+      "a1": "PASS",
+      "a2": "PASS",
+      "a3": "STS_PASS_SAMPLE_NOT_RUN",
+      "a4": "NOT_RUN",
+      "a5": "PASS",
+      "remainingBlocker": "NEW_EXECUTION_WINDOW",
+      "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-05/receipt.json",
+      "receiptSha256": "3e7bdeba8bd05fdc8e008d537f5c469408492e5227567f9a766ff282b869be8a"
+    },
+    {
+      "attempt": 6,
+      "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+      "a1": "PASS",
+      "a2": "INIT_CLIENT_TIMEOUT",
+      "a3": "STS_PASS_SAMPLE_NOT_RUN",
+      "a4": "NOT_RUN",
+      "a5": "PASS",
+      "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-06/receipt.json",
+      "receiptSha256": "a2c1b831fe777fcf274a4d4326c3e2aaa010382d873050825fc38986f2e000f0"
+    },
+    {
+      "attempt": 7,
+      "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+      "a1": "PASS",
+      "a2": "INIT_CONNECT_TIMEOUT",
+      "a3": "STS_PASS_SAMPLE_NOT_RUN",
+      "a4": "NOT_RUN",
+      "a5": "PASS",
+      "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-07/receipt.json",
+      "receiptSha256": "c53aa60c5e128994e4a7a2bf9560c2c24c01dba65c897018fc881c8e4ad96ae2"
+    },
+    {
+      "attempt": 8,
+      "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+      "a1": "PASS",
+      "a2": "PASS",
+      "a3": "PASS",
+      "a4": "FAIL",
+      "a5": "PASS",
+      "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-08/receipt.json",
+      "receiptSha256": "463c87a9e63518594bdf88e6fa3d13b07b34873ae3629450d2b6f468b0abd0d6"
+    }
+  ],
+  "originalCandidate": {
     "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
-    "startsAt": "2026-11-11T11:33:42.939+08:00",
-    "endsAt": "2026-11-11T12:33:42.939+08:00",
-    "a1": "PASS",
-    "a2": "PASS",
-    "a3": "PASS",
-    "a4": "FAIL_CLOSED",
-    "a5": "PASS",
-    "remainingBlocker": "APPROVAL_FOR_FIXED_CANDIDATE",
-    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/receipt.json",
-    "receiptSha256": "21f42131dd1b995a6a097f18b735693ce465786447efde1c40cf7a1e8c04fca4"
+    "actualIntegration": "NOT_RUN",
+    "formalRunner": "FAIL_CLOSED",
+    "fGate": {
+      "path": "f-gate.json",
+      "sha256": "97239d62da4d40095dfcbaf94e7994ae92a433f1a6f8396edcdab7e5c0785d55",
+      "result": "PASS",
+      "admission": "READY",
+      "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+      "localBundleDigest": "6a4a3de0931da1cbc5537ea1c48900d5c146f727a347d1e3c745a21f5b45f8cb",
+      "learnTests": 360,
+      "wwwTests": 21,
+      "httpChecks": 58,
+      "affectedCandidatePaths": [
+        "zhiqiranxyz/apps/learn/scripts/i02-admission.d.mts",
+        "zhiqiranxyz/apps/learn/scripts/i02-admission.mjs",
+        "zhiqiranxyz/apps/learn/scripts/stage-policy.mjs",
+        "zhiqiranxyz/apps/learn/scripts/verify.mjs",
+        "zhiqiranxyz/apps/learn/tests/i02-accounts.sql",
+        "zhiqiranxyz/apps/learn/tests/i02-asset.sql",
+        "zhiqiranxyz/apps/learn/tests/i02-journey.ts",
+        "zhiqiranxyz/apps/learn/tests/i02-seed.sql",
+        "zhiqiranxyz/apps/learn/tests/integration/l1-i02-01.test.ts",
+        "zhiqiranxyz/apps/learn/tests/l1-i02-01-local.test.ts",
+        "zhiqiranxyz/apps/learn/tests/runner.test.ts"
+      ],
+      "evidenceSha256": {
+        "f-frozen-candidate.json": "6a4a3de0931da1cbc5537ea1c48900d5c146f727a347d1e3c745a21f5b45f8cb",
+        "f-http-output.txt": "fb1b5f66c300faec99155459a75f3e09dd550b96a64f9d234dab7050dcb3a3e2",
+        "f-runner-receipt.json": "fbd1ed5d5c9dccd6a887848f6e08a5fa5d772cb4eece11e5d78baa07ad41a0dc"
+      }
+    },
+    "currentI01": {
+      "requiredResult": "DONE",
+      "resourceVerificationRequired": "PASS_APPROVED_SCOPE_READONLY",
+      "status": "PASS_APPROVED_SCOPE_READONLY_RESOURCES_CLEANED",
+      "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/evidence/current-i01-2cd1fce.json"
+    },
+    "assertions": [
+      {
+        "id": "L1I0201-PRE",
+        "source": "tests/integration/l1-i02-01.test.ts",
+        "result": "FAIL",
+        "expected": "Native verify-full PostgreSQL, distinct scratch-only roles, 84 RLS tables, empty scratch scope, exact OSS input hash and absent output"
+      },
+      {
+        "id": "L1I0201-JOURNEY",
+        "source": "tests/integration/l1-i02-01.test.ts",
+        "result": "NOT_RUN_PRECONDITION_FAILED",
+        "expected": "Independent edit/review/publish, two cohort releases and identity denials, exact HEAD/Range/GET, worker ZIP with independent CRC and manifest, late transaction rollback, archived cohort revocation"
+      }
+    ]
+  },
+  "nextCandidate": {
+    "sha": "23f1dfda29704bf5a89cd76768cad8b00b356fe0",
+    "fGatePath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-09/f-gate-23f1dfd.json",
+    "fGateSha256": "9c6b995dea4c311ff0541897659cf6e04617345faeb6195fbffd23798619963a",
+    "fGate": "PASS / READY",
+    "scope": "TEST_TIMEOUTS_ONLY",
+    "formalIntegration": "NOT_RUN",
+    "connectTimeoutSeconds": 20,
+    "preflightTimeoutSeconds": 120,
+    "journeyTimeoutMinutes": 17,
+    "realRunnerTimeoutMinutes": 20,
+    "sameSqlAndOssPermissionsVerified": true,
+    "approval": "PENDING_CANDIDATE_AND_NEW_WINDOW",
+    "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
+    "requestedWindowMinutes": 60,
+    "cleanupReserveMinutes": 20
   }
 }

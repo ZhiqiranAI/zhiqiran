@@ -1,0 +1,14 @@
+[
+  {
+    "key": "learn/i02/l1-i02-01-01/original.txt",
+    "status": 403,
+    "code": "AccessDenied",
+    "requestId": "6AF3F0C4D66F9D3533C7E85D"
+  },
+  {
+    "key": "learn/i02/l1-i02-01-01/result.zip",
+    "status": 403,
+    "code": "AccessDenied",
+    "requestId": "6AF3F0C4D66F9D3533C9E95D"
+  }
+]

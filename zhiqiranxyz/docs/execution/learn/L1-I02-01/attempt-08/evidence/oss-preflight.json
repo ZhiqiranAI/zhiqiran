@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "bucket": "zhiqiranxyz",
+  "versioning": {
+    "status": 200,
+    "setting": "DISABLED",
+    "requestId": "6AF3F20D7125543036E610ED"
+  },
+  "keys": [
+    {
+      "key": "learn/i02/l1-i02-01-01/original.txt",
+      "status": 404,
+      "code": "NoSuchKey",
+      "requestId": "6AF3F20D71255430364512ED"
+    },
+    {
+      "key": "learn/i02/l1-i02-01-01/result.zip",
+      "status": 404,
+      "code": "NoSuchKey",
+      "requestId": "6AF3F20E0EF7D03735E4253E"
+    }
+  ],
+  "checkedAt": "2026-11-11T04:41:50.977Z",
+  "expiresAt": "2026-11-11T05:41:42Z"
+}

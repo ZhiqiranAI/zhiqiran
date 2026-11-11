@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "output": [
+    "DO",
+    "SET",
+    "DROP DATABASE",
+    "RESET",
+    "DROP ROLE"
+  ],
+  "error": [],
+  "at": "2026-11-11T04:47:47.680249+00:00"
+}

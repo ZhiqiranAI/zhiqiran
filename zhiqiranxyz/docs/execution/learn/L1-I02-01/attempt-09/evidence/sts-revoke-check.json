@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "role": "operator",
+      "status": 403,
+      "code": "AccessDenied",
+      "requestId": "6AF3F6D15535CD343770540D"
+    },
+    {
+      "role": "runner",
+      "status": 403,
+      "code": "AccessDenied",
+      "requestId": "6AF3F6D25535CD343787550D"
+    }
+  ]
+}

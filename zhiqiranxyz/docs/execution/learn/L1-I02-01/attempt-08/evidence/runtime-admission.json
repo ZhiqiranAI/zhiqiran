@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "task": "L1-I02-01",
+  "stage": "I",
+  "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+  "environmentDigest": "0b3b0ea276f58e6ba5d0182a1d7dda88c1595b5a524e5ceceedd2e22a1c9b489",
+  "configDigest": "7ed1071ce7fa8054f351d830b166219d1eac48c49295297c2b8e764074e08e17",
+  "releaseScope": "L1-I02-01",
+  "i02": {
+    "manifest": "retry-manifest.json",
+    "localBundleDigest": "4f7fe61d47cee283043e3495f0f15d3ab1f7ecd83899e109f79e33e17e6923ab"
+  },
+  "receipts": {
+    "L1-G-F": {
+      "result": "PASS",
+      "sha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+      "evidence": "/private/tmp/learn-i0201-live/tls-fix-f-gate.json",
+      "evidenceDigest": "e51d6d7aa45e4659e3204cde2acfff1d4fd0ca71cece40f5a2da4b9fdd348432"
+    },
+    "L1-I01": {
+      "id": "L1-I01",
+      "result": "DONE",
+      "sha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+      "environmentDigest": "0b3b0ea276f58e6ba5d0182a1d7dda88c1595b5a524e5ceceedd2e22a1c9b489",
+      "configDigest": "7ed1071ce7fa8054f351d830b166219d1eac48c49295297c2b8e764074e08e17",
+      "localBundleDigest": "4f7fe61d47cee283043e3495f0f15d3ab1f7ecd83899e109f79e33e17e6923ab",
+      "historicalCandidateSha": "884a85bec72050d94a1e1c4df195fac63feb79df",
+      "historicalRunnerSha256": "6b42ca8141526d4a12c5504937c724a557209e3280c67ac386451eaf2259ff78",
+      "resourceVerification": "PASS_APPROVED_SCOPE_READONLY",
+      "bucketVersioning": "DISABLED",
+      "outputAbsent": true,
+      "evidence": "retry-current-i01.json",
+      "evidenceDigest": "c7b471fc66d6d19c96fa5e5f7106ff7160ca32ee79cbe8adbc20e231500ac952"
+    }
+  }
+}

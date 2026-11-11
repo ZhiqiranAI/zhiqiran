@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "temporaryRolesAbsent": {
+    "learn-i0201-ops": true,
+    "learn-i0201-runtime": true
+  },
+  "temporaryPoliciesAbsent": {
+    "learn-i0201-ops-policy": true,
+    "learn-i0201-runtime-policy": true,
+    "learn-i0201-assume": true
+  },
+  "userPreserved": "zhiqiranxyztest",
+  "userPolicies": 0,
+  "userAccessKeys": 0
+}

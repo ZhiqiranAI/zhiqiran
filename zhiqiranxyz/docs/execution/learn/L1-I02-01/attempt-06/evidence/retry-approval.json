@@ -1,0 +1,15 @@
+{
+  "result": "APPROVED",
+  "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+  "startsAt": "2026-11-11T12:30:04.008+08:00",
+  "endsAt": "2026-11-11T13:30:04.008+08:00",
+  "scopeSha256": "0b3b0ea276f58e6ba5d0182a1d7dda88c1595b5a524e5ceceedd2e22a1c9b489",
+  "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
+  "actions": [
+    "RDS_PREFLIGHT",
+    "SCRATCH_INIT_AND_SEED",
+    "EXACT_OSS",
+    "BUSINESS_AND_ROLLBACK",
+    "CLEANUP"
+  ]
+}

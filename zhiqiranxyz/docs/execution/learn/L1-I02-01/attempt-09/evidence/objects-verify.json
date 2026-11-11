@@ -1,0 +1,19 @@
+{
+  "phase": "verify",
+  "events": [
+    {
+      "action": "absence",
+      "key": "learn/i02/l1-i02-01-01/original.txt",
+      "status": 404,
+      "code": "NoSuchKey",
+      "requestId": "6AF3F68D5C5A723537639235"
+    },
+    {
+      "action": "absence",
+      "key": "learn/i02/l1-i02-01-01/result.zip",
+      "status": 404,
+      "code": "NoSuchKey",
+      "requestId": "6AF3F68E5C5A723537039735"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": {
+    "database": "learn_i0201_01",
+    "host": "pgm-uf6hs61s4ln82yw1ao.pg.rds.aliyuncs.com",
+    "owner": "learn_i0201_owner",
+    "web": "learn_i0201_web",
+    "worker": "learn_i0201_worker",
+    "bucket": "zhiqiranxyz",
+    "region": "oss-cn-shanghai",
+    "endpoint": "https://oss-cn-shanghai.aliyuncs.com",
+    "originalKey": "learn/i02/l1-i02-01-01/original.txt",
+    "zipKey": "learn/i02/l1-i02-01-01/result.zip"
+  },
+  "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+  "startsAt": "2026-11-11T12:30:04.008+08:00",
+  "endsAt": "2026-11-11T13:30:04.008+08:00",
+  "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
+  "approval": "retry-approval.json",
+  "approvalSha256": "cbdb037a6491529a8cfc11f7e35b669df3992bba35dfbd93af0b59658c356f03",
+  "ca": "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/.certs/ApsaraDB-CA-Chain.pem",
+  "caSha256": "2dc6de20eab8451cc779001466f42b5ed05e554bbf479de6f194c35a1bfbc436",
+  "secrets": "runner-secrets.json"
+}

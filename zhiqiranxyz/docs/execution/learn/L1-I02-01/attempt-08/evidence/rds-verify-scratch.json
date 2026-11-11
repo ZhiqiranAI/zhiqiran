@@ -1,0 +1,12 @@
+{
+  "exit": 0,
+  "output": [
+    "BEGIN",
+    "SET",
+    "DO",
+    "I0201_TLS_SCHEMA_ROLES_EMPTY",
+    "ROLLBACK"
+  ],
+  "error": [],
+  "at": "2026-11-11T04:46:58.630685+00:00"
+}
