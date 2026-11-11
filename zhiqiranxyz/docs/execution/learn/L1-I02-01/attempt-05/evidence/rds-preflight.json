@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "output": [
+    "BEGIN",
+    "SET",
+    "DO",
+    "postgres|180006|I0201_SCOPE_CLEAR",
+    "t|t|f",
+    "learn_web_runtime|t",
+    "learn_worker_runtime|t",
+    "ROLLBACK"
+  ],
+  "errorClass": null,
+  "tls": "verify-full",
+  "target": "postgres"
+}

@@ -99,6 +99,35 @@
   },
   "offlineAdmissionGuard": "FAIL_CLOSED:MISSING_ADMISSION_RECEIPT:L1-I01",
   "latestExecution": {
+    "attempt": 5,
+    "candidateSha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+    "originalWindowEndsAt": "2026-11-11T12:33:42.939+08:00",
+    "a1": "PASS",
+    "a2": "PASS",
+    "a3": "STS_PASS_SAMPLE_NOT_RUN",
+    "a4": "NOT_RUN",
+    "a5": "PASS",
+    "remainingBlocker": "NEW_EXECUTION_WINDOW",
+    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-05/receipt.json",
+    "receiptSha256": "3e7bdeba8bd05fdc8e008d537f5c469408492e5227567f9a766ff282b869be8a"
+  },
+  "formalRunner": "FAIL_CLOSED",
+  "fixCandidate": {
+    "sha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+    "fGatePath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/f-gate-0297e35.json",
+    "fGateSha256": "e51d6d7aa45e4659e3204cde2acfff1d4fd0ca71cece40f5a2da4b9fdd348432",
+    "fGate": "PASS / READY",
+    "actualIntegration": "NOT_RUN",
+    "approval": "APPROVED_ORIGINAL_WINDOW_ONLY",
+    "newWindowRequired": true,
+    "assertions": {
+      "L1I0201-PRE": "NOT_RUN",
+      "L1I0201-JOURNEY": "NOT_RUN"
+    },
+    "currentI01": "NOT_ISSUED_FOR_THIS_RUN"
+  },
+  "realCloudCallsPerformed": true,
+  "previousExecution": {
     "attempt": 4,
     "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
     "startsAt": "2026-11-11T11:33:42.939+08:00",
@@ -111,15 +140,5 @@
     "remainingBlocker": "APPROVAL_FOR_FIXED_CANDIDATE",
     "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/receipt.json",
     "receiptSha256": "21f42131dd1b995a6a097f18b735693ce465786447efde1c40cf7a1e8c04fca4"
-  },
-  "formalRunner": "FAIL_CLOSED",
-  "fixCandidate": {
-    "sha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
-    "fGatePath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/f-gate-0297e35.json",
-    "fGateSha256": "e51d6d7aa45e4659e3204cde2acfff1d4fd0ca71cece40f5a2da4b9fdd348432",
-    "fGate": "PASS / READY",
-    "actualIntegration": "NOT_RUN",
-    "approval": "PENDING_EXACT_CANDIDATE"
-  },
-  "realCloudCallsPerformed": true
+  }
 }

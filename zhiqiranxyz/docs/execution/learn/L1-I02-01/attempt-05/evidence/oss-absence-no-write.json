@@ -1,0 +1,14 @@
+[
+  {
+    "key": "learn/i02/l1-i02-01-01/original.txt",
+    "status": 404,
+    "code": "NoSuchKey",
+    "requestId": "6AF3EB4685274E34311964D5"
+  },
+  {
+    "key": "learn/i02/l1-i02-01-01/result.zip",
+    "status": 404,
+    "code": "NoSuchKey",
+    "requestId": "6AF3EB4685274E34311E65D5"
+  }
+]
