@@ -21,6 +21,7 @@ export class DataError extends Error {
   constructor(
     readonly code: string,
     readonly retryable = false,
+    readonly sqlState?: string,
   ) {
     super(code);
   }
@@ -28,18 +29,20 @@ export class DataError extends Error {
 export function dataError(error: unknown): DataError {
   if (error instanceof DataError) return error;
   const code = (error as { code?: string })?.code;
-  if (code === "42501") return new DataError("ACCESS_DENIED");
+  if (code === "42501") return new DataError("ACCESS_DENIED", false, code);
   if (
     code === "23505" ||
     code === "23503" ||
     code === "23514" ||
     code === "22023"
   )
-    return new DataError("DATA_CONFLICT");
-  return new DataError(
-    "DATABASE_UNAVAILABLE",
-    code === "40001" || code === "40P01",
-  );
+    return new DataError("DATA_CONFLICT", false, code);
+  const retryable = code === "40001" || code === "40P01";
+  const sqlState =
+    retryable || code === "57014" || code === "25P03" || code === "22P02"
+      ? code
+      : undefined;
+  return new DataError("DATABASE_UNAVAILABLE", retryable, sqlState);
 }
 export type Surface =
   | "learner"

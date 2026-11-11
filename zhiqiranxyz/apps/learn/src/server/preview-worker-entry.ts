@@ -9,6 +9,8 @@ if (
 const worker = createPreviewWorker(
   () => runtimeDatabase("real"),
   deliveryObjects("real"),
+  undefined,
+  (failure) => console.warn(JSON.stringify({ event: "preview_failed", ...failure })),
 );
 let stopped = false;
 process.once("SIGTERM", () => {

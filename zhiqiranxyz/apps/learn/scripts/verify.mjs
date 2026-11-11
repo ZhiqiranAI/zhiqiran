@@ -226,6 +226,7 @@ try {
         ...(i0202 ? {
           LEARN_I0202_ADMISSION: path.resolve(options["--admission"]),
           LEARN_I0202_LEDGER: path.join(output, "oss-write-ledger.jsonl"),
+          LEARN_I0202_PREVIEW_DIAGNOSTICS: path.join(output, "preview-diagnostics.jsonl"),
         } : {}),
         ...(i02 ? { LEARN_I02_ADMISSION: path.resolve(options["--admission"]) } : {}),
       },

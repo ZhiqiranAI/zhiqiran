@@ -13,12 +13,62 @@ export type ConversionLease = {
   worker: string;
   generation: number;
 };
+type PreviewStage =
+  | "claim"
+  | "read_lease"
+  | "read_source"
+  | "verify_source"
+  | "convert"
+  | "recheck_lease"
+  | "register_pages";
+
+export type PreviewFailure = {
+  stage: PreviewStage;
+  code: string;
+  sqlState?: string;
+  failureUpdate: "not_attempted" | "completed" | "failed";
+};
+
+const previewFailureCodes = new Set([
+  "ACCESS_DENIED",
+  "DATA_CONFLICT",
+  "DATABASE_UNAVAILABLE",
+  "SECURITY_ARCHIVE_REQUIRED",
+  "REVIEW_SOURCE_UNAVAILABLE",
+  "DOCUMENT_CONVERSION_BLOCKED",
+  "DOCUMENT_UNSUPPORTED",
+  "CONVERTER_NOT_CONFIGURED",
+  "OSS_NOT_FOUND",
+  "OSS_ACCESS_DENIED",
+  "OSS_CREDENTIALS_INVALID",
+  "OSS_REQUEST_FAILED",
+  "OSS_STREAM_CLOSED",
+  "OSS_ABORTED",
+]);
+
+function previewFailure(
+  stage: PreviewStage,
+  error: unknown,
+  failureUpdate: PreviewFailure["failureUpdate"],
+): PreviewFailure {
+  const candidate = (error as { code?: unknown } | null)?.code;
+  const sqlState = error instanceof DataError ? error.sqlState : undefined;
+  return {
+    stage,
+    code:
+      typeof candidate === "string" && previewFailureCodes.has(candidate)
+        ? candidate
+        : "UNCLASSIFIED",
+    ...(sqlState ? { sqlState } : {}),
+    failureUpdate,
+  };
+}
+
 export function createPreviewWorker(
   database: () => Promise<LearnDatabase>,
-  objects: () => Promise<
-    Pick<DeliveryObjects, "getObjectStream" | "headObject">
-  >,
+  objects: () => Promise<Pick<DeliveryObjects, "getObjectStream">>,
   convert: (input: PreviewInput) => Promise<PreviewOutput> = convertDocument,
+  reportFailure?: (failure: PreviewFailure) => void,
 ) {
   async function rpc<T>(sql: string, params: unknown[]) {
     return (await database()).transaction(
@@ -38,18 +88,29 @@ export function createPreviewWorker(
       ),
     input,
     async tick(worker: string) {
-      const l = await this.claim(worker);
+      const l = await this.claim(worker).catch((error: unknown) => {
+        reportFailure?.(previewFailure("claim", error, "not_attempted"));
+        throw error;
+      });
       if (!l) return null;
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 110000);
+      let stage: PreviewStage = "read_lease";
       try {
         const ref = await input(l);
-        if (Number(ref.size) > 5 * 1024 * 1024)
+        const expectedSize = Number(ref.size);
+        stage = "verify_source";
+        if (
+          !Number.isSafeInteger(expectedSize) ||
+          expectedSize <= 0 ||
+          expectedSize > 5 * 1024 * 1024
+        ) {
           throw new DataError("DOCUMENT_CONVERSION_BLOCKED");
+        }
+        // The lease binds the original byte count and SHA-256. Verify the
+        // bounded GET body directly so an optional HEAD length cannot stop a preview.
+        stage = "read_source";
         const store = await objects();
-        const meta = await store.headObject(ref.objectKey);
-        if (meta.size !== Number(ref.size))
-          throw new DataError("REVIEW_SOURCE_UNAVAILABLE");
         const source = await store.getObjectStream(ref.objectKey, {
           signal: controller.signal,
         });
@@ -58,21 +119,25 @@ export function createPreviewWorker(
         try {
           for await (const chunk of source.stream) {
             size += chunk.length;
-            if (size > Number(ref.size))
-              throw new DataError("DOCUMENT_CONVERSION_BLOCKED");
+            if (size > expectedSize)
+              throw new DataError("REVIEW_SOURCE_UNAVAILABLE");
             chunks.push(Buffer.from(chunk));
           }
         } finally {
           source.stream.destroy();
         }
+        stage = "verify_source";
         const bytes = Buffer.concat(chunks);
         if (
-          bytes.length !== Number(ref.size) ||
+          bytes.length !== expectedSize ||
           createHash("sha256").update(bytes).digest("hex") !== ref.fileSha256
         )
           throw new DataError("REVIEW_SOURCE_UNAVAILABLE");
+        stage = "convert";
         const output = await convert({ bytes, mime: ref.mime });
+        stage = "recheck_lease";
         await input(l);
+        stage = "register_pages";
         await rpc(
           "SELECT public.learn_finish_file_conversion($1,$2,$3,$4,$5::jsonb,$6) data",
           [
@@ -91,12 +156,12 @@ export function createPreviewWorker(
           ],
         );
         return { state: "rendered" };
-      } catch {
-        await rpc("SELECT public.learn_fail_file_conversion($1,$2,$3) data", [
-          l.reviewId,
-          l.worker,
-          l.generation,
-        ]).catch(() => {});
+      } catch (error) {
+        const failureUpdate = await rpc(
+          "SELECT public.learn_fail_file_conversion($1,$2,$3) data",
+          [l.reviewId, l.worker, l.generation],
+        ).then(() => "completed" as const, () => "failed" as const);
+        reportFailure?.(previewFailure(stage, error, failureUpdate));
         return { state: "failed" };
       } finally {
         clearTimeout(timeout);

@@ -158,7 +158,7 @@ async function renderAndApprove(p: Ports, bindingId: string, actor: string, subj
 }
 export async function rv07(p: Ports) {
   const fixtures = await fixtureInputs(p.batch);
-  const conversion = () => createPreviewWorker(async()=>p.db("conversion"),async()=>p.objects("conversion"));
+  const conversion = () => createPreviewWorker(async()=>p.db("conversion"),async()=>p.objects("conversion"),undefined,p.reportPreviewFailure);
   for(const [n,input] of fixtures.entries()) {
     await insertAsset(p,input,`preview-${n}`);
     await bind(p,`preview-bind-${n}`,`preview-${n}`);
@@ -229,7 +229,7 @@ const bCases = new WeakMap<Ports,Awaited<ReturnType<typeof seedPublishing>>["pla
 export async function rv04(p: Ports) {
   const f=bStore(p), plan=bCases.get(p)!;
   const generator=createCourseDocuments(async()=>p.db("document"),async()=>p.objects("document"));
-  const preview=()=>createPreviewWorker(async()=>p.db("conversion"),async()=>p.objects("conversion"));
+  const preview=()=>createPreviewWorker(async()=>p.db("conversion"),async()=>p.objects("conversion"),undefined,p.reportPreviewFailure);
   const model=JSON.parse((await fileBytes("content/fixtures/sample-inquiry.json")).toString());
   model.lessons=[model.lessons[0]];model.nodes=[model.nodes[0]];model.editorialState="review_ready";
   const request={subjectId:published,nodeId:model.nodes[0].id,kind:"guide_pdf",blockIds:[model.lessons[0].blocks[0].id]};

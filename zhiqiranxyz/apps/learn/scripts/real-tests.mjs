@@ -16,7 +16,7 @@ if (
   throw new Error("INVALID_REAL_SUITE");
 const require = createRequire(import.meta.url);
 const env = process.env.LEARN_I0202_ADMISSION
-  ? { ...Object.fromEntries(["PATH", "HOME", "TMPDIR", "LANG", "LEARN_I0202_ADMISSION", "LEARN_I0202_LEDGER", "LEARN_VERIFICATION_ID", "LEARN_ADAPTER_MODE"]
+  ? { ...Object.fromEntries(["PATH", "HOME", "TMPDIR", "LANG", "LEARN_I0202_ADMISSION", "LEARN_I0202_LEDGER", "LEARN_I0202_PREVIEW_DIAGNOSTICS", "LEARN_VERIFICATION_ID", "LEARN_ADAPTER_MODE"]
       .filter((key) => process.env[key] !== undefined).map((key) => [key, process.env[key]])),
       LEARN_ORIGIN: "https://127.0.0.1:3020", LEARN_AUTH_ORIGIN: "https://127.0.0.1:3021", LEARN_CSRF_SECRET: randomBytes(32).toString("hex") }
   : process.env.LEARN_I01_ADMISSION

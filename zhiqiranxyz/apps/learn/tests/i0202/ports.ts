@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { scopeI0202, type Batch, type Role } from "../../scripts/i0202-admission.mjs";
 import type { LearnDatabase, SqlConnection } from "../../src/server/platform/database.server";
+import type { PreviewFailure } from "../../src/server/preview-worker.server";
 import type { DeliveryObjects } from "../../src/server/delivery-objects.server";
 
 export type Input = { key: string; file: string; bytes: number; sha256: string; mime: string };
@@ -13,6 +14,7 @@ export type Ports = {
   peer: Admin;
   db(role: Role): LearnDatabase;
   objects(role: Role): DeliveryObjects;
+  reportPreviewFailure?: (failure: PreviewFailure) => void;
   claimOutput(role: Role, name: string): void;
   physical(role: Role, name: string): Promise<Buffer>;
   restartWorker(): Promise<void>;

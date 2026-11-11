@@ -58,8 +58,15 @@
     "../../acceptance/i0202/fixtures/invalid.pdf": "6568a6f8cedde7c8bd07a4d4df0eaec96bca490be6cc08c5b590d3c5c577e523",
     "../../acceptance/i0202/fixtures/source.txt": "1f8882a6b6b994d624080587be03afa87c3b985033795a354e108aab930b6a1f",
     "../../acceptance/i0202/fixtures/replacement.txt": "7bb8a19978ea588efc2d924ba734c5d01be371922a759aa5b1f9c0a2e3103f84",
-    "../../tests/i0202/scenarios.ts": "a94135bf583cabbe941ae34d44054797b4a07c5931cabebf61a0ac5970b19ac5",
+    "../../tests/i0202/scenarios.ts": "6ee4230732c37e04e66dae77d873d6a6d96a99442398df48a80d6af482c2cffb",
     "../../tests/i0202/registry.ts": "edb6513894d11ee9bdf429ba2eac593470ce1b0afe9db81ec7774ade5f96e9e1",
-    "../../tests/integration/l1-i02-02.test.ts": "08d72b3807f3e1b16dc079819959b5349f8d86bffd82d11734a957ed46ed47a8"
+    "../../tests/integration/l1-i02-02.test.ts": "e6c7e1c020676be986193330d8bb996e8fa114e2bd9ad67852b8178cc2a01490",
+    "../../src/server/preview-worker.server.ts": "75a37fcdc18f00b17c7e8a88bdc10cd498a18dde6e1e4286c35beb959b392262",
+    "../../src/server/preview-worker-entry.ts": "d51bfe85018a14aeb268ffc80a0521bf3efa1a02d4e367be4e06e0bdda9903ce",
+    "../../src/server/platform/database.server.ts": "c940dbf22a64d6e524896a8c890c6ed8fe4e0a62019cc8704944233cd8277c6e",
+    "../../scripts/verify.mjs": "7cef13c9ff83ac6fb3cdfb2efb613fa248732db58d9cd3a1a7dce73bef096b38",
+    "../../scripts/real-tests.mjs": "d2dddd99ccc1eb93e2d99a651cf10f09f5df2d1370143fea8847980a018cbf12",
+    "../../tests/i0202/ports.ts": "e63b8c2f1f7ef6e81a7c0b5d6c75cbb39550e0abfdbc35bb634e357b7a62a119",
+    "../../tests/file-lifecycle.test.ts": "1eaffba49dbd49eef1752006fd1cf5072c6ad014a87a0cef73f12efd14b5ad26"
   }
 }
