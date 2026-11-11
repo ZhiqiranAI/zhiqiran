@@ -42,7 +42,7 @@
   "productionCredentialsUsed": false,
   "deployOrRelease": false,
   "proposedApproval": {
-    "status": "NOT_GRANTED",
+    "status": "APPROVED",
     "operator": "Howell",
     "timeZone": "Asia/Shanghai",
     "durationMinutes": 60,
@@ -97,5 +97,14 @@
       "f-runner-receipt.json": "fbd1ed5d5c9dccd6a887848f6e08a5fa5d772cb4eece11e5d78baa07ad41a0dc"
     }
   },
-  "offlineAdmissionGuard": "FAIL_CLOSED:MISSING_ADMISSION_RECEIPT:L1-I01"
+  "offlineAdmissionGuard": "FAIL_CLOSED:MISSING_ADMISSION_RECEIPT:L1-I01",
+  "latestExecution": {
+    "attempt": 3,
+    "startsAt": "2026-11-11T08:05:14.603+08:00",
+    "endsAt": "2026-11-11T09:05:14.603+08:00",
+    "a1": "PASS",
+    "remainingBlocker": "EXISTING_NONPRODUCTION_STS_ISSUER",
+    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-03/a1-receipt.json",
+    "receiptSha256": "c53e237124666677a3a5edca3b770656ed12945855202a70f28b9b29afb7e478"
+  }
 }

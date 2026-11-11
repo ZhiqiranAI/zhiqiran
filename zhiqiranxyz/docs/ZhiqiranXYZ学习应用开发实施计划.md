@@ -1,7 +1,7 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
-**版本：** v2.4.61<br>
-**日期：** 2026-11-10（Asia/Shanghai）<br>
+**版本：** v2.4.62<br>
+**日期：** 2026-11-11（Asia/Shanghai）<br>
 **清单：** 3期、42个工作包、126个执行子任务、9个阶段Gate。69个子任务DONE、L1-I02-01为IN_PROGRESS、0个FIX_REQUIRED、56个NOT_STARTED。23包DONE，L1-I02为IN_PROGRESS，其余18包NOT_STARTED。L1-G-F 对 L1-I02-01 候选 2cd1fce 为 PASS/READY，884a85b 与 039cd733 回执按原范围保留。L2-G-F对43fb4d8为PASS/READY（原3158131为FAIL/BLOCKED），其余7个Gate为NOT_RUN。<br>
 **原则：** 完整业务功能优先 → 功能开发F → 实际联调I → 发布前验收P → RELEASE；下一期F可在上一期G-F后启动，实际I/P/发布按期串行
 
@@ -136,7 +136,7 @@ L2工具线优先执行`L2-F09 → L2-F10 → L2-F11 → L2-F04`：工具公共�
 <a id="tool-startup"></a>
 ### 3.1 apps/tool启动条件与首批任务
 
-当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。L1-I01 及三个子任务均已完成，候选 `884a85b` 的 11 项正式 I 实测与清理回执已归档。[L1-I01-03 证据归档](./execution/learn/L1-I01-03/attempt-01/report.md) L1-I02-01 已冻结候选 `2cd1fce`、绑定同 SHA F Gate 并登记正式断言，等待批准的资源预检。实际准入 `BLOCKED`，正式联调 `NOT_RUN`。[审批单](./admission/l1-i02-01/README.md) L2-G-F 对 `43fb4d8` PASS/READY（仅 F），L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。
+当前执行顺序按[首批范围与后续 ADP 准入](./release/first-batch.md)。L1-I01 及三个子任务均已完成，候选 `884a85b` 的 11 项正式 I 实测与清理回执已归档。[L1-I01-03 证据归档](./execution/learn/L1-I01-03/attempt-01/report.md) L1-I02-01 候选 `2cd1fce` 的同 SHA F Gate 已绑定，A1 只读预检通过。缺少非生产 STS 签发身份，实际准入 `BLOCKED`，正式联调 `NOT_RUN`。[预检回执](./execution/learn/L1-I02-01/attempt-03/report.md) L2-G-F 对 `43fb4d8` PASS/READY（仅 F），L2-I01 等待实际 L1-RELEASE 和明确授权。L2-F07-01 暂缓。
 
 | 启动批次 | 任务与前置 | 本批通过标准 |
 | --- | --- | --- |
@@ -384,7 +384,7 @@ F09用合成工具和契约样本验证扩展性，不提前交付第二工具�
 - 实施路径（相对zhiqiranxyz）：真实隔离候选；固定内容/模型/身份及功能回执。
 - 工作量：首轮规划4—7人日（LOW置信度，包含3子任务及适用复核，非实际耗时）；依据见[逐包估算](./execution/learn/L1-F01-03/attempt-01/estimates.md)，不重复计数。
 
-- [ ] <a id="task-l1-i02-01"></a>**L1-I02-01** 在本机候选上以受控合成身份接入真实 RDS 和 OSS，走通编辑→审批→两班发放→教师/学员访问→单文件/ZIP→结课撤销；核对事务回滚和不同身份直调拒绝。[冻结与前置复核](./execution/learn/L1-I02-01/attempt-02/report.md) · [待批准操作](./admission/l1-i02-01/README.md)
+- [ ] <a id="task-l1-i02-01"></a>**L1-I02-01** 在本机候选上以受控合成身份接入真实 RDS 和 OSS，走通编辑→审批→两班发放→教师/学员访问→单文件/ZIP→结课撤销；核对事务回滚和不同身份直调拒绝。[冻结与前置复核](./execution/learn/L1-I02-01/attempt-02/report.md) · [审批范围](./admission/l1-i02-01/README.md) · [A1 回执](./execution/learn/L1-I02-01/attempt-03/report.md)
 - [ ] <a id="task-l1-i02-02"></a>**L1-I02-02** 执行RV01—RV09适用真实子项：SSR/缓存/预览泄漏、A→B→A、旧派生件、发布冲突、跨科目回收、任务委托及取消/重启后的结果正确；仅受控数量与事件交错，不做容量压测。
 - [ ] <a id="task-l1-i02-03"></a>**L1-I02-03** 核对三样章文件哈希/格式、初始与阶段材料、教师原件隔离及受控停用事件后旧会话和委托拒绝。验证本人数据导出和到期清理，登记合成样本的构造方式。中央认证实际停用/注销、独立归档及恢复、部署回滚移交发布准备。
 
@@ -1736,3 +1736,7 @@ L1-I01-01 本地准备交付八项隔离操作授权请求和七文件十八断�
 ## 2026-11-10 L1-I02-01 正式候选冻结与授权待办
 
 隔离候选 `2cd1fce` 已复验 Learn 360 项、www 21 项、HTTP／浏览器 58 组并绑定同 SHA 的 F Gate。已登记 I01 历史回执、当轮只读签发条件及两项正式断言。L1-I02-01 为 `IN_PROGRESS`，真实资源准入 `BLOCKED`，联调 `NOT_RUN`。下一步在批准时窗内执行 A1 只读预检。L1-G-I 仍为 `NOT_RUN / NOT_ASSESSED`。[冻结复核](./execution/learn/L1-I02-01/attempt-02/report.md) · [审批单](./admission/l1-i02-01/README.md)
+
+## 2026-11-11 L1-I02-01 A1 只读预检
+
+候选 `2cd1fce` 与 SQL 计划 `6dab27e4` 的 A1–A5 已获批。RDS 控制库和上海 OSS 的签名只读预检通过。当前阿里云主账号会话不能调用 AssumeRole，待接入已授权的非生产签发身份。正式联调 `NOT_RUN`，L1-G-I 为 `NOT_RUN / NOT_ASSESSED`。[A1 回执](./execution/learn/L1-I02-01/attempt-03/report.md)

@@ -1,0 +1,80 @@
+{
+  "task": "L1-I02-01",
+  "attempt": 3,
+  "approval": {
+    "result": "APPROVED",
+    "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+    "startsAt": "2026-11-11T08:05:14.603+08:00",
+    "endsAt": "2026-11-11T09:05:14.603+08:00",
+    "scopeSha256": "0b3b0ea276f58e6ba5d0182a1d7dda88c1595b5a524e5ceceedd2e22a1c9b489",
+    "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
+    "actions": [
+      "RDS_PREFLIGHT",
+      "SCRATCH_INIT_AND_SEED",
+      "EXACT_OSS",
+      "BUSINESS_AND_ROLLBACK",
+      "CLEANUP"
+    ]
+  },
+  "a1": {
+    "status": "PASS",
+    "rds": {
+      "exit": 0,
+      "output": [
+        "BEGIN",
+        "SET",
+        "DO",
+        "postgres|180006|I0201_SCOPE_CLEAR",
+        "t|t|f",
+        "learn_web_runtime|t",
+        "learn_worker_runtime|t",
+        "ROLLBACK"
+      ],
+      "errorClass": null,
+      "tls": "verify-full",
+      "target": "postgres",
+      "serverVersionNum": 180006,
+      "existingRolesChecked": 8,
+      "bidirectionalConnectIsolation": true
+    },
+    "oss": {
+      "region": "cn-shanghai",
+      "bucket": "zhiqiranxyz",
+      "channel": "Aliyun OpenAPI Explorer signed read-only",
+      "versioning": {
+        "status": 200,
+        "configuration": "DISABLED",
+        "requestId": "6AF3B3E5C3CC073935AAE541"
+      },
+      "head": [
+        {
+          "key": "learn/i02/l1-i02-01-01/original.txt",
+          "status": 404,
+          "ossErrorCode": "0026-00000001",
+          "requestId": "6AF3B3D05535CD3535AFC162"
+        },
+        {
+          "key": "learn/i02/l1-i02-01-01/result.zip",
+          "status": 404,
+          "ossErrorCode": "0026-00000001",
+          "requestId": "6AF3B3B9FE8E0136315817A1"
+        }
+      ]
+    }
+  },
+  "a2": "NOT_RUN",
+  "a3": "BLOCKED_EXISTING_NONPRODUCTION_STS_ISSUER",
+  "a4": "NOT_RUN",
+  "a5": "NOT_REQUIRED_NO_RESOURCES_CREATED",
+  "sts": {
+    "explorerCallerType": "ACCOUNT",
+    "roleArnOptionsAvailable": false,
+    "priorProbeTrust": "SAE_RRSA_OIDC",
+    "credentialsIssued": false,
+    "ramChanges": false
+  },
+  "formalAdmission": "BLOCKED",
+  "actualIntegration": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "resourceWrites": 0
+}
