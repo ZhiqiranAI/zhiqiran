@@ -28,6 +28,7 @@ export type ReviewSource = {
   size: number;
 };
 type ReviewDatabaseOperation =
+  | "read_page"
   | "management_index"
   | "prepare"
   | "prepare_index"
@@ -42,6 +43,7 @@ export type FileReviewDependencies = {
   source: (ref: ReviewSource) => Promise<Buffer>;
   convert: (input: PreviewInput) => Promise<PreviewOutput>;
 };
+const pageReadTimeout = "30s";
 const hash = (bytes: Buffer) =>
   createHash("sha256").update(bytes).digest("hex");
 const validId = (v: string) => {
@@ -197,13 +199,29 @@ export function createFileReviewService(
     ).withIdentity(
       principal,
       "management",
-      async (c) =>
-        (
-          await c.query<{ data: { png: string; digest: string } }>(
-            "SELECT public.learn_read_file_review_page($1,$2,$3) data",
-            [subject, id, n],
-          )
-        ).rows[0].data,
+      async (c) => {
+        const {
+          rows: [setting],
+        } = await c.query<{ timeout: string }>(
+          "SELECT current_setting('statement_timeout') AS timeout",
+        );
+        await c.query("SELECT set_config('statement_timeout',$1,true)", [
+          pageReadTimeout,
+        ]);
+        const {
+          rows: [{ data }],
+        } = await c.query<{ data: { png: string; digest: string } }>(
+          "SELECT public.learn_read_file_review_page($1,$2,$3) data",
+          [subject, id, n],
+        );
+        // Use the original timeout for the archive queries. An error in the
+        // page query rolls back the transaction and its local setting.
+        await c.query("SELECT set_config('statement_timeout',$1,true)", [
+          setting.timeout,
+        ]);
+        return data;
+      },
+      report && ((failure) => report({ operation: "read_page", ...failure })),
     );
     const bytes = Buffer.from(data.png, "base64");
     if (hash(bytes) !== data.digest)

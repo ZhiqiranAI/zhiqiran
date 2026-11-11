@@ -1,3 +1,4 @@
+import type { ReviewHttpDiagnostic } from "./page-response";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -17,6 +18,7 @@ export type Ports = {
   objects(role: Role): DeliveryObjects;
   reportPreviewFailure?: (failure: PreviewFailure) => void;
   reportReviewDatabaseFailure?: (failure: ReviewDatabaseFailure) => void;
+  reportReviewHttp?: (event: ReviewHttpDiagnostic) => void;
   claimOutput(role: Role, name: string): void;
   physical(role: Role, name: string): Promise<Buffer>;
   restartWorker(): Promise<void>;

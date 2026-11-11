@@ -14,6 +14,7 @@ import { createPackageWorker } from "./package-worker.server";
 import {
   createFileReviewService,
   type FileReviewDependencies,
+  type ReviewDatabaseFailure,
 } from "./file-review.server";
 import {
   classroomContext,
@@ -60,6 +61,7 @@ export function createRuntime(
   database: () => Promise<LearnDatabase> = () => runtimeDatabase(config.mode),
   reviewDependencies?: FileReviewDependencies,
   downloadObjects?: () => Promise<DeliveryObjects>,
+  reportReviewDatabaseFailure?: (failure: ReviewDatabaseFailure) => void,
 ) {
   const adapter = createAuthAdapter(
     config,
@@ -69,6 +71,7 @@ export function createRuntime(
     database,
     config.mode,
     reviewDependencies,
+    reportReviewDatabaseFailure,
   );
   const objects = downloadObjects ?? deliveryObjects(config.mode);
   const downloads = createDownloads(database, objects);

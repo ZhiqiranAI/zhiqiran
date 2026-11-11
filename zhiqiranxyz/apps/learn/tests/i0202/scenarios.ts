@@ -20,6 +20,7 @@ import { importCourse } from "../../src/server/courses.server";
 import { seedPublishing, prepare, approve, publish, confirmInitial, context } from "../publishing-fixture";
 import { person, cohort } from "../platform-fixture";
 import { collectBytes, fileBytes, fixtureInputs, objectKey, seed, sha256, type Input, type Ports } from "./ports";
+import { inspectReviewPage, type ReviewHttpDiagnostic } from "./page-response";
 import { selectSuite, requiredReceipts } from "../../scripts/stage-policy.mjs";
 
 const origin = "http://127.0.0.1:3020";
@@ -28,7 +29,7 @@ function runtime(p: Ports) {
   const auth = createFixtureAuthority();
   const app = createRuntime({ ...readConfig({}), mode: "real" }, auth,
     (input, init) => auth.transport(input.toString(), init ?? {}),
-    async () => p.db("web"), undefined, async () => p.objects("web"));
+    async () => p.db("web"), undefined, async () => p.objects("web"), p.reportReviewDatabaseFailure);
   const cookies = new Map<string, string>();
   return async (url: string, actor: string | null, init: RequestInit = {}) => {
     const headers = new Headers(init.headers);
@@ -168,9 +169,27 @@ export async function rv07(p: Ports) {
   const {service,review} = await renderAndApprove(p,"preview-bind-0","manager","s1",conversion);
   await expect(service.page(person(),"s1",review.id,1)).rejects.toThrow();
   const call = runtime(p);
-  const page = await call(`/api/manage/courses/s1/file-reviews/${review.id}/pages/1`,"manager");
-  expect(page.headers.get("content-type")).toContain("image/png");
-  expect(Buffer.from(await page.arrayBuffer()).subarray(0,8).toString("hex")).toBe(pngSignature);
+  async function checkPage(
+    document: ReviewHttpDiagnostic["document"],
+    id: string,
+    page: number,
+    viewer: ReviewHttpDiagnostic["viewer"],
+    actor: string | null,
+    expected: { status: number; contentType: "image/png" | "application/json"; code: string | null; png: boolean },
+  ) {
+    const response = await call(`/api/manage/courses/s1/file-reviews/${id}/pages/${page}`, actor);
+    const outcome = await inspectReviewPage(response);
+    p.reportReviewHttp?.({ document, page, viewer, ...outcome });
+    expect(outcome).toEqual(expected);
+  }
+  const ok = { status: 200, contentType: "image/png", code: null, png: true } as const;
+  // Keep the first authorized PDF GET at the same position as the earlier assertion.
+  for (let n=1; n<=review.pageCount; n++)
+    await checkPage("pdf",review.id,n,"manager","manager",ok);
+  await checkPage("pdf",review.id,1,"anonymous",null,
+    { status: 401, contentType: "application/json", code: "AUTH_REQUIRED", png: false });
+  await checkPage("pdf",review.id,1,"learner","u1",
+    { status: 403, contentType: "application/json", code: "ACCESS_DENIED", png: false });
   const other = fixtures[1];
   await p.peer.query("UPDATE learn_assets SET object_key=$1,current_sha256=$2 WHERE id='preview-0'",[other.key,other.sha256]);
   await expect(service.page(person("manager"),"s1",review.id,1)).rejects.toThrow();
@@ -180,7 +199,9 @@ export async function rv07(p: Ports) {
     await expect(service.page(person("manager"),"s1",prepared.reviewId,1)).rejects.toThrow();
     await expect(downloadService(p).resource(person(),"learner",`preview-${n}`,`preview-bind-${n}`,cohort)).rejects.toThrow();
   }
-  await renderAndApprove(p,"preview-bind-2","manager","s1",conversion);
+  const docx = await renderAndApprove(p,"preview-bind-2","manager","s1",conversion);
+  for (let n=1; n<=docx.review.pageCount; n++)
+    await checkPage("docx",docx.review.id,n,"manager","manager",ok);
   await makeZip(p,"preview-2","preview-bind-2","learner.zip");
 }
 
