@@ -104,7 +104,7 @@ afterAll(async () => {
 });
 
 it("L1I0201-PRE verifies native TLS, isolated roles, an empty scratch database and scoped fixture bytes", async () => {
-  const catalog = `SELECT current_database() AS db, session_user AS login, current_user AS role,
+  const catalog = `SELECT current_database() AS db, session_user AS login, current_user AS role, pg_backend_pid() AS pid,
     (SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()) AS tls,
     has_database_privilege(session_user,'zhiqiranxyz','CONNECT') AS formal,
     has_database_privilege(session_user,'zhiqiranxyztest','CONNECT') AS dev`;
@@ -112,11 +112,17 @@ it("L1I0201-PRE verifies native TLS, isolated roles, an empty scratch database a
     [web,i02Scope.web,"learn_web_runtime"],[worker,i02Scope.worker,"learn_worker_runtime"]] as const) {
     inWindow();
     await pool.begin("read only",async (tx) => {
-      if (login !== role) await query(tx).query("SET LOCAL ROLE " + role);
-      expect((await query(tx).query(catalog)).rows).toEqual([
-        {db:i02Scope.database,login,role,tls:true,formal:false,dev:false},
-      ]);
+      const [session] = (await query(tx).query(catalog)).rows;
+      expect(session).toEqual({
+        db: i02Scope.database, login, role: login, pid: expect.any(Number),
+        tls: true, formal: false, dev: false,
+      });
       if (login !== role) {
+        // PostgreSQL exposes TLS statistics to the login identity. Check that
+        // SET LOCAL ROLE changes authority on the same verified connection.
+        await query(tx).query("SET LOCAL ROLE " + role);
+        expect((await query(tx).query("SELECT current_user AS role, pg_backend_pid() AS pid")).rows)
+          .toEqual([{ role, pid: session.pid }]);
         await expect(tx.savepoint((sub) => query(sub).query("SELECT * FROM public.learn_accounts LIMIT 1")))
           .rejects.toMatchObject({code:"42501"});
       }
