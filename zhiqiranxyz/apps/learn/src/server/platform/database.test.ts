@@ -1,6 +1,6 @@
 import type { PlatformPgTransaction } from "@zhiqiran/platform/database";
 import { expect, it, vi } from "vitest";
-import { platformSqlConnection } from "./database.server";
+import { dataError, platformSqlConnection } from "./database.server";
 
 it("binds pre-encoded JSON as text at explicitly cast parameters", async () => {
   const typed = vi.fn((value: unknown, oid: number) => ({ value, oid }));
@@ -20,4 +20,20 @@ it("binds pre-encoded JSON as text at explicitly cast parameters", async () => {
     object,
     null,
   ]);
+});
+
+it.each([
+  ["canceling statement due to statement timeout", "statement_timeout"],
+  ["canceling statement due to user request", "user_request"],
+  ["synthetic private SQL detail", "unknown"],
+])("maps a PostgreSQL cancellation to a safe reason (%s)", (message, reason) => {
+  const failure = dataError({ code: "57014", message, detail: "private bytes" });
+  expect(failure).toMatchObject({
+    code: "DATABASE_UNAVAILABLE",
+    message: "DATABASE_UNAVAILABLE",
+    sqlState: "57014",
+    cancelReason: reason,
+    retryable: false,
+  });
+  expect(JSON.stringify(failure)).not.toContain("private");
 });

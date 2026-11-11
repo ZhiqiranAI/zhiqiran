@@ -17,18 +17,31 @@ export interface TransactionDriver {
   securityArchive?: SecurityArchive;
   transaction<T>(work: (connection: SqlConnection) => Promise<T>): Promise<T>;
 }
+export type QueryCancelReason = "statement_timeout" | "user_request" | "unknown";
+
 export class DataError extends Error {
   constructor(
     readonly code: string,
     readonly retryable = false,
     readonly sqlState?: string,
+    readonly cancelReason?: QueryCancelReason,
   ) {
     super(code);
   }
 }
 export function dataError(error: unknown): DataError {
   if (error instanceof DataError) return error;
-  const code = (error as { code?: string })?.code;
+  const { code, message } =
+    (error as { code?: string; message?: string } | null) ?? {};
+  if (code === "57014") {
+    const reason =
+      message === "canceling statement due to statement timeout"
+        ? "statement_timeout"
+        : message === "canceling statement due to user request"
+          ? "user_request"
+          : "unknown";
+    return new DataError("DATABASE_UNAVAILABLE", false, code, reason);
+  }
   if (code === "42501") return new DataError("ACCESS_DENIED", false, code);
   if (
     code === "23505" ||
@@ -39,7 +52,7 @@ export function dataError(error: unknown): DataError {
     return new DataError("DATA_CONFLICT", false, code);
   const retryable = code === "40001" || code === "40P01";
   const sqlState =
-    retryable || code === "57014" || code === "25P03" || code === "22P02"
+    retryable || code === "25P03" || code === "22P02"
       ? code
       : undefined;
   return new DataError("DATABASE_UNAVAILABLE", retryable, sqlState);

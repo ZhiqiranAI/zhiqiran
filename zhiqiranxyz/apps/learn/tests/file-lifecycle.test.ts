@@ -442,12 +442,36 @@ it("F0503-PREVIEW separate leased parent fetches the bounded source and records 
   const headObject = vi.fn(async () => {
     throw new Error("HEAD response did not include a byte length");
   });
+  const timeoutSeen: string[] = [];
+  const database = createDatabase({
+    transaction: (work) =>
+      f.pg.transaction(async (tx) => {
+        await tx.exec("SET LOCAL statement_timeout = '10s'");
+        let registering = false;
+        const timeout = async () =>
+          (await tx.query<{ timeout: string }>(
+            "SELECT current_setting('statement_timeout') AS timeout",
+          )).rows[0].timeout;
+        const result = await work({
+          async query(text, params) {
+            if (text.includes("learn_finish_file_conversion")) {
+              registering = true;
+              timeoutSeen.push(await timeout());
+            }
+            return (tx as SqlConnection).query(text, params);
+          },
+        });
+        if (registering) timeoutSeen.push(await timeout());
+        return result;
+      }),
+  });
   const worker = createPreviewWorker(
-    async () => f.db,
+    async () => database,
     async () => ({ ...objects, headObject }),
   );
   expect(await worker.tick("convert")).toEqual({ state: "rendered" });
   expect(headObject).not.toHaveBeenCalled();
+  expect(timeoutSeen).toEqual(["30s", "10s"]);
   const state = (await service.index(person("manager"), "s1")).reviews.find(
     (x) => x.id === r.reviewId,
   )!;
@@ -547,10 +571,13 @@ it("F0503-PREVIEW-REGISTER reports a database timeout without exposing the query
         work({
           async query(text, params) {
             if (text.includes("learn_finish_file_conversion")) {
-              throw Object.assign(new Error("synthetic SQL values and path"), {
-                code: "57014",
-                detail: "synthetic private document bytes",
-              });
+              throw Object.assign(
+                new Error("canceling statement due to statement timeout"),
+                {
+                  code: "57014",
+                  detail: "synthetic private document bytes",
+                },
+              );
             }
             return (tx as SqlConnection).query(text, params);
           },
@@ -570,6 +597,9 @@ it("F0503-PREVIEW-REGISTER reports a database timeout without exposing the query
     stage: "register_pages",
     code: "DATABASE_UNAVAILABLE",
     sqlState: "57014",
+    cancelReason: "statement_timeout",
+    statementTimeoutMs: 30_000,
+    statementElapsedMs: expect.any(Number),
     failureUpdate: "completed",
   });
   expect(

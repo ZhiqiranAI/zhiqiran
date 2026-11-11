@@ -61,12 +61,13 @@
     "../../tests/i0202/scenarios.ts": "6ee4230732c37e04e66dae77d873d6a6d96a99442398df48a80d6af482c2cffb",
     "../../tests/i0202/registry.ts": "edb6513894d11ee9bdf429ba2eac593470ce1b0afe9db81ec7774ade5f96e9e1",
     "../../tests/integration/l1-i02-02.test.ts": "e6c7e1c020676be986193330d8bb996e8fa114e2bd9ad67852b8178cc2a01490",
-    "../../src/server/preview-worker.server.ts": "75a37fcdc18f00b17c7e8a88bdc10cd498a18dde6e1e4286c35beb959b392262",
+    "../../src/server/preview-worker.server.ts": "6866e6770fcd6a096d966523044a892a46864e9eec6224636790ce169e8eca75",
     "../../src/server/preview-worker-entry.ts": "d51bfe85018a14aeb268ffc80a0521bf3efa1a02d4e367be4e06e0bdda9903ce",
-    "../../src/server/platform/database.server.ts": "c940dbf22a64d6e524896a8c890c6ed8fe4e0a62019cc8704944233cd8277c6e",
+    "../../src/server/platform/database.server.ts": "2f1feb37552adbba58698c433759b806fa0ad332b5b40c6445cbebda4cfead46",
+    "../../src/server/platform/database.test.ts": "3145d8f070b8c5cc49e33939b1f85a7176da1dd679a2eaa48e46ab612b7132d5",
     "../../scripts/verify.mjs": "7cef13c9ff83ac6fb3cdfb2efb613fa248732db58d9cd3a1a7dce73bef096b38",
     "../../scripts/real-tests.mjs": "d2dddd99ccc1eb93e2d99a651cf10f09f5df2d1370143fea8847980a018cbf12",
     "../../tests/i0202/ports.ts": "e63b8c2f1f7ef6e81a7c0b5d6c75cbb39550e0abfdbc35bb634e357b7a62a119",
-    "../../tests/file-lifecycle.test.ts": "1eaffba49dbd49eef1752006fd1cf5072c6ad014a87a0cef73f12efd14b5ad26"
+    "../../tests/file-lifecycle.test.ts": "89fc9e8c521bf4c2107f2d8fd35566957b1fedc2686672cf57ba90d493a3961d"
   }
 }
