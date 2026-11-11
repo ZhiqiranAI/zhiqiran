@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "output": [
+    "BEGIN",
+    "DO",
+    "I0201_SCRATCH_ABSENT_AND_BIDIRECTIONAL_ISOLATION_INTACT",
+    "ROLLBACK"
+  ],
+  "error": [],
+  "at": "2026-11-11T03:53:35.220024+00:00"
+}

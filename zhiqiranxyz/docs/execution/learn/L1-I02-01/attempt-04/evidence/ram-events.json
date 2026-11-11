@@ -1,0 +1,178 @@
+{
+  "roles": [
+    {
+      "name": "learn-i0201-ops",
+      "removed": true
+    },
+    {
+      "name": "learn-i0201-runtime",
+      "removed": true
+    }
+  ],
+  "policies": [
+    {
+      "name": "learn-i0201-ops-policy",
+      "removed": true
+    },
+    {
+      "name": "learn-i0201-runtime-policy",
+      "removed": true
+    },
+    {
+      "name": "learn-i0201-assume",
+      "removed": true
+    }
+  ],
+  "attachments": [
+    {
+      "kind": "Role",
+      "name": "learn-i0201-ops",
+      "policy": "learn-i0201-ops-policy",
+      "removed": true
+    },
+    {
+      "kind": "Role",
+      "name": "learn-i0201-runtime",
+      "policy": "learn-i0201-runtime-policy",
+      "removed": true
+    },
+    {
+      "kind": "User",
+      "name": "zhiqiranxyztest",
+      "policy": "learn-i0201-assume",
+      "removed": true
+    }
+  ],
+  "keyCreated": true,
+  "keyDeleted": true,
+  "events": [
+    {
+      "action": "CreateRole",
+      "requestId": "01A1C8AC-F4E6-574B-9D20-27F40F5D9B01",
+      "at": "2026-11-11T03:35:40.907821+00:00"
+    },
+    {
+      "action": "CreatePolicy",
+      "requestId": "01A1C8AC-FCE8-5FD3-B894-C8888662EFDF",
+      "at": "2026-11-11T03:35:42.905159+00:00"
+    },
+    {
+      "action": "AttachPolicyToRole",
+      "requestId": "01A1C8AD-033B-5AF1-87D0-28F1D91F0F30",
+      "at": "2026-11-11T03:35:44.858516+00:00"
+    },
+    {
+      "action": "CreateRole",
+      "requestId": "01A1C8AD-0E6C-56E4-A8E4-A25EAEAD4731",
+      "at": "2026-11-11T03:35:47.513133+00:00"
+    },
+    {
+      "action": "CreatePolicy",
+      "requestId": "01A1C8AD-139E-5EEA-8987-3BCD9B7923D2",
+      "at": "2026-11-11T03:35:48.802984+00:00"
+    },
+    {
+      "action": "AttachPolicyToRole",
+      "requestId": "01A1C8AD-18A4-5B51-8ECB-245620D685B9",
+      "at": "2026-11-11T03:35:50.113794+00:00"
+    },
+    {
+      "action": "CreatePolicy",
+      "requestId": "01A1C8AD-1E39-5945-9274-79A2926271B2",
+      "at": "2026-11-11T03:35:51.455960+00:00"
+    },
+    {
+      "action": "AttachPolicyToUser",
+      "requestId": "01A1C8AD-28AD-53B3-8FB4-4B9DB1FD82DD",
+      "at": "2026-11-11T03:35:54.189533+00:00"
+    },
+    {
+      "action": "CreateAccessKey",
+      "requestId": "01A1C8AD-3190-561B-8039-AD1D349C8E5A",
+      "at": "2026-11-11T03:35:56.410187+00:00"
+    },
+    {
+      "action": "GetCallerIdentity",
+      "requestId": "01A1C8AD-37EE-525E-8335-A0FA1A2CAC60",
+      "at": "2026-11-11T03:35:57.974146+00:00"
+    },
+    {
+      "action": "AssumeRole",
+      "requestId": "01A1C8AD-40BA-5695-8EAB-A3C7C6059F18",
+      "at": "2026-11-11T03:36:00.210339+00:00"
+    },
+    {
+      "action": "AssumeRole",
+      "requestId": "01A1C8AD-4A04-551A-A187-482D77F5A24D",
+      "at": "2026-11-11T03:36:02.917342+00:00"
+    },
+    {
+      "action": "DeleteAccessKey",
+      "requestId": "01A1C8AD-53BB-501A-AABC-14DFD5DAE136",
+      "at": "2026-11-11T03:36:05.164904+00:00"
+    },
+    {
+      "action": "DetachPolicyFromUser",
+      "requestId": "01A1C8BD-AAAC-5967-989F-58DB55284E29",
+      "at": "2026-11-11T03:53:57.077453+00:00"
+    },
+    {
+      "action": "DetachPolicyFromRole",
+      "requestId": "01A1C8BD-C6AB-5A23-BC65-C87EF03753A1",
+      "at": "2026-11-11T03:54:03.153542+00:00"
+    },
+    {
+      "action": "DetachPolicyFromRole",
+      "requestId": "01A1C8BD-CBF5-5397-9606-547722ABC98E",
+      "at": "2026-11-11T03:54:04.487480+00:00"
+    },
+    {
+      "action": "DeleteRole",
+      "requestId": "01A1C8BD-D0DD-5B5E-BB10-39CC0D1F7320",
+      "at": "2026-11-11T03:54:05.924277+00:00"
+    },
+    {
+      "action": "DeleteRole",
+      "requestId": "01A1C8BD-DF5A-5FD5-8AE1-B3E872A2429C",
+      "at": "2026-11-11T03:54:09.918734+00:00"
+    },
+    {
+      "action": "DeletePolicy",
+      "requestId": "01A1C8BD-E6CE-5F96-A4BB-81ECA8669B79",
+      "at": "2026-11-11T03:54:11.331155+00:00"
+    },
+    {
+      "action": "DeletePolicy",
+      "requestId": "01A1C8BD-F01C-5EA7-9731-8CA040EF4F7A",
+      "at": "2026-11-11T03:54:13.685897+00:00"
+    },
+    {
+      "action": "DeletePolicy",
+      "requestId": "01A1C8BD-F504-5608-9A3E-3528D818BEB1",
+      "at": "2026-11-11T03:54:15.042250+00:00"
+    },
+    {
+      "action": "GetUser",
+      "requestId": "01A1C8BE-23C3-592C-AF3B-5C227079BB82",
+      "at": "2026-11-11T03:54:27.054108+00:00"
+    },
+    {
+      "action": "ListPoliciesForUser",
+      "requestId": "01A1C8BE-2A5C-5248-B516-4006087A1A7F",
+      "at": "2026-11-11T03:54:28.580642+00:00"
+    },
+    {
+      "action": "ListAccessKeys",
+      "requestId": "01A1C8BE-2FB5-54E9-840A-A913D4CDFFC8",
+      "at": "2026-11-11T03:54:30.023538+00:00"
+    }
+  ],
+  "operatorSts": {
+    "expiresAt": "2026-11-11T04:36:00Z",
+    "requestId": "01A1C8AD-40BA-5695-8EAB-A3C7C6059F18"
+  },
+  "runnerSts": {
+    "expiresAt": "2026-11-11T04:36:02Z",
+    "requestId": "01A1C8AD-4A04-551A-A187-482D77F5A24D"
+  }
+}

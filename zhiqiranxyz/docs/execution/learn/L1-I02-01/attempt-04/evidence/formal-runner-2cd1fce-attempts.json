@@ -1,0 +1,29 @@
+[
+  {
+    "candidate": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+    "verificationId": "338caff3-020a-4944-ae9b-702b89fddf05",
+    "result": "FAIL",
+    "testCount": 0,
+    "cases": [],
+    "receiptSha256": "fede229e0feec796e5e71a7ff7bf6240f535ffc4ef7d18503573519f004ae8cc",
+    "reason": "MISSING_SYNTHETIC_AUTH_CONFIGURATION"
+  },
+  {
+    "candidate": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+    "verificationId": "e5154a12-55d5-4aa4-bba4-b0c071c85f1d",
+    "result": "FAIL",
+    "testCount": 2,
+    "cases": [
+      {
+        "title": "L1I0201-PRE verifies native TLS, isolated roles, an empty scratch database and scoped fixture bytes",
+        "status": "failed"
+      },
+      {
+        "title": "L1I0201-JOURNEY executes the two-cohort business chain, original, ZIP, rollback and revocation",
+        "status": "failed"
+      }
+    ],
+    "receiptSha256": "3b734658fd9ec66eaff211d2bf91126adef806e2556ccd8bcfffb2fd1c4653d3",
+    "reason": "TLS_STAT_VISIBILITY_AFTER_SET_LOCAL_ROLE"
+  }
+]

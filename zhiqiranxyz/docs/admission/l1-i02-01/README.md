@@ -1,6 +1,6 @@
 # L1-I02-01 正式联调审批单
 
-候选 `2cd1fce` 与 SQL 计划 `6dab27e4` 的 A1–A5 已获批。A1 已通过，正式联调为 `BLOCKED / NOT_RUN`，当前缺少可用的非生产 STS 签发身份。业务样例限定在同一非生产实例的临时库 `learn_i0201_01` 和私有 OSS 的两个固定键。[预检回执](../../execution/learn/L1-I02-01/attempt-03/report.md) · [登记清单](./registration.json) · [SQL 字节清单](./sql-plan.json)
+候选 `2cd1fce` 与 SQL 计划 `6dab27e4` 的 A1–A5 已获批并执行至清理。A1、A2、A3、A5 通过，A4 前置断言失败后停止，业务链路 `NOT_RUN`。修复候选 `0297e35` 已绑定同 SHA F Gate，正式重跑待该候选获批。业务样例限定在同一非生产实例的临时库 `learn_i0201_01` 和私有 OSS 的两个固定键。[执行与清理回执](../../execution/learn/L1-I02-01/attempt-04/report.md) · [登记清单](./registration.json) · [SQL 字节清单](./sql-plan.json)
 
 ## 已批准操作
 
@@ -19,7 +19,7 @@
 
 ## 时窗及停止条件
 
-Howell 的获批时窗为 2026-11-11 北京时间 08:05:14.603 至 09:05:14.603。正式 runner 上限 8 分钟，最后至少预留 20 分钟清理、撤权和复核。剩余不足 20 分钟时不启动正式业务写入。
+最近一次执行的获批时窗为 2026-11-11 北京时间 11:33:42.939 至 12:33:42.939，签发主体为非生产 RAM 用户 `zhiqiranxyztest`。该轮临时资源及授权均已清理。重跑需要批准修复候选，并重新预检和建立当轮临时资源。正式 runner 上限 8 分钟，最后至少预留 20 分钟清理、撤权和复核。剩余不足 20 分钟时不启动正式业务写入。
 
 任何未知上传结果先只读检查请求记录、键、版本状态、时间及内容指纹。归属无法确认时保留现状并登记。临时库有活动连接、标记不符或创建状态不确定时，清理脚本会停下，待确认后再处理。清理时窗结束后遗留的资源单独登记。
 
@@ -27,4 +27,4 @@ Howell 的获批时窗为 2026-11-11 北京时间 08:05:14.603 至 09:05:14.603�
 
 - 按 [SQL 字节清单](./sql-plan.json) 核对候选及审批单 SQL。用命令行环境或本机文件向 `psql` 提供三个临时密码、到期时间和候选初始化目录，使用官方 CA 和 `PGSSLMODE=verify-full`。`provision.psql` 需要 PostgreSQL 支持独立的 `INHERIT` 与 `SET` 成员选项，以及批准管理员具备 `CREATEDB`、`CREATEROLE` 和既有两角色的授权能力。实际能力以 A1 核对为准。
 - 用候选中 `scripts/i02-admission.mjs` 的格式建立实际审批回执与运行清单。审批回执绑定候选、范围摘要、SQL 计划摘要及窗口。其动作集合是 `RDS_PREFLIGHT`、`SCRATCH_INIT_AND_SEED`、`EXACT_OSS`、`BUSINESS_AND_ROLLBACK`、`CLEANUP`。同候选 I01 回执绑定同一环境、配置和 F bundle 摘要，并须登记只读复核、版本控制已关闭与 ZIP 键初始不存在。
-- 启动命令为 `LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L1-I02-01 --admission <admission.json>`，在干净的正式候选中执行。运行清单仅引用 CA 和临时秘密文件，秘密文件仅含 `ownerPassword`、`webPassword`、`workerPassword`、`accessKeyId`、`accessKeySecret`、`securityToken`、`expiresAt`。保留脱敏 runner 输出、RDS 对账、OSS 请求 ID／字节摘要和解绑回执。
+- 启动命令为 `LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L1-I02-01 --admission <admission.json>`，在干净的正式候选中执行。进程初始化时为 `LEARN_ORIGIN`、`LEARN_AUTH_ORIGIN` 与 `LEARN_CSRF_SECRET` 提供本机 HTTPS 环回地址和合成配置，业务身份仍由测试进程内的合成认证提供。运行清单仅引用 CA 和临时秘密文件，秘密文件仅含 `ownerPassword`、`webPassword`、`workerPassword`、`accessKeyId`、`accessKeySecret`、`securityToken`、`expiresAt`。保留脱敏 runner 输出、RDS 对账、OSS 请求 ID／字节摘要和解绑回执。

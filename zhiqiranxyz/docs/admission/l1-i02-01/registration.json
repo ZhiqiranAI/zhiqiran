@@ -15,19 +15,20 @@
   "currentI01": {
     "requiredResult": "DONE",
     "resourceVerificationRequired": "PASS_APPROVED_SCOPE_READONLY",
-    "status": "PENDING_APPROVED_RESOURCE_RECHECK"
+    "status": "PASS_APPROVED_SCOPE_READONLY_RESOURCES_CLEANED",
+    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/evidence/current-i01-2cd1fce.json"
   },
   "assertions": [
     {
       "id": "L1I0201-PRE",
       "source": "tests/integration/l1-i02-01.test.ts",
-      "result": "NOT_RUN",
+      "result": "FAIL",
       "expected": "Native verify-full PostgreSQL, distinct scratch-only roles, 84 RLS tables, empty scratch scope, exact OSS input hash and absent output"
     },
     {
       "id": "L1I0201-JOURNEY",
       "source": "tests/integration/l1-i02-01.test.ts",
-      "result": "NOT_RUN",
+      "result": "NOT_RUN_PRECONDITION_FAILED",
       "expected": "Independent edit/review/publish, two cohort releases and identity denials, exact HEAD/Range/GET, worker ZIP with independent CRC and manifest, late transaction rollback, archived cohort revocation"
     }
   ],
@@ -38,7 +39,6 @@
   },
   "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
   "ossPolicyDraftSha256": "7ad556e374db43df0ab8ba97f4a80fc1422bc8dbef22e6ad1f868669513b52fc",
-  "realCloudCalls": 0,
   "productionCredentialsUsed": false,
   "deployOrRelease": false,
   "proposedApproval": {
@@ -99,12 +99,27 @@
   },
   "offlineAdmissionGuard": "FAIL_CLOSED:MISSING_ADMISSION_RECEIPT:L1-I01",
   "latestExecution": {
-    "attempt": 3,
-    "startsAt": "2026-11-11T08:05:14.603+08:00",
-    "endsAt": "2026-11-11T09:05:14.603+08:00",
+    "attempt": 4,
+    "candidateSha": "2cd1fcef4a7028953a23d2e3c627e52351a3e6b3",
+    "startsAt": "2026-11-11T11:33:42.939+08:00",
+    "endsAt": "2026-11-11T12:33:42.939+08:00",
     "a1": "PASS",
-    "remainingBlocker": "EXISTING_NONPRODUCTION_STS_ISSUER",
-    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-03/a1-receipt.json",
-    "receiptSha256": "c53e237124666677a3a5edca3b770656ed12945855202a70f28b9b29afb7e478"
-  }
+    "a2": "PASS",
+    "a3": "PASS",
+    "a4": "FAIL_CLOSED",
+    "a5": "PASS",
+    "remainingBlocker": "APPROVAL_FOR_FIXED_CANDIDATE",
+    "receiptPath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/receipt.json",
+    "receiptSha256": "21f42131dd1b995a6a097f18b735693ce465786447efde1c40cf7a1e8c04fca4"
+  },
+  "formalRunner": "FAIL_CLOSED",
+  "fixCandidate": {
+    "sha": "0297e35bc53088f0cb2b91daa88e7590d2f1c2cb",
+    "fGatePath": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-04/f-gate-0297e35.json",
+    "fGateSha256": "e51d6d7aa45e4659e3204cde2acfff1d4fd0ca71cece40f5a2da4b9fdd348432",
+    "fGate": "PASS / READY",
+    "actualIntegration": "NOT_RUN",
+    "approval": "PENDING_EXACT_CANDIDATE"
+  },
+  "realCloudCallsPerformed": true
 }

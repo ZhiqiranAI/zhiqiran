@@ -1,0 +1,49 @@
+{
+  "owner": {
+    "before": {
+      "db": "learn_i0201_01",
+      "login": "learn_i0201_owner",
+      "role": "learn_i0201_owner",
+      "tls": true,
+      "formal": false,
+      "dev": false
+    },
+    "after": null
+  },
+  "web": {
+    "before": {
+      "db": "learn_i0201_01",
+      "login": "learn_i0201_web",
+      "role": "learn_i0201_web",
+      "tls": true,
+      "formal": false,
+      "dev": false
+    },
+    "after": {
+      "db": "learn_i0201_01",
+      "login": "learn_i0201_web",
+      "role": "learn_web_runtime",
+      "tls": null,
+      "formal": false,
+      "dev": false
+    }
+  },
+  "worker": {
+    "before": {
+      "db": "learn_i0201_01",
+      "login": "learn_i0201_worker",
+      "role": "learn_i0201_worker",
+      "tls": true,
+      "formal": false,
+      "dev": false
+    },
+    "after": {
+      "db": "learn_i0201_01",
+      "login": "learn_i0201_worker",
+      "role": "learn_worker_runtime",
+      "tls": null,
+      "formal": false,
+      "dev": false
+    }
+  }
+}
