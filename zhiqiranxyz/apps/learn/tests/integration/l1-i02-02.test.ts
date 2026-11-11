@@ -22,6 +22,7 @@ const admission = process.env.LEARN_I0202_ADMISSION;
 const ledger = process.env.LEARN_I0202_LEDGER;
 const previewDiagnostics = process.env.LEARN_I0202_PREVIEW_DIAGNOSTICS;
 if (!admission || !ledger || !previewDiagnostics || process.env.LEARN_VERIFICATION_STAGE !== "I") throw Error("I0202_ADMISSION_REQUIRED");
+const reviewDiagnostics = path.join(path.dirname(previewDiagnostics), "file-review-diagnostics.jsonl");
 const sha = execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
 if(execFileSync("git",["status","--porcelain"],{encoding:"utf8"}).trim())throw Error("I0202_DIRTY");
 const approved=readI0202({admission,sha,env:process.env,verifyFrozen,
@@ -91,6 +92,9 @@ beforeAll(async()=>{
     }),
     reportPreviewFailure(failure) {
       appendFileSync(previewDiagnostics, JSON.stringify({ at: new Date().toISOString(), ...failure }) + "\n", { mode: 0o600 });
+    },
+    reportReviewDatabaseFailure(failure) {
+      appendFileSync(reviewDiagnostics, JSON.stringify({ at: new Date().toISOString(), ...failure }) + "\n", { mode: 0o600 });
     },
     async restartWorker(){await pool("worker").end({timeout:3});inWindow();pools.set("worker",connect("worker"));},
     async referenceFirst<T>(mutate:(tx:SqlConnection)=>Promise<unknown>,collect:()=>Promise<T>):Promise<T> {

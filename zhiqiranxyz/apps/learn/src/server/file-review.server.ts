@@ -8,7 +8,12 @@ import {
   type ReviewPages,
 } from "@zhiqiranxyz/core/courses/file-review";
 import type { Principal } from "./auth.server";
-import { DataError, type LearnDatabase } from "./platform/database.server";
+import {
+  DataError,
+  type DatabaseFailure,
+  type LearnDatabase,
+  type SqlConnection,
+} from "./platform/database.server";
 import {
   convertDocument,
   type PreviewOutput,
@@ -22,6 +27,16 @@ export type ReviewSource = {
   mime: string;
   size: number;
 };
+type ReviewDatabaseOperation =
+  | "management_index"
+  | "prepare"
+  | "prepare_index"
+  | "prepare_metadata";
+
+export type ReviewDatabaseFailure = DatabaseFailure & {
+  operation: ReviewDatabaseOperation;
+};
+
 export type FileReviewDependencies = {
   registrar: () => Promise<LearnDatabase>;
   source: (ref: ReviewSource) => Promise<Buffer>;
@@ -93,6 +108,7 @@ export function createFileReviewService(
   database: () => Promise<LearnDatabase>,
   mode: "fixture" | "real",
   dependencies?: FileReviewDependencies,
+  reportDatabaseFailure?: (failure: ReviewDatabaseFailure) => void,
 ) {
   const deps: FileReviewDependencies = dependencies ?? {
     registrar: async () => {
@@ -107,6 +123,29 @@ export function createFileReviewService(
     },
     convert: convertDocument,
   };
+  const report =
+    reportDatabaseFailure ??
+    (mode === "real"
+      ? (failure: ReviewDatabaseFailure) =>
+          console.warn(
+            JSON.stringify({
+              event: "learn.file_review.database_failure",
+              ...failure,
+            }),
+          )
+      : undefined);
+
+  async function queryIndex(
+    c: SqlConnection,
+    subject: string,
+  ): Promise<FileReviewIndex> {
+    return (
+      await c.query<{ data: FileReviewIndex }>(
+        "SELECT public.learn_file_review_index($1) data",
+        [subject],
+      )
+    ).rows[0].data;
+  }
   async function index(
     principal: Principal,
     subject: string,
@@ -115,14 +154,22 @@ export function createFileReviewService(
     return (await database()).withIdentity(
       principal,
       "management",
-      async (c) =>
-        (
-          await c.query<{ data: FileReviewIndex }>(
-            "SELECT public.learn_file_review_index($1) data",
-            [subject],
-          )
-        ).rows[0].data,
+      (c) => queryIndex(c, subject),
+      report &&
+        ((failure) => report({ operation: "management_index", ...failure })),
     );
+  }
+  async function queryMetadata(
+    c: SqlConnection,
+    subject: string,
+    id: string,
+  ): Promise<ReviewPages> {
+    return (
+      await c.query<{ data: ReviewPages }>(
+        "SELECT public.learn_file_review_metadata($1,$2) data",
+        [subject, id],
+      )
+    ).rows[0].data;
   }
   async function metadata(
     principal: Principal,
@@ -131,16 +178,8 @@ export function createFileReviewService(
   ): Promise<ReviewPages> {
     validId(subject);
     validId(id);
-    return (await database()).withIdentity(
-      principal,
-      "management",
-      async (c) =>
-        (
-          await c.query<{ data: ReviewPages }>(
-            "SELECT public.learn_file_review_metadata($1,$2) data",
-            [subject, id],
-          )
-        ).rows[0].data,
+    return (await database()).withIdentity(principal, "management", (c) =>
+      queryMetadata(c, subject, id),
     );
   }
   async function page(
@@ -189,36 +228,39 @@ export function createFileReviewService(
             )
           ).rows[0].data,
       );
+    let operation: ReviewDatabaseOperation = "prepare";
     const prepared = await db.withIdentity(
       principal,
       "management",
-      async (c) =>
-        (
-          await c.query<{
-            data: {
-              reviewId: string;
-              fingerprint: string;
-              approvalNonce: string;
-            };
-          }>(
-            "SELECT public.learn_prepare_file_review($1,$2::jsonb,$3,$4) data",
-            [subject, JSON.stringify(command), randomUUID(), randomUUID()],
-          )
-        ).rows[0].data,
+      async (c): Promise<ReviewPages> => {
+        const {
+          rows: [{ data }],
+        } = await c.query<{
+          data: Pick<ReviewPages, "reviewId" | "fingerprint" | "approvalNonce">;
+        }>("SELECT public.learn_prepare_file_review($1,$2::jsonb,$3,$4) data", [
+          subject,
+          JSON.stringify(command),
+          randomUUID(),
+          randomUUID(),
+        ]);
+        // The response check must succeed before the prepare transaction commits.
+        // A replay still uses the live review state instead of the saved command result.
+        operation = "prepare_index";
+        const state = (await queryIndex(c, subject)).reviews.find(
+          (r) => r.id === data.reviewId,
+        )?.state;
+        if (state === "rendered" || state === "approved") {
+          operation = "prepare_metadata";
+          validId(data.reviewId);
+          return queryMetadata(c, subject, data.reviewId);
+        }
+        if (state !== "prepared") throw new DataError("DATA_CONFLICT");
+        return { ...data, state, pageCount: 0, previewDigest: "" };
+      },
+      report && ((failure) => report({ operation, ...failure })),
     );
-    const state = (await index(principal, subject)).reviews.find(
-      (r) => r.id === prepared.reviewId,
-    )?.state;
-    if (state === "rendered" || state === "approved")
-      return metadata(principal, subject, prepared.reviewId);
-    if (state !== "prepared") throw new DataError("DATA_CONFLICT");
-    if (mode === "real" && !dependencies)
-      return {
-        ...prepared,
-        state: "prepared",
-        pageCount: 0,
-        previewDigest: "",
-      };
+    if (prepared.state !== "prepared" || (mode === "real" && !dependencies))
+      return prepared;
     const registrar = await deps.registrar();
     try {
       const ref = await registrar.transaction(

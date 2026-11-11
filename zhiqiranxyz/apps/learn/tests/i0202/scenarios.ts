@@ -134,7 +134,9 @@ export async function rv02(p: Ports) {
   expect((await sessionMaterials(p.db("web"),person("u2"),inputContext(2))).materials.map(x=>x.bindingId)).not.toContain("stage-read");
 }
 async function preparePreview(p: Ports, bindingId: string, actor: string, subject: string) {
-  const service = createFileReviewService(async () => p.db("web"), "real");
+  const service = createFileReviewService(
+    async () => p.db("web"), "real", undefined, p.reportReviewDatabaseFailure,
+  );
   const current = (await service.index(person(actor),subject)).bindings.find(b=>b.id===bindingId)!;
   expect(current).toBeDefined();
   const prepared = await service.action(person(actor),subject,{action:"prepare",requestId:randomUUID(),bindingId,
