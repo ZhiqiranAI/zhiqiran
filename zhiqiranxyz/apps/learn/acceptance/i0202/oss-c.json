@@ -1,0 +1,199 @@
+{
+  "batch": "C",
+  "placeholder": "Replace ${ENDS_AT_UTC} with the approved deadline in UTC, then record the rendered policy digest before binding.",
+  "trust": {
+    "Version": "1",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "RAM": [
+            "acs:ram::1786229472300889:user/zhiqiranxyztest"
+          ]
+        }
+      }
+    ]
+  },
+  "signerPolicyName": "learn-i0202-c-assume",
+  "signerPolicy": {
+    "Version": "1",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": [
+          "sts:AssumeRole"
+        ],
+        "Resource": [
+          "acs:ram::1786229472300889:role/learn-i0202-c-operator",
+          "acs:ram::1786229472300889:role/learn-i0202-c-web",
+          "acs:ram::1786229472300889:role/learn-i0202-c-worker",
+          "acs:ram::1786229472300889:role/learn-i0202-c-collector"
+        ],
+        "Condition": {
+          "DateLessThan": {
+            "acs:CurrentTime": "${ENDS_AT_UTC}"
+          }
+        }
+      }
+    ]
+  },
+  "roles": {
+    "operator": {
+      "roleName": "learn-i0202-c-operator",
+      "policyName": "learn-i0202-c-operator-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetBucketVersioning"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:PutObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:DeleteObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "web": {
+      "roleName": "learn-i0202-c-web",
+      "policyName": "learn-i0202-c-web-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "worker": {
+      "roleName": "learn-i0202-c-worker",
+      "policyName": "learn-i0202-c-worker-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/replacement.txt"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:PutObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/package-current.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "collector": {
+      "roleName": "learn-i0202-c-collector",
+      "policyName": "learn-i0202-c-collector-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:DeleteObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/c/shared.txt"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

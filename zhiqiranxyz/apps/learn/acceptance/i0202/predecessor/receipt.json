@@ -1,0 +1,84 @@
+{
+  "task": "L1-I02-01",
+  "attempt": 10,
+  "candidateSha": "23f1dfda29704bf5a89cd76768cad8b00b356fe0",
+  "fGate": {
+    "path": "../attempt-09/f-gate-23f1dfd.json",
+    "sha256": "9c6b995dea4c311ff0541897659cf6e04617345faeb6195fbffd23798619963a",
+    "result": "PASS / READY"
+  },
+  "sqlPlanSha256": "6dab27e4d4cc281681ba2feeb7af97bcc839b1b8a9e94e19f271af25588b96d4",
+  "approval": {
+    "operator": "Howell",
+    "startsAt": "2026-11-11T17:57:00+08:00",
+    "endsAt": "2026-11-11T18:56:00+08:00",
+    "authorizedWindowMinutes": 60,
+    "runnerLimitMinutes": 20,
+    "scopeSha256": "0b3b0ea276f58e6ba5d0182a1d7dda88c1595b5a524e5ceceedd2e22a1c9b489"
+  },
+  "stages": {
+    "A1": "PASS",
+    "A2": "PASS",
+    "A3": "PASS",
+    "A4": "PASS_I",
+    "A5": "PASS"
+  },
+  "formalRuns": [
+    {
+      "verificationId": "bc14354b-10bb-4e6d-8adf-767efabe273c",
+      "result": "PASS_I",
+      "assertions": {
+        "L1I0201-PRE": {
+          "result": "PASS",
+          "durationMs": 25889
+        },
+        "L1I0201-JOURNEY": {
+          "result": "PASS",
+          "durationMs": 625641
+        }
+      },
+      "receiptPath": "formal-runner-receipt.json"
+    }
+  ],
+  "formalAssertions": {
+    "L1I0201-PRE": {
+      "result": "PASS",
+      "durationMs": 25889
+    },
+    "L1I0201-JOURNEY": {
+      "result": "PASS",
+      "durationMs": 625641
+    }
+  },
+  "formalAssertionsPassed": 2,
+  "cleanupVerifiedAt": "2026-11-11T18:16:57.169636+08:00",
+  "localTemporarySecretsAbsent": true,
+  "taskStatus": "DONE",
+  "l1Gi": "NOT_RUN / NOT_ASSESSED",
+  "productionCredentialsUsed": false,
+  "deployOrRelease": false,
+  "recordedAt": "2026-11-11T18:17:27.294786+08:00",
+  "evidenceSha256": {
+    "evidence/admission.json": "99461541a2e3c1fef0de6a7ae9e1d2f00f8a39663c56bd0ef884e844585c3900",
+    "evidence/approval.json": "b38e1425691b5a416e4e08e5c80b0da4d31e21a51ee5287174f695736c5281f5",
+    "evidence/current-i01.json": "5af8a99d87b451fe125b40965620db4b8c493bb8c06a9d4f7493ee07973f129a",
+    "evidence/formal-runner-receipt.json": "be12f8c20cd76d422b0a0057ff482eb630ade01af0c01b6eca5b4077403e5ef6",
+    "evidence/formal-vitest.json": "59a27e53953e298ac919a65848e94758497756f884bfcc53e31d89748dafd588",
+    "evidence/manifest.json": "92142e53f2ada3bb7dec400d82895fbd8c983c15f66da963cd60280965025cfb",
+    "evidence/oss-cleanup.json": "07ef7f550ea25cfd0e2a0d5de7d3803c413fb5622099cc8c9cceb2156b75f617",
+    "evidence/oss-preflight.json": "d061fbeeea519233153d341dd9cc6e5531262d3f41372c023f0ddb1c8755f13a",
+    "evidence/oss-revoked.json": "62e50aca26cdfeccf12c1971238529963fd2ab0d6cf239ad5343e32c3f7bbc8a",
+    "evidence/oss-seed.json": "e30d4f47e06261fc859899625c8bb89d2314fb371176830e2a3cef80663b80bb",
+    "evidence/oss-verify.json": "1c47846fa1296ad1fd807546b41e7d33499c3d75df5dd97c157dbd05fbc079cd",
+    "evidence/ram-events.json": "1ae8c5d950e2c6410c5a9232c82d1342c003fc3f251787739f605d772c94bf68",
+    "evidence/ram-verification.json": "0d6b9d0839b5c01e4e60a6fe61e92c7504c9b6e823dd7894abaeb5d6c0c1e754",
+    "evidence/rds-audit.json": "4bc55898f511e5e333e74ecf9e4ade588a16a1abf78c5bd31a6fa5caf77acb96",
+    "evidence/rds-cleanup.json": "98efee679f9559ec21caa5ec0482a494e67ced29d9c633adbef4c4e47913ebdf",
+    "evidence/rds-initialize.json": "ddcb8961f372df98eeabdc2639c3e4154aec2883f77257030ef2a7d5e4eebc47",
+    "evidence/rds-preflight.json": "b67280b40371d750a5f48f58f9bd75471464cb9e1de039e7eef394774f94724d",
+    "evidence/rds-provision.json": "9d0fcca79bf940f750914059eff3c3724eabc71890c017dddfc9a6dbfa696913",
+    "evidence/rds-reconcile.json": "9b87234ead06c93d47cbe08095677656e78dd3d9528b454c8e6a947fa7ba69cb",
+    "evidence/rds-verify-scratch.json": "0275a4b1d763ca2eaa8ebfe85d770065bf8c2c350300c8a050ad71181220d632",
+    "evidence/steps.json": "ec89cfa539cc41ebe831565b17454bb1edffd705cd31cb078d1183d8e2581f49"
+  }
+}

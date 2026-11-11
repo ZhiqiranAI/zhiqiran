@@ -1,0 +1,212 @@
+{
+  "batch": "A",
+  "placeholder": "Replace ${ENDS_AT_UTC} with the approved deadline in UTC, then record the rendered policy digest before binding.",
+  "trust": {
+    "Version": "1",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": "sts:AssumeRole",
+        "Principal": {
+          "RAM": [
+            "acs:ram::1786229472300889:user/zhiqiranxyztest"
+          ]
+        }
+      }
+    ]
+  },
+  "signerPolicyName": "learn-i0202-a-assume",
+  "signerPolicy": {
+    "Version": "1",
+    "Statement": [
+      {
+        "Effect": "Allow",
+        "Action": [
+          "sts:AssumeRole"
+        ],
+        "Resource": [
+          "acs:ram::1786229472300889:role/learn-i0202-a-operator",
+          "acs:ram::1786229472300889:role/learn-i0202-a-web",
+          "acs:ram::1786229472300889:role/learn-i0202-a-conversion",
+          "acs:ram::1786229472300889:role/learn-i0202-a-worker"
+        ],
+        "Condition": {
+          "DateLessThan": {
+            "acs:CurrentTime": "${ENDS_AT_UTC}"
+          }
+        }
+      }
+    ]
+  },
+  "roles": {
+    "operator": {
+      "roleName": "learn-i0202-a-operator",
+      "policyName": "learn-i0202-a-operator-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetBucketVersioning"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-a.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-b.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview.docx",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-invalid.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/learner.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:PutObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-a.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-b.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview.docx",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-invalid.pdf"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:DeleteObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-a.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-b.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview.docx",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-invalid.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/learner.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "web": {
+      "roleName": "learn-i0202-a-web",
+      "policyName": "learn-i0202-a-web-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-a.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-b.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview.docx",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/learner.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "conversion": {
+      "roleName": "learn-i0202-a-conversion",
+      "policyName": "learn-i0202-a-conversion-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-a.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-b.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview.docx",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview-invalid.pdf"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "worker": {
+      "roleName": "learn-i0202-a-worker",
+      "policyName": "learn-i0202-a-worker-policy",
+      "policy": {
+        "Version": "1",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:GetObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/preview.docx"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          },
+          {
+            "Effect": "Allow",
+            "Action": [
+              "oss:PutObject"
+            ],
+            "Resource": [
+              "acs:oss:*:*:zhiqiranxyz/learn/i02/l1-i02-02-01/a/learner.zip"
+            ],
+            "Condition": {
+              "DateLessThan": {
+                "acs:CurrentTime": "${ENDS_AT_UTC}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

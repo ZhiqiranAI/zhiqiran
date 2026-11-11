@@ -1,3 +1,4 @@
+import { assertionsI0202, taskI0202 } from "./i0202-admission.mjs";
 import { createHash } from "node:crypto";
 import { i02Assertions } from "./i02-admission.mjs";
 export const foundationFiles = [
@@ -528,6 +529,11 @@ export const suites = {
     },
   },
   I: {
+    [taskI0202]: {
+      files: ["tests/integration/l1-i02-02.test.ts"],
+      assertions: [...new Set(Object.values(assertionsI0202).flat())],
+      timeoutMs: 30 * 60_000,
+    },
     "L1-I02-01": {
       files: ["tests/integration/l1-i02-01.test.ts"],
       assertions: i02Assertions,
@@ -707,8 +713,9 @@ export function validateAdmission(stage, task, receipt, context) {
   const prebuild =
     context.prebuild === true && stage === "I" && task.endsWith("I01");
   // L1-I02-01 runs in a local process and binds the reviewed F bundle.
-  const localI02 = stage === "I" && task === "L1-I02-01";
-  if (localI02 && !/^[a-f0-9]{64}$/.test(receipt.i02?.localBundleDigest ?? ""))
+  const localI02 = stage === "I" && (task === "L1-I02-01" || task === taskI0202);
+  const localBundleDigest = (task === taskI0202 ? receipt.i0202 : receipt.i02)?.localBundleDigest;
+  if (localI02 && !/^[a-f0-9]{64}$/.test(localBundleDigest ?? ""))
     throw new Error("MISSING_LOCAL_BUNDLE_DIGEST");
   if (!prebuild && !localI02 && !/^sha256:[a-f0-9]{64}$/.test(receipt.imageDigest ?? ""))
     throw new Error("MISSING_IMAGE_DIGEST");
@@ -734,7 +741,7 @@ export function validateAdmission(stage, task, receipt, context) {
     } else if (
       gate.sha !== context.sha ||
       gate.environmentDigest !== receipt.environmentDigest ||
-      (localI02 ? gate.localBundleDigest !== receipt.i02.localBundleDigest : gate.imageDigest !== receipt.imageDigest) ||
+      (localI02 ? gate.localBundleDigest !== localBundleDigest : gate.imageDigest !== receipt.imageDigest) ||
       gate.configDigest !== receipt.configDigest
     )
       throw new Error("STALE_ADMISSION_RECEIPT:" + id);

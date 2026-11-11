@@ -10,6 +10,7 @@ import type {
   PublishPlan,
   PublishCandidate,
 } from "@zhiqiranxyz/core/courses/publishing";
+import type { SqlConnection } from "../src/server/platform/database.server";
 import { fixture, person, reset } from "./platform-fixture";
 import { importCourse } from "../src/server/courses.server";
 import {
@@ -18,10 +19,16 @@ import {
   candidatePreview,
 } from "../src/server/publishing.server";
 export type Store = Awaited<ReturnType<typeof fixture>>;
+export type PublishingPort = {
+  pg: SqlConnection & {exec(sql: string): Promise<unknown>}; db: Store["db"];
+};
 export const sha = (value: string | Buffer) =>
   createHash("sha256").update(value).digest("hex");
 export async function setupPublishing(f: Store) {
   await reset(f.pg);
+  return seedPublishing(f);
+}
+export async function seedPublishing(f: PublishingPort, input?: { key: string; bytes: Buffer }) {
   const course: Course = JSON.parse(
     await readFile(
       new URL("../content/fixtures/sample-inquiry.json", import.meta.url),
@@ -47,17 +54,18 @@ export async function setupPublishing(f: Store) {
    INSERT INTO learn_publish_grants SELECT 'reviewer','sample-inquiry',cap,'2099-01-01',false FROM unnest(ARRAY['content_review','safety_review','teaching_review','artifact_review']) cap;
    INSERT INTO learn_publish_grants VALUES('publisher','sample-inquiry','publish','2099-01-01',false);
   `);
-  const bytes = await readFile(
+  const bytes = input?.bytes ?? await readFile(
     new URL("../content/fixtures/publishing/input.txt", import.meta.url),
   );
   const fileSha = sha(bytes);
+  const key = input?.key ?? "learn/local/publish-input";
   await f.pg.query(
-    "INSERT INTO learn_storage_objects VALUES('learn/local/publish-input','course','sample-inquiry',$1,$2,'ready')",
-    [fileSha, bytes.length],
+    "INSERT INTO learn_storage_objects VALUES($3,'course','sample-inquiry',$1,$2,'ready')",
+    [fileSha, bytes.length, key],
   );
   await f.pg.query(
-    "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES('publish-input','sample-inquiry','learn/local/publish-input',$1,'text/plain','learner')",
-    [fileSha],
+    "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES('publish-input','sample-inquiry',$2,$1,'text/plain','learner')",
+    [fileSha,key],
   );
   const plan: PublishPlan = {
     target: "trial",
@@ -88,7 +96,7 @@ export const context = {
   classId: "publish-class",
   teachingSessionId: "publish-session",
 } as const;
-export async function prepare(f: Store, plan: PublishPlan) {
+export async function prepare(f: PublishingPort, plan: PublishPlan) {
   const draft = await f.pg.query<{ draft_digest: string }>(
     "SELECT draft_digest FROM learn_subject_drafts WHERE subject_id='sample-inquiry'",
   );
@@ -113,7 +121,7 @@ export async function prepare(f: Store, plan: PublishPlan) {
   ).candidates.find((c) => c.id === result.candidateId)!;
 }
 export async function approve(
-  f: Store,
+  f: PublishingPort,
   candidate: PublishCandidate,
   artifacts = true,
   teaching = false,
@@ -150,7 +158,7 @@ export async function approve(
     await publicationContext(f.db, person("reviewer"), "sample-inquiry")
   ).candidates.find((c) => c.id === candidate.id)!;
 }
-export const publish = async (f: Store, c: PublishCandidate) => {
+export const publish = async (f: PublishingPort, c: PublishCandidate) => {
   const result = await publicationAction(
     f.db,
     person("publisher"),
@@ -171,7 +179,7 @@ export const publish = async (f: Store, c: PublishCandidate) => {
 
 // A new file/visibility policy retires classroom delivery independently of file review.
 // Tests must explicitly confirm the current initial list through the real teacher command.
-export async function confirmInitial(f: Store) {
+export async function confirmInitial(f: PublishingPort) {
   await f.pg.exec(
     "INSERT INTO learn_class_teachers VALUES('publish-class','teacher','2099-01-01',false) ON CONFLICT(class_id,user_id) DO NOTHING",
   );

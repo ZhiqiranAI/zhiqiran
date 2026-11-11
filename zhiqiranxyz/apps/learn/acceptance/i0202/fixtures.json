@@ -1,0 +1,71 @@
+{
+  "A": [
+    {
+      "key": "learn/i02/l1-i02-02-01/a/preview-a.pdf",
+      "file": "content/fixtures/file-review/source.pdf",
+      "bytes": 16301,
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "mime": "application/pdf"
+    },
+    {
+      "key": "learn/i02/l1-i02-02-01/a/preview-b.pdf",
+      "file": "content/fixtures/file-review/over-page-limit.pdf",
+      "bytes": 6955,
+      "sha256": "f836e276824294e1c23104f8d05a9c6e3a6c1a5a8d4a0970f615948b5f3b5b6e",
+      "mime": "application/pdf"
+    },
+    {
+      "key": "learn/i02/l1-i02-02-01/a/preview.docx",
+      "file": "content/fixtures/file-review/source.docx",
+      "bytes": 37037,
+      "sha256": "2df73dd09e4f8b3942f63096e90ac4ad96c5123f5095fba9a1bfec1bc4680449",
+      "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+      "key": "learn/i02/l1-i02-02-01/a/preview-encrypted.pdf",
+      "file": "content/fixtures/file-review/encrypted.pdf",
+      "bytes": 16289,
+      "sha256": "b432beb8aaf839e81f02a472286a78df087bd2f66bc15184cfebd90c7990ca57",
+      "mime": "application/pdf"
+    },
+    {
+      "key": "learn/i02/l1-i02-02-01/a/preview-invalid.pdf",
+      "file": "acceptance/i0202/fixtures/invalid.pdf",
+      "bytes": 37,
+      "sha256": "6568a6f8cedde7c8bd07a4d4df0eaec96bca490be6cc08c5b590d3c5c577e523",
+      "mime": "application/pdf"
+    }
+  ],
+  "B": [
+    {
+      "key": "learn/i02/l1-i02-02-01/b/file-a.txt",
+      "file": "acceptance/i0202/fixtures/source.txt",
+      "bytes": 22,
+      "sha256": "1f8882a6b6b994d624080587be03afa87c3b985033795a354e108aab930b6a1f",
+      "mime": "text/plain"
+    },
+    {
+      "key": "learn/i02/l1-i02-02-01/b/file-b.txt",
+      "file": "acceptance/i0202/fixtures/replacement.txt",
+      "bytes": 27,
+      "sha256": "7bb8a19978ea588efc2d924ba734c5d01be371922a759aa5b1f9c0a2e3103f84",
+      "mime": "text/plain"
+    }
+  ],
+  "C": [
+    {
+      "key": "learn/i02/l1-i02-02-01/c/shared.txt",
+      "file": "acceptance/i0202/fixtures/source.txt",
+      "bytes": 22,
+      "sha256": "1f8882a6b6b994d624080587be03afa87c3b985033795a354e108aab930b6a1f",
+      "mime": "text/plain"
+    },
+    {
+      "key": "learn/i02/l1-i02-02-01/c/replacement.txt",
+      "file": "acceptance/i0202/fixtures/replacement.txt",
+      "bytes": 27,
+      "sha256": "7bb8a19978ea588efc2d924ba734c5d01be371922a759aa5b1f9c0a2e3103f84",
+      "mime": "text/plain"
+    }
+  ]
+}
