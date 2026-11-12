@@ -7,7 +7,7 @@ import { SafeMarkdown } from "./content/safe-markdown";
 export function CourseManager({
   data,
 }: {
-  data: ManagementIndex & { csrfToken: string };
+  data: ManagementIndex & { csrfToken: string; filePreviewDisabled?: boolean };
 }) {
   const [input, setInput] = useState("");
   const [draft, setDraft] = useState<ManagementCourseDTO | null>(null);
@@ -80,9 +80,11 @@ export function CourseManager({
             <button type="button" onClick={() => void load(s.id)}>
               {s.title} · 读取工作稿
             </button>
-            <a href={"/manage/courses/" + s.id + "/file-reviews"}>
-              {s.title} · 当前文件审批
-            </a>
+            {!data.filePreviewDisabled && (
+              <a href={"/manage/courses/" + s.id + "/file-reviews"}>
+                {s.title} · 当前文件审批
+              </a>
+            )}
           </span>
         ))}
       </nav>

@@ -79,6 +79,7 @@ export function createPreviewWorker(
   objects: () => Promise<Pick<DeliveryObjects, "getObjectStream">>,
   convert: (input: PreviewInput) => Promise<PreviewOutput> = convertDocument,
   reportFailure?: (failure: PreviewFailure) => void,
+  disabled = process.env.LEARN_FILE_PREVIEW_DISABLED === "true",
 ) {
   async function rpc<T>(sql: string, params: unknown[]) {
     return (await database()).transaction(
@@ -92,7 +93,7 @@ export function createPreviewWorker(
     );
   return {
     claim: (worker: string, seconds = 120) =>
-      rpc<ConversionLease | null>(
+      disabled ? Promise.resolve(null) : rpc<ConversionLease | null>(
         "SELECT public.learn_claim_file_conversion($1,$2) data",
         [worker, seconds],
       ),

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash, X509Certificate } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 export const rv04Scope = "L1-I02-02/RV04";
 const packet = new URL("../acceptance/i0202-rv04/", import.meta.url);
@@ -84,6 +85,7 @@ function checkWindow(m, now) {
 function checkResources(resources, scope, synthetic) {
   require(resources?.database === scope.database &&
     resources.rdsTls === "verify-full" &&
+    resources.courseId?.length <= 80 &&
     typeof resources.rdsHost === "string" &&
     /^(?:[a-z0-9-]+\.)+[a-z0-9-]+$/.test(resources.rdsHost) &&
     typeof resources.bucket === "string" &&
@@ -109,7 +111,7 @@ function checkResources(resources, scope, synthetic) {
   require(Array.isArray(resources.cohorts) &&
     resources.cohorts.length === scope.cohorts.length &&
     resources.cohorts.every(
-      (cohort, i) => cohort?.slot === scope.cohorts[i] && id(cohort.classId),
+      (cohort, i) => cohort?.slot === scope.cohorts[i] && id(cohort.classId) && cohort.classId.length <= 100,
     ) &&
     new Set(resources.cohorts.map((cohort) => cohort.classId)).size ===
       scope.cohorts.length, "COHORTS");
@@ -140,6 +142,31 @@ function checkResources(resources, scope, synthetic) {
   return [...pdfKeys, ...jobs.map((job) => job.key)];
 }
 
+function checkSignoffs(grant, reader, window) {
+  // In line with the existing I receipts, this binds archived signed evidence.
+  // The resource approver is responsible for verifying the human authority.
+  const { signoffs, ...licensedUse } = grant;
+  const useDigest = sha(JSON.stringify(licensedUse));
+  const signers = [];
+  for (const role of roles) {
+    const signoff = reader.json(signoffs?.[role], "LICENSE_UNSIGNED");
+    const signedAt = timestamp(signoff?.signedAt);
+    require(signoff?.status === "SIGNED" &&
+      signoff.role === role &&
+      name(signoff.signer) &&
+      signedAt <= window.start &&
+      signoff.useDigest === useDigest, "LICENSE_UNSIGNED");
+    require(reader.bytes(signoff.signedEvidence, "LICENSE_UNSIGNED").length >
+      0 &&
+      reader.bytes(signoff.authorityEvidence, "LICENSE_AUTHORITY").length >
+        0, "LICENSE_UNSIGNED");
+    signers.push(signoff.signer);
+  }
+  require(!signers
+    .slice(0, -1)
+    .includes(signers.at(-1)), "LICENSE_REVIEWER_NOT_INDEPENDENT");
+}
+
 function checkMaterials(materials, reader, scope, binding, window) {
   const { candidateSha, profile, resources } = binding;
   require(materials?.releaseScope === rv04Scope &&
@@ -158,10 +185,10 @@ function checkMaterials(materials, reader, scope, binding, window) {
       version.key === resources.pdfKeys[index], "MATERIAL_VERSION");
     const pdf = reader.bytes(version.pdf, "FILE_DIGEST");
     require(pdf.subarray(0, 5).toString() === "%PDF-" &&
-      pdf.length === version.pdf.bytes, "PDF_BYTES");
+      pdf.length === version.pdf.bytes && pdf.length <= 5 * 1024 * 1024, "PDF_BYTES");
     // The source input is the exact canonical UTF-8 content to be imported.
     const source = reader.bytes(version.source, "SOURCE_DIGEST");
-    require(source.length > 0 &&
+    require(source.length > 0 && source.length <= 64 * 1024 &&
       !source.includes(0) &&
       Buffer.from(source.toString("utf8")).equals(source), "SOURCE_BYTES");
     const grant = reader.json(version.license, "LICENSE");
@@ -184,34 +211,15 @@ function checkMaterials(materials, reader, scope, binding, window) {
     assert.deepEqual(grant.classIds, classIds, "RV04_LICENSE_COHORTS");
     assert.deepEqual(grant.actions, actions, "RV04_LICENSE_ACTIONS");
 
-    // In line with the existing I receipts, this binds archived signed evidence.
-    // The resource approver is responsible for verifying the human authority.
-    const { signoffs, ...licensedUse } = grant;
-    const useDigest = sha(JSON.stringify(licensedUse));
-    const signers = [];
-    for (const role of roles) {
-      const signoff = reader.json(signoffs?.[role], "LICENSE_UNSIGNED");
-      const signedAt = timestamp(signoff?.signedAt);
-      require(signoff?.status === "SIGNED" &&
-        signoff.role === role &&
-        name(signoff.signer) &&
-        signedAt <= window.start &&
-        signoff.useDigest === useDigest, "LICENSE_UNSIGNED");
-      require(reader.bytes(signoff.signedEvidence, "LICENSE_UNSIGNED").length >
-        0 &&
-        reader.bytes(signoff.authorityEvidence, "LICENSE_AUTHORITY").length >
-          0, "LICENSE_UNSIGNED");
-      signers.push(signoff.signer);
-    }
-    require(!signers
-      .slice(0, -1)
-      .includes(signers.at(-1)), "LICENSE_REVIEWER_NOT_INDEPENDENT");
+    checkSignoffs(grant, reader, window);
     inputs.push({
       version: version.version,
       pdf,
       source: source.toString("utf8"),
       fileSha256: version.pdf.sha256,
       sourceSha256: version.source.sha256,
+      key: version.key,
+      permitSha256: version.license.sha256,
     });
   }
   const [a, b] = materials.versions;
@@ -267,6 +275,73 @@ function checkGate(receipt, reader, shaValue, synthetic, verifyFrozen) {
   }
 }
 
+const formalActors = ["editor", "reviewer", "publisher", "teacher", "active-1", "active-2", "alumni"];
+function httpsOrigin(value) {
+  try {
+    const u = new URL(value);
+    return u.origin === value && u.protocol === "https:" &&
+      u.hostname.includes(".") && !u.hostname.endsWith(".invalid");
+  } catch {
+    return false;
+  }
+}
+
+function checkFormal(reader, manifest, config, window, inputs, scope, keys) {
+  const { resources } = manifest;
+  const region = config.ossRegion;
+  require(httpsOrigin(config.origin) && httpsOrigin(config.authOrigin) &&
+    typeof region === "string" && /^oss-[a-z0-9]+(?:-[a-z0-9]+)+$/.test(region) &&
+    [`https://${region}.aliyuncs.com`, `https://${region}-internal.aliyuncs.com`].includes(config.ossEndpoint) &&
+    config.resourceMarker === `L1-I02-02/RV04:${resources.runId}:${manifest.candidateSha}` &&
+    config.allowScratchFormalPublications === true &&
+    hash(config.historicalPageSha256), "FORMAL_RUNTIME");
+  require(config.actors && Object.keys(config.actors).length === formalActors.length &&
+    formalActors.every(slot => id(config.actors[slot])) &&
+    new Set(Object.values(config.actors)).size === formalActors.length, "FORMAL_ACTORS");
+
+  const probe = resources.teacherProbe;
+  require(probe?.key === scope.inputPrefix + resources.runId + "/teacher-probe.pdf", "TEACHER_KEY");
+  const pdf = reader.bytes(probe.pdf, "TEACHER_FILE");
+  const source = reader.bytes(probe.source, "TEACHER_SOURCE");
+  require(pdf.length === probe.pdf.bytes && pdf.length <= 5 * 1024 * 1024 &&
+    pdf.subarray(0, 5).toString() === "%PDF-" &&
+    source.length > 0 && source.length <= 64 * 1024 && !source.includes(0) &&
+    Buffer.from(source.toString("utf8")).equals(source) &&
+    inputs.every(input => input.fileSha256 !== probe.pdf.sha256), "TEACHER_FILE");
+  const grant = reader.json(probe.license, "TEACHER_LICENSE");
+  require(grant?.status === "SIGNED" && grant.profile === "FORMAL" &&
+    grant.releaseScope === rv04Scope && grant.candidateSha === manifest.candidateSha &&
+    grant.channel === "NON_PRODUCTION_RV04" && grant.version === "teacher" &&
+    grant.courseId === resources.courseId && grant.offeringId === resources.offeringId &&
+    grant.audience === "teacher" && grant.phase === "initial" &&
+    grant.fileSha256 === probe.pdf.sha256 && grant.sourceSha256 === probe.source.sha256 &&
+    grant.teacherId === config.actors.teacher && timestamp(grant.validFrom) <= window.start &&
+    timestamp(grant.validUntil) >= window.end, "TEACHER_LICENSE");
+  assert.deepEqual(grant.actions, ["original_file"], "RV04_TEACHER_ACTION");
+  checkSignoffs(grant, reader, window);
+
+  const allKeys = [...keys, probe.key];
+  const objects = reader.json(manifest.ossRoleBindings, "OSS_ROLE_BINDINGS");
+  const pdfKeys = [...resources.pdfKeys, probe.key];
+  const zipKeys = resources.packageJobs.map(job => job.key);
+  require(isDeepStrictEqual(objects.access, {
+    intake: { get: pdfKeys, put: pdfKeys, inspectBucket: ["GetBucketAcl", "GetBucketVersioning"] },
+    web: { get: allKeys, put: [] },
+    zipWorker: { get: resources.pdfKeys, put: zipKeys },
+    cleanup: { get: allKeys, delete: allKeys },
+  }), "OSS_ROLE_BINDINGS");
+  require(objects.identities && ["intake","web","zipWorker","cleanup"].every(slot =>
+    name(objects.identities[slot])) &&
+    Object.keys(objects.identities).length === 4 &&
+    new Set(Object.values(objects.identities)).size === 4, "OSS_ROLE_IDENTITIES");
+  return {
+    config, allKeys, ossIdentities: objects.identities,
+    teacher: { version: "teacher", pdf, source: source.toString("utf8"),
+      fileSha256: probe.pdf.sha256, sourceSha256: probe.source.sha256,
+      key: probe.key, permitSha256: probe.license.sha256 },
+  };
+}
+
 export function readRV04Admission({
   admission,
   receipt,
@@ -278,9 +353,9 @@ export function readRV04Admission({
   verifyFrozen,
   now = Date.now(),
 }) {
-  require(validateOnly ||
-    (localRun &&
-      receipt?.profile === "SYNTHETIC_OFFLINE"), "REAL_RUNNER_NOT_REGISTERED");
+  require(validateOnly || (localRun
+    ? receipt?.profile === "SYNTHETIC_OFFLINE"
+    : receipt?.profile === "FORMAL"), "EXECUTION_PROFILE");
   require(receipt?.version === 1 &&
     receipt.task === "L1-I02-02" &&
     receipt.stage === "I" &&
@@ -348,6 +423,9 @@ export function readRV04Admission({
     window,
   );
   checkGate(receipt, reader, candidateSha, synthetic, verifyFrozen);
+  const formal = synthetic ? null : checkFormal(
+    reader, manifest, config, window, inputs, scope, keys,
+  );
 
   const approval = reader.json(manifest.approval, "APPROVAL");
   require(name(approval?.approvedBy) &&
@@ -384,7 +462,8 @@ export function readRV04Admission({
       bucket: resources.bucket,
       tls: "verify-full",
       versioning: "DISABLED",
-      initialAbsent: keys,
+      ...(formal ? { bucketAcl: "private", nonProduction: true } : {}),
+      initialAbsent: formal?.allKeys ?? keys,
     },
     "RV04_PREFLIGHT",
   );
@@ -449,13 +528,8 @@ export function readRV04Admission({
     profile,
     formalResult: "NOT_RUN",
   };
-  return localRun
-    ? {
-        ...result,
-        scope,
-        resources,
-        inputs,
-        runnerStopsAt: window.fields.runnerStopsAt,
-      }
-    : result;
+  if (validateOnly) return result;
+  const bindings = { ...result, scope, resources, inputs, ...window.fields };
+  return synthetic ? bindings : { ...bindings, ...formal, ca: ca.toString("utf8"),
+    approvalSha256: manifest.approval.sha256, environmentDigest };
 }

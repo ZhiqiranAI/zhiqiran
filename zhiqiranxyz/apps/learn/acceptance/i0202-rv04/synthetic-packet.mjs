@@ -18,7 +18,7 @@ const sourceDigest = sha("synthetic source snapshot");
 const now = Date.now();
 const at = (minutes) => new Date(now + minutes * 60_000).toISOString();
 
-function syntheticPdf(version) {
+export function syntheticPdf(version) {
   const page = `BT /F1 18 Tf 50 100 Td (Synthetic guide ${version}) Tj ET\n`;
   const objects = [
     "<< /Type /Catalog /Pages 2 0 R >>",
@@ -39,7 +39,8 @@ function syntheticPdf(version) {
   );
 }
 
-export function materialPacket(directory, fault, packetProfile = profile) {
+export function materialPacket(directory, fault, packetProfile = profile, formalShape) {
+  if (formalShape && packetProfile !== "FORMAL") throw Error("TEST_FORMAL_PROFILE");
   function put(file, value) {
     const bytes = Buffer.isBuffer(value)
       ? value
@@ -48,7 +49,7 @@ export function materialPacket(directory, fault, packetProfile = profile) {
     return { file, sha256: sha(bytes) };
   }
   const scopeDir = path.join(app, "acceptance/i0202-rv04");
-  const ossRoleBindings = put("oss-role-bindings.json", { fixture: true });
+  let ossRoleBindings = put("oss-role-bindings.json", { fixture: true });
   const resources = {
     database: "learn_i0202_rv04",
     rdsHost: "rds.synthetic.invalid",
@@ -89,6 +90,29 @@ export function materialPacket(directory, fault, packetProfile = profile) {
   if (fault === "job")
     resources.packageJobs[0].key = resources.packageJobs[1].key;
   const context = { releaseScope, candidateSha, profile: packetProfile };
+  function syntheticSignoffs(use, version) {
+    const useDigest = sha(JSON.stringify(use));
+    return Object.fromEntries(
+      roles.map((role) => [
+        role,
+        put(`${version}-${role}.json`, {
+          status: "SIGNED",
+          role,
+          signer: "synthetic " + role,
+          signedAt: at(-20),
+          useDigest,
+          authorityEvidence: put(
+            `${version}-${role}.authority`,
+            Buffer.from("synthetic authority"),
+          ),
+          signedEvidence: put(
+            `${version}-${role}.signed`,
+            Buffer.from("synthetic signed evidence"),
+          ),
+        }),
+      ]),
+    );
+  }
   const versions = ["A", "B"].map((version, i) => {
     const pdfBytes = syntheticPdf(version);
     const pdf = { ...put(version + ".pdf", pdfBytes), bytes: pdfBytes.length };
@@ -115,27 +139,7 @@ export function materialPacket(directory, fault, packetProfile = profile) {
     if (version === "B" && fault === "license-digest")
       use.sourceSha256 = sha("wrong signed source");
     if (version === "B" && fault === "unsigned-license") use.status = "PENDING";
-    const useDigest = sha(JSON.stringify(use));
-    const signoffs = Object.fromEntries(
-      roles.map((role) => [
-        role,
-        put(`${version}-${role}.json`, {
-          status: "SIGNED",
-          role,
-          signer: "synthetic " + role,
-          signedAt: at(-20),
-          useDigest,
-          authorityEvidence: put(
-            `${version}-${role}.authority`,
-            Buffer.from("synthetic authority"),
-          ),
-          signedEvidence: put(
-            `${version}-${role}.signed`,
-            Buffer.from("synthetic signed evidence"),
-          ),
-        }),
-      ]),
-    );
+    const signoffs = syntheticSignoffs(use, version);
     if (version === "B" && fault === "missing-signoff") delete signoffs.rights;
     if (version === "B" && fault === "pdf")
       put(pdf.file, Buffer.from("%PDF-1.4\nMODIFIED\n"));
@@ -157,11 +161,50 @@ export function materialPacket(directory, fault, packetProfile = profile) {
     offeringId: resources.offeringId,
     versions,
   });
+  let runtimeFields = {};
+  if (formalShape) {
+    const actors = Object.fromEntries(
+      ["editor","reviewer","publisher","teacher","active-1","active-2","alumni"].map(s => [s, "rv04-" + s]));
+    runtimeFields = {
+      actors, origin: "https://learn.example.test", authOrigin: "https://auth.example.test",
+      ossRegion: "oss-cn-shanghai", ossEndpoint: "https://oss-cn-shanghai.aliyuncs.com",
+      resourceMarker: `L1-I02-02/RV04:${resources.runId}:${candidateSha}`,
+      historicalPageSha256: sha("test placeholder"), allowScratchFormalPublications: true,
+    };
+    const bytes = syntheticPdf(fault === "teacher-duplicates-a" ? "A" : "teacher probe");
+    const pdf = { ...put("teacher.pdf", bytes), bytes: bytes.length };
+    const source = put("teacher.source.md", Buffer.from("Synthetic teacher source"));
+    const use = {
+      ...context, status: fault === "teacher-unsigned" ? "PENDING" : "SIGNED",
+      version: "teacher", channel: "NON_PRODUCTION_RV04", courseId: resources.courseId,
+      offeringId: resources.offeringId, phase: "initial", audience: "teacher",
+      fileSha256: pdf.sha256, sourceSha256: source.sha256, teacherId: actors.teacher,
+      validFrom: at(-60), validUntil: at(120), actions: ["original_file"],
+    };
+    const key = "learn/i02/l1-i02-02/rv04/synthetic-run/teacher-probe.pdf";
+    resources.teacherProbe = { key, pdf, source, license: put("teacher.license.json", {
+      ...use, signoffs: syntheticSignoffs(use, "teacher"),
+    }) };
+    const zip = resources.packageJobs.map(job => job.key);
+    const pdfs = [...resources.pdfKeys, key];
+    const all = [...resources.pdfKeys, ...zip, key];
+    ossRoleBindings = put("oss-role-bindings.json", {
+      identities: Object.fromEntries(["intake","web","zipWorker","cleanup"].map(s => [s, "test-" + s])),
+      access: {
+        intake: { get: pdfs, put: pdfs, inspectBucket: ["GetBucketAcl", "GetBucketVersioning"] },
+        web: { get: all, put: [] },
+        zipWorker: { get: fault === "teacher-worker-readable" ? pdfs : resources.pdfKeys, put: zip },
+        cleanup: { get: all, delete: all },
+      },
+    });
+    resources.ossRoleBindingsSha256 = ossRoleBindings.sha256;
+  }
   const runtimeConfig = put("runtime.json", {
     ...context,
     previewDisabled: true,
+    ...runtimeFields,
   });
-  const ca = put("ca.pem", Buffer.from("SYNTHETIC_OFFLINE_NO_TLS"));
+  const ca = put("ca.pem", Buffer.from(formalShape?.ca ?? "SYNTHETIC_OFFLINE_NO_TLS"));
   const environmentDigest = sha(
     JSON.stringify({
       resources,
@@ -202,9 +245,11 @@ export function materialPacket(directory, fault, packetProfile = profile) {
     bucket: resources.bucket,
     tls: "verify-full",
     versioning: "DISABLED",
+    ...(formalShape ? { bucketAcl: "private", nonProduction: true } : {}),
     initialAbsent: [
       ...resources.pdfKeys,
       ...resources.packageJobs.map((job) => job.key),
+      ...(formalShape ? [resources.teacherProbe.key] : []),
     ],
   });
   const predecessor = path.join(app, "acceptance/i0202/predecessor");
@@ -243,7 +288,7 @@ export function materialPacket(directory, fault, packetProfile = profile) {
     scope: releaseScope,
     admission: "READY",
     sha: candidateSha,
-    synthetic: true,
+    synthetic: !formalShape,
     reviewer: "synthetic gate reviewer",
     reviewedAt: at(-20),
     bundle: "bundle",

@@ -21,6 +21,7 @@ export type AuthConfig = {
   origin: string;
   authOrigin: string;
   csrfSecret: string;
+  filePreviewDisabled?: boolean;
 };
 export function readConfig(
   env: Record<string, string | undefined>,
@@ -50,6 +51,7 @@ export function readConfig(
       throw new Error("Fixture must stay on loopback");
     return {
       mode,
+      filePreviewDisabled: env.LEARN_FILE_PREVIEW_DISABLED === "true",
       origin: origin.origin,
       authOrigin: "https://fixture-auth.invalid",
       csrfSecret: "fixture-only-csrf-secret-not-for-real",
@@ -75,6 +77,7 @@ export function readConfig(
     throw new Error("Invalid real auth Origin");
   return {
     mode,
+    filePreviewDisabled: env.LEARN_FILE_PREVIEW_DISABLED === "true",
     origin: origin.origin,
     authOrigin: auth.origin,
     csrfSecret: env.LEARN_CSRF_SECRET,

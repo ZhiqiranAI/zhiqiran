@@ -777,6 +777,17 @@ export function selectSuite(stage, task, registry = suites) {
     throw new Error("CROSS_STAGE_SUITE");
   return suite;
 }
+export function selectRV04Suite(scope) {
+  const file = "tests/integration/l1-i02-02-rv04.test.ts";
+  const assertions = ["L1I0202-PRE", "L1I0202-RV04"];
+  const timeoutMs = scope.formalRunner?.timeoutMs;
+  if (scope.releaseScope !== "L1-I02-02/RV04" ||
+      scope.formalRunner?.testFile !== file ||
+      JSON.stringify(scope.assertions) !== JSON.stringify(assertions) ||
+      !Number.isInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 300_000)
+    throw Error("RV04_FORMAL_SUITE");
+  return { files: [file], assertions, timeoutMs };
+}
 export function validateTestReport(report, files) {
   if (
     !report ||

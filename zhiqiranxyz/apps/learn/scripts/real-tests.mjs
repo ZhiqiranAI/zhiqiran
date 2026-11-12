@@ -15,7 +15,21 @@ if (
 )
   throw new Error("INVALID_REAL_SUITE");
 const require = createRequire(import.meta.url);
-const env = process.env.LEARN_I0202_ADMISSION
+const rv04 = process.env.LEARN_RV04_ADMISSION;
+if (rv04 && (stage !== "I" || files.length !== 1 ||
+    files[0] !== "tests/integration/l1-i02-02-rv04.test.ts"))
+  throw Error("RV04_FORMAL_SUITE");
+const env = rv04
+  ? { ...Object.fromEntries([
+      "PATH", "HOME", "TMPDIR", "LANG", "LEARN_RV04_ADMISSION",
+      "LEARN_RV04_ADMISSION_SHA256", "LEARN_RV04_SECRETS",
+      "RV04_EVIDENCE_PATH", "LEARN_ADAPTER_MODE", "LEARN_VERIFICATION_ID"
+    ].filter(k => process.env[k] !== undefined).map(k => [k, process.env[k]])),
+      // Inert defaults for the imported Web singleton. The admitted scenario
+      // constructs its own Web instance and passes its verified auth configuration.
+      LEARN_ORIGIN: "https://127.0.0.1:3020", LEARN_AUTH_ORIGIN: "https://127.0.0.1:3021",
+      LEARN_CSRF_SECRET: randomBytes(32).toString("hex"), LEARN_FILE_PREVIEW_DISABLED: "true" }
+  : process.env.LEARN_I0202_ADMISSION
   ? { ...Object.fromEntries(["PATH", "HOME", "TMPDIR", "LANG", "LEARN_I0202_ADMISSION", "LEARN_I0202_LEDGER", "LEARN_I0202_PREVIEW_DIAGNOSTICS", "LEARN_VERIFICATION_ID", "LEARN_ADAPTER_MODE"]
       .filter((key) => process.env[key] !== undefined).map((key) => [key, process.env[key]])),
       LEARN_ORIGIN: "https://127.0.0.1:3020", LEARN_AUTH_ORIGIN: "https://127.0.0.1:3021", LEARN_CSRF_SECRET: randomBytes(32).toString("hex") }
@@ -34,7 +48,7 @@ const vitest = [
   ...args,
 ];
 const options = { stdio: "inherit", env: { ...env, LEARN_VERIFICATION_STAGE: stage } };
-if (process.env.LEARN_I0202_ADMISSION) {
+if (rv04 || process.env.LEARN_I0202_ADMISSION) {
   const runner = spawn(process.execPath, vitest, { ...options, detached: true });
   function stop(signal) {
     try {

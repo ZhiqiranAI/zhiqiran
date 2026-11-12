@@ -51,17 +51,19 @@ import {
   createFixtureAuthority,
   csrfToken,
   readConfig,
+  type Transport,
   safeReturnTo,
 } from "./auth.server";
 
 export function createRuntime(
   config = readConfig(process.env),
   authority = createFixtureAuthority(),
-  transport = globalThis.fetch,
+  transport: Transport = globalThis.fetch,
   database: () => Promise<LearnDatabase> = () => runtimeDatabase(config.mode),
   reviewDependencies?: FileReviewDependencies,
   downloadObjects?: () => Promise<DeliveryObjects>,
   reportReviewDatabaseFailure?: (failure: ReviewDatabaseFailure) => void,
+  downloadOptions?: { jobId?: (requestId: string) => string; manualWorker?: boolean },
 ) {
   const adapter = createAuthAdapter(
     config,
@@ -74,11 +76,11 @@ export function createRuntime(
     reportReviewDatabaseFailure,
   );
   const objects = downloadObjects ?? deliveryObjects(config.mode);
-  const downloads = createDownloads(database, objects);
+  const downloads = createDownloads(database, objects, downloadOptions?.jobId);
   const packageWorker = createPackageWorker(database, objects);
   let fixtureWorkerRunning = false;
   function wakeFixtureWorker() {
-    if (config.mode !== "fixture" || fixtureWorkerRunning) return;
+    if (config.mode !== "fixture" || downloadOptions?.manualWorker || fixtureWorkerRunning) return;
     fixtureWorkerRunning = true;
     setTimeout(() => {
       void (async () => {
@@ -182,6 +184,7 @@ export function createRuntime(
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
     return {
       ...(await managementIndex(await database(), principal)),
+      filePreviewDisabled: config.filePreviewDisabled === true,
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
@@ -207,6 +210,7 @@ export function createRuntime(
     return myClasses(await database(), principal, surface);
   }
   async function fileReviewManagement(request: Request, subject: string) {
+    if (config.filePreviewDisabled) throw new AuthError("NOT_FOUND", 404);
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
     return {
@@ -502,6 +506,8 @@ export function createRuntime(
       const reviewPage = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews\/([a-zA-Z0-9._-]+)\/pages\/([0-9]+)$/,
       );
+      if (reviewPage && config.filePreviewDisabled)
+        throw new AuthError("NOT_FOUND", 404);
       if (reviewPage && request.method === "GET") {
         const principal = await adapter.session(request);
         if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
@@ -523,6 +529,8 @@ export function createRuntime(
       const reviewPath = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews$/,
       );
+      if (reviewPath && config.filePreviewDisabled)
+        throw new AuthError("NOT_FOUND", 404);
       if (reviewPath && request.method === "GET")
         return json(await fileReviewManagement(request, reviewPath[1]));
       if (reviewPath && request.method === "POST") {

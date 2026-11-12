@@ -21,6 +21,7 @@ import { captureEvidence, freeze, verifyFrozen } from "./l1-closure.mjs";
 import { readI01, checkI01Assertions } from "./i01-admission.mjs";
 import { readI0202, taskI0202, assertionsI0202, checkI0202Window } from "./i0202-admission.mjs";
 import { readRV04Admission, rv04Scope } from "./i0202-rv04-admission.mjs";
+import { runRV04Formal } from "./run-rv04-formal.mjs";
 import { runRV04Local } from "./run-rv04-local.mjs";
 import { readI02, taskI02 } from "./i02-admission.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
@@ -83,7 +84,16 @@ try {
       const receipt = runRV04Local({ app, output, admission: path.resolve(options["--admission"]),
         admissionSha256: digest(i0202AdmissionBytes), bindings: result });
       console.log(JSON.stringify({ ...receipt, receiptDirectory: output }));
-    } else console.log(JSON.stringify(result));
+    } else if (options["--validate-only"]) {
+      console.log(JSON.stringify(result));
+    } else {
+      output = path.join(app, ".artifacts/verify/L1-I02-02-RV04",
+        new Date().toISOString().replaceAll(":", "-") + "-" + randomUUID());
+      const receipt = runRV04Formal({ app, output,
+        admission: path.resolve(options["--admission"]),
+        admissionSha256: digest(i0202AdmissionBytes), bindings: result });
+      console.log(JSON.stringify({ ...receipt, receiptDirectory: output }));
+    }
     process.exit(0);
   }
   if (stage !== "F") {

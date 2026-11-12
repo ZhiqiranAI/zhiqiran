@@ -111,7 +111,8 @@ it("F0801-REAL-ARCHIVE real protocol refuses unarchived security mutations and r
   expect((await accountData(f.db, person())).goals).toHaveLength(1);
 });
 it("F0801-MAINTENANCE daily persisted lease survives worker restart, rejects old generations, caps failures at three and does not backfill missed days", async () => {
-  let now = new Date(),
+  // The maintenance lease is grouped by UTC day. Keep the retry steps in one day.
+  let now = new Date("2026-01-12T12:00:00Z"),
     backups = 0,
     fail = true;
   const make = () =>

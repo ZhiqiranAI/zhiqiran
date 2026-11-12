@@ -6,6 +6,8 @@ if (
   process.env.LEARN_LOCAL_FIXTURE
 )
   throw new Error("PREVIEW_WORKER_REQUIRES_EXPLICIT_REAL");
+if (process.env.LEARN_FILE_PREVIEW_DISABLED === "true")
+  throw new Error("FILE_PREVIEW_DISABLED");
 const worker = createPreviewWorker(
   () => runtimeDatabase("real"),
   deliveryObjects("real"),

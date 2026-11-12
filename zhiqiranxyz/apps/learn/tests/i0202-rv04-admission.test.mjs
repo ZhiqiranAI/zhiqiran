@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { rootCertificates } from "node:tls";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { readRV04Admission } from "../scripts/i0202-rv04-admission.mjs";
 import {
   app,
   candidateSha,
@@ -41,6 +43,7 @@ function execute(
     encoding: "utf8",
     env: {
       PATH: process.env.PATH,
+      TMPDIR: process.env.TMPDIR ?? "/tmp",
       LEARN_ADAPTER_MODE: mode,
       ...(mode === "fixture" ? { LEARN_LOCAL_FIXTURE: "1" } : {}),
     },
@@ -71,7 +74,7 @@ test("local execution rejects a formal profile before collecting tests", (t) => 
   assert.equal(result.status, 1, result.stderr);
   assert.equal(
     JSON.parse(result.stderr).code,
-    "RV04_REAL_RUNNER_NOT_REGISTERED",
+    "RV04_EXECUTION_PROFILE",
   );
 });
 
@@ -106,12 +109,12 @@ for (const [fault, code] of rejects)
     assert.equal(result.stdout, "");
   });
 
-test("execution without validate-only stays unavailable", (t) => {
+test("synthetic execution requires the explicit local runner flag", (t) => {
   const result = execute(t, undefined, { validateOnly: false });
   assert.equal(result.status, 1, result.stderr);
   assert.equal(
     JSON.parse(result.stderr).code,
-    "RV04_REAL_RUNNER_NOT_REGISTERED",
+    "RV04_EXECUTION_PROFILE",
   );
 });
 
@@ -138,3 +141,39 @@ test("formal profile rejects a synthetic same-SHA gate with formal scope", (t) =
   assert.equal(result.status, 1, result.stderr);
   assert.equal(JSON.parse(result.stderr).code, "RV04_F_GATE");
 });
+
+// Exercise the FORMAL packet contract without starting the runner. Only the
+// freeze check is injected. The actual CLI still rejects this fake F bundle.
+function formalContract(t, fault) {
+  const dir = mkdtempSync(path.join(tmpdir(), "rv04-formal-contract-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const admission = materialPacket(dir, fault, "FORMAL", { ca: rootCertificates[0] });
+  const receipt = JSON.parse(readFileSync(admission));
+  return { admission, receipt, sha: candidateSha, dirty: false,
+    env: { LEARN_ADAPTER_MODE: "real" }, validateOnly: false,
+    verifyFrozen(bundle) {
+      const c = JSON.parse(readFileSync(path.join(bundle, "l1-candidate.json")));
+      return { result: "PASS_FROZEN_SOURCE_AND_EVIDENCE_ONLY",
+        sourceSha: c.sourceSha, sourceDigest: c.sourceDigest };
+    },
+  };
+}
+test("offline FORMAL shape binds the distinct teacher probe and nine exact keys", (t) => {
+  const packet = readRV04Admission(formalContract(t));
+  assert.equal(packet.profile, "FORMAL");
+  assert.equal(packet.teacher.version, "teacher");
+  assert.equal(new Set(packet.allKeys).size, 9);
+  assert.equal(packet.formalResult, "NOT_RUN");
+  assert.throws(() => readRV04Admission({ ...formalContract(t), verifyFrozen() {
+    throw Error("FROZEN_SCOPE_CHANGED");
+  } }), /FROZEN_SCOPE_CHANGED/);
+});
+for (const [fault, code] of [
+  ["teacher-duplicates-a", "RV04_TEACHER_FILE"],
+  ["teacher-unsigned", "RV04_TEACHER_LICENSE"],
+  ["teacher-worker-readable", "RV04_OSS_ROLE_BINDINGS"],
+]) {
+  test("offline FORMAL shape rejects " + fault, (t) => {
+    assert.throws(() => readRV04Admission(formalContract(t, fault)), { message: code });
+  });
+}
