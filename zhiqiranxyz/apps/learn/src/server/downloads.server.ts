@@ -63,6 +63,7 @@ export function parseRange(value: string | null, size: number) {
 export function createDownloads(
   database: () => Promise<LearnDatabase>,
   objects: () => Promise<DeliveryObjects>,
+  packageJobId: (requestId: string) => string = () => randomUUID(),
 ) {
   async function call<T>(
     p: Principal,
@@ -110,7 +111,7 @@ export function createDownloads(
         s,
         "SELECT public.learn_enqueue_package($1,$2,$3::jsonb,$4::jsonb,$5,$6) data",
         [
-          randomUUID(),
+          packageJobId(v.requestId),
           v.requestId,
           JSON.stringify(v.inputs),
           JSON.stringify(v.context),

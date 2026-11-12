@@ -2,10 +2,17 @@
   "version": 1,
   "releaseScope": "L1-I02-02/RV04",
   "files": {
-    "scope.json": "2d58d07f60094a849f23160e85d41be7f8fed466fe5002fc803807d5842c6fb4",
-    "../../scripts/i0202-rv04-admission.mjs": "412f0a43210b8a5f8be01c8e31dee98b5316f713af560c93ce68da6878492503",
-    "../../scripts/verify.mjs": "65abb27f911a2f918e3f23897824215b23edfdbede90eeb2075361fa98e746d5",
+    "scope.json": "0f3b16c8bd17ce31d06564281d6146af5f215a261886d12aee0edd89e041de1e",
+    "synthetic-packet.mjs": "92d1e6cc1b51524d829dee99c6dc11cb35658ac32587a689f4697089cf923fd8",
+    "vitest.local.config.mjs": "052aa4c64a297c6c3a7a8203617e40fee510a82c0a7ab3c3b3c054d8e27e25f2",
+    "../../scripts/i0202-rv04-admission.mjs": "c6dcc1dfda960f437e842030ee1f68ada2e371c42bf2e5d559a374d4d1e5e8de",
+    "../../scripts/i0202-rv04-admission.d.mts": "74224154eb6bb64fea1a35e9c146a239126f7583ac44277325d1c0a0c930b7c6",
+    "../../scripts/run-rv04-local.mjs": "d448b987af83196c7ef8bcece2e2f9ae5a0059d0e55918201c16af8ee91b6ce2",
+    "../../scripts/verify.mjs": "3cad3b975434b4b637955f5399e9edf5426651f48b70b31c4289ab0612e5d6b2",
     "../../scripts/stage-policy.mjs": "a8b7fde3c191c403b5ed6a0c0ca10c7cc3712cef3113325381cbffd5b7ba1639",
-    "../../tests/i0202-rv04-admission.test.mjs": "28e7e019822dd5a84faccdf9cd7b6dda60e567a2d923b318a2a509158cd4a25c"
+    "../../tests/i0202-rv04-admission.test.mjs": "891e0348a46a64db5ccb1af9b292e6a3a2f21a666bbae8438a6b93544bbd1d5d",
+    "../../tests/i0202-rv04-runner.local.ts": "1f76e4ee4461ab84d1fd985f10a4fb2f104320738779dd814226c65d7f9b071a",
+    "../../tests/rv04-fixture.ts": "bda446960f6e492d91210e8c647bfac66dc1f99b315699bd4090afabaf22f28f",
+    "../../src/server/downloads.server.ts": "98705faf3389defc6e0bc8dfb1b180c9c7496de62034ada2cb4b9b2490b6b19d"
   }
 }

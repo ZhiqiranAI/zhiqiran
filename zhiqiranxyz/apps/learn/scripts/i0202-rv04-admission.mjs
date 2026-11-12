@@ -81,7 +81,7 @@ function checkWindow(m, now) {
   return { fields, start, end };
 }
 
-function checkResources(resources, scope) {
+function checkResources(resources, scope, synthetic) {
   require(resources?.database === scope.database &&
     resources.rdsTls === "verify-full" &&
     typeof resources.rdsHost === "string" &&
@@ -91,7 +91,7 @@ function checkResources(resources, scope) {
     id(resources.runId) &&
     id(resources.courseId) &&
     id(resources.offeringId), "RESOURCES");
-  require(resources.courseId !== "rv04-synthetic" &&
+  require((synthetic || resources.courseId !== "rv04-synthetic") &&
     !["fde-samples", "fde-classroom-samples"].includes(
       resources.courseId,
     ), "RESOURCES");
@@ -152,6 +152,7 @@ function checkMaterials(materials, reader, scope, binding, window) {
     Array.isArray(materials.versions) &&
     materials.versions.length === scope.versions.length, "MATERIALS");
   const classIds = resources.cohorts.map((row) => row.classId);
+  const inputs = [];
   for (const [index, version] of materials.versions.entries()) {
     require(version?.version === scope.versions[index] &&
       version.key === resources.pdfKeys[index], "MATERIAL_VERSION");
@@ -205,10 +206,18 @@ function checkMaterials(materials, reader, scope, binding, window) {
     require(!signers
       .slice(0, -1)
       .includes(signers.at(-1)), "LICENSE_REVIEWER_NOT_INDEPENDENT");
+    inputs.push({
+      version: version.version,
+      pdf,
+      source: source.toString("utf8"),
+      fileSha256: version.pdf.sha256,
+      sourceSha256: version.source.sha256,
+    });
   }
   const [a, b] = materials.versions;
   require(a.pdf.sha256 !== b.pdf.sha256 &&
     a.source.sha256 !== b.source.sha256, "UNCHANGED_VERSION");
+  return inputs;
 }
 
 function checkGate(receipt, reader, shaValue, synthetic, verifyFrozen) {
@@ -265,10 +274,13 @@ export function readRV04Admission({
   dirty,
   env,
   validateOnly,
+  localRun = false,
   verifyFrozen,
   now = Date.now(),
 }) {
-  require(validateOnly, "REAL_RUNNER_NOT_REGISTERED");
+  require(validateOnly ||
+    (localRun &&
+      receipt?.profile === "SYNTHETIC_OFFLINE"), "REAL_RUNNER_NOT_REGISTERED");
   require(receipt?.version === 1 &&
     receipt.task === "L1-I02-02" &&
     receipt.stage === "I" &&
@@ -309,7 +321,7 @@ export function readRV04Admission({
       sha(readFileSync(new URL("scope.json", packet))), "MANIFEST");
   const window = checkWindow(manifest, now);
   const { resources } = manifest;
-  const keys = checkResources(resources, scope);
+  const keys = checkResources(resources, scope, synthetic);
   require(manifest.ossRoleBindings?.sha256 ===
     resources.ossRoleBindingsSha256 &&
     reader.bytes(manifest.ossRoleBindings, "OSS_ROLE_BINDINGS").length >
@@ -328,7 +340,7 @@ export function readRV04Admission({
   );
   require(receipt.environmentDigest === environmentDigest, "ENVIRONMENT");
   const materials = reader.json(manifest.materials, "MATERIALS");
-  checkMaterials(
+  const inputs = checkMaterials(
     materials,
     reader,
     scope,
@@ -428,7 +440,7 @@ export function readRV04Admission({
       throw new Error("RV04_CA");
     }
   } else require(ca.length > 0, "CA");
-  return {
+  const result = {
     result: "ADMISSION_VALIDATED_NOT_RUN",
     task: receipt.task,
     stage: "I",
@@ -437,4 +449,13 @@ export function readRV04Admission({
     profile,
     formalResult: "NOT_RUN",
   };
+  return localRun
+    ? {
+        ...result,
+        scope,
+        resources,
+        inputs,
+        runnerStopsAt: window.fields.runnerStopsAt,
+      }
+    : result;
 }
