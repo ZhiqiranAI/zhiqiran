@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "releaseScope": "L1-I02-02/RV04",
+  "files": {
+    "scope.json": "2d58d07f60094a849f23160e85d41be7f8fed466fe5002fc803807d5842c6fb4",
+    "../../scripts/i0202-rv04-admission.mjs": "412f0a43210b8a5f8be01c8e31dee98b5316f713af560c93ce68da6878492503",
+    "../../scripts/verify.mjs": "65abb27f911a2f918e3f23897824215b23edfdbede90eeb2075361fa98e746d5",
+    "../../scripts/stage-policy.mjs": "a8b7fde3c191c403b5ed6a0c0ca10c7cc3712cef3113325381cbffd5b7ba1639",
+    "../../tests/i0202-rv04-admission.test.mjs": "28e7e019822dd5a84faccdf9cd7b6dda60e567a2d923b318a2a509158cd4a25c"
+  }
+}

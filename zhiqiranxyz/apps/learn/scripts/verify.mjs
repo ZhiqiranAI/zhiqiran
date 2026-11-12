@@ -20,6 +20,7 @@ import { validateProduction } from "./production-policy.mjs";
 import { captureEvidence, freeze, verifyFrozen } from "./l1-closure.mjs";
 import { readI01, checkI01Assertions } from "./i01-admission.mjs";
 import { readI0202, taskI0202, assertionsI0202, checkI0202Window } from "./i0202-admission.mjs";
+import { readRV04Admission, rv04Scope } from "./i0202-rv04-admission.mjs";
 import { readI02, taskI02 } from "./i02-admission.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
@@ -57,19 +58,30 @@ try {
     ).test(task ?? "")
   )
     throw new Error("UNKNOWN_TASK");
-  requireMode(stage, process.env);
+  const i0202Receipt = stage === "I" && task === taskI0202 && options["--admission"]
+    ? JSON.parse(readFileSync(options["--admission"], "utf8")) : null;
+  const rv04 = i0202Receipt?.releaseScope === rv04Scope;
+  if (!rv04) requireMode(stage, process.env);
   const sha = execFileSync("git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
   const dirty = !!execFileSync("git", ["status", "--porcelain"], {
     encoding: "utf8",
   }).trim();
+  if (rv04) {
+    const result = readRV04Admission({
+      admission: options["--admission"], receipt: i0202Receipt, sha, dirty,
+      env: process.env, validateOnly: options["--validate-only"] === true, verifyFrozen,
+    });
+    console.log(JSON.stringify(result));
+    process.exit(0);
+  }
   if (stage !== "F") {
     if (!options["--admission"]) throw new Error("MISSING_ADMISSION");
     validateAdmission(
       stage,
       task,
-      JSON.parse(readFileSync(options["--admission"], "utf8")),
+      i0202Receipt ?? JSON.parse(readFileSync(options["--admission"], "utf8")),
       {
         sha,
         dirty,

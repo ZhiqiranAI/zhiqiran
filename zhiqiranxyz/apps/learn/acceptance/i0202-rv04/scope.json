@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "releaseScope": "L1-I02-02/RV04",
+  "chain": "D02-INITIAL-LEARNER-GUIDE",
+  "database": "learn_i0202_rv04",
+  "inputPrefix": "learn/i02/l1-i02-02/rv04/",
+  "cohorts": ["active-1", "active-2", "alumni"],
+  "versions": ["A", "B"],
+  "assertions": ["L1I0202-PRE", "L1I0202-RV04"],
+  "predecessor": {
+    "candidateSha": "23f1dfda29704bf5a89cd76768cad8b00b356fe0",
+    "receiptSha256": "695fe3bfbc16c947585c543f2225e0607c3b735c764fd40ef03340f40b89bde7",
+    "runnerSha256": "be12f8c20cd76d422b0a0057ff482eb630ade01af0c01b6eca5b4077403e5ef6"
+  }
+}
