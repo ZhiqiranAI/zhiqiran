@@ -1,3 +1,5 @@
+import { constants } from "node:fs";
+import { open } from "node:fs/promises";
 import type { FdeOssConfig } from "@zhiqiran/platform/node-entry";
 import type {
   OssAdapterDependencies,
@@ -9,6 +11,41 @@ export type CredentialSource = {
   id: string;
   getCredential: () => Promise<OssTemporaryCredentials>;
 };
+export function createEcsStsFileSource(
+  mode: "fixture" | "real",
+  file: string | undefined,
+): CredentialSource {
+  if (mode !== "real" || process.env.LEARN_ADAPTER_MODE !== "real")
+    throw new DataError("REAL_CREDENTIALS_DISABLED");
+  if (file !== "/run/learn/oss/credentials.json")
+    throw new DataError("CREDENTIAL_CONFIG_INVALID");
+  return {
+    id: "ecs-sts-file",
+    async getCredential() {
+      try {
+        const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+        try {
+          const stat = await handle.stat();
+          if (!stat.isFile() || (stat.mode & 0o077) !== 0 || stat.uid !== process.getuid?.() || stat.size > 8192)
+            throw new Error();
+          const data = JSON.parse(await handle.readFile("utf8"));
+          const { accessKeyId, accessKeySecret, securityToken, expiresAt } = data;
+          const expiry = Date.parse(expiresAt);
+          if (
+            ![accessKeyId, accessKeySecret, securityToken].every((value) => typeof value === "string" && value.length > 0) ||
+            !Number.isFinite(expiry) || expiry <= Date.now() + 30_000
+          ) throw new Error();
+          return { accessKeyId, accessKeySecret, securityToken };
+        } finally {
+          await handle.close();
+        }
+      } catch {
+        throw new DataError("CREDENTIALS_UNAVAILABLE");
+      }
+    },
+  };
+}
+
 export function createSaeOidcSource(
   input: {
     mode: "fixture" | "real";

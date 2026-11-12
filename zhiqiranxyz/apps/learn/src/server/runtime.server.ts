@@ -182,6 +182,7 @@ export function createRuntime(
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
     return {
       ...(await managementIndex(await database(), principal)),
+      fileReviewsEnabled: config.fileReviewsEnabled !== false,
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
@@ -207,6 +208,8 @@ export function createRuntime(
     return myClasses(await database(), principal, surface);
   }
   async function fileReviewManagement(request: Request, subject: string) {
+    if (config.fileReviewsEnabled === false)
+      throw new AuthError("FILE_REVIEW_DISABLED", 404);
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
     return {
@@ -502,6 +505,8 @@ export function createRuntime(
       const reviewPage = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews\/([a-zA-Z0-9._-]+)\/pages\/([0-9]+)$/,
       );
+      if (reviewPage && config.fileReviewsEnabled === false)
+        return json({ error: "NOT_FOUND" }, 404);
       if (reviewPage && request.method === "GET") {
         const principal = await adapter.session(request);
         if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
@@ -523,6 +528,8 @@ export function createRuntime(
       const reviewPath = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews$/,
       );
+      if (reviewPath && config.fileReviewsEnabled === false)
+        return json({ error: "NOT_FOUND" }, 404);
       if (reviewPath && request.method === "GET")
         return json(await fileReviewManagement(request, reviewPath[1]));
       if (reviewPath && request.method === "POST") {

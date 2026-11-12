@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { CourseAccessBoundary } from "../course-access-boundary";
@@ -32,6 +32,7 @@ export const Route = createFileRoute(
   loader: async ({ params }) => {
     const r = await load({ data: params.subjectId });
     if (!r.data) {
+      if (r.error === "FILE_REVIEW_DISABLED") throw notFound();
       if (r.error === "AUTH_REQUIRED")
         throw redirect({
           href:

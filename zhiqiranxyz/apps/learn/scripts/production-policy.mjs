@@ -13,6 +13,12 @@ export function validateProduction(env) {
     env.NODE_OPTIONS
   )
     throw new Error("PRODUCTION_REQUIRES_REAL_WITHOUT_FIXTURE");
+  if (
+    env.LEARN_OSS_CREDENTIAL_SOURCE === "ecs_sts_file" &&
+    (env.LEARN_DOCUMENT_PREVIEW !== "disabled" ||
+      env.LEARN_OSS_STS_FILE !== "/run/learn/oss/credentials.json")
+  )
+    throw new Error("INVALID_ECS_PRODUCTION_CONFIG");
   for (const key of ["LEARN_ORIGIN", "LEARN_AUTH_ORIGIN"]) {
     const u = url(env[key]);
     if (

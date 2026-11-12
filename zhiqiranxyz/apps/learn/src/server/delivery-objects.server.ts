@@ -7,6 +7,7 @@ import path from "node:path";
 import { DataError } from "./platform/database.server";
 import {
   createPrivateObjectAdapter,
+  createEcsStsFileSource,
   createSaeOidcSource,
 } from "./platform/objects.server";
 export interface DeliveryObjects {
@@ -136,13 +137,18 @@ export function deliveryObjects(
         env.LEARN_OSS_ROOT_PREFIX !== "learn/"
       )
         throw new DataError("OBJECT_STORE_NOT_CONFIGURED");
-      const source = createSaeOidcSource({
-        mode,
-        roleArn: env.LEARN_OSS_ROLE_ARN ?? "",
-        oidcProviderArn: env.LEARN_OSS_OIDC_PROVIDER_ARN ?? "",
-        tokenFile: env.LEARN_OSS_OIDC_TOKEN_FILE ?? "",
-        sessionName: "learn-delivery",
-      });
+      const credentialSource = env.LEARN_OSS_CREDENTIAL_SOURCE ?? "sae_oidc";
+      if (credentialSource !== "ecs_sts_file" && credentialSource !== "sae_oidc")
+        throw new DataError("CREDENTIAL_CONFIG_INVALID");
+      const source = credentialSource === "ecs_sts_file"
+        ? createEcsStsFileSource(mode, env.LEARN_OSS_STS_FILE)
+        : createSaeOidcSource({
+            mode,
+            roleArn: env.LEARN_OSS_ROLE_ARN ?? "",
+            oidcProviderArn: env.LEARN_OSS_OIDC_PROVIDER_ARN ?? "",
+            tokenFile: env.LEARN_OSS_OIDC_TOKEN_FILE ?? "",
+            sessionName: "learn-delivery",
+          });
       return createPrivateObjectAdapter(
         {
           provider: "aliyun_oss",

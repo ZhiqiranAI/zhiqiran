@@ -21,11 +21,16 @@ export type AuthConfig = {
   origin: string;
   authOrigin: string;
   csrfSecret: string;
+  fileReviewsEnabled?: boolean;
 };
 export function readConfig(
   env: Record<string, string | undefined>,
 ): AuthConfig {
   const mode = env.LEARN_ADAPTER_MODE ?? "fixture";
+  const preview = env.LEARN_DOCUMENT_PREVIEW;
+  if (preview !== undefined && preview !== "disabled" && preview !== "enabled")
+    throw new Error("Invalid document preview mode");
+  const fileReviewsEnabled = preview !== "disabled";
   if (mode !== "fixture" && mode !== "real")
     throw new Error("Invalid learn adapter mode");
   if (
@@ -53,6 +58,7 @@ export function readConfig(
       origin: origin.origin,
       authOrigin: "https://fixture-auth.invalid",
       csrfSecret: "fixture-only-csrf-secret-not-for-real",
+      fileReviewsEnabled,
     };
   }
   if (
@@ -78,6 +84,7 @@ export function readConfig(
     origin: origin.origin,
     authOrigin: auth.origin,
     csrfSecret: env.LEARN_CSRF_SECRET,
+    fileReviewsEnabled,
   };
 }
 export function cookie(request: Request, name: string) {

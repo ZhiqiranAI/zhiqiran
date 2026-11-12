@@ -3,7 +3,8 @@ import { deliveryObjects } from "./delivery-objects.server";
 import { createPreviewWorker } from "./preview-worker.server";
 if (
   process.env.LEARN_ADAPTER_MODE !== "real" ||
-  process.env.LEARN_LOCAL_FIXTURE
+  process.env.LEARN_LOCAL_FIXTURE ||
+  process.env.LEARN_DOCUMENT_PREVIEW === "disabled"
 )
   throw new Error("PREVIEW_WORKER_REQUIRES_EXPLICIT_REAL");
 const worker = createPreviewWorker(
