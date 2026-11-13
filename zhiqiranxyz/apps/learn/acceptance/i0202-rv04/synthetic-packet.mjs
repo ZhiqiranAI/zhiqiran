@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { rv07ClosedScope } from "../../scripts/i0202-rv04-admission.mjs";
 
 export const app = fileURLToPath(new URL("../../", import.meta.url));
 export const candidateSha = execFileSync("git", ["rev-parse", "HEAD"], {
@@ -39,7 +40,7 @@ export function syntheticPdf(version) {
   );
 }
 
-export function materialPacket(directory, fault, packetProfile = profile, formalShape) {
+export function materialPacket(directory, fault, packetProfile = profile, formalShape, packetScope = releaseScope) {
   if (formalShape && packetProfile !== "FORMAL") throw Error("TEST_FORMAL_PROFILE");
   function put(file, value) {
     const bytes = Buffer.isBuffer(value)
@@ -48,10 +49,15 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
     writeFileSync(path.join(directory, file), bytes);
     return { file, sha256: sha(bytes) };
   }
-  const scopeDir = path.join(app, "acceptance/i0202-rv04");
+  if (![releaseScope, rv07ClosedScope].includes(packetScope)) throw Error("TEST_DOCUMENT_SCOPE");
+  const rv07 = packetScope === rv07ClosedScope;
+  const scopeDir = path.join(app, rv07 ? "acceptance/i0202-rv07-closed" : "acceptance/i0202-rv04");
+  const scope = JSON.parse(readFileSync(path.join(scopeDir, "scope.json")));
+  const database = fault === "sibling-db" ? "learn_i0202_rv04" : scope.database;
+  const objectRoot = scope.inputPrefix + "synthetic-run/";
   let ossRoleBindings = put("oss-role-bindings.json", { fixture: true });
   const resources = {
-    database: "learn_i0202_rv04",
+    database,
     rdsHost: "rds.synthetic.invalid",
     rdsTls: "verify-full",
     bucket: "rv04-synthetic-bucket",
@@ -60,9 +66,9 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
       packetProfile === profile ? "rv04-synthetic" : "d02-formal-contract",
     offeringId: "rv04-offline",
     dbLogins: {
-      owner: "learn_i0202_rv04_owner",
-      web: "learn_i0202_rv04_web",
-      zipWorker: "learn_i0202_rv04_zip_worker",
+      owner: database + "_owner",
+      web: database + "_web",
+      zipWorker: database + "_zip_worker",
     },
     ossRoleBindingsSha256: ossRoleBindings.sha256,
     cohorts: ["active-1", "active-2", "alumni"].map((slot, i) => ({
@@ -70,7 +76,7 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
       classId: "rv04-" + ["a", "b", "c"][i],
     })),
     pdfKeys: ["a", "b"].map(
-      (v) => "learn/i02/l1-i02-02/rv04/synthetic-run/guide-" + v + ".pdf",
+      (v) => objectRoot + "guide-" + v + ".pdf",
     ),
     packageJobs: [],
   };
@@ -89,7 +95,7 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
     }
   if (fault === "job")
     resources.packageJobs[0].key = resources.packageJobs[1].key;
-  const context = { releaseScope, candidateSha, profile: packetProfile };
+  const context = { releaseScope: packetScope, candidateSha, profile: packetProfile };
   function syntheticSignoffs(use, version) {
     const useDigest = sha(JSON.stringify(use));
     return Object.fromEntries(
@@ -168,7 +174,7 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
     runtimeFields = {
       actors, origin: "https://learn.example.test", authOrigin: "https://auth.example.test",
       ossRegion: "oss-cn-shanghai", ossEndpoint: "https://oss-cn-shanghai.aliyuncs.com",
-      resourceMarker: `L1-I02-02/RV04:${resources.runId}:${candidateSha}`,
+      resourceMarker: `${packetScope}:${resources.runId}:${candidateSha}`,
       historicalPageSha256: sha("test placeholder"), allowScratchFormalPublications: true,
     };
     const bytes = syntheticPdf(fault === "teacher-duplicates-a" ? "A" : "teacher probe");
@@ -181,7 +187,7 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
       fileSha256: pdf.sha256, sourceSha256: source.sha256, teacherId: actors.teacher,
       validFrom: at(-60), validUntil: at(120), actions: ["original_file"],
     };
-    const key = "learn/i02/l1-i02-02/rv04/synthetic-run/teacher-probe.pdf";
+    const key = objectRoot + "teacher-probe.pdf";
     resources.teacherProbe = { key, pdf, source, license: put("teacher.license.json", {
       ...use, signoffs: syntheticSignoffs(use, "teacher"),
     }) };
@@ -237,7 +243,7 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
       : "SYNTHETIC_PREFLIGHT";
   const preflight = put("preflight.json", {
     result: preflightResult,
-    releaseScope,
+    releaseScope: packetScope,
     candidateSha,
     environmentDigest,
     approvalSha256: approval.sha256,
@@ -285,7 +291,8 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
     id: "L1-G-F",
     stage: "F",
     result: "PASS",
-    scope: releaseScope,
+    scope: fault === "sibling-gate" ? (rv07 ? releaseScope : rv07ClosedScope) : packetScope,
+    ...(rv07 && formalShape ? { canAdmitFormalRV07Closed: true } : {}),
     admission: "READY",
     sha: candidateSha,
     synthetic: !formalShape,
@@ -313,7 +320,7 @@ export function materialPacket(directory, fault, packetProfile = profile, formal
   const i01 = put("i01.json", {
     id: "L1-I01",
     result: "DONE",
-    releaseScope,
+    releaseScope: packetScope,
     profile: packetProfile,
     sha: candidateSha,
     environmentDigest,
@@ -357,7 +364,11 @@ if (
   process.argv[1] &&
   path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  if (process.argv.length !== 3)
-    throw Error("Usage: synthetic-packet.mjs <existing-output-directory>");
-  console.log(materialPacket(path.resolve(process.argv[2])));
+  const flag = process.argv[3];
+  if (!process.argv[2] || process.argv.length > 4 || (flag && flag !== "--rv07-closed"))
+    throw Error("Usage: synthetic-packet.mjs <existing-output-directory> [--rv07-closed]");
+  console.log(materialPacket(
+    path.resolve(process.argv[2]), undefined, profile, undefined,
+    flag ? rv07ClosedScope : releaseScope,
+  ));
 }

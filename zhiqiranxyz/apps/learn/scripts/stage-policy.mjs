@@ -779,9 +779,13 @@ export function selectSuite(stage, task, registry = suites) {
 }
 export function selectRV04Suite(scope) {
   const file = "tests/integration/l1-i02-02-rv04.test.ts";
-  const assertions = ["L1I0202-PRE", "L1I0202-RV04"];
+  const assertion = {
+    "L1-I02-02/RV04": "L1I0202-RV04",
+    "L1-I02-02/RV07-CLOSED": "L1I0202-RV07-CLOSED",
+  }[scope.releaseScope];
+  const assertions = ["L1I0202-PRE", assertion];
   const timeoutMs = scope.formalRunner?.timeoutMs;
-  if (scope.releaseScope !== "L1-I02-02/RV04" ||
+  if (!assertion ||
       scope.formalRunner?.testFile !== file ||
       JSON.stringify(scope.assertions) !== JSON.stringify(assertions) ||
       !Number.isInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 300_000)

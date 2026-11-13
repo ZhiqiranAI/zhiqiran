@@ -7,6 +7,10 @@ import { readRV04Admission } from "../../scripts/i0202-rv04-admission.mjs";
 import { realRV04 } from "../rv04/real";
 import { rv04Scenario, sha } from "../rv04/scenario";
 
+const slice = process.env.LEARN_DOCUMENT_SLICE ?? "L1-I02-02/RV04";
+const closedPreview = slice === "L1-I02-02/RV07-CLOSED";
+const assertion = closedPreview ? "L1I0202-RV07-CLOSED" : "L1I0202-RV04";
+
 describe.sequential("RV04 independent real runner", () => {
   let real: Awaited<ReturnType<typeof realRV04>> | undefined;
   let scenario: Awaited<ReturnType<typeof rv04Scenario>>;
@@ -33,6 +37,7 @@ describe.sequential("RV04 independent real runner", () => {
       admission, receipt: JSON.parse(bytes.toString()), sha: git("rev-parse", "HEAD"),
       dirty: !!git("status", "--porcelain"), env, validateOnly: false, verifyFrozen,
     });
+    assert.equal(packet.releaseScope, slice);
     record = (event, value) => appendFileSync(events, JSON.stringify({
       event, at: new Date().toISOString(), candidateSha: packet.candidateSha,
       admissionSha256, runId: packet.resources.runId, ...value,
@@ -44,9 +49,9 @@ describe.sequential("RV04 independent real runner", () => {
     record("phase", { id: "L1I0202-PRE", result: "PASS" });
   }, 120_000);
 
-  it("L1I0202-RV04 enforces teacher, pending original, historical preview and replacement access", async () => {
+  it(assertion + " enforces teacher, pending original, historical preview and replacement access", async () => {
     assert(scenario && record, "RV04_PRE_REQUIRED");
-    await scenario.run();
-    record("phase", { id: "L1I0202-RV04", result: "PASS" });
+    await scenario.run(closedPreview);
+    record("phase", { id: assertion, result: "PASS" });
   }, 240_000);
 });

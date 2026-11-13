@@ -5,7 +5,7 @@ import { rootCertificates } from "node:tls";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { readRV04Admission } from "../scripts/i0202-rv04-admission.mjs";
+import { readRV04Admission, rv07ClosedScope } from "../scripts/i0202-rv04-admission.mjs";
 import {
   app,
   candidateSha,
@@ -22,11 +22,12 @@ function execute(
     localRun = false,
     mode = "fixture",
     packetProfile = profile,
+    packetScope = releaseScope,
   } = {},
 ) {
   const directory = mkdtempSync(path.join(tmpdir(), "rv04-admission-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
-  const admission = materialPacket(directory, fault, packetProfile);
+  const admission = materialPacket(directory, fault, packetProfile, undefined, packetScope);
   const args = [
     "--import=./scripts/fixture-guard.mjs",
     "scripts/verify.mjs",
@@ -144,10 +145,10 @@ test("formal profile rejects a synthetic same-SHA gate with formal scope", (t) =
 
 // Exercise the FORMAL packet contract without starting the runner. Only the
 // freeze check is injected. The actual CLI still rejects this fake F bundle.
-function formalContract(t, fault) {
+function formalContract(t, fault, packetScope = releaseScope) {
   const dir = mkdtempSync(path.join(tmpdir(), "rv04-formal-contract-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const admission = materialPacket(dir, fault, "FORMAL", { ca: rootCertificates[0] });
+  const admission = materialPacket(dir, fault, "FORMAL", { ca: rootCertificates[0] }, packetScope);
   const receipt = JSON.parse(readFileSync(admission));
   return { admission, receipt, sha: candidateSha, dirty: false,
     env: { LEARN_ADAPTER_MODE: "real" }, validateOnly: false,
@@ -175,5 +176,25 @@ for (const [fault, code] of [
 ]) {
   test("offline FORMAL shape rejects " + fault, (t) => {
     assert.throws(() => readRV04Admission(formalContract(t, fault)), { message: code });
+  });
+}
+
+test("RV07-CLOSED validates separately on the same SHA", (t) => {
+  const result = execute(t, undefined, { packetScope: rv07ClosedScope });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).releaseScope, rv07ClosedScope);
+  assert.equal(JSON.parse(result.stdout).formalResult, "NOT_RUN");
+  const packet = readRV04Admission(formalContract(t, undefined, rv07ClosedScope));
+  assert.equal(packet.releaseScope, rv07ClosedScope);
+  assert.equal(packet.resources.database, "learn_i0202_rv07_closed");
+  assert.equal(packet.allKeys.length, 9);
+});
+
+for (const fault of ["sibling-gate", "local-same-sha", "sibling-db"]) {
+  test("RV07-CLOSED rejects " + fault, (t) => {
+    assert.throws(
+      () => readRV04Admission(formalContract(t, fault, rv07ClosedScope)),
+      { message: fault === "sibling-db" ? "RV04_RESOURCES" : "RV04_F_GATE" },
+    );
   });
 }

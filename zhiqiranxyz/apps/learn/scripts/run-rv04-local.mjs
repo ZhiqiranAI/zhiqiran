@@ -60,6 +60,7 @@ export function runRV04Local({
           RV04_LOCAL_ADMISSION: admission,
           RV04_LOCAL_ADMISSION_SHA256: admissionSha256,
           RV04_EVIDENCE_PATH: eventFile,
+          LEARN_DOCUMENT_SLICE: bindings.releaseScope,
         },
         timeout: Math.min(remaining, 60_000),
         encoding: "utf8",
@@ -91,7 +92,8 @@ export function runRV04Local({
         digest(readFileSync(path.join(output, name))),
       ]),
     );
-    receipt.result = "PASS_RV04_LOCAL_SYNTHETIC";
+    receipt.result = bindings.releaseScope.endsWith("RV07-CLOSED")
+      ? "PASS_RV07_CLOSED_LOCAL_SYNTHETIC" : "PASS_RV04_LOCAL_SYNTHETIC";
     save();
     return receipt;
   } catch (error) {

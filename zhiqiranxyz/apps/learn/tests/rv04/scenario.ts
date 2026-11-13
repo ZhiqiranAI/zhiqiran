@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CourseManager } from "../../src/course-manager";
 import { createHash, randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
@@ -367,7 +370,7 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
       historicalPageSha256: sha(historicalPage), filePreviewDisabled: true });
   }
 
-  async function run() {
+  async function run(closedPreview = false) {
     assert.equal(principal.size, actorSlots.length, "RV04_PRE_REQUIRED");
     await owner.transaction(async c => {
       for (const slot of actorSlots) await c.query("INSERT INTO learn_accounts(user_id) VALUES($1)", [p.actors[slot]]);
@@ -453,6 +456,18 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
     const currentHistory = await seedHistory(bt);
     await historyReadback(currentHistory, true);
     const counts = await previewCounts();
+    if (closedPreview) {
+      const view = await runtime.courseManagement(request("editor", "/manage/courses"));
+      assert(view.subjects.some(row => row.id === subject), "RV07_MANAGEMENT_COURSE_MISSING");
+      const render = (filePreviewDisabled: boolean) => renderToStaticMarkup(
+        createElement(CourseManager, { data: { ...view, filePreviewDisabled } }),
+      );
+      const href = `href="/manage/courses/${subject}/file-reviews"`;
+      assert(render(false).includes(href), "RV07_UI_CONTROL_MISSING");
+      assert.equal(view.filePreviewDisabled, true);
+      assert(!render(view.filePreviewDisabled).includes(href), "RV07_UI_PREVIEW_VISIBLE");
+      p.record("preview-ui", { coursePresent: true, enabledControlHasLink: true, disabledHasLink: false });
+    }
     for (const id of [oldHistory, currentHistory]) {
       for (const actor of ["reviewer", "active-1", "anonymous"] as const)
         await hit(actor, "historical-preview", reviewRoute + "/" + id + "/pages/1", 404);
@@ -494,18 +509,25 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
     for (const i of [0, 1]) await open(i);
     await assertAlumni();
     await teacherDenied(nextTeacher, "B");
+    const deliveredZips: string[] = [];
     for (const [i, ctx] of contexts.entries()) {
       const actor = learner(i), url = file(next, "learner", ctx);
       assert.equal(sha(await hit(actor, "approved-B", url, 200)), b.fileSha256);
       await hit(actor, "approved-B", url, 200, "HEAD");
       assert.deepEqual(await hit(actor, "approved-B", url, 206, "GET", "bytes=0-7"), b.pdf.subarray(0, 8));
-      await positiveZip(i, next, "B", nextTeacher);
+      deliveredZips.push((await positiveZip(i, next, "B", nextTeacher)).link);
       await denyFile(actor, "stale-A-original", file(at, "learner", ctx));
       await denyFile(actor, "stale-A-zip", oldZips[i].link);
     }
     await hit("active-2", "cross-cohort", file(next, "learner", contexts[0]), 403);
     await sql("UPDATE learn_classes SET alumni_access_enabled=false WHERE id=$1", [contexts[2].classId]);
     await hit("alumni", "alumni-revoked", file(next, "learner", contexts[2]), 403);
+    if (closedPreview) {
+      await denyFile("alumni", "revoked-alumni-zip", deliveredZips[2]);
+      await p.anonymousReadDenied(a.key);
+      await p.anonymousReadDenied(teacher.key);
+      await p.anonymousReadDenied(packageJobs[0].key);
+    }
     assert.equal(await pkgCount(), 6);
   }
   return { pre, run };

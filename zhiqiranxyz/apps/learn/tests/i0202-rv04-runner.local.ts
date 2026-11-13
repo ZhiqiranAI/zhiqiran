@@ -13,6 +13,10 @@ import type { SqlConnection } from "../src/server/platform/database.server";
 import { fixture } from "./platform-fixture";
 import { actorSlots, rv04Scenario, sha } from "./rv04/scenario";
 
+const slice = process.env.LEARN_DOCUMENT_SLICE ?? "L1-I02-02/RV04";
+const closedPreview = slice === "L1-I02-02/RV07-CLOSED";
+const assertion = closedPreview ? "L1I0202-RV07-CLOSED" : "L1I0202-RV04";
+
 describe.sequential("RV04 shared scenario with local adapters", () => {
   let db: Awaited<ReturnType<typeof fixture>> | undefined;
   let scratch: string | undefined;
@@ -41,6 +45,7 @@ describe.sequential("RV04 shared scenario with local adapters", () => {
       dirty: !!git("status", "--porcelain"), env, validateOnly: false, localRun: true,
       verifyFrozen() { throw Error("RV04_LOCAL_GATE_ONLY"); },
     });
+    assert.equal(packet.releaseScope, slice);
     record = (event, data) => appendFileSync(output, JSON.stringify({
       event, candidateSha: packet.candidateSha, admissionSha256,
       runId: packet.resources.runId, ...data,
@@ -48,7 +53,7 @@ describe.sequential("RV04 shared scenario with local adapters", () => {
     const pdf = syntheticPdf("teacher probe"), source = "Synthetic canonical source for teacher only";
     const teacher: RV04Input = {
       version: "teacher", pdf, source, fileSha256: sha(pdf), sourceSha256: sha(source),
-      key: "learn/i02/l1-i02-02/rv04/" + packet.resources.runId + "/teacher-probe.pdf",
+      key: packet.scope.inputPrefix + packet.resources.runId + "/teacher-probe.pdf",
       permitSha256: sha("LOCAL_SYNTHETIC_ONLY teacher probe"),
     };
     scratch = await mkdtemp(path.join(tmpdir(), "learn-rv04-offline-"));
@@ -78,14 +83,14 @@ describe.sequential("RV04 shared scenario with local adapters", () => {
         assert(["web", "intake"].includes(role));
         await assert.rejects(() => mapped.headObject(key), { code: "ENOENT" });
       },
-      async anonymousReadDenied() { record!("oss-anonymous", { slot: "B", result: "NOT_RUN_FIXTURE" }); },
+      async anonymousReadDenied() { record!("oss-anonymous", { result: "NOT_RUN_FIXTURE" }); },
     });
     await scenario.pre();
     record("phase", { id: "L1I0202-PRE", result: "PASS", realPreflight: "NOT_RUN" });
   }, 30000);
-  it("L1I0202-RV04 validates isolation, pending denial, history and six authorized ZIPs", async () => {
+  it(assertion + " validates isolation, pending denial, history and six authorized ZIPs", async () => {
     assert(scenario && record);
-    await scenario.run();
-    record("phase", { id: "L1I0202-RV04", result: "PASS", formalResult: "NOT_RUN" });
+    await scenario.run(closedPreview);
+    record("phase", { id: assertion, result: "PASS", formalResult: "NOT_RUN" });
   }, 30000);
 });

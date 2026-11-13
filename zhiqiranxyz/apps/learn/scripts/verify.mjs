@@ -20,7 +20,7 @@ import { validateProduction } from "./production-policy.mjs";
 import { captureEvidence, freeze, verifyFrozen } from "./l1-closure.mjs";
 import { readI01, checkI01Assertions } from "./i01-admission.mjs";
 import { readI0202, taskI0202, assertionsI0202, checkI0202Window } from "./i0202-admission.mjs";
-import { readRV04Admission, rv04Scope } from "./i0202-rv04-admission.mjs";
+import { readRV04Admission, rv04Scope, rv07ClosedScope } from "./i0202-rv04-admission.mjs";
 import { runRV04Formal } from "./run-rv04-formal.mjs";
 import { runRV04Local } from "./run-rv04-local.mjs";
 import { readI02, taskI02 } from "./i02-admission.mjs";
@@ -63,23 +63,24 @@ try {
   const i0202AdmissionBytes = stage === "I" && task === taskI0202 && options["--admission"]
     ? readFileSync(options["--admission"]) : null;
   const i0202Receipt = i0202AdmissionBytes ? JSON.parse(i0202AdmissionBytes) : null;
-  const rv04 = i0202Receipt?.releaseScope === rv04Scope;
+  const documentSlice = [rv04Scope, rv07ClosedScope].includes(i0202Receipt?.releaseScope);
   const localRun = options["--local-run"] === true;
-  if (localRun && (!rv04 || options["--validate-only"])) throw Error("RV04_LOCAL_RUN_SELECTOR");
-  if (!rv04) requireMode(stage, process.env);
+  if (localRun && (!documentSlice || options["--validate-only"])) throw Error("RV04_LOCAL_RUN_SELECTOR");
+  if (!documentSlice) requireMode(stage, process.env);
   const sha = execFileSync("git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
   const dirty = !!execFileSync("git", ["status", "--porcelain"], {
     encoding: "utf8",
   }).trim();
-  if (rv04) {
+  if (documentSlice) {
     const result = readRV04Admission({
       admission: options["--admission"], receipt: i0202Receipt, sha, dirty,
       env: process.env, validateOnly: options["--validate-only"] === true, localRun, verifyFrozen,
     });
+    const artifactLabel = result.releaseScope.replace("/", "-");
     if (localRun) {
-      output = path.join(app, ".artifacts/verify/L1-I02-02-RV04-LOCAL",
+      output = path.join(app, ".artifacts/verify/" + artifactLabel + "-LOCAL",
         new Date().toISOString().replaceAll(":", "-") + "-" + randomUUID());
       const receipt = runRV04Local({ app, output, admission: path.resolve(options["--admission"]),
         admissionSha256: digest(i0202AdmissionBytes), bindings: result });
@@ -87,7 +88,7 @@ try {
     } else if (options["--validate-only"]) {
       console.log(JSON.stringify(result));
     } else {
-      output = path.join(app, ".artifacts/verify/L1-I02-02-RV04",
+      output = path.join(app, ".artifacts/verify/" + artifactLabel,
         new Date().toISOString().replaceAll(":", "-") + "-" + randomUUID());
       const receipt = runRV04Formal({ app, output,
         admission: path.resolve(options["--admission"]),

@@ -5,7 +5,11 @@ import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
 export const rv04Scope = "L1-I02-02/RV04";
-const packet = new URL("../acceptance/i0202-rv04/", import.meta.url);
+export const rv07ClosedScope = "L1-I02-02/RV07-CLOSED";
+const packetPaths = {
+  [rv04Scope]: "../acceptance/i0202-rv04/",
+  [rv07ClosedScope]: "../acceptance/i0202-rv07-closed/",
+};
 const sha = (input) => createHash("sha256").update(input).digest("hex");
 const hash = (value) =>
   typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
@@ -104,7 +108,8 @@ function checkResources(resources, scope, synthetic) {
   ];
   require(roles.every(
     (role) =>
-      typeof role === "string" && /^learn_i0202_rv04_[a-z0-9_]+$/.test(role),
+      typeof role === "string" && role.startsWith(scope.database + "_") &&
+      /^[a-z0-9_]{1,63}$/.test(role),
   ) &&
     new Set(roles).size === roles.length &&
     hash(resources.ossRoleBindingsSha256), "RESOURCES");
@@ -169,7 +174,7 @@ function checkSignoffs(grant, reader, window) {
 
 function checkMaterials(materials, reader, scope, binding, window) {
   const { candidateSha, profile, resources } = binding;
-  require(materials?.releaseScope === rv04Scope &&
+  require(materials?.releaseScope === scope.releaseScope &&
     materials.chain === scope.chain &&
     materials.candidateSha === candidateSha &&
     materials.profile === profile &&
@@ -194,7 +199,7 @@ function checkMaterials(materials, reader, scope, binding, window) {
     const grant = reader.json(version.license, "LICENSE");
     require(grant?.status === "SIGNED" &&
       grant.profile === profile &&
-      grant.releaseScope === rv04Scope &&
+      grant.releaseScope === scope.releaseScope &&
       grant.candidateSha === candidateSha &&
       grant.version === version.version &&
       grant.channel === materials.channel &&
@@ -228,7 +233,7 @@ function checkMaterials(materials, reader, scope, binding, window) {
   return inputs;
 }
 
-function checkGate(receipt, reader, shaValue, synthetic, verifyFrozen) {
+function checkGate(receipt, reader, shaValue, synthetic, verifyFrozen, releaseScope) {
   const ref = receipt.receipts?.["L1-G-F"];
   const gate = reader.json(
     { file: ref?.evidence, sha256: ref?.evidenceDigest },
@@ -239,10 +244,11 @@ function checkGate(receipt, reader, shaValue, synthetic, verifyFrozen) {
     gate.id === "L1-G-F" &&
     gate.result === "PASS" &&
     gate.stage === "F" &&
-    gate.scope === rv04Scope &&
+    gate.scope === releaseScope &&
     gate.admission === "READY" &&
     gate.sha === shaValue &&
-    gate.canAdmitFormalRV04 !== false &&
+    (releaseScope === rv04Scope ? gate.canAdmitFormalRV04 !== false :
+      (synthetic || gate.canAdmitFormalRV07Closed === true)) &&
     Boolean(gate.synthetic) === synthetic &&
     name(gate.reviewer) &&
     Number.isFinite(timestamp(gate.reviewedAt)), "F_GATE");
@@ -292,7 +298,7 @@ function checkFormal(reader, manifest, config, window, inputs, scope, keys) {
   require(httpsOrigin(config.origin) && httpsOrigin(config.authOrigin) &&
     typeof region === "string" && /^oss-[a-z0-9]+(?:-[a-z0-9]+)+$/.test(region) &&
     [`https://${region}.aliyuncs.com`, `https://${region}-internal.aliyuncs.com`].includes(config.ossEndpoint) &&
-    config.resourceMarker === `L1-I02-02/RV04:${resources.runId}:${manifest.candidateSha}` &&
+    config.resourceMarker === `${scope.releaseScope}:${resources.runId}:${manifest.candidateSha}` &&
     config.allowScratchFormalPublications === true &&
     hash(config.historicalPageSha256), "FORMAL_RUNTIME");
   require(config.actors && Object.keys(config.actors).length === formalActors.length &&
@@ -310,7 +316,7 @@ function checkFormal(reader, manifest, config, window, inputs, scope, keys) {
     inputs.every(input => input.fileSha256 !== probe.pdf.sha256), "TEACHER_FILE");
   const grant = reader.json(probe.license, "TEACHER_LICENSE");
   require(grant?.status === "SIGNED" && grant.profile === "FORMAL" &&
-    grant.releaseScope === rv04Scope && grant.candidateSha === manifest.candidateSha &&
+    grant.releaseScope === scope.releaseScope && grant.candidateSha === manifest.candidateSha &&
     grant.channel === "NON_PRODUCTION_RV04" && grant.version === "teacher" &&
     grant.courseId === resources.courseId && grant.offeringId === resources.offeringId &&
     grant.audience === "teacher" && grant.phase === "initial" &&
@@ -359,9 +365,11 @@ export function readRV04Admission({
   require(receipt?.version === 1 &&
     receipt.task === "L1-I02-02" &&
     receipt.stage === "I" &&
-    receipt.releaseScope === rv04Scope &&
+    Object.hasOwn(packetPaths, receipt.releaseScope) &&
     receipt.candidateSha === candidateSha &&
     !dirty, "CANDIDATE");
+  const releaseScope = receipt.releaseScope;
+  const packet = new URL(packetPaths[releaseScope], import.meta.url);
   const profile = receipt.profile;
   const synthetic = profile === "SYNTHETIC_OFFLINE";
   require(synthetic
@@ -376,9 +384,9 @@ export function readRV04Admission({
   const planFile = new URL("plan.json", packet);
   const plan = readJson(planFile, "PLAN");
   require(scope.version === 1 &&
-    scope.releaseScope === rv04Scope &&
+    scope.releaseScope === releaseScope &&
     plan.version === 1 &&
-    plan.releaseScope === rv04Scope &&
+    plan.releaseScope === releaseScope &&
     hash(plan.files?.["scope.json"]), "PLAN");
   for (const [file, digest] of Object.entries(plan.files))
     require(sha(readFileSync(new URL(file, packet))) === digest, "PLAN_FILE");
@@ -389,7 +397,7 @@ export function readRV04Admission({
   );
   require(manifest?.version === 1 &&
     manifest.candidateSha === candidateSha &&
-    manifest.releaseScope === rv04Scope &&
+    manifest.releaseScope === releaseScope &&
     manifest.profile === profile &&
     manifest.planSha256 === sha(readFileSync(planFile)) &&
     manifest.scopeSha256 ===
@@ -404,7 +412,7 @@ export function readRV04Admission({
   const config = reader.json(manifest.runtimeConfig, "RUNTIME_CONFIG");
   require(config?.candidateSha === candidateSha &&
     config.profile === profile &&
-    config.releaseScope === rv04Scope &&
+    config.releaseScope === releaseScope &&
     config.previewDisabled === true, "RUNTIME_CONFIG");
   const environmentDigest = sha(
     JSON.stringify({
@@ -422,7 +430,7 @@ export function readRV04Admission({
     { candidateSha, profile, resources },
     window,
   );
-  checkGate(receipt, reader, candidateSha, synthetic, verifyFrozen);
+  checkGate(receipt, reader, candidateSha, synthetic, verifyFrozen, releaseScope);
   const formal = synthetic ? null : checkFormal(
     reader, manifest, config, window, inputs, scope, keys,
   );
@@ -434,7 +442,7 @@ export function readRV04Admission({
     approval,
     {
       result: "APPROVED",
-      releaseScope: rv04Scope,
+      releaseScope,
       candidateSha,
       profile,
       ...window.fields,
@@ -454,7 +462,7 @@ export function readRV04Admission({
       result: synthetic
         ? "SYNTHETIC_PREFLIGHT"
         : "PASS_APPROVED_SCOPE_READONLY",
-      releaseScope: rv04Scope,
+      releaseScope,
       candidateSha,
       environmentDigest,
       approvalSha256: manifest.approval.sha256,
@@ -500,7 +508,7 @@ export function readRV04Admission({
     {
       id: "L1-I01",
       result: "DONE",
-      releaseScope: rv04Scope,
+      releaseScope,
       profile,
       sha: candidateSha,
       environmentDigest,
@@ -523,7 +531,7 @@ export function readRV04Admission({
     result: "ADMISSION_VALIDATED_NOT_RUN",
     task: receipt.task,
     stage: "I",
-    releaseScope: rv04Scope,
+    releaseScope,
     candidateSha,
     profile,
     formalResult: "NOT_RUN",

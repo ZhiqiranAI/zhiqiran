@@ -175,14 +175,14 @@ export async function realRV04(
       },
       async anonymousReadDenied(key) {
         inWindow();
-        assert(pdfKeys.includes(key), "RV04_OBJECT_SCOPE");
+        assert(packet.allKeys.includes(key), "RV04_OBJECT_SCOPE");
         const target = new URL(packet.config.ossEndpoint);
         target.hostname = r.bucket + "." + target.hostname;
         target.pathname = "/" + key;
         const response = await fetch(target, { method: "GET", redirect: "error", signal: AbortSignal.timeout(8000) });
         await response.body?.cancel();
         assert.equal(response.status, 403, "RV04_PUBLIC_OBJECT");
-        record("oss-anonymous", { slot: "B", status: response.status });
+        record("oss-anonymous", { slot: pdfKeys.includes(key) ? "pdf-" + pdfKeys.indexOf(key) : "zip-" + zipKeys.indexOf(key), status: response.status });
       },
     };
     async function preflight() {

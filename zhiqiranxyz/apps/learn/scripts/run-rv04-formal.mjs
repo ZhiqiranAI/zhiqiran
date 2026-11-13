@@ -17,7 +17,7 @@ export function runRV04Formal({ app, output, admission, admissionSha256, binding
   mkdirSync(output, { recursive: true, mode: 0o700 });
   const receipt = {
     version: 1, verificationId: randomUUID(), task: "L1-I02-02", stage: "I",
-    releaseScope: "L1-I02-02/RV04", profile: "FORMAL", adapterMode: "real",
+    releaseScope: bindings.releaseScope, profile: "FORMAL", adapterMode: "real",
     candidateSha: bindings.candidateSha, admissionSha256, runId: bindings.resources.runId,
     result: "FAIL_I_SLICE", cleanup: "EXTERNAL_READBACK_REQUIRED",
     assertions: suite.assertions, testCount: 0,
@@ -33,6 +33,7 @@ export function runRV04Formal({ app, output, admission, admissionSha256, binding
           LEARN_ADAPTER_MODE: "real", LEARN_VERIFICATION_ID: receipt.verificationId,
           LEARN_RV04_SECRETS: secretFile, LEARN_RV04_ADMISSION: admission,
           LEARN_RV04_ADMISSION_SHA256: admissionSha256, RV04_EVIDENCE_PATH: eventsFile,
+          LEARN_DOCUMENT_SLICE: bindings.releaseScope,
         },
       });
     if (child.error || child.status !== 0)
