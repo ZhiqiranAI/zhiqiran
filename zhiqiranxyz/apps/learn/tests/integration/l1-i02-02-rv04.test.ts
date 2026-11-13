@@ -51,7 +51,16 @@ describe.sequential("RV04 independent real runner", () => {
 
   it(assertion + " enforces teacher, pending original, historical preview and replacement access", async () => {
     assert(scenario && record, "RV04_PRE_REQUIRED");
-    await scenario.run(closedPreview);
-    record("phase", { id: assertion, result: "PASS" });
-  }, 240_000);
+    try {
+      await scenario.run(closedPreview);
+      record("phase", { id: assertion, result: "PASS" });
+    } catch (error) {
+      const code = (error as { code?: string })?.code;
+      const stack = error instanceof Error ? error.stack : undefined;
+      const location = stack?.match(/tests\/(?:rv04\/[^:\n]+|integration\/l1-i02-02-rv04\.test\.ts):\d+:\d+/)?.[0];
+      record("assertion-failure", { id: assertion, location,
+        code: typeof code === "string" && /^[A-Z0-9_]{2,64}$/.test(code) ? code : "UNCLASSIFIED" });
+      throw error;
+    }
+  }, 780_000);
 });

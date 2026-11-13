@@ -104,13 +104,21 @@ export async function realRV04(
           inWindow();
           const sql = platformSqlConnection(tx as PlatformPgTransaction);
           if (readOnly) await sql.query("SET TRANSACTION READ ONLY");
-          await sql.query("SELECT set_config('statement_timeout',$1,true),set_config('lock_timeout','4000',true)",
-            [String(Math.max(1, Math.min(10000, stop - Date.now())))]);
+          const statementTimeout = Math.max(1, Math.min(10000, stop - Date.now()));
+          await sql.query("SET LOCAL statement_timeout = " + statementTimeout);
+          await sql.query("SET LOCAL lock_timeout = 4000");
           const effective = roles[role];
           if (effective && switchRole) await sql.query("SET LOCAL ROLE " + effective);
-          const result = await work(sql);
-          inWindow();
-          return result;
+          try {
+            const result = await work(sql);
+            inWindow();
+            return result;
+          } catch (error) {
+            const code = (error as { code?: string })?.code;
+            record("rds-operation-failure", { slot: role,
+              code: typeof code === "string" && /^[A-Z0-9_]{2,64}$/.test(code) ? code : "UNCLASSIFIED" });
+            throw error;
+          }
         }) as ReturnType<typeof work>;
       },
     });
