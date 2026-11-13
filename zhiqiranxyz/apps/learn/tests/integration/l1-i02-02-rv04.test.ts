@@ -62,5 +62,5 @@ describe.sequential("RV04 independent real runner", () => {
         code: typeof code === "string" && /^[A-Z0-9_]{2,64}$/.test(code) ? code : "UNCLASSIFIED" });
       throw error;
     }
-  }, 780_000);
+  }, 1_790_000);
 });

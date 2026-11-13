@@ -90,23 +90,19 @@ export async function realRV04(
     const archive = createFileSecurityArchive(path.join(scratch, "checkpoint"));
     for (const role of loginSlots) pools.set(role, postgres({
       host: r.rdsHost, port: 5432, database: r.database, username: r.dbLogins[role],
-      password: secrets.passwords[role], max: 1, prepare: false, connect_timeout: 12,
+      password: secrets.passwords[role], max: 1, prepare: true, connect_timeout: 12,
       ssl: { ca: packet.ca, rejectUnauthorized: true,
         checkServerIdentity: (_host: string, cert: Parameters<typeof checkServerIdentity>[1]) =>
           checkServerIdentity(r.rdsHost, cert) },
-      connection: { application_name: "learn-rv04", idle_in_transaction_session_timeout: 12000 },
+      connection: { application_name: "learn-rv04", idle_in_transaction_session_timeout: 12000, statement_timeout: 10000, lock_timeout: 4000 },
     }));
     const driver = (role: Login, readOnly = false, switchRole = true): TransactionDriver => ({
       ...(role === "owner" ? {} : { securityArchive: archive }),
       transaction(work) {
         inWindow();
-        return pools.get(role)!.begin(async tx => {
+        return pools.get(role)!.begin(readOnly ? "READ ONLY" : "", async tx => {
           inWindow();
           const sql = platformSqlConnection(tx as PlatformPgTransaction);
-          if (readOnly) await sql.query("SET TRANSACTION READ ONLY");
-          const statementTimeout = Math.max(1, Math.min(10000, stop - Date.now()));
-          await sql.query("SET LOCAL statement_timeout = " + statementTimeout);
-          await sql.query("SET LOCAL lock_timeout = 4000");
           const effective = roles[role];
           if (effective && switchRole) await sql.query("SET LOCAL ROLE " + effective);
           try {

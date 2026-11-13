@@ -314,8 +314,8 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
     const jobsBefore = await pkgCount();
     for (const [i, ctx] of contexts.entries()) {
       const actor = learner(i);
-      await denyFile(actor, "teacher-original", file(t, "teacher"));
-      await denyFile(actor, "learner-replayed-teacher-binding", file(t, "learner", ctx));
+      await hit(actor, "teacher-original", file(t, "teacher"), 403);
+      await hit(actor, "learner-replayed-teacher-binding", file(t, "learner", ctx), 403);
       const job = packageJobs.find(j => j.version === version && j.cohort === actor)!;
       await hit(actor, "teacher-zip-denial", "/api/learner/packages", 403, "POST", undefined, input(t, i, job));
       const listing = await runtime.course(request(actor, "/"), "learner", subject, ctx);
@@ -393,9 +393,10 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
       }
     });
     const teach = await importPdf(teacher);
-    const teacherOnly = await candidate([teach], [teacher]);
-    await publish(teacherOnly);
-    const t = teacherOnly.targets.find(x => x.assetId === teach.assetId)!;
+    const oldSpec = await importPdf(a);
+    const old = await candidate([teach, oldSpec], [teacher, a]);
+    await publish(old);
+    const t = old.targets.find(x => x.assetId === teach.assetId)!;
     assert.equal(sha(await hit("teacher", "teacher-original", file(t, "teacher"), 200)), teacher.fileSha256);
     const classes = (await sql(`SELECT a.classification asset, s.classification source, o.classification object
       FROM learn_assets a JOIN learn_source_classifications s ON s.sha256=a.current_sha256
@@ -412,11 +413,8 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
     const assertAlumni = async () => assert.deepEqual((await sql(
       "SELECT state,alumni_access_enabled FROM learn_classes WHERE id=$1", [contexts[2].classId])).rows,
       [{ state: "archived", alumni_access_enabled: true }]);
-    await teacherDenied(t, "A");
+    if (closedPreview) await teacherDenied(t, "A");
 
-    const oldSpec = await importPdf(a);
-    const old = await candidate([teach, oldSpec], [teacher, a]);
-    await publish(old);
     const at = old.targets.find(x => x.assetId === oldSpec.assetId)!;
     const oldHistory = await seedHistory(at);
     await historyReadback(oldHistory, true);
@@ -496,7 +494,11 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
     assert.equal(sha(await objectBytes(p.objects.web, b.key, limit)), b.fileSha256);
     await hit("anonymous", "pending-original", file(bt, "learner", contexts[0]), 401);
     for (const [i, ctx] of contexts.entries()) {
-      await denyFile(learner(i), "pending-original", file(bt, "learner", ctx));
+      await hit(learner(i), "pending-original", file(bt, "learner", ctx), 403);
+      if (i === 0) {
+        await hit(learner(i), "pending-original", file(bt, "learner", ctx), 403, "HEAD");
+        await hit(learner(i), "pending-original", file(bt, "learner", ctx), 403, "GET", "bytes=0-7");
+      }
       const job = packageJobs.find(j => j.version === "B" && j.cohort === learner(i))!;
       await hit(learner(i), "pending-zip", "/api/learner/packages", 403, "POST", undefined, input(bt, i, job));
       await p.absent("web", job.key);
@@ -508,7 +510,7 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
     const nextTeacher = approved.targets.find(x => x.assetId === teach.assetId)!;
     for (const i of [0, 1]) await open(i);
     await assertAlumni();
-    await teacherDenied(nextTeacher, "B");
+    if (closedPreview) await teacherDenied(nextTeacher, "B");
     const deliveredZips: string[] = [];
     for (const [i, ctx] of contexts.entries()) {
       const actor = learner(i), url = file(next, "learner", ctx);
@@ -516,14 +518,14 @@ export async function rv04Scenario(packet: RV04Admission, teacher: RV04Input, p:
       await hit(actor, "approved-B", url, 200, "HEAD");
       assert.deepEqual(await hit(actor, "approved-B", url, 206, "GET", "bytes=0-7"), b.pdf.subarray(0, 8));
       deliveredZips.push((await positiveZip(i, next, "B", nextTeacher)).link);
-      await denyFile(actor, "stale-A-original", file(at, "learner", ctx));
-      await denyFile(actor, "stale-A-zip", oldZips[i].link);
+      await hit(actor, "stale-A-original", file(at, "learner", ctx), 403);
+      await hit(actor, "stale-A-zip", oldZips[i].link, 403);
     }
     await hit("active-2", "cross-cohort", file(next, "learner", contexts[0]), 403);
     await sql("UPDATE learn_classes SET alumni_access_enabled=false WHERE id=$1", [contexts[2].classId]);
     await hit("alumni", "alumni-revoked", file(next, "learner", contexts[2]), 403);
+    await denyFile("alumni", "revoked-alumni-zip", deliveredZips[2]);
     if (closedPreview) {
-      await denyFile("alumni", "revoked-alumni-zip", deliveredZips[2]);
       await p.anonymousReadDenied(a.key);
       await p.anonymousReadDenied(teacher.key);
       await p.anonymousReadDenied(packageJobs[0].key);

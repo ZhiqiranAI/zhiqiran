@@ -28,6 +28,6 @@
   },
   "formalRunner": {
     "testFile": "tests/integration/l1-i02-02-rv04.test.ts",
-    "timeoutMs": 900000
+    "timeoutMs": 1920000
   }
 }

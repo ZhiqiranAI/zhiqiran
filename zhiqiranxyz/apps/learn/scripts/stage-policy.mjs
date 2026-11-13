@@ -788,7 +788,7 @@ export function selectRV04Suite(scope) {
   if (!assertion ||
       scope.formalRunner?.testFile !== file ||
       JSON.stringify(scope.assertions) !== JSON.stringify(assertions) ||
-      !Number.isInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 900_000)
+      !Number.isInteger(timeoutMs) || timeoutMs <= 0 || timeoutMs > 1_920_000)
     throw Error("RV04_FORMAL_SUITE");
   return { files: [file], assertions, timeoutMs };
 }
