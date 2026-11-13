@@ -23,7 +23,7 @@ const env = rv04
   ? { ...Object.fromEntries([
       "PATH", "HOME", "TMPDIR", "LANG", "LEARN_RV04_ADMISSION",
       "LEARN_RV04_ADMISSION_SHA256", "LEARN_RV04_SECRETS",
-      "RV04_EVIDENCE_PATH", "LEARN_DOCUMENT_SLICE", "LEARN_ADAPTER_MODE", "LEARN_VERIFICATION_ID"
+      "RV04_EVIDENCE_PATH", "NODE_EXTRA_CA_CERTS", "LEARN_DOCUMENT_SLICE", "LEARN_ADAPTER_MODE", "LEARN_VERIFICATION_ID"
     ].filter(k => process.env[k] !== undefined).map(k => [k, process.env[k]])),
       // Inert defaults for the imported Web singleton. The admitted scenario
       // constructs its own Web instance and passes its verified auth configuration.

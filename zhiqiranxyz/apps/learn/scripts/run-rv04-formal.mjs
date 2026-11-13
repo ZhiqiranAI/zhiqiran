@@ -15,6 +15,13 @@ export function runRV04Formal({ app, output, admission, admissionSha256, binding
   if (timeout <= 0) throw Error("RV04_WINDOW");
 
   mkdirSync(output, { recursive: true, mode: 0o700 });
+  if (bindings.config.authCaSha256) {
+    const caPath = process.env.LEARN_RV04_TEST_AUTH_CA;
+    if (!caPath || !path.isAbsolute(caPath)) throw Error("RV04_TEST_AUTH_CA_PATH");
+    const caBytes = readFileSync(caPath);
+    if (digest(caBytes) !== bindings.config.authCaSha256) throw Error("RV04_TEST_AUTH_CA_DIGEST");
+    writeFileSync(path.join(output, "test-auth-ca.pem"), caBytes, { mode: 0o600 });
+  }
   const receipt = {
     version: 1, verificationId: randomUUID(), task: "L1-I02-02", stage: "I",
     releaseScope: bindings.releaseScope, profile: "FORMAL", adapterMode: "real",
@@ -34,6 +41,8 @@ export function runRV04Formal({ app, output, admission, admissionSha256, binding
           LEARN_RV04_SECRETS: secretFile, LEARN_RV04_ADMISSION: admission,
           LEARN_RV04_ADMISSION_SHA256: admissionSha256, RV04_EVIDENCE_PATH: eventsFile,
           LEARN_DOCUMENT_SLICE: bindings.releaseScope,
+          ...(bindings.config.authCaSha256
+            ? { NODE_EXTRA_CA_CERTS: path.join(output, "test-auth-ca.pem") } : {}),
         },
       });
     if (child.error || child.status !== 0)

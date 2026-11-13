@@ -301,6 +301,10 @@ function checkFormal(reader, manifest, config, window, inputs, scope, keys) {
     config.resourceMarker === `${scope.releaseScope}:${resources.runId}:${manifest.candidateSha}` &&
     config.allowScratchFormalPublications === true &&
     hash(config.historicalPageSha256), "FORMAL_RUNTIME");
+  if (config.authCaSha256 !== undefined) {
+    const authHost = new URL(config.authOrigin).hostname;
+    require(hash(config.authCaSha256) && authHost === "127.0.0.1", "TEST_AUTH_CA");
+  }
   require(config.actors && Object.keys(config.actors).length === formalActors.length &&
     formalActors.every(slot => id(config.actors[slot])) &&
     new Set(Object.values(config.actors)).size === formalActors.length, "FORMAL_ACTORS");
