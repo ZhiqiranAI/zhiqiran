@@ -48,6 +48,7 @@ export type RV04FormalAdmission = RV04Admission & {
   config: {
     origin: string;
     authOrigin: string;
+    authCaSha256?: string;
     actors: Record<RV04Actor, string>;
     previewDisabled: true;
     historicalPageSha256: string;

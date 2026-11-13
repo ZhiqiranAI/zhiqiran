@@ -96,7 +96,7 @@ export async function realRV04(
           checkServerIdentity(r.rdsHost, cert) },
       connection: { application_name: "learn-rv04", idle_in_transaction_session_timeout: 12000 },
     }));
-    const driver = (role: Login, readOnly = false): TransactionDriver => ({
+    const driver = (role: Login, readOnly = false, switchRole = true): TransactionDriver => ({
       ...(role === "owner" ? {} : { securityArchive: archive }),
       transaction(work) {
         inWindow();
@@ -107,7 +107,7 @@ export async function realRV04(
           await sql.query("SELECT set_config('statement_timeout',$1,true),set_config('lock_timeout','4000',true)",
             [String(Math.max(1, Math.min(10000, stop - Date.now())))]);
           const effective = roles[role];
-          if (effective) await sql.query("SET LOCAL ROLE " + effective);
+          if (effective && switchRole) await sql.query("SET LOCAL ROLE " + effective);
           const result = await work(sql);
           inWindow();
           return result;
@@ -200,13 +200,19 @@ export async function realRV04(
       const versioning = await inspector.getBucketVersioning(r.bucket);
       assert(versioning.status === 200 && versioning.versionStatus == null, "RV04_BUCKET_VERSIONING");
       for (const login of loginSlots) {
-        await driver(login, true).transaction(async sql => {
+        await driver(login, true, false).transaction(async sql => {
           const row = (await sql.query(`SELECT current_database() db,session_user login,current_user role,
             coalesce((SELECT ssl FROM pg_stat_ssl WHERE pid=pg_backend_pid()),false) tls,
             shobj_description(oid,'pg_database') marker
             FROM pg_database WHERE datname=current_database()`)).rows[0];
-          assert.deepEqual(row, { db: r.database, login: r.dbLogins[login], role: roles[login] ?? r.dbLogins[login],
+          assert.deepEqual(row, { db: r.database, login: r.dbLogins[login], role: r.dbLogins[login],
             tls: true, marker: packet.config.resourceMarker });
+          const effective = roles[login];
+          if (effective) {
+            await sql.query("SET LOCAL ROLE " + effective);
+            const [actual] = (await sql.query("SELECT current_user AS role")).rows;
+            assert.equal(actual.role, effective, "RV04_EFFECTIVE_ROLE");
+          }
           const [priv] = (await sql.query(`SELECT
             EXISTS(SELECT 1 FROM pg_database WHERE datname IN ('zhiqiranxyz','zhiqiranxyztest')
               AND has_database_privilege(session_user,oid,'CONNECT')) shared,
