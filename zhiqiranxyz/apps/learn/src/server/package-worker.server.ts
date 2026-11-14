@@ -1,8 +1,16 @@
 import { Readable } from "node:stream";
 import { createHash } from "node:crypto";
+import { createReadStream, createWriteStream } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pipeline } from "node:stream/promises";
 import { DataError, type LearnDatabase } from "./platform/database.server";
 import type { DeliveryObjects } from "./delivery-objects.server";
 import type { PackageLease, DeliveryResource } from "./downloads.server";
+const packageLeaseSeconds = 300;
+const packageOperationTimeoutMs = 285_000;
+const maxZipBytes = 68_157_440;
 // ZIP32 STORE, streaming data descriptors, UTF-8 names; bounded to 16 files / 64 MiB.
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
@@ -37,7 +45,7 @@ export async function* zipEntries(
     for await (const data of entry.bytes) {
       size += data.length;
       offset += data.length;
-      if (offset > 68157440) throw new DataError("PACKAGE_LIMIT");
+      if (offset > maxZipBytes) throw new DataError("PACKAGE_LIMIT");
       crc = updateCrc(crc, data);
       yield data;
     }
@@ -102,32 +110,33 @@ export function createPackageWorker(
         [l.id, l.worker, l.generation, key, sha, size],
       ),
     async tick(worker: string) {
-      const claimed = await this.claim(worker);
+      const started = performance.now();
+      const claimed = await this.claim(worker, packageLeaseSeconds);
       if (!claimed) return null;
       const l: PackageLease = claimed;
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 55000);
-      let active: Readable | undefined;
+      const signal = AbortSignal.timeout(
+        Math.max(
+          0,
+          Math.floor(packageOperationTimeoutMs - (performance.now() - started)),
+        ),
+      );
+      let directory: string | undefined;
       try {
         const manifest = await input(l),
           store = await objects();
         async function* entries() {
-          for (const file of manifest) {
-            await input(l);
-            const meta = await store.headObject(file.objectKey);
-            if (meta.size !== Number(file.size))
-              throw new DataError("OBJECT_UNAVAILABLE");
-            const result = await store.getObjectStream(file.objectKey, {
-              signal: controller.signal,
+          for (const [index, file] of manifest.entries()) {
+            if (index > 0) await input(l);
+            signal.throwIfAborted();
+            const { stream } = await store.getObjectStream(file.objectKey, {
+              signal,
             });
-            active = result.stream;
-            const current = active;
             async function* bytes() {
               const hash = createHash("sha256");
               let size = 0;
               try {
-                for await (const chunk of current) {
-                  await input(l);
+                for await (const chunk of stream) {
+                  signal.throwIfAborted();
                   const data = Buffer.from(chunk);
                   size += data.length;
                   if (size > Number(file.size))
@@ -141,7 +150,7 @@ export function createPackageWorker(
                 )
                   throw new DataError("OBJECT_UNAVAILABLE");
               } finally {
-                current.destroy();
+                stream.destroy();
               }
             }
             yield { name: file.entryName!, bytes: bytes() };
@@ -169,26 +178,38 @@ export function createPackageWorker(
         async function* metered() {
           for await (const chunk of zipEntries(entries())) {
             size += chunk.length;
+            if (size > maxZipBytes) throw new DataError("PACKAGE_LIMIT");
             hash.update(chunk);
             yield chunk;
           }
         }
+        // Complete source reads and validation before starting the OSS PUT clock.
+        directory = await mkdtemp(join(tmpdir(), "learn-zip-"));
+        const file = join(directory, "package.zip");
+        await pipeline(
+          Readable.from(metered()),
+          createWriteStream(file, { mode: 0o600 }),
+          { signal },
+        );
+        const sha = hash.digest("hex");
         const key = await rpc<string>(
           "SELECT public.learn_reserve_package_output($1,$2,$3) data",
           [l.id, l.worker, l.generation],
         );
-        const written = await store.putObject(key, Readable.from(metered()), {
-          contentType: "application/zip",
-          maxBytes: 68157440,
-          signal: controller.signal,
-        });
-        const sha = hash.digest("hex");
+        signal.throwIfAborted();
+        const zip = createReadStream(file);
+        const written = await store
+          .putObject(key, zip, {
+            contentType: "application/zip",
+            maxBytes: maxZipBytes,
+            signal,
+          })
+          .finally(() => zip.destroy());
         if (written.sha256 !== sha || written.size !== size)
           throw new DataError("OBJECT_UNAVAILABLE");
+        signal.throwIfAborted();
         return await this.complete(l, key, sha, size);
       } catch {
-        controller.abort();
-        active?.destroy();
         await rpc("SELECT public.learn_fail_package($1,$2,$3) data", [
           l.id,
           l.worker,
@@ -196,7 +217,7 @@ export function createPackageWorker(
         ]).catch(() => {});
         return { state: "failed" };
       } finally {
-        clearTimeout(timer);
+        if (directory) await rm(directory, { recursive: true, force: true });
       }
     },
   };

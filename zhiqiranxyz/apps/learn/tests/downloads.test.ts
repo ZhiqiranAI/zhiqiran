@@ -471,6 +471,7 @@ it("F0502-OUTPUT transport source hash/size mismatch and late submit cannot publ
   const j = await download.enqueue(person(), "learner", req());
   files.set("learn/dev/objects/course.txt", Buffer.alloc(bytes.length));
   expect(await worker.tick("w")).toEqual({ state: "failed" });
+  expect(objects.putObject).not.toHaveBeenCalled();
   await expect(
     download.packageResource(person(), "learner", j.id),
   ).rejects.toMatchObject({ code: "ACCESS_DENIED" });
@@ -491,6 +492,51 @@ it("F0502-OUTPUT transport source hash/size mismatch and late submit cannot publ
   await expect(
     worker.complete(lease, `learn/packages/${k.id}/1.zip`, "a".repeat(64), 100),
   ).rejects.toMatchObject({ code: "DATA_CONFLICT" });
+});
+it("F0502-STAGE completes source reads before PUT with time for output registration", async () => {
+  const job = await download.enqueue(person(), "learner", req());
+  let sourceEnded = false;
+  vi.mocked(objects.getObjectStream).mockImplementationOnce(async () => ({
+    stream: Readable.from(
+      (async function* () {
+        yield bytes.subarray(0, 3);
+        yield bytes.subarray(3);
+        sourceEnded = true;
+      })(),
+    ),
+  }));
+  const put = vi.mocked(objects.putObject).getMockImplementation();
+  if (!put) throw Error("test upload is not installed");
+  vi.mocked(objects.putObject).mockImplementationOnce(async (...args) => {
+    expect(sourceEnded).toBe(true);
+    const { rows } = await f.pg.query<{ remaining: number }>(
+      "SELECT extract(epoch from lease_until-statement_timestamp())::int remaining FROM learn_package_jobs WHERE id=$1",
+      [job.id],
+    );
+    expect(rows[0].remaining).toBeGreaterThan(60);
+    return put(...args);
+  });
+  expect(await worker.tick("stage")).toEqual({ state: "succeeded" });
+  expect(objects.putObject).toHaveBeenCalledOnce();
+  expect((await download.status(person(), "learner", job.id)).canDownload).toBe(
+    true,
+  );
+});
+it("F0502-STAGE revocation during source staging prevents starting PUT", async () => {
+  const job = await download.enqueue(person(), "learner", req());
+  vi.mocked(objects.getObjectStream).mockImplementationOnce(async () => ({
+    stream: Readable.from(
+      (async function* () {
+        yield bytes;
+        await download.cancel(person(), "learner", job.id);
+      })(),
+    ),
+  }));
+  expect(await worker.tick("stage")).toEqual({ state: "failed" });
+  expect(objects.putObject).not.toHaveBeenCalled();
+  expect((await download.status(person(), "learner", job.id)).state).toBe(
+    "canceled",
+  );
 });
 it("F0502-PERSIST lease/generation and completed package permission survive actual SQL directory reopen, foreign owner stays denied", async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "learn-package-"));
