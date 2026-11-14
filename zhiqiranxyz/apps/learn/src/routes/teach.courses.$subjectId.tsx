@@ -9,6 +9,7 @@ import {
 import type { LearningContext } from "../server/access.server";
 import { CourseReader } from "../course-reader";
 import { CourseAccessBoundary } from "../course-access-boundary";
+import { denyPrivatePage, privatePageResponse } from "../private-page-response";
 const load = createServerFn({ method: "GET" })
   .validator((input: unknown) => courseReaderInputSchema.parse(input))
   .handler(async ({ data }) => {
@@ -37,6 +38,8 @@ const load = createServerFn({ method: "GET" })
 export const Route = createFileRoute("/teach/courses/$subjectId")({
   validateSearch: normalizeCourseReaderSearch,
   loaderDeps: ({ search }) => search,
+  server: { middleware: [privatePageResponse] },
+  headers: () => ({ "Cache-Control": "private, no-store" }),
   loader: async ({ params, deps }) => {
     const result = await load({
       data: {
@@ -45,6 +48,10 @@ export const Route = createFileRoute("/teach/courses/$subjectId")({
         context: deps.context ? JSON.stringify(deps.context) : undefined,
       },
     });
+    if (result.error === "ACCESS_DENIED") {
+      denyPrivatePage();
+      return { data: null };
+    }
     if (!result.data) {
       if (result.error === "AUTH_REQUIRED")
         throw redirect({
@@ -61,14 +68,21 @@ export const Route = createFileRoute("/teach/courses/$subjectId")({
         });
       throw new Error("当前内容不可用，请检查授权或从当前目录重新进入");
     }
-    return result.data;
+    return { data: result.data };
   },
   component: ReaderRoute,
 });
 function ReaderRoute() {
-  const data = Route.useLoaderData(),
+  const { data } = Route.useLoaderData(),
     router = useRouter();
   const recheck = useCallback(() => router.invalidate(), [router]);
+  if (!data)
+    return (
+      <main>
+        <h1>无权访问</h1>
+        <p>当前内容不可用，请检查授权或从当前目录重新进入</p>
+      </main>
+    );
   return (
     <CourseAccessBoundary recheck={recheck} label="正在重新确认课程访问权限…">
       <CourseReader
