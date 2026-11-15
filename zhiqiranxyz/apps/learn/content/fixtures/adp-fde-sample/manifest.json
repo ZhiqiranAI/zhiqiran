@@ -1,0 +1,386 @@
+{
+  "outlineVersion": "1.3",
+  "sampleVersion": "0.2",
+  "purpose": "local-controlled",
+  "media": "pending",
+  "adpOperation": "NOT_RUN",
+  "teaching": "NOT_RUN",
+  "inventory": [
+    {
+      "lessonCode": "00-01",
+      "title": "课程导学：FDE 考什么、怎么学",
+      "minutesBudget": 10,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_00导学与入学诊断/00-01_课程导学：FDE 考什么、怎么学/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "00-02",
+      "title": "入学诊断：找到你的知识短板",
+      "minutesBudget": 12,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_00导学与入学诊断/00-02_入学诊断：找到你的知识短板/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "01-01",
+      "title": "AI、机器学习与生成式 AI：概念和关系",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-01_AI、机器学习与生成式AI：概念和关系/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "01-02",
+      "title": "大语言模型：Token、多模态与幻觉",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-02_大语言模型：Token、多模态与幻觉/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "01-03",
+      "title": "从对话模型到 Agent",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-03_从对话模型到Agent/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "01-04",
+      "title": "Embedding、RAG 与工具调用",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-04_Embedding、RAG与工具调用/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "02-01",
+      "title": "ADP 是什么：企业级智能体开发平台",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_02产品定位与边界/02-01_ADP是什么：企业级智能体开发平台/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "02-02",
+      "title": "ADP 能力地图与能力边界",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_02产品定位与边界/02-02_ADP能力地图与能力边界/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "02-03",
+      "title": "四种应用模式与方案选择概览",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_02产品定位与边界/02-03_四种应用模式与方案选择概览/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-01",
+      "title": "应用创建与模型配置",
+      "minutesBudget": 12,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-01_应用创建与模型配置/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-02",
+      "title": "角色指令、变量与长期记忆",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-02_角色指令、变量与长期记忆/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-03",
+      "title": "知识库：文档、问答、网页与 Schema",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-03_知识库：文档、问答、网页与Schema/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-04",
+      "title": "MCP、工具与外部 API 接入",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-04_MCP、工具与外部API接入/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-05",
+      "title": "Skills：封装可复用的任务能力",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-05_Skills：封装可复用的任务能力/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-06",
+      "title": "Workflow：把业务流程变成可执行编排",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-06_Workflow：把业务流程变成可执行编排/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-07",
+      "title": "Multi-Agent：角色分工与协作",
+      "minutesBudget": 18,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-07_Multi-Agent：角色分工与协作/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-08",
+      "title": "Claw 模式实战：工作空间与任务执行",
+      "minutesBudget": 18,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-08_Claw模式实战：工作空间与任务执行/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-09",
+      "title": "智能工作台：业务入口与工具使用",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-09_智能工作台：业务入口与工具使用/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "03-10",
+      "title": "应用发布、渠道接入与上线检查",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-10_应用发布、渠道接入与上线检查/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "04-01",
+      "title": "客户访谈与需求澄清",
+      "minutesBudget": 12,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/生产卡.md",
+      "state": "sample"
+    },
+    {
+      "lessonCode": "04-02",
+      "title": "场景价值与可行性判断",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/生产卡.md",
+      "state": "sample"
+    },
+    {
+      "lessonCode": "04-03",
+      "title": "业务流程与 Agent 任务边界拆解",
+      "minutesBudget": 15,
+      "practiceCount": 10,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/生产卡.md",
+      "state": "sample"
+    },
+    {
+      "lessonCode": "04-04",
+      "title": "应用模式与技术方案选型",
+      "minutesBudget": 15,
+      "practiceCount": 10,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-04_应用模式与技术方案选型/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "04-05",
+      "title": "知识、工具与数据方案设计",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-05_知识、工具与数据方案设计/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "04-06",
+      "title": "非功能需求：质量、成本、安全与运维取舍",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-06_非功能需求：质量、成本、安全与运维取舍/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "04-07",
+      "title": "方案评审、Demo 路径与交付计划",
+      "minutesBudget": 18,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-07_方案评审、Demo路径与交付计划/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "05-01",
+      "title": "制造业案例：售后知识助手",
+      "minutesBudget": 15,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-01_制造业案例：售后知识助手/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "05-02",
+      "title": "零售与服务业案例：客服工作流",
+      "minutesBudget": 15,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-02_零售与服务业案例：客服工作流/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "05-03",
+      "title": "金融与政务：知识服务和流程辅助",
+      "minutesBudget": 18,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-03_金融与政务：知识服务和流程辅助/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "05-04",
+      "title": "医疗、教育与法务：边界判断与方案迁移",
+      "minutesBudget": 15,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-04_医疗、教育与法务：边界判断与方案迁移/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "06-01",
+      "title": "智能体调试与评测基础",
+      "minutesBudget": 12,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-01_智能体调试与评测基础/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "06-02",
+      "title": "Prompt 调优：从修改话术到基于评测迭代",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-02_Prompt 调优：从修改话术到基于评测迭代/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "06-03",
+      "title": "知识库质量与 RAG 调优",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-03_知识库质量与 RAG 调优/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "06-04",
+      "title": "Workflow 与 Multi-Agent 调优",
+      "minutesBudget": 18,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-04_Workflow 与 Multi-Agent 调优/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "06-05",
+      "title": "客户培训、上线监控与持续运维",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-05_客户培训、上线监控与持续运维/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "07-01",
+      "title": "数据安全与访问控制",
+      "minutesBudget": 12,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_07安全与合规/07-01_数据安全与访问控制/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "07-02",
+      "title": "隐私、内容安全与合规",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_07安全与合规/07-02_隐私、内容安全与合规/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "07-03",
+      "title": "责任 AI 与交付风险审查",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_07安全与合规/07-03_责任 AI 与交付风险审查/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "08-01",
+      "title": "七大知识域串联与易混概念",
+      "minutesBudget": 15,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_08考前冲刺与应考指导/08-01_七大知识域串联与易混概念/生产卡.md",
+      "state": "pending-integration"
+    },
+    {
+      "lessonCode": "08-02",
+      "title": "90 分钟考试策略与线下应考指引",
+      "minutesBudget": 12,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_08考前冲刺与应考指导/08-02_90 分钟考试策略与线下应考指引/生产卡.md",
+      "state": "pending-integration"
+    }
+  ],
+  "sources": {
+    "ADP-FDE认证备考课_04样板课/共同案例与练习材料.md": "10d05f8c86c4c24d372570e79e148426dbba7cdf774971d240a80ab2c030cba4",
+    "ADP-FDE认证备考课_04样板课/技术与教学审查记录_v0.2.md": "ca775f7921bbff8acee3f206df3f2124009639525e05b081a63cfd1f69ebc91e",
+    "ADP-FDE认证备考课_04样板课/来源与待验证清单.md": "812f672b593a7613ce15e8568407b222dec10ddf9541bde1bcf7f84ffc16a170",
+    "腾讯云ADP-FDE认证课程大纲-v1.0.md": "6e36a2befc8c1c997e8901d51513596ece9b8afa9e198502136a095282a63563",
+    "ADP-FDE认证备考课_课程总目录.md": "6735baa8fde2fed072a29eb297c2f943c9839f5ccbeca06032d00e2b895cea97",
+    "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/图文教程.md": "6b1c311f2813869dfebf099a536b02cadbe038ab746965eddab5326b32375226",
+    "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md": "e6cc4f0992972377a633594586f9a8648b7e278f9ae39bd91ff9bd9531b501c5",
+    "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md": "e9f7cb27669a2e5778cd49d739c982384eaa7da218b27c6795f32a914db9b3ea",
+    "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/图文教程.md": "fb6385eb7c85d77451771bd9c98fd4dfff46a29d98367b2740c70f70fd7310c6",
+    "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md": "a35743aca675dcdc40a5b179dbfb388ad6df5905206996d88210f6b7b0060b35",
+    "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md": "d53531de3c2d1fd1907df68a09282066665bf617b79b4140cc3a8ad4e15372b7",
+    "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/图文教程.md": "8d164df5baffefccc17305807b6c5c5eb6ab82c071fbb035e79310e4f184e517",
+    "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md": "0d3b78b29177e4f424dd204c6d5c39ad2570277108838988d17f474a067d007e",
+    "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md": "542469732cf096237b23fd5a5dff8f203d5075fb51c627df28990efe8279787b",
+    "ADP-FDE认证备考课_00导学与入学诊断/00-01_课程导学：FDE 考什么、怎么学/生产卡.md": "70aa5bda7801340d41b9eada24e5b2707f53960052d27d00270542ac48268d26",
+    "ADP-FDE认证备考课_00导学与入学诊断/00-02_入学诊断：找到你的知识短板/生产卡.md": "9953ad62f39bf931387b5df64e2ecf2b79e25a1c1921b84c821dd1dca9275bf6",
+    "ADP-FDE认证备考课_01基础课/01-01_AI、机器学习与生成式AI：概念和关系/生产卡.md": "044b2fdeff821bb772a93e3a4893f5ea29dd66454bf22803198aca839449a9d4",
+    "ADP-FDE认证备考课_01基础课/01-02_大语言模型：Token、多模态与幻觉/生产卡.md": "1c0af02b19b106b803fc94b6468981fe6336786084fb8e318dbd88b842be673d",
+    "ADP-FDE认证备考课_01基础课/01-03_从对话模型到Agent/生产卡.md": "6207c251e8c8cf5c52b0cc9c245b839bbc57e5ba5abcb4a0182d763bf8125f5f",
+    "ADP-FDE认证备考课_01基础课/01-04_Embedding、RAG与工具调用/生产卡.md": "82ea3fa35727976b3c58cc15dbadc57fc20fa2c7968d88e3cbd7d5aa47a7469d",
+    "ADP-FDE认证备考课_02产品定位与边界/02-01_ADP是什么：企业级智能体开发平台/生产卡.md": "f1b82972641837aafdbff333322e84cc0c1183bf7199e581cfdfd4ea7408a2b6",
+    "ADP-FDE认证备考课_02产品定位与边界/02-02_ADP能力地图与能力边界/生产卡.md": "90df29109f23d673e25b7f90836a64a94e8730d2811978982b6fe78690365bbd",
+    "ADP-FDE认证备考课_02产品定位与边界/02-03_四种应用模式与方案选择概览/生产卡.md": "73fc34a8f396431a180e379136daa9da84c1fbf9b6c3ce2da6c4189669a1102f",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-01_应用创建与模型配置/生产卡.md": "24d48e7a798a9480a0bb24029726a4a1507dab358dc8d641c0c2352e7bf98713",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-02_角色指令、变量与长期记忆/生产卡.md": "544f8296ca23ac55eaa169d281b89a2a20ab3c8180735a800591778a6db9737e",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-03_知识库：文档、问答、网页与Schema/生产卡.md": "7a6b8c28c66d9331ba000109362d6b2f9b14e2575eecb9bdcba2a0076627c116",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-04_MCP、工具与外部API接入/生产卡.md": "814f20053b64c0560cd2efdb6b1b9acd68c4990cd9479e7948380351ce7536dc",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-05_Skills：封装可复用的任务能力/生产卡.md": "f1698e745e859d54cb369c6919793a92c1fe00884bd33017f02c724fa7fc6936",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-06_Workflow：把业务流程变成可执行编排/生产卡.md": "e967d24771d603d241a4a62f030be3271ef78a596a91248901af7cdcefb17b3c",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-07_Multi-Agent：角色分工与协作/生产卡.md": "2581b1e800f3404f91a8fa29601f7ca9758d206cf685cceedd9887995ddb8b15",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-08_Claw模式实战：工作空间与任务执行/生产卡.md": "e89a83ba55b3f6dbde0b63a8e98928c0bdcd6932451b502165d45022222ba161",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-09_智能工作台：业务入口与工具使用/生产卡.md": "8bdceae73a7e19ad7d6b5d5e62d95277990159a4b8fbe1fbb9929a95f7a87d26",
+    "ADP-FDE认证备考课_03核心功能与应用搭建/03-10_应用发布、渠道接入与上线检查/生产卡.md": "c2bc75110a0b9100b084305e5a690952d432474fffbb68984b4ac0a9bbc31c8a",
+    "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/生产卡.md": "41686a1599ab6785b0df3f003379663d93db75815a1b07b510075c74e07d7abd",
+    "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/生产卡.md": "39bc9c4080ce07817408d3b4a85af09f4c5c798eb76223eeb189d7b125b02a09",
+    "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/生产卡.md": "819d30805c8bf43de974f2949d652bd47881e06da03c846612dc1d20fa22c325",
+    "ADP-FDE认证备考课_04样板课/04-04_应用模式与技术方案选型/生产卡.md": "e22cc08136de0ea77006940a9fd1ebd703f7a2331a9058ea28236584dfd1e75f",
+    "ADP-FDE认证备考课_04样板课/04-05_知识、工具与数据方案设计/生产卡.md": "066083ad4787d9988808750446d0303a1556887e1c1fbef9cd3559722e4c635e",
+    "ADP-FDE认证备考课_04样板课/04-06_非功能需求：质量、成本、安全与运维取舍/生产卡.md": "90f6532f2065dcf42094cd46ab201187f04bd3f3a856c704176df72042eb3de1",
+    "ADP-FDE认证备考课_04样板课/04-07_方案评审、Demo路径与交付计划/生产卡.md": "9ca77beca942d23329ec0f12684cb6581bc1de400ccfb120291cc19fbc67ba0e",
+    "ADP-FDE认证备考课_05行业解决方案与案例落地/05-01_制造业案例：售后知识助手/生产卡.md": "444783a9a186cba37f3a068d7122cdf1d84b224f96e4c30a23ae0ce793412c3b",
+    "ADP-FDE认证备考课_05行业解决方案与案例落地/05-02_零售与服务业案例：客服工作流/生产卡.md": "e446b82f1a06df973b0055461acc7d2918eff592f1a97f59846a8cb476216b73",
+    "ADP-FDE认证备考课_05行业解决方案与案例落地/05-03_金融与政务：知识服务和流程辅助/生产卡.md": "0c2026b270cfde44bb06647d068e293fb957809b07d3a11cd97ab12bf4401c53",
+    "ADP-FDE认证备考课_05行业解决方案与案例落地/05-04_医疗、教育与法务：边界判断与方案迁移/生产卡.md": "f789bcef2d8ffe9537e37544254156283c9d8f0d249103f2cddfe7cb3a7da461",
+    "ADP-FDE认证备考课_06交付实施评测与运维/06-01_智能体调试与评测基础/生产卡.md": "7a98c90b7ef31f561cf187a399bb195d27c3580b2eaeee87543ff5d738c38528",
+    "ADP-FDE认证备考课_06交付实施评测与运维/06-02_Prompt 调优：从修改话术到基于评测迭代/生产卡.md": "6342380018a9275e81e92001ae3d4a190a8e765fc0c347d1b237d1c5e8f22474",
+    "ADP-FDE认证备考课_06交付实施评测与运维/06-03_知识库质量与 RAG 调优/生产卡.md": "8f326b57afe186bdf8d2b3ad0629a13120d693bd9daf6a5ed87c36da3bbf9d3f",
+    "ADP-FDE认证备考课_06交付实施评测与运维/06-04_Workflow 与 Multi-Agent 调优/生产卡.md": "8cdb159857707d385cb5b42c5071e77fd78be6fd8776ec410ef148a8b92811da",
+    "ADP-FDE认证备考课_06交付实施评测与运维/06-05_客户培训、上线监控与持续运维/生产卡.md": "f9d818623bcd387b5373ccf66c9f0380a765580688560b007dd69c2cbe8ce11c",
+    "ADP-FDE认证备考课_07安全与合规/07-01_数据安全与访问控制/生产卡.md": "1ea635af8dcfbebec0677b6807629932013de14afa08d54bd37e95746a2898cf",
+    "ADP-FDE认证备考课_07安全与合规/07-02_隐私、内容安全与合规/生产卡.md": "e53526cbef3deb442380500e3bf4dff6db1c4dc21d93ad3c1db704fafcd4d729",
+    "ADP-FDE认证备考课_07安全与合规/07-03_责任 AI 与交付风险审查/生产卡.md": "8362d4c2aaca6cd1f873126a2d32771b59a90887886c487a00fb94c9b3710da3",
+    "ADP-FDE认证备考课_08考前冲刺与应考指导/08-01_七大知识域串联与易混概念/生产卡.md": "ddef58f53974df13e878a0fa71506fe201dba7f602d68bfbe3a59c6f91ae416a",
+    "ADP-FDE认证备考课_08考前冲刺与应考指导/08-02_90 分钟考试策略与线下应考指引/生产卡.md": "3a2f752e835caa3ded55fb8a3de7a5f661dad9f6d02e2bb727b1be3014fa322a"
+  }
+}

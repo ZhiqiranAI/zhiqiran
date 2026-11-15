@@ -370,6 +370,20 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/045-first-batch-revocation.sql",import.meta.url),"utf8"));
     if (!(await pg.query("SELECT to_regprocedure('public.learn_first_batch_guard_attempt_insert()') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/046-first-batch-attempt-provenance.sql",import.meta.url),"utf8"));
+    if (!(await pg.query("SELECT to_regprocedure('public.learn_study_delivery_read(text,text,jsonb)') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/047-study-attachments.sql", import.meta.url), "utf8"));
+    if (process.env.LEARN_ADP_FDE_SAMPLE === "1" || process.env.LEARN_ADP_FDE_COURSE === "1") {
+      const { seedAdpFdeSample, seedAdpFdeCourse } = await import("./adp-fde-sample-fixture.mjs");
+      const seed = process.env.LEARN_ADP_FDE_COURSE === "1" ? seedAdpFdeCourse : seedAdpFdeSample;
+      await seed(pg, "fixture-learner", "fixture-other");
+      if (process.env.LEARN_ADP_FDE_COURSE === "1") {
+        await pg.transaction(async (tx) => {
+          await tx.query("INSERT INTO learn_accounts(user_id) VALUES('fixture-reviewer') ON CONFLICT DO NOTHING");
+          await tx.query(`INSERT INTO learn_publish_grants VALUES('fixture-reviewer','adp-fde','artifact_review','2099-01-01',false)
+            ON CONFLICT DO NOTHING`);
+        });
+      }
+    }
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
       securityArchive: createFileSecurityArchive(

@@ -49,6 +49,7 @@ const commands = {
   "test:goals": [null, "scripts/personal-goals-browser.mjs"],
   "test:prerequisites": [null, "scripts/prerequisites-browser.mjs"],
   "test:study": [null, "scripts/study-media-browser.mjs"],
+  "test:adp-media": [null, "scripts/adp-study-video-browser.mjs"],
   "test:self": [null, "scripts/self-entitlements-browser.mjs"],
   "test:smoke": [null, "scripts/smoke.mjs"],
 };
@@ -92,12 +93,25 @@ if (
     "test:reviews",
     "test:prerequisites",
     "test:study",
+    "test:adp-media",
   ].includes(name)
 ) {
   env.NODE_OPTIONS += ` --import=${fileURLToPath(new URL("./fixture-bootstrap.mjs", import.meta.url))}`;
   env.LEARN_FIXTURE_DIRECTORY =
     process.env.LEARN_FIXTURE_DIRECTORY ??
     path.join(app, ".artifacts/development-db");
+}
+const adpVariants = ["LEARN_ADP_FDE_SAMPLE", "LEARN_ADP_FDE_COURSE"].filter((flag) => process.env[flag] === "1");
+if (adpVariants.length) {
+  if (adpVariants.length !== 1 || !["dev", "start"].includes(name))
+    throw new Error("ADP_FDE_SELECT_ONE_LOCAL_COURSE");
+  const flag = adpVariants[0];
+  env[flag] = "1";
+  env.LEARN_FIXTURE_DIRECTORY = path.join(app,
+    flag === "LEARN_ADP_FDE_COURSE" ? ".artifacts/adp-fde-full-db" : ".artifacts/adp-fde-sample-db");
+  if (process.env.LEARN_FIXTURE_DIRECTORY)
+    throw new Error("ADP_FDE_SAMPLE_USES_ITS_OWN_DATABASE");
+  if (name === "dev") commands.dev.push("--host", env.HOST, "--port", env.PORT, "--strictPort");
 }
 function run(command) {
   const [pkg, rel, ...args] = command;

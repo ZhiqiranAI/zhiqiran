@@ -410,8 +410,10 @@ export function createRuntime(
   async function studyManagement(request: Request, subject: string) {
     const p = await adapter.session(request);
     if (!p) throw new AuthError("AUTH_REQUIRED", 401);
+    const media = await study.videos.admin(p, subject);
     return {
-      ...(await study.admin(p, subject)),
+      ...(media.canEdit ? await study.admin(p, subject) : { subjectId: subject, lessons: [], assets: [] }),
+      media,
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
@@ -1175,6 +1177,15 @@ export function createRuntime(
           lesson = studyPath[3],
           action = studyPath[4];
         if (manage && !lesson) {
+          const mediaId = url.searchParams.get("media"), part = url.searchParams.get("part");
+          if (mediaId && part && [...url.searchParams.keys()].sort().join(",") === "media,part") {
+            if (request.method === "GET")
+              return await study.videos.preview(p, () => adapter.session(request), subject, mediaId, part, request);
+            if (request.method === "POST") {
+              checkWrite(request, request.headers.get("x-csrf-token") ?? "", p.sessionId, config);
+              return json(await study.videos.upload(p, subject, mediaId, part, request));
+            }
+          }
           if (url.search) throw new DataError("INVALID_STUDY");
           if (request.method === "GET")
             return json(await studyManagement(request, subject));
@@ -1215,7 +1226,9 @@ export function createRuntime(
             } catch {
               throw new DataError("INVALID_STUDY");
             }
-            return json(await study.save(p, subject, value));
+            return json(value && typeof value === "object" && "action" in value
+              ? await study.videos.command(p, subject, value)
+              : await study.save(p, subject, value));
           }
         }
         if (!manage && lesson && ["GET", "HEAD"].includes(request.method)) {

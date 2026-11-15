@@ -18,6 +18,7 @@ export function LessonStudy({
     [rate, setRate] = useState("1"),
     [error, setError] = useState(""),
     [masked, setMasked] = useState(false),
+    [mediaStale, setMediaStale] = useState(false),
     [accountPaused, setAccountPaused] = useState(false),
     [task, setTask] = useState<Record<string, string> | null>(null);
   const pending = useRef<number | null>(null),
@@ -25,9 +26,11 @@ export function LessonStudy({
     mounted = useRef(true),
     epoch = useRef(0),
     lastSaved = useRef(0),
-    key =
-      scope && view.fingerprint ? scope + ":study:" + view.fingerprint : null;
-  const parts = view.video?.segments ?? [],
+    playbackFingerprint = view.video?.fingerprint ?? view.fingerprint,
+    key = scope && playbackFingerprint ? scope + ":study:" + playbackFingerprint : null;
+  const supplement = view.video?.supplement,
+    blockingError = !!error && !supplement,
+    parts = view.video?.segments ?? [],
     part = parts[index];
   const stop = () => {
     const el = video.current;
@@ -65,18 +68,18 @@ export function LessonStudy({
           return;
         }
         const data = (await r.json()).data;
-        if (
-          mounted.current &&
-          instance === epoch.current &&
-          (data.status !== "ready" || data.fingerprint !== view.fingerprint)
-        )
-          deny();
+        if (!mounted.current || instance !== epoch.current) return;
+        if (data.status !== "ready" || data.fingerprint !== view.fingerprint) deny();
+        else if (data.video?.fingerprint !== view.video?.fingerprint) {
+          stop();
+          setMediaStale(true);
+        }
       } catch {
         if (mounted.current && instance === epoch.current) deny();
       }
     }, 3000);
     return () => clearInterval(interval);
-  }, [view.fingerprint]);
+  }, [view.fingerprint, view.video?.fingerprint]);
   useEffect(() => {
     if (!key || !view.video) return;
     try {
@@ -104,12 +107,12 @@ export function LessonStudy({
   useEffect(() => {
     function resume(e: Event) {
       const d = (e as CustomEvent).detail;
-      if (!masked && d?.lessonId === lesson.id && Number.isFinite(d.positionMs))
+      if (!masked && !supplement && d?.lessonId === lesson.id && Number.isFinite(d.positionMs))
         seek(d.positionMs);
     }
     window.addEventListener("learn:resume", resume);
     return () => window.removeEventListener("learn:resume", resume);
-  }, [lesson.id, index, masked]);
+  }, [lesson.id, index, masked, supplement]);
   useEffect(() => {
     function state(e: Event) {
       const d = (e as CustomEvent).detail;
@@ -141,7 +144,7 @@ export function LessonStudy({
     );
   }
   async function openTask() {
-    if (!view.taskUrl || error) return;
+    if (!view.taskUrl || blockingError) return;
     const token = epoch.current;
     try {
       const r = await fetch(view.taskUrl, {
@@ -170,7 +173,7 @@ export function LessonStudy({
     <div className="lesson-study" aria-label={"课节学习 " + lesson.title}>
       <p>
         课节形式：
-        {{ text: "文字", video: "视频", mixed: "视频加文字" }[lesson.format]}
+        {supplement && !mediaStale ? "文字与补充视频" : { text: "文字", video: "视频", mixed: "视频加文字" }[lesson.format]}
       </p>
       {view.learning && (
         <aside>
@@ -181,7 +184,8 @@ export function LessonStudy({
       {view.status !== "ready" && (
         <p role="status">{view.reason ?? "本课节尚未校验，任务入口已暂停。"}</p>
       )}
-      {view.status === "ready" && part && (
+      {mediaStale && <p role="status">视频版本或权限已变化。可继续阅读图文，刷新后查看当前视频。</p>}
+      {view.status === "ready" && part && !mediaStale && (
         <section aria-label="受限课节播放器">
           <video
             aria-label="课节视频"
@@ -224,7 +228,7 @@ export function LessonStudy({
               const ms =
                 part.startMs + (video.current?.currentTime ?? 0) * 1000;
               setPosition(ms);
-              window.dispatchEvent(
+              if (!supplement) window.dispatchEvent(
                 new CustomEvent("learn:position", {
                   detail: { lessonId: lesson.id, positionMs: ms },
                 }),
@@ -276,9 +280,9 @@ export function LessonStudy({
             当前位置 {(position / 1000).toFixed(1)} /{" "}
             {(view.video!.durationMs / 1000).toFixed(1)} 秒 · 片段 {index + 1}/
             {parts.length}
-            。本设备位置用于快速定位；账号继续位置需在续学区明确保存，不计任务达标。
+            。{supplement ? "补充视频仅在本设备续播。" : "本设备位置用于快速定位。账号继续位置需在续学区明确保存，不计任务达标。"}
           </p>
-          <button
+          {!supplement && <button
             disabled={!!error || !currentStep()}
             onClick={() => {
               const s = currentStep();
@@ -289,7 +293,7 @@ export function LessonStudy({
             }}
           >
             定位到对应文字步骤
-          </button>
+          </button>}
         </section>
       )}
       {accountPaused && (
@@ -302,7 +306,7 @@ export function LessonStudy({
             <button
               key={s.id}
               id={s.id}
-              disabled={!!error}
+              disabled={blockingError}
               aria-current={currentStep()?.id === s.id ? "step" : undefined}
               onClick={() => {
                 if (s.startMs !== undefined) seek(s.startMs);
@@ -331,7 +335,7 @@ export function LessonStudy({
           {view.status === "ready" &&
             view.video &&
             view.steps
-              ?.filter((s) => s.blockId === b.id)
+              ?.filter((s) => s.blockId === b.id && s.startMs !== undefined)
               .map((s) => (
                 <button
                   key={s.id}
@@ -344,7 +348,7 @@ export function LessonStudy({
         </section>
       ))}
       <button
-        disabled={view.status !== "ready" || !!error}
+        disabled={view.status !== "ready" || blockingError}
         onClick={() => void openTask()}
       >
         进入本课任务要求

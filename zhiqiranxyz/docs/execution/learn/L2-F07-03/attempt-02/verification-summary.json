@@ -1,0 +1,110 @@
+{
+  "verificationId": "58bffff8-54c5-4124-9068-398bb910564a",
+  "result": "PASS_F_CONTROLLED",
+  "gitBaseline": "eabb0373478c266d4c76798d6d1be60e35343893",
+  "localWorktree": true,
+  "sourceDigest": "6b0f9525d1dc28727e2069a70d50642615cb0cd56fe1c2d4140d621aebdcbe79",
+  "fixtureDigest": "af7272db2baf8855c56167b434ae69b210e119e4846d74a7b3ba2f33dd7db9dc",
+  "totalTests": 716,
+  "passedTests": 716,
+  "testFiles": 85,
+  "assertions": [
+    {
+      "id": "L20703-ASSESS",
+      "title": "L20703-ASSESS completes diagnosis, reading, chapter practice, wrong-question review and two frozen mock reports",
+      "file": "tests/adp-fde-workflow.test.ts",
+      "result": "passed",
+      "durationMs": 133181
+    },
+    {
+      "id": "L20703-PRACTICE",
+      "title": "L20703-PRACTICE links six submissions, assigned mentor feedback, A/B schedules and a transfer without exposing private inputs",
+      "file": "tests/adp-fde-workflow.test.ts",
+      "result": "passed",
+      "durationMs": 14915
+    },
+    {
+      "id": "L20703-MEDIA",
+      "title": "L20703-MEDIA uses the editor to upload, independently approve, attach, replace and roll back media while preserving history",
+      "file": "tests/adp-fde-workflow.test.ts",
+      "result": "passed",
+      "durationMs": 26562
+    },
+    {
+      "id": "L20702-CONTENT",
+      "title": "L20702-CONTENT resolves all text lessons, certification references and restricted practice materials",
+      "file": "tests/adp-fde-course.test.ts",
+      "result": "passed",
+      "durationMs": 10586
+    },
+    {
+      "id": "L20702-BLUEPRINT",
+      "title": "L20702-BLUEPRINT binds original revisions, diagnosis refs, domains and industry without approving drafts",
+      "file": "tests/adp-fde-course.test.ts",
+      "result": "passed",
+      "durationMs": 281
+    },
+    {
+      "id": "L20702-DELIVERY",
+      "title": "L20702-DELIVERY takes the real diagnosis and two papers through local scoring and review endpoints",
+      "file": "tests/adp-fde-course.test.ts",
+      "result": "passed",
+      "durationMs": 43884
+    },
+    {
+      "id": "L20702-PERSIST",
+      "title": "L20702-PERSIST preserves full-course snapshots across reopen and rejects replacing them with the sample",
+      "file": "tests/adp-fde-course.test.ts",
+      "result": "passed",
+      "durationMs": 144
+    },
+    {
+      "id": "L20701-IMPORT",
+      "title": "L20701-IMPORT keeps all 26 exact source revisions as draft and protects internal rows",
+      "file": "tests/adp-fde-sample.test.ts",
+      "result": "passed",
+      "durationMs": 29
+    },
+    {
+      "id": "L20102-FORMS",
+      "title": "L20102-FORMS actual text video mixed lessons share server-gated task brief and never write task outcomes",
+      "file": "tests/study.test.ts",
+      "result": "passed",
+      "durationMs": 225
+    },
+    {
+      "id": "L20102-CAPTIONS",
+      "title": "L20102-CAPTIONS malformed timestamps unsafe directives corrupted bytes or cues beyond registered duration cannot be validated",
+      "file": "tests/study.test.ts",
+      "result": "passed",
+      "durationMs": 107
+    },
+    {
+      "id": "L20801-CLOSED",
+      "title": "L20801-CLOSED rejects old ADP grants, direct certification paths and privileged mutations before dispatch",
+      "file": "tests/first-batch.test.ts",
+      "result": "passed",
+      "durationMs": 674
+    }
+  ],
+  "browserResult": "PASS_ADP_MEDIA_BROWSER_FIXTURE",
+  "fileFingerprints": {
+    "apps/learn/db/initialization/047-study-attachments.sql": "755ba24749edbb4e62eab930418aef5bf061841a03597fd15ae60e5042deb06d",
+    "apps/learn/db/initialization/permissions.sql": "5161539f5c80a45313b2d8f75015c0474a4d308e6ee2b1242a6bd13c9fefb7f7",
+    "apps/learn/src/server/study.server.ts": "843da047b52832f98f71d359e5acea2a04ef3cdc9b7f6f99fb118ad4fd8b99f6",
+    "apps/learn/src/server/study-videos.server.ts": "acc7f076e27661b63596b21efc19db480d4b486e39462e7077ff2dc671589c8d",
+    "apps/learn/src/server/study-assets.server.ts": "1d09e6af06c87225d0197fdfd8cf7114fbedb0576d4b68c8f5a6565b6d80e806",
+    "apps/learn/src/server/runtime.server.ts": "fa4ccf524aedb4b3c1b30843b504ae61fdbd5c3af0a880efcff47d17321c37ab",
+    "apps/learn/src/study-manager.tsx": "ad84a4135ce6c22da4e3c67877eb189916ef1534a06b66dfa0b31febb0d69142",
+    "apps/learn/src/study-video-manager.tsx": "dbaa2bdd1be91b23c806c9d0e2fcfa3aa7c1e350a71b0141ac908db531d5fdc8",
+    "apps/learn/src/lesson-study.tsx": "90222bc2bfe458acdafb727b0e1ff821c0e95a819d7fd68becccabb34f92dd9b",
+    "apps/learn/scripts/adp-study-video-browser.mjs": "7048375595ee6b7972c8aefdf96e2c6199c8e648c8d64330313cf5b4c4c7751a",
+    "apps/learn/tests/adp-fde-workflow.test.ts": "a44e68007d0789aea54ad502610eff41ad5ddbad8ffae6fc7ebe3db5dd78c3dd"
+  },
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN",
+  "liveMedia": "NOT_RUN",
+  "realADPOperation": "NOT_RUN",
+  "realTeaching": "NOT_RUN",
+  "actualExamAdministration": "NOT_RUN"
+}

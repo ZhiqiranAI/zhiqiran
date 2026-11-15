@@ -47,6 +47,8 @@ export function fixtureDeliveryObjects(
         attempt[1],
         attempt[2] + ".bin",
       );
+    const upload = /^learn\/study-uploads\/([a-f0-9-]{36})\/([a-f0-9-]{36})\.bin$/.exec(key);
+    if (upload) return path.join(directory, "study-uploads", upload[1], upload[2] + ".bin");
     const personal = /^learn\/personal\/([a-f0-9]{64})\.bin$/.exec(key);
     if (personal) return path.join(directory, "personal", personal[1] + ".bin");
     const document =
@@ -81,7 +83,7 @@ export function fixtureDeliveryObjects(
   return {
     async deleteObject(key) {
       if (
-        !/^learn\/(?:attempt-uploads\/[a-f0-9-]{36}\/[a-f0-9-]{36}\.bin|personal\/[a-f0-9]{64}\.bin|packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip|documents\/[a-f0-9-]{36}\/source\.(?:pdf|docx))$/.test(
+        !/^learn\/(?:(?:attempt|study)-uploads\/[a-f0-9-]{36}\/[a-f0-9-]{36}\.bin|personal\/[a-f0-9]{64}\.bin|packages\/[a-zA-Z0-9._-]+\/[0-9]+\.zip|documents\/[a-f0-9-]{36}\/source\.(?:pdf|docx))$/.test(
           key,
         )
       )

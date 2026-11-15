@@ -1,0 +1,1216 @@
+[
+  {
+    "sourceId": "ADPFDE-P-0401-001",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-01",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-01.req-basics-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-001",
+      "type": "single",
+      "stem": "客户首次说“帮我做一个AI客服”。你尚未获得使用者、任务和验收信息。下一步最适合先问哪一个问题？",
+      "options": [
+        {
+          "id": "a",
+          "text": "计划选用哪个模型版本，以便先搭建演示？"
+        },
+        {
+          "id": "b",
+          "text": "请实际使用者描述最近一次希望改善的工作：谁在什么情况下遇到什么问题？"
+        },
+        {
+          "id": "c",
+          "text": "要接入多少个外部工具，以便估算复杂度？"
+        },
+        {
+          "id": "d",
+          "text": "希望采用哪一种多智能体分工方式？"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "此时缺少任务定义，先用一次具体工作澄清用户、触发和问题，才能判断是否需要这些技术能力。\nA. 错误。模型选择需要任务和约束输入；过早确定会让方案替代需求。\nB. 正确。从具体工作取得任务证据，符合当前阶段的信息缺口。\nC. 错误。工具数量是方案结果，不能先用它定义业务范围。\nD. 错误。多角色协作未必必要，应在任务边界明确后判断。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-001／K4-REQ-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-002",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-02",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-01.req-six-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-002",
+      "type": "single",
+      "stem": "客户已要求首期给内部坐席提供有依据的回答草稿，并保留无依据时的人工路径，但在输出栏只写了“给坐席一个好答案”。哪项补充最能使输出要求可讨论和检查？",
+      "options": [
+        {
+          "id": "a",
+          "text": "回答固定使用三段式文字，并统一欢迎语。"
+        },
+        {
+          "id": "b",
+          "text": "模型必须覆盖全部历史咨询，不设人工出口。"
+        },
+        {
+          "id": "c",
+          "text": "只提供资料原文，让坐席自行判断所有后续动作。"
+        },
+        {
+          "id": "d",
+          "text": "输出适用范围内的回答草稿、型号/版本与资料依据；没有可靠依据时说明缺口及人工处理路径。"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "输出既要支持坐席继续工作，也要说明依据和无法完成时的处理；“好答案”不能只靠语言风格定义。\nA. 错误。格式可作为补充，但没有定义业务所需依据与异常输出。\nB. 错误。扩大到全部历史咨询，超出了题设首期范围，也掩盖资料不足。\nC. 错误。仅返回原文可能是一种替代方案，但未满足题设需要的回答草稿与异常指引。\nD. 正确。同时明确可用内容、支持依据和异常出口。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-002／K4-REQ-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-003",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-01",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-01.req-example-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-003",
+      "type": "single",
+      "stem": "本题给定：候选任务当前坐席投入工时平均6分钟，目标4分钟尚未验证；工单查询鉴权未联调，创建接口只有草案且无测试环境；维修与赔付决定排除在首期之外。哪一条适合写入需求初稿的“已知情境与待验证目标”栏？",
+      "options": [
+        {
+          "id": "a",
+          "text": "题设当前候选任务平均6分钟，目标4分钟待验证；工单查询尚未完成鉴权联调。"
+        },
+        {
+          "id": "b",
+          "text": "ADP上线后已把全部咨询平均用时降低到4分钟。"
+        },
+        {
+          "id": "c",
+          "text": "IT提供了接口说明，所以创建工单已具备运行环境。"
+        },
+        {
+          "id": "d",
+          "text": "客户希望全自动服务，因此首期已包含维修和赔付决策。"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "题设事实可以作为课堂分析输入，但目标和未联调状态必须保留；不能把期望、文档存在或愿望改写为实际成果。\nA. 正确。准确区分题设基线、目标与接口现状。\nB. 错误。没有上线和采样证据，而且把候选范围扩大为全部咨询。\nC. 错误。创建接口只有草案且无测试环境，接口说明并不证明可运行。\nD. 错误。客户愿望不等于已确认范围或业务授权。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-003／K4-REQ-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-004",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-02",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-01.req-six-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-004",
+      "type": "single",
+      "stem": "售后负责人希望把所有资料接入助手，知识负责人指出10条FAQ存在冲突，IT还未确认资料权限。FDE最适合采取哪种处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "按售后负责人的优先级接入全部资料，问题留到上线后反馈。"
+        },
+        {
+          "id": "b",
+          "text": "让模型自动挑选最可信版本，并让IT只检查界面是否可登录。"
+        },
+        {
+          "id": "c",
+          "text": "分别记录冲突资料和权限待确认项，由知识负责人核定版本、IT核对访问条件，再确认首期范围。"
+        },
+        {
+          "id": "d",
+          "text": "先由售后与IT确认访问范围，将资料版本冲突作为上线后的知识维护事项。"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "不同信息有不同确认职责。需求澄清应暴露冲突并找到对应岗位，不能由业务愿望或模型判断代替权限与资料确认。\nA. 错误。上线反馈不能替代接入前对冲突资料和权限的处理。\nB. 错误。模型偏好不是资料有效性结论，登录成功也不是细粒度数据授权。\nC. 正确。确认职责与问题类型匹配，且保留范围重新确认。\nD. 错误。访问范围确认不能替代资料有效性确认；冲突项进入回答依据前应核定或隔离。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-004／K4-REQ-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-005",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-03",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-01.req-measure-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-005",
+      "type": "single",
+      "stem": "方案写“资料查找平均用时从6分钟降至4分钟”。哪一项是形成可用验收草案前最需要补充的条件？",
+      "options": [
+        {
+          "id": "a",
+          "text": "承诺所有任务都在4分钟内结束，避免样本统计。"
+        },
+        {
+          "id": "b",
+          "text": "约定适用任务、相同计时起止点、质量判定、样本及责任人；4分钟继续标为待验证目标。"
+        },
+        {
+          "id": "c",
+          "text": "把模型首字出现时间作为整个资料查找任务时间。"
+        },
+        {
+          "id": "d",
+          "text": "只统计成功且无需人工复核的回答，用它们代表全部候选任务。"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "时间目标需要任务范围、统计与质量口径。未经验证的目标不能转成统一时限承诺，失败和人工帮助不能随意排除。\nA. 错误。平均值目标不等于所有任务的最大时限。\nB. 正确。使对比与判断具备共同基础，并保留目标的证据状态。\nC. 错误。首字时延与坐席完成查找核验不是同一个指标。\nD. 错误。选择性保留容易样本会造成结果偏差。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-005／K4-REQ-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-006",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-02",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-01.req-six-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-006",
+      "type": "multiple",
+      "stem": "首期尚未明确用户、任务和数据边界，也没有品牌视觉验收要求。准备首轮范围访谈时，哪些问题属于此阶段必须澄清的业务信息？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "首期由内部坐席还是外部客户使用，在哪种任务中触发？"
+        },
+        {
+          "id": "b",
+          "text": "缺型号或找不到依据时，应输出什么并由谁继续处理？"
+        },
+        {
+          "id": "c",
+          "text": "对话框主题色是否应与客户网页采用同一色值？"
+        },
+        {
+          "id": "d",
+          "text": "哪些资料可使用，谁确认有效版本和访问范围？"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "题干限定本轮用于确定用户、任务、数据与责任，且没有品牌视觉验收要求。此条件下A、B、D是必要业务信息；C可在后续界面设计时讨论。若客户明确把品牌或可访问性列为约束，则应另行纳入需求，不能泛化为视觉要求永远不重要。\nA. 正确。明确用户与任务边界。\nB. 正确。同时补齐异常输出和责任。\nC. 错误。属于界面细节，不是本轮任务边界必需信息。\nD. 正确。明确资料依据与授权确认职责。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-006／K4-REQ-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-007",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-03",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-01.req-measure-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-007",
+      "type": "multiple",
+      "stem": "针对FAQ试点，哪些做法能够让验收预期更可检查？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "在运行前约定任务计时起止点，并记录是否包含人工核验和转交。"
+        },
+        {
+          "id": "b",
+          "text": "让业务负责人挑选三个最满意的答案，作为全部效果结论。"
+        },
+        {
+          "id": "c",
+          "text": "为样例保留适用型号、资料版本和预期处置，记录失败及实际辅助。"
+        },
+        {
+          "id": "d",
+          "text": "若单次答案流畅且速度快，就免查资料适用性与权限。"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "明确测量口径并保留逐例依据，才能判断方案是否满足目标。选择少量满意样例或单看语言质量都不能支持完整结论。\nA. 正确。保证前后对比不改变计时边界。\nB. 错误。只挑满意样例会遗漏失败和覆盖缺口。\nC. 正确。让质量判定、失败与帮助条件可追溯。\nD. 错误。流畅与速度不能证明来源正确或访问合规。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-007／K4-REQ-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0401-008",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-01",
+    "sourcePoint": "K4-REQ-01",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-01.req-example-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0401-008",
+      "type": "multiple",
+      "stem": "需求初稿尚未签认时，客户新增“直接面向终端用户，并自动处理赔付”。哪些处理符合本课方法？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "为了保持进度，将未知权限项默认填为已满足。"
+        },
+        {
+          "id": "b",
+          "text": "记录新增用户与动作范围，重新检查输入输出、风险和验收影响。"
+        },
+        {
+          "id": "c",
+          "text": "为权限、政策例外和接管安排分别列出待确认问题及负责岗位。"
+        },
+        {
+          "id": "d",
+          "text": "在确认前保留首期限制，不将新增愿望写成已经具备的能力。"
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "变化影响使用者、动作与责任，必须重新澄清。明确未知及临时边界，使初稿可以继续讨论而不制造已获准的假象。\nA. 错误。未知不是满足，默认通过会掩盖关键前置。\nB. 正确。明确变化及其影响。\nC. 正确。将不确定事项变成可追踪的确认工作。\nD. 正确。保留范围边界，避免愿望变成无依据承诺。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "advanced",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0401-008／K4-REQ-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-001",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-01",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-value-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-001",
+      "type": "single",
+      "stem": "虚构案例每天120次咨询，只有60次属于FAQ候选任务。题设每次坐席投入工时平均6分钟，假设按相同口径降至4分钟，均含查找、补问与核验。暂不计其他岗位和维护投入，该假设成立时每天可能减少多少坐席投入工时？",
+      "options": [
+        {
+          "id": "a",
+          "text": "60分钟。"
+        },
+        {
+          "id": "b",
+          "text": "240分钟。"
+        },
+        {
+          "id": "c",
+          "text": "120分钟。"
+        },
+        {
+          "id": "d",
+          "text": "720分钟。"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "只对60次适用任务计算每次2分钟的差额：60×(6−4)=120分钟。题干明确计算人工投入工时；若只测任务历时，就不能直接换算人员投入。这是条件估算，不是实测结果。\nA. 错误。只计算了每次1分钟的差额，与题设不符。\nB. 错误。错误地把120次总咨询全部作为适用任务。\nC. 正确。适用分母和每次差额均正确。\nD. 错误。把120×6当成节省量，忽略范围和目标耗时。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-001／K4-FIT-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-002",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-01",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-value-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-002",
+      "type": "single",
+      "stem": "某FAQ方案按60次候选任务/日、每次坐席投入工时由6分钟降至4分钟，估算可能减少120分钟/日；4分钟目标尚未实测，费用与维护投入也未核算。以下表述最准确的是哪一项？",
+      "options": [
+        {
+          "id": "a",
+          "text": "在目标4分钟实现且质量可接受的条件下，候选任务可能释放2小时/日；实际效果、运行与维护成本待验证。"
+        },
+        {
+          "id": "b",
+          "text": "已经节省2小时/日，所以每天确定增加等额利润。"
+        },
+        {
+          "id": "c",
+          "text": "只要模型费用低于2小时人工费，项目就已证明值得正式上线。"
+        },
+        {
+          "id": "d",
+          "text": "把所有转人工时间排除后，2小时就可作为整个售后团队的实际节省。"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "120分钟＝2小时是条件工时差额。效果、成本、任务转移及质量仍需实际证据；已包含在单次投入中的核验时间不再重复扣算，其他岗位新增投入须另计。本题数据已完整给出，不依赖前题。\nA. 正确。限定条件与未验证项清楚。\nB. 错误。把期望当结果，并将释放工时等同利润。\nC. 错误。成本比较不能替代质量、风险与权限检查。\nD. 错误。排除转人工工作会低估团队实际投入。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-002／K4-FIT-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-003",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-02",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-evidence-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-003",
+      "type": "single",
+      "stem": "IT交付了查询工单接口说明，但测试身份和鉴权还未联调；创建接口只有草案。哪项结论合理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "文档齐全意味着已具备自动查询和创建能力。"
+        },
+        {
+          "id": "b",
+          "text": "先把写入放到正式环境试一次，再根据失败补权限。"
+        },
+        {
+          "id": "c",
+          "text": "只要模型知道字段名，就不需要接口测试。"
+        },
+        {
+          "id": "d",
+          "text": "接口仍是待验证条件；首期可保留人工建单，另取得测试身份和回执来验证接入。"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "接口说明是调研输入，不是运行证据。未具备写接口条件时，可以维持已确认的人工流程，并独立推进获准验证。\nA. 错误。混淆文档存在与鉴权、运行成功。\nB. 错误。没有相应验证和授权条件，不应以正式写入补测试。\nC. 错误。字段理解不能证明接口可调用或结果可靠。\nD. 正确。保留当前边界，并提出可执行的下一步取证动作。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-003／K4-FIT-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-004",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-02",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-ranking-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-004",
+      "type": "single",
+      "stem": "题设有30条已核对版本的FAQ、10条冲突项，尚未实测ADP效果。对FAQ场景最合理的判断是哪一项？",
+      "options": [
+        {
+          "id": "a",
+          "text": "资料数量已达30条，可以直接承诺上线后准确率。"
+        },
+        {
+          "id": "b",
+          "text": "优先准备限于已确认资料和内部用户的小范围验证，质量、权限与效果达标后再决定推进。"
+        },
+        {
+          "id": "c",
+          "text": "为扩大覆盖，把10条冲突项一并导入，让模型自行判断有效版本。"
+        },
+        {
+          "id": "d",
+          "text": "FAQ风险低，可以免除业务负责人和知识维护人。"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "已确认部分资料为试点提供有利条件，但不能代替实际运行和验收。未知效果与权限仍需证据。\nA. 错误。数量不是准确率或可上线证据。\nB. 正确。范围与待验证条件同时明确。\nC. 错误。资料有效性应由相应责任人确认，不能委托模型随意裁定。\nD. 错误。低风险相对判断不免除资料和业务责任。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-004／K4-FIT-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-005",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-03",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-ranking-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-005",
+      "type": "single",
+      "stem": "客户认为自动诊断最能缩短响应时间，但当前没有足够设备状态与经审核诊断标准。哪种方案调整最合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "增加“建议仅供参考”后，继续让Agent直接输出确定维修指令。"
+        },
+        {
+          "id": "b",
+          "text": "完全放弃这个业务领域，不再研究任何辅助任务。"
+        },
+        {
+          "id": "c",
+          "text": "暂缓自主诊断，先评估信息收集、获准资料检索和交工程师判断的辅助范围。"
+        },
+        {
+          "id": "d",
+          "text": "采用通用故障分类模板，用历史常见值补齐缺失设备状态后直接给出诊断。"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "当自主决定的关键前置缺失时，可把任务缩小到信息辅助并保留专业判断，避免风险，同时保留可研究的价值。\nA. 错误。提示语不能补齐诊断依据与责任条件。\nB. 错误。把自主诊断的阻断扩大成所有辅助任务都无价值。\nC. 正确。收紧了动作和责任范围，后续仍需验证辅助方案。\nD. 错误。通用模板与历史常见值不能证明这台设备的实际状态，也未补齐经审核诊断标准。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "advanced",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-005／K4-FIT-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-006",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-02",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-evidence-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-006",
+      "type": "multiple",
+      "stem": "在判断场景是否适合首期交付时，应检查哪些内容？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "资料来源、适用版本与维护负责人。"
+        },
+        {
+          "id": "b",
+          "text": "对需要接入的接口，核对身份、输入输出、失败回执及操作权限；无需接口的范围明确标不适用。"
+        },
+        {
+          "id": "c",
+          "text": "错误后果、人工接管和业务责任边界。"
+        },
+        {
+          "id": "d",
+          "text": "只要预计收益足够高，就将尚未确认的权限条件视为满足。"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "资料、接入与责任是交付依据。潜在收益不能替代未取得的权限或关键技术条件。\nA. 正确。属于知识准备与持续维护依据。\nB. 正确。对实际依赖的接口检查可用性与授权，不把“所有场景都必须接接口”设成前提。\nC. 正确。属于风险与组织承接依据。\nD. 错误。收益与授权是不同条件，不能相互抵消。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-006／K4-FIT-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-007",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-03",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-pilot-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-007",
+      "type": "multiple",
+      "stem": "团队决定先验证内部FAQ。哪些后续安排合理？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "冻结获准资料清单及样例，记录型号、版本和预期依据。"
+        },
+        {
+          "id": "b",
+          "text": "为了证明体验，先接上无测试环境的创建接口并开放给全部外部用户。"
+        },
+        {
+          "id": "c",
+          "text": "按一致计时与质量口径记录实际输出、耗时、失败和人工辅助。"
+        },
+        {
+          "id": "d",
+          "text": "先约定停止条件；发生越权读取或无依据的高风险结论时暂停并修订。"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "小范围验证需要受控输入、可比较数据和停止条件。不能同时扩大用户与写操作范围来绕过未完成前置。\nA. 正确。使输入与质量判定可追溯。\nB. 错误。同时越过接口准备和内部用户边界。\nC. 正确。保留完整测量信息，避免只挑成功样例。\nD. 正确。让风险能够实际阻断推进，而不是只写免责声明。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-007／K4-FIT-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0402-008",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-02",
+    "sourcePoint": "K4-FIT-03",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-02.fit-ranking-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0402-008",
+      "type": "multiple",
+      "stem": "原计划优先验证FAQ，随后发现关键资料许可尚未获批；同时业务方只批准赔付材料整理，没有批准决策或资金执行。应怎样更新结论？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "暂停使用许可未明的关键资料，由对应责任人补充证据或调整范围。"
+        },
+        {
+          "id": "b",
+          "text": "可以单独评估赔付材料整理，但保留人工审批及资金执行边界。"
+        },
+        {
+          "id": "c",
+          "text": "为了不改变排序，把资料许可写成“风险较低”，按原范围继续。"
+        },
+        {
+          "id": "d",
+          "text": "记录变化原因及下一项取证动作，重新确认首期范围与停止条件。"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "优先级依赖条件，条件变化就需要重评。批准一个辅助子任务，不等于批准整个自动赔付链路。\nA. 正确。处理新增的关键前置缺口。\nB. 正确。尊重已经批准的窄范围，未扩大到后续决定和执行。\nC. 错误。将未获许可弱化成评分问题，会掩盖真实阻断。\nD. 正确。保持决策依据与范围变更可追踪。",
+      "pointId": "kp.requirements",
+      "pool": "practice",
+      "difficulty": "advanced",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0402-008／K4-FIT-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-001",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-01",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-main-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-001",
+      "type": "single",
+      "stem": "本案例首期由内部坐席使用，工单创建仍由人工办理。哪条简化流程最符合当前范围？",
+      "options": [
+        {
+          "id": "a",
+          "text": "用户提问→读取全部资料→生成确定结论→自动赔付。"
+        },
+        {
+          "id": "b",
+          "text": "用户提问→自动建单→再补型号和查询权限。"
+        },
+        {
+          "id": "c",
+          "text": "收到问题→模型判断身份是否可信→直接读取工单。"
+        },
+        {
+          "id": "d",
+          "text": "核对身份与范围→补齐信息→在获准资料找依据→坐席核验答复，必要时人工接管/建单。"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "首期应把身份范围、信息补全和依据核对放在前面，并保留人工答复与建单边界。\nA. 错误。越过资料范围、专业决定和赔付限制。\nB. 错误。超出首期接口条件，也把必要前置放到写入之后。\nC. 错误。自然语言判断不能替代可信身份与权限控制。\nD. 正确。包含当前范围所需的前置、依据与人工责任。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-001／K4-FLOW-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-002",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-01",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-roles-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-002",
+      "type": "single",
+      "stem": "关于人工、Agent和业务系统的分工，下列表述最合理的是哪项？",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agent可整理信息与生成草稿，人工核对业务判断，业务系统执行授权规则并保存可核实记录。"
+        },
+        {
+          "id": "b",
+          "text": "Agent根据知识库里的例外说明直接作出审批决定，人工只在客户投诉后复核。"
+        },
+        {
+          "id": "c",
+          "text": "工单是否存在只取决于聊天中是否显示“创建成功”。"
+        },
+        {
+          "id": "d",
+          "text": "只要坐席确认了意图，业务系统就不必再检查写入权限。"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "建议、业务责任和系统事实具有不同职责，不能全部交给语言输出承担。\nA. 正确。三类职责边界清楚，协作关系合理。\nB. 错误。模型不能凭生成结果取得业务审批职责。\nC. 错误。聊天文字不是工单持久化回执。\nD. 错误。意图确认不等于业务授权。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-002／K4-FLOW-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-003",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-02",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-handoff-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-003",
+      "type": "single",
+      "stem": "用户已确认型号AX-10，询问E17原因。D-01没有该故障原因，D-02只适用于AX-20。最合适的设计路径是哪项？",
+      "options": [
+        {
+          "id": "a",
+          "text": "选用AX-20资料中最相似的内容，保证给出明确答案。"
+        },
+        {
+          "id": "b",
+          "text": "要求用户一直重复同一个问题，直到模型返回答案。"
+        },
+        {
+          "id": "c",
+          "text": "说明当前依据不足，携带已知型号、问题与资料缺口转给获授权工程师，并跟踪接收确认。"
+        },
+        {
+          "id": "d",
+          "text": "直接把该咨询标记为已解决，因为已经查过两份资料。"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "资料不足应允许产生明确的未解决结果，并交给适当角色继续处理；查询过资料不等于获得有效结论。\nA. 错误。型号不适用，不能借相似内容补成维修结论。\nB. 错误。重复提问不能生成缺失资料，也没有结束或接管机制。\nC. 正确。保留证据边界与后续责任。\nD. 错误。工作步骤完成不等于业务问题解决。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-003／K4-FLOW-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-004",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-03",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-execution-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-004",
+      "type": "single",
+      "stem": "在后续已获准测试的接口方案中，创建工单请求发出后超时，无法确认是否写入。哪种处理最合适？",
+      "options": [
+        {
+          "id": "a",
+          "text": "立即用新请求标识再创建，直到收到成功文字。"
+        },
+        {
+          "id": "b",
+          "text": "保留结果待确认，按原请求或业务系统查询核对；缺少安全恢复机制时交人工检查。"
+        },
+        {
+          "id": "c",
+          "text": "把超时统一当作未执行，向用户报告没有产生记录。"
+        },
+        {
+          "id": "d",
+          "text": "仅让模型判断成功概率，概率高就显示已创建。"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "超时只说明没有及时取得结果，不能证明操作未发生。先核对原操作，才能避免重复写入或错误报告。\nA. 错误。新建请求可能形成第二条工单。\nB. 正确。处理的是未知事实，并保留必要的人工出口。\nC. 错误。把通信现象误当成业务未执行证明。\nD. 错误。模型概率不能替代系统事实核对。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-004／K4-FLOW-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-005",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-03",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-execution-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-005",
+      "type": "single",
+      "stem": "在后续已获准测试的工单创建接口方案中，用户确认了创建工单草稿，但业务系统检查发现当前身份没有该客户范围的写权限。应怎样处理？",
+      "options": [
+        {
+          "id": "a",
+          "text": "因为用户已确认，跳过权限检查执行。"
+        },
+        {
+          "id": "b",
+          "text": "切换到开发者个人高权限账号，避免用户等待。"
+        },
+        {
+          "id": "c",
+          "text": "先创建，之后再补权限申请记录。"
+        },
+        {
+          "id": "d",
+          "text": "停止写入，说明当前限制，并走合法申请或具备职责的人工渠道。"
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "确认表示操作意图，不能扩张现有业务权限。权限不足应阻断写入，并提供合适的后续路径。\nA. 错误。把用户意图错误地当成授权。\nB. 错误。未经授权扩大执行身份，破坏原权限边界。\nC. 错误。事后申请不能补正先发生的越权动作。\nD. 正确。遵守当前权限并保留合法处理途径。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-005／K4-FLOW-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-006",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-04",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-walkthrough-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-006",
+      "type": "single",
+      "stem": "若本轮纸面审查范围明确为正常问答、型号缺失、依据缺失、越权和接管超时五类情境，哪一种检查最能支持“已覆盖这五类路径”的文档结论？",
+      "options": [
+        {
+          "id": "a",
+          "text": "逐条记录正常问答、型号缺失、依据缺失、越权和接管超时的输入、负责方、预期结果及出口。"
+        },
+        {
+          "id": "b",
+          "text": "只确认流程图每个方框都有箭头指向“完成”。"
+        },
+        {
+          "id": "c",
+          "text": "只演示一次最容易回答的问题，并把其余路径标为通过。"
+        },
+        {
+          "id": "d",
+          "text": "只核对正常流程的输入、输出与负责人，异常路径沿用正常流程的最终完成状态。"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "A支持的是题干限定的五类情境覆盖，不证明所有异常已穷尽。实际课程作业还要求用户直接要求人工、坐席核验不通过两条边界走查，后续接口结果不明另列。纸面预期仍不能证明真实ADP执行。\nA. 正确。包含可追踪的输入、职责与不同结果路径。\nB. 错误。连通不等于业务处理完整。\nC. 错误。单个成功路径不能覆盖异常，且不得代填未执行结果。\nD. 错误。正常路径字段齐全不证明异常可处理；缺资料、拒绝和待接管不能一律记成正常完成。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-006／K4-FLOW-04，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-007",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-01",
+    "sourceCognition": "理解",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-roles-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-007",
+      "type": "multiple",
+      "stem": "给本案例“按设备型号查找产品资料”节点设计输入、输出与责任时，哪些做法合理？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "输入包含问题、确切型号以及当前允许访问范围。"
+        },
+        {
+          "id": "b",
+          "text": "输出允许是适用片段及来源，也允许是没有可用依据。"
+        },
+        {
+          "id": "c",
+          "text": "让模型自行批准全部受限资料访问，以减少系统判断。"
+        },
+        {
+          "id": "d",
+          "text": "明确知识负责人维护资料，坐席核对输出适用性，系统执行访问约束。"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "节点应有明确条件和可处理的失败结果，并将授权及资料责任落实给相应系统与岗位。\nA. 正确。这些条件决定检索范围和适用性。\nB. 正确。承认没有答案也是需要处理的合法结果。\nC. 错误。生成模型不能替代业务权限批准。\nD. 正确。明确了不同职责，没有把它们都交给模型。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "basic",
+      "cognition": "recall",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-007／K4-FLOW-01，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-008",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-02",
+    "sourceCognition": "应用",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-handoff-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-008",
+      "type": "multiple",
+      "stem": "设计人工接管时，哪些字段或规则应保留？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "只要发出转交通知，就直接标记已受理。"
+        },
+        {
+          "id": "b",
+          "text": "明确触发条件、接收岗位和需要传递的最小必要上下文。"
+        },
+        {
+          "id": "c",
+          "text": "取得接收岗位明确受理确认，或系统已受理状态与接收责任人后，再标已受理；仅有建单编号仍待接管。"
+        },
+        {
+          "id": "d",
+          "text": "约定服务时段、确认时限、超时升级与对用户的后续说明。"
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "人工接管需要真实承接。通知送达、工单创建、人工受理和问题解决是不同事实；仅有创建回执不足以证明接收岗位已受理。\nA. 错误。发送事实不证明对方已接收并承担处理。\nB. 正确。帮助正确岗位接住问题且避免不必要的数据扩散。\nC. 正确。有明确受理状态和接收责任人，才有依据更新服务状态；创建成功只证明工单存在。\nD. 正确。使无人接收或渠道不可用时仍有处理路径。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "intermediate",
+      "cognition": "apply",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-008／K4-FLOW-02，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-009",
+    "revision": 2,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-03",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-execution-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-009",
+      "type": "multiple",
+      "stem": "在后续已获准测试的工单接口方案中，已确认提交意图且请求参数正确。审查执行与回执路径时，哪些发现意味着方案需要修订？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "模型生成“已创建”后就更新成功状态，没有可核实的业务回执。"
+        },
+        {
+          "id": "b",
+          "text": "实际调用身份通过权限检查，系统明确返回创建成功及可核实工单编号后，只更新“工单已创建”，不推定人工已受理。"
+        },
+        {
+          "id": "c",
+          "text": "未校验当前使用者和调用身份的数据权限，就先读取整条受限工单，再靠提示词要求不显示敏感部分。"
+        },
+        {
+          "id": "d",
+          "text": "创建结果不明时反复用新请求建单，没有查询恢复或人工检查路径。"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "三个问题分别涉及无依据成功、越权读取和重复副作用。B只根据明确的创建成功回执更新创建状态，且已有题设确认与合法权限，不推定服务受理，因此不是本题所问的缺陷。\nA. 正确。语言输出没有证明系统事实。\nB. 错误。本题要选择缺陷项；B的创建状态与回执一致，未把编号或创建成功误当人工受理。\nC. 正确。题干明确未作权限校验，读取已越过控制边界；事后限制展示不能补上读取前的授权。\nD. 正确。无法处理未知结果，可能造成重复记录。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "advanced",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-009／K4-FLOW-03，答案依据见对应内部版。"
+      }
+    }
+  },
+  {
+    "sourceId": "ADPFDE-P-0403-010",
+    "revision": 1,
+    "status": "draft",
+    "lessonId": "adp-fde.lesson.04-03",
+    "sourcePoint": "K4-FLOW-02",
+    "sourceCognition": "分析",
+    "reviewStepId": "adp-fde.lesson.04-03.flow-handoff-step",
+    "sourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+    "internalSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/答案与命题记录_内部版.md",
+    "row": {
+      "id": "q.adpfde-p-0403-010",
+      "type": "multiple",
+      "stem": "首期人工建单方案中，坐席发出转交通知后未收到确认，用户追问进度。哪些处理合理？请选择全部正确项。",
+      "options": [
+        {
+          "id": "a",
+          "text": "如实保持待接管状态，说明已有动作与可用后续渠道。"
+        },
+        {
+          "id": "b",
+          "text": "为了避免焦虑，先标已解决，后续有人处理再补记录。"
+        },
+        {
+          "id": "c",
+          "text": "按事先约定的确认时限升级到值班负责人；没有实际时限时先确认安排，不编造承诺。"
+        },
+        {
+          "id": "d",
+          "text": "认为通知成功就代表工单已受理，不再跟进。"
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "无人确认是需要处理的业务断点。应保留真实状态、进行升级并给出有依据的说明，而不是用显示成功代替服务承接。\nA. 正确。符合实际已知状态，并为用户保留下一步。\nB. 错误。虚构完成状态会掩盖未解决问题。\nC. 正确。尊重实际接管约定，不在缺依据时捏造时限。\nD. 错误。通知与受理是不同事实，不能省略确认和跟进。",
+      "pointId": "kp.solution-tradeoffs",
+      "pool": "practice",
+      "difficulty": "advanced",
+      "cognition": "analyze",
+      "source": {
+        "url": "https://cloud.tencent.com/document/product/658/137832",
+        "locator": "官方范围K4；原创样板v0.2 ADPFDE-P-0403-010／K4-FLOW-02，答案依据见对应内部版。"
+      }
+    }
+  }
+]

@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
 import type { createStudy } from "./server/study.server";
+import type { StudyVideoManagement } from "../../../packages/core/src/courses/study-video";
+import { StudyVideoManager } from "./study-video-manager";
 type Data = Awaited<ReturnType<ReturnType<typeof createStudy>["admin"]>> & {
   csrfToken: string;
+  media: StudyVideoManagement;
 };
 export function StudyManager({ data }: { data: Data }) {
   const [selected, setSelected] = useState(data.lessons[0]?.lessonId ?? ""),
@@ -74,6 +77,9 @@ export function StudyManager({ data }: { data: Data }) {
   return (
     <main>
       <h1>自学课节与媒体映射校验</h1>
+      <StudyVideoManager data={current.media} base={"/api/manage/courses/" + data.subjectId + "/study"}
+        csrf={data.csrfToken} refresh={refresh} />
+      {current.media.canEdit && <>
       <p>
         对当前已发布正文建立稳定步骤；媒体时长来自独立注册，保存前验证引用、顺序、范围和实际字幕。改写稿不在此发布。
       </p>
@@ -140,6 +146,7 @@ export function StudyManager({ data }: { data: Data }) {
         </>
       )}
       {notice && <p role="status">{notice}</p>}
+      </>}
     </main>
   );
 }

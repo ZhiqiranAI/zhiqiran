@@ -176,6 +176,7 @@ it("L20102-UI-TASK task opens only from a current server response, access denial
 it("L20102-UI-EDITOR stale mapping save preserves JSON draft and requires explicit revision refresh", async () => {
   const initial = {
       subjectId: "study",
+      media: { canEdit: true, canReview: false, lessons: [], versions: [], history: [] },
       csrfToken: "csrf",
       assets: [],
       lessons: [

@@ -1,5 +1,3 @@
-import { createHash } from "node:crypto";
-import { Readable, Transform } from "node:stream";
 import {
   studySaveSchema,
   studyManifestSchema,
@@ -18,7 +16,8 @@ import {
   type SqlConnection,
 } from "./platform/database.server";
 import type { DeliveryObjects } from "./delivery-objects.server";
-import { parseRange } from "./downloads.server";
+import { captionBytes, respondStudyAsset, type StoredStudyPart } from "./study-assets.server";
+import { createStudyVideos } from "./study-videos.server";
 type Source = {
   lesson: StudyLesson;
   assets: (StudyAsset & { objectKey: string })[];
@@ -31,8 +30,8 @@ type Raw = {
   revision: number;
   fingerprint: string;
   source: Source;
+  attachment?: { durationMs: number; fingerprint: string; parts: Record<"video" | "caption" | "poster", StoredStudyPart> };
 };
-const hash = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 export const studyBase = (subject: string, lesson: string) =>
   "/api/learner/courses/" +
   encodeURIComponent(subject) +
@@ -48,7 +47,7 @@ export async function studyRaw(
   if (!v.success) throw new DataError("ACCESS_DENIED");
   return (
     await c.query<{ data: Raw }>(
-      "SELECT public.learn_study_read($1,$2,$3::jsonb)data",
+      "SELECT public.learn_study_delivery_read($1,$2,$3::jsonb)data",
       [subject, lesson, JSON.stringify(v.data)],
     )
   ).rows[0].data;
@@ -87,11 +86,8 @@ export async function studyView(
       raw.manifest,
       raw.source.assets,
     );
-    const query =
-        "?context=" +
-        encodeURIComponent(JSON.stringify(selfStudyContext.parse(context))) +
-        "&v=" +
-        raw.fingerprint,
+    const reference = "?context=" + encodeURIComponent(JSON.stringify(selfStudyContext.parse(context))) + "&v=",
+      query = reference + raw.fingerprint,
       base = studyBase(subject, lesson);
     let start = 0;
     return {
@@ -104,7 +100,20 @@ export async function studyView(
         baseline: raw.source.lesson.unit.baseline,
       },
       taskUrl: base + "/task" + query,
-      ...(raw.manifest.video
+      ...(raw.attachment ? {
+        video: {
+          supplement: true,
+          fingerprint: raw.attachment.fingerprint,
+          durationMs: raw.attachment.durationMs,
+          poster: base + "/parts/poster" + reference + raw.attachment.fingerprint,
+          segments: [{
+            url: base + "/parts/segment-0" + reference + raw.attachment.fingerprint,
+            captionUrl: base + "/parts/caption-0" + reference + raw.attachment.fingerprint,
+            startMs: 0,
+            durationMs: raw.attachment.durationMs,
+          }],
+        },
+      } : raw.manifest.video
         ? {
             video: {
               durationMs,
@@ -132,32 +141,6 @@ export async function studyView(
       reason: "当前媒体映射无法核对，任务入口已暂停。",
     };
   }
-}
-async function captionBytes(
-  objects: DeliveryObjects,
-  asset: Source["assets"][number],
-) {
-  if (asset.size > 1024 * 1024) throw new DataError("INVALID_STUDY");
-  const head = await objects.headObject(asset.objectKey);
-  if (head.size !== Number(asset.size))
-    throw new DataError("OBJECT_UNAVAILABLE");
-  const { stream } = await objects.getObjectStream(asset.objectKey),
-    chunks: Buffer[] = [];
-  let size = 0;
-  try {
-    for await (const chunk of stream) {
-      size += chunk.length;
-      if (size > Number(asset.size) || size > 1024 * 1024)
-        throw new DataError("OBJECT_UNAVAILABLE");
-      chunks.push(Buffer.from(chunk));
-    }
-  } finally {
-    stream.destroy();
-  }
-  const b = Buffer.concat(chunks);
-  if (size !== Number(asset.size) || hash(b) !== asset.sha256)
-    throw new DataError("OBJECT_UNAVAILABLE");
-  return b;
 }
 export function createStudy(
   database: () => Promise<LearnDatabase>,
@@ -192,6 +175,7 @@ export function createStudy(
         ).rows[0].data,
     );
   return {
+    videos: createStudyVideos(database, objects),
     async admin(principal: Principal, subject: string) {
       const data = await (
         await database()
@@ -337,8 +321,16 @@ export function createStudy(
         )
           throw new DataError("ACCESS_DENIED");
         const r = await raw(identity, subject, lesson, context);
-        if (r.status !== "ready" || r.fingerprint !== fingerprint)
+        if (r.status !== "ready" || (r.attachment?.fingerprint ?? r.fingerprint) !== fingerprint)
           throw new DataError("ACCESS_DENIED");
+        if (r.attachment) {
+          switch (part) {
+            case "segment-0": return { asset: r.attachment.parts.video };
+            case "poster": return { asset: r.attachment.parts.poster };
+            case "caption-0": return { asset: r.attachment.parts.caption, captionDuration: r.attachment.durationMs };
+            default: throw new DataError("ACCESS_DENIED");
+          }
+        }
         try {
           validateStudy(
             r.source.lesson,
@@ -359,132 +351,12 @@ export function createStudy(
         }
         const asset = r.source.assets.find((a) => a.id === id);
         if (!asset?.ready) throw new DataError("ACCESS_DENIED");
-        return { asset, video, r };
+        const captionDuration = m?.[1] === "caption"
+          ? r.source.assets.find((a) => a.id === video.segments[Number(m[2])].assetId)!.durationMs!
+          : undefined;
+        return { asset, captionDuration };
       }
-      const { asset, video, r } = await authorize(),
-        store = await objects();
-      const headers = new Headers({
-        "Cache-Control": "private, no-store",
-        Vary: "Cookie, Range",
-        "X-Content-Type-Options": "nosniff",
-        "Referrer-Policy": "no-referrer",
-        "Content-Type": asset.mime,
-        "Content-Disposition": "inline",
-        "Accept-Ranges": "bytes",
-      });
-      const head = await store.headObject(asset.objectKey);
-      if (head.size !== Number(asset.size))
-        throw new DataError("OBJECT_UNAVAILABLE");
-      const range = parseRange(
-        request.headers.get("Range"),
-        Number(asset.size),
-      );
-      if (range === false) {
-        headers.set("Content-Range", "bytes */" + asset.size);
-        return new Response(null, { status: 416, headers });
-      }
-      const size = range ? range.end - range.start + 1 : Number(asset.size);
-      headers.set("Content-Length", String(size));
-      if (range)
-        headers.set(
-          "Content-Range",
-          `bytes ${range.start}-${range.end}/${asset.size}`,
-        );
-      if (request.method === "HEAD")
-        return new Response(null, { status: range ? 206 : 200, headers });
-      if (part.startsWith("caption-")) {
-        const bytes = await captionBytes(store, asset),
-          index = Number(part.slice(8)),
-          duration = r.source.assets.find(
-            (a) => a.id === video.segments[index].assetId,
-          )!.durationMs!;
-        try {
-          validateCaptions(
-            new TextDecoder("utf-8", { fatal: true }).decode(bytes),
-            duration,
-          );
-        } catch {
-          throw new DataError("OBJECT_UNAVAILABLE");
-        }
-        await authorize();
-        return new Response(
-          new Uint8Array(
-            range ? bytes.subarray(range.start, range.end + 1) : bytes,
-          ),
-          { status: range ? 206 : 200, headers },
-        );
-      }
-      const abort = new AbortController(),
-        cancel = () => abort.abort();
-      request.signal.addEventListener("abort", cancel, { once: true });
-      if (request.signal.aborted) cancel();
-      let stream: Readable | undefined,
-        timer: ReturnType<typeof setInterval> | undefined;
-      let checking = false;
-      const meter = new Transform({
-        transform(chunk: Buffer, _encoding, callback) {
-          void authorize()
-            .then(() => {
-              count += chunk.length;
-              digest.update(chunk);
-              callback(
-                count > size ? new DataError("OBJECT_UNAVAILABLE") : null,
-                chunk,
-              );
-            })
-            .catch(() => callback(new DataError("ACCESS_DENIED")));
-        },
-        flush(callback) {
-          callback(
-            count !== size || (!range && digest.digest("hex") !== asset.sha256)
-              ? new DataError("OBJECT_UNAVAILABLE")
-              : undefined,
-          );
-        },
-      });
-      let count = 0;
-      const digest = createHash("sha256");
-      const cleanup = () => {
-        abort.signal.removeEventListener("abort", onAbort);
-        clearInterval(timer);
-        request.signal.removeEventListener("abort", cancel);
-        abort.abort();
-        stream?.destroy();
-      };
-      meter.once("close", cleanup);
-      meter.once("end", cleanup);
-      const onAbort = () => meter.destroy(new DataError("OBJECT_UNAVAILABLE"));
-      abort.signal.addEventListener("abort", onAbort, { once: true });
-      try {
-        const result = await store.getObjectStream(asset.objectKey, {
-          range: range ? `bytes=${range.start}-${range.end}` : undefined,
-          signal: abort.signal,
-        });
-        stream = result.stream;
-        if (range && result.status !== undefined && result.status !== 206)
-          throw Error();
-        timer = setInterval(() => {
-          if (checking) return;
-          checking = true;
-          void authorize()
-            .catch(() => meter.destroy(new DataError("ACCESS_DENIED")))
-            .finally(() => {
-              checking = false;
-            });
-        }, 1000);
-        stream.on("error", () =>
-          meter.destroy(new DataError("OBJECT_UNAVAILABLE")),
-        );
-        stream.pipe(meter);
-        return new Response(
-          Readable.toWeb(meter) as ReadableStream<Uint8Array>,
-          { status: range ? 206 : 200, headers },
-        );
-      } catch {
-        cleanup();
-        meter.destroy();
-        throw new DataError("OBJECT_UNAVAILABLE");
-      }
+      return respondStudyAsset(request, await objects(), authorize);
     },
   };
 }

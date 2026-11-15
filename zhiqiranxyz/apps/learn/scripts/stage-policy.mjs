@@ -43,9 +43,36 @@ const firstBatchRegression = {
 const firstBatchClosure = { ...firstBatchRegression,
   releaseScope: "L2-first-batch-frozen-candidate-controlled",
 };
+const adpCourseWorkflow = {
+  files: ["tests/adp-fde-workflow.test.ts", "tests/adp-fde-course.test.ts",
+    "tests/adp-fde-sample.test.ts", "tests/study.test.ts", "tests/first-batch.test.ts"],
+  assertions: ["L20703-ASSESS", "L20703-PRACTICE", "L20703-MEDIA", "L20702-CONTENT",
+    "L20702-BLUEPRINT", "L20702-DELIVERY", "L20702-PERSIST", "L20701-IMPORT",
+    "L20102-FORMS", "L20102-CAPTIONS", "L20801-CLOSED"],
+  releaseScope: "L2-adp-fde-course-workflow-controlled",
+  publicConsumer: false,
+  timeoutMs: 900000,
+};
 
 export const suites = {
   F: {
+    "L2-F07": adpCourseWorkflow,
+    "L2-F07-03": adpCourseWorkflow,
+    "L2-F07-01": {
+      files: ["tests/adp-fde-sample.test.ts", "tests/first-batch.test.ts"],
+      assertions: ["L20701-IMPORT", "L20701-READ", "L20701-PRACTICE", "L20701-TASK", "L20801-CLOSED"],
+      releaseScope: "L2-adp-fde-sample-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
+    "L2-F07-02": {
+      files: ["tests/adp-fde-course.test.ts", "tests/adp-fde-sample.test.ts", "tests/first-batch.test.ts"],
+      assertions: ["L20702-CONTENT", "L20702-BLUEPRINT", "L20702-DELIVERY", "L20702-PERSIST",
+        "L20701-IMPORT", "L20801-CLOSED"],
+      releaseScope: "L2-adp-fde-full-content-controlled",
+      publicConsumer: false,
+      timeoutMs: 600000,
+    },
     "L2-F08": firstBatchClosure,
     "L2-F08-03": firstBatchClosure,
     "L2-F08-02": firstBatchRegression,

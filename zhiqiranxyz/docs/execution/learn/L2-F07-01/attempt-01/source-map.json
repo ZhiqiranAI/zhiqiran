@@ -1,0 +1,1151 @@
+{
+  "outlineVersion": "1.3",
+  "scope": "local-controlled-sample",
+  "lessons": [
+    {
+      "lessonCode": "00-01",
+      "title": "课程导学：FDE 考什么、怎么学",
+      "minutesBudget": 10,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_00导学与入学诊断/00-01_课程导学：FDE 考什么、怎么学/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "70aa5bda7801340d41b9eada24e5b2707f53960052d27d00270542ac48268d26",
+      "platformPointIds": [],
+      "practiceSourceIds": [],
+      "practiceSourceFile": null,
+      "practiceSourceSha256": null,
+      "practicePlanRef": "ADP-FDE认证备考课_00导学与入学诊断/00-01_课程导学：FDE 考什么、怎么学/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "00-02",
+      "title": "入学诊断：找到你的知识短板",
+      "minutesBudget": 12,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_00导学与入学诊断/00-02_入学诊断：找到你的知识短板/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "9953ad62f39bf931387b5df64e2ecf2b79e25a1c1921b84c821dd1dca9275bf6",
+      "platformPointIds": [],
+      "practiceSourceIds": [],
+      "practiceSourceFile": null,
+      "practiceSourceSha256": null,
+      "practicePlanRef": "ADP-FDE认证备考课_00导学与入学诊断/00-02_入学诊断：找到你的知识短板/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "01-01",
+      "title": "AI、机器学习与生成式 AI：概念和关系",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-01_AI、机器学习与生成式AI：概念和关系/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "044b2fdeff821bb772a93e3a4893f5ea29dd66454bf22803198aca839449a9d4",
+      "platformPointIds": [
+        "kp.model-basics"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0101-001",
+        "ADPFDE-P-0101-002",
+        "ADPFDE-P-0101-003",
+        "ADPFDE-P-0101-004",
+        "ADPFDE-P-0101-005",
+        "ADPFDE-P-0101-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_01基础课/01-01_AI、机器学习与生成式AI：概念和关系/练习题_学员版.md",
+      "practiceSourceSha256": "d644c374d1168a5b837b3ab6771f6edf14857fcbc1d978152691ca1a558188d9",
+      "practicePlanRef": "ADP-FDE认证备考课_01基础课/01-01_AI、机器学习与生成式AI：概念和关系/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "01-02",
+      "title": "大语言模型：Token、多模态与幻觉",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-02_大语言模型：Token、多模态与幻觉/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "1c0af02b19b106b803fc94b6468981fe6336786084fb8e318dbd88b842be673d",
+      "platformPointIds": [
+        "kp.model-basics"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0102-001",
+        "ADPFDE-P-0102-002",
+        "ADPFDE-P-0102-003",
+        "ADPFDE-P-0102-004",
+        "ADPFDE-P-0102-005",
+        "ADPFDE-P-0102-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_01基础课/01-02_大语言模型：Token、多模态与幻觉/练习题_学员版.md",
+      "practiceSourceSha256": "d14ab681f23d40f4fddb7a0c86d15359f519f6aa7eabaf602983ca20dacde513",
+      "practicePlanRef": "ADP-FDE认证备考课_01基础课/01-02_大语言模型：Token、多模态与幻觉/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "01-03",
+      "title": "从对话模型到 Agent",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-03_从对话模型到Agent/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "6207c251e8c8cf5c52b0cc9c245b839bbc57e5ba5abcb4a0182d763bf8125f5f",
+      "platformPointIds": [
+        "kp.agent-context"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0103-001",
+        "ADPFDE-P-0103-002",
+        "ADPFDE-P-0103-003",
+        "ADPFDE-P-0103-004",
+        "ADPFDE-P-0103-005",
+        "ADPFDE-P-0103-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_01基础课/01-03_从对话模型到Agent/练习题_学员版.md",
+      "practiceSourceSha256": "bd0d1767e699c1809936f23a85789fcf28d7e9b1ff4927cb62886890a5b410db",
+      "practicePlanRef": "ADP-FDE认证备考课_01基础课/01-03_从对话模型到Agent/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "01-04",
+      "title": "Embedding、RAG 与工具调用",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_01基础课/01-04_Embedding、RAG与工具调用/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "82ea3fa35727976b3c58cc15dbadc57fc20fa2c7968d88e3cbd7d5aa47a7469d",
+      "platformPointIds": [
+        "kp.semantic-retrieval"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0104-001",
+        "ADPFDE-P-0104-002",
+        "ADPFDE-P-0104-003",
+        "ADPFDE-P-0104-004",
+        "ADPFDE-P-0104-005",
+        "ADPFDE-P-0104-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_01基础课/01-04_Embedding、RAG与工具调用/练习题_学员版.md",
+      "practiceSourceSha256": "1be2dda3f35a5d925c5cef786eef02a1052e65ecf539c3e76268b29e77ad0165",
+      "practicePlanRef": "ADP-FDE认证备考课_01基础课/01-04_Embedding、RAG与工具调用/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "02-01",
+      "title": "ADP 是什么：企业级智能体开发平台",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_02产品定位与边界/02-01_ADP是什么：企业级智能体开发平台/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "f1b82972641837aafdbff333322e84cc0c1183bf7199e581cfdfd4ea7408a2b6",
+      "platformPointIds": [
+        "kp.product-scope"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0201-001",
+        "ADPFDE-P-0201-002",
+        "ADPFDE-P-0201-003",
+        "ADPFDE-P-0201-004",
+        "ADPFDE-P-0201-005",
+        "ADPFDE-P-0201-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_02产品定位与边界/02-01_ADP是什么：企业级智能体开发平台/练习题_学员版.md",
+      "practiceSourceSha256": "188dbcdae4f09d321acd89b8f4fe813ad779ab312ee32a9a130c547258fd8180",
+      "practicePlanRef": "ADP-FDE认证备考课_02产品定位与边界/02-01_ADP是什么：企业级智能体开发平台/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "02-02",
+      "title": "ADP 能力地图与能力边界",
+      "minutesBudget": 12,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_02产品定位与边界/02-02_ADP能力地图与能力边界/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "90df29109f23d673e25b7f90836a64a94e8730d2811978982b6fe78690365bbd",
+      "platformPointIds": [
+        "kp.product-scope"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0202-001",
+        "ADPFDE-P-0202-002",
+        "ADPFDE-P-0202-003",
+        "ADPFDE-P-0202-004",
+        "ADPFDE-P-0202-005",
+        "ADPFDE-P-0202-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_02产品定位与边界/02-02_ADP能力地图与能力边界/练习题_学员版.md",
+      "practiceSourceSha256": "10123ec4805c5a7aee6c12bbd581db48b5b03f9813e0e9220a6cb770076b3cb1",
+      "practicePlanRef": "ADP-FDE认证备考课_02产品定位与边界/02-02_ADP能力地图与能力边界/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "02-03",
+      "title": "四种应用模式与方案选择概览",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_02产品定位与边界/02-03_四种应用模式与方案选择概览/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "73fc34a8f396431a180e379136daa9da84c1fbf9b6c3ce2da6c4189669a1102f",
+      "platformPointIds": [
+        "kp.mode-selection"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0203-001",
+        "ADPFDE-P-0203-002",
+        "ADPFDE-P-0203-003",
+        "ADPFDE-P-0203-004",
+        "ADPFDE-P-0203-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_02产品定位与边界/02-03_四种应用模式与方案选择概览/练习题_学员版.md",
+      "practiceSourceSha256": "0a9ae6e272732afd5690d43188ee0a7a052bad688ce019a8ce2e80d1acadfccb",
+      "practicePlanRef": "ADP-FDE认证备考课_02产品定位与边界/02-03_四种应用模式与方案选择概览/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-01",
+      "title": "应用创建与模型配置",
+      "minutesBudget": 12,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-01_应用创建与模型配置/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "24d48e7a798a9480a0bb24029726a4a1507dab358dc8d641c0c2352e7bf98713",
+      "platformPointIds": [
+        "kp.model-configuration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0301-001",
+        "ADPFDE-P-0301-002",
+        "ADPFDE-P-0301-003",
+        "ADPFDE-P-0301-004",
+        "ADPFDE-P-0301-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-01_应用创建与模型配置/练习题_学员版.md",
+      "practiceSourceSha256": "051b8dd88d8cc0aaecb7e5cc7f38818fccc50c292ac6bb5172031d14c6de0da8",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-01_应用创建与模型配置/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-02",
+      "title": "角色指令、变量与长期记忆",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-02_角色指令、变量与长期记忆/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "544f8296ca23ac55eaa169d281b89a2a20ab3c8180735a800591778a6db9737e",
+      "platformPointIds": [
+        "kp.agent-context",
+        "kp.model-configuration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0302-001",
+        "ADPFDE-P-0302-002",
+        "ADPFDE-P-0302-003",
+        "ADPFDE-P-0302-004",
+        "ADPFDE-P-0302-005",
+        "ADPFDE-P-0302-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-02_角色指令、变量与长期记忆/练习题_学员版.md",
+      "practiceSourceSha256": "9745d7570c5bfc40e933a9ce77b2943a593bbf69c8ecba75bbbb363c4eed2cfb",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-02_角色指令、变量与长期记忆/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-03",
+      "title": "知识库：文档、问答、网页与 Schema",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-03_知识库：文档、问答、网页与Schema/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "7a6b8c28c66d9331ba000109362d6b2f9b14e2575eecb9bdcba2a0076627c116",
+      "platformPointIds": [
+        "kp.knowledge-schema"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0303-001",
+        "ADPFDE-P-0303-002",
+        "ADPFDE-P-0303-003",
+        "ADPFDE-P-0303-004",
+        "ADPFDE-P-0303-005",
+        "ADPFDE-P-0303-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-03_知识库：文档、问答、网页与Schema/练习题_学员版.md",
+      "practiceSourceSha256": "0ad7f8d612ae4425ae2e648f1a59298e7785c4908c26bb2c46556b39e0728545",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-03_知识库：文档、问答、网页与Schema/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-04",
+      "title": "MCP、工具与外部 API 接入",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-04_MCP、工具与外部API接入/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "814f20053b64c0560cd2efdb6b1b9acd68c4990cd9479e7948380351ce7536dc",
+      "platformPointIds": [
+        "kp.tool-integration",
+        "kp.access-control"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0304-001",
+        "ADPFDE-P-0304-002",
+        "ADPFDE-P-0304-003",
+        "ADPFDE-P-0304-004",
+        "ADPFDE-P-0304-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-04_MCP、工具与外部API接入/练习题_学员版.md",
+      "practiceSourceSha256": "3caee1056decb6b379e7c5f14dcd6196a5c2e0b74950801abb69574b0fdde9ba",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-04_MCP、工具与外部API接入/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-05",
+      "title": "Skills：封装可复用的任务能力",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-05_Skills：封装可复用的任务能力/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "f1698e745e859d54cb369c6919793a92c1fe00884bd33017f02c724fa7fc6936",
+      "platformPointIds": [
+        "kp.tool-integration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0305-001",
+        "ADPFDE-P-0305-002",
+        "ADPFDE-P-0305-003",
+        "ADPFDE-P-0305-004",
+        "ADPFDE-P-0305-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-05_Skills：封装可复用的任务能力/练习题_学员版.md",
+      "practiceSourceSha256": "8dfbac608c3ce7d8fa1ca4269839d08d18d6e9bc3330828665324965cab23b9c",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-05_Skills：封装可复用的任务能力/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-06",
+      "title": "Workflow：把业务流程变成可执行编排",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-06_Workflow：把业务流程变成可执行编排/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "e967d24771d603d241a4a62f030be3271ef78a596a91248901af7cdcefb17b3c",
+      "platformPointIds": [
+        "kp.agent-orchestration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0306-001",
+        "ADPFDE-P-0306-002",
+        "ADPFDE-P-0306-003",
+        "ADPFDE-P-0306-004",
+        "ADPFDE-P-0306-005",
+        "ADPFDE-P-0306-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-06_Workflow：把业务流程变成可执行编排/练习题_学员版.md",
+      "practiceSourceSha256": "7fec17f02d4c3cbf186f889774e97608d346725f94ba0cf32b33b38a4a31b170",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-06_Workflow：把业务流程变成可执行编排/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-07",
+      "title": "Multi-Agent：角色分工与协作",
+      "minutesBudget": 18,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-07_Multi-Agent：角色分工与协作/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "2581b1e800f3404f91a8fa29601f7ca9758d206cf685cceedd9887995ddb8b15",
+      "platformPointIds": [
+        "kp.agent-orchestration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0307-001",
+        "ADPFDE-P-0307-002",
+        "ADPFDE-P-0307-003",
+        "ADPFDE-P-0307-004",
+        "ADPFDE-P-0307-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-07_Multi-Agent：角色分工与协作/练习题_学员版.md",
+      "practiceSourceSha256": "2100282dbc328d9e9a3e70bbb3508af4fa0bdab02c14492ec21e54765cc35b5e",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-07_Multi-Agent：角色分工与协作/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-08",
+      "title": "Claw 模式实战：工作空间与任务执行",
+      "minutesBudget": 18,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-08_Claw模式实战：工作空间与任务执行/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "e89a83ba55b3f6dbde0b63a8e98928c0bdcd6932451b502165d45022222ba161",
+      "platformPointIds": [
+        "kp.agent-orchestration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0308-001",
+        "ADPFDE-P-0308-002",
+        "ADPFDE-P-0308-003",
+        "ADPFDE-P-0308-004",
+        "ADPFDE-P-0308-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-08_Claw模式实战：工作空间与任务执行/练习题_学员版.md",
+      "practiceSourceSha256": "cf5a9e9f9ab1820a6b1d26fcf1f0be8a27cad224940e526e78809ff5f9a3da76",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-08_Claw模式实战：工作空间与任务执行/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-09",
+      "title": "智能工作台：业务入口与工具使用",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-09_智能工作台：业务入口与工具使用/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "8bdceae73a7e19ad7d6b5d5e62d95277990159a4b8fbe1fbb9929a95f7a87d26",
+      "platformPointIds": [
+        "kp.agent-orchestration"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0309-001",
+        "ADPFDE-P-0309-002",
+        "ADPFDE-P-0309-003",
+        "ADPFDE-P-0309-004",
+        "ADPFDE-P-0309-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-09_智能工作台：业务入口与工具使用/练习题_学员版.md",
+      "practiceSourceSha256": "c9457734d6bdcadc7fad5dfac04bcbe8be856d3ed96ee76a52a815c598c32665",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-09_智能工作台：业务入口与工具使用/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "03-10",
+      "title": "应用发布、渠道接入与上线检查",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_03核心功能与应用搭建/03-10_应用发布、渠道接入与上线检查/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "c2bc75110a0b9100b084305e5a690952d432474fffbb68984b4ac0a9bbc31c8a",
+      "platformPointIds": [
+        "kp.application-release",
+        "kp.handover"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0310-001",
+        "ADPFDE-P-0310-002",
+        "ADPFDE-P-0310-003",
+        "ADPFDE-P-0310-004",
+        "ADPFDE-P-0310-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_03核心功能与应用搭建/03-10_应用发布、渠道接入与上线检查/练习题_学员版.md",
+      "practiceSourceSha256": "20624f37e49fc4b1075e116e316e3577ac687846c18380400cbde073bb4f6876",
+      "practicePlanRef": "ADP-FDE认证备考课_03核心功能与应用搭建/03-10_应用发布、渠道接入与上线检查/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "04-01",
+      "title": "客户访谈与需求澄清",
+      "minutesBudget": 12,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/生产卡.md",
+      "state": "sample",
+      "cardSha256": "41686a1599ab6785b0df3f003379663d93db75815a1b07b510075c74e07d7abd",
+      "platformPointIds": [
+        "kp.requirements"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0401-001",
+        "ADPFDE-P-0401-002",
+        "ADPFDE-P-0401-003",
+        "ADPFDE-P-0401-004",
+        "ADPFDE-P-0401-005",
+        "ADPFDE-P-0401-006",
+        "ADPFDE-P-0401-007",
+        "ADPFDE-P-0401-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/练习题_学员版.md",
+      "practiceSourceSha256": "e6cc4f0992972377a633594586f9a8648b7e278f9ae39bd91ff9bd9531b501c5",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-01_客户访谈与需求澄清/生产卡.md",
+      "sampleTaskId": "adp-fde.practice.04-01"
+    },
+    {
+      "lessonCode": "04-02",
+      "title": "场景价值与可行性判断",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/生产卡.md",
+      "state": "sample",
+      "cardSha256": "39bc9c4080ce07817408d3b4a85af09f4c5c798eb76223eeb189d7b125b02a09",
+      "platformPointIds": [
+        "kp.requirements"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0402-001",
+        "ADPFDE-P-0402-002",
+        "ADPFDE-P-0402-003",
+        "ADPFDE-P-0402-004",
+        "ADPFDE-P-0402-005",
+        "ADPFDE-P-0402-006",
+        "ADPFDE-P-0402-007",
+        "ADPFDE-P-0402-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/练习题_学员版.md",
+      "practiceSourceSha256": "a35743aca675dcdc40a5b179dbfb388ad6df5905206996d88210f6b7b0060b35",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-02_场景价值与可行性判断/生产卡.md",
+      "sampleTaskId": "adp-fde.practice.04-02"
+    },
+    {
+      "lessonCode": "04-03",
+      "title": "业务流程与 Agent 任务边界拆解",
+      "minutesBudget": 15,
+      "practiceCount": 10,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/生产卡.md",
+      "state": "sample",
+      "cardSha256": "819d30805c8bf43de974f2949d652bd47881e06da03c846612dc1d20fa22c325",
+      "platformPointIds": [
+        "kp.solution-tradeoffs"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0403-001",
+        "ADPFDE-P-0403-002",
+        "ADPFDE-P-0403-003",
+        "ADPFDE-P-0403-004",
+        "ADPFDE-P-0403-005",
+        "ADPFDE-P-0403-006",
+        "ADPFDE-P-0403-007",
+        "ADPFDE-P-0403-008",
+        "ADPFDE-P-0403-009",
+        "ADPFDE-P-0403-010"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/练习题_学员版.md",
+      "practiceSourceSha256": "0d3b78b29177e4f424dd204c6d5c39ad2570277108838988d17f474a067d007e",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-03_业务流程与Agent任务边界拆解/生产卡.md",
+      "sampleTaskId": "adp-fde.practice.04-03"
+    },
+    {
+      "lessonCode": "04-04",
+      "title": "应用模式与技术方案选型",
+      "minutesBudget": 15,
+      "practiceCount": 10,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-04_应用模式与技术方案选型/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "e22cc08136de0ea77006940a9fd1ebd703f7a2331a9058ea28236584dfd1e75f",
+      "platformPointIds": [
+        "kp.mode-selection",
+        "kp.solution-tradeoffs"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0404-001",
+        "ADPFDE-P-0404-002",
+        "ADPFDE-P-0404-003",
+        "ADPFDE-P-0404-004",
+        "ADPFDE-P-0404-005",
+        "ADPFDE-P-0404-006",
+        "ADPFDE-P-0404-007",
+        "ADPFDE-P-0404-008",
+        "ADPFDE-P-0404-009",
+        "ADPFDE-P-0404-010"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-04_应用模式与技术方案选型/练习题_学员版.md",
+      "practiceSourceSha256": "aa23b29979c5756d9c529914cdbce4d366c08c85b50064b66c9cf8dc1605db47",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-04_应用模式与技术方案选型/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "04-05",
+      "title": "知识、工具与数据方案设计",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-05_知识、工具与数据方案设计/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "066083ad4787d9988808750446d0303a1556887e1c1fbef9cd3559722e4c635e",
+      "platformPointIds": [
+        "kp.solution-tradeoffs"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0405-001",
+        "ADPFDE-P-0405-002",
+        "ADPFDE-P-0405-003",
+        "ADPFDE-P-0405-004",
+        "ADPFDE-P-0405-005",
+        "ADPFDE-P-0405-006",
+        "ADPFDE-P-0405-007",
+        "ADPFDE-P-0405-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-05_知识、工具与数据方案设计/练习题_学员版.md",
+      "practiceSourceSha256": "adfdc74a4c92934e29e2ca00af94c17206dd9a6f847fba7af1d94a15a182a569",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-05_知识、工具与数据方案设计/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "04-06",
+      "title": "非功能需求：质量、成本、安全与运维取舍",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-06_非功能需求：质量、成本、安全与运维取舍/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "90f6532f2065dcf42094cd46ab201187f04bd3f3a856c704176df72042eb3de1",
+      "platformPointIds": [
+        "kp.solution-tradeoffs"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0406-001",
+        "ADPFDE-P-0406-002",
+        "ADPFDE-P-0406-003",
+        "ADPFDE-P-0406-004",
+        "ADPFDE-P-0406-005",
+        "ADPFDE-P-0406-006",
+        "ADPFDE-P-0406-007",
+        "ADPFDE-P-0406-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-06_非功能需求：质量、成本、安全与运维取舍/练习题_学员版.md",
+      "practiceSourceSha256": "41f1d76c641c52d8f76962619ad9f87a6b57a2381215a389dba43bd574afd358",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-06_非功能需求：质量、成本、安全与运维取舍/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "04-07",
+      "title": "方案评审、Demo 路径与交付计划",
+      "minutesBudget": 18,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_04样板课/04-07_方案评审、Demo路径与交付计划/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "9ca77beca942d23329ec0f12684cb6581bc1de400ccfb120291cc19fbc67ba0e",
+      "platformPointIds": [
+        "kp.demo-acceptance"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0407-001",
+        "ADPFDE-P-0407-002",
+        "ADPFDE-P-0407-003",
+        "ADPFDE-P-0407-004",
+        "ADPFDE-P-0407-005",
+        "ADPFDE-P-0407-006",
+        "ADPFDE-P-0407-007",
+        "ADPFDE-P-0407-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_04样板课/04-07_方案评审、Demo路径与交付计划/练习题_学员版.md",
+      "practiceSourceSha256": "117d3d9adb1468e2c31043c49c1f003385d28c5819807da922eea76422550ed5",
+      "practicePlanRef": "ADP-FDE认证备考课_04样板课/04-07_方案评审、Demo路径与交付计划/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "05-01",
+      "title": "制造业案例：售后知识助手",
+      "minutesBudget": 15,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-01_制造业案例：售后知识助手/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "444783a9a186cba37f3a068d7122cdf1d84b224f96e4c30a23ae0ce793412c3b",
+      "platformPointIds": [
+        "kp.manufacturing"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0501-001",
+        "ADPFDE-P-0501-002",
+        "ADPFDE-P-0501-003",
+        "ADPFDE-P-0501-004",
+        "ADPFDE-P-0501-005",
+        "ADPFDE-P-0501-006",
+        "ADPFDE-P-0501-007",
+        "ADPFDE-P-0501-008",
+        "ADPFDE-P-0501-009"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-01_制造业案例：售后知识助手/练习题_学员版.md",
+      "practiceSourceSha256": "f19f26d7ddc26d972a39f14d0d1f856c128b110cf73b31c009e643a7a048c023",
+      "practicePlanRef": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-01_制造业案例：售后知识助手/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "05-02",
+      "title": "零售与服务业案例：客服工作流",
+      "minutesBudget": 15,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-02_零售与服务业案例：客服工作流/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "e446b82f1a06df973b0055461acc7d2918eff592f1a97f59846a8cb476216b73",
+      "platformPointIds": [
+        "kp.retail"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0502-001",
+        "ADPFDE-P-0502-002",
+        "ADPFDE-P-0502-003",
+        "ADPFDE-P-0502-004",
+        "ADPFDE-P-0502-005",
+        "ADPFDE-P-0502-006",
+        "ADPFDE-P-0502-007",
+        "ADPFDE-P-0502-008",
+        "ADPFDE-P-0502-009"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-02_零售与服务业案例：客服工作流/练习题_学员版.md",
+      "practiceSourceSha256": "62ccda13a654b1719ba7c471ae70aa6ee8433eeb4ac607e889bf73ba221f06ae",
+      "practicePlanRef": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-02_零售与服务业案例：客服工作流/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "05-03",
+      "title": "金融与政务：知识服务和流程辅助",
+      "minutesBudget": 18,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-03_金融与政务：知识服务和流程辅助/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "0c2026b270cfde44bb06647d068e293fb957809b07d3a11cd97ab12bf4401c53",
+      "platformPointIds": [
+        "kp.finance",
+        "kp.public-services"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0503-001",
+        "ADPFDE-P-0503-002",
+        "ADPFDE-P-0503-003",
+        "ADPFDE-P-0503-004",
+        "ADPFDE-P-0503-005",
+        "ADPFDE-P-0503-006",
+        "ADPFDE-P-0503-007",
+        "ADPFDE-P-0503-008",
+        "ADPFDE-P-0503-009"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-03_金融与政务：知识服务和流程辅助/练习题_学员版.md",
+      "practiceSourceSha256": "3601496c5faa74814bd4a20f790c83a2aab3f78d72da8238db4ea40bd02f4a02",
+      "practicePlanRef": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-03_金融与政务：知识服务和流程辅助/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "05-04",
+      "title": "医疗、教育与法务：边界判断与方案迁移",
+      "minutesBudget": 15,
+      "practiceCount": 9,
+      "productionCard": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-04_医疗、教育与法务：边界判断与方案迁移/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "f789bcef2d8ffe9537e37544254156283c9d8f0d249103f2cddfe7cb3a7da461",
+      "platformPointIds": [
+        "kp.healthcare",
+        "kp.education",
+        "kp.legal"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0504-001",
+        "ADPFDE-P-0504-002",
+        "ADPFDE-P-0504-003",
+        "ADPFDE-P-0504-004",
+        "ADPFDE-P-0504-005",
+        "ADPFDE-P-0504-006",
+        "ADPFDE-P-0504-007",
+        "ADPFDE-P-0504-008",
+        "ADPFDE-P-0504-009"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-04_医疗、教育与法务：边界判断与方案迁移/练习题_学员版.md",
+      "practiceSourceSha256": "1b2fe083e9787f1f580c808aa3f5ac95a093156b4c491235d81abc0988fcf847",
+      "practicePlanRef": "ADP-FDE认证备考课_05行业解决方案与案例落地/05-04_医疗、教育与法务：边界判断与方案迁移/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "06-01",
+      "title": "智能体调试与评测基础",
+      "minutesBudget": 12,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-01_智能体调试与评测基础/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "7a98c90b7ef31f561cf187a399bb195d27c3580b2eaeee87543ff5d738c38528",
+      "platformPointIds": [
+        "kp.evaluation"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0601-001",
+        "ADPFDE-P-0601-002",
+        "ADPFDE-P-0601-003",
+        "ADPFDE-P-0601-004",
+        "ADPFDE-P-0601-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_06交付实施评测与运维/06-01_智能体调试与评测基础/练习题_学员版.md",
+      "practiceSourceSha256": "a04b49cfcc7a3caa23a1bf2971bdda9a6cabf84498fbc632fa6681e7a3d23152",
+      "practicePlanRef": "ADP-FDE认证备考课_06交付实施评测与运维/06-01_智能体调试与评测基础/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "06-02",
+      "title": "Prompt 调优：从修改话术到基于评测迭代",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-02_Prompt 调优：从修改话术到基于评测迭代/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "6342380018a9275e81e92001ae3d4a190a8e765fc0c347d1b237d1c5e8f22474",
+      "platformPointIds": [
+        "kp.evaluation"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0602-001",
+        "ADPFDE-P-0602-002",
+        "ADPFDE-P-0602-003",
+        "ADPFDE-P-0602-004",
+        "ADPFDE-P-0602-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_06交付实施评测与运维/06-02_Prompt 调优：从修改话术到基于评测迭代/练习题_学员版.md",
+      "practiceSourceSha256": "32db5f0aa6be93438e17a15fbb21428350cdeee5ee01e64733bfc3fc4bab1553",
+      "practicePlanRef": "ADP-FDE认证备考课_06交付实施评测与运维/06-02_Prompt 调优：从修改话术到基于评测迭代/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "06-03",
+      "title": "知识库质量与 RAG 调优",
+      "minutesBudget": 15,
+      "practiceCount": 6,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-03_知识库质量与 RAG 调优/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "8f326b57afe186bdf8d2b3ad0629a13120d693bd9daf6a5ed87c36da3bbf9d3f",
+      "platformPointIds": [
+        "kp.knowledge-schema",
+        "kp.evaluation"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0603-001",
+        "ADPFDE-P-0603-002",
+        "ADPFDE-P-0603-003",
+        "ADPFDE-P-0603-004",
+        "ADPFDE-P-0603-005",
+        "ADPFDE-P-0603-006"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_06交付实施评测与运维/06-03_知识库质量与 RAG 调优/练习题_学员版.md",
+      "practiceSourceSha256": "26e0f5dc0321d0b9a9961574d34c0ab9f3c6163289aa9bbdde327e023e2e2c29",
+      "practicePlanRef": "ADP-FDE认证备考课_06交付实施评测与运维/06-03_知识库质量与 RAG 调优/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "06-04",
+      "title": "Workflow 与 Multi-Agent 调优",
+      "minutesBudget": 18,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-04_Workflow 与 Multi-Agent 调优/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "8cdb159857707d385cb5b42c5071e77fd78be6fd8776ec410ef148a8b92811da",
+      "platformPointIds": [
+        "kp.evaluation"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0604-001",
+        "ADPFDE-P-0604-002",
+        "ADPFDE-P-0604-003",
+        "ADPFDE-P-0604-004",
+        "ADPFDE-P-0604-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_06交付实施评测与运维/06-04_Workflow 与 Multi-Agent 调优/练习题_学员版.md",
+      "practiceSourceSha256": "9c5b2330f6e6e7a8ba6b9e21ca6d4c314799ea389a6a0743ca4809e1d3464f5f",
+      "practicePlanRef": "ADP-FDE认证备考课_06交付实施评测与运维/06-04_Workflow 与 Multi-Agent 调优/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "06-05",
+      "title": "客户培训、上线监控与持续运维",
+      "minutesBudget": 15,
+      "practiceCount": 5,
+      "productionCard": "ADP-FDE认证备考课_06交付实施评测与运维/06-05_客户培训、上线监控与持续运维/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "f9d818623bcd387b5373ccf66c9f0380a765580688560b007dd69c2cbe8ce11c",
+      "platformPointIds": [
+        "kp.handover"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0605-001",
+        "ADPFDE-P-0605-002",
+        "ADPFDE-P-0605-003",
+        "ADPFDE-P-0605-004",
+        "ADPFDE-P-0605-005"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_06交付实施评测与运维/06-05_客户培训、上线监控与持续运维/练习题_学员版.md",
+      "practiceSourceSha256": "9632a378e545f8aaf778d1f7f82e126342266b6974e25d21f0d9fd334faf8ea0",
+      "practicePlanRef": "ADP-FDE认证备考课_06交付实施评测与运维/06-05_客户培训、上线监控与持续运维/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "07-01",
+      "title": "数据安全与访问控制",
+      "minutesBudget": 12,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_07安全与合规/07-01_数据安全与访问控制/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "1ea635af8dcfbebec0677b6807629932013de14afa08d54bd37e95746a2898cf",
+      "platformPointIds": [
+        "kp.access-control"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0701-001",
+        "ADPFDE-P-0701-002",
+        "ADPFDE-P-0701-003",
+        "ADPFDE-P-0701-004",
+        "ADPFDE-P-0701-005",
+        "ADPFDE-P-0701-006",
+        "ADPFDE-P-0701-007",
+        "ADPFDE-P-0701-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_07安全与合规/07-01_数据安全与访问控制/练习题_学员版.md",
+      "practiceSourceSha256": "020378e1b8e86257c106a774509b0553d07f87ceb4301e02f8d3c04488601119",
+      "practicePlanRef": "ADP-FDE认证备考课_07安全与合规/07-01_数据安全与访问控制/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "07-02",
+      "title": "隐私、内容安全与合规",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_07安全与合规/07-02_隐私、内容安全与合规/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "e53526cbef3deb442380500e3bf4dff6db1c4dc21d93ad3c1db704fafcd4d729",
+      "platformPointIds": [
+        "kp.privacy-controls"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0702-001",
+        "ADPFDE-P-0702-002",
+        "ADPFDE-P-0702-003",
+        "ADPFDE-P-0702-004",
+        "ADPFDE-P-0702-005",
+        "ADPFDE-P-0702-006",
+        "ADPFDE-P-0702-007",
+        "ADPFDE-P-0702-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_07安全与合规/07-02_隐私、内容安全与合规/练习题_学员版.md",
+      "practiceSourceSha256": "b1894b7a59d8190b121585d940858491a9e4078cf20b9130b015580b6bd711b0",
+      "practicePlanRef": "ADP-FDE认证备考课_07安全与合规/07-02_隐私、内容安全与合规/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "07-03",
+      "title": "责任 AI 与交付风险审查",
+      "minutesBudget": 15,
+      "practiceCount": 8,
+      "productionCard": "ADP-FDE认证备考课_07安全与合规/07-03_责任 AI 与交付风险审查/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "8362d4c2aaca6cd1f873126a2d32771b59a90887886c487a00fb94c9b3710da3",
+      "platformPointIds": [
+        "kp.responsible-delivery"
+      ],
+      "practiceSourceIds": [
+        "ADPFDE-P-0703-001",
+        "ADPFDE-P-0703-002",
+        "ADPFDE-P-0703-003",
+        "ADPFDE-P-0703-004",
+        "ADPFDE-P-0703-005",
+        "ADPFDE-P-0703-006",
+        "ADPFDE-P-0703-007",
+        "ADPFDE-P-0703-008"
+      ],
+      "practiceSourceFile": "ADP-FDE认证备考课_07安全与合规/07-03_责任 AI 与交付风险审查/练习题_学员版.md",
+      "practiceSourceSha256": "966acaffe8fdbe411eadb33b9abee598d0bafe04c475c2c78df5cde1f56345b9",
+      "practicePlanRef": "ADP-FDE认证备考课_07安全与合规/07-03_责任 AI 与交付风险审查/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "08-01",
+      "title": "七大知识域串联与易混概念",
+      "minutesBudget": 15,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_08考前冲刺与应考指导/08-01_七大知识域串联与易混概念/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "ddef58f53974df13e878a0fa71506fe201dba7f602d68bfbe3a59c6f91ae416a",
+      "platformPointIds": [],
+      "practiceSourceIds": [],
+      "practiceSourceFile": null,
+      "practiceSourceSha256": null,
+      "practicePlanRef": "ADP-FDE认证备考课_08考前冲刺与应考指导/08-01_七大知识域串联与易混概念/生产卡.md",
+      "sampleTaskId": null
+    },
+    {
+      "lessonCode": "08-02",
+      "title": "90 分钟考试策略与线下应考指引",
+      "minutesBudget": 12,
+      "practiceCount": 0,
+      "productionCard": "ADP-FDE认证备考课_08考前冲刺与应考指导/08-02_90 分钟考试策略与线下应考指引/生产卡.md",
+      "state": "pending-integration",
+      "cardSha256": "3a2f752e835caa3ded55fb8a3de7a5f661dad9f6d02e2bb727b1be3014fa322a",
+      "platformPointIds": [],
+      "practiceSourceIds": [],
+      "practiceSourceFile": null,
+      "practiceSourceSha256": null,
+      "practicePlanRef": "ADP-FDE认证备考课_08考前冲刺与应考指导/08-02_90 分钟考试策略与线下应考指引/生产卡.md",
+      "sampleTaskId": null
+    }
+  ],
+  "sampleReviewMapping": [
+    {
+      "sourceId": "ADPFDE-P-0401-001",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-01",
+      "reviewStepId": "adp-fde.lesson.04-01.req-basics-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-002",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-02",
+      "reviewStepId": "adp-fde.lesson.04-01.req-six-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-003",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-01",
+      "reviewStepId": "adp-fde.lesson.04-01.req-example-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-004",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-02",
+      "reviewStepId": "adp-fde.lesson.04-01.req-six-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-005",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-03",
+      "reviewStepId": "adp-fde.lesson.04-01.req-measure-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-006",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-02",
+      "reviewStepId": "adp-fde.lesson.04-01.req-six-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-007",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-03",
+      "reviewStepId": "adp-fde.lesson.04-01.req-measure-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0401-008",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-01",
+      "sourcePoint": "K4-REQ-01",
+      "reviewStepId": "adp-fde.lesson.04-01.req-example-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-001",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-01",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-value-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-002",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-01",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-value-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-003",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-02",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-evidence-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-004",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-02",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-ranking-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-005",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-03",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-ranking-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-006",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-02",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-evidence-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-007",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-03",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-pilot-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0402-008",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-02",
+      "sourcePoint": "K4-FIT-03",
+      "reviewStepId": "adp-fde.lesson.04-02.fit-ranking-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-001",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-01",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-main-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-002",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-01",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-roles-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-003",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-02",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-handoff-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-004",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-03",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-execution-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-005",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-03",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-execution-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-006",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-04",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-walkthrough-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-007",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-01",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-roles-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-008",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-02",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-handoff-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-009",
+      "revision": 2,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-03",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-execution-step"
+    },
+    {
+      "sourceId": "ADPFDE-P-0403-010",
+      "revision": 1,
+      "lessonId": "adp-fde.lesson.04-03",
+      "sourcePoint": "K4-FLOW-02",
+      "reviewStepId": "adp-fde.lesson.04-03.flow-handoff-step"
+    }
+  ],
+  "practiceReuseSource": "ZhiqiranXYZ平台PRD.md 第14节 首批课程与试点内容",
+  "notes": [
+    "未导入课节仅登记文稿、题号和现有规格考点关系；实践材料以生产卡原文为准。",
+    "源练习题归属与平台按考点取题是两种映射。04-01、04-02共用平台考点kp.requirements。"
+  ]
+}

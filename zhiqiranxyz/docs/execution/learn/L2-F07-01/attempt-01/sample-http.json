@@ -1,0 +1,10 @@
+{
+  "login": 303,
+  "workspace": 200,
+  "lessonPage": 200,
+  "allThreeLessons": true,
+  "sharedMaterials": true,
+  "mediaPending": true,
+  "outbound": "loopback-only",
+  "evidence": "actual HTTP and SSR with sample fixture switch"
+}

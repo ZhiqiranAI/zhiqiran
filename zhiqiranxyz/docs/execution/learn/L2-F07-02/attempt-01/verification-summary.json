@@ -1,0 +1,26 @@
+{
+  "task": "L2-F07-02",
+  "stage": "F",
+  "result": "PASS_F_CONTROLLED",
+  "kind": "combined-local-evidence",
+  "baseline": "eabb0373478c266d4c76798d6d1be60e35343893",
+  "sourceDigest": "868c0bcd33bf9c39f3bb240f63158951327379d07078da31f72458efc14ca94e",
+  "fixtureDigest": "af7272db2baf8855c56167b434ae69b210e119e4846d74a7b3ba2f33dd7db9dc",
+  "initialVerificationId": "ccbaf2f6-8b8b-4ab9-8664-61f1bc7a71f4",
+  "initialReceipt": "receipt-initial.json",
+  "initialHttp": "browser-timeout-in-sample-teaching-smoke",
+  "passedChecks": {
+    "testCount": 713,
+    "typecheck": true,
+    "build": true,
+    "coreHttp": true,
+    "sampleEditionHttp": true,
+    "sampleTeachingHttpRetry": true,
+    "operationsHttpRetry": true,
+    "fullCourseHttp": true
+  },
+  "retryOutput": "smoke-retry.log",
+  "fullCourseHttp": "full-course-http.json",
+  "realCloudCalls": 0,
+  "gateResult": "NOT_RUN"
+}

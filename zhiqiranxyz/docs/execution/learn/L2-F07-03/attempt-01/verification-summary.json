@@ -1,0 +1,102 @@
+{
+  "verificationId": "98e16682-efe7-4d5d-850a-95c4950651ba",
+  "result": "PASS_F_CONTROLLED",
+  "gitBaseline": "eabb0373478c266d4c76798d6d1be60e35343893",
+  "worktreeCandidate": true,
+  "sourceDigest": "41db066dfca1f98bb63956d4b7345ada85f70b208cc7b1435f34f28f56bdc330",
+  "fixtureDigest": "af7272db2baf8855c56167b434ae69b210e119e4846d74a7b3ba2f33dd7db9dc",
+  "totalTests": 716,
+  "passedTests": 716,
+  "testFiles": 85,
+  "assertions": [
+    {
+      "id": "L20703-ASSESS",
+      "file": "tests/adp-fde-workflow.test.ts",
+      "title": "L20703-ASSESS completes diagnosis, reading, chapter practice, wrong-question review and two frozen mock reports",
+      "status": "passed",
+      "durationMs": 138077
+    },
+    {
+      "id": "L20703-PRACTICE",
+      "file": "tests/adp-fde-workflow.test.ts",
+      "title": "L20703-PRACTICE links six submissions, assigned mentor feedback, A/B schedules and a transfer without exposing private inputs",
+      "status": "passed",
+      "durationMs": 15267
+    },
+    {
+      "id": "L20703-MEDIA",
+      "file": "tests/adp-fde-workflow.test.ts",
+      "title": "L20703-MEDIA attaches, replaces and rolls back only the media revision while retaining history and enforcing playback rights",
+      "status": "passed",
+      "durationMs": 28184
+    },
+    {
+      "id": "L20702-CONTENT",
+      "file": "tests/adp-fde-course.test.ts",
+      "title": "L20702-CONTENT resolves all text lessons, certification references and restricted practice materials",
+      "status": "passed",
+      "durationMs": 10365
+    },
+    {
+      "id": "L20702-BLUEPRINT",
+      "file": "tests/adp-fde-course.test.ts",
+      "title": "L20702-BLUEPRINT binds original revisions, diagnosis refs, domains and industry without approving drafts",
+      "status": "passed",
+      "durationMs": 290
+    },
+    {
+      "id": "L20702-DELIVERY",
+      "file": "tests/adp-fde-course.test.ts",
+      "title": "L20702-DELIVERY takes the real diagnosis and two papers through local scoring and review endpoints",
+      "status": "passed",
+      "durationMs": 44994
+    },
+    {
+      "id": "L20702-PERSIST",
+      "file": "tests/adp-fde-course.test.ts",
+      "title": "L20702-PERSIST preserves full-course snapshots across reopen and rejects replacing them with the sample",
+      "status": "passed",
+      "durationMs": 141
+    },
+    {
+      "id": "L20701-IMPORT",
+      "file": "tests/adp-fde-sample.test.ts",
+      "title": "L20701-IMPORT keeps all 26 exact source revisions as draft and protects internal rows",
+      "status": "passed",
+      "durationMs": 27
+    },
+    {
+      "id": "L20102-FORMS",
+      "file": "tests/study.test.ts",
+      "title": "L20102-FORMS actual text video mixed lessons share server-gated task brief and never write task outcomes",
+      "status": "passed",
+      "durationMs": 221
+    },
+    {
+      "id": "L20102-CAPTIONS",
+      "file": "tests/study.test.ts",
+      "title": "L20102-CAPTIONS malformed timestamps unsafe directives corrupted bytes or cues beyond registered duration cannot be validated",
+      "status": "passed",
+      "durationMs": 107
+    },
+    {
+      "id": "L20801-CLOSED",
+      "file": "tests/first-batch.test.ts",
+      "title": "L20801-CLOSED rejects old ADP grants, direct certification paths and privileged mutations before dispatch",
+      "status": "passed",
+      "durationMs": 681
+    }
+  ],
+  "suiteFiles": {
+    "apps/learn/tests/adp-fde-workflow.test.ts": "a7a4194fca363d645b44f77989b2121b9f7e9f2a0e640dd7693676eea4009666",
+    "apps/learn/tests/adp-fde-media-fixture.ts": "b55d511f614209081d608ca0cfda2fdbc4bfec9a7407533e9300a21388730d0b",
+    "apps/learn/scripts/stage-policy.mjs": "8399aa34d3f44af171310238ce27bdaa235fcafed23a822ab27c5b0bdce8a789",
+    "apps/learn/scripts/verify.mjs": "7d6a0653a4dd53f615b1be7fb9df914582eb9bd387213ca2b5de3343dbada04b"
+  },
+  "frozenCourseInputs": "../../L2-F07-02/attempt-01/fixture-fingerprints.json",
+  "realCloudCalls": 0,
+  "realADPOperation": "NOT_RUN",
+  "realTeaching": "NOT_RUN",
+  "actualExamAdministration": "NOT_RUN",
+  "gateResult": "NOT_RUN"
+}

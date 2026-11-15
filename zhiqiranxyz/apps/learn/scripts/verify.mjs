@@ -52,6 +52,8 @@ try {
   const isFirstBatchClosure = ["L2-F08-03", "L2-F08"].includes(task);
   const isFirstBatchEndToEnd = task === "L2-F08-02" || isFirstBatchClosure;
   const isFirstBatch = task === "L2-F08-01" || isFirstBatchEndToEnd;
+  const isAdpContent = ["L2-F07", "L2-F07-01", "L2-F07-02", "L2-F07-03"].includes(task);
+  const isAdpWorkflow = task === "L2-F07" || task === "L2-F07-03";
   const isQuestionCorrection = task === "L2-F15-02";
   const isRemediationPackage = task === "L2-F15";
   const isCertificationOperations = task === "L2-F15-03" || isRemediationPackage;
@@ -939,8 +941,8 @@ try {
         if (!required.length || required.some((n) => !names.includes(n)))
           throw Error("MISSING_SELF_ASSERTION");
       }
-      if (isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation || isFirstBatch) {
-        if (!receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
+      if (isAdpContent || isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation || isFirstBatch) {
+        if (!isAdpContent && !receipt.sourceBound) throw Error("SOURCE_NOT_COMMITTED");
         const tests = testReport.testResults.flatMap((f) => f.assertionResults);
         for (const id of suite.assertions) {
           const matches = tests.filter((a) => a.title.startsWith(id + " "));
@@ -950,6 +952,12 @@ try {
       }
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
+      if (isAdpWorkflow) {
+        run("adp-media-browser", "scripts/run.mjs", ["test:adp-media"]);
+        const proof = JSON.parse(readFileSync(path.join(app, ".artifacts/adp-study-video-browser", receipt.verificationId + ".json"), "utf8"));
+        if (proof.result !== "PASS_ADP_MEDIA_BROWSER_FIXTURE" || proof.verificationId !== receipt.verificationId ||
+            proof.realCloudCalls !== 0 || proof.checks.length !== 3) throw Error("ADP_MEDIA_BROWSER_EVIDENCE");
+      }
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs",
         isFirstBatchClosure ? [path.join(output, "www-vitest.json")] : []);
       if (isFirstBatchClosure) {

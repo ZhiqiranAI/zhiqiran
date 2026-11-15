@@ -49,6 +49,8 @@ export type StudyView = {
   video?: {
     poster: string;
     durationMs: number;
+    supplement?: true;
+    fingerprint?: string;
     segments: {
       url: string;
       captionUrl: string;
