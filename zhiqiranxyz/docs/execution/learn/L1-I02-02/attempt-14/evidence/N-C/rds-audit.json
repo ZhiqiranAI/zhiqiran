@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-12T07:03:05.786489+08:00",
+  "elapsedSeconds": 4.478,
+  "clientLimitSeconds": 420,
+  "tlsMode": "verify-full",
+  "name": "audit.sql",
+  "sqlSha256": "9a63e02650c25dd4c6b34de9327cb2cbbc2021419c1d8dd42ec9eda0eb0eb295",
+  "exit": 0,
+  "result": "PASS",
+  "output": [
+    "BEGIN",
+    "SET",
+    "DO",
+    "package.succeeded|7815934b7554302e4d41f1d0473b968e454f022e397f7d44f9fdfe849ed4c3b0|05a2a1e6409ea0cdad9e988b605ea618c6929a6b6a7c88601b10a34d88b02163|2026-11-12 07:01:40.019783+08",
+    "ROLLBACK"
+  ],
+  "error": []
+}

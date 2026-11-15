@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "verificationId": "d2ea909e-1d1a-4ce3-b05a-205c8d183744",
+  "task": "L1-I02-02",
+  "stage": "I",
+  "releaseScope": "L1-I02-02/RV07-CLOSED",
+  "profile": "FORMAL",
+  "adapterMode": "real",
+  "candidateSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+  "admissionSha256": "330dbd4cfdc79b7983ef50960b6e021bbb73ec93cca7a8ee2517226f66ac9323",
+  "runId": "rv07-closed-f11fc743-3fa",
+  "result": "PASS_I_SLICE",
+  "cleanup": "EXTERNAL_READBACK_REQUIRED",
+  "assertions": [
+    "L1I0202-PRE",
+    "L1I0202-RV07-CLOSED"
+  ],
+  "testCount": 2,
+  "evidence": {
+    "events.jsonl": "68564c5916b6691a48e164bb375d253119eb3daea5a2bb930664da3958dff4f2"
+  }
+}

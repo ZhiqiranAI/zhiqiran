@@ -1,0 +1,92 @@
+{
+  "task": "L1-I02-02/RV04",
+  "attempt": 24,
+  "candidateSha": "fe8175e8043137eb98eb3361ddd6cf5291196f08",
+  "parentSha": "e98b0e1d2f65397a961787b672ff5483ef4d7da8",
+  "candidateCheckout": ".artifacts/learn-i02-02-rv04-admission-candidate",
+  "candidateFilesSha256": {
+    "zhiqiranxyz/apps/learn/acceptance/i0202-rv04/plan.json": "bcf8086247f1f1c8b883c05773f31a2e64c689ab4a0037c7d90dec9bbd7e4e32",
+    "zhiqiranxyz/apps/learn/acceptance/i0202-rv04/scope.json": "2d58d07f60094a849f23160e85d41be7f8fed466fe5002fc803807d5842c6fb4",
+    "zhiqiranxyz/apps/learn/acceptance/i0202/plan.json": "9df9fa8fda3b210798fa46e1791e2ec2b75a99d3cb7155f6808ca2b3661e319e",
+    "zhiqiranxyz/apps/learn/scripts/i0202-rv04-admission.mjs": "412f0a43210b8a5f8be01c8e31dee98b5316f713af560c93ce68da6878492503",
+    "zhiqiranxyz/apps/learn/scripts/verify.mjs": "65abb27f911a2f918e3f23897824215b23edfdbede90eeb2075361fa98e746d5",
+    "zhiqiranxyz/apps/learn/tests/i0202-rv04-admission.test.mjs": "28e7e019822dd5a84faccdf9cd7b6dda60e567a2d923b318a2a509158cd4a25c"
+  },
+  "runnerRegistration": "VALIDATE_ONLY_IMPLEMENTED_REAL_RUNNER_PENDING",
+  "syntheticOutcome": {
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "profile": "SYNTHETIC_OFFLINE",
+    "formalResult": "NOT_RUN"
+  },
+  "tests": {
+    "rv04CliPassed": 15,
+    "rv04CliFailed": 0,
+    "legacyNBNCPassed": 2,
+    "legacyNBNCFailed": 0
+  },
+  "actualE98LocalGateTested": {
+    "sha": "e98b0e1d2f65397a961787b672ff5483ef4d7da8",
+    "fileSha256": "7944ec4d47df40593508e6d6085c510b7021765bd6cf92ed1e5d601299f415c0",
+    "syntheticAndFormalProfile": "REJECTED"
+  },
+  "pendingFields": {
+    "formalCandidate": [
+      "sha",
+      "sameShaFormalFGate",
+      "runtimeConfig",
+      "realRunnerRegistration",
+      "formalCourseAndOffering"
+    ],
+    "materials": [
+      "A and B signed licenses and authority receipts",
+      "release channel, class scope and expiry",
+      "independent approvals"
+    ],
+    "resources": [
+      "actual RDS database and logins",
+      "private bucket and exact object/job keys",
+      "runtime roles",
+      "TLS CA"
+    ],
+    "admission": [
+      "L1-I01 run binding",
+      "approved preflight",
+      "approval receipt",
+      "startsAt",
+      "runnerStopsAt",
+      "cleanupEndsAt",
+      "operator and cleanup reviewer"
+    ]
+  },
+  "d02Signoff": {
+    "newFormalSignatures": 0,
+    "aPrime": "CONDITIONAL_NOT_SELECTED",
+    "bBytesSha256": "e187867995398bc382d87e39b40c295fccab69db6af21eab9f8cd06ced24027c"
+  },
+  "formalCandidateSha": null,
+  "newFGate": "NOT_RUN",
+  "formalResult": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "externalConnections": {
+    "rds": 0,
+    "oss": 0
+  },
+  "skipped": [
+    "ECS",
+    "A batch",
+    "D1-0"
+  ],
+  "archiveFilesSha256": {
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/signoff-readback.json": "3612c916805014a15fe3d3ed657a212cf2e887d79f13d4981f5d0fcb02d48851",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/signoff.json": "e94058bb6e9be26fa0d57a07b96195cd4d571bbaa9c66d8fe61a75b76bfb3dfd",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/offline-validator.md": "c6414fd5dedf868d7621590a3905598686c7a250e7c5ed5272161988e8b41ea9",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json": "c2f6dc093f2dc42fe56804a73b9ad2873d9e413778dfd2d17513b84de701178c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/receipt.json": "96c394c0b19e68293254b66f207ddacc50f7e2449e5cdac6bd22c9101949a93c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-23/f-gate-e98b0e1-local.json": "7944ec4d47df40593508e6d6085c510b7021765bd6cf92ed1e5d601299f415c0",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-23/receipt.json": "da36c092e4de64c5e036c69851cb3b6f4847c6e8e138fbd1f9249702b046c024",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-24/candidate.bundle": "3fe96e1f432a157462b4f092a5522feea9c1269ae3fe89c3cd2b2fab7f8a3007",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-24/evidence/legacy-nb-nc.vitest.json": "c428954a78d8226a5daf6ec69ba78543cb8385f7dfa8c6f4bafa824cf6874436",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-24/evidence/rv04-cli.tap": "7aec8f8eee2e1b9740a5fba69306079a364d83306088d4ecabad024459e35adc",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-24/report.md": "caf5eea0143bd9f042259125661bc70bff2346414f18ec75eee1543e8c2193a2"
+  }
+}

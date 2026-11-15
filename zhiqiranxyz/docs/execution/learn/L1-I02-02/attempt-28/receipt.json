@@ -1,0 +1,78 @@
+{
+  "task": "L1-I02-02/RV04",
+  "attempt": 28,
+  "candidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+  "parentSha": "bbb06edef34331b68ecae383e11c42379646760e",
+  "fGate": {
+    "file": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/f-gate-189f3eb-local.json",
+    "sha256": "04050643bb541512806722b52242d435aa0258d15f9abcb16ecd438dfb76e9fa",
+    "result": "PASS",
+    "admission": "LOCAL_ONLY",
+    "scope": "L1-I02-02/RV04/LOCAL_SYNTHETIC_ONLY",
+    "verificationId": "f27cf315-4f8f-48a2-ae14-a0f8f235d878",
+    "canAdmitFormalRV04": false,
+    "fCounts": {
+      "learn": 383,
+      "www": 21,
+      "httpBrowser": 58
+    },
+    "sameShaFrozenEvidence": "PASS_FROZEN_SOURCE_AND_EVIDENCE_ONLY",
+    "formalProfileDenial": "RV04_F_GATE"
+  },
+  "materials": {
+    "packet": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/material-signing-package.json",
+    "status": "PENDING_ALL_SIGNATURES",
+    "pendingSignatures": 12,
+    "signed": 0,
+    "bBytesUnchanged": true,
+    "bSha256": "e187867995398bc382d87e39b40c295fccab69db6af21eab9f8cd06ced24027c",
+    "teacherPdfSha256": "dff474f1c80a21338a1fc7d96e6c0512bfa409666b37561f5d427c3af363e851",
+    "teacherSourceSha256": "a04b1734d1a580abe9e6926163a73e1a60a1ba45b6af31d8f4775230cdbf897a",
+    "aPrime": "CONDITIONAL_NOT_SELECTED"
+  },
+  "priorReceipts": [
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/receipt.json",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/receipt.json",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-26/receipt.json",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-27/receipt.json"
+  ],
+  "formalCandidateSha": null,
+  "approval": "NOT_GRANTED",
+  "formalResult": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "externalConnections": {
+    "rds": 0,
+    "oss": 0
+  },
+  "skipped": [
+    "ECS",
+    "A batch",
+    "D1-0"
+  ],
+  "archiveFilesSha256": {
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/evidence/f-frozen-check.json": "a9349e5bd3b4f83f53138e03f8e1e1cffb7a657515f9bfaca054f8ace8e85a73",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/evidence/f-review.json": "cfb365ff578d25455cc9f82907aa682f131bb9f415ecfc55cd79c7f34cffb38c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/evidence/formal-local-gate-denial.json": "4252f3d9aeb9f23df55fd50473535b487a0209bee27e68392d1895b9fa4ec8ae",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/evidence/material-readback.json": "59a345de8f18e716fc3ca689179d4114646a11d85183698a7984304e446da674",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/evidence/teacher-pdf-readback.json": "a516c81b2d000f4c89d46febf9e224159989808c8b4c046278d76e0af94ffb7b",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/f-gate-189f3eb-local.json": "04050643bb541512806722b52242d435aa0258d15f9abcb16ecd438dfb76e9fa",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/report.md": "54cdb4fde0cc7a7dd72e215d9bd522a531d2ba070898759e3c379ae15ba25dac",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/material-signing-package.json": "833a8ad661627633133b6d64701da0c50c1d33393333f24bc4140823c74b05e9",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/material-signing-package.md": "b435bed05804a21bb7baf2131117cac3a07e14f2e3fd491837f605fd9cd9003b",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/signoff.json": "e94058bb6e9be26fa0d57a07b96195cd4d571bbaa9c66d8fe61a75b76bfb3dfd",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/signoff-readback.json": "3612c916805014a15fe3d3ed657a212cf2e887d79f13d4981f5d0fcb02d48851",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/teacher-probe/signoff.json": "09feb6c2bbb8466985a1e79acb652db239612901f1d2e9c36d89fdf865c2f99f",
+    "zhiqiranxyz/apps/learn/content/private/fde-publication/files/D02-学员指导.pdf": "c78622b4731a52c484ccbab2d5bb7c9b7b56b342d246d3ab186f8a1e6ded2bda",
+    "zhiqiranxyz/apps/learn/content/private/fde-edition/manuscripts/D02-学员指导.md": "bb971093051f504f5e25efd613bcf2979a89fc1eb165c0a18c731dce6353dea2",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/D02-guide-B.pdf": "e187867995398bc382d87e39b40c295fccab69db6af21eab9f8cd06ced24027c",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/D02-guide-B.source.md": "f56b1e44e4e3ef7133f61ba2864e6888175216fee86a7b61be4f87179ffa3ccf",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/teacher-probe/D02-teacher-probe.pdf": "dff474f1c80a21338a1fc7d96e6c0512bfa409666b37561f5d427c3af363e851",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/teacher-probe/D02-teacher-probe.source.md": "a04b1734d1a580abe9e6926163a73e1a60a1ba45b6af31d8f4775230cdbf897a",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/receipt.json": "83d17f7e189f8130e0a1ce86215c7a815ae4b0f59a8a17c269a5452097c2fb60",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json": "c2f6dc093f2dc42fe56804a73b9ad2873d9e413778dfd2d17513b84de701178c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/receipt.json": "96c394c0b19e68293254b66f207ddacc50f7e2449e5cdac6bd22c9101949a93c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-26/receipt.json": "25bb203331dcd7ba6da4d94c4d544b704d625ba50016a75293fc4012c530e842",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-27/receipt.json": "59f944d1c1ed801be16c4995eb8fd11e9a471f4cb262b80bda676102747a6052"
+  }
+}

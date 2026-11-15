@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "phase": "revoked",
+  "checkedAt": "2026-11-11T10:16:57.159Z",
+  "events": [
+    {
+      "role": "operator",
+      "key": "learn/i02/l1-i02-01-01/original.txt",
+      "status": 403,
+      "code": "AccessDenied",
+      "requestId": "6AF4409881AA9C3636BA7776"
+    },
+    {
+      "role": "runner",
+      "key": "learn/i02/l1-i02-01-01/original.txt",
+      "status": 403,
+      "code": "AccessDenied",
+      "requestId": "6AF4409881AA9C3636817976"
+    }
+  ]
+}

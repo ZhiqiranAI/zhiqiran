@@ -1,0 +1,129 @@
+{
+  "task": "L1-I02-03",
+  "candidateSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+  "result": "PASS_LOCAL_CROSS_PROCESS_SECURITY_ARCHIVE",
+  "scope": "LOCAL_CROSS_PROCESS_SECURITY_ARCHIVE",
+  "targetSharedVolume": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "rv01Rv02": "PAUSED",
+  "issued": "NOT_RUN",
+  "node": "v24.22.1",
+  "assertions": {
+    "writerExclusion": {
+      "result": "PASS",
+      "writerPid": 22007,
+      "peerPid": 22008,
+      "busy": {
+        "error": "DATABASE_UNAVAILABLE",
+        "counters": {
+          "transactions": 0,
+          "mutationCallbacks": 0,
+          "objects": 0,
+          "tools": 0
+        }
+      }
+    },
+    "confirmedThenReacquired": {
+      "result": "PASS",
+      "firstHead": "65d6c655e6228adf050b296bbaa6ea2b49e9e40de721bcad9a8662092338e651",
+      "confirmedHead": "2cd05d7cc02630760e5d72d1f178cf111e07e9c856a4cda1d69941498fc81921"
+    },
+    "killedAfterStage": {
+      "result": "PASS",
+      "killedPid": 22007,
+      "restartedPid": 22009,
+      "signal": "SIGKILL",
+      "confirmedHead": "2cd05d7cc02630760e5d72d1f178cf111e07e9c856a4cda1d69941498fc81921",
+      "pendingHead": "643ab0e2618fc2d5ce977feee8842e117f4d9cd0f1f34fbdf5046faac41ef104",
+      "retained": {
+        "current.json": {
+          "sha256": "dde1b2d419c049895ebe952eca2b32226c2470c085ec2d950a2c367bc7a60ead"
+        },
+        "pending.json": {
+          "sha256": "db4343bd4b2719254a9348fe79066c18a3a8879a5f47bdef555cdf7814fc1595"
+        },
+        "storage-identity.json": {
+          "sha256": "5cdb5a7882250babbcfe4f57e71f303484d7b1737f6da77470c8b4650a8c29fd"
+        },
+        "writer.lock": {
+          "directory": {}
+        }
+      }
+    },
+    "mutationAndRestoreDenied": {
+      "result": "PASS",
+      "mutation": {
+        "error": "DATABASE_UNAVAILABLE",
+        "counters": {
+          "transactions": 0,
+          "mutationCallbacks": 0,
+          "objects": 0,
+          "tools": 0
+        }
+      },
+      "latest": {
+        "error": "SECURITY_ARCHIVE_UNCERTAIN",
+        "counters": {
+          "transactions": 0,
+          "mutationCallbacks": 0,
+          "objects": 0,
+          "tools": 0
+        }
+      },
+      "recovery": {
+        "error": "SECURITY_ARCHIVE_UNCERTAIN",
+        "counters": {
+          "transactions": 0,
+          "mutationCallbacks": 0,
+          "objects": 0,
+          "tools": 0
+        }
+      },
+      "targetDirectoryCreated": false
+    },
+    "inspectReadOnly": {
+      "result": "PASS",
+      "value": {
+        "state": "UNCERTAIN_OR_QUARANTINED",
+        "pending": true,
+        "writerLocked": true,
+        "quarantined": false,
+        "queryOnly": true
+      },
+      "counters": {
+        "transactions": 0,
+        "mutationCallbacks": 0,
+        "objects": 0,
+        "tools": 0
+      },
+      "directoryUnchanged": true,
+      "headUnchanged": true
+    }
+  },
+  "sourceSha256": {
+    "scripts/security-archive.mjs": "23d91136854491dec22bc13934ff3d39de98d9876a36f5ae686f0271570dc965",
+    "src/server/platform/production-database.server.ts": "e3fbe8d8b0a2eea10346fa3315b71772d9995cb941b723a9579fabd26b7b28e2",
+    "src/server/production-operations.server.ts": "99d80448a2ab03f0ee8d8cdbf8f9edc9f19bb4b4bb562b1354352f66d01ebd2e"
+  },
+  "cleanup": {
+    "workers": [
+      {
+        "pid": 22007,
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      {
+        "pid": 22008,
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      {
+        "pid": 22009,
+        "code": null,
+        "signal": "SIGTERM"
+      }
+    ],
+    "temporaryDirectoryAbsent": true,
+    "result": "PASS"
+  }
+}

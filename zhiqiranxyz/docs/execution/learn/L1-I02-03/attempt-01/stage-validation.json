@@ -1,0 +1,110 @@
+{
+  "candidateSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+  "profile": "LOCAL_CONTROLLED_ONLY",
+  "checkpointFixtures": [
+    {
+      "lesson": "d02",
+      "checkpointKey": "v0-saved",
+      "learner": 1,
+      "fileName": "G-V0.md",
+      "body": "合成 G-V0，第一个测试学员的更新前工作稿。\n",
+      "sha256": "67d9620e186f0fd998b09ad1a279941185230788e60630a1a31f84fe733da3b3"
+    },
+    {
+      "lesson": "d02",
+      "checkpointKey": "v0-saved",
+      "learner": 2,
+      "fileName": "G-V0.md",
+      "body": "合成 G-V0，第二个测试学员的更新前工作稿。\n",
+      "sha256": "2e2d1a1dd4ac5727538858c4747c851c36814afe8c8de652f7611b8418c80d8b"
+    },
+    {
+      "lesson": "d06-x01",
+      "checkpointKey": "x01-inquiry-saved",
+      "learner": 1,
+      "fileName": "X01-判断与询问.md",
+      "body": "合成记录 1。地点未提供，先暂停并询问协调员，确认后恢复。\n",
+      "sha256": "aea3ded95895e88fc2fedb1da88f189ab9203c9bf87a7b975d3d564f6aa6c69d"
+    },
+    {
+      "lesson": "d06-x01",
+      "checkpointKey": "x01-inquiry-saved",
+      "learner": 2,
+      "fileName": "X01-判断与询问.md",
+      "body": "合成记录 2。地点未提供，先暂停并询问协调员，确认后恢复。\n",
+      "sha256": "547c8686dcb4280201728f9266a245eaeccd27b047267e3994a542ca093042e0"
+    }
+  ],
+  "result": "PASS",
+  "results": {
+    "D02": {
+      "initial": "9c4db056a0fc1b3f493a7808c8fe2cd2d30d836ea498b8bbd89aff50d709e3b4",
+      "m04": "2a760dd40a25afca1fd67046da69bbda000c2fb7ca524d6fadb62da5c2891205",
+      "m05": "d15e80ac1cc3f0fbea8ebe752f305f545696a000355065bd2b3f5a77e51f64c3",
+      "d02Checkpoints": [
+        "67d9620e186f0fd998b09ad1a279941185230788e60630a1a31f84fe733da3b3",
+        "2e2d1a1dd4ac5727538858c4747c851c36814afe8c8de652f7611b8418c80d8b"
+      ],
+      "prematureRelease": "ACCESS_DENIED",
+      "checkpointAlone": "ACCESS_DENIED",
+      "otherClass": "ACCESS_DENIED"
+    },
+    "D06": {
+      "initial": "33140bebe6059e5738aeed4c5b02317ddc31b7811f3265a14cccb28d4c0e65d0",
+      "stage": "4deb11cb7ca06350df474ec981db46bf7d8319f71b864e4b3bc0053180e1715f",
+      "d06Checkpoints": [
+        "aea3ded95895e88fc2fedb1da88f189ab9203c9bf87a7b975d3d564f6aa6c69d",
+        "547c8686dcb4280201728f9266a245eaeccd27b047267e3994a542ca093042e0"
+      ],
+      "normalX02X03": "ACCESS_DENIED",
+      "prematureRelease": "ACCESS_DENIED",
+      "checkpointAlone": "ACCESS_DENIED",
+      "otherClass": "ACCESS_DENIED"
+    },
+    "D16": {
+      "initial": {
+        "fde-classroom-samples.d16.M03": "bba254200f11aefe646786e12fa4307134f9972724570e8537b1f1646edcfb2c",
+        "fde-classroom-samples.d16.M04": "eb564ff8593ce59b802e472f37f7181bc14f987852e5e30340bcfe8698856fe1",
+        "fde-classroom-samples.d16.M06": "3ec63ed9aeb6ccf85920c4da21d0261b6fdc7cd02e81902651741e54b687350a",
+        "fde-classroom-samples.d16.M07": "c2d4f99101543d01c317fe9dec5dc80255be767c3e21e5cf88145b1dbc5f06c2",
+        "fde-classroom-samples.d16.M08": "0af1f5d9171d69deb983804d1d44c30e20f27e3c53a58c947e7382b0cb0cb6fe",
+        "fde-classroom-samples.d16.M09": "a40ea8ac29c462453ddcc429553d9c29033ae005ae29217b2ca126ce0d854810"
+      },
+      "nativeOriginalDownloads": "NOT_RUN",
+      "nativeOriginalIds": [
+        "fde-classroom-samples.d16.M01",
+        "fde-classroom-samples.d16.M02",
+        "fde-classroom-samples.d16.M05",
+        "fde-classroom-samples.d16.M10"
+      ],
+      "stageRules": 0
+    },
+    "teacherIsolation": {
+      "originals": {
+        "d02": {
+          "teacherFileManifestSha256": "fa47bf398f68d7999e9292567eeef087fa71e68145bd449f9133217b570c87dd",
+          "teacherBlockSha256": "de2eca34d72cb493451bcb057ccecbfccc10788113e897e08f073b20e7130c78",
+          "originalFileSha256": "0cdb6732d61392292754ceff9d16e37fd2f94d5931de582cc05327ccaaf1cf4b",
+          "teacher": 200,
+          "learner": "ACCESS_DENIED"
+        },
+        "d06": {
+          "teacherFileManifestSha256": "874ff84e121d8f6c9eab21128d907084c8805691337d03aa94534b02430a3f82",
+          "teacherBlockSha256": "04efa2677ad10e3c3ba10830e63e7feb5cb73ecb85a72698f2a051d209963846",
+          "originalFileSha256": "05d732fed89e9d193bf3f92c5ed15854f171507c6dabe9a69f27d80270f8a391",
+          "teacher": 200,
+          "learner": "ACCESS_DENIED"
+        },
+        "d16": {
+          "teacherFileManifestSha256": "71da29a7ce3d7b8a7b2b62a779bf557b602b576961c1400cd1885b9bd2d46313",
+          "teacherBlockSha256": "7d5a9781c0f98ae9d61b81d36c65a97d5798f8b82087d7705f662d6ba31c29f2",
+          "originalFileSha256": "89897c70512dec5dc120adfbbee01abc7aa3a2be2c0a34501d457a803f2e97ab",
+          "teacher": 200,
+          "learner": "ACCESS_DENIED"
+        }
+      },
+      "realCourseFence": "ACCESS_DENIED",
+      "conversionInvocations": 0
+    }
+  }
+}

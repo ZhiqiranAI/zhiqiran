@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-12T07:18:33.164671+08:00",
+  "elapsedSeconds": 3.828,
+  "clientLimitSeconds": 420,
+  "tlsMode": "verify-full",
+  "name": "reconcile.sql",
+  "sqlSha256": "0eb4e6067c79dcb7e81697dca959aa94bc0a9721bf940c2313f3d8aabe1f58c6",
+  "exit": 0,
+  "result": "PASS",
+  "output": [
+    "BEGIN",
+    "DO",
+    "I0202_SCRATCH_ABSENT_AND_BIDIRECTIONAL_ISOLATION_INTACT",
+    "ROLLBACK"
+  ],
+  "error": []
+}

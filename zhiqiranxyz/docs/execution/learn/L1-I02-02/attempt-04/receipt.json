@@ -1,0 +1,124 @@
+{
+  "task": "L1-I02-02",
+  "attempt": 4,
+  "batch": "A",
+  "candidateSha": "69d028df48dfbb07efc7d38aebec1588e7c1e2a9",
+  "planSha256": "d4643ff922132e0ba51c6e04269db6c2fc398080e15416e7ee9f9ace569c3e7c",
+  "gateSha256": "eac2f45e260290d0a4e9f6789340088a5532c3e572d116316d4da29a741eb42a",
+  "result": "FAIL_I",
+  "formalIntegration": "FAIL",
+  "approval": "APPROVED_FOR_THIS_ATTEMPT",
+  "operationalWindow": {
+    "firstObservedClock": "2026-11-11T20:41:49+08:00",
+    "operationalDeadline": "2026-11-11T21:41:00+08:00",
+    "runnerDeadline": "2026-11-11T21:21:00+08:00",
+    "initializeClientSeconds": 420,
+    "runnerMaximumMinutes": 30,
+    "cleanupReserveMinutes": 20,
+    "timeBasis": "Conservative Beijing minute cutoffs; no operations before the approval message."
+  },
+  "stages": {
+    "rdsPreflight": "PASS",
+    "ossPreflight": "PASS",
+    "ramSigning": "PASS",
+    "rdsProvision": "PASS",
+    "rdsInitialize": "PASS",
+    "rdsScratchVerify": "PASS",
+    "ossInputsVerified": 5,
+    "formalRunner": "FAIL",
+    "cleanup": "PASS"
+  },
+  "initializeElapsedSeconds": 237.868,
+  "runner": {
+    "exit": 1,
+    "elapsedSeconds": 385.078,
+    "result": "FAIL",
+    "cases": [
+      {
+        "id": "L1I0202-PRE",
+        "status": "passed"
+      },
+      {
+        "id": "L1I0202-RV01",
+        "status": "passed"
+      },
+      {
+        "id": "L1I0202-RV02",
+        "status": "passed"
+      },
+      {
+        "id": "L1I0202-RV07",
+        "status": "failed"
+      }
+    ],
+    "verificationId": "eb890277-9060-4cbb-81f1-6c8fe541d69c",
+    "testCount": 0
+  },
+  "formalAssertions": {
+    "L1I0202-PRE": "PASS",
+    "L1I0202-RV01": "PASS",
+    "L1I0202-RV02": "PASS",
+    "L1I0202-RV07": "FAIL"
+  },
+  "rv07Diagnostics": {
+    "failedAt": "first valid PDF preview returned failed instead of rendered",
+    "scratchState": "failed",
+    "generatedPages": 0,
+    "leaseFinished": true,
+    "samePdfAndDocxLocalConverter": "PASS",
+    "rootCause": "UNCONFIRMED"
+  },
+  "cleanup": {
+    "result": "PASS",
+    "databaseAbsent": true,
+    "temporaryDbRolesAbsent": 4,
+    "originalNoLoginRolesVerified": 8,
+    "bidirectionalDbIsolation": true,
+    "ossKeysAbsent": 6,
+    "ossKeysUploaded": 5,
+    "ossKeysDeleted": 5,
+    "temporaryRamRolesAbsent": 4,
+    "temporaryRamPoliciesAbsent": 5,
+    "oldStsDenied": 4,
+    "localSecretsAbsent": true
+  },
+  "otherBatches": {
+    "B": "NOT_APPROVED_NOT_RUN",
+    "C": "NOT_APPROVED_NOT_RUN"
+  },
+  "l1Gi": "NOT_RUN / NOT_ASSESSED",
+  "recordedAt": "2026-11-11T21:06:07.792666+08:00",
+  "evidenceSha256": {
+    "evidence/admission-binding.json": "7e07faa64dd4f281d25fd81b94d903f97fd77960358d03c02c6b5ffb4c84be3f",
+    "evidence/admission-validation.json": "270e69a23745e39d440a07ecae8a2c9ba6b467f7423802dce0bb67b0be568d9d",
+    "evidence/approval.json": "8917c453e787a39aff284f2d1d6684b53966ff56c74355377eb999b7bd219802",
+    "evidence/candidate.json": "44bb235c3da993dfb7da563e8a52544e3b6f81e120df5ec95ebea6effc861fb4",
+    "evidence/current-i01.json": "209f222240b03cc8d47bd881b495f260476c406018d89ca66baf07c1718a096c",
+    "evidence/execution-window.json": "fec76ce8d5b725cda028db5487621f36549acd3b4e3d7bfac8d425001bb2cd80",
+    "evidence/local-cleanup.json": "435b997247688a182bbcde4d943a71373220f832206f9d5274afdb3ab89ea84c",
+    "evidence/oss-a-policy-rendered.json": "6d421fa0fd48290e9faf7e290defbca0b45d1c3eadd6fdc0735e568ad4f32b24",
+    "evidence/oss-cleanup.jsonl": "94ec1651002add5094a4ca63ed6fe82f1c6764b7d1b7d45547c3c1c6ab9c2e69",
+    "evidence/oss-cli-preflight.json": "6f52456e070e83a3c2d17d443dcf4a832f0c06d676260e45792e2f68ad7e12f1",
+    "evidence/oss-preflight.jsonl": "ca245615d29d1da778264bc9ec7942d0222b677efc373792b4feb40b3b827cc8",
+    "evidence/oss-revoked.jsonl": "60255c5382f7cdce0ad7837916397b1c1dac3559bcb22757ac47824ad20bcd85",
+    "evidence/oss-seed.jsonl": "6831cfeac7a280dfb24352e5cbe9ac42305d6c5a6ea799465ac1a9d5a9c9f533",
+    "evidence/preflight.json": "0d888a12e51759741b1e8ffe1e25584d43c90ef2de5b826e5010951fb38676c9",
+    "evidence/ram-events.jsonl": "faea5cf89f1954539a57646513618b3cbfe7505b307599f10266638ee7ad72e9",
+    "evidence/ram-preflight.json": "f9c2e13f06f6b2a03c087c72055724191f71f13404ffe2da8bfb5eefa3e7daf0",
+    "evidence/ram-setup-budget-review.json": "8de7d4f2ae4315e6acc7d3c844aa9d8b8cf5fdffa7d73d70e0efd0663c6c789f",
+    "evidence/rds-audit.json": "d3d12ccae97f784229fd1270ecc47f59cdb53726905df3f5a973d139718852a2",
+    "evidence/rds-cleanup.json": "0d25175c1a289be31cafc635a36b9769ff7e6bd029c20906754714edca34de96",
+    "evidence/rds-initialize.json": "c2008d5c6c8a5abdadfc44cd5c9d6567cda5604192212707cd8189148084b10f",
+    "evidence/rds-preflight.json": "9b3253a01ee833889f40985712d714eb47b0acdecca6397067bf3855d2959afe",
+    "evidence/rds-provision.json": "7bcfb6552fb8a4ecefcaa8258385e10e365b01c3d05b300ddf240fd6f3ac6055",
+    "evidence/rds-reconcile.json": "82384c1bd301fdd6ce7c607becd1db6586062e51d75fb6ed1e893e505c297e08",
+    "evidence/rds-rv07-readback.json": "2df704f37aa5aa7b2d05112adbaaa8997ddfc223254603c80c8e33335db63514",
+    "evidence/rds-verify-scratch.json": "136c88eaef02e2cbdcb5fcd11b60b05c5fc9a06b7ceb191dc68b21ea08daada9",
+    "evidence/runner-receipt.json": "164912389af9a7059f0d0bc7f9ee414661ce4ea10fce94535484dda1b6948028",
+    "evidence/runner-start.json": "7a9a2b15fb2a7c99c78c5fbf86e1c2b3fade41398d7143e2ee72a2191808b722",
+    "evidence/runner-summary.json": "657fe5ca3136081c2929fd97611ba452e6f58e23402f45ca1999d0ac33db63b4",
+    "evidence/runner-vitest.json": "dcbf58b279ecccedd72265ea71e5451ac47cfaa6e43fbab10a9945e612a8ac6c",
+    "evidence/runner.log": "1524641711aa78e50eabe47420066067a9ecebd6baa00ea6aab58c71f28fdd51",
+    "evidence/rv07-local-converter.json": "04328aabf1d1c5652dfb8ce70b90682a7c9f3c775f4e534b3badd7f3f6736476"
+  }
+}

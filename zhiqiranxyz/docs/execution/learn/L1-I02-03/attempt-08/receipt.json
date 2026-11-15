@@ -1,0 +1,696 @@
+{
+  "mode": "zip",
+  "candidateSha": "9e2ba9628bdeb63bf1bfb9e8f9c20a050a71f16c",
+  "baselineDigest": "a6102f0ca916570eceeaa3f4b93bf7ed7ed7dec59e92cfe909999b454767a6dc",
+  "priorReceiptSha256": "5d661e1d5a4308c8c3b5e1236889e650d611364d693d526cf79de6ba5e2a0411",
+  "approvalSha256": "9cec23341571a05a450a025308c67c8ee5d57e07edba051271c099e0f5218aea",
+  "window": {
+    "startsAt": "2026-11-14T02:18:24.809Z",
+    "runnerStopsAt": "2026-11-14T03:13:24.809Z",
+    "cleanupEndsAt": "2026-11-14T03:58:24.809Z"
+  },
+  "executionEndedAt": "2026-11-14T02:31:47.463Z",
+  "result": "PASS",
+  "cohorts": [
+    {
+      "slot": "active-1",
+      "zip": "PASS",
+      "zipSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11",
+      "entries": [
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m01",
+          "name": "1-d16i-7c9dd38fc2bc-course.m01.pdf",
+          "sha256": "d3ff53cc22f433aee97a6aa131d0af13892ad2a5101afbc0d885138cef43580a",
+          "size": 28339,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.b0761b9dcc6be7c2097551dc9be67bfe67bb6c5961a7b0e72886deeb603d87a8",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m02",
+          "name": "2-d16i-7c9dd38fc2bc-course.m02.docx",
+          "sha256": "157471b8e04470fd50748ede9e5ec8d1adf113625fb8adf1066fe155160ca181",
+          "size": 94464,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.e11c48cc794368c1c437997ad7327f59f0af1f49bd4bac0558a1dfad42d72902",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m03",
+          "name": "3-d16i-7c9dd38fc2bc-course.m03.txt",
+          "sha256": "652e8e55e0f7b825466a7e4a4740a4d017a5355e5a98da5bd852206e8feb054f",
+          "size": 392,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.9b1b8247ba3126ccd075dd40d457545ae65a9ed445d9791502b6450db7169be7",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m04",
+          "name": "4-d16i-7c9dd38fc2bc-course.m04.txt",
+          "sha256": "50345a60b079897696771b374d766af1e8513075f34c00fc6f221cba71f316bf",
+          "size": 409,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.40ed9f46a3073a1a918a0cfa5ab5e58411bfd259bb78e80bac74c29355752c5f",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m05",
+          "name": "5-d16i-7c9dd38fc2bc-course.m05.pdf",
+          "sha256": "41debb737a2d1757264924c54eccb579cbb21611c4b8b77fe95686f9c298d1c1",
+          "size": 21702,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.7e490ad5827123c8dc5d45948698e676d0a256361b0f866431fd8b108a05f3bc",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m06",
+          "name": "6-d16i-7c9dd38fc2bc-course.m06.txt",
+          "sha256": "14fad081bb63db711a6fe41300cd776e0ab64dc1d2f18f93e7479482852c65e1",
+          "size": 292,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.705621cf5dcba856a7d005640ae76cceb7e48b3b62e70feb2740b378de881c92",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m07",
+          "name": "7-d16i-7c9dd38fc2bc-course.m07.txt",
+          "sha256": "e9105ac43faa55a511f0a714a435bd7ce95f2c7f623bec29617212cbc70028b7",
+          "size": 388,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.a5766d48e8be62fffa99724a19ceb804ae3998c5b1541be2799d0de654b06938",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m08",
+          "name": "8-d16i-7c9dd38fc2bc-course.m08.txt",
+          "sha256": "d41f8b3d2ebc7923b5e1164d4ae34f0b47ba89ffa255d3fbffba5640f726853f",
+          "size": 355,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.72f2407d8c9395a2bcd72de5d63af2b719a13316c831d37c4816bcf6972f2be1",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m09",
+          "name": "9-d16i-7c9dd38fc2bc-course.m09.txt",
+          "sha256": "14c5c55788291ad3a83143c3cd4cbe0a333bcf5d9932245f4489f32352d21e36",
+          "size": 400,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.ff14ebcacb85261449c8c4f6c0d40eaf05640af4ebcb6ff477f6449098fd8ee9",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m10",
+          "name": "10-d16i-7c9dd38fc2bc-course.m10.docx",
+          "sha256": "3259fd152b91f312a916bc9683cb65bf267e4883e4822423195be6629aeb596e",
+          "size": 94410,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.429743735fafc561c413cd4a36dd63371d20b1af9bf5d7fef0f8722659a70390",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        }
+      ],
+      "revokedZip": true,
+      "newRequestDenied": true
+    },
+    {
+      "slot": "active-2",
+      "zip": "PASS",
+      "zipSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11",
+      "entries": [
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m01",
+          "name": "1-d16i-7c9dd38fc2bc-course.m01.pdf",
+          "sha256": "d3ff53cc22f433aee97a6aa131d0af13892ad2a5101afbc0d885138cef43580a",
+          "size": 28339,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.b0761b9dcc6be7c2097551dc9be67bfe67bb6c5961a7b0e72886deeb603d87a8",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m02",
+          "name": "2-d16i-7c9dd38fc2bc-course.m02.docx",
+          "sha256": "157471b8e04470fd50748ede9e5ec8d1adf113625fb8adf1066fe155160ca181",
+          "size": 94464,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.e11c48cc794368c1c437997ad7327f59f0af1f49bd4bac0558a1dfad42d72902",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m03",
+          "name": "3-d16i-7c9dd38fc2bc-course.m03.txt",
+          "sha256": "652e8e55e0f7b825466a7e4a4740a4d017a5355e5a98da5bd852206e8feb054f",
+          "size": 392,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.9b1b8247ba3126ccd075dd40d457545ae65a9ed445d9791502b6450db7169be7",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m04",
+          "name": "4-d16i-7c9dd38fc2bc-course.m04.txt",
+          "sha256": "50345a60b079897696771b374d766af1e8513075f34c00fc6f221cba71f316bf",
+          "size": 409,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.40ed9f46a3073a1a918a0cfa5ab5e58411bfd259bb78e80bac74c29355752c5f",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m05",
+          "name": "5-d16i-7c9dd38fc2bc-course.m05.pdf",
+          "sha256": "41debb737a2d1757264924c54eccb579cbb21611c4b8b77fe95686f9c298d1c1",
+          "size": 21702,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.7e490ad5827123c8dc5d45948698e676d0a256361b0f866431fd8b108a05f3bc",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m06",
+          "name": "6-d16i-7c9dd38fc2bc-course.m06.txt",
+          "sha256": "14fad081bb63db711a6fe41300cd776e0ab64dc1d2f18f93e7479482852c65e1",
+          "size": 292,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.705621cf5dcba856a7d005640ae76cceb7e48b3b62e70feb2740b378de881c92",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m07",
+          "name": "7-d16i-7c9dd38fc2bc-course.m07.txt",
+          "sha256": "e9105ac43faa55a511f0a714a435bd7ce95f2c7f623bec29617212cbc70028b7",
+          "size": 388,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.a5766d48e8be62fffa99724a19ceb804ae3998c5b1541be2799d0de654b06938",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m08",
+          "name": "8-d16i-7c9dd38fc2bc-course.m08.txt",
+          "sha256": "d41f8b3d2ebc7923b5e1164d4ae34f0b47ba89ffa255d3fbffba5640f726853f",
+          "size": 355,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.72f2407d8c9395a2bcd72de5d63af2b719a13316c831d37c4816bcf6972f2be1",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m09",
+          "name": "9-d16i-7c9dd38fc2bc-course.m09.txt",
+          "sha256": "14c5c55788291ad3a83143c3cd4cbe0a333bcf5d9932245f4489f32352d21e36",
+          "size": 400,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.ff14ebcacb85261449c8c4f6c0d40eaf05640af4ebcb6ff477f6449098fd8ee9",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m10",
+          "name": "10-d16i-7c9dd38fc2bc-course.m10.docx",
+          "sha256": "3259fd152b91f312a916bc9683cb65bf267e4883e4822423195be6629aeb596e",
+          "size": 94410,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.429743735fafc561c413cd4a36dd63371d20b1af9bf5d7fef0f8722659a70390",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        }
+      ],
+      "revokedZip": true,
+      "newRequestDenied": true
+    },
+    {
+      "slot": "alumni",
+      "zip": "PASS",
+      "zipSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11",
+      "entries": [
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m01",
+          "name": "1-d16i-7c9dd38fc2bc-course.m01.pdf",
+          "sha256": "d3ff53cc22f433aee97a6aa131d0af13892ad2a5101afbc0d885138cef43580a",
+          "size": 28339,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.b0761b9dcc6be7c2097551dc9be67bfe67bb6c5961a7b0e72886deeb603d87a8",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m02",
+          "name": "2-d16i-7c9dd38fc2bc-course.m02.docx",
+          "sha256": "157471b8e04470fd50748ede9e5ec8d1adf113625fb8adf1066fe155160ca181",
+          "size": 94464,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.e11c48cc794368c1c437997ad7327f59f0af1f49bd4bac0558a1dfad42d72902",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m03",
+          "name": "3-d16i-7c9dd38fc2bc-course.m03.txt",
+          "sha256": "652e8e55e0f7b825466a7e4a4740a4d017a5355e5a98da5bd852206e8feb054f",
+          "size": 392,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.9b1b8247ba3126ccd075dd40d457545ae65a9ed445d9791502b6450db7169be7",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m04",
+          "name": "4-d16i-7c9dd38fc2bc-course.m04.txt",
+          "sha256": "50345a60b079897696771b374d766af1e8513075f34c00fc6f221cba71f316bf",
+          "size": 409,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.40ed9f46a3073a1a918a0cfa5ab5e58411bfd259bb78e80bac74c29355752c5f",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m05",
+          "name": "5-d16i-7c9dd38fc2bc-course.m05.pdf",
+          "sha256": "41debb737a2d1757264924c54eccb579cbb21611c4b8b77fe95686f9c298d1c1",
+          "size": 21702,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.7e490ad5827123c8dc5d45948698e676d0a256361b0f866431fd8b108a05f3bc",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m06",
+          "name": "6-d16i-7c9dd38fc2bc-course.m06.txt",
+          "sha256": "14fad081bb63db711a6fe41300cd776e0ab64dc1d2f18f93e7479482852c65e1",
+          "size": 292,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.705621cf5dcba856a7d005640ae76cceb7e48b3b62e70feb2740b378de881c92",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m07",
+          "name": "7-d16i-7c9dd38fc2bc-course.m07.txt",
+          "sha256": "e9105ac43faa55a511f0a714a435bd7ce95f2c7f623bec29617212cbc70028b7",
+          "size": 388,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.a5766d48e8be62fffa99724a19ceb804ae3998c5b1541be2799d0de654b06938",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m08",
+          "name": "8-d16i-7c9dd38fc2bc-course.m08.txt",
+          "sha256": "d41f8b3d2ebc7923b5e1164d4ae34f0b47ba89ffa255d3fbffba5640f726853f",
+          "size": 355,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.72f2407d8c9395a2bcd72de5d63af2b719a13316c831d37c4816bcf6972f2be1",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m09",
+          "name": "9-d16i-7c9dd38fc2bc-course.m09.txt",
+          "sha256": "14c5c55788291ad3a83143c3cd4cbe0a333bcf5d9932245f4489f32352d21e36",
+          "size": 400,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.ff14ebcacb85261449c8c4f6c0d40eaf05640af4ebcb6ff477f6449098fd8ee9",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        },
+        {
+          "assetId": "d16i-7c9dd38fc2bc-course.m10",
+          "name": "10-d16i-7c9dd38fc2bc-course.m10.docx",
+          "sha256": "3259fd152b91f312a916bc9683cb65bf267e4883e4822423195be6629aeb596e",
+          "size": 94410,
+          "distribution": {
+            "notice": "教师备课权不代替学员下载批准与当前课次发放；离线文件不自动更新",
+            "audience": "learner",
+            "lessonId": "d16i-7c9dd38fc2bc-course.d16",
+            "stageKey": null,
+            "bindingId": "pub.429743735fafc561c413cd4a36dd63371d20b1af9bf5d7fef0f8722659a70390",
+            "releaseMode": "inherit_lesson",
+            "classification": "learner",
+            "mayDistributeToLearner": true
+          }
+        }
+      ],
+      "revokedZip": true,
+      "newRequestDenied": true
+    }
+  ],
+  "timing": {
+    "jobId": "d16i-7c9dd38fc2bc-active-1",
+    "key": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+    "lease": {
+      "event": "zip-rds-response",
+      "at": "2026-11-14T02:24:36.995Z",
+      "elapsedMs": 285778,
+      "op": "claim_package",
+      "jobId": "d16i-7c9dd38fc2bc-active-1",
+      "generation": 1,
+      "leaseSeconds": 300
+    },
+    "leaseCommit": {
+      "event": "zip-rds-committed",
+      "at": "2026-11-14T02:24:39.039Z",
+      "elapsedMs": 287821,
+      "op": "claim_package",
+      "jobId": "d16i-7c9dd38fc2bc-active-1"
+    },
+    "leaseReadback": {
+      "event": "zip-lease-readback",
+      "at": "2026-11-14T02:24:39.658Z",
+      "elapsedMs": 288440,
+      "jobId": "d16i-7c9dd38fc2bc-active-1",
+      "generation": 1,
+      "leaseUntil": "2026-11-14 10:29:31.420413+08"
+    },
+    "putStart": {
+      "event": "zip-oss-put-start",
+      "at": "2026-11-14T02:25:57.661Z",
+      "elapsedMs": 366443,
+      "key": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+      "timeoutMs": 30000
+    },
+    "firstBodyByte": {
+      "event": "zip-oss-first-body-chunk",
+      "at": "2026-11-14T02:25:57.664Z",
+      "elapsedMs": 366445,
+      "key": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+      "bytes": 65536
+    },
+    "bodyEnded": {
+      "event": "zip-oss-request-body-ended",
+      "at": "2026-11-14T02:25:57.956Z",
+      "elapsedMs": 366737,
+      "key": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+      "bytes": 248392
+    },
+    "ossResponse": {
+      "event": "zip-oss-put-response",
+      "at": "2026-11-14T02:25:59.192Z",
+      "elapsedMs": 367973,
+      "key": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+      "bytes": 248392,
+      "status": 200,
+      "requestId": "6AF7C6B596912C333771E2FF",
+      "transportTiming": {
+        "queuing": 1,
+        "dnslookup": 0,
+        "connected": 0,
+        "requestSent": 881,
+        "waiting": 1529,
+        "contentDownload": 1530
+      }
+    },
+    "putError": null,
+    "rdsOutputCommit": {
+      "event": "zip-rds-committed",
+      "at": "2026-11-14T02:26:06.447Z",
+      "elapsedMs": 375228,
+      "op": "complete_package",
+      "jobId": "d16i-7c9dd38fc2bc-active-1"
+    },
+    "readbacks": [
+      {
+        "event": "zip-read-only-outcome",
+        "at": "2026-11-14T02:26:07.053Z",
+        "elapsedMs": 375835,
+        "key": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+        "jobId": "d16i-7c9dd38fc2bc-active-1",
+        "rds": {
+          "state": "succeeded",
+          "generation": 1,
+          "attempts": 1,
+          "leaseUntil": null,
+          "outputKey": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+          "outputSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11",
+          "outputSize": 248392
+        },
+        "oss": {
+          "state": "PRESENT",
+          "size": 248392,
+          "etag": "\"C16863CF4D350635196E02501D94F62B\""
+        }
+      }
+    ],
+    "finalRdsReadback": {
+      "at": "2026-11-14T02:31:23.009422+00:00",
+      "jobs": [
+        {
+          "id": "d16i-7c9dd38fc2bc-active-1",
+          "state": "canceled",
+          "attempts": 1,
+          "outputKey": "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+          "generation": 1,
+          "leaseUntil": null,
+          "outputSize": 248392,
+          "outputSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11"
+        },
+        {
+          "id": "d16i-7c9dd38fc2bc-active-2",
+          "state": "canceled",
+          "attempts": 1,
+          "outputKey": "learn/packages/d16i-7c9dd38fc2bc-active-2/1.zip",
+          "generation": 1,
+          "leaseUntil": null,
+          "outputSize": 248392,
+          "outputSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11"
+        },
+        {
+          "id": "d16i-7c9dd38fc2bc-alumni",
+          "state": "canceled",
+          "attempts": 1,
+          "outputKey": "learn/packages/d16i-7c9dd38fc2bc-alumni/1.zip",
+          "generation": 1,
+          "leaseUntil": null,
+          "outputSize": 248392,
+          "outputSha256": "52ea83c8cd210e45571ffab8a5f9e3a0794cdfc7705a9bdecde58d2bb34acb11"
+        }
+      ]
+    },
+    "retry": "NONE"
+  },
+  "cleanup": {
+    "result": "PASS",
+    "absent": [
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M01.pdf",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M02.docx",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M03.txt",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M04.txt",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M05.pdf",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M06.txt",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M07.txt",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M08.txt",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M09.txt",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/M10.docx",
+      "learn/i02/d16/d16i-7c9dd38fc2bc/teacher.txt",
+      "learn/packages/d16i-7c9dd38fc2bc-active-1/1.zip",
+      "learn/packages/d16i-7c9dd38fc2bc-active-2/1.zip",
+      "learn/packages/d16i-7c9dd38fc2bc-alumni/1.zip"
+    ],
+    "rds": "PASS",
+    "ram": "PASS",
+    "local": "PASS",
+    "sts": "PASS"
+  },
+  "l1Gi": "NOT_RUN",
+  "evidenceSha256": {
+    "preflight.json": "9b249c417f5fd4967b6d8379dac6165ad3658444fb032d053232ae68974c19af",
+    "f-gate.json": "cb496d859af2adeb57105db8bc9b65b5564d684b95b2f797abcd71fe08dfa6b3",
+    "admission-check.json": "a5a44045c657e8c685a75060a5ce1899a9b00f28f8d295b311944690b0038c20",
+    "approval.json": "12e170da382813d60c1ad4db954a035c0d75193915670e65234d9ab1c4989b55",
+    "registration.json": "8a3522fc7ab8eefa2d6401faad3fd1c10494f50ed2c6dba4a153bc2a6db326cd",
+    "review-binding.json": "bb37dd58ce50b6473ca2383305739c3c4a17d99456e302f4df0772305fbf68de",
+    "resource-scope.json": "eb58744d2b0f4faea43ccd899b11b9c52ae81318e67f412f4be9a469c82b83f8",
+    "operations.jsonl": "875078cd4e97c99b6eddadd249d98f6c7e13271a2fbd2c4657b7e8ecc19e6ada",
+    "local-cleanup.json": "b58b442453eb67032a02a89128d9b048fba6ba5371a370dc57afa8b817541fe9",
+    "retired-oss.json": "58ac261877c296d9fa52d35db9b1f7b3500f5aa4c7507ea5db0b0dbd335c85b0",
+    "live/runner-receipt.json": "caf5b2b1c08e66f2b1548de7f6795cc6fcb67d823a52721b067198ac9b68c0fe",
+    "job-readback.json": "5c47aef95f672c948a3b54877bb444eeca803fa9874c38c40ec4a7da59f6345f",
+    "live/events.jsonl": "e484966475c0394911f408a3f4d0aceabed8bba8073e4c9a8fd710f26b036670",
+    "oss-cleanup-1.json": "ec6c568cc40bd4a4655256774743cd1fdd736d154de231997479421b9ed76ee9"
+  }
+}

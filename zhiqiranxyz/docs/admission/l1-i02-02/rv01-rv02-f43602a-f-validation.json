@@ -1,0 +1,13 @@
+{
+  "result": "PASS_SCOPED_FROZEN_VALIDATION",
+  "scope": "L1-I02-02/RV01-RV02",
+  "candidateSha": "f43602ac0fb17a06f15a0f32f41e14ba4979bbf1",
+  "frozenEvidenceSha256": "605b6093afac8d64799d95b8133d34fb83a75e4634d6e4267063ca9181f10dcc",
+  "inputs": 716,
+  "buildFiles": 143,
+  "passedTests": 26,
+  "bfcacheRestores": 0,
+  "restoredPageLeakAssertion": "NOT_RUN",
+  "formalRv01Rv02": "NOT_RUN",
+  "l1Gi": "NOT_RUN"
+}

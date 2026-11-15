@@ -1,0 +1,387 @@
+{
+  "task": "L1-I02-03",
+  "result": "PASS_LOCAL_OFFLINE_PACKAGE_ADMISSION",
+  "manifestSha256": "9f46d2e211395f9a49161fc01f674361d7bb1f4c27ab5db445ce3177e76f689d",
+  "d02ChangeSha256": "7e9588cddd5b33897214a2e85a6a9067a013ad306ab2b7e712895269ec1e85cc",
+  "node": "v24.22.1",
+  "actualIssued": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "rv01Rv02": "PAUSED",
+  "existingLedger": {
+    "result": "DENIED",
+    "groupCount": 14,
+    "blockedUseCount": 44,
+    "groups": [
+      {
+        "lesson": "d02",
+        "stage": "initial",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 6
+      },
+      {
+        "lesson": "d02",
+        "stage": "d02-m04",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d02",
+        "stage": "d02-c",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d02",
+        "stage": "initial",
+        "audience": "teacher",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d06",
+        "stage": "initial",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 4
+      },
+      {
+        "lesson": "d06",
+        "stage": "d06-review",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d06",
+        "stage": "initial",
+        "audience": "teacher",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d06-x01",
+        "stage": "initial",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 4
+      },
+      {
+        "lesson": "d06-x01",
+        "stage": "d06-r01",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d06-x02",
+        "stage": "initial",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 4
+      },
+      {
+        "lesson": "d06-x03",
+        "stage": "initial",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 4
+      },
+      {
+        "lesson": "d16",
+        "stage": "initial",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 13
+      },
+      {
+        "lesson": "d16",
+        "stage": "d16-review",
+        "audience": "learner",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 1
+      },
+      {
+        "lesson": "d16",
+        "stage": "initial",
+        "audience": "teacher",
+        "reasons": [
+          "MISSING_DISTRIBUTION_PERMISSION",
+          "MISSING_SCHEDULE",
+          "MISSING_TARGET_APPROVAL"
+        ],
+        "missingPermissionCount": 2
+      }
+    ]
+  },
+  "syntheticPositive": [
+    {
+      "group": "d02/initial/learner",
+      "memberCount": 6,
+      "sha256": "5a6c91d78a20cf1c5862e8f3276f129da23ce6775bdbe90d8bb40c211768f6ab"
+    },
+    {
+      "group": "d02/d02-m04/learner",
+      "memberCount": 1,
+      "sha256": "bca8f29a0b9064cfd457f2b8e8148b56182c22eddf0cbf6073e7a1304f652199"
+    },
+    {
+      "group": "d02/d02-c/learner",
+      "memberCount": 1,
+      "sha256": "a18e81f00609916f5f8a0eb9bdc74b7c8626f3576cdb6dc890b8cd8a06171a7a"
+    },
+    {
+      "group": "d02/initial/teacher",
+      "memberCount": 1,
+      "sha256": "9febccdf1c2308a213f0ffa214882ce4ff29bcdbaed4ed2157647b1d7cb3b4eb"
+    },
+    {
+      "group": "d06/initial/learner",
+      "memberCount": 4,
+      "sha256": "71d67d81c0f8a7a2e165f4f6af736661e90b6e7ec6d0531bb918ae4db372eabd"
+    },
+    {
+      "group": "d06/d06-review/learner",
+      "memberCount": 1,
+      "sha256": "e967c6b4c47e9a73de29059fe19ad818ec7abd414b5f5c7bb7aca28efcc39c07"
+    },
+    {
+      "group": "d06/initial/teacher",
+      "memberCount": 1,
+      "sha256": "e98c72214743c398a23c1d99077c4fbeef0e9be5287e72e4729fb826e9debe30"
+    },
+    {
+      "group": "d06-x01/initial/learner",
+      "memberCount": 4,
+      "sha256": "e263a6b01f04ba56938d88178e7edf66211957f2e59d3f3231b2cd70939c4809"
+    },
+    {
+      "group": "d06-x01/d06-r01/learner",
+      "memberCount": 1,
+      "sha256": "0ed9bcb64c41cdf6632c7dcf8664159bd7218f85ac7f34a56cd3318fb6ebf4f5"
+    },
+    {
+      "group": "d06-x02/initial/learner",
+      "memberCount": 4,
+      "sha256": "f6e007df635d7685faf70c3c2f82cccffad218415ee1d3ad5ff66211aa6467e6"
+    },
+    {
+      "group": "d06-x03/initial/learner",
+      "memberCount": 4,
+      "sha256": "4d2b3380f3f8d2e1de35e25769efc67984058a006cde99aea346a8cff61ed0ff"
+    },
+    {
+      "group": "d16/initial/learner",
+      "memberCount": 13,
+      "sha256": "f7187ff14e7dbd2815d27f8ec2ad485802e81536d6c2fb168800e2a322abcc6e"
+    },
+    {
+      "group": "d16/d16-review/learner",
+      "memberCount": 1,
+      "sha256": "a69055340760995058c3b9ef907fd7b1c62e0a1c31405deae96a6d911042180f"
+    },
+    {
+      "group": "d16/initial/teacher",
+      "memberCount": 2,
+      "sha256": "af949ffd3dbbb57fe16417e53c79497c77d452f36f45f7c7d062ee5e64b0fb9a"
+    }
+  ],
+  "syntheticNegative": [
+    {
+      "name": "许可缺失",
+      "group": "d02/initial/learner",
+      "reason": "MISSING_OR_MISMATCHED_DISTRIBUTION_PERMISSION"
+    },
+    {
+      "name": "排课缺失",
+      "group": "d02/initial/learner",
+      "reason": "MISSING_OR_MISMATCHED_SCHEDULE"
+    },
+    {
+      "name": "目标审批缺失",
+      "group": "d02/initial/learner",
+      "reason": "MISSING_OR_MISMATCHED_TARGET_APPROVAL"
+    },
+    {
+      "name": "审批代次不符",
+      "group": "d02/initial/learner",
+      "reason": "MISSING_OR_MISMATCHED_TARGET_APPROVAL"
+    },
+    {
+      "name": "课次不符",
+      "group": "d02/initial/learner",
+      "reason": "MISSING_OR_MISMATCHED_SCHEDULE"
+    },
+    {
+      "name": "结课班",
+      "group": "d02/initial/learner",
+      "reason": "MISSING_OR_INELIGIBLE_SCHEDULE"
+    },
+    {
+      "name": "旧 D02 成品 D02-M01",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-M02",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-M03",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-M04",
+      "group": "d02/d02-m04/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-M05",
+      "group": "d02/d02-c/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-M06",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-WORKSHEET",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "旧 D02 成品 D02-HANDOUT",
+      "group": "d02/initial/teacher",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "源摘要不符",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_DIGEST_MISMATCH"
+    },
+    {
+      "name": "重复成员",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_SET_MISMATCH"
+    },
+    {
+      "name": "教师件混入学员包",
+      "group": "d02/initial/learner",
+      "reason": "MEMBER_OUTSIDE_REGISTERED_USE"
+    },
+    {
+      "name": "R01 混入 d06 初始包",
+      "group": "d06/initial/learner",
+      "reason": "MEMBER_OUTSIDE_REGISTERED_USE"
+    },
+    {
+      "name": "R01 混入 d06-x01 初始包",
+      "group": "d06-x01/initial/learner",
+      "reason": "MEMBER_OUTSIDE_REGISTERED_USE"
+    },
+    {
+      "name": "R01 混入 d06-x02 初始包",
+      "group": "d06-x02/initial/learner",
+      "reason": "MEMBER_OUTSIDE_REGISTERED_USE"
+    },
+    {
+      "name": "R01 混入 d06-x03 初始包",
+      "group": "d06-x03/initial/learner",
+      "reason": "MEMBER_OUTSIDE_REGISTERED_USE"
+    },
+    {
+      "name": "R01 缺教师显式发放",
+      "group": "d06-x01/d06-r01/learner",
+      "reason": "TEACHER_RELEASE_REQUIRED"
+    },
+    {
+      "name": "R01 缺检查点",
+      "group": "d06-x01/d06-r01/learner",
+      "reason": "CHECKPOINT_REQUIRED"
+    },
+    {
+      "name": "R01 检查点跨班",
+      "group": "d06-x01/d06-r01/learner",
+      "reason": "CHECKPOINT_SCOPE_MISMATCH"
+    },
+    {
+      "name": "R01 核验文件名不符",
+      "group": "d06-x01/d06-r01/learner",
+      "reason": "RELEASE_FILE_MISMATCH"
+    },
+    {
+      "name": "D16 复盘件提前入包",
+      "group": "d16/initial/learner",
+      "reason": "MEMBER_OUTSIDE_REGISTERED_USE"
+    },
+    {
+      "name": "D16 复盘件未发放",
+      "group": "d16/d16-review/learner",
+      "reason": "TEACHER_RELEASE_REQUIRED"
+    }
+  ],
+  "syntheticCliOutputKeys": [
+    "members",
+    "sha256"
+  ],
+  "generatedArchives": 0,
+  "cleanup": "PASS",
+  "entrySha256": "506bb7e3473939023670eb8e361788614fc3126110e1ae5d48fdd4f2058e5316"
+}

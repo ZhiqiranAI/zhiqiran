@@ -1,0 +1,789 @@
+{
+  "candidateSha": "9e2ba9628bdeb63bf1bfb9e8f9c20a050a71f16c",
+  "entry": "node --import ./scripts/fixture-guard.mjs scripts/rv01-rv02-browser.mjs <receipt.json>",
+  "environment": "LOCAL_LOOPBACK_HTTP_FIXTURE",
+  "filePreviewDisabled": true,
+  "formal": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "result": "PASS_LOCAL_BROWSER_ONLY",
+  "checks": [
+    {
+      "id": "preview-config",
+      "result": "PASS",
+      "filePreviewDisabled": true
+    },
+    {
+      "id": "teacher-ssr-hydration",
+      "result": "PASS",
+      "status": 200,
+      "cache": "private, no-store",
+      "checked": [
+        "SSR",
+        "router",
+        "DOM"
+      ]
+    },
+    {
+      "id": "teacher-server-function-download",
+      "result": "PASS",
+      "teacherFn": 200,
+      "learnerFn": 200,
+      "learnerFnCode": "ACCESS_DENIED",
+      "teacherDownload": 200,
+      "learnerDownload": 403
+    },
+    {
+      "id": "cross-site-write",
+      "result": "PASS",
+      "status": 403,
+      "code": "CSRF_REJECTED",
+      "stateUnchanged": true,
+      "request": "browser-context HTTP with valid session and explicit Origin/Sec-Fetch-Site"
+    },
+    {
+      "id": "d02-staged",
+      "result": "PASS",
+      "before": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT"
+      },
+      "checkpointOnly": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT"
+      },
+      "after": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "PRESENT"
+      },
+      "download": [
+        403,
+        403,
+        200
+      ],
+      "preReleasePackage": 403,
+      "teacherInputPackage": 403
+    },
+    {
+      "id": "x01-checkpoint-release",
+      "result": "PASS",
+      "before": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT"
+      },
+      "checkpointOnly": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT"
+      },
+      "after": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "PRESENT"
+      },
+      "releaseBeforeCheckpoint": 403,
+      "teacherReleaseAfterCheckpoint": 200,
+      "download": [
+        403,
+        403,
+        200
+      ],
+      "preReleasePackage": 403,
+      "initialZip": {
+        "status": 200,
+        "members": {
+          "1-fde-classroom-samples.d06.X01.txt": "5327ba7ba7f3fbc21a8196b1b5cf627c78819213e0605d8eda26f15e7e4c1bad"
+        },
+        "sha256": "1b53396d15bfe816c69663f74b5131db4c47f0a21945a831318db3312fbcd719"
+      },
+      "releasedZip": {
+        "status": 200,
+        "members": {
+          "1-fde-classroom-samples.d06-x01.R01.txt": "a8320411544d1d0ce3b4abaad4f3f6c3147685c7e170e53109a77e81e6d614fb"
+        },
+        "sha256": "30dd69230bcbbed9a04f855d4ce12e0e75d122c027753c9fd21d7fb25040feb7"
+      }
+    },
+    {
+      "id": "r01-other-class-branches",
+      "result": "PASS",
+      "b": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT",
+        "materialsApi": 200,
+        "r01Download": 403,
+        "r01Package": 403
+      },
+      "d06": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT",
+        "materialsApi": 200,
+        "r01Download": 403,
+        "r01Package": 403
+      },
+      "d06-x02": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT",
+        "materialsApi": 200,
+        "r01Download": 403,
+        "r01Package": 403
+      },
+      "d06-x03": {
+        "SSR": 200,
+        "serverFunction": 200,
+        "marker": "ABSENT",
+        "materialsApi": 200,
+        "r01Download": 403,
+        "r01Package": 403
+      },
+      "mismatchedEnrollment": 403
+    },
+    {
+      "id": "learner-personal-export",
+      "result": "PASS",
+      "status": 200,
+      "markers": "ABSENT_AFTER_RELEASE"
+    },
+    {
+      "id": "browser-logout-switch-history",
+      "result": "PASS",
+      "logout": 303,
+      "authenticatedAfterLogout": false,
+      "staleSession": 401,
+      "anonymousExport": 401,
+      "bfcacheRestoreObserved": false,
+      "teacherAfterSwitch": {
+        "status": 500,
+        "cache": null,
+        "checked": [
+          "SSR",
+          "router",
+          "DOM"
+        ]
+      },
+      "learnerAfterSwitch": {
+        "status": 500,
+        "cache": null,
+        "checked": [
+          "SSR",
+          "router",
+          "DOM"
+        ]
+      },
+      "learnerFnCode": "ACCESS_DENIED",
+      "learnerTeacherDownload": 403,
+      "otherAccountZip": 403
+    },
+    {
+      "id": "fixture-readback",
+      "result": "PASS",
+      "csrf_commands": 0,
+      "csrf_audit": 0,
+      "file_reviews": 0
+    }
+  ],
+  "cleanup": "PASS_LOCAL_BROWSER_SERVER_DB_OBJECTS_ARCHIVE_REMOVED",
+  "browser": "151.0.7922.34",
+  "externalRequests": 0,
+  "sourceCheckout": ".artifacts/learn-i02-02-document-boundaries-candidate",
+  "trackedApplicationChanges": false,
+  "localTestEntrySha256": "c6a295fca0ae6603c0347c0c054849cbb627af132aab65bcc9cbbc19f0dad73c",
+  "runtimeBundle": {
+    "source": ".output",
+    "sha256": "680da0fafea5def77b545a7b65cf355a305cfb13baa65c8c156cc4dc4d11f505",
+    "files": [
+      {
+        "path": "nitro.json",
+        "sha256": "35622475f41cac429f364d2ff3905588c7d586b004f67e98ad0a98fac0ad77c8"
+      },
+      {
+        "path": "package-worker/assets/chunk-CNf5ZN-e.mjs",
+        "sha256": "eeab70ea563186e5b9a6398ee9e1ea6cc5543786db622a0c4dcc1369cfad6d4e"
+      },
+      {
+        "path": "package-worker/assets/client-BAVSCPA6.mjs",
+        "sha256": "e9587a0758f2d986389bd09606bc4ccdb33148476a6b5cf3ed753298dde9ff40"
+      },
+      {
+        "path": "package-worker/assets/client-Q9wfeFoX.mjs",
+        "sha256": "418f690ecec0c712decc7e54f0f28f1ac70da604a0ef43c6b925e8c050f7e951"
+      },
+      {
+        "path": "package-worker/assets/course-document-renderer.server-neb5PKec.mjs",
+        "sha256": "0d9b3fd86f3b2c29b7fcdc618333209d81f8a0ea5571919e8c0550f10809f7d1"
+      },
+      {
+        "path": "package-worker/assets/database-9RrWMGGe.mjs",
+        "sha256": "e407182bcda844910abfcda08422c57e108be1f910c96d1a28417657bc86494c"
+      },
+      {
+        "path": "package-worker/assets/database-DOq658Im.mjs",
+        "sha256": "079101a3200a8bac1f6f6c29c276b549d0752c5d6cf0f2b12493d841921fae79"
+      },
+      {
+        "path": "package-worker/assets/database.server-C0CzJgC7.mjs",
+        "sha256": "f937fed8c85c30ece8e5af687e7f9760d0d2cfef1965bdc1c6a23442d3caf43e"
+      },
+      {
+        "path": "package-worker/assets/delivery-objects.server-Co7YsgOA.mjs",
+        "sha256": "84300ed8322b5c83627c9ebeedbd11496daf4361dca67cb62d926f2a360c8746"
+      },
+      {
+        "path": "package-worker/assets/delivery-objects.server-GQsE1eZT.mjs",
+        "sha256": "a46e81ce743b5901aee51d1ebec267f3a2a6f13c543da1710be016b06b84cb3b"
+      },
+      {
+        "path": "package-worker/assets/document-converter.server-BZPO1ojW.mjs",
+        "sha256": "df084623e5aa758054acd6c17a2a2ce22598f6d04172d24ea9093ed590d3aceb"
+      },
+      {
+        "path": "package-worker/assets/node-entry-BIBCDntn.mjs",
+        "sha256": "8f9912b7ce5c483f1fe9e532f506f49aa249e0e535c00c4eddbe986ab1f34992"
+      },
+      {
+        "path": "package-worker/assets/package-worker.server-CLKAoEmD.mjs",
+        "sha256": "b5505193dc61acf860c1832c3c9b5dd3cf625e55b3ccf768381955838820a65b"
+      },
+      {
+        "path": "package-worker/assets/production-database.server-DF0UkW_i.mjs",
+        "sha256": "9f3d4909cd4bdc27830cb0d148793315832a118e779cb729639b726bde9d04e7"
+      },
+      {
+        "path": "package-worker/assets/recovery.server-LKVCRpYW.mjs",
+        "sha256": "92810ada0d6663986794e57ffa8979170841fcc15fe952143bda89fd8ac3a650"
+      },
+      {
+        "path": "package-worker/assets/sample-edition.server-DfRyyd1D.mjs",
+        "sha256": "2b8572bc325175d44cdd494c925e148188c0af253a7577b5639e236fe77e6ef0"
+      },
+      {
+        "path": "package-worker/assets/sample-publication.server-CxtFyvPg.mjs",
+        "sha256": "3abdf09ff0db983b6bb059b3904ff5d0e6289389dad680fd2c091691942cc884"
+      },
+      {
+        "path": "package-worker/assets/schemas-b0pO-fq6.mjs",
+        "sha256": "4e88ccf6075d0183decbabcde675479951ec32afa2e90ac6642c6f131ceec0ed"
+      },
+      {
+        "path": "package-worker/assets/source-import.server-DRx2XNFL.mjs",
+        "sha256": "25568edbc9ff222ae7834c94e32c9780bb96b876a2c8a419366a4b6e1f5136bd"
+      },
+      {
+        "path": "package-worker/assets/workspace.server-BLCDZFlA.mjs",
+        "sha256": "30a3646d369e252b460fba5561e0ac73ab10f906ac1365f9fe8c857a353bfbbb"
+      },
+      {
+        "path": "package-worker/assets/workspace.server-dbLbYkai.mjs",
+        "sha256": "e091e99f630251a2ff402d71f5a33221581a9bfe228dd4cbb8f359c7abe94e83"
+      },
+      {
+        "path": "package-worker/collector.mjs",
+        "sha256": "36914a6c35ca79acb3ca7aa81dd8a9d9acd0c8bddc5b038f221a1139443809dc"
+      },
+      {
+        "path": "package-worker/document.mjs",
+        "sha256": "372a33be9d36d167dcc76fe7bc5bb99f92b29bdf032a521f5fde577a180c5f68"
+      },
+      {
+        "path": "package-worker/edition.mjs",
+        "sha256": "6cff9f8f195bc5002e784f58fec84d27ab283edcd72fee9b68f974931951a715"
+      },
+      {
+        "path": "package-worker/index.mjs",
+        "sha256": "985ca312dbf7f72ea767d55d17b8ae97a6eb35788a0cba900f0541921f17fa9d"
+      },
+      {
+        "path": "package-worker/operations-admin.mjs",
+        "sha256": "b46fc43ad78562ffc1259a1df06ce194dbdc927cb4697f86c7c1273e8b80085c"
+      },
+      {
+        "path": "package-worker/operations.mjs",
+        "sha256": "1ef530a25e6993b244a421ade58bcf22191d71126524273932b4dfdb339c9c32"
+      },
+      {
+        "path": "package-worker/preview.mjs",
+        "sha256": "2836e0747c3f45590196628c8ebdf620f16ccfe465225ca060a6f497727c45db"
+      },
+      {
+        "path": "package-worker/publication.mjs",
+        "sha256": "bfb4e469555c4cfe23c3266e1fb773e1b03c40d871a44a091272109371d37f87"
+      },
+      {
+        "path": "package-worker/recovery.mjs",
+        "sha256": "8d6d9e2c5069d90d4fa823bece2845ec140ad26aabc828ab71c426fa30ceea60"
+      },
+      {
+        "path": "package-worker/sources.mjs",
+        "sha256": "94413eae5d3bad23f98ec3d26f612df66a7e881a2e83552f6c2578141ca35035"
+      },
+      {
+        "path": "package-worker/teaching.mjs",
+        "sha256": "64832b4429f3069f55cfc05d46f6759c563ea778cb03b9d4781c67affe2d8a15"
+      },
+      {
+        "path": "public/assets/auth.frontchannel-logout-DHDlCsZc.js",
+        "sha256": "84927c03a67138533d71d6ceb160f1a6f18d95fe79058d9e44d4a06cc40dd3c6"
+      },
+      {
+        "path": "public/assets/classroom-_4C0fARQ.js",
+        "sha256": "e3f374c4225559d31b8fd2e885d2b95ac242730c04f94407daa384814460baf7"
+      },
+      {
+        "path": "public/assets/course-access-boundary-CM_nIqHH.js",
+        "sha256": "e6696373eb98daaeef4633973f6861f45554dd218b4434cc29404a63597faabf"
+      },
+      {
+        "path": "public/assets/course-reader-CiURZ-9n.js",
+        "sha256": "04bf79c3fc3a4699c63276da32bc9437b92c9978cafeffc2af2dab16fa4b0f35"
+      },
+      {
+        "path": "public/assets/download-panel-C6wKHgQV.js",
+        "sha256": "afad136c604b9d10de8cb69ab0ff85472746c8ad344991898d5687d97c43782a"
+      },
+      {
+        "path": "public/assets/experience-DNDIOS2P.js",
+        "sha256": "0601d4be57b31f16b83cb95a4bab91489e14bdd34803dcc5666d49ab9d80c88a"
+      },
+      {
+        "path": "public/assets/index-BFWFAsN9.js",
+        "sha256": "68e27111418c96d8c898dd0f0bb5e0821cc139989b456a76b82113fbd750819a"
+      },
+      {
+        "path": "public/assets/invitations._token-BKLwhAMZ.js",
+        "sha256": "bf3da9beeee98eb6de21d7312f876d122569c5bd0bb9c54d08820b26babdd39e"
+      },
+      {
+        "path": "public/assets/jsx-runtime-DGeXAQPT.js",
+        "sha256": "c2d44aaf9f8fb72cd9cdab2793140bcf8ca534918e10ead6e78d59535cc9ab36"
+      },
+      {
+        "path": "public/assets/learn.classes._classId.sessions._sessionId-DNdJEotp.js",
+        "sha256": "a9f294debcce4ed2dbc85eebdb2d3145fd32c3a73caeb7568342689046e19478"
+      },
+      {
+        "path": "public/assets/learn.courses._subjectId-DlKgNl9N.js",
+        "sha256": "c37c9d041ca3a881fca8d01727e8871ec5e81fc4d374f27c044d6879136acf21"
+      },
+      {
+        "path": "public/assets/manage.classes-NVE2w-na.js",
+        "sha256": "3288c469876d9fea30290f51aed3f51a30c68542881f242ed0c4e3b7102e61ba"
+      },
+      {
+        "path": "public/assets/manage.courses-B1wZjsFf.js",
+        "sha256": "537c15c36d68028ff6aca533abb2970b8fef99e89ce3746563babb053f586786"
+      },
+      {
+        "path": "public/assets/manage.courses_._subjectId.file-reviews-D8FB4fxB.js",
+        "sha256": "09ef01d7c0931df5a482a800efa5ae4745bd0497cbcebbfec9eb4e0e58958651"
+      },
+      {
+        "path": "public/assets/manage.operations-DxV3dPDF.js",
+        "sha256": "5a5337a3a8fc355a798142d4460338eb39690d2b1ac0d7ae09b2433b06d1d2db"
+      },
+      {
+        "path": "public/assets/operations-panel-BkjO6N0j.js",
+        "sha256": "3b0b5e7cdcdcf47e6e4f8c9075aee6c6da616ff681cd8232a4f77f0467f7a5da"
+      },
+      {
+        "path": "public/assets/people-manager-CbzgqUWX.js",
+        "sha256": "ec145a772ae0f43bb40df28c35bd96e0636bfcf1d57ec50d166a17cf94dbfe82"
+      },
+      {
+        "path": "public/assets/present.classes._classId.sessions._sessionId-ByJZM4q2.js",
+        "sha256": "51709a2651757091a7d2aaaec570c089f0163af5e8ba20d8dc11beb109345884"
+      },
+      {
+        "path": "public/assets/presentation-CRD_iMGk.js",
+        "sha256": "07df2eab041c82cb3904a6e1c1fc3cc5d93ac85e5ee363238de66ab1cebb24a7"
+      },
+      {
+        "path": "public/assets/react-3W8R1pOO.js",
+        "sha256": "3cd67301be8247e232eab8710072fcdceea47765fbb9a13609932c596b6d5350"
+      },
+      {
+        "path": "public/assets/routes-DxRw4XQO.js",
+        "sha256": "c812464b58c8a383199aa10da05b2e18e4971c8b082a0570141bafcc8c88dd5e"
+      },
+      {
+        "path": "public/assets/safe-markdown-DzI_drRp.js",
+        "sha256": "dabb1168a783c9d93e33ff3246e9ff63bb50b94230e0a33d4091ff4517cf3099"
+      },
+      {
+        "path": "public/assets/schemas-Dl3jLm0E.js",
+        "sha256": "6dabcc264b13f96f415756b42ef1b41a4a511b8bc655c39de072914466775784"
+      },
+      {
+        "path": "public/assets/styles-CESMXGyL.css",
+        "sha256": "cfdd387e393052169a1e6ecc6e927afa6813e8dec44669a1f98006810d4b1d90"
+      },
+      {
+        "path": "public/assets/teach.classes._classId-BItigo8E.js",
+        "sha256": "6b828be64c10e8b68e6ce4f607d1b25c28371493dc88d6f04df22b2889068967"
+      },
+      {
+        "path": "public/assets/teach.classes._classId_.sessions._sessionId.presenter-DAHtT-vK.js",
+        "sha256": "9ac86d2160f0d13d714db711479fe70148f88d11420b893c5555fce7cf0a4c77"
+      },
+      {
+        "path": "public/assets/teach.courses._subjectId-DLDSbutt.js",
+        "sha256": "223215282bc33bfb5daee10200203f93abad578a913174b98c2cbe8c27c5c938"
+      },
+      {
+        "path": "public/assets/workspace-BdrqNvNh.js",
+        "sha256": "51577aa2661872a8b6b5e23f97344f58e5ea6833c2f6c819da2bd6c1d90c9ddb"
+      },
+      {
+        "path": "public/assets/workspace_.account-Bm9n3exz.js",
+        "sha256": "fc9a6b443a31b05cc7c19bd0399693c06b57f4a2a19039a7d079948290381547"
+      },
+      {
+        "path": "public/assets/workspace_.classes-DpsJr0qk.js",
+        "sha256": "27f78e68dd105a1376cbfe8215d10e1d61286c252527cad8b40d2ac84c2f3b93"
+      },
+      {
+        "path": "public/assets/workspace_.teaching-CQ5fThc2.js",
+        "sha256": "85ac895d602eea9cae19a8ed19623678ece6c6f47f18dbb61f81f62f4ec73c6d"
+      },
+      {
+        "path": "server/_chunks/ssr-renderer.mjs",
+        "sha256": "68c0d882605fc0ad0f2e2f1f5129de78335d7f11b667be93880c7979fe0996ac"
+      },
+      {
+        "path": "server/_libs/@tanstack/react-router+[...].mjs",
+        "sha256": "6fce95b114e2f01b61ae1852569c849906527cf2d16e6e8594769d76bbd339a8"
+      },
+      {
+        "path": "server/_libs/h3+rou3+srvx.mjs",
+        "sha256": "03392438d7392a8fa158a698ae57275cb1bf3e7e647d3bdd6fec46a4bee9a9e2"
+      },
+      {
+        "path": "server/_libs/h3-rules.mjs",
+        "sha256": "25be51f115b4a0c30f1cc88df55aafb235aad8e1ad82235eaf2022d4da0e6d06"
+      },
+      {
+        "path": "server/_libs/tanstack__history.mjs",
+        "sha256": "da3e84a499ac75b01a4ed2301027113860844f5aeec6c1cab197be2b37cb8aeb"
+      },
+      {
+        "path": "server/_libs/ufo.mjs",
+        "sha256": "0b552d69ff8b91b5de8f6079dc5d064d4686cdf617eac894bd3e4fff754ec121"
+      },
+      {
+        "path": "server/_runtime.mjs",
+        "sha256": "da65d776ff953fb52ac261c62e395ac8f418bbf9895c32dfb6e520111dfa81bc"
+      },
+      {
+        "path": "server/_ssr/arrangement-DZGj9wNi.mjs",
+        "sha256": "9668e52e8681b2b942a07a956586a9da079a0d6332d15d2921b881cec3f01ce5"
+      },
+      {
+        "path": "server/_ssr/auth.frontchannel-logout-DVVW0Eby.mjs",
+        "sha256": "dfff8d1671ee9f8b032c5966b1870fd3ae1c55b42cbc9c53f11143b278e91f7f"
+      },
+      {
+        "path": "server/_ssr/classroom-Bnx61Kbk.mjs",
+        "sha256": "bd12eca331eed1d3ce7f32f102d56dcb4182a8fa70f5de513dde972db91f1eb5"
+      },
+      {
+        "path": "server/_ssr/classroom-DXLZw3Hm.mjs",
+        "sha256": "202907e030d00d2771729d087e7267ccd1292c861c84fcc15b15417dd12c3d1f"
+      },
+      {
+        "path": "server/_ssr/client-YcWFnklG.mjs",
+        "sha256": "f12307d4b67b2ed642f6037f6b5f9f16705af0ad278df03a1cda5d5e62e12559"
+      },
+      {
+        "path": "server/_ssr/course-access-boundary-CET_wIxM.mjs",
+        "sha256": "b1f8caef732f0049f165f2713fb84f141c6093152a010a9a12b68a1c4231f7dd"
+      },
+      {
+        "path": "server/_ssr/course-reader-DSLbcm-E.mjs",
+        "sha256": "12d98a5a05155482c4337c0c86ed519375a977155acfe9d8e3dde752ee8880c4"
+      },
+      {
+        "path": "server/_ssr/createServerRpc-DzPpIccA.mjs",
+        "sha256": "9dc2c22e26cd5d3257f652fc35280ca09ccb23dedd2350e273dce6f538c1f5b2"
+      },
+      {
+        "path": "server/_ssr/createSsrRpc-CcghSBy_.mjs",
+        "sha256": "0760a2b05893068a528f9daace86ff5c3ffa401156d39b0a7cde37ab50e503c0"
+      },
+      {
+        "path": "server/_ssr/database-CpJAhgbe.mjs",
+        "sha256": "dfcea2bcb8f3c41731bd91e05767c76d6a76dec478dc70ffbd25b0cf14d4ac71"
+      },
+      {
+        "path": "server/_ssr/download-panel-DZ4hYGND.mjs",
+        "sha256": "0b4ec071b301b211f640aa6833490acacf643bb5cb3704c1575f60951e02759c"
+      },
+      {
+        "path": "server/_ssr/empty-plugin-adapters-VKnlixNW.mjs",
+        "sha256": "9126231fa91042dd684f74b34e649b8deb833b3a9651718ca2bec7e2892bf69c"
+      },
+      {
+        "path": "server/_ssr/experience-DTTvAU4n.mjs",
+        "sha256": "ab1c89493454276a5c8771e23aa160d7a8451c8056487156f7edeaa978aaa507"
+      },
+      {
+        "path": "server/_ssr/invitations._token-C4fqWrD4.mjs",
+        "sha256": "6bdea73d6e28453cbb8e400c0c4dbc7a8a4ea5c4d9593724777644440d09285d"
+      },
+      {
+        "path": "server/_ssr/invitations._token-D1NtCXUV.mjs",
+        "sha256": "7b2beba1af2560d781da812178945780d321503a7bad3a521a4f547958f717c4"
+      },
+      {
+        "path": "server/_ssr/invitations._token-DCUeqSzE.mjs",
+        "sha256": "bac920f67546a69a9c104fc9b539611f38e168030227edd662fa18b87744383c"
+      },
+      {
+        "path": "server/_ssr/learn.classes._classId.sessions._sessionId-D6hIIEuj.mjs",
+        "sha256": "238c01474efc8a57d311b23add829167563d1b741f14d1a858deb043d38a19e3"
+      },
+      {
+        "path": "server/_ssr/learn.classes._classId.sessions._sessionId-DA51NuGG.mjs",
+        "sha256": "1ffc44f2663db886517f085debb26bacb14e14584174ea6dc99fb7fb8e6f8592"
+      },
+      {
+        "path": "server/_ssr/learn.classes._classId.sessions._sessionId-mlNZWxvl.mjs",
+        "sha256": "31db042fd8ae07cf3f5d90fac38e24d2946ae73a6718db9803459ca487865369"
+      },
+      {
+        "path": "server/_ssr/learn.courses._subjectId-BWFGKnxH.mjs",
+        "sha256": "52d8711bda3ad297e06263e0332ddd26cfe82ab09314250377f18ec8af780665"
+      },
+      {
+        "path": "server/_ssr/learn.courses._subjectId-Cu-HSARy.mjs",
+        "sha256": "589e8b1bd5076d04ef9c0791f1e402220e5840fc575f13bba82c6a28e4ed4fc1"
+      },
+      {
+        "path": "server/_ssr/learn.courses._subjectId-Dx92hmxF.mjs",
+        "sha256": "2e3667a2e0561d3e67a5ecb2c9107d7ba21b961783d68d96e4abb35935f3f21d"
+      },
+      {
+        "path": "server/_ssr/manage.classes-BK5BnYTV.mjs",
+        "sha256": "95f17dec071f97fb7768337639801edb7f9cdff52a5a0af0e72a8abffdc515c4"
+      },
+      {
+        "path": "server/_ssr/manage.classes-Cce4ZIhT.mjs",
+        "sha256": "3af41aa2f463002d3d192b04e322b777a1e2e668b009580d81caa6423ce3fd6a"
+      },
+      {
+        "path": "server/_ssr/manage.classes-Kraf5OPl.mjs",
+        "sha256": "5793397a7286dd2282e382728be04e60839021604f85cd58316f429837903f39"
+      },
+      {
+        "path": "server/_ssr/manage.courses-CBYH8N-j.mjs",
+        "sha256": "57a3c24ca3cdc2189ffb961f2cedb617e36352572abc83f2c003ad12dcba1273"
+      },
+      {
+        "path": "server/_ssr/manage.courses-DSPv5IJg.mjs",
+        "sha256": "41a55eb7f2397eb134bf2a1af630855c3476153dd76e894bb921855551f02377"
+      },
+      {
+        "path": "server/_ssr/manage.courses-wW5CxUuc.mjs",
+        "sha256": "40c6287015fe7352b6a1599398efd14d8b742af4a87263d458dfe9a18febd5cb"
+      },
+      {
+        "path": "server/_ssr/manage.courses_._subjectId.file-reviews-BLBnToFr.mjs",
+        "sha256": "0c8ecf69bd26b6003e1b6122ada1a8b2d891004545ba897085c5a2cfe3533eaf"
+      },
+      {
+        "path": "server/_ssr/manage.courses_._subjectId.file-reviews-BfyiIiD_.mjs",
+        "sha256": "0feb091725f52453eb6a8a66f174ac1828d73268e2c1945a855e62f44fd8267e"
+      },
+      {
+        "path": "server/_ssr/manage.courses_._subjectId.file-reviews-CJL6SlIU.mjs",
+        "sha256": "81b252bfcf4cc09ef1e11945f288c55bddc30aaa61052ef09b00cae1823de14b"
+      },
+      {
+        "path": "server/_ssr/manage.operations-BR9gc3ES.mjs",
+        "sha256": "85c5e0ff6656644401eff20e4582599e984b9003a2628c668b31c85bdd2d8251"
+      },
+      {
+        "path": "server/_ssr/manage.operations-BYmLP4XX.mjs",
+        "sha256": "675d9fe02dd2df9df5b8cdf011fcc5778ce68a668ba00297429871bd003c559f"
+      },
+      {
+        "path": "server/_ssr/manage.operations-Bi0Dm45I.mjs",
+        "sha256": "fdde06f6b00b00476f344fe54163a9ff2ce36ab4bc661b554682e583ab19c23e"
+      },
+      {
+        "path": "server/_ssr/node-entry-CvlFJKhv.mjs",
+        "sha256": "70465e3d268c71ee59e1de6bea1fd7caad862af538d4cf91832964fcfdaff2a0"
+      },
+      {
+        "path": "server/_ssr/operations-panel-BFxWZphI.mjs",
+        "sha256": "9bdf97e446e39fb64ca5471a239c6ebc3881a341f69e994abebe13b464f987a6"
+      },
+      {
+        "path": "server/_ssr/people-CNJ6HUQb.mjs",
+        "sha256": "4a115e4d848819da38530d50198788163b5bfc0c6ae5cf20bc7a15b4b3cf416b"
+      },
+      {
+        "path": "server/_ssr/people-manager-C-gHdhDD.mjs",
+        "sha256": "4a979126a2ee545c7c8ada740a1bfe3bfe7e550d8b59e6d3707c08223bfe1206"
+      },
+      {
+        "path": "server/_ssr/present.classes._classId.sessions._sessionId-BGjTF9ds.mjs",
+        "sha256": "1018dc41d534258950dca7dac819bae68077fe4e094562d9bac702e054b3a6df"
+      },
+      {
+        "path": "server/_ssr/present.classes._classId.sessions._sessionId-DIHtMO5z.mjs",
+        "sha256": "bb68ce6b6cab5210febea035c099f7b9e304203ecc51574cfcffbe864e43e43d"
+      },
+      {
+        "path": "server/_ssr/present.classes._classId.sessions._sessionId-IY91FGF-.mjs",
+        "sha256": "ba9440cef773ca76d70e895c6b4829d0b95aaf801e44deae89cfb32eadf5e87c"
+      },
+      {
+        "path": "server/_ssr/presentation-BmnocF8X.mjs",
+        "sha256": "b0196d505d020b2d1a41bcf60ed0f7e27b1861191d26c128416f5eb261b7fcec"
+      },
+      {
+        "path": "server/_ssr/router-D7FnhSaK.mjs",
+        "sha256": "f0ee4a92758c73add28019ab5e9d20c644be6e7915ce889c53a2b754fe647510"
+      },
+      {
+        "path": "server/_ssr/routes-BQXxh0Lz.mjs",
+        "sha256": "d595aba667f6d71fabb0ae2bf2dfec3df25334d6ffcaf8c633f2ceea44f2535a"
+      },
+      {
+        "path": "server/_ssr/runtime.server-uQam3xwG.mjs",
+        "sha256": "3d66bd576b87a2a0bdf67bce298dff4af24ebdfbbd788ea2b68060a3881d92c9"
+      },
+      {
+        "path": "server/_ssr/safe-markdown-8VuuZPm4.mjs",
+        "sha256": "8b6b10fd1b8f7d5c56497b3ac585b55c055d38f72adc733b6ce446625a633953"
+      },
+      {
+        "path": "server/_ssr/schemas-BwYg2hEH.mjs",
+        "sha256": "2b9d70a123c083cfcc4cc466f93dcc3e81ebbf23a837880aa40bbc3b5cfb8aa9"
+      },
+      {
+        "path": "server/_ssr/ssr.mjs",
+        "sha256": "881f1f50f5266b3e012286b48883404cb91df65b3fb133b7da62156a333c9790"
+      },
+      {
+        "path": "server/_ssr/start-CcqWeJSX.mjs",
+        "sha256": "d0e39b2264e42a306ef308d171a07b98947926ec0f445b0edd9712f404ae4993"
+      },
+      {
+        "path": "server/_ssr/teach.classes._classId-CLDg6ELs.mjs",
+        "sha256": "7caed98c139ca908c33df48d318464db811f2990fb3ca6ce1cd9c2f68064c7c5"
+      },
+      {
+        "path": "server/_ssr/teach.classes._classId-CW8yNRW1.mjs",
+        "sha256": "25698d1881bfa7c3db8dc8d12908138478a4a46dbfdb442a9b0be27c49eb5151"
+      },
+      {
+        "path": "server/_ssr/teach.classes._classId-GVuQ7O8K.mjs",
+        "sha256": "d10cba2276b86f2694006ecc5a9508b6a9e5d6f4cd5873366eb0bd5e1ae1c537"
+      },
+      {
+        "path": "server/_ssr/teach.classes._classId_.sessions._sessionId.presenter-BAKJvMGi.mjs",
+        "sha256": "c50616eb01ee2430c691739731d45df7bf5a6773a45dd3aaba4728e89ec12fbe"
+      },
+      {
+        "path": "server/_ssr/teach.classes._classId_.sessions._sessionId.presenter-CtSWv7ka.mjs",
+        "sha256": "4b5e448794bf4da0ccb1df00cb8f4ef9c927d556828d66b52c338dc4b3706e62"
+      },
+      {
+        "path": "server/_ssr/teach.classes._classId_.sessions._sessionId.presenter-DYpSmJI_.mjs",
+        "sha256": "b37f856ecf7a56ab5a3fa3d30153091d38b12ab67e2bf1316029c7c7a9aa713e"
+      },
+      {
+        "path": "server/_ssr/teach.courses._subjectId-B1OUXQmg.mjs",
+        "sha256": "29e525ac5ff4b248164af032e91cc29cbfa823518927be6fd667f02726957fa1"
+      },
+      {
+        "path": "server/_ssr/teach.courses._subjectId-BCzhYwje.mjs",
+        "sha256": "4f32db78e6c56a0c368705b476ad781a46a9e6fab20dcf47c44f21191a233ba2"
+      },
+      {
+        "path": "server/_ssr/teach.courses._subjectId-C7MFkLzX.mjs",
+        "sha256": "0081aaf080413f47be9ba2cea9f50e356cafc089063e673d8c0e051f107f382a"
+      },
+      {
+        "path": "server/_ssr/workspace-B3sPMALY.mjs",
+        "sha256": "f21b1c451d7c9e1984eb735f9c585336dbb725bd9a9a3aaf5dc6c7981c31a86a"
+      },
+      {
+        "path": "server/_ssr/workspace-BGc3xBfb.mjs",
+        "sha256": "0de91b453f45b7df978d741019a89fb152da7233868203fbe3c13c7e4acdfbdf"
+      },
+      {
+        "path": "server/_ssr/workspace-D-lmOHFJ.mjs",
+        "sha256": "a8dadccc55255b0d80533f56cf7da1f7dac86c0750f6166133373f60aaf83845"
+      },
+      {
+        "path": "server/_ssr/workspace_.account-C7vy3Jkm.mjs",
+        "sha256": "b82bd2d31cf5f5dd1b89eacd77e44efce594296fc9f42f744e3b07c5faed2f9a"
+      },
+      {
+        "path": "server/_ssr/workspace_.account-CCamb7un.mjs",
+        "sha256": "00f07fd7f9d34547602a01283d27528675dd981c90df35e69943cac34d2eb086"
+      },
+      {
+        "path": "server/_ssr/workspace_.account-zZ4h27b9.mjs",
+        "sha256": "28d8843f472f38c41936d03077eed4d48cbb89aac730923070f6c3af1c910bb5"
+      },
+      {
+        "path": "server/_ssr/workspace_.classes-D7N8dEeJ.mjs",
+        "sha256": "c7c7b99f2487712cce7d9f81b8f9d698f610da596baa282b2268d3ce296dcd49"
+      },
+      {
+        "path": "server/_ssr/workspace_.classes-DZkS7kgK.mjs",
+        "sha256": "05eb7025c2a8d14c780c4e7c5aea397ab55a11874bffde25fc82310e555c760d"
+      },
+      {
+        "path": "server/_ssr/workspace_.classes-yYGkE4dM.mjs",
+        "sha256": "e0ca8b2cceab9f7e8809d42bccce20ee81768049d73215191fb08db211123067"
+      },
+      {
+        "path": "server/_ssr/workspace_.teaching-BC3uQE3Z.mjs",
+        "sha256": "cc2bbf60d0b5e4c77e57e4f0241b2fe14f480acd41a0a18603f539f0dcd57f9a"
+      },
+      {
+        "path": "server/_ssr/workspace_.teaching-BOgsXuOB.mjs",
+        "sha256": "053a77cc4afebf41c4cff30909b56bc1e53e2f6b8f44fab52affea68b5d80c5d"
+      },
+      {
+        "path": "server/_ssr/workspace_.teaching-SX02BudH.mjs",
+        "sha256": "613b9a3074d57d2b9f33f9aa6e12a5ba774ce5cd9d70bb18b49791e0f742a748"
+      },
+      {
+        "path": "server/_tanstack-start-manifest_v-D2LhCU9L.mjs",
+        "sha256": "399c04e3ef66c26499aae616de321b94fa7abee826a3ef670352f82c2ffc3a71"
+      },
+      {
+        "path": "server/index.mjs",
+        "sha256": "032eb69fde65dec16165d1180c43be5737ba0b99aa7521c7240471eeda50aa64"
+      }
+    ]
+  },
+  "attempt10ReportSha256": "086e5bafc0aaa8a0798f7502282c4c2c3cce27eef346e8e15987ed1fab4ad06c",
+  "formalBlockers": [
+    "APPROVED_ISOLATED_HTTPS_AND_REAL_TEST_SSO_NOT_FOUND",
+    "APPLICABLE_SAME_SHA_F_GATE_NOT_FOUND",
+    "INDEPENDENT_ADMISSION_AND_WINDOW_NOT_FOUND"
+  ],
+  "initialLocalObservation": {
+    "result": "FAIL",
+    "check": "teacher-path-after-switch",
+    "status": 500,
+    "cacheControl": null,
+    "reason": "The first browser assertion also required the success-path header on the denial page. Rerun recorded denial page status and header separately and still checked SSR, router and DOM for private markers.",
+    "cleanup": "PASS_LOCAL_BROWSER_SERVER_DB_OBJECTS_ARCHIVE_REMOVED"
+  },
+  "preflight": {
+    "defaultSandboxLoopbackBind": "EPERM",
+    "executedWithLoopbackGuard": true
+  }
+}

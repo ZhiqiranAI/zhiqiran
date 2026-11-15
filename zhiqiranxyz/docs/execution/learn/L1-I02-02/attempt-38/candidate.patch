@@ -1,0 +1,133 @@
+diff --git a/zhiqiranxyz/apps/learn/src/private-page-response.ts b/zhiqiranxyz/apps/learn/src/private-page-response.ts
+new file mode 100644
+index 0000000..bf7e7ad
+--- /dev/null
++++ b/zhiqiranxyz/apps/learn/src/private-page-response.ts
+@@ -0,0 +1,20 @@
++import { createIsomorphicFn, createMiddleware } from "@tanstack/react-start";
++import { getResponseStatus, setResponseStatus } from "@tanstack/react-start/server";
++
++export const denyPrivatePage = createIsomorphicFn().server(() => setResponseStatus(403));
++
++// Start renders a successful loader as 200. Preserve its SSR body and apply the
++// authorization status only to the final response of these two pages.
++export const privatePageResponse = createMiddleware().server(async ({ next }) => {
++  const result = await next();
++  const { response } = result;
++  if (response.status !== 200 || getResponseStatus() !== 403) return result;
++
++  return {
++    ...result,
++    response: new Response(response.body, {
++      status: 403,
++      headers: response.headers,
++    }),
++  };
++});
+diff --git a/zhiqiranxyz/apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx b/zhiqiranxyz/apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx
+index 55104f4..671761c 100644
+--- a/zhiqiranxyz/apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx
++++ b/zhiqiranxyz/apps/learn/src/routes/learn.classes.$classId.sessions.$sessionId.tsx
+@@ -5,6 +5,7 @@ import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
+ import { CourseAccessBoundary } from "../course-access-boundary";
+ import { SessionMaterialList } from "../classroom";
+ import { classroomReadSchema } from "@zhiqiranxyz/core/courses/classroom";
++import { denyPrivatePage, privatePageResponse } from "../private-page-response";
+ const load = createServerFn({ method: "GET" })
+   .validator((v: unknown) => classroomReadSchema.parse(v))
+   .handler(async ({ data }) => {
+@@ -27,23 +28,36 @@ export const Route = createFileRoute(
+       typeof search.enrollmentId === "string" ? search.enrollmentId : "",
+   }),
+   loaderDeps: ({ search }) => search,
++  server: { middleware: [privatePageResponse] },
++  headers: () => ({ "Cache-Control": "private, no-store" }),
+   loader: async ({ params, deps }) => {
+     const r = await load({
+       data: { ...params, enrollmentId: deps.enrollmentId },
+     });
++    if (r.error === "ACCESS_DENIED") {
++      denyPrivatePage();
++      return { data: null };
++    }
+     if (!r.data) {
+       if (r.error === "AUTH_REQUIRED")
+         throw redirect({ href: "/auth/login?returnTo=%2Fworkspace%2Fclasses" });
+       throw new Error("课次材料不可用，请确认课程、成员、课次和发放状态。");
+     }
+-    return r.data;
++    return { data: r.data };
+   },
+   component: Page,
+ });
+ function Page() {
+-  const data = Route.useLoaderData(),
++  const { data } = Route.useLoaderData(),
+     router = useRouter();
+   const recheck = useCallback(() => router.invalidate(), [router]);
++  if (!data)
++    return (
++      <main>
++        <h1>无权访问</h1>
++        <p>课次材料不可用，请确认课程、成员、课次和发放状态。</p>
++      </main>
++    );
+   return (
+     <CourseAccessBoundary recheck={recheck} label="正在重新确认课次与材料许可…">
+       <SessionMaterialList data={data} refresh={recheck} />
+diff --git a/zhiqiranxyz/apps/learn/src/routes/teach.courses.$subjectId.tsx b/zhiqiranxyz/apps/learn/src/routes/teach.courses.$subjectId.tsx
+index 17df1f1..ea7167f 100644
+--- a/zhiqiranxyz/apps/learn/src/routes/teach.courses.$subjectId.tsx
++++ b/zhiqiranxyz/apps/learn/src/routes/teach.courses.$subjectId.tsx
+@@ -9,6 +9,7 @@ import {
+ import type { LearningContext } from "../server/access.server";
+ import { CourseReader } from "../course-reader";
+ import { CourseAccessBoundary } from "../course-access-boundary";
++import { denyPrivatePage, privatePageResponse } from "../private-page-response";
+ const load = createServerFn({ method: "GET" })
+   .validator((input: unknown) => courseReaderInputSchema.parse(input))
+   .handler(async ({ data }) => {
+@@ -37,6 +38,8 @@ const load = createServerFn({ method: "GET" })
+ export const Route = createFileRoute("/teach/courses/$subjectId")({
+   validateSearch: normalizeCourseReaderSearch,
+   loaderDeps: ({ search }) => search,
++  server: { middleware: [privatePageResponse] },
++  headers: () => ({ "Cache-Control": "private, no-store" }),
+   loader: async ({ params, deps }) => {
+     const result = await load({
+       data: {
+@@ -45,6 +48,10 @@ export const Route = createFileRoute("/teach/courses/$subjectId")({
+         context: deps.context ? JSON.stringify(deps.context) : undefined,
+       },
+     });
++    if (result.error === "ACCESS_DENIED") {
++      denyPrivatePage();
++      return { data: null };
++    }
+     if (!result.data) {
+       if (result.error === "AUTH_REQUIRED")
+         throw redirect({
+@@ -61,14 +68,21 @@ export const Route = createFileRoute("/teach/courses/$subjectId")({
+         });
+       throw new Error("当前内容不可用，请检查授权或从当前目录重新进入");
+     }
+-    return result.data;
++    return { data: result.data };
+   },
+   component: ReaderRoute,
+ });
+ function ReaderRoute() {
+-  const data = Route.useLoaderData(),
++  const { data } = Route.useLoaderData(),
+     router = useRouter();
+   const recheck = useCallback(() => router.invalidate(), [router]);
++  if (!data)
++    return (
++      <main>
++        <h1>无权访问</h1>
++        <p>当前内容不可用，请检查授权或从当前目录重新进入</p>
++      </main>
++    );
+   return (
+     <CourseAccessBoundary recheck={recheck} label="正在重新确认课程访问权限…">
+       <CourseReader

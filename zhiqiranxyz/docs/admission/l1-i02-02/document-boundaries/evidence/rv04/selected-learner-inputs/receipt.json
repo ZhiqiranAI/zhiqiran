@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "L1-I02-02",
+  "stage": "I",
+  "releaseScope": "L1-I02-02/RV04",
+  "profile": "SYNTHETIC_OFFLINE",
+  "candidateSha": "56cc0493815999cd42ff44b1294e199581c53c03",
+  "adapterMode": "fixture",
+  "result": "PASS_RV04_LOCAL_SYNTHETIC",
+  "formalResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "assertions": [
+    "L1I0202-PRE",
+    "L1I0202-RV04"
+  ],
+  "admissionSha256": "0c26a48dfa13b2311eca3e24ae8740297d53b9ed339e917eb5bfc4cbb4a3e352",
+  "testCount": 2,
+  "evidence": {
+    "vitest.json": "85414be85c18fce4dcc0f2a4c467333f7428b02789a2ff37a72d6a8a10bfbfce",
+    "events.jsonl": "5dec68d0edbc2161f50de2af654cfd2a1113ea083dcf59e16a104277eca30b72",
+    "test.log": "25f86b5a43cc5933aaac337d2d94912b4d7a73179046b7348a8d7e600b3a27b3"
+  }
+}

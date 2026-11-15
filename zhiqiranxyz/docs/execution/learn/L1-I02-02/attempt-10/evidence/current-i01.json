@@ -1,0 +1,11 @@
+{
+  "id": "L1-I01",
+  "result": "DONE",
+  "sha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+  "batch": "A",
+  "environmentDigest": "faab7ab7b1e6d3e0b58478479b4b239e039ca71fb912db5209f2afee022895c5",
+  "configDigest": "0116cf06fb9ad4bcd4501af5cdb366b4607165ee75610241c7e7831eb69557a5",
+  "localBundleDigest": "c63cd53b1f9e808202408c41e8ee957e44fae7a34ccbe21b4ecffebb340eae72",
+  "resourceVerification": "PASS_APPROVED_SCOPE_READONLY",
+  "predecessorSha256": "695fe3bfbc16c947585c543f2225e0607c3b735c764fd40ef03340f40b89bde7"
+}

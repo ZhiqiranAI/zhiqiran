@@ -1,0 +1,19 @@
+{
+  "sourceSha": "c89cd5fa99590a071ef39bf62008fd4bd17b1e5f",
+  "environment": "D0_LOCAL_ONLY",
+  "cloudCalls": 0,
+  "hostPlatform": "macOS-27.2.1-arm64-arm-64bit",
+  "sourceModified": false,
+  "result": "LOCAL_HARNESS_ERROR",
+  "cleanup": "NO_STARTED_CLUSTER",
+  "scratch": "/private/tmp/i0202-d0-w8ulcbz5",
+  "toolSha256": {
+    "run-local.py": "161b491cc07e48841cb8e786889b66bb6782498e6b9b3d527371843e78d33987",
+    "native-diagnostics.test.ts": "fe79eb62a7d88baadd8bd248699e2919b3af02ac6b986466914bb68d04f1690c"
+  },
+  "postgresVersion": "postgres (PostgreSQL) 18.6",
+  "nodeVersion": "v24.22.1",
+  "errorType": "CalledProcessError",
+  "exitCode": 1,
+  "elapsedMs": 1666
+}

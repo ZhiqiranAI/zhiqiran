@@ -1,0 +1,54 @@
+{
+  "task": "L1-I02-02/RV04",
+  "attempt": 31,
+  "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+  "confirmedFormalCandidateSha": null,
+  "status": "PREPARED_NOT_SENT",
+  "materialPackets": 4,
+  "pendingSignatures": 12,
+  "receivedSignatures": 0,
+  "formalFGate": "DRAFT_NOT_SIGNED",
+  "admission": "DRAFT_NOT_ADMITTED",
+  "approval": "NOT_GRANTED",
+  "formalResult": "NOT_RUN",
+  "l1Gi": "NOT_RUN",
+  "dispatchIndex": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/dispatch-index.json",
+  "returnRoot": ".artifacts/rv04-189f3eb-returns/attempt-31",
+  "bSha256": "e187867995398bc382d87e39b40c295fccab69db6af21eab9f8cd06ced24027c",
+  "bBytesUnchanged": true,
+  "historicalReceipts": [
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/receipt.json",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/receipt.json"
+  ],
+  "frozenCheck": "PASS_FROZEN_SOURCE_AND_EVIDENCE_ONLY",
+  "externalConnections": {
+    "rds": 0,
+    "oss": 0
+  },
+  "messagesSent": 0,
+  "skipped": [
+    "ECS",
+    "A batch",
+    "D1-0"
+  ],
+  "archiveFilesSha256": {
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/README.md": "8891d6d64818307dbb2cfa95a5da1e4659347e22a70b3a6b413921ff1f2d48d0",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/dispatch-index.json": "5a09e4e36786d1a64c6f8c39f839425bb2b8755f78f2d2404a4f16d645c5e82a",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/rights.zip": "ccf3be956164b6ef13c3273426f2d8f1f109d927e4c3a4ec6389e9f1b5fb0ce3",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/teaching.zip": "34d63aea37f746a9de69f05174b9cbea666232466698c278c76bdeada513b9b6",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/release.zip": "ca2b2ab505f608b4649b49a5d5c9ae48640e389789c7ba63f86f831b638df03a",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/independent.zip": "953cc70abf7cd69be743eccf0f0d3567cc441a27746c780529a106a7c988f136",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/f-gate.zip": "348e884d899778f50ebd6866748f7e242294f4b5e58f3c67e23ec8cacaff3f7e",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-31/report.md": "6b29d5f9f08dcffe9e8ed3461cb972bc69353ac64ca766f1e263c717ab582cad",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-31/evidence/frozen-from-packet.json": "a9349e5bd3b4f83f53138e03f8e1e1cffb7a657515f9bfaca054f8ace8e85a73",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-31/evidence/package-check.json": "3c8d000019ea2c7db989476ec7c8060d7e5636ece30da9e8291d5aef9aad2a53",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/f-gate.draft.json": "83d8a7c018e70fb3169b4a297306fa7e0e5afbbdc424b4a0b48223dff454f0bf",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/independent-admission.draft.json": "efe6ef694572a4a400b326930c3632f10ed25f4ee8611762a5872db196ed0f83",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-30/receipt.json": "9045c4db9df3de604748b7742a3b85791a7d42b99aa76bad3d4eba245383352b",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/receipt.json": "83d17f7e189f8130e0a1ce86215c7a815ae4b0f59a8a17c269a5452097c2fb60",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json": "c2f6dc093f2dc42fe56804a73b9ad2873d9e413778dfd2d17513b84de701178c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/receipt.json": "96c394c0b19e68293254b66f207ddacc50f7e2449e5cdac6bd22c9101949a93c",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/D02-guide-B.pdf": "e187867995398bc382d87e39b40c295fccab69db6af21eab9f8cd06ced24027c"
+  }
+}

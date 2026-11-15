@@ -1,0 +1,74 @@
+{
+  "task": "L1-I02-02",
+  "attempt": 2,
+  "candidateSha": "69d028df48dfbb07efc7d38aebec1588e7c1e2a9",
+  "referenceCandidateSha": "23f1dfda29704bf5a89cd76768cad8b00b356fe0",
+  "branch": "codex/learn-l1-i02-02",
+  "planSha256": "d4643ff922132e0ba51c6e04269db6c2fc398080e15416e7ee9f9ace569c3e7c",
+  "taskStatus": "IN_PROGRESS",
+  "stageAdmission": "BLOCKED",
+  "approval": "NOT_GRANTED",
+  "actualIntegration": "NOT_RUN",
+  "l1Gi": "NOT_RUN / NOT_ASSESSED",
+  "fGate": {
+    "id": "L1-G-F",
+    "result": "PASS",
+    "admission": "READY",
+    "sha": "69d028df48dfbb07efc7d38aebec1588e7c1e2a9",
+    "sha256": "eac2f45e260290d0a4e9f6789340088a5532c3e572d116316d4da29a741eb42a",
+    "verificationId": "044d327d-11ee-4fb0-b63f-6b15785139b0"
+  },
+  "localVerification": {
+    "result": "PASS_F_CONTROLLED",
+    "learn": 364,
+    "www": 21,
+    "httpAndBrowser": 58,
+    "targetedTests": 11,
+    "validatedPlanFiles": 60,
+    "verifiedPredecessorEvidence": 21,
+    "realCloudCalls": 0,
+    "controlsOnNativePostgres": "NOT_RUN",
+    "offlineAdmissionChecks": 6
+  },
+  "batches": {
+    "A": {
+      "assertions": [
+        "RV01",
+        "RV02",
+        "RV07"
+      ],
+      "actual": "NOT_RUN",
+      "cleanup": "NOT_RUN",
+      "approval": "NOT_GRANTED"
+    },
+    "B": {
+      "assertions": [
+        "RV03",
+        "RV04",
+        "RV05"
+      ],
+      "actual": "NOT_RUN",
+      "cleanup": "NOT_RUN",
+      "approval": "NOT_GRANTED"
+    },
+    "C": {
+      "assertions": [
+        "RV08",
+        "RV09",
+        "RV06"
+      ],
+      "actual": "NOT_RUN",
+      "cleanup": "NOT_RUN",
+      "approval": "NOT_GRANTED"
+    }
+  },
+  "evidenceSha256": {
+    "evidence/f-frozen.json": "3b4b65c2eef2b6ad5d793154f5f997418f463139bcc0bbf2a30dab7b4a45f3d0",
+    "evidence/f-http.txt": "d8a8753d0db09360ade59818186e47366fa8026e49939706ba3be7425f947ab8",
+    "evidence/f-runner.json": "ee424130aff42c4f7fe00e50ede05c319193e203f372bc8d3859908abdf51bae",
+    "evidence/f-www.json": "bf2ed8ffce868f4101cd260034476336ff7f37e22491390c0e90db8d76efc297",
+    "evidence/local-admission.json": "dbfdcd998f36227ea70b89686632b2d3899b626ffe15f29bf4b9c41d53ba3533",
+    "evidence/rehearsal-and-admission.txt": "5eaa7509c24a6c7e133dc081a2d504540f875db41f26d9d92124a9edfe844996",
+    "evidence/offline-dry-run.json": "0dca0e5120987b0ab737567c3a9ff9ec9d651348f07f7e305e0e84574ba467a8"
+  }
+}

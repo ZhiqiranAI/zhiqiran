@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "phase": "cleanup",
+  "checkedAt": "2026-11-11T10:16:10.424Z",
+  "events": [
+    {
+      "action": "versioning",
+      "status": 200,
+      "setting": "DISABLED",
+      "requestId": "6AF440685535CD323365E4EA"
+    },
+    {
+      "action": "ownership",
+      "key": "learn/i02/l1-i02-01-01/original.txt",
+      "status": 200,
+      "requestId": "6AF440685535CD3233D6E7EA",
+      "bytes": 128,
+      "sha256": "ca8f117440fd437b23dcd3eb6380ead5aff0a4bdb4352ff7dd851dd4c78d61a1"
+    },
+    {
+      "action": "delete",
+      "key": "learn/i02/l1-i02-01-01/original.txt",
+      "status": 204,
+      "requestId": "6AF440695535CD3233C8E9EA"
+    },
+    {
+      "action": "ownership",
+      "key": "learn/i02/l1-i02-01-01/result.zip",
+      "status": 200,
+      "requestId": "6AF440695535CD3233F1ECEA",
+      "bytes": 933,
+      "sha256": "2fff8f183393fdefa354478ababee036aafc445b363db373f18ae3876d6e8734",
+      "zipCrc": "PASS"
+    },
+    {
+      "action": "delete",
+      "key": "learn/i02/l1-i02-01-01/result.zip",
+      "status": 204,
+      "requestId": "6AF4406A5535CD323395EEEA"
+    }
+  ]
+}

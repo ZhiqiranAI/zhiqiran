@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "id": "L1-G-F",
+  "stage": "F",
+  "result": "PASS",
+  "sha": "69d028df48dfbb07efc7d38aebec1588e7c1e2a9",
+  "admission": "READY",
+  "scope": "L1-I02-02",
+  "reviewer": "Codex local review",
+  "reviewedAt": "2026-11-11T12:20:39.950826+00:00",
+  "candidateSourceDigest": "cfff5971c8e4b730ad8a07c72b756c8ea72dabd34adce1c90762788cbdaff01e",
+  "candidateSha256": "3b4b65c2eef2b6ad5d793154f5f997418f463139bcc0bbf2a30dab7b4a45f3d0",
+  "fRunnerSha256": "ee424130aff42c4f7fe00e50ede05c319193e203f372bc8d3859908abdf51bae",
+  "bundle": "/Users/anray/Documents/project/zhiqiran/.artifacts/learn-i02-02-candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L1-F08/2026-11-11T12-16-37.720Z-a057374b-6d45-47f7-bffa-3051d6bbfdf1"
+}

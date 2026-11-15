@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "task": "L1-I02-02",
+  "stage": "I",
+  "releaseScope": "L1-I02-02/RV07-CLOSED",
+  "profile": "SYNTHETIC_OFFLINE",
+  "candidateSha": "56cc0493815999cd42ff44b1294e199581c53c03",
+  "adapterMode": "fixture",
+  "result": "PASS_RV07_CLOSED_LOCAL_SYNTHETIC",
+  "formalResult": "NOT_RUN",
+  "realCloudCalls": 0,
+  "assertions": [
+    "L1I0202-PRE",
+    "L1I0202-RV07-CLOSED"
+  ],
+  "admissionSha256": "eb9aa20c8b9700ba44e512aaea9a649c44362cddeca7e36928a458df1ee33b3f",
+  "testCount": 2,
+  "evidence": {
+    "vitest.json": "b88b6ce21938e52768a927efe5ab9a36a0aa76b6fe90333a7e15ff43497f3c0f",
+    "events.jsonl": "da6b4d1679218af6e04c0208211b27a243c3cecc9559d9756cf16712e3cb4e27",
+    "test.log": "c4b1f73a09801a6f19adc67f8d0b3c40d71c3201e0717e8235301f42039ceba8"
+  }
+}

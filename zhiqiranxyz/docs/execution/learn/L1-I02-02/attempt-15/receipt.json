@@ -1,0 +1,61 @@
+{
+  "task": "L1-I02-02",
+  "attempt": 15,
+  "slice": "N-B",
+  "candidateSha": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+  "formalResult": "PASS_I_SLICE",
+  "window": {
+    "startsAt": "2026-11-12T07:04:35+08:00",
+    "runnerStopsAt": "2026-11-12T07:44:35+08:00",
+    "endsAt": "2026-11-12T08:04:35+08:00"
+  },
+  "verificationId": "adfe85eb-4e2c-40a3-8412-ddca76c51b66",
+  "runnerElapsedSeconds": 577.036,
+  "cases": [
+    {
+      "id": "L1I0202-PRE",
+      "status": "passed"
+    },
+    {
+      "id": "L1I0202-RV03",
+      "status": "passed"
+    },
+    {
+      "id": "L1I0202-RV05",
+      "status": "passed"
+    }
+  ],
+  "cleanup": "PASS",
+  "closedAt": "2026-11-12T07:19:21.102519+08:00",
+  "l1Gi": "NOT_RUN",
+  "evidenceSha256": {
+    "evidence/N-B/admission-binding.json": "e3a1b8ea4cfac35f10e55f617ce20d70aaba1d4b815552e2d20f92f257d38b1d",
+    "evidence/N-B/admission-validation.json": "270e69a23745e39d440a07ecae8a2c9ba6b467f7423802dce0bb67b0be568d9d",
+    "evidence/N-B/approval.json": "afec7c8735156eb15ba9d1dc0cf6a7881a322bad9cf8d292888d3d2fd7062ff1",
+    "evidence/N-B/current-i01.json": "2fc22de56c7f70bd1dff8ee7ff77c7778b09071bb9fde12381100cf918b9643b",
+    "evidence/N-B/execution-summary.json": "16bc6f3b8ca94f098624db7b9cd5f4e3ce54c97afa3d08cbe004abd1ee0a37d0",
+    "evidence/N-B/execution-window.json": "a1799b7a2d70673281350fa1e71e4751e4e33607598e95c9ed77474ca38a3532",
+    "evidence/N-B/oss-a-policy-rendered.json": "e1d85b5f316be84462f8bd21ec80b7abd34564ee511cfb8f9bc74e3089d7477b",
+    "evidence/N-B/oss-cleanup.jsonl": "e2e78500060d75fc5ff49896ac0620443fbc2496fb174d4193bdf0ec79854788",
+    "evidence/N-B/oss-cli-preflight.json": "4bf1df38f49ea588ba85e79edb95220455b744d445a870d1b31e1cee62d35612",
+    "evidence/N-B/oss-preflight.jsonl": "ee734143fc95d1332561cc371543131f962344b9589fc7456bc84d7cf27f832d",
+    "evidence/N-B/oss-revoked.jsonl": "467c28a66b757706b964835eb82640742a55ee6f263f6a6d32df762885b21466",
+    "evidence/N-B/oss-seed.jsonl": "a9299b1c211f34396fc222bd37d580b0156b1151c5b2f0d52095538891a88e35",
+    "evidence/N-B/preflight.json": "44bf2a4afb09fbfb5832f859de7a38f0b3e1711c5ff1160c54fddeebd9e86b02",
+    "evidence/N-B/ram-events.jsonl": "9d9ec62308dddb0a5c8f056109acba552aeff2894bddf316d8531b4e21456eb5",
+    "evidence/N-B/ram-preflight.json": "9d6b37717212ac1cbc6795b940c0204bf8b712cadf48af70fd3f6bf62e772e92",
+    "evidence/N-B/rds-audit.json": "d6c9a66c357692a7d217b92b4296c74bf3127b18fc736200b3e42d6e58562cb0",
+    "evidence/N-B/rds-cleanup.json": "b80bcbf163b5f8103c61f2280a90534da00d1f4271d5fe1cee32312685828a16",
+    "evidence/N-B/rds-initialize.json": "d64c93cf42b2d5cc63c6106606878f5ca14ac560853763de3a522ebe0249d6e6",
+    "evidence/N-B/rds-preflight.json": "7139960b7d82780a7a09378652ba07f7d19c437026d1bef6a6f06e8f7272459a",
+    "evidence/N-B/rds-provision.json": "ab40084260b3935df3851410d36c6d442c5cb4861e47789976604076cf286a9a",
+    "evidence/N-B/rds-reconcile.json": "86faf2eac3cd5ed34b079c389890e2432a4ed52635831d6caca244f10987b684",
+    "evidence/N-B/rds-verify-scratch.json": "62b9bbe97f17f62d665c027a1385b209e8349f69bb5212b8e932ab299e85a541",
+    "evidence/N-B/runner-activity-readonly.json": "08ecd8dcf78c91863d4a8c822590c2a4e6874c88fd97cf6718ce64c97a38a2c2",
+    "evidence/N-B/runner-receipt.json": "d2c3fbd20283e145465563a28f95f5c27fa4e0ca71adf7ec4b63850eeb5b1d6b",
+    "evidence/N-B/runner-start.json": "df490549dd0db1b923756a7c72fad061c23ea6cd3a3229c6ea096b57e9922def",
+    "evidence/N-B/runner-summary.json": "4232d20f7e90f4a94a43b1de09085fa6aa451ad448914adf814c3222a984f5c8",
+    "evidence/N-B/runner-vitest.json": "50efdf6c60df7407ee4e9e5b29b7b4a141fa8d1fa08682a61315e77678a80093",
+    "evidence/N-B/runner.log": "9c41229644f77cd44ccbb5e12a34e77f16447552c2e51dc9cc43fb27955bf368"
+  }
+}

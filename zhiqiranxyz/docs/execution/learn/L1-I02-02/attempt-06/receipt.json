@@ -1,0 +1,140 @@
+{
+  "task": "L1-I02-02",
+  "attempt": 6,
+  "batch": "A",
+  "candidateSha": "d3737f0f55512a24cba353ba87eda452f02c31a3",
+  "planSha256": "40eec246cb889f36c46a98ce81c1aa17f538fa3080204d8009f356521eb1d191",
+  "gateSha256": "2e4b704011f155bb40f827bba01864f5418d6c4aed86765ddaba469a1694b37a",
+  "result": "FAIL_I",
+  "formalIntegration": "FAIL",
+  "approval": "APPROVED_FOR_THIS_ATTEMPT",
+  "operationalWindow": {
+    "firstObservedClock": "2026-11-11T21:32:41+08:00",
+    "operationalDeadline": "2026-11-11T22:32:00+08:00",
+    "runnerDeadline": "2026-11-11T22:12:00+08:00",
+    "initializeClientSeconds": 420,
+    "runnerMaximumMinutes": 30,
+    "cleanupReserveMinutes": 20,
+    "timeBasis": "Conservative Beijing minute cutoffs; no operations before the approval message."
+  },
+  "preflight": "PASS",
+  "initialize": {
+    "result": "PASS",
+    "elapsedSeconds": 233.077,
+    "clientLimitSeconds": 420
+  },
+  "runner": {
+    "exit": 1,
+    "elapsedSeconds": 336.869,
+    "result": "FAIL",
+    "cases": [
+      {
+        "id": "L1I0202-PRE",
+        "status": "passed"
+      },
+      {
+        "id": "L1I0202-RV01",
+        "status": "passed"
+      },
+      {
+        "id": "L1I0202-RV02",
+        "status": "passed"
+      },
+      {
+        "id": "L1I0202-RV07",
+        "status": "failed"
+      }
+    ],
+    "verificationId": "29d31a38-d86a-427c-a64e-9a5ab4fe1217",
+    "testCount": 0
+  },
+  "formalAssertions": {
+    "L1I0202-PRE": "PASS",
+    "L1I0202-RV01": "PASS",
+    "L1I0202-RV02": "PASS",
+    "L1I0202-RV07": "FAIL"
+  },
+  "rv07Readback": [
+    {
+      "asset": "preview-0",
+      "leaseEnd": "2026-11-11T21:48:36.913761+08:00",
+      "pageCount": 0,
+      "reviewState": "failed",
+      "storedPages": 0,
+      "sourceDigest": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "leaseAttempts": 1,
+      "leaseFinished": true,
+      "leaseGeneration": 1
+    }
+  ],
+  "previewDiagnostics": {
+    "count": 1,
+    "allowlistValidated": true,
+    "expectedNegativeSamplesConfirmed": false,
+    "file": "evidence/preview-diagnostics.jsonl",
+    "events": [
+      {
+        "at": "2026-11-11T13:47:20.280Z",
+        "stage": "register_pages",
+        "code": "DATABASE_UNAVAILABLE",
+        "sqlState": "57014",
+        "failureUpdate": "completed"
+      }
+    ]
+  },
+  "cleanup": {
+    "result": "PASS",
+    "databaseAbsent": true,
+    "temporaryDbRolesAbsent": 4,
+    "originalNoLoginRolesVerified": 8,
+    "bidirectionalDbIsolation": true,
+    "ossKeysAbsent": 6,
+    "inputObjectsUploaded": 5,
+    "outputObjectsGenerated": 0,
+    "ossKeysDeleted": 5,
+    "temporaryRamRolesAbsent": 4,
+    "temporaryRamPoliciesAbsent": 5,
+    "oldStsDenied": 4,
+    "localSecretsAbsent": true
+  },
+  "otherBatches": {
+    "B": "NOT_APPROVED_NOT_RUN",
+    "C": "NOT_APPROVED_NOT_RUN"
+  },
+  "l1Gi": "NOT_RUN / NOT_ASSESSED",
+  "recordedAt": "2026-11-11T21:51:52.050660+08:00",
+  "evidenceSha256": {
+    "evidence/admission-binding.json": "68c26fadf62d8481b3f588b54442a77a357702a075b6f0fb1e9750ad3e13f415",
+    "evidence/admission-validation.json": "270e69a23745e39d440a07ecae8a2c9ba6b467f7423802dce0bb67b0be568d9d",
+    "evidence/approval.json": "2ab49b25ba505403943cc86ae8ab3c9186ad07ca956ec020505e38c75f2cd705",
+    "evidence/candidate.json": "fb47f648ac40d72f97ae0bb45383dcfe2a2ee82a3dcfefc7566030d2fd6eb656",
+    "evidence/current-i01.json": "69d12a36ce5c71aa37f60dbd195144f59731a8fbd88f299e9b1d0a87ce8c9f94",
+    "evidence/execution-window.json": "626e353dc661a5ebc5a607d8707158c5605c33f25b3f486f2b7185af4f37bb66",
+    "evidence/local-cleanup.json": "560a5672b949fdcd8bdc9171fd55dc875b55e2ed3e107d8669213ee44570dacc",
+    "evidence/oss-a-policy-rendered.json": "e2c5680975b65b37453d0f4f13ae61b203abe41a678eabc42f9b509b554de296",
+    "evidence/oss-cleanup.jsonl": "b588d15d6d035ce38cb83cf1672551d04a979f69e698b4ac086d16f679732eea",
+    "evidence/oss-cli-preflight.json": "a97ee5bbcb46c42f5e3acf8929c260e20171119696aa374d305d4919d523278e",
+    "evidence/oss-preflight.jsonl": "38afbcd1e17472ec697482c8f07aa5526fbc1a1b2f63fb771fd67e87d5b5d2ea",
+    "evidence/oss-revoked.jsonl": "838c82bce8331192b6c21138021f52eba70cef4fdf115ae4fada8c0290f274ce",
+    "evidence/oss-seed.jsonl": "735750daebe9699abfd6720dbcaaba4cd34dfa3ae07119007a22ee2f878a0337",
+    "evidence/preflight.json": "0d888a12e51759741b1e8ffe1e25584d43c90ef2de5b826e5010951fb38676c9",
+    "evidence/preview-diagnostics.jsonl": "99c5bd9ec1367b011241ee236b97f1799c47938c1e9a9b2b06bd7d8b7b0a205d",
+    "evidence/ram-events.jsonl": "8f428e0135c95674340686d98883d6d85857cd186bb26eb86baf73b804f0df16",
+    "evidence/ram-preflight.json": "6a6599f5d74d0ac63c1f349d216b7464250e9704f29524c8b55f01e4bdf62415",
+    "evidence/rds-audit.json": "7df7553dcb4a3facd09da9adeda6e0032473cab4d47afe511807919abf30fc34",
+    "evidence/rds-cleanup.json": "392271fc706754018b3096f0278b0daf4a1e04ccf4993a1d7ba8d041838162f3",
+    "evidence/rds-initialize.json": "4404bdb351c27ec1fdc30ed5eed861b06ab5bbd877fb0089e92f3c121dbee668",
+    "evidence/rds-preflight-detail.json": "a83042407bcf880dc4b4d28167dcdd92320a23d220108a7101ac58d82bea4ebf",
+    "evidence/rds-preflight-first.json": "db9663b5ea8e7f1579f7121358159463b209f98474339eeda0565ad59490acd9",
+    "evidence/rds-preflight.json": "122bf569611c4dfbbd9db1e168b97809c8a74f80d9e5dbeb79a368f57d5e2160",
+    "evidence/rds-provision.json": "2c9bb7de4ad0dbb1c5b6500cc287dc8019f4e3d8012325cbf5f970c421b18cba",
+    "evidence/rds-reconcile.json": "088a7a6f0594ffeef1ecdbefc963ae653e263477315a5cd62a5336edd1c27cde",
+    "evidence/rds-rv07-readback.json": "359fc1fb0b752680e1bfc3230106aab02f46a60be1504aa48d5251d0a66c50ba",
+    "evidence/rds-verify-scratch.json": "abcaab0a9fcc2804387198ffedafc2b3c46dd9b2b2c5628a35155d3bf8772aa3",
+    "evidence/runner-receipt.json": "0321764e9b9e2105acb3504c2a6d045f1947af98ee54cbed2b688e8ccf553b9e",
+    "evidence/runner-start.json": "a8001129445e595a834224778c2d7ddfe6571eb2d9547064f0386c2fbf921c6b",
+    "evidence/runner-summary.json": "2b74772bfe64d3974caff009094ca175dbfbb65fbed0df50d5005cf7ba089acb",
+    "evidence/runner-vitest.json": "a1bb660dbb204e6b71289a732ce92ffc8252fd6997f5816324fd33199f0ea306",
+    "evidence/runner.log": "9c65363a88dbf693e10d81b3e70d3b9ee9f351a2145c4828f4b6c69f0c0c9125"
+  }
+}

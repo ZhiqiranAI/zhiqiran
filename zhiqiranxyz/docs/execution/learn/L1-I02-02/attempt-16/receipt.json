@@ -1,0 +1,24 @@
+{
+  "task": "L1-I02-02",
+  "scope": "RV06 RDS-only two transaction orders",
+  "candidateSha": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+  "result": "PASS_RV06_DB_DIAGNOSTIC",
+  "physicalOss": "NOT_RUN",
+  "cleanup": "PASS",
+  "gate": "NOT_RUN",
+  "evidenceSha256": {
+    "evidence/local-admission-warm.json": "25f59b9dabff2658781c045c446c2e8f0b645a709fe7701dad5829b74c5ce712",
+    "evidence/local-admission.json": "575183e20b68857bc33ba64ce6f042e32455485c645e24d59fc2affcf23fb5f0",
+    "evidence/local-postgres-warm.jsonl": "2f4ba990b145d77546907ad2b17862a7c27fe1a578878a7bda25af19eb74a9aa",
+    "evidence/local-postgres.jsonl": "8668ee4914435d663b0073654128a6b885abbe7cd18588329cbeb25698395414",
+    "evidence/local-psql-admission.json": "58105838f888ebc9f03ca853e38b60733ba9830530bf19997db370d1592e9470",
+    "evidence/local-psql.jsonl": "4506d95a2d776a9067ad2d1404685cc15a6218d1f71c51791b3b1a9d35a4abbd",
+    "evidence/rds-admission.json": "62262dd9b64475579eedb224e99b6e7c8159888ed6e2116c8cb978f9f14d9598",
+    "evidence/rds-first-cleanup.json": "128b26351b8875c37962db5c79931196c33cbcb052b85d58be33027da79ed6be",
+    "evidence/rds-psql-admission.json": "b0e3b2684766eadb23be7b0062f5d7de191c2dc56ba567541ef6b01d00b70e62",
+    "evidence/rds-psql.jsonl": "a43f900e97c67a9b1c1f294843b3a7ea5a51bcb3a3c5872508d0ebf2818fb39e",
+    "evidence/rds-retry-admission.json": "1839f8f59c7dd2487fdbf337f80a22a03e7957663e4cc782bc4a76e874aa9efd",
+    "evidence/rds-retry.jsonl": "7a439dc1b5e7c82b8a653c5da3e64c342b1001a119516974578ae4016d46864e",
+    "evidence/rds.jsonl": "b1dcfabafa32a1e9cb3d0d3e35f5f9d66c997d7906a652c2d0cde9b05d3bdab4"
+  }
+}

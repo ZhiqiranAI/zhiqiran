@@ -1,0 +1,25 @@
+{
+  "id": "L1-G-F",
+  "stage": "F",
+  "scope": "L1-I02-02/RV04",
+  "sha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+  "result": "PASS",
+  "admission": "READY",
+  "synthetic": false,
+  "reviewer": "Codex, delegated verification operator",
+  "reviewedAt": "2026-11-13T03:05:39.928Z",
+  "reviewerAuthority": {
+    "file": "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/admission/l1-i02-02/document-boundaries/evidence/rv04/formal/rv04-live-0pzyPs/delegation.json",
+    "sha256": "3587aecce9aabeb49402cd770f623efde7425ec70671dd41307cbdf5105e4842"
+  },
+  "signedReview": {
+    "file": "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/admission/l1-i02-02/document-boundaries/evidence/rv04/formal/rv04-live-0pzyPs/f-review.json",
+    "sha256": "2c8a0a9530597639994cf445a96436d90770cf2f594556637b9297ff1a55a25f"
+  },
+  "canAdmitFormalRV04": true,
+  "candidateSourceDigest": "6fb577580ec4bda15abb9c0b27cceedf881230dcb076f1afec23f015ce379f7f",
+  "candidateSha256": "471856acdc899c4a30d305d0cbe795d924d02cf5c566aa62010e40d207031599",
+  "fRunnerSha256": "ae627f5d71b733b3e81c388be8e8ce19927954e00fb1eea36eabc83eeb8667d9",
+  "bundle": "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/admission/l1-i02-02/document-boundaries/evidence/f-c9ea5a6",
+  "verificationId": "22b9a84c-9c29-4a58-805e-fbc913252d60"
+}

@@ -1,0 +1,68 @@
+{
+  "task": "L1-I02-02",
+  "attempt": 9,
+  "batch": "A",
+  "candidateSha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+  "baselineSha": "cf96f17516611d195b20ba57b2d71fec9ac55e51",
+  "planSha256": "7ab548a890f7ab6f26fe4e2692cdf9d55d8d4564ea3c072d1e4991051a7d00a2",
+  "taskStatus": "IN_PROGRESS",
+  "stageAdmission": "BLOCKED",
+  "approval": "NOT_GRANTED",
+  "actualIntegration": "NOT_RUN",
+  "fGate": {
+    "id": "L1-G-F",
+    "sha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+    "result": "PASS",
+    "admission": "READY",
+    "sha256": "d228920e27b440ecd952416e3cf7985d1080c03497d5b42c0a8b29c4a241ac6c",
+    "verificationId": "983a05bc-2a8a-4ee4-bcf7-bcb013838e5e",
+    "path": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-09/f-gate.json"
+  },
+  "localVerification": {
+    "result": "PASS_F_CONTROLLED",
+    "learn": 373,
+    "www": 21,
+    "httpAndBrowser": 58,
+    "targeted": 43,
+    "nativePostgresLoopbackA": "PASS",
+    "nativeDisconnectRollback": "PASS",
+    "nativeDisconnectProcessResult": "FAIL_DRIVER_UNCAUGHT",
+    "historicalDriverFailure": "UNCONFIRMED",
+    "realCloudCalls": 0
+  },
+  "aRetry": {
+    "approvedWindowMinutes": 60,
+    "initializeClientLimitMinutes": 7,
+    "runnerLimitMinutes": 30,
+    "runnerStopOffsetMinutes": 40,
+    "cleanupReserveMinutes": 20,
+    "approvalPacket": "zhiqiranxyz/docs/admission/l1-i02-02/rv07-readback-a-retry.md",
+    "approvalPacketSha256": "49602e56d531fcf04f1ad354b404f53b1120b28bf20a9fbd561397d38c8c095e",
+    "approvalIndex": "zhiqiranxyz/docs/admission/l1-i02-02/rv07-readback-a-retry-index.json",
+    "approvalIndexSha256": "ddafec0b10db1d71a1abbf5b0f7957c365ab48cda0cca1769c026cef4bd8cb04"
+  },
+  "priorActualExecution": {
+    "candidateSha": "cf96f17516611d195b20ba57b2d71fec9ac55e51",
+    "result": "FAIL_I",
+    "cleanup": "PASS",
+    "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-08/receipt.json",
+    "receiptSha256": "bc0ea383c2af954daa899e0ad5fe7aeb6e531bfea6cfbe18fbce509680e65a6b"
+  },
+  "otherBatches": {
+    "B": "NOT_APPROVED_NOT_RUN",
+    "C": "NOT_APPROVED_NOT_RUN"
+  },
+  "l1Gi": "NOT_RUN / NOT_ASSESSED",
+  "evidenceSha256": {
+    "evidence/baseline-reproduction.json": "67fa9c60ee6a1bf57a4dffacebb09307b81845e3d4b45951b515dffffad02416",
+    "evidence/f-frozen.json": "c63cd53b1f9e808202408c41e8ee957e44fae7a34ccbe21b4ecffebb340eae72",
+    "evidence/f-http.txt": "a3eaf22463f4f6341fd39eb37b7c9ef041617d2aa203f39f69c8bdec58721f08",
+    "evidence/f-runner.json": "50b290d9b4bca22ee74100da4a269b24f5a92e382c3e2cbd13349647e5f2ed78",
+    "evidence/f-www.json": "2e0d4934a8a28bf943da4624915e61c4ea6375ed48f06537bf22fb4842185e6d",
+    "evidence/local-verification.json": "9f93b959bfcae2ee3e341e983fd17b558ae62a9ba26cdd41ae9dbd9c6f00b089",
+    "evidence/native-a-rehearsal.txt": "3d23dcf1ff96f67bc3018c4027e3487945982e8527e8f0148ec83c1f192268db",
+    "evidence/native-disconnect.json": "434d2c85ad241abfda46dfa28050cc4f9f481a04e1b767b1ef571e6d50d88312",
+    "evidence/offline-dry-run.json": "f8ff20977b9027d6b7e9b2854605e9e557ed15cafc65cd37a2ab00112d062785",
+    "evidence/targeted-tests.json": "0fca4b53443134ab48c8d69018a580443f6d81b81e576af182a2d4ccd4202e8b"
+  }
+}

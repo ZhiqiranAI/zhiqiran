@@ -1,0 +1,201 @@
+{
+  "task": "L1-I02-02",
+  "assertion": "RV04",
+  "candidateSha": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+  "localStartedAt": "2026-11-12T19:51:47.902000+08:00",
+  "candidateCleanAfterRun": true,
+  "environment": "local fixture identity, PGlite, local object store, in-process HTTP, ZIP Worker",
+  "localResult": "PASS_LOCAL_SYNTHETIC",
+  "formalResult": "NOT_RUN",
+  "formalAdmission": "DRAFT_NOT_ADMITTED",
+  "gate": "NOT_RUN",
+  "fGate": {
+    "path": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-13/f-gate.json",
+    "sha": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+    "result": "PASS",
+    "scope": "L1-I02-02",
+    "gateSha256": "52d84e73a25ee93282652a02e69b6a499c7f93afaccf50ed733ff16ffeea5ff4",
+    "candidateSourceDigest": "5a0ecae6680b9868dc03c132d93eef0089850291355cfb93cefa542205d50134"
+  },
+  "httpStatusCounts": {
+    "200": 18,
+    "401": 1,
+    "403": 38
+  },
+  "inputFiles": [
+    {
+      "event": "input",
+      "assetId": "rv04-A",
+      "key": "learn/local-editions/fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350.pdf",
+      "pdfSha256": "fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "readbackSha256": "fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "sourceId": "sample-inquiry.lesson-1.intro",
+      "sourceSha256": "d520bf6d962e1608d29ec8a1f3861c3ea9a003d30a998965bf06a2ef794041c6"
+    },
+    {
+      "event": "input",
+      "assetId": "rv04-B",
+      "key": "learn/local-editions/1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124.pdf",
+      "pdfSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "readbackSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "sourceId": "sample-inquiry.lesson-1.intro",
+      "sourceSha256": "0e3e31f2979e93b887d43ee331198ef4ad7b8fc846c7c6755871155ac29adbb0"
+    }
+  ],
+  "approvalRecords": [
+    {
+      "event": "approval",
+      "candidateId": "00503986-d744-44f9-983b-4d978c75cf6e",
+      "candidateDigest": "9a6a350aa9a37ac227a704e99ba98673f151e219052a215e9e58fe220eb96733",
+      "targetId": "target.3f82034ac57b84ea22ce2886b48d034133be3ac97d8bc854c7d90bbf5cfe420c",
+      "assetId": "rv04-A",
+      "fileSha256": "fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "conditionDigest": "8b58150f0947080dbff11a7711c19f8c936cafe035093c0c474adc6b39d62bda",
+      "fingerprint": "9f107a8d8ec5da4a48a33c6e934174d3e350a113c73d6542394d041c16fcf04f",
+      "approvalNonce": "4d7c905a-4333-4556-9f0b-2b8f48b5975e",
+      "audience": "learner",
+      "purpose": "download",
+      "approved": true,
+      "reviewer": "reviewer",
+      "evidence": "LOCAL_FIXED_BYTES_INSPECTED:fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "editor": "manager",
+      "publisher": "publisher"
+    },
+    {
+      "event": "approval",
+      "candidateId": "a2f99753-6d06-4da1-9bfe-868bbb2584b6",
+      "candidateDigest": "2ee0ec85c17d4059a50a112f7c887a898fadf8733f53e7f9765713879b553ea9",
+      "targetId": "target.dc990652335c784e46bb00baa7ce8610092bde4f55bfdca28795ca126c270f1f",
+      "assetId": "rv04-B",
+      "fileSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "conditionDigest": "ffe854d01dfc77b2a85653949f100bdd99c3d67a3f2d981534e8293e39595044",
+      "fingerprint": "310a33e293debfafe6ad1ace4b971b1cee3a986ecc8bb5dd2313a59f29e60c02",
+      "approvalNonce": "ef3baf9a-0ca6-4029-bf9a-20ed21b0c09a",
+      "audience": "learner",
+      "purpose": "download",
+      "approved": true,
+      "reviewer": "reviewer",
+      "evidence": "LOCAL_FIXED_BYTES_INSPECTED:1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "editor": "manager",
+      "publisher": "publisher"
+    }
+  ],
+  "zipChecks": [
+    {
+      "event": "zip",
+      "phase": "edition-a",
+      "user": "u1",
+      "class": "active-1",
+      "url": "/api/learner/packages/80a54d2b-a3e9-469c-af2b-65307776d03b/download",
+      "zipSha256": "8443f8ae3546270ede997e7c902caeda33f2ff8efd0bfbcf984f8a3109c34f1e",
+      "pdfSha256": "fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "sizeBytes": 599,
+      "crc": "PASS"
+    },
+    {
+      "event": "zip",
+      "phase": "edition-a",
+      "user": "u2",
+      "class": "active-2",
+      "url": "/api/learner/packages/74669407-b29c-4f6a-b5d3-1febf839a8b8/download",
+      "zipSha256": "8443f8ae3546270ede997e7c902caeda33f2ff8efd0bfbcf984f8a3109c34f1e",
+      "pdfSha256": "fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "sizeBytes": 599,
+      "crc": "PASS"
+    },
+    {
+      "event": "zip",
+      "phase": "edition-a",
+      "user": "rv04-alumni",
+      "class": "alumni",
+      "url": "/api/learner/packages/95e92b93-03f5-4bb0-a08c-2d290882097a/download",
+      "zipSha256": "8443f8ae3546270ede997e7c902caeda33f2ff8efd0bfbcf984f8a3109c34f1e",
+      "pdfSha256": "fe92613ff8b968ba1914c93135290f04fa86652a989db3ff0bc80950fb5a7350",
+      "sizeBytes": 599,
+      "crc": "PASS"
+    },
+    {
+      "event": "zip",
+      "phase": "new-approved",
+      "user": "u1",
+      "class": "active-1",
+      "url": "/api/learner/packages/ecbd5af7-9bd6-4673-b71f-b2db48c75ead/download",
+      "zipSha256": "e227ee5612fec1a9acbd3abd99a0b3d7cccbd83889e93e7c955474d6a9749e48",
+      "pdfSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "sizeBytes": 599,
+      "crc": "PASS"
+    },
+    {
+      "event": "zip",
+      "phase": "new-approved",
+      "user": "u2",
+      "class": "active-2",
+      "url": "/api/learner/packages/55a5d2c2-bf8c-46ef-82e8-9d966b6f47cc/download",
+      "zipSha256": "e227ee5612fec1a9acbd3abd99a0b3d7cccbd83889e93e7c955474d6a9749e48",
+      "pdfSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "sizeBytes": 599,
+      "crc": "PASS"
+    },
+    {
+      "event": "zip",
+      "phase": "new-approved",
+      "user": "rv04-alumni",
+      "class": "alumni",
+      "url": "/api/learner/packages/af7409f2-fe2d-42ec-81b7-5c25e24126c2/download",
+      "zipSha256": "e227ee5612fec1a9acbd3abd99a0b3d7cccbd83889e93e7c955474d6a9749e48",
+      "pdfSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+      "sizeBytes": 599,
+      "crc": "PASS"
+    }
+  ],
+  "generatedApprovalGuard": {
+    "event": "generated-blocker",
+    "assetId": "document.b0b6cccf-d7d8-4163-8aaf-489ed806e529",
+    "fileSha256": "3c10b2d966ba981c163d2c2a382b2fd907e332a6f730d995bc88b772d6c0c4d3",
+    "recipeDigest": "1babfe4099bf7ad758235dc4887e6d4d28145c496887e3c85dce8af11bdbc2a9",
+    "reviewId": "38efcbc2-7066-43c0-80c4-7a850fa46120",
+    "state": "prepared",
+    "pageCount": 0,
+    "publicationApproval": "CURRENT_FILE_REVIEW_REQUIRED",
+    "fileApproval": "PREVIEW_REQUIRED",
+    "sqlstate": "23514",
+    "formalAccess": "NOT_RUN"
+  },
+  "execution": {
+    "nonProductionRdsOss": "NOT_RUN",
+    "ecs": "DEFERRED_UNTIL_PURCHASED_HOST",
+    "batchA": "NOT_RUN",
+    "d1_0": "DEFERRED_NOT_RUN"
+  },
+  "files": {
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/README.md": "a822379e8679f048c9013c04a0818b9865b666acfc9a1d729ef91e12b74711f9",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/admission-draft.json": "8c22f9163b93764c0a9e74b57eafbede81f9537f1fe56126c19a3c08bf5a84ed",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/run-local.sh": "29a7192229c36948e2b552c3743167b2171c43f2a580d6d14dcb08bd52ba7b8a",
+    "zhiqiranxyz/docs/admission/l1-i02-02/rv04/rv04-local.test.ts": "23ed7718a98692a4cef5b7dd40741da1ed3b6433fe7b99c48c15e422c08278f7",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json": "c2f6dc093f2dc42fe56804a73b9ad2873d9e413778dfd2d17513b84de701178c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/receipt.json": "96c394c0b19e68293254b66f207ddacc50f7e2449e5cdac6bd22c9101949a93c",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-19/evidence/f-gate-check.json": "29b2b27287dce697b5f64229db0654df53e3608f56618a783d2938e76f38faf1",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-19/evidence/local-events.jsonl": "8e72ed48bf1ba38fd39df8da9264e15b4e83218563487ead7c2cf7d63cd0ca94",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-19/evidence/vitest.json": "2b673bfba8f59401867b140ed637b2d90252f8954d88f2bf7ce9f27f7365fc9a",
+    "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-19/report.md": "56d41b7268a280be2a79d7b5cd538a3a5e9f36febbb9174d0fe2a2a254dd0494"
+  },
+  "previousIntegration": {
+    "task": "L1-I02-01",
+    "status": "PASS_I",
+    "cleanup": "PASS",
+    "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-10/receipt.json",
+    "receiptSha256": "695fe3bfbc16c947585c543f2225e0607c3b735c764fd40ef03340f40b89bde7",
+    "verifiedEvidenceFiles": 21
+  },
+  "controlledApprovalGuard": {
+    "event": "controlled-blocker",
+    "scope": "local_controlled",
+    "manifestDigest": "c2e4ce7a27f9550b25bad85d71d14187153c9f92dc1206fbd2f6e66df9b4edbb",
+    "editionDigest": "07a7e2c6fedb338dfb60c0a8facc75b5a4fd03e88334b730dc20480880a9459b",
+    "assetId": "rv04-B",
+    "fileSha256": "1edaff41ca3e83b97c751a041be49ee0e40d14b34213b390daf173aab1d25124",
+    "generated": false,
+    "publicationApproval": "CURRENT_FILE_REVIEW_REQUIRED",
+    "formalAccess": "NOT_RUN"
+  }
+}

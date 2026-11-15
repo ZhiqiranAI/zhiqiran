@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "verificationId": "bc14354b-10bb-4e6d-8adf-767efabe273c",
+  "task": "L1-I02-01",
+  "stage": "I",
+  "sha": "23f1dfda29704bf5a89cd76768cad8b00b356fe0",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L1I0201-PRE",
+    "L1I0201-JOURNEY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "5197dc1e3e432bdfac027ea7df7e718708d814c16e4fb78c8034a9f6713e7a14",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "tests/integration/l1-i02-01.test.ts",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/.artifacts/learn-i02-01-time-budget-candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L1-I02-01/2026-11-11T10-04-51.693Z-9009e12c-89cc-4544-913b-b22f1ded7112/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 2,
+  "suiteDigest": "f9fdd1424e08adc80619316d7e2311cadbc7630b8074eefd51ca6df438dca6d4",
+  "releaseScope": "L1-I02-01",
+  "sourceDigest": "7cf263daf4311f7cbc94d76c5c43a6f66b4ba32df62b17ff7f4973205cf501d5",
+  "configDigests": {
+    "package.json": "b91399af4d852ae852e81f2a30b2034508e7f10c7647f2df2df4b7355c475302",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "907e0ac44b05e710115702b77e3fc513b631f1f298c0ae12d52b2adcb9421d6d",
+    "../../packages/core/package.json": "e122d9cd7e84bfa4ae3ad3e6a036165860c12e630c8e06dc07299a4ff125d46d"
+  },
+  "fixtureDigest": "911ff3f369330d0393f84256f67120a2d0572006734ddce17e93994c327aff5c"
+}

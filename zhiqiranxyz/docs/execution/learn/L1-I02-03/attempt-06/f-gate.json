@@ -1,0 +1,19 @@
+{
+  "scope": "L1-I02-03/D16_PREBUILT",
+  "candidateSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+  "result": "PASS",
+  "frozenSourceDigest": "6fb577580ec4bda15abb9c0b27cceedf881230dcb076f1afec23f015ce379f7f",
+  "reviewedBy": "Codex",
+  "evidence": {
+    "result": "PASS_FROZEN_SOURCE_AND_EVIDENCE_ONLY",
+    "sourceSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+    "sourceDigest": "6fb577580ec4bda15abb9c0b27cceedf881230dcb076f1afec23f015ce379f7f",
+    "rvSlices": 9,
+    "pending": 49,
+    "gate": "NOT_RUN",
+    "externalActions": false
+  },
+  "scopeApprovalBasis": "Existing Howell material signoff relayed by Anray and renewed nonproduction run authorization",
+  "issuedAt": "2026-11-13T13:49:18.752Z",
+  "previousGateSha256": "a97b8ca5f09f8f24f9238067bd62795334644e2781410cd24465602eb0e323b9"
+}

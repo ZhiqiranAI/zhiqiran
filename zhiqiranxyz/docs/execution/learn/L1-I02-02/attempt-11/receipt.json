@@ -1,0 +1,71 @@
+{
+  "task": "L1-I02-02",
+  "attempt": 11,
+  "batch": "A",
+  "candidateSha": "c89cd5fa99590a071ef39bf62008fd4bd17b1e5f",
+  "baselineSha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+  "planSha256": "44ba1b4d9e289711d5e8ff96a1bb0e09f8bc7ea2a69f646848310c1ab332ef4d",
+  "taskStatus": "IN_PROGRESS",
+  "stageAdmission": "BLOCKED",
+  "approval": "NOT_GRANTED",
+  "actualIntegration": "NOT_RUN",
+  "fGate": {
+    "id": "L1-G-F",
+    "sha": "c89cd5fa99590a071ef39bf62008fd4bd17b1e5f",
+    "result": "PASS",
+    "admission": "READY",
+    "sha256": "7a932cbfeea8adc5d8ceeab7b1df2e36d06b130da92074b4b9675cd8a89f172a",
+    "verificationId": "07aac556-da05-4ef5-b43b-8b72749250a3",
+    "path": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-11/f-gate.json"
+  },
+  "localVerification": {
+    "result": "PASS_F_CONTROLLED",
+    "learn": 378,
+    "www": 21,
+    "httpAndBrowser": 58,
+    "targeted": 40,
+    "nativePostgresLoopbackA": "PASS",
+    "baselineHttpStatus": 503,
+    "baselineErrorCode": "DATABASE_UNAVAILABLE",
+    "baselineSqlState": "57014",
+    "historicalHttpCause": "UNCONFIRMED",
+    "nativePdfPages": 2,
+    "nativeDocxPages": 2,
+    "zipValidation": "PASS",
+    "realCloudCalls": 0
+  },
+  "aRetry": {
+    "approvedWindowMinutes": 60,
+    "initializeClientLimitMinutes": 7,
+    "runnerLimitMinutes": 30,
+    "runnerStopOffsetMinutes": 40,
+    "cleanupReserveMinutes": 20,
+    "approvalPacket": "zhiqiranxyz/docs/admission/l1-i02-02/rv07-png-a-retry.md",
+    "approvalPacketSha256": "cd89458a625c938ad21d0b875518c9458311fc1d69167e9a69c85f1e4cfd7901",
+    "approvalIndex": "zhiqiranxyz/docs/admission/l1-i02-02/rv07-png-a-retry-index.json",
+    "approvalIndexSha256": "fa82cfb4e556338a34e435ff6ddc8acded10f80ad98c67657b887ac44cc4d756"
+  },
+  "priorActualExecution": {
+    "candidateSha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+    "result": "FAIL_I",
+    "cleanup": "PASS",
+    "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-10/receipt.json",
+    "receiptSha256": "744b89b9370e61ded9277f2e2ac6b6e4cf1c25a464f6e0bb568094c7a211c080"
+  },
+  "otherBatches": {
+    "B": "NOT_APPROVED_NOT_RUN",
+    "C": "NOT_APPROVED_NOT_RUN"
+  },
+  "l1Gi": "NOT_RUN / NOT_ASSESSED",
+  "evidenceSha256": {
+    "evidence/baseline-reproduction.json": "839b18e8281d3a66576701ad0a9f558c212e455671319affb2a9e0b7b935b39c",
+    "evidence/f-frozen.json": "564b519f86792ceb8d258975202b90ea318ba4e058fde364ff7e611fd866c384",
+    "evidence/f-http.txt": "a2329f2142ce0c2b8e4416e4480b932a26a0be9fb709b454a7fddf1b950e113f",
+    "evidence/f-runner.json": "dc26b9c38412c6ba83275c18a6b0ad34fc2cc63ebc1013fb693f3a8d9540ad40",
+    "evidence/f-www.json": "8d273e50e92f9219e6f3c9cef46c7c288e162a321ec1a4b7f5ffc0f196401e70",
+    "evidence/fixed-native-rehearsal.json": "1b79996d5b3bcaf8d83629270ac609aa044bdaa922227b675f1b6ea911caf58c",
+    "evidence/local-verification.json": "08916a2b4c12880c469d08d0da67bcb040d1bfe7b5e0e71df091b09bf18a504c",
+    "evidence/offline-dry-run.json": "1ab2c1ac291f971444594c034611651144967bfb47017b46900d95f6431d90f0",
+    "evidence/targeted-tests.json": "9dd03b1781d41de2dcc3337a08c30cfc6e9269826939b33254c2734eb885c04c"
+  }
+}

@@ -1,0 +1,635 @@
+{
+  "task": "L1-I02-02",
+  "referenceCandidateSha": "23f1dfda29704bf5a89cd76768cad8b00b356fe0",
+  "taskStatus": "IN_PROGRESS",
+  "stageAdmission": "BLOCKED",
+  "formalRunner": "REGISTERED",
+  "actualIntegration": "NOT_RUN",
+  "approval": "NOT_GRANTED",
+  "rv01Rv02": {
+    "scope": "L1-I02-02/RV01-RV02",
+    "candidateSha": "f43602ac0fb17a06f15a0f32f41e14ba4979bbf1",
+    "fGate": {
+      "result": "PASS",
+      "receipt": "rv01-rv02-f43602a-f-gate.json",
+      "sha256": "03616eb970cdc3b8ddcffed89a86320afdbefe6dbb22331ccd57d4b34b4be789",
+      "validator": "verify-rv01-rv02-frozen.mjs",
+      "verificationFlag": "--check-gate"
+    },
+    "formalAdmission": "BLOCKED",
+    "formalRunner": {
+      "status": "ENTRY_REGISTERED_TARGET_DRIVER_UNBOUND",
+      "entry": "verify-rv01-rv02-formal.mjs",
+      "profile": "ISOLATED_HTTPS_REAL_TEST_SSO",
+      "assertions": ["PRE", "RV01", "RV02"]
+    },
+    "formalApproval": null,
+    "approvedLearnHttpsOrigin": null,
+    "authSsoApproval": "NOT_GRANTED",
+    "independentWindow": null,
+    "actualIntegration": "NOT_RUN",
+    "restoredPageLeakAssertion": "NOT_RUN",
+    "l1Gi": "NOT_RUN"
+  },
+  "firstBatchExecutionPolicy": {
+    "effectiveDate": "2026-11-12",
+    "supersedes": "executionPolicy",
+    "scope": "zhiqiranxyz/docs/release/first-batch.md#l1-document-scope",
+    "integrationPlan": "zhiqiranxyz/docs/admission/l1-i02-02/ecs-integration-plan.md",
+    "deploymentTarget": "ECS",
+    "deploymentIntegration": "NOT_RUN",
+    "deploymentTestPlan": "DEFERRED_UNTIL_PURCHASED_HOST",
+    "deploymentCandidate": "NOT_READY",
+    "deploymentFGateAttempt": "zhiqiranxyz/docs/admission/l1-i02-02/ecs/170ea10-f-receipt.json",
+    "deploymentFGateResult": "FAIL",
+    "deploymentDraftSha": "170ea10dc337688bcbd44ac2a895467f894c9adf",
+    "deploymentDraft": "zhiqiranxyz/docs/admission/l1-i02-02/ecs/admission-template.json",
+    "deploymentWindow": "NOT_BOUND",
+    "newSaeSpecializedTests": "NOT_SCHEDULED",
+    "originalARetry": "NOT_SCHEDULED",
+    "deferred": [
+      "D1-0",
+      "D1",
+      "RV07 online rendering and converter checks"
+    ],
+    "deferredExecution": "NOT_RUN",
+    "remainingDocumentChecks": {
+      "RV04": "PASS_I_SLICE",
+      "RV07 access boundary with online preview disabled": "PASS_I_SLICE"
+    },
+    "rv06RdsDiagnostic": {
+      "result": "PASS_RV06_DB_DIAGNOSTIC",
+      "cleanup": "PASS",
+      "physicalOss": "NOT_RUN",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-16/report.md"
+    },
+    "rv06RdsOss": {
+      "result": "PASS_RV06_RDS_OSS",
+      "candidate": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/report.md"
+    },
+    "rv04IndependentLocal": {
+      "result": "PASS_LOCAL_SYNTHETIC",
+      "candidate": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+      "formalResult": "NOT_RUN",
+      "formalAdmission": "DRAFT_NOT_ADMITTED",
+      "controlledSampleApproval": "CURRENT_FILE_REVIEW_REQUIRED",
+      "generatedFileApproval": "PREVIEW_REQUIRED",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-19/receipt.json",
+      "draft": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/admission-draft.json"
+    },
+    "rv04FirstBatchMaterials": {
+      "result": "PASS_LOCAL_BYTE_AND_APPROVAL_PATH_AUDIT",
+      "candidate": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+      "filesVerified": 62,
+      "usesVerified": 93,
+      "filesWithConfirmedFormalRights": 0,
+      "candidateReviewFilesInControlledTrial": 28,
+      "fileReviewFilesInControlledTrial": 34,
+      "formalResult": "NOT_RUN",
+      "minimalChange": "PROPOSED_NOT_IMPLEMENTED",
+      "audit": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-20/material-audit.json",
+      "report": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-20/report.md"
+    },
+    "rv04PreviewFreeLocal": {
+      "result": "PASS_LOCAL_SYNTHETIC",
+      "groupsPassed": 5,
+      "baselineTestsPassed": 28,
+      "realMaterialRights": "PENDING",
+      "formalResult": "NOT_RUN",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-21/receipt.json"
+    },
+    "rv04FrozenCandidate": {
+      "sha": "e98b0e1d2f65397a961787b672ff5483ef4d7da8",
+      "parent": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+      "scope": "LOCAL_SYNTHETIC_ONLY",
+      "fRunner": "PASS_F_CONTROLLED",
+      "fGateReview": "SIGNED_LOCAL_ONLY",
+      "fGateResult": "PASS",
+      "fGateScope": "L1-I02-02/RV04/LOCAL_SYNTHETIC_ONLY",
+      "localFGate": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-23/f-gate-e98b0e1-local.json",
+      "localFGateSha256": "7944ec4d47df40593508e6d6085c510b7021765bd6cf92ed1e5d601299f415c0",
+      "canAdmitFormalRV04": false,
+      "formalCandidateSha": null,
+      "formalResult": "NOT_RUN",
+      "materialSignoff": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/material-signoff.md",
+      "formalAdmissionDraft": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/independent-admission.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-22/receipt.json"
+    },
+    "rv04D02Guide": {
+      "chain": "D02-INITIAL-LEARNER-GUIDE",
+      "status": "PENDING_ALL_SIGNATURES",
+      "formalRegistration": "PROPOSED_NOT_REGISTERED",
+      "formalResult": "NOT_RUN",
+      "materialPacket": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/signoff.json",
+      "registrationPlan": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-registration.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-23/receipt.json"
+    },
+    "rv04OfflineAdmissionValidator": {
+      "candidateSha": "fe8175e8043137eb98eb3361ddd6cf5291196f08",
+      "scope": "L1-I02-02/RV04",
+      "registration": "VALIDATE_ONLY_IMPLEMENTED_REAL_RUNNER_PENDING",
+      "syntheticResult": "ADMISSION_VALIDATED_NOT_RUN",
+      "formalCandidateSha": null,
+      "formalResult": "NOT_RUN",
+      "d02SignoffReview": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/d02-guide/signoff-readback.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-24/receipt.json"
+    },
+    "rv04LocalRunner": {
+      "candidateSha": "bbb06edef34331b68ecae383e11c42379646760e",
+      "parentSha": "fe8175e8043137eb98eb3361ddd6cf5291196f08",
+      "scope": "L1-I02-02/RV04",
+      "profile": "SYNTHETIC_OFFLINE",
+      "result": "PASS_RV04_LOCAL_SYNTHETIC",
+      "passed": [
+        "L1I0202-PRE",
+        "L1I0202-RV04"
+      ],
+      "localCleanup": "PASS",
+      "formalCandidateSha": null,
+      "formalRunnerRegistration": "PENDING",
+      "formalResult": "NOT_RUN",
+      "materialSignoff": "PENDING_ALL_SIGNATURES",
+      "pendingFields": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/local-runner.md",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-25/receipt.json"
+    },
+    "rv04LocalRunnerFGate": {
+      "candidateSha": "bbb06edef34331b68ecae383e11c42379646760e",
+      "result": "PASS",
+      "admission": "LOCAL_ONLY",
+      "scope": "L1-I02-02/RV04/LOCAL_SYNTHETIC_ONLY",
+      "verificationId": "846c1155-d71b-4d96-b033-a82f81986c0e",
+      "canAdmitFormalRV04": false,
+      "gateReceipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-26/f-gate-bbb06ed-local.json",
+      "gateReceiptSha256": "38bf827f36804e2283c021c2e8338e41499d1c2295300e50951cd0f1f5d10913",
+      "formalResult": "NOT_RUN"
+    },
+    "rv04FormalRunnerOfflineRegistration": {
+      "registration": "OFFLINE_PACKET_READY_RUNNER_NOT_REGISTERED",
+      "scope": "L1-I02-02/RV04",
+      "formalCandidateSha": null,
+      "approval": "NOT_GRANTED",
+      "formalResult": "NOT_RUN",
+      "plan": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-runner-offline.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-26/receipt.json"
+    },
+    "rv04FormalRunnerImplementation": {
+      "candidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "parentSha": "bbb06edef34331b68ecae383e11c42379646760e",
+      "scope": "L1-I02-02/RV04",
+      "registration": "IMPLEMENTED_LOCAL_SYNTHETIC_PASS",
+      "localResult": "PASS_RV04_LOCAL_SYNTHETIC",
+      "formalCandidateSha": null,
+      "formalFGate": "NOT_RUN",
+      "approval": "NOT_GRANTED",
+      "formalResult": "NOT_RUN",
+      "materialSignoff": "PENDING_ALL_SIGNATURES",
+      "pendingFields": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-runner-implementation.md",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-27/receipt.json"
+    },
+    "rv04FormalRunnerCandidateLocalFGate": {
+      "candidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "result": "PASS",
+      "admission": "LOCAL_ONLY",
+      "scope": "L1-I02-02/RV04/LOCAL_SYNTHETIC_ONLY",
+      "verificationId": "f27cf315-4f8f-48a2-ae14-a0f8f235d878",
+      "canAdmitFormalRV04": false,
+      "gateReceipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/f-gate-189f3eb-local.json",
+      "gateReceiptSha256": "04050643bb541512806722b52242d435aa0258d15f9abcb16ecd438dfb76e9fa",
+      "formalResult": "NOT_RUN"
+    },
+    "rv04MaterialSigningPackage": {
+      "status": "PENDING_ALL_SIGNATURES",
+      "versions": [
+        "A",
+        "B",
+        "teacher"
+      ],
+      "pendingSignatures": 12,
+      "formalApproval": "NOT_GRANTED",
+      "formalResult": "NOT_RUN",
+      "packet": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/material-signing-package.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-28/receipt.json"
+    },
+    "rv04FormalAdmissionDraft189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "confirmedFormalCandidateSha": null,
+      "status": "DRAFT_NOT_ADMITTED",
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "approval": "NOT_GRANTED",
+      "formalResult": "NOT_RUN",
+      "signoffChecklist": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/signoff-checklist.md",
+      "gateDraft": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/f-gate.draft.json",
+      "admissionDraft": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/independent-admission.draft.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-29/receipt.json"
+    },
+    "rv04FormalCredentialReadback189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "pendingSignatures": 12,
+      "confirmedSignatures": 0,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "approval": "NOT_GRANTED",
+      "formalResult": "NOT_RUN",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-30/receipt.json"
+    },
+    "rv04ReviewPackets189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "status": "PREPARED_NOT_SENT",
+      "pendingMaterialSignatures": 12,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "formalResult": "NOT_RUN",
+      "dispatchIndex": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/review-packets/dispatch-index.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-31/receipt.json"
+    },
+    "rv04DispatchPreparation189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "status": "PREPARED_NOT_SENT",
+      "verifiedRecipients": 0,
+      "verifiedDistributionPermissions": 0,
+      "pendingMaterialSignatures": 12,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "formalResult": "NOT_RUN",
+      "dispatchReview": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/dispatch-review.json",
+      "returnLedger": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/return-ledger.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-32/receipt.json"
+    },
+    "rv04RecipientConfirmation189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "status": "PREPARED_NOT_SENT",
+      "packagesPendingConfirmation": 5,
+      "verifiedRecipients": 0,
+      "verifiedDistributionPermissions": 0,
+      "pendingMaterialSignatures": 12,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "formalResult": "NOT_RUN",
+      "confirmation": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/recipient-confirmation.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-33/receipt.json"
+    },
+    "rv04ProjectOwnerConfirmation189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "status": "PREPARED_NOT_SENT",
+      "packagesPendingConfirmation": 5,
+      "confirmedPackages": 0,
+      "pendingMaterialSignatures": 12,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "formalResult": "NOT_RUN",
+      "form": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/project-owner-confirmation.md",
+      "structuredForm": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/project-owner-confirmation.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-34/receipt.json"
+    },
+    "rv04ProjectOwnerReply189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "status": "PREPARED_NOT_SENT",
+      "packagesPendingConfirmation": 5,
+      "confirmedPackages": 0,
+      "pendingMaterialSignatures": 12,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "formalResult": "NOT_RUN",
+      "checklist": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/project-owner-reply.md",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-35/receipt.json"
+    },
+    "rv04PostReplyVerification189f3eb": {
+      "referenceCandidateSha": "189f3ebcb7a4ef3d2c6bd952a201c97eda454559",
+      "status": "PREPARED_NOT_SENT",
+      "packagesPendingConfirmation": 5,
+      "confirmedPackages": 0,
+      "pendingMaterialSignatures": 12,
+      "formalFGate": "DRAFT_NOT_SIGNED",
+      "admission": "DRAFT_NOT_ADMITTED",
+      "formalResult": "NOT_RUN",
+      "checklist": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/post-reply-verification.md",
+      "structuredChecklist": "zhiqiranxyz/docs/admission/l1-i02-02/rv04/formal-189f3eb/dispatch-preparation/post-reply-verification.json",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-36/receipt.json"
+    },
+    "nextVerification": [
+      "REVIEW_REMAINING_L1_G_I_INPUTS_INCLUDING_L1_I02_03"
+    ],
+    "diagnosticEnvironment": "EXISTING_NON_PRODUCTION_RDS",
+    "gate": "NOT_RUN",
+    "documentBoundaryExecution": {
+      "candidateSha": "56cc0493815999cd42ff44b1294e199581c53c03",
+      "status": "PASS_DOCUMENT_BOUNDARIES",
+      "registration": {
+        "file": "zhiqiranxyz/docs/admission/l1-i02-02/document-boundaries/registration.json",
+        "sha256": "f6dc590963ce74a59c2edb3d5fb622a57cb3779cd7ab6121f1126a5306a75441"
+      },
+      "confirmedFormalCandidateSha": "56cc0493815999cd42ff44b1294e199581c53c03",
+      "delegatedExecutionCandidateSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+      "sliceResults": {
+        "RV04": "PASS_I_SLICE",
+        "RV07-CLOSED": "PASS_I_SLICE"
+      }
+    }
+  },
+  "previous": {
+    "task": "L1-I02-01",
+    "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-10/receipt.json",
+    "receiptSha256": "695fe3bfbc16c947585c543f2225e0607c3b735c764fd40ef03340f40b89bde7",
+    "verifiedEvidenceFiles": 21,
+    "verificationId": "bc14354b-10bb-4e6d-8adf-767efabe273c",
+    "result": "PASS_I",
+    "cleanup": "PASS"
+  },
+  "baselineFGate": {
+    "path": "zhiqiranxyz/docs/execution/learn/L1-I02-01/attempt-09/f-gate-23f1dfd.json",
+    "sha256": "9c6b995dea4c311ff0541897659cf6e04617345faeb6195fbffd23798619963a",
+    "scope": "L1-I02-01",
+    "verificationId": "de3ef475-ff7b-4f3f-bb99-b85746aa4b0e"
+  },
+  "localRerun": {
+    "result": "PASS_F_CONTROLLED",
+    "verificationId": "6df173d4-8f5b-44b7-b5b0-cde12bf5b4a6",
+    "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-01/evidence/local-f-runs.json",
+    "sha256": "330acf7ced0c0043d5a5b7c851b27331469c8dad742566f120a2586fda548d34"
+  },
+  "assertions": [
+    {
+      "id": "RV01",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "PASS",
+      "formalRegistration": "REGISTERED",
+      "batch": "A"
+    },
+    {
+      "id": "RV02",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "PASS",
+      "formalRegistration": "REGISTERED",
+      "batch": "A"
+    },
+    {
+      "id": "RV03",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "NOT_RUN",
+      "formalRegistration": "REGISTERED",
+      "batch": "B"
+    },
+    {
+      "id": "RV04",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "NOT_RUN",
+      "formalRegistration": "REGISTERED",
+      "batch": "B"
+    },
+    {
+      "id": "RV05",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "NOT_RUN",
+      "formalRegistration": "REGISTERED",
+      "batch": "B"
+    },
+    {
+      "id": "RV06",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "NOT_RUN",
+      "formalRegistration": "REGISTERED",
+      "batch": "C"
+    },
+    {
+      "id": "RV07",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "FAIL",
+      "formalRegistration": "REGISTERED",
+      "batch": "A"
+    },
+    {
+      "id": "RV08",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "NOT_RUN",
+      "formalRegistration": "REGISTERED",
+      "batch": "C"
+    },
+    {
+      "id": "RV09",
+      "localResult": "PASS_F_CONTROLLED",
+      "realResult": "NOT_RUN",
+      "formalRegistration": "REGISTERED",
+      "batch": "C"
+    }
+  ],
+  "approvalDraftSha256": "5fc6fce367176cfcc223d455760cad91c06a76c8839a5190dead0d1b1462b18d",
+  "verifiedInitializationSqlFiles": 17,
+  "cloudCalls": 0,
+  "next": "D1_0_BUILD_ENVIRONMENT_AND_RV06_DIAGNOSIS",
+  "candidateSha": "69d028df48dfbb07efc7d38aebec1588e7c1e2a9",
+  "runner": "zhiqiranxyz/apps/learn/tests/integration/l1-i02-02.test.ts",
+  "planSha256": "d4643ff922132e0ba51c6e04269db6c2fc398080e15416e7ee9f9ace569c3e7c",
+  "fGate": {
+    "id": "L1-G-F",
+    "result": "PASS",
+    "admission": "READY",
+    "sha": "69d028df48dfbb07efc7d38aebec1588e7c1e2a9",
+    "sha256": "eac2f45e260290d0a4e9f6789340088a5532c3e572d116316d4da29a741eb42a",
+    "verificationId": "044d327d-11ee-4fb0-b63f-6b15785139b0",
+    "path": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-02/f-gate.json"
+  },
+  "batches": {
+    "A": {
+      "assertions": [
+        "RV01",
+        "RV02",
+        "RV07"
+      ],
+      "actual": "FAIL",
+      "cleanup": "PASS",
+      "approval": "NOT_GRANTED",
+      "latestApproval": "APPROVED_ATTEMPT_10",
+      "latestAttempt": 10,
+      "latestResult": "FAIL_I",
+      "retryApproval": "NOT_GRANTED",
+      "failure": {
+        "assertion": "RV07",
+        "verificationId": "dee1fbee-2981-4b93-9bb3-b6b2912c7546",
+        "previewDiagnostic": null,
+        "fileReviewDiagnostics": [],
+        "rv07Stages": {
+          "candidateSha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+          "planSha256": "7ab548a890f7ab6f26fe4e2692cdf9d55d8d4564ea3c072d1e4991051a7d00a2",
+          "verificationId": "dee1fbee-2981-4b93-9bb3-b6b2912c7546",
+          "assertion": "FAIL",
+          "pdf": {
+            "managementReadback": "PASS",
+            "pageRegistration": "PASS",
+            "storedPages": 2,
+            "leaseCreated": true,
+            "managementPngResponse": "FAIL"
+          },
+          "docx": {
+            "managementReadback": "NOT_RUN",
+            "pageRegistration": "NOT_RUN",
+            "storedPages": 0,
+            "leaseCreated": false
+          },
+          "preCleanupReadback": "PASS",
+          "negativeFiles": "NOT_RUN",
+          "zip": "NOT_RUN",
+          "processDiagnostic": null,
+          "reviewDiagnostics": "NOT_EMITTED",
+          "workerDiagnostics": "NOT_EMITTED",
+          "zipKeyAbsentAfterCleanup": true,
+          "httpDiagnosticFile": "evidence/rv07-http-diagnostic.json"
+        },
+        "httpDiagnostic": {
+          "candidateSha": "0f8698f6f4db504e36d25faa10751deb1c2098e8",
+          "planSha256": "7ab548a890f7ab6f26fe4e2692cdf9d55d8d4564ea3c072d1e4991051a7d00a2",
+          "verificationId": "dee1fbee-2981-4b93-9bb3-b6b2912c7546",
+          "assertion": "L1I0202-RV07",
+          "stage": "management_png_response",
+          "result": "FAIL",
+          "expectedContentType": "image/png",
+          "observedContentType": "application/json",
+          "httpStatus": null,
+          "responseBodyCaptured": false,
+          "failureCause": "UNCONFIRMED",
+          "readback": {
+            "pdf": {
+              "managementList": "PASS",
+              "pageRegistration": "PASS",
+              "storedPages": 2,
+              "reviewState": "approved",
+              "leaseFinished": true
+            },
+            "docx": {
+              "stage": "NOT_RUN",
+              "storedPages": 0
+            }
+          },
+          "zip": {
+            "stage": "NOT_RUN",
+            "runnerWriteIntent": false
+          },
+          "sources": [
+            "runner-vitest.json",
+            "rds-rv07-readback.json"
+          ],
+          "sourceLine": "tests/i0202/scenarios.ts:172"
+        }
+      },
+      "retryCandidate": {
+        "sha": "c89cd5fa99590a071ef39bf62008fd4bd17b1e5f",
+        "planSha256": "44ba1b4d9e289711d5e8ff96a1bb0e09f8bc7ea2a69f646848310c1ab332ef4d",
+        "fGate": {
+          "id": "L1-G-F",
+          "sha": "c89cd5fa99590a071ef39bf62008fd4bd17b1e5f",
+          "result": "PASS",
+          "admission": "READY",
+          "sha256": "7a932cbfeea8adc5d8ceeab7b1df2e36d06b130da92074b4b9675cd8a89f172a",
+          "verificationId": "07aac556-da05-4ef5-b43b-8b72749250a3",
+          "path": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-11/f-gate.json"
+        },
+        "approval": "NOT_GRANTED",
+        "actual": "NOT_RUN",
+        "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-11/receipt.json",
+        "approvalPacket": "zhiqiranxyz/docs/admission/l1-i02-02/rv07-png-a-retry.md"
+      }
+    },
+    "B": {
+      "assertions": [
+        "RV03",
+        "RV04",
+        "RV05"
+      ],
+      "actual": "NOT_RUN",
+      "cleanup": "NOT_RUN",
+      "approval": "NOT_GRANTED"
+    },
+    "C": {
+      "assertions": [
+        "RV08",
+        "RV09",
+        "RV06"
+      ],
+      "actual": "NOT_RUN",
+      "cleanup": "NOT_RUN",
+      "approval": "NOT_GRANTED"
+    }
+  },
+  "finalApprovalPacket": {
+    "path": "zhiqiranxyz/docs/admission/l1-i02-02/final-approval.md",
+    "index": "zhiqiranxyz/docs/admission/l1-i02-02/approval-index.json"
+  },
+  "latestExecution": {
+    "batch": "A",
+    "attempt": 10,
+    "status": "FAIL_I",
+    "actual": "FAIL",
+    "cleanup": "PASS",
+    "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-10/receipt.json",
+    "receiptSha256": "744b89b9370e61ded9277f2e2ac6b6e4cf1c25a464f6e0bb568094c7a211c080"
+  },
+  "executionPolicy": {
+    "version": 1,
+    "plan": "zhiqiranxyz/docs/admission/l1-i02-02/rv07-diagnostic-plan.md",
+    "originalARetry": "NOT_SCHEDULED_SUPERSEDED_BY_DIAGNOSTIC_PLAN",
+    "baselineSha": "c89cd5fa99590a071ef39bf62008fd4bd17b1e5f",
+    "targetAdmission": "BLOCKED_ENVIRONMENT",
+    "targetActual": "NOT_RUN",
+    "independentSlices": {
+      "N-B": [
+        "RV03",
+        "RV05"
+      ],
+      "N-C": [
+        "RV08",
+        "RV09",
+        "RV06"
+      ]
+    },
+    "held": [
+      "RV04"
+    ],
+    "historicalCause": "UNCONFIRMED",
+    "disconnectProcessStability": "OPEN",
+    "newEvidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-12/report.md",
+    "localResult": "BASELINE_OBSERVED",
+    "localCases": 10,
+    "localIndependentAssertions": {
+      "RV03": "PASS_LOCAL",
+      "RV05": "PASS_LOCAL",
+      "RV08": "PASS_LOCAL",
+      "RV09": "PASS_LOCAL",
+      "RV06": "PASS_LOCAL"
+    },
+    "formalIndependentSlices": "EXECUTED_WITH_FAILURE",
+    "targetReadiness": "zhiqiranxyz/docs/admission/l1-i02-02/target-readiness.md",
+    "d1_0": {
+      "plan": "zhiqiranxyz/docs/admission/l1-i02-02/d1-0/README.md",
+      "state": "BLOCKED_BUILD_AND_REGISTRY",
+      "saeRun": "NOT_RUN",
+      "imageBuild": "NOT_RUN",
+      "evidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/evidence/d1-0-environment.json"
+    },
+    "formalIndependentCandidate": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+    "formalIndependentApproval": "WINDOWS_CLOSED",
+    "independentRequest": "zhiqiranxyz/docs/admission/l1-i02-02/independent-request.json",
+    "latestPreparationEvidence": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-13/report.md",
+    "latestIndependentExecution": {
+      "N-B": {
+        "result": "PASS_I_SLICE",
+        "cleanup": "PASS",
+        "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-15/receipt.json",
+        "firstAttempt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/receipt.json"
+      },
+      "N-C": {
+        "result": "FAIL",
+        "passed": [
+          "PRE",
+          "RV08",
+          "RV09"
+        ],
+        "failed": [
+          "RV06"
+        ],
+        "cleanup": "PASS",
+        "receipt": "zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-14/receipt.json"
+      }
+    }
+  },
+  "approvalDraftDigestScope": "HISTORICAL_DRAFT_NOT_CURRENT_README"
+}

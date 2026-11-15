@@ -1,0 +1,130 @@
+{
+  "result": "PASS",
+  "keys": [
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M01.pdf",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9915C5A7233364130A1",
+        "sha256": "d3ff53cc22f433aee97a6aa131d0af13892ad2a5101afbc0d885138cef43580a"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M02.docx",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9925C5A723336F834A1",
+        "sha256": "157471b8e04470fd50748ede9e5ec8d1adf113625fb8adf1066fe155160ca181"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M03.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9945C5A723336033AA1",
+        "sha256": "652e8e55e0f7b825466a7e4a4740a4d017a5355e5a98da5bd852206e8feb054f"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M04.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9955C5A723336C23DA1",
+        "sha256": "50345a60b079897696771b374d766af1e8513075f34c00fc6f221cba71f316bf"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M05.pdf",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9975C5A7233365043A1",
+        "sha256": "41debb737a2d1757264924c54eccb579cbb21611c4b8b77fe95686f9c298d1c1"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M06.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9995C5A723336F446A1",
+        "sha256": "14fad081bb63db711a6fe41300cd776e0ab64dc1d2f18f93e7479482852c65e1"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M07.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C99B5C5A723336014DA1",
+        "sha256": "e9105ac43faa55a511f0a714a435bd7ce95f2c7f623bec29617212cbc70028b7"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M08.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C99D5C5A723336E653A1",
+        "sha256": "d41f8b3d2ebc7923b5e1164d4ae34f0b47ba89ffa255d3fbffba5640f726853f"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M09.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C99E5C5A723336EA57A1",
+        "sha256": "14c5c55788291ad3a83143c3cd4cbe0a333bcf5d9932245f4489f32352d21e36"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M10.docx",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9A05C5A723336655FA1",
+        "sha256": "3259fd152b91f312a916bc9683cb65bf267e4883e4822423195be6629aeb596e"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/teacher.txt",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C9A25C5A7233368D65A1",
+        "sha256": "13fa973a64187ec1d01318a52ca1cd7af5a006cb24f589fc22f159807589a5fe"
+      }
+    },
+    {
+      "key": "learn/packages/d16i-58eb206842d2-active-1/1.zip",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/packages/d16i-58eb206842d2-active-2/1.zip",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/packages/d16i-58eb206842d2-alumni/1.zip",
+      "state": "ABSENT",
+      "existed": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-11T21:02:10.634424+08:00",
+  "elapsedSeconds": 4.189,
+  "clientLimitSeconds": 420,
+  "tlsMode": "verify-full",
+  "name": "audit.sql",
+  "sqlSha256": "1c0d8814d7d316a8241b7fbe3f3e93f42dd9f3fb197483b051b910315f425d99",
+  "exit": 0,
+  "result": "PASS",
+  "output": [
+    "BEGIN",
+    "SET",
+    "DO",
+    "classroom.release_stage|594d0dab06fc33754d9f465e481142610cffca3d72defb5b4f8439b8ef39fbeb|8a6232934ee285da7bf4f594c5065589ffc686cb5ffabe6fcabc42d2ca485432|2026-11-11 20:57:29.761499+08",
+    "classroom.release_stage|594d0dab06fc33754d9f465e481142610cffca3d72defb5b4f8439b8ef39fbeb|8a6232934ee285da7bf4f594c5065589ffc686cb5ffabe6fcabc42d2ca485432|2026-11-11 20:58:10.940397+08",
+    "classroom.release_stage|594d0dab06fc33754d9f465e481142610cffca3d72defb5b4f8439b8ef39fbeb|8a6232934ee285da7bf4f594c5065589ffc686cb5ffabe6fcabc42d2ca485432|2026-11-11 20:58:28.081741+08",
+    "file.review.prepare|658d28300ab91a63b6d7c65481d57a5967ad39ff6a6f273f2eddb3c139c18cc2|60552991bce9f00ab51d6edf504d4a89f51888464c6c52e49e0bacf616742bb8|2026-11-11 20:59:16.121697+08",
+    "ROLLBACK"
+  ],
+  "error": []
+}

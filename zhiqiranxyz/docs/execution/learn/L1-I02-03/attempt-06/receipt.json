@@ -1,0 +1,128 @@
+{
+  "mode": "originals",
+  "candidateSha": "c9ea5a6eda888821c0d81233e736142817e97f4d",
+  "baselineDigest": "a6102f0ca916570eceeaa3f4b93bf7ed7ed7dec59e92cfe909999b454767a6dc",
+  "priorReceiptSha256": "39ffa66d6ead1881cf82a0c7402d1a7358f6d2b2870898f1ac533dc02ed6c48b",
+  "approvalSha256": "64a5e26022e4f52dffaba2b22de8c58141b770b9428e6aeda7a5d1e201dc2fbe",
+  "window": {
+    "startsAt": "2026-11-13T13:49:18.752Z",
+    "runnerStopsAt": "2026-11-13T14:44:18.752Z",
+    "cleanupEndsAt": "2026-11-13T15:29:18.752Z"
+  },
+  "executionEndedAt": "2026-11-13T14:19:32.776Z",
+  "result": "PASS",
+  "cohorts": [
+    {
+      "slot": "active-2",
+      "hashes": {
+        "M06": "14fad081bb63db711a6fe41300cd776e0ab64dc1d2f18f93e7479482852c65e1",
+        "M07": "e9105ac43faa55a511f0a714a435bd7ce95f2c7f623bec29617212cbc70028b7",
+        "M08": "d41f8b3d2ebc7923b5e1164d4ae34f0b47ba89ffa255d3fbffba5640f726853f",
+        "M09": "14c5c55788291ad3a83143c3cd4cbe0a333bcf5d9932245f4489f32352d21e36",
+        "M10": "3259fd152b91f312a916bc9683cb65bf267e4883e4822423195be6629aeb596e"
+      },
+      "teacherIndexDenied": true,
+      "teacherRoutesDenied": [
+        "teacher",
+        "learner"
+      ],
+      "revokedOriginals": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    },
+    {
+      "slot": "alumni",
+      "hashes": {
+        "M01": "d3ff53cc22f433aee97a6aa131d0af13892ad2a5101afbc0d885138cef43580a",
+        "M02": "157471b8e04470fd50748ede9e5ec8d1adf113625fb8adf1066fe155160ca181",
+        "M03": "652e8e55e0f7b825466a7e4a4740a4d017a5355e5a98da5bd852206e8feb054f",
+        "M04": "50345a60b079897696771b374d766af1e8513075f34c00fc6f221cba71f316bf",
+        "M05": "41debb737a2d1757264924c54eccb579cbb21611c4b8b77fe95686f9c298d1c1",
+        "M06": "14fad081bb63db711a6fe41300cd776e0ab64dc1d2f18f93e7479482852c65e1",
+        "M07": "e9105ac43faa55a511f0a714a435bd7ce95f2c7f623bec29617212cbc70028b7",
+        "M08": "d41f8b3d2ebc7923b5e1164d4ae34f0b47ba89ffa255d3fbffba5640f726853f",
+        "M09": "14c5c55788291ad3a83143c3cd4cbe0a333bcf5d9932245f4489f32352d21e36",
+        "M10": "3259fd152b91f312a916bc9683cb65bf267e4883e4822423195be6629aeb596e"
+      },
+      "teacherIndexDenied": true,
+      "teacherRoutesDenied": [
+        "teacher",
+        "learner"
+      ],
+      "revokedOriginals": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ]
+    }
+  ],
+  "timing": {
+    "jobId": null,
+    "key": null,
+    "lease": null,
+    "leaseCommit": null,
+    "putStart": null,
+    "firstBodyByte": null,
+    "bodyEnded": null,
+    "ossResponse": null,
+    "putError": null,
+    "rdsOutputCommit": null,
+    "readbacks": [],
+    "retry": "NONE"
+  },
+  "cleanup": {
+    "result": "PASS",
+    "absent": [
+      "learn/i02/d16/d16i-eccba31bda93/M01.pdf",
+      "learn/i02/d16/d16i-eccba31bda93/M02.docx",
+      "learn/i02/d16/d16i-eccba31bda93/M03.txt",
+      "learn/i02/d16/d16i-eccba31bda93/M04.txt",
+      "learn/i02/d16/d16i-eccba31bda93/M05.pdf",
+      "learn/i02/d16/d16i-eccba31bda93/M06.txt",
+      "learn/i02/d16/d16i-eccba31bda93/M07.txt",
+      "learn/i02/d16/d16i-eccba31bda93/M08.txt",
+      "learn/i02/d16/d16i-eccba31bda93/M09.txt",
+      "learn/i02/d16/d16i-eccba31bda93/M10.docx",
+      "learn/i02/d16/d16i-eccba31bda93/teacher.txt"
+    ],
+    "rds": "PASS",
+    "ram": "PASS",
+    "local": "PASS",
+    "sts": "PASS"
+  },
+  "l1Gi": "NOT_RUN",
+  "evidenceSha256": {
+    "preflight.json": "b4771ad73750af3249d7bcbad11400b30184960c220f572f64b0422df502576b",
+    "f-gate.json": "0e053942f602e9871b2790878dcc3cf7f56e945c5bd22f153f606cc157811d98",
+    "admission-check.json": "aa663bfc03c6412896795ffd821b9868d82938060ae6f61818eaa3f6582c1bd9",
+    "approval.json": "5d504c40e6df92c7d98a98c2603cec94a77ba27cecb6d49b50ee80e7dcaa833b",
+    "review-binding.json": "a4dec9a5599868cc3022781ac0b7ab73d23de177ba1e24d2036f63ec016b104f",
+    "resource-scope.json": "906e2a72b7d737f67fef3837e4ec94db1e1eda9643e8326ba9086b1c544217c6",
+    "operations.jsonl": "46c47b337f0515138351d3108d6d6871ee5b862faa27ebbf5eccf757d29dd7b8",
+    "local-cleanup.json": "dd16cd179f31929275b2a8cea4b16a04252602fd7fb1686772dd8b19bd68fb21",
+    "retired-oss.json": "2c0aeaacaca9d89a42aa06143f2cb7c61dcb8de6d41ab6bd969d494187d8cbb8",
+    "live/runner-receipt.json": "ad2461277aa7050784fc2200edd33e11cda141bda14a32de17e1112a966de670",
+    "run-1/approval.json": "df7b92a47f4d28f27778af6a86389816e99d735a56a0f6dbbcd4faf5bf55ff75",
+    "run-1/admission-check.json": "aa87e45bbb3f0d6e31a7ac96f91fdcfa0d29252252aac88878228814361169a0",
+    "run-1/review-binding.json": "01ad50e8f231eee296c424cd884f562cdb3e9d623a6cf1e82054000139dcf3fd",
+    "live/events.jsonl": "59f49a5329c0004dcf007e12a90f4c4baaf18895ffb4314077aa09d4ab6abc73",
+    "run-1/events.jsonl": "105f51280bcf09cefb0810aa78e6a4accd2d69956ac89acbefd344e331f0c321",
+    "oss-cleanup-1.json": "384453757267b57b2b7e07fa57c29a1bee0e130e377852f76418b27f9c31a5b0"
+  }
+}

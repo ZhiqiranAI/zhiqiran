@@ -1,0 +1,25 @@
+{
+  "task": "L1-I02-02/RV04",
+  "candidateSha": "1822acc71a5d195ca374c0531c3b7bac1fff5639",
+  "result": "PASS_LOCAL_BYTE_AND_APPROVAL_PATH_AUDIT",
+  "localBaselineTests": {
+    "pass": 2,
+    "fail": 0
+  },
+  "formal": "NOT_RUN",
+  "minimalChange": "PROPOSED_NOT_IMPLEMENTED",
+  "externalCalls": {
+    "rds": 0,
+    "oss": 0
+  },
+  "skipped": [
+    "ECS",
+    "A batch",
+    "D1-0"
+  ],
+  "sha256": {
+    "material-audit.json": "127fdbe8ae12eebd0d6915d72eebd48dbc4d3dea2f186d30bb278f057f0048e4",
+    "report.md": "c8cbf14497f7cb94e4bb334c1a9f09ab1384d74651b6888eaf4eee4fc2e102f9",
+    "publication-baseline.vitest.json": "d8e142dffcca03484539e03ab2978cd9fe999f613fb5dd926c5d92d140c297f2"
+  }
+}

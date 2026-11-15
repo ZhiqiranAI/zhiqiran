@@ -1,0 +1,80 @@
+{
+  "result": "PASS",
+  "keys": [
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M01.pdf",
+      "state": "ABSENT",
+      "existed": true,
+      "deleted": {
+        "status": 204,
+        "requestId": "6AF6C869563F6834380DAF13",
+        "sha256": "d3ff53cc22f433aee97a6aa131d0af13892ad2a5101afbc0d885138cef43580a"
+      }
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M02.docx",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M03.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M04.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M05.pdf",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M06.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M07.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M08.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M09.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/M10.docx",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/i02/d16/d16i-58eb206842d2/teacher.txt",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/packages/d16i-58eb206842d2-active-1/1.zip",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/packages/d16i-58eb206842d2-active-2/1.zip",
+      "state": "ABSENT",
+      "existed": false
+    },
+    {
+      "key": "learn/packages/d16i-58eb206842d2-alumni/1.zip",
+      "state": "ABSENT",
+      "existed": false
+    }
+  ]
+}

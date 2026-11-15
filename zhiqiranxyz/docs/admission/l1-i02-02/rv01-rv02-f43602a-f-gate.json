@@ -1,0 +1,41 @@
+{
+  "id": "L1-G-F",
+  "stage": "F",
+  "scope": "L1-I02-02/RV01-RV02",
+  "candidateSha": "f43602ac0fb17a06f15a0f32f41e14ba4979bbf1",
+  "result": "PASS",
+  "issuance": "AUTHORIZED_SCOPED_F_GATE",
+  "issuedBy": "Codex",
+  "issuedAt": "2026-11-14T15:23:49+00:00",
+  "authorization": {
+    "by": "Anray",
+    "source": "CURRENT_CONVERSATION",
+    "scope": "L1-I02-02/RV01-RV02",
+    "candidateSha": "f43602ac0fb17a06f15a0f32f41e14ba4979bbf1",
+    "statement": "Anray 确认授权你基于 f43602a 和已封存的 26 项定向 F 证据，登记 RV01/RV02 专用冻结校验入口并签发同 SHA 切片 F Gate。"
+  },
+  "frozenEvidence": {
+    "path": "rv01-rv02-f43602a-frozen-evidence.json",
+    "sha256": "605b6093afac8d64799d95b8133d34fb83a75e4634d6e4267063ca9181f10dcc"
+  },
+  "validator": {
+    "path": "verify-rv01-rv02-frozen.mjs",
+    "sha256": "34559f5b48955240417223f6f81b94155591d7a3fd6d6da66f7952a6718d637a"
+  },
+  "validation": {
+    "path": "rv01-rv02-f43602a-f-validation.json",
+    "sha256": "3d8761d077b3bc462284e1725162569c76ba8c97c27816a30d55b99cecb16906"
+  },
+  "coverage": {
+    "targetedFTestsPassed": 26,
+    "browserEvidence": [
+      "attempt-38",
+      "attempt-39"
+    ],
+    "bfcacheRestores": 0
+  },
+  "formalAdmission": "BLOCKED",
+  "formalRv01Rv02": "NOT_RUN",
+  "restoredPageLeakAssertion": "NOT_RUN",
+  "l1Gi": "NOT_RUN"
+}
