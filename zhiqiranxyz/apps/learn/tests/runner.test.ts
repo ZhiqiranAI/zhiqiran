@@ -291,3 +291,18 @@ it("rejects unsafe Docker/Flow mutations as a static check, with no image build 
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+it("admits the first online L2 target using its own candidate and F gate", async () => {
+  const { validateAdmission } = await load("stage-policy.mjs");
+  const sha = "c".repeat(40);
+  const receipt = {
+    version: 1, task: "L2-I01", stage: "I", candidateSha: sha,
+    environmentDigest: "environment", configDigest: "config", releaseScope: "online",
+    receipts: { "L2-G-F": { result: "PASS", evidence: "F-gate.json", sha } },
+  };
+  const context = { sha, dirty: false, prebuild: true };
+  expect(validateAdmission("I", "L2-I01", receipt, context)).toBe(receipt);
+  expect(() => validateAdmission("I", "L3-I01", {
+    ...receipt, task: "L3-I01", receipts: { "L3-G-F": receipt.receipts["L2-G-F"] },
+  }, context)).toThrow("MISSING_ADMISSION_RECEIPT:L2-RELEASE");
+});

@@ -67,9 +67,9 @@ export function PublicationPanel({
           JSON.stringify(
             {
               target: "trial",
-              releaseScope: "L1-offline-teaching",
+              releaseScope: "L2-self-paced-online",
               offeringIds: value.offerings
-                .filter((o) => o.mode === "offline_cohort")
+                .filter((o) => o.mode === "self_paced_online")
                 .map((o) => o.id),
               trialUsers: [],
               trialUntil: new Date(Date.now() + 86400000).toISOString(),

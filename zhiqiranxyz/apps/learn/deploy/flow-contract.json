@@ -24,11 +24,11 @@
     },
     {
       "id": "verify-f",
-      "command": "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F08-02"
+      "command": "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L2-F08"
     },
     {
       "id": "admission-i",
-      "command": "node scripts/verify.mjs I --task L1-I01 --admission <reviewed-admission.json> --validate-only"
+      "command": "node scripts/verify.mjs I --task L2-I01 --admission <reviewed-admission.json> --validate-only"
     },
     {
       "id": "build-image",
@@ -44,11 +44,11 @@
     },
     {
       "id": "deploy-isolated",
-      "command": "<Flow deploys the approved digest to the registered isolated SAE target>"
+      "command": "<Flow deploys the approved digest to the registered isolated ECS target>"
     },
     {
       "id": "verify-i",
-      "command": "node scripts/verify.mjs I --task L1-I01 --admission <reviewed-admission.json>"
+      "command": "node scripts/verify.mjs I --task L2-I01 --admission <reviewed-admission.json>"
     }
   ],
   "policy": {
@@ -63,7 +63,7 @@
       "GitHub service connection and signed webhook",
       "Flow native mapping and shared coordinator",
       "reviewed NODE_BASE/CONVERTER_BASE immutable digests",
-      "ACR repositories and SAE targets",
+      "ACR repositories and ECS targets",
       "www existing-site artifact adapter"
     ]
   }

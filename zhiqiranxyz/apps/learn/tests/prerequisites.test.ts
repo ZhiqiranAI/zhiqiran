@@ -23,7 +23,7 @@ import { createPersistentJobs } from "../src/server/jobs.server";
 import {
   classroomContext,
   classroomCommand,
-} from "../src/server/classroom.server";
+} from "./legacy-class-fixture";
 import { createPrerequisites } from "../src/server/prerequisites.server";
 import { currentCourse } from "../src/server/courses.server";
 import { resolveAccess } from "../src/server/access.server";

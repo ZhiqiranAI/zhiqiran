@@ -1,10 +1,7 @@
 import { Readable } from "node:stream";
 import { Transform } from "node:stream";
-import { randomUUID } from "node:crypto";
 import {
-  packageRequestSchema,
   downloadContextSchema,
-  type PackageStatus,
   type DownloadItem,
 } from "@zhiqiranxyz/core/courses/downloads";
 import type { Principal } from "./auth.server";
@@ -17,20 +14,7 @@ export type DeliveryResource = {
   size: number;
   mime: string;
   bindingId?: string;
-  entryName?: string;
-  distribution?: {
-    audience: "learner" | "teacher";
-    classification: string;
-    mayDistributeToLearner: boolean;
-    lessonId: string;
-    releaseMode: string;
-    stageKey: string | null;
-    bindingId: string;
-    notice: string;
-  };
-};
-export type PackageLease = { id: string; worker: string; generation: number };
-export type DownloadSurface = "learner" | "teacher";
+}
 const id = (v: string) => {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(v))
     throw new DataError("INVALID_DOWNLOAD");
@@ -66,28 +50,25 @@ export function createDownloads(
 ) {
   async function call<T>(
     p: Principal,
-    s: DownloadSurface,
     sql: string,
     params: unknown[],
   ) {
     return (await database()).withIdentity(
       p,
-      s,
+      "learner",
       async (c) => (await c.query<{ data: T }>(sql, params)).rows[0].data,
     );
   }
   return {
-    index(p: Principal, s: DownloadSurface, subject: string, context: unknown) {
+    index(p: Principal, subject: string, context: unknown) {
       return call<DownloadItem[]>(
         p,
-        s,
         "SELECT public.learn_download_index($1,$2::jsonb) data",
         [id(subject), JSON.stringify(context ?? {})],
       );
     },
     async resource(
       p: Principal,
-      s: DownloadSurface,
       asset: string,
       binding: string,
       context: unknown,
@@ -96,49 +77,8 @@ export function createDownloads(
       if (!parsed.success) throw new DataError("INVALID_DOWNLOAD");
       return call(
         p,
-        s,
         "SELECT public.learn_download_resource($1,$2,$3::jsonb) data",
         [id(asset), id(binding), JSON.stringify(parsed.data)],
-      );
-    },
-    async enqueue(p: Principal, s: DownloadSurface, input: unknown) {
-      const parsed = packageRequestSchema.safeParse(input);
-      if (!parsed.success) throw new DataError("INVALID_PACKAGE");
-      const v = parsed.data;
-      return call<PackageStatus>(
-        p,
-        s,
-        "SELECT public.learn_enqueue_package($1,$2,$3::jsonb,$4::jsonb,$5,$6) data",
-        [
-          randomUUID(),
-          v.requestId,
-          JSON.stringify(v.inputs),
-          JSON.stringify(v.context),
-          v.delegateSeconds,
-          p.expiresAt,
-        ],
-      );
-    },
-    status(p: Principal, s: DownloadSurface, job: string) {
-      return call<PackageStatus>(
-        p,
-        s,
-        "SELECT public.learn_package_status($1) data",
-        [id(job)],
-      );
-    },
-    async cancel(p: Principal, s: DownloadSurface, job: string) {
-      await call(p, s, "SELECT public.learn_cancel_package($1) data", [
-        id(job),
-      ]);
-      return { id: job, state: "canceled" };
-    },
-    packageResource(p: Principal, s: DownloadSurface, job: string) {
-      return call<DeliveryResource>(
-        p,
-        s,
-        "SELECT public.learn_package_download($1) data",
-        [id(job)],
       );
     },
     async respond(

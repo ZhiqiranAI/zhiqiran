@@ -57,7 +57,6 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
     enrollmentId: string;
     taskId: string;
     graphFingerprint: string;
-    offline?: true;
   } | null>(null);
   const endpoint = (id: string | null) =>
     "/api/personal/attempts" + (id ? "/" + id : "");
@@ -147,19 +146,6 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
           };
         }
       }
-      const subjectId = params.get("offlineSubject"),
-        enrollmentId = params.get("offlineEnrollment"),
-        taskId = params.get("offlineSession");
-      if (!raw && subjectId && enrollmentId && taskId) {
-        setCourseEntry(true);
-        task.current = {
-          subjectId,
-          enrollmentId,
-          taskId,
-          graphFingerprint: "",
-          offline: true,
-        };
-      }
     } catch {
       /* Invalid task links never become a writable context. */
     }
@@ -235,11 +221,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       goalId: goal,
     });
     const s = await readJson("/api/personal/attempt-context?" + q);
-    if (
-      task.current.offline
-        ? !s.offlineFingerprint
-        : s.graphFingerprint !== task.current.graphFingerprint
-    )
+    if (s.graphFingerprint !== task.current.graphFingerprint)
       throw Error("任务条件已变化，请回课程刷新任务入口");
     setSnapshot(s);
   }
@@ -251,8 +233,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       subjectId: task.current.subjectId,
       enrollmentId: task.current.enrollmentId,
       taskId: task.current.taskId,
-      graphFingerprint:
-        snapshot.offlineFingerprint ?? snapshot.graphFingerprint,
+      graphFingerprint: snapshot.graphFingerprint,
       goalId: goal,
     });
     await open(ack.attemptId);
@@ -502,7 +483,7 @@ export function PersonalAttempts({ initial }: { initial: Initial }) {
       )}
       {attempt && (
         <section aria-label="尝试原始成果">
-          {attempt.mode === "offline_cohort" && <p>线下课次成果</p>}
+          {attempt.mode === "offline_cohort" && <p>历史线下成果</p>}
           {attempt.conditionsChanged && attempt.state === "submitted" && (
             <p>当前条件或访问已变化。此处保留原件与历史反馈。</p>
           )}

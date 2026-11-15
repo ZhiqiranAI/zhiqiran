@@ -114,7 +114,7 @@ API 健康响应的数据库标志只表示连接变量存在，不表示已连�
 
 本节真实OSS配置供学习应用I阶段实际联调及后续P、已放行RELEASE和生产运行使用。按实施计划v2.1，F开发阶段使用隔离fixture模式，不加载真实云凭据、不探测服务；本节配置不得作为F开发或构建前置。现有其他应用的运行配置按其自身范围维护。
 
-配置依据为[学习应用技术方案第12.1.1节](../zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md#1211-oss环境配置契约)及[实施计划L1-I01（承接原FDE-004真实接入）](../zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md)。**共享服务端OSS适配器、变量校验和xyz环境模板已实现，并以模拟客户端完成本地检查**。建设范围现已泛化为`apps/learn`；学习应用、管理接口和AccessService尚未实现，真实OSS未验收；填写变量不会自动产生上传或下载业务入口。现有`FDE_*`变量名沿用兼容契约，不表示所有学习用户必须加入FDE班级。
+配置依据为[学习应用技术方案第12.1.1节](../zhiqiranxyz/docs/ZhiqiranXYZ学习应用技术方案.md#1211-oss环境配置契约)及[线上阶段实施计划](../zhiqiranxyz/docs/ZhiqiranXYZ学习应用开发实施计划.md#online-scope)。**共享服务端OSS适配器、变量校验和xyz环境模板已实现，并以模拟客户端完成本地检查**。建设范围现已泛化为`apps/learn`；学习应用、管理接口和AccessService尚未实现，真实OSS未验收；填写变量不会自动产生上传或下载业务入口。现有`FDE_*`变量名沿用兼容契约，不表示所有学习用户必须加入FDE班级。
 
 获得I准入并显式选择real后，可将片段合并到 `zhiqiranxyz/.env.local`，不要覆盖其中的数据库、认证等其他配置。`zhiqiranxyz/scripts/server-env.ts`在现有API/www的Vite配置中将DB与OSS白名单变量加载到`process.env`，已有进程变量优先，不加入客户端`define`或`import.meta.env`。learn须先完成第2节的阶段/模式隔离，只有real入口才复用真实值加载；F在读取文件和凭据前进入fixture路径。构建后由部署平台或显式Node `--env-file`向real Web/Worker进程注入，转换沙箱不注入存储凭据。模板默认留空`FDE_STORAGE_PROVIDER`，因此其他xyz应用无需配置OSS；real启用时填写`aliyun_oss`并补齐必需配置，缺配置应拒绝运行而非回退fixture。
 
@@ -176,7 +176,7 @@ ALIBABA_CLOUD_SECURITY_TOKEN=replace-with-sts-security-token
 
 所有OSS变量仅供服务端使用，不加 `VITE_` 前缀；真实凭据不提交Git，不写入日志，不交给浏览器。应用通过FDE管理接口上传，下载由AccessService检查当前许可后取OSS流返回，不把签名URL作为用户下载入口。对象键仍按技术方案分为准备区和最终对象，生命周期不能误删仍有引用的文件。
 
-2026-10-22已补齐模板、服务端加载与共享适配器，当次未修改真实`.env.local`、创建或验证OSS资源。本轮仅同步文档；真实角色/STS、网络、上传、私有取流、Range和撤销由L1-I01/I02执行，后续期按增量回归；性能与时限由各期P01执行，正式部署另由RELEASE记录。原FDE-004/FDE-021只保留历史映射，本指南不提供新的真实云或学习业务通过回执。
+2026-10-22已补齐模板、服务端加载与共享适配器，当次未修改真实`.env.local`、创建或验证OSS资源。本轮仅同步文档；原 L1-I01/I02 执行记录供追溯。线上真实角色/STS、网络、上传、私有取流、Range 和撤销由现行 L2-I01/I02 按适用范围复核；性能与时限由各期P01执行，正式部署另由RELEASE记录。原FDE-004/FDE-021只保留历史映射，本指南不提供新的真实云或学习业务通过回执。
 
 ### 6.5 服务端接入与调用责任
 

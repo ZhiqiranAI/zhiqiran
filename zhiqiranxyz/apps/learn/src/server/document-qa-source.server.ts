@@ -62,8 +62,7 @@ export function createLearnDocumentQa(
       if (
         !origin ||
         secret.length < 32 ||
-        !context ||
-        context.kind === "personal"
+        context?.kind !== "self_paced"
       )
         return {};
       return Object.fromEntries(
@@ -72,12 +71,6 @@ export function createLearnDocumentQa(
             subjectId,
             blockId: block.id,
             enrollmentId: context.enrollmentId,
-            ...(context.kind === "cohort"
-              ? {
-                  classId: context.classId,
-                  teachingSessionId: context.teachingSessionId,
-                }
-              : {}),
           });
           return source && eligible(source) && block.kind === "text"
             ? [
@@ -131,7 +124,7 @@ export function createLearnDocumentQa(
       }
       const source = parseCourseSource(envelope?.source);
       if (
-        !source ||
+        !source || source.classId !== undefined ||
         !eligible(source) ||
         !(
           Object.keys(envelope).sort().join(",") ===
@@ -147,14 +140,7 @@ export function createLearnDocumentQa(
         envelope.issuedAt < now() - 15000
       )
         throw forbidden();
-      const context: LearningContext = source.classId
-        ? {
-            kind: "cohort",
-            enrollmentId: source.enrollmentId,
-            classId: source.classId,
-            teachingSessionId: source.teachingSessionId,
-          }
-        : { kind: "self_paced", enrollmentId: source.enrollmentId };
+      const context: LearningContext = { kind: "self_paced", enrollmentId: source.enrollmentId };
       const principal = {
         userId: envelope.ownerId,
         displayName: "",

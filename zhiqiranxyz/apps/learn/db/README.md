@@ -1,5 +1,13 @@
 # learn公共SQL与端口边界
 
+## 线上范围前向切换
+
+新空库由独立管理身份按顺序执行 001–048，再执行 `initialization/permissions.sql`。已具备 047 的现有库使用 [048 前向迁移](./initialization/048-retire-offline-teaching.sql) 和当前权限脚本。Web 启动、普通 CI 和 Flow 构建均不应用 DDL。
+
+实际切换前核对运行角色及存量，在已演练的窗口停止旧材料包和课堂文档进程。048 撤销线下权益和审批，终止对应授课、预览和材料包租约，回收旧运行 RPC，保留线上原件审批、对象和内容记录。历史表、留存字节及 001–047 原始文件保留。退役输出待单独核对归档或清理。回退镜像或恢复备份时，必须继续执行 048 的权限围栏并验证旧入口拒绝。仍服务线上审批的预览 Worker 和隔离转换器继续注册。
+
+## 历史数据契约
+
 L1-F02提供空库初始化initialization/001-foundation.sql、工作台函数initialization/002-workspace.sql；F03-01补充initialization/003-courses.sql、02补充004-publishing.sql、03补充005-arrangement.sql，然后执行独立管理步骤initialization/permissions.sql，无迁移历史表。真实Web/Push不执行DDL；仅F启动器的本地替身显式执行这些SQL和scripts/fixture-seed.sql，不作为生产流程。002可在已有基础表上更新工作台函数；既有运行角色须由管理身份显式补授该函数执行权。真实RDS执行身份、数据、网络和配置留I01验证。
 
 初始化包含课程/开课安排、可空班级权益、班级/课次、当前内容与资料使用条件、审批/发放nonce、对象登记、个人目标及作业公共模型。self_paced_online必须无class_id；offline_cohort必须关联同课程/开课安排与成员；personal没有课程或班级必填。NULL安全的活动自学唯一约束不允许借NULL重复授权。

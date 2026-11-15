@@ -11,10 +11,8 @@
       "implemented": true,
       "dockerfile": "deploy/Dockerfile",
       "entrypoints": [
-        "scripts/production-worker.mjs",
         "scripts/production-preview-worker.mjs",
-        "scripts/production-collector.mjs",
-        "scripts/production-document-generator.mjs"
+        "scripts/production-collector.mjs"
       ],
       "health": ["lease", "idempotency", "graceful-stop", "private-file"],
       "administrativeEntrypoints": ["scripts/production-operations.mjs"]

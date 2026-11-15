@@ -589,12 +589,18 @@ it("F0303-HISTORY rejects history selectors and old published candidates, suppor
       "management",
     ),
   ).rejects.toMatchObject({ code: "DATA_CONFLICT" });
+  await f.pg.exec(`
+    INSERT INTO learn_offerings VALUES('history-online','sample-inquiry','self_paced_online');
+    INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until)
+    VALUES('history-e1','u1','sample-inquiry','history-online','self_paced_online','2099-01-01');
+  `);
+  const online = { kind: "self_paced", enrollmentId: "history-e1" };
   const authority = createFixtureAuthority(),
     runtime = createRuntime(readConfig({}), authority, fetch, async () => f.db),
     cookie = "zr_xyz_session=" + authority.login("u1");
   const url =
     "http://127.0.0.1:3020/api/learner/courses/sample-inquiry?" +
-    new URLSearchParams({ context: JSON.stringify(context) });
+    new URLSearchParams({ context: JSON.stringify(online) });
   for (const key of ["version", "candidateId", "asOf", "rollback"])
     expect(
       (

@@ -9,7 +9,7 @@ function Home() {
       <section>
         <h2>我的学习入口</h2>
         <p>
-          课程学习与教师工作功能正在建设中。你可以先登录，进入自己的工作台。
+          登录后可进入个人工作台，查看课程权益与学习记录。
         </p>
         <a className="button" href="/auth/login">
           登录并进入工作台

@@ -12,6 +12,7 @@ const source = [
   "zhiqiranxyz/.env.example", "zhiqiranxyz/docs/release/first-batch.md",
   "zhiqiran-shared", "tooling/vitest/base.ts", "pnpm-lock.yaml", "pnpm-workspace.yaml",
   ":(exclude,glob)**/routeTree.gen.ts",
+  ":(exclude,glob)zhiqiranxyz/apps/learn/content/private/fde-*/**",
 ];
 const packages = ["L2-F01","L2-F02","L2-F03","L2-F04","L2-F05","L2-F06","L2-F08","L2-F09","L2-F10","L2-F11"];
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
@@ -28,19 +29,17 @@ export function firstBatchInputs(sha) {
   return files.map((file) => ({ file, sha256: digest(read(file)) }));
 }
 
-export function firstBatchPredecessors(sha, releaseScopeDigest) {
+export function firstBatchPredecessors(sha) {
   const definitions = parse("zhiqiranxyz/apps/learn/acceptance/first-batch-predecessors.json");
-  if (definitions.length !== 11 || new Set(definitions.map((row) => row.task)).size !== 11 ||
-      !["L2-F08-01", "L2-F08-02"].every((task) => definitions.some((row) => row.task === task)) ||
-      [...new Set(definitions.map((row) => row.package))].join() !== packages.join())
+  const expected = packages.filter((name) => name !== "L2-F08");
+  if (definitions.length !== expected.length ||
+      definitions.map((row) => row.package).join() !== expected.join())
     throw Error("FIRST_BATCH_PREDECESSOR_SET");
   return definitions.map((row) => {
     const bytes = read("zhiqiranxyz/" + row.file);
     const prior = JSON.parse(bytes);
-    const subtask = row.package === "L2-F08";
     if (row.sha256 !== digest(bytes) || prior.task !== row.task || !prior.sourceBound ||
-        prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== !subtask ||
-        (subtask && prior.releaseScopeDigest !== releaseScopeDigest) ||
+        prior.result !== "PASS_F_CONTROLLED" || prior.packageComplete !== true ||
         !/^[a-f0-9]{40}$/.test(prior.sha))
       throw Error("FIRST_BATCH_PREDECESSOR_NOT_ACCEPTED:" + row.task);
     git("merge-base", "--is-ancestor", prior.sha, sha);
@@ -54,7 +53,7 @@ export function firstBatchPredecessors(sha, releaseScopeDigest) {
   });
 }
 
-export function firstBatchRepair(sha, releaseScopeDigest) {
+export function firstBatchRepair(sha) {
   const finding = "L2-GF-001";
   const gateFile = "docs/execution/learn/L2-G-F/attempt-01/gate.json";
   const receiptFile = "docs/execution/learn/L2-F08-01/attempt-02/receipt.json";
@@ -71,7 +70,7 @@ export function firstBatchRepair(sha, releaseScopeDigest) {
       !gate.openBlockingFindings.includes(finding) ||
       receipt.task !== "L2-F08-01" || receipt.result !== "PASS_F_CONTROLLED" || !receipt.sourceBound ||
       receipt.packageComplete !== false || receipt.nextTask !== "L2-F08-03" ||
-      receipt.releaseScopeDigest !== releaseScopeDigest ||
+      receipt.releaseScopeDigest !== digest(execFileSync("git", ["show", receipt.sha + ":zhiqiranxyz/docs/release/first-batch.md"], { cwd: root })) ||
       receipt.repair.finding !== finding || receipt.repair.rejectedCandidate !== gate.sha ||
       receipt.repair.gateSha256 !== gateSha256 ||
       !assertions.every((id) => receipt.assertions.includes(id)))
@@ -165,7 +164,8 @@ export function freezeFirstBatch(output, receipt, before, predecessors, proofs) 
     const dir = path.join(root, "zhiqiranxyz/apps", app, ".output");
     const files = tree(dir).sort().map((file) => ({ file: path.relative(dir, file), sha256: digest(readFileSync(file)) }));
     if (!files.some((row) => row.file === "server/index.mjs") ||
-        (app === "learn" && !files.some((row) => row.file === "package-worker/index.mjs")) ||
+        (app === "learn" && !["learn-worker/preview.mjs", "learn-worker/collector.mjs", "learn-worker/operations-admin.mjs"]
+          .every((entry) => files.some(({ file }) => file === entry))) ||
         (app === "tool" && !files.some((row) => row.file === "worker/index.mjs")))
       throw Error("FIRST_BATCH_MISSING_BUILD:" + app);
     return [app, files];

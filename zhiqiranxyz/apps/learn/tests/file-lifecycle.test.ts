@@ -11,9 +11,7 @@ import path from "node:path";
 import { tmpdir } from "node:os";
 import { randomUUID, createHash } from "node:crypto";
 import { Readable } from "node:stream";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
-import { fixture, reset, person, cohort } from "./platform-fixture";
+import { fixture, reset, person, self } from "./platform-fixture";
 import {
   createFileReviewService,
   fixtureReviewSource,
@@ -23,7 +21,6 @@ import {
   type PreviewOutput,
 } from "../src/server/document-converter.server";
 import { createDownloads } from "../src/server/downloads.server";
-import { createPackageWorker } from "../src/server/package-worker.server";
 import { fixtureDeliveryObjects } from "../src/server/delivery-objects.server";
 import { createObjectCollector } from "../src/server/object-collector.server";
 import { createPreviewWorker } from "../src/server/preview-worker.server";
@@ -71,7 +68,7 @@ beforeEach(async () => {
     [key, sha],
   );
   await f.pg.exec(
-    "INSERT INTO learn_access_bindings(id,subject_id,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce,site_state) VALUES('use-a','s1','pdf-a','node','lesson','learner_delivery','offline','offline_cohort','learner','download','inherit_lesson','cond-a','rel-a','published');INSERT INTO learn_publish_grants VALUES('manager','s1','artifact_review','2099-01-01',false),('manager','s2','artifact_review','2099-01-01',false)",
+    "INSERT INTO learn_access_bindings(id,subject_id,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce,site_state) VALUES('use-a','s1','pdf-a','node','lesson','learner_delivery','online','self_paced_online','learner','download','self_paced_prerequisite','cond-a','rel-a','published');INSERT INTO learn_publish_grants VALUES('manager','s1','artifact_review','2099-01-01',false),('manager','s2','artifact_review','2099-01-01',false)",
   );
   service = createFileReviewService(async () => f.db, "fixture", {
     registrar: async () => f.db,
@@ -118,8 +115,8 @@ async function approve(r: Awaited<ReturnType<typeof prepare>>, subject = "s1") {
   return d;
 }
 const resource = () =>
-  downloads.resource(person(), "learner", "pdf-a", "use-a", cohort);
-it("F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/original/ZIP -> revoke -> new nonce; old decisions/pages/packages cannot revive", async () => {
+  downloads.resource(person(), "pdf-a", "use-a", self);
+it("F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/original -> revoke -> new nonce; old decisions/pages cannot revive", async () => {
   await expect(resource()).rejects.toMatchObject({ code: "ACCESS_DENIED" });
   const denied = await prepare();
   for (let n = 1; n <= denied.pageCount; n++)
@@ -142,34 +139,8 @@ it("F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/origina
       expect(Buffer.from(await r.arrayBuffer())).toEqual(pdf);
     else expect(await r.text()).toBe("");
   }
-  const j = await downloads.enqueue(person(), "learner", {
-    requestId: randomUUID(),
-    inputs: [{ assetId: "pdf-a", bindingId: "use-a" }],
-    context: cohort,
-  });
-  await createPackageWorker(
-    async () => f.db,
-    async () => objects,
-  ).tick("worker");
-  const packaged = await downloads.packageResource(person(), "learner", j.id);
-  const zip = await objects.getObjectStream(packaged.objectKey);
-  const chunks = [];
-  for await (const b of zip.stream) chunks.push(b);
-  await writeFile(".artifacts/file-lifecycle/flow.zip", Buffer.concat(chunks));
-  const inspected = await promisify(execFile)("/usr/bin/python3", [
-    "-c",
-    "import zipfile,json,hashlib,sys;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;m=json.loads(z.read('manifest.json'));f=m['files'][0];assert hashlib.sha256(z.read(f['name'])).hexdigest()==f['sha256'];print(json.dumps({'result':'PASS_REAL_REVIEW_DOWNLOAD_ZIP','files':z.namelist()}))",
-    path.resolve(".artifacts/file-lifecycle/flow.zip"),
-  ]);
-  await writeFile(
-    ".artifacts/file-lifecycle/zip-inspection.json",
-    inspected.stdout,
-  );
   await service.action(person("manager"), "s1", decision(first, "revoke"));
   await expect(resource()).rejects.toMatchObject({ code: "ACCESS_DENIED" });
-  await expect(
-    downloads.packageResource(person(), "learner", j.id),
-  ).rejects.toMatchObject({ code: "ACCESS_DENIED" });
   await service.action(person("manager"), "s1", oldApprove);
   await expect(resource()).rejects.toThrow();
   await expect(
@@ -180,15 +151,13 @@ it("F0503-FLOW real reviewed PNG -> reject -> new approval -> HEAD/Range/origina
   await approve(next);
   expect(await resource()).toMatchObject({ sha256: sha });
   await expect(
-    downloads.packageResource(person(), "learner", j.id),
-  ).rejects.toThrow();
-  await expect(
     service.action(person("manager"), "s1", {
       ...decision(next),
       approvalNonce: first.approvalNonce,
     }),
   ).rejects.toMatchObject({ code: "DATA_CONFLICT" });
 });
+const secondContext = { kind: "self_paced", enrollmentId: "second-u2" } as const;
 async function share() {
   await f.pg.query("SELECT learn_share_course_object($1,$2)", ["pdf-a", "s2"]);
   await f.pg.query(
@@ -196,7 +165,7 @@ async function share() {
     [key, sha],
   );
   await f.pg.exec(
-    "INSERT INTO learn_nodes(id,subject_id,hidden) VALUES('node-b','s2',false);INSERT INTO learn_lessons VALUES('lesson-b','s2');INSERT INTO learn_subject_grants(user_id,subject_id,surface,capability,expires_at,revoked) VALUES('u2','s2','teacher','read','2099-01-01',false);INSERT INTO learn_access_bindings(id,subject_id,asset_id,node_id,lesson_id,access_scope,audience,purpose,release_mode,condition_digest,release_nonce,site_state) VALUES('use-b','s2','pdf-b','node-b','lesson-b','course_role','teacher','download','course_role','cond-b','rel-b','published')",
+    "INSERT INTO learn_nodes(id,subject_id,hidden) VALUES('node-b','s2',false);INSERT INTO learn_lessons VALUES('lesson-b','s2');INSERT INTO learn_offerings VALUES('second-online','s2','self_paced_online');INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until) VALUES('second-u2','u2','s2','second-online','self_paced_online','2099-01-01');INSERT INTO learn_access_bindings(id,subject_id,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce,site_state) VALUES('use-b','s2','pdf-b','node-b','lesson-b','learner_delivery','second-online','self_paced_online','learner','download','self_paced_prerequisite','cond-b','rel-b','published')",
   );
 }
 it("F0503-CROSS shared immutable bytes require explicit scope and each subject approval; revoking A never grants/withdraws B or permits a foreign binding", async () => {
@@ -211,26 +180,26 @@ it("F0503-CROSS shared immutable bytes require explicit scope and each subject a
   await share();
   expect(await resource()).toMatchObject({ sha256: sha });
   await expect(
-    downloads.resource(person("u2"), "teacher", "pdf-b", "use-b", {}),
+    downloads.resource(person("u2"), "pdf-b", "use-b", secondContext),
   ).rejects.toThrow();
   const b = await prepare("use-b", "s2");
   await approve(b, "s2");
   expect(b.approvalNonce).not.toBe(a.approvalNonce);
   await service.action(person("manager"), "s1", decision(a, "revoke"));
   expect(
-    await downloads.resource(person("u2"), "teacher", "pdf-b", "use-b", {}),
+    await downloads.resource(person("u2"), "pdf-b", "use-b", secondContext),
   ).toMatchObject({ objectKey: key, sha256: sha });
   await expect(
-    downloads.resource(person("u2"), "teacher", "pdf-a", "use-b", {}),
+    downloads.resource(person("u2"), "pdf-a", "use-b", secondContext),
   ).rejects.toThrow();
   await expect(
-    downloads.resource(person(), "learner", "pdf-b", "use-b", cohort),
+    downloads.resource(person(), "pdf-b", "use-b", self),
   ).rejects.toThrow();
   await expect(
     service.action(person("manager"), "s2", decision(a)),
   ).rejects.toThrow();
 });
-it("F0503-CLASS teacher source classification survives cross-subject alias/rename/MIME relabel and cannot be approved or ZIPped for learner", async () => {
+it("F0503-CLASS teacher source classification survives cross-subject alias/rename/MIME relabel and cannot be approved for learner", async () => {
   await f.pg.exec(
     "UPDATE learn_assets SET classification='teacher' WHERE id='pdf-a'",
   );
@@ -270,37 +239,18 @@ it("F0503-CLASS teacher source classification survives cross-subject alias/renam
     )?.canReview,
   ).toBe(false);
   await expect(prepare()).rejects.toThrow();
-  await expect(
-    downloads.enqueue(person(), "learner", {
-      requestId: randomUUID(),
-      inputs: [{ assetId: "pdf-a", bindingId: "use-a" }],
-      context: cohort,
-    }),
-  ).rejects.toThrow();
 });
-it("F0503-SHARED hiding/removing one path preserves another authorized reference and bytes; the last hidden path stops originals and old ZIP", async () => {
+it("F0503-SHARED hiding/removing one path preserves another authorized reference and bytes; the last hidden path stops originals", async () => {
   await f.pg.exec(
     "INSERT INTO learn_nodes(id,subject_id,hidden) VALUES('node-two','s1',false);INSERT INTO learn_access_bindings SELECT 'use-two',subject_id,site_state,content_id,asset_id,'node-two',lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,personal_condition,condition_digest,release_nonce,stage_key FROM learn_access_bindings WHERE id='use-a'",
   );
   await approve(await prepare());
   await approve(await prepare("use-two"));
-  const j = await downloads.enqueue(person(), "learner", {
-    requestId: randomUUID(),
-    inputs: [{ assetId: "pdf-a", bindingId: "use-a" }],
-    context: cohort,
-  });
-  await createPackageWorker(
-    async () => f.db,
-    async () => objects,
-  ).tick("w");
   await f.pg.exec("UPDATE learn_nodes SET hidden=true WHERE id='node'");
   await expect(resource()).rejects.toThrow();
   expect(
-    await downloads.resource(person(), "learner", "pdf-a", "use-two", cohort),
+    await downloads.resource(person(), "pdf-a", "use-two", self),
   ).toMatchObject({ sha256: sha });
-  await expect(
-    downloads.packageResource(person(), "learner", j.id),
-  ).rejects.toThrow();
   expect(
     (
       await f.pg.query<{ state: string }>(
@@ -311,7 +261,7 @@ it("F0503-SHARED hiding/removing one path preserves another authorized reference
   ).toBe("ready");
   await f.pg.exec("UPDATE learn_nodes SET hidden=true WHERE id='node-two'");
   await expect(
-    downloads.resource(person(), "learner", "pdf-a", "use-two", cohort),
+    downloads.resource(person(), "pdf-a", "use-two", self),
   ).rejects.toThrow();
 });
 it("F0503-GC cross-subject references/drafts/hidden bindings retain bytes, last explicit retirement permits actual local delete; frozen objects reject new references", async () => {
@@ -398,42 +348,6 @@ it("F0503-GC failed delete remains frozen and resumes the same ticket; guessed/u
   expect(await c.collect("learn/unknown")).toEqual({ state: "retained" });
   expect(remove).toHaveBeenCalledTimes(2);
 });
-it("F0503-ORPHAN reserved failed/canceled package output is quarantined and live leases protect it; old completion cannot reattach collected bytes", async () => {
-  await approve(await prepare());
-  const j = await downloads.enqueue(person(), "learner", {
-    requestId: randomUUID(),
-    inputs: [{ assetId: "pdf-a", bindingId: "use-a" }],
-    context: cohort,
-  });
-  const w = createPackageWorker(
-      async () => f.db,
-      async () => objects,
-    ),
-    lease = (await w.claim("w"))!;
-  const reserved = (
-    await f.pg.query<{ key: string }>(
-      "SELECT learn_reserve_package_output($1,$2,$3) key",
-      [lease.id, lease.worker, lease.generation],
-    )
-  ).rows[0].key;
-  await objects.putObject(
-    reserved,
-    Readable.from([Buffer.from("private unregistered partial")]),
-    { contentType: "application/zip", maxBytes: 1024 },
-  );
-  const remove = vi.fn(async (k) => objects.deleteObject!(k)),
-    c = createObjectCollector(async () => f.db, remove);
-  expect(await c.collect(reserved)).toEqual({ state: "retained" });
-  await f.pg.exec(
-    "UPDATE learn_package_output_attempts SET not_before=statement_timestamp()-interval '1 second'",
-  );
-  expect(await c.collect(reserved)).toEqual({ state: "retained" });
-  await downloads.cancel(person(), "learner", j.id);
-  expect(await c.collect(reserved)).toEqual({ state: "deleted" });
-  await expect(objects.headObject(reserved)).rejects.toThrow();
-  await expect(w.complete(lease, reserved, sha, 100)).rejects.toThrow();
-  expect(remove).toHaveBeenCalledOnce();
-});
 it("F0503-PREVIEW separate leased parent fetches the bounded source and records actual PNG; Web real only queues and stale generations cannot register", async () => {
   const queued = createFileReviewService(async () => f.db, "real");
   const r = await prepare("use-a", "s1", queued);
@@ -506,7 +420,7 @@ it("F0503-PREVIEW separate leased parent fetches the bounded source and records 
   ).rejects.toThrow();
   expect((await worker.input(fresh)).reviewId).toBe(next.reviewId);
 });
-it("F0503-FAIL actual failed conversion never registers pages or permits an original/ZIP fallback", async () => {
+it("F0503-FAIL actual failed conversion never registers pages or permits an original fallback", async () => {
   const queued = createFileReviewService(async () => f.db, "real");
   await prepare("use-a", "s1", queued);
   const reportFailure = vi.fn(() => {

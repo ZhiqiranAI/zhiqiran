@@ -42,20 +42,6 @@
     "sha256": "6caed59f7ab65005de3d292b92ca5fcec7163bf84cbf13f09d48186ff0ce350a"
   },
   {
-    "task": "L2-F08-01",
-    "package": "L2-F08",
-    "application": "learn",
-    "file": "docs/execution/learn/L2-F08-01/attempt-01/receipt.json",
-    "sha256": "367759a1e9c7983d5c48f8fccf2c1fded647e5683335287bb32a2e6b6f03844c"
-  },
-  {
-    "task": "L2-F08-02",
-    "package": "L2-F08",
-    "application": "learn",
-    "file": "docs/execution/learn/L2-F08-02/attempt-01/receipt.json",
-    "sha256": "8e164294e0da08ee8f224564173b94dc8eabecbc59a729ec3b0c3e773bed8d39"
-  },
-  {
     "task": "L2-F09",
     "package": "L2-F09",
     "application": "tool",

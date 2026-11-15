@@ -3,7 +3,6 @@ import { PracticeSessionPanel } from "./practice-session-panel";
 import { ContinuationPanel } from "./continuation-panel";
 import { PrerequisitePanel } from "./prerequisite-panel";
 import { LessonStudy } from "./lesson-study";
-import { Presentation } from "./presentation";
 import { LearningWorkspace } from "./learning-workspace";
 import { positionKey, readLocator, writeLocator } from "./reading-state";
 import { DownloadPanel } from "./download-panel";
@@ -13,21 +12,18 @@ import type { LearnerCourseDTO } from "@zhiqiranxyz/core/courses";
 import { SafeMarkdown } from "./content/safe-markdown";
 export function CourseReader({
   data,
-  teacher = false,
   delivery,
   deviceScope,
   practiceSession,
   documentQaLinks = {},
 }: {
   data: LearnerCourseDTO;
-  teacher?: boolean;
   delivery?: DownloadPanelData;
   deviceScope?: string;
   practiceSession?: string;
   documentQaLinks?: Record<string, string>;
 }) {
-  const [missingLink, setMissingLink] = useState(false),
-    [slidesView, setSlidesView] = useState(false);
+  const [missingLink, setMissingLink] = useState(false);
   useEffect(() => {
     const allowed = [
       ...(data.subject.id === "adp-fde" ? ["certification-practice", "certification-mock"] : []),
@@ -72,67 +68,17 @@ export function CourseReader({
     check();
     window.addEventListener("hashchange", check);
     return () => window.removeEventListener("hashchange", check);
-  }, [data, deviceScope, slidesView]);
-  const slides =
-    data.experience?.slides ??
-    data.lessons.flatMap((l) =>
-      l.blocks
-        .filter((b) => b.kind === "text")
-        .map((b) => ({
-          id: b.id,
-          blockId: b.id,
-          lessonId: l.id,
-          title: b.title,
-          markdown: b.markdown,
-        })),
-    );
-  if (slidesView && !teacher)
-    return (
-      <Presentation
-        data={{
-          surface: "learner",
-          subjectId: data.subject.id,
-          subjectTitle: data.subject.title,
-          classId: "",
-          classTitle: data.subject.title,
-          sessionId: "",
-          sessionTitle: "当前获准页面",
-          currentDigest: data.currentDigest ?? "",
-          slides,
-          deviceScope: deviceScope ?? "volatile",
-        }}
-        onReturn={() => {
-          let id = "";
-          try {
-            id = decodeURIComponent(location.hash.slice(1));
-          } catch {}
-          const b = slides.find((s) => s.id === id);
-          if (b)
-            history.replaceState(
-              history.state,
-              "",
-              "#" + encodeURIComponent(b.blockId),
-            );
-          setSlidesView(false);
-        }}
-      />
-    );
+  }, [data, deviceScope]);
   const seen = new Set<string>();
   return (
     <main className="course-reader">
       <h1>{data.subject.title}</h1>
-      <p>
-        {teacher ? "教师当前内容 · 讲义连续阅读" : "学员当前内容"} ·
-        刷新后读取统一当前发布内容
-      </p>
+      <p>当前课程内容</p>
       {data.subject.contentStatus === "synthetic" && (
         <p>合成测试课程，不是正式教材。</p>
       )}
       {missingLink && (
         <p role="status">原链接已隐藏或移除，请从当前可见目录重新定位。</p>
-      )}
-      {!teacher && (
-        <button onClick={() => setSlidesView(true)}>查看本课演示</button>
       )}
       <nav aria-label="当前课程目录">
         <ul>
@@ -145,7 +91,7 @@ export function CourseReader({
           ))}
         </ul>
       </nav>
-      {!teacher && delivery?.context.kind === "self_paced" && (
+      {delivery && (
         <ContinuationPanel
           key={deviceScope}
           course={data}
@@ -153,7 +99,7 @@ export function CourseReader({
           recoveryScope={deviceScope}
         />
       )}
-      {!teacher && data.subject.id === "adp-fde" && delivery?.context.kind === "self_paced" && (
+      {data.subject.id === "adp-fde" && delivery && (
         <div key={delivery.context.enrollmentId}>
           <PracticeSessionPanel enrollmentId={delivery.context.enrollmentId} lessons={data.lessons}
             reportSessionId={practiceSession} />
@@ -215,12 +161,7 @@ export function CourseReader({
       {data.experience && (
         <LearningWorkspace data={data.experience} scope={deviceScope} />
       )}
-      {delivery && (
-        <DownloadPanel
-          data={delivery}
-          surface={teacher ? "teacher" : "learner"}
-        />
-      )}
+      {delivery && <DownloadPanel data={delivery} />}
       <p>页面只展示当前授权内容；无教材历史选择或回退入口。</p>
     </main>
   );

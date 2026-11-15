@@ -122,11 +122,9 @@ export async function loadQaSources(
       else if (source.kind === "asset")
         text = (await store.documentQa.download(run.owner_id, source.id)).text;
       else {
-        const live = await course(
-          run.owner_id,
-          decodeCourseSource(source.ref)!,
-          true,
-        );
+        const ref = decodeCourseSource(source.ref);
+        if (!ref || ref.classId !== undefined) return fail("QA_SOURCE_CHANGED");
+        const live = await course(run.owner_id, ref, true);
         if (live.sha256 !== source.sha256 || live.size !== source.size || live.generation !== source.generation)
           return fail("QA_SOURCE_CHANGED");
         text = live.text;

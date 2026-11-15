@@ -30,18 +30,21 @@ const certificationOperations = {
 };
 
 const firstBatchGoalAssertions = ["L20801-GOAL-FENCE", "L20801-HISTORICAL-GOAL"];
+const firstBatchScopeAssertions = ["L20801-SELF", "L20801-CLOSED", "L20801-ROLES",
+  "L20801-OLD-MOCK", ...firstBatchGoalAssertions];
 const firstBatchRegression = {
   files: ["tests/tool-evidence.test.ts", "tests/first-batch.test.ts", "tests/question-bank.test.ts",
-    "tests/classroom-flow.test.ts", "tests/first-retests.test.ts"],
-  assertions: ["L20802-JOURNEY", "L20802-RECOVERY", "L20801-CLOSED", "L20801-OLD-MOCK",
-    "F0403-TWO-CLASSES", "F0403-REPLAY", "L20603-LEASE", "L20603-REVOKE", "L20603-EVIDENCE",
-    "F0503-IDENTITY", "F0503-RESTORE", ...firstBatchGoalAssertions],
-  releaseScope: "L2-first-batch-cross-application-regression-controlled",
+    "tests/online-retirement.test.ts", "tests/ui/downloads.test.tsx", "tests/first-retests.test.ts",
+    "tests/operations.test.ts", "tests/recovery.test.ts"],
+  assertions: ["L20802-JOURNEY", "L20802-RECOVERY", ...firstBatchScopeAssertions,
+    "L20802-RETIRE", "L20802-ORIGINAL", "L20802-ONLINE-PUBLISH", "L20802-DOWNLOAD-UI",
+    "L20603-LEASE", "L20603-REVOKE", "L20603-EVIDENCE", "F0801-IDENTITY"],
+  releaseScope: "L2-online-first-batch-cross-application-regression-controlled",
   publicConsumer: true,
   timeoutMs: 600000,
 };
 const firstBatchClosure = { ...firstBatchRegression,
-  releaseScope: "L2-first-batch-frozen-candidate-controlled",
+  releaseScope: "L2-online-first-batch-frozen-candidate-controlled",
 };
 const adpCourseWorkflow = {
   files: ["tests/adp-fde-workflow.test.ts", "tests/adp-fde-course.test.ts",
@@ -78,7 +81,7 @@ export const suites = {
     "L2-F08-02": firstBatchRegression,
     "L2-F08-01": {
       files: ["tests/first-batch.test.ts", "tests/question-bank.test.ts"],
-      assertions: ["L20801-SELF", "L20801-CLOSED", "L20801-ROLES", "L20801-OLD-MOCK", ...firstBatchGoalAssertions],
+      assertions: firstBatchScopeAssertions,
       releaseScope: "L2-first-batch-scope-and-common-workflows-controlled",
       publicConsumer: true,
       timeoutMs: 600000,
@@ -1188,8 +1191,7 @@ export function requiredReceipts(stage, task) {
     if (task.endsWith("P02")) list.push(`${phase}-P01`);
   }
   if (stage === "RELEASE") list.push(`${phase}-G-P`);
-  if (phase !== "L1" && stage !== "F")
-    list.push(`L${Number(phase[1]) - 1}-RELEASE`);
+  if (phase === "L3" && stage !== "F") list.push("L2-RELEASE");
   return list;
 }
 export function validateAdmission(stage, task, receipt, context) {

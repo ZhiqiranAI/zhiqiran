@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import {
   classroomContext,
   classroomCommand,
-} from "../src/server/classroom.server";
+} from "./legacy-class-fixture";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import type { Course } from "@zhiqiranxyz/core/courses";

@@ -79,6 +79,7 @@ try {
     ).test(task ?? "")
   )
     throw new Error("UNKNOWN_TASK");
+  if (task?.startsWith("L1-")) throw Error("L1_RETIRED: use the original candidate to replay historical evidence");
   requireMode(stage, process.env);
   const sha = execFileSync("git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
@@ -709,31 +710,10 @@ try {
       const committedScope = execFileSync("git", ["show", sha + ":zhiqiranxyz/docs/release/first-batch.md"]);
       receipt.releaseScopeDigest = digest(readFileSync(scope));
       if (receipt.releaseScopeDigest !== digest(committedScope)) throw Error("FIRST_BATCH_SCOPE_NOT_COMMITTED");
-      if (task === "L2-F08-01") {
-        const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-G-F/attempt-01/gate.json"));
-        const rejected = JSON.parse(bytes);
-        const sha256 = digest(bytes);
-        if (sha256 !== "d9b37e8f1999e67c253b1c6289feb99d42334e04ecb09825f2b27a828142ebf3" ||
-            rejected.id !== "L2-G-F" || rejected.result !== "FAIL" || rejected.admission !== "BLOCKED" ||
-            !rejected.openBlockingFindings.includes("L2-GF-001") ||
-            spawnSync("git", ["merge-base", "--is-ancestor", rejected.sha, sha]).status !== 0)
-          throw Error("FIRST_BATCH_REJECTED_CANDIDATE_NOT_BOUND");
-        receipt.repair = { finding: "L2-GF-001", rejectedCandidate: rejected.sha, gateSha256: sha256 };
-        receipt.nextTask = "L2-F08-03";
-      } else if (isFirstBatchClosure) {
-        closurePredecessors = firstBatchPredecessors(sha, receipt.releaseScopeDigest);
+      if (isFirstBatchClosure) {
+        closurePredecessors = firstBatchPredecessors(sha);
         receipt.predecessors = closurePredecessors.map(({ row, sha }) => ({ ...row, sha }));
-        receipt.repair = firstBatchRepair(sha, receipt.releaseScopeDigest);
-      } else if (isFirstBatchEndToEnd) {
-        const bytes = readFileSync(path.resolve(app, "../../docs/execution/learn/L2-F08-01/attempt-01/receipt.json"));
-        const prior = JSON.parse(bytes);
-        const sha256 = digest(bytes);
-        if (sha256 !== "367759a1e9c7983d5c48f8fccf2c1fded647e5683335287bb32a2e6b6f03844c" ||
-            prior.task !== "L2-F08-01" || prior.result !== "PASS_F_CONTROLLED" || !prior.sourceBound ||
-            prior.releaseScopeDigest !== receipt.releaseScopeDigest || prior.packageComplete !== false ||
-            spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha]).status !== 0)
-          throw Error("FIRST_BATCH_PREDECESSOR_NOT_ACCEPTED");
-        receipt.predecessor = { task: prior.task, sha: prior.sha, sha256 };
+        receipt.repair = firstBatchRepair(sha);
       }
     }
     if (isRemediation) {

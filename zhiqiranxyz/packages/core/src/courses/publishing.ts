@@ -5,7 +5,7 @@ const note = z.string().trim().min(1).max(2000);
 export const publishPlanSchema = z
   .strictObject({
     target: z.enum(["trial", "formal"]),
-    releaseScope: z.literal("L1-offline-teaching"),
+    releaseScope: z.enum(["L2-self-paced-online", "L1-offline-teaching"]),
     offeringIds: z.array(id).min(1).max(50),
     trialUsers: z
       .array(

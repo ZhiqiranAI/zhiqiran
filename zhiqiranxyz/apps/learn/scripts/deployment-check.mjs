@@ -33,9 +33,9 @@ export function validateDeployment(root = app) {
     throw new Error("MISSING_FLOW_STEPS");
   if (
     flow.steps[1].command !==
-      "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L1-F08-02" ||
+      "LEARN_ADAPTER_MODE=fixture node scripts/verify.mjs F --task L2-F08" ||
     !flow.steps[2].command.includes("--admission") ||
-    !flow.steps[7].command.includes("--task L1-I01")
+    !flow.steps[7].command.includes("--task L2-I01")
   )
     throw new Error("MISSING_FLOW_ADMISSION");
   if (

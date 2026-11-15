@@ -8,14 +8,8 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  public.learn_enqueue_job(text,text,text,jsonb,integer,timestamptz), public.learn_cancel_job(text), public.learn_workspace_summary(), public.learn_course_management_index(), public.learn_import_course(jsonb,text,text), public.learn_read_course_draft(text), public.learn_read_current_course(text,jsonb), public.learn_read_course_block(text,jsonb), public.learn_current_course_snapshot(text,jsonb),
  public.learn_prepare_publish(text,text,text,jsonb,text,text), public.learn_review_publish(text,text,text,text,text,boolean,text),
  public.learn_publish_subject(text,text,text,text,text,bigint), public.learn_publication_context(text), public.learn_preview_publish_candidate(text,text,text)
-, public.learn_people_index(), public.learn_people_command(jsonb,text,text), public.learn_invitation(text,boolean), public.learn_my_classes()
-, public.learn_classroom_context(text), public.learn_classroom_command(text,jsonb,text), public.learn_session_materials(jsonb)
-, public.learn_record_offline_delivery(text,jsonb,text)
 , public.learn_file_review_index(text),public.learn_prepare_file_review(text,jsonb,text,text),public.learn_file_review_metadata(text,text),public.learn_read_file_review_page(text,text,integer),public.learn_decide_file_review(text,jsonb)
- ,public.learn_download_resource(text,text,jsonb),public.learn_download_index(text,jsonb),public.learn_enqueue_package(text,text,jsonb,jsonb,integer,timestamptz),public.learn_package_status(text),public.learn_cancel_package(text),public.learn_package_download(text)
-,public.learn_projection_scope(text,text)
-,public.learn_record_checkpoint(text,jsonb,text)
-,public.learn_import_course_sources(jsonb,text,text,jsonb,text,text)
+ ,public.learn_download_resource(text,text,jsonb),public.learn_download_index(text,jsonb)
 ,public.learn_assert_actor(),public.learn_record_failure(text,text,text,integer),public.learn_account_data(boolean),public.learn_first_batch_metrics(),public.learn_personal_resource(text),public.learn_privacy_command(jsonb),public.learn_support_command(jsonb,text),public.learn_operations_index()
 ,public.learn_self_claim(text,bigint,text),public.learn_self_index(boolean),public.learn_self_command(jsonb,text)
 ,public.learn_study_prepare(text,text,jsonb),public.learn_study_admin(text),public.learn_study_apply(text,jsonb,text),public.learn_study_read(text,text,jsonb),public.learn_study_task_access(text,text,jsonb,text)
@@ -43,7 +37,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  ,public.learn_tool_evidence(text),public.learn_confirm_tool_evidence(text,bigint,text,jsonb)
  TO learn_web_runtime;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
- public.learn_mock_sweep(),public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint) ,public.learn_claim_package(text,integer),public.learn_package_input(text,text,bigint),public.learn_complete_package(text,text,bigint,text,text,bigint),public.learn_fail_package(text,text,bigint),public.learn_reserve_package_output(text,text,bigint),public.learn_review_escalate(),public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid) TO learn_worker_runtime;
+ public.learn_mock_sweep(),public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint),public.learn_review_escalate(),public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid) TO learn_worker_runtime;
 -- Separate trusted preview publisher: no approval/table privilege. Never injected into converter.
 DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_preview_runtime') THEN
  GRANT USAGE ON SCHEMA public TO learn_preview_runtime;

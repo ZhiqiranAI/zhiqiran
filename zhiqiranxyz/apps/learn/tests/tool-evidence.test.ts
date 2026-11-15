@@ -1179,7 +1179,7 @@ async function createCourseAttempt(user: string, enrollmentId: string, taskId: s
   }))).attemptId as string;
 }
 
-it("L20802-JOURNEY exercises the first batch with two learners, two classes, two modes and both tool ledgers", async () => {
+it("L20802-JOURNEY exercises the first batch with two online learners and both tool ledgers", async () => {
   await learnDb.pg.exec(`
     INSERT INTO learn_offerings VALUES('study.offline','study','offline_cohort');
     INSERT INTO learn_classes(id,subject_id,offering_id,access_until) VALUES
@@ -1214,31 +1214,15 @@ it("L20802-JOURNEY exercises the first batch with two learners, two classes, two
   });
   await enableFirstBatch();
 
-  const classPath = (id: string, user: string) =>
-    "/api/learner/classes/batch-" + id + "/sessions/batch-session-" + id + "?enrollmentId=batch-" + user;
+  await learnDb.pg.exec(await readFile(new URL("../db/initialization/048-retire-offline-teaching.sql", import.meta.url), "utf8"));
   for (const [user, other, cls] of [["u1","u2","a"], ["u2","u1","b"]]) {
-    const clsPath = "/api/teacher/classes/batch-" + cls + "/classroom";
-    const state = await value(await request("learn", clsPath, "teacher"));
-    expect((await request("learn", classPath(cls,user), user)).status).toBe(403);
-    await value(await request("learn", clsPath, "teacher", {
-      requestId: randomUUID(), expectedRevision: state.revision, expectedPolicy: state.policyFingerprint,
-      action: "open_initial", sessionId: "batch-session-" + cls,
-    }));
-    expect((await value(await request("learn", classPath(cls,user), user))).materials)
-      .toEqual(expect.arrayContaining([expect.objectContaining({ bindingId: "batch.offline.read" })]));
-    expect((await request("learn", classPath(cls,user), other)).status).toBe(403);
+    expect((await request("learn", "/api/teacher/classes/batch-" + cls + "/classroom", "teacher")).status).toBe(404);
+    expect((await request("learn", "/api/learner/classes/batch-" + cls + "/sessions/batch-session-" + cls, user)).status).toBe(404);
     const self = encodeURIComponent(JSON.stringify({ kind: "self_paced", enrollmentId: "study-" + user }));
     const prereq = "/api/learner/courses/study/prerequisites?context=" + self;
     expect((await value(await request("learn", prereq, user))).tasks)
       .toEqual(expect.arrayContaining([expect.objectContaining({ id: "study.submit", satisfied: false })]));
     expect((await request("learn", prereq, other)).status).toBe(403);
-    const offline = await createCourseAttempt(user, "batch-" + user, "batch-session-" + cls);
-    await submitOnHttp(offline, user, "本班线下原始证据 " + cls);
-    expect(await value(await request("learn", attemptPath(offline), user))).toMatchObject({
-      mode: "offline_cohort", state: "submitted", decision: "submitted",
-    });
-    expect((await value(await request("learn", prereq, user))).tasks)
-      .toEqual(expect.arrayContaining([expect.objectContaining({ id: "study.submit", satisfied: false })]));
   }
 
   const otherOnline = await createCourseAttempt("u2", "study-u2", "study.submit");

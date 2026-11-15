@@ -5,7 +5,7 @@ export type WorkspaceData = {
   user: { userId: string; displayName: string };
   csrfToken: string;
   entries: { title: string; state: string; href?: string }[];
-  summary?: { selfPaced: number; cohort: number; personalGoals: number };
+  summary?: { selfPaced: number; personalGoals: number };
 };
 export function Workspace({ data }: { data: WorkspaceData }) {
   const router = useRouter();
@@ -47,7 +47,7 @@ export function Workspace({ data }: { data: WorkspaceData }) {
         <section aria-label="我的学习概况">
           <h2>我的学习概况</h2>
           <p>
-            自学授权 {data.summary.selfPaced} · 班级授权 {data.summary.cohort} ·
+            自学授权 {data.summary.selfPaced} ·
             个人目标 {data.summary.personalGoals}
           </p>
         </section>

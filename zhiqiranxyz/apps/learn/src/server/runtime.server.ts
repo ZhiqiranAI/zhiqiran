@@ -24,28 +24,15 @@ import {
   operationsData,
   operationsCommand,
 } from "./operations.server";
-import { presentation } from "./presentation.server";
 import { createDownloads } from "./downloads.server";
 import {
   deliveryObjects,
   type DeliveryObjects,
 } from "./delivery-objects.server";
-import { createPackageWorker } from "./package-worker.server";
 import {
   createFileReviewService,
   type FileReviewDependencies,
 } from "./file-review.server";
-import {
-  classroomContext,
-  classroomCommand,
-  sessionMaterials,
-} from "./classroom.server";
-import {
-  peopleIndex,
-  peopleCommand,
-  invitation,
-  myClasses,
-} from "./people.server";
 import { editArrangement } from "./arrangement.server";
 import {
   publicationContext,
@@ -103,22 +90,6 @@ export function createRuntime(
   const prerequisites = createPrerequisites(database);
   const practiceSessions = createPracticeSessions(database);
   const questionBank = createQuestionBank(database);
-  const packageWorker = createPackageWorker(database, objects);
-  let fixtureWorkerRunning = false;
-  function wakeFixtureWorker() {
-    if (config.mode !== "fixture" || fixtureWorkerRunning) return;
-    fixtureWorkerRunning = true;
-    setTimeout(() => {
-      void (async () => {
-        try {
-          while (await packageWorker.tick("fixture-package-worker")) {}
-        } catch {
-        } finally {
-          fixtureWorkerRunning = false;
-        }
-      })();
-    }, 0);
-  }
   const headers = {
     "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff",
@@ -136,10 +107,10 @@ export function createRuntime(
       if (!(error instanceof DataError) || error.code !== "ACCESS_DENIED")
         throw error;
     }
-    let canManagePeople = false;
+    let canManageEnrollments = false;
     try {
-      await peopleIndex(db, principal);
-      canManagePeople = true;
+      await selfIndex(db, principal, true);
+      canManageEnrollments = true;
     } catch (error) {
       if (!(error instanceof DataError) || error.code !== "ACCESS_DENIED")
         throw error;
@@ -167,7 +138,7 @@ export function createRuntime(
     return {
       user: { userId: principal.userId, displayName: principal.displayName },
       csrfToken: csrfToken(principal.sessionId, config),
-      summary: await workspaceSummary(db, principal),
+      summary: await workspaceSummary(db, principal).then(({ selfPaced, personalGoals }) => ({ selfPaced, personalGoals })),
       entries: [
         ...(mentorCount
           ? [
@@ -212,30 +183,11 @@ export function createRuntime(
             ]
           : []),
         {
-          title: "我的班级",
-          state: "查看本人学习班级",
-          href: "/workspace/classes",
-        },
-        {
-          title: "授课班级",
-          state: "查看获授权授课班级",
-          href: "/workspace/teaching",
-        },
-        ...(canManagePeople
-          ? [
-              {
-                title: "班级与课程职责",
-                state: "管理邀请、成员和期限",
-                href: "/manage/classes",
-              },
-            ]
-          : []),
-        {
           title: "自学课程与个人权益",
           state: "登录领取或查看本人授权",
           href: "/workspace/courses",
         },
-        ...(canManagePeople
+        ...(canManageEnrollments
           ? [
               {
                 title: "自学权益管理",
@@ -244,7 +196,6 @@ export function createRuntime(
               },
             ]
           : []),
-        { title: "教师工作入口", state: "尚未开放" },
         canManage
           ? {
               title: "课程工作稿",
@@ -263,27 +214,6 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
-  async function people(request: Request) {
-    const principal = await adapter.session(request);
-    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    return {
-      ...(await peopleIndex(await database(), principal)),
-      csrfToken: csrfToken(principal.sessionId, config),
-    };
-  }
-  async function invitationPage(request: Request, token: string) {
-    const principal = await adapter.session(request);
-    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    return {
-      ...(await invitation(await database(), principal, token)),
-      csrfToken: csrfToken(principal.sessionId, config),
-    };
-  }
-  async function classes(request: Request, surface: "learner" | "teacher") {
-    const principal = await adapter.session(request);
-    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    return myClasses(await database(), principal, surface);
-  }
   async function fileReviewManagement(request: Request, subject: string) {
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
@@ -292,52 +222,20 @@ export function createRuntime(
       csrfToken: csrfToken(principal.sessionId, config),
     };
   }
-  async function classroom(request: Request, classId: string) {
-    const principal = await adapter.session(request);
-    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    return {
-      ...(await classroomContext(await database(), principal, classId)),
-      csrfToken: csrfToken(principal.sessionId, config),
-    };
-  }
-  async function materials(request: Request, input: unknown) {
-    const principal = await adapter.session(request);
-    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    const data = await sessionMaterials(await database(), principal, input);
-    const value = input as { enrollmentId: string };
-    return {
-      ...data,
-      delivery: {
-        items: data.materials
-          .filter((m) => m.kind === "object" && m.purpose === "download")
-          .map((m) => ({
-            assetId: m.targetId,
-            bindingId: m.bindingId,
-            title: m.title,
-          })),
-        context: {
-          kind: "cohort" as const,
-          enrollmentId: value.enrollmentId,
-          classId: data.classId,
-          teachingSessionId: data.sessionId,
-        },
-        csrfToken: csrfToken(principal.sessionId, config),
-      },
-    };
-  }
   async function course(
     request: Request,
-    surface: "learner" | "teacher",
     subjectId: string,
     context?: import("./access.server").LearningContext,
     nodeId?: string,
   ) {
     const principal = await adapter.session(request);
     if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    if (context && context.kind !== "self_paced")
+      throw new DataError("ACCESS_DENIED");
     const data = await currentCourse(
       await database(),
       principal,
-      surface,
+      "learner",
       subjectId,
       context,
       request.headers.get("If-Match") ?? undefined,
@@ -346,40 +244,13 @@ export function createRuntime(
       throw new DataError("COURSE_NOT_FOUND");
     return {
       ...data,
-      documentQaLinks: surface === "learner"
-        ? documentQa.links(subjectId, data.lessons.filter((l) => l.availability !== "blocked").flatMap((l) => l.blocks), context)
-        : {},
-      deviceScope: JSON.stringify([
-        principal.userId,
-        surface,
-        subjectId,
-        context ?? {},
-      ]),
-      delivery: {
-        items: await downloads.index(
-          principal,
-          surface,
-          subjectId,
-          context ?? {},
-        ),
-        context: (context ??
-          {}) as import("@zhiqiranxyz/core/courses/downloads").DownloadPanelData["context"],
-        csrfToken: csrfToken(principal.sessionId, config),
-      },
+      documentQaLinks: documentQa.links(subjectId, data.lessons.filter((l) => l.availability !== "blocked").flatMap((l) => l.blocks), context),
+      deviceScope: JSON.stringify([principal.userId, "learner", subjectId, context ?? {}]),
+      delivery: context?.kind === "self_paced" ? {
+        items: await downloads.index(principal, subjectId, context),
+        context,
+      } : undefined,
     };
-  }
-  async function presentationView(
-    request: Request,
-    surface: "presenter" | "projection",
-    classId: string,
-    sessionId: string,
-  ) {
-    const principal = await adapter.session(request);
-    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-    return presentation(await database(), principal, surface, {
-      classId,
-      sessionId,
-    });
   }
   async function account(request: Request) {
     const principal = await adapter.session(request);
@@ -1378,90 +1249,26 @@ export function createRuntime(
         );
         return downloads.respond(request, r);
       }
-      const presentationPath = path.match(
-        /^\/api\/(presenter|projection)\/classes\/([a-zA-Z0-9._-]+)\/sessions\/([a-zA-Z0-9._-]+)$/,
-      );
-      if (presentationPath && request.method === "GET") {
-        if (new URL(request.url).search)
-          throw new DataError("INVALID_PRESENTATION");
-        return json(
-          await presentationView(
-            request,
-            presentationPath[1] as "presenter" | "projection",
-            presentationPath[2],
-            presentationPath[3],
-          ),
-        );
-      }
       const filePath = path.match(
-        /^\/api\/(learner|teacher)\/assets\/([a-zA-Z0-9._-]+)\/download$/,
+        /^\/api\/learner\/assets\/([a-zA-Z0-9._-]+)\/download$/,
       );
-      const packagePath = path.match(
-        /^\/api\/(learner|teacher)\/packages(?:\/([a-zA-Z0-9._-]+)(?:\/(download))?)?$/,
-      );
-      if (filePath || packagePath) {
+      if (filePath) {
+        if (!["GET", "HEAD"].includes(request.method))
+          return json({ error: "METHOD_NOT_ALLOWED" }, 405);
         const principal = await adapter.session(request);
         if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-        const surface = (filePath?.[1] ?? packagePath![1]) as
-          | "learner"
-          | "teacher";
-        if (filePath && ["GET", "HEAD"].includes(request.method)) {
-          const u = new URL(request.url);
-          if (
-            [...u.searchParams.keys()].some(
-              (k) => !["bindingId", "context"].includes(k),
-            ) ||
-            u.searchParams.getAll("bindingId").length !== 1 ||
-            u.searchParams.getAll("context").length > 1
-          )
-            throw new DataError("INVALID_DOWNLOAD");
-          const resource = await downloads.resource(
-            principal,
-            surface,
-            filePath[2],
-            u.searchParams.get("bindingId")!,
-            JSON.parse(u.searchParams.get("context") ?? "{}"),
-          );
-          return await downloads.respond(request, resource);
+        const params = new URL(request.url).searchParams;
+        if ([...params.keys()].some((key) => !["bindingId", "context"].includes(key)) ||
+            params.getAll("bindingId").length !== 1 || params.getAll("context").length !== 1)
+          throw new DataError("INVALID_DOWNLOAD");
+        let context: unknown;
+        try {
+          context = JSON.parse(params.get("context")!);
+        } catch {
+          throw new DataError("INVALID_DOWNLOAD");
         }
-        if (packagePath) {
-          if (new URL(request.url).search)
-            throw new DataError("INVALID_PACKAGE");
-          const job = packagePath[2];
-          if (job && packagePath[3] && ["GET", "HEAD"].includes(request.method))
-            return await downloads.respond(
-              request,
-              await downloads.packageResource(principal, surface, job),
-            );
-          if (job && !packagePath[3] && request.method === "GET") {
-            const status = await downloads.status(principal, surface, job);
-            if (status.state === "queued") wakeFixtureWorker();
-            return json(status);
-          }
-          if (
-            (!job && request.method === "POST") ||
-            (job && !packagePath[3] && request.method === "DELETE")
-          ) {
-            checkWrite(
-              request,
-              request.headers.get("X-CSRF-Token") ?? "",
-              principal.sessionId,
-              config,
-            );
-            if (job)
-              return json(await downloads.cancel(principal, surface, job));
-            const raw = await request.text();
-            if (raw.length > 10000) throw new DataError("INVALID_PACKAGE");
-            const result = await downloads.enqueue(
-              principal,
-              surface,
-              JSON.parse(raw),
-            );
-            wakeFixtureWorker();
-            return json(result, 202);
-          }
-        }
-        return json({ error: "METHOD_NOT_ALLOWED" }, 405);
+        const resource = await downloads.resource(principal, filePath[1], params.get("bindingId")!, context);
+        return await downloads.respond(request, resource);
       }
       const reviewPage = path.match(
         /^\/api\/manage\/courses\/([a-zA-Z0-9._-]+)\/file-reviews\/([a-zA-Z0-9._-]+)\/pages\/([0-9]+)$/,
@@ -1504,84 +1311,6 @@ export function createRuntime(
           await fileReviews.action(principal, reviewPath[1], JSON.parse(raw)),
         );
       }
-      const classroomPath = path.match(
-        /^\/api\/teacher\/classes\/([a-zA-Z0-9._-]+)\/classroom$/,
-      );
-      if (classroomPath && request.method === "GET")
-        return json(await classroom(request, classroomPath[1]));
-      if (classroomPath && request.method === "POST") {
-        const principal = await adapter.session(request);
-        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-        checkWrite(
-          request,
-          request.headers.get("X-CSRF-Token") ?? "",
-          principal.sessionId,
-          config,
-        );
-        const raw = await request.text();
-        if (raw.length > 10000) throw new DataError("INVALID_CLASSROOM");
-        return json(
-          await classroomCommand(
-            await database(),
-            principal,
-            classroomPath[1],
-            JSON.parse(raw),
-          ),
-        );
-      }
-      const materialPath = path.match(
-        /^\/api\/learner\/classes\/([a-zA-Z0-9._-]+)\/sessions\/([a-zA-Z0-9._-]+)$/,
-      );
-      if (materialPath && request.method === "GET")
-        return json(
-          await materials(request, {
-            classId: materialPath[1],
-            sessionId: materialPath[2],
-            enrollmentId: new URL(request.url).searchParams.get("enrollmentId"),
-          }),
-        );
-      if (path === "/api/manage/classes" && request.method === "GET")
-        return json(await people(request));
-      if (path === "/api/manage/classes" && request.method === "POST") {
-        const principal = await adapter.session(request);
-        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-        checkWrite(
-          request,
-          request.headers.get("X-CSRF-Token") ?? "",
-          principal.sessionId,
-          config,
-        );
-        const db = await database();
-        await peopleIndex(db, principal);
-        const raw = await request.text();
-        if (raw.length > 10000) throw new DataError("INVALID_PEOPLE");
-        return json(await peopleCommand(db, principal, JSON.parse(raw)));
-      }
-      const invitePath = path.match(/^\/api\/invitations\/([a-f0-9]{64})$/);
-      if (invitePath && ["GET", "POST"].includes(request.method)) {
-        const principal = await adapter.session(request);
-        if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
-        if (request.method === "POST")
-          checkWrite(
-            request,
-            request.headers.get("X-CSRF-Token") ?? "",
-            principal.sessionId,
-            config,
-          );
-        return json({
-          ...(await invitation(
-            await database(),
-            principal,
-            invitePath[1],
-            request.method === "POST",
-          )),
-          csrfToken: csrfToken(principal.sessionId, config),
-        });
-      }
-      if (path === "/api/learner/classes" && request.method === "GET")
-        return json(await classes(request, "learner"));
-      if (path === "/api/teacher/classes" && request.method === "GET")
-        return json(await classes(request, "teacher"));
       if (path === "/api/manage/courses" && request.method === "GET")
         return json(await courseManagement(request));
       if (path === "/api/manage/courses" && request.method === "POST") {
@@ -1680,7 +1409,7 @@ export function createRuntime(
         return json(await publicationContext(db, principal, subjectId));
       }
       const coursePath = path.match(
-        /^\/api\/(manage|learner|teacher)\/courses\/([a-zA-Z0-9._-]+)$/,
+        /^\/api\/(manage|learner)\/courses\/([a-zA-Z0-9._-]+)$/,
       );
       if (coursePath && request.method === "GET") {
         const principal = await adapter.session(request);
@@ -1698,10 +1427,11 @@ export function createRuntime(
         const context = JSON.parse(
           new URL(request.url).searchParams.get("context") ?? "null",
         ) as LearningContext | undefined;
+        if (context && context.kind !== "self_paced") throw new DataError("ACCESS_DENIED");
         const data = await currentCourse(
           db,
           principal,
-          coursePath[1] as "learner" | "teacher",
+          "learner",
           coursePath[2],
           context ?? undefined,
           request.headers.get("If-Match") ?? undefined,
@@ -1899,14 +1629,8 @@ export function createRuntime(
     workspace,
     courseManagement,
     course,
-    people,
-    invitationPage,
-    classes,
-    classroom,
-    materials,
     authority,
     fileReviewManagement,
-    presentationView,
   };
 }
 // Explicit singleton for the local fixture authority, not a business store.

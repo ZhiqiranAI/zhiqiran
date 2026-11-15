@@ -1,5 +1,7 @@
 # @zhiqiranxyz/learn
 
+2026-11-15 范围调整见[平台 PRD](../../docs/ZhiqiranXYZ平台PRD.md)与[现行实施计划](../../docs/ZhiqiranXYZ学习应用开发实施计划.md#online-scope)。当前入口提供线上自学与获准独立原件下载。本地验证运行 `node scripts/run.mjs check`、`test`、`build` 和 `test:smoke`。以下命令和回执保留原执行范围，线下任务需从原候选复核。
+
 L1-F02整包交付TanStack Start / React / Nitro学习入口、公共持久层和阶段runner。SSR与同源工作台API读取本人有效授权/个人目标数量；L1-F03整包已补课程工作稿、审核发布、编排/共享引用、必需依赖与派生失效、当前师生SSR；F04-01已补班级/职责/邀请管理；F04-02已补课次和初始/手动环节发放；F04整包现已完成受控课堂流程/线下事实补记；实际文件/媒体和正式教材待F05—F08。
 
 在本目录执行：

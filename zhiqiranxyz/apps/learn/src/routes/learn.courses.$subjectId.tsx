@@ -18,7 +18,6 @@ const load = createServerFn({ method: "GET" })
       return {
         data: await runtime.course(
           getRequest(),
-          "learner",
           data.subjectId,
           data.context
             ? (JSON.parse(data.context) as LearningContext)
@@ -83,7 +82,6 @@ function ReaderRoute() {
         delivery={data.delivery}
         documentQaLinks={data.documentQaLinks}
         practiceSession={practiceSession}
-        teacher={false}
       />
     </CourseAccessBoundary>
   );

@@ -183,7 +183,9 @@ export async function prepareQa(
     sources: await Promise.all(
       (parsed.sources as InputSource[]).map(async (source) => {
         if (source.kind !== "course") return source;
-        const metadata = await resolveCourse(decodeCourseSource(source.ref)!);
+        const ref = decodeCourseSource(source.ref);
+        if (!ref || ref.classId !== undefined) return fail("COURSE_SOURCE_UNAVAILABLE", 403);
+        const metadata = await resolveCourse(ref);
         if (!validMetadata(metadata))
           return fail("COURSE_SOURCE_UNAVAILABLE", 403);
         return { ...source, size: metadata.size, sha256: metadata.sha256,

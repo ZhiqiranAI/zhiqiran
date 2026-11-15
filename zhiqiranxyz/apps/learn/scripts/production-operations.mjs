@@ -17,7 +17,7 @@ try {
   )
     throw Error("INVALID_OPERATIONS_COMMAND");
   const { createProductionOperations } =
-    await import("../.output/package-worker/operations-admin.mjs");
+    await import("../.output/learn-worker/operations-admin.mjs");
   service = await createProductionOperations();
   if (command === "inspect") {
     if (arg) throw Error("INVALID_OPERATIONS_ARGUMENT");

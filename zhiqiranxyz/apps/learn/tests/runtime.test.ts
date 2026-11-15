@@ -37,14 +37,12 @@ it("uses the same authenticated SQL summary for loader and API, isolating other 
   const { runtime, request } = setup();
   expect((await runtime.workspace(request)).summary).toEqual({
     selfPaced: 1,
-    cohort: 1,
     personalGoals: 1,
   });
   const response = await runtime.api(request);
   expect(response.status).toBe(200);
   expect((await response.json()).data.summary).toEqual({
     selfPaced: 1,
-    cohort: 1,
     personalGoals: 1,
   });
   expect(response.headers.get("cache-control")).toBe("private, no-store");
@@ -53,7 +51,6 @@ it("uses the same authenticated SQL summary for loader and API, isolating other 
   );
   expect((await runtime.workspace(request)).summary).toEqual({
     selfPaced: 0,
-    cohort: 0,
     personalGoals: 0,
   });
 });

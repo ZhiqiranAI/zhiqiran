@@ -220,7 +220,7 @@ export function OperationsPanel({
               课程管理职责 {ops.roles.coursePeople}；文件审核职责{" "}
               {ops.roles.fileReviewers}；恢复边界 {ops.recovery}
             </p>
-            <a href="/manage/classes">班级与课程职责</a> ·{" "}
+            <a href="/manage/enrollments">线上学习权益</a> ·{" "}
             <a href="/manage/courses">课程与独立审批入口</a>
             <p>运营职责本身不授予上述课程或教师权限。</p>
           </section>

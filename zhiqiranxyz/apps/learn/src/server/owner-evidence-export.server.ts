@@ -4,7 +4,7 @@ import type { Principal } from "./auth.server";
 import type { createAttempts } from "./attempts.server";
 import type { createLearnEvidence } from "./tool-evidence.server";
 import { DataError, type LearnDatabase } from "./platform/database.server";
-import { zipEntries } from "./package-worker.server";
+import { zipEntries } from "./zip.server";
 
 type File = { id: string; name: string; size: number; sha256: string };
 type Projection = {
