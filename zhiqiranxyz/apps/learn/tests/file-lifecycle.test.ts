@@ -439,11 +439,39 @@ it("F0503-PREVIEW separate leased parent fetches the bounded source and records 
   const r = await prepare("use-a", "s1", queued);
   expect(r.state).toBe("prepared");
   await expect(resource()).rejects.toThrow();
+  const headObject = vi.fn(async () => {
+    throw new Error("HEAD response did not include a byte length");
+  });
+  const timeoutSeen: string[] = [];
+  const database = createDatabase({
+    transaction: (work) =>
+      f.pg.transaction(async (tx) => {
+        await tx.exec("SET LOCAL statement_timeout = '60s'");
+        let registering = false;
+        const timeout = async () =>
+          (await tx.query<{ timeout: string }>(
+            "SELECT current_setting('statement_timeout') AS timeout",
+          )).rows[0].timeout;
+        const result = await work({
+          async query(text, params) {
+            if (text.includes("learn_finish_file_conversion")) {
+              registering = true;
+              timeoutSeen.push(await timeout());
+            }
+            return (tx as SqlConnection).query(text, params);
+          },
+        });
+        if (registering) timeoutSeen.push(await timeout());
+        return result;
+      }),
+  });
   const worker = createPreviewWorker(
-    async () => f.db,
-    async () => objects,
+    async () => database,
+    async () => ({ ...objects, headObject }),
   );
   expect(await worker.tick("convert")).toEqual({ state: "rendered" });
+  expect(headObject).not.toHaveBeenCalled();
+  expect(timeoutSeen).toEqual(["30s", "1min"]);
   const state = (await service.index(person("manager"), "s1")).reviews.find(
     (x) => x.id === r.reviewId,
   )!;
@@ -481,18 +509,101 @@ it("F0503-PREVIEW separate leased parent fetches the bounded source and records 
 it("F0503-FAIL actual failed conversion never registers pages or permits an original/ZIP fallback", async () => {
   const queued = createFileReviewService(async () => f.db, "real");
   await prepare("use-a", "s1", queued);
+  const reportFailure = vi.fn(() => {
+    throw new Error("synthetic log sink failure");
+  });
   const worker = createPreviewWorker(
     async () => f.db,
     async () => objects,
     async () => {
-      throw Error("blocked native parser");
+      throw Object.assign(new Error("synthetic private path and token"), {
+        code: "synthetic-private-code",
+        cause: "synthetic private renderer output",
+      });
     },
+    reportFailure,
   );
   expect(await worker.tick("failure")).toEqual({ state: "failed" });
+  expect(reportFailure).toHaveBeenCalledExactlyOnceWith({
+    stage: "convert",
+    code: "UNCLASSIFIED",
+    failureUpdate: "completed",
+  });
   expect((await service.index(person("manager"), "s1")).reviews[0].state).toBe(
     "failed",
   );
   await expect(resource()).rejects.toThrow();
+  expect(
+    (await f.pg.query("SELECT * FROM learn_file_review_pages")).rows,
+  ).toHaveLength(0);
+});
+it("F0503-PREVIEW-INTEGRITY rejects a same-length source with the wrong digest before conversion", async () => {
+  const queued = createFileReviewService(async () => f.db, "real");
+  await prepare("use-a", "s1", queued);
+  const convert = vi.fn(convertDocument);
+  const reportFailure = vi.fn();
+  const worker = createPreviewWorker(
+    async () => f.db,
+    async () => ({
+      async getObjectStream() {
+        return { stream: Readable.from([Buffer.alloc(pdf.length)]) };
+      },
+    }),
+    convert,
+    reportFailure,
+  );
+
+  expect(await worker.tick("integrity")).toEqual({ state: "failed" });
+  expect(convert).not.toHaveBeenCalled();
+  expect(reportFailure).toHaveBeenCalledExactlyOnceWith({
+    stage: "verify_source",
+    code: "REVIEW_SOURCE_UNAVAILABLE",
+    failureUpdate: "completed",
+  });
+  expect(
+    (await f.pg.query("SELECT * FROM learn_file_review_pages")).rows,
+  ).toHaveLength(0);
+});
+it("F0503-PREVIEW-REGISTER reports a database timeout without exposing the query or error message", async () => {
+  const queued = createFileReviewService(async () => f.db, "real");
+  await prepare("use-a", "s1", queued);
+  const database = createDatabase({
+    transaction: (work) =>
+      f.pg.transaction((tx) =>
+        work({
+          async query(text, params) {
+            if (text.includes("learn_finish_file_conversion")) {
+              throw Object.assign(
+                new Error("canceling statement due to statement timeout"),
+                {
+                  code: "57014",
+                  detail: "synthetic private document bytes",
+                },
+              );
+            }
+            return (tx as SqlConnection).query(text, params);
+          },
+        }),
+      ),
+  });
+  const reportFailure = vi.fn();
+  const worker = createPreviewWorker(
+    async () => database,
+    async () => objects,
+    async () => output,
+    reportFailure,
+  );
+
+  expect(await worker.tick("registration")).toEqual({ state: "failed" });
+  expect(reportFailure).toHaveBeenCalledExactlyOnceWith({
+    stage: "register_pages",
+    code: "DATABASE_UNAVAILABLE",
+    sqlState: "57014",
+    cancelReason: "statement_timeout",
+    statementTimeoutMs: 30_000,
+    statementElapsedMs: expect.any(Number),
+    failureUpdate: "completed",
+  });
   expect(
     (await f.pg.query("SELECT * FROM learn_file_review_pages")).rows,
   ).toHaveLength(0);

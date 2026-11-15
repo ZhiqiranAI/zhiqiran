@@ -8,6 +8,30 @@ export interface SqlConnection {
     params?: unknown[],
   ): Promise<{ rows: T[] }>;
 }
+
+export async function withStatementTimeout<T>(
+  connection: SqlConnection,
+  limitMs: number,
+  work: (timeoutMs: number) => Promise<T>,
+): Promise<T> {
+  const {
+    rows: [{ timeout }],
+  } = await connection.query<{ timeout: number }>(
+    "SELECT setting::integer AS timeout FROM pg_catalog.pg_settings WHERE name = 'statement_timeout'",
+  );
+  if (timeout > 0 && timeout <= limitMs) return work(timeout);
+  const set = (ms: number) =>
+    connection.query("SELECT set_config('statement_timeout',$1,true)", [
+      `${ms}ms`,
+    ]);
+  await set(limitMs);
+  // When the statement fails the transaction rolls back the local setting.
+  // On success, restore it before the caller's archive work.
+  const result = await work(limitMs);
+  await set(timeout);
+  return result;
+}
+
 export interface SecurityArchive {
   exclusive?<T>(work: () => Promise<T>): Promise<T>;
   stage(checkpoint: unknown): Promise<string | null>;
@@ -17,30 +41,141 @@ export interface TransactionDriver {
   securityArchive?: SecurityArchive;
   transaction<T>(work: (connection: SqlConnection) => Promise<T>): Promise<T>;
 }
+export type QueryCancelReason =
+  | "statement_timeout"
+  | "user_request"
+  | "unknown";
+
 export class DataError extends Error {
   constructor(
     readonly code: string,
     readonly retryable = false,
+    readonly sqlState?: string,
+    readonly cancelReason?: QueryCancelReason,
   ) {
     super(code);
   }
 }
 export function dataError(error: unknown): DataError {
   if (error instanceof DataError) return error;
-  const code = (error as { code?: string })?.code;
-  if (code === "42501") return new DataError("ACCESS_DENIED");
+  const { code, message } =
+    (error as { code?: string; message?: string } | null) ?? {};
+  if (code === "57014") {
+    const reason =
+      message === "canceling statement due to statement timeout"
+        ? "statement_timeout"
+        : message === "canceling statement due to user request"
+          ? "user_request"
+          : "unknown";
+    return new DataError("DATABASE_UNAVAILABLE", false, code, reason);
+  }
+  if (code === "42501") return new DataError("ACCESS_DENIED", false, code);
   if (
     code === "23505" ||
     code === "23503" ||
     code === "23514" ||
     code === "22023"
   )
-    return new DataError("DATA_CONFLICT");
-  return new DataError(
-    "DATABASE_UNAVAILABLE",
-    code === "40001" || code === "40P01",
-  );
+    return new DataError("DATA_CONFLICT", false, code);
+  const retryable = code === "40001" || code === "40P01";
+  const sqlState =
+    retryable || code === "25P03" || code === "22P02" ? code : undefined;
+  return new DataError("DATABASE_UNAVAILABLE", retryable, sqlState);
 }
+export type DatabasePhase =
+  | "archive_lock"
+  | "begin"
+  | "setup"
+  | "identity"
+  | "operation"
+  | "archive_snapshot"
+  | "archive_stage"
+  | "commit"
+  | "archive_finalize";
+
+export type DatabaseFailure = {
+  phase: DatabasePhase;
+  kind: "connection" | "transaction" | "sql" | "archive" | "unknown";
+  driverCode?: string;
+  sqlState?: string;
+  cancelReason?: QueryCancelReason;
+};
+const connectionCodes = new Set([
+  "CONNECT_TIMEOUT",
+  "CONNECTION_CLOSED",
+  "CONNECTION_DESTROYED",
+  "ECONNRESET",
+  "ECONNREFUSED",
+  "ECONNABORTED",
+  "ETIMEDOUT",
+  "EPIPE",
+  "EHOSTUNREACH",
+  "ENETUNREACH",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "ERR_TLS_CERT_ALTNAME_INVALID",
+  "CERT_HAS_EXPIRED",
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+]);
+const transactionState = /^(?:25|2D|40)/;
+const serverConnectionStates = new Set([
+  "57P01",
+  "57P02",
+  "57P03",
+  "57P04",
+  "57P05",
+]);
+const archivePhases = new Set<DatabasePhase>([
+  "archive_lock",
+  "archive_snapshot",
+  "archive_stage",
+  "archive_finalize",
+]);
+function databaseFailure(
+  error: unknown,
+  phase: DatabasePhase,
+): DatabaseFailure {
+  if (archivePhases.has(phase) && phase !== "archive_snapshot")
+    return { phase, kind: "archive" };
+  const { code, severity } =
+    (error as { code?: unknown; severity?: unknown } | null) ?? {};
+  if (typeof code === "string") {
+    if (connectionCodes.has(code))
+      return { phase, kind: "connection", driverCode: code };
+    // PostgreSQL errors carry a server severity. Driver and application codes
+    // can have the same shape as a SQLSTATE without coming from PostgreSQL.
+    if (
+      /^[0-9A-Z]{5}$/.test(code) &&
+      (severity === "ERROR" || severity === "FATAL" || severity === "PANIC")
+    ) {
+      if (transactionState.test(code) || code === "08007")
+        return { phase, kind: "transaction", sqlState: code };
+      if (code.startsWith("08") || serverConnectionStates.has(code))
+        return { phase, kind: "connection", sqlState: code };
+      return {
+        phase,
+        kind: "sql",
+        sqlState: code,
+        ...(code === "57014"
+          ? { cancelReason: dataError(error).cancelReason }
+          : {}),
+      };
+    }
+  }
+  const kind = archivePhases.has(phase)
+    ? "archive"
+    : phase === "commit"
+      ? "transaction"
+      : "unknown";
+  return { phase, kind };
+}
+
+type MarkPhase = (phase: DatabasePhase) => void;
+type ReportFailure = (failure: DatabaseFailure) => void;
+const ignorePhase: MarkPhase = () => {};
+
 export type Surface =
   | "learner"
   | "teacher"
@@ -55,9 +190,12 @@ export function createDatabase(
 ) {
   async function performTransaction<T>(
     work: (connection: SqlConnection) => Promise<T>,
+    mark: MarkPhase = ignorePhase,
   ): Promise<T> {
     let ticket: string | null = null;
+    mark("begin");
     const result = await driver.transaction(async (c) => {
+      mark("setup");
       await c.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ");
       await c.query("SELECT set_config('learn.runtime_mode',$1,true)", [mode]);
       const before =
@@ -70,6 +208,7 @@ export function createDatabase(
           : null;
       const value = await work(c);
       if (before !== null) {
+        mark("archive_snapshot");
         const after = (
           await c.query<{ v: number }>(
             "SELECT public.learn_security_archive_version() v",
@@ -83,26 +222,33 @@ export function createDatabase(
               "SELECT public.learn_security_archive_state() data",
             )
           ).rows[0].data;
+          mark("archive_stage");
           ticket = await driver.securityArchive.stage(state);
         }
       }
+      mark("commit");
       return value;
     });
     // A crash/unknown commit leaves a durable pending intent. No automatic retry,
     // reset or deletion of that intent; recovery/latest checks remain closed.
-    if (driver.securityArchive) await driver.securityArchive.committed(ticket);
+    if (driver.securityArchive) {
+      mark("archive_finalize");
+      await driver.securityArchive.committed(ticket);
+    }
     return result;
   }
   let archiveQueue: Promise<unknown> = Promise.resolve();
   function durableTransaction<T>(
     work: (connection: SqlConnection) => Promise<T>,
+    mark: MarkPhase = ignorePhase,
   ): Promise<T> {
-    if (!driver.securityArchive) return performTransaction(work);
-    const result = archiveQueue.then(() =>
-      driver.securityArchive?.exclusive
-        ? driver.securityArchive.exclusive(() => performTransaction(work))
-        : performTransaction(work),
-    );
+    if (!driver.securityArchive) return performTransaction(work, mark);
+    const result = archiveQueue.then(() => {
+      mark("archive_lock");
+      return driver.securityArchive?.exclusive
+        ? driver.securityArchive.exclusive(() => performTransaction(work, mark))
+        : performTransaction(work, mark);
+    });
     archiveQueue = result.then(
       () => undefined,
       () => undefined,
@@ -125,6 +271,7 @@ export function createDatabase(
       principal: Principal,
       surface: Surface,
       work: (connection: SqlConnection) => Promise<T>,
+      reportFailure?: ReportFailure,
     ): Promise<T> {
       if (
         !principal.userId ||
@@ -132,17 +279,35 @@ export function createDatabase(
         !Number.isFinite(Date.parse(principal.expiresAt))
       )
         throw new DataError("AUTH_REQUIRED");
+      let phase: DatabasePhase = "begin";
+      const mark: MarkPhase = reportFailure
+        ? (value) => {
+            phase = value;
+          }
+        : ignorePhase;
       try {
         return await durableTransaction(async (connection) => {
+          mark("identity");
           // Transaction-local only: no identity can survive release to the pool.
           await connection.query(
             "SELECT set_config($1,$2,true),set_config($3,$4,true)",
             ["learn.actor_id", principal.userId, "learn.surface", surface],
           );
           await connection.query("SELECT public.learn_assert_actor()");
+          mark("operation");
           return work(connection);
-        });
+        }, mark);
       } catch (error) {
+        if (
+          reportFailure &&
+          (!(error instanceof DataError) || archivePhases.has(phase))
+        ) {
+          try {
+            reportFailure(databaseFailure(error, phase));
+          } catch {
+            // A failed log sink must not replace the operation error.
+          }
+        }
         throw dataError(error);
       }
     },
@@ -150,7 +315,9 @@ export function createDatabase(
 }
 export type LearnDatabase = ReturnType<typeof createDatabase>;
 
-export function platformSqlConnection(tx: PlatformPgTransaction): SqlConnection {
+export function platformSqlConnection(
+  tx: PlatformPgTransaction,
+): SqlConnection {
   return {
     async query<T extends Row>(text: string, params: unknown[] = []) {
       const jsonTextParameters = new Set(
@@ -166,7 +333,9 @@ export function platformSqlConnection(tx: PlatformPgTransaction): SqlConnection 
           ? tx.typed(value, 25)
           : value,
       );
-      return { rows: Array.from(await tx.unsafe(text, bound as never[])) as T[] };
+      return {
+        rows: Array.from(await tx.unsafe(text, bound as never[])) as T[],
+      };
     },
   };
 }
