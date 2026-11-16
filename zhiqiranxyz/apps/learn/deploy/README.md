@@ -20,7 +20,7 @@ F02-03建立learn Web的本地运行和验证基础，未构建镜像、未创�
 
 package.json提供verify:f/i/p、release:check、check:deployment、start:production及test:e2e/bundle/db:local入口。内容/作业执行、真实db/storage、tools/coach及PRD业务脚本仍随相应功能任务登记，不使用空命令或静默跳过冒充已实现。
 
-F同时收集src与tests，I/P目录及命名后缀明确排除。收集测试实际放置会在加载时失败的I/P模块，执行Vitest list确认它们没有加载，并确认src与tests用例被发现。runner核验JSON中的总数、成功数、required files及全部F源测试，空/失败/skip/todo/遗漏均失败。I只允许tests/integration，P只允许tests/performance，阶段文件必须在scripts/stage-policy.mjs登记；目前空注册表示未实现，不能通过。未来套件可显式设置timeoutMs，不从默认test调用性能。
+F 同时收集 src 与 tests，排除 I/P。I 仅收集 tests/integration，P 仅收集 tests/performance。L2-I01 整包及三个子任务已登记。runner 核验实际 JSON 的通过数、必需测试文件和具名断言，拒绝空、失败、跳过、遗漏及重复断言。 [I01 准入和执行说明](../../../docs/admission/l2-i01/README.md)
 
 每次执行在`.artifacts/verify/<task>/<attempt>/`记录代码SHA/dirty、模式、Node、锁/源/集合摘要、断言ID、命令/退出码、测试JSON和日志，失败保留FAIL。sourceDigest覆盖src/tests/scripts/db/deploy的实际文件，排除Markdown和生成路由排序；文档和构建产物另在执行回执记录指纹。F结果是PASS_F_CONTROLLED，gateResult仍NOT_RUN，不自动推进实施计划或签发Gate。
 
@@ -28,7 +28,7 @@ F同时收集src与tests，I/P目录及命名后缀明确排除。收集测试�
 
 I/P/RELEASE的本地准入文件version=1，包含task、stage、candidateSha、environmentDigest、configDigest、releaseScope、imageDigest及receipts。每个前置回执项记录result、sha、evidence相对文件路径、evidenceDigest（文件SHA-256）；CLI实际读取该JSON证据，核验id/result/sha及摘要。Gate必须PASS，工作包须DONE；不接受仅内嵌PASS字符串、缺文件或陈旧候选。
 
-GF冻结源码，不要求F拥有真实环境/镜像。I01的validate-only可用于镜像构建前检查；实际I必须有sha256镜像digest。I02的I01、P的GI/P01及RELEASE的GP须与当前候选/环境/镜像/配置一致；L2/L3还核对前期RELEASE的真实SHA已被当前候选包含。准入JSON只承载已审阅证据，创建文件本身不构成用户授权或阶段批准。当前所有Gate均NOT_RUN，没有可用于真实执行的准入文件。
+G-F 冻结源码。I01 的 validate-only 可在镜像构建前校验同 SHA Gate 和获批隔离目标，实际 I 还需镜像摘要及执行证据。I02 的 I01、P 的 G-I/P01 及 RELEASE 的 G-P 须与候选、环境、镜像和配置一致。L2 核对实际目标基线，L3 保留 L2-RELEASE 的祖先与证据核验。当前真实 I01 准入未批准。
 
 生产入口拒绝缺失模式、fixture、本地fixture目录/标记、NODE_OPTIONS、DIRECT_DATABASE_URL、非HTTPS Origin、不足的CSRF密钥和不完整RDS/TLS配置；Web使用独立运行角色。验证本身不读取CA内容、不连接数据库/SSO。数据库角色是否非owner/非超级用户、实际TLS/网络及SAE身份由I验证，不能仅凭用户名通过配置检查推断。
 

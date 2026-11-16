@@ -89,7 +89,7 @@ export function analyzeScope(
   const unavailableUnits = [
     ...new Set([
       ...affectedUnits.filter((u) => !registry.units[u].implemented),
-      ...(explicitTool ? ["tool-web", "tool-worker"] : []),
+      ...(phase === "L1" && explicitTool ? ["tool-web", "tool-worker"] : []),
     ]),
   ];
   return {

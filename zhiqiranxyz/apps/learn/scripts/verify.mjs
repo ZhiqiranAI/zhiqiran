@@ -12,12 +12,13 @@ import { randomUUID } from "node:crypto";
 import {
   selectSuite,
   requireMode,
-  validateAdmission,
   validateTestReport,
   digest,
 } from "./stage-policy.mjs";
 import { firstBatchInputs, firstBatchPredecessors, firstBatchRepair, freezeFirstBatch } from "./first-batch-freeze.mjs";
 import { validateProduction } from "./production-policy.mjs";
+import { readRealAdmission } from "./real-admission.mjs";
+import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
 import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
@@ -87,47 +88,15 @@ try {
   const dirty = !!execFileSync("git", ["status", "--porcelain"], {
     encoding: "utf8",
   }).trim();
+  const prebuild = options["--validate-only"] === true;
+  const i01 = stage === "I" && isL2I01(task);
+  let realAdmission, i01Inputs;
   if (stage !== "F") {
-    if (!options["--admission"]) throw new Error("MISSING_ADMISSION");
-    validateAdmission(
-      stage,
-      task,
-      JSON.parse(readFileSync(options["--admission"], "utf8")),
-      {
-        sha,
-        dirty,
-        prebuild: options["--validate-only"] === true,
-        checkEvidence: (id, gate) => {
-          try {
-            const file = path.resolve(
-              path.dirname(path.resolve(options["--admission"])),
-              gate.evidence,
-            );
-            const body = readFileSync(file);
-            const evidence = JSON.parse(body);
-            return (
-              gate.evidenceDigest === digest(body) &&
-              evidence.id === id &&
-              evidence.result === gate.result &&
-              evidence.sha === gate.sha
-            );
-          } catch {
-            return false;
-          }
-        },
-        isAncestor: (base, head) =>
-          typeof base === "string" &&
-          /^[a-f0-9]{40}$/.test(base) &&
-          spawnSync("git", ["merge-base", "--is-ancestor", base, head])
-            .status === 0,
-      },
-    );
-  } else if (
-    options["--admission"] ||
-    options["--validate-only"] ||
-    options["--phase"]
-  )
+    realAdmission = readRealAdmission(stage, task, options["--admission"], prebuild, { sha, dirty });
+    if (i01) i01Inputs = loadI01Inputs(realAdmission.receipt, realAdmission.root, prebuild);
+  } else if (options["--admission"] || prebuild || options["--phase"]) {
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
+  }
   const suite = selectSuite(stage, task);
   const closureInputs = isFirstBatchClosure ? firstBatchInputs(sha) : undefined;
   let closurePredecessors;
@@ -560,7 +529,8 @@ try {
       );
       process.exit(0);
     }
-    validateProduction(process.env);
+    if (i01) validateI01Runtime(i01Inputs.target, process.env);
+    else validateProduction(process.env);
   }
   output = path.join(
     app,
@@ -1373,13 +1343,19 @@ try {
       // No placeholder suite can succeed, no F tests can substitute for I/P.
       run("test", "scripts/real-tests.mjs", [
         stage,
-        ...suite.files,
-        "--outputFile=" + path.join(output, "vitest.json"),
+        task,
+        options["--admission"],
+        path.join(output, "vitest.json"),
       ]);
       receipt.testCount = validateTestReport(
         JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
         suite.files,
+        suite.assertions,
       );
+      if (i01) {
+        const { environmentDigest, configDigest, imageDigest } = realAdmission.receipt;
+        Object.assign(receipt, { environmentDigest, configDigest, imageDigest, delivery: i01Inputs.delivery });
+      }
       receipt.result = "PASS_" + stage;
     }
     if (task === "L1-F08") receipt.candidateFile = "l1-candidate.json";

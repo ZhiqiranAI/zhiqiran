@@ -128,8 +128,9 @@ it("F1001-NODE tool build and runtime pin 24.22.1 while learn and shared package
     ">=22.12.0",
   );
   expect(
-    read("deploy/Dockerfile").match(/FROM node:24\.22\.1-alpine/g),
+    read("deploy/Dockerfile").match(/^FROM \$\{TOOL_NODE_BASE\}/gm),
   ).toHaveLength(2);
+  expect(read("deploy/Dockerfile")).toContain('process.versions.node !== "24.22.1"');
   const baseline = JSON.parse(
     read(path.join(vendor, "compatibility-baseline.json")),
   );

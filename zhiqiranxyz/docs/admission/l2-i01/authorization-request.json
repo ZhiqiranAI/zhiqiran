@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "task": "L2-I01",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "baseSha": "26ce8d4223895f50e14c7656ee5721ef60d710e9",
+  "candidateSha": null,
+  "isolatedEnvironment": null,
+  "operator": null,
+  "approver": null,
+  "window": null,
+  "scopes": [
+    {"id":"target-probe","status":"NOT_GRANTED","scope":"隔离 Learn、Tool、SSO、www HTTPS，限定账号、课程和原件用途，允许 HEAD/GET/Range 和拒绝验证"},
+    {"id":"test-session-logout","status":"NOT_GRANTED","scope":"两个专用测试用户和会话签发。仅注销指定测试会话，复核跨应用注销和错 Origin 拒绝"},
+    {"id":"readonly-sql","status":"NOT_GRANTED","scope":"隔离 Learn/Tool RDS 的数据基线、角色 ACL、TLS 和已安装 SQL 只读检查"},
+    {"id":"explicit-sql","status":"NOT_GRANTED","scope":"独立管理身份在批准窗口执行清单中的 048/049 或空库 001–049、当前权限及适用 Tool/账本 SQL"},
+    {"id":"private-storage-and-identity","status":"NOT_GRANTED","scope":"指定 OSS Bucket/前缀、私有样本、RAM/STS 角色与批准操作。单列写入、回收和删除，保留对象与旧记录的处置待定"},
+    {"id":"build-register-deploy","status":"NOT_GRANTED","scope":"同候选锁定基础镜像、Flow/ACR、六单元隔离目标与 www 站点适配。仅按获准步骤构建、登记并部署"},
+    {"id":"worker-health","status":"NOT_GRANTED","scope":"逐目标验证 Learn 预览/回收、隔离转换、Tool Worker 的租约、幂等、停切和授权。供应商调用交 I02 另行批准"},
+    {"id":"backup-and-rollback","status":"NOT_GRANTED","scope":"独立归档和隔离恢复目标、备份引用、允许的镜像回退及探测。恢复后核对 049 与当前权限，再开放流量"}
+  ],
+  "realIntegration": "NOT_RUN"
+}

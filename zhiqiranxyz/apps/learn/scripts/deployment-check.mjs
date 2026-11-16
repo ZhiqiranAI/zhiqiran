@@ -108,6 +108,23 @@ export function validateDeployment(root = app) {
       ])
   )
     throw new Error("INCOMPLETE_UNIT_REGISTRY");
+  const tool = JSON.parse(get("../tool/deploy/units.json"));
+  for (const name of ["tool-web", "tool-worker"]) {
+    const fleet = unitConfig.units[name];
+    const unit = tool.units.find((item) => item.id === name);
+    const command = flow.steps[3].toolCommands?.[name];
+    if (
+      tool.deploymentEnabled !== false || fleet.implemented !== true ||
+      fleet.buildContext !== "zhiqiranxyz" || fleet.buildTarget !== name ||
+      fleet.dockerfile !== "apps/tool/deploy/Dockerfile" ||
+      unit?.buildTarget !== name || unit.automaticDDL !== false ||
+      unit.productionCommand !== "node " + fleet.entrypoints[0] ||
+      !existsSync(path.join(root, "../tool", fleet.entrypoints[0])) ||
+      !command?.includes("--target " + name + " -f zhiqiranxyz/" + fleet.dockerfile) ||
+      !command?.includes("TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest>") ||
+      !command?.endsWith(" zhiqiranxyz")
+    ) throw new Error("INVALID_TOOL_UNIT:" + name);
+  }
   for (const file of [
     "scripts/production.mjs",
     "scripts/production-policy.mjs",

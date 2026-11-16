@@ -30,15 +30,19 @@
       "health": ["public-SSR", "course-discovery"]
     },
     "tool-web": {
-      "implemented": false,
-      "dockerfile": null,
-      "entrypoints": [],
+      "implemented": true,
+      "buildContext": "zhiqiranxyz",
+      "dockerfile": "apps/tool/deploy/Dockerfile",
+      "buildTarget": "tool-web",
+      "entrypoints": ["scripts/production.mjs"],
       "health": ["SSR", "delegation", "result-retrieval"]
     },
     "tool-worker": {
-      "implemented": false,
-      "dockerfile": null,
-      "entrypoints": [],
+      "implemented": true,
+      "buildContext": "zhiqiranxyz",
+      "dockerfile": "apps/tool/deploy/Dockerfile",
+      "buildTarget": "tool-worker",
+      "entrypoints": ["scripts/production-worker.mjs"],
       "health": ["tool-execution", "lease", "idempotency", "graceful-stop"]
     }
   },

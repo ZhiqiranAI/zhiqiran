@@ -1,7 +1,9 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
 > 版本 v3.0.0 · 2026-11-15（Asia/Shanghai）<br>
-> 2026-11-16 审查状态：候选 `ce623fc` 的 L2-G-F 为 `FAIL / BLOCKED`。先修复 048 的首批受众校验及退役权限回退，再冻结新候选。L2-I01 真实联调、P 和 RELEASE 为 `NOT_RUN`。 [Gate 报告与准入条件](./execution/learn/L2-G-F/attempt-03/report.md)
+> 2026-11-16 审查状态：候选 `26ce8d4` 的 L2-G-F 为 `PASS / READY`（仅 F）。049 修复已复验，`ce623fc` 的失败回执归档。L2-I01 真实联调、P 和 RELEASE 为 `NOT_RUN`。
+>
+> L2-I01 本地准备已验证，真实准入等待新候选同 SHA Gate、隔离资源与授权。 [I01 准入准备](./admission/l2-i01/README.md)
 
 以[平台 PRD v2.0.0](./ZhiqiranXYZ平台PRD.md)为范围基线。本计划沿用 L2/L3 工作包和 Gate 编号，保留已有回执对应关系。原 L1 作为历史阶段归档，终止线下业务的后续实施、联调、性能、课堂试用和发布。[首批发布范围](./release/first-batch.md) · [技术方案](./ZhiqiranXYZ学习应用技术方案.md) · [代码移除计划](./ZhiqiranXYZ线下教学与资料交付移除计划.md)
 

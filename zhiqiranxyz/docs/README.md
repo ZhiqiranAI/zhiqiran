@@ -2,7 +2,9 @@
 
 2026-11-15 产品范围调整为线上自学、认证备考、个人实践、AI 工具与学习教练。线下教学和线下资料交付退出平台范围，原 L1 发布取消。线上课程保留面向获准受众的独立原件下载。本地代码移除和迁移验证已执行，真实联调、发布前验收和上线为 `NOT_RUN`。
 
-2026-11-16 对 `ce623fc` 的 L2-G-F 审查为 `FAIL / BLOCKED`。L2-I01 等待退役权限和首批受众缺陷修复、同候选复审及隔离联调准入。 [审查报告](./execution/learn/L2-G-F/attempt-03/report.md)
+2026-11-16 对修复候选 `26ce8d4` 的 L2-G-F 复审为 `PASS / READY`（仅 F）。 [ce623fc 原失败回执](./execution/learn/L2-G-F/attempt-03/report.md)
+
+L2-I01 的本地用例、runner 和 Tool 交付配方已验证。真实准入等待新候选同 SHA Gate、隔离目标与操作授权。 [准入准备](./admission/l2-i01/README.md)
 
 | 文档 | 用途 |
 | --- | --- |

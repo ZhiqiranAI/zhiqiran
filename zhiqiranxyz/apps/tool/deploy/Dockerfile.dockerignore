@@ -1,0 +1,11 @@
+**/node_modules
+**/.artifacts
+**/.output
+**/.tanstack
+**/.env*
+**/.certs
+**/*.pem
+**/*.key
+**/tests
+**/docs
+.git

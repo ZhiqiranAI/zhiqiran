@@ -6,7 +6,7 @@
 
 ## 范围与单元
 
-`units.json`登记learn-web、learn-worker、learn-converter、www、tool-web及tool-worker。L1启用前四项；tool两项尚未实现，L2/L3命中或L1显式tool路径变化会阻断，不能把learn检查冒充工具检查。Worker逻辑产物有ZIP/preview/collector/document四个独立启动器，实际部署必须分别登记目标/配置/最小身份。转换器没有DB/OSS身份；www沿用现有站点产物，实际镜像/部署适配留I，不用learn镜像代替。
+`units.json` 登记 Learn Web、Worker、转换器、www 及 Tool Web/Worker。L2/L3 按六个单元做影响与兼容性校验。Tool 使用两个独立镜像构建目标和生产入口，Learn Worker 登记当前预览和回收进程。转换器没有 DB/OSS 身份。www 沿用独立站点产物，实际目标适配留 I。 [L2-I01 隔离目标](../../../docs/admission/l2-i01/README.md)
 
 范围输入：`candidateSha`为本地存在的完整40位提交、`event`为push/pull_request/manual、`ref`、`phase`（默认L1）、`baselines`为**该目标环境各单元最近成功发布SHA**。不要传push.before作为发布基准。脚本按每个单元分别读取`git diff --no-renames --name-only -z base candidate`，因此覆盖全部提交、删除和跨目录改名两端。某单元首次、SHA不在本地、非祖先（包括强推）、Git失败或无法判断时，只能扩大为本期全相关检查/构建；不执行fetch来补历史。目标来源本身不可确认则拒绝。
 
@@ -30,13 +30,13 @@ validate输入含`manifest`和`context`。manifest记录version=1、phase、stag
 
 context来自受信目标登记：环境/配置/当前发布摘要、最新候选SHA/main ref、冻结scope、fleetUnits/phaseUnits、runningArtifacts、各unitConfigs/baseDigests/targets、实际authenticationRevision、当前schema/jobs/auth/permissions摘要、单元dependencies及当前registry tag→digest观测tagDigests。本地CLI的JSON只是合成输入；I适配器必须从受保护分支、目标和注册表重新读取这些事实，不能由候选自报。测试用build/Gate文件明确是合成策略输入，不是镜像或真实Gate签认。
 
-每项证据引用`{file,sha256}`，文件内容绑定id/result/源码/产物集合/配置/环境等字段，读取限制在指定证据根内（含symlink逃逸拒绝）。F回执只冻结源码；I部署要求G-F；P要求G-F/G-I；RELEASE要求G-F/G-I/G-P。GI/GP绑定整个artifact集合摘要，不能换tag、重建镜像或替换未变单元后复用。L2/L3还核对前期RELEASE/DONE摘要与祖先关系。真实批准和证据真实性须在I登记独立受信来源，本地文件PASS字符串不能产生授权。
+每项证据引用 `{file,sha256}`，文件内容绑定 id、结果、源码、产物集合、配置和环境，读取限制在证据根内。I 部署要求 G-F，P 要求 G-F/G-I，RELEASE 要求 G-F/G-I/G-P。GI/GP 绑定整个产物集合。L2 校验空库或既有库的实际目标基线，包含 `targetBaseline`、`context.baselineSchemaDigest`、目标映射和当前部署摘要。L3 校验 L2-RELEASE/DONE 的摘要与祖先关系。真实批准和观测证据须来自登记的受信来源。
 
 ## 并发、失败和实际健康
 
 `delivery-state.mjs`是本机参考协调器：独立环境目录、mkdir排他锁、持久revision CAS、私有文件、fsync与rename；recordDesired、beginDelivery和completeDelivery分别保存意图、pending票据与结果。发布前校验当前部署摘要/最新候选/全部门禁/tag摘要，完成前再次核验，过时完成不写成功。重复同源码/阶段/操作的成功部署拒绝，阶段推广不是重建。重启保留pending；UNKNOWN不清除、不自动重试、不自动回滚。崩溃遗留锁也保持拒绝，需I通过真实发布单核对后按受审流程解决，本轮不提供强制清锁入口。
 
-只有真实post-deploy证据满足整个组合的精确摘要、环境、配置和完整探测清单，才能记录PASS；单纯ACR/SAE API accepted不能成功。探测涉及SSR/同源API/SSO/私有文件、四种Worker及租约/幂等/优雅停止、转换隔离、www发现；L2还增加tool执行/跨服务结果取回。失败记录FAIL并停止继续推广，不改当前成功清单。本地测试只验证状态机对这些输入的处理，未实际探测任何真实服务。
+真实 post-deploy 回执绑定整个运行组合、摘要、环境、配置和完整探测。探测覆盖 SSR、同源 API、SSO、在线私有原件、Worker 租约和幂等、优雅停止、转换隔离、www 及 Tool 取回。失败记录 FAIL 并停止推广。当前仍停留在本地验证。
 
 **本机锁不是多实例Flow/SAE锁。** I01须实现共享持久协调器/单环境并发映射、注册真实目标/单元角色、重检/探测适配和未知发布单恢复，再经实际竞态/故障验证。环境目录损坏、不可写或锁不确定均阻断，不重置发布状态。
 

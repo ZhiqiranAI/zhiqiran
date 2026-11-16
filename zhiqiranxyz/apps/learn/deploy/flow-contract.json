@@ -28,11 +28,15 @@
     },
     {
       "id": "admission-i",
-      "command": "node scripts/verify.mjs I --task L2-I01 --admission <reviewed-admission.json> --validate-only"
+      "command": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I01 --admission <reviewed-admission.json> --validate-only"
     },
     {
       "id": "build-image",
-      "command": "docker build --build-arg NODE_BASE=<reviewed-node22-image-at-digest> -f zhiqiranxyz/apps/learn/deploy/Dockerfile -t <private-repository>:${GIT_SHA}-${FLOW_RUN_ID} ."
+      "command": "docker build --build-arg NODE_BASE=<reviewed-node22-image-at-digest> -f zhiqiranxyz/apps/learn/deploy/Dockerfile -t <private-repository>:${GIT_SHA}-${FLOW_RUN_ID} .",
+      "toolCommands": {
+        "tool-web": "docker build --build-arg TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest> --target tool-web -f zhiqiranxyz/apps/tool/deploy/Dockerfile -t <private-tool-web-repository>:${GIT_SHA}-${FLOW_RUN_ID} zhiqiranxyz",
+        "tool-worker": "docker build --build-arg TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest> --target tool-worker -f zhiqiranxyz/apps/tool/deploy/Dockerfile -t <private-tool-worker-repository>:${GIT_SHA}-${FLOW_RUN_ID} zhiqiranxyz"
+      }
     },
     {
       "id": "record-digest",
@@ -48,7 +52,7 @@
     },
     {
       "id": "verify-i",
-      "command": "node scripts/verify.mjs I --task L2-I01 --admission <reviewed-admission.json>"
+      "command": "LEARN_ADAPTER_MODE=real TOOL_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I01 --admission <reviewed-admission.json>"
     }
   ],
   "policy": {
@@ -62,7 +66,7 @@
     "unconfigured": [
       "GitHub service connection and signed webhook",
       "Flow native mapping and shared coordinator",
-      "reviewed NODE_BASE/CONVERTER_BASE immutable digests",
+      "reviewed NODE_BASE/TOOL_NODE_BASE/CONVERTER_BASE immutable digests",
       "ACR repositories and ECS targets",
       "www existing-site artifact adapter"
     ]

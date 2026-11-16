@@ -47,6 +47,14 @@ const firstBatchRegression = {
 const firstBatchClosure = { ...firstBatchRegression,
   releaseScope: "L2-online-first-batch-frozen-candidate-controlled",
 };
+const i01Suites = [
+  ["01", "target", ["L2I0101-APPROVED-TARGET"]],
+  ["02", "delivery", ["L2I0102-EXACT-FLEET", "L2I0102-LEARN-PG", "L2I0102-TOOL-PG"]],
+  ["03", "runtime", ["L2I0103-HTTPS", "L2I0103-ORIGINAL", "L2I0103-SSO-LOGOUT"]],
+].map(([step, file, assertions]) => [
+  "L2-I01-" + step,
+  { files: ["tests/integration/" + file + ".test.ts"], assertions, timeoutMs: 300000 },
+]);
 const adpCourseWorkflow = {
   files: ["tests/adp-fde-workflow.test.ts", "tests/adp-fde-course.test.ts",
     "tests/adp-fde-sample.test.ts", "tests/study.test.ts", "tests/first-batch.test.ts"],
@@ -1053,7 +1061,14 @@ export const suites = {
       ],
     },
   },
-  I: {},
+  I: Object.fromEntries([
+    ...i01Suites,
+    ["L2-I01", {
+      files: i01Suites.flatMap(([, suite]) => suite.files),
+      assertions: i01Suites.flatMap(([, suite]) => suite.assertions),
+      timeoutMs: 420000,
+    }],
+  ]),
   P: {},
   RELEASE: {},
 };
@@ -1209,7 +1224,7 @@ export function validateAdmission(stage, task, receipt, context) {
     if (typeof receipt[field] !== "string" || !receipt[field])
       throw new Error("MISSING_CANDIDATE_FIELD");
   const prebuild =
-    context.prebuild === true && stage === "I" && task.endsWith("I01");
+    context.prebuild === true && stage === "I" && /-I01(?:-0[123])?$/.test(task);
   if (!prebuild && !/^sha256:[a-f0-9]{64}$/.test(receipt.imageDigest ?? ""))
     throw new Error("MISSING_IMAGE_DIGEST");
   for (const id of requiredReceipts(stage, task)) {
@@ -1328,7 +1343,7 @@ export function selectSuite(stage, task, registry = suites) {
     throw new Error("CROSS_STAGE_SUITE");
   return suite;
 }
-export function validateTestReport(report, files) {
+export function validateTestReport(report, files, assertions = []) {
   if (
     !report ||
     !report.success ||
@@ -1349,6 +1364,12 @@ export function validateTestReport(report, files) {
       result.assertionResults.some((test) => test.status !== "passed")
     )
       throw new Error("MISSING_OR_SKIPPED_TEST_FILE:" + file);
+  }
+  const titles = (report.testResults ?? []).flatMap((file) =>
+    (file.assertionResults ?? []).map((test) => test.title?.split(" ", 1)[0]));
+  for (const assertion of assertions) {
+    if (titles.filter((title) => title === assertion).length !== 1)
+      throw new Error("MISSING_OR_DUPLICATE_STAGE_ASSERTION:" + assertion);
   }
   return report.numTotalTests;
 }

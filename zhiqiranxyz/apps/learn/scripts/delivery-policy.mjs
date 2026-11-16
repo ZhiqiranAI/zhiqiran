@@ -199,8 +199,25 @@ export function validateCandidate(m, context) {
       });
     evidence(m.receipts?.[id], expected, context.readEvidence);
   }
-  if (m.phase !== "L1") {
-    const id = `L${Number(m.phase[1]) - 1}-RELEASE`,
+  if (m.phase === "L2") {
+    const kind = m.targetBaseline?.kind;
+    if (
+      !["empty", "existing"].includes(kind) ||
+      (m.operation === "rollback" && kind !== "existing") ||
+      !isDigest(context.baselineSchemaDigest)
+    ) fail("L2_TARGET_BASELINE_REQUIRED");
+    evidence(m.targetBaseline, {
+      id: "L2-target-baseline",
+      result: "VERIFIED",
+      kind,
+      environment: m.environment,
+      targetsDigest: fingerprint(m.targets),
+      deploymentDigest: m.expectedDeploymentDigest,
+      schemaDigest: context.baselineSchemaDigest,
+    }, context.readEvidence);
+  }
+  if (m.phase === "L3") {
+    const id = "L2-RELEASE",
       prior = evidence(
         m.receipts?.[id],
         { id, result: "DONE" },

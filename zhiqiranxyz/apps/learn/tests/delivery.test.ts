@@ -21,11 +21,13 @@ const output = path.join(app, ".artifacts/f0802-delivery");
 const H = (c: string) => c.repeat(64),
   S = (c: string) => c.repeat(40);
 const clone = (x: any) => JSON.parse(JSON.stringify(x));
-async function fixture(stage = "I") {
+async function fixture(stage = "I", phase = "L1") {
   const p = await load("delivery-policy.mjs"),
     s = await load("delivery-scope.mjs");
   const dir = mkdtempSync(path.join(tmpdir(), "learn-delivery-"));
-  const names = ["learn-converter", "learn-web", "learn-worker", "www"];
+  const names: string[] = phase === "L1"
+    ? ["learn-converter", "learn-web", "learn-worker", "www"]
+    : s.units;
   const ref = (file: string, value: any) => {
     const body = Buffer.from(JSON.stringify(value));
     writeFileSync(path.join(dir, file), body);
@@ -33,7 +35,7 @@ async function fixture(stage = "I") {
   };
   const m: any = {
     version: 1,
-    phase: "L1",
+    phase,
     stage,
     operation: "deploy",
     candidateSha: S("a"),
@@ -52,6 +54,7 @@ async function fixture(stage = "I") {
   const scope = s.analyzeScope(
     {
       candidateSha: m.candidateSha,
+      phase,
       event: "push",
       ref: "refs/heads/main",
       baselines: {},
@@ -67,7 +70,7 @@ async function fixture(stage = "I") {
     latestSha: m.candidateSha,
     ref: "refs/heads/main",
     fleetUnits: names,
-    phaseUnits: { L1: names, L2: names },
+    phaseUnits: { [phase]: names },
     runningArtifacts: {},
     unitConfigs: {},
     tagDigests: {},
@@ -89,7 +92,7 @@ async function fixture(stage = "I") {
   ctx.targets = Object.fromEntries(
     names.map((u) => [
       u,
-      u === "learn-worker" ? ["zip", "preview", "collector", "document"] : [u],
+      u === "learn-worker" ? ["preview", "collector"] : [u],
     ]),
   );
   m.targets = clone(ctx.targets);
@@ -102,11 +105,11 @@ async function fixture(stage = "I") {
       runId: m.runId,
       tag: m.candidateSha + "-" + m.runId,
       repository: "fixture.invalid/" + u,
-      digest: "sha256:" + String(i + 6).repeat(64),
+      digest: "sha256:" + (i + 6).toString(16).repeat(64),
       lockDigest: m.lockDigest,
       configDigest: ctx.unitConfigs[u],
       baseDigest: ctx.baseDigests[u],
-      provides: H(String(i + 6)),
+      provides: H((i + 6).toString(16)),
       accepts: {
         ...Object.fromEntries(
           Object.entries(ctx.contracts).map(([k, v]) => [k, [v]]),
@@ -336,6 +339,13 @@ it("F0802-FALLBACK full related checks on first/missing history/non-ancestor/ana
     },
   );
   expect(r.unavailableUnits).toEqual(["tool-web", "tool-worker"]);
+  const l2 = s.analyzeScope(
+    { candidateSha: S("a"), phase: "L2", event: "push", ref: "refs/heads/main",
+      baselines: Object.fromEntries(s.units.map((u: string) => [u, S("b")])) },
+    { exists: () => true, isAncestor: () => true, diff: () => ["zhiqiranxyz/apps/tool/worker.ts"] },
+  );
+  expect(l2.unavailableUnits).toEqual([]);
+  expect(l2.buildUnits).toEqual(expect.arrayContaining(["tool-web", "tool-worker", "learn-web", "www"]));
   expect(() =>
     s.analyzeScope(
       { candidateSha: "--all", event: "push" },
@@ -425,15 +435,12 @@ it("F0802-GATES stage prerequisites must be nonempty exact evidence bytes and ma
   }
 });
 it("F0802-GATES checks preceding RELEASE ancestry and digest before later-phase admission", async () => {
-  const f = await fixture();
+  const f = await fixture("I", "L3");
   try {
-    f.m.phase = "L2";
-    f.ctx.scope.phase = "L2";
-    f.seal();
     expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("MISSING_EVIDENCE");
     f.m.baseReleaseDigest = H("f");
-    f.m.receipts["L1-RELEASE"] = f.ref("prior.json", {
-      id: "L1-RELEASE",
+    f.m.receipts["L2-RELEASE"] = f.ref("prior.json", {
+      id: "L2-RELEASE",
       result: "DONE",
       sha: S("b"),
       releaseDigest: H("f"),
@@ -444,6 +451,106 @@ it("F0802-GATES checks preceding RELEASE ancestry and digest before later-phase 
     );
     f.ctx.isAncestor = () => true;
     expect(() => f.p.validateCandidate(f.m, f.ctx)).not.toThrow();
+  } finally {
+    f.close();
+  }
+});
+it("admits the online L2 fleet with verified empty or existing target baseline and without L1 release evidence", async () => {
+  const f = await fixture("I", "L2");
+  try {
+    expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("L2_TARGET_BASELINE_REQUIRED");
+    f.ctx.baselineSchemaDigest = H("a");
+    for (const kind of ["empty", "existing"]) {
+      f.m.targetBaseline = { kind, ...f.ref("target-baseline.json", {
+        id: "L2-target-baseline", result: "VERIFIED", kind,
+        environment: f.m.environment, targetsDigest: f.p.fingerprint(f.m.targets),
+        deploymentDigest: f.m.expectedDeploymentDigest, schemaDigest: f.ctx.baselineSchemaDigest,
+      }) };
+      expect(f.p.validateCandidate(f.m, f.ctx).externalActions).toBe(false);
+    }
+    expect(() => f.p.validateCandidate(f.m, { ...f.ctx, baselineSchemaDigest: H("b") }))
+      .toThrow("STALE_OR_FAILED_EVIDENCE:schemaDigest");
+    expect(() => f.p.validateCandidate({ ...f.m, artifacts: { ...f.m.artifacts, "tool-worker": undefined } }, f.ctx)).toThrow();
+    expect(Object.keys(f.m.receipts)).not.toContain("L1-RELEASE");
+  } finally {
+    f.close();
+  }
+});
+it("rehearses I01 target and execution evidence binding entirely with synthetic local files", async () => {
+  const f = await fixture("I", "L2");
+  try {
+    const { loadI01Inputs, validateI01Runtime, validateI01Target } = await load("i01-policy.mjs");
+    const origins = {
+      learn: "https://learn.sandbox.example.com", tool: "https://tool.sandbox.example.com",
+      auth: "https://auth.sandbox.example.com", www: "https://www.sandbox.example.com",
+    };
+    const target = {
+      environment: f.m.environment, isolation: "non-production", baselineKind: "existing",
+      schemaDigest: H("7"), deploymentDigest: f.m.expectedDeploymentDigest, targetsDigest: f.p.fingerprint(f.m.targets),
+      origins,
+      testUsers: { learner: "learner", logout: "other" },
+      databases: {
+        learn: { role: "learn_web_runtime", fingerprint: f.s.sha256("db.sandbox.example.com:5432/learn") },
+        tool: { role: "tool_web_runtime", fingerprint: f.s.sha256("db.sandbox.example.com:5432/tool") },
+      },
+    };
+    const receipt: any = {
+      candidateSha: f.m.candidateSha, configDigest: f.m.configDigest,
+      environmentDigest: f.p.fingerprint(target), imageDigest: f.m.artifacts["learn-web"].digest,
+      receipts: { "L2-G-F": { evidenceDigest: f.m.receipts["L2-G-F"].sha256 } },
+    };
+    const now = Date.now();
+    const plan = {
+      version: 1, id: "L2-I01-target", result: "APPROVED", candidateSha: receipt.candidateSha,
+      configDigest: receipt.configDigest, target,
+      authorization: { operator: "fixture-operator", approvedBy: "fixture-reviewer",
+        startsAt: new Date(now - 60_000).toISOString(), endsAt: new Date(now + 60_000).toISOString(),
+        scopes: ["target-probe", "readonly-sql", "test-session-logout"] },
+    };
+    receipt.i01Target = f.ref("approved-target.json", plan);
+    expect(loadI01Inputs(receipt, f.dir, true)).toEqual({ target });
+    expect(() => loadI01Inputs(receipt, f.dir)).toThrow("I01_MISSING_EVIDENCE_DIGEST");
+    expect(() => validateI01Target(plan, receipt, now + 60_000)).toThrow("I01_AUTHORIZATION_REQUIRED");
+    expect(() => validateI01Target(plan, { ...receipt, candidateSha: S("b") }, now)).toThrow("I01_TARGET_NOT_APPROVED");
+
+    const env = {
+      LEARN_ADAPTER_MODE: "real", DB_PROVIDER: "aliyun_pg", DB_SSL_MODE: "verify-full",
+      DB_SSL_CA_FILE: "/synthetic/ca.pem",
+      TOOL_ADAPTER_MODE: "real", LEARN_AUTH_ORIGIN: origins.auth, TOOL_AUTH_ORIGIN: origins.auth,
+      LEARN_ORIGIN: origins.learn, TOOL_ORIGIN: origins.tool,
+      DATABASE_URL: "postgres://learn_web_runtime:synthetic@db.sandbox.example.com/learn",
+      TOOL_DATABASE_URL: "postgres://tool_web_runtime:synthetic@db.sandbox.example.com/tool",
+    };
+    expect(() => validateI01Runtime(target, env)).not.toThrow();
+    expect(() => validateI01Runtime(target, { ...env, TOOL_ORIGIN: origins.www })).toThrow("I01_RUNTIME_ORIGIN_MISMATCH");
+    expect(() => validateI01Runtime(target, { ...env, DATABASE_URL: env.TOOL_DATABASE_URL })).toThrow("I01_DATABASE_TARGET_MISMATCH");
+    f.ctx.baselineSchemaDigest = target.schemaDigest;
+    f.m.targetBaseline = { kind: target.baselineKind, ...f.ref("baseline.json", {
+      id: "L2-target-baseline", result: "VERIFIED", kind: target.baselineKind,
+      environment: target.environment, targetsDigest: target.targetsDigest,
+      deploymentDigest: target.deploymentDigest, schemaDigest: target.schemaDigest,
+    }) };
+    const hashSql = (file: string) => f.s.sha256(readFileSync(path.join(app, "db/initialization", file)));
+    const migrationReceipt = {
+      id: "L2-I01-migration", result: "VERIFIED", candidateSha: receipt.candidateSha, environmentDigest: receipt.environmentDigest,
+      baselineKind: target.baselineKind, beforeSchemaDigest: target.schemaDigest, contractSchemaDigest: f.ctx.contracts.schema,
+      sql048Sha256: hashSql("048-retire-offline-teaching.sql"),
+      sql049Sha256: hashSql("049-online-retirement-fence.sql"),
+      permissionsSha256: hashSql("permissions.sql"),
+    };
+    const execution = {
+      version: 1, id: "L2-I01-execution", environmentDigest: receipt.environmentDigest,
+      delivery: { manifest: f.m, context: f.ctx }, probes: f.probes(),
+      migration: f.ref("migration.json", migrationReceipt),
+      sample: { assetId: "asset", bindingId: "binding", enrollmentId: "enrollment", userId: "learner", logoutUserId: "other", size: 12, sha256: H("7") },
+    };
+    receipt.i01Execution = f.ref("execution.json", execution);
+    expect(loadI01Inputs(receipt, f.dir).delivery?.externalActions).toBe(false);
+    expect(() => loadI01Inputs({ ...receipt, i01Execution: { ...receipt.i01Execution, sha256: H("8") } }, f.dir))
+      .toThrow("I01_EVIDENCE_DIGEST_MISMATCH");
+    execution.migration = f.ref("migration.json", { ...migrationReceipt, sql049Sha256: H("8") });
+    receipt.i01Execution = f.ref("execution.json", execution);
+    expect(() => loadI01Inputs(receipt, f.dir)).toThrow("I01_MIGRATION_EVIDENCE_MISMATCH");
   } finally {
     f.close();
   }
