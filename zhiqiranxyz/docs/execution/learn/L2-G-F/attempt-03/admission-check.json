@@ -1,0 +1,20 @@
+{
+  "result": "PASS_LOCAL_EXPECTED_REJECTIONS",
+  "sha": "ce623fce59da81e77258177a8eb7c86d59b92095",
+  "gateResult": "FAIL",
+  "checks": {
+    "currentGate": "MISSING_ADMISSION_RECEIPT:L2-G-F",
+    "historicalGate": "STALE_ADMISSION_RECEIPT:L2-G-F",
+    "stageRequiredReceipts": [
+      "L2-G-F"
+    ],
+    "suites": {
+      "L2-I01": "MISSING_STAGE_ASSERTIONS:L2-I01",
+      "L2-I01-01": "MISSING_STAGE_ASSERTIONS:L2-I01-01",
+      "L2-I01-02": "MISSING_STAGE_ASSERTIONS:L2-I01-02",
+      "L2-I01-03": "MISSING_STAGE_ASSERTIONS:L2-I01-03"
+    }
+  },
+  "actualAdmissionCreated": false,
+  "realCloudCalls": 0
+}

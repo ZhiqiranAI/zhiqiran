@@ -1215,6 +1215,7 @@ it("L20802-JOURNEY exercises the first batch with two online learners and both t
   await enableFirstBatch();
 
   await learnDb.pg.exec(await readFile(new URL("../db/initialization/048-retire-offline-teaching.sql", import.meta.url), "utf8"));
+  await learnDb.pg.exec(await readFile(new URL("../db/initialization/049-online-retirement-fence.sql", import.meta.url), "utf8"));
   for (const [user, other, cls] of [["u1","u2","a"], ["u2","u1","b"]]) {
     expect((await request("learn", "/api/teacher/classes/batch-" + cls + "/classroom", "teacher")).status).toBe(404);
     expect((await request("learn", "/api/learner/classes/batch-" + cls + "/sessions/batch-session-" + cls, user)).status).toBe(404);

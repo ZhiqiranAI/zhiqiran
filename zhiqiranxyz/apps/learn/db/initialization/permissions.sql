@@ -10,6 +10,7 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  public.learn_publish_subject(text,text,text,text,text,bigint), public.learn_publication_context(text), public.learn_preview_publish_candidate(text,text,text)
 , public.learn_file_review_index(text),public.learn_prepare_file_review(text,jsonb,text,text),public.learn_file_review_metadata(text,text),public.learn_read_file_review_page(text,text,integer),public.learn_decide_file_review(text,jsonb)
  ,public.learn_download_resource(text,text,jsonb),public.learn_download_index(text,jsonb)
+ ,public.learn_prerequisite_allowed(text,text,jsonb)
 ,public.learn_assert_actor(),public.learn_record_failure(text,text,text,integer),public.learn_account_data(boolean),public.learn_first_batch_metrics(),public.learn_personal_resource(text),public.learn_privacy_command(jsonb),public.learn_support_command(jsonb,text),public.learn_operations_index()
 ,public.learn_self_claim(text,bigint,text),public.learn_self_index(boolean),public.learn_self_command(jsonb,text)
 ,public.learn_study_prepare(text,text,jsonb),public.learn_study_admin(text),public.learn_study_apply(text,jsonb,text),public.learn_study_read(text,text,jsonb),public.learn_study_task_access(text,text,jsonb,text)
@@ -51,10 +52,6 @@ DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_conversion_runt
  GRANT USAGE ON SCHEMA public TO learn_conversion_runtime;
  GRANT EXECUTE ON FUNCTION public.learn_claim_file_conversion(text,integer),public.learn_read_file_conversion(text,text,bigint),public.learn_finish_file_conversion(text,text,bigint,text,jsonb,text),public.learn_fail_file_conversion(text,text,bigint) TO learn_conversion_runtime;
 END IF;END $$;
-DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_document_runtime') THEN
- GRANT USAGE ON SCHEMA public TO learn_document_runtime;
- GRANT EXECUTE ON FUNCTION public.learn_prepare_document(jsonb,text),public.learn_document_input(text),public.learn_finish_document(text,text,bigint,text),public.learn_fail_document(text) TO learn_document_runtime;
-END IF;END $$;
 DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_identity_runtime') THEN
  GRANT USAGE ON SCHEMA public TO learn_identity_runtime;
  REVOKE EXECUTE ON FUNCTION public.learn_identity_event(text,bigint,text) FROM learn_identity_runtime;
@@ -66,7 +63,7 @@ DO $$BEGIN IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='learn_recovery_runtim
 END IF;END $$;
 -- All production transaction wrappers durably archive restrictive state.
 DO $$DECLARE r text;BEGIN
- FOREACH r IN ARRAY ARRAY['learn_preview_runtime','learn_collector_runtime','learn_conversion_runtime','learn_document_runtime'] LOOP
+ FOREACH r IN ARRAY ARRAY['learn_preview_runtime','learn_collector_runtime','learn_conversion_runtime'] LOOP
   IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname=r) THEN EXECUTE format('GRANT EXECUTE ON FUNCTION public.learn_security_archive_version(),public.learn_security_archive_state() TO %I',r);END IF;
  END LOOP;
 END $$;

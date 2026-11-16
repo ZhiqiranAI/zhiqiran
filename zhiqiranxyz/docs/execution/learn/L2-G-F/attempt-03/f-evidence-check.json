@@ -1,0 +1,41 @@
+{
+  "result": "PASS_F_EVIDENCE_INTEGRITY",
+  "sha": "ce623fce59da81e77258177a8eb7c86d59b92095",
+  "verificationId": "645d2d78-e862-45e5-8026-aac807bd9d3d",
+  "candidateSha256": "71eca0da840ef4a1e52b72fcd480f92a573ce72dc47312d74749e48986ddb20d",
+  "receiptSha256": "20cb41067588eedb3fe069945d8513244857a92d91d7859c9f546142a2e72d1b",
+  "candidateGitInputsVerified": 1045,
+  "runnerGitInputsVerified": 670,
+  "historicalMigrationFilesUnchanged": 47,
+  "sql048Sha256": "13bf843d652500eb31c86ff16bff02dd1d5b725bb47c17594e8c695eb14c25f3",
+  "assertionMappingsVerified": 562,
+  "historicalRepairAssertionsVerified": 2,
+  "currentRunnerSelectorsVerified": {
+    "learn": 16,
+    "tool": 5
+  },
+  "passingTests": {
+    "learn": 596,
+    "tool": 267,
+    "www": 21,
+    "api": 21,
+    "shared": 8
+  },
+  "totalPassingTests": 913,
+  "supplementalReportsVerified": [
+    "assets-browser",
+    "assets-process",
+    "comparison-browser",
+    "cross-app-browser",
+    "prompt-comparison-process",
+    "quality-dataset",
+    "upgrade-process",
+    "workshop-browser"
+  ],
+  "localBuildFilesVerified": {
+    "learn": 136,
+    "tool": 40,
+    "www": 60,
+    "api": 59
+  }
+}

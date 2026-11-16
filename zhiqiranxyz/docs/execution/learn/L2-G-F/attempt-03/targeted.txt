@@ -1,0 +1,24 @@
+
+ RUN  v4.1.8 /Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn
+
+ ✓ |server| tests/online-retirement.test.ts > L20802-RETIRE rejects retired paths and SQL capabilities after replaying the mixed-data migration 160ms
+ ✓ |server| tests/first-batch.test.ts > L20801-SELF admits only the registered digest and audience through study and assigned mentor feedback 1340ms
+ ✓ |server| tests/first-batch.test.ts > L20801-CLOSED rejects old ADP grants, direct certification paths and privileged mutations before dispatch 674ms
+ ✓ |server| tests/first-batch.test.ts > L20801-ROLES keeps prior SQL bodies private and leaves recovery closed until admission is re-entered 651ms
+ ✓ |server| tests/first-batch.test.ts > L20801-GOAL-FENCE denies creation from an old ADP goal without leaving an attempt or an idempotency receipt 619ms
+ ✓ |server| tests/first-batch.test.ts > L20801-HISTORICAL-GOAL fences old personal attempts in detail, paging and both exports while preserving ordinary work 694ms
+ ✓ |server| tests/online-retirement.test.ts > L20802-ORIGINAL preserves online PDF review, approval and revocation on the new schema 3624ms
+ ✓ |server| tests/online-retirement.test.ts > L20802-ONLINE-PUBLISH uses reviewed online candidates and preserves their approved original 167ms
+stdout | tests/l2-g-f-attempt-03-local-probe.test.ts > records effective runtime role ACLs before cutover and across the rollback grant sequence
+GF_ROLLBACK_ROLE_ACLS {"before":{"people":true,"classroom":true,"package_complete":true,"document_prepare":true,"document_input":true,"document_finish":true,"document_fail":true},"migrated":{"people":false,"classroom":false,"package_complete":false,"document_prepare":true,"document_input":true,"document_finish":true,"document_fail":true},"current":{"people":false,"classroom":false,"package_complete":false,"document_prepare":true,"document_input":true,"document_finish":true,"document_fail":true},"reappliedLegacy":{"people":true,"classroom":true,"package_complete":true,"document_prepare":true,"document_input":true,"document_finish":true,"document_fail":true},"fencedAgain":{"people":false,"classroom":false,"package_complete":false,"document_prepare":true,"document_input":true,"document_finish":true,"document_fail":true}}
+
+ ✓ |server| tests/l2-g-f-attempt-03-local-probe.test.ts > records effective runtime role ACLs before cutover and across the rollback grant sequence 765ms
+stdout | tests/l2-g-f-attempt-03-local-probe.test.ts > records actual course and original access across 048 with first-batch controls active
+GF_FIRST_BATCH_READ {"previousCourse":403,"previousCode":"ACCESS_DENIED","migratedCourse":200,"syntheticCourseReturned":true,"previousDatabaseRoleRead":"42501","migratedDatabaseRoleRead":true,"unadmittedOriginal":403}
+
+ ✓ |server| tests/l2-g-f-attempt-03-local-probe.test.ts > records actual course and original access across 048 with first-batch controls active 602ms
+
+ Test Files  3 passed (3)
+      Tests  10 passed (10)
+   Start at  19:27:11
+   Duration  5.73s (transform 239ms, setup 31ms, import 444ms, tests 9.97s, environment 0ms)

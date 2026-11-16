@@ -171,7 +171,7 @@ globalThis.__learnFixtureDriver = async () => {
     if (
       !(
         await pg.query(
-          "SELECT to_regprocedure('public.learn_projection_scope(text,text)') name",
+          "SELECT coalesce(to_regprocedure('public.learn_projection_scope(text,text)'), to_regprocedure('public.learn_online_download_binding(text)')) name",
         )
       ).rows[0].name
     )
@@ -374,6 +374,8 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/047-study-attachments.sql", import.meta.url), "utf8"));
     if (!(await pg.query("SELECT to_regprocedure('public.learn_online_download_binding(text)') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/048-retire-offline-teaching.sql", import.meta.url), "utf8"));
+    if ((await pg.query("SELECT to_regprocedure('public.learn_projection_scope(text,text)') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/049-online-retirement-fence.sql", import.meta.url), "utf8"));
     if (process.env.LEARN_ADP_FDE_SAMPLE === "1" || process.env.LEARN_ADP_FDE_COURSE === "1") {
       const { seedAdpFdeSample, seedAdpFdeCourse } = await import("./adp-fde-sample-fixture.mjs");
       const seed = process.env.LEARN_ADP_FDE_COURSE === "1" ? seedAdpFdeCourse : seedAdpFdeSample;
