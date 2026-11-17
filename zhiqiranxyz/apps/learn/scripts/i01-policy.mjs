@@ -29,13 +29,32 @@ function sealed(reference, root) {
   return JSON.parse(bytes);
 }
 
-export function validateI01Target(plan, receipt, now = Date.now()) {
-  const { target, authorization } = plan ?? {};
+function approvedTarget(plan, receipt, planId) {
+  const { target } = plan ?? {};
   if (
-    plan?.version !== 1 || plan.id !== "L2-I01-target" || plan.result !== "APPROVED" ||
+    plan?.version !== 1 || plan.id !== planId || plan.result !== "APPROVED" ||
     plan.candidateSha !== receipt.candidateSha || plan.configDigest !== receipt.configDigest ||
     !isDigest(receipt.configDigest) || fingerprint(target ?? null) !== receipt.environmentDigest ||
-    !id(target?.environment) || target.isolation !== "non-production" ||
+    !id(target?.environment)
+  ) deny("I01_TARGET_NOT_APPROVED");
+  return target;
+}
+
+function requireAuthorization(authorization, scopes, now) {
+  if (
+    !id(authorization?.operator) || !id(authorization.approvedBy) ||
+    !Number.isFinite(Date.parse(authorization.startsAt)) ||
+    !Number.isFinite(Date.parse(authorization.endsAt)) ||
+    now < Date.parse(authorization.startsAt) || now >= Date.parse(authorization.endsAt) ||
+    !Array.isArray(authorization.scopes) ||
+    !scopes.every((scope) => authorization.scopes.includes(scope))
+  ) deny("I01_AUTHORIZATION_REQUIRED");
+}
+
+export function validateI01Target(plan, receipt, now = Date.now()) {
+  const target = approvedTarget(plan, receipt, "L2-I01-target");
+  if (
+    target.isolation !== "non-production" ||
     !["empty", "existing"].includes(target.baselineKind) || !isDigest(target.schemaDigest) ||
     !isDigest(target.targetsDigest) || !isDigest(target.deploymentDigest) ||
     !exact(target.origins, ["learn", "tool", "auth", "www"]) ||
@@ -45,14 +64,20 @@ export function validateI01Target(plan, receipt, now = Date.now()) {
     !id(target.testUsers?.learner) || !id(target.testUsers?.logout) ||
     target.testUsers.learner === target.testUsers.logout
   ) deny("I01_TARGET_NOT_APPROVED");
-  if (
-    !id(authorization?.operator) || !id(authorization.approvedBy) ||
-    !Number.isFinite(Date.parse(authorization.startsAt)) ||
-    !Number.isFinite(Date.parse(authorization.endsAt)) ||
-    now < Date.parse(authorization.startsAt) || now >= Date.parse(authorization.endsAt) ||
-    !Array.isArray(authorization.scopes) ||
-    !["target-probe", "readonly-sql", "test-session-logout"].every((scope) => authorization.scopes.includes(scope))
-  ) deny("I01_AUTHORIZATION_REQUIRED");
+  requireAuthorization(plan.authorization, ["target-probe", "readonly-sql", "test-session-logout"], now);
+  return target;
+}
+
+export const i01DevelopmentScope = "L2-I01-development";
+const developmentScopes = ["original-approval", "target-probe", "test-session-logout", "worker-health"];
+
+export function loadI01DevelopmentTarget(receipt, root, now = Date.now()) {
+  if (receipt.releaseScope !== i01DevelopmentScope) deny("I01_DEVELOPMENT_SCOPE_REQUIRED");
+  const plan = sealed(receipt.i01Target, root);
+  const target = approvedTarget(plan, receipt, "L2-I01-development-target");
+  if (!exact(target, ["environment", "isolation"]) || target.isolation !== "local-fixture")
+    deny("I01_DEVELOPMENT_TARGET_REQUIRED");
+  requireAuthorization(plan.authorization, developmentScopes, now);
   return target;
 }
 

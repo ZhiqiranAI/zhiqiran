@@ -19,6 +19,7 @@ import { firstBatchInputs, firstBatchPredecessors, firstBatchRepair, freezeFirst
 import { validateProduction } from "./production-policy.mjs";
 import { readRealAdmission } from "./real-admission.mjs";
 import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
+import { verifyI01Development } from "./i01-development.mjs";
 import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
@@ -30,7 +31,8 @@ let output;
 try {
   for (let i = 0; i < args.length; i++) {
     const key = args[i];
-    if (key === "--validate-only") {
+    if (key === "--validate-only" || key === "--development") {
+      if (options[key]) throw new Error("UNKNOWN_OR_MISSING_ARGUMENT");
       options[key] = true;
       continue;
     }
@@ -81,7 +83,10 @@ try {
   )
     throw new Error("UNKNOWN_TASK");
   if (task?.startsWith("L1-")) throw Error("L1_RETIRED: use the original candidate to replay historical evidence");
-  requireMode(stage, process.env);
+  const development = options["--development"] === true;
+  if (development && (stage !== "I" || task !== "L2-I01"))
+    throw new Error("I01_DEVELOPMENT_TASK_REQUIRED");
+  requireMode(development ? "F" : stage, process.env);
   const sha = execFileSync("git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
@@ -89,6 +94,11 @@ try {
     encoding: "utf8",
   }).trim();
   const prebuild = options["--validate-only"] === true;
+  if (development) {
+    const result = verifyI01Development(options["--admission"], { sha, dirty }, prebuild);
+    console.log(JSON.stringify(result));
+    process.exit(0);
+  }
   const i01 = stage === "I" && isL2I01(task);
   let realAdmission, i01Inputs;
   if (stage !== "F") {

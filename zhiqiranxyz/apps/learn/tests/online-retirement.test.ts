@@ -258,7 +258,7 @@ it("L20802-FIRST-BATCH preserves current course admission across both migrations
   expect((await call(course)).status).toBe(403);
 }, 30_000);
 
-it("L20802-ORIGINAL preserves online PDF review, approval and revocation on the new schema", async () => {
+async function checkOnlineOriginal(convert: typeof convertDocument) {
   await reset(f.pg);
   await provision();
   await migrate();
@@ -272,10 +272,10 @@ it("L20802-ORIGINAL preserves online PDF review, approval and revocation on the 
       expect(ref.fileSha256).toBe(digest);
       return bytes;
     },
-    convert: convertDocument,
+    convert,
   });
   const reviewer = person("manager");
-  const { call } = runtime(web);
+  const { call, foreign } = runtime(web);
   expect((await call(download())).status).toBe(403);
   const binding = (await review.index(reviewer, "s1")).bindings.find((b) => b.id === "file-download")!;
   expect(binding.canReview).toBe(true);
@@ -291,6 +291,8 @@ it("L20802-ORIGINAL preserves online PDF review, approval and revocation on the 
     attested: true, note: "Reviewed the exact current original" };
   await review.action(reviewer, "s1", { ...decision, action: "approve", requestId: "online-approve" });
   expect((await call(download(), "HEAD")).status).toBe(200);
+  expect((await call(download(), "GET", foreign)).status).toBe(403);
+  expect((await call(download(), "GET", null)).status).toBe(401);
   const original = await call(download());
   expect(original.status).toBe(200);
   expect(Buffer.from(await original.arrayBuffer())).toEqual(bytes);
@@ -324,6 +326,22 @@ it("L20802-ORIGINAL preserves online PDF review, approval and revocation on the 
   expect((await call(download(), "HEAD")).status).toBe(403);
   await f.pg.exec("UPDATE learn_enrollments SET active=false WHERE id='e1'");
   expect((await call(download(), "HEAD")).status).toBe(403);
+}
+
+it("L20802-ORIGINAL preserves online PDF review, approval and revocation on the new schema", async () => {
+  await checkOnlineOriginal(convertDocument);
+}, 45_000);
+
+it("L2I01DEV-ORIGINAL verifies approval and original byte delivery with an injected preview", async () => {
+  const png = await readFile(new URL("../content/fixtures/study-media/poster.png", import.meta.url));
+  await checkOnlineOriginal(async (input) => {
+    expect(input.mime).toBe("application/pdf");
+    expect(input.bytes).toEqual(bytes);
+    return {
+      pages: [{ png, width: png.readUInt32BE(16), height: png.readUInt32BE(20) }],
+      converter: "fixture",
+    };
+  });
 }, 45_000);
 
 it("L20802-ONLINE-PUBLISH uses reviewed online candidates and preserves their approved original", async () => {

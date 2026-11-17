@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { expect, it } from "vitest";
 import { checkHttps, checkOriginal, checkSso } from "./integration/probes";
 
@@ -38,6 +40,9 @@ it("rejects direct real-runner and verify entry before any network or credential
     ["real-tests.mjs", ["I", "L2-I01"], "fixture", "STAGE_REQUIRES_EXPLICIT_REAL"],
     ["real-tests.mjs", ["I", "L2-I01"], "real", "INVALID_REAL_SUITE"],
     ["verify.mjs", ["I", "--task", "L2-I01", "--validate-only"], "real", "MISSING_ADMISSION"],
+    ["verify.mjs", ["I", "--task", "L2-I01", "--development"], "fixture", "MISSING_ADMISSION"],
+    ["verify.mjs", ["I", "--task", "L2-I01", "--development"], "real", "F_REQUIRES_FIXTURE"],
+    ["verify.mjs", ["I", "--task", "L2-I01-02", "--development"], "fixture", "I01_DEVELOPMENT_TASK_REQUIRED"],
   ] as const) {
     const command = spawnSync(process.execPath, ["scripts/" + script, ...args], {
       encoding: "utf8",
@@ -45,6 +50,66 @@ it("rejects direct real-runner and verify entry before any network or credential
     });
     expect(command.status).toBe(1);
     expect(command.stderr).toContain(code);
+  }
+});
+
+it("binds development execution to the exact Gate and a sealed local approval with every operation scope", async () => {
+  const load = (name: string) =>
+    import(/* @vite-ignore */ new URL("../scripts/" + name, import.meta.url).href);
+  const [{ verifyI01Development }, { fingerprint }, { validateI01Target }] = await Promise.all(
+    ["i01-development.mjs", "delivery-policy.mjs", "i01-policy.mjs"].map(load),
+  );
+  const root = mkdtempSync(path.join(tmpdir(), "i01-development-test-"));
+  const sha = "a".repeat(40), configDigest = "b".repeat(64);
+  const checkout = { sha, dirty: false };
+  const target = { environment: "i01-dev-local", isolation: "local-fixture" };
+  const scopes = ["original-approval", "target-probe", "test-session-logout", "worker-health"];
+  const plan = {
+    id: "L2-I01-development-target", version: 1, result: "APPROVED", candidateSha: sha,
+    configDigest, target, authorization: {
+      operator: "developer", approvedBy: "reviewer", scopes,
+      startsAt: new Date(Date.now() - 60_000).toISOString(),
+      endsAt: new Date(Date.now() + 60_000).toISOString(),
+    },
+  };
+  function write(file: string, data: object) {
+    const bytes = JSON.stringify(data);
+    writeFileSync(path.join(root, file), bytes);
+    return createHash("sha256").update(bytes).digest("hex");
+  }
+  const admissionFile = path.join(root, "admission.json");
+  try {
+    const input = (approval = plan, gateSha = sha, sha256?: string) => {
+      const gateDigest = write("gate.json", { id: "L2-G-F", result: "PASS", sha: gateSha });
+      const actualApprovalDigest = write("target.json", approval);
+      const admission = {
+        task: "L2-I01", stage: "I", version: 1, candidateSha: sha, configDigest,
+        releaseScope: "L2-I01-development", environmentDigest: fingerprint(target),
+        receipts: { "L2-G-F": { result: "PASS", sha: gateSha, evidence: "gate.json", evidenceDigest: gateDigest } },
+        i01Target: { file: "target.json", sha256: sha256 ?? actualApprovalDigest },
+      };
+      write("admission.json", admission);
+      return admission;
+    };
+    const admission = input();
+    expect(verifyI01Development(admissionFile, checkout, true)).toMatchObject({
+      result: "ADMISSION_VALIDATED_NOT_RUN", sha, realIntegration: "NOT_RUN", rdsChecks: "NOT_RUN",
+    });
+    expect(() => validateI01Target(plan, admission)).toThrow("I01_TARGET_NOT_APPROVED");
+    expect(() => verifyI01Development(admissionFile, { ...checkout, dirty: true }, true))
+      .toThrow("CANDIDATE_NOT_ADMITTED");
+    input(plan, "c".repeat(40));
+    expect(() => verifyI01Development(admissionFile, checkout, true)).toThrow("STALE_ADMISSION_RECEIPT:L2-G-F");
+    input(plan, sha, "c".repeat(64));
+    expect(() => verifyI01Development(admissionFile, checkout, true)).toThrow("I01_EVIDENCE_DIGEST_MISMATCH");
+    for (const scope of scopes) {
+      input({ ...plan, authorization: { ...plan.authorization, scopes: scopes.filter((s) => s !== scope) } });
+      expect(() => verifyI01Development(admissionFile, checkout, true)).toThrow("I01_AUTHORIZATION_REQUIRED");
+    }
+    input({ ...plan, authorization: { ...plan.authorization, endsAt: new Date(0).toISOString() } });
+    expect(() => verifyI01Development(admissionFile, checkout, true)).toThrow("I01_AUTHORIZATION_REQUIRED");
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 });
 
