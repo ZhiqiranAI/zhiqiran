@@ -82,7 +82,7 @@ node zhiqiranxyz/apps/tool/scripts/run.mjs test:upgrade
 
 `retireExecution`要求不再用于新建且旧队列/在途/provider席位均排空；这是逻辑停用，当前服务器包仍包含A/B字节。历史reader另按历史/资产/备份TTL和外部权威引用检查，缺外部完整性证据继续保留，函数只提出审查建议、从不删除reader。回退到已停用候选须显式校验并restore原固定二进制，不能因队列排空删除历史读取代码。
 
-生产候选B启动额外要求可信 `TOOL_ENGINE_ADMISSION_FILE`、其独立批准SHA256、`TOOL_SOURCE_SHA`、`TOOL_RUNTIME_STAGE`，精确绑定source/profile/build/adapter/artifact/read contract及阶段Gate和外部授权。I要求L2-G-F/L1-RELEASE，P要求L2-G-I，RELEASE要求L2-G-P/L1-RELEASE；本轮仅验证纯策略反例，不生成真实准入或启动real进程。A原有显式生产配置契约不变，未执行任何生产动作。F10包完成只表示受控引擎/桥接/兼容范围完成；工具发布关闭，L2各Gate、原生PG/镜像/真实质量/部署回退/性能/教学/发布仍NOT_RUN。
+受控候选 B 的真实 Worker 启动要求可信 `TOOL_ENGINE_ADMISSION_FILE`、独立批准的文件 SHA-256、`TOOL_SOURCE_SHA`、`TOOL_RUNTIME_STAGE` 和显式外部授权。准入绑定源码、profile、build、adapter、制品和读契约。I、P、RELEASE 分别校验同候选的 `L2-G-F`、`L2-G-I`、`L2-G-P` 为 `PASS`。Tool 独立准入在 I 和 P 分别校验同候选的 `L2-G-F` 和 `L2-G-I`，并要求可信准入摘要、外部授权和已登记的真实测试。当前回归使用本地合成准入数据。实际 Worker 启动、独立 Tool 真实联调、部署和发布仍待验证。
 
 ## F11-01 输入与完整消息预算
 

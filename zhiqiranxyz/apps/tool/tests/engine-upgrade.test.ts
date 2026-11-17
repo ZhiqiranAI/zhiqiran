@@ -595,8 +595,7 @@ it("F1003-ADMISSION real controlled-candidate execution needs exact profile/sour
       endpoint: "https://provider.invalid/v1/chat/completions",
     },
     sha = "a".repeat(40);
-  const admission = {
-    stage: "I",
+  const binding = {
     sha,
     engineBuild: buildB.buildId,
     adapterVersion: configB.adapterVersion,
@@ -604,40 +603,43 @@ it("F1003-ADMISSION real controlled-candidate execution needs exact profile/sour
     profileDigest: policy.profileDigest(profile),
     readContract: "tool-history-read-v1",
     externalActionsAuthorized: true,
-    gates: [
-      { id: "L2-G-F", result: "PASS", sha },
-      { id: "L1-RELEASE", result: "PASS", sha: "b".repeat(40) },
-    ],
   };
-  const bytes = Buffer.from(JSON.stringify(admission)),
-    trusted = createHash("sha256").update(bytes).digest("hex");
-  // Pure policy data, not actual Gate signatures or a real runtime invocation.
-  expect(
-    policy.validateEngineAdmission(bytes, trusted, profile, buildB, sha, "I"),
-  ).toMatchObject({ stage: "I", engineBuild: buildB.buildId });
-  for (const patch of [
-    { stage: "F" },
-    { sha: "c".repeat(40) },
-    { artifactSha256: "bad" },
-    { profileDigest: "bad" },
-    { externalActionsAuthorized: false },
-    { gates: [] },
+  for (const [stage, gateId, otherGate] of [
+    ["I", "L2-G-F", "L2-G-I"],
+    ["P", "L2-G-I", "L2-G-P"],
+    ["RELEASE", "L2-G-P", "L2-G-F"],
   ]) {
-    const data = Buffer.from(JSON.stringify({ ...admission, ...patch }));
-    expect(() =>
-      policy.validateEngineAdmission(
-        data,
-        createHash("sha256").update(data).digest("hex"),
-        profile,
-        buildB,
-        sha,
-        "I",
-      ),
-    ).toThrow();
+    const gate = { id: gateId, result: "PASS", sha };
+    const admission = { ...binding, stage, gates: [gate] };
+    const verify = (patch: Partial<typeof admission> = {}, approvedHash?: string) => {
+      const bytes = Buffer.from(JSON.stringify({ ...admission, ...patch }));
+      const trusted = approvedHash ?? createHash("sha256").update(bytes).digest("hex");
+      return policy.validateEngineAdmission(bytes, trusted, profile, buildB, sha, stage);
+    };
+    expect(verify()).toMatchObject({ stage, sha, engineBuild: buildB.buildId });
+    for (const gates of [
+      [],
+      [{ ...gate, id: otherGate }],
+      [{ ...gate, id: "L1-RELEASE" }],
+      [{ ...gate, result: "FAIL" }],
+      [{ ...gate, sha: "b".repeat(40) }],
+    ]) {
+      expect(() => verify({ gates })).toThrow("ENGINE_ADMISSION_GATE_NOT_PASSED");
+    }
+    for (const patch of [
+      { stage: "F" },
+      { sha: "c".repeat(40) },
+      { engineBuild: "wrong-build" },
+      { adapterVersion: "wrong-adapter" },
+      { artifactSha256: "bad" },
+      { profileDigest: "bad" },
+      { readContract: "wrong-contract" },
+      { externalActionsAuthorized: false },
+    ]) {
+      expect(() => verify(patch)).toThrow("STALE_OR_INCOMPLETE_ENGINE_ADMISSION");
+    }
+    expect(() => verify({}, "bad")).toThrow("UNTRUSTED_ENGINE_ADMISSION");
   }
-  expect(() =>
-    policy.validateEngineAdmission(bytes, "bad", profile, buildB, sha, "I"),
-  ).toThrow("UNTRUSTED_ENGINE_ADMISSION");
 });
 it("F1003-RUNNER package selection includes all three nonempty slices and requires source-bound F10-02 without new Gate authorization", async () => {
   const policy = await import(

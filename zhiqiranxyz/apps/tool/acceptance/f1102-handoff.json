@@ -24,7 +24,7 @@
       "targetStage": "I",
       "targetTask": "L2-I01-03",
       "status": "NOT_RUN",
-      "missingPrerequisite": "G-F/L1-RELEASE and explicit external authorization; native PG/TLS/SSO/independent production Web and Worker"
+      "missingPrerequisite": "Same-candidate L2-G-F and explicit external authorization; native PG/TLS/SSO/independent production Web and Worker"
     },
     {
       "assertionId": "F1102-PROVIDER",

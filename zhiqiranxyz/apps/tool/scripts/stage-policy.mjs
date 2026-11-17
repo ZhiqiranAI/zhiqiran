@@ -154,19 +154,11 @@ export function admitReal(selection, context) {
     context.admission?.task !== selection.task
   )
     throw Error("STALE_OR_MISSING_CANDIDATE_ADMISSION");
-  const required =
-    selection.stage === "I" ? ["L2-G-F", "L1-RELEASE"] : ["L2-G-I"];
+  const required = selection.stage === "I" ? "L2-G-F" : "L2-G-I";
   if (
-    required.some(
-      (id) =>
-        !context.admission.gates?.some(
-          (g) =>
-            g.id === id &&
-            g.result === "PASS" &&
-            (id === "L1-RELEASE"
-              ? /^[a-f0-9]{40}$/.test(g.sha ?? "")
-              : g.sha === context.sha),
-        ),
+    !context.admission.gates?.some(
+      (gate) =>
+        gate.id === required && gate.result === "PASS" && gate.sha === context.sha,
     )
   )
     throw Error("STAGE_GATE_NOT_PASSED");

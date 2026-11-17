@@ -42,23 +42,10 @@ export function validateEngineAdmission(
     a.externalActionsAuthorized !== true
   )
     throw Error("STALE_OR_INCOMPLETE_ENGINE_ADMISSION");
-  const required =
-    stage === "I"
-      ? ["L2-G-F", "L1-RELEASE"]
-      : stage === "P"
-        ? ["L2-G-I"]
-        : ["L2-G-P", "L1-RELEASE"];
+  const required = { I: "L2-G-F", P: "L2-G-I", RELEASE: "L2-G-P" }[stage];
   if (
-    required.some(
-      (id) =>
-        !a.gates?.some(
-          (g) =>
-            g.id === id &&
-            g.result === "PASS" &&
-            (id === "L1-RELEASE"
-              ? /^[a-f0-9]{40}$/.test(g.sha ?? "")
-              : g.sha === sha),
-        ),
+    !a.gates?.some(
+      (gate) => gate.id === required && gate.result === "PASS" && gate.sha === sha,
     )
   )
     throw Error("ENGINE_ADMISSION_GATE_NOT_PASSED");

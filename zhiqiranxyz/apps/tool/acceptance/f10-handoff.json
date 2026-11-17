@@ -24,7 +24,7 @@
       "targetStage": "I",
       "targetTask": "L2-I01-03",
       "status": "NOT_RUN",
-      "missingPrerequisite": "L2-G-F and L1-RELEASE; native PG roles/TLS and forward SQL, SSO, exact image/runtime"
+      "missingPrerequisite": "Same-candidate L2-G-F and explicit external authorization; native PG roles/TLS and forward SQL, SSO, exact image/runtime"
     },
     {
       "assertionId": "F10-SUPPLY-CHAIN",
@@ -72,7 +72,7 @@
       "targetStage": "RELEASE",
       "targetTask": "L2-RELEASE-02",
       "status": "NOT_RUN",
-      "missingPrerequisite": "G-P/L1-RELEASE and explicit release authorization for same verified candidate"
+      "missingPrerequisite": "Same-candidate L2-G-P and explicit release authorization"
     }
   ]
 }

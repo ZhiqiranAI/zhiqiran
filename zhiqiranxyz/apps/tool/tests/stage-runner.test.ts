@@ -124,60 +124,50 @@ it("F0903-RUNNER-COLLECTION empty, skipped, failed, omitted, duplicate and wrong
   ).not.toThrow();
 });
 it("F0903-RUNNER-ADMISSION exact candidate, gates, trusted artifact, real tests and authorization are separately required", () => {
-  const selection = { stage: "I", task: "L2-I01", mode: "real" },
-    sha = "a".repeat(40),
-    sourceDigest = "b".repeat(64),
-    admission = {
-      sha,
-      sourceDigest,
-      stage: "I",
-      task: "L2-I01",
-      gates: [
-        { id: "L2-G-F", result: "PASS", sha },
-        { id: "L1-RELEASE", result: "PASS", sha: "c".repeat(40) },
-      ],
+  const sha = "a".repeat(40);
+  const sourceDigest = "b".repeat(64);
+  for (const [stage, task, gateId, otherGate] of [
+    ["I", "L2-I01", "L2-G-F", "L2-G-I"],
+    ["P", "L2-P01", "L2-G-I", "L2-G-F"],
+  ]) {
+    const selection = { stage, task, mode: "real" };
+    const gate = { id: gateId, result: "PASS", sha };
+    const admission = { stage, task, sha, sourceDigest, gates: [gate] };
+    const verify = (receipt = admission, overrides = {}) => {
+      const bytes = Buffer.from(JSON.stringify(receipt));
+      return policy.admitReal(selection, {
+        sha,
+        sourceDigest,
+        admission: receipt,
+        admissionBytes: bytes,
+        externalAuthorization: true,
+        suiteFiles: ["sample.test.ts"],
+        trustedAdmissionHash: createHash("sha256").update(bytes).digest("hex"),
+        ...overrides,
+      });
     };
-  const bytes = Buffer.from(JSON.stringify(admission)),
-    context = {
-      sha,
-      sourceDigest,
-      admission,
-      admissionBytes: bytes,
-      externalAuthorization: true,
-      suiteFiles: ["tests/integration/i.test.ts"],
-      trustedAdmissionHash: createHash("sha256").update(bytes).digest("hex"),
-    };
-  // Pure policy contract only: this does not execute real adapters or sign a Gate.
-  expect(policy.admitReal(selection, context)).toMatchObject({ mode: "real" });
-  for (const patch of [
-    { sha: "d".repeat(40) },
-    { sourceDigest: "e".repeat(64) },
-    { admission: { ...admission, gates: [] } },
-    { externalAuthorization: false },
-    { suiteFiles: [] },
-    { trustedAdmissionHash: null },
-  ])
-    expect(() =>
-      policy.admitReal(selection, { ...context, ...patch }),
-    ).toThrow();
-  const p = {
-      ...admission,
-      stage: "P",
-      task: "L2-P01",
-      gates: [{ id: "L2-G-I", result: "PASS", sha }],
-    },
-    pb = Buffer.from(JSON.stringify(p));
-  expect(
-    policy.admitReal(
-      { stage: "P", task: "L2-P01", mode: "real" },
-      {
-        ...context,
-        admission: p,
-        admissionBytes: pb,
-        trustedAdmissionHash: createHash("sha256").update(pb).digest("hex"),
-      },
-    ),
-  ).toMatchObject({ stage: "P" });
+    expect(verify()).toEqual(selection);
+    for (const gates of [
+      [],
+      [{ ...gate, id: otherGate }],
+      [{ ...gate, id: "L1-RELEASE" }],
+      [{ ...gate, result: "FAIL" }],
+      [{ ...gate, sha: "c".repeat(40) }],
+    ]) {
+      expect(() => verify({ ...admission, gates })).toThrow("STAGE_GATE_NOT_PASSED");
+    }
+    expect(() => verify({ ...admission, sha: "d".repeat(40) })).toThrow(
+      "STALE_OR_MISSING_CANDIDATE_ADMISSION",
+    );
+    for (const [patch, error] of [
+      [{ sourceDigest: "e".repeat(64) }, "STALE_OR_MISSING_CANDIDATE_ADMISSION"],
+      [{ externalAuthorization: false }, "EXTERNAL_ACTIONS_NOT_AUTHORIZED"],
+      [{ suiteFiles: [] }, "REAL_STAGE_ASSERTIONS_NOT_IMPLEMENTED"],
+      [{ trustedAdmissionHash: "0".repeat(64) }, "UNTRUSTED_ADMISSION_ARTIFACT"],
+    ] as const) {
+      expect(() => verify(admission, patch)).toThrow(error);
+    }
+  }
 });
 it("F0903-RUNNER-PREDECESSORS historical source-bound receipts admit only their declared F prerequisites", () => {
   const registry = JSON.parse(
