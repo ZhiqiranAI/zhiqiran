@@ -4,7 +4,9 @@
 
 2026-11-16 对修复候选 `26ce8d4` 的 L2-G-F 复审为 `PASS / READY`（仅 F）。 [ce623fc 原失败回执](./execution/learn/L2-G-F/attempt-03/report.md)
 
-L2-I01 的本地用例、runner 和 Tool 交付配方已验证。真实准入等待新候选同 SHA Gate、隔离目标与操作授权。 [准入准备](./admission/l2-i01/README.md)
+2026-11-17，候选 `5217cf0` 的同 SHA L2-G-F 为 `PASS / READY`（仅 F）。当前开发阶段取消 RDS 专项放行，停止 RDS 测试和预检。真实 I01 为 `NOT_RUN`。 [Gate 回执](./execution/learn/L2-G-F/attempt-06/gate.json) · [开发阶段范围](./admission/l2-i01/README.md)
+
+用户确认八项授权相关测试均由人工完成并通过。正式切换的证据缺项与现行范围勘误已登记。 [人工测试确认与缺项](./admission/l2-i01/manual-test-confirmation.md) · [文档核对](./ZhiqiranXYZ实施计划覆盖与阶段复核记录.md#2026-11-17-线上任务卡与操作文档复核)
 
 | 文档 | 用途 |
 | --- | --- |

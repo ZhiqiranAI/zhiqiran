@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "L2-I02-local-regression",
+  "task": "L2-I02",
+  "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+  "observedAt": "2026-11-17T16:37:26+08:00",
+  "result": "PASS_I02_LOCAL_REGRESSION",
+  "evidenceScope": "DEVELOPMENT_FIXTURE_ONLY",
+  "gate": {
+    "file": "../../L2-G-F/attempt-07/gate.json",
+    "sha256": "bdea7e38aa08030dd614f6f1e01ea752ed9483bc75c83ae5fa45afa3ef78627f"
+  },
+  "i01Development": {
+    "file": "../../L2-G-F/attempt-07/development/receipt.json",
+    "sha256": "7b9cc761746a9319d39d8c1f944b84c8830b6c8932a46c30ae32ab9d7fd18fda"
+  },
+  "runs": [
+    {
+      "name": "committed-fixture-tests",
+      "report": "./vitest.json",
+      "reportSha256": "477a46d468ccfeb9eb74816ca96e97bce9ef7e9407d9af6d92a3a6118bdc3683",
+      "passed": [
+        "L20301-PERSONAL independent goal creates a real personal attempt without enrollment task template or fabricated course outcome",
+        "L20301-PERSONAL-PRIVACY original personal drafts obey goal soft deletion restoration and final erasure without a course",
+        "L20301-PERSONAL-SNAPSHOT manual personal conditions stay fixed across goal edits and request replay while foreign goals and injected enrollment are denied",
+        "L20603-EVIDENCE compares actual immutable retest and transfer submissions through the owner API",
+        "L20801-GOAL-FENCE denies creation from an old ADP goal without leaving an attempt or an idempotency receipt",
+        "L20801-HISTORICAL-GOAL fences old personal attempts in detail, paging and both exports while preserving ordinary work",
+        "L20802-JOURNEY exercises the first batch with two online learners and both tool ledgers",
+        "L20802-RECOVERY reopens persisted apps without resurrecting admission, old QA references or mentor delegation",
+        "L20802-RETIRE rejects retired paths and SQL capabilities after replaying the mixed-data migration"
+      ],
+      "filterExcluded": 56,
+      "selectedPassed": 9
+    },
+    {
+      "name": "supplemental-cutover-test",
+      "report": "./cutover-vitest.json",
+      "reportSha256": "fc288e5afcfb0868d5bc6813598e384178f2f9564e253f19e284daa82b9adc8b",
+      "passed": [
+        "L2I02LOCAL-CUTOVER checks current submission paths and denies the former offline payload"
+      ],
+      "filterExcluded": 16,
+      "selectedPassed": 1
+    }
+  ],
+  "selectedPassed": 10,
+  "sourceClean": true,
+  "supplementalProbe": {
+    "baseTest": "zhiqiranxyz/apps/learn/tests/tool-evidence.test.ts",
+    "baseTestSha256": "f2b1932ce14274930e02d73fdcaf74406628f46e7635cd76cd09982f6d50ac38",
+    "patch": "./cutover-probe.patch",
+    "patchSha256": "2cf47d6ee760eabc07c811fa9cc516859bf2a4466309542d16c45b5c9ed523e9",
+    "candidateCodeChanged": false
+  },
+  "rdsSpecializedChecks": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "l2GI": "NOT_RUN",
+  "realCloudCalls": 0,
+  "push": "NOT_RUN",
+  "deployment": "NOT_RUN"
+}

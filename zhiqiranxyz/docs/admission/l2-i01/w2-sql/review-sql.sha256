@@ -1,0 +1,14 @@
+# W2 SQL review only. Paths relative to the Git root.
+69d2e12a156d5ac4bc93cb99fba9b7a81443cf18de406301f05e1e87705a9a49  zhiqiranxyz/docs/admission/l2-i01/w2-sql/01-roles.sql
+a958e75936fe57e7e9dfe522cd6061deab01ea0470e19b1ce02d523b0b01a751  zhiqiranxyz/docs/admission/l2-i01/w2-sql/02-create-learn.sql
+b584446fe5628423e9aa55cd2287be32da5daedcce5e485dfab28d087882a44b  zhiqiranxyz/docs/admission/l2-i01/w2-sql/03-create-tool.sql
+d0a603fab2dcae565aec694bdcd9c27bf2d15f9d2b60cf73e4b9786af4b7bc6e  zhiqiranxyz/docs/admission/l2-i01/w2-sql/04-cross-db.sql
+457a724b73ac06fb809a9c669866143285aac39ec0e581dc89ba1ba0b95e1cb1  zhiqiranxyz/docs/admission/l2-i01/w2-sql/05-open-for-migration.sql
+10089dc574aae1378660b4f061bfe91791942b3bb5663039c3bf57a4895affaf  zhiqiranxyz/docs/admission/l2-i01/w2-sql/06-empty-baseline.sql
+2c6ebea8933ce409e12774ff4e8edb58ec88202d6318028478766498633a3fc2  zhiqiranxyz/docs/admission/l2-i01/w2-sql/07-learn-runtime.sql
+ac20104c65dafd13833ac4cc9286f96d813ad97cf2152d81321bda42358c96fe  zhiqiranxyz/docs/admission/l2-i01/w2-sql/08-tool-runtime.sql
+4057d7c2f750ec85ec73f8b1008a4bcd9ff0d1bfcfadbe0a8ff51828548c3d77  zhiqiranxyz/docs/admission/l2-i01/w2-sql/09-runtime-connect.sql
+2d933aa209dbfadb2de6dc3b1a58f91928ac55a621a910d23ce94c954a83a1c2  zhiqiranxyz/docs/admission/l2-i01/w2-sql/10-quarantine.sql
+24392501d4e9514fb5593b5d9e3c76a5813a3c99e4194cfdec6ee6719829d8a7  zhiqiranxyz/docs/admission/l2-i01/w2-sql/close-migrators.sql
+8e137e6fa6dae90043894efb4b87d7fa7e1997f9b77432385f99bd4375cd0e0e  zhiqiranxyz/docs/admission/l2-i01/w2-sql/verify-runtime.sql
+962600a4a5b228fd49153560ca58a53dba1bab281ca55fad254269ad8101b7ef  zhiqiranxyz/docs/admission/l2-i01/w2-sql/rehearse.mjs

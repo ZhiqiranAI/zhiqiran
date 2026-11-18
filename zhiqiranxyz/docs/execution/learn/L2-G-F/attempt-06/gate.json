@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "sha": "5217cf0bfd47f9a296ab4d0ff6d874a5ba8beb88",
+  "candidateFile": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-17T03-24-01.055Z-1baab22b-5c7a-459c-aa04-2626ffde12b3/candidate.json",
+  "candidateSha256": "4e65524b43b27ab642e15d1c3f4d37b5c4901e74d90ebd2dab6f20a4e4ea1939",
+  "receiptFile": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-17T03-24-01.055Z-1baab22b-5c7a-459c-aa04-2626ffde12b3/receipt.json",
+  "receiptSha256": "d96adf55883eded17900aa674c58ef39921cb314a378db82264be4246049fb8a",
+  "verificationId": "aac08284-2d83-4bb3-94a2-a84225be3f7f",
+  "frozenPassingTests": 921,
+  "openBlockingFindings": [],
+  "regressionFindingsRechecked": [
+    "L2-GF-002",
+    "L2-GF-003",
+    "L2-GF-004"
+  ],
+  "previousGate": {
+    "file": "../attempt-05/gate.json",
+    "sha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+    "result": "PASS",
+    "evidenceDigest": "9b2b2c3343acc316d94405fd3ff84b7ec520b75e5ec5a67ca76b28f599409269"
+  },
+  "fEvidenceIntegrity": "./f-evidence-check.json",
+  "rollbackEvidence": "./rollback-check.json",
+  "i01Evidence": "./i01-boundary-check.json",
+  "toolAdmissionEvidence": "./tool-admission-check.json",
+  "standaloneF09Evidence": "./standalone-f09-check.json",
+  "localBuildArchive": {
+    "file": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-17T03-24-01.055Z-1baab22b-5c7a-459c-aa04-2626ffde12b3/local-builds.tar.gz",
+    "sha256": "aad24c09ba1b92a3b7d636f942cd7ee8309b61a948ad7c0efa1dda8d06a360f1",
+    "files": 295
+  },
+  "reviewer": "Codex local acceptance review",
+  "independentHumanSignoff": "NOT_RUN",
+  "reviewedAt": "2026-11-17T11:29:38+08:00",
+  "realIntegration": "NOT_RUN",
+  "l2IntegrationAdmission": "BLOCKED_PENDING_VERIFIED_ISOLATED_TARGET_AUTHORIZATION_AND_EXECUTION_EVIDENCE",
+  "nativePostgresMigrationAndRestore": "NOT_RUN",
+  "realCloudCalls": 0,
+  "productionCredentialsUsed": false,
+  "externalPublication": "NOT_RUN"
+}

@@ -1,0 +1,21 @@
+{
+  "sha": "26ce8d4223895f50e14c7656ee5721ef60d710e9",
+  "status": "STATIC_ONLY",
+  "requiredFReceipt": [
+    "L2-G-F"
+  ],
+  "missingSuites": {
+    "L2-I01": "MISSING_STAGE_ASSERTIONS:L2-I01",
+    "L2-I01-01": "MISSING_STAGE_ASSERTIONS:L2-I01-01",
+    "L2-I01-02": "MISSING_STAGE_ASSERTIONS:L2-I01-02",
+    "L2-I01-03": "MISSING_STAGE_ASSERTIONS:L2-I01-03"
+  },
+  "deliveryRequiresLegacyL1Release": true,
+  "toolUnitsUnimplemented": [
+    "tool-web",
+    "tool-worker"
+  ],
+  "realIntegration": "NOT_RUN",
+  "actualAdmissionCreated": false,
+  "realCloudCalls": 0
+}

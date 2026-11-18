@@ -1,0 +1,22 @@
+{
+  "changedFiles": [
+    "docs/i01-development.md",
+    "scripts/i01-development.mjs",
+    "scripts/i01-policy.mjs",
+    "scripts/verify.mjs",
+    "tests/i01-local.test.ts",
+    "tests/online-retirement.test.ts"
+  ],
+  "additionalFTests": [
+    "L2I01DEV-ORIGINAL verifies approval and original byte delivery with an injected preview",
+    "binds development execution to the exact Gate and a sealed local approval with every operation scope"
+  ],
+  "learnTestsInAffectedFiles": {
+    "delivery.test.ts": 14,
+    "i01-local.test.ts": 4,
+    "online-retirement.test.ts": 7,
+    "runner.test.ts": 8
+  },
+  "rerunOfStandaloneToolF09": "NOT_RUN_UNAFFECTED",
+  "rdsSpecializedChecks": "NOT_RUN"
+}

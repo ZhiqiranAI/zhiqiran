@@ -1,0 +1,14 @@
+{
+  "task": "L2-I01",
+  "stage": "I",
+  "releaseScope": "L2-I01-development",
+  "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+  "gateDigest": "bdea7e38aa08030dd614f6f1e01ea752ed9483bc75c83ae5fa45afa3ef78627f",
+  "result": "PASS_I01_DEVELOPMENT_LOCAL",
+  "realIntegration": "NOT_RUN",
+  "rdsChecks": "NOT_RUN",
+  "tests": {
+    "learn": 5,
+    "tool": 4
+  }
+}

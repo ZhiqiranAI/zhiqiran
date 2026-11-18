@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "task": "L2-I01-W2-READONLY-PREFLIGHT",
+  "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+  "gateSha256": "9b2b2c3343acc316d94405fd3ff84b7ec520b75e5ec5a67ca76b28f599409269",
+  "w1ReceiptSha256": "19d0cbed3b1e98140b613f4a829bb3be8acd93be4c0079c97a13418bd039bcbd",
+  "reviewSqlManifestSha256": "9c2600bfc4e57461993e5708a038f2df9e06d112f39648a4c612dc8711fd8956",
+  "candidateSqlManifestSha256": "efe6c39dcf092e62e669bb9fb79e034105988c79346da5742e9de4cf8e2327f3",
+  "reviewSqlFilesChecked": 12,
+  "rehearsalRunnerChecked": true,
+  "candidateSqlFilesChecked": 59,
+  "authorization": "SQL_REVIEW_APPROVED; EXECUTION_NOT_AUTHORIZED; READ_ONLY_PREFLIGHT_EXECUTED",
+  "result": "NO_GO_SHARED_INSTANCE",
+  "observedFrom": "2026-11-17T09:11:34+08:00",
+  "observedUntil": "2026-11-17T09:13:36+08:00",
+  "region": "cn-shanghai",
+  "instanceId": "pgm-uf6hs61s4ln82yw1",
+  "controlPlane": {
+    "network": {
+      "status": "READ_OK",
+      "data": {
+        "endpoints": [
+          {
+            "host": "pgm-uf6hs61s4ln82yw1.pg.rds.aliyuncs.com",
+            "port": "5432",
+            "type": "Normal",
+            "vpc": "vpc-uf6gx92lamuioxhl9i93l",
+            "vswitch": "vsw-uf6xipgberiuwxkrqcoc4"
+          },
+          {
+            "host": "pgm-uf6hs61s4ln82yw1ao.pg.rds.aliyuncs.com",
+            "port": "5432",
+            "type": "Normal",
+            "vpc": "",
+            "vswitch": ""
+          }
+        ],
+        "requestId": "01A1E70F-34F2-528B-A6A6-E9CA4753FDEE"
+      }
+    },
+    "ssl": {
+      "status": "READ_OK",
+      "data": {
+        "enabled": "on",
+        "expiresAt": "2027-11-09T10:47:13Z",
+        "requestId": "01A1E70F-38E8-592B-A88A-C666CB5CF101"
+      }
+    },
+    "accounts": {
+      "status": "READ_OK",
+      "data": {
+        "accounts": [
+          {
+            "name": "zhiqiranxyztestnew",
+            "status": "Available",
+            "type": "Super"
+          },
+          {
+            "name": "zhiqiranxyz",
+            "status": "Available",
+            "type": "Normal"
+          },
+          {
+            "name": "zhiqiranxyztest",
+            "status": "Available",
+            "type": "Normal"
+          }
+        ],
+        "requestId": "01A1E70F-39D2-529D-A467-D229D5F72B6E"
+      }
+    }
+  },
+  "privatePath": {
+    "host": "pgm-uf6hs61s4ln82yw1.pg.rds.aliyuncs.com",
+    "port": 5432,
+    "probeSource": "current work Mac; no selected in-VPC probe host",
+    "status": "CONNECT_TIMEOUT",
+    "resolvedAddresses": [
+      "192.168.0.99"
+    ],
+    "verifyFull": "UNVERIFIED_FROM_TARGET_NETWORK",
+    "caSha256": "2dc6de20eab8451cc779001466f42b5ed05e554bbf479de6f194c35a1bfbc436"
+  },
+  "catalogSession": {
+    "status": "READ_OK",
+    "observedAt": "2026-11-17T09:13:36+08:00",
+    "host": "pgm-uf6hs61s4ln82yw1ao.pg.rds.aliyuncs.com",
+    "mode": "verify-full",
+    "path": "EXISTING_NONPRODUCTION_PUBLIC_ENDPOINT",
+    "db": "zhiqiranxyztest",
+    "role": "zhiqiranxyztest",
+    "sessionRole": "zhiqiranxyztest",
+    "serverVersion": "18.6",
+    "transactionReadOnly": "on",
+    "tls": {
+      "ssl": true,
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384"
+    }
+  },
+  "databases": [
+    {
+      "owner": "alicloud_rds_admin",
+      "datname": "postgres",
+      "defaultAcl": true,
+      "publicTemp": true,
+      "publicConnect": true,
+      "allowConnections": true
+    },
+    {
+      "owner": "aurora",
+      "datname": "rdsadmin",
+      "defaultAcl": false,
+      "publicTemp": false,
+      "publicConnect": false,
+      "allowConnections": true
+    },
+    {
+      "owner": "zhiqiranxyz",
+      "datname": "zhiqiranxyz",
+      "defaultAcl": false,
+      "publicTemp": false,
+      "publicConnect": false,
+      "allowConnections": true
+    },
+    {
+      "owner": "zhiqiranxyztest",
+      "datname": "zhiqiranxyztest",
+      "defaultAcl": false,
+      "publicTemp": true,
+      "publicConnect": false,
+      "allowConnections": true
+    }
+  ],
+  "roles": [
+    {
+      "login": true,
+      "inherit": true,
+      "rolname": "alicloud_rds_admin",
+      "createdb": true,
+      "bypassrls": true,
+      "superuser": true,
+      "createrole": true,
+      "replication": true
+    },
+    {
+      "login": false,
+      "inherit": true,
+      "rolname": "pg_rds_superuser",
+      "createdb": true,
+      "bypassrls": true,
+      "superuser": false,
+      "createrole": true,
+      "replication": true
+    },
+    {
+      "login": true,
+      "inherit": true,
+      "rolname": "zhiqiranxyz",
+      "createdb": false,
+      "bypassrls": false,
+      "superuser": false,
+      "createrole": false,
+      "replication": false
+    },
+    {
+      "login": true,
+      "inherit": true,
+      "rolname": "zhiqiranxyztest",
+      "createdb": false,
+      "bypassrls": false,
+      "superuser": false,
+      "createrole": false,
+      "replication": false
+    },
+    {
+      "login": true,
+      "inherit": true,
+      "rolname": "zhiqiranxyztestnew",
+      "createdb": true,
+      "bypassrls": true,
+      "superuser": false,
+      "createrole": true,
+      "replication": true
+    }
+  ],
+  "connectMatrix": [
+    {
+      "role": "zhiqiranxyz",
+      "db": "postgres",
+      "connect": true
+    },
+    {
+      "role": "zhiqiranxyz",
+      "db": "rdsadmin",
+      "connect": false
+    },
+    {
+      "role": "zhiqiranxyz",
+      "db": "zhiqiranxyz",
+      "connect": true
+    },
+    {
+      "role": "zhiqiranxyz",
+      "db": "zhiqiranxyztest",
+      "connect": false
+    },
+    {
+      "role": "zhiqiranxyztest",
+      "db": "postgres",
+      "connect": true
+    },
+    {
+      "role": "zhiqiranxyztest",
+      "db": "rdsadmin",
+      "connect": false
+    },
+    {
+      "role": "zhiqiranxyztest",
+      "db": "zhiqiranxyz",
+      "connect": false
+    },
+    {
+      "role": "zhiqiranxyztest",
+      "db": "zhiqiranxyztest",
+      "connect": true
+    },
+    {
+      "role": "zhiqiranxyztestnew",
+      "db": "postgres",
+      "connect": true
+    },
+    {
+      "role": "zhiqiranxyztestnew",
+      "db": "rdsadmin",
+      "connect": false
+    },
+    {
+      "role": "zhiqiranxyztestnew",
+      "db": "zhiqiranxyz",
+      "connect": true
+    },
+    {
+      "role": "zhiqiranxyztestnew",
+      "db": "zhiqiranxyztest",
+      "connect": true
+    }
+  ],
+  "effectiveRolePathsToOwnersAndAdmin": [
+    {
+      "member": "pg_rds_superuser",
+      "target": "zhiqiranxyz",
+      "member_path": false,
+      "inherit_path": true,
+      "set_path": true
+    },
+    {
+      "member": "pg_rds_superuser",
+      "target": "zhiqiranxyztest",
+      "member_path": false,
+      "inherit_path": true,
+      "set_path": true
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "pg_rds_superuser",
+      "member_path": true,
+      "inherit_path": true,
+      "set_path": true
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "zhiqiranxyz",
+      "member_path": false,
+      "inherit_path": true,
+      "set_path": true
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "zhiqiranxyztest",
+      "member_path": false,
+      "inherit_path": true,
+      "set_path": true
+    }
+  ],
+  "directRoleEdges": [
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_collector_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_conversion_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_document_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_identity_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_preview_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_recovery_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_web_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "learn_worker_runtime",
+      "admin_option": true,
+      "inherit_option": false,
+      "set_option": false
+    },
+    {
+      "member": "zhiqiranxyztestnew",
+      "target": "pg_rds_superuser",
+      "admin_option": false,
+      "inherit_option": false,
+      "set_option": true
+    }
+  ],
+  "w2TargetObjects": {
+    "databasesFound": 0,
+    "rolesFound": 0
+  },
+  "stopConditions": [
+    {
+      "id": "PUBLIC_CONNECT_EXISTING_DB",
+      "database": "postgres",
+      "result": "FAIL",
+      "consequence": "The approved 04-cross-db.sql includes this connectable non-template maintenance DB."
+    },
+    {
+      "id": "EXISTING_PRIVILEGED_CROSS_DB_PATH",
+      "role": "zhiqiranxyztestnew",
+      "result": "CONFIRMED_CATALOG",
+      "consequence": "This existing login has effective formal database CONNECT and a role SET path. No privileged login, role switch, or formal DB connection was performed."
+    },
+    {
+      "id": "PRIVATE_VERIFY_FULL",
+      "result": "UNVERIFIED",
+      "consequence": "The private FQDN resolved, but TCP to port 5432 timed out from the Mac. No in-VPC host was authorized or tested."
+    },
+    {
+      "id": "W2_OPERATOR_AUTHORIZATION",
+      "result": "PENDING",
+      "consequence": "The inventory login lacks CREATEDB and CREATEROLE. No approved named W2 operator or bootstrap permission evidence for it."
+    }
+  ],
+  "cloudChanges": "NOT_RUN",
+  "ossAccess": "NOT_RUN",
+  "formalDatabaseConnection": "NOT_RUN",
+  "privilegedAccountLoginAndSetRole": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "deployment": "NOT_RUN",
+  "push": "NOT_RUN"
+}

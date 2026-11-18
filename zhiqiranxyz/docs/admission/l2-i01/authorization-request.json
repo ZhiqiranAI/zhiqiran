@@ -2,21 +2,210 @@
   "version": 1,
   "task": "L2-I01",
   "status": "DRAFT_NOT_AUTHORIZED",
+  "developmentScope": {
+    "rdsGate": "REMOVED",
+    "rdsTests": "STOPPED",
+    "rdsPreflightWindow": "CANCELLED",
+    "effectiveOn": "2026-11-17"
+  },
   "baseSha": "26ce8d4223895f50e14c7656ee5721ef60d710e9",
-  "candidateSha": null,
+  "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
   "isolatedEnvironment": null,
   "operator": null,
   "approver": null,
   "window": null,
   "scopes": [
-    {"id":"target-probe","status":"NOT_GRANTED","scope":"隔离 Learn、Tool、SSO、www HTTPS，限定账号、课程和原件用途，允许 HEAD/GET/Range 和拒绝验证"},
-    {"id":"test-session-logout","status":"NOT_GRANTED","scope":"两个专用测试用户和会话签发。仅注销指定测试会话，复核跨应用注销和错 Origin 拒绝"},
-    {"id":"readonly-sql","status":"NOT_GRANTED","scope":"隔离 Learn/Tool RDS 的数据基线、角色 ACL、TLS 和已安装 SQL 只读检查"},
-    {"id":"explicit-sql","status":"NOT_GRANTED","scope":"独立管理身份在批准窗口执行清单中的 048/049 或空库 001–049、当前权限及适用 Tool/账本 SQL"},
-    {"id":"private-storage-and-identity","status":"NOT_GRANTED","scope":"指定 OSS Bucket/前缀、私有样本、RAM/STS 角色与批准操作。单列写入、回收和删除，保留对象与旧记录的处置待定"},
-    {"id":"build-register-deploy","status":"NOT_GRANTED","scope":"同候选锁定基础镜像、Flow/ACR、六单元隔离目标与 www 站点适配。仅按获准步骤构建、登记并部署"},
-    {"id":"worker-health","status":"NOT_GRANTED","scope":"逐目标验证 Learn 预览/回收、隔离转换、Tool Worker 的租约、幂等、停切和授权。供应商调用交 I02 另行批准"},
-    {"id":"backup-and-rollback","status":"NOT_GRANTED","scope":"独立归档和隔离恢复目标、备份引用、允许的镜像回退及探测。恢复后核对 049 与当前权限，再开放流量"}
+    {
+      "id": "target-probe",
+      "status": "NOT_GRANTED",
+      "scope": "隔离 Learn、Tool、SSO、www HTTPS，限定账号、课程和原件用途，允许 HEAD/GET/Range 和拒绝验证",
+      "proposedWindows": [
+        "W3"
+      ],
+      "reviewBoundary": "四个隔离 HTTPS Origin、SSO 回调及 approved 样本绑定和身份，限定 GET/HEAD/Range 与拒绝探测。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "响应和脱敏检查结果，绑定候选和目标。"
+    },
+    {
+      "id": "test-session-logout",
+      "status": "NOT_GRANTED",
+      "scope": "两个专用测试用户和会话签发。仅注销指定测试会话，复核跨应用注销和错 Origin 拒绝",
+      "proposedWindows": [
+        "W3"
+      ],
+      "reviewBoundary": "两个专用测试账号和临时会话，明确唯一允许注销的账号及会话。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "错 Origin 拒绝及指定会话在 Learn/Tool 同时失效的脱敏记录。"
+    },
+    {
+      "id": "readonly-sql",
+      "status": "NOT_GRANTED",
+      "scope": "既有正式 I01 runner 的只读 SQL 操作项。开发阶段停止执行。",
+      "proposedWindows": [],
+      "reviewBoundary": "历史授权和回执仅供追溯。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": null
+    },
+    {
+      "id": "explicit-sql",
+      "status": "NOT_GRANTED",
+      "scope": "独立管理身份在批准窗口执行清单中的 048/049 或空库 001–049、当前权限及适用 Tool/账本 SQL",
+      "proposedWindows": [
+        "W2"
+      ],
+      "reviewBoundary": "独立管理身份，逐库逐文件审批前向链、当前权限和兼容 Tool/账本 SQL，保留数据与批准。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "SQL 清单及摘要、迁移前后基线、权限回执、退役围栏。"
+    },
+    {
+      "id": "private-storage-and-identity",
+      "status": "NOT_GRANTED",
+      "scope": "指定 OSS Bucket/前缀、私有样本、RAM/STS 角色与批准操作。单列写入、回收和删除，保留对象与旧记录的处置待定",
+      "proposedWindows": [
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "reviewBoundary": "仅登记的私有 Bucket/前缀和样本键。按角色列明 STS、读、写及可选回收删除，删除键和时窗单签。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "对象摘要和访问隔离证据，若执行写入或删除则留操作与终态记录。"
+    },
+    {
+      "id": "build-register-deploy",
+      "status": "NOT_GRANTED",
+      "scope": "同候选锁定基础镜像、Flow/ACR、六单元隔离目标与 www 站点适配。仅按获准步骤构建、登记并部署",
+      "proposedWindows": [
+        "W2"
+      ],
+      "reviewBoundary": "固定候选、镜像基座及配置摘要。逐一列明 Flow、ACR、ECS 和 www 的实际目标、操作和预算。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "镜像/站点产物摘要、构建/部署回执和各单元运行摘要。"
+    },
+    {
+      "id": "worker-health",
+      "status": "NOT_GRANTED",
+      "scope": "逐目标验证 Learn 预览/回收、隔离转换、Tool Worker 的租约、幂等、停切和授权。供应商调用交 I02 另行批准",
+      "proposedWindows": [
+        "W3"
+      ],
+      "reviewBoundary": "指定 Learn 预览/回收进程、隔离转换及 Tool Worker，逐项注明允许的健康探测或停切/重启。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "租约、幂等、优雅停止、转换隔离和恢复证据。"
+    },
+    {
+      "id": "backup-and-rollback",
+      "status": "NOT_GRANTED",
+      "scope": "独立归档和隔离恢复目标、备份引用、允许的镜像回退及探测。恢复后核对 049 与当前权限，再开放流量",
+      "proposedWindows": [
+        "W2",
+        "W4"
+      ],
+      "reviewBoundary": "明确备份集、归档目标、恢复隔离目标及兼容镜像和回退触发，回退或清理须按审批执行。",
+      "targetRef": null,
+      "operator": null,
+      "approvedBy": null,
+      "approvalRef": null,
+      "expectedEvidence": "备份回执，若执行恢复则附 049、当前权限和批准下载正反例。"
+    }
   ],
-  "realIntegration": "NOT_RUN"
+  "realIntegration": "NOT_RUN",
+  "manualTestConfirmation": "./manual-test-confirmation.md",
+  "i01TargetDraft": "./i01-target-draft.json",
+  "gateEvidence": "../../execution/learn/L2-G-F/attempt-05/gate.json",
+  "gateEvidenceSha256": "9b2b2c3343acc316d94405fd3ff84b7ec520b75e5ec5a67ca76b28f599409269",
+  "timezone": "Asia/Shanghai",
+  "windowPlan": [
+    {
+      "id": "W1",
+      "purpose": "历史只读盘点，保留原观测期。",
+      "status": "EXECUTED_READ_ONLY",
+      "startsAt": null,
+      "endsAt": null,
+      "observedFrom": "2026-11-17T08:25:03+08:00",
+      "observedUntil": "2026-11-17T08:29:25+08:00"
+    },
+    {
+      "id": "W2",
+      "purpose": "准备与切换。仅执行逐项获批的备份、显式 SQL、测试素材登记、构建、登记和隔离部署。",
+      "status": "PENDING_CONFIRMATION",
+      "startsAt": null,
+      "endsAt": null
+    },
+    {
+      "id": "W3",
+      "purpose": "I01 联调。交付证据核对完毕后，在批准的账号和目标上执行真实探测与指定会话注销。",
+      "status": "PENDING_CONFIRMATION",
+      "startsAt": null,
+      "endsAt": null
+    },
+    {
+      "id": "W4",
+      "purpose": "按需回退与清理。范围、触发条件、恢复目标与对象处置经单独批准后执行。",
+      "status": "PENDING_CONFIRMATION",
+      "startsAt": null,
+      "endsAt": null
+    }
+  ],
+  "w1Approval": {
+    "status": "APPROVED_AND_EXECUTED_READ_ONLY",
+    "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+    "source": "user approval in this conversation",
+    "scope": [
+      "known Shanghai RDS instance metadata and development database catalog",
+      "known Shanghai OSS bucket metadata"
+    ],
+    "evidence": "./w1-inventory.json",
+    "observedFrom": "2026-11-17T08:25:03+08:00",
+    "observedUntil": "2026-11-17T08:29:25+08:00"
+  },
+  "w2SqlReview": {
+    "status": "REVIEW_APPROVED_EXECUTION_NOT_AUTHORIZED",
+    "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+    "source": "user approval in this conversation",
+    "sqlManifest": "./w2-sql/review-sql.sha256",
+    "sqlManifestSha256": "9c2600bfc4e57461993e5708a038f2df9e06d112f39648a4c612dc8711fd8956"
+  },
+  "w2ReadOnlyPreflight": {
+    "status": "APPROVED_AND_EXECUTED_READ_ONLY",
+    "source": "user approval in this conversation",
+    "result": "NO_GO_SHARED_INSTANCE",
+    "observedFrom": "2026-11-17T09:11:34+08:00",
+    "observedUntil": "2026-11-17T09:13:36+08:00",
+    "evidence": "./w2-readonly-preflight.json",
+    "conditionalWindowRequest": "./w2-execution-request.md"
+  },
+  "w2DedicatedRdsReview": {
+    "status": "CANCELLED_FOR_DEVELOPMENT",
+    "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+    "targetKind": "DEDICATED_NON_PRODUCTION_RDS",
+    "region": "cn-shanghai",
+    "instanceId": null,
+    "operator": null,
+    "approvedWindow": null,
+    "preflight": "NOT_RUN",
+    "sqlExecution": "NOT_RUN",
+    "proposal": "./w2-dedicated-rds-review.md"
+  },
+  "scopesStatusAppliesTo": "正式 W2–W4 的操作授权草案。W1 和共享 RDS 预检只记录当时已执行的范围。当前开发阶段无 RDS 测试及预检窗口。"
 }

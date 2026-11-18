@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "sha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+  "candidateFile": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-16T23-54-30.220Z-ee92b133-760b-4ee2-845b-253ed532ab2d/candidate.json",
+  "candidateSha256": "1eddf2361a817cc37d2ddadedc080be915f6082bb4819b12e6e608b484401c6f",
+  "receiptFile": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-16T23-54-30.220Z-ee92b133-760b-4ee2-845b-253ed532ab2d/receipt.json",
+  "receiptSha256": "82162efe3700ebda29b85f30146e70a639be7dcabe76447278d0d2a084471714",
+  "verificationId": "1b50987d-5cf7-4a05-b56e-2d050882e477",
+  "frozenPassingTests": 921,
+  "openBlockingFindings": [],
+  "regressionFindingsRechecked": [
+    "L2-GF-002",
+    "L2-GF-003",
+    "L2-GF-004"
+  ],
+  "previousGate": {
+    "file": "../attempt-04/gate.json",
+    "sha": "26ce8d4223895f50e14c7656ee5721ef60d710e9",
+    "result": "PASS",
+    "evidenceDigest": "4d1157f00019f2b4812780d02309d7139237e3c49fd60dddb04085e7c9ac8cd2"
+  },
+  "fEvidenceIntegrity": "./f-evidence-check.json",
+  "rollbackEvidence": "./rollback-check.json",
+  "i01Evidence": "./i01-boundary-check.json",
+  "reviewer": "Codex local acceptance review",
+  "independentHumanSignoff": "NOT_RUN",
+  "reviewedAt": "2026-11-17 Asia/Shanghai",
+  "realIntegration": "NOT_RUN",
+  "l2IntegrationAdmission": "BLOCKED_PENDING_VERIFIED_ISOLATED_TARGET_AUTHORIZATION_AND_EXECUTION_EVIDENCE",
+  "nativePostgresMigrationAndRestore": "NOT_RUN",
+  "realCloudCalls": 0,
+  "productionCredentialsUsed": false,
+  "externalPublication": "NOT_RUN"
+}

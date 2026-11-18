@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "task": "L2-I01",
+  "window": "W1",
+  "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+  "gateEvidenceSha256": "9b2b2c3343acc316d94405fd3ff84b7ec520b75e5ec5a67ca76b28f599409269",
+  "result": "PARTIAL",
+  "scope": "READ_ONLY_INVENTORY",
+  "observedFrom": "2026-11-17T08:25:03+08:00",
+  "observedUntil": "2026-11-17T08:29:25+08:00",
+  "rds": {
+    "instanceId": "pgm-uf6hs61s4ln82yw1",
+    "metadata": {
+      "status": "READ_OK",
+      "data": {
+        "instance": {
+          "engine": "PostgreSQL",
+          "engineVersion": "18.0",
+          "networkType": "VPC",
+          "region": "cn-shanghai",
+          "status": "Running",
+          "vpc": "vpc-uf6gx92lamuioxhl9i93l",
+          "vswitch": "vsw-uf6xipgberiuwxkrqcoc4"
+        },
+        "requestId": "01A1E6E4-8E55-56E7-B6DB-31DFBA69B259"
+      }
+    },
+    "instanceSsl": {
+      "status": "READ_OK",
+      "data": {
+        "certType": null,
+        "expiresAt": "2027-11-09T10:47:13Z",
+        "requestId": "01A1E6E4-8E30-5FD2-94EB-2ED6AF15F909",
+        "ssl": "on",
+        "status": null
+      }
+    },
+    "network": {
+      "status": "READ_OK",
+      "data": {
+        "endpoints": [
+          {
+            "port": "5432",
+            "type": "Normal",
+            "vpc": "vpc-uf6gx92lamuioxhl9i93l",
+            "vswitch": "vsw-uf6xipgberiuwxkrqcoc4"
+          },
+          {
+            "port": "5432",
+            "type": "Normal",
+            "vpc": "",
+            "vswitch": ""
+          }
+        ],
+        "requestId": "01A1E6E7-82D3-5836-9077-714375116074"
+      }
+    },
+    "developmentDatabase": {
+      "status": "READ_OK",
+      "data": {
+        "databases": [
+          {
+            "engine": "PostgreSQL",
+            "name": "zhiqiranxyztest",
+            "status": "Running"
+          }
+        ],
+        "requestId": "01A1E6E4-92B2-5463-A1E9-121A9FCD7704"
+      }
+    },
+    "developmentCatalog": {
+      "status": "READ_OK",
+      "observedAt": "2026-11-17T08:28:17+08:00",
+      "attemptedDatabases": [
+        "zhiqiranxyztest"
+      ],
+      "toolRuntimeConnection": "NOT_RUN_NO_REGISTERED_CONNECTION",
+      "connectionMode": "verify-full",
+      "host": "pgm-uf6hs61s4ln82yw1ao.pg.rds.aliyuncs.com",
+      "port": 5432,
+      "databaseFingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122",
+      "catalog": {
+        "database": "zhiqiranxyztest",
+        "connectedRole": "zhiqiranxyztest",
+        "databaseOwner": "zhiqiranxyztest",
+        "postgresVersion": "18.6",
+        "transactionReadOnly": "on",
+        "tls": {
+          "ssl": true,
+          "version": "TLSv1.3",
+          "cipher": "TLS_AES_256_GCM_SHA384"
+        },
+        "roles": [
+          {
+            "rolname": "learn_collector_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_conversion_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_document_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_identity_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_preview_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_recovery_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_web_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "learn_worker_runtime",
+            "login": false,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": false,
+            "can_create": false
+          },
+          {
+            "rolname": "zhiqiranxyztest",
+            "login": true,
+            "superuser": false,
+            "createdb": false,
+            "createrole": false,
+            "bypassrls": false,
+            "can_connect": true,
+            "can_create": true
+          }
+        ],
+        "counts": {
+          "learnTables": 84,
+          "learnRlsTables": 84,
+          "toolTables": 0,
+          "sharedLedgerTables": 0
+        },
+        "isolationCatalog": {
+          "formalDatabaseCatalogPresent": true,
+          "inventoryLoginHasConnectToFormalDatabase": false,
+          "separatelyNamedToolDatabases": 0,
+          "learnWebLoginMembers": 1,
+          "learnWorkerLoginMembers": 1
+        },
+        "landmarks": {
+          "learn001": true,
+          "learn016RecoveryTable": true,
+          "learn017SelfPolicies": false,
+          "learn047Table": false,
+          "learn047Function": false,
+          "learn048": false,
+          "learn049FirstBatchFence": false,
+          "retiredClassRpcPresent": true,
+          "retiredDocRpcPresent": true,
+          "retiredPackageRpcPresent": true,
+          "toolRuns": false,
+          "toolIdentityEvents": false,
+          "sharedUsageLedger": false
+        }
+      }
+    },
+    "developmentCatalogObservationSha256": "7ef50b6e980be9d4d9bd8aeb098bb950d536e48a4023341989c2b276cc8a9555",
+    "databaseKindObserved": "existing",
+    "directLoginMapping": {
+      "status": "READ_OK",
+      "observedAt": "2026-11-17T08:29:25+08:00",
+      "attemptedDatabases": [
+        "zhiqiranxyztest"
+      ],
+      "toolRuntimeConnection": "NOT_RUN_NO_REGISTERED_CONNECTION",
+      "connectionMode": "verify-full",
+      "host": "pgm-uf6hs61s4ln82yw1ao.pg.rds.aliyuncs.com",
+      "port": 5432,
+      "databaseFingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122",
+      "catalog": {
+        "database": "zhiqiranxyztest",
+        "transactionReadOnly": "on",
+        "directLoginMappings": [
+          {
+            "group_role": "learn_web_runtime",
+            "login": "zhiqiranxyztestnew",
+            "inherit_option": false,
+            "can_connect": true,
+            "can_create": true,
+            "limited": false
+          },
+          {
+            "group_role": "learn_worker_runtime",
+            "login": "zhiqiranxyztestnew",
+            "inherit_option": false,
+            "can_connect": true,
+            "can_create": true,
+            "limited": false
+          }
+        ]
+      }
+    },
+    "formalDatabaseDirectConnection": "NOT_RUN",
+    "privateEcsPathProbe": "NOT_RUN"
+  },
+  "oss": {
+    "bucket": "zhiqiranxyz",
+    "metadata": {
+      "status": "READ_OK",
+      "data": {
+        "Location": "oss-cn-shanghai",
+        "ACL": "private",
+        "StorageClass": "Standard",
+        "RedundancyType": "ZRS"
+      }
+    },
+    "bucketPolicy": {
+      "status": "READ_OK",
+      "code": "NoSuchBucketPolicy"
+    },
+    "versioning": {
+      "status": "READ_OK",
+      "statusField": null
+    },
+    "blockPublicAccess": "UNKNOWN",
+    "targetWorkloadAccess": "NOT_RUN",
+    "targetPrefix": null
+  },
+  "tool": {
+    "databaseTarget": null,
+    "tls": "NOT_RUN",
+    "runtimeRole": "UNKNOWN",
+    "observedDevelopmentDatabaseHasToolTables": false
+  },
+  "reuse": {
+    "rdsInstance": "CANDIDATE_ONLY",
+    "observedDevelopmentDatabase": "NOT_READY",
+    "ossBucket": "CANDIDATE_ONLY",
+    "targetEnvironment": "UNCONFIRMED"
+  },
+  "cloudActions": "W1_RESOURCE_METADATA_AND_DEVELOPMENT_DB_CATALOG_READ_ONLY",
+  "cloudChanges": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "deployment": "NOT_RUN"
+}

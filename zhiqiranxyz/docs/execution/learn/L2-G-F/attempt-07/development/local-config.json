@@ -1,0 +1,10 @@
+{
+  "task": "L2-I01",
+  "selector": "--development",
+  "candidateSha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+  "adapterMode": "fixture",
+  "rdsSpecializedChecks": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "scope": "one local verification using the same-SHA Gate and fixed fixture operations",
+  "authorizationSource": "本会话用户请求：通过后用正式 Gate 和本地操作授权跑一次 L2-I01 --development"
+}

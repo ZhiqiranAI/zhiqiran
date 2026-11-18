@@ -1,0 +1,66 @@
+--- tests/tool-evidence.test.ts
++++ tests/i02-cutover-probe.test.ts
+@@ -1179,7 +1179,7 @@
+   }))).attemptId as string;
+ }
+ 
+-it("L20802-JOURNEY exercises the first batch with two online learners and both tool ledgers", async () => {
++it("L2I02LOCAL-CUTOVER checks current submission paths and denies the former offline payload", async () => {
+   await learnDb.pg.exec(`
+     INSERT INTO learn_offerings VALUES('study.offline','study','offline_cohort');
+     INSERT INTO learn_classes(id,subject_id,offering_id,access_until) VALUES
+@@ -1212,6 +1212,17 @@
+     requestId: randomUUID(), expectedRevision: admin.offerings[0].revision,
+     expectedSourceDigest: admin.sourceDigest, graph: admin.offerings[0].graph,
+   });
++  await learnDb.pg.exec("UPDATE learn_sessions SET opened=true WHERE id='batch-session-a'");
++  const oldInput = { subjectId: "study", enrollmentId: "batch-u1", taskId: "batch-session-a", goalId: "g1" };
++  const oldContext = "/api/personal/attempt-context?" + new URLSearchParams(oldInput);
++  const oldSnapshot = await value(await request("learn", oldContext));
++  expect(oldSnapshot.offlineFingerprint).toMatch(/^[a-f0-9]{64}$/);
++  const oldCreate = {
++    ...oldInput, action: "create", graphFingerprint: oldSnapshot.offlineFingerprint, requestId: randomUUID(),
++  };
++  const historicalId = (await value(await request("learn", "/api/personal/attempts", "u1", oldCreate))).attemptId;
++  await submitOnHttp(historicalId, "u1", "历史线下原始成果");
++  expect(await value(await request("learn", attemptPath(historicalId)))).toMatchObject({ mode: "offline_cohort", state: "submitted" });
+   await enableFirstBatch();
+ 
+   await learnDb.pg.exec(await readFile(new URL("../db/initialization/048-retire-offline-teaching.sql", import.meta.url), "utf8"));
+@@ -1226,7 +1237,35 @@
+     expect((await request("learn", prereq, other)).status).toBe(403);
+   }
+ 
+-  const otherOnline = await createCourseAttempt("u2", "study-u2", "study.submit");
++  expect((await request("learn", oldContext)).status).toBe(403);
++  const oldWrite = { ...oldCreate, requestId: randomUUID() };
++  const refused = await request("learn", "/api/personal/attempts", "u1", oldWrite);
++  expect(refused.status).toBe(403);
++  expect((await refused.json()).error.code).toBe("ACCESS_DENIED");
++  expect((await learnDb.pg.query(
++    "SELECT id FROM learn_attempts WHERE enrollment_id=$1", [oldInput.enrollmentId],
++  )).rows).toEqual([{ id: historicalId }]);
++  expect((await learnDb.pg.query(
++    "SELECT request_id FROM learn_attempt_commands WHERE request_id=$1", [oldWrite.requestId],
++  )).rows).toEqual([]);
++  expect(await value(await request("learn", attemptPath(historicalId)))).toMatchObject({
++    mode: "offline_cohort", state: "submitted", snapshotRestricted: true, text: "历史线下原始成果",
++  });
++  expect((await request("learn", attemptPath(historicalId), "u2")).status).toBe(403);
++
++  await learnDb.pg.exec("INSERT INTO learn_goals(id,user_id,objective) VALUES('i02-independent','u1','退役后普通无课目标')");
++  const personalId = (await value(await request("learn", "/api/personal/attempts", "u1", {
++    action: "create_personal", requestId: randomUUID(), goalId: "i02-independent",
++    instructions: "自行核对记录", requirements: "原始记录", rubric: "列清条件", allowedAssistance: "文本编辑",
++  }))).attemptId;
++  await submitOnHttp(personalId, "u1", "退役后的独立个人成果");
++  expect(await value(await request("learn", attemptPath(personalId)))).toMatchObject({
++    goalId: "i02-independent", subjectId: null, enrollmentId: null, taskId: null, state: "submitted",
++  });
++  expect((await request("learn", attemptPath(personalId), "u2")).status).toBe(403);
++  expect((await request("learn", exportPath(personalId))).status).toBe(200);
++
++    const otherOnline = await createCourseAttempt("u2", "study-u2", "study.submit");
+   await submitOnHttp(otherOnline, "u2", "第二位学员独立的无班提交");
+   expect(await value(await request("learn", attemptPath(otherOnline), "u2"))).toMatchObject({
+     mode: "self_paced_online", state: "submitted", decision: "submitted",

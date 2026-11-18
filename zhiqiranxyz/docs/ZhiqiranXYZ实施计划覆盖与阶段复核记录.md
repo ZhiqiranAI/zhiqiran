@@ -1,5 +1,26 @@
 # ZhiqiranXYZ 实施计划覆盖与阶段复核记录
 
+## 2026-11-17 开发阶段移除 RDS 专项准入
+
+基于 `5217cf0` 及同 SHA L2-G-F，取消开发阶段的 RDS 专项放行和后续预检窗口，停止 RDS 测试及补验。原 W1/W2 记录保留历史范围。正式 I01 仍为 `NOT_RUN`。 [现行开发范围](./admission/l2-i01/README.md)
+
+## 2026-11-17 线上任务卡与操作文档复核
+
+基于 `00ae01c` 更新 L2-I02 现行任务卡及旧详细任务卡的适用范围。01 核对两个独立线上身份、个人前置、线上课程任务和独立个人实践。03 回归线上课程成果与个人实践提交，将旧线下入口、旧班级权益和旧链接作为拒绝反例。历史成果仍按当前权限读取。线上获准学员的独立原件审批、撤销与 GET/HEAD/Range 下载继续验收。 [现行 L2-I02](./ZhiqiranXYZ学习应用开发实施计划.md#online-l2-i02) · [人工测试确认与切换回执缺项](./admission/l2-i01/manual-test-confirmation.md)
+
+PRD、技术方案现行目标架构、首批发布的现行范围、工具设计和独立 RDS 准入口径均已是线上范围。原 L1 计划、线下规范、旧阶段回执和技术方案中的已标注历史章节保留原文。
+
+| 仍有旧用语的冻结文档 | 现行适用口径 |
+| --- | --- |
+| [尝试迁移](../apps/learn/docs/attempt-transitions.md#L9) · [数据库说明](../apps/learn/db/README.md#L173) | SQL025 的旧线下课次入口和共用提交管线描述属于旧版。当前新提交来自线上课程或独立个人实践。旧课次入口拒绝，保留的历史成果按当前权限访问。 |
+| [个人前置](../apps/learn/docs/personal-prerequisites.md#L23) · [成果复核](../apps/learn/docs/evidence-reviews.md#L35) | 当前自学图读取本人有效线上授权和可信回执。旧课堂发放及历史结果不产生当前通过，历史反馈保留在原提交。 |
+| [首批自学与工具准入](../apps/learn/docs/first-batch-admission.md#L5) · [旧双班夹具说明](../apps/learn/docs/first-batch-admission.md#L22) | `048/049` 撤销旧班级和线下权限。现行 L2 回归使用独立线上身份，旧班级与线下数据用于退役拒绝和迁移保全。ADP 首批封闭口径继续适用。 |
+| [L1 运营与恢复手册](../apps/learn/operations-runbook.md) | 课堂 ZIP、班级期限和课次发放属于原 L1 操作。当前恢复遵循线上运维手册，应用当前权限并维持旧审批和旧作业失效。 [线上运维手册](../apps/learn/deploy/operations-runbook.md) |
+
+以上勘误在本记录集中登记，冻结输入仍使用 `00ae01c` 的字节和摘要。替换冻结文档正文时须重新冻结相应候选证据。
+
+另核实到 Tool 的独立 I 准入函数仍要求 `L1-RELEASE`，受控提示词候选 B 的真实 Worker 启动在 I 和 RELEASE 也检查该回执。本地用仅含适用 L2 Gate 的合成材料调用准入函数，分别复现 `STAGE_GATE_NOT_PASSED` 和 `ENGINE_ADMISSION_GATE_NOT_PASSED`。适配器说明与代码一致，涉及对应入口的正式签收仍需处理这一前置并复验。 [Tool 独立准入](../apps/tool/scripts/stage-policy.mjs#L157) · [引擎准入](../apps/tool/scripts/engine-admission-policy.mjs#L45) · [受控候选启动](../apps/tool/scripts/production-worker.mjs#L46) · [适配器说明](../packages/prompt-optimizer-adapter/README.md#L85)
+
 ## 2026-11-15 线上范围复核
 
 本轮以 `2390e3c` 仓库为盘点基线，更新 PRD、实施计划、技术方案和发布范围，整理待审核的代码移除计划。

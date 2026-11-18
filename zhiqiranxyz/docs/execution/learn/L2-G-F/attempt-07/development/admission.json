@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "task": "L2-I01",
+  "stage": "I",
+  "releaseScope": "L2-I01-development",
+  "candidateSha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+  "configDigest": "d104cb48a1415d5dbf72195aec07b5bd2fa1f60a237e82b1f8bd1be3c728e685",
+  "environmentDigest": "f476f8f943d2f2b37fce3e204068047871d4a0a61f4541cb55918e8ff22a6588",
+  "i01Target": {
+    "file": "target.json",
+    "sha256": "718f3cdef3f4a9de2e9259d2cc3d31d767743d483e45aadb38c2e4ef0eba5cc4"
+  },
+  "receipts": {
+    "L2-G-F": {
+      "result": "PASS",
+      "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+      "evidence": "../gate.json",
+      "evidenceDigest": "bdea7e38aa08030dd614f6f1e01ea752ed9483bc75c83ae5fa45afa3ef78627f"
+    }
+  }
+}

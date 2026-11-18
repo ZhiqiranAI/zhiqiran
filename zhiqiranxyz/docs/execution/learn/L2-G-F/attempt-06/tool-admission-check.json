@@ -1,0 +1,24 @@
+{
+  "result": "PASS_LOCAL_TOOL_ADMISSION_BOUNDARY",
+  "sha": "5217cf0bfd47f9a296ab4d0ff6d874a5ba8beb88",
+  "standalone": {
+    "I": "L2-G-F",
+    "P": "L2-G-I"
+  },
+  "controlledWorker": {
+    "I": "L2-G-F",
+    "P": "L2-G-I",
+    "RELEASE": "L2-G-P"
+  },
+  "acceptedOnlyMatchingL2Gate": true,
+  "wrongMissingOldOrFailedGateRejected": true,
+  "trustedArtifactAndAuthorizationRequired": true,
+  "unregisteredRealSuiteRejected": true,
+  "affectedFTestsPassed": {
+    "stage-runner.test.ts": 6,
+    "engine-upgrade.test.ts": 19
+  },
+  "syntheticPAndReleaseGates": true,
+  "realIntegration": "NOT_RUN",
+  "realCloudCalls": 0
+}

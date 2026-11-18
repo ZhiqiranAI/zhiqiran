@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "L2-I02-03-worker-restart-local",
+  "task": "L2-I02-03",
+  "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+  "observedAt": "2026-11-18T09:11:31+08:00",
+  "result": "PASS_I02_LOCAL_REGRESSION",
+  "evidenceScope": "DEVELOPMENT_FIXTURE_ONLY",
+  "gate": {
+    "file": "../../L2-G-F/attempt-07/gate.json",
+    "sha256": "bdea7e38aa08030dd614f6f1e01ea752ed9483bc75c83ae5fa45afa3ef78627f"
+  },
+  "i01Development": {
+    "file": "../../L2-G-F/attempt-07/development/receipt.json",
+    "sha256": "7b9cc761746a9319d39d8c1f944b84c8830b6c8932a46c30ae32ab9d7fd18fda"
+  },
+  "priorI02": {
+    "file": "../attempt-01/receipt.json",
+    "sha256": "b5f177a45013162036121caa458389465373e745603531884003812807648842"
+  },
+  "test": {
+    "title": "L2I0203-RESTART a revoked in-flight QA run stays uncertain and accounts the late receipt once",
+    "passed": 1,
+    "report": "./vitest.json",
+    "reportSha256": "b6e3c249fc7929f8993dcd4652a2b7e6bb1202500f2afc9d90a2b01d785e4511",
+    "baseTest": "zhiqiranxyz/apps/tool/tests/document-qa.test.ts",
+    "baseTestSha256": "abf927d3826ead173a53b6811607363258f31819d18d155c656b7f5bd4278fea",
+    "testAppendix": "./worker-probe.ts",
+    "testAppendixSha256": "f9e6d139a07d252b810f4bedf169f3e142e5d99c4f86e8703af746c4da7e55f8",
+    "executedTestSha256": "aa9b40c9eb2508dd3ffae2cbff8ea1190b0f1a1672954283cbcaf5168f23cd91",
+    "restart": "recreated Worker and persistence instances against the same local PGlite database",
+    "costUnits": "synthetic provider pricing only"
+  },
+  "observations": {
+    "oldState": "uncertain",
+    "oldDispatches": 1,
+    "oldSuccessCharges": 0,
+    "lateSourceRechecks": 1,
+    "oldCitationStatus": 404,
+    "lateReceiptCost": 7,
+    "duplicateReceiptReplays": 2,
+    "oldLedgerRows": 5,
+    "newState": "succeeded",
+    "newDispatches": 1,
+    "newSuccessCharges": 1,
+    "newCitationStatus": 200,
+    "newLedgerRows": 5,
+    "sharedLedgerRows": 10
+  },
+  "rdsSpecializedChecks": "NOT_RUN",
+  "realProvider": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "l2GI": "NOT_RUN",
+  "realCloudCalls": 0
+}

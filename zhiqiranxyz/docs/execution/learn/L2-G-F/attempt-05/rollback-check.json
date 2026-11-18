@@ -1,0 +1,26 @@
+{
+  "result": "PASS_LOCAL_FULL_LEGACY_ACL_REPLAY",
+  "candidate": "00ae01c427b250fb1481cb51d19f34f50384760e",
+  "unchangedHistoricalMigrations": 48,
+  "parentPermissionsSha256": "5161539f5c80a45313b2d8f75015c0474a4d308e6ee2b1242a6bd13c9fefb7f7",
+  "ce623fcPermissionsSha256": "9ae8ead7e321324e4632a0ede28dacd090e108cc9eaea653bd12c5c8a6a28da7",
+  "currentPermissionsSha256": "42dc2c0a91e4e60e7b90a0e5045ae614d27c78f0ae14b25ab76a8e0371a4e4ba",
+  "parentRollback": "42883",
+  "cutoverRollback": "42883",
+  "retiredRpcsAbsent": 24,
+  "before": {
+    "document_archive": true,
+    "document_prepare": true
+  },
+  "after": {
+    "document_archive": false,
+    "document_prepare": false
+  },
+  "online": {
+    "download": true,
+    "preview": true,
+    "conversion": true
+  },
+  "adapter": "PGlite",
+  "realCloudCalls": 0
+}

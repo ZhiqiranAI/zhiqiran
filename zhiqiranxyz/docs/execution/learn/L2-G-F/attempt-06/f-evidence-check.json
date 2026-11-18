@@ -1,0 +1,41 @@
+{
+  "result": "PASS_F_EVIDENCE_INTEGRITY",
+  "sha": "5217cf0bfd47f9a296ab4d0ff6d874a5ba8beb88",
+  "verificationId": "aac08284-2d83-4bb3-94a2-a84225be3f7f",
+  "candidateSha256": "4e65524b43b27ab642e15d1c3f4d37b5c4901e74d90ebd2dab6f20a4e4ea1939",
+  "receiptSha256": "d96adf55883eded17900aa674c58ef39921cb314a378db82264be4246049fb8a",
+  "gitInputsVerified": {
+    "candidate": 1055,
+    "runner": 679
+  },
+  "unchangedHistoricalMigrations": 48,
+  "migration049Sha256": "a30ed8806c14dba8218298ae96b37068bdc7efda90e661f862182035f12ef470",
+  "candidateTestsPassed": {
+    "learn": 604,
+    "tool": 267,
+    "www": 21,
+    "api": 21,
+    "shared": 8
+  },
+  "totalTestsPassed": 921,
+  "historicalSelectorMappingsVerified": 562,
+  "historicalRepairAssertionsVerified": 2,
+  "gateFocusedSelectors": [
+    "L20802-EMPTY",
+    "L20802-FIRST-BATCH",
+    "L20802-JOURNEY",
+    "L20802-ONLINE-PUBLISH",
+    "L20802-ORIGINAL",
+    "L20802-RETIRE",
+    "L20802-ROLLBACK"
+  ],
+  "supplementalProofsVerified": 8,
+  "localBuildFilesVerified": {
+    "learn": 136,
+    "tool": 40,
+    "www": 60,
+    "api": 59
+  },
+  "deployment": "PASS_STATIC_ONLY",
+  "realCloudCalls": 0
+}

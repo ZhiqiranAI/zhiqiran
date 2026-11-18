@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "L2-I01-development-target",
+  "result": "APPROVED",
+  "candidateSha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+  "configDigest": "d104cb48a1415d5dbf72195aec07b5bd2fa1f60a237e82b1f8bd1be3c728e685",
+  "target": {
+    "environment": "i01-50feee5-local",
+    "isolation": "local-fixture"
+  },
+  "authorization": {
+    "operator": "Codex",
+    "approvedBy": "requesting-user",
+    "scopes": [
+      "original-approval",
+      "target-probe",
+      "test-session-logout",
+      "worker-health"
+    ],
+    "startsAt": "2026-11-17T16:25:34+08:00",
+    "endsAt": "2026-11-17T16:50:34+08:00"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "id": "L2-I01-target",
+  "result": "DRAFT_NOT_AUTHORIZED",
+  "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+  "configDigest": null,
+  "target": {
+    "environment": null,
+    "isolation": "non-production",
+    "baselineKind": null,
+    "schemaDigest": null,
+    "targetsDigest": null,
+    "deploymentDigest": null,
+    "origins": {
+      "learn": null,
+      "tool": null,
+      "auth": null,
+      "www": null
+    },
+    "databases": {
+      "learn": {
+        "fingerprint": null,
+        "role": null
+      },
+      "tool": {
+        "fingerprint": null,
+        "role": null
+      }
+    },
+    "testUsers": {
+      "learner": null,
+      "logout": null
+    }
+  },
+  "authorization": {
+    "operator": null,
+    "approvedBy": null,
+    "startsAt": null,
+    "endsAt": null,
+    "scopes": []
+  },
+  "review": {
+    "reviewedOn": "2026-11-17",
+    "timezone": "Asia/Shanghai",
+    "gate": {
+      "file": "../../execution/learn/L2-G-F/attempt-05/gate.json",
+      "sha256": "9b2b2c3343acc316d94405fd3ff84b7ec520b75e5ec5a67ca76b28f599409269",
+      "result": "PASS",
+      "scope": "F_ONLY",
+      "verificationId": "1b50987d-5cf7-4a05-b56e-2d050882e477",
+      "candidateManifestSha256": "1eddf2361a817cc37d2ddadedc080be915f6082bb4819b12e6e608b484401c6f",
+      "fReceiptSha256": "82162efe3700ebda29b85f30146e70a639be7dcabe76447278d0d2a084471714"
+    },
+    "environmentDigest": null,
+    "targetStatus": "UNCONFIRMED",
+    "registryUnits": [
+      "learn-web",
+      "learn-worker",
+      "learn-converter",
+      "www",
+      "tool-web",
+      "tool-worker"
+    ],
+    "requiredRunnerScopes": [
+      "target-probe",
+      "readonly-sql",
+      "test-session-logout"
+    ],
+    "baselineEvidenceRef": "./w1-inventory.json",
+    "roleMappingRef": "./w1-inventory.json",
+    "sampleApprovalRef": null,
+    "verifiedLocalInputs": {
+      "learnSql048Sha256": "13bf843d652500eb31c86ff16bff02dd1d5b725bb47c17594e8c695eb14c25f3",
+      "learnSql049Sha256": "a30ed8806c14dba8218298ae96b37068bdc7efda90e661f862182035f12ef470",
+      "learnPermissionsSha256": "42dc2c0a91e4e60e7b90a0e5045ae614d27c78f0ae14b25ab76a8e0371a4e4ba",
+      "formalContentCount": 0,
+      "formalAudienceCount": 0
+    },
+    "candidateFixtureOriginal": {
+      "file": "../../../apps/learn/content/fixtures/file-review/source.pdf",
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "size": 16301,
+      "type": "application/pdf",
+      "localStatus": "FIXTURE_ONLY",
+      "targetUseStatus": "NOT_GRANTED"
+    },
+    "realAdmission": "BLOCKED",
+    "realIntegration": "NOT_RUN",
+    "w1": {
+      "evidence": "./w1-inventory.json",
+      "observedFrom": "2026-11-17T08:25:03+08:00",
+      "observedUntil": "2026-11-17T08:29:25+08:00",
+      "cloudAccess": "READ_ONLY",
+      "rdsInstance": {
+        "id": "pgm-uf6hs61s4ln82yw1",
+        "region": "cn-shanghai",
+        "reuse": "CANDIDATE_ONLY"
+      },
+      "observedLearnDatabase": {
+        "name": "zhiqiranxyztest",
+        "baselineKind": "existing",
+        "fingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122",
+        "observedConnectionPath": "public_endpoint",
+        "connectionMode": "verify-full",
+        "tls": "TLSv1.3",
+        "learnTables": 84,
+        "baselineMarkers": {
+          "sql016RecoveryTable": true,
+          "sql017SelfPolicies": false,
+          "sql047": false,
+          "sql048": false,
+          "sql049": false
+        },
+        "registeredI01RuntimeRole": null
+      },
+      "toolDatabase": {
+        "target": null,
+        "baseline": "UNKNOWN",
+        "tls": "NOT_RUN",
+        "runtimeRole": null
+      },
+      "oss": {
+        "bucket": "zhiqiranxyz",
+        "region": "cn-shanghai",
+        "acl": "private",
+        "reuse": "CANDIDATE_ONLY"
+      },
+      "remainingWindows": [
+        "W2",
+        "W3",
+        "W4"
+      ]
+    }
+  }
+}

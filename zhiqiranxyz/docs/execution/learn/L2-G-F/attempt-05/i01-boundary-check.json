@@ -1,0 +1,36 @@
+{
+  "sha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+  "result": "PASS_LOCAL_ADMISSION_BOUNDARY",
+  "sameShaGateEvidence": "VERIFIED",
+  "staleGateRejected": "STALE_ADMISSION_RECEIPT:L2-G-F",
+  "missingTargetRejected": "I01_MISSING_EVIDENCE_DIGEST",
+  "authorizationDraftRejected": "I01_TARGET_NOT_APPROVED",
+  "i01AssertionsRegistered": [
+    "L2I0101-APPROVED-TARGET",
+    "L2I0102-EXACT-FLEET",
+    "L2I0102-LEARN-PG",
+    "L2I0102-TOOL-PG",
+    "L2I0103-HTTPS",
+    "L2I0103-ORIGINAL",
+    "L2I0103-SSO-LOGOUT"
+  ],
+  "affectedFTestsPassed": {
+    "i01-local.test.ts": 3,
+    "delivery.test.ts": 14,
+    "runner.test.ts": 8
+  },
+  "iFilesCollectedInF": 0,
+  "authorizationsStillNotGranted": [
+    "target-probe",
+    "test-session-logout",
+    "readonly-sql",
+    "explicit-sql",
+    "private-storage-and-identity",
+    "build-register-deploy",
+    "worker-health",
+    "backup-and-rollback"
+  ],
+  "realAdmissionCreated": false,
+  "realIntegration": "NOT_RUN",
+  "realCloudCalls": 0
+}
