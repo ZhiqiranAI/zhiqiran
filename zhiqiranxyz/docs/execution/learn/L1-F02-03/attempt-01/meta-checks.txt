@@ -1,3 +1,0 @@
-PASS_LOCK_CI: no dependency or root-lock change; workflow YAML parses; read-only fixture-only CI covers learn/shared/config paths; no deployment actions
-PASS_DOC_STATE: 38 packages,114 children,6 DONE/108 NOT_STARTED; F01/F02 DONE; 9 Gates NOT_RUN; dependencies/67R/50AC/old evidence unchanged; offline document unchanged
-PASS_LINKS: 168 local Markdown links/anchors resolve in 11 current documents

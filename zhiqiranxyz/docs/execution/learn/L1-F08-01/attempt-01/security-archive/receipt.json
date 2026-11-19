@@ -1,8 +1,0 @@
-{
-  "result": "PASS_LOCAL_INDEPENDENT_JOURNAL",
-  "head": "31b44172642528d01ed9add6e59a7f0c72920229d1008086eb80f6cdbd0283b0",
-  "acknowledgedAfterArchive": true,
-  "rawBodies": false,
-  "realCloudCalls": 0,
-  "gate": "NOT_RUN"
-}

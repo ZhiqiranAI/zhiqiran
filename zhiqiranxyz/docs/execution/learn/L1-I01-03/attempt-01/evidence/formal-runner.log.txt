@@ -1,2 +1,0 @@
-JSON report written to /Users/anray/Documents/project/zhiqiran/.artifacts/learn-i01-formal-candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L1-I01/2026-11-10T10-14-17.443Z-bb968924-b999-428e-af09-bafbb0a8ebda/vitest.json
-{"result":"PASS_I","task":"L1-I01","receipt":".artifacts/verify/L1-I01/2026-11-10T10-14-17.443Z-bb968924-b999-428e-af09-bafbb0a8ebda/receipt.json","testCount":11}

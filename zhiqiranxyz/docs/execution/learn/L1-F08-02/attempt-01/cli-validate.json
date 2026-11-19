@@ -1,9 +1,0 @@
-{
-  "result": "ELIGIBLE_LOCAL_POLICY_ONLY",
-  "stage": "I",
-  "operation": "deploy",
-  "candidateDigest": "a3904821d8774601a1d86092997603af13307dc2754a10f069d720f956ecc099",
-  "artifactDigest": "d935d00e9bf441e02a2b1704057c8edcff9af6f66000154fb0dfa476ad37e637",
-  "externalActions": false,
-  "gateResult": "NOT_RUN"
-}

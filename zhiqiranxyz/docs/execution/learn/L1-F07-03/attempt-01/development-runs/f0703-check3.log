@@ -1,2 +1,0 @@
-src/server/sample-publication.server.ts(350,7): error TS2532: Object is possibly 'undefined'.
-src/server/sample-publication.server.ts(437,7): error TS2532: Object is possibly 'undefined'.

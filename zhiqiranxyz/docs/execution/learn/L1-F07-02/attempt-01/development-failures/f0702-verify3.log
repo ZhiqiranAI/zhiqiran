@@ -1,3 +1,0 @@
-tests/sample-edition.test.ts(497,46): error TS2339: Property 'candidateId' does not exist on type '{ subjectId: string; currentDigest: string; siteState: string; publishNonce: string; } | { candidateId: `${string}-${string}-${string}-${string}-${string}`; candidateDigest: string; reviewed?: undefined; } | { ...; }'.
-  Property 'candidateId' does not exist on type '{ subjectId: string; currentDigest: string; siteState: string; publishNonce: string; }'.
-{"result":"FAIL_CLOSED","stage":"F","code":"COMMAND_FAILED:check","receiptDirectory":"/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L1-F07-02/2026-10-30T03-40-50.592Z-72acf48a-eca3-42aa-973d-89582d0fad2f"}

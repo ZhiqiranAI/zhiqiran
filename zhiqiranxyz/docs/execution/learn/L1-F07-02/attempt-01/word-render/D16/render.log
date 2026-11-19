@@ -1,4 +1,0 @@
-[render_docx] $ /Users/anray/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override/soffice -env:UserInstallation=file:///private/tmp/f0702-qa-whNkQ0/soffice_profile_r64sk5jy --invisible --headless --norestore --convert-to pdf --outdir /private/tmp/f0702-qa-whNkQ0/soffice_convert_3smg_ome /private/tmp/f0702-qa-whNkQ0/source.docx
-convert /private/tmp/f0702-qa-whNkQ0/source.docx as a Writer document -> /private/tmp/f0702-qa-whNkQ0/soffice_convert_3smg_ome/source.pdf using filter : writer_pdf_Export
-
-Pages rendered to /private/tmp/f0702-qa-whNkQ0/render

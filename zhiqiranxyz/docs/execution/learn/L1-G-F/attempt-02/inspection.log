@@ -1,1 +1,0 @@
-{"result":"PASS_LOCAL_GATE_REVIEW","gate":"PASS","admission":"READY","sourceSha":"039cd7331af6616e2c1eb9e3745164743489be14","closedFindings":3,"atomicRows":94,"applicableScopedPass":92,"deferredNotPassed":2,"pending":49,"freshTargetedTests":33,"realCloudCalls":0,"next":"L2-F09-01"}

@@ -1,8 +1,0 @@
-{
-  "action": "AUTH-STS",
-  "candidateSha": "884a85bec72050d94a1e1c4df195fac63feb79df",
-  "runId": "a7ea90b325f2e79e7c3f1536",
-  "startsAt": "2026-11-10T09:51:02.966Z",
-  "endsAt": "2026-11-10T11:51:02.966Z",
-  "scopeDigest": "b66e05fcbb0f962625ebdccaaefaf54af82fa2787bbc23d431c46f4706cb3c4a"
-}

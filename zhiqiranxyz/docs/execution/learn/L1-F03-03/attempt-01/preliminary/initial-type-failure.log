@@ -1,6 +1,0 @@
-src/server/courses.server.ts(1,1): error TS6133: 'visibleNodes' is declared but its value is never read.
-src/server/courses.server.ts(88,11): error TS7022: 'nodes' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
-src/server/courses.server.ts(88,19): error TS2448: Block-scoped variable 'visibleNodes' used before its declaration.
-src/server/courses.server.ts(92,21): error TS7006: Parameter 'n' implicitly has an 'any' type.
-src/server/courses.server.ts(124,11): error TS7022: 'visibleNodes' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
-src/server/courses.server.ts(125,8): error TS7006: Parameter 'n' implicitly has an 'any' type.

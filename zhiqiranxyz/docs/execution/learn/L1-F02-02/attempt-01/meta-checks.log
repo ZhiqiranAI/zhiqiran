@@ -1,9 +1,0 @@
-PASS_LOCK: only learn importer additions and PGlite0.3.14 package/snapshot; tar SHA512 matches; prior resolutions unchanged
-PASS_DOC_STATE: 38 packages,114 children,5 DONE/109 NOT_STARTED; F01 DONE/F02 IN_PROGRESS; 9 Gates NOT_RUN; dependencies/67R/50AC/old evidence unchanged; offline document unchanged
-PASS_LINKS: 161 local Markdown links/anchors resolve in 10 current documents
-git diff --check: exit 0
-
-Checks executed from Git root with local temporary validation scripts:
-- node /private/tmp/learn-f0202-meta.cjs: YAML parse, learn package/importer specifier agreement, existing shared credentials resolution reuse, new tar integrity, removal of exact authorized additions then full semantic comparison with HEAD.
-- python3 /private/tmp/learn-f0202-docs.py: all child checkbox states and explicit overrides, package/Gate counts, unchanged dependency lines, unchanged PRD R/AC and offline AC rows, unchanged prior evidence, local Markdown targets and anchors.
-These are bounded local consistency checks, not stage Gate admission.

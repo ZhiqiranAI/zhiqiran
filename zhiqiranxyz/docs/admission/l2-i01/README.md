@@ -1,12 +1,14 @@
 # L2-I01 本地准入准备
 
-> 2026-11-17 · 候选 `5217cf0` · [同 SHA L2-G-F](../../execution/learn/L2-G-F/attempt-06/gate.json) 为 `PASS / READY`（仅 F） · 真实 I01 `NOT_RUN`
+> 已归档候选 `50feee5` · 同 SHA L2-G-F 为 `PASS / READY`（仅 F） · I01 开发验证 `PASS_I01_DEVELOPMENT_LOCAL` · 真实 I01 `NOT_RUN`
 
 开发阶段取消 RDS 专项放行。停止与 RDS 有关的测试、只读预检及补验，取消原定预检窗口。实例、端点和角色盘点、私网 TLS、白名单及 `PUBLIC CONNECT` 回执退出开发阶段准入。业务开发继续使用现有环境配置。实际数据库变更仍按批准范围执行。
 
-开发阶段仅整理同候选交付配置、测试账号、获准原件及相关操作授权。保留现行 L2 业务 Gate，以及线上课程获准原件的审批与下载、SSO 和 Worker 等业务验收。现有完整 I01 runner 包含原生数据库断言，当前阶段停止执行该入口。 [操作授权清单](./authorization-request.json) · [本地验证记录](./local-verification.md)
+开发阶段仅整理同候选交付配置、测试账号、获准原件及相关操作授权。保留现行 L2 业务 Gate，以及线上课程获准原件的审批与下载、SSO 和 Worker 等业务验收。现有完整 I01 runner 包含原生数据库断言，当前阶段停止执行该入口。 [操作授权清单](./authorization-request.json) · [开发验证回执](../../execution/learn/L2-G-F/attempt-07/report.md)
 
-历史资料包括 [八项人工测试汇总确认](./manual-test-confirmation.md)、[W1 盘点回执](./w1-inventory.md)、[共享实例预检回执](./w2-readonly-preflight.json) 和 [已取消的独立实例预检送审单](./w2-dedicated-rds-opening-review.md)。
+八项人工测试的汇总确认与正式切换缺项已登记。 [人工确认与缺项](./manual-test-confirmation.md)
+
+此前准备资料包括 [W1 盘点回执](./w1-inventory.md)、[共享实例预检回执](./w2-readonly-preflight.json) 和 [已取消的独立实例预检送审单](./w2-dedicated-rds-opening-review.md)。
 
 ## 隔离目标
 

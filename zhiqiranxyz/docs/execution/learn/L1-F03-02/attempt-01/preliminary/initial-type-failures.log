@@ -1,7 +1,0 @@
-tests/publishing.test.ts(34,38): error TS2339: Property 'publishNonce' does not exist on type '{ subjectId: string; currentDigest: string; siteState: string; publishNonce: string; } | { candidateId: `${string}-${string}-${string}-${string}-${string}`; candidateDigest: string; reviewed?: undefined; } | { ...; }'.
-  Property 'publishNonce' does not exist on type '{ candidateId: `${string}-${string}-${string}-${string}-${string}`; candidateDigest: string; reviewed?: undefined; }'.
-tests/publishing.test.ts(43,9): error TS2571: Object is of type 'unknown'.
-tests/publishing.test.ts(150,31): error TS2339: Property 'siteState' does not exist on type '{ subjectId: string; currentDigest: string; siteState: string; publishNonce: string; } | { candidateId: `${string}-${string}-${string}-${string}-${string}`; candidateDigest: string; reviewed?: undefined; } | { ...; }'.
-  Property 'siteState' does not exist on type '{ candidateId: `${string}-${string}-${string}-${string}-${string}`; candidateDigest: string; reviewed?: undefined; }'.
-tests/publishing.test.ts(151,9): error TS2571: Object is of type 'unknown'.
-tests/publishing.test.ts(183,10): error TS2571: Object is of type 'unknown'.

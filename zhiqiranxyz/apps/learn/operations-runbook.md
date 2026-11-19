@@ -1,5 +1,7 @@
 # L1 运营、数据生命周期与恢复操作
 
+> 历史手册。现行线上运行、维护与恢复见[线上运维手册](./deploy/operations-runbook.md)。
+
 本地F入口：从仓库根执行 `node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F08-01`。该命令只启动fixture、localhost、合成身份和断网转换子进程。原attempt-01当时未登记整包及02/03；当前状态以末节修复说明为准。实际身份投递、RDS/OSS、独立持久卷与多实例、备份RPO/RTO和生产发布均留I/P/RELEASE。
 
 ## 页面与职责
@@ -49,4 +51,4 @@ F测试适配器实际使用PGlite的dumpDataDir/loadDataDir和磁盘文件，�
 
 ## 2026-10-30 正式驱动修复（当前状态）
 
-GF-001/002已在F实现及本地受控范围关闭：正式runtime注入独立共享归档，新增独立维护/备份/隔离恢复配置、PostgreSQL协议驱动及管理CLI。350测试/45文件、58组HTTP/浏览器、www21和构建通过；真实PostgreSQL客户端使用替代传输，RDS/OSS/OIDC、共享卷/多实例、真实调度/镜像及RPO/RTO均NOT_RUN。L1-F08-01恢复DONE，F08-03及F08包仍FIX_REQUIRED；GF-003未关闭，L1-G-F保留FAIL/BLOCKED，下一项L1-F08-03修复后重新冻结/复审，不准入I或L2。旧回执和旧候选字节保留，仅原范围。 新正式配置/身份/共享卷、CLI、PostgreSQL备份与隔离恢复协议见[正式操作手册](./deploy/operations-runbook.md)，[本轮证据](../../docs/execution/learn/L1-F08-01/attempt-02/review.md)。上文接口及本地快照说明保留历史范围，正式runtime现在由configuredProductionDatabase注入归档，维护/恢复不再只停留通用端口；本轮不代表真实云或客户端已运行。
+GF-001/002已在F实现及本地受控范围关闭：正式runtime注入独立共享归档，新增独立维护/备份/隔离恢复配置、PostgreSQL协议驱动及管理CLI。350测试/45文件、58组HTTP/浏览器、www21和构建通过；真实PostgreSQL客户端使用替代传输，RDS/OSS/OIDC、共享卷/多实例、真实调度/镜像及RPO/RTO均NOT_RUN。L1-F08-01恢复DONE，F08-03及F08包仍FIX_REQUIRED；GF-003未关闭，L1-G-F保留FAIL/BLOCKED，下一项L1-F08-03修复后重新冻结/复审，不准入I或L2。旧回执和旧候选字节保留，仅原范围。 新正式配置/身份/共享卷、CLI、PostgreSQL备份与隔离恢复协议见[正式操作手册](./deploy/operations-runbook.md)，[本轮证据](https://github.com/ZhiqiranAI/zhiqiran/blob/a9c882c43dd8a7ecbb294c2d3566ad8a6a412d8b/zhiqiranxyz/docs/execution/learn/L1-F08-01/attempt-02/review.md)。上文接口及本地快照说明保留历史范围，正式runtime现在由configuredProductionDatabase注入归档，维护/恢复不再只停留通用端口；本轮不代表真实云或客户端已运行。

@@ -14,7 +14,7 @@
 | 测试账号 | F 清单为 `FIXTURE_ONLY`，`formalAudience` 为 0。已有临时会话、跨账号拒绝和注销正反例均为本地语义验证。 | 提供隔离 SSO 租户中的两个专用用户 ID、账号负责人和授权期限。一个拥有指定样本当前下载资格，另一个用于拒绝验证和注销，未获相同原件权限。临时会话值经批准后注入运行环境。 |
 | 获准原件 | F 清单的 `formalContent` 为 0。候选自带合成 PDF 为 **16,301 字节**，已按 Git 原件计算 SHA-256，原件审批、撤权和 GET/HEAD/Range 回归通过。L1 RV04 的既有授权和待签材料保留原范围。 | 可审核并选择这份合成 PDF 或另给已获用途许可的样本。登记审批者和回执、私有对象引用、精确字节长和摘要、线上课程 `assetId/bindingId/enrollmentId`、批准用途、受众和有效期。样本绑定及两位账号 ID 随后进入同候选 `i01Execution`。 |
 
-[冻结证据](../../execution/learn/L2-G-F/attempt-05/f-evidence-check.json) · [交付单元](../../../apps/learn/deploy/units.json) · [历史 ECS 安排](../l1-i02-02/ecs-integration-plan.md) · [历史 RV06 回执](../../execution/learn/L1-I02-02/attempt-18/report.md) · [首批 fixture 清单](../../../apps/learn/content/fixtures/first-batch.json) · [原件回归](../../../apps/learn/tests/online-retirement.test.ts)
+[冻结证据](../../execution/learn/L2-G-F/attempt-05/f-evidence-check.json) · [交付单元](../../../apps/learn/deploy/units.json) · [历史 ECS 安排](https://github.com/ZhiqiranAI/zhiqiran/blob/a9c882c43dd8a7ecbb294c2d3566ad8a6a412d8b/zhiqiranxyz/docs/admission/l1-i02-02/ecs-integration-plan.md) · [历史 RV06 回执](https://github.com/ZhiqiranAI/zhiqiran/blob/a9c882c43dd8a7ecbb294c2d3566ad8a6a412d8b/zhiqiranxyz/docs/execution/learn/L1-I02-02/attempt-18/report.md) · [首批 fixture 清单](../../../apps/learn/content/fixtures/first-batch.json) · [原件回归](../../../apps/learn/tests/online-retirement.test.ts)
 
 草案把目标、配置/环境摘要、实际角色、账号、批准引用和时间保留为空。登记数据库指纹时使用运行器的主机、端口和数据库名摘要。样本批准、执行配置、临时会话和账号信息分别由相应负责人核准。F 的 Git 输入摘要只用于源证据核对。
 
