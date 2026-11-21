@@ -1,0 +1,413 @@
+---
+/**
+ * 交互可视化：生日悖论。拖动人数，看「至少两人同一天生日」的概率如何迅速逼近 1。
+ */
+---
+
+<figure class="bday" data-bday>
+  <div class="bday__head">
+    <span class="bday__tag">
+      <i aria-hidden="true"></i>
+      概率 · 生日悖论
+    </span>
+    <span class="bday__count">
+      房间里
+      <b data-n>23</b>
+      人
+    </span>
+  </div>
+
+  <div class="bday__stage">
+    <svg viewBox="0 0 520 220" role="img" aria-label="生日悖论概率曲线">
+      <g class="bday__grid">
+        <line x1="52" y1="44" x2="488" y2="44" />
+        <line x1="52" y1="94" x2="488" y2="94" />
+        <line x1="52" y1="144" x2="488" y2="144" />
+      </g>
+      <text class="bday__axis" x="44" y="48" text-anchor="end">100%</text>
+      <text class="bday__axis" x="44" y="98" text-anchor="end">50%</text>
+      <text class="bday__axis" x="44" y="148" text-anchor="end">0%</text>
+
+      <path class="bday__area" data-area d="" />
+      <path class="bday__curve" data-curve d="" />
+
+      <line class="bday__marker" data-marker x1="0" x2="0" y1="26" y2="178" />
+      <circle class="bday__point" data-point cx="0" cy="178" r="5.5" />
+      <text class="bday__point-label" data-point-label x="0" y="0">0%</text>
+    </svg>
+  </div>
+
+  <div class="bday__readout">
+    <div class="bday__big">
+      <b data-pct>50.7</b>
+      <em>%</em>
+    </div>
+    <p class="bday__copy">
+      至少有两人同一天生日的概率
+      <span data-compare>按人数估算 6%</span>
+    </p>
+  </div>
+
+  <label class="bday__control">
+    <span>房间里的人数 <output data-n-out>23</output></span>
+    <input type="range" min="1" max="60" step="1" value="23" data-range />
+  </label>
+
+  <p class="bday__hint" data-hint></p>
+
+  <figcaption>
+    每两个人都可能撞生日，人数增加时「配对」的数量是平方级增长的。所以 23 个人，就足以让概率越过一半。
+  </figcaption>
+</figure>
+
+<script>
+  const probability = (n: number) => {
+    let noMatch = 1;
+    for (let i = 1; i <= n; i++) noMatch *= 1 - (i - 1) / 365;
+    return 1 - noMatch;
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-bday]").forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>("[data-range]");
+    const curve = root.querySelector<SVGPathElement>("[data-curve]");
+    const area = root.querySelector<SVGPathElement>("[data-area]");
+    if (!range || !curve || !area) return;
+
+    const nEl = root.querySelector<HTMLElement>("[data-n]");
+    const nOut = root.querySelector<HTMLOutputElement>("[data-n-out]");
+    const pctEl = root.querySelector<HTMLElement>("[data-pct]");
+    const compareEl = root.querySelector<HTMLElement>("[data-compare]");
+    const hintEl = root.querySelector<HTMLElement>("[data-hint]");
+    const marker = root.querySelector<SVGLineElement>("[data-marker]");
+    const point = root.querySelector<SVGCircleElement>("[data-point]");
+    const pointLabel = root.querySelector<SVGTextElement>("[data-point-label]");
+
+    const MAX_N = 60;
+    const left = 52;
+    const right = 488;
+    const top = 26;
+    const bottom = 178;
+
+    const xFor = (n: number) => left + ((n - 1) / (MAX_N - 1)) * (right - left);
+    const yFor = (p: number) => bottom - p * (bottom - top);
+
+    const points: { x: number; y: number }[] = [];
+    for (let n = 1; n <= MAX_N; n++) {
+      points.push({ x: xFor(n), y: yFor(probability(n)) });
+    }
+
+    const d = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+    curve.setAttribute("d", d);
+
+    const draw = () => {
+      const n = Number(range.value);
+      const p = probability(n);
+      const percent = p * 100;
+      const x = xFor(n);
+      const y = yFor(p);
+
+      if (nEl) nEl.textContent = String(n);
+      if (nOut) nOut.value = String(n);
+      if (pctEl) pctEl.textContent = percent.toFixed(1);
+
+      const active = points.slice(0, n);
+      const activeD = active
+        .map((item) => `${item.x.toFixed(1)} ${item.y.toFixed(1)}`)
+        .join(" L ");
+      area.setAttribute("d", `M ${left} ${bottom} L ${activeD} L ${x.toFixed(1)} ${bottom} Z`);
+
+      marker?.setAttribute("x1", String(x));
+      marker?.setAttribute("x2", String(x));
+      point?.setAttribute("cx", String(x));
+      point?.setAttribute("cy", String(y));
+
+      if (pointLabel) {
+        pointLabel.setAttribute("x", String(Math.min(right - 30, Math.max(left + 20, x))));
+        pointLabel.setAttribute("y", String(Math.max(top + 4, y - 14)));
+        pointLabel.textContent = `${percent.toFixed(1)}%`;
+      }
+
+      if (compareEl) {
+        compareEl.textContent = `按人数估算 ${((n / 365) * 100).toFixed(0)}%`;
+      }
+
+      if (hintEl) {
+        if (n < 23) {
+          hintEl.textContent = `再加 ${23 - n} 个人，概率就会越过 50%——远比你想象的要少。`;
+        } else if (n < 41) {
+          hintEl.textContent = `已经过半。到 41 人时，概率会超过 90%。`;
+        } else if (n < 57) {
+          hintEl.textContent = `41 人已超过 90%，57 人时接近 99%。`;
+        } else {
+          hintEl.textContent = `${n} 人：几乎可以断定，房间里一定有人同一天生日。`;
+        }
+      }
+    };
+
+    range.addEventListener("input", draw);
+    draw();
+  });
+</script>
+
+<style>
+  .bday {
+    margin: 40px 0;
+    padding: 18px;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .bday__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .bday__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .bday__tag i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sky);
+    box-shadow: 0 0 0 4px rgba(85, 200, 232, 0.22);
+  }
+
+  .bday__count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 6px 14px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 999px;
+    background: var(--bg-0);
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+
+  .bday__count b {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    color: var(--sky);
+  }
+
+  .bday__stage {
+    border-radius: 18px;
+    border: 2px solid var(--clay-edge);
+    background:
+      radial-gradient(120% 90% at 12% 0%, rgba(85, 200, 232, 0.16), transparent 60%),
+      var(--bg-0);
+    box-shadow: var(--clay-inset);
+    overflow: hidden;
+  }
+
+  .bday__stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .bday__grid line {
+    stroke: color-mix(in srgb, var(--text-1) 10%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+  }
+
+  .bday__axis {
+    fill: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+  }
+
+  .bday__curve {
+    fill: none;
+    stroke: color-mix(in srgb, var(--sky) 55%, var(--text-3));
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .bday__area {
+    fill: color-mix(in srgb, var(--sky) 26%, transparent);
+    stroke: none;
+  }
+
+  .bday__marker {
+    stroke: color-mix(in srgb, var(--sky) 55%, transparent);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 4;
+  }
+
+  .bday__point {
+    fill: var(--sky);
+    stroke: var(--bg-2);
+    stroke-width: 2.5;
+  }
+
+  .bday__point-label {
+    fill: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+  }
+
+  .bday__readout {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--clay-edge);
+    background: color-mix(in srgb, var(--sky) 9%, var(--bg-2));
+  }
+
+  .bday__big {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    color: var(--text-1);
+    line-height: 1;
+  }
+
+  .bday__big b {
+    font-family: var(--font-mono);
+    font-size: 38px;
+    letter-spacing: -0.02em;
+  }
+
+  .bday__big em {
+    font-style: normal;
+    font-size: 18px;
+    color: var(--text-3);
+  }
+
+  .bday__copy {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .bday__copy span {
+    display: block;
+    color: var(--text-3);
+    font-size: 11.5px;
+  }
+
+  .bday__control {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--clay-edge);
+    background: var(--bg-2);
+  }
+
+  .bday__control span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+
+  .bday__control output {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--sky);
+  }
+
+  .bday__control input[type="range"] {
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+    accent-color: var(--sky);
+  }
+
+  .bday__control input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sky) 18%, var(--bg-1));
+  }
+
+  .bday__control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 3px solid var(--sky);
+    box-shadow: 0 2px 6px -1px rgba(18, 50, 31, 0.35);
+  }
+
+  .bday__control input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sky) 18%, var(--bg-1));
+  }
+
+  .bday__control input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 3px solid var(--sky);
+  }
+
+  .bday__hint {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    background: color-mix(in srgb, var(--sun) 16%, var(--bg-2));
+    border: 1px dashed color-mix(in srgb, var(--sun) 46%, transparent);
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .bday figcaption {
+    margin-top: 14px;
+    padding-left: 12px;
+    border-left: 3px solid color-mix(in srgb, var(--sky) 50%, transparent);
+    color: var(--text-3);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 640px) {
+    .bday {
+      margin-inline: -6px;
+      padding: 12px;
+    }
+
+    .bday__readout {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .bday__big b {
+      font-size: 32px;
+    }
+  }
+</style>

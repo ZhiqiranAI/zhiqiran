@@ -1,0 +1,166 @@
+{
+  "version": 2,
+  "description": "内容分类唯一事实来源。目录键即文件夹名；新增文章只需放入 <板块>/<模块>/ 目录。modules 同时作为「学科知识体系」模式的一级模块。",
+  "sections": {
+    "physics": {
+      "category": "物理",
+      "name": "物理",
+      "en": "Physics",
+      "accent": "#1fae5b",
+      "modules": {
+        "optics": {
+          "name": "光学",
+          "en": "Optics",
+          "summary": "从可见光出发：天空为什么是蓝色，日落为什么偏红。",
+          "order": 1,
+          "accent": "#2fa8c4",
+          "topics": ["光学", "散射"]
+        },
+        "mechanics": {
+          "name": "力学",
+          "en": "Mechanics",
+          "summary": "力如何改变运动：从匀变速直线运动到动量与能量守恒。",
+          "order": 2,
+          "accent": "#1fae5b",
+          "topics": ["力学", "运动"]
+        },
+        "thermodynamics": {
+          "name": "热学",
+          "en": "Thermodynamics",
+          "summary": "分子如何运动，热量如何传递，能量为何总是守恒。",
+          "order": 3,
+          "accent": "#ff7a59",
+          "topics": ["热学", "能量"]
+        },
+        "electromagnetism": {
+          "name": "电磁学",
+          "en": "Electromagnetism",
+          "summary": "从静电场到电磁感应，理解电与磁如何彼此生成。",
+          "order": 4,
+          "accent": "#7c6cf0",
+          "topics": ["电磁学", "电路"]
+        },
+        "astronomy": {
+          "name": "天体与季节",
+          "en": "Astronomy",
+          "summary": "把地球放回太阳系：四季轮回，来自一个 23.5° 的倾斜。",
+          "order": 5,
+          "accent": "#e0a800",
+          "topics": ["天体", "地球"]
+        },
+        "modern": {
+          "name": "近代物理",
+          "en": "Modern Physics",
+          "summary": "相对论与量子力学：当直觉失效，物理如何继续前进。",
+          "order": 6,
+          "accent": "#2fa8c4",
+          "topics": ["量子", "相对论"]
+        }
+      }
+    },
+    "math": {
+      "category": "数学",
+      "name": "数学",
+      "en": "Mathematics",
+      "accent": "#e0a800",
+      "modules": {
+        "geometry": {
+          "name": "几何",
+          "en": "Geometry",
+          "summary": "从图形的直觉出发：三角形内角和为什么恒定，形状如何在变换中保持相似。",
+          "order": 1,
+          "accent": "#e0a800",
+          "topics": ["几何", "三角形"]
+        },
+        "algebra": {
+          "name": "代数",
+          "en": "Algebra",
+          "summary": "符号背后的方向与关系：负数相乘、方程与函数，把抽象规则画在数轴上。",
+          "order": 2,
+          "accent": "#ff7a59",
+          "topics": ["代数", "数轴"]
+        },
+        "probability": {
+          "name": "统计与概率",
+          "en": "Probability",
+          "summary": "直觉常常输给计算：生日悖论、随机与期望，理解不确定性如何被度量。",
+          "order": 3,
+          "accent": "#2fa8c4",
+          "topics": ["概率", "随机"]
+        }
+      }
+    },
+    "computer": {
+      "category": "计算机",
+      "name": "计算机",
+      "en": "Computer Science",
+      "accent": "#2fa8c4",
+      "modules": {
+        "algorithms": {
+          "name": "算法与复杂度",
+          "en": "Algorithms",
+          "summary": "把每一步执行摊开：比较、交换与「更快」背后的代价。",
+          "order": 1,
+          "accent": "#1fae5b",
+          "topics": ["算法", "复杂度"]
+        },
+        "data-structures": {
+          "name": "数据结构",
+          "en": "Data Structures",
+          "summary": "信息如何被摆放：数组、链表、树与图，决定了操作的速度。",
+          "order": 2,
+          "accent": "#2fa8c4",
+          "topics": ["数据结构", "存储"]
+        },
+        "networks": {
+          "name": "网络与安全",
+          "en": "Networks",
+          "summary": "数据如何跨越世界：协议、物联网与看不见的安全边界。",
+          "order": 3,
+          "accent": "#e0a800",
+          "topics": ["网络", "安全"]
+        },
+        "systems": {
+          "name": "计算机系统",
+          "en": "Systems",
+          "summary": "从一颗晶体管到操作系统：机器如何理解并执行我们的指令。",
+          "order": 4,
+          "accent": "#ff7a59",
+          "topics": ["系统", "硬件"]
+        }
+      }
+    },
+    "biology": {
+      "category": "生物",
+      "name": "生物",
+      "en": "Biology",
+      "accent": "#7cb342",
+      "modules": {
+        "cells": {
+          "name": "细胞与生命",
+          "en": "Cells",
+          "summary": "从一个细胞开始，理解生命如何维持、复制与分化。",
+          "order": 1,
+          "accent": "#7cb342",
+          "topics": ["细胞", "代谢"]
+        },
+        "genetics": {
+          "name": "遗传与进化",
+          "en": "Genetics",
+          "summary": "基因如何传递信息，变异如何积累成进化。",
+          "order": 2,
+          "accent": "#2fa8c4",
+          "topics": ["遗传", "进化"]
+        },
+        "ecology": {
+          "name": "生态与稳态",
+          "en": "Ecology",
+          "summary": "个体之外：种群、群落与生态系统如何保持动态平衡。",
+          "order": 3,
+          "accent": "#1fae5b",
+          "topics": ["生态", "稳态"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,620 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { paths } from "../data/paths";
+import { getCourses } from "../lib/courses";
+
+const courses = await getCourses();
+const available = paths.reduce(
+  (sum, path) => sum + path.steps.filter((step) => step.slug).length,
+  0,
+);
+const totalSteps = paths.reduce((sum, path) => sum + path.steps.length, 0);
+const titles = new Map(courses.map((course) => [course.id, course.data.title]));
+---
+
+<BaseLayout title="学习路径 · 知其然">
+  <section class="lp-hero">
+    <div class="lp-hero__wash" aria-hidden="true"></div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Paths · 学习路径</span>
+      <h1 data-reveal style="--reveal-delay: 70ms">
+        三条路，<br />都通向<span class="ink-underline">「原来如此」。</span>
+      </h1>
+      <p class="lp-hero__lede" data-reveal style="--reveal-delay: 140ms">
+        不必从目录的第一行开始。挑一条和你此刻好奇心最接近的路，按顺序走完，
+        你会发现下一个问题早就等在那里。
+      </p>
+
+      <dl class="lp-hero__stats" data-reveal style="--reveal-delay: 200ms">
+        <div><dd>{paths.length}</dd><dt>条主题路径</dt></div>
+        <div><dd>{totalSteps}</dd><dt>个学习站点</dt></div>
+        <div><dd>{available}</dd><dt>节已经可读</dt></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section lp-section">
+    <div class="container lp-grid">
+      {paths.map((path, index) => (
+        <article
+          class:list={["lp-card", { "lp-card--featured": index === 0, "lp-card--wide": index === 2 }]}
+          data-path
+          data-reveal
+          style={`--path-accent: ${path.accent}; --reveal-delay: ${index * 90}ms`}
+        >
+          <span class="lp-card__blob" aria-hidden="true"></span>
+
+          <header class="lp-card__head">
+            <div class="lp-card__meta">
+              <span class="lp-card__tag">{path.tag}</span>
+              <span class="lp-card__level">{path.level}</span>
+              {index === 0 && <span class="lp-card__custom" data-path-custom hidden>我的顺序</span>}
+            </div>
+            <span class="lp-card__no">{String(index + 1).padStart(2, "0")}</span>
+          </header>
+
+          <h2>{path.title}</h2>
+          <span class="lp-card__en">{path.en}</span>
+          <p class="lp-card__desc">{path.description}</p>
+
+          <ol class="lp-steps" data-path-steps={index === 0 ? "curiosity" : undefined}>
+            {path.steps.map((step, stepIndex) => (
+              <li class="lp-step" data-step data-slug={step.slug ?? ""}>
+                <span class="lp-step__dot" aria-hidden="true">
+                  <i></i>
+                </span>
+                <div class="lp-step__body">
+                  <span class="lp-step__no">{String(stepIndex + 1).padStart(2, "0")}</span>
+                  {step.slug ? (
+                    <a class="lp-step__title" href={`/learn/${step.slug}`}>
+                      {titles.get(step.slug) ?? step.title}
+                    </a>
+                  ) : (
+                    <span class="lp-step__title is-soon">{step.title}</span>
+                  )}
+                  <span class="lp-step__state" data-step-state>
+                    {step.slug ? "可读" : step.note ?? "筹备中"}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <footer class="lp-card__foot">
+            <div class="lp-card__bar" aria-hidden="true"><i data-path-bar></i></div>
+            <span class="lp-card__progress" data-path-progress>0 / {path.steps.length}</span>
+          </footer>
+        </article>
+      ))}
+
+      <aside class="lp-tip" data-reveal style="--reveal-delay: 240ms">
+        <span class="lp-tip__sticker" aria-hidden="true">小提示</span>
+        <h3>路径不是轨道</h3>
+        <p>
+          你可以随时跳到任意一节。完成标记会直接写进这条路径的进度里，
+          不需要按顺序解锁，也不会有人催你。
+        </p>
+        <div class="lp-tip__row">
+          <span>进度保存</span>
+          <b>仅本机浏览器</b>
+        </div>
+        <div class="lp-tip__row">
+          <span>推荐节奏</span>
+          <b>每周 2 节</b>
+        </div>
+        <div class="lp-tip__actions">
+          <a class="btn btn--primary btn--sm" href="/learn">先随便翻翻 <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <button class="btn btn--ghost btn--sm" type="button" data-settings-open>调整我的顺序</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { readPathOrder } from "../lib/pathOrder";
+
+  const COMPLETED_KEY = "zqr:completed";
+
+  const readCompleted = (): string[] => {
+    try {
+      const raw = localStorage.getItem(COMPLETED_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const paint = () => {
+    const completed = readCompleted();
+
+    document.querySelectorAll<HTMLElement>("[data-path]").forEach((card) => {
+      const steps = Array.from(card.querySelectorAll<HTMLElement>("[data-step]"));
+      let done = 0;
+
+      steps.forEach((step) => {
+        const slug = step.dataset.slug ?? "";
+        const state = step.querySelector<HTMLElement>("[data-step-state]");
+        const isDone = Boolean(slug) && completed.includes(slug);
+        if (isDone) done += 1;
+        step.classList.toggle("is-done", isDone);
+
+        if (state) {
+          if (!slug) state.textContent = "编写中";
+          else if (isDone) state.textContent = "已完成";
+          else state.textContent = "可读";
+        }
+      });
+
+      const ratio = steps.length ? done / steps.length : 0;
+      const bar = card.querySelector<HTMLElement>("[data-path-bar]");
+      const label = card.querySelector<HTMLElement>("[data-path-progress]");
+      if (bar) bar.style.width = `${Math.round(ratio * 100)}%`;
+      if (label) label.textContent = `${done} / ${steps.length}`;
+    });
+  };
+
+  /* 应用个性化顺序：设置面板中拖拽后的课程顺序 */
+  const stepList = document.querySelector<HTMLElement>("[data-path-steps]");
+  const savedOrder = readPathOrder();
+
+  if (stepList && savedOrder.length) {
+    const rank = new Map(savedOrder.map((id, index) => [id, index]));
+    const steps = Array.from(stepList.querySelectorAll<HTMLElement>("[data-step]"));
+
+    steps
+      .sort(
+        (a, b) =>
+          (rank.get(a.dataset.slug ?? "") ?? 999) - (rank.get(b.dataset.slug ?? "") ?? 999),
+      )
+      .forEach((step) => stepList.append(step));
+
+    steps.forEach((step, index) => {
+      const no = step.querySelector<HTMLElement>(".lp-step__no");
+      if (no) no.textContent = String(index + 1).padStart(2, "0");
+    });
+
+    document.querySelector("[data-path-custom]")?.removeAttribute("hidden");
+  }
+
+  paint();
+  window.addEventListener("pageshow", paint);
+</script>
+
+<style>
+  .lp-hero {
+    position: relative;
+    padding-block: 40px 20px;
+    overflow: hidden;
+  }
+
+  .lp-hero__wash {
+    position: absolute;
+    inset: -30% -10% auto -10%;
+    height: 620px;
+    background:
+      radial-gradient(40% 52% at 22% 34%, rgba(182, 232, 74, 0.45), transparent 68%),
+      radial-gradient(34% 44% at 78% 12%, rgba(62, 208, 122, 0.26), transparent 70%),
+      radial-gradient(30% 36% at 92% 78%, rgba(255, 201, 60, 0.24), transparent 70%);
+    filter: blur(24px);
+    pointer-events: none;
+  }
+
+  .lp-hero .container {
+    position: relative;
+  }
+
+  .lp-hero h1 {
+    margin-top: 22px;
+    max-width: 720px;
+    font-size: clamp(32px, 5vw, 66px);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+
+  .lp-hero__lede {
+    max-width: 520px;
+    margin-top: 20px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .lp-hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 38px;
+    margin: 36px 0 0;
+    padding-top: 20px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .lp-hero__stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lp-hero__stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .lp-hero__stats dt {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .lp-section {
+    padding-top: 44px;
+  }
+
+  .lp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .lp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 30px;
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    overflow: hidden;
+  }
+
+  .lp-card--featured {
+    grid-column: span 2;
+    background:
+      radial-gradient(110% 100% at 100% 0%, color-mix(in srgb, var(--path-accent) 16%, transparent), transparent 58%),
+      var(--grad-card);
+  }
+
+  .lp-card__blob {
+    position: absolute;
+    right: -60px;
+    top: -70px;
+    width: 200px;
+    height: 200px;
+    border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
+    background: color-mix(in srgb, var(--path-accent) 14%, transparent);
+  }
+
+  .lp-card__head {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lp-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .lp-card__tag,
+  .lp-card__level {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .lp-card__tag {
+    border: 2px solid color-mix(in srgb, var(--path-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--path-accent) 14%, transparent);
+    color: color-mix(in srgb, var(--path-accent) 70%, var(--text-1));
+  }
+
+  .lp-card__level {
+    border: 2px solid var(--line);
+    color: var(--text-3);
+  }
+
+  .lp-card__no {
+    font-family: var(--font-display);
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: color-mix(in srgb, var(--path-accent) 26%, transparent);
+  }
+
+  .lp-card h2 {
+    position: relative;
+    margin-top: 14px;
+    font-size: 26px;
+    letter-spacing: -0.03em;
+  }
+
+  .lp-card--featured h2 {
+    font-size: 32px;
+  }
+
+  .lp-card__en {
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .lp-card__desc {
+    position: relative;
+    max-width: 560px;
+    margin-top: 12px;
+    color: var(--text-2);
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .lp-steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .lp-card--featured .lp-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (min-width: 1001px) {
+    .lp-card--wide {
+      grid-column: span 2;
+    }
+
+    .lp-card--wide .lp-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .lp-step {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding: 10px 4px;
+  }
+
+  .lp-step__dot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    margin-top: 2px;
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+
+  .lp-step__dot i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    transition: background 0.3s;
+  }
+
+  .lp-step.is-done .lp-step__dot {
+    border-color: color-mix(in srgb, var(--path-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--path-accent) 16%, transparent);
+  }
+
+  .lp-step.is-done .lp-step__dot i {
+    background: var(--path-accent);
+  }
+
+  .lp-step__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .lp-step__no {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+  }
+
+  .lp-step__title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-1);
+    line-height: 1.5;
+  }
+
+  a.lp-step__title:hover {
+    color: var(--path-accent);
+  }
+
+  .lp-step__title.is-soon {
+    color: var(--text-3);
+    font-weight: 500;
+  }
+
+  .lp-step__state {
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+
+  .lp-step.is-done .lp-step__state {
+    color: var(--path-accent);
+    font-weight: 600;
+  }
+
+  .lp-card__foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  .lp-card__bar {
+    flex: 1;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+    box-shadow: var(--clay-inset);
+  }
+
+  .lp-card__bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--path-accent) 45%, #ffffff), var(--path-accent));
+    transition: width 0.5s var(--ease-out);
+  }
+
+  .lp-card__progress {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .lp-tip {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 30px;
+    background:
+      radial-gradient(100% 100% at 100% 100%, rgba(255, 201, 60, 0.3), transparent 62%),
+      linear-gradient(158deg, #f8ffdf, #fff7e2 72%);
+    box-shadow: var(--clay-shadow);
+  }
+
+  html[data-theme="dark"] .lp-tip {
+    background:
+      radial-gradient(100% 100% at 100% 100%, rgba(255, 201, 60, 0.16), transparent 62%),
+      linear-gradient(158deg, #12291a, #0f2216 72%);
+  }
+
+  .lp-tip__sticker {
+    align-self: flex-start;
+    padding: 5px 11px;
+    border: 2px solid rgba(18, 50, 31, 0.14);
+    border-radius: 12px;
+    background: var(--clay-cream);
+    color: #8a5a00;
+    font-size: 10.5px;
+    font-weight: 700;
+    rotate: -2deg;
+  }
+
+  .lp-tip h3 {
+    margin-top: 6px;
+    font-size: 22px;
+  }
+
+  .lp-tip p {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .lp-tip__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 2px dashed var(--line);
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .lp-tip__row b {
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  .lp-tip .btn {
+    margin-top: 0;
+    align-self: flex-start;
+  }
+
+  .lp-tip__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .lp-card__custom {
+    padding: 4px 10px;
+    border: 2px solid color-mix(in srgb, var(--lime) 60%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--lime) 26%, transparent);
+    color: color-mix(in srgb, var(--brand) 72%, var(--text-1));
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    rotate: 1.5deg;
+  }
+
+  @media (max-width: 1000px) {
+    .lp-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lp-card--featured {
+      grid-column: span 2;
+    }
+
+    .lp-card--featured .lp-steps {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+
+    .lp-tip {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .lp-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-card--featured,
+    .lp-tip {
+      grid-column: span 1;
+    }
+
+    .lp-card {
+      padding: 22px;
+    }
+
+    .lp-hero__stats {
+      gap: 24px;
+    }
+  }
+</style>

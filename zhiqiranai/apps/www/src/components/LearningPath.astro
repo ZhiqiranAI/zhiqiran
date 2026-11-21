@@ -1,0 +1,839 @@
+---
+import type { LearningPathNode } from "../data/curriculum";
+
+interface Props {
+  nodes: LearningPathNode[];
+  accent: string;
+}
+
+const { nodes, accent } = Astro.props
+  ? Astro.props
+  : { nodes: [], accent: "#1fae5b" };
+
+const total = Math.max(nodes.length, 1);
+const first = nodes[0];
+
+const desktopXs = nodes.map((_, index) => (index % 2 === 0 ? 34 : 66));
+const tabletXs = nodes.map(() => 50);
+const mobileXs = nodes.map(() => 17);
+
+const buildPath = (xs: number[], sway: number) => {
+  if (xs.length === 0) return "";
+  const ys = xs.map((_, index) => ((index + 0.5) / total) * 100);
+  let d = `M ${xs[0]} ${ys[0]}`;
+  for (let i = 1; i < xs.length; i++) {
+    const y0 = ys[i - 1];
+    const y1 = ys[i];
+    const delta = y1 - y0;
+    const dir = i % 2 === 0 ? 1 : -1;
+    d += ` C ${xs[i - 1] + sway * dir} ${y0 + delta * 0.36}, ${xs[i] - sway * dir} ${y1 - delta * 0.36}, ${xs[i]} ${y1}`;
+  }
+  return d;
+};
+
+const desktopPath = buildPath(desktopXs, 0);
+const tabletPath = buildPath(tabletXs, 7);
+const mobilePath = buildPath(mobileXs, 5);
+const yOf = (index: number) => ((index + 0.5) / total) * 100;
+---
+
+<section class="lp" data-learning-path style={`--accent: ${accent}; --rows: ${total}`}>
+  <div class="lp__head">
+    <div class="lp__progress">
+      <span class="lp__progress-num"><b data-path-done>0</b> / {nodes.length}</span>
+      <span class="lp__bar" aria-hidden="true"><i data-path-bar></i></span>
+    </div>
+  </div>
+
+  <div class="lp__stage">
+      {nodes.length > 0 ? (
+        <div class="lp__rail" style={`--rows: ${total}`}>
+          <svg
+            class="lp__svg lp__svg--desktop"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="lp-grad-d" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="52%" stop-color="var(--lime)" />
+                <stop offset="100%" stop-color="var(--brand)" />
+              </linearGradient>
+            </defs>
+            <path class="lp__base" d={desktopPath} vector-effect="non-scaling-stroke" />
+            <path class="lp__main" d={desktopPath} stroke="url(#lp-grad-d)" vector-effect="non-scaling-stroke" />
+            <path class="lp__stitch" d={desktopPath} vector-effect="non-scaling-stroke" />
+          </svg>
+
+          <svg
+            class="lp__svg lp__svg--tablet"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="lp-grad-t" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="52%" stop-color="var(--lime)" />
+                <stop offset="100%" stop-color="var(--brand)" />
+              </linearGradient>
+            </defs>
+            <path class="lp__base" d={tabletPath} vector-effect="non-scaling-stroke" />
+            <path class="lp__main" d={tabletPath} stroke="url(#lp-grad-t)" vector-effect="non-scaling-stroke" />
+            <path class="lp__stitch" d={tabletPath} vector-effect="non-scaling-stroke" />
+          </svg>
+
+          <svg
+            class="lp__svg lp__svg--mobile"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="lp-grad-m" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="52%" stop-color="var(--lime)" />
+                <stop offset="100%" stop-color="var(--brand)" />
+              </linearGradient>
+            </defs>
+            <path class="lp__base" d={mobilePath} vector-effect="non-scaling-stroke" />
+            <path class="lp__main" d={mobilePath} stroke="url(#lp-grad-m)" vector-effect="non-scaling-stroke" />
+            <path class="lp__stitch" d={mobilePath} vector-effect="non-scaling-stroke" />
+          </svg>
+
+          {nodes.map((node, index) => (
+            <div
+              class="pnode"
+              data-node
+              data-index={index}
+              data-slug={node.slug}
+              data-name={node.name}
+              data-note={node.note}
+              data-side={index % 2 === 0 ? "right" : "left"}
+              data-status={node.slug ? "todo" : "planned"}
+              style={`--x: ${desktopXs[index]}%; top: ${yOf(index)}%;`}
+            >
+              <button
+                class="pnode__pin"
+                type="button"
+                data-node-trigger
+                aria-label={`第 ${index + 1} 关：${node.name}`}
+              >
+                <span class="pnode__no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span class="pnode__check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </button>
+
+              <div class="pnode__card">
+                <b>{node.name}</b>
+                <span class="pnode__status" data-node-status>
+                  {node.slug ? "待开始" : "内容筹备中"}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="lp__empty">这个单元的知识点正在整理中。</div>
+      )}
+
+    <aside class="lp__detail" data-path-detail aria-live="polite">
+      <span class="lp__detail-no" data-detail-no>第 01 关</span>
+      <h3 data-detail-title>{first?.name ?? "知识点整理中"}</h3>
+      <p data-detail-note>{first?.note ?? "这个知识点的可视化内容正在整理中。"}</p>
+
+      <span class="lp__status" data-detail-status data-status="todo">待开始</span>
+
+      <a class="lp__cta" data-detail-link href={first?.slug ? `/learn/${first.slug}` : "#"} hidden>
+        进入这一关
+        <span aria-hidden="true">→</span>
+      </a>
+      <span class="lp__cta lp__cta--disabled" data-detail-disabled>内容筹备中</span>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-learning-path]");
+
+  if (root) {
+    const nodes = Array.from(root.querySelectorAll<HTMLElement>("[data-node]"));
+    const detailNo = root.querySelector<HTMLElement>("[data-detail-no]");
+    const detailTitle = root.querySelector<HTMLElement>("[data-detail-title]");
+    const detailNote = root.querySelector<HTMLElement>("[data-detail-note]");
+    const detailStatus = root.querySelector<HTMLElement>("[data-detail-status]");
+    const detailState = root.querySelector<HTMLElement>("[data-detail-state]");
+    const detailIndex = root.querySelector<HTMLElement>("[data-detail-index]");
+    const detailLink = root.querySelector<HTMLElement>("[data-detail-link]");
+    const detailDisabled = root.querySelector<HTMLElement>("[data-detail-disabled]");
+    const doneEl = root.querySelector<HTMLElement>("[data-path-done]");
+    const barEl = root.querySelector<HTMLElement>("[data-path-bar]");
+
+    const LABELS: Record<string, string> = {
+      done: "已完成",
+      current: "正在学习",
+      todo: "待解锁",
+      planned: "内容筹备中",
+    };
+
+    const readCompleted = (): string[] => {
+      try {
+        const value = JSON.parse(localStorage.getItem("zqr:completed") ?? "[]");
+        return Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const completed = new Set(readCompleted());
+
+    const statusOf = (index: number, current: number) => {
+      const node = nodes[index];
+      const slug = node.dataset.slug;
+      if (slug && completed.has(slug)) return "done";
+      if (index === current) return slug ? "current" : "planned";
+      return slug ? "todo" : "planned";
+    };
+
+    let current = nodes.findIndex(
+      (node) => node.dataset.slug && !completed.has(node.dataset.slug),
+    );
+    if (current < 0) current = nodes.findIndex((node) => !node.dataset.slug);
+    if (current < 0) current = nodes.length - 1;
+
+    let selected = current;
+
+    const paint = () => {
+      nodes.forEach((node, index) => {
+        const status = statusOf(index, current);
+        node.dataset.status = status;
+        node.classList.toggle("is-done", status === "done");
+        node.classList.toggle("is-current", index === current);
+        node.classList.toggle("is-planned", status === "planned");
+
+        const label = node.querySelector<HTMLElement>("[data-node-status]");
+        if (label) label.textContent = LABELS[status];
+      });
+
+      const doneCount = nodes.filter(
+        (node) => node.dataset.slug && completed.has(node.dataset.slug),
+      ).length;
+
+      if (doneEl) doneEl.textContent = String(doneCount);
+      if (barEl) {
+        const ratio = nodes.length > 0 ? doneCount / nodes.length : 0;
+        barEl.style.width = `${Math.round(ratio * 100)}%`;
+      }
+    };
+
+    const select = (index: number) => {
+      const node = nodes[index];
+      if (!node) return;
+
+      selected = index;
+      nodes.forEach((item, itemIndex) => {
+        item.classList.toggle("is-selected", itemIndex === index);
+      });
+
+      const status = node.dataset.status ?? "todo";
+      const label = LABELS[status] ?? "待开始";
+      const number = String(index + 1).padStart(2, "0");
+
+      if (detailNo) detailNo.textContent = `第 ${number} 关`;
+      if (detailTitle) detailTitle.textContent = node.dataset.name ?? "知识点";
+      if (detailNote) {
+        detailNote.textContent =
+          node.dataset.note || "这个知识点的可视化内容正在整理中。";
+      }
+      if (detailIndex) detailIndex.textContent = String(index + 1);
+      if (detailStatus) {
+        detailStatus.textContent = label;
+        detailStatus.dataset.status = status;
+      }
+      if (detailState) detailState.textContent = label;
+
+      const slug = node.dataset.slug;
+      if (detailLink) {
+        detailLink.hidden = !slug;
+        if (slug) detailLink.setAttribute("href", `/learn/${slug}`);
+      }
+      if (detailDisabled) {
+        detailDisabled.hidden = Boolean(slug);
+      }
+    };
+
+    paint();
+    select(current);
+
+    nodes.forEach((node, index) => {
+      node.addEventListener("click", () => select(index));
+    });
+  }
+</script>
+
+<style>
+  .lp {
+    position: relative;
+    padding: 8px 0 12px;
+  }
+
+  .lp__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 30px;
+    align-items: start;
+  }
+
+  .lp__head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .lp__progress {
+    display: grid;
+    width: min(320px, 100%);
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .lp__progress-num {
+    justify-self: end;
+    color: var(--text-2);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lp__progress-num b {
+    color: var(--text-1);
+    font-size: 14px;
+  }
+
+  .lp__bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-3) 16%, transparent);
+    box-shadow: var(--clay-inset);
+    overflow: hidden;
+  }
+
+  .lp__bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--accent), var(--brand-2));
+    transition: width 0.6s var(--ease-out);
+  }
+
+  /* ---------- 路径容器 ---------- */
+  .lp__rail {
+    position: relative;
+    height: calc(var(--rows) * 188px);
+    min-height: 260px;
+  }
+
+  .lp__svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 16px 14px rgba(18, 50, 31, 0.16));
+  }
+
+  .lp__svg--tablet,
+  .lp__svg--mobile {
+    display: none;
+  }
+
+  .lp__base {
+    fill: none;
+    stroke: color-mix(in srgb, var(--accent) 26%, rgba(18, 50, 31, 0.22));
+    stroke-width: 44px;
+    stroke-linecap: round;
+  }
+
+  .lp__main {
+    fill: none;
+    stroke-width: 30px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lp__stitch {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-dasharray: 1 15;
+  }
+
+  /* ---------- 关卡节点 ---------- */
+  .pnode {
+    position: absolute;
+    left: var(--x);
+    width: 0;
+    height: 0;
+    z-index: 2;
+    outline: none;
+  }
+
+  .pnode__pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    translate: -50% -50%;
+    border: 3px solid var(--clay-edge);
+    border-radius: 50%;
+    background:
+      radial-gradient(120% 120% at 32% 20%, #ffffff, color-mix(in srgb, var(--accent) 18%, #f2f8ea));
+    color: color-mix(in srgb, var(--accent) 72%, var(--text-1));
+    box-shadow:
+      0 7px 0 -2px color-mix(in srgb, var(--accent) 18%, transparent),
+      0 18px 26px -18px rgba(18, 50, 31, 0.55),
+      var(--clay-inset);
+    transition:
+      transform 0.32s var(--ease-spring),
+      border-color 0.25s ease,
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+
+  html[data-theme="dark"] .pnode__pin {
+    background:
+      radial-gradient(120% 120% at 32% 20%, rgba(255, 255, 255, 0.16), color-mix(in srgb, var(--accent) 22%, #0b2116));
+  }
+
+  .pnode__no {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pnode__check {
+    display: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    color: #fff;
+  }
+
+  .pnode__check svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pnode:hover .pnode__pin {
+    transform: translate(-50%, -50%) scale(1.06) rotate(-3deg);
+    border-color: color-mix(in srgb, var(--accent) 46%, transparent);
+  }
+
+  .pnode:focus-visible .pnode__pin {
+    outline: 3px solid color-mix(in srgb, var(--accent) 62%, transparent);
+    outline-offset: 4px;
+  }
+
+  .pnode.is-current .pnode__pin {
+    border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+    box-shadow:
+      0 7px 0 -2px color-mix(in srgb, var(--accent) 34%, transparent),
+      0 0 0 8px color-mix(in srgb, var(--accent) 14%, transparent),
+      0 22px 30px -18px rgba(18, 50, 31, 0.6);
+    animation: pin-breathe 3.2s ease-in-out infinite;
+  }
+
+  .pnode.is-done .pnode__pin {
+    background: linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #0b3d23));
+    color: #fff;
+    border-color: color-mix(in srgb, var(--accent) 70%, #fff);
+  }
+
+  .pnode.is-done .pnode__no {
+    display: none;
+  }
+
+  .pnode.is-done .pnode__check {
+    display: grid;
+  }
+
+  .pnode.is-planned .pnode__pin {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--text-3) 42%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    color: var(--text-3);
+    box-shadow: 0 6px 0 -2px rgba(18, 50, 31, 0.1);
+  }
+
+  .pnode.is-selected .pnode__pin {
+    transform: translate(-50%, -50%) scale(1.08);
+    border-color: color-mix(in srgb, var(--accent) 78%, transparent);
+  }
+
+  .pnode.is-selected .pnode__card {
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow: var(--clay-shadow-hover);
+  }
+
+  @keyframes pin-breathe {
+    0%,
+    100% {
+      box-shadow:
+        0 7px 0 -2px color-mix(in srgb, var(--accent) 34%, transparent),
+        0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent),
+        0 22px 30px -18px rgba(18, 50, 31, 0.6);
+    }
+    50% {
+      box-shadow:
+        0 7px 0 -2px color-mix(in srgb, var(--accent) 34%, transparent),
+        0 0 0 12px color-mix(in srgb, var(--accent) 7%, transparent),
+        0 22px 30px -18px rgba(18, 50, 31, 0.6);
+    }
+  }
+
+  /* ---------- 节点旁的文字卡 ---------- */
+  .pnode__card {
+    position: absolute;
+    top: 0;
+    left: 54px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 216px;
+    padding: 12px 14px;
+    translate: 0 -50%;
+    border: 2px solid var(--clay-edge);
+    border-radius: 16px;
+    background: var(--grad-card);
+    box-shadow:
+      0 4px 0 -1px rgba(18, 96, 52, 0.08),
+      var(--clay-shadow);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.3s var(--ease-out),
+      transform 0.3s var(--ease-out);
+    cursor: pointer;
+  }
+
+  .pnode[data-side="left"] .pnode__card {
+    left: auto;
+    right: 54px;
+  }
+
+  .pnode:hover .pnode__card {
+    transform: translateY(-2px);
+  }
+
+  .pnode__step {
+    color: color-mix(in srgb, var(--accent) 72%, var(--text-3));
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pnode__card b {
+    font-size: 13.5px;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .pnode__status {
+    color: var(--text-3);
+    font-size: 10.5px;
+  }
+
+  .pnode.is-done .pnode__status {
+    color: color-mix(in srgb, var(--accent) 72%, var(--text-2));
+  }
+
+  .pnode.is-current .pnode__status {
+    color: color-mix(in srgb, var(--accent) 82%, var(--text-1));
+    font-weight: 650;
+  }
+
+  /* ---------- 详情卡 ---------- */
+  .lp__detail {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0;
+    padding: 22px;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background:
+      radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+      var(--grad-card);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .lp__detail-eyebrow {
+    color: var(--text-3);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .lp__detail-no {
+    color: color-mix(in srgb, var(--accent) 78%, var(--text-1));
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .lp__detail h3 {
+    font-size: 23px;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+  }
+
+  .lp__detail p {
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .lp__status {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--text-3) 12%, transparent);
+    color: var(--text-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .lp__status[data-status="current"] {
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: color-mix(in srgb, var(--accent) 80%, var(--text-1));
+  }
+
+  .lp__status[data-status="done"] {
+    background: color-mix(in srgb, var(--brand) 18%, transparent);
+    color: color-mix(in srgb, var(--brand) 80%, var(--text-1));
+  }
+
+  .lp__status[data-status="planned"] {
+    background: color-mix(in srgb, var(--sun, #e0a800) 16%, transparent);
+    color: color-mix(in srgb, var(--sun, #e0a800) 72%, var(--text-1));
+  }
+
+  .lp__cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #2cc86b, #17a052);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+    box-shadow: 0 6px 0 -2px rgba(18, 96, 52, 0.28), 0 16px 24px -18px rgba(18, 96, 52, 0.7);
+    transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+  }
+
+  .lp__cta:hover {
+    transform: translateY(-2px);
+  }
+
+  .lp__cta--disabled {
+    justify-content: center;
+    background: color-mix(in srgb, var(--text-3) 10%, var(--surface));
+    color: var(--text-3);
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .lp__cta--disabled:hover {
+    transform: none;
+  }
+
+  .lp__cta[hidden],
+  .lp__cta--disabled[hidden] {
+    display: none;
+  }
+
+  .lp__detail-meta {
+    display: flex;
+    gap: 22px;
+    margin: 6px 0 0;
+    padding-top: 12px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .lp__detail-meta div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+
+  .lp__detail-meta dt {
+    color: var(--text-3);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .lp__detail-meta dd {
+    margin: 0;
+    color: var(--text-1);
+    font-size: 12.5px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lp__detail-hint {
+    color: var(--text-3) !important;
+    font-size: 10.5px !important;
+    line-height: 1.6 !important;
+  }
+
+  .lp__empty {
+    grid-column: 1 / -1;
+    padding: 70px 24px;
+    border: 2px dashed var(--line);
+    border-radius: var(--r-lg);
+    text-align: center;
+    color: var(--text-3);
+    font-size: 13px;
+  }
+
+  @media (max-width: 1060px) {
+    .lp__stage {
+      grid-template-columns: minmax(0, 1fr) 268px;
+      gap: 22px;
+    }
+
+    .pnode__card {
+      width: 196px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .lp__stage {
+      grid-template-columns: 1fr;
+    }
+
+    .lp__progress {
+      width: 100%;
+    }
+
+    .lp__detail {
+      position: static;
+      order: -1;
+      margin-top: 0;
+    }
+
+    .lp__detail-hint {
+      display: none;
+    }
+
+    .lp__rail {
+      height: calc(var(--rows) * 178px);
+      container-type: inline-size;
+    }
+
+    .lp__svg--desktop {
+      display: none;
+    }
+
+    .lp__svg--mobile {
+      display: block;
+    }
+
+    .pnode {
+      left: 17%;
+    }
+
+    .pnode__card,
+    .pnode[data-side="left"] .pnode__card {
+      left: 48px;
+      right: auto;
+      width: min(250px, calc(100vw - 150px));
+    }
+
+    /* 平板：路径居中，卡片左右分列，避免右侧大片空白 */
+    @container (min-width: 660px) {
+      .lp__svg--mobile {
+        display: none;
+      }
+
+      .lp__svg--tablet {
+        display: block;
+      }
+
+      .pnode {
+        left: 50%;
+      }
+
+      .pnode__card,
+      .pnode[data-side="left"] .pnode__card {
+        left: 48px;
+        right: auto;
+        width: min(300px, calc(50vw - 96px));
+      }
+
+      .pnode[data-side="left"] .pnode__card {
+        left: auto;
+        right: 48px;
+      }
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 860px) {
+    .lp__cta {
+      max-width: 320px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pnode__pin {
+      width: 58px;
+      height: 58px;
+    }
+
+    .pnode__no {
+      font-size: 16px;
+    }
+
+    .pnode__card {
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    .lp__detail {
+      padding: 18px;
+    }
+
+    .lp__detail h3 {
+      font-size: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pnode.is-current .pnode__pin {
+      animation: none;
+    }
+  }
+</style>

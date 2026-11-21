@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+import "../styles/greatui.css";
+import PageTransition from "../components/greatui/PageTransition";
+import FloatingNav from "../components/greatui/FloatingNav";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteSettings from "../components/SiteSettings.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 是否显示页脚 */
+  footer?: boolean;
+  bodyClass?: string;
+}
+
+const {
+  title = "知其然 · 可视化交互式学习",
+  description = "知其然，更知其所以然。用可视化与交互式课程，把抽象知识变成可以看见、可以操作的体验。",
+  footer = true,
+  bodyClass = "",
+} = Astro.props;
+
+const fullTitle = title.includes("知其然") ? title : `${title} · 知其然`;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4faeb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/brand/logo.png" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      /* 首屏前应用主题与阅读偏好，避免闪烁 */
+      (function () {
+        try {
+          var root = document.documentElement;
+          var theme = localStorage.getItem("zqr:theme") || "light";
+          var dark =
+            theme === "dark" ||
+            (theme === "auto" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          root.dataset.theme = dark ? "dark" : "light";
+          root.dataset.font = localStorage.getItem("zqr:font") || "md";
+          var motion = localStorage.getItem("zqr:motion");
+          if (motion === "off") root.dataset.motion = "off";
+        } catch (error) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+    <script is:inline>
+      /* 页面转场：新页面在 React 挂载前先盖住，避免闪白 */
+      (function () {
+        try {
+          if (sessionStorage.getItem("zqr:nav") === "1") {
+            document.documentElement.dataset.nav = "in";
+          }
+        } catch (error) {
+          /* ignore */
+        }
+      })();
+    </script>
+  </head>
+  <body class={bodyClass}>
+    <div class="page-veil" aria-hidden="true"></div>
+    <PageTransition client:only="react" />
+    <FloatingNav currentPath={Astro.url.pathname} client:load />
+    <main id="main">
+      <slot />
+    </main>
+    {footer && <SiteFooter />}
+    <SiteSettings />
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

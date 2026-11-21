@@ -1,0 +1,552 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  course: CollectionEntry<"courses">;
+  index?: number;
+}
+
+const { course, index = 0 } = Astro.props;
+const { title, tagline, description, category, level, duration, chapters, accent } = course.data;
+const href = `/learn/${course.id}`;
+---
+
+<article
+  class="flip-card"
+  data-flip-card
+  data-slug={course.id}
+  data-reveal
+  style={`--accent: ${accent}; --reveal-delay: ${index * 90}ms`}
+>
+  <div class="flip-card__inner">
+    <button
+      class="flip-card__face flip-card__face--front course-card"
+      type="button"
+      data-flip-trigger
+      aria-expanded="false"
+      aria-label={`查看《${title}》的详情与学习进度`}
+    >
+      <div class="course-card__cover">
+        <span class="course-card__blob course-card__blob--a" aria-hidden="true"></span>
+        <span class="course-card__blob course-card__blob--b" aria-hidden="true"></span>
+
+        <span class="course-card__index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <span class="course-card__category">{category}</span>
+        <span class="course-card__chapters">{chapters} 节</span>
+
+        <svg class="course-card__glyph" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <circle cx="70" cy="70" r="50" stroke="currentColor" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" />
+          <path d="M70 24c22 8 34 26 30 48-3 20-18 34-38 34-14 0-24-7-28-18 14-4 22-14 24-28 2-15 6-27 12-36Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" stroke-linejoin="round" />
+          <path d="M52 84c8-16 18-27 34-36" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" />
+          <circle cx="112" cy="44" r="4" fill="currentColor" />
+          <circle cx="30" cy="60" r="3" fill="currentColor" />
+        </svg>
+      </div>
+
+      <div class="course-card__body">
+        <h3>{title}</h3>
+        <p>{tagline}</p>
+
+        <div class="course-card__meta">
+          <span class="course-card__level">{level}</span>
+          <span class="course-card__dot" aria-hidden="true"></span>
+          <span>{duration}</span>
+        </div>
+
+        <span class="course-card__go">
+          详情与进度
+          <span class="course-card__flip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 9a8 8 0 0 1 13.6-3.4L20 8M20 15a8 8 0 0 1-13.6 3.4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M20 4v4h-4M4 20v-4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    </button>
+
+    <div class="flip-card__face flip-card__face--back">
+      <span class="flip-back__blob" aria-hidden="true"></span>
+
+      <div class="flip-back__head">
+        <span class="flip-back__eyebrow">{category} · {level}</span>
+        <span class="flip-back__badge" data-flip-badge>未开始</span>
+      </div>
+
+      <h3>{title}</h3>
+      <p>{description}</p>
+
+      <dl class="flip-back__meta">
+        <div><dt>章节</dt><dd>{chapters} 节</dd></div>
+        <div><dt>时长</dt><dd>{duration}</dd></div>
+        <div><dt>难度</dt><dd>{level}</dd></div>
+      </dl>
+
+      <div class="flip-back__progress">
+        <div class="flip-back__label">
+          <span>本机进度</span>
+          <b data-flip-percent>0%</b>
+        </div>
+        <div class="flip-back__bar" aria-hidden="true"><i data-flip-bar></i></div>
+        <small data-flip-summary>还没有开始这门课</small>
+      </div>
+
+      <div class="flip-back__actions">
+        <a class="flip-back__open" href={href}>打开这一课 <span aria-hidden="true">→</span></a>
+        <button class="flip-back__back" type="button" data-flip-back>翻回</button>
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .flip-card {
+    position: relative;
+    height: 100%;
+    perspective: 1600px;
+  }
+
+  .flip-card__inner {
+    position: relative;
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition:
+      transform 0.72s var(--ease-spring),
+      translate 0.35s var(--ease-out);
+  }
+
+  .flip-card.is-flipped .flip-card__inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card:not(.is-flipped):hover .flip-card__inner {
+    translate: 0 -6px;
+  }
+
+  .flip-card__face {
+    grid-area: 1 / 1;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .flip-card__face--front {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .flip-card__face--front:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 62%, transparent);
+    outline-offset: 4px;
+  }
+
+  .flip-card.is-flipped .flip-card__face--front,
+  .flip-card:not(.is-flipped) .flip-card__face--back {
+    pointer-events: none;
+  }
+
+  .course-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    overflow: hidden;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  .flip-card:not(.is-flipped):hover .course-card {
+    box-shadow: var(--clay-shadow-hover);
+  }
+
+  .course-card__cover {
+    position: relative;
+    height: 176px;
+    padding: 18px;
+    overflow: hidden;
+    border-bottom: 2px solid var(--clay-edge);
+    background: color-mix(in srgb, var(--accent) 22%, #f7fcee);
+    color: var(--accent);
+  }
+
+  html[data-theme="dark"] .course-card__cover {
+    background: color-mix(in srgb, var(--accent) 26%, #0d2418);
+  }
+
+  .course-card__blob {
+    position: absolute;
+    border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+    background: color-mix(in srgb, var(--accent) 34%, transparent);
+    filter: blur(0.5px);
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .course-card__blob--a {
+    right: -54px;
+    bottom: -66px;
+    width: 190px;
+    height: 190px;
+  }
+
+  .course-card__blob--b {
+    right: 74px;
+    top: -58px;
+    width: 120px;
+    height: 110px;
+    opacity: 0.55;
+  }
+
+  .flip-card:hover .course-card__blob--a {
+    transform: scale(1.08) rotate(8deg);
+  }
+
+  .course-card__glyph {
+    position: absolute;
+    right: 6px;
+    top: 48%;
+    width: 156px;
+    height: 156px;
+    translate: 0 -50%;
+    opacity: 0.95;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .flip-card:hover .course-card__glyph {
+    transform: rotate(10deg) scale(1.05);
+  }
+
+  .course-card__index {
+    position: absolute;
+    left: 16px;
+    bottom: -8px;
+    font-family: var(--font-display);
+    font-size: 82px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.4s ease;
+  }
+
+  html[data-theme="dark"] .course-card__index {
+    color: rgba(255, 255, 255, 0.14);
+  }
+
+  .course-card__category,
+  .course-card__chapters {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 2px solid rgba(18, 50, 31, 0.14);
+    border-radius: 999px;
+    background: #ffffff;
+    color: #16311f;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    box-shadow: 0 3px 0 -1px rgba(18, 50, 31, 0.12);
+  }
+
+  .course-card__category {
+    rotate: -2.4deg;
+  }
+
+  .course-card__chapters {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    background: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+  }
+
+  .course-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    padding: 22px 22px 24px;
+  }
+
+  .course-card__body h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  .course-card__body p {
+    flex: 1;
+    color: var(--text-2);
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .course-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .course-card__level {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: color-mix(in srgb, var(--accent) 70%, var(--text-1));
+    font-weight: 600;
+  }
+
+  .course-card__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-3);
+  }
+
+  .course-card__go {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 2px dashed var(--line);
+    color: var(--text-1);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .course-card__flip-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: color-mix(in srgb, var(--accent) 78%, var(--text-1));
+    transition: transform 0.5s var(--ease-spring);
+  }
+
+  .course-card__flip-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .flip-card:hover .course-card__flip-icon {
+    transform: rotate(180deg);
+  }
+
+  /* ---------- 背面：课程详情与进度 ---------- */
+  .flip-card__face--back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px 22px;
+    overflow: hidden;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background:
+      radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%),
+      var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    transform: rotateY(180deg);
+  }
+
+  .flip-back__blob {
+    position: absolute;
+    right: -46px;
+    bottom: -52px;
+    width: 150px;
+    height: 150px;
+    border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    pointer-events: none;
+  }
+
+  .flip-back__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .flip-back__eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+  }
+
+  .flip-back__badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: color-mix(in srgb, var(--accent) 78%, var(--text-1));
+    font-size: 10.5px;
+    font-weight: 700;
+    rotate: 1.5deg;
+  }
+
+  .flip-card.is-done .flip-back__badge {
+    background: var(--done-bg);
+    color: var(--done-fg);
+  }
+
+  .flip-back__head + h3 {
+    position: relative;
+    font-size: 19px;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+  }
+
+  .flip-card__face--back > p {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .flip-back__meta {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin: 2px 0 0;
+    padding-top: 10px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .flip-back__meta dt {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .flip-back__meta dd {
+    margin: 3px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-1);
+  }
+
+  .flip-back__progress {
+    position: relative;
+    margin-top: 2px;
+  }
+
+  .flip-back__label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .flip-back__label b {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-1);
+  }
+
+  .flip-back__bar {
+    height: 9px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: var(--line);
+    box-shadow: var(--clay-inset);
+    overflow: hidden;
+  }
+
+  .flip-back__bar i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 40%, #ffffff), var(--accent));
+    transition: width 0.55s var(--ease-out);
+  }
+
+  .flip-back__progress small {
+    display: block;
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+
+  .flip-back__actions {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .flip-back__open {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--grad-brand);
+    color: #06280f;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 4px 0 -1px #0d6b36;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .flip-back__open:hover {
+    transform: translateY(-2px);
+  }
+
+  .flip-back__back {
+    height: 38px;
+    padding: 0 14px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .flip-back__back:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--text-1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-card__inner {
+      transition-duration: 0.001ms;
+    }
+  }
+</style>

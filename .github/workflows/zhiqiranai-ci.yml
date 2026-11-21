@@ -40,7 +40,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Diagnose lockfile snapshot
         run: |
@@ -57,8 +57,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Install zhiqiran-components dependencies
-        run: pnpm --dir zhiqiran-components install --frozen-lockfile
+      - name: Build question playground dependencies
+        run: pnpm --dir zhiqiranai/apps/zhiqishu components:build
 
       - name: Check zhiqiranai scope
         run: pnpm -r --filter './zhiqiran-shared/packages/*' --filter './zhiqiranai/apps/*' --filter './zhiqiranai/packages/*' --if-present run check

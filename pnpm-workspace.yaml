@@ -16,6 +16,8 @@ packages:
   - zhiqiranxyz
   - zhiqiranxyz/packages/*
   - zhiqiranxyz/apps/*
+  # Tool 自带锁文件，并按其部署文档独立安装。
+  - '!zhiqiranxyz/apps/tool'
   - zhiqiran-components/packages/*/*
   - zhiqiran-components/demos/*
 allowBuilds:

@@ -1,0 +1,75 @@
+---
+import KnowledgePath from "../../../../../../components/KnowledgePath.astro";
+import {
+  getSectionCurriculum,
+  type CurriculumGrade,
+  type CurriculumUnit,
+  type LearningPathNode,
+} from "../../../../../../data/curriculum";
+import { sections, type Section } from "../../../../../../data/sections";
+import { getCourses } from "../../../../../../lib/courses";
+
+export function getStaticPaths() {
+  const paths = [];
+
+  for (const section of sections) {
+    const curriculum = getSectionCurriculum(section.slug);
+    if (!curriculum) continue;
+
+    for (const grade of curriculum.k12) {
+      for (const unit of grade.units) {
+        paths.push({
+          params: { section: section.slug, grade: grade.id, unit: unit.id },
+          props: { section, grade, unit },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  section: Section;
+  grade: CurriculumGrade;
+  unit: CurriculumUnit;
+}
+
+const { section, grade, unit } = Astro.props;
+
+const nodes: LearningPathNode[] = unit.knowledge.map((point) => ({
+  id: point.id,
+  name: point.name,
+  note: point.note,
+  slug: point.slug,
+}));
+
+const slugs = new Set(nodes.map((node) => node.slug).filter(Boolean) as string[]);
+const courses = (await getCourses())
+  .filter((course) => slugs.has(course.id))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const backHref = `/learn/section/${section.slug}?mode=k12#grade-${grade.id}`;
+---
+
+<KnowledgePath
+  section={section}
+  crumbs={[
+    { label: "文档库", href: "/learn" },
+    { label: section.name, href: `/learn/section/${section.slug}` },
+    { label: "K12 分类", href: backHref },
+    { label: grade.name },
+  ]}
+  title={unit.name}
+  description=""
+  accent={section.accent}
+  meta={[
+    { label: "年级册次", value: grade.name },
+    { label: "教材", value: grade.book },
+    { label: "知识点", value: String(unit.knowledge.length) },
+  ]}
+  nodes={nodes}
+  courses={courses}
+  backHref={backHref}
+  backLabel={`返回 ${grade.name}`}
+/>

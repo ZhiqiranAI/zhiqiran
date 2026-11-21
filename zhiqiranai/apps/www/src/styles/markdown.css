@@ -1,0 +1,206 @@
+/* 课程正文排版 */
+
+.prose {
+  color: var(--prose-text);
+  font-size: calc(16.5px * var(--reading-scale));
+  line-height: 1.95;
+  letter-spacing: 0.012em;
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  margin: 0 0 24px;
+}
+
+.prose strong {
+  color: var(--prose-strong);
+  font-weight: 600;
+}
+
+.prose em {
+  color: var(--cyan);
+  font-style: normal;
+}
+
+.prose a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-color: rgba(182, 232, 74, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--cyan);
+}
+
+.prose h2 {
+  position: relative;
+  margin: 58px 0 22px;
+  padding-top: 26px;
+  font-size: clamp(22px, 2.4vw, 27px);
+  letter-spacing: -0.025em;
+  scroll-margin-top: calc(var(--nav-h) + 28px);
+}
+
+.prose h2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad-brand);
+  box-shadow: 0 0 14px rgba(182, 232, 74, 0.55);
+}
+
+.prose h3 {
+  margin: 40px 0 16px;
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  scroll-margin-top: calc(var(--nav-h) + 28px);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 24px;
+  padding-left: 4px;
+}
+
+.prose ul li,
+.prose ol li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 22px;
+  color: var(--prose-li);
+}
+
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.85em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(62, 208, 122, 0.9);
+  box-shadow: 0 0 10px rgba(62, 208, 122, 0.55);
+}
+
+.prose ol {
+  counter-reset: item;
+}
+
+.prose ol li {
+  counter-increment: item;
+}
+
+.prose ol li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+}
+
+.prose blockquote {
+  position: relative;
+  margin: 34px 0;
+  padding: 22px 26px 22px 30px;
+  border: 1px solid rgba(148, 210, 166, 0.16);
+  border-left: 2px solid var(--brand-2);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: var(--prose-quote-bg);
+  color: var(--prose-quote-text);
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose code:not(pre code) {
+  padding: 2px 7px;
+  border: 1px solid rgba(148, 210, 166, 0.16);
+  border-radius: 6px;
+  background: var(--prose-code-bg);
+  color: var(--prose-code-text);
+  font-size: 0.88em;
+}
+
+.prose pre {
+  margin: 30px 0;
+  padding: 20px 22px;
+  border: 1px solid rgba(148, 210, 166, 0.14);
+  border-radius: var(--r-md);
+  background: var(--prose-pre-bg);
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.75;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.prose pre code {
+  font-size: inherit;
+}
+
+.prose table {
+  width: 100%;
+  margin: 30px 0;
+  border-collapse: collapse;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.prose thead {
+  background: var(--prose-thead-bg);
+}
+
+.prose th,
+.prose td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.prose th {
+  font-weight: 550;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-1);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: var(--prose-row-hover);
+}
+
+.prose hr {
+  height: 1px;
+  margin: 52px 0;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+.prose img {
+  border-radius: var(--r-md);
+  margin: 30px auto;
+}
+
+@media (max-width: 640px) {
+  .prose {
+    font-size: calc(16px * var(--reading-scale));
+    line-height: 1.9;
+  }
+}

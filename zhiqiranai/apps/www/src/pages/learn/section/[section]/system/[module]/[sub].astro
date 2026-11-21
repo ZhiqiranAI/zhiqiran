@@ -1,0 +1,75 @@
+---
+import KnowledgePath from "../../../../../../components/KnowledgePath.astro";
+import {
+  getSectionCurriculum,
+  type CurriculumSubmodule,
+  type LearningPathNode,
+} from "../../../../../../data/curriculum";
+import { sections, type Section } from "../../../../../../data/sections";
+import { getCourses } from "../../../../../../lib/courses";
+
+export function getStaticPaths() {
+  const paths = [];
+
+  for (const section of sections) {
+    const curriculum = getSectionCurriculum(section.slug);
+    if (!curriculum) continue;
+
+    for (const [moduleKey, submodules] of Object.entries(curriculum.system)) {
+      for (const submodule of submodules) {
+        paths.push({
+          params: { section: section.slug, module: moduleKey, sub: submodule.id },
+          props: { section, moduleKey, submodule },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+interface Props {
+  section: Section;
+  moduleKey: string;
+  submodule: CurriculumSubmodule;
+}
+
+const { section, moduleKey, submodule } = Astro.props;
+
+const nodes: LearningPathNode[] = submodule.knowledge.map((point) => ({
+  id: point.id,
+  name: point.name,
+  note: point.note,
+  slug: point.slug,
+}));
+
+const slugs = new Set(nodes.map((node) => node.slug).filter(Boolean) as string[]);
+const courses = (await getCourses())
+  .filter((course) => slugs.has(course.id))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const backHref = `/learn/section/${section.slug}?mode=system#module-${moduleKey}`;
+---
+
+<KnowledgePath
+  section={section}
+  crumbs={[
+    { label: "文档库", href: "/learn" },
+    { label: section.name, href: `/learn/section/${section.slug}` },
+    { label: "学科体系", href: backHref },
+    { label: submodule.moduleName },
+    { label: submodule.name },
+  ]}
+  title={submodule.name}
+  description={submodule.summary}
+  accent={section.accent}
+  meta={[
+    { label: "所属模块", value: submodule.moduleName },
+    { label: "二级方向", value: submodule.name },
+    { label: "知识点", value: String(submodule.knowledge.length) },
+  ]}
+  nodes={nodes}
+  courses={courses}
+  backHref={backHref}
+  backLabel={`返回 ${submodule.moduleName}`}
+/>

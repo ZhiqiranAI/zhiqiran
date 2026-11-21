@@ -18,6 +18,7 @@ node_modules
 **/.tanstack
 **/.vinxi
 **/.nitro
+**/.astro
 
 **/.env
 **/.env.local

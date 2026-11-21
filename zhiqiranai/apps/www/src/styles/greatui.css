@@ -1,0 +1,499 @@
+/* =========================================================
+   GreatUI 组件适配样式
+   组件源码来自 https://github.com/Saurabh-2607/GreatUI
+   这里把 Tailwind 类名映射到「知其然」的设计令牌。
+   ========================================================= */
+
+/* ---------- PixelSwipeText ---------- */
+.gui-pixel-swipe {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  cursor: default;
+  user-select: none;
+}
+
+.gui-pixel-swipe__text {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.gui-pixel-swipe__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__title-line {
+  display: inline-block;
+}
+
+/* h1 由 React 岛屿渲染，需在全局样式中定义排版 */
+.hero__title {
+  margin: 26px 0 0;
+  font-size: clamp(46px, 6.2vw, 84px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.hero__title-text {
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+@media (max-width: 640px) {
+  .hero__title {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+}
+
+/* ---------- TextReveal ---------- */
+.gui-text-reveal {
+  padding-block: clamp(88px, 14vh, 160px);
+  position: relative;
+}
+
+.gui-text-reveal__inner {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 6vh, 72px);
+}
+
+.gui-text-reveal__p {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(23px, 3.3vw, 44px);
+  line-height: 1.62;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.gui-text-reveal__word {
+  display: inline-block;
+  margin-right: 0.04em;
+}
+
+.gui-text-reveal__char {
+  display: inline-block;
+  will-change: color, opacity, filter;
+}
+
+.gui-text-reveal__p--static {
+  color: var(--text-1);
+}
+
+/* ---------- WordFocusScroll ---------- */
+.gui-focus-scroll {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 64vh;
+  width: 100%;
+  padding: clamp(48px, 8vh, 96px) 24px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.gui-focus-scroll__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.gui-focus-word {
+  display: inline-block;
+  margin-right: 0.3em;
+  font-size: clamp(28px, 4.4vw, 58px);
+  line-height: 1.52;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-1);
+  will-change: opacity, transform, filter;
+}
+
+.gui-focus-word--accent {
+  color: var(--text-1);
+}
+
+.gui-focus-word--accent:last-child {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- 页面转场：纯色淡入淡出 ---------- */
+.gui-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  background: #0b3d23;
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+
+.gui-fade[data-visible="true"] {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .gui-fade {
+  background: #06170f;
+}
+
+/* ---------- FloatingMenu（顶部浮动导航） ---------- */
+.gui-floatnav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 120;
+  width: min(420px, calc(100vw - 32px));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.gui-floatnav__shell {
+  position: relative;
+  margin-inline: auto;
+  overflow: hidden;
+  pointer-events: auto;
+  background: var(--surface);
+  border: 2px solid var(--clay-edge);
+  box-shadow:
+    0 8px 0 -3px rgba(18, 50, 31, 0.14),
+    0 24px 48px -26px rgba(18, 50, 31, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+html[data-theme="dark"] .gui-floatnav__shell {
+  box-shadow:
+    0 8px 0 -3px rgba(0, 0, 0, 0.4),
+    0 24px 48px -26px rgba(0, 0, 0, 0.8),
+    inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.gui-floatnav__bar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px 0 16px;
+  cursor: pointer;
+}
+
+.gui-floatnav__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--text-1);
+  text-decoration: none;
+}
+
+.gui-floatnav__brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.gui-floatnav__name {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.gui-floatnav__sub {
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+
+.gui-floatnav__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gui-floatnav__icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  transition: color 0.22s var(--ease-out), background 0.22s var(--ease-out);
+}
+
+.gui-floatnav__icon:hover {
+  color: var(--text-1);
+  background: var(--pill-bg);
+}
+
+.gui-floatnav__icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.gui-floatnav__chip {
+  height: 36px;
+  padding: 0 12px 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--text-1);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  transition: border-color 0.22s var(--ease-out), background 0.22s var(--ease-out);
+}
+
+.gui-floatnav__chip:hover {
+  border-color: rgba(31, 174, 91, 0.5);
+}
+
+.gui-floatnav__chip-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 14px;
+}
+
+.gui-floatnav__chip-icon i {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease-out), width 0.3s var(--ease-out);
+}
+
+.gui-floatnav__chip-icon i:last-child {
+  width: 9px;
+  margin-left: auto;
+}
+
+.gui-floatnav__chip.is-open .gui-floatnav__chip-icon i:first-child {
+  transform: translateY(2.75px) rotate(45deg);
+}
+
+.gui-floatnav__chip.is-open .gui-floatnav__chip-icon i:last-child {
+  width: 14px;
+  transform: translateY(-2.75px) rotate(-45deg);
+}
+
+.gui-floatnav__panel {
+  height: calc(100% - 64px);
+  padding: 8px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gui-floatnav__label {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 2px 10px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--text-3);
+}
+
+.gui-floatnav__label span {
+  letter-spacing: 0.14em;
+  opacity: 0.65;
+}
+
+.gui-floatnav__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.gui-floatnav__link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color 0.22s var(--ease-out);
+}
+
+.gui-floatnav__link:hover,
+.gui-floatnav__link.is-active {
+  color: var(--text-1);
+}
+
+.gui-floatnav__index {
+  width: 20px;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.gui-floatnav__link.is-active .gui-floatnav__index {
+  color: var(--cyan);
+}
+
+.gui-floatnav__link-label {
+  flex: 1;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.gui-floatnav__link-en {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-3);
+}
+
+.gui-floatnav__sep {
+  height: 1px;
+  margin: 18px 0 14px;
+  background: linear-gradient(90deg, var(--line-strong), transparent);
+}
+
+.gui-floatnav__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gui-floatnav__quick a {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--text-2);
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.22s var(--ease-out), border-color 0.22s var(--ease-out);
+}
+
+.gui-floatnav__quick a:hover {
+  color: var(--text-1);
+  border-color: rgba(31, 174, 91, 0.5);
+}
+
+.gui-floatnav__cta {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.gui-floatnav__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #5cdc8c, #1fae5b);
+  border: 2px solid #128a45;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow:
+    0 6px 0 -1px #0d6b36,
+    0 18px 32px -18px rgba(18, 138, 69, 0.9);
+}
+
+.gui-floatnav__cta:hover {
+  box-shadow: 0 16px 36px -12px rgba(47, 140, 255, 0.95);
+}
+
+.gui-floatnav__foot {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+}
+
+/* 首屏预渲染遮罩：避免新页面在 React 挂载前闪现 */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  pointer-events: none;
+  opacity: 0;
+  background: #0b3d23;
+}
+
+html[data-theme="dark"] .page-veil {
+  background: #06170f;
+}
+
+html[data-nav="in"] .page-veil {
+  opacity: 1;
+  animation: veil-failsafe 1.6s ease 0.3s forwards;
+}
+
+@keyframes veil-failsafe {
+  0%,
+  62% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+html[data-motion="off"] .gui-fade,
+html[data-motion="off"] .page-veil {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gui-fade,
+  .page-veil {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .gui-text-reveal__inner {
+    gap: 32px;
+    padding-inline: 20px;
+  }
+
+  .gui-focus-scroll {
+    min-height: 56vh;
+  }
+
+  .gui-focus-word {
+    margin-right: 0.26em;
+  }
+}

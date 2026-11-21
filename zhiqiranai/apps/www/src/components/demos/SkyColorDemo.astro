@@ -1,0 +1,458 @@
+---
+/**
+ * 交互可视化：改变光的波长，观察大气散射强度与「天空颜色」的变化。
+ */
+---
+
+<figure class="viz" data-sky-demo data-reveal>
+  <div class="viz__head">
+    <span class="viz__tag">
+      <i aria-hidden="true"></i>
+      物理 · 瑞利散射
+    </span>
+    <span class="viz__hint">拖动滑块，改变入射光</span>
+  </div>
+
+  <div class="viz__stage">
+    <div class="sky" data-sky>
+      <div class="sky__sun" aria-hidden="true"></div>
+      <div class="sky__rays" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="sky__molecules" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <span class="sky__tag">大气层 · 瑞利散射</span>
+    </div>
+  </div>
+
+  <div class="viz__panel">
+    <div class="viz__row">
+      <label class="viz__label" for="wave-range">入射光波长</label>
+      <output class="viz__value" data-wave-label>450 nm</output>
+    </div>
+    <input
+      id="wave-range"
+      class="viz__range"
+      type="range"
+      min="400"
+      max="700"
+      step="5"
+      value="450"
+      data-wave
+    />
+
+    <div class="viz__row viz__row--meter">
+      <span class="viz__label">散射强度（相对 450nm）</span>
+      <output class="viz__value viz__value--sm" data-int-label>1.00×</output>
+    </div>
+    <div class="meter"><i data-meter></i></div>
+
+    <div class="viz__presets">
+      <button type="button" data-preset="440" style="--preset: #8b5cf6">440 紫</button>
+      <button type="button" data-preset="480" style="--preset: #2f8bff">480 蓝</button>
+      <button type="button" data-preset="530" style="--preset: #35b871">530 绿</button>
+      <button type="button" data-preset="650" style="--preset: #ff5a5a">650 红</button>
+    </div>
+  </div>
+
+  <figcaption>
+    拖动滑块：波长越短，被大气分子散射得越强（强度 ∝ 1/λ⁴）。这就是白天天空偏蓝、日落偏红的由来。
+  </figcaption>
+</figure>
+
+<script>
+  /* 波长 → RGB 的近似映射，用于演示 */
+  function wavelengthToRgb(wavelength: number): [number, number, number] {
+    let r = 0;
+    let g = 0;
+    let b = 0;
+
+    if (wavelength >= 380 && wavelength < 440) {
+      r = -(wavelength - 440) / (440 - 380);
+      b = 1;
+    } else if (wavelength < 490) {
+      g = (wavelength - 440) / (490 - 440);
+      b = 1;
+    } else if (wavelength < 510) {
+      g = 1;
+      b = -(wavelength - 510) / (510 - 490);
+    } else if (wavelength < 580) {
+      r = (wavelength - 510) / (580 - 510);
+      g = 1;
+    } else if (wavelength < 645) {
+      r = 1;
+      g = -(wavelength - 645) / (645 - 580);
+    } else if (wavelength <= 700) {
+      r = 1;
+    }
+
+    let factor = 1;
+    if (wavelength >= 380 && wavelength < 420) factor = 0.3 + (0.7 * (wavelength - 380)) / 40;
+    else if (wavelength > 680 && wavelength <= 700) factor = 0.3 + (0.7 * (700 - wavelength)) / 20;
+
+    const gamma = 0.8;
+    return [
+      Math.round(255 * Math.pow(r * factor, gamma)),
+      Math.round(255 * Math.pow(g * factor, gamma)),
+      Math.round(255 * Math.pow(b * factor, gamma)),
+    ];
+  }
+
+  function clamp(value: number, min: number, max: number) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-sky-demo]").forEach((demo) => {
+    const range = demo.querySelector<HTMLInputElement>("[data-wave]");
+    const sky = demo.querySelector<HTMLElement>("[data-sky]");
+    if (!range || !sky) return;
+
+    const waveLabel = demo.querySelector<HTMLOutputElement>("[data-wave-label]");
+    const intLabel = demo.querySelector<HTMLOutputElement>("[data-int-label]");
+    const meter = demo.querySelector<HTMLElement>("[data-meter]");
+
+    const update = (raw: number) => {
+      const wavelength = clamp(raw, 400, 700);
+      const [r, g, b] = wavelengthToRgb(wavelength);
+      const intensity = Math.pow(450 / wavelength, 4);
+
+      if (waveLabel) waveLabel.value = `${wavelength} nm`;
+      if (intLabel) intLabel.value = `${intensity.toFixed(2)}×`;
+      if (meter) meter.style.width = `${clamp((intensity / 1.7) * 100, 6, 100)}%`;
+
+      sky.style.background = `
+        radial-gradient(120% 96% at 16% -12%, rgba(255, 255, 255, 0.28), transparent 46%),
+        radial-gradient(80% 70% at 78% 8%, rgba(${r}, ${g}, ${b}, 0.85), transparent 62%),
+        linear-gradient(178deg, rgb(${r}, ${g}, ${b}) 0%, rgb(${Math.round(r * 0.42)}, ${Math.round(g * 0.46)}, ${Math.round(b * 0.6)}) 54%, rgb(7, 14, 30) 100%)
+      `;
+      demo.style.setProperty("--wave-rgb", `${r}, ${g}, ${b}`);
+    };
+
+    range.addEventListener("input", () => update(Number(range.value)));
+
+    demo.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const value = Number(button.dataset.preset);
+        range.value = String(value);
+        update(value);
+      });
+    });
+
+    update(Number(range.value));
+  });
+</script>
+
+<style>
+  .viz {
+    --wave-rgb: 59, 130, 246;
+    margin: 40px 0;
+    padding: 18px;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .viz__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .viz__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .viz__tag i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sky);
+    box-shadow: 0 0 0 4px rgba(85, 200, 232, 0.22);
+  }
+
+  .viz__hint {
+    color: var(--text-3);
+    font-size: 11.5px;
+  }
+
+  .viz__stage {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid var(--clay-edge);
+    box-shadow: var(--clay-inset);
+  }
+
+  .sky {
+    position: relative;
+    aspect-ratio: 16 / 8;
+    min-height: 220px;
+    transition: background 0.6s var(--ease-out);
+    background:
+      radial-gradient(80% 70% at 78% 8%, rgba(59, 130, 246, 0.85), transparent 62%),
+      linear-gradient(178deg, #3b82f6 0%, #1c3f7e 54%, #070e1e 100%);
+    --wave-rgb: 59, 130, 246;
+  }
+
+  .sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(4, 8, 18, 0.85));
+    pointer-events: none;
+  }
+
+  .sky__sun {
+    position: absolute;
+    top: 12%;
+    left: 11%;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #fffbe8, #ffe08a 55%, rgba(255, 196, 70, 0));
+    box-shadow: 0 0 60px 22px rgba(255, 224, 150, 0.5);
+  }
+
+  .sky__rays {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sky__rays span {
+    position: absolute;
+    top: 22%;
+    left: 18%;
+    width: 46%;
+    height: 1.5px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+    transform-origin: left center;
+    animation: ray 5.5s var(--ease-out) infinite;
+    opacity: 0;
+  }
+
+  .sky__rays span:nth-child(1) { transform: rotate(14deg); animation-delay: 0s; }
+  .sky__rays span:nth-child(2) { transform: rotate(24deg); animation-delay: 0.7s; }
+  .sky__rays span:nth-child(3) { transform: rotate(34deg); animation-delay: 1.4s; width: 38%; }
+  .sky__rays span:nth-child(4) { transform: rotate(44deg); animation-delay: 2.1s; width: 32%; }
+  .sky__rays span:nth-child(5) { transform: rotate(52deg); animation-delay: 2.8s; width: 27%; }
+
+  @keyframes ray {
+    0% { opacity: 0; translate: -12px 0; }
+    25% { opacity: 0.8; }
+    100% { opacity: 0; translate: 160px 12px; }
+  }
+
+  .sky__molecules {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sky__molecules i {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(var(--wave-rgb), 0.95);
+    box-shadow: 0 0 12px 3px rgba(var(--wave-rgb), 0.55);
+    animation: drift 7s ease-in-out infinite;
+    transition: background 0.5s, box-shadow 0.5s;
+  }
+
+  .sky__molecules i:nth-child(1) { top: 28%; left: 38%; animation-delay: 0s; }
+  .sky__molecules i:nth-child(2) { top: 44%; left: 52%; animation-delay: -1s; }
+  .sky__molecules i:nth-child(3) { top: 20%; left: 62%; animation-delay: -2s; }
+  .sky__molecules i:nth-child(4) { top: 58%; left: 70%; animation-delay: -3s; }
+  .sky__molecules i:nth-child(5) { top: 34%; left: 80%; animation-delay: -4s; }
+  .sky__molecules i:nth-child(6) { top: 64%; left: 30%; animation-delay: -5s; }
+  .sky__molecules i:nth-child(7) { top: 50%; left: 22%; animation-delay: -2.5s; }
+  .sky__molecules i:nth-child(8) { top: 26%; left: 46%; animation-delay: -1.5s; }
+  .sky__molecules i:nth-child(9) { top: 52%; left: 60%; animation-delay: -3.5s; }
+  .sky__molecules i:nth-child(10) { top: 38%; left: 28%; animation-delay: -0.5s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+    50% { transform: translate3d(5px, -9px, 0) scale(1.35); opacity: 1; }
+  }
+
+  .sky__tag {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    z-index: 2;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: rgba(6, 14, 30, 0.42);
+    color: rgba(233, 244, 255, 0.9);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(8px);
+  }
+
+  .viz__panel {
+    padding: 18px 6px 4px;
+  }
+
+  .viz__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .viz__row--meter {
+    margin-top: 22px;
+    margin-bottom: 8px;
+  }
+
+  .viz__label {
+    color: var(--text-2);
+    font-size: 13px;
+  }
+
+  .viz__value {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    color: var(--text-1);
+    letter-spacing: 0.04em;
+  }
+
+  .viz__value--sm {
+    font-size: 14px;
+    color: var(--brand);
+  }
+
+  .viz__range {
+    width: 100%;
+    height: 26px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+    accent-color: var(--brand);
+  }
+
+  .viz__range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--clay-edge);
+    background: linear-gradient(90deg, #8b5cf6 0%, #2f8bff 34%, #22d3ff 52%, #35e0a1 70%, #ffb44a 86%, #ff5a5a 100%);
+  }
+
+  .viz__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 3px solid var(--brand);
+    box-shadow: 0 2px 8px -1px rgba(18, 50, 31, 0.4);
+  }
+
+  .viz__range::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    border: 1px solid var(--clay-edge);
+    background: linear-gradient(90deg, #8b5cf6, #2f8bff, #22d3ff, #35e0a1, #ffb44a, #ff5a5a);
+  }
+
+  .viz__range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 3px solid var(--brand);
+  }
+
+  .meter {
+    height: 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand) 12%, var(--bg-1));
+    overflow: hidden;
+  }
+
+  .meter i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(var(--wave-rgb), 0.7), rgba(var(--wave-rgb), 1));
+    transition: width 0.35s var(--ease-out), background 0.45s ease;
+  }
+
+  .viz__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .viz__presets button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid var(--clay-edge);
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--text-2);
+    font-size: 12.5px;
+    transition: all 0.22s var(--ease-out);
+  }
+
+  .viz__presets button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--preset, var(--text-3));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--preset, transparent) 20%, transparent);
+  }
+
+  .viz__presets button:hover {
+    color: var(--text-1);
+    background: color-mix(in srgb, var(--preset, var(--brand)) 10%, var(--bg-2));
+    transform: translateY(-1px);
+  }
+
+  .viz__presets button:focus-visible {
+    outline: 3px solid var(--brand-2);
+    outline-offset: 2px;
+  }
+
+  .viz figcaption {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    color: var(--text-3);
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 640px) {
+    .viz {
+      margin-inline: -6px;
+      padding: 12px;
+    }
+
+    .sky {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

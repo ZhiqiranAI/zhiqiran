@@ -1,0 +1,505 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { sectionByCategory } from "../../data/sections";
+import { getCourses, type Course } from "../../lib/courses";
+import "../../styles/markdown.css";
+
+export async function getStaticPaths() {
+  const courses = await getCourses();
+  return courses.map((course) => ({
+    params: { slug: course.id },
+    props: { course },
+  }));
+}
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+const { Content, headings } = await render(course);
+const data = course.data;
+const section = sectionByCategory(data.category);
+const sectionHref = section ? `/learn/section/${section.slug}` : "/learn";
+
+const all = (await getCourses()).sort((a, b) => a.data.order - b.data.order);
+const siblings = all.filter((item) => item.data.category === data.category);
+const position = siblings.findIndex((item) => item.id === course.id);
+const prev = position > 0 ? siblings[position - 1] : null;
+const next = position < siblings.length - 1 ? siblings[position + 1] : null;
+
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+<BaseLayout title={`${data.title} · 知其然`} description={data.description}>
+  <div class="read-progress" aria-hidden="true"><i data-progress></i></div>
+
+  <div
+    class="reader container"
+    data-course-meta
+    data-slug={course.id}
+    data-title={data.title}
+  >
+    <aside class="reader__aside">
+      <a class="reader__back" href={sectionHref}>
+        <span aria-hidden="true">←</span> 返回「{data.category}」板块
+      </a>
+
+      <div class="reader__course">
+        <span class="reader__category">{data.category}</span>
+        <h2>{data.title}</h2>
+        <div class="reader__meta">
+          <span>{data.level}</span>
+          <i aria-hidden="true"></i>
+          <span>{data.duration}</span>
+          <i aria-hidden="true"></i>
+          <span>{data.chapters} 节</span>
+        </div>
+      </div>
+
+      {toc.length > 0 && (
+        <nav class="toc" aria-label="本页目录">
+          <span class="toc__label">本页目录</span>
+          {toc.map((heading) => (
+            <a
+              href={`#${heading.slug}`}
+              class:list={["toc__link", { "is-sub": heading.depth === 3 }]}
+              data-toc-link
+            >
+              {heading.text}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <button type="button" class="complete-btn" data-complete data-slug={course.id}>
+        标记本章完成
+      </button>
+    </aside>
+
+    <article class="reader__article" data-article>
+      <header class="article-head">
+        <nav class="crumbs" aria-label="面包屑">
+          <a href="/learn">文档库</a>
+          <span aria-hidden="true">/</span>
+          <a href={sectionHref}>{data.category}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{data.title}</span>
+        </nav>
+        <span class="article-head__badge">
+          {data.category} · {data.level}
+        </span>
+        <h1>{data.title}</h1>
+        <p class="article-head__tagline">{data.tagline}</p>
+        <div class="article-head__meta">
+          <span>阅读约 {data.duration}</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>{data.chapters} 个章节</span>
+        </div>
+      </header>
+
+      {toc.length > 0 && (
+        <details class="mobile-toc">
+          <summary>展开本页目录</summary>
+          <div class="mobile-toc__list">
+            {toc.map((heading) => (
+              <a href={`#${heading.slug}`}>{heading.text}</a>
+            ))}
+          </div>
+        </details>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <nav class="pager" aria-label="课程导航">
+        <div class="pager__cell">
+          {prev ? (
+            <a class="pager__link" href={`/learn/${prev.id}`}>
+              <span class="pager__label">← 上一门</span>
+              <strong>{prev.data.title}</strong>
+            </a>
+          ) : (
+            <a class="pager__link" href={sectionHref}>
+              <span class="pager__label">← 返回</span>
+              <strong>{data.category}板块</strong>
+            </a>
+          )}
+        </div>
+        <div class="pager__cell pager__cell--end">
+          {next ? (
+            <a class="pager__link" href={`/learn/${next.id}`}>
+              <span class="pager__label">下一门 →</span>
+              <strong>{next.data.title}</strong>
+            </a>
+          ) : (
+            <a class="pager__link" href={sectionHref}>
+              <span class="pager__label">完成了 →</span>
+              <strong>回到{data.category}板块</strong>
+            </a>
+          )}
+        </div>
+      </nav>
+    </article>
+  </div>
+
+  <script>
+    import "../../scripts/reader";
+  </script>
+</BaseLayout>
+
+<style>
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: 2px;
+    background: transparent;
+  }
+
+  .read-progress i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #7cc23e, #3ed07a);
+    box-shadow: 0 0 12px rgba(182, 232, 74, 0.7);
+    transition: width 0.1s linear;
+  }
+
+  .reader {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
+    padding-top: 64px;
+    padding-bottom: 100px;
+  }
+
+  /* ---------- 侧栏 ---------- */
+  .reader__aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .reader__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  .reader__back:hover {
+    color: var(--cyan);
+  }
+
+  .reader__course h2 {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+  }
+
+  .reader__category {
+    display: inline-flex;
+    padding: 4px 10px;
+    border: 1px solid rgba(31, 174, 91, 0.28);
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .reader__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--text-3);
+  }
+
+  .reader__meta i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-3);
+    opacity: 0.6;
+  }
+
+  .toc {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-left: 13px;
+    border-left: 1px solid var(--line);
+  }
+
+  .toc__label {
+    margin-bottom: 8px;
+    padding-left: 2px;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .toc__link {
+    position: relative;
+    padding: 6px 0;
+    color: var(--text-3);
+    font-size: 12.5px;
+    line-height: 1.6;
+    transition: color 0.2s;
+  }
+
+  .toc__link::before {
+    content: "";
+    position: absolute;
+    left: -14px;
+    top: 50%;
+    width: 2px;
+    height: 0;
+    translate: 0 -50%;
+    border-radius: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 8px rgba(182, 232, 74, 0.7);
+    transition: height 0.25s var(--ease-out);
+  }
+
+  .toc__link.is-sub {
+    padding-left: 10px;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  .toc__link:hover {
+    color: var(--text-1);
+  }
+
+  .toc__link.is-active {
+    color: var(--text-1);
+  }
+
+  .toc__link.is-active::before {
+    height: 14px;
+  }
+
+  .complete-btn {
+    margin-top: 4px;
+    height: 40px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 5px 0 -2px rgba(24, 96, 52, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.25s var(--ease-out);
+  }
+
+  .complete-btn:hover {
+    border-color: color-mix(in srgb, var(--brand) 48%, transparent);
+    color: var(--text-1);
+    transform: translateY(-1px);
+  }
+
+  .complete-btn.is-done {
+    border-color: var(--done-line);
+    background: var(--done-bg);
+    color: var(--done-fg);
+  }
+
+  /* ---------- 正文 ---------- */
+  .reader__article {
+    min-width: 0;
+    max-width: 760px;
+  }
+
+  .article-head {
+    padding-bottom: 34px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--text-3);
+    font-size: 12px;
+  }
+
+  .crumbs a {
+    transition: color 0.2s;
+  }
+
+  .crumbs a:hover {
+    color: var(--cyan);
+  }
+
+  .crumbs [aria-current] {
+    color: var(--text-2);
+  }
+
+  .article-head__badge {
+    display: inline-flex;
+    padding: 5px 12px;
+    border: 1px solid rgba(31, 174, 91, 0.3);
+    border-radius: 999px;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .article-head h1 {
+    margin-top: 20px;
+    font-size: clamp(30px, 3.8vw, 46px);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+
+  .article-head__tagline {
+    margin-top: 18px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .article-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: var(--text-3);
+    font-size: 12px;
+  }
+
+  .article-head__meta .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--text-3);
+  }
+
+  .mobile-toc {
+    display: none;
+    margin-bottom: 28px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+
+  .mobile-toc summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-2);
+    list-style: none;
+  }
+
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .mobile-toc__list a {
+    color: var(--text-2);
+    font-size: 13px;
+  }
+
+  /* ---------- 翻页 ---------- */
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .pager__cell--end {
+    text-align: right;
+  }
+
+  .pager__link {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 100%;
+  }
+
+  .pager__label {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .pager__link strong {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-1);
+    transition: color 0.2s;
+  }
+
+  .pager__link:hover strong {
+    color: var(--cyan);
+  }
+
+  @media (max-width: 1080px) {
+    .reader {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-top: 40px;
+    }
+
+    .reader__aside {
+      display: none;
+    }
+
+    .reader__article {
+      max-width: 100%;
+    }
+
+    .mobile-toc {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+
+    .pager__cell--end {
+      text-align: left;
+    }
+
+    .article-head__meta {
+      gap: 8px;
+    }
+  }
+</style>

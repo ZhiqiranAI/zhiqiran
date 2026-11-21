@@ -1,0 +1,50 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <img src="/brand/logo.png" alt="" width="34" height="34" />
+          <span>
+            知其然
+            <span class="brand__sub">Know&nbsp;Why</span>
+          </span>
+        </a>
+        <p>
+          知其然，知其所以然。用可视化与交互，让每一个「为什么」都变得可以看见。
+        </p>
+      </div>
+
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <h4>学习</h4>
+          <a href="/learn">课程目录</a>
+          <a href="/paths">学习路径</a>
+          <a href="/classroom">课堂模式</a>
+        </div>
+        <div class="site-footer__col">
+          <h4>关于</h4>
+          <a href="/#modes">学习方式</a>
+          <a href="/#progress">学习进度</a>
+          <a href="mailto:hello@zhiqiran.com">联系我们</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>© {year} 知其然 · 让知识可以被看见</span>
+      <span>
+        Built with Astro · ThreeUI ·
+        <a
+          href="https://github.com/Saurabh-2607/GreatUI"
+          target="_blank"
+          rel="noreferrer"
+          data-no-transition
+        >GreatUI</a>
+      </span>
+    </div>
+  </div>
+</footer>

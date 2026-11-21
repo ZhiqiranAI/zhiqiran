@@ -1,0 +1,434 @@
+---
+/**
+ * 交互可视化：把 a × b 画成数轴上的连续跳跃，看见负数如何「翻转方向」。
+ */
+---
+
+<figure class="numline" data-numline>
+  <div class="numline__head">
+    <span class="numline__tag">
+      <i aria-hidden="true"></i>
+      代数 · 方向与符号
+    </span>
+    <span class="numline__eq">
+      <b data-a-value>2</b>
+      <em>×</em>
+      <b data-b-value>3</b>
+      <em>=</em>
+      <strong data-result>6</strong>
+    </span>
+  </div>
+
+  <div class="numline__stage">
+    <svg viewBox="0 0 520 220" role="img" aria-label="数轴上的乘法跳跃演示">
+      <line class="numline__axis" x1="36" y1="158" x2="484" y2="158" />
+      <g data-ticks></g>
+      <g data-jumps></g>
+      <circle class="numline__origin" cx="260" cy="158" r="4" />
+    </svg>
+  </div>
+
+  <div class="numline__controls">
+    <label class="numline__control">
+      <span>乘数 a<output data-a-out>2</output></span>
+      <input type="range" min="-3" max="3" step="1" value="2" data-range-a />
+    </label>
+    <label class="numline__control">
+      <span>乘数 b<output data-b-out>3</output></span>
+      <input type="range" min="-3" max="3" step="1" value="3" data-range-b />
+    </label>
+  </div>
+
+  <p class="numline__note" data-note></p>
+
+  <figcaption>
+    乘法是「重复地走」。正号决定走几步，负号决定方向翻不翻转：两个负号，翻转两次，方向又回到正向。
+  </figcaption>
+</figure>
+
+<script>
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  document.querySelectorAll<HTMLElement>("[data-numline]").forEach((root) => {
+    const rangeA = root.querySelector<HTMLInputElement>("[data-range-a]");
+    const rangeB = root.querySelector<HTMLInputElement>("[data-range-b]");
+    const ticks = root.querySelector<SVGGElement>("[data-ticks]");
+    const jumps = root.querySelector<SVGGElement>("[data-jumps]");
+    if (!rangeA || !rangeB || !ticks || !jumps) return;
+
+    const axisY = 158;
+    const min = -9;
+    const max = 9;
+    const x0 = 36;
+    const x1 = 484;
+    const xFor = (value: number) => x0 + ((value - min) / (max - min)) * (x1 - x0);
+
+    const aValue = root.querySelector<HTMLElement>("[data-a-value]");
+    const bValue = root.querySelector<HTMLElement>("[data-b-value]");
+    const aOut = root.querySelector<HTMLOutputElement>("[data-a-out]");
+    const bOut = root.querySelector<HTMLOutputElement>("[data-b-out]");
+    const resultEl = root.querySelector<HTMLElement>("[data-result]");
+    const note = root.querySelector<HTMLElement>("[data-note]");
+
+    for (let value = min; value <= max; value++) {
+      const x = xFor(value);
+      const mark = document.createElementNS(SVG_NS, "line");
+      mark.setAttribute("x1", String(x));
+      mark.setAttribute("x2", String(x));
+      mark.setAttribute("y1", String(axisY - (value === 0 ? 8 : 5)));
+      mark.setAttribute("y2", String(axisY + (value === 0 ? 8 : 5)));
+      mark.setAttribute("class", value === 0 ? "numline__tick is-zero" : "numline__tick");
+      ticks.appendChild(mark);
+
+      const label = document.createElementNS(SVG_NS, "text");
+      label.setAttribute("x", String(x));
+      label.setAttribute("y", String(axisY + 26));
+      label.setAttribute("class", "numline__tick-label");
+      label.textContent = String(value);
+      ticks.appendChild(label);
+    }
+
+    const draw = () => {
+      const a = Number(rangeA.value);
+      const b = Number(rangeB.value);
+      const direction = b < 0 ? -1 : 1;
+      const step = a * direction;
+      const total = step * Math.abs(b);
+
+      if (aValue) aValue.textContent = String(a);
+      if (bValue) bValue.textContent = String(b);
+      if (aOut) aOut.value = String(a);
+      if (bOut) bOut.value = String(b);
+
+      if (resultEl) {
+        resultEl.textContent = String(total);
+        resultEl.dataset.sign = total > 0 ? "pos" : total < 0 ? "neg" : "zero";
+      }
+
+      jumps.innerHTML = "";
+
+      if (step !== 0) {
+        let cursor = 0;
+        for (let index = 1; index <= Math.abs(b); index++) {
+          const from = cursor;
+          const to = cursor + step;
+          const xStart = xFor(from);
+          const xEnd = xFor(to);
+
+          const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute(
+            "d",
+            `M ${xStart} ${axisY} Q ${(xStart + xEnd) / 2} ${axisY - 96} ${xEnd} ${axisY}`,
+          );
+          path.setAttribute("class", "numline__arc");
+          path.dataset.sign = b < 0 ? "neg" : "pos";
+          path.style.animationDelay = `${(index - 1) * 110}ms`;
+          jumps.appendChild(path);
+
+          const dot = document.createElementNS(SVG_NS, "circle");
+          dot.setAttribute("cx", String(xEnd));
+          dot.setAttribute("cy", String(axisY));
+          dot.setAttribute("r", "4.5");
+          dot.setAttribute("class", "numline__landing");
+          dot.dataset.sign = b < 0 ? "neg" : "pos";
+          dot.style.animationDelay = `${(index - 1) * 110 + 240}ms`;
+          jumps.appendChild(dot);
+
+          const label = document.createElementNS(SVG_NS, "text");
+          label.setAttribute("x", String((xStart + xEnd) / 2));
+          label.setAttribute("y", String(axisY - 78));
+          label.setAttribute("class", "numline__jump-label");
+          label.textContent = `${to > from ? "+" : ""}${step}`;
+          label.style.animationDelay = `${(index - 1) * 110 + 240}ms`;
+          jumps.appendChild(label);
+
+          cursor = to;
+        }
+      }
+
+      if (!note) return;
+      if (a === 0) {
+        note.textContent = "a 为 0：每一步的长度都是 0，无论走几次都停在原点。";
+      } else if (b === 0) {
+        note.textContent = "b 为 0：一次都不走，结果自然是 0。";
+      } else if (b > 0) {
+        note.textContent = `从原点出发，向${step > 0 ? "右" : "左"}跳 ${Math.abs(a)}，重复 ${b} 次，落在 ${total}。`;
+      } else {
+        note.textContent = `b 是负数：先把方向翻转，再向${step > 0 ? "右" : "左"}跳 ${Math.abs(a)}，重复 ${Math.abs(b)} 次，落在 ${total}。`;
+      }
+    };
+
+    rangeA.addEventListener("input", draw);
+    rangeB.addEventListener("input", draw);
+    draw();
+  });
+</script>
+
+<style>
+  .numline {
+    margin: 40px 0;
+    padding: 18px;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .numline__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .numline__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .numline__tag i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 0 4px rgba(255, 122, 89, 0.2);
+  }
+
+  .numline__eq {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 14px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 999px;
+    background: var(--bg-0);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-1);
+  }
+
+  .numline__eq em {
+    font-style: normal;
+    color: var(--text-3);
+  }
+
+  .numline__eq strong {
+    font-size: 18px;
+    color: var(--brand);
+    transition: color 0.25s ease;
+  }
+
+  .numline__eq strong[data-sign="neg"] {
+    color: var(--coral);
+  }
+
+  .numline__eq strong[data-sign="zero"] {
+    color: var(--text-3);
+  }
+
+  .numline__stage {
+    border-radius: 18px;
+    border: 2px solid var(--clay-edge);
+    background:
+      radial-gradient(120% 90% at 80% 0%, rgba(85, 200, 232, 0.14), transparent 62%),
+      var(--bg-0);
+    box-shadow: var(--clay-inset);
+    overflow: hidden;
+  }
+
+  .numline__stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .numline__axis {
+    stroke: color-mix(in srgb, var(--text-1) 55%, transparent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .numline__stage :global(.numline__tick) {
+    stroke: color-mix(in srgb, var(--text-1) 22%, transparent);
+    stroke-width: 1.4;
+  }
+
+  .numline__stage :global(.numline__tick.is-zero) {
+    stroke: var(--text-1);
+    stroke-width: 2;
+  }
+
+  .numline__stage :global(.numline__tick-label) {
+    fill: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-anchor: middle;
+  }
+
+  .numline__origin {
+    fill: var(--text-1);
+  }
+
+  .numline__stage :global(.numline__arc) {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: numline-draw 0.42s var(--ease-out) forwards;
+  }
+
+  .numline__stage :global(.numline__arc[data-sign="pos"]) {
+    stroke: var(--brand);
+  }
+
+  .numline__stage :global(.numline__arc[data-sign="neg"]) {
+    stroke: var(--coral);
+  }
+
+  @keyframes numline-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .numline__stage :global(.numline__landing) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: numline-pop 0.3s var(--ease-out) backwards;
+  }
+
+  .numline__stage :global(.numline__landing[data-sign="pos"]) {
+    fill: var(--brand);
+  }
+
+  .numline__stage :global(.numline__landing[data-sign="neg"]) {
+    fill: var(--coral);
+  }
+
+  @keyframes numline-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+
+  .numline__stage :global(.numline__jump-label) {
+    fill: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-anchor: middle;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: numline-pop 0.3s var(--ease-out) backwards;
+  }
+
+  .numline__controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .numline__control {
+    display: grid;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: var(--r-md);
+    border: 1px solid var(--clay-edge);
+    background: var(--bg-2);
+  }
+
+  .numline__control span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+
+  .numline__control output {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--brand);
+  }
+
+  .numline__control input[type="range"] {
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+    accent-color: var(--brand);
+  }
+
+  .numline__control input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand) 16%, var(--bg-1));
+  }
+
+  .numline__control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 3px solid var(--brand);
+    box-shadow: 0 2px 6px -1px rgba(18, 50, 31, 0.35);
+  }
+
+  .numline__control input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand) 16%, var(--bg-1));
+  }
+
+  .numline__control input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 3px solid var(--brand);
+  }
+
+  .numline__note {
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border-radius: var(--r-sm);
+    background: color-mix(in srgb, var(--sun) 16%, var(--bg-2));
+    border: 1px dashed color-mix(in srgb, var(--sun) 46%, transparent);
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .numline figcaption {
+    margin-top: 14px;
+    padding-left: 12px;
+    border-left: 3px solid color-mix(in srgb, var(--coral) 40%, transparent);
+    color: var(--text-3);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 640px) {
+    .numline {
+      margin-inline: -6px;
+      padding: 12px;
+    }
+
+    .numline__controls {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

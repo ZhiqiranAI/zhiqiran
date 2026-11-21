@@ -1,0 +1,350 @@
+---
+/**
+ * 交互可视化：冒泡排序。观察「比较」与「交换」如何把混乱变成有序。
+ */
+---
+
+<div class="sort" data-sort-demo data-reveal>
+  <div class="sort__head">
+    <div class="sort__title">
+      <span class="dot"></span>
+      冒泡排序 · 实时演示
+    </div>
+    <div class="sort__legend">
+      <span><i class="lg lg--active"></i>正在比较</span>
+      <span><i class="lg lg--sorted"></i>已归位</span>
+    </div>
+  </div>
+
+  <div class="sort__stage">
+    <div class="sort__bars" data-bars aria-hidden="true"></div>
+  </div>
+
+  <div class="sort__foot">
+    <div class="sort__stats">
+      <span>比较 <b data-compare>0</b></span>
+      <span>交换 <b data-swap>0</b></span>
+    </div>
+    <div class="sort__actions">
+      <button type="button" class="sort-btn" data-shuffle>重新打乱</button>
+      <button type="button" class="sort-btn sort-btn--primary" data-play>开始演示</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Bar = HTMLDivElement;
+
+  document.querySelectorAll<HTMLElement>("[data-sort-demo]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-bars]");
+    const playBtn = root.querySelector<HTMLButtonElement>("[data-play]");
+    const shuffleBtn = root.querySelector<HTMLButtonElement>("[data-shuffle]");
+    const compareEl = root.querySelector<HTMLElement>("[data-compare]");
+    const swapEl = root.querySelector<HTMLElement>("[data-swap]");
+    if (!track || !playBtn) return;
+
+    const TOTAL = 16;
+    const bars: Bar[] = [];
+    let values: number[] = [];
+    let sortedFrom = TOTAL;
+    let running = false;
+    let token = 0;
+    let compares = 0;
+    let swaps = 0;
+
+    for (let i = 0; i < TOTAL; i++) {
+      const bar = document.createElement("div");
+      bar.className = "bar";
+      track.appendChild(bar);
+      bars.push(bar);
+    }
+
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    const paint = (active: number[] = []) => {
+      values.forEach((value, index) => {
+        const bar = bars[index];
+        bar.style.height = `${(value / TOTAL) * 100}%`;
+        bar.classList.toggle("is-active", active.includes(index));
+        bar.classList.toggle("is-sorted", index >= sortedFrom);
+      });
+      if (compareEl) compareEl.textContent = String(compares);
+      if (swapEl) swapEl.textContent = String(swaps);
+    };
+
+    const shuffle = () => {
+      values = Array.from({ length: TOTAL }, (_, i) => i + 1);
+      for (let i = values.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [values[i], values[j]] = [values[j], values[i]];
+      }
+      sortedFrom = TOTAL;
+      compares = 0;
+      swaps = 0;
+      paint([]);
+    };
+
+    const resetLabel = () => {
+      playBtn.textContent = "开始演示";
+      playBtn.classList.remove("is-running");
+    };
+
+    const play = async () => {
+      if (running) {
+        token++;
+        running = false;
+        resetLabel();
+        return;
+      }
+
+      const myToken = ++token;
+      running = true;
+      playBtn.textContent = "暂停";
+      playBtn.classList.add("is-running");
+      compares = 0;
+      swaps = 0;
+
+      for (let i = 0; i < values.length - 1; i++) {
+        for (let j = 0; j < values.length - 1 - i; j++) {
+          if (myToken !== token) return;
+
+          compares++;
+          paint([j, j + 1]);
+          await sleep(140);
+          if (myToken !== token) return;
+
+          if (values[j] > values[j + 1]) {
+            [values[j], values[j + 1]] = [values[j + 1], values[j]];
+            swaps++;
+            paint([j, j + 1]);
+            await sleep(110);
+          }
+        }
+        sortedFrom = values.length - 1 - i;
+        paint([]);
+      }
+
+      sortedFrom = 0;
+      paint([]);
+      running = false;
+      playBtn.textContent = "再来一次";
+      playBtn.classList.remove("is-running");
+    };
+
+    playBtn.addEventListener("click", () => {
+      if (playBtn.textContent === "再来一次") {
+        shuffle();
+        resetLabel();
+        return;
+      }
+      void play();
+    });
+
+    shuffleBtn?.addEventListener("click", () => {
+      token++;
+      running = false;
+      resetLabel();
+      shuffle();
+    });
+
+    shuffle();
+  });
+</script>
+
+<style>
+  .sort {
+    margin: 40px 0;
+    padding: 18px;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .sort__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .sort__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-2);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 4px rgba(31, 174, 91, 0.18);
+  }
+
+  .sort__legend {
+    display: flex;
+    gap: 16px;
+    color: var(--text-3);
+    font-size: 11.5px;
+  }
+
+  .sort__legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lg {
+    width: 12px;
+    height: 7px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--brand) 45%, var(--bg-1));
+  }
+
+  .lg--active {
+    background: var(--sun);
+  }
+
+  .lg--sorted {
+    background: var(--brand);
+  }
+
+  .sort__stage {
+    position: relative;
+    height: 240px;
+    padding: 14px 12px 0;
+    border: 2px solid var(--clay-edge);
+    border-radius: 20px;
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(182, 232, 74, 0.18), transparent 58%),
+      repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 48px),
+      var(--bg-0);
+    box-shadow: var(--clay-inset);
+    overflow: hidden;
+  }
+
+  .sort__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 100%;
+  }
+
+  .sort__bars :global(.bar) {
+    flex: 1;
+    min-width: 4px;
+    height: 40%;
+    border-radius: 5px 5px 2px 2px;
+    background: linear-gradient(180deg, var(--lime), var(--brand));
+    box-shadow: inset 0 -3px 0 rgba(18, 50, 31, 0.12);
+    transition:
+      height 0.32s var(--ease-out),
+      background 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .sort__bars :global(.bar.is-active) {
+    background: linear-gradient(180deg, #ffe08a, var(--sun));
+    box-shadow:
+      inset 0 -3px 0 rgba(120, 80, 0, 0.14),
+      0 0 14px -2px rgba(255, 201, 60, 0.8);
+  }
+
+  .sort__bars :global(.bar.is-sorted) {
+    background: linear-gradient(180deg, var(--brand-2), #158a4a);
+    box-shadow: inset 0 -3px 0 rgba(3, 40, 20, 0.16);
+  }
+
+  .sort__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .sort__stats {
+    display: flex;
+    gap: 18px;
+    color: var(--text-3);
+    font-size: 12.5px;
+  }
+
+  .sort__stats b {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--text-1);
+  }
+
+  .sort__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .sort-btn {
+    height: 36px;
+    padding-inline: 16px;
+    border: 1px solid var(--clay-edge);
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--text-2);
+    font-size: 12.5px;
+    transition: all 0.22s var(--ease-out);
+  }
+
+  .sort-btn:hover {
+    color: var(--text-1);
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -12px rgba(18, 50, 31, 0.5);
+  }
+
+  .sort-btn:focus-visible {
+    outline: 3px solid var(--brand-2);
+    outline-offset: 2px;
+  }
+
+  .sort-btn--primary {
+    border-color: transparent;
+    background: var(--grad-brand);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 10px 20px -12px rgba(18, 138, 69, 0.9);
+  }
+
+  .sort-btn--primary:hover {
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 12px 24px -10px rgba(31, 174, 91, 0.85);
+  }
+
+  .sort-btn--primary.is-running {
+    background: linear-gradient(180deg, #ffd166, #ffb02e);
+    color: #4a3200;
+    box-shadow: 0 10px 22px -12px rgba(224, 138, 23, 0.8);
+  }
+
+  @media (max-width: 640px) {
+    .sort {
+      margin-inline: -6px;
+      padding: 12px;
+    }
+
+    .sort__stage {
+      height: 190px;
+    }
+
+    .sort__legend {
+      display: none;
+    }
+  }
+</style>

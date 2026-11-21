@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="页面走丢了 · 知其然">
+  <section class="not-found container">
+    <span class="not-found__clay" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <b>?</b>
+    </span>
+    <span class="not-found__code">404</span>
+    <h1>这一页，还没想明白。</h1>
+    <p>你访问的页面不存在，或许它正在被重新推演。</p>
+    <div class="not-found__actions">
+      <a class="btn btn--primary" href="/">回到首页</a>
+      <a class="btn btn--ghost" href="/learn">浏览课程</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    min-height: calc(100vh - var(--nav-h) - 300px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-block: 120px;
+    text-align: center;
+  }
+
+  .not-found__clay {
+    position: relative;
+    display: block;
+    width: 132px;
+    height: 112px;
+    margin-bottom: 24px;
+  }
+
+  .not-found__clay i {
+    position: absolute;
+    border-radius: 48% 52% 55% 45% / 52% 48% 52% 48%;
+  }
+
+  .not-found__clay i:nth-child(1) {
+    left: 18px;
+    top: 14px;
+    width: 96px;
+    height: 84px;
+    background: linear-gradient(160deg, #b6e84a, #7cc23e);
+    box-shadow:
+      inset 0 4px 0 rgba(255, 255, 255, 0.55),
+      0 12px 0 -6px rgba(24, 96, 52, 0.2);
+  }
+
+  .not-found__clay i:nth-child(2) {
+    right: 2px;
+    top: 0;
+    width: 36px;
+    height: 32px;
+    background: #ffc93c;
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .not-found__clay i:nth-child(3) {
+    left: 0;
+    bottom: 6px;
+    width: 24px;
+    height: 22px;
+    background: #ff7a59;
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .not-found__clay b {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 800;
+    color: #0f4a28;
+    transform: rotate(-6deg);
+  }
+
+  .not-found__code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.4em;
+    color: var(--brand-2);
+  }
+
+  .not-found h1 {
+    margin-top: 20px;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -0.04em;
+  }
+
+  .not-found p {
+    margin-top: 16px;
+    color: var(--text-2);
+    font-size: 15px;
+  }
+
+  .not-found__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

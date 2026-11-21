@@ -11,7 +11,6 @@ const rootEnvLocalPath = path.join(workspaceRoot, '.env.local')
 const appScopedEnvPaths = [
   path.join(workspaceRoot, 'apps', 'api', '.env.local'),
   path.join(workspaceRoot, 'apps', 'zhiqishu', '.env.local'),
-  path.join(workspaceRoot, 'apps', 'www', '.env.local'),
 ]
 
 function relativePath(filePath) {

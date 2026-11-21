@@ -1,0 +1,726 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const upcoming = [
+  {
+    title: "共享可视化画布",
+    desc: "老师调整参数时，全班屏幕上的模型同步变化，让讨论始终落在同一个画面上。",
+  },
+  {
+    title: "随堂标注与提问",
+    desc: "在任意一帧画面上圈出疑问，问题会锚定在具体的图形与坐标上。",
+  },
+  {
+    title: "课堂回放",
+    desc: "交互过程被完整记录，课后可以按操作轨迹回看每一次推演。",
+  },
+];
+
+const participants = ["林", "周", "陈", "苏", "何"];
+---
+
+<BaseLayout title="课堂模式 · 知其然" description="知其然课堂模式预览：一块共享的可视化画布，让老师与学生围绕同一个模型追问。">
+  <section class="classroom-hero">
+    <div class="container">
+      <div class="classroom-hero__head">
+        <div>
+          <span class="eyebrow" data-reveal>课堂模式 · 预览</span>
+          <h1 data-reveal style="--reveal-delay: 60ms">
+            同一块画布，<br />
+            同一群<span class="grad-text">追问的人</span>。
+          </h1>
+          <p class="classroom-hero__lede" data-reveal style="--reveal-delay: 120ms">
+            课堂模式正在建设中。未来，老师与学生的每一次拖动、标注与提问，
+            都会发生在同一个可交互的可视化空间里。
+          </p>
+        </div>
+        <div class="status-card" data-reveal style="--reveal-delay: 180ms">
+          <span class="status-card__badge">开发中</span>
+          <b>Preview</b>
+          <p>当前页面为基础界面预览，交互能力尚未接入。</p>
+        </div>
+      </div>
+
+      <div class="room card" data-reveal style="--reveal-delay: 240ms">
+        <div class="room__bar">
+          <div class="room__title">
+            <span class="live-dot" aria-hidden="true"></span>
+            为什么天空是蓝色的 · 第 2 讲
+          </div>
+          <div class="room__people">
+            <div class="avatars" aria-hidden="true">
+              {participants.map((name) => <span>{name}</span>)}
+            </div>
+            <span class="room__count">5 人在线</span>
+          </div>
+        </div>
+
+        <div class="room__body">
+          <div class="stage">
+            <div class="stage__grid" aria-hidden="true"></div>
+            <div class="stage__orbit" aria-hidden="true">
+              <i></i><i></i><i></i>
+              <b class="stage__core"></b>
+            </div>
+            <div class="stage__cursor" aria-hidden="true">
+              <span class="stage__cursor-tag">老师</span>
+            </div>
+            <div class="stage__hint">
+              <strong>共享可视化画布</strong>
+              <span>这里将同步展示课程中的交互模型</span>
+            </div>
+          </div>
+
+          <aside class="panel">
+            <div class="panel__tabs">
+              <button type="button" class="is-active">提问</button>
+              <button type="button">成员</button>
+            </div>
+
+            <div class="panel__list">
+              <div class="msg">
+                <span class="msg__avatar">周</span>
+                <div>
+                  <b>周同学</b>
+                  <p>如果大气更厚，日落会变得更红吗？</p>
+                </div>
+              </div>
+              <div class="msg">
+                <span class="msg__avatar msg__avatar--teacher">林</span>
+                <div>
+                  <b>林老师</b>
+                  <p>好问题。我们把滑块拖到 700nm 试试看。</p>
+                </div>
+              </div>
+              <div class="msg msg--ghost">
+                <span class="msg__avatar">陈</span>
+                <div>
+                  <b>陈同学</b>
+                  <p>正在输入…</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel__input">
+              <input type="text" placeholder="课堂互动尚未开放" disabled />
+              <button type="button" disabled>发送</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="room__controls">
+          <div class="control-group">
+            <button type="button" class="control" disabled title="建设中">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.5" />
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              麦克风
+            </button>
+            <button type="button" class="control" disabled title="建设中">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="6" width="12" height="12" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+                <path d="M15 10.5 21 7v10l-6-3.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              摄像头
+            </button>
+            <button type="button" class="control" disabled title="建设中">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+                <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              共享
+            </button>
+          </div>
+
+          <span class="room__note">课堂功能开发中 · 敬请期待</span>
+
+          <button type="button" class="control control--leave" disabled title="建设中">
+            离开教室
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <h2>课堂里会发生什么</h2>
+          <p>不是把线下课堂搬到线上，而是让「一起看见」成为可能。</p>
+        </div>
+      </div>
+
+      <div class="upcoming">
+        {upcoming.map((item, index) => (
+          <article class="upcoming__item" data-reveal style={`--reveal-delay: ${index * 90}ms`}>
+            <span class="upcoming__no">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="classroom-cta" data-reveal>
+        <p>在课堂模式上线之前，先到文档库里读一门课吧。</p>
+        <a class="btn btn--ghost btn--sm" href="/learn">
+          去文档库
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .classroom-hero {
+    padding: 96px 0 40px;
+  }
+
+  .classroom-hero__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .classroom-hero h1 {
+    margin-top: 24px;
+    font-size: clamp(36px, 4.6vw, 58px);
+    line-height: 1.14;
+    letter-spacing: -0.045em;
+  }
+
+  .classroom-hero__lede {
+    max-width: 560px;
+    margin-top: 24px;
+    color: var(--text-2);
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+
+  .status-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--grad-card);
+  }
+
+  .status-card__badge {
+    display: inline-flex;
+    padding: 4px 10px;
+    border: 1px solid var(--warn-line);
+    border-radius: 999px;
+    background: var(--warn-bg);
+    color: var(--warn-fg);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .status-card b {
+    display: block;
+    margin-top: 14px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .status-card p {
+    margin-top: 8px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* ---------- 教室界面（固定深色，不随主题变化） ---------- */
+  .room {
+    --text-1: #eef4ff;
+    --text-2: #a9bcdd;
+    --text-3: #6c83a6;
+    --line: rgba(148, 210, 166, 0.13);
+    --line-strong: rgba(148, 210, 166, 0.26);
+    --surface: rgba(14, 38, 25, 0.55);
+    --grad-card: linear-gradient(160deg, rgba(31, 68, 130, 0.5), rgba(10, 28, 18, 0.35));
+    overflow: hidden;
+    border-color: rgba(148, 210, 166, 0.16);
+    background: linear-gradient(160deg, rgba(16, 32, 60, 0.78), rgba(5, 12, 24, 0.92));
+    color: var(--text-1);
+  }
+
+  .room__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 30, 20, 0.55);
+  }
+
+  .room__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-1);
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff5f6d;
+    box-shadow: 0 0 12px 3px rgba(255, 95, 109, 0.45);
+    animation: live 2s ease-in-out infinite;
+  }
+
+  @keyframes live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  .room__people {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatars {
+    display: flex;
+  }
+
+  .avatars span {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    margin-left: -8px;
+    border: 1px solid rgba(10, 30, 20, 0.9);
+    border-radius: 50%;
+    background: linear-gradient(150deg, #15803d, #7cc23e);
+    color: #fff;
+    font-size: 11px;
+  }
+
+  .avatars span:first-child {
+    margin-left: 0;
+  }
+
+  .room__count {
+    font-size: 11.5px;
+    color: var(--text-3);
+  }
+
+  .room__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.85fr);
+    min-height: 430px;
+  }
+
+  .stage {
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--line);
+    background:
+      radial-gradient(80% 80% at 50% 40%, rgba(31, 174, 91, 0.16), transparent 66%),
+      linear-gradient(180deg, rgba(5, 12, 26, 0.9), rgba(3, 8, 18, 0.95));
+  }
+
+  .stage__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 210, 166, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 210, 166, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(circle at 50% 46%, #000 12%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 12%, transparent 72%);
+  }
+
+  .stage__orbit {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    width: 250px;
+    height: 250px;
+    translate: -50% -50%;
+  }
+
+  .stage__orbit i {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(134, 239, 172, 0.22);
+    border-radius: 50%;
+    animation: spin 22s linear infinite;
+  }
+
+  .stage__orbit i:nth-child(1)::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px 3px rgba(182, 232, 74, 0.6);
+  }
+
+  .stage__orbit i:nth-child(2) {
+    inset: 34px;
+    border-style: dashed;
+    animation-duration: 16s;
+    animation-direction: reverse;
+  }
+
+  .stage__orbit i:nth-child(3) {
+    inset: 74px;
+    animation-duration: 10s;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .stage__core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 58px;
+    height: 58px;
+    translate: -50% -50%;
+    border-radius: 18px;
+    background: linear-gradient(150deg, rgba(62, 208, 122, 0.9), rgba(182, 232, 74, 0.55));
+    box-shadow:
+      0 0 60px 12px rgba(62, 208, 122, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: rotate(45deg);
+  }
+
+  .stage__cursor {
+    position: absolute;
+    top: 38%;
+    left: 62%;
+    animation: float-cursor 6s ease-in-out infinite;
+  }
+
+  .stage__cursor::before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 7px solid #fff;
+    border-bottom: 11px solid transparent;
+    border-right: 3px solid transparent;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  }
+
+  .stage__cursor-tag {
+    display: inline-block;
+    margin-top: 3px;
+    margin-left: 5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #ffd166;
+    color: #231a05;
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  @keyframes float-cursor {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-26px, 14px); }
+  }
+
+  .stage__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(8, 24, 15, 0.6);
+    text-align: center;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+  }
+
+  .stage__hint strong {
+    font-size: 12px;
+    font-weight: 550;
+    color: var(--text-2);
+  }
+
+  .stage__hint span {
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+
+  /* 右侧面板 */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    background: rgba(8, 24, 15, 0.55);
+  }
+
+  .panel__tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .panel__tabs button {
+    padding: 6px 14px;
+    border-radius: 999px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    cursor: default;
+  }
+
+  .panel__tabs button.is-active {
+    background: rgba(46, 130, 255, 0.16);
+    color: #fff;
+  }
+
+  .panel__list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .msg {
+    display: flex;
+    gap: 10px;
+  }
+
+  .msg__avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(150deg, #15803d, #7cc23e);
+    color: #fff;
+    font-size: 11px;
+  }
+
+  .msg__avatar--teacher {
+    background: linear-gradient(150deg, #ffb84d, #ff7a4d);
+  }
+
+  .msg b {
+    font-size: 11.5px;
+    font-weight: 550;
+    color: var(--text-2);
+  }
+
+  .msg p {
+    margin-top: 5px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px 12px 12px;
+    background: rgba(18, 42, 28, 0.6);
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .msg--ghost {
+    opacity: 0.45;
+  }
+
+  .panel__input {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel__input input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding-inline: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(10, 30, 20, 0.7);
+    color: var(--text-3);
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: not-allowed;
+  }
+
+  .panel__input button {
+    height: 38px;
+    padding-inline: 16px;
+    border-radius: 10px;
+    background: rgba(46, 130, 255, 0.18);
+    color: var(--text-3);
+    font-size: 12.5px;
+    cursor: not-allowed;
+  }
+
+  /* 底部控制 */
+  .room__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--line);
+    background: rgba(10, 30, 20, 0.65);
+  }
+
+  .control-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding-inline: 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    cursor: not-allowed;
+  }
+
+  .control svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .control--leave {
+    border-color: rgba(255, 95, 109, 0.25);
+    background: rgba(70, 18, 26, 0.35);
+    color: #ff9aa3;
+  }
+
+  .room__note {
+    color: var(--text-3);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------- 即将上线 ---------- */
+  .upcoming {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .upcoming__item {
+    padding: 30px 26px;
+    background: var(--grad-card);
+  }
+
+  .upcoming__no {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--brand-2);
+  }
+
+  .upcoming__item h3 {
+    margin-top: 18px;
+    font-size: 17px;
+  }
+
+  .upcoming__item p {
+    margin-top: 12px;
+    color: var(--text-3);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .classroom-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 36px;
+    padding: 22px 26px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+  }
+
+  .classroom-cta p {
+    color: var(--text-2);
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 980px) {
+    .classroom-hero__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .room__body {
+      grid-template-columns: 1fr;
+    }
+
+    .stage {
+      min-height: 320px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel {
+      min-height: 260px;
+    }
+
+    .upcoming {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .classroom-hero {
+      padding-top: 64px;
+    }
+
+    .room__body {
+      min-height: 0;
+    }
+
+    .stage {
+      min-height: 280px;
+    }
+
+    .room__note {
+      display: none;
+    }
+
+    .stage__orbit {
+      width: 190px;
+      height: 190px;
+    }
+
+    .stage__hint {
+      white-space: normal;
+      width: calc(100% - 48px);
+    }
+  }
+</style>

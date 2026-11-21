@@ -1,0 +1,2311 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CourseCard from "../components/CourseCard.astro";
+import { sections } from "../data/sections";
+import { paths } from "../data/paths";
+import { getCourses } from "../lib/courses";
+
+const courses = (await getCourses()).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const modes = [
+  {
+    no: "01",
+    title: "交互式富媒体",
+    en: "Read & Play",
+    desc: "以 Markdown 为骨架，把图表、动画和可操作的实验嵌进阅读流。读到关键处，伸手拖一下，结论就自己浮出来。",
+    tags: ["Markdown", "可视化组件", "交互实验"],
+    href: "/learn",
+    status: "已开放",
+    open: true,
+  },
+  {
+    no: "02",
+    title: "课堂模式",
+    en: "Live Classroom",
+    desc: "老师与学生围在同一块可视化画布前，随手标注、当场推演。正在搭建中，先留个座位给你。",
+    tags: ["实时协作", "共享画布", "课堂互动"],
+    href: "/classroom",
+    status: "筹备中",
+    open: false,
+  },
+];
+
+const features = [
+  {
+    title: "可以拖的公式",
+    desc: "参数不是死的。拖一下，函数图像、受力方向、光的颜色都会跟着变。",
+    tone: "lime",
+    glyph: "slider",
+    span: "wide",
+  },
+  {
+    title: "本地保存进度",
+    desc: "完成标记、连续天数都存在你的浏览器里，不上传、不打扰。",
+    tone: "cream",
+    glyph: "lock",
+    span: "slim",
+  },
+  {
+    title: "按路径学，不迷路",
+    desc: "三条精心排过的学习路径，从好奇心出发，一步步走到原理。",
+    tone: "mint",
+    glyph: "route",
+    span: "slim",
+  },
+  {
+    title: "看得见的实验",
+    desc: "瑞利散射、排序过程、四季成因——抽象机制被摊开在眼前。",
+    tone: "sky",
+    glyph: "flask",
+    span: "wide",
+  },
+  {
+    title: "给课堂留的位子",
+    desc: "同一块画布，多人同时观察与标注，正在路上。",
+    tone: "sun",
+    glyph: "users",
+    span: "slim",
+  },
+  {
+    title: "每一节都有个为什么",
+    desc: "不从定义开始。先抛出一个你每天都在经历、却从未追问的现象。",
+    tone: "coral",
+    glyph: "question",
+    span: "slim",
+  },
+];
+
+const glyphs: Record<string, string> = {
+  slider:
+    '<path d="M6 20h30M6 34h44M6 48h22" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="20" r="5.5" fill="currentColor"/><circle cx="40" cy="34" r="5.5" fill="currentColor"/><circle cx="18" cy="48" r="5.5" fill="currentColor"/>',
+  lock:
+    '<rect x="10" y="22" width="32" height="26" rx="8" stroke="currentColor" stroke-width="3.2"/><path d="M18 22v-6a8 8 0 0 1 16 0v6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="26" cy="35" r="3.4" fill="currentColor"/>',
+  route:
+    '<path d="M12 42c0-10 10-10 14-16s1-14 14-14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 7"/><circle cx="12" cy="42" r="5" fill="currentColor"/><circle cx="40" cy="12" r="5" fill="currentColor"/><path d="M30 34l5 4-6 3" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  flask:
+    '<path d="M18 8h16M21 8v10L11 38a5 5 0 0 0 4.4 7.4h21.2A5 5 0 0 0 41 38L31 18V8" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M15 32h22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="38" r="2.6" fill="currentColor"/><circle cx="30" cy="40" r="2" fill="currentColor"/>',
+  users:
+    '<circle cx="17" cy="18" r="6" stroke="currentColor" stroke-width="3.2"/><circle cx="35" cy="20" r="4.6" stroke="currentColor" stroke-width="3.2"/><path d="M6 44c0-6 5-10 11-10s11 4 11 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M31 34c6 0 9 4 9 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>',
+  question:
+    '<path d="M16 18a10 10 0 1 1 13 10c-2.4 1-3 2.5-3 5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="26" cy="42" r="3.2" fill="currentColor"/>',
+};
+---
+
+<BaseLayout title="知其然 · 把为什么捏成看得见的东西">
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="hero__wash" aria-hidden="true"></div>
+    <div class="hero__dots dot-field" aria-hidden="true"></div>
+
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow" data-reveal>可视化 × 交互式 · 知其然</span>
+
+        <h1 class="hero__title" data-reveal style="--reveal-delay: 60ms">
+          把「为什么」，<br />
+          捏成<span class="ink-underline">看得见</span>的东西。
+        </h1>
+
+        <p class="hero__lede" data-reveal style="--reveal-delay: 130ms">
+          知其然，更要知其所以然。我们把公式、定理和抽象概念做成可以拖、可以试错的交互课堂——
+          先玩明白，再讲清楚。知识不是背下来的，是手上长出来的。
+        </p>
+
+        <div class="hero__actions" data-reveal style="--reveal-delay: 200ms">
+          <a class="btn btn--primary" href="/learn">
+            开始第一个实验
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/paths">看看学习路径</a>
+        </div>
+
+        <dl class="hero__stats" data-reveal style="--reveal-delay: 270ms">
+          <div>
+            <dd>{courses.length}</dd>
+            <dt>门可读课程</dt>
+          </div>
+          <div>
+            <dd>02</dd>
+            <dt>个交互实验</dt>
+          </div>
+          <div>
+            <dd>100%</dd>
+            <dt>进度留在本机</dt>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 黏土实验台 -->
+      <div class="lab" data-reveal style="--reveal-delay: 160ms">
+        <div class="lab__tape" aria-hidden="true"></div>
+
+        <div class="lab__card" data-spotlight>
+          <div class="lab__head">
+            <span class="lab__tag">今日实验 · 光学</span>
+            <span class="lab__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+
+          <h2 class="lab__title">为什么天空是蓝色的？</h2>
+
+          <div class="lab__sky" data-sky>
+            <span class="lab__sun" aria-hidden="true"></span>
+            <span class="lab__molecule lab__molecule--a" aria-hidden="true"></span>
+            <span class="lab__molecule lab__molecule--b" aria-hidden="true"></span>
+            <span class="lab__molecule lab__molecule--c" aria-hidden="true"></span>
+            <span class="lab__sky-label"><b data-wave>460</b> nm</span>
+          </div>
+
+          <label class="lab__control">
+            <span class="lab__control-row">
+              <span>光的波长</span>
+              <span class="lab__hint">拖动试试</span>
+            </span>
+            <input
+              type="range"
+              min="400"
+              max="680"
+              step="5"
+              value="460"
+              aria-label="调整光的波长"
+              data-wave-input
+            />
+          </label>
+
+          <div class="lab__readout">
+            <span>散射强度</span>
+            <span class="lab__meter" aria-hidden="true"><i data-meter></i></span>
+            <b data-scatter>强</b>
+          </div>
+        </div>
+
+        <div class="lab__sticker lab__sticker--streak" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-1.6.8-3 2-4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          连续 5 天
+        </div>
+
+        <div class="lab__sticker lab__sticker--note">
+          <span>今日已存</span>
+          <b>+1 个为什么</b>
+        </div>
+
+        <svg class="lab__doodle" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M14 96c14-2 26-12 30-26 3-12-2-20-10-18-9 2-12 14-4 20 12 9 34 2 44-12 8-11 8-24 2-34" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8" />
+        </svg>
+      </div>
+    </div>
+
+    <a class="hero__scroll" href="#modes" aria-label="向下浏览">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ================= 滚动跑马灯 ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {Array.from({ length: 2 }).map(() => (
+        <div class="ticker__group">
+          <span>先看见</span><i></i>
+          <span>再理解</span><i></i>
+          <span>再推演</span><i></i>
+          <span>讲给别人听</span><i></i>
+          <span>知其所以然</span><i></i>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ================= 学习方式 ================= -->
+  <section class="section modes-section" id="modes">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="kicker">Modes · 学习方式</span>
+          <h2>两种方式，<br />同一种追问</h2>
+        </div>
+        <p>
+          独自阅读时，你拥有全部的控制权；同处一室时，疑问可以立刻抛给别人。
+          形式不同，终点一样：把「为什么」追问到底。
+        </p>
+      </div>
+
+      <div class="modes">
+        {modes.map((mode, index) => (
+          <a
+            class:list={["mode", { "mode--soon": !mode.open }]}
+            href={mode.href}
+            data-spotlight
+            data-reveal
+            style={`--reveal-delay: ${index * 110}ms`}
+          >
+            <div class="mode__top">
+              <span class="mode__no">{mode.no}</span>
+              <span class:list={["mode__status", { "is-open": mode.open }]}>{mode.status}</span>
+            </div>
+
+            <span class="mode__icon" aria-hidden="true">
+              {mode.open ? (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 9c-5-3-12-3.5-17-2v31c5-1.5 12-1 17 2 5-3 12-3.5 17-2V7c-5-1.5-12-1-17 2Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+                  <path d="M24 9v31" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M12 16h6M12 23h6M30 16h6M30 23h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 48 48" fill="none">
+                  <rect x="7" y="9" width="34" height="23" rx="5" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M13 26l5-6 4 4 5-8 4 6 4-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M19 39h10M24 32v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              )}
+            </span>
+
+            <h3>
+              {mode.title}
+              <span class="mode__en">{mode.en}</span>
+            </h3>
+            <p>{mode.desc}</p>
+
+            <ul class="mode__tags">
+              {mode.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+
+            <span class="mode__go">
+              {mode.open ? "进入阅读" : "先看看样子"}
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 课程目录 ================= -->
+  <section class="section catalog" id="catalog">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="kicker">Catalog · 课程目录</span>
+          <h2>从一个具体的<br />「为什么」开始</h2>
+        </div>
+        <div class="catalog__side">
+          <p>每一门课都从一个你熟悉的现象出发，沿着证据与机制，走到那个让人恍然的答案。</p>
+          <a class="catalog__all" href="/learn">全部 {courses.length} 门课程 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="按板块筛选课程" data-reveal>
+        <button class="tab is-active" type="button" data-tab="all" role="tab" aria-selected="true">
+          全部 <span>{courses.length}</span>
+        </button>
+        {sections.map((section) => {
+          const count = courses.filter((course) => course.data.category === section.category).length;
+          return (
+            <button
+              class="tab"
+              type="button"
+              data-tab={section.category}
+              role="tab"
+              aria-selected="false"
+              style={`--tab-accent: ${section.accent}`}
+            >
+              {section.name} <span>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="catalog__grid" data-catalog>
+        {courses.map((course, index) => (
+          <div class="catalog__item" data-category={course.data.category}>
+            <CourseCard course={course} index={index} />
+          </div>
+        ))}
+
+        <div class="catalog__empty" data-catalog-empty hidden>
+          <div class="empty-clay">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M14 40c2-12 12-20 24-20 8 0 12 4 12 10 0 8-8 14-20 14H18a4 4 0 0 1-4-4Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" />
+              <path d="M24 34c4-6 10-9 16-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="46" cy="18" r="3" fill="currentColor" />
+            </svg>
+            <strong>这个板块还在长</strong>
+            <span>我们正在把新的「为什么」种下去，很快见面。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 学习进度 ================= -->
+  <section class="section progress-section" id="progress">
+    <div class="container progress">
+      <div class="progress__copy" data-reveal>
+        <span class="kicker">Progress · 学习进度</span>
+        <h2>今天学了什么，<br />这里都记得。</h2>
+        <p>
+          每完成一节，进度就往前挪一格；连续来几天，火苗会亮起来。
+          全部记录只写在这台设备的浏览器里，不需要账号，也不会上传。
+        </p>
+
+        <ul class="progress__list">
+          <li>
+            <span class="progress__bullet" aria-hidden="true"></span>
+            章节完成标记，随读随存
+          </li>
+          <li>
+            <span class="progress__bullet" aria-hidden="true"></span>
+            连续学习天数，一目了然
+          </li>
+          <li>
+            <span class="progress__bullet" aria-hidden="true"></span>
+            换设备不同步，隐私优先
+          </li>
+        </ul>
+
+        <a class="btn btn--ghost btn--sm" href="/paths">按路径继续 <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="dash" data-progress-card data-reveal style="--reveal-delay: 120ms">
+        <div class="dash__head">
+          <div>
+            <span class="dash__kicker">本周学习报告</span>
+            <b class="dash__title">小步快跑，别停</b>
+          </div>
+          <span class="dash__badge" data-badge>示例</span>
+        </div>
+
+        <div class="dash__top">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" class="ring__track" />
+              <circle cx="60" cy="60" r="50" class="ring__bar" data-ring />
+            </svg>
+            <span class="ring__label">
+              <b data-percent>0%</b>
+              <span>已掌握</span>
+            </span>
+          </div>
+
+          <div class="streak">
+            <div class="streak__top">
+              <span>连续学习</span>
+              <b><span data-streak>0</span> 天</b>
+            </div>
+            <div class="streak__days" data-days>
+              {["一", "二", "三", "四", "五", "六", "日"].map((day) => (
+                <span><i></i>{day}</span>
+              ))}
+            </div>
+            <button class="streak__btn" type="button" data-record>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+              记录今天
+            </button>
+          </div>
+        </div>
+
+        <div class="dash__rows">
+          {courses.map((course) => (
+            <a class="dash-row" href={`/learn/${course.id}`} data-course-row data-slug={course.id}>
+              <span class="dash-row__name">{course.data.title}</span>
+              <span class="dash-row__meta">
+                <span class="dash-row__track"><i></i></span>
+                <b data-course-percent>0%</b>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <p class="dash__foot">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="10" rx="3" stroke="currentColor" stroke-width="1.8" />
+            <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span data-dash-note>数据只保存在本机浏览器</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 学习路径 ================= -->
+  <section class="section paths-section" id="paths">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="kicker">Paths · 学习路径</span>
+          <h2>不知道从哪开始？<br />跟着路走。</h2>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/paths">全部学习路径 <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="paths">
+        {paths.map((path, index) => (
+          <a
+            class="path"
+            href="/paths"
+            data-spotlight
+            data-reveal
+            style={`--path-accent: ${path.accent}; --reveal-delay: ${index * 100}ms`}
+          >
+            <span class="path__no">{String(index + 1).padStart(2, "0")}</span>
+            <span class="path__blob" aria-hidden="true"></span>
+
+            <span class="path__tag">{path.tag}</span>
+            <h3>{path.title}</h3>
+            <p>{path.description}</p>
+
+            <ol class="path__steps">
+              {path.steps.map((step, stepIndex) => (
+                <li>
+                  <span>{String(stepIndex + 1).padStart(2, "0")}</span>
+                  {step.title}
+                </li>
+              ))}
+            </ol>
+
+            <span class="path__go">
+              {path.steps.filter((step) => step.slug).length} 节可读
+              <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 工具与理念 ================= -->
+  <section class="section section--tight" id="features">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div>
+          <span class="kicker">Kit · 学习工具箱</span>
+          <h2>一切都是为了<br />「弄懂」这件事</h2>
+        </div>
+        <p class="features__note">
+          没有排行榜，没有打卡焦虑。只有刚刚好的工具，陪你从现象走到原理。
+        </p>
+      </div>
+
+      <div class="bento">
+        {features.map((item, index) => (
+          <article
+            class:list={["bento__tile", `bento__tile--${item.span}`]}
+            data-tone={item.tone}
+            data-reveal
+            style={`--reveal-delay: ${index * 70}ms`}
+          >
+            <span class="bento__icon" aria-hidden="true">
+              <svg viewBox="0 0 52 52" fill="none" set:html={glyphs[item.glyph]} />
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta" data-reveal>
+        <span class="cta__leaf cta__leaf--a" aria-hidden="true"></span>
+        <span class="cta__leaf cta__leaf--b" aria-hidden="true"></span>
+        <span class="cta__sticker" aria-hidden="true">今天就开始</span>
+
+        <h2>今天，先问一个<br /><span class="ink-underline">为什么</span>。</h2>
+        <p>
+          不用等到想清楚才出发。打开一节，拖动那个滑块，观察世界怎样随之改变——
+          那一刻，学习就不再是任务。
+        </p>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="/learn">挑一门课 <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/classroom">看看课堂模式</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  /* ---------------- Hero：波长实验 ---------------- */
+  const waveInput = document.querySelector<HTMLInputElement>("[data-wave-input]");
+  const waveLabel = document.querySelector<HTMLElement>("[data-wave]");
+  const scatterLabel = document.querySelector<HTMLElement>("[data-scatter]");
+  const meter = document.querySelector<HTMLElement>("[data-meter]");
+  const sky = document.querySelector<HTMLElement>("[data-sky]");
+
+  const stops = [
+    { w: 400, color: "#7b5cff" },
+    { w: 450, color: "#3d6dff" },
+    { w: 490, color: "#2fa8c4" },
+    { w: 530, color: "#4fbf5b" },
+    { w: 580, color: "#f2c94c" },
+    { w: 620, color: "#ff8a3d" },
+    { w: 680, color: "#e5484d" },
+  ];
+
+  const mixColor = (w: number) => {
+    for (let i = 0; i < stops.length - 1; i += 1) {
+      const a = stops[i];
+      const b = stops[i + 1];
+      if (w <= b.w) {
+        const t = (w - a.w) / (b.w - a.w);
+        const pa = [1, 3, 5].map((n) => parseInt(a.color.slice(n, n + 2), 16));
+        const pb = [1, 3, 5].map((n) => parseInt(b.color.slice(n, n + 2), 16));
+        const c = pa.map((v, idx) => Math.round(v + (pb[idx] - v) * t));
+        return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+      }
+    }
+    return stops[stops.length - 1].color;
+  };
+
+  const updateWave = () => {
+    if (!waveInput || !sky) return;
+    const w = Number(waveInput.value);
+    const color = mixColor(w);
+    sky.style.setProperty("--sky-top", color);
+    if (waveLabel) waveLabel.textContent = String(w);
+
+    /* 瑞利散射与波长四次方成反比，归一化到 0–1 */
+    const ratio = Math.min(1, Math.pow(460 / w, 4));
+    if (meter) meter.style.width = `${Math.max(6, ratio * 100)}%`;
+    if (scatterLabel) {
+      scatterLabel.textContent = ratio > 0.72 ? "很强" : ratio > 0.36 ? "中等" : "较弱";
+    }
+  };
+
+  waveInput?.addEventListener("input", updateWave);
+  updateWave();
+
+  /* ---------------- 课程目录筛选 ---------------- */
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tab]"));
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-category]"));
+  const empty = document.querySelector<HTMLElement>("[data-catalog-empty]");
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.tab;
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+
+      let visible = 0;
+      items.forEach((item) => {
+        const show = key === "all" || item.dataset.category === key;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (empty) empty.hidden = visible !== 0;
+    });
+  });
+
+  /* ---------------- 学习进度 ---------------- */
+  const DAY_KEY = "zqr:days";
+  const COMPLETED_KEY = "zqr:completed";
+  const progressCard = document.querySelector<HTMLElement>("[data-progress-card]");
+
+  const readJson = <T,>(key: string, fallback: T): T => {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as T) : fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const todayKey = () => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+  };
+
+  const dayStamp = (offset: number) => {
+    const date = new Date();
+    date.setDate(date.getDate() + offset);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  };
+
+  const percentLabel = document.querySelector<HTMLElement>("[data-percent]");
+  const ring = document.querySelector<SVGCircleElement>("[data-ring]");
+  const streakLabel = document.querySelector<HTMLElement>("[data-streak]");
+  const daysRow = document.querySelector<HTMLElement>("[data-days]");
+  const badge = document.querySelector<HTMLElement>("[data-badge]");
+  const dashNote = document.querySelector<HTMLElement>("[data-dash-note]");
+  const recordBtn = document.querySelector<HTMLButtonElement>("[data-record]");
+
+  const computeStreak = (days: string[]) => {
+    let streak = 0;
+    for (let i = 0; i < 60; i += 1) {
+      if (days.includes(dayStamp(-i))) streak += 1;
+      else if (i === 0) continue;
+      else break;
+    }
+    return streak;
+  };
+
+  const paintProgress = () => {
+    if (!progressCard) return;
+    const realDays = readJson<string[]>(DAY_KEY, []);
+    const realCompleted = readJson<string[]>(COMPLETED_KEY, []);
+    const hasReal = realDays.length > 0 || realCompleted.length > 0;
+
+    /* 首次访问展示一组示例数据，点击「记录今天」后切换为真实数据 */
+    const demoDays = [dayStamp(-2), dayStamp(-1), dayStamp(0)];
+    const days = hasReal ? realDays : demoDays;
+    const completed = hasReal ? realCompleted : ["why-sky-is-blue"];
+
+    const rows = Array.from(progressCard.querySelectorAll<HTMLElement>("[data-course-row]"));
+    const total = rows.length || 1;
+    const done = rows.filter((row) => completed.includes(row.dataset.slug ?? "")).length;
+    const percent = Math.round((done / total) * 100);
+
+    if (percentLabel) percentLabel.textContent = `${percent}%`;
+    if (ring) {
+      const length = 2 * Math.PI * 50;
+      ring.style.strokeDasharray = String(length);
+      ring.style.strokeDashoffset = String(length * (1 - percent / 100));
+    }
+
+    const streak = computeStreak(days);
+    if (streakLabel) streakLabel.textContent = String(streak);
+
+    if (daysRow) {
+      const cells = Array.from(daysRow.querySelectorAll<HTMLElement>("span"));
+      const mondayOffset = (new Date().getDay() + 6) % 7;
+      cells.forEach((cell, index) => {
+        const date = dayStamp(index - mondayOffset);
+        cell.classList.toggle("is-done", days.includes(date));
+        cell.classList.toggle("is-today", index === mondayOffset);
+      });
+    }
+
+    if (badge) badge.textContent = hasReal ? "本机数据" : "演示数据";
+    if (dashNote) {
+      dashNote.textContent = hasReal
+        ? "已同步到本机 · 换设备不会跟随"
+        : "这是演示数据，点「记录今天」开始你自己的记录";
+    }
+
+    rows.forEach((row) => {
+      const isDone = completed.includes(row.dataset.slug ?? "");
+      row.classList.toggle("is-done", isDone);
+      const bar = row.querySelector<HTMLElement>(".dash-row__track i");
+      const label = row.querySelector<HTMLElement>("[data-course-percent]");
+      if (bar) bar.style.width = isDone ? "100%" : "0%";
+      if (label) label.textContent = isDone ? "100%" : "0%";
+    });
+  };
+
+  recordBtn?.addEventListener("click", () => {
+    const days = readJson<string[]>(DAY_KEY, []);
+    const today = todayKey();
+    if (!days.includes(today)) {
+      days.push(today);
+      try {
+        localStorage.setItem(DAY_KEY, JSON.stringify(days));
+      } catch {
+        /* 忽略 */
+      }
+    }
+    paintProgress();
+    recordBtn.classList.remove("is-pop");
+    void recordBtn.offsetWidth;
+    recordBtn.classList.add("is-pop");
+  });
+
+  paintProgress();
+  window.addEventListener("pageshow", paintProgress);
+</script>
+
+<style>
+  /* ================= Hero ================= */
+  .hero {
+    position: relative;
+    padding-block: 54px 96px;
+    overflow: hidden;
+  }
+
+  .hero__wash {
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    z-index: 0;
+    height: 760px;
+    background:
+      radial-gradient(46% 46% at 78% 30%, rgba(182, 232, 74, 0.5), transparent 68%),
+      radial-gradient(38% 40% at 58% 12%, rgba(62, 208, 122, 0.28), transparent 70%),
+      radial-gradient(34% 34% at 96% 72%, rgba(255, 201, 60, 0.3), transparent 70%);
+    filter: blur(26px);
+    pointer-events: none;
+  }
+
+  .hero__dots {
+    position: absolute;
+    inset: 8% 4% auto auto;
+    width: 300px;
+    height: 300px;
+    opacity: 0.5;
+    mask-image: radial-gradient(circle at 60% 40%, #000 20%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at 60% 40%, #000 20%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .hero__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .hero__title {
+    margin-top: 26px;
+    font-size: clamp(40px, 4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+
+  .hero__lede {
+    margin-top: 24px;
+    max-width: 470px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .hero__stats {
+    display: flex;
+    gap: 40px;
+    margin: 46px 0 0;
+    padding-top: 22px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .hero__stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hero__stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__stats dt {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    z-index: 3;
+    translate: -50% 0;
+    width: 26px;
+    height: 40px;
+    border: 2px solid var(--line-strong);
+    border-radius: 999px;
+    display: grid;
+    place-items: start center;
+    padding-top: 8px;
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .hero__scroll span {
+    width: 5px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--brand);
+    animation: scroll-dot 2.2s var(--ease-out) infinite;
+  }
+
+  @keyframes scroll-dot {
+    0% { opacity: 0; transform: translateY(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(12px); }
+  }
+
+  /* ================= Hero 实验台 ================= */
+  .lab {
+    position: relative;
+    padding: 22px;
+  }
+
+  .lab__tape {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 132px;
+    height: 30px;
+    translate: -50% 0;
+    rotate: -2deg;
+    border-radius: 4px;
+    background: rgba(255, 201, 60, 0.78);
+    box-shadow: 0 2px 0 rgba(18, 50, 31, 0.12);
+    z-index: 3;
+  }
+
+  .lab__card {
+    position: relative;
+    padding: 24px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 30px;
+    background: var(--surface);
+    box-shadow:
+      0 20px 0 -10px rgba(24, 96, 52, 0.16),
+      0 42px 70px -40px rgba(18, 50, 31, 0.55),
+      inset 0 3px 0 rgba(255, 255, 255, 0.95);
+    rotate: 0.6deg;
+  }
+
+  html[data-theme="dark"] .lab__card {
+    box-shadow:
+      0 20px 0 -10px rgba(0, 0, 0, 0.4),
+      0 42px 70px -40px rgba(0, 0, 0, 0.8),
+      inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .lab__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .lab__tag {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(31, 174, 91, 0.12);
+    color: #0f8a47;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .lab__dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .lab__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .lab__title {
+    margin-top: 12px;
+    font-size: 23px;
+    letter-spacing: -0.03em;
+  }
+
+  .lab__sky {
+    --sky-top: #3d6dff;
+    position: relative;
+    height: 190px;
+    margin-top: 16px;
+    border-radius: 22px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 78% 6%, rgba(255, 255, 255, 0.55), transparent 56%),
+      linear-gradient(180deg, var(--sky-top) 0%, color-mix(in srgb, var(--sky-top) 55%, #ffffff) 100%);
+    box-shadow:
+      inset 0 -10px 24px rgba(18, 50, 31, 0.16),
+      inset 0 3px 0 rgba(255, 255, 255, 0.5);
+    transition: background 0.24s ease;
+  }
+
+  .lab__sun {
+    position: absolute;
+    right: 26px;
+    top: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff6c9;
+    box-shadow:
+      0 0 0 10px rgba(255, 246, 201, 0.35),
+      0 0 40px 12px rgba(255, 246, 201, 0.55);
+  }
+
+  .lab__molecule {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .lab__molecule--a { width: 7px; height: 7px; left: 28%; top: 34%; }
+  .lab__molecule--b { width: 5px; height: 5px; left: 62%; top: 58%; }
+  .lab__molecule--c { width: 9px; height: 9px; left: 44%; top: 72%; opacity: 0.7; }
+
+  .lab__sky-label {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #12321f;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .lab__control {
+    display: block;
+    margin-top: 18px;
+  }
+
+  .lab__control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  .lab__hint {
+    color: var(--text-3);
+    font-size: 11px;
+  }
+
+  .lab__control input[type="range"] {
+    width: 100%;
+    height: 26px;
+    margin-top: 6px;
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+  }
+
+  .lab__control input[type="range"]:active {
+    cursor: grabbing;
+  }
+
+  .lab__control input[type="range"]::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7b5cff, #3d6dff, #2fa8c4, #4fbf5b, #f2c94c, #ff8a3d, #e5484d);
+    box-shadow: inset 0 2px 4px rgba(18, 50, 31, 0.25);
+  }
+
+  .lab__control input[type="range"]::-moz-range-track {
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7b5cff, #3d6dff, #2fa8c4, #4fbf5b, #f2c94c, #ff8a3d, #e5484d);
+  }
+
+  .lab__control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -7px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #12321f;
+    box-shadow: 0 4px 0 rgba(18, 50, 31, 0.25);
+  }
+
+  .lab__control input[type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #12321f;
+  }
+
+  .lab__readout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 11.5px;
+    color: var(--text-3);
+  }
+
+  .lab__meter {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .lab__meter i {
+    display: block;
+    height: 100%;
+    width: 50%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3ed07a, #b6e84a);
+    transition: width 0.25s ease;
+  }
+
+  .lab__readout b {
+    color: var(--text-1);
+    font-size: 12px;
+  }
+
+  .lab__sticker {
+    position: absolute;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 16px;
+    background: #ffffff;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 0 -2px rgba(18, 50, 31, 0.16);
+  }
+
+  .lab__sticker svg {
+    width: 18px;
+    height: 18px;
+    color: var(--coral);
+  }
+
+  .lab__sticker--streak {
+    left: -18px;
+    top: 148px;
+    rotate: -4deg;
+    color: #b4462a;
+  }
+
+  .lab__sticker--note {
+    right: -18px;
+    bottom: 44px;
+    rotate: 3deg;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    background: #fff6dd;
+    color: #6b5310;
+  }
+
+  .lab__sticker--note span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #a08539;
+  }
+
+  .lab__sticker--note b {
+    font-size: 13.5px;
+  }
+
+  html[data-theme="dark"] .lab__sticker {
+    background: #12301f;
+    color: var(--text-1);
+  }
+
+  html[data-theme="dark"] .lab__sticker--note {
+    background: #3a3214;
+    color: #ffe6a3;
+  }
+
+  .lab__doodle {
+    position: absolute;
+    left: -42px;
+    bottom: -18px;
+    width: 110px;
+    height: 110px;
+    color: var(--brand);
+    opacity: 0.5;
+    rotate: 6deg;
+  }
+
+  /* ================= 跑马灯 ================= */
+  .ticker {
+    position: relative;
+    overflow: hidden;
+    padding-block: 14px;
+    border-block: 2px solid var(--line);
+    background: var(--brand);
+    color: #f4ffe8;
+  }
+
+  .ticker__track {
+    display: flex;
+    width: max-content;
+    animation: ticker-move 26s linear infinite;
+  }
+
+  .ticker__group {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-right: 26px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .ticker__group i {
+    width: 9px;
+    height: 9px;
+    rotate: 45deg;
+    background: var(--lime);
+    border-radius: 2px;
+  }
+
+  @keyframes ticker-move {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ================= 通用小标题 ================= */
+  .kicker {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  /* ================= 学习方式 ================= */
+  .modes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 22px;
+  }
+
+  .mode {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 30px;
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    color: inherit;
+    overflow: hidden;
+    transition:
+      transform 0.35s var(--ease-spring),
+      box-shadow 0.35s var(--ease-out);
+  }
+
+  .mode:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--clay-shadow-hover);
+  }
+
+  .mode:first-child {
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(182, 232, 74, 0.3), transparent 58%),
+      var(--grad-card);
+  }
+
+  .mode--soon {
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(255, 201, 60, 0.26), transparent 58%),
+      var(--grad-card);
+  }
+
+  .mode__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mode__no {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+  }
+
+  .mode__status {
+    padding: 5px 11px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .mode__status.is-open {
+    border-color: var(--done-line);
+    background: var(--done-bg);
+    color: var(--done-fg);
+  }
+
+  .mode__icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    margin-top: 6px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--brand);
+    box-shadow:
+      0 6px 0 -2px rgba(18, 50, 31, 0.12),
+      inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    rotate: -3deg;
+  }
+
+  .mode__icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .mode h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 28px;
+  }
+
+  .mode__en {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .mode p {
+    max-width: 440px;
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .mode__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 6px;
+  }
+
+  .mode__tags li {
+    padding: 5px 11px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--text-2);
+    background: var(--surface);
+  }
+
+  .mode__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 2px dashed var(--line);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .mode__go span {
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .mode:hover .mode__go span {
+    transform: translateX(4px);
+  }
+
+  /* ================= 课程目录 ================= */
+  .catalog {
+    position: relative;
+  }
+
+  .catalog__side {
+    max-width: 420px;
+  }
+
+  .catalog__side p {
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .catalog__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand);
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .catalog__all:hover {
+    border-color: var(--brand);
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 42px;
+    padding-inline: 16px;
+    border: 2px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 4px 0 -1px rgba(18, 50, 31, 0.1);
+    transition:
+      color 0.2s,
+      background 0.2s,
+      border-color 0.2s,
+      transform 0.2s var(--ease-spring);
+  }
+
+  .tab span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 5px;
+    border-radius: 999px;
+    background: var(--line);
+    font-size: 11px;
+    color: var(--text-3);
+  }
+
+  .tab:hover {
+    transform: translateY(-2px);
+    color: var(--text-1);
+  }
+
+  .tab.is-active {
+    color: #ffffff;
+    background: var(--brand);
+    border-color: #128a45;
+    box-shadow: 0 4px 0 -1px #0d6b36;
+  }
+
+  .tab.is-active span {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+  }
+
+  .catalog__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .catalog__item[hidden] {
+    display: none;
+  }
+
+  .catalog__empty {
+    grid-column: 1 / -1;
+  }
+
+  .catalog__empty[hidden] {
+    display: none;
+  }
+
+  .empty-clay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 54px 24px;
+    border: 2px dashed var(--line-strong);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.4);
+    text-align: center;
+  }
+
+  html[data-theme="dark"] .empty-clay {
+    background: rgba(18, 46, 31, 0.35);
+  }
+
+  .empty-clay svg {
+    width: 58px;
+    height: 58px;
+    color: var(--brand);
+    opacity: 0.8;
+  }
+
+  .empty-clay strong {
+    font-family: var(--font-display);
+    font-size: 18px;
+  }
+
+  .empty-clay span {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  /* ================= 学习进度 ================= */
+  .progress-section {
+    position: relative;
+    background:
+      linear-gradient(180deg, transparent, rgba(182, 232, 74, 0.09) 22%, rgba(182, 232, 74, 0.09) 78%, transparent);
+  }
+
+  .progress {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 70px);
+  }
+
+  .progress__copy h2 {
+    margin-top: 4px;
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.14;
+  }
+
+  .progress__copy > p {
+    margin-top: 18px;
+    max-width: 440px;
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .progress__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .progress__list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-2);
+  }
+
+  .progress__bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--brand-2);
+    box-shadow: inset 0 -2px 0 rgba(18, 50, 31, 0.18);
+  }
+
+  .progress__copy .btn {
+    margin-top: 26px;
+  }
+
+  .dash {
+    position: relative;
+    padding: 26px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 32px;
+    background: var(--surface);
+    box-shadow:
+      0 20px 0 -10px rgba(24, 96, 52, 0.14),
+      0 44px 70px -42px rgba(18, 50, 31, 0.5),
+      inset 0 3px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  html[data-theme="dark"] .dash {
+    box-shadow:
+      0 20px 0 -10px rgba(0, 0, 0, 0.4),
+      0 44px 70px -42px rgba(0, 0, 0, 0.8),
+      inset 0 2px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .dash__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dash__kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .dash__title {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    letter-spacing: -0.02em;
+  }
+
+  .dash__badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--clay-cream);
+    color: #8a6a10;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    rotate: 2deg;
+  }
+
+  html[data-theme="dark"] .dash__badge {
+    background: rgba(64, 52, 14, 0.7);
+    color: #ffe6a3;
+  }
+
+  .dash__top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+    margin-top: 20px;
+  }
+
+  .ring {
+    position: relative;
+    width: 122px;
+    height: 122px;
+    flex: none;
+  }
+
+  .ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .ring__track {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 12;
+  }
+
+  .ring__bar {
+    fill: none;
+    stroke: url(#zqr-ring-grad);
+    stroke: var(--brand);
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+    transition: stroke-dashoffset 0.6s var(--ease-out);
+  }
+
+  .ring__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  .ring__label b {
+    font-family: var(--font-display);
+    font-size: 25px;
+    letter-spacing: -0.03em;
+  }
+
+  .ring__label span {
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+
+  .streak__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  .streak__top b {
+    font-family: var(--font-display);
+    font-size: 17px;
+    color: var(--text-1);
+  }
+
+  .streak__days {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .streak__days span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    color: var(--text-3);
+  }
+
+  .streak__days i {
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    background: var(--line);
+    box-shadow: inset 0 2px 3px rgba(18, 50, 31, 0.1);
+    transition: background 0.3s, transform 0.3s var(--ease-spring);
+  }
+
+  .streak__days span.is-done i {
+    background: linear-gradient(180deg, #6ee7a0, #2cc86b);
+    box-shadow: inset 0 -2px 0 rgba(18, 50, 31, 0.18);
+  }
+
+  .streak__days span.is-today i {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .streak__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    margin-top: 12px;
+    padding-inline: 13px;
+    border: 2px solid #128a45;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #5cdc8c, #27bb64);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 4px 0 -1px #0d6b36;
+    transition: transform 0.2s var(--ease-spring);
+  }
+
+  .streak__btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .streak__btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .streak__btn.is-pop {
+    animation: btn-pop 0.4s var(--ease-spring);
+  }
+
+  @keyframes btn-pop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+  }
+
+  .dash__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .dash-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 10px;
+    border-radius: 14px;
+    transition: background 0.2s;
+  }
+
+  .dash-row:hover {
+    background: var(--nav-hover);
+  }
+
+  .dash-row__name {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .dash-row.is-done .dash-row__name {
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  .dash-row__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dash-row__track {
+    width: 84px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .dash-row__track i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #b6e84a, #3ed07a);
+    transition: width 0.5s var(--ease-out);
+  }
+
+  .dash-row__meta b {
+    width: 34px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-3);
+  }
+
+  .dash__foot {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+
+  .dash__foot svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ================= 学习路径 ================= */
+  .paths {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .path {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 26px 22px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 28px;
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    color: inherit;
+    overflow: hidden;
+    transition:
+      transform 0.35s var(--ease-spring),
+      box-shadow 0.35s var(--ease-out);
+  }
+
+  .path:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--clay-shadow-hover);
+  }
+
+  .path__no {
+    position: absolute;
+    right: 18px;
+    top: 6px;
+    font-family: var(--font-display);
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    color: color-mix(in srgb, var(--path-accent) 16%, transparent);
+  }
+
+  .path__blob {
+    position: absolute;
+    right: -56px;
+    bottom: -74px;
+    width: 190px;
+    height: 190px;
+    border-radius: 46% 54% 58% 42% / 48% 44% 56% 52%;
+    background: color-mix(in srgb, var(--path-accent) 15%, transparent);
+  }
+
+  .path__tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 2px solid color-mix(in srgb, var(--path-accent) 34%, transparent);
+    background: color-mix(in srgb, var(--path-accent) 12%, transparent);
+    color: color-mix(in srgb, var(--path-accent) 72%, var(--text-1));
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .path h3 {
+    position: relative;
+    margin-top: 4px;
+    font-size: 22px;
+    letter-spacing: -0.03em;
+  }
+
+  .path > p {
+    position: relative;
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .path__steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 6px;
+    padding-top: 14px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .path__steps li {
+    display: flex;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  .path__steps li span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-3);
+  }
+
+  .path__go {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .path__go span {
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .path:hover .path__go span {
+    transform: translateX(4px);
+  }
+
+  /* ================= 工具箱 ================= */
+  .features__note {
+    max-width: 340px;
+    color: var(--text-2);
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(150px, auto);
+    gap: 16px;
+  }
+
+  .bento__tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 26px;
+    background: var(--surface);
+    box-shadow: var(--clay-shadow);
+    overflow: hidden;
+    transition: transform 0.3s var(--ease-spring);
+  }
+
+  .bento__tile:hover {
+    transform: translateY(-4px) rotate(-0.5deg);
+  }
+
+  .bento__tile--wide {
+    grid-column: span 4;
+  }
+
+  .bento__tile--slim {
+    grid-column: span 2;
+  }
+
+  .bento__tile[data-tone="lime"] {
+    --tile-bg: rgba(182, 232, 74, 0.28);
+    --tile-ink: #3f6b0c;
+    background: linear-gradient(160deg, #f4ffd9, #ffffff 70%);
+  }
+
+  .bento__tile[data-tone="cream"] {
+    --tile-bg: rgba(255, 201, 60, 0.26);
+    --tile-ink: #8a5a00;
+    background: linear-gradient(160deg, #fff6dd, #ffffff 70%);
+  }
+
+  .bento__tile[data-tone="mint"] {
+    --tile-bg: rgba(62, 208, 122, 0.22);
+    --tile-ink: #0d7a44;
+    background: linear-gradient(160deg, #e9fbef, #ffffff 70%);
+  }
+
+  .bento__tile[data-tone="sky"] {
+    --tile-bg: rgba(85, 200, 232, 0.22);
+    --tile-ink: #12728a;
+    background: linear-gradient(160deg, #e8f8fd, #ffffff 70%);
+  }
+
+  .bento__tile[data-tone="sun"] {
+    --tile-bg: rgba(255, 154, 60, 0.22);
+    --tile-ink: #9a4a06;
+    background: linear-gradient(160deg, #fff0e0, #ffffff 70%);
+  }
+
+  .bento__tile[data-tone="coral"] {
+    --tile-bg: rgba(255, 122, 89, 0.2);
+    --tile-ink: #a13a22;
+    background: linear-gradient(160deg, #ffeee9, #ffffff 70%);
+  }
+
+  html[data-theme="dark"] .bento__tile[data-tone] {
+    background: var(--grad-card);
+  }
+
+  .bento__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    background: var(--tile-bg);
+    color: var(--tile-ink);
+    box-shadow: inset 0 -3px 0 rgba(18, 50, 31, 0.12);
+  }
+
+  .bento__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bento__tile h3 {
+    margin-top: 4px;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .bento__tile p {
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.72;
+  }
+
+  /* ================= CTA ================= */
+  .cta-section {
+    padding-bottom: 64px;
+  }
+
+  .cta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 74px 32px 66px;
+    border: 2px solid #128a45;
+    border-radius: 40px;
+    overflow: hidden;
+    text-align: center;
+    color: #f6ffef;
+    background:
+      radial-gradient(120% 130% at 50% -20%, rgba(214, 255, 120, 0.35), transparent 62%),
+      linear-gradient(170deg, #23a85e 0%, #16864a 58%, #0f6d3b 100%);
+    box-shadow:
+      0 22px 0 -10px rgba(13, 107, 54, 0.85),
+      0 40px 70px -34px rgba(18, 138, 69, 0.7);
+  }
+
+  .cta__leaf {
+    position: absolute;
+    border-radius: 50% 0 50% 50%;
+    background: rgba(214, 255, 120, 0.22);
+  }
+
+  .cta__leaf--a {
+    left: -40px;
+    top: -40px;
+    width: 190px;
+    height: 190px;
+    rotate: 18deg;
+  }
+
+  .cta__leaf--b {
+    right: -50px;
+    bottom: -60px;
+    width: 240px;
+    height: 240px;
+    rotate: -24deg;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .cta__sticker {
+    position: absolute;
+    right: 8%;
+    top: 26px;
+    padding: 8px 14px;
+    border: 2px solid rgba(18, 50, 31, 0.2);
+    border-radius: 14px;
+    background: var(--lime);
+    color: #23410c;
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    rotate: 4deg;
+    box-shadow: 0 4px 0 rgba(18, 50, 31, 0.2);
+  }
+
+  .cta h2 {
+    position: relative;
+    font-size: clamp(32px, 4.4vw, 54px);
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+  }
+
+  .cta .ink-underline::after {
+    background: rgba(214, 255, 120, 0.75);
+  }
+
+  .cta p {
+    position: relative;
+    max-width: 520px;
+    margin-top: 18px;
+    color: rgba(240, 255, 233, 0.82);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .cta__actions {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .cta .btn--primary {
+    background: linear-gradient(180deg, #ffe27a, #ffc93c);
+    border-color: #a97400;
+    color: #3d2a00;
+    box-shadow:
+      0 6px 0 -1px #8a5e00,
+      0 18px 32px -18px rgba(0, 0, 0, 0.45),
+      inset 0 2px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .cta .btn--ghost {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    box-shadow: 0 5px 0 -1px rgba(0, 0, 0, 0.25);
+  }
+
+  .cta .btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: #ffffff;
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width: 1080px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+    }
+
+    .hero__title {
+      font-size: clamp(40px, 5vw, 60px);
+    }
+
+    .lab__sticker--streak {
+      left: -8px;
+    }
+
+    .bento {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .bento__tile--wide,
+    .bento__tile--slim {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      padding-block: 34px 72px;
+    }
+
+    .hero__grid {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    .hero__copy {
+      max-width: 620px;
+    }
+
+    .lab {
+      max-width: 560px;
+      margin-inline: auto;
+    }
+
+    .modes,
+    .progress,
+    .paths {
+      grid-template-columns: 1fr;
+    }
+
+    .progress {
+      gap: 34px;
+    }
+
+    .catalog__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .paths {
+      gap: 16px;
+    }
+
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bento__tile--wide,
+    .bento__tile--slim {
+      grid-column: span 1;
+    }
+
+    .section-head {
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__title {
+      font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .hero__stats {
+      gap: 24px;
+    }
+
+    .hero__stats dd {
+      font-size: 24px;
+    }
+
+    .lab {
+      padding: 14px;
+    }
+
+    .lab__card {
+      padding: 18px;
+    }
+
+    .lab__sky {
+      height: 160px;
+    }
+
+    .lab__sticker {
+      font-size: 11.5px;
+      padding: 8px 11px;
+    }
+
+    .lab__sticker--streak {
+      left: -4px;
+      top: 120px;
+    }
+
+    .lab__sticker--note {
+      right: -2px;
+      bottom: 74px;
+    }
+
+    .catalog__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bento {
+      grid-template-columns: 1fr;
+    }
+
+    .dash__top {
+      grid-template-columns: 1fr;
+      justify-items: start;
+      gap: 16px;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+
+    .cta {
+      padding: 54px 20px 50px;
+      border-radius: 30px;
+    }
+
+    .cta__sticker {
+      right: 16px;
+      top: 16px;
+    }
+  }
+</style>

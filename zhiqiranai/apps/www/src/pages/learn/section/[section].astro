@@ -1,0 +1,188 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import KnowledgeBrowser from "../../../components/KnowledgeBrowser.astro";
+import {
+  getCurriculumStats,
+  getSectionCurriculum,
+  getSystemGroups,
+} from "../../../data/curriculum";
+import { sections } from "../../../data/sections";
+import { getCourses } from "../../../lib/courses";
+
+export async function getStaticPaths() {
+  return sections.map((section) => ({
+    params: { section: section.slug },
+    props: { section },
+  }));
+}
+
+const { section } = Astro.props;
+const all = await getCourses();
+const published = all.filter((course) => course.data.category === section.category).length;
+
+const curriculum = getSectionCurriculum(section.slug);
+const modules = getSystemGroups(section.slug);
+const stats = getCurriculumStats(section.slug);
+---
+
+<BaseLayout title={`${section.name} · 文档库 · 知其然`} description={section.description}>
+  <section class="section-hero" style={`--accent: ${section.accent}`}>
+    <div class="section-hero__glow" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="面包屑">
+        <a href="/learn">文档库</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{section.name}</span>
+      </nav>
+
+      <div class="section-hero__inner">
+        <div>
+          <h1 data-reveal>{section.title}</h1>
+          <p class="section-hero__lede" data-reveal style="--reveal-delay: 80ms">
+            {section.description}
+          </p>
+        </div>
+
+        <dl class="section-hero__stats" data-reveal style="--reveal-delay: 140ms">
+          <div>
+            <dt>年级册次</dt>
+            <dd>{String(stats.grades).padStart(2, "0")}</dd>
+          </div>
+          <div>
+            <dt>教材单元</dt>
+            <dd>{String(stats.units).padStart(2, "0")}</dd>
+          </div>
+          <div>
+            <dt>已上线</dt>
+            <dd>{String(published).padStart(2, "0")}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {curriculum ? (
+    <KnowledgeBrowser
+      section={section}
+      curriculum={curriculum}
+      modules={modules}
+    />
+  ) : null}
+
+  <div class="section-tail" aria-hidden="true"></div>
+</BaseLayout>
+
+<style>
+  .section-hero {
+    position: relative;
+    padding: 42px 0 44px;
+    overflow: hidden;
+  }
+
+  .section-hero__glow {
+    position: absolute;
+    top: -260px;
+    right: -140px;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, transparent), transparent 66%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  .crumbs {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12.5px;
+    color: var(--text-3);
+  }
+
+  .crumbs a {
+    transition: color 0.2s;
+  }
+
+  .crumbs a:hover {
+    color: var(--cyan);
+  }
+
+  .crumbs span[aria-current] {
+    color: var(--text-2);
+  }
+
+  .section-hero__inner {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 26px;
+  }
+
+  .section-hero h1 {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 52px);
+    line-height: 1.16;
+    letter-spacing: -0.045em;
+  }
+
+  .section-hero__lede {
+    max-width: 560px;
+    margin-top: 18px;
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .section-hero__stats {
+    display: flex;
+    gap: 46px;
+    margin: 0;
+    padding: 0 0 6px;
+  }
+
+  .section-hero__stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+
+  .section-hero__stats dt {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .section-hero__stats dd {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-tail {
+    height: 96px;
+  }
+
+  @media (max-width: 680px) {
+    .section-hero {
+      padding-top: 28px;
+    }
+
+    .section-hero__stats {
+      gap: 30px;
+    }
+
+    .section-hero__stats dd {
+      font-size: 24px;
+    }
+
+    .section-tail {
+      height: 64px;
+    }
+  }
+</style>

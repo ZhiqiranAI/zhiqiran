@@ -44,9 +44,10 @@ export const appTargets = {
     devPort: 3001,
     reserved: false,
     cleanPaths: [
-      ".output",
+      "dist",
+      ".astro",
       ".turbo",
-      "node_modules/.nitro",
+      "node_modules/.astro",
       "node_modules/.vite",
     ],
     allowedScripts: new Set(),

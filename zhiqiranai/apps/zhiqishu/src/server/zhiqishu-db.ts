@@ -1,4 +1,5 @@
-import { getSql, withTransaction, type SqlExecutor } from '@zhiqiran/db/client'
+import { getSql, withTransaction } from '@zhiqiran/db/client'
+import type { SqlExecutor } from '@zhiqiran/db/client'
 import {
   attachResourceFile,
   detachResourceFile,

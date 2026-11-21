@@ -1,0 +1,487 @@
+---
+/**
+ * 交互可视化：拖动三角形的三个顶点，观察三个内角如何此消彼长、和却恒为 180°。
+ */
+---
+
+<figure class="angle" data-angle-demo>
+  <div class="angle__head">
+    <span class="angle__tag">
+      <i aria-hidden="true"></i>
+      几何 · 内角和
+    </span>
+    <span class="angle__sum">
+      内角和
+      <b data-sum>180</b>
+      <em>°</em>
+    </span>
+  </div>
+
+  <div class="angle__stage">
+    <svg viewBox="0 0 520 340" role="img" aria-label="可拖动的三角形，三个内角和恒为 180 度">
+      <g class="angle__figure">
+        <polygon data-poly points="" />
+        <path data-wedge="0" />
+        <path data-wedge="1" />
+        <path data-wedge="2" />
+        <text data-label="0">60°</text>
+        <text data-label="1">60°</text>
+        <text data-label="2">60°</text>
+      </g>
+      <circle data-handle="0" r="11" />
+      <circle data-handle="1" r="11" />
+      <circle data-handle="2" r="11" />
+    </svg>
+    <span class="angle__hint">拖动顶点，试着把三角形压扁</span>
+  </div>
+
+  <div class="angle__readout">
+    <span class="angle__item" style="--c: var(--brand)">
+      ∠A <b data-a>60</b><em>°</em>
+    </span>
+    <span class="angle__item" style="--c: var(--coral)">
+      ∠B <b data-b>60</b><em>°</em>
+    </span>
+    <span class="angle__item" style="--c: var(--sky)">
+      ∠C <b data-c>60</b><em>°</em>
+    </span>
+  </div>
+
+  <div class="angle__actions">
+    <button type="button" data-preset="random">随机变形</button>
+    <button type="button" data-preset="right">直角三角形</button>
+    <button type="button" data-preset="obtuse">钝角三角形</button>
+  </div>
+
+  <figcaption>
+    无论怎么拖，三个角加起来始终是 180°。一个角变大，另外的角必须一起让出空间——这就是「和不变」。
+  </figcaption>
+</figure>
+
+<script>
+  type Pt = { x: number; y: number };
+
+  const clamp = (value: number, min: number, max: number) =>
+    Math.min(max, Math.max(min, value));
+
+  const deg = (rad: number) => (rad * 180) / Math.PI;
+
+  document.querySelectorAll<HTMLElement>("[data-angle-demo]").forEach((root) => {
+    const svg = root.querySelector<SVGSVGElement>("svg");
+    const poly = root.querySelector<SVGPolygonElement>("[data-poly]");
+    if (!svg || !poly) return;
+
+    const W = 520;
+    const H = 340;
+    const PAD = 44;
+    const ARC = 34;
+
+    const handles = [0, 1, 2].map((i) =>
+      root.querySelector<SVGCircleElement>(`circle[data-handle="${i}"]`),
+    );
+    const wedges = [0, 1, 2].map((i) => root.querySelector<SVGPathElement>(`[data-wedge="${i}"]`));
+    const labels = [0, 1, 2].map((i) => root.querySelector<SVGTextElement>(`[data-label="${i}"]`));
+    const readouts = [
+      root.querySelector<HTMLElement>("[data-a]"),
+      root.querySelector<HTMLElement>("[data-b]"),
+      root.querySelector<HTMLElement>("[data-c]"),
+    ];
+    const sumEl = root.querySelector<HTMLElement>("[data-sum]");
+
+    let points: Pt[] = [
+      { x: 118, y: 258 },
+      { x: 402, y: 258 },
+      { x: 260, y: 82 },
+    ];
+
+    const angleAt = (apex: Pt, q: Pt, r: Pt) => {
+      const u = { x: q.x - apex.x, y: q.y - apex.y };
+      const v = { x: r.x - apex.x, y: r.y - apex.y };
+      const dot = u.x * v.x + u.y * v.y;
+      const mag = Math.hypot(u.x, u.y) * Math.hypot(v.x, v.y);
+      if (!mag) return 0;
+      return deg(Math.acos(clamp(dot / mag, -1, 1)));
+    };
+
+    const render = () => {
+      const [A, B, C] = points;
+      poly.setAttribute("points", points.map((p) => `${p.x},${p.y}`).join(" "));
+
+      const angles = [angleAt(A, B, C), angleAt(B, C, A), angleAt(C, A, B)];
+      const colors = ["var(--brand)", "var(--coral)", "var(--sky)"];
+
+      points.forEach((apex, index) => {
+        const q = points[(index + 1) % 3];
+        const r = points[(index + 2) % 3];
+
+        const handle = handles[index];
+        handle?.setAttribute("cx", String(apex.x));
+        handle?.setAttribute("cy", String(apex.y));
+
+        const start = Math.atan2(q.y - apex.y, q.x - apex.x);
+        const end = Math.atan2(r.y - apex.y, r.x - apex.x);
+        let delta = end - start;
+        while (delta > Math.PI) delta -= Math.PI * 2;
+        while (delta < -Math.PI) delta += Math.PI * 2;
+
+        const sweep = delta > 0 ? 1 : 0;
+        const sx = apex.x + Math.cos(start) * ARC;
+        const sy = apex.y + Math.sin(start) * ARC;
+        const ex = apex.x + Math.cos(end) * ARC;
+        const ey = apex.y + Math.sin(end) * ARC;
+
+        const wedge = wedges[index];
+        if (wedge) {
+          wedge.setAttribute(
+            "d",
+            `M ${apex.x} ${apex.y} L ${sx} ${sy} A ${ARC} ${ARC} 0 0 ${sweep} ${ex} ${ey} Z`,
+          );
+          wedge.setAttribute("fill", colors[index]);
+          wedge.setAttribute("fill-opacity", "0.18");
+          wedge.setAttribute("stroke", colors[index]);
+          wedge.setAttribute("stroke-opacity", "0.45");
+          wedge.setAttribute("stroke-width", "1.6");
+        }
+
+        const label = labels[index];
+        if (label) {
+          const mid = start + delta / 2;
+          label.setAttribute("x", String(apex.x + Math.cos(mid) * (ARC + 26)));
+          label.setAttribute("y", String(apex.y + Math.sin(mid) * (ARC + 26) + 5));
+          label.setAttribute("fill", colors[index]);
+          label.textContent = `${angles[index].toFixed(0)}°`;
+        }
+
+        if (readouts[index]) readouts[index].textContent = angles[index].toFixed(0);
+      });
+
+      if (sumEl) {
+        sumEl.textContent = String(Math.round(angles.reduce((total, value) => total + value, 0)));
+        sumEl.classList.remove("is-pop");
+        void sumEl.offsetWidth;
+        sumEl.classList.add("is-pop");
+      }
+    };
+
+    let dragging = -1;
+
+    const toLocal = (event: PointerEvent): Pt => {
+      const rect = svg.getBoundingClientRect();
+      return {
+        x: clamp(((event.clientX - rect.left) / rect.width) * W, PAD, W - PAD),
+        y: clamp(((event.clientY - rect.top) / rect.height) * H, PAD, H - PAD),
+      };
+    };
+
+    const startDrag = (index: number) => (event: PointerEvent) => {
+      event.preventDefault();
+      dragging = index;
+      svg.setPointerCapture(event.pointerId);
+      handles[index]?.classList.add("is-dragging");
+    };
+
+    handles.forEach((handle, index) => {
+      handle?.addEventListener("pointerdown", startDrag(index));
+    });
+
+    svg.addEventListener("pointermove", (event) => {
+      if (dragging < 0) return;
+      const next = toLocal(event);
+      const others = points.filter((_, index) => index !== dragging);
+      if (others.some((point) => Math.hypot(point.x - next.x, point.y - next.y) < 64)) return;
+      points[dragging] = next;
+      render();
+    });
+
+    const endDrag = (event: PointerEvent) => {
+      if (dragging < 0) return;
+      handles[dragging]?.classList.remove("is-dragging");
+      if (svg.hasPointerCapture(event.pointerId)) svg.releasePointerCapture(event.pointerId);
+      dragging = -1;
+    };
+
+    svg.addEventListener("pointerup", endDrag);
+    svg.addEventListener("pointercancel", endDrag);
+
+    const randomize = () => {
+      for (let attempt = 0; attempt < 60; attempt++) {
+        const candidate: Pt[] = [0, 1, 2].map(() => ({
+          x: PAD + Math.random() * (W - PAD * 2),
+          y: PAD + Math.random() * (H - PAD * 2),
+        }));
+        const angles = [
+          angleAt(candidate[0], candidate[1], candidate[2]),
+          angleAt(candidate[1], candidate[2], candidate[0]),
+          angleAt(candidate[2], candidate[0], candidate[1]),
+        ];
+        const minSide = Math.min(
+          Math.hypot(candidate[0].x - candidate[1].x, candidate[0].y - candidate[1].y),
+          Math.hypot(candidate[1].x - candidate[2].x, candidate[1].y - candidate[2].y),
+          Math.hypot(candidate[2].x - candidate[0].x, candidate[2].y - candidate[0].y),
+        );
+        if (Math.min(...angles) > 20 && minSide > 110) {
+          points = candidate;
+          return;
+        }
+      }
+    };
+
+    const presets: Record<string, Pt[]> = {
+      right: [
+        { x: 96, y: 272 },
+        { x: 420, y: 272 },
+        { x: 96, y: 92 },
+      ],
+      obtuse: [
+        { x: 76, y: 284 },
+        { x: 444, y: 284 },
+        { x: 306, y: 206 },
+      ],
+    };
+
+    root.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const preset = button.dataset.preset ?? "";
+        if (preset === "random") randomize();
+        else if (presets[preset]) points = presets[preset].map((point) => ({ ...point }));
+        render();
+      });
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .angle {
+    margin: 40px 0;
+    padding: 18px;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+  }
+
+  .angle__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .angle__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .angle__tag i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 4px rgba(255, 201, 60, 0.22);
+  }
+
+  .angle__sum {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 6px 14px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 999px;
+    background: var(--bg-0);
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+
+  .angle__sum b {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    color: var(--brand);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .angle__sum b.is-pop {
+    animation: sum-pop 0.35s var(--ease-out);
+  }
+
+  .angle__sum em,
+  .angle__item em {
+    font-style: normal;
+    color: var(--text-3);
+  }
+
+  @keyframes sum-pop {
+    50% {
+      transform: scale(1.16);
+    }
+  }
+
+  .angle__stage {
+    position: relative;
+    aspect-ratio: 520 / 340;
+    border-radius: 18px;
+    border: 2px solid var(--clay-edge);
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(182, 232, 74, 0.16), transparent 60%),
+      var(--bg-0);
+    box-shadow: var(--clay-inset);
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .angle__stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.55;
+    mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 92%);
+  }
+
+  .angle__stage svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .angle__figure polygon {
+    fill: rgba(31, 174, 91, 0.1);
+    stroke: var(--brand);
+    stroke-width: 2.6;
+    stroke-linejoin: round;
+  }
+
+  .angle__figure text {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 600;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  circle[data-handle] {
+    fill: var(--bg-2);
+    stroke: var(--brand);
+    stroke-width: 2.4;
+    cursor: grab;
+    transition: fill 0.2s ease, stroke-width 0.2s ease;
+  }
+
+  circle[data-handle]:nth-of-type(2) {
+    stroke: var(--coral);
+  }
+
+  circle[data-handle]:nth-of-type(3) {
+    stroke: var(--sky);
+  }
+
+  circle[data-handle].is-dragging {
+    cursor: grabbing;
+    fill: var(--bg-1);
+    stroke-width: 3.2;
+  }
+
+  .angle__hint {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    border: 1px solid var(--clay-edge);
+    color: var(--text-3);
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  .angle__readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .angle__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--clay-edge);
+    background: color-mix(in srgb, var(--c) 10%, var(--bg-2));
+    color: var(--text-2);
+    font-size: 13px;
+  }
+
+  .angle__item b {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--text-1);
+  }
+
+  .angle__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .angle__actions button {
+    height: 34px;
+    padding-inline: 15px;
+    border: 1px solid var(--clay-edge);
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--text-2);
+    font-size: 12.5px;
+    transition: all 0.22s var(--ease-out);
+  }
+
+  .angle__actions button:hover {
+    color: var(--text-1);
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -12px rgba(18, 50, 31, 0.5);
+  }
+
+  .angle__actions button:focus-visible {
+    outline: 3px solid var(--brand-2);
+    outline-offset: 2px;
+  }
+
+  .angle figcaption {
+    margin-top: 14px;
+    padding-left: 12px;
+    border-left: 3px solid color-mix(in srgb, var(--brand) 40%, transparent);
+    color: var(--text-3);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 640px) {
+    .angle {
+      margin-inline: -6px;
+      padding: 12px;
+    }
+
+    .angle__head {
+      flex-wrap: wrap;
+    }
+
+    .angle__hint {
+      display: none;
+    }
+  }
+</style>

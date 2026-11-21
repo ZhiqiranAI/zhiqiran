@@ -1,0 +1,729 @@
+---
+import type { SectionCurriculum, SystemModuleGroup } from "../data/curriculum";
+import type { Section } from "../data/sections";
+
+interface Props {
+  section: Section;
+  curriculum: SectionCurriculum;
+  modules: SystemModuleGroup[];
+}
+
+const { section, curriculum, modules } = Astro.props;
+
+const base = `/learn/section/${section.slug}`;
+const stageOrder = ["小学", "初中", "高中"] as const;
+const stages = stageOrder.filter((stage) =>
+  curriculum.k12.some((grade) => grade.stage === stage),
+);
+const defaultStage = stages.includes("初中") ? "初中" : (stages[0] ?? "初中");
+---
+
+<section class="kb" data-kb data-mode="k12">
+  <div class="container">
+    <header class="kb__head">
+      <div class="k-switch" data-kb-switch role="tablist" aria-label="知识分类模式">
+        <span class="k-switch__thumb" aria-hidden="true"></span>
+        <button
+          class="k-switch__opt is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-mode-btn="k12"
+        >
+          <span class="k-switch__title">K12 分类</span>
+        </button>
+        <button
+          class="k-switch__opt"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          tabindex="-1"
+          data-mode-btn="system"
+        >
+          <span class="k-switch__title">学科体系</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="kb__panels">
+      <div class="kb-panel" data-kb-panel="k12" role="tabpanel" aria-label="K12 教材分类">
+        <div class="stage-tabs" role="group" aria-label="按学段筛选">
+          {stages.map((stage) => (
+            <button
+              class:list={["stage-tab", { "is-active": stage === defaultStage }]}
+              type="button"
+              data-stage-btn={stage}
+              aria-pressed={stage === defaultStage ? "true" : "false"}
+            >
+              {stage}
+            </button>
+          ))}
+        </div>
+
+        <div class="grade-grid">
+          {curriculum.k12.map((grade) => (
+            <details
+              class="grade"
+              id={`grade-${grade.id}`}
+              data-grade
+              data-stage={grade.stage}
+            >
+              <summary class="grade__head">
+                <span class="grade__name">{grade.name}</span>
+                <span class="grade__chev" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+
+              <div class="grade__units">
+                {grade.units.map((unit, unitIndex) => (
+                  <a class="unit" href={`${base}/k12/${grade.id}/${unit.id}`}>
+                    <span class="unit__no" aria-hidden="true">
+                      {String(unitIndex + 1).padStart(2, "0")}
+                    </span>
+                    <span class="unit__body">
+                      <b>{unit.name}</b>
+                    </span>
+                    <span class="unit__go" aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="kb-panel" data-kb-panel="system" role="tabpanel" aria-label="学科知识体系分类" hidden>
+        <div class="module-grid">
+          {modules.map((module, moduleIndex) => (
+            <details
+              class="module"
+              id={`module-${module.key}`}
+              data-module
+              style={`--mod-accent: ${module.accent}`}
+            >
+              <summary class="module__head">
+                <span class="module__no" aria-hidden="true">
+                  {String(moduleIndex + 1).padStart(2, "0")}
+                </span>
+                <h3>{module.name}</h3>
+                <span class="module__chev" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+
+              <div class="module__body">
+                <p class="module__summary">{module.summary}</p>
+
+                <div class="module__subs">
+                  {module.submodules.map((submodule) => (
+                    <a class="sub" href={`${base}/system/${module.key}/${submodule.id}`}>
+                      <span class="sub__body">
+                        <b>{submodule.name}</b>
+                      </span>
+                      <span class="sub__go" aria-hidden="true">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-kb]");
+
+  if (root) {
+    const modeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-mode-btn]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-kb-panel]"));
+    const stageButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-stage-btn]"));
+    const grades = Array.from(root.querySelectorAll<HTMLDetailsElement>("[data-grade]"));
+    const params = new URLSearchParams(window.location.search);
+
+    const readStored = (key: string) => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    };
+    const writeStored = (key: string, value: string) => {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        /* 忽略 */
+      }
+    };
+
+    const stageList = stageButtons.map((button) => button.dataset.stageBtn ?? "");
+    const requestedMode = params.get("mode");
+    let mode: "k12" | "system" =
+      requestedMode === "system" || requestedMode === "k12"
+        ? requestedMode
+        : readStored("zqr:knowledge-mode") === "system"
+          ? "system"
+          : "k12";
+    let stage = readStored("zqr:k12-stage") ?? "初中";
+    if (!stageList.includes(stage)) stage = stageList[0] ?? "初中";
+
+    const syncUrl = () => {
+      const next = new URL(window.location.href);
+      next.searchParams.set("mode", mode);
+      window.history.replaceState(null, "", `${next.pathname}${next.search}${next.hash}`);
+    };
+
+    const applyMode = (next: "k12" | "system", persist = true) => {
+      mode = next;
+      root.dataset.mode = mode;
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.kbPanel !== mode;
+      });
+      modeButtons.forEach((button) => {
+        const active = button.dataset.modeBtn === mode;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+      });
+      if (persist) {
+        writeStored("zqr:knowledge-mode", mode);
+        syncUrl();
+      }
+    };
+
+    const applyStage = (next: string, persist = true) => {
+      if (!stageList.includes(next)) return;
+      stage = next;
+      stageButtons.forEach((button) => {
+        const active = button.dataset.stageBtn === stage;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      grades.forEach((grade) => {
+        grade.hidden = grade.dataset.stage !== stage;
+      });
+      if (persist) writeStored("zqr:k12-stage", stage);
+    };
+
+    modeButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        applyMode(button.dataset.modeBtn === "system" ? "system" : "k12");
+      });
+      button.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const next = (index + (event.key === "ArrowRight" ? 1 : modeButtons.length - 1)) % modeButtons.length;
+        modeButtons[next]?.focus();
+        modeButtons[next]?.click();
+      });
+    });
+
+    stageButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        applyStage(button.dataset.stageBtn ?? stage);
+        const gradeGrid = root.querySelector<HTMLElement>(".grade-grid");
+        if (stage.length > 0 && gradeGrid) {
+          const top = gradeGrid.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      });
+    });
+
+    applyMode(mode, false);
+    applyStage(stage, false);
+
+    /* 从关卡页返回时：自动定位到对应年级或模块 */
+    const hash = window.location.hash;
+    if (hash.startsWith("#grade-")) {
+      const target = document.getElementById(hash.slice(1));
+      if (target instanceof HTMLDetailsElement) {
+        const targetStage = target.dataset.stage ?? stage;
+        applyMode("k12", false);
+        applyStage(targetStage, false);
+        target.open = true;
+        window.requestAnimationFrame(() => {
+          const top = target.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top, behavior: "smooth" });
+        });
+      }
+    } else if (hash.startsWith("#module-")) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        applyMode("system", false);
+        if (target instanceof HTMLDetailsElement) target.open = true;
+        window.requestAnimationFrame(() => {
+          const top = target.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top, behavior: "smooth" });
+        });
+      }
+    }
+  }
+</script>
+
+<style>
+  .kb {
+    padding: 18px 0 26px;
+  }
+
+  .kb__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  /* ---------- 分类模式切换 ---------- */
+  .k-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(360px, 100%);
+    padding: 5px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--brand) 7%, var(--surface));
+    box-shadow: var(--clay-inset);
+  }
+
+  .k-switch__thumb {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    height: calc(100% - 10px);
+    border: 2px solid var(--clay-edge);
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 120% at 30% 10%, rgba(255, 255, 255, 0.95), transparent 68%),
+      linear-gradient(160deg, color-mix(in srgb, var(--brand) 26%, #fff), color-mix(in srgb, var(--lime) 42%, #fff));
+    box-shadow:
+      0 4px 0 -1px color-mix(in srgb, var(--brand) 22%, transparent),
+      0 12px 22px -16px rgba(18, 50, 31, 0.6);
+    transition: transform 0.42s var(--ease-spring);
+  }
+
+  .kb[data-mode="system"] .k-switch__thumb {
+    transform: translateX(100%);
+  }
+
+  html[data-theme="dark"] .k-switch__thumb {
+    background:
+      radial-gradient(120% 120% at 30% 10%, rgba(255, 255, 255, 0.16), transparent 68%),
+      linear-gradient(160deg, color-mix(in srgb, var(--brand) 44%, #0b2116), color-mix(in srgb, var(--brand) 24%, #0b2116));
+  }
+
+  .k-switch__opt {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    color: var(--text-3);
+    text-align: center;
+    transition: color 0.25s ease;
+  }
+
+  .k-switch__opt:hover {
+    color: var(--text-2);
+  }
+
+  .k-switch__opt.is-active {
+    color: var(--text-1);
+  }
+
+  .k-switch__title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .k-switch__sub {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+  }
+
+  .k-switch__opt:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 50%, transparent);
+    outline-offset: 2px;
+  }
+
+  .kb-panel[hidden] {
+    display: none;
+  }
+
+  .stage-tabs {
+    display: inline-flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+
+  .stage-tab {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 18px;
+    border-radius: 999px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.25s var(--ease-out);
+  }
+
+  .stage-tab:hover {
+    color: var(--text-1);
+  }
+
+  .stage-tab.is-active {
+    background: linear-gradient(180deg, #2cc86b, #17a052);
+    color: #fff;
+    box-shadow: 0 8px 18px -12px rgba(62, 208, 122, 0.95);
+  }
+
+  /* ---------- K12：年级折叠卡 ---------- */
+  .grade-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .grade {
+    border: 2px solid var(--clay-edge);
+    border-radius: 22px;
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    overflow: hidden;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.3s var(--ease-out);
+  }
+
+  .grade[open] {
+    border-color: color-mix(in srgb, var(--brand) 26%, var(--clay-edge));
+    box-shadow: var(--clay-shadow-hover);
+  }
+
+  .grade[hidden] {
+    display: none;
+  }
+
+  .grade__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 10px;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .grade__head::-webkit-details-marker {
+    display: none;
+  }
+
+  .grade__head:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--brand) 50%, transparent);
+    outline-offset: -3px;
+  }
+
+  .grade__name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .grade__chev {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    color: color-mix(in srgb, var(--brand) 70%, var(--text-2));
+    transition: transform 0.32s var(--ease-spring);
+  }
+
+  .grade__chev svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .grade[open] .grade__chev {
+    transform: rotate(180deg);
+  }
+
+  .grade__units {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 12px 14px;
+  }
+
+  .unit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    transition:
+      background 0.22s ease,
+      border-color 0.22s ease,
+      transform 0.22s var(--ease-out);
+  }
+
+  .unit:hover {
+    border-color: color-mix(in srgb, var(--brand) 26%, transparent);
+    background: color-mix(in srgb, var(--brand) 6%, var(--surface));
+    transform: translateX(2px);
+  }
+
+  .unit__no {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 800;
+    color: color-mix(in srgb, var(--brand) 62%, var(--text-3));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .unit__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .unit__body b {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .unit__body small {
+    color: var(--text-3);
+    font-size: 10.5px;
+  }
+
+  .unit__go {
+    flex: none;
+    color: var(--text-3);
+    font-size: 13px;
+    transition: transform 0.22s var(--ease-spring), color 0.22s ease;
+  }
+
+  .unit:hover .unit__go {
+    transform: translateX(3px);
+    color: var(--brand);
+  }
+
+  /* ---------- 学科体系：模块卡 ---------- */
+  .module-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .module {
+    position: relative;
+    display: block;
+    border: 2px solid var(--clay-edge);
+    border-radius: var(--r-lg);
+    background: var(--grad-card);
+    box-shadow: var(--clay-shadow);
+    overflow: hidden;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.3s var(--ease-out);
+  }
+
+  .module[open] {
+    border-color: color-mix(in srgb, var(--mod-accent) 28%, var(--clay-edge));
+    box-shadow: var(--clay-shadow-hover);
+  }
+
+  .module__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    cursor: pointer;
+    list-style: none;
+    background: color-mix(in srgb, var(--mod-accent) 7%, transparent);
+  }
+
+  .module__head::-webkit-details-marker {
+    display: none;
+  }
+
+  .module__head:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--mod-accent) 45%, transparent);
+    outline-offset: -3px;
+  }
+
+  .module__no {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--mod-accent);
+    letter-spacing: 0.08em;
+  }
+
+  .module__head h3 {
+    margin: 0;
+    font-size: clamp(19px, 1.8vw, 23px);
+    letter-spacing: -0.03em;
+  }
+
+  .module__chev {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--mod-accent) 14%, transparent);
+    color: color-mix(in srgb, var(--mod-accent) 78%, var(--text-2));
+    transition: transform 0.32s var(--ease-spring);
+  }
+
+  .module__chev svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .module[open] .module__chev {
+    transform: rotate(180deg);
+  }
+
+  .module__body {
+    border-top: 2px dashed var(--line);
+  }
+
+  .module__summary {
+    margin: 0;
+    padding: 14px 22px 2px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  .module__subs {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 6px 22px 12px;
+  }
+
+  .sub {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 8px;
+    border-radius: 10px;
+    transition: background 0.22s ease, transform 0.22s var(--ease-out);
+  }
+
+  .sub + .sub {
+    border-top: 1px dashed var(--line);
+  }
+
+  .sub:hover {
+    background: color-mix(in srgb, var(--mod-accent) 8%, var(--surface));
+    transform: translateX(2px);
+  }
+
+  .sub__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .sub__body b {
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  .sub__go {
+    flex: none;
+    color: var(--text-3);
+    font-size: 13px;
+    transition: transform 0.22s var(--ease-spring), color 0.22s ease;
+  }
+
+  .sub:hover .sub__go {
+    transform: translateX(3px);
+    color: var(--mod-accent);
+  }
+
+  @media (max-width: 900px) {
+    .grade-grid,
+    .module-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .k-switch {
+      width: 100%;
+    }
+
+    .kb__head {
+      gap: 18px;
+    }
+
+    .kb__lede {
+      font-size: 12.5px;
+    }
+
+    .stage-tabs {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .stage-tab {
+      flex: 1;
+      justify-content: center;
+      padding-inline: 8px;
+    }
+
+    .grade__head {
+      padding: 14px 15px;
+    }
+
+    .grade__units {
+      padding: 0 9px 11px;
+    }
+
+    .module__head {
+      padding: 18px;
+    }
+
+    .module__subs {
+      padding: 10px;
+    }
+  }
+</style>

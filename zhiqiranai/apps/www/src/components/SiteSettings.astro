@@ -1,0 +1,875 @@
+---
+import { getCourses } from "../lib/courses";
+
+/* 偏好设置面板：主题、正文字号、动效、个性化学习路径 */
+
+const courses = (await getCourses()).sort(
+  (a, b) => (a.data.order ?? 0) - (b.data.order ?? 0),
+);
+---
+
+<div class="settings" id="site-settings" hidden>
+  <div class="settings__scrim" data-settings-close></div>
+
+  <aside
+    class="settings__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="settings-title"
+  >
+    <header class="settings__head">
+      <div>
+        <span class="settings__eyebrow">Preferences</span>
+        <h2 id="settings-title">设置</h2>
+      </div>
+      <button class="icon-btn" type="button" data-settings-close aria-label="关闭设置">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="settings__section">
+      <h3>外观</h3>
+      <div class="seg" role="group" aria-label="主题">
+        <button type="button" data-theme-option="auto">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="12.5" rx="2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M9 20h6M12 17v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          跟随系统
+        </button>
+        <button type="button" data-theme-option="light">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          亮色
+        </button>
+        <button type="button" data-theme-option="dark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+          暗色
+        </button>
+      </div>
+    </section>
+
+    <section class="settings__section">
+      <h3>正文字号</h3>
+      <div class="seg seg--compact" role="group" aria-label="正文字号">
+        <button type="button" data-font-option="sm">小</button>
+        <button type="button" data-font-option="md">标准</button>
+        <button type="button" data-font-option="lg">大</button>
+      </div>
+      <p class="settings__hint">仅影响课程正文的排版大小。</p>
+    </section>
+
+    <section class="settings__section">
+      <div class="settings__row">
+        <div>
+          <h3>界面动效</h3>
+          <p class="settings__hint">关闭后减少过渡与入场动画。</p>
+        </div>
+        <button
+          class="switch"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-label="界面动效"
+          data-motion-toggle
+        >
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <section class="settings__section">
+      <div class="settings__row">
+        <div>
+          <h3>学习路径</h3>
+          <p class="settings__hint">拖拽课程调整顺序，自动保存在本机。</p>
+        </div>
+        <span class="settings__saved" data-path-status>默认顺序</span>
+      </div>
+
+      <ol class="path-edit" data-path-list>
+        {courses.map((course, courseIndex) => (
+          <li class="path-edit__item" draggable="true" data-path-item data-slug={course.id}>
+            <span class="path-edit__grip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <circle cx="5" cy="4" r="1.3" fill="currentColor" />
+                <circle cx="11" cy="4" r="1.3" fill="currentColor" />
+                <circle cx="5" cy="8" r="1.3" fill="currentColor" />
+                <circle cx="11" cy="8" r="1.3" fill="currentColor" />
+                <circle cx="5" cy="12" r="1.3" fill="currentColor" />
+                <circle cx="11" cy="12" r="1.3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="path-edit__no" data-path-no>{String(courseIndex + 1).padStart(2, "0")}</span>
+            <span class="path-edit__body">
+              <b>{course.data.title}</b>
+              <small>{course.data.category} · {course.data.chapters} 节</small>
+            </span>
+            <span class="path-edit__moves">
+              <button type="button" data-path-move="-1" aria-label={`上移《${course.data.title}》`}>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 10l4-4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" data-path-move="1" aria-label={`下移《${course.data.title}》`}>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="path-edit__foot">
+        <button class="settings__reset" type="button" data-path-reset>恢复默认顺序</button>
+        <a class="path-edit__link" href="/paths">查看路径 →</a>
+      </div>
+    </section>
+
+    <footer class="settings__foot">
+      <button class="settings__reset" type="button" data-settings-reset>恢复默认</button>
+      <span>知其然 · v0.1</span>
+    </footer>
+  </aside>
+</div>
+
+<style>
+  .settings {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+  }
+
+  .settings[hidden] {
+    display: none;
+  }
+
+  .settings__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 16, 0.5);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .settings.is-open .settings__scrim {
+    opacity: 1;
+  }
+
+  .settings__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(380px, 100%);
+    height: 100%;
+    padding: 26px 26px 22px;
+    border-left: 2px solid var(--clay-edge);
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(182, 232, 74, 0.24), transparent 62%),
+      linear-gradient(180deg, #fcfef4, #f6fbe9);
+    box-shadow: -30px 0 80px -40px rgba(18, 50, 31, 0.45);
+    backdrop-filter: blur(24px) saturate(150%);
+    overflow-y: auto;
+    transform: translateX(24px);
+    opacity: 0;
+    transition:
+      transform 0.42s var(--ease-out),
+      opacity 0.3s ease;
+  }
+
+  .settings.is-open .settings__panel {
+    transform: none;
+    opacity: 1;
+  }
+
+  html[data-theme="dark"] .settings__panel {
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(74, 222, 128, 0.16), transparent 62%),
+      linear-gradient(180deg, #0c2015, #08170f);
+    box-shadow: -30px 0 80px -40px rgba(0, 0, 0, 0.8);
+  }
+
+  .settings__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .settings__eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .settings__head h2 {
+    margin-top: 6px;
+    font-size: 24px;
+    letter-spacing: -0.03em;
+  }
+
+  .settings__section {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .settings__section h3 {
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--text-1);
+  }
+
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 14px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+
+  .seg button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    color: var(--text-3);
+    font-size: 12px;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .seg button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .seg button:hover {
+    color: var(--text-1);
+  }
+
+  .seg button.is-active {
+    background: rgba(62, 208, 122, 0.16);
+    color: var(--text-1);
+    box-shadow: inset 0 0 0 1px rgba(31, 174, 91, 0.36);
+  }
+
+  .seg--compact button {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+
+  .settings__hint {
+    margin-top: 10px;
+    color: var(--text-3);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .settings__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .settings__saved {
+    flex: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand) 12%, transparent);
+    color: color-mix(in srgb, var(--brand) 78%, var(--text-1));
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .settings__saved.is-custom {
+    background: color-mix(in srgb, var(--lime) 34%, transparent);
+    color: color-mix(in srgb, var(--brand) 70%, var(--text-1));
+  }
+
+  /* ---------- 个性化学习路径 ---------- */
+  .path-edit {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .path-edit__item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 10px 10px 9px;
+    border: 2px solid var(--clay-edge);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: 0 3px 0 -1px rgba(24, 96, 52, 0.1);
+    cursor: grab;
+    transition:
+      border-color 0.25s ease,
+      background 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .path-edit__item:hover {
+    border-color: color-mix(in srgb, var(--brand) 34%, transparent);
+    background: color-mix(in srgb, var(--brand) 5%, var(--surface));
+  }
+
+  .path-edit__item.is-dragging {
+    opacity: 0.45;
+    cursor: grabbing;
+  }
+
+  .path-edit__grip {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    color: var(--text-3);
+  }
+
+  .path-edit__grip svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .path-edit__no {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.04em;
+  }
+
+  .path-edit__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .path-edit__body b {
+    overflow: hidden;
+    color: var(--text-1);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .path-edit__body small {
+    color: var(--text-3);
+    font-size: 10.5px;
+  }
+
+  .path-edit__moves {
+    display: flex;
+    flex: none;
+    gap: 4px;
+  }
+
+  .path-edit__moves button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-2);
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .path-edit__moves button:hover {
+    border-color: var(--brand);
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
+    color: var(--brand);
+  }
+
+  .path-edit__moves svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .path-edit__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .path-edit__link {
+    color: var(--text-2);
+    font-size: 11.5px;
+  }
+
+  .path-edit__link:hover {
+    color: var(--brand);
+  }
+
+  .switch {
+    flex: none;
+    width: 46px;
+    height: 26px;
+    padding: 3px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .switch i {
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--text-3);
+    transition:
+      transform 0.3s var(--ease-spring),
+      background 0.3s ease;
+  }
+
+  .switch[aria-checked="true"] {
+    border-color: rgba(31, 174, 91, 0.5);
+    background: rgba(31, 174, 91, 0.28);
+  }
+
+  .switch[aria-checked="true"] i {
+    background: #f6ffe9;
+    transform: translateX(20px);
+  }
+
+  .settings__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--text-3);
+    font-size: 11.5px;
+  }
+
+  .settings__reset {
+    height: 36px;
+    padding-inline: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--text-2);
+    font-size: 12.5px;
+    transition: all 0.25s ease;
+  }
+
+  .settings__reset:hover {
+    border-color: var(--line-strong);
+    color: var(--text-1);
+  }
+
+  @media (max-width: 520px) {
+    .settings__panel {
+      width: 100%;
+      padding: 22px 20px 18px;
+    }
+  }
+</style>
+
+<script>
+  import { clearPathOrder, readPathOrder, savePathOrder } from "../lib/pathOrder";
+
+  const root = document.documentElement;
+  const panel = document.getElementById("site-settings");
+  const themeKey = "zqr:theme";
+  const fontKey = "zqr:font";
+  const motionKey = "zqr:motion";
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  const systemReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const read = (key: string) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+
+  const save = (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      /* 忽略隐私模式下的存储异常 */
+    }
+  };
+
+  const state = {
+    theme: read(themeKey) ?? "auto",
+    font: read(fontKey) ?? "md",
+    motion: read(motionKey) ?? (systemReduce.matches ? "off" : "on"),
+  };
+
+  const themeButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-option]"),
+  );
+  const fontButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-font-option]"),
+  );
+  const motionButton = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+
+  function resolvedTheme() {
+    return state.theme === "dark" || (state.theme === "auto" && systemDark.matches)
+      ? "dark"
+      : "light";
+  }
+
+  function paint() {
+    root.dataset.theme = resolvedTheme();
+    root.dataset.font = state.font;
+    if (state.motion === "off") {
+      root.dataset.motion = "off";
+    } else {
+      delete root.dataset.motion;
+    }
+
+    themeButtons.forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.themeOption === state.theme);
+      button.setAttribute("aria-pressed", String(button.dataset.themeOption === state.theme));
+    });
+    fontButtons.forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.fontOption === state.font);
+      button.setAttribute("aria-pressed", String(button.dataset.fontOption === state.font));
+    });
+
+    if (motionButton) {
+      const enabled = state.motion !== "off";
+      motionButton.setAttribute("aria-checked", String(enabled));
+    }
+
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.content = resolvedTheme() === "light" ? "#f4f8ff" : "#04070f";
+  }
+
+  /* 主题切换：GreatUI CircularThemeProvider 的圆形扩散过渡 */
+  type ViewTransitionDocument = Document & {
+    startViewTransition?: (callback: () => void) => {
+      ready?: Promise<void>;
+      finished?: Promise<void>;
+    };
+  };
+  let themeAnimating = false;
+
+  function withThemeTransition(apply: () => void, origin?: HTMLElement | null) {
+    const doc = document as ViewTransitionDocument;
+    if (
+      themeAnimating ||
+      !doc.startViewTransition ||
+      systemReduce.matches ||
+      state.motion === "off"
+    ) {
+      apply();
+      return;
+    }
+
+    themeAnimating = true;
+    const duration = 520;
+    const rect = origin?.getBoundingClientRect();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    const styleId = "zqr-circular-theme";
+    let styleEl = document.getElementById(styleId) as HTMLStyleElement | null;
+    if (!styleEl) {
+      styleEl = document.createElement("style");
+      styleEl.id = styleId;
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = `
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+        display: block;
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+      ::view-transition-image-pair(root) { isolation: auto; }
+      ::view-transition-old(root) { z-index: 1; }
+      ::view-transition-new(root) {
+        z-index: 9999;
+        animation: zqr-circular-wipe ${duration}ms cubic-bezier(0.4, 0, 0.2, 1) both !important;
+      }
+      @keyframes zqr-circular-wipe {
+        from {
+          clip-path: circle(0px at ${x}px ${y}px);
+          -webkit-clip-path: circle(0px at ${x}px ${y}px);
+        }
+        to {
+          clip-path: circle(${endRadius}px at ${x}px ${y}px);
+          -webkit-clip-path: circle(${endRadius}px at ${x}px ${y}px);
+        }
+      }
+    `;
+
+    const cleanup = () => {
+      styleEl?.remove();
+      themeAnimating = false;
+    };
+
+    try {
+      const transition = doc.startViewTransition(() => {
+        apply();
+      });
+      if (transition.finished) {
+        transition.finished.then(cleanup).catch(cleanup);
+      } else {
+        window.setTimeout(cleanup, duration + 80);
+      }
+    } catch {
+      cleanup();
+      apply();
+    }
+  }
+
+  function setTheme(theme: string, origin?: HTMLElement | null) {
+    const next =
+      theme === "auto"
+        ? systemDark.matches
+          ? "dark"
+          : "light"
+        : theme;
+    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+
+    if (next === current) {
+      state.theme = theme;
+      save(themeKey, theme);
+      paint();
+      return;
+    }
+
+    withThemeTransition(() => {
+      state.theme = theme;
+      save(themeKey, theme);
+      paint();
+    }, origin);
+  }
+
+  themeButtons.forEach((button) => {
+    button.addEventListener("click", () =>
+      setTheme(button.dataset.themeOption ?? "auto", button),
+    );
+  });
+
+  fontButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      state.font = button.dataset.fontOption ?? "md";
+      save(fontKey, state.font);
+      paint();
+    });
+  });
+
+  motionButton?.addEventListener("click", () => {
+    state.motion = state.motion === "off" ? "on" : "off";
+    save(motionKey, state.motion);
+    paint();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setTheme(resolvedTheme() === "dark" ? "light" : "dark", button);
+    });
+  });
+
+  /* 打开 / 关闭面板 */
+  let lastFocus: HTMLElement | null = null;
+
+  function openPanel() {
+    if (!panel) return;
+    lastFocus = document.activeElement as HTMLElement | null;
+    panel.hidden = false;
+    requestAnimationFrame(() => panel.classList.add("is-open"));
+    document.body.style.overflow = "hidden";
+    panel.querySelector<HTMLButtonElement>("[data-settings-close]")?.focus();
+  }
+
+  function closePanel() {
+    if (!panel) return;
+    panel.classList.remove("is-open");
+    document.body.style.overflow = "";
+    window.setTimeout(() => {
+      panel.hidden = true;
+    }, 320);
+    lastFocus?.focus();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-settings-open]").forEach((button) => {
+    button.addEventListener("click", openPanel);
+  });
+
+  panel?.querySelectorAll<HTMLElement>("[data-settings-close]").forEach((el) => {
+    el.addEventListener("click", closePanel);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel && !panel.hidden) closePanel();
+  });
+
+  document.querySelector<HTMLButtonElement>("[data-settings-reset]")?.addEventListener("click", () => {
+    state.theme = "auto";
+    state.font = "md";
+    state.motion = systemReduce.matches ? "off" : "on";
+    try {
+      localStorage.removeItem(themeKey);
+      localStorage.removeItem(fontKey);
+      localStorage.removeItem(motionKey);
+    } catch {
+      /* 忽略 */
+    }
+    paint();
+  });
+
+  systemDark.addEventListener("change", () => {
+    if (state.theme === "auto") paint();
+  });
+
+  paint();
+
+  /* ---------- 学习路径：拖拽排序 + 本机保存 ---------- */
+  const pathList = document.querySelector<HTMLElement>("[data-path-list]");
+  const pathStatus = document.querySelector<HTMLElement>("[data-path-status]");
+  const pathReset = document.querySelector<HTMLButtonElement>("[data-path-reset]");
+
+  if (pathList) {
+    const items = () => Array.from(pathList.querySelectorAll<HTMLElement>("[data-path-item]"));
+    const defaultOrder = items().map((item) => item.dataset.slug ?? "");
+
+    const renumber = () => {
+      items().forEach((item, index) => {
+        const no = item.querySelector<HTMLElement>("[data-path-no]");
+        if (no) no.textContent = String(index + 1).padStart(2, "0");
+      });
+    };
+
+    const setStatus = (custom: boolean) => {
+      if (!pathStatus) return;
+      pathStatus.textContent = custom ? "已保存 · 本机" : "默认顺序";
+      pathStatus.classList.toggle("is-custom", custom);
+    };
+
+    const persist = () => {
+      savePathOrder(items().map((item) => item.dataset.slug ?? ""));
+      setStatus(true);
+    };
+
+    const moveTo = (id: string) => {
+      const item = pathList.querySelector<HTMLElement>(`[data-path-item][data-slug="${id}"]`);
+      if (item) pathList.append(item);
+    };
+
+    const savedOrder = readPathOrder();
+    if (savedOrder.length) {
+      const rank = new Map(savedOrder.map((id, index) => [id, index]));
+      items()
+        .sort(
+          (a, b) =>
+            (rank.get(a.dataset.slug ?? "") ?? 999) - (rank.get(b.dataset.slug ?? "") ?? 999),
+        )
+        .forEach((item) => pathList.append(item));
+    }
+    setStatus(savedOrder.length > 0);
+
+    let dragging: HTMLElement | null = null;
+
+    pathList.addEventListener("dragstart", (event) => {
+      const item = (event.target as HTMLElement).closest<HTMLElement>("[data-path-item]");
+      if (!item) return;
+      dragging = item;
+      item.classList.add("is-dragging");
+      event.dataTransfer?.setData("text/plain", item.dataset.slug ?? "");
+      if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+    });
+
+    pathList.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      if (!dragging) return;
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+
+      const after = items().find((item) => {
+        if (item === dragging) return false;
+        const rect = item.getBoundingClientRect();
+        return event.clientY < rect.top + rect.height / 2;
+      });
+
+      if (after) pathList.insertBefore(dragging, after);
+      else pathList.append(dragging);
+    });
+
+    pathList.addEventListener("drop", (event) => event.preventDefault());
+
+    pathList.addEventListener("dragend", () => {
+      if (!dragging) return;
+      dragging.classList.remove("is-dragging");
+      dragging = null;
+      renumber();
+      persist();
+    });
+
+    pathList.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-path-move]");
+      if (!button) return;
+      const item = button.closest<HTMLElement>("[data-path-item]");
+      if (!item) return;
+
+      const direction = Number(button.dataset.pathMove);
+      const sibling = direction < 0 ? item.previousElementSibling : item.nextElementSibling;
+      if (!sibling) return;
+
+      if (direction < 0) pathList.insertBefore(item, sibling);
+      else pathList.insertBefore(sibling, item);
+
+      renumber();
+      persist();
+      button.focus({ preventScroll: true });
+    });
+
+    pathReset?.addEventListener("click", () => {
+      defaultOrder.forEach(moveTo);
+      clearPathOrder();
+      renumber();
+      setStatus(false);
+    });
+  }
+</script>
