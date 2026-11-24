@@ -137,6 +137,7 @@ export function validateReport(
   }
   if (
     expectedFiles.some((f) => !report.testResults.some((r) => r.name === f)) ||
+    new Set(requiredNames).size !== requiredNames.length ||
     requiredNames.some((n) => names.filter((name) => name === n).length !== 1) ||
     (!allowExtra && names.some((n) => !requiredNames.includes(n))) ||
     new Set(caseNames).size !== caseNames.length ||

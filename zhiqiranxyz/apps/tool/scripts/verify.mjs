@@ -285,16 +285,22 @@ try {
     "--outputFile=" + path.join(out, "vitest.json"),
   ]);
   const qualityFile = "acceptance/document-qa-cases.v1.json";
-  const qualityBytes = isQaPackage ? readFileSync(qualityFile) : null;
-  const quality = qualityBytes ? JSON.parse(qualityBytes) : null;
-  const qualityNames = quality?.cases.map((c) => "F0403-CASE " + c.id + " " + c.name) ?? [];
-  if (quality && (quality.version !== "document-qa-quality-v1" ||
-      quality.cases.length !== 20 ||
-      quality.cases.some((c,i) => c.id !== "QA-" + String(i+1).padStart(2,"0")) ||
-      JSON.stringify(["answered","insufficient","conflict","denied"].map((status) =>
-        quality.cases.filter((c) => c.expected === status).length)) !== "[10,4,3,3]"))
+  const qualityBytes = readFileSync(qualityFile);
+  const quality = JSON.parse(qualityBytes);
+  if (
+    quality.version !== "document-qa-quality-v1" ||
+    quality.cases.length !== 20 ||
+    quality.cases.some((c, i) => c.id !== "QA-" + String(i + 1).padStart(2, "0")) ||
+    JSON.stringify(
+      ["answered", "insufficient", "conflict", "denied"].map((status) =>
+        quality.cases.filter((c) => c.expected === status).length,
+      ),
+    ) !== "[10,4,3,3]"
+  )
     throw Error("INVALID_QA_QUALITY_INVENTORY");
-  const tests = JSON.parse(readFileSync(path.join(out, "vitest.json"))),
+  const qualityNames = quality.cases.map((c) => "F0403-CASE " + c.id + " " + c.name);
+  const testReportBytes = readFileSync(path.join(out, "vitest.json")),
+    tests = JSON.parse(testReportBytes),
     obligations = {
       ...JSON.parse(readFileSync("acceptance/f09-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f10-tests.json")),
@@ -302,13 +308,13 @@ try {
       ...JSON.parse(readFileSync("acceptance/f0401-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f0402-tests.json")),
       ...JSON.parse(readFileSync("acceptance/f0403-tests.json")),
+      ...JSON.parse(readFileSync("acceptance/f0801-tool-tests.json")),
     };
-  if (quality) obligations["L2-F04-03"].push(...qualityNames);
+  obligations["L2-F04-03"].push(...qualityNames);
   const toolTasks = isEvidence ? ["L2-F04-02"] : selectedSubtasks(selection.task);
-  const requiredNames = toolTasks.flatMap(
-    (t) => obligations[t] ?? [],
-  );
-  validateReport(tests, suiteFiles, requiredNames, true);
+  if (toolTasks.some((task) => !obligations[task]?.length))
+    throw Error("MISSING_SELECTED_TASK_ASSERTIONS");
+  validateReport(tests, suiteFiles, Object.values(obligations).flat());
   receipt.assertions = toolTasks.map((task) => ({
     task,
     result: isEvidence ? "PASS_REGRESSION" : "PASS_CURRENT_CONTROLLED",
@@ -374,7 +380,7 @@ try {
     writeFileSync(path.join(out, "source-inputs.json"), JSON.stringify(initial, null, 2) + "\n");
     receipt.result = "PASS_F_CONTROLLED";
     receipt.packageComplete = isQaPackage || isEvidencePackage;
-    if (quality) {
+    if (isQaPackage) {
       const cases = quality.cases.map((c,i) => ({
         id:c.id, expected:c.expected, assertion:qualityNames[i], result:"PASS_FIXTURE",
       }));
@@ -594,7 +600,6 @@ try {
       }
     }
     run("deployment", ["scripts/run.mjs", "check:deployment"]);
-    validateReport(tests, suiteFiles, Object.values(obligations).flat());
     if (digest() !== receipt.sourceDigest)
       throw Error("SOURCE_CHANGED_DURING_RUN");
     receipt.coreBuild = JSON.parse(
@@ -851,8 +856,16 @@ try {
   );
   if (digest() !== receipt.sourceDigest)
     throw Error("SOURCE_CHANGED_DURING_RUN");
-  const allNames = Object.values(obligations).flat();
-  validateReport(tests, suiteFiles, allNames);
+  receipt.testInventory = {
+    executed: receipt.testCount,
+    registered: Object.values(obligations).flat().length,
+    byTask: Object.entries(obligations).map(([task, names]) => ({
+      task,
+      count: names.length,
+      scope: toolTasks.includes(task) ? "selected" : "regression",
+    })),
+  };
+  receipt.toolReportSha256 = hash(testReportBytes);
   const www = JSON.parse(readFileSync("../www/.artifacts/f0301/vitest.json"));
   validateReport(
     www,

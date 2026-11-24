@@ -120,6 +120,9 @@ it("F0903-RUNNER-COLLECTION empty, skipped, failed, omitted, duplicate and wrong
   ).toThrow();
   expect(() => policy.validateReport(report(), [one], ["case A"])).toThrow();
   expect(() =>
+    policy.validateReport(report(), [one], ["case A", "case B", "case B"]),
+  ).toThrow("OMITTED_DUPLICATE_OR_UNREGISTERED_ASSERTIONS");
+  expect(() =>
     policy.validateReport(report(), [one], ["case A"], true),
   ).not.toThrow();
 });
