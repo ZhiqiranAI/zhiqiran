@@ -48,6 +48,10 @@ const commands = {
     "tests/online-course-reader.test.ts",
   ],
   "test:online-reader:browser": [null, "scripts/online-course-browser.mjs"],
+  "test:online-stages": [
+    "vitest/package.json", "vitest.mjs", "run", "--config", "vitest.config.ts",
+    "tests/online-stage-policy.test.ts", "tests/course-release.test.ts", "tests/online-course-reader.test.ts",
+  ],
   "test:course-release": [
     "vitest/package.json", "vitest.mjs", "run", "--config", "vitest.config.ts",
     "tests/course-release.test.ts",

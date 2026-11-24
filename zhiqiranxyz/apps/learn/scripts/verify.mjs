@@ -18,6 +18,8 @@ import {
 import { firstBatchInputs, firstBatchPredecessors, firstBatchRepair, freezeFirstBatch } from "./first-batch-freeze.mjs";
 import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
 import { validateProduction } from "./production-policy.mjs";
+import { groups } from "./online-stage-groups.mjs";
+import { authorization } from "./online-stage-evidence.mjs";
 import { readRealAdmission } from "./real-admission.mjs";
 import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
 import { verifyI01Development } from "./i01-development.mjs";
@@ -87,7 +89,7 @@ try {
   const development = options["--development"] === true;
   if (development && (stage !== "I" || task !== "L2-I01"))
     throw new Error("I01_DEVELOPMENT_TASK_REQUIRED");
-  requireMode(development ? "F" : stage, process.env);
+  requireMode(development ? "F" : stage, process.env, task);
   const sha = execFileSync("git", ["rev-parse", "HEAD"], {
     encoding: "utf8",
   }).trim();
@@ -101,9 +103,11 @@ try {
     process.exit(0);
   }
   const i01 = stage === "I" && isL2I01(task);
-  let realAdmission, i01Inputs;
+  let realAdmission, i01Inputs, admissionDigest;
   if (stage !== "F") {
+    if (groups[task] && options["--admission"]) admissionDigest = digest(readFileSync(options["--admission"]));
     realAdmission = readRealAdmission(stage, task, options["--admission"], prebuild, { sha, dirty });
+    if (groups[task]) authorization(realAdmission.receipt, realAdmission.root, prebuild ? Date.now() : undefined);
     if (i01) i01Inputs = loadI01Inputs(realAdmission.receipt, realAdmission.root, prebuild);
   } else if (options["--admission"] || prebuild || options["--phase"]) {
     throw new Error("F_DISALLOWS_REAL_ADMISSION");
@@ -541,7 +545,7 @@ try {
       process.exit(0);
     }
     if (i01) validateI01Runtime(i01Inputs.target, process.env);
-    else validateProduction(process.env);
+    else if (!groups[task]) validateProduction(process.env);
   }
   output = path.join(
     app,
@@ -1384,7 +1388,7 @@ try {
         task,
         options["--admission"],
         path.join(output, "vitest.json"),
-      ]);
+      ], admissionDigest ? { LEARN_STAGE_ADMISSION_DIGEST: admissionDigest } : {});
       receipt.testCount = validateTestReport(
         JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8")),
         suite.files,
@@ -1394,10 +1398,21 @@ try {
         const { environmentDigest, configDigest, imageDigest } = realAdmission.receipt;
         Object.assign(receipt, { environmentDigest, configDigest, imageDigest, delivery: i01Inputs.delivery });
       }
+      if (groups[task]) {
+        const { environmentDigest, configDigest, imageDigest, stageAuthorization, stageEvidence } = realAdmission.receipt;
+        Object.assign(receipt, { environmentDigest, configDigest, imageDigest, admissionDigest, stageAuthorization, stageEvidence });
+      }
       receipt.result = "PASS_" + stage;
     }
     if (task === "L1-F08") receipt.candidateFile = "l1-candidate.json";
     save();
+    if (task === "L2-P01") {
+      const { environmentDigest, configDigest, imageDigest } = receipt;
+      writeFileSync(path.join(output, "predecessor.json"), JSON.stringify({
+        id: task, sha, result: "DONE", environmentDigest, configDigest, imageDigest,
+        receiptDigest: digest(readFileSync(path.join(output, "receipt.json"))),
+      }, null, 2) + "\n");
+    }
     const candidate = task === "L1-F08" ? freeze(output) : undefined;
     console.log(
       JSON.stringify({

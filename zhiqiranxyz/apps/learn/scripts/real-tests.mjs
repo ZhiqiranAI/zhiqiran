@@ -1,3 +1,4 @@
+import { groups } from "./online-stage-groups.mjs";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -9,14 +10,14 @@ import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
 
 const [stage, task, admission, output, ...extra] = process.argv.slice(2);
 if (!["I", "P"].includes(stage)) throw new Error("REAL_SUITE_STAGE_REQUIRED");
-requireMode(stage, process.env);
+requireMode(stage, process.env, task);
 if (!task || !admission || !output || extra.length) throw new Error("INVALID_REAL_SUITE");
 const suite = selectSuite(stage, task);
 const { receipt, root } = readRealAdmission(stage, task, admission);
 if (stage === "I" && isL2I01(task)) {
   const { target } = loadI01Inputs(receipt, root);
   validateI01Runtime(target, process.env);
-} else validateProduction(process.env);
+} else if (!groups[task]) validateProduction(process.env);
 const require = createRequire(import.meta.url);
 const result = spawnSync(process.execPath, [
   path.join(path.dirname(require.resolve("vitest/package.json")), "vitest.mjs"),

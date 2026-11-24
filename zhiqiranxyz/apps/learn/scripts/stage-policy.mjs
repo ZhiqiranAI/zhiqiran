@@ -1,3 +1,4 @@
+import { groups } from "./online-stage-groups.mjs";
 import { createHash } from "node:crypto";
 import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
 export const foundationFiles = [
@@ -59,6 +60,10 @@ const i01Suites = [
   "L2-I01-" + step,
   { files: ["tests/integration/" + file + ".test.ts"], assertions, timeoutMs: 300000 },
 ]);
+const stageEvidenceSuite = (directory, groups) => ({
+  files: groups.map(group => `tests/${directory}/${group}.test.ts`),
+  assertions: groups.map(group => "L2-TARGET-" + group.toUpperCase()),
+});
 const adpCourseWorkflow = {
   files: ["tests/adp-fde-workflow.test.ts", "tests/adp-fde-course.test.ts",
     "tests/adp-fde-sample.test.ts", "tests/study.test.ts", "tests/first-batch.test.ts"],
@@ -1067,13 +1072,16 @@ export const suites = {
   },
   I: Object.fromEntries([
     ...i01Suites,
+    ...["L2-I02", "L2-I02-01", "L2-I02-02", "L2-I02-03"].map(task =>
+      [task, stageEvidenceSuite("integration", groups[task])]),
     ["L2-I01", {
       files: i01Suites.flatMap(([, suite]) => suite.files),
       assertions: i01Suites.flatMap(([, suite]) => suite.assertions),
       timeoutMs: 420000,
     }],
   ]),
-  P: {},
+  P: Object.fromEntries(["L2-P01", "L2-P02"].map(task =>
+    [task, stageEvidenceSuite("performance", groups[task])])),
   RELEASE: {},
 };
 // Package receipt includes every registered F03 assertion, not just 03's checks.
@@ -1190,7 +1198,9 @@ suites.F["L1-F08"] = {
   publicConsumer: true,
   timeoutMs: 600000,
 };
-export function requireMode(stage, env) {
+export function requireMode(stage, env, task) {
+  if (groups[task] && (env.LEARN_FIXTURE_DIRECTORY || env.LEARN_TEST_CHECKOUT || env.NODE_OPTIONS))
+    throw Error("REAL_STAGE_REFUSES_FIXTURE_OR_OVERRIDES");
   if (stage === "F") {
     if (env.NODE_ENV === "production")
       throw new Error("F_REQUIRES_NONPRODUCTION_LAUNCHER");
@@ -1371,6 +1381,9 @@ export function validateTestReport(report, files, assertions = []) {
   }
   const titles = (report.testResults ?? []).flatMap((file) =>
     (file.assertionResults ?? []).map((test) => test.title?.split(" ", 1)[0]));
+  if (assertions.some(id => id.startsWith("L2-TARGET-")) &&
+      (report.testResults.length !== files.length || titles.length !== assertions.length ||
+       report.numTotalTests !== titles.length)) throw Error("UNEXPECTED_STAGE_OBSERVATIONS");
   for (const assertion of assertions) {
     if (titles.filter((title) => title === assertion).length !== 1)
       throw new Error("MISSING_OR_DUPLICATE_STAGE_ASSERTION:" + assertion);
