@@ -53,6 +53,7 @@ const commands = {
     "tests/course-orders.test.ts",
   ],
   "test:course-orders:browser": [null, "scripts/course-orders-browser.mjs"],
+  "test:course-payments:browser": [null, "scripts/course-orders-browser.mjs", "confirm-payment"],
   build: ["vite/package.json", "bin/vite.js", "build"],
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
@@ -118,6 +119,7 @@ if (
     "test:adp-media",
     "test:online-reader:browser",
     "test:course-orders:browser",
+    "test:course-payments:browser",
   ].includes(name)
 ) {
   env.NODE_OPTIONS += ` --import=${fileURLToPath(new URL("./fixture-bootstrap.mjs", import.meta.url))}`;

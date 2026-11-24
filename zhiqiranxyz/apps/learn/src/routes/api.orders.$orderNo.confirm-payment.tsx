@@ -1,0 +1,9 @@
+import { createFileRoute } from "@tanstack/react-router";
+export const Route = createFileRoute("/api/orders/$orderNo/confirm-payment")({
+  server: {
+    handlers: {
+      POST: async ({ request }: { request: Request }) =>
+        (await import("../server/runtime.server")).runtime.api(request),
+    },
+  },
+});

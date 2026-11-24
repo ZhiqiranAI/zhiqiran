@@ -32,7 +32,7 @@ export type CourseOrder = {
   currency: "CNY";
   channel: "alipay_mock";
   environment: "test";
-  status: "pending_payment";
+  status: "pending_payment" | "paid";
   returnPath: string;
   protectedLessons: ProtectedLesson[];
   createdAt: string;
@@ -40,6 +40,11 @@ export type CourseOrder = {
 
 export const orderNumberSegment = "[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}";
 export const orderNumberPattern = new RegExp(`^${orderNumberSegment}$`);
+export const confirmPaymentPattern = new RegExp(
+  `^/api/orders/(${orderNumberSegment})/confirm-payment$`,
+);
+export const confirmPaymentPath = (orderNo: string) =>
+  "/api/orders/" + encodeURIComponent(orderNo) + "/confirm-payment";
 export const checkoutPathPattern = new RegExp(
   `^/courses/${courseIdSegment}/buy$`,
 );

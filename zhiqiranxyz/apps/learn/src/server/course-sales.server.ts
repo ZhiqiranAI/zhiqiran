@@ -3,6 +3,10 @@ import { orderNumberPattern } from "../course-sales";
 import { onlineCourseIdPattern } from "../online-course";
 import { AuthError, type Principal } from "./auth.server";
 import {
+  checkedPaymentReceipt,
+  type CoursePaymentChannel,
+} from "./course-payment-channel.server";
+import {
   DataError,
   type LearnDatabase,
   type Surface,
@@ -19,6 +23,21 @@ function fields(input: unknown, allowed: string[]) {
   return input as Record<string, unknown>;
 }
 
+async function retryOrderWrite<T>(write: () => Promise<T>, conflict = false) {
+  try {
+    return await write();
+  } catch (error) {
+    // Retry only a definitely rolled-back write. The order/receipt keys stay stable.
+    if (
+      !(error instanceof DataError) ||
+      (!["40001", "40P01"].includes(error.sqlState ?? "") &&
+        !(conflict && error.sqlState === "23505"))
+    )
+      throw error;
+    return write();
+  }
+}
+
 export function createCourseSales(database: () => Promise<LearnDatabase>) {
   async function call<T>(
     principal: Principal,
@@ -32,6 +51,29 @@ export function createCourseSales(database: () => Promise<LearnDatabase>) {
       async (db) =>
         (await db.query<{ data: T }>(query, parameters)).rows[0].data,
     );
+  }
+  async function mine(
+    principal: Principal,
+    orderNo: string,
+  ): Promise<CourseOrder>;
+  async function mine(
+    principal: Principal,
+    orderNo?: undefined,
+  ): Promise<CourseOrder[]>;
+  async function mine(
+    principal: Principal,
+    orderNo?: string,
+  ): Promise<CourseOrder | CourseOrder[]> {
+    if (orderNo !== undefined && !orderNumberPattern.test(orderNo))
+      throw new AuthError("ORDER_NOT_FOUND", 404);
+    const data = await call<CourseOrder | CourseOrder[] | null>(
+      principal,
+      "learner",
+      "SELECT public.learn_my_course_orders($1::uuid) data",
+      [orderNo ?? null],
+    );
+    if (!data) throw new AuthError("ORDER_NOT_FOUND", 404);
+    return data;
   }
 
   return {
@@ -64,29 +106,37 @@ export function createCourseSales(database: () => Promise<LearnDatabase>) {
           "SELECT public.learn_create_course_order($1,$2,$3) data",
           [courseId, lessonId ?? null, quote],
         );
-      try {
-        return await submit();
-      } catch (error) {
-        // An explicitly rolled-back transaction can be retried with the same quote.
-        if (
-          !(error instanceof DataError) ||
-          !["40001", "40P01"].includes(error.sqlState ?? "")
-        )
-          throw error;
-        return submit();
-      }
+      return retryOrderWrite(submit);
     },
-    async mine(principal: Principal, orderNo?: string) {
-      if (orderNo !== undefined && !orderNumberPattern.test(orderNo))
+    mine,
+    async confirm(
+      principal: Principal,
+      orderNo: string,
+      channel: CoursePaymentChannel,
+    ) {
+      const order = await mine(principal, orderNo);
+      if (
+        order.channel !== channel.channel ||
+        order.environment !== channel.environment
+      )
         throw new AuthError("ORDER_NOT_FOUND", 404);
-      const data = await call<CourseOrder | CourseOrder[] | null>(
-        principal,
-        "learner",
-        "SELECT public.learn_my_course_orders($1::uuid) data",
-        [orderNo ?? null],
+      if (order.status === "paid") return order;
+      const raw = await retryOrderWrite(() => channel.confirm(order));
+      const receipt = checkedPaymentReceipt(raw, order, channel);
+      if (!receipt) throw new AuthError("PAYMENT_MISMATCH", 409);
+      if (receipt.status === "pending") return mine(principal, orderNo);
+      const paid = await retryOrderWrite(
+        () =>
+          call<CourseOrder | null>(
+            principal,
+            "learner",
+            "SELECT public.learn_settle_test_course_order($1::uuid,$2::jsonb) data",
+            [orderNo, JSON.stringify(receipt)],
+          ),
+        true,
       );
-      if (!data) throw new AuthError("ORDER_NOT_FOUND", 404);
-      return data;
+      if (!paid) throw new AuthError("ORDER_NOT_FOUND", 404);
+      return paid;
     },
     sale(principal: Principal, courseId: string) {
       return call<SaleSettings>(

@@ -46,6 +46,10 @@ DO $$BEGIN
     public.learn_create_course_order(text,text,text),public.learn_my_course_orders(uuid),
     public.learn_manage_course_sale(text,integer,integer,boolean) TO learn_web_runtime;
  END IF;
+ IF to_regprocedure('public.learn_simulate_alipay_payment(uuid)') IS NOT NULL THEN
+  GRANT EXECUTE ON FUNCTION public.learn_simulate_alipay_payment(uuid),
+    public.learn_settle_test_course_order(uuid,jsonb) TO learn_web_runtime;
+ END IF;
 END $$;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_mock_sweep(),public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint),public.learn_review_escalate(),public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid) TO learn_worker_runtime;

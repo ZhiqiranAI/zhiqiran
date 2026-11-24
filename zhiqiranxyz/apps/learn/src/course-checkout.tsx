@@ -59,7 +59,7 @@ export function CourseCheckout({
   return (
     <main>
       <h1>开通{checkout.title}</h1>
-      <p>本地测试购课</p>
+      <p>本地测试购课。测试权益无固定到期日。</p>
       {checkout.state === "off_sale" ? (
         <p role="status">该课程当前未上架销售。</p>
       ) : (

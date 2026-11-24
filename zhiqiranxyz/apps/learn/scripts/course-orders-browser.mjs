@@ -16,6 +16,7 @@ const origin = "http://127.0.0.1:3020";
 const course = "/courses/prompt-basics";
 const lesson = course + "/lessons/prompt-basics.model-demo";
 const orderBuyer = "fixture-other";
+const confirmPayment = process.argv[2] === "confirm-payment";
 await mkdir(".artifacts", { recursive: true });
 const directory = await mkdtemp(path.resolve(".artifacts/course-orders-"));
 const dbDirectory = path.join(directory, "db");
@@ -199,11 +200,78 @@ try {
     order,
   );
 
-  const handoff = path.join(directory, "handoff.json");
+  let finalOrder = order;
+  let settlement;
+  if (confirmPayment) {
+    const button = recovery.getByRole("button", { name: "确认模拟支付" });
+    await button.click();
+    await expect(recovery).toHaveURL(origin + lesson);
+    const video = recovery.locator("video");
+    await expect(video).toBeVisible();
+    await video.evaluate(async (element) => {
+      element.muted = true;
+      await element.play();
+    });
+    await expect
+      .poll(() => video.evaluate((element) => element.currentTime))
+      .toBeGreaterThan(0.1);
+    await recovery.goto(receipt);
+    await expect(recovery.getByRole("status")).toHaveText("已支付");
+    await expect(button).toHaveCount(0);
+    finalOrder = (await (await restarted.request.get(api)).json()).data;
+    const {
+      data: { csrfToken },
+    } = await (await restarted.request.get("/api/auth/session")).json();
+    const repeated = await restarted.request.post(api + "/confirm-payment", {
+      headers: { Origin: origin, "X-CSRF-Token": csrfToken },
+      data: {},
+    });
+    assert.equal(repeated.status(), 200);
+    assert.deepEqual((await repeated.json()).data, finalOrder);
+    await recovery.goto(
+      "/courses/prompt-basics-paid/lessons/prompt-basics-paid.model-demo",
+    );
+    await expect(
+      recovery.getByRole("heading", { name: "本课节需开通课程" }),
+    ).toBeVisible();
+    await stop();
+    const { PGlite } = await import("@electric-sql/pglite");
+    const evidenceDb = new PGlite(dbDirectory);
+    try {
+      const { rows } = await evidenceDb.query(
+        `SELECT p.transaction_no AS "transactionNo", p.enrollment_id AS "enrollmentId",
+          p.paid_at::text AS "paidAt", r.status AS "channelStatus"
+          FROM learn_course_payments p JOIN learn_alipay_mock_results r USING(order_no,transaction_no)
+          WHERE p.order_no=$1`,
+        [orderNo],
+      );
+      assert.equal(rows.length, 1);
+      assert.match(rows[0].transactionNo, /^sim_/);
+      assert.equal(rows[0].channelStatus, "succeeded");
+      settlement = rows[0];
+    } finally {
+      await evidenceDb.close();
+    }
+    console.log(
+      "PASS mock payment, original lesson playback, repeated confirmation and course isolation",
+    );
+  }
+
+  const handoff = path.join(
+    directory,
+    confirmPayment ? "payment-handoff.json" : "handoff.json",
+  );
   await writeFile(
     handoff,
     JSON.stringify(
-      { dbDirectory, accountId: orderBuyer, receipt, api, order },
+      {
+        dbDirectory,
+        accountId: orderBuyer,
+        receipt,
+        api,
+        order: finalOrder,
+        settlement,
+      },
       null,
       2,
     ) + "\n",
@@ -211,7 +279,7 @@ try {
   console.log(
     "PASS outline and lesson checkout, owner refresh and restart, blocked purchase and sale management",
   );
-  console.log("Pending order handoff: " + handoff);
+  console.log("Order handoff: " + handoff);
 } catch (error) {
   console.error(logs);
   throw error;

@@ -25,8 +25,8 @@ LEARN_TEST_CHECKOUT=1 LEARN_FIXTURE_DIRECTORY='<dbDirectory>' \
 
 在本地登录页选择“另一合成账号”（`fixture-other`），从本人订单进入待支付收银台。该合成数据使用课程 `prompt-basics`、权益键 `prompt-basics.online`、价格 1,990 分 CNY，回跳 `/courses/prompt-basics/lessons/prompt-basics.model-demo`。购课演示库仍有第 3 节的练习关联，第 2 节不设演示前置，便于下阶段到账后直接验证播放。
 
-F16-02 可在同一数据库使用已保存的 `order_no` 和订单金额快照接续模拟支付。当前迁移只允许保存 `pending_payment`，后续状态和到账开通事务由 F16-02 引入。生产配置拒绝测试标志，数据库也独立约束测试 RPC 只能在本地 fixture 使用。
+051 的初始状态为 `pending_payment`。F16-02 在同一数据库使用已保存的 `order_no` 和订单金额快照接续模拟支付，见[模拟付款与课程开通](./test-course-payments.md)。生产配置拒绝测试标志，数据库也独立约束测试 RPC 只能在本地 fixture 使用。
 
 2026-11-24 本地 F 专项及相关回归通过，共 7 个测试文件、62 项。Chromium 验证了从大纲和锁定节登录购课、订单刷新与重启回读、其他账号隔离，以及编辑者调价和上下架。SQL 051 在本地应用，并通过 Web 运行角色验证了订单边界。
 
-正式商户、模拟到账与自动开通、对账与退款、目标数据库联调、I、P 和正式发布均为 `NOT_RUN`。
+F16-01 回执中的正式商户、模拟到账与自动开通、对账与退款、目标数据库联调、I、P 和正式发布均为 `NOT_RUN`。F16-02 的验证结果另见模拟付款说明。

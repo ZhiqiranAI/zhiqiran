@@ -23,7 +23,8 @@ import {
   onlineCourseStatus,
 } from "../online-course";
 import { createCourseSales } from "./course-sales.server";
-import { checkoutApiPattern, ordersPath, saleApiPattern } from "../course-sales";
+import { createAlipayMockApi } from "./alipay-mock.server";
+import { checkoutApiPattern, confirmPaymentPattern, ordersPath, saleApiPattern } from "../course-sales";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
 import { withServerTiming } from "./measurements.server";
@@ -98,6 +99,7 @@ export function createRuntime(
   const onlineReader = createOnlineCourseReader(database, objects);
   const courseSales = createCourseSales(database);
   const testCheckout = config.mode === "fixture" && config.testCheckout === true;
+  const alipayMock = testCheckout ? createAlipayMockApi(database) : undefined;
   const prerequisites = createPrerequisites(database);
   const practiceSessions = createPracticeSessions(database);
   const questionBank = createQuestionBank(database);
@@ -389,7 +391,8 @@ export function createRuntime(
     };
   }
   async function myOrders(request: Request, orderNo?: string) {
-    return courseSales.mine(await orderPrincipal(request), orderNo);
+    const principal = await orderPrincipal(request);
+    return orderNo === undefined ? courseSales.mine(principal) : courseSales.mine(principal, orderNo);
   }
   async function orderInput(
     request: Request,
@@ -421,6 +424,15 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      const confirmation = confirmPaymentPattern.exec(path);
+      if (confirmation && request.method === "POST" && alipayMock) {
+        const principal = await orderPrincipal(request);
+        const input = await orderInput(request, principal.sessionId);
+        if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length)
+          throw new AuthError("INVALID_ORDER_INPUT", 400);
+        const order = await courseSales.confirm(principal, confirmation[1], alipayMock(principal));
+        return json(order, order.status === "paid" ? 200 : 202);
+      }
       const checkout = checkoutApiPattern.exec(path);
       if (checkout && request.method === "GET")
         return json(await checkoutPage(

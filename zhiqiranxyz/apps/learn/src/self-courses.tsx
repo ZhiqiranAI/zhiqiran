@@ -249,10 +249,9 @@ export function SelfCourses({ initial }: { initial: Data }) {
                 {new Date(e.validFrom).toLocaleString("zh-CN", {
                   hour12: false,
                 })}{" "}
-                · 到期{" "}
-                {new Date(e.validUntil).toLocaleString("zh-CN", {
-                  hour12: false,
-                })}
+                · {e.validUntil === "infinity"
+                  ? "无固定到期日"
+                  : "到期 " + new Date(e.validUntil).toLocaleString("zh-CN", { hour12: false })}
               </p>
               {data.manage ? (
                 <button

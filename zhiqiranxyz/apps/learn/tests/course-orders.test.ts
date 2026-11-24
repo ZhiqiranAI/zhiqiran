@@ -7,6 +7,10 @@ import {
 import { createFixtureAuthority, readConfig } from "../src/server/auth.server";
 import { createRuntime } from "../src/server/runtime.server";
 import {
+  checkedPaymentReceipt,
+  type CoursePaymentChannel,
+} from "../src/server/course-payment-channel.server";
+import {
   createDatabase,
   type SqlConnection,
 } from "../src/server/platform/database.server";
@@ -34,6 +38,7 @@ beforeAll(async () => {
     "049-online-retirement-fence.sql",
     "050-online-course-reader.sql",
     "051-course-test-orders.sql",
+    "052-course-test-payments.sql",
   ])
     await store.pg.exec(
       await readFile(
@@ -75,7 +80,10 @@ afterAll(async () => {
   await store?.pg.close();
 });
 beforeEach(async () => {
-  await store.pg.exec(`DELETE FROM learn_course_orders;
+  await store.pg.exec(`DELETE FROM learn_course_payments;
+    DELETE FROM learn_alipay_mock_results;
+    DELETE FROM learn_course_orders;
+    DELETE FROM learn_enrollments WHERE user_id='fixture-other' AND offering_id='prompt-basics.online';
     UPDATE learn_course_sales SET amount_minor=1990,listed=true,revision=1 WHERE subject_id='prompt-basics'`);
 });
 
@@ -310,4 +318,244 @@ it("keeps the checkout disabled without the local flag and rejects it at the rea
     "SELECT has_table_privilege('learn_web_runtime','public.learn_course_orders','SELECT') AS direct",
   );
   expect(role.rows).toEqual([{ direct: false }]);
+});
+
+async function placeOrder(lesson?: string) {
+  const { data } = await response(checkout, buyer);
+  const placed = await post(buyer, data.csrfToken, {
+    quote: data.checkout.quote,
+    lessonId: lesson,
+  });
+  expect(placed.status).toBe(201);
+  return placed.data.order;
+}
+const payment = (id: string) => orders + "/" + id + "/confirm-payment";
+async function confirm(orderNo: string, cookie = buyer) {
+  return post(cookie, await csrf(cookie), {}, payment(orderNo));
+}
+async function assertNoGrant(orderNo: string) {
+  expect((await response(orders + "/" + orderNo, buyer)).data.status).toBe(
+    "pending_payment",
+  );
+  expect((await response("/api" + lesson, buyer)).data.state).toBe(
+    "purchase_required",
+  );
+  expect(
+    (await store.pg.query("SELECT order_no FROM learn_course_payments")).rows,
+  ).toEqual([]);
+  expect(
+    (
+      await store.pg.query(
+        "SELECT id FROM learn_enrollments WHERE user_id='fixture-other'",
+      )
+    ).rows,
+  ).toEqual([]);
+}
+
+it("accepts one durable simulated receipt, opens only the buyer's course and replays an already paid order", async () => {
+  const order = await placeOrder(lessonId);
+  expect((await confirm(order.orderNo, entitled)).status).toBe(404);
+  expect(
+    (await call(payment(order.orderNo), "", { method: "POST" })).status,
+  ).toBe(401);
+  expect(
+    (
+      await post(
+        buyer,
+        await csrf(buyer),
+        { status: "paid" },
+        payment(order.orderNo),
+      )
+    ).status,
+  ).toBe(400);
+  expect(
+    (await call("/internal/test-payments/alipay", buyer, { method: "POST" }))
+      .status,
+  ).toBe(404);
+  await assertNoGrant(order.orderNo);
+  const results = await Promise.all([
+    confirm(order.orderNo),
+    confirm(order.orderNo),
+  ]);
+  expect(results.map((r) => r.status)).toEqual([200, 200]);
+  expect(results[0].data).toEqual({ ...order, status: "paid" });
+  expect(results[1].data).toEqual(results[0].data);
+  expect((await confirm(order.orderNo)).data).toEqual(results[0].data);
+  expect((await response(orders + "/" + order.orderNo, buyer)).data).toEqual(
+    results[0].data,
+  );
+  expect((await response(orders + "/" + order.orderNo, entitled)).status).toBe(
+    404,
+  );
+  const rows = (
+    await store.pg
+      .query(`SELECT p.order_no,p.transaction_no,p.amount_minor,p.currency,p.environment,p.merchant_id,
+    r.status AS channel_status,e.user_id,e.offering_id,e.active
+    FROM learn_course_payments p JOIN learn_alipay_mock_results r USING(order_no,transaction_no)
+    JOIN learn_enrollments e ON e.id=p.enrollment_id`)
+  ).rows;
+  expect(rows).toEqual([
+    {
+      order_no: order.orderNo,
+      transaction_no: expect.stringMatching(/^sim_/),
+      amount_minor: 1990,
+      currency: "CNY",
+      environment: "test",
+      merchant_id: "learn-fixture-alipay",
+      channel_status: "succeeded",
+      user_id: "fixture-other",
+      offering_id: "prompt-basics.online",
+      active: true,
+    },
+  ]);
+  expect((await response("/api" + course, buyer)).data.entitled).toBe(true);
+  expect(
+    (
+      await response(
+        "/api/courses/prompt-basics-paid/lessons/prompt-basics-paid.model-demo",
+        buyer,
+      )
+    ).data.state,
+  ).toBe("purchase_required");
+  expect(
+    (
+      await store.pg.query(
+        "SELECT id FROM learn_enrollments WHERE user_id='fixture-other'",
+      )
+    ).rows,
+  ).toHaveLength(1);
+});
+
+it("keeps an unconfirmed or mismatched durable channel result pending without granting access", async () => {
+  const pending = await placeOrder(lessonId);
+  const mismatched = await placeOrder();
+  await store.pg.query(
+    `INSERT INTO learn_alipay_mock_results(order_no,amount_minor,currency,status)
+    VALUES ($1,1990,'CNY','pending'),($2,1,'CNY','succeeded')`,
+    [pending.orderNo, mismatched.orderNo],
+  );
+  expect(await confirm(pending.orderNo)).toMatchObject({
+    status: 202,
+    data: { status: "pending_payment" },
+  });
+  await assertNoGrant(pending.orderNo);
+  expect(await confirm(mismatched.orderNo)).toMatchObject({
+    status: 409,
+    error: { code: "PAYMENT_MISMATCH" },
+  });
+  await assertNoGrant(mismatched.orderNo);
+  expect(
+    (await store.pg.query("SELECT order_no FROM learn_alipay_mock_results"))
+      .rows,
+  ).toHaveLength(2);
+});
+
+it("rolls back the payment and grant together and reuses the previously saved simulated transaction", async () => {
+  const order = await placeOrder(lessonId);
+  await store.pg.exec(`
+    CREATE FUNCTION public.test_reject_course_payment() RETURNS trigger LANGUAGE plpgsql AS $$
+    BEGIN RAISE EXCEPTION 'rollback fixture' USING ERRCODE='23514'; END $$;
+    CREATE TRIGGER test_reject_course_payment BEFORE INSERT ON public.learn_course_payments
+    FOR EACH ROW EXECUTE FUNCTION public.test_reject_course_payment();
+  `);
+  try {
+    expect((await confirm(order.orderNo)).status).toBe(409);
+    await assertNoGrant(order.orderNo);
+  } finally {
+    await store.pg.exec(
+      "DROP TRIGGER test_reject_course_payment ON learn_course_payments; DROP FUNCTION public.test_reject_course_payment()",
+    );
+  }
+  const {
+    rows: [initial],
+  } = await store.pg.query(
+    "SELECT transaction_no FROM learn_alipay_mock_results",
+  );
+  expect(initial).toBeDefined();
+  expect((await confirm(order.orderNo)).data.status).toBe("paid");
+  expect(
+    (await store.pg.query("SELECT transaction_no FROM learn_course_payments"))
+      .rows,
+  ).toEqual([initial]);
+});
+
+it("preserves the original enrollment ID and previous grant attributes when buying after expiry", async () => {
+  const order = await placeOrder();
+  await store.pg
+    .exec(`INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_from,valid_until)
+    VALUES('earlier-enrollment','fixture-other','prompt-basics','prompt-basics.online','self_paced_online','2020-01-01','2020-02-01')`);
+  expect((await confirm(order.orderNo)).data.status).toBe("paid");
+  const { rows } = await store.pg.query(
+    `SELECT enrollment_id,prior_enrollment FROM learn_course_payments`,
+  );
+  expect(rows[0]).toMatchObject({
+    enrollment_id: "earlier-enrollment",
+    prior_enrollment: { active: true, validUntil: "2020-02-01T00:00:00+00:00" },
+  });
+  expect(
+    (
+      await store.pg.query(
+        "SELECT id FROM learn_enrollments WHERE user_id='fixture-other' AND active",
+      )
+    ).rows,
+  ).toEqual([{ id: "earlier-enrollment" }]);
+});
+
+it("rejects simulated receipts in both formal adapter contracts and in the real database runtime", async () => {
+  const order = await placeOrder();
+  const mockReceipt = {
+    merchantOrderNo: order.orderNo,
+    transactionNo: "sim_fixture_tx",
+    merchantId: "fixture",
+    amountMinor: 1990,
+    currency: "CNY",
+    status: "succeeded",
+    simulated: true,
+  };
+  for (const channel of ["alipay", "wechat_pay"] as const) {
+    const adapter: CoursePaymentChannel = {
+      channel,
+      environment: "production",
+      merchantId: "fixture",
+      confirm: async () => mockReceipt,
+    };
+    expect(checkedPaymentReceipt(mockReceipt, order, adapter)).toBeUndefined();
+    expect(
+      checkedPaymentReceipt(
+        { ...mockReceipt, simulated: false },
+        order,
+        adapter,
+      ),
+    ).toBeUndefined();
+  }
+  const disabled = createRuntime(
+    readConfig({}),
+    authority,
+    fetch,
+    async () => db,
+  );
+  const unavailable = await disabled.api(
+    new Request(origin + payment(order.orderNo), {
+      method: "POST",
+      headers: { cookie: buyer },
+    }),
+  );
+  expect(unavailable.status).toBe(404);
+  for (const [sql, params] of [
+    ["SELECT public.learn_simulate_alipay_payment($1)", [order.orderNo]],
+    [
+      "SELECT public.learn_settle_test_course_order($1,$2)",
+      [order.orderNo, JSON.stringify(mockReceipt)],
+    ],
+  ] as const) {
+    await expect(
+      store.pg.transaction(async (tx) => {
+        await tx.exec(`SET LOCAL ROLE learn_web_runtime;
+        SELECT set_config('learn.runtime_mode','real',true),set_config('learn.actor_id','fixture-other',true),
+          set_config('learn.surface','learner',true);`);
+        return tx.query(sql, [...params]);
+      }),
+    ).rejects.toMatchObject({ code: "42501" });
+  }
+  await assertNoGrant(order.orderNo);
 });
