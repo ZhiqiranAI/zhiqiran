@@ -215,6 +215,10 @@ try {
   await page.getByRole("button", { name: "从所选版本创建新版本" }).click();
   await expect(page.getByText(/当前查看 v2/)).toBeVisible();
   const v2 = (await api("/api/prompts/" + assetId + q)).data.data.selected.id;
+  assert.equal(new URL(page.url()).searchParams.get("version"), v2);
+  await page.reload();
+  await expect(page.getByLabel("版本草稿")).toHaveValue("手动修订版本二");
+  assert.equal(requests.length, 0);
   const downloadPromise = page.waitForEvent("download");
   await page.getByText("导出所选版本JSON", { exact: true }).click();
   const download = await downloadPromise;
@@ -224,7 +228,7 @@ try {
     "手动修订版本二",
   );
   checks.push(
-    "manual save before optimize/AB makes zero model requests; private tags, immutable version, refresh and JSON export",
+    "manual save before optimize/AB makes zero model requests; revision updates the fixed link, reloads v2 and exports its JSON",
   );
   await page.getByLabel("版本草稿").fill("冲突草稿必须保留");
   const other = await api("/api/prompts/" + assetId + "/versions" + q, "POST", {
@@ -240,18 +244,21 @@ try {
   assert.equal(other.status, 201);
   await page.getByRole("button", { name: "从所选版本创建新版本" }).click();
   await expect(page.getByText(/版本冲突/)).toBeVisible();
+  assert.equal(new URL(page.url()).searchParams.get("version"), v2);
   await expect(page.getByLabel("版本草稿")).toHaveValue("冲突草稿必须保留");
   await page.getByText("刷新版本，保留草稿").click();
   await expect(page.getByText(/内容修订 3/)).toBeVisible();
   await expect(page.getByLabel("版本草稿")).toHaveValue("冲突草稿必须保留");
   await page.getByRole("button", { name: "从所选版本创建新版本" }).click();
   await expect(page.getByText(/当前查看 v4/)).toBeVisible();
-  assert.equal(
-    (await api("/api/prompts/" + assetId + q)).data.data.selected.parentId,
-    v2,
-  );
+  const branch = (await api("/api/prompts/" + assetId + q)).data.data.selected;
+  assert.equal(branch.parentId, v2);
+  const branchUrl = new URL(page.url());
+  assert.equal(branchUrl.searchParams.get("version"), branch.id);
+  await page.reload();
+  await expect(page.getByLabel("版本草稿")).toHaveValue("冲突草稿必须保留");
   checks.push(
-    "CAS conflict retains draft; explicit refresh and old-version branch preserve immutable lineage",
+    "CAS conflict retains draft; explicit refresh and old-version branch preserve immutable lineage and reload the saved version",
   );
   await page.goto(
     origin + "/prompt-optimizer/prompts/" + assetId + "?version=" + v1,
@@ -348,13 +355,13 @@ try {
     origin +
       "/auth/login?returnTo=" +
       encodeURIComponent(
-        "/prompt-optimizer/prompts/" + assetId + "?version=" + v1,
+        branchUrl.pathname + branchUrl.search,
       ),
   );
   await otherPage.getByRole("button", { name: "使用测试账号二" }).click();
-  await otherPage.waitForURL("**/prompts/" + assetId + "?version=" + v1);
+  await otherPage.waitForURL(branchUrl.href);
   const otherAccess = await otherPage.request.get(
-    origin + "/api/prompts/" + assetId + q,
+    origin + "/api/prompts/" + assetId + q + "&versionId=" + branch.id,
   );
   assert.equal(otherAccess.status(), 404);
   await otherContext.close();
@@ -369,8 +376,8 @@ try {
     .click();
   assert.equal((await api("/api/prompt-history/runs/" + run2 + q)).status, 200);
   assert.equal((await api("/api/prompts/" + derivedId + q)).status, 404);
-  await page.goto(origin + "/prompt-optimizer/prompts/" + assetId);
-  await expect(page.getByLabel("版本草稿")).toBeVisible();
+  await page.goto(branchUrl.href);
+  await expect(page.getByLabel("版本草稿")).toHaveValue("冲突草稿必须保留");
   await page.getByRole("button", { name: "删除资产（30天内可恢复）" }).click();
   await page.waitForURL("**/prompt-optimizer/prompts");
   await page.getByRole("button", { name: "查看回收站" }).click();
@@ -380,11 +387,11 @@ try {
   const restored = (await api("/api/prompts/" + assetId + q)).data.data;
   assert.equal(restored.versions.length, 4);
   assert.equal((await api("/api/prompt-history/runs/" + run1 + q)).status, 404);
+  await page.goto(branchUrl.href);
+  await expect(page.getByLabel("版本草稿")).toHaveValue("冲突草稿必须保留");
   checks.push(
-    "30 day history/asset trash restore preserves versions but cannot resurrect stale downstream grants",
+    "30 day history/asset trash restore reopens the fixed branch without resurrecting stale downstream grants",
   );
-  await page.goto(origin + "/prompt-optimizer/prompts/" + assetId);
-  await expect(page.getByLabel("版本草稿")).toBeVisible();
   await context.addCookies([
     { name: "zr_xyz_session", value: "expired-and-revoked", url: origin },
   ]);

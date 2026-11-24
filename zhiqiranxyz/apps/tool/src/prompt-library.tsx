@@ -265,6 +265,12 @@ export function PromptLibrary({
       if (mounted.current) setBusy(false);
     }
   }
+  function selectVersion(versionId: string) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("version", versionId);
+    window.history.replaceState(window.history.state, "", url);
+    setVersion(versionId);
+  }
   async function save() {
     if (!asset || !draft || busy) return;
     const token = generation.current;
@@ -292,7 +298,7 @@ export function PromptLibrary({
       );
       if (mounted.current && token === generation.current) {
         pending.current = null;
-        setVersion(v.versionId);
+        selectVersion(v.versionId);
         setTick((x) => x + 1);
         setNotice("新版本已保存，旧版本保持不变。");
       }
@@ -367,10 +373,7 @@ export function PromptLibrary({
               value={asset.selected.id}
               onChange={(e) => {
                 pending.current = null;
-                setVersion(e.target.value);
-                const u = new URL(window.location.href);
-                u.searchParams.set("version", e.target.value);
-                window.history.replaceState(null, "", u.pathname + u.search);
+                selectVersion(e.target.value);
               }}
             >
               {asset.versions.map((v) => (
