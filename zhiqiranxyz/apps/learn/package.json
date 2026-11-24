@@ -30,7 +30,8 @@
     "test:continuation": "node scripts/run.mjs test:continuation",
     "test:continuation:recovery": "node scripts/run.mjs test:continuation:recovery",
     "test:attempts": "node scripts/run.mjs test:attempts",
-    "test:reviews": "node scripts/run.mjs test:reviews"
+    "test:reviews": "node scripts/run.mjs test:reviews",
+    "course:markdown": "node --import tsx scripts/markdown-course.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.18",
@@ -49,11 +50,14 @@
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
     "typescript": "6.0.3",
+    "tsx": "4.22.4",
     "vite": "8.0.16",
     "vitest": "4.1.8",
     "jsdom": "28.1.0",
     "@testing-library/react": "16.3.2",
     "@testing-library/jest-dom": "6.9.1",
-    "@electric-sql/pglite": "0.3.14"
+    "@electric-sql/pglite": "0.3.14",
+    "yaml": "2.9.0",
+    "zod": "4.4.3"
   }
 }

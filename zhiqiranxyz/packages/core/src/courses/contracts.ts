@@ -2,10 +2,12 @@ import type { PrerequisiteView } from "./prerequisites";
 import type { StudyView } from "./study";
 import { z } from "zod";
 import { experienceSchema, type ExperienceDTO } from "./experience";
+import { prerequisiteGraphSchema } from "./prerequisites";
+import { studyManifestSchema } from "./study";
 
 const id = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/);
 const text = z.string().trim().min(1).max(2000);
-const unit = z.strictObject({
+export const courseUnitSchema = z.strictObject({
   problem: text,
   baseline: text,
   knowledge: text,
@@ -16,9 +18,39 @@ const unit = z.strictObject({
   retest: text,
   transfer: text,
 });
+const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
+export const markdownMediaSchema = z.strictObject({
+  id,
+  file: z
+    .string()
+    .regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/)
+    .optional(),
+  sha256,
+  mime: z.enum([
+    "video/mp4",
+    "video/webm",
+    "text/vtt",
+    "image/png",
+    "image/jpeg",
+  ]),
+  size: z.number().int().positive(),
+  durationMs: z.number().int().positive().max(3600000).nullable(),
+});
+const markdownSource = z.strictObject({
+  digest: sha256,
+  access: z.enum(["public", "paid", "mixed"]),
+  publicLessons: z.array(id).max(200),
+  offeringId: id.max(120),
+  media: z.array(markdownMediaSchema).max(600),
+  study: z
+    .array(z.strictObject({ lessonId: id, manifest: studyManifestSchema }))
+    .max(200),
+  prerequisites: prerequisiteGraphSchema.optional(),
+});
 export const courseSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
+    markdownSource: markdownSource.optional(),
     experience: experienceSchema.optional(),
     localSource: z
       .strictObject({
@@ -65,7 +97,7 @@ export const courseSchema = z
           code: text,
           title: text,
           format: z.enum(["text", "video", "mixed"]),
-          unit,
+          unit: courseUnitSchema,
           requirements: z
             .strictObject({
               lessons: z.array(id).max(100),
@@ -236,6 +268,30 @@ export const courseSchema = z
     }
     const nodes = new Map(course.nodes.map((node) => [node.id, node]));
     const lessons = new Set(course.lessons.map((lesson) => lesson.id));
+    if (course.markdownSource) {
+      const { access, publicLessons, offeringId, prerequisites } =
+        course.markdownSource;
+      const publicIds = new Set(publicLessons);
+      if (
+        publicIds.size !== publicLessons.length ||
+        publicLessons.some((lessonId) => !lessons.has(lessonId)) ||
+        (access === "public" && publicIds.size !== lessons.size) ||
+        (access === "paid" && publicIds.size !== 0) ||
+        (access === "mixed" &&
+          (publicIds.size === 0 || publicIds.size === lessons.size))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["markdownSource", "publicLessons"],
+          message: "Invalid public lesson list for course access mode",
+        });
+      if (prerequisites && prerequisites.offeringId !== offeringId)
+        ctx.addIssue({
+          code: "custom",
+          path: ["markdownSource", "prerequisites", "offeringId"],
+          message: "Task graph must use the course offering",
+        });
+    }
     for (const node of course.nodes) {
       claim(node.id);
       if (

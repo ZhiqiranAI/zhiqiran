@@ -1,0 +1,31 @@
+assets:
+  - id: prompt-basics.segment-1
+    file: "segment-1.webm"
+    sha256: "f1a8603ed8bfb7d9680ad435b4b614ad8c80238cb926f52b8881fddfe0b0d756"
+    mime: "video/webm"
+    size: 23734
+    durationMs: 2000
+  - id: prompt-basics.poster
+    file: "poster.png"
+    sha256: "fcd750fce53fa1ca1d04dcf3840037cc0cf1a66b960cd77b281b782aa04bd8b1"
+    mime: "image/png"
+    size: 13209
+    durationMs: null
+  - id: prompt-basics.caption-1
+    file: "caption-1.vtt"
+    sha256: "f4ed9a1c846c8643812b59c34d95adcb2dfb8c379b2d5ce879cd08e1f24ba6f8"
+    mime: "text/vtt"
+    size: 88
+    durationMs: null
+  - id: prompt-basics.segment-2
+    file: "segment-2.webm"
+    sha256: "47ec5bd4b0988b0d07a3378dff662a27a9b8f3177516edeaee2b6988f4970846"
+    mime: "video/webm"
+    size: 22495
+    durationMs: 2000
+  - id: prompt-basics.caption-2
+    file: "caption-2.vtt"
+    sha256: "4655f4000b5fd6dd895c5906042e718da66d2f4f5f6bdbddf2ad34ada8aa9c0d"
+    mime: "text/vtt"
+    size: 88
+    durationMs: null
