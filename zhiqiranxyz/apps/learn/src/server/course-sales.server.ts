@@ -23,7 +23,10 @@ function fields(input: unknown, allowed: string[]) {
   return input as Record<string, unknown>;
 }
 
-async function retryOrderWrite<T>(write: () => Promise<T>, conflict = false) {
+export async function retryOrderWrite<T>(
+  write: () => Promise<T>,
+  conflict = false,
+) {
   try {
     return await write();
   } catch (error) {
@@ -120,7 +123,7 @@ export function createCourseSales(database: () => Promise<LearnDatabase>) {
         order.environment !== channel.environment
       )
         throw new AuthError("ORDER_NOT_FOUND", 404);
-      if (order.status === "paid") return order;
+      if (order.status !== "pending_payment") return order;
       const raw = await retryOrderWrite(() => channel.confirm(order));
       const receipt = checkedPaymentReceipt(raw, order, channel);
       if (!receipt) throw new AuthError("PAYMENT_MISMATCH", 409);
@@ -137,6 +140,23 @@ export function createCourseSales(database: () => Promise<LearnDatabase>) {
       );
       if (!paid) throw new AuthError("ORDER_NOT_FOUND", 404);
       return paid;
+    },
+    async checkPayment(principal: Principal, orderNo: string, input: unknown) {
+      const { action } = fields(input, ["action"]);
+      if (action !== "check" && action !== "cancel")
+        throw new AuthError("INVALID_ORDER_INPUT", 400);
+      const order = await retryOrderWrite(
+        () =>
+          call<CourseOrder | null>(
+            principal,
+            "learner",
+            "SELECT public.learn_my_test_payment_check($1::uuid,$2) data",
+            [orderNo, action === "cancel"],
+          ),
+        true,
+      );
+      if (!order) throw new AuthError("ORDER_NOT_FOUND", 404);
+      return order;
     },
     sale(principal: Principal, courseId: string) {
       return call<SaleSettings>(

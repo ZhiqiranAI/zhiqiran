@@ -52,8 +52,13 @@ const commands = {
     "vitest/package.json", "vitest.mjs", "run", "--config", "vitest.config.ts",
     "tests/course-orders.test.ts",
   ],
+  "test:payment-reconciliation": [
+    "vitest/package.json", "vitest.mjs", "run", "--config", "vitest.config.ts",
+    "tests/course-payment-reconciliation.test.ts",
+  ],
   "test:course-orders:browser": [null, "scripts/course-orders-browser.mjs"],
   "test:course-payments:browser": [null, "scripts/course-orders-browser.mjs", "confirm-payment"],
+  "test:payment-reconciliation:browser": [null, "scripts/course-orders-browser.mjs", "reconcile-payment"],
   build: ["vite/package.json", "bin/vite.js", "build"],
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
@@ -120,6 +125,7 @@ if (
     "test:online-reader:browser",
     "test:course-orders:browser",
     "test:course-payments:browser",
+    "test:payment-reconciliation:browser",
   ].includes(name)
 ) {
   env.NODE_OPTIONS += ` --import=${fileURLToPath(new URL("./fixture-bootstrap.mjs", import.meta.url))}`;
@@ -144,7 +150,7 @@ if (process.env.LEARN_TEST_CHECKOUT === "1" && ["dev", "start"].includes(name)) 
   env.LEARN_MARKDOWN_READER = "1";
   env.LEARN_TEST_CHECKOUT = "1";
   env.LEARN_FIXTURE_DIRECTORY = process.env.LEARN_FIXTURE_DIRECTORY ?? path.join(app, ".artifacts/course-orders-db");
-  env.NODE_OPTIONS += " --import=tsx";
+  env.NODE_OPTIONS = "--import=tsx " + env.NODE_OPTIONS;
 } else if (process.env.LEARN_MARKDOWN_READER === "1" && ["dev", "start"].includes(name)) {
   if (adpVariants.length || process.env.LEARN_FIXTURE_DIRECTORY)
     throw new Error("Markdown reader uses its own local fixture database");

@@ -59,8 +59,10 @@ import { Route as LearnAssessmentsAttemptIdReportRouteImport } from './routes/le
 import { Route as CoursesCourseIdLessonsLessonIdRouteImport } from './routes/courses.$courseId_.lessons.$lessonId'
 import { Route as ApiPersonalGoalsGoalIdRouteImport } from './routes/api.personal.goals.$goalId'
 import { Route as ApiPersonalAttemptsAttemptIdRouteImport } from './routes/api.personal.attempts.$attemptId'
+import { Route as ApiOrdersOrderNoPaymentStatusRouteImport } from './routes/api.orders.$orderNo.payment-status'
 import { Route as ApiOrdersOrderNoConfirmPaymentRouteImport } from './routes/api.orders.$orderNo.confirm-payment'
 import { Route as ApiMentorReviewsAttemptIdRouteImport } from './routes/api.mentor.reviews.$attemptId'
+import { Route as ApiManageOperationsPaymentsRouteImport } from './routes/api.manage.operations.payments'
 import { Route as ApiManageCoursesSubjectIdRouteImport } from './routes/api.manage.courses.$subjectId'
 import { Route as ApiLearnerCoursesSubjectIdRouteImport } from './routes/api.learner.courses.$subjectId'
 import { Route as ApiInternalDocumentQaSourceRouteImport } from './routes/api.internal.document-qa.source'
@@ -346,6 +348,12 @@ const ApiPersonalAttemptsAttemptIdRoute =
     path: '/$attemptId',
     getParentRoute: () => ApiPersonalAttemptsRoute,
   } as any)
+const ApiOrdersOrderNoPaymentStatusRoute =
+  ApiOrdersOrderNoPaymentStatusRouteImport.update({
+    id: '/payment-status',
+    path: '/payment-status',
+    getParentRoute: () => ApiOrdersOrderNoRoute,
+  } as any)
 const ApiOrdersOrderNoConfirmPaymentRoute =
   ApiOrdersOrderNoConfirmPaymentRouteImport.update({
     id: '/confirm-payment',
@@ -357,6 +365,12 @@ const ApiMentorReviewsAttemptIdRoute =
     id: '/$attemptId',
     path: '/$attemptId',
     getParentRoute: () => ApiMentorReviewsRoute,
+  } as any)
+const ApiManageOperationsPaymentsRoute =
+  ApiManageOperationsPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => ApiManageOperationsRoute,
   } as any)
 const ApiManageCoursesSubjectIdRoute =
   ApiManageCoursesSubjectIdRouteImport.update({
@@ -544,7 +558,7 @@ export interface FileRoutesByFullPath {
   '/api/learner/remediation': typeof ApiLearnerRemediationRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
-  '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/manage/operations': typeof ApiManageOperationsRouteWithChildren
   '/api/manage/reviews': typeof ApiManageReviewsRoute
   '/api/mentor/reviews': typeof ApiMentorReviewsRouteWithChildren
   '/api/orders/$orderNo': typeof ApiOrdersOrderNoRouteWithChildren
@@ -562,8 +576,10 @@ export interface FileRoutesByFullPath {
   '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRouteWithChildren
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
+  '/api/manage/operations/payments': typeof ApiManageOperationsPaymentsRoute
   '/api/mentor/reviews/$attemptId': typeof ApiMentorReviewsAttemptIdRouteWithChildren
   '/api/orders/$orderNo/confirm-payment': typeof ApiOrdersOrderNoConfirmPaymentRoute
+  '/api/orders/$orderNo/payment-status': typeof ApiOrdersOrderNoPaymentStatusRoute
   '/api/personal/attempts/$attemptId': typeof ApiPersonalAttemptsAttemptIdRouteWithChildren
   '/api/personal/goals/$goalId': typeof ApiPersonalGoalsGoalIdRoute
   '/courses/$courseId/lessons/$lessonId': typeof CoursesCourseIdLessonsLessonIdRoute
@@ -624,7 +640,7 @@ export interface FileRoutesByTo {
   '/api/learner/remediation': typeof ApiLearnerRemediationRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
-  '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/manage/operations': typeof ApiManageOperationsRouteWithChildren
   '/api/manage/reviews': typeof ApiManageReviewsRoute
   '/api/mentor/reviews': typeof ApiMentorReviewsRouteWithChildren
   '/api/orders/$orderNo': typeof ApiOrdersOrderNoRouteWithChildren
@@ -642,8 +658,10 @@ export interface FileRoutesByTo {
   '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRouteWithChildren
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
+  '/api/manage/operations/payments': typeof ApiManageOperationsPaymentsRoute
   '/api/mentor/reviews/$attemptId': typeof ApiMentorReviewsAttemptIdRouteWithChildren
   '/api/orders/$orderNo/confirm-payment': typeof ApiOrdersOrderNoConfirmPaymentRoute
+  '/api/orders/$orderNo/payment-status': typeof ApiOrdersOrderNoPaymentStatusRoute
   '/api/personal/attempts/$attemptId': typeof ApiPersonalAttemptsAttemptIdRouteWithChildren
   '/api/personal/goals/$goalId': typeof ApiPersonalGoalsGoalIdRoute
   '/courses/$courseId/lessons/$lessonId': typeof CoursesCourseIdLessonsLessonIdRoute
@@ -705,7 +723,7 @@ export interface FileRoutesById {
   '/api/learner/remediation': typeof ApiLearnerRemediationRoute
   '/api/manage/courses': typeof ApiManageCoursesRouteWithChildren
   '/api/manage/enrollments': typeof ApiManageEnrollmentsRoute
-  '/api/manage/operations': typeof ApiManageOperationsRoute
+  '/api/manage/operations': typeof ApiManageOperationsRouteWithChildren
   '/api/manage/reviews': typeof ApiManageReviewsRoute
   '/api/mentor/reviews': typeof ApiMentorReviewsRouteWithChildren
   '/api/orders/$orderNo': typeof ApiOrdersOrderNoRouteWithChildren
@@ -723,8 +741,10 @@ export interface FileRoutesById {
   '/api/internal/document-qa/source': typeof ApiInternalDocumentQaSourceRoute
   '/api/learner/courses/$subjectId': typeof ApiLearnerCoursesSubjectIdRouteWithChildren
   '/api/manage/courses/$subjectId': typeof ApiManageCoursesSubjectIdRouteWithChildren
+  '/api/manage/operations/payments': typeof ApiManageOperationsPaymentsRoute
   '/api/mentor/reviews/$attemptId': typeof ApiMentorReviewsAttemptIdRouteWithChildren
   '/api/orders/$orderNo/confirm-payment': typeof ApiOrdersOrderNoConfirmPaymentRoute
+  '/api/orders/$orderNo/payment-status': typeof ApiOrdersOrderNoPaymentStatusRoute
   '/api/personal/attempts/$attemptId': typeof ApiPersonalAttemptsAttemptIdRouteWithChildren
   '/api/personal/goals/$goalId': typeof ApiPersonalGoalsGoalIdRoute
   '/courses/$courseId_/lessons/$lessonId': typeof CoursesCourseIdLessonsLessonIdRoute
@@ -805,8 +825,10 @@ export interface FileRouteTypes {
     | '/api/internal/document-qa/source'
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
+    | '/api/manage/operations/payments'
     | '/api/mentor/reviews/$attemptId'
     | '/api/orders/$orderNo/confirm-payment'
+    | '/api/orders/$orderNo/payment-status'
     | '/api/personal/attempts/$attemptId'
     | '/api/personal/goals/$goalId'
     | '/courses/$courseId/lessons/$lessonId'
@@ -885,8 +907,10 @@ export interface FileRouteTypes {
     | '/api/internal/document-qa/source'
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
+    | '/api/manage/operations/payments'
     | '/api/mentor/reviews/$attemptId'
     | '/api/orders/$orderNo/confirm-payment'
+    | '/api/orders/$orderNo/payment-status'
     | '/api/personal/attempts/$attemptId'
     | '/api/personal/goals/$goalId'
     | '/courses/$courseId/lessons/$lessonId'
@@ -965,8 +989,10 @@ export interface FileRouteTypes {
     | '/api/internal/document-qa/source'
     | '/api/learner/courses/$subjectId'
     | '/api/manage/courses/$subjectId'
+    | '/api/manage/operations/payments'
     | '/api/mentor/reviews/$attemptId'
     | '/api/orders/$orderNo/confirm-payment'
+    | '/api/orders/$orderNo/payment-status'
     | '/api/personal/attempts/$attemptId'
     | '/api/personal/goals/$goalId'
     | '/courses/$courseId_/lessons/$lessonId'
@@ -1027,7 +1053,7 @@ export interface RootRouteChildren {
   ApiLearnerRemediationRoute: typeof ApiLearnerRemediationRoute
   ApiManageCoursesRoute: typeof ApiManageCoursesRouteWithChildren
   ApiManageEnrollmentsRoute: typeof ApiManageEnrollmentsRoute
-  ApiManageOperationsRoute: typeof ApiManageOperationsRoute
+  ApiManageOperationsRoute: typeof ApiManageOperationsRouteWithChildren
   ApiManageReviewsRoute: typeof ApiManageReviewsRoute
   ApiMentorReviewsRoute: typeof ApiMentorReviewsRouteWithChildren
   ApiPersonalAttemptContextRoute: typeof ApiPersonalAttemptContextRoute
@@ -1402,6 +1428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPersonalAttemptsAttemptIdRouteImport
       parentRoute: typeof ApiPersonalAttemptsRoute
     }
+    '/api/orders/$orderNo/payment-status': {
+      id: '/api/orders/$orderNo/payment-status'
+      path: '/payment-status'
+      fullPath: '/api/orders/$orderNo/payment-status'
+      preLoaderRoute: typeof ApiOrdersOrderNoPaymentStatusRouteImport
+      parentRoute: typeof ApiOrdersOrderNoRoute
+    }
     '/api/orders/$orderNo/confirm-payment': {
       id: '/api/orders/$orderNo/confirm-payment'
       path: '/confirm-payment'
@@ -1415,6 +1448,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/mentor/reviews/$attemptId'
       preLoaderRoute: typeof ApiMentorReviewsAttemptIdRouteImport
       parentRoute: typeof ApiMentorReviewsRoute
+    }
+    '/api/manage/operations/payments': {
+      id: '/api/manage/operations/payments'
+      path: '/payments'
+      fullPath: '/api/manage/operations/payments'
+      preLoaderRoute: typeof ApiManageOperationsPaymentsRouteImport
+      parentRoute: typeof ApiManageOperationsRoute
     }
     '/api/manage/courses/$subjectId': {
       id: '/api/manage/courses/$subjectId'
@@ -1617,10 +1657,12 @@ const ApiAccountRouteWithChildren = ApiAccountRoute._addFileChildren(
 
 interface ApiOrdersOrderNoRouteChildren {
   ApiOrdersOrderNoConfirmPaymentRoute: typeof ApiOrdersOrderNoConfirmPaymentRoute
+  ApiOrdersOrderNoPaymentStatusRoute: typeof ApiOrdersOrderNoPaymentStatusRoute
 }
 
 const ApiOrdersOrderNoRouteChildren: ApiOrdersOrderNoRouteChildren = {
   ApiOrdersOrderNoConfirmPaymentRoute: ApiOrdersOrderNoConfirmPaymentRoute,
+  ApiOrdersOrderNoPaymentStatusRoute: ApiOrdersOrderNoPaymentStatusRoute,
 }
 
 const ApiOrdersOrderNoRouteWithChildren =
@@ -1723,6 +1765,17 @@ const ApiManageCoursesRouteChildren: ApiManageCoursesRouteChildren = {
 
 const ApiManageCoursesRouteWithChildren =
   ApiManageCoursesRoute._addFileChildren(ApiManageCoursesRouteChildren)
+
+interface ApiManageOperationsRouteChildren {
+  ApiManageOperationsPaymentsRoute: typeof ApiManageOperationsPaymentsRoute
+}
+
+const ApiManageOperationsRouteChildren: ApiManageOperationsRouteChildren = {
+  ApiManageOperationsPaymentsRoute: ApiManageOperationsPaymentsRoute,
+}
+
+const ApiManageOperationsRouteWithChildren =
+  ApiManageOperationsRoute._addFileChildren(ApiManageOperationsRouteChildren)
 
 interface ApiMentorReviewsAttemptIdRouteChildren {
   ApiMentorReviewsAttemptIdFilesFileIdRoute: typeof ApiMentorReviewsAttemptIdFilesFileIdRoute
@@ -1889,7 +1942,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLearnerRemediationRoute: ApiLearnerRemediationRoute,
   ApiManageCoursesRoute: ApiManageCoursesRouteWithChildren,
   ApiManageEnrollmentsRoute: ApiManageEnrollmentsRoute,
-  ApiManageOperationsRoute: ApiManageOperationsRoute,
+  ApiManageOperationsRoute: ApiManageOperationsRouteWithChildren,
   ApiManageReviewsRoute: ApiManageReviewsRoute,
   ApiMentorReviewsRoute: ApiMentorReviewsRouteWithChildren,
   ApiPersonalAttemptContextRoute: ApiPersonalAttemptContextRoute,

@@ -1,10 +1,11 @@
 import { useState } from "react";
 import type { AccountData, OperationsData } from "./server/operations.server";
+import { PaymentOperationsPanel } from "./payment-operations-panel";
 export function OperationsPanel({
   data,
   surface,
 }: {
-  data: (AccountData | OperationsData) & { csrfToken: string };
+  data: (AccountData | OperationsData) & { csrfToken: string; testPayments?: true };
   surface: "account" | "operator";
 }) {
   const [current, setCurrent] = useState(data),
@@ -64,6 +65,7 @@ export function OperationsPanel({
   return (
     <main>
       <h1>{account ? "本人数据与问题处理" : "运营与审计"}</h1>
+      {ops && data.testPayments && <PaymentOperationsPanel csrfToken={data.csrfToken} />}
       {error && <p role="alert">{error}</p>}
       {account && (
         <>

@@ -32,7 +32,7 @@ export type CourseOrder = {
   currency: "CNY";
   channel: "alipay_mock";
   environment: "test";
-  status: "pending_payment" | "paid";
+  status: "pending_payment" | "paid" | "canceled" | "refunded";
   returnPath: string;
   protectedLessons: ProtectedLesson[];
   createdAt: string;
@@ -45,6 +45,17 @@ export const confirmPaymentPattern = new RegExp(
 );
 export const confirmPaymentPath = (orderNo: string) =>
   "/api/orders/" + encodeURIComponent(orderNo) + "/confirm-payment";
+export const checkPaymentPath = (orderNo: string) =>
+  "/api/orders/" + encodeURIComponent(orderNo) + "/payment-status";
+export const checkPaymentPattern = new RegExp(
+  `^/api/orders/(${orderNumberSegment})/payment-status$`,
+);
+export const orderStatusTitle: Record<CourseOrder["status"], string> = {
+  pending_payment: "待支付",
+  paid: "已支付",
+  canceled: "已取消",
+  refunded: "已全额退款",
+};
 export const checkoutPathPattern = new RegExp(
   `^/courses/${courseIdSegment}/buy$`,
 );

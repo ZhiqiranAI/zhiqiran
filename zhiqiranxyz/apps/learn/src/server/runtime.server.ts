@@ -24,7 +24,9 @@ import {
 } from "../online-course";
 import { createCourseSales } from "./course-sales.server";
 import { createAlipayMockApi } from "./alipay-mock.server";
-import { checkoutApiPattern, confirmPaymentPattern, ordersPath, saleApiPattern } from "../course-sales";
+import { checkPaymentPattern, checkoutApiPattern, confirmPaymentPattern, ordersPath, saleApiPattern } from "../course-sales";
+import { paymentOperations } from "./course-payment-operations.server";
+import { paymentOperationsPath } from "../payment-operations";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
 import { withServerTiming } from "./measurements.server";
@@ -283,6 +285,7 @@ export function createRuntime(
     return {
       ...(await operationsData(await database(), principal)),
       csrfToken: csrfToken(principal.sessionId, config),
+      ...(testCheckout ? { testPayments: true as const } : {}),
     };
   }
   async function selfCourses(request: Request, manage = false) {
@@ -431,7 +434,19 @@ export function createRuntime(
         if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length)
           throw new AuthError("INVALID_ORDER_INPUT", 400);
         const order = await courseSales.confirm(principal, confirmation[1], alipayMock(principal));
-        return json(order, order.status === "paid" ? 200 : 202);
+        return json(order, order.status === "pending_payment" ? 202 : 200);
+      }
+      const paymentCheck = checkPaymentPattern.exec(path);
+      if (paymentCheck && request.method === "POST") {
+        const principal = await orderPrincipal(request);
+        return json(await courseSales.checkPayment(
+          principal, paymentCheck[1], await orderInput(request, principal.sessionId),
+        ));
+      }
+      if (path === paymentOperationsPath && ["GET", "POST"].includes(request.method)) {
+        const principal = await orderPrincipal(request);
+        const input = request.method === "POST" ? await orderInput(request, principal.sessionId) : undefined;
+        return json(await paymentOperations(await database(), principal, input));
       }
       const checkout = checkoutApiPattern.exec(path);
       if (checkout && request.method === "GET")

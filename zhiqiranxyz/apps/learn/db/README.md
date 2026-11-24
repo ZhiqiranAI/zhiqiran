@@ -2,7 +2,7 @@
 
 ## 线上范围前向切换
 
-当前空库由独立管理身份按顺序执行 001–052，再执行 `initialization/permissions.sql`。升级时按顺序补齐 [048](./initialization/048-retire-offline-teaching.sql)、[049](./initialization/049-online-retirement-fence.sql)、[050](./initialization/050-online-course-reader.sql)、[051](./initialization/051-course-test-orders.sql) 和 [052](./initialization/052-course-test-payments.sql) 中尚未安装的文件，随后执行当前权限脚本。051 和 052 的测试销售、订单与支付 RPC 仅限本地 fixture，正式 Web 启动、普通 CI 和 Flow 构建均不应用 DDL。
+当前空库由独立管理身份按顺序执行 001–053，再执行 `initialization/permissions.sql`。升级时按顺序补齐 [048](./initialization/048-retire-offline-teaching.sql)、[049](./initialization/049-online-retirement-fence.sql)、[050](./initialization/050-online-course-reader.sql)、[051](./initialization/051-course-test-orders.sql)、[052](./initialization/052-course-test-payments.sql) 和 [053](./initialization/053-course-payment-reconciliation.sql) 中尚未安装的文件，随后执行当前权限脚本。051–053 的测试销售、订单、支付和对账 RPC 仅限本地 fixture，正式 Web 启动、普通 CI 和 Flow 构建均不应用 DDL。
 
 实际切换前核对运行角色及存量，在已演练的窗口停止旧材料包和课堂文档进程。048 撤销线下权益和审批，终止对应授课、预览和材料包租约，保留线上原件审批、对象和内容记录。049 删除退役运行 RPC，收回旧文档角色的档案权限，恢复课程序列对首批开课、内容摘要和受众的校验。线上预览 Worker 和隔离转换器继续注册。历史表、留存字节及 001–048 原始文件保留。
 

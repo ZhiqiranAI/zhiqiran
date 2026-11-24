@@ -382,10 +382,15 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/051-course-test-orders.sql", import.meta.url), "utf8"));
     if (!(await pg.query("SELECT to_regclass('public.learn_course_payments') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/052-course-test-payments.sql", import.meta.url), "utf8"));
+    if (!(await pg.query("SELECT to_regclass('public.learn_payment_check_queue') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/053-course-payment-reconciliation.sql", import.meta.url), "utf8"));
     if (process.env.LEARN_MARKDOWN_READER === "1") {
       const { seedOnlineReader, seedCourseSales } = await import("./online-course-fixture.ts");
       await seedOnlineReader(pg, process.env.LEARN_TEST_CHECKOUT !== "1");
-      if (process.env.LEARN_TEST_CHECKOUT === "1") await seedCourseSales(pg);
+      if (process.env.LEARN_TEST_CHECKOUT === "1") {
+        await seedCourseSales(pg);
+        await pg.exec("INSERT INTO learn_operations_grants VALUES('fixture-reviewer','2099-01-01',false) ON CONFLICT DO NOTHING");
+      }
     }
     if (process.env.LEARN_ADP_FDE_SAMPLE === "1" || process.env.LEARN_ADP_FDE_COURSE === "1") {
       const { seedAdpFdeSample, seedAdpFdeCourse } = await import("./adp-fde-sample-fixture.mjs");
@@ -412,3 +417,11 @@ globalThis.__learnFixtureDriver = async () => {
   })();
   return store;
 };
+
+if (process.env.LEARN_TEST_CHECKOUT === "1") {
+  const { createDatabase } = await import("../src/server/platform/database.server.ts");
+  const { startPaymentChecks } = await import("../src/server/course-payment-operations.server.ts");
+  const db = createDatabase(await globalThis.__learnFixtureDriver());
+  globalThis.__learnPaymentFixtureDatabase = db;
+  startPaymentChecks(db);
+}

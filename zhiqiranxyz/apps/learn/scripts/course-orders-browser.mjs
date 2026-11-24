@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { createRequire } from "node:module";
 import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -17,6 +18,7 @@ const course = "/courses/prompt-basics";
 const lesson = course + "/lessons/prompt-basics.model-demo";
 const orderBuyer = "fixture-other";
 const confirmPayment = process.argv[2] === "confirm-payment";
+const reconcilePayment = process.argv[2] === "reconcile-payment";
 await mkdir(".artifacts", { recursive: true });
 const directory = await mkdtemp(path.resolve(".artifacts/course-orders-"));
 const dbDirectory = path.join(directory, "db");
@@ -27,6 +29,7 @@ const require = createRequire(
   ),
 );
 const { chromium, expect } = require("playwright/test");
+const { PGlite } = await import("@electric-sql/pglite");
 let logs = "",
   browser,
   server;
@@ -37,7 +40,7 @@ async function start() {
       LEARN_TEST_CHECKOUT: "1",
       LEARN_MARKDOWN_READER: "1",
       LEARN_FIXTURE_DIRECTORY: dbDirectory,
-      NODE_OPTIONS: process.env.NODE_OPTIONS + " --import=tsx",
+      NODE_OPTIONS: "--import=tsx " + process.env.NODE_OPTIONS,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -189,22 +192,61 @@ try {
   await expect(admin.getByText("已上架测试销售。")).toBeVisible();
 
   await stop();
+  if (reconcilePayment) {
+    const channel = new PGlite(dbDirectory);
+    try {
+      await channel.transaction(async (tx) => {
+        await tx.exec(`SET LOCAL learn.runtime_mode='fixture'; SET LOCAL learn.surface='learner';
+          SET LOCAL learn.actor_id='fixture-other'`);
+        const result = await tx.query(
+          "SELECT public.learn_simulate_alipay_payment($1) receipt",
+          [orderNo],
+        );
+        assert.equal(result.rows[0].receipt.status, "succeeded");
+        const local = await tx.query(
+          "SELECT status FROM learn_course_orders WHERE order_no=$1",
+          [orderNo],
+        );
+        assert.equal(local.rows[0].status, "pending_payment");
+      });
+    } finally {
+      await channel.close();
+    }
+  }
   await start();
   const restarted = await context();
   const recovery = await restarted.newPage();
   await recovery.goto(receipt);
   await login(recovery, orderBuyer);
-  await expect(recovery.getByRole("status")).toHaveText("待支付");
-  assert.deepEqual(
-    (await (await restarted.request.get(api)).json()).data,
-    order,
-  );
+  if (reconcilePayment) {
+    await expect
+      .poll(async () => {
+        const response = await restarted.request.get(api);
+        return (await response.json()).data?.status;
+      })
+      .toBe("paid");
+    await recovery.reload();
+    await expect(recovery.getByRole("status")).toHaveText("已支付");
+  } else {
+    await expect(recovery.getByRole("status")).toHaveText("待支付");
+    assert.deepEqual(
+      (await (await restarted.request.get(api)).json()).data,
+      order,
+    );
+    await recovery.getByRole("button", { name: "查询支付结果" }).click();
+    await expect(recovery.getByRole("alert")).toContainText("订单仍待支付");
+  }
 
   let finalOrder = order;
   let settlement;
-  if (confirmPayment) {
+  let reconciliation;
+  if (confirmPayment || reconcilePayment) {
     const button = recovery.getByRole("button", { name: "确认模拟支付" });
-    await button.click();
+    if (reconcilePayment) {
+      await recovery.getByRole("link", { name: "返回学习" }).click();
+    } else {
+      await button.click();
+    }
     await expect(recovery).toHaveURL(origin + lesson);
     const video = recovery.locator("video");
     await expect(video).toBeVisible();
@@ -234,8 +276,58 @@ try {
     await expect(
       recovery.getByRole("heading", { name: "本课节需开通课程" }),
     ).toBeVisible();
+    if (reconcilePayment) {
+      await stop();
+      const duplicate = "sim_" + randomUUID();
+      const channel = new PGlite(dbDirectory);
+      try {
+        await channel.query(
+          "INSERT INTO learn_wechat_mock_results(order_no,transaction_no,amount_minor,currency,status) VALUES($1,$2,1990,'CNY','succeeded')",
+          [orderNo, duplicate],
+        );
+      } finally {
+        await channel.close();
+      }
+      await start();
+      const operatorContext = await context();
+      const operator = await operatorContext.newPage();
+      await operator.goto("/manage/operations");
+      await login(operator, "fixture-reviewer");
+      await operator.getByRole("button", { name: "读取支付对账" }).click();
+      await expect(
+        operator.getByRole("cell", { name: "支付宝测试" }),
+      ).toBeVisible();
+      await expect(operator.getByText("订单授权有效 · 可学")).toBeVisible();
+      await operator.getByRole("button", { name: "查单并对账" }).click();
+      await expect(operator.getByText(/重复扣款 · 待处理/)).toBeVisible();
+      await operator.getByLabel("处理记录").fill("在原渠道核对多收款（测试）");
+      await operator.getByRole("button", { name: "登记跟进" }).click();
+      await expect(operator.getByText(/重复扣款 · 已登记跟进/)).toBeVisible();
+      const refundNo = "browser-refund-" + randomUUID();
+      await operator
+        .getByLabel("渠道", { exact: true })
+        .selectOption("wechat_mock");
+      await operator.getByLabel("原渠道流水").fill(duplicate);
+      await operator.getByLabel("退款回执号").fill(refundNo);
+      await operator.getByLabel("已退款金额（最小货币单位）").fill("1990");
+      await operator.getByRole("button", { name: "登记已退款" }).click();
+      await expect(operator.getByText(/重复扣款 · 已解决/)).toBeVisible();
+      await expect(operator.getByText("订单授权有效 · 可学")).toBeVisible();
+      const report = await operatorContext.request.get(
+        "/api/manage/operations/payments",
+      );
+      assert.equal(report.status(), 200);
+      reconciliation = { refundNo, ...(await report.json()).data };
+      assert.equal(
+        reconciliation.channels.find((item) => item.channel === "wechat_mock")
+          .differenceMinor,
+        0,
+      );
+      console.log(
+        "PASS background check after restart and operations UI for duplicate/refund",
+      );
+    }
     await stop();
-    const { PGlite } = await import("@electric-sql/pglite");
     const evidenceDb = new PGlite(dbDirectory);
     try {
       const { rows } = await evidenceDb.query(
@@ -259,7 +351,9 @@ try {
 
   const handoff = path.join(
     directory,
-    confirmPayment ? "payment-handoff.json" : "handoff.json",
+    confirmPayment || reconcilePayment
+      ? "payment-handoff.json"
+      : "handoff.json",
   );
   await writeFile(
     handoff,
@@ -271,6 +365,7 @@ try {
         api,
         order: finalOrder,
         settlement,
+        reconciliation,
       },
       null,
       2,
@@ -281,7 +376,14 @@ try {
   );
   console.log("Order handoff: " + handoff);
 } catch (error) {
-  console.error(logs);
+  // Keep minified source lines from obscuring the server error.
+  console.error(
+    logs
+      .split("\n")
+      .filter((line) => line.length < 2000)
+      .slice(-40)
+      .join("\n"),
+  );
   throw error;
 } finally {
   await browser?.close();
