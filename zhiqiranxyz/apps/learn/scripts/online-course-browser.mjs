@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
-import { mkdir, mkdtemp } from "node:fs/promises";
+import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import path from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
@@ -201,6 +201,26 @@ try {
   assert.match(withdrawn, /内容已撤下/);
   assert.doesNotMatch(withdrawn, /用同一组输入比较输出/);
 
+  const output = process.env.LEARN_FIRST_BATCH_EVIDENCE;
+  if (output)
+    await writeFile(
+      path.join(output, "course-reader-browser.json"),
+      JSON.stringify(
+        {
+          verificationId: process.env.LEARN_VERIFICATION_ID,
+          result: "PASS_COURSE_READER_BROWSER_FIXTURE",
+          scope: "fixture",
+          checked: [
+            "SSR and locked HTML/loader/prefetch",
+            "anonymous media and captions",
+            "login return",
+            "public, paid, draft and withdrawn",
+          ],
+        },
+        null,
+        2,
+      ) + "\n",
+    );
   console.log(
     "PASS online course SSR, locked HTML/loader/prefetch, anonymous playback, login return and publication states",
   );

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
 export const foundationFiles = [
   "src/server/workspace.test.ts",
   "tests/auth.test.ts",
@@ -44,7 +45,10 @@ const firstBatchRegression = {
   publicConsumer: true,
   timeoutMs: 600000,
 };
+const learnCourseChecks = courseCoverage.tests.filter(({ application }) => application === "learn");
 const firstBatchClosure = { ...firstBatchRegression,
+  files: [...firstBatchRegression.files, ...new Set(learnCourseChecks.map(({ file }) => file))],
+  assertions: [...firstBatchRegression.assertions, ...learnCourseChecks.map(({ id }) => id)],
   releaseScope: "L2-online-first-batch-frozen-candidate-controlled",
 };
 const i01Suites = [

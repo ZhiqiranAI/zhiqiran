@@ -88,7 +88,7 @@ async function load(path: string, cookie?: string) {
   return { status: response.status, data: (await response.json()).data };
 }
 
-it("returns only directory metadata and reads one free lesson on the same mixed course", async () => {
+it("L20803-LESSON-DIRECTORY returns only directory metadata and reads one free lesson on the same mixed course", async () => {
   const directory = await load(outline);
   expect(
     directory.data.directory.map((entry: { id: string; free: boolean }) => [
@@ -146,7 +146,7 @@ it("returns only directory metadata and reads one free lesson on the same mixed 
   expect(enrollments.rows).toEqual([{ id: "prompt-basics.learner" }]);
 });
 
-it("distinguishes visitor and signed-in locks, gates entitled users, and reuses current task and download checks", async () => {
+it("L20803-LESSON-ACCESS distinguishes visitor and signed-in locks, gates entitled users, and reuses current task and download checks", async () => {
   for (const cookie of ["", other]) {
     const lock = await load(
       paid + "?context=forged&enrollmentId=prompt-basics.learner",
@@ -240,7 +240,7 @@ it("distinguishes visitor and signed-in locks, gates entitled users, and reuses 
   }
 });
 
-it("handles fully public and fully paid courses, draft and withdrawn lessons, and unrelated offering access", async () => {
+it("L20803-LESSON-LIFECYCLE handles fully public and fully paid courses, draft and withdrawn lessons, and unrelated offering access", async () => {
   const allPublic = await load("/courses/prompt-basics-public");
   expect(allPublic.data.directory).toHaveLength(3);
   expect(
@@ -308,7 +308,7 @@ it("handles fully public and fully paid courses, draft and withdrawn lessons, an
   }
 });
 
-it("only allows a same-origin course address for the login round trip", async () => {
+it("L20803-LESSON-RETURN only allows a same-origin course address for the login round trip", async () => {
   const config = readConfig({});
   expect(safeReturnTo(paid, config)).toBe(origin + paid);
   const login = await request(

@@ -57,7 +57,7 @@ it("F0301-PUBLIC keeps public routes and their data dependency free of learn, DB
   ]);
 });
 
-it("redirects only a reviewed preview-to-lesson match to the configured Learn origin", () => {
+it("L20803-WWW-PREVIEW redirects only a reviewed preview-to-lesson match to the configured Learn origin", () => {
   const preview = publicCourses[0].preview!;
   const origin = "https://learn.example.test";
   expect(learnPreviewUrl(preview, origin)).toBeUndefined();

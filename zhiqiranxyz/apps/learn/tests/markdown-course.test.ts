@@ -93,7 +93,7 @@ async function reorder(name: string) {
   return directory;
 }
 
-it("generates byte-identical draft JSON with the three access/format combinations and an existing task", () => {
+it("L20803-MARKDOWN-GENERATE generates byte-identical draft JSON with the three access/format combinations and an existing task", () => {
   const bytes = generate();
   expect(generate()).toBe(bytes);
   const course: Course = JSON.parse(bytes);
@@ -133,7 +133,7 @@ it("generates byte-identical draft JSON with the three access/format combination
   });
 });
 
-it("keeps course, lesson, node, block, media, study and task identities across reorder and rename", async () => {
+it("L20803-MARKDOWN-IDS keeps course, lesson, node, block, media, study and task identities across reorder and rename", async () => {
   const original: Course = JSON.parse(generate());
   const moved: Course = JSON.parse(generate(await reorder("reordered")));
   expect(moved.lessons.map((lesson) => lesson.id)).toEqual(
@@ -148,7 +148,7 @@ it("keeps course, lesson, node, block, media, study and task identities across r
   );
 });
 
-it("reports bad lesson, media and existing task references against their source files", async () => {
+it("L20803-MARKDOWN-REFERENCES reports bad lesson, media and existing task references against their source files", async () => {
   const broken = await copy("broken");
   await edit(
     broken,
@@ -198,7 +198,7 @@ it("reports bad lesson, media and existing task references against their source 
   );
 });
 
-it("imports and reimports through the authenticated management API as a private draft in PGlite", async () => {
+it("L20803-MARKDOWN-IMPORT imports and reimports through the authenticated management API as a private draft in PGlite", async () => {
   const f = await fixture();
   try {
     await reset(f.pg);

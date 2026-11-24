@@ -371,6 +371,29 @@ try {
       2,
     ) + "\n",
   );
+  const output = process.env.LEARN_FIRST_BATCH_EVIDENCE;
+  if (output && (confirmPayment || reconcilePayment)) {
+    const label = reconcilePayment
+      ? "course-reconciliation-browser"
+      : "course-payment-browser";
+    await writeFile(
+      path.join(output, label + ".json"),
+      JSON.stringify(
+        {
+          verificationId: process.env.LEARN_VERIFICATION_ID,
+          scope: "fixture",
+          result: reconcilePayment
+            ? "PASS_COURSE_RECONCILIATION_BROWSER_FIXTURE"
+            : "PASS_COURSE_PAYMENT_BROWSER_FIXTURE",
+          order: finalOrder,
+          settlement,
+          reconciliation,
+        },
+        null,
+        2,
+      ) + "\n",
+    );
+  }
   console.log(
     "PASS outline and lesson checkout, owner refresh and restart, blocked purchase and sale management",
   );

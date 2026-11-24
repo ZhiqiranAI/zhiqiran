@@ -202,10 +202,13 @@ try {
     path.dirname(receiptPath),
     "browser-evidence.json",
   );
-  await writeFile(
-    evidencePath,
+  const evidence =
     JSON.stringify(
       {
+        verificationId: process.env.LEARN_VERIFICATION_ID,
+        result: "PASS_COURSE_RELEASE_BROWSER_FIXTURE",
+        scope: "fixture",
+        revisions: receipt.revisions,
         lesson,
         panel: "account continuation",
         resumedMs: receipt.progressMs,
@@ -220,8 +223,11 @@ try {
       },
       null,
       2,
-    ) + "\n",
-  );
+    ) + "\n";
+  await writeFile(evidencePath, evidence);
+  const output = process.env.LEARN_FIRST_BATCH_EVIDENCE;
+  if (output)
+    await writeFile(path.join(output, "course-release-browser.json"), evidence);
   console.log(
     "PASS release revision, legacy links, cross-device playback and approved original",
   );

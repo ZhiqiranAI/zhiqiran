@@ -323,7 +323,7 @@ async function buy() {
   return order.orderNo as string;
 }
 
-it("publishes, revises, learns and exports the same synthetic course through current APIs", async () => {
+it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthetic course through current APIs", async () => {
   const original = await compile();
   const draft = await json(managerPath, editor, {
     course: original,
@@ -544,6 +544,20 @@ it("publishes, revises, learns and exports the same synthetic course through cur
   };
   const path = join(directory, "receipt.json");
   await writeFile(path, JSON.stringify(receipt, null, 2) + "\n");
+  const output = process.env.LEARN_FIRST_BATCH_EVIDENCE;
+  if (output)
+    await writeFile(
+      join(output, "course-release-fixture.json"),
+      JSON.stringify(
+        {
+          verificationId: process.env.LEARN_VERIFICATION_ID,
+          receipt: path,
+          ...receipt,
+        },
+        null,
+        2,
+      ) + "\n",
+    );
   console.log("Course release fixture evidence " + path);
 }, 45000);
 

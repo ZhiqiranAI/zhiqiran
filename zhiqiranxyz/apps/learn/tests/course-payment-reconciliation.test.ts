@@ -137,18 +137,24 @@ afterAll(async () => {
     await mkdir(artifacts, { recursive: true });
     const receipt = await mkdtemp(join(artifacts, "payment-reconciliation-"));
     const filename = join(receipt, "simulated-evidence.json");
-    await writeFile(
-      filename,
+    const bytes =
       JSON.stringify(
         {
           scope: "F16-03 fixture only",
+          verificationId: process.env.LEARN_VERIFICATION_ID,
           formalMerchantEvidence: "NOT_RUN",
           results: Object.fromEntries(evidence),
         },
         null,
         2,
-      ) + "\n",
-    );
+      ) + "\n";
+    await writeFile(filename, bytes);
+    const output = process.env.LEARN_FIRST_BATCH_EVIDENCE;
+    if (output)
+      await writeFile(
+        join(output, "course-reconciliation-fixture.json"),
+        bytes,
+      );
     console.log("AC-PAY-01/02 fixture evidence " + filename);
   }
 });
@@ -343,7 +349,7 @@ function interruptBeforeCommit(orderNo: string) {
   });
 }
 
-it("upgrades a task-4 payment and a full provider refund revokes only its source", async () => {
+it("AC-PAY-02-REFUND-SOURCE upgrades a task-4 payment and a full provider refund revokes only its source", async () => {
   const buyer = "fixture-legacy";
   const [{ order_no: orderNo }] = (
     await store.pg.query<{ order_no: string }>(
@@ -406,7 +412,7 @@ it("upgrades a task-4 payment and a full provider refund revokes only its source
   });
 });
 
-it("AC-PAY-01/02 recovers a lost Alipay notification and an interrupted settlement, then reconciles duplicate and primary refunds", async () => {
+it("AC-PAY-02-RECOVERY-DUPLICATE recovers a lost Alipay notification and an interrupted settlement, then reconciles duplicate and primary refunds", async () => {
   const buyer = "fixture-other";
   expect(
     await request(
@@ -682,7 +688,7 @@ it("AC-PAY-01/02 recovers a lost Alipay notification and an interrupted settleme
 const testChannels = ["alipay_mock", "wechat_mock"] as const;
 
 it.each(testChannels)(
-  "AC-PAY-01/02 keeps a canceled %s order locked until late credit reaches the same owner",
+  "AC-PAY-02-LATE-%s keeps a canceled order locked until late credit reaches the same owner",
   async (channel) => {
     const buyer = "fixture-wechat";
     expect(
@@ -753,7 +759,7 @@ it.each(testChannels)(
 );
 
 it.each(testChannels)(
-  "AC-PAY-02 leaves a %s amount mismatch uncredited until refund evidence",
+  "AC-PAY-02-MISMATCH-%s leaves a amount mismatch uncredited until refund evidence",
   async (channel) => {
     const buyer = "fixture-mismatch";
     const pending = await order(buyer);
@@ -822,7 +828,7 @@ it.each(testChannels)(
   },
 );
 
-it("keeps the durable scan and channel ledger behind fixture and role checks", async () => {
+it("AC-PAY-02-ROLE-FENCE keeps the durable scan and channel ledger behind fixture and role checks", async () => {
   await expect(runPaymentChecks(db)).rejects.toMatchObject({
     code: "ACCESS_DENIED",
   });

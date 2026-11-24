@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, expect, it } from "vitest";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { createHash } from "node:crypto";
 import { createRuntime } from "../src/server/runtime.server";
@@ -14,6 +14,7 @@ const origin = "http://127.0.0.1:3020";
 const key = "learn/dev/objects/course.txt";
 let f: Awaited<ReturnType<typeof fixture>>;
 let retire: string, fence: string, permissions: string;
+let courseMigrations: string[];
 let bytes: Buffer;
 let digest: string;
 
@@ -22,6 +23,9 @@ beforeAll(async () => {
   [retire, fence, permissions] = await Promise.all([
     "048-retire-offline-teaching.sql", "049-online-retirement-fence.sql", "permissions.sql",
   ].map((file) => readFile(new URL(file, sql), "utf8")));
+  courseMigrations = await Promise.all((await readdir(sql)).filter((file) => /^05[0-4]-.*\.sql$/.test(file))
+    .sort().map((file) => readFile(new URL(file, sql), "utf8")));
+  expect(courseMigrations).toHaveLength(5);
   bytes = await readFile(new URL("../content/fixtures/file-review/source.pdf", import.meta.url));
   digest = createHash("sha256").update(bytes).digest("hex");
 }, 30_000);
@@ -31,6 +35,10 @@ afterEach(async () => { await f?.pg.close(); });
 async function migrate() {
   await f.pg.exec(retire);
   await f.pg.exec(fence);
+}
+
+async function installCourseMigrations() {
+  for (const migration of courseMigrations) await f.pg.exec(migration);
 }
 
 async function provision() {
@@ -91,6 +99,7 @@ it("L20802-EMPTY installs the online schema and least-privilege grants from an e
   expect((await f.pg.query("SELECT count(*)::int AS n FROM public.learn_accounts")).rows).toEqual([{ n: 0 }]);
   await provision();
   await migrate();
+  await installCourseMigrations();
   await f.pg.exec(permissions);
   await f.pg.exec("CREATE ROLE learn_document_runtime NOLOGIN");
   await f.pg.exec(permissions);
@@ -99,9 +108,14 @@ it("L20802-EMPTY installs the online schema and least-privilege grants from an e
     has_function_privilege('learn_document_runtime','public.learn_security_archive_state()','EXECUTE') AS document_archive,
     has_function_privilege('learn_web_runtime','public.learn_download_resource(text,text,jsonb)','EXECUTE') AS web_download,
     has_function_privilege('learn_preview_runtime','public.learn_file_review_input(text)','EXECUTE') AS preview_input,
-    has_function_privilege('learn_conversion_runtime','public.learn_claim_file_conversion(text,integer)','EXECUTE') AS conversion_claim
+    has_function_privilege('learn_conversion_runtime','public.learn_claim_file_conversion(text,integer)','EXECUTE') AS conversion_claim,
+    has_function_privilege('learn_web_runtime','public.learn_online_legacy_target(text,text)','EXECUTE') AS web_course_legacy,
+    has_function_privilege('learn_web_runtime','public.learn_install_markdown_release(text,jsonb,jsonb)','EXECUTE') AS web_install,
+    has_function_privilege('learn_web_runtime','public.learn_run_test_payment_checks(integer)','EXECUTE') AS web_scan,
+    has_function_privilege('learn_worker_runtime','public.learn_run_test_payment_checks(integer)','EXECUTE') AS worker_scan
   `)).rows).toEqual([{
     document_retired: true, document_archive: false, web_download: true, preview_input: true, conversion_claim: true,
+    web_course_legacy: true, web_install: false, web_scan: false, worker_scan: true,
   }]);
 }, 30_000);
 
@@ -127,6 +141,7 @@ it("L20802-RETIRE rejects retired paths and SQL capabilities after replaying the
   await registerBytes();
   await migrate();
   await migrate();
+  await installCourseMigrations();
   await f.pg.exec(permissions);
   expect((await f.pg.query("SELECT id,active FROM learn_enrollments WHERE id IN ('e1','ec1') ORDER BY id")).rows)
     .toEqual([{ id: "e1", active: true }, { id: "ec1", active: false }]);
@@ -228,6 +243,11 @@ it("L20802-FIRST-BATCH preserves current course admission across both migrations
   await expect(read()).rejects.toMatchObject({ code: "ACCESS_DENIED", sqlState: "42501" });
   await f.pg.exec(retire);
   expect((await call(course)).status).toBe(403);
+  await installCourseMigrations();
+  await f.pg.exec(permissions);
+  const adp = await call("/api/courses/adp-fde");
+  expect(adp.status).toBe(404);
+  expect(await adp.json()).toMatchObject({ data: { state: "not_found" } });
 
   await f.pg.exec(`
     INSERT INTO learn_first_batch_offerings VALUES('study.online',repeat('d',64),'local-review','2099-01-01');

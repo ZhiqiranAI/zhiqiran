@@ -117,7 +117,7 @@ function post(
   });
 }
 
-it("creates one owner-bound pending order for the original lesson, and access remains locked", async () => {
+it("AC-PAY-01-ORDER creates one owner-bound pending order for the original lesson, and access remains locked", async () => {
   const quote = await response(checkout + "?lessonId=" + lessonId, buyer);
   expect(quote.data.checkout).toMatchObject({
     state: "available",
@@ -178,7 +178,7 @@ it("creates one owner-bound pending order for the original lesson, and access re
   ).toEqual([]);
 });
 
-it("checks origin, session and input while using the DB quote for an outline order", async () => {
+it("AC-PAY-01-QUOTE checks origin, session and input while using the DB quote for an outline order", async () => {
   const token = await csrf(buyer);
   expect((await call(checkout)).status).toBe(401);
   const {
@@ -236,7 +236,7 @@ it("checks origin, session and input while using the DB quote for an outline ord
   ).toEqual({ state: "entitled", returnPath: lesson });
 });
 
-it("updates sale settings with course editor scope, rejects stale prices and blocks an old quote after delisting", async () => {
+it("AC-PAY-01-LISTING updates sale settings with course editor scope, rejects stale prices and blocks an old quote after delisting", async () => {
   const token = await csrf(buyer);
   const editorToken = await csrf(editor);
   const config = await response(sale, editor);
@@ -287,7 +287,7 @@ it("updates sale settings with course editor scope, rejects stale prices and blo
   expect((await response(orders, buyer)).data).toHaveLength(1);
 });
 
-it("keeps the checkout disabled without the local flag and rejects it at the real DB boundary", async () => {
+it("AC-PAY-01-FIXTURE keeps the checkout disabled without the local flag and rejects it at the real DB boundary", async () => {
   const disabled = createRuntime(
     readConfig({}),
     authority,
@@ -352,7 +352,7 @@ async function assertNoGrant(orderNo: string) {
   ).toEqual([]);
 }
 
-it("accepts one durable simulated receipt, opens only the buyer's course and replays an already paid order", async () => {
+it("AC-PAY-01-SETTLED accepts one durable simulated receipt, opens only the buyer's course and replays an already paid order", async () => {
   const order = await placeOrder(lessonId);
   expect((await confirm(order.orderNo, entitled)).status).toBe(404);
   expect(
@@ -426,7 +426,7 @@ it("accepts one durable simulated receipt, opens only the buyer's course and rep
   ).toHaveLength(1);
 });
 
-it("keeps an unconfirmed or mismatched durable channel result pending without granting access", async () => {
+it("AC-PAY-02-UNCONFIRMED keeps an unconfirmed or mismatched durable channel result pending without granting access", async () => {
   const pending = await placeOrder(lessonId);
   const mismatched = await placeOrder();
   await store.pg.query(
@@ -450,7 +450,7 @@ it("keeps an unconfirmed or mismatched durable channel result pending without gr
   ).toHaveLength(2);
 });
 
-it("rolls back the payment and grant together and reuses the previously saved simulated transaction", async () => {
+it("AC-PAY-02-ATOMIC rolls back the payment and grant together and reuses the previously saved simulated transaction", async () => {
   const order = await placeOrder(lessonId);
   await store.pg.exec(`
     CREATE FUNCTION public.test_reject_course_payment() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -479,7 +479,7 @@ it("rolls back the payment and grant together and reuses the previously saved si
   ).toEqual([initial]);
 });
 
-it("preserves the original enrollment ID and previous grant attributes when buying after expiry", async () => {
+it("AC-PAY-01-RENEWAL preserves the original enrollment ID and previous grant attributes when buying after expiry", async () => {
   const order = await placeOrder();
   await store.pg
     .exec(`INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_from,valid_until)
@@ -501,7 +501,7 @@ it("preserves the original enrollment ID and previous grant attributes when buyi
   ).toEqual([{ id: "earlier-enrollment" }]);
 });
 
-it("rejects simulated receipts in both formal adapter contracts and in the real database runtime", async () => {
+it("AC-PAY-02-PRODUCTION-FENCE rejects simulated receipts in both formal adapter contracts and in the real database runtime", async () => {
   const order = await placeOrder();
   const mockReceipt = {
     merchantOrderNo: order.orderNo,

@@ -16,6 +16,7 @@ import {
   digest,
 } from "./stage-policy.mjs";
 import { firstBatchInputs, firstBatchPredecessors, firstBatchRepair, freezeFirstBatch } from "./first-batch-freeze.mjs";
+import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
 import { validateProduction } from "./production-policy.mjs";
 import { readRealAdmission } from "./real-admission.mjs";
 import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
@@ -780,11 +781,13 @@ try {
       path.join(output, "receipt.json"),
       JSON.stringify(receipt, null, 2) + "\n",
     );
-  function run(label, script, extra = []) {
+  function run(label, script, extra = [], env = {}) {
     const cmd = [script, ...extra];
     const child = spawnSync(process.execPath, cmd, {
       cwd: app,
       env: { ...process.env, LEARN_VERIFICATION_ID: receipt.verificationId,
+        ...(isFirstBatchClosure ? { LEARN_FIRST_BATCH_EVIDENCE: output } : {}),
+        ...env,
         ...(isFirstBatch ? { TOOL_ADAPTER_MODE: "fixture", TOOL_VERIFICATION_ID: receipt.verificationId } : {}) },
       encoding: "utf8",
       timeout: suite.timeoutMs ?? 180000,
@@ -912,6 +915,31 @@ try {
       }
       run("build", "scripts/run.mjs", ["build"]);
       run("http", "scripts/run.mjs", ["test:smoke"]);
+      if (isFirstBatchClosure) {
+        const bindCourseProof = (file) => {
+          const bytes = readFileSync(path.join(output, file));
+          const proof = JSON.parse(bytes);
+          if (proof.verificationId !== receipt.verificationId)
+            throw Error("FIRST_BATCH_COURSE_PROOF_RUN:" + file);
+          return { proof, sha256: digest(bytes) };
+        };
+        const release = bindCourseProof("course-release-fixture.json");
+        const reconciliation = bindCourseProof("course-reconciliation-fixture.json");
+        if (release.proof.subject !== "prompt-basics" || !release.proof.practice?.retest ||
+            reconciliation.proof.formalMerchantEvidence !== "NOT_RUN" ||
+            Object.keys(reconciliation.proof.results).length !== 7)
+          throw Error("INCOMPLETE_FIRST_BATCH_COURSE_FIXTURE");
+        closureProofs["course-release-fixture"] = { result: "PASS_FIXTURE", sha256: release.sha256 };
+        closureProofs["course-reconciliation-fixture"] = { result: "PASS_FIXTURE", sha256: reconciliation.sha256 };
+        for (const entry of courseCoverage.browser) {
+          run(entry.label, "scripts/run.mjs", [entry.command],
+            entry.label === "course-release-browser" ? { LEARN_RELEASE_RECEIPT: release.proof.receipt } : {});
+          const { proof, sha256 } = bindCourseProof(entry.file);
+          if (proof.result !== entry.result || proof.scope !== "fixture")
+            throw Error("FIRST_BATCH_COURSE_BROWSER_PROOF:" + entry.label);
+          closureProofs[entry.label] = { result: proof.result, sha256, coverage: entry.coverage };
+        }
+      }
       if (isAdpWorkflow) {
         run("adp-media-browser", "scripts/run.mjs", ["test:adp-media"]);
         const proof = JSON.parse(readFileSync(path.join(app, ".artifacts/adp-study-video-browser", receipt.verificationId + ".json"), "utf8"));

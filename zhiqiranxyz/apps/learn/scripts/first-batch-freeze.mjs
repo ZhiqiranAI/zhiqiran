@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
 import { digest, validateTestReport } from "./stage-policy.mjs";
 import { engineBuild, engineBuilds, loadCore, verifyArtifact } from "../../../packages/prompt-optimizer-adapter/src/core.server.mjs";
 
@@ -127,11 +128,25 @@ function collectAssertions(output, inputs, predecessors, repair) {
       return { id, ...matches[0] };
     }),
   };
-  write(output, "assertions.json", { coverage, repair: repairCoverage, applications: appResults });
+  const courseAssertions = validateCourseCoverage(appResults);
+  write(output, "assertions.json", { coverage, repair: repairCoverage, courses: courseAssertions, applications: appResults });
   return {
     assertions: Object.fromEntries(Object.entries(appResults).map(([app, tests]) => [app, tests.length])),
     repairCoverage,
+    courseAssertions,
   };
+}
+
+export function validateCourseCoverage(appResults) {
+  const registered = new Set();
+  return courseCoverage.tests.map((row) => {
+    if (registered.has(row.id)) throw Error("FIRST_BATCH_DUPLICATE_COURSE_ASSERTION:" + row.id);
+    registered.add(row.id);
+    const found = appResults[row.application].filter(({ title }) => title.startsWith(row.id + " "));
+    if (found.length !== 1 || found[0].file !== row.file || found[0].status !== "passed")
+      throw Error("FIRST_BATCH_MISSING_COURSE_ASSERTION:" + row.id);
+    return { ...row, test: found[0].name, result: found[0].status };
+  });
 }
 
 function tree(directory) {
@@ -145,7 +160,7 @@ function tree(directory) {
 export function freezeFirstBatch(output, receipt, before, predecessors, proofs) {
   if (digest(JSON.stringify(firstBatchInputs(receipt.sha))) !== digest(JSON.stringify(before)))
     throw Error("FIRST_BATCH_INPUTS_CHANGED");
-  const { assertions, repairCoverage } = collectAssertions(output, before, predecessors, receipt.repair);
+  const { assertions, repairCoverage, courseAssertions } = collectAssertions(output, before, predecessors, receipt.repair);
   const engines = Object.values(engineBuilds).map((manifest) => {
     const prefix = "zhiqiranxyz/packages/prompt-optimizer-adapter/releases/" +
       (manifest.buildId === engineBuild.buildId ? "" : "candidate-b/");
@@ -179,6 +194,7 @@ export function freezeFirstBatch(output, receipt, before, predecessors, proofs) 
     node: receipt.node, scope: "FIRST_BATCH_F_CONTROLLED_ONLY",
     inputDigest: digest(JSON.stringify(before)), builds, assertions, proofs,
     packages, repair: repairCoverage,
+    courses: { assertions: courseAssertions.length, browserProofs: courseCoverage.browser.map(({ label }) => label) },
     engines: { default: engineBuild.buildId, registered: engines, profiles },
     sql: { learn: sql("learn/db/initialization/"), tool: sql("tool/db/forward/"), api: sql("api/scripts/auth/sql/"),
       execution: before.filter(({ file }) => file.startsWith("zhiqiranxyz/packages/ai-execution/db/") && file.endsWith(".sql")) },

@@ -1,0 +1,272 @@
+{
+  "tests": [
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-GENERATE",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-IDS",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-REFERENCES",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-IMPORT",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-DIRECTORY",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-ACCESS",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-LIFECYCLE",
+      "coverage": [
+        "COURSE-READER"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-RETURN",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-ORDER",
+      "coverage": [
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-QUOTE",
+      "coverage": [
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-LISTING",
+      "coverage": [
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-FIXTURE",
+      "coverage": [
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-SETTLED",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-02-UNCONFIRMED",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-02-ATOMIC",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-RENEWAL",
+      "coverage": [
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-02-PRODUCTION-FENCE",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-release.test.ts",
+      "id": "L20803-COURSE-RELEASE",
+      "coverage": [
+        "COURSE-RELEASE",
+        "COURSE-READER",
+        "AC-PAY-01"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-REFUND-SOURCE",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-RECOVERY-DUPLICATE",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-LATE-alipay_mock",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-LATE-wechat_mock",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-MISMATCH-alipay_mock",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-MISMATCH-wechat_mock",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-ROLE-FENCE",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    },
+    {
+      "application": "www",
+      "file": "src/features/courses/courses-page.test.tsx",
+      "id": "L20803-WWW-PREVIEW",
+      "coverage": [
+        "COURSE-RELEASE"
+      ]
+    },
+    {
+      "application": "learn",
+      "file": "tests/runner.test.ts",
+      "id": "L20803-COLLECTION",
+      "coverage": [
+        "COURSE-RELEASE",
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "label": "course-reader-browser",
+      "command": "test:online-reader:browser",
+      "file": "course-reader-browser.json",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ],
+      "result": "PASS_COURSE_READER_BROWSER_FIXTURE"
+    },
+    {
+      "label": "course-release-browser",
+      "command": "test:course-release:browser",
+      "file": "course-release-browser.json",
+      "coverage": [
+        "COURSE-RELEASE",
+        "COURSE-READER"
+      ],
+      "result": "PASS_COURSE_RELEASE_BROWSER_FIXTURE"
+    },
+    {
+      "label": "course-payment-browser",
+      "command": "test:course-payments:browser",
+      "file": "course-payment-browser.json",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ],
+      "result": "PASS_COURSE_PAYMENT_BROWSER_FIXTURE"
+    },
+    {
+      "label": "course-reconciliation-browser",
+      "command": "test:payment-reconciliation:browser",
+      "file": "course-reconciliation-browser.json",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "result": "PASS_COURSE_RECONCILIATION_BROWSER_FIXTURE"
+    }
+  ]
+}

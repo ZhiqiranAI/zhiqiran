@@ -306,3 +306,25 @@ it("admits the first online L2 target using its own candidate and F gate", async
     ...receipt, task: "L3-I01", receipts: { "L3-G-F": receipt.receipts["L2-G-F"] },
   }, context)).toThrow("MISSING_ADMISSION_RECEIPT:L2-RELEASE");
 });
+
+
+it("L20803-COLLECTION requires each frozen course assertion to pass once in its registered file", async () => {
+  const { validateCourseCoverage } = await load("first-batch-freeze.mjs");
+  const registry = JSON.parse(readFileSync(path.join(app, "acceptance/first-batch-courses.json"), "utf8"));
+  const reports = Object.fromEntries(["learn", "www"].map((application) => [
+    application, registry.tests.filter((row: { application: string }) => row.application === application)
+      .map(({ id, file }: { id: string; file: string }) => ({
+        title: id + " example", name: id + " example", file, status: "passed",
+      })),
+  ]));
+  expect(validateCourseCoverage(reports)).toHaveLength(registry.tests.length);
+  const original = reports.learn[0];
+  for (const extra of [
+    [],
+    [{ ...original, file: "tests/another.test.ts" }],
+    [{ ...original, status: "skipped" }],
+    [original, original],
+  ]) expect(() => validateCourseCoverage({
+    ...reports, learn: [...reports.learn.slice(1), ...extra],
+  })).toThrow("FIRST_BATCH_MISSING_COURSE_ASSERTION");
+});

@@ -101,6 +101,7 @@ const env = Object.fromEntries(
     "LEARN_VERIFICATION_ID",
     "LEARN_OWNER_EXPORT_PROOF_ID",
     "LEARN_RELEASE_RECEIPT",
+    "LEARN_FIRST_BATCH_EVIDENCE",
   ]
     .filter((k) => process.env[k])
     .map((k) => [k, process.env[k]]),
