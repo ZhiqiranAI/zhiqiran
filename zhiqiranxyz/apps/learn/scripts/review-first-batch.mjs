@@ -55,12 +55,25 @@ check(numbered.length === 54 && numbered.every(({ file }, i) => path.basename(fi
 for (const { file, sha256 } of numbered.slice(0, 49))
   check(sha256 === digest(git("show", oldGate.sha + ":" + file)), "GATE_HISTORICAL_MIGRATION_CHANGED:" + file);
 
+const reports = {
+  learn: "vitest.json", tool: "tool-vitest.json", www: "www-vitest.json",
+  api: "api-vitest.json", shared: "shared-vitest.json",
+};
+check(Object.keys(candidate.assertions).length === Object.keys(reports).length, "GATE_APPLICATION_SET");
 const counts = {};
-for (const [application, count] of Object.entries(candidate.assertions)) {
+for (const [application, report] of Object.entries(reports)) {
+  const count = candidate.assertions[application];
   const entries = assertions.applications[application];
-  const names = new Set(entries.map(({ file, name }) => file + "\0" + name));
-  check(count === entries.length && count === names.size && entries.every(({ status }) => status === "passed"),
-    "GATE_ASSERTION_COUNT:" + application);
+  const base = path.join(root, "zhiqiranxyz", application === "shared" ? "" : "apps/" + application);
+  const raw = parse(report);
+  const reported = raw.testResults.flatMap((row) => row.assertionResults.map((test) => ({
+    file: path.relative(base, row.name), title: test.title, name: test.fullName, status: test.status,
+  })));
+  // Some historical parameterized tests intentionally share a display title.
+  // Preserve their rows and use exact, unique selectors for registered cases.
+  check(raw.success && raw.numTotalTests === count && raw.numPassedTests === count &&
+    count === entries.length && entries.every(({ status }) => status === "passed") &&
+    JSON.stringify(entries) === JSON.stringify(reported), "GATE_ASSERTION_COUNT:" + application);
   counts[application] = count;
 }
 check(counts.learn === receipt.testCount && counts.tool === receipt.toolTestCount &&
