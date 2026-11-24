@@ -64,7 +64,7 @@
       "targetStage": "RELEASE",
       "targetTask": "L2-RELEASE-02",
       "status": "NOT_RUN",
-      "missingPrerequisite": "G-P, teaching/trial/operations and explicit publication authorization"
+      "missingPrerequisite": "G-P, technical workflow rehearsal and operations and explicit publication authorization"
     }
   ]
 }

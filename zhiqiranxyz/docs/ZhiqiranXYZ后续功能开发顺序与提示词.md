@@ -1,5 +1,7 @@
 # ZhiqiranXYZ 后续功能开发顺序与提示词
 
+当前平台开发从[P 阶段准入任务与提示词](./admission/l2-p/P阶段准入任务与提示词.md)的任务 1 开始。
+
 2026-11-18（北京时间），以 `50feee5209cbcafa3badd68f04149a87de1eb1b2` 为当前开发基线。L2-G-F 已通过，923 项 F 回归通过，I01 开发回执和 I02 两轮本地回执已齐。现行任务卡显示，L2 自学主链、提示词工作坊和资料问答已经有本地实现。开工前无需追加测试。实际首批非 ADP 内容、受众、许可仍待核对，仓库的首批 fixture 中正式内容与受众清单均为空。 [现行实施计划](./ZhiqiranXYZ学习应用开发实施计划.md#online-scope) · [同 SHA F Gate](./execution/learn/L2-G-F/attempt-07/gate.json) · [首批 fixture 清单](../apps/learn/content/fixtures/first-batch.json) · [最近 I02 回执](./execution/learn/L2-I02/attempt-02/receipt.json)
 
 ## 执行顺序
@@ -57,4 +59,4 @@
 
 ## 后续验收
 
-真实 I02 的模型质量、费用、目标 Worker 和跨应用验收，以及 P 的性能、恢复和受限试点，按实施计划和首批发布范围安排。ADP 真实联调仍等待首批 L2 实际发布及该切片素材和授权就绪。 [首批发布与 ADP 检查点](./release/first-batch.md) · [ADP 逐课清单](./execution/learn/L2-F07-03/attempt-01/follow-up.md) · [独立 F09 差异回执](./execution/learn/L2-G-F/attempt-06/standalone-f09-check.json)
+真实 I02 的模型质量、费用、目标 Worker 和跨应用验收，以及 P 的性能、恢复和技术发布演练，按实施计划和首批发布范围安排。ADP 真实联调仍等待首批 L2 实际发布及该切片素材和授权就绪。 [首批发布与 ADP 检查点](./release/first-batch.md) · [ADP 逐课清单](./execution/learn/L2-F07-03/attempt-01/follow-up.md) · [独立 F09 差异回执](./execution/learn/L2-G-F/attempt-06/standalone-f09-check.json)

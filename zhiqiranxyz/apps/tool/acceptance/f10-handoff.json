@@ -64,7 +64,7 @@
       "targetStage": "P",
       "targetTask": "L2-P02-03",
       "status": "NOT_RUN",
-      "missingPrerequisite": "Real trial, service/security/operational handoff"
+      "missingPrerequisite": "Test-account workflow, security checks and operational handoff"
     },
     {
       "assertionId": "F10-RELEASE",
