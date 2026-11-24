@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "sha": "cfec82f24230351e6236d9a36e35c17a153f0bf2",
+  "candidateFile": "./candidate.json",
+  "candidateSha256": "6d0a699cf85f4e603705f73adf84a8d4377f0411df4ed9eea5eebd3ad300784d",
+  "receiptFile": "./receipt.json",
+  "receiptSha256": "06328de42544b6044cabb4eab4a9eb20efd9e8eb8e4c84611ad780faf74e231a",
+  "verificationId": "8e086a05-3c31-42eb-b6ba-79ebceb8e3ea",
+  "frozenPassingTests": 950,
+  "openBlockingFindings": [],
+  "previousGate": {
+    "file": "../attempt-07/gate.json",
+    "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+    "result": "PASS",
+    "evidenceDigest": "bdea7e38aa08030dd614f6f1e01ea752ed9483bc75c83ae5fa45afa3ef78627f"
+  },
+  "fEvidenceIntegrity": "./f-evidence-check.json",
+  "localBuildArchive": {
+    "file": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-24T09-42-53.695Z-8802d668-b593-4a33-9c35-0c734cdeb828/local-builds.tar.gz",
+    "sha256": "efa957a087bdc22e7376a62951585b8b9b831795007330996cb9dda2bb33fed3",
+    "files": 324
+  },
+  "reviewer": "Codex local acceptance review",
+  "reviewedAt": "2026-11-24T17:49:20+08:00",
+  "independentHumanSignoff": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "realCloudCalls": 0,
+  "l2IntegrationAdmission": "BLOCKED_PENDING_VERIFIED_ISOLATED_TARGET_AUTHORIZATION_AND_EXECUTION_EVIDENCE"
+}

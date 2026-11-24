@@ -1,0 +1,330 @@
+{
+  "sha": "cfec82f24230351e6236d9a36e35c17a153f0bf2",
+  "verificationId": "8e086a05-3c31-42eb-b6ba-79ebceb8e3ea",
+  "tests": [
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-GENERATE",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ],
+      "test": "L20803-MARKDOWN-GENERATE generates byte-identical draft JSON with the three access/format combinations and an existing task",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-IDS",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ],
+      "test": "L20803-MARKDOWN-IDS keeps course, lesson, node, block, media, study and task identities across reorder and rename",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-REFERENCES",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ],
+      "test": "L20803-MARKDOWN-REFERENCES reports bad lesson, media and existing task references against their source files",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/markdown-course.test.ts",
+      "id": "L20803-MARKDOWN-IMPORT",
+      "coverage": [
+        "COURSE-MARKDOWN"
+      ],
+      "test": "L20803-MARKDOWN-IMPORT imports and reimports through the authenticated management API as a private draft in PGlite",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-DIRECTORY",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ],
+      "test": "L20803-LESSON-DIRECTORY returns only directory metadata and reads one free lesson on the same mixed course",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-ACCESS",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ],
+      "test": "L20803-LESSON-ACCESS distinguishes visitor and signed-in locks, gates entitled users, and reuses current task and download checks",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-LIFECYCLE",
+      "coverage": [
+        "COURSE-READER"
+      ],
+      "test": "L20803-LESSON-LIFECYCLE handles fully public and fully paid courses, draft and withdrawn lessons, and unrelated offering access",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/online-course-reader.test.ts",
+      "id": "L20803-LESSON-RETURN",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ],
+      "test": "L20803-LESSON-RETURN only allows a same-origin course address for the login round trip",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-ORDER",
+      "coverage": [
+        "AC-PAY-01"
+      ],
+      "test": "AC-PAY-01-ORDER creates one owner-bound pending order for the original lesson, and access remains locked",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-QUOTE",
+      "coverage": [
+        "AC-PAY-01"
+      ],
+      "test": "AC-PAY-01-QUOTE checks origin, session and input while using the DB quote for an outline order",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-LISTING",
+      "coverage": [
+        "AC-PAY-01"
+      ],
+      "test": "AC-PAY-01-LISTING updates sale settings with course editor scope, rejects stale prices and blocks an old quote after delisting",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-FIXTURE",
+      "coverage": [
+        "AC-PAY-01"
+      ],
+      "test": "AC-PAY-01-FIXTURE keeps the checkout disabled without the local flag and rejects it at the real DB boundary",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-SETTLED",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-01-SETTLED accepts one durable simulated receipt, opens only the buyer's course and replays an already paid order",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-02-UNCONFIRMED",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-UNCONFIRMED keeps an unconfirmed or mismatched durable channel result pending without granting access",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-02-ATOMIC",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-ATOMIC rolls back the payment and grant together and reuses the previously saved simulated transaction",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-01-RENEWAL",
+      "coverage": [
+        "AC-PAY-01"
+      ],
+      "test": "AC-PAY-01-RENEWAL preserves the original enrollment ID and previous grant attributes when buying after expiry",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-orders.test.ts",
+      "id": "AC-PAY-02-PRODUCTION-FENCE",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-PRODUCTION-FENCE rejects simulated receipts in both formal adapter contracts and in the real database runtime",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-release.test.ts",
+      "id": "L20803-COURSE-RELEASE",
+      "coverage": [
+        "COURSE-RELEASE",
+        "COURSE-READER",
+        "AC-PAY-01"
+      ],
+      "test": "L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthetic course through current APIs",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-REFUND-SOURCE",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-REFUND-SOURCE upgrades a task-4 payment and a full provider refund revokes only its source",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-RECOVERY-DUPLICATE",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-RECOVERY-DUPLICATE recovers a lost Alipay notification and an interrupted settlement, then reconciles duplicate and primary refunds",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-LATE-alipay_mock",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-LATE-alipay_mock keeps a canceled order locked until late credit reaches the same owner",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-LATE-wechat_mock",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-LATE-wechat_mock keeps a canceled order locked until late credit reaches the same owner",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-MISMATCH-alipay_mock",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-MISMATCH-alipay_mock leaves a amount mismatch uncredited until refund evidence",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-MISMATCH-wechat_mock",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-MISMATCH-wechat_mock leaves a amount mismatch uncredited until refund evidence",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/course-payment-reconciliation.test.ts",
+      "id": "AC-PAY-02-ROLE-FENCE",
+      "coverage": [
+        "AC-PAY-02"
+      ],
+      "test": "AC-PAY-02-ROLE-FENCE keeps the durable scan and channel ledger behind fixture and role checks",
+      "result": "passed"
+    },
+    {
+      "application": "www",
+      "file": "src/features/courses/courses-page.test.tsx",
+      "id": "L20803-WWW-PREVIEW",
+      "coverage": [
+        "COURSE-RELEASE"
+      ],
+      "test": "L20803-WWW-PREVIEW redirects only a reviewed preview-to-lesson match to the configured Learn origin",
+      "result": "passed"
+    },
+    {
+      "application": "learn",
+      "file": "tests/runner.test.ts",
+      "id": "L20803-COLLECTION",
+      "coverage": [
+        "COURSE-RELEASE",
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ],
+      "test": "L20803-COLLECTION requires each frozen course assertion to pass once in its registered file",
+      "result": "passed"
+    }
+  ],
+  "supplementalProofs": {
+    "course-release-fixture": {
+      "result": "PASS_FIXTURE",
+      "sha256": "dc296b1236b839191e9a26c452219e5f7803040189162e08929e9133cab1e80c"
+    },
+    "course-reconciliation-fixture": {
+      "result": "PASS_FIXTURE",
+      "sha256": "1176a3d53192280044b1a19a8197b7d6ee8c70321f86379270be47420bd2414a"
+    },
+    "course-reader-browser": {
+      "result": "PASS_COURSE_READER_BROWSER_FIXTURE",
+      "sha256": "9a245291d6653547d2541ad6a57b9ced8e7b2f0aa406f3ad99d89910011b4d67",
+      "coverage": [
+        "COURSE-READER",
+        "AC-PAY-01"
+      ]
+    },
+    "course-release-browser": {
+      "result": "PASS_COURSE_RELEASE_BROWSER_FIXTURE",
+      "sha256": "7130e210962e3f88a2a8c1e9e5740dd27d627fe265826be1e052e1a5f4285529",
+      "coverage": [
+        "COURSE-RELEASE",
+        "COURSE-READER"
+      ]
+    },
+    "course-payment-browser": {
+      "result": "PASS_COURSE_PAYMENT_BROWSER_FIXTURE",
+      "sha256": "b9c123130d4b8018017cf5b37b44c52a3818409b611db541e038dae37da97bf7",
+      "coverage": [
+        "AC-PAY-01",
+        "AC-PAY-02"
+      ]
+    },
+    "course-reconciliation-browser": {
+      "result": "PASS_COURSE_RECONCILIATION_BROWSER_FIXTURE",
+      "sha256": "138e0042c677927613470a5f3ebdb82bf4c02a843565bfbf024d888d37fff184",
+      "coverage": [
+        "AC-PAY-02"
+      ]
+    }
+  },
+  "fullMatrixFile": "../../../../../apps/learn/.artifacts/verify/L2-F08/2026-11-24T09-42-53.695Z-8802d668-b593-4a33-9c35-0c734cdeb828/assertions.json",
+  "fullMatrixSha256": "d61ea11c3177df206364c5ea7cec7cba1d0b5cf13ffb6ecbde25b279678f305d"
+}
