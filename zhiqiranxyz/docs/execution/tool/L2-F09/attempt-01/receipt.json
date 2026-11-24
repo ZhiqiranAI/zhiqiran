@@ -1,0 +1,296 @@
+{
+  "version": 1,
+  "task": "L2-F09",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F09-01",
+    "L2-F09-02",
+    "L2-F09-03"
+  ],
+  "scope": "tool-F09-complete-common-package-controlled",
+  "verificationId": "c911ef42-0955-4ef7-9a05-102fe8358add",
+  "sha": "0520c27dc35d90ec010f7cfc32daf5baa19c7cb2",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "sourceDigest": "c6f01fa4b7126ba67bdfbca526bff4fedb8baf76acc50a89ea85df3a8fac36bf",
+  "sourceBound": true,
+  "rootLockDigest": "d1db08b5ff8f1470104df158b4e456299a1ee971eaee497486606b848c1466f3",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-24T12-08-27.967Z-c911ef42-0955-4ef7-9a05-102fe8358add/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:smoke"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "www",
+      "command": [
+        "node",
+        "../www/scripts/verify-local.mjs"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "persistence",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:persistence"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "control-http",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:control"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "deployment",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check:deployment"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 267,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "F10-02 request bridge / F10-03 upgrade compatibility / F11 optimizer business",
+    "real SSO/cloud/Node22 clean install/image/CI/performance/teaching/release"
+  ],
+  "nextTask": "L2-F10-01",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09-01",
+    "L2-F09-02"
+  ],
+  "assertions": [
+    {
+      "task": "L2-F09-01",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0901-CSRF protected writes require current central session, exact Origin and session token before mutation",
+        "F0901-DELEGATE exact actor/owner/tool/resource/version/audience/operation, bounded expiry and live revocation are rechecked",
+        "F0901-DTO exact resource IDs and allowlisted fields prevent a faulty provider from returning another record or private metadata",
+        "F0901-DTO list-port violations fail closed and public catalog excludes private definition fields",
+        "F0901-EGRESS actual sockets, DNS, UDP and fetch refuse before any remote connection",
+        "F0901-ENV launcher overwrites inherited NODE_OPTIONS and only forwards allowlisted noncredential variables",
+        "F0901-LIVE revocation, deletion, expiry and storage outage affect the next request without positive auth/data fallback",
+        "F0901-LOGOUT central logout preserves cookie semantics and revokes issued delegates; old browser and delegated replay deny",
+        "F0901-MODE production startup rejects fixture and missing durable ports before any app or Worker transport import",
+        "F0901-OWNER page and API always bind actual owner and expected tool, independent of course/class/global admin",
+        "F0901-REAL real-mode protocol can use injected ports/transport, never chooses demo identity or fixture data on failure",
+        "F0901-REGISTRY fixed routes reject duplicates, reserved/encoded/nested paths and invalid sections",
+        "F0901-RETURN safe login return belongs to registered tool nesting; reserved paths/traversal/origin attacks never redirect",
+        "F0901-SSO malformed current identity cannot become a demo or administrator session",
+        "F0901-UI pagehide and cross-window logout retire old private data; untrusted origins cannot inject a role or read",
+        "F0901-UI unimplemented execution is explicit, native links stay nested, resource text cannot become HTML",
+        "F0901-WORKER expired/revoked/foreign owner or tool refuses before execution and late revocation refuses completion",
+        "F0901-WORKER independent contract worker carries no cookie and completes only a current exact delegated probe",
+        "F0901-WORKER shutdown stops new claims; callback errors and any model dispatch never report a probe success"
+      ],
+      "verificationId": "c911ef42-0955-4ef7-9a05-102fe8358add"
+    },
+    {
+      "task": "L2-F09-02",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0902-AB A/B are serial, share one success and max three attempts; successful A is never rerun",
+        "F0902-ABORT worker stop during transport cannot publish a late valid result or success charge",
+        "F0902-ATOMIC output, parent success and exactly one success charge roll back together on commit-path fault",
+        "F0902-BUDGET mandatory budget, conservative unknown cost and positive end evidence protect later admissions",
+        "F0902-CANCEL cancel before delivery releases parent quota but retains provider seat and cost; late output never revives it",
+        "F0902-COACH-ATTEMPTS sixty coach attempts remain separate from tool thirty in the same authority",
+        "F0902-COMMIT-UNKNOWN lost commit acknowledgement replays by key and queries completed outcome without new attempt",
+        "F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions",
+        "F0902-DEADLINES queue timeout and execution timeout are fixed and retain outstanding seats/cost",
+        "F0902-DISPATCH thirty actual attempts including failed requests are shared across tools and never refunded",
+        "F0902-EVALUATION explicit evaluation policy is separate, cannot be selected by browser input or bypass global held seats",
+        "F0902-FENCE safe pre-send lease recovery increments epoch without extending execution deadline and rejects old workers/builds",
+        "F0902-GLOBAL five unresolved executions remain held across cancel, lease expiry and new tool requests",
+        "F0902-GRANTS JSONB key order cannot invalidate an exact persistent delegate and logout issuer revocation survives store reconstruction",
+        "F0902-HEARTBEAT renewal preserves epoch/deadline and allows only the current Worker to finish",
+        "F0902-IDEMPOTENCY concurrent same input reuses one durable run and reservation; different input or operation rejects",
+        "F0902-IDEMPOTENT-PROVIDER guaranteed safe transport resume holds original seat/cost and settles logical usage once",
+        "F0902-LEASE lease expiry with a send intent becomes durable uncertain, cannot requeue or reclaim, never frees provider capacity",
+        "F0902-OVERRUN actual cost above conservative reserve is preserved and blocks later spending, never clamped to quota",
+        "F0902-OWNER API uses current SSO/Origin/CSRF and durable owner/tool runs; a browser cannot inject actor/snapshot",
+        "F0902-PARTIAL partial comparison preserves A and its cost, releases parent success, never repairs QA or comparison",
+        "F0902-PREFLIGHT durable intent explicitly abandoned before invoking transport releases only its proven unused reservation",
+        "F0902-PRODUCTION PostgreSQL driver factory rejects fixture and insecure configuration before any transport; schema has no automatic DDL",
+        "F0902-QUEUE 100 queued requests across users is a hard atomic global boundary",
+        "F0902-QUOTA ten successes are shared across toolId and repeated terminal replay never consumes again",
+        "F0902-RATE all tool IDs share per-minute rate and one active category; admission never leaks partial ledger",
+        "F0902-RECEIPT conflicting duplicate provider receipts cannot change cost or reopen an ended operation",
+        "F0902-REGISTRY durable explicit registry, entitlement expiry/revocation and stable route conflicts fail closed",
+        "F0902-REPAIR structure repair is a new dispatch bound to original output digest and shares the one retry budget",
+        "F0902-RETRY confirmed temporary nonacceptance resumes same logical dispatch/provider key with one new attempt",
+        "F0902-RETRY-GUARDS retry rechecks cost budget and parent deadline before consuming an additional attempt",
+        "F0902-REVOKE current entitlement/deletion blocks the next Worker step and owner query while known cost can still reconcile",
+        "F0902-SEND platform invokes injected transport once per persisted attempt, stopped preflight sends nothing",
+        "F0902-SHARED coach contract consumer uses the same tables/global seats with independent 20/60 category allowances",
+        "F0902-SUCCESS cancel after committed success returns completed and never refunds its charge",
+        "F0902-UNSAFE unknown, truncated and non-temporary failure cannot trigger automatic retry or repair"
+      ],
+      "verificationId": "c911ef42-0955-4ef7-9a05-102fe8358add"
+    },
+    {
+      "task": "L2-F09-03",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F0903-ATOMIC management and deletion rollback on fault with no partial audit, retirement or policy changes",
+        "F0903-CONTRACT lifecycle metadata refuses foreign ownership, cross-tool sources, cycles and real asset fabrication",
+        "F0903-CURSOR malformed, future and gapped event cursors fail closed and event DTO never returns arbitrary payload",
+        "F0903-DELETE deleting a run invalidates read/delegate/SSE and retires its parent without freeing unresolved capacity",
+        "F0903-DISABLE disable retires jobs and old streams but retains unknown supplier seats; republish does not revive them",
+        "F0903-DISCONNECT canceling or aborting an SSE connection does not cancel, replay or charge its parent",
+        "F0903-EMPTY catalog can be empty after all tools are unpublished and direct pages remain inaccessible",
+        "F0903-EXTEND a synthetic third tool publishes, routes, runs and settles through the unchanged common ledger",
+        "F0903-FORWARD additive lifecycle indexing preserves existing deleted runs and never resets an unknown restore window",
+        "F0903-MANAGEMENT publisher duties are independent of global admin and browser actor/config injection is refused",
+        "F0903-PUBLISH default adapter readiness fails closed; CAS publishing and order changes are audited atomically",
+        "F0903-PURGE physical payload purge requires retention expiry and authoritative reference clearance, preserves cost and tombstones",
+        "F0903-QUERY store reconstruction and repeated GET preserve original ID, outputs and attempt counts without executing",
+        "F0903-RESTORE restore is revision-bound within 30 days and never revives grants, streams, jobs or old source edges",
+        "F0903-RESUME SSE uses contiguous persistent sequence and Last-Event-ID, reconnecting never re-dispatches",
+        "F0903-RUNNER-ADMISSION exact candidate, gates, trusted artifact, real tests and authorization are separately required",
+        "F0903-RUNNER-CLI actual entrypoints reject malformed or unadmitted execution without running commands or external calls",
+        "F0903-RUNNER-COLLECTION empty, skipped, failed, omitted, duplicate and wrong-phase collections cannot become PASS",
+        "F0903-RUNNER-MODE fixture/real and production environment mixing is rejected before provider or credential loading",
+        "F0903-RUNNER-PREDECESSORS historical source-bound receipts admit only their declared F prerequisites",
+        "F0903-RUNNER-SELECT registered package and subtasks reject unknown IDs, stage mismatch, duplicate flags and release",
+        "F0903-SOURCES source deletion blocks bound runs/transitive records and current resource generation protects model ingress",
+        "F0903-STREAM-REVOKE before first pull and between pulls current entitlement or SSO revocation emits no private content",
+        "F0903-UI-QUERY completed output survives terminal notification, reconnect only GETs original run and replays no model request",
+        "F0903-UI-REVOKE stream access change or failed current query masks previous output and retires the surrounding private view"
+      ],
+      "verificationId": "c911ef42-0955-4ef7-9a05-102fe8358add"
+    }
+  ],
+  "persistenceReceipt": ".artifacts/f0902-process/059eab1b-d414-4256-a9e8-e41f0b9d4eb3/receipt.json",
+  "testInventory": {
+    "executed": 267,
+    "registered": 267,
+    "byTask": [
+      {
+        "task": "L2-F09-01",
+        "count": 19,
+        "scope": "selected"
+      },
+      {
+        "task": "L2-F09-02",
+        "count": 36,
+        "scope": "selected"
+      },
+      {
+        "task": "L2-F09-03",
+        "count": 25,
+        "scope": "selected"
+      },
+      {
+        "task": "L2-F10-01",
+        "count": 8,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F10-02",
+        "count": 30,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F10-03",
+        "count": 19,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F11-01",
+        "count": 26,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F11-02",
+        "count": 40,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F11-03",
+        "count": 20,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F04-01",
+        "count": 6,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F04-02",
+        "count": 11,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F04-03",
+        "count": 26,
+        "scope": "regression"
+      },
+      {
+        "task": "L2-F08-01",
+        "count": 1,
+        "scope": "regression"
+      }
+    ]
+  },
+  "toolReportSha256": "625351bf522838a71d49fdd5d9def90f8b11617959712c81e36e16083710aeea",
+  "packageComplete": true,
+  "candidateSha256": "dfe4dab2c70987ffc8e4da28c981433b0354b669b3a3d46d0544deafa40a1022"
+}

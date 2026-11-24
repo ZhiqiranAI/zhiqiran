@@ -4,6 +4,8 @@
 
 `acceptance/f09-tests.json`固定各子任务的具名检查，runner同时检查本阶段源测试文件、非空/无跳过/TODO/失败、重复/缺失/未登记断言。未知ID、错误阶段、重复/未知参数、空套件、fixture/real混用、生产环境执行F均非零。支持`F --task ...`及包管理器转发的`F -- --task ...`。F前置为已封存的L1-G-F和01/02历史回执，逐字节/源码祖先核对；它们只准入后续F，不重绑到当前HEAD，也不授予real权限。
 
+独立 F09 对实际执行的完整 Tool F 测试集合做严格登记核对。`assertions` 记录 F09 所选子任务，`testInventory` 按所属任务记录执行与登记总数，以及所选断言和其余回归的分项数量。F04-03 的资料问答案例从版本化数据集登记，F08-01 的工具发布顺序从独立清单登记。[差异复核与新回执](../../docs/execution/tool/L2-F09/attempt-01/review.md)
+
 F运行白名单环境，预加载出站拒绝与显式fixture bootstrap，不读取真实`.env`/凭据。I/P入口只保留真实集合及精确候选/Gate/授权/可信回执的准入规则；当前真实断言和授权未注册，实际CLI在读取任意admission路径或导入provider前拒绝，结果NOT_RUN。纯政策单元测试的模拟合法I/P上下文不算真实联调或性能通过；RELEASE不在此runner可执行范围。
 
 runner同轮运行check（含mjs语法）、tests、Web/Worker build、01 HTTP/浏览器、www消费者、02独立进程恢复、03 HTTP/SSE/管理/生命周期、静态交付配置。所有回执绑定verificationId、Git源码SHA、可执行输入、根/应用锁、命令/退出码与断言。生成routeTree每次重生，作为生成物排除手写输入；真实env文件也不纳入输入读取。源码dirty可做开发验证，但仅全部输入与已提交SHA相符的整包才产生`FROZEN_F09_CONTROLLED_CANDIDATE_ONLY`；这是F09工程候选，非L2-G-F、镜像、I/P或发布批准。
