@@ -14,13 +14,15 @@ export type OnlineCoursePage =
       course: { title: string; introduction: string; synthetic: boolean };
       authenticated: boolean;
       entitled: boolean;
+      testCheckout?: true;
       directory: OnlineLesson[];
       lesson?: LearnerCourseDTO["lessons"][number];
       downloads?: DownloadPanelData;
       tasks?: { id: string; title: string; url: string }[];
     };
 
-const id = "[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}";
+export const courseIdSegment = "[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}";
+const id = courseIdSegment;
 export const onlineCoursePathPattern = new RegExp(
   `^/courses/(${id})(?:/lessons/(${id}))?$`,
 );

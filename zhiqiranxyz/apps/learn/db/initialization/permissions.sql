@@ -41,6 +41,11 @@ DO $$BEGIN
  IF to_regprocedure('public.learn_read_online_course(text,text,boolean)') IS NOT NULL THEN
   GRANT EXECUTE ON FUNCTION public.learn_read_online_course(text,text,boolean) TO learn_web_runtime;
  END IF;
+ IF to_regprocedure('public.learn_course_checkout(text,text)') IS NOT NULL THEN
+  GRANT EXECUTE ON FUNCTION public.learn_course_checkout(text,text),
+    public.learn_create_course_order(text,text,text),public.learn_my_course_orders(uuid),
+    public.learn_manage_course_sale(text,integer,integer,boolean) TO learn_web_runtime;
+ END IF;
 END $$;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_mock_sweep(),public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint),public.learn_review_escalate(),public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid) TO learn_worker_runtime;

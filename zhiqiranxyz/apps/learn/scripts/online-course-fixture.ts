@@ -8,7 +8,7 @@ export const paidBody = "PRIVATE_PAID_LESSON_FIXTURE";
 export const teacherBody = "PRIVATE_TEACHER_FIXTURE";
 const lessonSlug = "model-demo";
 
-export async function seedOnlineReader(pg: PGlite) {
+export async function seedOnlineReader(pg: PGlite, gatePaidLesson = true) {
   const original = await compileMarkdownCourse(
     fileURLToPath(
       new URL("../content/fixtures/prompt-basics", import.meta.url),
@@ -197,7 +197,7 @@ export async function seedOnlineReader(pg: PGlite) {
         );
       }
       const graph = metadata.prerequisites!;
-      if (access === "mixed")
+      if (access === "mixed" && gatePaidLesson)
         graph.lessonGates = [{ lessonId: paid.id, taskIds: ["study.submit"] }];
       await db.query(
         `INSERT INTO learn_prerequisite_graphs
@@ -229,4 +229,16 @@ export async function seedOnlineReader(pg: PGlite) {
       );
     }
   });
+}
+
+export async function seedCourseSales(pg: PGlite) {
+  await pg.exec(`
+    INSERT INTO learn_accounts(user_id) VALUES('fixture-reviewer') ON CONFLICT DO NOTHING;
+    INSERT INTO learn_course_editors VALUES('fixture-reviewer','prompt-basics','2099-01-01',false)
+      ON CONFLICT DO NOTHING;
+    INSERT INTO learn_course_sales VALUES
+      ('prompt-basics',1990,'CNY',true,1),
+      ('prompt-basics-paid',2490,'CNY',false,1)
+      ON CONFLICT DO NOTHING;
+  `);
 }

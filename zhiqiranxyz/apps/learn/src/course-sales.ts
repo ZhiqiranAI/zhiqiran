@@ -1,0 +1,62 @@
+import { courseIdSegment, onlineCoursePath } from "./online-course";
+
+export type SaleSettings = {
+  amountMinor: number | null;
+  currency: "CNY";
+  listed: boolean;
+  revision: number;
+};
+
+type ProtectedLesson = { id: string; title: string };
+export type Checkout =
+  | { state: "unavailable" }
+  | { state: "entitled"; returnPath: string }
+  | { state: "off_sale"; returnPath: string; title: string }
+  | {
+      state: "available";
+      returnPath: string;
+      title: string;
+      offeringId: string;
+      amountMinor: number;
+      currency: "CNY";
+      protectedLessons: ProtectedLesson[];
+      quote: string;
+    };
+
+export type CourseOrder = {
+  orderNo: string;
+  courseId: string;
+  offeringId: string;
+  title: string;
+  amountMinor: number;
+  currency: "CNY";
+  channel: "alipay_mock";
+  environment: "test";
+  status: "pending_payment";
+  returnPath: string;
+  protectedLessons: ProtectedLesson[];
+  createdAt: string;
+};
+
+export const orderNumberSegment = "[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}";
+export const orderNumberPattern = new RegExp(`^${orderNumberSegment}$`);
+export const checkoutPathPattern = new RegExp(
+  `^/courses/${courseIdSegment}/buy$`,
+);
+export const checkoutApiPattern = new RegExp(
+  `^/api/courses/(${courseIdSegment})/checkout$`,
+);
+export const saleApiPattern = new RegExp(
+  `^/api/manage/courses/(${courseIdSegment})/sale$`,
+);
+export const checkoutPath = (courseId: string, lessonId?: string) =>
+  onlineCoursePath(courseId) +
+  "/buy" +
+  (lessonId ? "?lessonId=" + encodeURIComponent(lessonId) : "");
+export const ordersPath = "/workspace/orders";
+export const orderPath = (orderNo: string) =>
+  ordersPath + "/" + encodeURIComponent(orderNo);
+export const formatCoursePrice = (amountMinor: number, currency: "CNY") =>
+  new Intl.NumberFormat("zh-CN", { style: "currency", currency }).format(
+    amountMinor / 100,
+  );

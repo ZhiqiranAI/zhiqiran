@@ -10,6 +10,7 @@ export function validateProduction(env) {
     env.LEARN_ADAPTER_MODE !== "real" ||
     env.LEARN_LOCAL_FIXTURE ||
     env.LEARN_FIXTURE_DIRECTORY ||
+    env.LEARN_TEST_CHECKOUT ||
     env.NODE_OPTIONS
   )
     throw new Error("PRODUCTION_REQUIRES_REAL_WITHOUT_FIXTURE");

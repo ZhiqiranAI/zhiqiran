@@ -4,6 +4,7 @@ import { CourseAccessBoundary } from "./course-access-boundary";
 import { SafeMarkdown } from "./content/safe-markdown";
 import { DownloadPanel } from "./download-panel";
 import { LessonStudy } from "./lesson-study";
+import { checkoutPath, ordersPath } from "./course-sales";
 import {
   onlineCoursePath,
   onlineLessonPath,
@@ -46,6 +47,10 @@ export function OnlineCourseReader({
   const previous = index > 0 ? page.directory[index - 1] : undefined;
   const next = index >= 0 ? page.directory[index + 1] : undefined;
   const lesson = page.lesson;
+  const buy =
+    page.testCheckout &&
+    !page.entitled &&
+    page.directory.some((entry) => !entry.free);
   return (
     <CourseAccessBoundary recheck={recheck} label="正在重新确认课程访问权限…">
       <main className="course-reader">
@@ -75,11 +80,24 @@ export function OnlineCourseReader({
             ))}
           </ol>
         </nav>
+        {!current && buy && (
+          <p>
+            <a className="button" href={checkoutPath(courseId)}>
+              查看购课方案
+            </a>
+          </p>
+        )}
         {page.state === "purchase_required" && current && (
           <section aria-label="付费课节">
             <h2>本课节需开通课程</h2>
-            <p>购买暂未开放。</p>
-            {!page.authenticated && (
+            {buy ? (
+              <a className="button" href={checkoutPath(courseId, current.id)}>
+                查看购课方案
+              </a>
+            ) : (
+              <p>购买暂未开放。</p>
+            )}
+            {!buy && !page.authenticated && (
               <a
                 className="button"
                 href={
@@ -92,6 +110,13 @@ export function OnlineCourseReader({
             )}
           </section>
         )}
+        {page.testCheckout &&
+          page.authenticated &&
+          (!current || page.state === "purchase_required") && (
+            <p>
+              <a href={ordersPath}>本人课程订单</a>
+            </p>
+          )}
         {page.state === "prerequisite_required" && (
           <section aria-label="教学前置">
             <h2>教学前置尚未满足</h2>

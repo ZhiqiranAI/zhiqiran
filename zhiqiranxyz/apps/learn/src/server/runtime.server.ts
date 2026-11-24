@@ -17,7 +17,13 @@ import { createPersonalGoals } from "./personal-goals.server";
 import { createPrerequisites } from "./prerequisites.server";
 import { createStudy } from "./study.server";
 import { createOnlineCourseReader } from "./online-course.server";
-import { onlineCourseApiPattern, onlineCourseStatus } from "../online-course";
+import {
+  onlineCourseApiPattern,
+  onlineCourseIdPattern,
+  onlineCourseStatus,
+} from "../online-course";
+import { createCourseSales } from "./course-sales.server";
+import { checkoutApiPattern, ordersPath, saleApiPattern } from "../course-sales";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
 import { withServerTiming } from "./measurements.server";
@@ -90,6 +96,8 @@ export function createRuntime(
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
   const onlineReader = createOnlineCourseReader(database, objects);
+  const courseSales = createCourseSales(database);
+  const testCheckout = config.mode === "fixture" && config.testCheckout === true;
   const prerequisites = createPrerequisites(database);
   const practiceSessions = createPracticeSessions(database);
   const questionBank = createQuestionBank(database);
@@ -190,6 +198,9 @@ export function createRuntime(
           state: "登录领取或查看本人授权",
           href: "/workspace/courses",
         },
+        ...(testCheckout
+          ? [{ title: "本人课程订单", state: "本地测试订单", href: ordersPath }]
+          : []),
         ...(canManageEnrollments
           ? [
               {
@@ -215,6 +226,7 @@ export function createRuntime(
     return {
       ...(await managementIndex(await database(), principal)),
       csrfToken: csrfToken(principal.sessionId, config),
+      ...(testCheckout ? { testCheckout: true as const } : {}),
     };
   }
   async function fileReviewManagement(request: Request, subject: string) {
@@ -345,7 +357,58 @@ export function createRuntime(
     };
   }
   async function onlineCourse(request: Request, subject: string, lesson: string | null) {
-    return onlineReader.page(await adapter.session(request), subject, lesson);
+    const page = await onlineReader.page(
+      await adapter.session(request),
+      subject,
+      lesson,
+    );
+    return testCheckout && "course" in page
+      ? { ...page, testCheckout: true as const }
+      : page;
+  }
+  async function orderPrincipal(request: Request) {
+    if (!testCheckout) throw new AuthError("NOT_FOUND", 404);
+    const principal = await adapter.session(request);
+    if (!principal) throw new AuthError("AUTH_REQUIRED", 401);
+    return principal;
+  }
+  async function checkoutPage(
+    request: Request,
+    courseId: string,
+    lessonId: string | null,
+  ) {
+    const principal = await orderPrincipal(request);
+    if (
+      !onlineCourseIdPattern.test(courseId) ||
+      (lessonId !== null && !onlineCourseIdPattern.test(lessonId))
+    )
+      throw new AuthError("NOT_FOUND", 404);
+    return {
+      checkout: await courseSales.checkout(principal, courseId, lessonId),
+      csrfToken: csrfToken(principal.sessionId, config),
+    };
+  }
+  async function myOrders(request: Request, orderNo?: string) {
+    return courseSales.mine(await orderPrincipal(request), orderNo);
+  }
+  async function orderInput(
+    request: Request,
+    sessionId: string,
+  ): Promise<unknown> {
+    checkWrite(
+      request,
+      request.headers.get("X-CSRF-Token") ?? "",
+      sessionId,
+      config,
+    );
+    if (request.headers.get("content-type")?.split(";")[0] !== "application/json")
+      throw new AuthError("INVALID_ORDER_INPUT", 400);
+    try {
+      const bytes = await boundedBytes(request.body, 4096);
+      return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    } catch {
+      throw new AuthError("INVALID_ORDER_INPUT", 400);
+    }
   }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
@@ -358,6 +421,33 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      const checkout = checkoutApiPattern.exec(path);
+      if (checkout && request.method === "GET")
+        return json(await checkoutPage(
+          request, checkout[1], new URL(request.url).searchParams.get("lessonId"),
+        ));
+      if (checkout && request.method === "POST") {
+        const principal = await orderPrincipal(request);
+        const result = await courseSales.create(
+          principal, checkout[1], await orderInput(request, principal.sessionId),
+        );
+        const status = {
+          ordered: 201, quote_changed: 409, off_sale: 409, unavailable: 404,
+          available: 200, entitled: 200,
+        }[result.state];
+        return json(result, status);
+      }
+      const order = /^\/api\/orders(?:\/([^/]+))?$/.exec(path);
+      if (order && request.method === "GET")
+        return json(await myOrders(request, order[1]));
+      const sale = saleApiPattern.exec(path);
+      if (sale && ["GET", "POST"].includes(request.method)) {
+        const principal = await orderPrincipal(request);
+        if (request.method === "GET")
+          return json(await courseSales.sale(principal, sale[1]));
+        const input = await orderInput(request, principal.sessionId);
+        return json(await courseSales.configure(principal, sale[1], input));
+      }
       const online = onlineCourseApiPattern.exec(path);
       if (online) {
         const [, subject, lesson, part] = online;
@@ -1649,6 +1739,8 @@ export function createRuntime(
     courseManagement,
     course,
     onlineCourse,
+    checkoutPage,
+    myOrders,
     authority,
     fileReviewManagement,
   };

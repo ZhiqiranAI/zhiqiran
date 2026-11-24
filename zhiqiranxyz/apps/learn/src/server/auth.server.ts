@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { SharedAuthSessionSummary } from "@zhiqiranxyz/core";
 import { onlineCoursePathPattern } from "../online-course";
+import { checkoutPathPattern } from "../course-sales";
 
 export class AuthError extends Error {
   constructor(
@@ -22,6 +23,7 @@ export type AuthConfig = {
   origin: string;
   authOrigin: string;
   csrfSecret: string;
+  testCheckout?: true;
 };
 export function readConfig(
   env: Record<string, string | undefined>,
@@ -29,6 +31,8 @@ export function readConfig(
   const mode = env.LEARN_ADAPTER_MODE ?? "fixture";
   if (mode !== "fixture" && mode !== "real")
     throw new Error("Invalid learn adapter mode");
+  if (mode === "real" && env.LEARN_TEST_CHECKOUT)
+    throw new Error("Test checkout requires local fixture mode");
   if (
     mode === "fixture" &&
     env.NODE_ENV === "production" &&
@@ -54,6 +58,7 @@ export function readConfig(
       origin: origin.origin,
       authOrigin: "https://fixture-auth.invalid",
       csrfSecret: "fixture-only-csrf-secret-not-for-real",
+      ...(env.LEARN_TEST_CHECKOUT === "1" ? { testCheckout: true } : {}),
     };
   }
   if (
@@ -111,6 +116,7 @@ export function safeReturnTo(value: string | null, config: AuthConfig) {
       !/^\/teach\/classes\/[a-zA-Z0-9._-]+$/.test(url.pathname) &&
       !/^\/invitations\/[a-f0-9]{64}$/.test(url.pathname) &&
       !onlineCoursePathPattern.test(url.pathname) &&
+      !(config.testCheckout && checkoutPathPattern.test(url.pathname)) &&
       !/^\/(learn|teach)\/courses\/[a-zA-Z0-9._-]+$/.test(url.pathname))
   )
     throw new AuthError("INVALID_RETURN_TO", 400);

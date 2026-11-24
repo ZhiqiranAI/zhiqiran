@@ -3,11 +3,12 @@ import { useState } from "react";
 import type { ManagementCourseDTO } from "@zhiqiranxyz/core/courses";
 import type { ManagementIndex } from "./server/courses.server";
 import { PublicationPanel } from "./publication-panel";
+import { CourseSalePanel } from "./course-sale-panel";
 import { SafeMarkdown } from "./content/safe-markdown";
 export function CourseManager({
   data,
 }: {
-  data: ManagementIndex & { csrfToken: string };
+  data: ManagementIndex & { csrfToken: string; testCheckout?: true };
 }) {
   const [input, setInput] = useState("");
   const [draft, setDraft] = useState<ManagementCourseDTO | null>(null);
@@ -132,6 +133,9 @@ export function CourseManager({
       </p>
       {draft && (
         <section>
+          {data.testCheckout && canEdit && draft.course.markdownSource && (
+            <CourseSalePanel key={draft.course.subject.id} courseId={draft.course.subject.id} csrfToken={data.csrfToken} />
+          )}
           <ArrangementPanel
             key={"arrangement-" + draft.draftDigest}
             draft={draft}
