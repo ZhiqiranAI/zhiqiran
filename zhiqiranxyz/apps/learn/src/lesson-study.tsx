@@ -7,11 +7,13 @@ export function LessonStudy({
   scope,
   blockId,
   showTask = true,
+  continuationEnrollmentId,
 }: {
   lesson: Lesson;
   scope?: string;
   blockId: (id: string) => string | undefined;
   showTask?: boolean;
+  continuationEnrollmentId?: string;
 }) {
   const view = lesson.study!,
     video = useRef<HTMLVideoElement>(null),
@@ -118,8 +120,8 @@ export function LessonStudy({
   useEffect(() => {
     function state(e: Event) {
       const d = (e as CustomEvent).detail;
-      let enrollment = "";
-      try {
+      let enrollment = continuationEnrollmentId;
+      if (!enrollment) try {
         enrollment = JSON.parse(
           new URL(view.taskUrl!, location.origin).searchParams.get("context") ??
             "{}",
@@ -135,7 +137,7 @@ export function LessonStudy({
     }
     window.addEventListener("learn:continuation-state", state);
     return () => window.removeEventListener("learn:continuation-state", state);
-  }, [view.taskUrl]);
+  }, [view.taskUrl, continuationEnrollmentId]);
   function currentStep() {
     return view.steps?.find(
       (s) =>

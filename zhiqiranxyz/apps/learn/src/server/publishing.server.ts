@@ -5,13 +5,67 @@ import {
 import { randomUUID } from "node:crypto";
 import {
   publicationActionSchema,
+  publishPlanSchema,
   type PublicationAction,
   type PublicationContext,
+  type PublishPlan,
 } from "@zhiqiranxyz/core/courses/publishing";
+import { validateStudy } from "../../../../packages/core/src/courses/study";
 import type { Course, LearnerCourseDTO } from "@zhiqiranxyz/core/courses";
 import { parseCourse } from "./courses.server";
 import type { Principal } from "./auth.server";
 import { DataError, type LearnDatabase } from "./platform/database.server";
+
+function markdownPlan(course: Course, plan: PublishPlan): PublishPlan {
+  const metadata = course.markdownSource;
+  if (!metadata || plan.target !== "formal") return plan;
+  const offeringId = metadata.offeringId;
+  if (plan.offeringIds.length !== 1 || plan.offeringIds[0] !== offeringId)
+    throw new DataError("INVALID_PUBLICATION");
+  const nodes = visibleNodes(course, "learner");
+  const assets = metadata.media.map((asset) => ({ ...asset, ready: true }));
+  const artifacts = [...plan.artifacts];
+  for (const lesson of course.lessons) {
+    const entries = nodes.filter((node) => node.lessonId === lesson.id);
+    if (!entries.length) continue;
+    const manifest = metadata.study.find(
+      (item) => item.lessonId === lesson.id,
+    )?.manifest;
+    if (!manifest) throw new DataError("PUBLICATION_DEPENDENCY_BLOCKED");
+    try {
+      validateStudy(lesson, manifest, assets);
+    } catch {
+      throw new DataError("PUBLICATION_DEPENDENCY_BLOCKED");
+    }
+    for (const node of entries) {
+      for (const assetId of new Set(
+        manifest.video?.segments.map((segment) => segment.assetId),
+      )) {
+        const existing = artifacts.findIndex(
+          (item) =>
+            item.nodeId === node.id &&
+            item.assetId === assetId &&
+            item.purpose === "play" &&
+            item.offeringId === offeringId,
+        );
+        const required = {
+          assetId,
+          nodeId: node.id,
+          audience: "learner",
+          purpose: "play",
+          offeringId,
+          release: "lesson",
+          required: true,
+        } as const;
+        if (existing < 0) artifacts.push(required);
+        else artifacts[existing] = required;
+      }
+    }
+  }
+  const complete = publishPlanSchema.safeParse({ ...plan, artifacts });
+  if (!complete.success) throw new DataError("INVALID_PUBLICATION");
+  return complete.data;
+}
 
 export async function publicationContext(
   db: LearnDatabase,
@@ -59,7 +113,8 @@ export async function publicationAction(
           )
       )
         throw new DataError("INVALID_PUBLICATION");
-      if (publicationIssues(course, action.plan).length)
+      const plan = markdownPlan(course, action.plan);
+      if (publicationIssues(course, plan).length)
         throw new DataError("PUBLICATION_DEPENDENCY_BLOCKED");
       const id = randomUUID(),
         nonce = randomUUID();
@@ -69,7 +124,7 @@ export async function publicationAction(
           subjectId,
           action.expectedDraftDigest,
           action.expectedCurrentDigest,
-          JSON.stringify(action.plan),
+          JSON.stringify(plan),
           id,
           nonce,
         ],

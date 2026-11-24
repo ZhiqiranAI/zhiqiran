@@ -779,10 +779,15 @@ export function createRuntime(
           url = new URL(request.url),
           manage = surface === "manage";
         if (
-          [...url.searchParams.keys()].some((k) => k !== "enrollmentId") ||
+          [...url.searchParams.keys()].some((k) => k !== "enrollmentId" && k !== "lessonId") ||
           url.searchParams.getAll("enrollmentId").length > 1 ||
+          url.searchParams.getAll("lessonId").length > 1 ||
           (manage && url.search)
         )
+          throw new DataError("INVALID_CONTINUATION");
+        const lesson = url.searchParams.get("lessonId");
+        if (lesson !== null && (request.method !== "GET" || requestId ||
+          !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(lesson)))
           throw new DataError("INVALID_CONTINUATION");
         const enrollment = url.searchParams.get("enrollmentId") ?? "";
         if (!manage && !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$/.test(enrollment))
@@ -801,7 +806,7 @@ export function createRuntime(
           return json({
             ...(manage
               ? await continuation.admin(p, subject)
-              : await continuation.read(p, subject, enrollment)),
+              : await continuation.read(p, subject, enrollment, lesson)),
             csrfToken: csrfToken(p.sessionId, config),
           });
         if (request.method === "POST") {
@@ -1766,6 +1771,7 @@ export function createRuntime(
     courseManagement,
     course,
     onlineCourse,
+    legacyCourseTarget: onlineReader.legacyTarget,
     checkoutPage,
     myOrders,
     authority,

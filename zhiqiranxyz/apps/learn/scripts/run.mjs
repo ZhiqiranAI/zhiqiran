@@ -48,6 +48,11 @@ const commands = {
     "tests/online-course-reader.test.ts",
   ],
   "test:online-reader:browser": [null, "scripts/online-course-browser.mjs"],
+  "test:course-release": [
+    "vitest/package.json", "vitest.mjs", "run", "--config", "vitest.config.ts",
+    "tests/course-release.test.ts",
+  ],
+  "test:course-release:browser": [null, "scripts/course-release-browser.mjs"],
   "test:course-orders": [
     "vitest/package.json", "vitest.mjs", "run", "--config", "vitest.config.ts",
     "tests/course-orders.test.ts",
@@ -95,6 +100,7 @@ const env = Object.fromEntries(
     "TERM",
     "LEARN_VERIFICATION_ID",
     "LEARN_OWNER_EXPORT_PROOF_ID",
+    "LEARN_RELEASE_RECEIPT",
   ]
     .filter((k) => process.env[k])
     .map((k) => [k, process.env[k]]),
@@ -123,6 +129,7 @@ if (
     "test:study",
     "test:adp-media",
     "test:online-reader:browser",
+    "test:course-release:browser",
     "test:course-orders:browser",
     "test:course-payments:browser",
     "test:payment-reconciliation:browser",

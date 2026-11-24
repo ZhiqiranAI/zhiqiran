@@ -4,7 +4,7 @@ import { it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { publicCatalogSchema } from "@zhiqiranxyz/core/courses/public";
-import { publicCourses } from "@/core/courses/catalog";
+import { learnPreviewUrl, publicCourses } from "@/core/courses/catalog";
 import { CoursesPage, PreviewPage } from "./courses-page";
 it("F0301-PUBLIC discovers two synthetic courses and independent explicitly approved public previews", () => {
   render(<CoursesPage courses={publicCourses} />);
@@ -55,4 +55,39 @@ it("F0301-PUBLIC keeps public routes and their data dependency free of learn, DB
     "catalog.ts",
     "public-catalog.json",
   ]);
+});
+
+it("redirects only a reviewed preview-to-lesson match to the configured Learn origin", () => {
+  const preview = publicCourses[0].preview!;
+  const origin = "https://learn.example.test";
+  expect(learnPreviewUrl(preview, origin)).toBeUndefined();
+  const mapped = {
+    ...preview,
+    learnLesson: {
+      courseId: "prompt-basics",
+      lessonId: "prompt-basics.what-is-a-prompt",
+      approvalRef: "test-match",
+    },
+  };
+  expect(learnPreviewUrl(mapped, origin)).toBe(
+    origin + "/courses/prompt-basics/lessons/prompt-basics.what-is-a-prompt",
+  );
+  for (const value of [
+    undefined,
+    "javascript:alert(1)",
+    origin + "/unexpected",
+    "https://user@learn.example.test",
+  ])
+    expect(learnPreviewUrl(mapped, value)).toBeUndefined();
+  expect(
+    publicCatalogSchema.safeParse([
+      {
+        ...publicCourses[0],
+        preview: {
+          ...mapped,
+          learnLesson: { ...mapped.learnLesson, lessonId: "../other" },
+        },
+      },
+    ]).success,
+  ).toBe(false);
 });

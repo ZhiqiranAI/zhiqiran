@@ -384,6 +384,8 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/052-course-test-payments.sql", import.meta.url), "utf8"));
     if (!(await pg.query("SELECT to_regclass('public.learn_payment_check_queue') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/053-course-payment-reconciliation.sql", import.meta.url), "utf8"));
+    if (!(await pg.query("SELECT to_regprocedure('public.learn_online_legacy_target(text,text)') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/054-markdown-course-release.sql", import.meta.url), "utf8"));
     if (process.env.LEARN_MARKDOWN_READER === "1") {
       const { seedOnlineReader, seedCourseSales } = await import("./online-course-fixture.ts");
       await seedOnlineReader(pg, process.env.LEARN_TEST_CHECKOUT !== "1");
@@ -404,15 +406,23 @@ globalThis.__learnFixtureDriver = async () => {
         });
       }
     }
+    const archive = createFileSecurityArchive(
+      path.join(app, ".artifacts/security-archives",
+        createHash("sha256").update(path.resolve(folder)).digest("hex")),
+    );
+    // The fixture worker and bundled Web each wrap the same driver. Keep
+    // archive stage/commit exclusive across both without sharing error classes.
+    let archiveQueue = Promise.resolve();
     return {
       transaction: (work) => pg.transaction((tx) => work(tx)),
-      securityArchive: createFileSecurityArchive(
-        path.join(
-          app,
-          ".artifacts/security-archives",
-          createHash("sha256").update(path.resolve(folder)).digest("hex"),
-        ),
-      ),
+      securityArchive: {
+        ...archive,
+        exclusive(work) {
+          const result = archiveQueue.then(work);
+          archiveQueue = result.then(() => undefined, () => undefined);
+          return result;
+        },
+      },
     };
   })();
   return store;
@@ -421,7 +431,5 @@ globalThis.__learnFixtureDriver = async () => {
 if (process.env.LEARN_TEST_CHECKOUT === "1") {
   const { createDatabase } = await import("../src/server/platform/database.server.ts");
   const { startPaymentChecks } = await import("../src/server/course-payment-operations.server.ts");
-  const db = createDatabase(await globalThis.__learnFixtureDriver());
-  globalThis.__learnPaymentFixtureDatabase = db;
-  startPaymentChecks(db);
+  startPaymentChecks(createDatabase(await globalThis.__learnFixtureDriver()));
 }

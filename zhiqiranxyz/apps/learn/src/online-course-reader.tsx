@@ -1,8 +1,9 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "@tanstack/react-router";
 import { CourseAccessBoundary } from "./course-access-boundary";
 import { SafeMarkdown } from "./content/safe-markdown";
 import { DownloadPanel } from "./download-panel";
+import { ContinuationPanel } from "./continuation-panel";
 import { LessonStudy } from "./lesson-study";
 import { checkoutPath, ordersPath } from "./course-sales";
 import {
@@ -28,6 +29,26 @@ export function OnlineCourseReader({
 }) {
   const router = useRouter();
   const recheck = useCallback(() => router.invalidate(), [router]);
+  const [hash, setHash] = useState("");
+  const [legacyMissing, setLegacyMissing] = useState(false);
+  useEffect(() => {
+    const locate = () => {
+      const currentHash = window.location.hash;
+      setHash(currentHash);
+      setLegacyMissing(
+        new URLSearchParams(location.search).get("legacy") === "unavailable",
+      );
+      if (!currentHash) return;
+      try {
+        document
+          .getElementById(decodeURIComponent(currentHash.slice(1)))
+          ?.scrollIntoView();
+      } catch {}
+    };
+    locate();
+    window.addEventListener("hashchange", locate);
+    return () => window.removeEventListener("hashchange", locate);
+  }, [page, lessonId]);
   if (!("course" in page))
     return (
       <main>
@@ -63,6 +84,9 @@ export function OnlineCourseReader({
         )}
         <h1>{current?.title ?? page.course.title}</h1>
         {!current && <p className="intro">{page.course.introduction}</p>}
+        {!current && legacyMissing && (
+          <p role="status">原链接已隐藏或移除，请从课程大纲重新定位。</p>
+        )}
         {page.course.synthetic && <p>合成测试课程，仅用于本地功能验证。</p>}
         <nav aria-label="课程目录">
           <ol>
@@ -97,12 +121,14 @@ export function OnlineCourseReader({
             ) : (
               <p>购买暂未开放。</p>
             )}
-            {!buy && !page.authenticated && (
+            {!page.authenticated && (
               <a
                 className="button"
                 href={
                   "/auth/login?returnTo=" +
-                  encodeURIComponent(onlineLessonPath(courseId, current.id))
+                  encodeURIComponent(
+                    onlineLessonPath(courseId, current.id) + hash,
+                  )
                 }
               >
                 登录查看课程权益
@@ -123,13 +149,34 @@ export function OnlineCourseReader({
             <p>请完成所需课节或个人任务后再进入本节。</p>
           </section>
         )}
+        {lesson && page.continuationEnrollmentId && (
+          <ContinuationPanel
+            key={page.continuationEnrollmentId + ":" + lesson.id}
+            course={{ subject: { id: courseId }, lessons: [lesson] }}
+            enrollmentId={page.continuationEnrollmentId}
+            selectedLesson={lesson.id}
+            recoveryScope={JSON.stringify([
+              page.continuationEnrollmentId,
+              courseId,
+              lesson.id,
+            ])}
+          />
+        )}
         {lesson && (
           <article aria-label={lesson.title}>
             {lesson.study ? (
               <LessonStudy
                 key={lesson.study.video?.fingerprint}
                 lesson={lesson}
-                scope={onlineLessonPath(courseId, lesson.id)}
+                scope={
+                  page.continuationEnrollmentId &&
+                  JSON.stringify([
+                    page.continuationEnrollmentId,
+                    courseId,
+                    lesson.id,
+                  ])
+                }
+                continuationEnrollmentId={page.continuationEnrollmentId}
                 blockId={(id) => id}
                 showTask={false}
               />

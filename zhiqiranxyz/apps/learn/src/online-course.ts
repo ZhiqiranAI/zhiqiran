@@ -15,6 +15,7 @@ export type OnlineCoursePage =
       authenticated: boolean;
       entitled: boolean;
       testCheckout?: true;
+      continuationEnrollmentId?: string;
       directory: OnlineLesson[];
       lesson?: LearnerCourseDTO["lessons"][number];
       downloads?: DownloadPanelData;

@@ -55,3 +55,5 @@ mkdir -p apps/learn/.artifacts/markdown-course
 Learn 和 Core 类型检查通过。课程服务、管理界面与线上退役回归合计 21/21 通过。其中 PDF 回归首轮因外层执行沙箱拦截 `/bin/ps` 返回 `DOCUMENT_CONVERSION_BLOCKED`，在保留本地 fixture 守卫和转换沙箱的情况下复跑通过。
 
 匿名与付费判权、单节路由、媒体注册与播放、任务提交、审核和发布切换为 `NOT_RUN`。I、P、正式发布与真实支付均为 `NOT_RUN`。
+
+同一合成课程的发布修订、权限、旧链接与学习链路，见[本地发布验证](./course-release-and-legacy-links.md)。

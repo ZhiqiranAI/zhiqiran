@@ -36,10 +36,12 @@ export function ContinuationPanel({
   course,
   enrollmentId,
   recoveryScope,
+  selectedLesson,
 }: {
-  course: LearnerCourseDTO;
+  course: { subject: Pick<LearnerCourseDTO["subject"], "id">; lessons: LearnerCourseDTO["lessons"] };
   enrollmentId: string;
   recoveryScope?: string;
+  selectedLesson?: string;
 }) {
   const [view, setView] = useState<ContinuationView | null>(null),
     [lessonId, setLessonId] = useState(course.lessons[0]?.id ?? ""),
@@ -86,7 +88,7 @@ export function ContinuationPanel({
   async function load(keepDraft = false, explicit = false) {
     const token = epoch.current;
     try {
-      const r = await fetch(url, {
+      const r = await fetch(url + (selectedLesson ? "&lessonId=" + encodeURIComponent(selectedLesson) : ""), {
         credentials: "same-origin",
         cache: "no-store",
       });

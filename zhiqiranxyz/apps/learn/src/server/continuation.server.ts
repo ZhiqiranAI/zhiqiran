@@ -24,7 +24,12 @@ export function createContinuation(database: () => Promise<LearnDatabase>) {
       ),
     );
   return {
-    async read(p: Principal, subject: string, enrollment: string) {
+    async read(
+      p: Principal,
+      subject: string,
+      enrollment: string,
+      lesson: string | null = null,
+    ) {
       return (await database()).withIdentity(p, "learner", async (c) => {
         const data = (
           await c.query<{ data: ContinuationView }>(
@@ -32,6 +37,10 @@ export function createContinuation(database: () => Promise<LearnDatabase>) {
             [subject, enrollment],
           )
         ).rows[0].data;
+        if (lesson !== null)
+          data.lessons = data.lessons.filter(
+            (item) => item.lessonId === lesson,
+          );
         data.session = (
           await c.query<{ data: ContinuationSession }>(
             "SELECT public.learn_continuation_session($1,$2)data",

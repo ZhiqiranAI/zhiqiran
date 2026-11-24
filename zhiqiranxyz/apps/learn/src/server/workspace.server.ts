@@ -16,7 +16,6 @@ export type WorkspaceSummary = {
 };
 declare global {
   var __learnFixtureDriver: undefined | (() => Promise<TransactionDriver>);
-  var __learnPaymentFixtureDatabase: undefined | LearnDatabase;
 }
 let fixtureDb: Promise<LearnDatabase> | undefined;
 let productionDb: Promise<LearnDatabase> | undefined;
@@ -31,8 +30,6 @@ export async function runtimeDatabase(
       throw e;
     }));
   }
-  if (globalThis.__learnPaymentFixtureDatabase)
-    return globalThis.__learnPaymentFixtureDatabase;
   if (!globalThis.__learnFixtureDriver)
     throw new DataError("FIXTURE_STORE_NOT_CONFIGURED");
   return (fixtureDb ??= globalThis

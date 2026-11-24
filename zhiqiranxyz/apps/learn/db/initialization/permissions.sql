@@ -38,6 +38,9 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  ,public.learn_tool_evidence(text),public.learn_confirm_tool_evidence(text,bigint,text,jsonb)
  TO learn_web_runtime;
 DO $$BEGIN
+ IF to_regprocedure('public.learn_online_legacy_target(text,text)') IS NOT NULL THEN
+  GRANT EXECUTE ON FUNCTION public.learn_online_legacy_target(text,text) TO learn_web_runtime;
+ END IF;
  IF to_regprocedure('public.learn_read_online_course(text,text,boolean)') IS NOT NULL THEN
   GRANT EXECUTE ON FUNCTION public.learn_read_online_course(text,text,boolean) TO learn_web_runtime;
  END IF;

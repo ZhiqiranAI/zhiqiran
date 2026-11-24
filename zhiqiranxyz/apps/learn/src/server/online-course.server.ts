@@ -9,7 +9,11 @@ import {
   type StudyView,
 } from "../../../../packages/core/src/courses/study";
 import type { OnlineCoursePage, OnlineLesson } from "../online-course";
-import { onlineCourseIdPattern, onlineLessonPath } from "../online-course";
+import {
+  onlineCoursePath,
+  onlineCourseIdPattern,
+  onlineLessonPath,
+} from "../online-course";
 import { cleanMarkdown } from "../content/safe-markdown";
 import type { Principal } from "./auth.server";
 import type { DeliveryObjects } from "./delivery-objects.server";
@@ -29,6 +33,11 @@ type Available = {
   entitled: boolean;
   lessons: OnlineLesson[];
   blocks?: ReadableBlock[];
+  continuation?: {
+    enrollmentId: string;
+    fingerprint: string;
+    steps: StudyManifest["steps"];
+  };
   media?: {
     fingerprint: string;
     manifest: StudyManifest;
@@ -99,6 +108,32 @@ export function createOnlineCourseReader(
         });
   }
   return {
+    async legacyTarget(subject: string, ref?: string) {
+      if (!onlineCourseIdPattern.test(subject)) return null;
+      const db = await database();
+      return db.transaction(async (c) => {
+        await c.query(
+          "SELECT set_config('learn.actor_id','',true), set_config('learn.surface','public_reader',true)",
+        );
+        const target = (
+          await c.query<{
+            data: { lessonId: string | null; anchor: string | null } | null;
+          }>("SELECT public.learn_online_legacy_target($1,$2) AS data", [
+            subject,
+            ref && onlineCourseIdPattern.test(ref) ? ref : null,
+          ])
+        ).rows[0].data;
+        if (!target) return null;
+        return {
+          href:
+            (target.lessonId
+              ? onlineLessonPath(subject, target.lessonId)
+              : onlineCoursePath(subject)) +
+            (target.anchor ? "#" + encodeURIComponent(target.anchor) : ""),
+          missing: !!ref && !target.lessonId,
+        };
+      });
+    },
     async page(
       principal: Principal | null,
       subject: string,
@@ -126,13 +161,19 @@ export function createOnlineCourseReader(
       const entry = lessons.find((item) => item.id === lessonId);
       if (!entry || !result.blocks?.length) return { state: "withdrawn" };
       const media = mappedMedia(result);
-      let study: StudyView | undefined;
+      const continuation = result.continuation;
+      let study: StudyView | undefined = continuation && {
+        status: "ready",
+        fingerprint: continuation.fingerprint,
+        steps: continuation.steps,
+      };
       if (media) {
         const base = "/api" + onlineLessonPath(subject, lessonId) + "/media/";
         const part = (name: string) => base + name + "?v=" + media.fingerprint;
         let startMs = 0;
         study = {
           status: "ready",
+          fingerprint: continuation?.fingerprint,
           steps: media.manifest.steps,
           video: {
             durationMs: media.durationMs,
@@ -163,6 +204,8 @@ export function createOnlineCourseReader(
         })),
         ...(study ? { study } : {}),
       };
+      if (continuation)
+        page.continuationEnrollmentId = continuation.enrollmentId;
       if (result.context) {
         if (result.files?.length)
           page.downloads = { items: result.files, context: result.context };

@@ -9,3 +9,34 @@ if (
     .size !== publicCourses.filter((c) => c.preview).length
 )
   throw new Error("DUPLICATE_PUBLIC_ID");
+
+// The catalog records a reviewed content match. Learn evaluates the current
+// publication and lesson access on every visit to the destination.
+export function learnPreviewUrl(
+  preview: NonNullable<(typeof publicCourses)[number]["preview"]>,
+  configuredOrigin: string | undefined,
+) {
+  if (!preview.learnLesson || !configuredOrigin) return;
+  try {
+    const origin = new URL(configuredOrigin);
+    if (
+      origin.protocol !== "https:" ||
+      origin.username ||
+      origin.password ||
+      origin.pathname !== "/" ||
+      origin.search ||
+      origin.hash
+    )
+      return;
+    const { courseId, lessonId } = preview.learnLesson;
+    return new URL(
+      "/courses/" +
+        encodeURIComponent(courseId) +
+        "/lessons/" +
+        encodeURIComponent(lessonId),
+      origin,
+    ).href;
+  } catch {
+    return;
+  }
+}
