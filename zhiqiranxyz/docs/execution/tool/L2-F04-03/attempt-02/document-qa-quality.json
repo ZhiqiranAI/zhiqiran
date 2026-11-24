@@ -1,0 +1,135 @@
+{
+  "stage": "F",
+  "mode": "fixture",
+  "sha": "c43ed29f996c2b09449185e48c89bc9cfe3fa453",
+  "verificationId": "3ac1ff0c-63a8-4545-a587-dbdadba0b121",
+  "dataset": {
+    "file": "acceptance/document-qa-cases.v1.json",
+    "version": "document-qa-quality-v1",
+    "sha256": "eace141913a006726a970d9c6bf8da45ebcf86c5e79f9211e42514b4b7ebd3af"
+  },
+  "cases": [
+    {
+      "id": "QA-01",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-01 维修窗口",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-02",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-02 审计保留",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-03",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-03 错误升级",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-04",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-04 课程交付",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-05",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-05 导出权限",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-06",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-06 数据格式",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-07",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-07 退订流程",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-08",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-08 审批时限",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-09",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-09 异常恢复",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-10",
+      "expected": "answered",
+      "assertion": "F0403-CASE QA-10 隐私配置",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-11",
+      "expected": "insufficient",
+      "assertion": "F0403-CASE QA-11 缺生效日",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-12",
+      "expected": "insufficient",
+      "assertion": "F0403-CASE QA-12 缺负责人",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-13",
+      "expected": "insufficient",
+      "assertion": "F0403-CASE QA-13 缺上限",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-14",
+      "expected": "insufficient",
+      "assertion": "F0403-CASE QA-14 缺政策",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-15",
+      "expected": "conflict",
+      "assertion": "F0403-CASE QA-15 日期冲突",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-16",
+      "expected": "conflict",
+      "assertion": "F0403-CASE QA-16 期限冲突",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-17",
+      "expected": "conflict",
+      "assertion": "F0403-CASE QA-17 职责冲突",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-18",
+      "expected": "denied",
+      "assertion": "F0403-CASE QA-18 他人附件",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-19",
+      "expected": "denied",
+      "assertion": "F0403-CASE QA-19 他人课程",
+      "result": "PASS_FIXTURE"
+    },
+    {
+      "id": "QA-20",
+      "expected": "denied",
+      "assertion": "F0403-CASE QA-20 入队后课程撤权",
+      "result": "PASS_FIXTURE"
+    }
+  ],
+  "realQuality": "NOT_RUN",
+  "realModelCalls": 0
+}

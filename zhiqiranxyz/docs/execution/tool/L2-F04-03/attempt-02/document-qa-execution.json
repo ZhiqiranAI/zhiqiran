@@ -1,0 +1,124 @@
+{
+  "result": "PASS_F0402_DOCUMENT_QA_WORKER",
+  "verificationId": "3ac1ff0c-63a8-4545-a587-dbdadba0b121",
+  "checks": [
+    "independent real UI uploads and downloads exact private UTF-8 bytes",
+    "shared run creation and nested history/detail reject foreign account and tool IDs",
+    "actual learn course link survives tool login and real signed loopback source revalidation",
+    "worker restart preserves both results and settled costs without dispatch; cross-account and live course revocation deny citations and clear open excerpts",
+    "deletion revokes dependent access and reclaims private bytes across disk reopen"
+  ],
+  "externalRequests": 0,
+  "modelCalls": 0,
+  "realCloudCalls": 0,
+  "pageErrors": [],
+  "workerRestart": {
+    "firstPid": 87983,
+    "restartedPid": 87984,
+    "restartedTicks": [
+      "IDLE",
+      "IDLE",
+      "IDLE"
+    ],
+    "settled": [
+      {
+        "id": "a6b657ea-3a08-45ff-9d71-d751d4bdcae4",
+        "state": "succeeded",
+        "success_charged": true,
+        "output": {
+          "schema": "document-qa-result-v1",
+          "status": "answered",
+          "citations": [
+            {
+              "end": 20,
+              "start": 0,
+              "source": 1
+            }
+          ]
+        },
+        "output_digest": "20b70613a26b7f1bb9a4a143f42c547002b3fffd3baaf356c7684ed8c83c18a0",
+        "cost": 7,
+        "reserved": 0,
+        "attempts": 1,
+        "seats": 0,
+        "usage": [
+          {
+            "kind": "send_intent",
+            "amount": 1
+          },
+          {
+            "kind": "transport_send_confirmed",
+            "amount": 1
+          },
+          {
+            "kind": "success_commit",
+            "amount": 1
+          },
+          {
+            "kind": "success_reserve",
+            "amount": 1
+          },
+          {
+            "kind": "provider_receipt",
+            "amount": 7
+          }
+        ]
+      },
+      {
+        "id": "e6d90c73-3395-47f2-8309-0321f65aeb7a",
+        "state": "succeeded",
+        "success_charged": true,
+        "output": {
+          "schema": "document-qa-result-v1",
+          "status": "answered",
+          "citations": [
+            {
+              "end": 14,
+              "start": 0,
+              "source": 1
+            }
+          ]
+        },
+        "output_digest": "ec89f624a272c866886247b41b178553674fa7f7b8b20f3c187a666a2395e952",
+        "cost": 7,
+        "reserved": 0,
+        "attempts": 1,
+        "seats": 0,
+        "usage": [
+          {
+            "kind": "send_intent",
+            "amount": 1
+          },
+          {
+            "kind": "transport_send_confirmed",
+            "amount": 1
+          },
+          {
+            "kind": "success_commit",
+            "amount": 1
+          },
+          {
+            "kind": "success_reserve",
+            "amount": 1
+          },
+          {
+            "kind": "provider_receipt",
+            "amount": 7
+          }
+        ]
+      }
+    ]
+  },
+  "fixtureCalls": 2,
+  "artifactRouteChecks": 3,
+  "ownerExportRoute": "AUTH_REQUIRED",
+  "privateAssetRevocation": {
+    "otherAccountCitationStatus": 404,
+    "ownerCitationStatus": 404
+  },
+  "courseRevocation": {
+    "ownerCitationStatus": 403,
+    "otherAccountCitationStatus": 404,
+    "openExcerptCleared": true
+  }
+}
