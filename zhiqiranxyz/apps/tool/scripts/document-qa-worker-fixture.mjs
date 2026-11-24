@@ -13,8 +13,8 @@ const model = {
   tokenBudgetVersion: "utf8-bytes-v1",
   price: {
     version: "fixture-price-v1",
-    inputMicrosPerMillion: 0,
-    outputMicrosPerMillion: 0,
+    inputMicrosPerMillion: 1000000,
+    outputMicrosPerMillion: 2000000,
   },
 };
 const configuration = {
@@ -28,7 +28,7 @@ const configuration = {
   provider: model.provider,
   safeIdempotency: false,
   priceVersion: model.price.version,
-  maxCost: 1,
+  maxCost: 10,
   model,
 };
 runtime.assertQaConfiguration(configuration);
@@ -59,11 +59,23 @@ try {
       runtime.createCourseQaResolver("fixture", {}),
       "document-qa-fixture-worker",
     );
-    console.log(
-      JSON.stringify({
-        states: [await worker.tick(), await worker.tick(), await worker.tick()],
-      }),
+    const states = [await worker.tick(), await worker.tick(), await worker.tick()];
+    const settled = await db.transaction(async (c) =>
+      (await c.query(`
+        SELECT r.id, r.state, r.success_charged, s.output, s.output_digest,
+          d.cost_actual::int AS cost, d.cost_reserved::int AS reserved,
+          (SELECT count(*)::int FROM xyz_ai_dispatch_attempts a WHERE a.request_id=r.id) AS attempts,
+          (SELECT count(*)::int FROM xyz_ai_dispatch_attempts a WHERE a.request_id=r.id AND a.seat_held) AS seats,
+          (SELECT jsonb_agg(jsonb_build_object('kind',u.kind,'amount',u.amount) ORDER BY u.receipt_key)
+            FROM xyz_ai_usage_ledger u WHERE u.request_id=r.id) AS usage
+        FROM xyz_ai_requests r
+        JOIN tool_run_steps s ON s.run_id=r.id AND s.step='main'
+        JOIN xyz_ai_dispatches d ON d.request_id=r.id
+        WHERE r.operation='qa' AND r.entity_id='document-qa'
+        ORDER BY r.id,d.id
+      `)).rows,
     );
+    console.log(JSON.stringify({ pid: process.pid, states, settled }));
   } else throw Error("UNKNOWN_DOCUMENT_QA_FIXTURE_COMMAND");
 } finally {
   await db.close();

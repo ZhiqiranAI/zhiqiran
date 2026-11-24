@@ -129,6 +129,12 @@ process.on("SIGUSR1", async () => {
       for (const statement of sql.split(";").filter(Boolean))
         await c.query(statement);
     };
+    if (cmd.action === "revoke-qa-course") {
+      await c.query(
+        "UPDATE learn_enrollments SET active=false WHERE id='study-u1'",
+      );
+      return;
+    }
     if (cmd.action !== "edit-mixed") throw Error("INVALID_LOCAL_COMMAND");
     const course = (
       await c.query(

@@ -16,42 +16,51 @@ function QaEvidence({ id, result }: { id: string; result: QaResult }) {
   const [quotes, setQuotes] = useState<{ source: number; text: string }[]>([]);
   const [status, setStatus] = useState("");
   const pending = useRef<AbortController | null>(null);
+  const recheck = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  function stop() {
+    pending.current?.abort();
+    clearTimeout(recheck.current);
+  }
   useEffect(() => {
     const clear = () => {
-      pending.current?.abort();
+      stop();
       setQuotes([]);
       setStatus("");
     };
     window.addEventListener("blur", clear);
     return () => {
-      pending.current?.abort();
+      stop();
       window.removeEventListener("blur", clear);
     };
-  }, []);
+  }, [id]);
   async function read() {
-    pending.current?.abort();
-    const request = new AbortController();
-    pending.current = request;
+    stop();
+    const cycle = new AbortController();
+    pending.current = cycle;
     setQuotes([]);
     setStatus("正在核对引用。");
-    try {
-      const response = await fetch(
-        "/api/tools/document-qa/runs/" + encodeURIComponent(id) + "/citations",
-        {
-          cache: "no-store",
-          signal: request.signal,
-        },
-      );
-      if (!response.ok) throw Error();
-      const { data } = await response.json();
-      if (!request.signal.aborted) {
+    async function verify() {
+      try {
+        const response = await fetch(
+          "/api/tools/document-qa/runs/" + encodeURIComponent(id) + "/citations",
+          {
+            cache: "no-store",
+            signal: AbortSignal.any([cycle.signal, AbortSignal.timeout(5000)]),
+          },
+        );
+        if (!response.ok) throw Error();
+        const { data } = await response.json();
+        if (cycle.signal.aborted) return;
         setQuotes(data);
         setStatus("");
-      }
-    } catch {
-      if (!request.signal.aborted)
+        recheck.current = setTimeout(() => void verify(), 5000);
+      } catch {
+        if (cycle.signal.aborted) return;
+        setQuotes([]);
         setStatus("引用无法核对，请确认资料仍可访问。");
+      }
     }
+    await verify();
   }
   return (
     <section aria-label="资料问答结果">

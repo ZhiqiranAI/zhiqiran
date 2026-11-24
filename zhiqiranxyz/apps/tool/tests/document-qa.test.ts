@@ -533,15 +533,30 @@ it.each([
 
 it("F0402-UNKNOWN unknown send remains query-only after worker restart", async () => {
   let calls = 0;
-  const { worker } = await execution(async function* () {
+  const send: EngineTransport["send"] = async function* () {
     calls++;
     yield { type: "sent", physicalAttempt: 1 };
     yield { type: "delta", text: JSON.stringify(cited) };
-  });
+  };
+  const { worker } = await execution(send);
   const id = await runId();
   expect(await worker().tick()).toBe("uncertain");
-  expect(await worker().tick()).toBe("IDLE");
+  const ledger = async () =>
+    (await pg.query(
+      `SELECT d.cost_actual::int AS cost,d.cost_reserved::int AS reserved,a.seat_held,r.success_charged
+       FROM xyz_ai_dispatches d JOIN xyz_ai_requests r ON r.id=d.request_id
+       JOIN xyz_ai_dispatch_attempts a ON a.dispatch_id=d.id WHERE r.id=$1`,
+      [id],
+    )).rows;
+  const before = await ledger();
+  expect(before).toEqual([
+    { cost: null, reserved: 10, seat_held: true, success_charged: false },
+  ]);
+  const restarted = await execution(send);
+  expect(await restarted.worker().tick()).toBe("IDLE");
+  expect((await detail(id)).state).toBe("uncertain");
   expect((await detail(id)).steps[0].output).toBeNull();
+  expect(await ledger()).toEqual(before);
   expect(calls).toBe(1);
 });
 

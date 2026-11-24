@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { spawn, execFile } from "node:child_process";
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { promisify } from "node:util";
 import { homedir } from "node:os";
@@ -102,7 +102,7 @@ async function worker(...args) {
 }
 try {
   if (execute) await worker("configure");
-  await server("learn", learnDir, learn, learnEnv);
+  const learnProcess = await server("learn", learnDir, learn, learnEnv);
   let toolProcess = await server("tool", process.cwd(), tool, toolEnv);
   const require = createRequire(
     path.join(
@@ -251,6 +251,12 @@ try {
                 },
               ],
             }) +
+            "\n\ndata: " +
+            JSON.stringify({
+              id: "qa-operation-" + call,
+              choices: [],
+              usage: { prompt_tokens: 3, completion_tokens: 2, total_tokens: 5 },
+            }) +
             "\n\ndata: [DONE]\n\n",
         );
       } catch {
@@ -261,12 +267,41 @@ try {
       provider.listen(0, "127.0.0.1", resolve).once("error", reject),
     );
     await stop(toolProcess);
+    const providerOrigin = "http://127.0.0.1:" + provider.address().port;
+    const firstWorker = JSON.parse(await worker("execute", providerOrigin));
+    const restarted = JSON.parse(await worker("execute", providerOrigin));
+    assert.deepEqual(firstWorker.states, ["succeeded", "succeeded", "IDLE"]);
+    assert.notEqual(restarted.pid, firstWorker.pid);
+    assert.deepEqual(restarted.states, ["IDLE", "IDLE", "IDLE"]);
+    assert.deepEqual(restarted.settled, firstWorker.settled);
     assert.deepEqual(
-      JSON.parse(
-        await worker("execute", "http://127.0.0.1:" + provider.address().port),
-      ).states,
-      ["succeeded", "succeeded", "IDLE"],
+      firstWorker.settled.map((run) => run.id).sort(),
+      [runId, courseId].sort(),
     );
+    for (const row of restarted.settled) {
+      assert.equal(row.state, "succeeded");
+      assert.equal(row.success_charged, true);
+      assert.equal(row.attempts, 1);
+      assert.equal(row.cost, 7);
+      assert.equal(row.reserved, 0);
+      assert.equal(row.seats, 0);
+      assert.deepEqual(
+        row.usage.filter((entry) => entry.kind === "provider_receipt"),
+        [{ kind: "provider_receipt", amount: 7 }],
+      );
+      assert.deepEqual(
+        row.usage.filter((entry) => entry.kind === "success_commit"),
+        [{ kind: "success_commit", amount: 1 }],
+      );
+      assert.match(row.output_digest, /^[a-f0-9]{64}$/);
+      assert.equal(row.output.status, "answered");
+    }
+    receipt.workerRestart = {
+      firstPid: firstWorker.pid,
+      restartedPid: restarted.pid,
+      restartedTicks: restarted.states,
+      settled: restarted.settled,
+    };
     assert.equal(fixtureCalls, 2);
     receipt.fixtureCalls = fixtureCalls;
     toolProcess = await server("tool", process.cwd(), tool, toolEnv);
@@ -315,9 +350,41 @@ try {
 
     const citations =
       tool + "/api/tools/document-qa/runs/" + runId + "/citations";
-    assert.equal((await other.request.get(citations)).status(), 404);
+    const foreignAssetCitation = (await other.request.get(citations)).status();
+    assert.equal(foreignAssetCitation, 404);
+    receipt.privateAssetRevocation = {
+      otherAccountCitationStatus: foreignAssetCitation,
+    };
+    const courseCitations =
+      tool + "/api/tools/document-qa/runs/" + courseId + "/citations";
+    const foreignCourseCitation = (await other.request.get(courseCitations))
+      .status();
+    assert.equal(foreignCourseCitation, 404);
+    await expect(student.locator("blockquote")).toContainText("独立阅读");
+    const action = "revoke-qa-course";
+    await writeFile(path.join(out, "command.json"), JSON.stringify({ action }));
+    assert(learnProcess.kill("SIGUSR1"));
+    await expect.poll(async () => {
+      try {
+        const done = await readFile(path.join(out, "command-done.json"), "utf8");
+        return JSON.parse(done);
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error;
+        return null;
+      }
+    }).toEqual({ action, done: true });
+    const denied = await student.request.get(courseCitations);
+    assert.equal(denied.status(), 403);
+    assert(!(await denied.text()).includes("独立阅读"));
+    await expect(student.locator("blockquote")).toHaveCount(0, { timeout: 12000 });
+    await expect(student.getByText("引用无法核对，请确认资料仍可访问。")).toBeVisible();
+    receipt.courseRevocation = {
+      ownerCitationStatus: denied.status(),
+      otherAccountCitationStatus: foreignCourseCitation,
+      openExcerptCleared: true,
+    };
     receipt.checks.push(
-      "independent worker streams two synthetic responses, durable offsets and authorized snippets survive web restart",
+      "worker restart preserves both results and settled costs without dispatch; cross-account and live course revocation deny citations and clear open excerpts",
     );
   }
 
@@ -336,6 +403,7 @@ try {
       tool + "/api/tools/document-qa/runs/" + runId + "/citations",
     );
     assert.equal(revoked.status(), 404);
+    receipt.privateAssetRevocation.ownerCitationStatus = revoked.status();
   }
   await owner.goto(tool + "/document-qa");
   await owner.setViewportSize({ width: 390, height: 844 });
