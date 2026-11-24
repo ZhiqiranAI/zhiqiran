@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "task": "L2-F11",
+  "stage": "F",
+  "mode": "fixture",
+  "selectedSubtasks": [
+    "L2-F11-01",
+    "L2-F11-02",
+    "L2-F11-03"
+  ],
+  "scope": "F11_PROMPT_WORKSHOP_ASSETS_HISTORY_ONLY",
+  "verificationId": "e3dd47ff-6be1-42a3-ba09-f5d1eca94467",
+  "sha": "c7feb1c9ad5fac10e8aa46e242d5fa19f941a065",
+  "dirty": true,
+  "result": "PASS_F_CONTROLLED",
+  "sourceDigest": "3d725e5eb68de68353928319dc4cfa10ba663f88833500daf26e3b9b293a01e7",
+  "sourceBound": true,
+  "rootLockDigest": "d1db08b5ff8f1470104df158b4e456299a1ee971eaee497486606b848c1466f3",
+  "appLockDigest": "e5b24ee6e0073d320f090fc3bc65595dbacf2f23b487c1ce2215856a936409d2",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "label": "core-build",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/build.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "core-embed",
+      "command": [
+        "node",
+        "../../packages/prompt-optimizer-adapter/scripts/embed.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "candidate-b-build",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/build-candidate.mjs",
+        "--verify"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "check",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test",
+        "--reporter=json",
+        "--outputFile=/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/.artifacts/verify/2026-11-24T12-14-51.204Z-e3dd47ff-6be1-42a3-ba09-f5d1eca94467/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "build",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "build"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "core-load",
+      "command": [
+        "node",
+        "--import",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/apps/tool/scripts/fixture-guard.mjs",
+        "../../packages/prompt-optimizer-adapter/scripts/smoke.mjs"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "prompt-http-worker",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:prompt"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "upgrade-restart-rollback",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:upgrade"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "workshop-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:workshop"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "comparison-process",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:comparison-process"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "comparison-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:comparison-browser"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "quality-dataset",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:quality"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "assets-process",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:assets-process"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "assets-browser",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "test:assets-browser"
+      ],
+      "exit": 0,
+      "signal": null
+    },
+    {
+      "label": "deployment",
+      "command": [
+        "node",
+        "scripts/run.mjs",
+        "check:deployment"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 267,
+  "workerModelCalls": 0,
+  "realCloudCalls": 0,
+  "gate": "NOT_RUN",
+  "notRun": [
+    "real provider/tokenizer/usage/pricing/cancellation/quality/PG/SSO/image/CI/deployment rollback",
+    "F05/F08 actual course and mentor integration",
+    "performance/teaching/release; all L2 Gates"
+  ],
+  "nextTask": "L2-F01-01",
+  "predecessors": [
+    "L1-G-F",
+    "L2-F09",
+    "L2-F10",
+    "L2-F11-01",
+    "L2-F11-02"
+  ],
+  "assertions": [
+    {
+      "task": "L2-F11-01",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1101-UNICODE original and output boundaries count Unicode code points without silent truncation",
+        "F1101-LIMITS iteration test and variable limits accept exact astral boundaries and reject one code point over",
+        "F1101-CONTEXT complete frozen template messages and output reserve use one conservative locked model budget",
+        "F1101-EXPANSION expanded variables templates and JSON repair are budgeted before transport rather than raw text only",
+        "F1101-CONFIG missing context unknown token policy and invalid output reservation cannot open the workshop",
+        "F1101-PREFLIGHT invalid or over-context browser input allocates no run success reservation or provider attempt",
+        "F1101-DURABLE both system and user flows execute actual core and keep successful originals readable",
+        "F1101-ITERATE iteration binds the owned completed source text mode variables and immutable original in one transaction",
+        "F1101-SOURCE-REVOKE deleting the iteration source after queueing prevents dispatch and stale restoration cannot revive it",
+        "F1101-IDEMPOTENT an ambiguous submission confirmation returns the original run across profile changes without new dispatch",
+        "F1101-CANCEL-EMPTY cancellation and empty provider output never deliver a copyable success and preserve input for explicit recovery",
+        "F1101-REPAIR-BUDGET a large repair context is rejected before a second physical attempt and never resets the parent deadline",
+        "F1101-HTTP authenticated CSRF protected writes accept 20000 astral code points beyond the former 16KB envelope",
+        "F1101-READ-AUTH resume reads check current owner tool and lifecycle without exposing frozen model configuration",
+        "F1101-RUNNER optimization remains admitted after source-bound full F10 and unsupported subtasks stay closed",
+        "F1101-UI-STEPS original four step workflow gates AB on a compatible profile and completed source while unavailable private saves remain disabled",
+        "F1101-UI-COUNTS astral counters and field validation preserve over-limit drafts without a network call",
+        "F1101-UI-RESULT valid plain text diff and clipboard contain only the committed prompt without running markup or scoring quality",
+        "F1101-UI-ITERATE user mode and immutable completed source are carried into the next explicit request",
+        "F1101-UI-AMBIGUOUS a lost POST response requires explicit confirmation with the identical key and frozen input",
+        "F1101-UI-RECONNECT a disconnected read clears output and reconnect queries the original run without POST",
+        "F1101-UI-TERMINALS unknown empty failed and canceled results never enable copying or implicit retries",
+        "F1101-UI-ACCESS denied access masks inputs and late responses after unmount cannot restore private content",
+        "F1101-UI-CANCEL cancel uses the existing protected run endpoint and then queries without repeating creation",
+        "F1101-UI-RECOVERY quota failures retain editable input and clipboard refusal provides a manual copy path",
+        "F1101-UI-FROZEN completed run inputs remain fixed until an explicit new task while iteration requirements stay editable"
+      ],
+      "verificationId": "e3dd47ff-6be1-42a3-ba09-f5d1eca94467"
+    },
+    {
+      "task": "L2-F11-02",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1102-SYSTEM system comparison changes only the expanded system body and preserves one identical literal case",
+        "F1102-USER user comparison freezes system and JSON case suffix including explicit empty and injection-like cases",
+        "F1102-CASE explicit input is mandatory system whitespace is rejected and user empty case is not silently generated",
+        "F1102-VARIABLES values replace once literally while missing malformed or empty expanded bodies fail before queueing",
+        "F1102-BOUNDS Unicode case and variable boundaries plus bounded expansion reject oversized messages without materializing huge replacements",
+        "F1102-WIRE actual core wire messages match both frozen digests and one identical model snapshot without recursive replacement",
+        "F1102-ATOMIC both steps and immutable comparison record commit with exactly one successful parent charge and two costs",
+        "F1102-PARTIAL B truncation keeps committed A and real costs but no comparison record or successful quota charge",
+        "F1102-A-FAIL empty A stops before B and cannot count a comparison success or invoke format repair",
+        "F1102-RETRY only one confirmed-unaccepted B recovery reuses dispatch and provider key and permits at most three attempts",
+        "F1102-SHARED-RETRY A safe transport recovery consumes the shared extra chance so B cannot add another retry",
+        "F1102-UNKNOWN unknown B stops without replay and retains provider seat cost and A while releasing user success reservation",
+        "F1102-RESTART restart after committed A resumes only B with frozen messages source versions and original deadline",
+        "F1102-DEADLINE all steps share the first 120 seconds and expiry after A prevents B rather than resetting the deadline",
+        "F1102-LATE late B completion settles actual cost but cannot deliver B or revive a timed-out comparison",
+        "F1102-QUEUED queue timeout is separate and expires a frozen comparison without dispatch",
+        "F1102-CANCEL cancellation after A preserves the partial answer and never sends B or charges successful quota",
+        "F1102-ACCESS source ownership current lifecycle and source revisions remain authoritative for creation dispatch and reads",
+        "F1102-SPEC frozen wire spec digest detects corruption before any comparison dispatch",
+        "F1102-CONDITIONS wrong wire digest cannot save a valid-looking answer or consume a successful comparison charge",
+        "F1102-PERSIST-FAIL failed comparison persistence rolls back B and success charging and recovery stays conservative",
+        "F1102-FORWARD repeatable additive SQL preserves frozen specs and completed comparison records",
+        "F1102-PROFILE old assembly profiles cannot initiate business comparison and new profile rejects uncontrolled fields",
+        "F1102-IDEMPOTENT duplicate or confirmed comparison submission binds one parent spec and rejects changed case data",
+        "F1102-BUDGET every B dispatch rechecks global budget and can fail partial without refunding A cost",
+        "F1102-CANCEL-LATE B response after cancellation can settle cost but cannot deliver B or complete the comparison",
+        "F1102-RECORD-INTEGRITY corrupted completed comparison records are rejected even when both answer steps remain valid",
+        "F1102-HTTP actual authenticated compare creation rejects browser profile controls CSRF cross-user and cross-tool IDs",
+        "F1102-RUNNER comparison needs the source-bound F1101 predecessor and cannot promote real Gates",
+        "F1102-PURGE eligible run cleanup erases private comparison bodies but preserves audit hashes and never treats tombstones as unreadable history",
+        "F1102-UI-GATE comparison requires a compatible profile and nonblank system case with input retained locally",
+        "F1102-UI-USER explicit empty user case and immutable owned source are the only comparison payload controls",
+        "F1102-UI-PARTIAL partial A is visible while B and full success stay absent and reconnect never posts a new request",
+        "F1102-UI-COMPLETE both committed answers and frozen conditions are shown as text without a model quality verdict",
+        "F1102-UI-CONFIRM an ambiguous POST requires explicit confirmation of the identical key and frozen case without double-click dispatch",
+        "F1102-UI-CANCEL cancellation uses the existing protected parent endpoint and retains the original query identity",
+        "F1102-UI-ACCESS denied or stale asynchronous reads never restore private comparison content after unmount",
+        "F1102-UI-BOUNDS over-limit astral case is preserved and rejected without a network request",
+        "F1102-UI-NEW-TRIAL an explicit new trial clears old results and keeps the case but never automatically reruns successful A",
+        "F1102-UI-NOT-COMPARABLE mismatched frozen conditions clear answers and explicitly mark the result not comparable"
+      ],
+      "verificationId": "e3dd47ff-6be1-42a3-ba09-f5d1eca94467"
+    },
+    {
+      "task": "L2-F11-03",
+      "result": "PASS_CURRENT_CONTROLLED",
+      "tests": [
+        "F1103-SAVE manual private assets need no model or A/B and duplicate save is idempotent",
+        "F1103-VERSION immutable fixed versions and metadata CAS permit explicit branches from old versions",
+        "F1103-OWNER every detail/list/fixed reference rejects other owners and tool IDs",
+        "F1103-SOURCE only completed owned output can be saved and source withdrawal revokes transitive assets",
+        "F1103-RUN fixed asset reference is in the execution dependency graph; newer content never rewrites old jobs",
+        "F1103-RESTORE thirty day restore repairs only same-asset lineage and never resurrects old refs or queued runs",
+        "F1103-PURGE retention and unresolved consumers fail closed; eligible purge erases private bodies while retaining hashes",
+        "F1103-INTEGRITY altered immutable content and parent lineage fail closed and block upgrade compatibility",
+        "F1103-HISTORY list/details include actual input, immutable conditions, partial status and accounting without replay",
+        "F1103-LIMITS validates Unicode, tags, variables and cursor and disabled-tool writes create nothing",
+        "F1103-HTTP authenticated private save/export/delete/restore check current owner expected tool CSRF and headers",
+        "F1103-SSO safe return retains only fixed prompt identifiers and never prompt bodies or arbitrary redirect parameters",
+        "F1103-COURSE frozen read contract rechecks current course permission before owned immutable version without granting cross-user access",
+        "F1103-RUNNER full F11 collects three slices only after both source-bound workshop predecessors and keeps real Gates closed",
+        "F1103-PAGINATION bounded private listings use validated stable cursors without leaking other owners",
+        "F1103-PURGE-DEPENDENTS an externally cleared root cannot erase versions still referenced by an unpurged consumer",
+        "F1103-UI-SAVE save before optimization or AB uses only the private asset API and links confirmed immutable version",
+        "F1103-UI-CONFIRM ambiguous save confirmation reuses the identical payload and idempotency key",
+        "F1103-UI-CONFLICT revision conflict preserves private draft; refresh keeps it and explicit retry branches from selected version",
+        "F1103-UI-REVOKE a current permission denial clears private asset content and calls the outer mask"
+      ],
+      "verificationId": "e3dd47ff-6be1-42a3-ba09-f5d1eca94467"
+    }
+  ],
+  "coreBuild": {
+    "result": "PASS_FIXED_BUILD_REPRODUCED",
+    "version": 1,
+    "buildId": "po-01170aaa4bde-c0e3934b3cea",
+    "upstreamSha": "01170aaa4bded3e17d259888552777099799f7a5",
+    "coreTree": "8e6ec15e9f6fa15ce879440f327aba42489e76f9",
+    "lockSha256": "031a27712843437dab8a9dde3081048c413c8b2143ad3401cb2b6fe04935fe49",
+    "patches": [
+      {
+        "file": "patches/0001-core-only-workspace.patch",
+        "sha256": "102cfe1d19f4166c59a969a4a7c61b83a1d66520309c9499933b4daebf09e714",
+        "purpose": "Limit build workspace to core; preserve upstream lock"
+      },
+      {
+        "file": "patches/0002-server-entry.patch",
+        "sha256": "a17bd9398750de135aadd3c8de00e85254fb397b6548e2c74cb7c48b3319d5fc",
+        "purpose": "Add explicit server exports without environment scanning, SDK creation or browser storage"
+      }
+    ],
+    "node": "24.22.1",
+    "pnpm": "10.6.1",
+    "recipeSha256": "a630cbf68aa4d7921265ab4a07757b94d21c9cb3c364db945d84404429d08cc2",
+    "tsup": "8.5.1",
+    "esbuild": "0.28.1",
+    "scope": "SERVER_PROMPT_TEMPLATE_CORE_ONLY; ILLMService bridge NOT_IMPLEMENTED_F10_02",
+    "artifact": "core.cjs.gz",
+    "artifactSha256": "257443ef26ebd693bb5d4fdeb6768a52cb83d91122b14c5dec63c3369d94ff0d",
+    "contentSha256": "b25229077dc6ccd95b82df7e25291992218802a19b54dc7a249055aa6d8ffd02",
+    "typesSha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb",
+    "exports": [
+      "ALL_TEMPLATES",
+      "MemoryStorageProvider",
+      "PromptService",
+      "TemplateLanguageService",
+      "TemplateManager",
+      "TemplateProcessor",
+      "createPromptService"
+    ],
+    "bundledDependencies": [
+      {
+        "name": "mustache",
+        "version": "4.2.0",
+        "license": "MIT"
+      },
+      {
+        "name": "zod",
+        "version": "4.6.7",
+        "license": "MIT"
+      }
+    ],
+    "noticesSha256": "9b5c293227518caba26a1b3fb2279fba2f3a7bbbe60068e3875ee30f93055de7",
+    "runtimeDependencies": "self-contained; Node builtins only",
+    "externalPublication": false,
+    "outputDigests": [
+      {
+        "file": "chunk-KBD2GFUL.js",
+        "sha256": "26e4a2178710ade3167ed62b8f27123e4537054e2b12ba9ef295c26d19391b57"
+      },
+      {
+        "file": "index.cjs",
+        "sha256": "f1ebdbba5968b1d29b26011610e33fd42b4a4e03600306757e86644aaac341ae"
+      },
+      {
+        "file": "index.d.cts",
+        "sha256": "8d405fc1d19678382521ea7f24867bae60eaee14284c41f2dd7c21c325532f16"
+      },
+      {
+        "file": "index.d.ts",
+        "sha256": "8d405fc1d19678382521ea7f24867bae60eaee14284c41f2dd7c21c325532f16"
+      },
+      {
+        "file": "index.js",
+        "sha256": "59dc4dc3d3c4045f902ff53a9c325e05a94a5dcffe6f0081645ff469defd18c8"
+      },
+      {
+        "file": "registry-HDQ6OLTX.js",
+        "sha256": "a2a0e74595b4424ef37bcd82d981bc0f6683e717b3727770b67fb49d99f6408e"
+      },
+      {
+        "file": "server.cjs",
+        "sha256": "6b346af656bfe6cf43d4fca00ef4fa6e7a43cce84604be258d5719b4104d8580"
+      },
+      {
+        "file": "server.d.cts",
+        "sha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb"
+      },
+      {
+        "file": "server.d.ts",
+        "sha256": "dff8f3d7bdabe4f49bc9ffb4d9c9f892ed75dc881787305a29b4d6c9c27079bb"
+      },
+      {
+        "file": "server.js",
+        "sha256": "612a5600d026933d79a3bae4765900ab6ed37e449120793fc0f6f8b31befb455"
+      }
+    ],
+    "networkCalls": 0,
+    "credentialsInherited": false,
+    "modelCalls": 0,
+    "realCloudCalls": 0,
+    "gate": "NOT_RUN"
+  },
+  "packageComplete": true,
+  "candidateSha256": "ca70f0f8669a64a964290dac3aded897970aac22cceb939c812a7ef3d3484220"
+}
