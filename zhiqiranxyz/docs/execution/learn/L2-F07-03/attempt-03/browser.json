@@ -1,0 +1,12 @@
+{
+  "verificationId": "adp-0101-e8395f5e-7bb0-4d5b-9490-545d65b2134b",
+  "result": "PASS_ADP_MEDIA_BROWSER_FIXTURE",
+  "checks": [
+    "editor uploads 3 immutable parts, independent reviewer decodes and approves, learner plays A",
+    "replace and rollback issue new links and stop stale playback while reading stays available",
+    "independent reviewer withdrawal disables the last link; editor can return to text"
+  ],
+  "realCloudCalls": 0,
+  "blockedNonLoopback": [],
+  "pageErrors": []
+}
