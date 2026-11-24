@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import type { SharedAuthSessionSummary } from "@zhiqiranxyz/core";
+import { onlineCoursePathPattern } from "../online-course";
 
 export class AuthError extends Error {
   constructor(
@@ -109,6 +110,7 @@ export function safeReturnTo(value: string | null, config: AuthConfig) {
       ) &&
       !/^\/teach\/classes\/[a-zA-Z0-9._-]+$/.test(url.pathname) &&
       !/^\/invitations\/[a-f0-9]{64}$/.test(url.pathname) &&
+      !onlineCoursePathPattern.test(url.pathname) &&
       !/^\/(learn|teach)\/courses\/[a-zA-Z0-9._-]+$/.test(url.pathname))
   )
     throw new AuthError("INVALID_RETURN_TO", 400);

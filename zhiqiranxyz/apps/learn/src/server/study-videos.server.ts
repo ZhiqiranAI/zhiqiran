@@ -117,7 +117,7 @@ export function createStudyVideos(database: () => Promise<LearnDatabase>, object
     async preview(principal: Principal, verify: () => Promise<Principal | null>,
       subject: string, versionId: string, part: string, request: Request) {
       const { id, name } = target(versionId, part);
-      return respondStudyAsset(request, await objects(), async () => {
+      return respondStudyAsset(request, objects, async () => {
         const current = await verify();
         if (!current || current.userId !== principal.userId || current.sessionId !== principal.sessionId)
           throw new DataError("ACCESS_DENIED");

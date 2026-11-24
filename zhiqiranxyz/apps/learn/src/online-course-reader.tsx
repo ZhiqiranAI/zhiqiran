@@ -1,0 +1,152 @@
+import { useCallback } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { CourseAccessBoundary } from "./course-access-boundary";
+import { SafeMarkdown } from "./content/safe-markdown";
+import { DownloadPanel } from "./download-panel";
+import { LessonStudy } from "./lesson-study";
+import {
+  onlineCoursePath,
+  onlineLessonPath,
+  type OnlineCoursePage,
+} from "./online-course";
+
+const states = {
+  draft: "课节尚未正式发布",
+  withdrawn: "内容已撤下",
+  not_found: "课程或课节不存在",
+};
+
+export function OnlineCourseReader({
+  courseId,
+  lessonId,
+  page,
+}: {
+  courseId: string;
+  lessonId?: string;
+  page: OnlineCoursePage;
+}) {
+  const router = useRouter();
+  const recheck = useCallback(() => router.invalidate(), [router]);
+  if (!("course" in page))
+    return (
+      <main>
+        <h1>
+          {page.state === "draft" && !lessonId
+            ? "课程尚未正式发布"
+            : states[page.state]}
+        </h1>
+        <a href={lessonId ? onlineCoursePath(courseId) : "/"}>
+          {lessonId ? "返回课程大纲" : "返回学习入口"}
+        </a>
+      </main>
+    );
+
+  const index = page.directory.findIndex((lesson) => lesson.id === lessonId);
+  const current = page.directory[index];
+  const previous = index > 0 ? page.directory[index - 1] : undefined;
+  const next = index >= 0 ? page.directory[index + 1] : undefined;
+  const lesson = page.lesson;
+  return (
+    <CourseAccessBoundary recheck={recheck} label="正在重新确认课程访问权限…">
+      <main className="course-reader">
+        {current && (
+          <p>
+            <a href={onlineCoursePath(courseId)}>
+              {page.course.title} · 课程大纲
+            </a>
+          </p>
+        )}
+        <h1>{current?.title ?? page.course.title}</h1>
+        {!current && <p className="intro">{page.course.introduction}</p>}
+        {page.course.synthetic && <p>合成测试课程，仅用于本地功能验证。</p>}
+        <nav aria-label="课程目录">
+          <ol>
+            {page.directory.map((entry) => (
+              <li key={entry.id}>
+                <a
+                  href={onlineLessonPath(courseId, entry.id)}
+                  aria-current={lessonId === entry.id ? "page" : undefined}
+                >
+                  {entry.title}
+                </a>
+                {" · "}
+                {entry.free ? "免费" : page.entitled ? "已开通" : "付费 · 锁定"}
+              </li>
+            ))}
+          </ol>
+        </nav>
+        {page.state === "purchase_required" && current && (
+          <section aria-label="付费课节">
+            <h2>本课节需开通课程</h2>
+            <p>购买暂未开放。</p>
+            {!page.authenticated && (
+              <a
+                className="button"
+                href={
+                  "/auth/login?returnTo=" +
+                  encodeURIComponent(onlineLessonPath(courseId, current.id))
+                }
+              >
+                登录查看课程权益
+              </a>
+            )}
+          </section>
+        )}
+        {page.state === "prerequisite_required" && (
+          <section aria-label="教学前置">
+            <h2>教学前置尚未满足</h2>
+            <p>请完成所需课节或个人任务后再进入本节。</p>
+          </section>
+        )}
+        {lesson && (
+          <article aria-label={lesson.title}>
+            {lesson.study ? (
+              <LessonStudy
+                key={lesson.study.video?.fingerprint}
+                lesson={lesson}
+                scope={onlineLessonPath(courseId, lesson.id)}
+                blockId={(id) => id}
+                showTask={false}
+              />
+            ) : (
+              <>
+                {lesson.blocks.map((block) => (
+                  <section id={block.id} key={block.id}>
+                    <SafeMarkdown source={block.markdown} />
+                  </section>
+                ))}
+                {lesson.format !== "text" && (
+                  <p role="status">当前视频暂不可播放。</p>
+                )}
+              </>
+            )}
+            {page.tasks?.map((task) => (
+              <p key={task.id}>
+                <a href={task.url}>{task.title} · 开始本人尝试</a>
+              </p>
+            ))}
+            {page.downloads && <DownloadPanel data={page.downloads} />}
+          </article>
+        )}
+        {current && (
+          <nav aria-label="课节导航">
+            {previous && (
+              <p>
+                <a href={onlineLessonPath(courseId, previous.id)}>
+                  上一节 · {previous.title}
+                </a>
+              </p>
+            )}
+            {next && (
+              <p>
+                <a href={onlineLessonPath(courseId, next.id)}>
+                  下一节 · {next.title}
+                </a>
+              </p>
+            )}
+          </nav>
+        )}
+      </main>
+    </CourseAccessBoundary>
+  );
+}

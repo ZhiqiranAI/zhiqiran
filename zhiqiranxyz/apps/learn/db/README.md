@@ -2,11 +2,11 @@
 
 ## 线上范围前向切换
 
-新空库由独立管理身份按顺序执行 001–049，再执行 `initialization/permissions.sql`。已安装 047 的库依次应用 [048](./initialization/048-retire-offline-teaching.sql) 和 [049](./initialization/049-online-retirement-fence.sql)，已安装 048 的库补做 049，随后执行当前权限脚本。Web 启动、普通 CI 和 Flow 构建均不应用 DDL。
+使用当前课程阅读器的空库由独立管理身份按顺序执行 001–050，再执行 `initialization/permissions.sql`。从 047 或 048 升级时，按顺序补齐 [048](./initialization/048-retire-offline-teaching.sql)、[049](./initialization/049-online-retirement-fence.sql) 和 [050](./initialization/050-online-course-reader.sql) 中尚未安装的文件。已安装 049 的库只需补做 050，随后执行当前权限脚本。正式 Web 启动、普通 CI 和 Flow 构建均不应用 DDL。
 
 实际切换前核对运行角色及存量，在已演练的窗口停止旧材料包和课堂文档进程。048 撤销线下权益和审批，终止对应授课、预览和材料包租约，保留线上原件审批、对象和内容记录。049 删除退役运行 RPC，收回旧文档角色的档案权限，恢复课程序列对首批开课、内容摘要和受众的校验。线上预览 Worker 和隔离转换器继续注册。历史表、留存字节及 001–048 原始文件保留。
 
-回退镜像时继续使用 049 及当前授权。旧授权脚本因退役 RPC 已不存在而失败。恢复较早备份时，保持目标隔离，在开放前前向迁移到 049，核对实际角色、停用的旧审批与租约及线上批准原件的 GET、HEAD、Range。原生数据库与真实对象存储的恢复和回退待隔离联调验证。
+回退镜像时保留已安装的前向迁移及当前授权。旧授权脚本因退役 RPC 已不存在而失败。恢复较早备份时，保持目标隔离，在开放前补齐目标所需迁移，核对实际角色、停用的旧审批与租约及线上批准原件的 GET、HEAD、Range。原生数据库与真实对象存储的恢复和回退待隔离联调验证。
 
 [001–016 的初始设计和旧数据契约](https://github.com/ZhiqiranAI/zhiqiran/blob/a9c882c43dd8a7ecbb294c2d3566ad8a6a412d8b/zhiqiranxyz/apps/learn/db/README.md#历史数据契约)随 Git 历史保存。以下 SQL 记录按原切片说明；适用的迁移和角色以本页前向切换为准。
 

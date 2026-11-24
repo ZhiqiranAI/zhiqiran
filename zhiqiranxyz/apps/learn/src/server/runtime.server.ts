@@ -16,6 +16,8 @@ import { createContinuation } from "./continuation.server";
 import { createPersonalGoals } from "./personal-goals.server";
 import { createPrerequisites } from "./prerequisites.server";
 import { createStudy } from "./study.server";
+import { createOnlineCourseReader } from "./online-course.server";
+import { onlineCourseApiPattern, onlineCourseStatus } from "../online-course";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
 import { withServerTiming } from "./measurements.server";
@@ -87,6 +89,7 @@ export function createRuntime(
   const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
+  const onlineReader = createOnlineCourseReader(database, objects);
   const prerequisites = createPrerequisites(database);
   const practiceSessions = createPracticeSessions(database);
   const questionBank = createQuestionBank(database);
@@ -341,6 +344,9 @@ export function createRuntime(
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
+  async function onlineCourse(request: Request, subject: string, lesson: string | null) {
+    return onlineReader.page(await adapter.session(request), subject, lesson);
+  }
   async function api(request: Request): Promise<Response> {
     const requestId = randomBytes(8).toString("hex");
     const json = (data: unknown, status = 200) =>
@@ -352,6 +358,19 @@ export function createRuntime(
     };
     try {
       const path = new URL(request.url).pathname;
+      const online = onlineCourseApiPattern.exec(path);
+      if (online) {
+        const [, subject, lesson, part] = online;
+        const params = new URL(request.url).searchParams;
+        if (part && ["GET", "HEAD"].includes(request.method)) {
+          if (params.size !== 1 || !params.has("v")) throw new DataError("ACCESS_DENIED");
+          return await onlineReader.respond(request, () => adapter.session(request), subject, lesson, part, params.get("v")!);
+        }
+        if (!part && request.method === "GET") {
+          const page = await onlineCourse(request, subject, lesson ?? null);
+          return Response.json({ requestId, data: page }, { status: onlineCourseStatus(page), headers: { ...headers, Vary: "Cookie" } });
+        }
+      }
       if (path === learnEvidencePath) return json(await evidence.verify(request));
       if (path === courseSourcePath) return json(await documentQa.read(request));
       const reviewRoute =
@@ -1629,6 +1648,7 @@ export function createRuntime(
     workspace,
     courseManagement,
     course,
+    onlineCourse,
     authority,
     fileReviewManagement,
   };

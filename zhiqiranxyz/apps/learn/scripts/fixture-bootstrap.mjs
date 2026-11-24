@@ -376,6 +376,12 @@ globalThis.__learnFixtureDriver = async () => {
       await pg.exec(await readFile(new URL("../db/initialization/048-retire-offline-teaching.sql", import.meta.url), "utf8"));
     if ((await pg.query("SELECT to_regprocedure('public.learn_projection_scope(text,text)') name")).rows[0].name)
       await pg.exec(await readFile(new URL("../db/initialization/049-online-retirement-fence.sql", import.meta.url), "utf8"));
+    if (!(await pg.query("SELECT to_regprocedure('public.learn_read_online_course(text,text,boolean)') name")).rows[0].name)
+      await pg.exec(await readFile(new URL("../db/initialization/050-online-course-reader.sql", import.meta.url), "utf8"));
+    if (process.env.LEARN_MARKDOWN_READER === "1") {
+      const { seedOnlineReader } = await import("./online-course-fixture.ts");
+      await seedOnlineReader(pg);
+    }
     if (process.env.LEARN_ADP_FDE_SAMPLE === "1" || process.env.LEARN_ADP_FDE_COURSE === "1") {
       const { seedAdpFdeSample, seedAdpFdeCourse } = await import("./adp-fde-sample-fixture.mjs");
       const seed = process.env.LEARN_ADP_FDE_COURSE === "1" ? seedAdpFdeCourse : seedAdpFdeSample;

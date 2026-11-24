@@ -69,6 +69,9 @@ export function fixtureDeliveryObjects(
       );
     if (study && !write)
       return path.resolve("content/fixtures/study-media", study[1]);
+    const onlineReader = /^learn\/prompt-basics(?:-public|-paid)?\/(segment-[12]\.webm|caption-[12]\.vtt|poster\.png)$/.exec(key);
+    if (onlineReader && !write)
+      return path.resolve("content/fixtures/prompt-basics/media", onlineReader[1]);
     if (!write) {
       const root = path.resolve("content/fixtures/file-review");
       const manifest = JSON.parse(

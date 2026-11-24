@@ -37,6 +37,11 @@ GRANT EXECUTE ON FUNCTION public.learn_resolve_access(text,text,text,jsonb),
  ,public.learn_owner_evidence_export(text),public.learn_qa_generation(text,text),public.learn_tool_purge_clear(text,integer)
  ,public.learn_tool_evidence(text),public.learn_confirm_tool_evidence(text,bigint,text,jsonb)
  TO learn_web_runtime;
+DO $$BEGIN
+ IF to_regprocedure('public.learn_read_online_course(text,text,boolean)') IS NOT NULL THEN
+  GRANT EXECUTE ON FUNCTION public.learn_read_online_course(text,text,boolean) TO learn_web_runtime;
+ END IF;
+END $$;
 GRANT EXECUTE ON FUNCTION public.learn_claim_job(text,integer),
  public.learn_mock_sweep(),public.learn_complete_job(text,text,bigint,text), public.learn_read_job_input(text,text,bigint),public.learn_review_escalate(),public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid) TO learn_worker_runtime;
 -- Separate trusted preview publisher: no approval/table privilege. Never injected into converter.

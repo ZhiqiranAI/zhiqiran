@@ -6,10 +6,12 @@ export function LessonStudy({
   lesson,
   scope,
   blockId,
+  showTask = true,
 }: {
   lesson: Lesson;
   scope?: string;
   blockId: (id: string) => string | undefined;
+  showTask?: boolean;
 }) {
   const view = lesson.study!,
     video = useRef<HTMLVideoElement>(null),
@@ -347,12 +349,12 @@ export function LessonStudy({
               ))}
         </section>
       ))}
-      <button
+      {showTask && <button
         disabled={view.status !== "ready" || blockingError}
         onClick={() => void openTask()}
       >
         进入本课任务要求
-      </button>
+      </button>}
       {task && (
         <section aria-label="当前任务要求">
           <h3>当前任务要求</h3>

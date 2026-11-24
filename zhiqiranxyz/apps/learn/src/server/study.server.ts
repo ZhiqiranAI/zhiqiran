@@ -356,7 +356,7 @@ export function createStudy(
           : undefined;
         return { asset, captionDuration };
       }
-      return respondStudyAsset(request, await objects(), authorize);
+      return respondStudyAsset(request, objects, authorize);
     },
   };
 }

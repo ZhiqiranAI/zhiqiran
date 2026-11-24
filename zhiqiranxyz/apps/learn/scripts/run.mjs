@@ -39,6 +39,15 @@ const commands = {
     "vitest.config.ts",
     "tests/markdown-course.test.ts",
   ],
+  "test:online-reader": [
+    "vitest/package.json",
+    "vitest.mjs",
+    "run",
+    "--config",
+    "vitest.config.ts",
+    "tests/online-course-reader.test.ts",
+  ],
+  "test:online-reader:browser": [null, "scripts/online-course-browser.mjs"],
   build: ["vite/package.json", "bin/vite.js", "build"],
   dev: ["vite/package.json", "bin/vite.js"],
   start: [null, ".output/server/index.mjs"],
@@ -102,6 +111,7 @@ if (
     "test:prerequisites",
     "test:study",
     "test:adp-media",
+    "test:online-reader:browser",
   ].includes(name)
 ) {
   env.NODE_OPTIONS += ` --import=${fileURLToPath(new URL("./fixture-bootstrap.mjs", import.meta.url))}`;
@@ -120,6 +130,13 @@ if (adpVariants.length) {
   if (process.env.LEARN_FIXTURE_DIRECTORY)
     throw new Error("ADP_FDE_SAMPLE_USES_ITS_OWN_DATABASE");
   if (name === "dev") commands.dev.push("--host", env.HOST, "--port", env.PORT, "--strictPort");
+}
+if (process.env.LEARN_MARKDOWN_READER === "1" && ["dev", "start"].includes(name)) {
+  if (adpVariants.length || process.env.LEARN_FIXTURE_DIRECTORY)
+    throw new Error("Markdown reader uses its own local fixture database");
+  env.LEARN_MARKDOWN_READER = "1";
+  env.LEARN_FIXTURE_DIRECTORY = path.join(app, ".artifacts/markdown-reader-db");
+  env.NODE_OPTIONS += " --import=tsx";
 }
 function run(command) {
   const [pkg, rel, ...args] = command;

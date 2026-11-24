@@ -35,10 +35,11 @@ export async function captionBytes(
 }
 export async function respondStudyAsset(
   request: Request,
-  store: DeliveryObjects,
+  objects: () => Promise<DeliveryObjects>,
   authorize: () => Promise<{ asset: StoredStudyPart; captionDuration?: number }>,
 ) {
   const { asset, captionDuration } = await authorize();
+  const store = await objects();
   const headers = new Headers({
     "Cache-Control": "private, no-store",
     Vary: "Cookie, Range",
