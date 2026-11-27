@@ -1,9 +1,11 @@
-# Context is zhiqiranxyz. Supply the reviewed Node 24.22.1 image at its digest.
+# Context is zhiqiranxyz. Pass the repository root as the workspace build context.
 ARG TOOL_NODE_BASE
 FROM ${TOOL_NODE_BASE} AS build
 WORKDIR /work
 RUN node -e 'if (process.versions.node !== "24.22.1") process.exit(1)'
 RUN npm install --global pnpm@11.17.0
+COPY --from=workspace tsconfig.base.json /tsconfig.base.json
+COPY tsconfig.base.json ./tsconfig.base.json
 COPY packages/tool-contracts ./packages/tool-contracts
 COPY packages/ai-execution ./packages/ai-execution
 COPY packages/prompt-optimizer-adapter ./packages/prompt-optimizer-adapter

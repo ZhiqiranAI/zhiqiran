@@ -122,6 +122,7 @@ export function validateDeployment(root = app) {
       !existsSync(path.join(root, "../tool", fleet.entrypoints[0])) ||
       !command?.includes("--target " + name + " -f zhiqiranxyz/" + fleet.dockerfile) ||
       !command?.includes("TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest>") ||
+      !command?.includes("--build-context workspace=.") ||
       !command?.endsWith(" zhiqiranxyz")
     ) throw new Error("INVALID_TOOL_UNIT:" + name);
   }

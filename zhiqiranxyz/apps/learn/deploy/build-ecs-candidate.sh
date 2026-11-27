@@ -30,7 +30,7 @@ build www --build-arg "NODE_BASE=$NODE_BASE" --build-arg "WWW_TOOL_ORIGIN=$tool_
   --target www --file "$learn/Dockerfile" .
 build converter --build-arg "CONVERTER_BASE=$CONVERTER_BASE" --file "$learn/Converter.Dockerfile" .
 for unit in tool-web tool-worker; do
-  build "$unit" --build-arg "TOOL_NODE_BASE=$TOOL_NODE_BASE" \
+  build "$unit" --build-arg "TOOL_NODE_BASE=$TOOL_NODE_BASE" --build-context workspace=. \
     --target "$unit" --file "$tool/Dockerfile" zhiqiranxyz
 done
 

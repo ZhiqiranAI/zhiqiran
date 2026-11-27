@@ -34,8 +34,8 @@
       "id": "build-image",
       "command": "docker build --build-arg NODE_BASE=<reviewed-node22-image-at-digest> -f zhiqiranxyz/apps/learn/deploy/Dockerfile -t <private-repository>:${GIT_SHA}-${FLOW_RUN_ID} .",
       "toolCommands": {
-        "tool-web": "docker build --build-arg TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest> --target tool-web -f zhiqiranxyz/apps/tool/deploy/Dockerfile -t <private-tool-web-repository>:${GIT_SHA}-${FLOW_RUN_ID} zhiqiranxyz",
-        "tool-worker": "docker build --build-arg TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest> --target tool-worker -f zhiqiranxyz/apps/tool/deploy/Dockerfile -t <private-tool-worker-repository>:${GIT_SHA}-${FLOW_RUN_ID} zhiqiranxyz"
+        "tool-web": "docker build --build-arg TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest> --build-context workspace=. --target tool-web -f zhiqiranxyz/apps/tool/deploy/Dockerfile -t <private-tool-web-repository>:${GIT_SHA}-${FLOW_RUN_ID} zhiqiranxyz",
+        "tool-worker": "docker build --build-arg TOOL_NODE_BASE=<reviewed-node24.22.1-image-at-digest> --build-context workspace=. --target tool-worker -f zhiqiranxyz/apps/tool/deploy/Dockerfile -t <private-tool-worker-repository>:${GIT_SHA}-${FLOW_RUN_ID} zhiqiranxyz"
       }
     },
     {
