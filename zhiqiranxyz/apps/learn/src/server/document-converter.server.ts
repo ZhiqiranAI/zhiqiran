@@ -13,7 +13,7 @@ import { tmpdir, homedir } from "node:os";
 import path from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { DataError } from "./platform/database.server";
-import { runIsolatedNative } from "./converter-isolation.server";
+import { macOfficeBinary, runIsolatedNative } from "./converter-isolation.server";
 export { converterSandboxProfile } from "./converter-isolation.server";
 export const PDF = "application/pdf",
   DOCX =
@@ -184,10 +184,7 @@ export async function convertDocument(
     python: path.join(bundle, "python/bin/python3"),
     info: path.join(bundle, "native/poppler/bin/pdfinfo"),
     raster: path.join(bundle, "native/poppler/bin/pdftoppm"),
-    office: path.join(
-      bundle,
-      "native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/MacOS/soffice",
-    ),
+    office: path.join(bundle, macOfficeBinary),
   };
   let dir = await mkdtemp(
     path.join(process.platform === "darwin" ? "/private/tmp" : tmpdir(), "lr-"),

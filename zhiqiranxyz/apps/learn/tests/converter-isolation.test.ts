@@ -1,4 +1,6 @@
 import { it, expect, afterEach, vi } from "vitest";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import {
   mkdtemp,
   mkdir,
@@ -10,6 +12,7 @@ import {
 import path from "node:path";
 import { homedir, tmpdir } from "node:os";
 import {
+  converterSandboxProfile,
   runIsolatedNative,
   converterEnvironment,
 } from "../src/server/converter-isolation.server";
@@ -127,6 +130,33 @@ it("F0503-LIMIT actual RSS, descendant process count and deadline violations kil
     ) + "\n",
   );
 }, 15000);
+it("allows LibreOffice to bind a UNIX socket only inside the conversion job", async () => {
+  const dir = await job();
+  const code = `import json, socket, sys
+def bind(family, address):
+    try:
+        with socket.socket(family) as s:
+            s.bind(address)
+            s.listen(1)
+        return True
+    except PermissionError:
+        return False
+print(json.dumps([bind(socket.AF_UNIX, sys.argv[1]), bind(socket.AF_UNIX, sys.argv[2]), bind(socket.AF_INET, ('127.0.0.1', 0))]))`;
+  const { stdout } = await promisify(execFile)(
+    "/usr/bin/sandbox-exec",
+    [
+      "-p",
+      converterSandboxProfile(dir, bundle, true),
+      python,
+      "-c",
+      code,
+      path.join(dir, "office.sock"),
+      path.join(root!, "outside.sock"),
+    ],
+    { cwd: dir, env: converterEnvironment(dir) },
+  );
+  expect(JSON.parse(stdout)).toEqual([true, false, false]);
+});
 it("F0503-CONTAINER production Linux command pins a local image, no network/env credentials/socket, read-only/capability/resource limits; no unavailable-runtime fallback", async () => {
   const args = containerCommand(
     "/private/job",

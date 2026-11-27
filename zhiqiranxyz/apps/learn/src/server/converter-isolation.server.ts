@@ -4,7 +4,9 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { DataError } from "./platform/database.server";
 const run = promisify(execFile);
-export function converterSandboxProfile(dir: string, bundle: string) {
+export const macOfficeBinary =
+  "native/libreoffice-headless/libreoffice/LibreOfficeDev.app/Contents/MacOS/soffice";
+export function converterSandboxProfile(dir: string, bundle: string, office = false) {
   const allowed = [
     "/System",
     "/usr",
@@ -16,7 +18,11 @@ export function converterSandboxProfile(dir: string, bundle: string) {
   ]
     .map((p) => `(subpath ${JSON.stringify(p)})`)
     .join(" ");
-  return `(version 1)(allow default)(deny network*)(deny process-info*)(allow process-info* (target self))(deny signal)(allow signal (target self))(deny file-read-data (subpath "/Users") (subpath "/Volumes") (subpath "/private") (subpath "/tmp"))(allow file-read-data ${allowed} (subpath "/private/etc") (subpath "/private/var/db/dyld"))(deny file-write*)(allow file-write* (subpath ${JSON.stringify(dir)}) (literal "/dev/null"))`;
+  // The retail LibreOffice build binds a single-instance UNIX socket on startup.
+  const officeIpc = office
+    ? `(allow network-bind (local unix-socket (subpath ${JSON.stringify(dir)})))`
+    : "";
+  return `(version 1)(allow default)(deny network*)${officeIpc}(deny process-info*)(allow process-info* (target self))(deny signal)(allow signal (target self))(deny file-read-data (subpath "/Users") (subpath "/Volumes") (subpath "/private") (subpath "/tmp"))(allow file-read-data ${allowed} (subpath "/private/etc") (subpath "/private/var/db/dyld"))(deny file-write*)(allow file-write* (subpath ${JSON.stringify(dir)}) (literal "/dev/null"))`;
 }
 export function converterEnvironment(dir: string) {
   return {
@@ -37,7 +43,8 @@ export async function runIsolatedNative(
   if (process.platform !== "darwin")
     throw new DataError("CONVERTER_NOT_CONFIGURED");
   const profile = path.join(dir, "profile.sb");
-  await writeFile(profile, converterSandboxProfile(dir, bundle));
+  const office = binary === path.join(bundle, macOfficeBinary);
+  await writeFile(profile, converterSandboxProfile(dir, bundle, office));
   return run(
     path.join(bundle, "python/bin/python3"),
     [
@@ -47,6 +54,7 @@ export async function runIsolatedNative(
       "-f",
       profile,
       binary,
+      ...(office ? ["-env:OSL_SOCKET_PATH=" + dir] : []),
       ...args,
     ],
     {
