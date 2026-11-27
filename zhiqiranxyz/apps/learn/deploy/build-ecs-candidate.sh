@@ -48,6 +48,7 @@ docker image save "${images[@]}" | gzip -n > "$staging/images.tar.gz"
 node --input-type=module - "$sha" "$tool_origin" "$staging" <<'JS'
 import { createHash } from 'node:crypto';
 import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 const [sha, wwwToolOrigin, directory] = process.argv.slice(2);
 const hash = createHash('sha256');
 for await (const chunk of createReadStream(directory + '/images.tar.gz')) hash.update(chunk);
@@ -58,9 +59,16 @@ const images = readFileSync(directory + '/images.jsonl', 'utf8').trim().split('\
       !/^sha256:[a-f0-9]{64}$/.test(image.Id)) throw Error('IMAGE_IDENTITY_MISMATCH');
   return { tag: image.RepoTags[0], imageId: image.Id };
 });
+const sql = execFileSync('git', ['ls-files', '-z', '--',
+  'zhiqiranxyz/apps/learn/db/initialization/*.sql', 'zhiqiranxyz/apps/tool/db/forward/*.sql',
+  'zhiqiranxyz/packages/ai-execution/db/*.sql', 'zhiqiranxyz/apps/api/db/**/*.sql',
+], { encoding: 'utf8' }).split('\0').filter(Boolean);
+if (!sql.length) throw Error('SQL_INPUTS_MISSING');
+const sqlInputsSha256 = createHash('sha256').update(sql.map(file =>
+  createHash('sha256').update(readFileSync(file)).digest('hex') + '  ' + file + '\n').join('')).digest('hex');
 writeFileSync(directory + '/manifest.json', JSON.stringify({
   version: 1, candidateSha: sha, platform: 'linux/amd64', wwwToolOrigin,
-  imageArchiveSha256: hash.digest('hex'), images,
+  imageArchiveSha256: hash.digest('hex'), sqlInputsSha256, images,
   baseImages: { learnAndWww: process.env.NODE_BASE, tool: process.env.TOOL_NODE_BASE, converter: process.env.CONVERTER_BASE },
 }, null, 2) + '\n');
 JS

@@ -95,3 +95,34 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
+  deploy-development:
+    needs: images
+    if: github.repository == 'ZhiqiranAI/zhiqiran' && github.ref == 'refs/heads/main' && vars.ZHIQIRAN_ECS_DEV_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: zhiqiran-ecs-development
+    concurrency:
+      group: zhiqiran-ecs-development
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ecs-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/zhiqiranxyz-ecs-candidate
+      - uses: aliyun/setup-aliyun-cli-action@09a5f86915bb556e27bf050e9a5e339aeb073df5
+      - uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6
+        with:
+          oidc-provider-arn: ${{ vars.ZHIQIRAN_ALIYUN_OIDC_PROVIDER }}
+          role-to-assume: ${{ vars.ZHIQIRAN_ALIYUN_DEPLOY_ROLE }}
+          role-session-name: zhiqiran-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish release and invoke the fixed ECS deployment command
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ECS_COMMAND_ID: ${{ vars.ZHIQIRAN_ECS_DEV_COMMAND_ID }}
+        run: bash zhiqiranxyz/apps/learn/deploy/dispatch-ecs-candidate.sh "$RUNNER_TEMP/zhiqiranxyz-ecs-candidate"
