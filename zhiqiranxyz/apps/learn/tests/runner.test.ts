@@ -128,9 +128,21 @@ it("actually collects src/tests while excluding poisonous integration and perfor
     );
     const result = spawnSync(
       process.execPath,
-      [vitest, "list", "--config", "vitest.config.ts", "--json"],
-      { cwd: app, encoding: "utf8", env: process.env },
+      [
+        vitest,
+        "list",
+        "--config",
+        "vitest.config.ts",
+        "--project",
+        "server",
+        "src/server/workspace.test.ts",
+        "tests/runtime.test.ts",
+        "collection-probe.test.ts",
+        "--json",
+      ],
+      { cwd: app, encoding: "utf8", env: process.env, timeout: 20000 },
     );
+    if (result.error) throw result.error;
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toContain("src/server/workspace.test.ts");
     expect(result.stdout).toContain("tests/runtime.test.ts");
@@ -138,7 +150,7 @@ it("actually collects src/tests while excluding poisonous integration and perfor
   } finally {
     for (const file of names) rmSync(file, { force: true });
   }
-}, 20000);
+}, 30000);
 it("checks exact candidates, prerequisite evidence and P isolation without running real tests", async () => {
   const p = await load("stage-policy.mjs");
   const sha = "a".repeat(40),

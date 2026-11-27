@@ -1,0 +1,10 @@
+diff --git a/package.json b/package.json
+--- a/package.json
++++ b/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "nitro-nightly",
++  "name": "nitro",
+   "version": "3.0.1-20260731-205209-52abde8a",
+   "description": "Build and Deploy Universal JavaScript Servers",
+   "keywords": [

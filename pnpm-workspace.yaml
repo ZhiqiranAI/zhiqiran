@@ -27,3 +27,6 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   '@alicloud/openapi-core': true
+# Resolve build-time imports within Learn's pinned Nitro release when both aliases are installed.
+patchedDependencies:
+  nitro-nightly@3.0.1-20260731-205209-52abde8a: zhiqiranxyz/apps/learn/patches/nitro-nightly@3.0.1-20260731-205209-52abde8a.patch
