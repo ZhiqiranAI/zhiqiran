@@ -1810,8 +1810,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/core
       nitro:
-        specifier: npm:nitro-nightly@3.0.1-20260731-205209-52abde8a
-        version: nitro-nightly@3.0.1-20260731-205209-52abde8a(@electric-sql/pglite@0.3.14)(chokidar@5.0.0)(jiti@2.7.0)(lru-cache@11.5.1)(rollup@4.62.2)(vite@8.0.16(@types/node@22.19.20)(esbuild@0.28.0)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(xml2js@0.6.2)
+        specifier: npm:nitro-nightly@3.0.261103-rc
+        version: nitro-nightly@3.0.261103-rc
       react:
         specifier: 19.2.7
         version: 19.2.7

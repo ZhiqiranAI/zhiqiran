@@ -131,6 +131,7 @@ const wrong = (stem: string) => {
 };
 const answer = (stem: string) => questionFor(stem).answer;
 
+// The full assessment sequence makes serial writes to the disk-backed fixture.
 it("L20703-ASSESS completes diagnosis, reading, chapter practice, wrong-question review and two frozen mock reports", async () => {
   let diagnosis = await startPractice("diagnostic", null);
   expect(diagnosis.total).toBe(20);
@@ -207,7 +208,7 @@ it("L20703-ASSESS completes diagnosis, reading, chapter practice, wrong-question
   }
   expect(await assessmentRemediation(f.db, learner, null) as AssessmentPlan[])
     .toEqual(expect.arrayContaining([expect.objectContaining({ id: planId, state: "recorded", result: expect.objectContaining({ score: 5 }) })]));
-}, 240000);
+}, 420000);
 
 async function submit(user: string, task: string, text: string, isRetest = false) {
   const principal = person(user);

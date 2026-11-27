@@ -49,9 +49,13 @@ jobs:
           "$bundle/python/bin/python3" -m pip install 'reportlab==4.4.9' 'python-docx==1.2.0'
           mkdir -p "$bundle/node" "$bundle/native/poppler" "$bundle/native/libreoffice-headless/libreoffice"
           ln -s "$(brew --prefix poppler)/bin" "$bundle/native/poppler/bin"
-          ln -s /Applications/LibreOffice.app "$bundle/native/libreoffice-headless/libreoffice/LibreOfficeDev.app"
+          # Keep the executable and its bootstrap resources inside the bundle used by the converter sandbox.
+          ditto /Applications/LibreOffice.app "$bundle/native/libreoffice-headless/libreoffice/LibreOfficeDev.app"
           npm install --prefix "$bundle/node" --no-save --ignore-scripts playwright@1.62.1
           "$bundle/node/node_modules/.bin/playwright" install chromium
+      - name: Verify native document conversion
+        working-directory: zhiqiranxyz/apps/learn
+        run: node node_modules/vitest/vitest.mjs run --config vitest.config.ts tests/file-review.test.ts -t '^F0501-CONVERT '
       - name: Run and review L2-F08
         working-directory: zhiqiranxyz/apps/learn
         shell: bash
