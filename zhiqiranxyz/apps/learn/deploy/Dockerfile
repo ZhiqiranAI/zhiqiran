@@ -34,7 +34,6 @@ COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-policy.mjs ./scripts/production-policy.mjs
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-collector.mjs ./scripts/production-collector.mjs
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-preview-worker.mjs ./scripts/production-preview-worker.mjs
-COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/render-course-document.py ./scripts/render-course-document.py
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/scripts/production-operations.mjs ./scripts/production-operations.mjs
 COPY --from=builder --chown=node:node /workspace/zhiqiranxyz/apps/learn/db/initialization/permissions.sql ./db/initialization/permissions.sql
 USER node
