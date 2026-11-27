@@ -61,7 +61,7 @@ const images = readFileSync(directory + '/images.jsonl', 'utf8').trim().split('\
 });
 const sql = execFileSync('git', ['ls-files', '-z', '--',
   'zhiqiranxyz/apps/learn/db/initialization/*.sql', 'zhiqiranxyz/apps/tool/db/forward/*.sql',
-  'zhiqiranxyz/packages/ai-execution/db/*.sql', 'zhiqiranxyz/apps/api/db/**/*.sql',
+  'zhiqiranxyz/packages/ai-execution/db/*.sql', 'zhiqiranxyz/apps/api/scripts/auth/sql/*.sql',
 ], { encoding: 'utf8' }).split('\0').filter(Boolean);
 if (!sql.length) throw Error('SQL_INPUTS_MISSING');
 const sqlInputsSha256 = createHash('sha256').update(sql.map(file =>
