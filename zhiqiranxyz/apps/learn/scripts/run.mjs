@@ -186,7 +186,7 @@ const extra = process.argv.slice(3).filter((x) => x !== "--");
 if (extra.length) {
   if (
     name !== "test" ||
-    extra.some((arg) => !/^--(?:reporter=json|outputFile=\/[^\n]+)$/.test(arg))
+    extra.some((arg) => !/^--(?:reporter=(?:json|default)|outputFile=\/[^\n]+)$/.test(arg))
   )
     throw new Error("Unknown command arguments");
   commands.test.push(...extra);

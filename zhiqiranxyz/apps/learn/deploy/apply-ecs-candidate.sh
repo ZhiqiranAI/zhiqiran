@@ -5,7 +5,7 @@ umask 077
 root=/srv/zhiqiran
 shared="$root/shared"
 prefix=oss://zhiqiranxyz/platform-delivery/ecs-development
-oss=(aliyun oss cp --region cn-shanghai --endpoint oss-cn-shanghai-internal.aliyuncs.com --sign-version v4 --force)
+oss=(aliyun --config-path "$root/.aliyun/config.json" --profile zhiqiran-ecs-artifacts oss cp --region cn-shanghai --endpoint oss-cn-shanghai-internal.aliyuncs.com --sign-version v4 --force)
 
 missing=0
 for command in aliyun docker flock python3; do

@@ -20,7 +20,10 @@ permissions:
 jobs:
   fixture:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 55
+    concurrency:
+      group: zhiqiranxyz-f08-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v5
         with:

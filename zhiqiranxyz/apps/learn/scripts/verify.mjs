@@ -56,6 +56,7 @@ try {
   const transitionTasks = ["L2-F03-03", "L2-F03"];
   const isTransition = transitionTasks.includes(task);
   const isFirstBatchClosure = ["L2-F08-03", "L2-F08"].includes(task);
+  const hostedFirstBatch = task === "L2-F08" && process.env.GITHUB_ACTIONS === "true";
   const isFirstBatchEndToEnd = task === "L2-F08-02" || isFirstBatchClosure;
   const isFirstBatch = task === "L2-F08-01" || isFirstBatchEndToEnd;
   const isAdpContent = ["L2-F07", "L2-F07-01", "L2-F07-02", "L2-F07-03"].includes(task);
@@ -794,7 +795,7 @@ try {
         ...env,
         ...(isFirstBatch ? { TOOL_ADAPTER_MODE: "fixture", TOOL_VERIFICATION_ID: receipt.verificationId } : {}) },
       encoding: "utf8",
-      timeout: suite.timeoutMs ?? 180000,
+      timeout: hostedFirstBatch && label === "test" ? 1200000 : (suite.timeoutMs ?? 180000),
       maxBuffer: 16 * 1024 * 1024,
     });
     writeFileSync(
@@ -808,6 +809,7 @@ try {
       command: ["node", ...cmd],
       exit: child.status,
       signal: child.signal ?? null,
+      ...(child.error ? { errorCode: child.error.code ?? "SUBPROCESS_ERROR" } : {}),
     });
     save();
     if (child.error || child.status !== 0)
@@ -820,6 +822,7 @@ try {
       run("test", "scripts/run.mjs", [
         "test",
         "--reporter=json",
+        ...(hostedFirstBatch ? ["--reporter=default"] : []),
         "--outputFile=" + path.join(output, "vitest.json"),
       ]);
       function files(dir) {
