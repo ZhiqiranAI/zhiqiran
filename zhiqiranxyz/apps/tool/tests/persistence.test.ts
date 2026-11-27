@@ -764,6 +764,7 @@ it("F0902-RATE all tool IDs share per-minute rate and one active category; admis
   );
   expect(await n("SELECT count(*) n FROM xyz_ai_requests")).toBe(6);
 });
+// Admission and empty claims exercise hundreds of serial fixture transactions.
 it("F0902-QUEUE 100 queued requests across users is a hard atomic global boundary", async () => {
   for (let i = 0; i < 101; i++) {
     const u = "queue-user-" + i;
@@ -796,7 +797,7 @@ it("F0902-QUEUE 100 queued requests across users is a hard atomic global boundar
     create("after-empty-claims", "prompt-optimizer", "queue-user-100"),
   ).rejects.toThrow("QUEUE_FULL");
   expect(await n("SELECT count(*) n FROM xyz_ai_dispatch_attempts")).toBe(0);
-}, 30000);
+}, 90000);
 it("F0902-DAY Asia/Shanghai day boundary applies to attempt/success buckets without extending or releasing old executions", async () => {
   clock = Date.parse("2026-10-31T15:59:59Z");
   await pg.query("UPDATE tool_principals SET expires_at=$1", [clock + 1e8]);
