@@ -1,23 +1,73 @@
 name: zhiqiranxyz-learn-fixture
 on:
+  workflow_dispatch:
   pull_request:
-    paths: ['zhiqiranxyz/apps/learn/**', 'zhiqiranxyz/packages/**', 'zhiqiranxyz/tsconfig*.json', 'tsconfig*.json', 'zhiqiran-shared/**', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json', '.github/workflows/zhiqiranxyz-learn-ci.yml']
+    paths: &inputs
+      - 'zhiqiranxyz/**'
+      - 'zhiqiran-shared/**'
+      - 'zhiqiran-components/**'
+      - 'tooling/**'
+      - 'tsconfig*.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'package.json'
+      - '.github/workflows/zhiqiranxyz-learn-ci.yml'
   push:
-    branches: [main]
-    paths: ['zhiqiranxyz/apps/learn/**', 'zhiqiranxyz/packages/**', 'zhiqiranxyz/tsconfig*.json', 'tsconfig*.json', 'zhiqiran-shared/**', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'package.json', '.github/workflows/zhiqiranxyz-learn-ci.yml']
+    branches: [main, codex/zhiqiran-ecs-deployment]
+    paths: *inputs
 permissions:
   contents: read
 jobs:
   fixture:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: macos-15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
-      - run: pnpm --filter @zhiqiranxyz/learn... install --frozen-lockfile
-      - run: node zhiqiranxyz/apps/learn/scripts/verify.mjs F --task L1-F02
+          node-version: 24.22.1
+      - name: Install locked workspaces
+        run: |
+          pnpm --filter . --filter './zhiqiranxyz/**'... install --frozen-lockfile
+          pnpm --dir zhiqiran-components install --frozen-lockfile
+          pnpm --dir zhiqiranxyz/apps/tool install --ignore-workspace --frozen-lockfile
+      - name: Prepare native test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies"
+          brew install poppler python@3.12
+          brew install --cask libreoffice
+          "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$bundle/python"
+          "$bundle/python/bin/python3" -m pip install 'reportlab==4.4.10' 'python-docx==1.2.0'
+          mkdir -p "$bundle/node" "$bundle/native/poppler" "$bundle/native/libreoffice-headless/libreoffice"
+          ln -s "$(brew --prefix poppler)/bin" "$bundle/native/poppler/bin"
+          ln -s /Applications/LibreOffice.app "$bundle/native/libreoffice-headless/libreoffice/LibreOfficeDev.app"
+          npm install --prefix "$bundle/node" --no-save --ignore-scripts playwright@1.62.1
+          "$bundle/node/node_modules/.bin/playwright" install chromium
+      - name: Run and review L2-F08
+        working-directory: zhiqiranxyz/apps/learn
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify.mjs F --task L2-F08
+          git restore -- ':(top,glob)**/routeTree.gen.ts'
+          receipts=(.artifacts/verify/L2-F08/*/receipt.json)
+          test "${#receipts[@]}" -eq 1
+          node scripts/review-first-batch.mjs "$(dirname "${receipts[0]}")" | tee "$RUNNER_TEMP/zhiqiranxyz-f-review.json"
         env:
           LEARN_ADAPTER_MODE: fixture
+          TOOL_ADAPTER_MODE: fixture
+      - name: Archive controlled verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f08-${{ github.sha }}
+          include-hidden-files: true
+          path: |
+            zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/
+            ${{ runner.temp }}/zhiqiranxyz-f-review.json
