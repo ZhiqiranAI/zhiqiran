@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+destination=${1:?candidate output directory required}
+sha=${GITHUB_SHA:?candidate SHA required}
+[[ $sha =~ ^[a-f0-9]{40}$ && $(git rev-parse HEAD) == "$sha" ]]
+test -z "$(git status --porcelain)"
+test ! -e "$destination"
+
+for base in "$NODE_BASE" "$TOOL_NODE_BASE" "$CONVERTER_BASE"; do
+  [[ $base =~ ^docker\.io/library/[a-z0-9:/._-]+@sha256:[a-f0-9]{64}$ ]]
+done
+
+tool_origin=${WWW_TOOL_ORIGIN:-https://tool.zhiqiran.xyz}
+node -e 'const s=process.argv[1]; const u=new URL(s); if(u.protocol!=="https:" || u.origin!==s) throw Error("invalid WWW Tool origin")' "$tool_origin"
+
+learn=zhiqiranxyz/apps/learn/deploy
+tool=zhiqiranxyz/apps/tool/deploy
+prefix=zhiqiranxyz-ecs-candidate
+build() {
+  local unit=$1
+  shift
+  docker build --platform linux/amd64 \
+    --label "org.opencontainers.image.revision=$sha" \
+    --tag "$prefix/$unit:$sha" "$@"
+}
+
+build learn --build-arg "NODE_BASE=$NODE_BASE" --file "$learn/Dockerfile" .
+build www --build-arg "NODE_BASE=$NODE_BASE" --build-arg "WWW_TOOL_ORIGIN=$tool_origin" \
+  --target www --file "$learn/Dockerfile" .
+build converter --build-arg "CONVERTER_BASE=$CONVERTER_BASE" --file "$learn/Converter.Dockerfile" .
+for unit in tool-web tool-worker; do
+  build "$unit" --build-arg "TOOL_NODE_BASE=$TOOL_NODE_BASE" \
+    --target "$unit" --file "$tool/Dockerfile" zhiqiranxyz
+done
+
+mkdir -p "$(dirname "$destination")"
+staging=$(mktemp -d "$(dirname "$destination")/.ecs-candidate.XXXXXX")
+trap 'rm -rf -- "$staging"' EXIT
+images=()
+for unit in learn www converter tool-web tool-worker; do
+  image="$prefix/$unit:$sha"
+  images+=("$image")
+  docker image inspect --format '{{json .}}' "$image"
+done > "$staging/images.jsonl"
+docker image save "${images[@]}" | gzip -n > "$staging/images.tar.gz"
+
+node --input-type=module - "$sha" "$tool_origin" "$staging" <<'JS'
+import { createHash } from 'node:crypto';
+import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
+const [sha, wwwToolOrigin, directory] = process.argv.slice(2);
+const hash = createHash('sha256');
+for await (const chunk of createReadStream(directory + '/images.tar.gz')) hash.update(chunk);
+const images = readFileSync(directory + '/images.jsonl', 'utf8').trim().split('\n').map(line => {
+  const image = JSON.parse(line);
+  if (image.Os !== 'linux' || image.Architecture !== 'amd64' ||
+      image.Config?.Labels?.['org.opencontainers.image.revision'] !== sha ||
+      !/^sha256:[a-f0-9]{64}$/.test(image.Id)) throw Error('IMAGE_IDENTITY_MISMATCH');
+  return { tag: image.RepoTags[0], imageId: image.Id };
+});
+writeFileSync(directory + '/manifest.json', JSON.stringify({
+  version: 1, candidateSha: sha, platform: 'linux/amd64', wwwToolOrigin,
+  imageArchiveSha256: hash.digest('hex'), images,
+  baseImages: { learnAndWww: process.env.NODE_BASE, tool: process.env.TOOL_NODE_BASE, converter: process.env.CONVERTER_BASE },
+}, null, 2) + '\n');
+JS
+rm "$staging/images.jsonl"
+mv "$staging" "$destination"

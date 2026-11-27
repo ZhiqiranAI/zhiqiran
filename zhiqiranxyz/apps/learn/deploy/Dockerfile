@@ -1,8 +1,24 @@
 # Repository-root context. Supply a reviewed immutable Node 22 image in I01.
 ARG NODE_BASE
+FROM ${NODE_BASE} AS www-builder
+WORKDIR /workspace
+RUN npm install --global pnpm@11.17.0
+COPY . .
+RUN pnpm --filter @zhiqiranxyz/www... install --frozen-lockfile
+ARG WWW_TOOL_ORIGIN
+RUN VITE_TOOL_ORIGIN="$WWW_TOOL_ORIGIN" pnpm --filter @zhiqiranxyz/www build
+
+FROM ${NODE_BASE} AS www
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3010
+WORKDIR /app
+COPY --from=www-builder --chown=node:node /workspace/zhiqiranxyz/apps/www/.output ./.output
+USER node
+EXPOSE 3010
+CMD ["node", ".output/server/index.mjs"]
+
 FROM ${NODE_BASE} AS builder
 WORKDIR /workspace
-RUN corepack enable
+RUN npm install --global pnpm@11.17.0
 COPY . .
 RUN pnpm --filter @zhiqiranxyz/learn... install --frozen-lockfile
 RUN node zhiqiranxyz/apps/learn/scripts/run.mjs build

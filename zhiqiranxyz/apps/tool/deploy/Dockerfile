@@ -3,13 +3,13 @@ ARG TOOL_NODE_BASE
 FROM ${TOOL_NODE_BASE} AS build
 WORKDIR /work
 RUN node -e 'if (process.versions.node !== "24.22.1") process.exit(1)'
-RUN corepack enable && corepack prepare pnpm@11.17.0 --activate
+RUN npm install --global pnpm@11.17.0
 COPY packages/tool-contracts ./packages/tool-contracts
 COPY packages/ai-execution ./packages/ai-execution
 COPY packages/prompt-optimizer-adapter ./packages/prompt-optimizer-adapter
 COPY apps/tool ./apps/tool
 WORKDIR /work/apps/tool
-RUN pnpm install --ignore-workspace --frozen-lockfile
+RUN pnpm install --ignore-workspace --frozen-lockfile --ignore-scripts
 RUN pnpm exec tsr generate && pnpm exec tsc --noEmit && pnpm exec vite build && pnpm exec vite build --config scripts/worker.config.mjs
 FROM ${TOOL_NODE_BASE} AS runtime
 WORKDIR /app
