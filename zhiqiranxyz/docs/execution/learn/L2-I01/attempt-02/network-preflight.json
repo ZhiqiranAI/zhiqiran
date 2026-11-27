@@ -1,0 +1,93 @@
+{
+  "task": "L2-I01",
+  "date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "responsible": "Codex",
+  "region": "cn-shanghai",
+  "ecs": {
+    "id": "i-uf6i1vsrq19akrpa10el",
+    "zone": "cn-shanghai-g",
+    "vpcId": "vpc-uf6mevhoapczrav8cjzwc",
+    "vpcCidr": "172.16.0.0/12",
+    "vSwitchId": "vsw-uf6m4p3tsq5amb1uwf3ah",
+    "routeTableId": "vtb-uf6ir6d8njsow3m4wesn2",
+    "privateIp": "172.23.12.15",
+    "state": "Running",
+    "instanceReadbackRequestId": "01A21BF2-BC9B-5AAD-9FFF-DEDB739BC2EC",
+    "vSwitchReadbackRequestId": "01A21BF3-80E1-5F20-BE28-14870432E3BB"
+  },
+  "rds": {
+    "id": "pgm-uf6hs61s4ln82yw1",
+    "zone": "cn-shanghai-c",
+    "vpcId": "vpc-uf6gx92lamuioxhl9i93l",
+    "vpcCidr": "192.168.0.0/16",
+    "vSwitchId": "vsw-uf6xipgberiuwxkrqcoc4",
+    "routeTableId": "vtb-uf6dntzavlghk2ncl0tqr",
+    "privateIp": "192.168.0.99",
+    "port": 5432,
+    "state": "Running",
+    "engine": "PostgreSQL 18.0",
+    "instanceReadbackRequestId": "01A21BF2-7C17-5388-8FEB-30B942171E48",
+    "endpointsReadbackRequestId": "01A21BF2-C879-5C8D-BD0E-418A68E68694",
+    "whitelistReadbackRequestId": "01A21BF2-5811-5FE8-9690-EBB0CF01A980",
+    "defaultAllowlistIncludesAllIpv4": true,
+    "allowlistChanged": false
+  },
+  "privateProbe": {
+    "source": "ECS Cloud Assistant",
+    "startedAt": "2026-11-27T15:41:14+08:00",
+    "endedAt": "2026-11-27T15:41:19+08:00",
+    "invokeId": "t-sh074cuhkdt730g",
+    "readbackRequestId": "01A21BF9-E995-5499-8FA0-C64AA7509DA1",
+    "agentExitCode": 0,
+    "dns": "PASS",
+    "destination": "192.168.0.99:5432",
+    "routeObservation": "192.168.0.99 via 172.23.15.253 dev eth0 src 172.23.12.15",
+    "observedLine": "PRIVATE_TCP=FAIL",
+    "tcp": "FAIL",
+    "tls": "NOT_RUN",
+    "databaseLogin": "NOT_RUN"
+  },
+  "directory": {
+    "result": "PASS",
+    "path": "/srv/zhiqiran",
+    "owner": "root:root",
+    "mode": "0750",
+    "filesystem": "/dev/vda3 ext4",
+    "availableKiB": 34093764,
+    "executedAt": "2026-11-27T15:42:23+08:00",
+    "observedLine": "DIRECTORY=CREATED",
+    "invokeId": "t-sh074cul8aw5rsw",
+    "readbackRequestId": "01A21BF9-F840-51D5-8EE5-8513F60418FB",
+    "agentExitCode": 0
+  },
+  "peering": {
+    "result": "BLOCKED",
+    "attemptedApi": "CreateVpcPeerConnection",
+    "blocker": "Automatic approval review rejected persistent VPC-level peering. The create call cannot restrict the trust boundary to the two host routes by itself.",
+    "mutationExecuted": false,
+    "readbackApi": "ListVpcPeerConnections",
+    "readbackRequestId": "01A21BF9-E5CF-5756-9E67-8A70D5C921AC",
+    "observedTotalCount": 0,
+    "appliedRoutes": [],
+    "proposedRoutes": [
+      { "routeTableId": "vtb-uf6ir6d8njsow3m4wesn2", "destination": "192.168.0.99/32" },
+      { "routeTableId": "vtb-uf6dntzavlghk2ncl0tqr", "destination": "172.23.12.15/32" }
+    ]
+  },
+  "publicProbe": {
+    "source": "local approved PostgreSQL SSLRequest probe",
+    "time": "2026-11-27T15:47:12+08:00",
+    "publicHostAndIpRedacted": true,
+    "peerMatchesEndpointReadback": true,
+    "endpointChanged": false,
+    "port": 5432,
+    "tcp": "PASS",
+    "tls": "PASS",
+    "tlsVersion": "TLSv1.2",
+    "caAndHostnameVerified": true,
+    "peerCertificateSha256": "3ed63d9f1fb9e29de47f1356f10d2ad88edb54be69d27607d98ec19d7de65dc3",
+    "databaseLogin": "NOT_RUN"
+  }
+}

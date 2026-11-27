@@ -1,0 +1,5 @@
+Working directory: /Users/anray/Documents/project/zhiqiran/.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn
+Command: env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I01 --validate-only
+Exit: 1
+
+{"result":"FAIL_CLOSED","stage":"I","code":"MISSING_ADMISSION","receiptDirectory":null}

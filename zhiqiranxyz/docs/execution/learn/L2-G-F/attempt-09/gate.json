@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "sha": "b80397520477bf18463015dc94f112c019faa431",
+  "candidateFile": "./candidate.json",
+  "candidateSha256": "a58e54fcb8e322639273fee320824db1bcc491e0ca293ae7793180d689cc7009",
+  "receiptFile": "./receipt.json",
+  "receiptSha256": "f35f8a0535a7905583acffd77ee1df9934e495289978cc1f023eef927bd86aae",
+  "verificationId": "10319e81-8fbc-44c5-8bcd-b7c5bb8b7547",
+  "frozenPassingTests": 955,
+  "openBlockingFindings": [],
+  "previousGate": {
+    "file": "../attempt-08/gate.json",
+    "sha": "cfec82f24230351e6236d9a36e35c17a153f0bf2",
+    "result": "PASS",
+    "evidenceDigest": "33b301a67da64038fc4b55961d364bb014eaa36645480ef56b577a58c991a0c2"
+  },
+  "fEvidenceIntegrity": "./f-evidence-check.json",
+  "toolRegistryReadback": "./f09-registry-readback.json",
+  "originalEvidence": {
+    "receipt": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-25T02-53-58.710Z-b84b0260-9c34-4fef-9f0b-a990d5c0a5cb/receipt.json",
+    "assertions": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-25T02-53-58.710Z-b84b0260-9c34-4fef-9f0b-a990d5c0a5cb/assertions.json",
+    "assertionsSha256": "976949714fe4ec5ec4ef0c8a2f90cbdb30d4c3f8f677b554fb817c092ab6cf57",
+    "consoleLog": "../../../../../../.artifacts/learn-f08-20261125/f08-run-03.log"
+  },
+  "preservedFailedAttempts": [
+    {
+      "receipt": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-25T02-48-34.899Z-a0e1f2d9-9045-49d0-9a42-9663160ccbaa/receipt.json",
+      "receiptSha256": "ac1d052baea74dc1bc08b2b036c48432c9975cbe6a7da783d5dc0ab97f222a7b",
+      "command": "check",
+      "exit": 2,
+      "consoleLog": "../../../../../../.artifacts/learn-f08-20261125/f08-run-01.log"
+    },
+    {
+      "receipt": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-25T02-49-21.967Z-7011431e-5fa0-426a-88ce-8a0984631404/receipt.json",
+      "receiptSha256": "167e1aec71bc598525fec271157d443fe59a37e964619561011f7429dab918c4",
+      "command": "test",
+      "exit": 1,
+      "consoleLog": "../../../../../../.artifacts/learn-f08-20261125/f08-run-02.log"
+    }
+  ],
+  "candidateBundle": {
+    "file": "../../../../../../.artifacts/learn-f08-20261125/candidate.bundle",
+    "sha256": "01774c78194fd66cc6782c180842bf8b4f4fe49b0e88cd3db6847ff4f9e2aa70"
+  },
+  "localBuildArchive": {
+    "file": "../../../../../../.artifacts/learn-f08-20261125/local-builds.tar.gz",
+    "sha256": "7b176b898648e1c9146aa6a0081f762c392f921fac63e048da79273b77f63ba0",
+    "files": 324
+  },
+  "reviewer": "Codex local acceptance review",
+  "reviewedAt": "2026-11-25T11:01:36+08:00",
+  "independentHumanSignoff": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "realPerformance": "NOT_RUN",
+  "release": "NOT_RUN",
+  "realCloudCalls": 0,
+  "l2IntegrationAdmission": "BLOCKED_PENDING_VERIFIED_ISOLATED_TARGET_AUTHORIZATION_AND_EXECUTION_EVIDENCE"
+}

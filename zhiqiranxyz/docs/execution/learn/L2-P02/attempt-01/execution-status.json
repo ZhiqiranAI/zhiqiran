@@ -1,0 +1,92 @@
+{
+  "task": "L2-P02",
+  "stage": "P",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "blockedOn": [
+    "L2_G_I_NOT_SUBMITTED",
+    "L2_P01_DONE_NOT_ISSUED",
+    "P02_ADMISSION_MISSING",
+    "TARGET_DELIVERY_PATH_UNCONFIRMED"
+  ],
+  "gF": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "result": "PASS",
+    "assertionsPassed": 955
+  },
+  "scopeAndSql": {
+    "file": "../../L2-G-F/attempt-09/scope-and-sql.json",
+    "sha256": "370b9b09541d08e07fe0ff04e81ba342305b456a57211fae9a639d52e810d6f2"
+  },
+  "i02": {
+    "file": "../../L2-I02/attempt-03/preflight-check.json",
+    "sha256": "fe2ec5e495efa27e3b531731366a1ae07cf9457710cb283c2780e0865d88849f"
+  },
+  "p01ExecutionStatus": {
+    "file": "../../L2-P01/attempt-02/execution-status.json",
+    "sha256": "d196df3214f474fc6676d471734243a3d8f46376a616b6f4e3f7cb70f02db3ee"
+  },
+  "deliveryPathAudit": {
+    "file": "../../../../admission/l2-p/first-batch-delivery-checklist.md",
+    "sha256": "80f091a2b79e85c369d07b8b5473cf5815777879855f913fb70e02b66efa07c8"
+  },
+  "predecessors": {
+    "L2-G-I": "NOT_ISSUED",
+    "L2-P01": "NOT_ISSUED"
+  },
+  "binding": {
+    "targetId": null,
+    "imageDigest": null,
+    "environmentDigest": null,
+    "configDigest": null,
+    "stageAuthorization": null,
+    "p02Admission": null
+  },
+  "preflight": {
+    "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P02 --validate-only",
+    "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+    "startedAt": "2026-11-25T12:58:16+08:00",
+    "endedAt": "2026-11-25T12:58:16+08:00",
+    "exit": 1,
+    "runnerOutput": {
+      "result": "FAIL_CLOSED",
+      "stage": "P",
+      "code": "MISSING_ADMISSION",
+      "receiptDirectory": null
+    },
+    "log": {
+      "file": "preflight.log",
+      "sha256": "0c7dbe880bde41ab0be5b798c1399057b2f874d9ea0f3c25ec5fc0a5bc049c89"
+    }
+  },
+  "observations": {
+    "course": {
+      "result": "NOT_RUN",
+      "evidence": null
+    },
+    "rehearsal": {
+      "result": "NOT_RUN",
+      "evidence": null
+    }
+  },
+  "p02Assertions": {
+    "registered": 2,
+    "executed": 0
+  },
+  "reusedTargetEvidenceCount": 0,
+  "targetFailureCount": null,
+  "targetIssues": null,
+  "realCloudCalls": 0,
+  "realProviderCalls": 0,
+  "gateGP": {
+    "submitted": false,
+    "result": "NOT_RUN"
+  },
+  "productionChangeDraft": {
+    "file": "./production-release-draft.md",
+    "rehearsal": "NOT_RUN",
+    "decision": "NO-GO"
+  }
+}

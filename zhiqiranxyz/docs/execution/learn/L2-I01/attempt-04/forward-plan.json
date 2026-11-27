@@ -1,0 +1,43 @@
+{
+  "result": "DRAFT_PENDING_FULL_BASELINE_AND_DDL_WINDOW",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "database": "zhiqiranxyztest",
+  "instanceId": "pgm-uf6hs61s4ln82yw1",
+  "baselineKind": "existing",
+  "requiredNewTestDatabases": 0,
+  "selectedBaseline": {
+    "file": "./selected-baseline.json",
+    "sha256": "d03c2173fc352cbc59efbfaa910236fb8e0a3896d1669cd437fdb39020e65c86"
+  },
+  "frozenSource": {
+    "file": "../../L2-G-F/attempt-09/scope-and-sql.json",
+    "sha256": "370b9b09541d08e07fe0ff04e81ba342305b456a57211fae9a639d52e810d6f2",
+    "verified": 65
+  },
+  "reviewOrder": [
+    {
+      "app": "learn",
+      "range": "017–054 then role-reviewed permissions.sql",
+      "count": 39,
+      "orderedSha256": "c5462b0ca4345c9d350c0c0398173dca5f81b40e74e8bc82d24f3ae73b401286",
+      "conditions": [
+        "Confirm complete existing baseline and already applied migrations",
+        "Review 048/049 legacy job and access retirement",
+        "Bind applied role-specific SQL bytes if permissions are derived"
+      ]
+    },
+    {
+      "app": "tool",
+      "range": "shared ledger 001 then Tool forward 001–008",
+      "count": 9,
+      "orderedSha256": "e14d408ef80ea4d363ec146b7adef8c008c28e4b739e048d9ca0b6181210555a",
+      "conditions": [
+        "Recheck object names against the selected database",
+        "Review Tool runtime and shared ledger privileges",
+        "Register Tool connection using a limited runtime principal"
+      ]
+    }
+  ],
+  "centralAuthDdl": "OUT_OF_SCOPE_UNTIL_TARGET_BASELINE_BOUND",
+  "databaseWrite": "NOT_RUN"
+}

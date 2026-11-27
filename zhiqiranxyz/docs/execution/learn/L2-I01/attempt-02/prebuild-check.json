@@ -1,0 +1,50 @@
+{
+  "task": "L2-I01",
+  "stage": "I",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "candidateCheckoutClean": true,
+  "responsible": "Codex",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "registeredRealAssertions": 7,
+  "executedRealAssertions": 0,
+  "i02Predecessor": "NOT_ISSUED",
+  "prebuildCheck": {
+    "startedAt": "2026-11-27T15:47:05+08:00",
+    "endedAt": "2026-11-27T15:47:05+08:00",
+    "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+    "command": ["env", "-i", "PATH=$PATH", "LEARN_ADAPTER_MODE=real", "node", "scripts/verify.mjs", "I", "--task", "L2-I01", "--validate-only"],
+    "executedChecks": 1,
+    "exitCode": 1,
+    "runnerOutput": {
+      "result": "FAIL_CLOSED",
+      "stage": "I",
+      "code": "MISSING_ADMISSION",
+      "receiptDirectory": null
+    },
+    "log": "./prebuild.txt",
+    "logSha256": "d80e830b5cdd776278d680d1c208875c39fa9dee73e00f348ae019fe7d7c0665"
+  },
+  "fGate": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "result": "PASS",
+    "assertionsPassed": 955,
+    "assertionsTotal": 955,
+    "originalReceiptDigestMatches": true,
+    "scopeSha256": "692e6a90a6856f9df2db5b6811fe7bdce8b6a94167b155dec1f972ef396a93a9",
+    "sourceSqlFilesMatched": 65,
+    "sourceSqlFilesTotal": 65
+  },
+  "targetContext": {
+    "networkEvidence": "./network-preflight.json",
+    "localLearnConnection": "EXISTING_SHARED_RDS_PUBLIC",
+    "localToolConnection": "MISSING",
+    "historicalSharedInstanceReview": "../../../../admission/l2-i01/w2-readonly-preflight.json",
+    "approvedTargetRecord": "MISSING",
+    "i01PrebuildAdmission": "NOT_ISSUED",
+    "configDigest": null,
+    "environmentDigest": null,
+    "imageDigest": null
+  }
+}

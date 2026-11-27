@@ -1,0 +1,100 @@
+{
+  "task": "L2-RELEASE",
+  "stage": "RELEASE",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "releaseDecision": "NO-GO",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "task9Draft": {
+    "file": "../../L2-P02/attempt-01/production-release-draft.md",
+    "sha256": "f4403f2746fc083b8f2dc94f73328218ce0ff27c4c58c0cc5eae254317e384a0"
+  },
+  "gF": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "result": "PASS",
+    "assertionsPassed": 955
+  },
+  "gI": {
+    "status": "NOT_ISSUED",
+    "receipt": null
+  },
+  "gP": {
+    "status": "NOT_ISSUED",
+    "receipt": null
+  },
+  "i01": {
+    "file": "../../L2-I01/attempt-01/prebuild-check.json",
+    "sha256": "9630992a7f9334e2381d3fca619dc094bb8dccba904d5d4c8d734582599d613d"
+  },
+  "i02": {
+    "file": "../../L2-I02/attempt-03/preflight-check.json",
+    "sha256": "fe2ec5e495efa27e3b531731366a1ae07cf9457710cb283c2780e0865d88849f"
+  },
+  "p01": {
+    "file": "../../L2-P01/attempt-02/execution-status.json",
+    "sha256": "d196df3214f474fc6676d471734243a3d8f46376a616b6f4e3f7cb70f02db3ee"
+  },
+  "p02": {
+    "file": "../../L2-P02/attempt-01/execution-status.json",
+    "sha256": "336b60ce478b850ff66d19566c95c03fa1ff2415d21c96c88c4953ae959f3efe"
+  },
+  "deliveryPathAudit": {
+    "file": "../../../../admission/l2-p/first-batch-delivery-checklist.md",
+    "sha256": "80f091a2b79e85c369d07b8b5473cf5815777879855f913fb70e02b66efa07c8"
+  },
+  "contentReview": {
+    "file": "../../../../release/first-batch-content-checklist.md",
+    "sha256": "91aa3b9b8b85b2bd100b2715bdf8d90dde55bd1fcff89df29c7985de1dc7a6b9"
+  },
+  "scopeAndSql": {
+    "file": "../../L2-G-F/attempt-09/scope-and-sql.json",
+    "sha256": "370b9b09541d08e07fe0ff04e81ba342305b456a57211fae9a639d52e810d6f2",
+    "sourceFilesVerified": 65,
+    "scopeSha256": "692e6a90a6856f9df2db5b6811fe7bdce8b6a94167b155dec1f972ef396a93a9"
+  },
+  "targetBinding": {
+    "environment": null,
+    "productionChangeApproval": null,
+    "changeWindow": null,
+    "owner": null,
+    "configDigest": null,
+    "environmentDigest": null,
+    "artifactDigest": null,
+    "approvedArtifactSet": null
+  },
+  "offlineChecks": {
+    "preflight": {
+      "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs RELEASE --phase L2 --validate-only",
+      "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+      "startedAt": "2026-11-25T13:02:00+08:00",
+      "endedAt": "2026-11-25T13:02:00+08:00",
+      "exit": 1,
+      "output": {
+        "result": "FAIL_CLOSED",
+        "stage": "RELEASE",
+        "code": "MISSING_ADMISSION",
+        "receiptDirectory": null
+      }
+    },
+    "suite": {
+      "exit": 1,
+      "output": "MISSING_STAGE_ASSERTIONS:L2-RELEASE"
+    },
+    "log": {
+      "file": "preflight.log",
+      "sha256": "9b216048a492a4c07038467b685fe8aa51b465f18a8e3a5a5e724558a10afd3e"
+    }
+  },
+  "contentRegistration": {
+    "fixtureRights": "FIXTURE_ONLY",
+    "formalContentCount": 0,
+    "formalAudienceCount": 0,
+    "productionAvailability": "NOT_RUN"
+  },
+  "productionSmoke": "NOT_RUN",
+  "launch": "NOT_RUN",
+  "onCallHandoff": "NOT_ISSUED",
+  "realCloudCalls": 0,
+  "realProviderCalls": 0
+}

@@ -1,0 +1,11 @@
+{
+  "result": "PASS_TOOL_F09_REGISTRY_READBACK",
+  "sha": "b80397520477bf18463015dc94f112c019faa431",
+  "verificationId": "10319e81-8fbc-44c5-8bcd-b7c5bb8b7547",
+  "rawReportSha256": "8cff401dbbcfc8ac385099411613ebc2ddf45ea8eff882942cb7a2749c27f67c",
+  "registered": 267,
+  "passed": 267,
+  "qualityCaseRegistrations": 20,
+  "toolOrderRegistered": 1,
+  "standaloneRunner": "NOT_RUN"
+}

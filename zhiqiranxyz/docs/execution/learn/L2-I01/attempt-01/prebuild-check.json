@@ -1,0 +1,66 @@
+{
+  "task": "L2-I01",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "stage": "I",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "prebuildCheck": {
+    "startedAt": "2026-11-25T11:21:38+08:00",
+    "endedAt": "2026-11-25T11:21:38+08:00",
+    "responsible": "Codex local review",
+    "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+    "command": [
+      "env",
+      "-i",
+      "PATH=$PATH",
+      "LEARN_ADAPTER_MODE=real",
+      "node",
+      "scripts/verify.mjs",
+      "I",
+      "--task",
+      "L2-I01",
+      "--validate-only"
+    ],
+    "exit": 1,
+    "runnerOutput": {
+      "result": "FAIL_CLOSED",
+      "stage": "I",
+      "code": "MISSING_ADMISSION",
+      "receiptDirectory": null
+    },
+    "log": "./prebuild.log",
+    "logSha256": "75983d6200e15090360262d3a1826cae46ceef2c980a9f610c82004bd2cb9ead"
+  },
+  "fGate": {
+    "sha": "b80397520477bf18463015dc94f112c019faa431",
+    "result": "PASS",
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "assertionsPassed": 955,
+    "scopeSha256": "692e6a90a6856f9df2db5b6811fe7bdce8b6a94167b155dec1f972ef396a93a9",
+    "sourceSqlFilesVerified": 65
+  },
+  "targetDraft": {
+    "file": "../../../../admission/l2-i01/i01-target-draft.json",
+    "sha256": "ac244678cd982817c48ea9d98ff924da2f1ae29edaab81c5221dc66be6bfc072",
+    "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+    "result": "DRAFT_NOT_AUTHORIZED"
+  },
+  "authorization": {
+    "file": "../../../../admission/l2-i01/authorization-request.json",
+    "sha256": "b9a970e836bad359b67de5cf62119cecdeb381624ca92ce6effa2f42a5e24531",
+    "approvedActions": 0,
+    "actionsReviewed": 8
+  },
+  "binding": {
+    "environmentDigest": null,
+    "configDigest": null,
+    "imageDigest": null,
+    "i01Target": null,
+    "i01Execution": null
+  },
+  "registeredRealAssertions": 7,
+  "executedRealAssertions": 0,
+  "realCloudCalls": 0,
+  "i02Predecessor": "NOT_ISSUED"
+}

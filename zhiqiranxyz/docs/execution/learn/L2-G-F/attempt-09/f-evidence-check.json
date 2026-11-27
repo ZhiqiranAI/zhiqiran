@@ -1,0 +1,68 @@
+{
+  "result": "PASS_F_EVIDENCE_INTEGRITY",
+  "sha": "b80397520477bf18463015dc94f112c019faa431",
+  "verificationId": "10319e81-8fbc-44c5-8bcd-b7c5bb8b7547",
+  "candidateSha256": "a58e54fcb8e322639273fee320824db1bcc491e0ca293ae7793180d689cc7009",
+  "receiptSha256": "f35f8a0535a7905583acffd77ee1df9934e495289978cc1f023eef927bd86aae",
+  "assertionSha256": "976949714fe4ec5ec4ef0c8a2f90cbdb30d4c3f8f677b554fb817c092ab6cf57",
+  "handoffSha256": "5ba3c7edda91fcc40a967d7d183a742890fc8364012bce13248bb5c177a13ef4",
+  "gitInputsVerified": {
+    "candidate": 1133,
+    "runner": 744
+  },
+  "unchangedHistoricalMigrations": 49,
+  "newMigrations": [
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/050-online-course-reader.sql",
+      "sha256": "b54caff9dc32b8b26390c3073b4a5a6383648b9047fa56e9c795fcb5dde45cdf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/051-course-test-orders.sql",
+      "sha256": "bc175dd8b55733d6851231a3543a22f62f09e866383d41552f1dcde4294eae6e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/052-course-test-payments.sql",
+      "sha256": "47dfb9d3248bce6e317cb20b9d5e3c04251145c967dd9df9ace59a46d5dda74f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/053-course-payment-reconciliation.sql",
+      "sha256": "d272605b2da52b3cb100ae49b3ae46b9a297ecfc55b29f850a13bf5d515b9496"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/054-markdown-course-release.sql",
+      "sha256": "527c794f972a6f7fff903b08ad081d6f3ae2779cfec7ed6ad013f04327eec622"
+    }
+  ],
+  "candidateTestsPassed": {
+    "learn": 637,
+    "tool": 267,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "totalTestsPassed": 955,
+  "historicalComparison": {
+    "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+    "total": 923,
+    "delta": {
+      "learn": 31,
+      "tool": 0,
+      "www": 1,
+      "api": 0,
+      "shared": 0
+    }
+  },
+  "courseAssertions": 27,
+  "historicalSelectorMappingsVerified": 562,
+  "historicalRepairAssertionsVerified": 2,
+  "supplementalProofsVerified": 14,
+  "commandsPassed": 24,
+  "localBuildFilesVerified": {
+    "learn": 165,
+    "tool": 40,
+    "www": 60,
+    "api": 59
+  },
+  "deployment": "PASS_STATIC_ONLY",
+  "realCloudCalls": 0
+}

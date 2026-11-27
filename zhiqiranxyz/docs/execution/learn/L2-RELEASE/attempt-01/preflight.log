@@ -1,0 +1,9 @@
+Working directory: /Users/anray/Documents/project/zhiqiran/.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn
+Command: env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs RELEASE --phase L2 --validate-only
+Exit: 1
+
+{"result":"FAIL_CLOSED","stage":"RELEASE","code":"MISSING_ADMISSION","receiptDirectory":null}
+
+Suite query: selectSuite(RELEASE, L2-RELEASE)
+Exit: 1
+MISSING_STAGE_ASSERTIONS:L2-RELEASE

@@ -1,0 +1,108 @@
+{
+  "task": "L2-P01",
+  "stage": "P",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "gateGI": {
+    "status": "NOT_RUN",
+    "submitted": false,
+    "originalReceipt": null,
+    "sha256": null
+  },
+  "fGate": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "result": "PASS",
+    "assertionsPassed": 955
+  },
+  "i01": {
+    "file": "../../L2-I01/attempt-01/prebuild-check.json",
+    "sha256": "9630992a7f9334e2381d3fca619dc094bb8dccba904d5d4c8d734582599d613d",
+    "targetExecution": "NOT_RUN",
+    "executed": 0,
+    "registered": 7,
+    "rawPreflight": {
+      "file": "../../L2-I01/attempt-01/prebuild.log",
+      "sha256": "75983d6200e15090360262d3a1826cae46ceef2c980a9f610c82004bd2cb9ead"
+    }
+  },
+  "i02": {
+    "file": "../../L2-I02/attempt-03/preflight-check.json",
+    "sha256": "fe2ec5e495efa27e3b531731366a1ae07cf9457710cb283c2780e0865d88849f",
+    "targetExecution": "NOT_RUN",
+    "executed": 0,
+    "registered": 3,
+    "rawPreflight": {
+      "file": "../../L2-I02/attempt-03/preflight.log",
+      "sha256": "edb277ba532e5969fda16ad614d258250858ec6d4e89749cb219024f507c98ff"
+    }
+  },
+  "historicalAuthorizationDraft": {
+    "file": "../../../../admission/l2-i01/authorization-request.json",
+    "sha256": "b9a970e836bad359b67de5cf62119cecdeb381624ca92ce6effa2f42a5e24531",
+    "candidateSha": "00ae01c427b250fb1481cb51d19f34f50384760e",
+    "status": "DRAFT_NOT_AUTHORIZED"
+  },
+  "binding": {
+    "imageDigest": null,
+    "configDigest": null,
+    "environmentDigest": null,
+    "targetId": null,
+    "p01Admission": null
+  },
+  "p01Authorization": {
+    "reference": null,
+    "status": "UNVERIFIED",
+    "operationGroups": [
+      "load",
+      "restore"
+    ],
+    "providerBudget": null
+  },
+  "preflight": {
+    "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --validate-only",
+    "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+    "responsible": "Codex local review",
+    "startedAt": "2026-11-25T12:17:32+08:00",
+    "endedAt": "2026-11-25T12:17:32+08:00",
+    "exit": 1,
+    "output": {
+      "result": "FAIL_CLOSED",
+      "stage": "P",
+      "code": "MISSING_ADMISSION",
+      "receiptDirectory": null
+    },
+    "log": {
+      "file": "preflight.log",
+      "sha256": "1fb38f4b7d1aea09d4f78896a52dc2c19b2ad7b7ba53c9ee97f22d17167b360f"
+    }
+  },
+  "p01Suite": {
+    "groups": [
+      "load",
+      "restore"
+    ],
+    "registeredAssertions": [
+      "L2-TARGET-LOAD",
+      "L2-TARGET-RESTORE"
+    ],
+    "executed": 0
+  },
+  "targetMeasurements": {
+    "sessions": 0,
+    "videos": 0,
+    "toolParentRequests": 0,
+    "providerCalls": 0,
+    "coldSamples": 0,
+    "pageSamples": 0,
+    "firstFrameSamples": 0,
+    "syncSamples": 0,
+    "dueDelayMs": null,
+    "recoveredDueDelayMs": null,
+    "rpoHours": null,
+    "rtoHours": null,
+    "billedAmount": null
+  },
+  "handoff": "NOT_ISSUED"
+}

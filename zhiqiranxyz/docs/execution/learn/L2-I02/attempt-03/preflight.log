@@ -1,0 +1,21 @@
+Working directory: /Users/anray/Documents/project/zhiqiran/.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn
+
+2026-11-25T11:58:01+08:00 L2-I02
+env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02 --validate-only
+Exit: 1
+{"result":"FAIL_CLOSED","stage":"I","code":"MISSING_ADMISSION","receiptDirectory":null}
+
+2026-11-25T11:58:01+08:00 L2-I02-01
+env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-01 --validate-only
+Exit: 1
+{"result":"FAIL_CLOSED","stage":"I","code":"MISSING_ADMISSION","receiptDirectory":null}
+
+2026-11-25T11:58:01+08:00 L2-I02-02
+env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-02 --validate-only
+Exit: 1
+{"result":"FAIL_CLOSED","stage":"I","code":"MISSING_ADMISSION","receiptDirectory":null}
+
+2026-11-25T11:58:01+08:00 L2-I02-03
+env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-03 --validate-only
+Exit: 1
+{"result":"FAIL_CLOSED","stage":"I","code":"MISSING_ADMISSION","receiptDirectory":null}

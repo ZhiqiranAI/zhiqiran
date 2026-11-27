@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "L2-I01-target",
+  "result": "DRAFT_NOT_AUTHORIZED",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "configDigest": null,
+  "target": {
+    "environment": "zhiqiran-l2-dev-shanghai-g",
+    "isolation": "non-production",
+    "baselineKind": "existing",
+    "schemaDigest": null,
+    "targetsDigest": null,
+    "deploymentDigest": null,
+    "origins": {
+      "learn": null,
+      "tool": null,
+      "auth": null,
+      "www": null
+    },
+    "databases": {
+      "learn": {
+        "fingerprint": null,
+        "role": null
+      },
+      "tool": {
+        "fingerprint": null,
+        "role": null
+      }
+    },
+    "testUsers": {
+      "learner": null,
+      "logout": null
+    }
+  },
+  "authorization": {
+    "operator": null,
+    "approvedBy": null,
+    "startsAt": null,
+    "endsAt": null,
+    "scopes": []
+  },
+  "review": {
+    "existingDatabaseDeploymentPlan": {
+      "rdsInstanceId": "pgm-uf6hs61s4ln82yw1",
+      "ecsInstanceId": "i-uf6i1vsrq19akrpa10el",
+      "proposedDatabaseName": "zhiqiranxyztest",
+      "dedicatedDualTestDatabasesRequired": false,
+      "status": "PREPARATION_ONLY",
+      "evidence": "../../execution/learn/L2-I01/attempt-04/report.md"
+    },
+    "requestedScopes": ["target-probe", "readonly-sql", "test-session-logout"],
+    "scopeSha256": "692e6a90a6856f9df2db5b6811fe7bdce8b6a94167b155dec1f972ef396a93a9",
+    "gateSha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "rawTargetExecution": "NOT_RUN",
+    "issuedAdmission": false
+  }
+}

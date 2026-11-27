@@ -1,0 +1,72 @@
+{
+  "task": "L2-I01",
+  "date": "2026-11-27",
+  "timezone": "Asia/Shanghai",
+  "responsible": "Codex",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "candidateCheckoutClean": true,
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "executedRealAssertions": 0,
+  "registeredRealAssertions": 7,
+  "i02Predecessor": "NOT_ISSUED",
+  "networkEvidence": "./network-migration.json",
+  "prebuild": {
+    "observedAt": "2026-11-27T16:44:34+08:00",
+    "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+    "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I01 --validate-only",
+    "exitCode": 1,
+    "result": "FAIL_CLOSED",
+    "code": "MISSING_ADMISSION",
+    "log": "./prebuild.txt",
+    "logSha256": "3aa61cc911b0e4c0095d8a130349277eda15a3fa1e2c519e31a7d76584d5db63"
+  },
+  "fGate": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "assertionsPassed": 955,
+    "assertionsTotal": 955,
+    "scopeAndSql": "../../L2-G-F/attempt-09/scope-and-sql.json",
+    "sourceSqlFilesMatched": 65,
+    "sourceSqlFilesTotal": 65
+  },
+  "rdsTarget": {
+    "confirmedUse": "DEVELOPMENT_NON_PRODUCTION",
+    "id": "pgm-uf6hs61s4ln82yw1",
+    "catalogConnection": "EXISTING_DEVELOPMENT_PUBLIC_VERIFY_FULL",
+    "catalogChecks": [
+      { "database": "zhiqiranxyztest", "result": "FAIL", "exitCode": 2, "category": "permission denied for the first configured role/database pairing" },
+      { "database": "zhiqiranxyz", "result": "PASS", "exitCode": 0, "databaseServerVersion": "18.6", "tlsVersion": "TLSv1.3", "transactionReadOnly": true, "sessionIsAdmin": false },
+      { "database": "zhiqiranxyz", "result": "PASS", "exitCode": 0, "purpose": "administrator capabilities from catalogs only", "transactionReadOnly": true, "sessionIsAdmin": false }
+    ],
+    "maintenanceDatabasePublicConnect": true,
+    "existingDatabasePublicConnect": { "rdsadmin": false, "zhiqiranxyz": false, "zhiqiranxyztest": false },
+    "currentRoleCanConnectToOtherExistingApplicationDatabase": false,
+    "proposedDatabaseCountObserved": 0,
+    "proposedRoleCountObserved": 0,
+    "proposedAdministratorCatalogOnly": {
+      "createDatabase": true,
+      "createRole": true,
+      "superuser": false,
+      "maintenanceDatabaseOwner": false,
+      "canSetMaintenanceOwner": false,
+      "hasMaintenanceConnectGrantOption": false,
+      "administratorLogin": "NOT_RUN"
+    },
+    "proposedDatabases": { "learn": "zhiqiranxyz_l2_i01_learn", "tool": "zhiqiranxyz_l2_i01_tool" },
+    "proposedBaseline": "empty",
+    "databaseOrRoleMutation": "NOT_RUN",
+    "privateDatabaseLogin": "NOT_RUN",
+    "applicationRuntimePrivateTls": "NOT_RUN"
+  },
+  "remaining": {
+    "environmentDigest": null,
+    "configDigest": null,
+    "imageDigest": null,
+    "approvedTarget": "MISSING",
+    "requiredActions": ["target-probe", "readonly-sql", "test-session-logout"],
+    "pinnedI01DatabaseBaseline": "MISSING",
+    "fourHttpsOriginsAndTwoTestUsers": "MISSING",
+    "buildRegistrationAndIsolatedDeployment": "NOT_RUN"
+  }
+}

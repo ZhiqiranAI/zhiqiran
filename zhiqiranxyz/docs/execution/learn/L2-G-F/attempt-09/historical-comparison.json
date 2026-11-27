@@ -1,0 +1,66 @@
+{
+  "historicalGate": "cfec82f24230351e6236d9a36e35c17a153f0bf2",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "rowIdentity": [
+    "file",
+    "fullName"
+  ],
+  "applications": {
+    "learn": {
+      "historical": 632,
+      "current": 637,
+      "retained": 632,
+      "added": [
+        {
+          "file": "tests/online-stage-policy.test.ts",
+          "assertion": "binds three I02 subgroups and both P packages to real suites and the required predecessors"
+        },
+        {
+          "file": "tests/online-stage-policy.test.ts",
+          "assertion": "rejects stale, absent, replaced, out-of-window or fixture evidence"
+        },
+        {
+          "file": "tests/online-stage-policy.test.ts",
+          "assertion": "validates frozen quality cases, citations, unique runs and actual billing recovery records"
+        },
+        {
+          "file": "tests/online-stage-policy.test.ts",
+          "assertion": "recomputes P01 sample coverage, latency and isolated recovery times"
+        },
+        {
+          "file": "tests/online-stage-policy.test.ts",
+          "assertion": "checks actual bytes of the G-I and P01 predecessor receipts before admitting P02"
+        }
+      ],
+      "removed": []
+    },
+    "tool": {
+      "historical": 267,
+      "current": 267,
+      "retained": 267,
+      "added": [],
+      "removed": []
+    },
+    "www": {
+      "historical": 22,
+      "current": 22,
+      "retained": 22,
+      "added": [],
+      "removed": []
+    },
+    "api": {
+      "historical": 21,
+      "current": 21,
+      "retained": 21,
+      "added": [],
+      "removed": []
+    },
+    "shared": {
+      "historical": 8,
+      "current": 8,
+      "retained": 8,
+      "added": [],
+      "removed": []
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "task": "L2-P01",
+  "stage": "P",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "blockedOn": [
+    "L2_G_I_NOT_SUBMITTED",
+    "P01_ADMISSION_MISSING",
+    "P01_TARGET_ACTION_AND_BUDGET_APPROVAL_UNVERIFIED"
+  ],
+  "task7": {
+    "file": "../attempt-01/preflight-check.json",
+    "sha256": "47ecf2044712e45f7e7989cdac54e2efbd3bd101f71ab5bee65ead6c5cbd05ea"
+  },
+  "gF": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8"
+  },
+  "acceptanceBasis": {
+    "file": "../../../../ZhiqiranXYZ平台PRD.md",
+    "sha256": "2b517c57be4901cc73bb31ee92549b231bc3028c9978f9970a9d2a2abdf8125e",
+    "sections": [
+      "13.2",
+      "13.3"
+    ]
+  },
+  "binding": {
+    "targetId": null,
+    "imageDigest": null,
+    "environmentDigest": null,
+    "configDigest": null,
+    "stageAuthorization": null
+  },
+  "preflight": {
+    "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --validate-only",
+    "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+    "startedAt": "2026-11-25T12:54:27+08:00",
+    "endedAt": "2026-11-25T12:54:27+08:00",
+    "exit": 1,
+    "runnerOutput": {
+      "result": "FAIL_CLOSED",
+      "stage": "P",
+      "code": "MISSING_ADMISSION",
+      "receiptDirectory": null
+    },
+    "log": {
+      "file": "preflight.log",
+      "sha256": "1fb38f4b7d1aea09d4f78896a52dc2c19b2ad7b7ba53c9ee97f22d17167b360f"
+    }
+  },
+  "collection": {
+    "warmup": {
+      "plannedSeconds": 300,
+      "actualSeconds": null
+    },
+    "loadWindow": {
+      "plannedSeconds": 1800,
+      "actualSeconds": null
+    },
+    "activeLearningSessions": {
+      "planned": 20,
+      "collected": 0
+    },
+    "captionedVideoStreams": {
+      "planned": 10,
+      "collected": 0
+    },
+    "sessionReads": {
+      "plannedAtCadence": 1200,
+      "collected": 0
+    },
+    "sessionSaves": {
+      "plannedAtCadence": 600,
+      "collected": 0
+    },
+    "toolParentRequests": {
+      "planned": 15,
+      "collected": 0
+    },
+    "providerDispatches": {
+      "plannedWithoutRetries": 18,
+      "collected": 0
+    },
+    "targetFailureCount": null,
+    "targetRetryCount": null,
+    "providerUsage": null,
+    "billedAmount": null,
+    "currency": null,
+    "cold": {
+      "minimumSamples": 100,
+      "collected": 0,
+      "p95Ms": null,
+      "maxMs": null
+    },
+    "page": {
+      "minimumSamples": 200,
+      "collected": 0,
+      "p95Ms": null,
+      "maxMs": null
+    },
+    "frame": {
+      "minimumSamples": 30,
+      "collected": 0,
+      "p95Ms": null,
+      "maxMs": null
+    },
+    "sync": {
+      "minimumSamples": 100,
+      "collected": 0,
+      "p95Ms": null,
+      "maxMs": null
+    },
+    "retestDelayMs": null,
+    "recoveredRetestDelayMs": null,
+    "loadEvidence": null
+  },
+  "restore": {
+    "result": "NOT_RUN",
+    "backupId": null,
+    "lastRecoveredWriteAt": null,
+    "faultAt": null,
+    "restoreStartedAt": null,
+    "serviceReadyAt": null,
+    "rpoMs": null,
+    "rtoMs": null,
+    "permissions": "NOT_RUN",
+    "revocations": "NOT_RUN",
+    "deletions": "NOT_RUN",
+    "progress": "NOT_RUN",
+    "content": "NOT_RUN",
+    "retests": "NOT_RUN",
+    "restoreEvidence": null
+  },
+  "p01Assertions": {
+    "registered": 2,
+    "executed": 0
+  },
+  "p01Predecessor": "NOT_ISSUED",
+  "realCloudCalls": 0,
+  "realProviderCalls": 0
+}

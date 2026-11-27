@@ -1,0 +1,289 @@
+{
+  "sha": "b80397520477bf18463015dc94f112c019faa431",
+  "scopeFile": "zhiqiranxyz/docs/release/first-batch.md",
+  "scopeSha256": "692e6a90a6856f9df2db5b6811fe7bdce8b6a94167b155dec1f972ef396a93a9",
+  "previousHeadScopeSha256": "a330202895192a0b6a15f1da5525b0284bdc40095b0f44ed89d9e90d49c6c091",
+  "fixtureRights": "FIXTURE_ONLY",
+  "formalContentCount": 0,
+  "formalAudienceCount": 0,
+  "sql": {
+    "learn": {
+      "count": 55,
+      "orderedManifestSha256": "03deccafd01d4519606b75942cb454fd852d1560a7187e307b04531e063fd8de",
+      "files": [
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/001-foundation.sql",
+          "sha256": "fb0224b85478860b987e12d34c1c4b34e51ce015045d8c235b4a4a8010a8e796"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/002-workspace.sql",
+          "sha256": "b4f3b3de04c7500e239fc57e08f1ef0115083c641a15ff7175593b4d1d812c57"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/003-courses.sql",
+          "sha256": "55d8425ab04c9b5ad72e5e8ccb158a528191e2e8245582a7047af7dacd328b73"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/004-publishing.sql",
+          "sha256": "1c8d51420a06b5cd780260d9a2cac72d79eabb5e06633457cb77e62517975222"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/005-arrangement.sql",
+          "sha256": "67a7c377b98dad9947ec5d55f38c4c7e25c60673ce95f78b3b88d006fd405c7f"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/006-people.sql",
+          "sha256": "be57b7bf838d5be5abe2aa1d13028d24e1eae3e1f164c47ce4c5234f8a6a2241"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/007-classroom.sql",
+          "sha256": "de8a15728cff933282690b83b7d15996a840d8b241fbf4a16e5a8a4a52fdbf1d"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/008-offline-facts.sql",
+          "sha256": "3c43d71251cda577c06bf45a23feb093b46b27c60b5ddc6f6143f67c4efb5b7e"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/009-file-review.sql",
+          "sha256": "25252b91926c27f06a41b48ea59b398591e37f697b2e96f07b7df708abc1a382"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/010-download-packages.sql",
+          "sha256": "073054e830be261e2ae768c69506555229a23c5b17aa3a1f2e1368cc62ee1daf"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/011-file-lifecycle.sql",
+          "sha256": "29943219f714cef7ab0c2a1f3f3280114720097375c191b92f4e32b24f92d727"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/012-classroom-reading.sql",
+          "sha256": "5559c5b6d462852d8acbc4644ff88e4b1f1c08e665c916b7002dec229e5d06e9"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/013-generated-documents.sql",
+          "sha256": "1c4e75086517d1440abd6e6b25dfd7d24fa0c95a86eaf2e917d5889b6ce95663"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/014-course-sources.sql",
+          "sha256": "00db618a912d298b830442e916d1f12e2169ff58e3ae9d63b8dde53421f20f60"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/015-controlled-teaching.sql",
+          "sha256": "b721c991e31d1f728098da400d9cec23d74e646173db2b78dfc83913145849f4"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/016-operations-lifecycle.sql",
+          "sha256": "01c60b3ad9b20dc40baa704405d8b8829a8e204b9f5fa6fdae290be624e22cad"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/017-self-entitlements.sql",
+          "sha256": "f4ff295e73c022d38822deb7c913dc6f03fdfd94937e0893ee212b935a037e3b"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/018-study-media.sql",
+          "sha256": "b26e0b37214d761ef9039c3e2f1481cdb619acb4787722fefcb21183d760f9ed"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/019-personal-prerequisites.sql",
+          "sha256": "c15e0a348e300449e5ab6804263b6d0900783d942641e87cac545a431244e8a0"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/020-personal-goal-plans.sql",
+          "sha256": "e797b1fbfec1c20c8cc2ae96b5702bdb121cc057927d6823bb838aec9dd147b2"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/021-account-continuation.sql",
+          "sha256": "16b7d80ff0b28a457bb07a09d6b623235e0f1878daafe67c9896ca19727f0f92"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/022-continuation-recovery.sql",
+          "sha256": "cc0213cc91196a1d435f85483ba7fe74af840db459503510204415042e179239"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/023-personal-attempts.sql",
+          "sha256": "c6680012c9f95354f8648d27080c2551b6c91800ecbe2e49958b7f1e9d0d7211"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/024-evidence-reviews.sql",
+          "sha256": "e5761770bf217644276efee9e01552853a14be6da93576c7c732d9f3a18d05d1"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/025-attempt-transitions.sql",
+          "sha256": "8d263ff82178b8a57d1f41850f540a70148df732c657f13ccaba08b79b2fc68b"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/026-tool-evidence.sql",
+          "sha256": "8f4d2cf84ab4edc4bf0379a4454c1ba85954feb7eb9c2530dc95e5d7db18f673"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/027-owner-evidence-export.sql",
+          "sha256": "77cf4ea9e537c5ebe723e67e3c754332a15b448fef5b83e1fe83b94d5733979b"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/028-evidence-lifecycle.sql",
+          "sha256": "70eec10401484aae04880d559d52fecf097630c5d95591e947adb7a159c0c53b"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/029-first-retests.sql",
+          "sha256": "6bac30db7d8088fadd5cf02727691f623e270e0d07f9181c03c554ec01bb9c7c"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/030-retest-schedules.sql",
+          "sha256": "3e884c210706a48786f00d272477bd3a57fe51c48b53d4766c489cc96e88755a"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/031-retest-delivery.sql",
+          "sha256": "d7c0641a1996eb1ca88550f8c984dbaba378daad8b67d87a12ab4597a40b3270"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/032-certification-mapping.sql",
+          "sha256": "26c9cd5a05cf9e7a1c793b75b229176c3b33008110e57f56e196ed5013712af2"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/033-question-bank.sql",
+          "sha256": "2904c846fc04942ef46b03eaf5fdd435d05496c44fa6296e591d0d7afff93ba3"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/034-question-blueprints.sql",
+          "sha256": "579c6c848287ec983e5782df9f1287e6f6f471da723c54ac9bf8ab61fca8c1eb"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/035-practice-sessions.sql",
+          "sha256": "643e061e65c3115cf814deb53256c464d49a44874b3938fa2084fcd54928bc1c"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/036-practice-report.sql",
+          "sha256": "e00e700574ab189e6b92a66a8399a2cadc7f27b27a78a022f6cb5e2df871dde3"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/037-practice-review.sql",
+          "sha256": "32c87c392018a011921c168988176acd2a4713a567836d4cb4ae64ded2dde2d2"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/038-mock-snapshots.sql",
+          "sha256": "7fae2d7e05b5125b9939612c031dc948523e77ed0dd3d9924b5880c6400e9d5b"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/039-mock-delivery.sql",
+          "sha256": "24cd9d35d3ffc61cdd26ae011b6d6f10c35e0fb8eb62f61086a99445907c1dff"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/040-mock-reports.sql",
+          "sha256": "ad9ee9d4b4d9c43dd2410acf0d1dbbd61f647bfef7362b46b59f79e96a2aef87"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/041-assessment-remediation.sql",
+          "sha256": "1d1c3c66bfb28aac05e1c07d2ff6b9b2ffddb797b840ceccebb11263ebab6d79"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/042-question-corrections.sql",
+          "sha256": "298e5d97bc0e7415b668bdce5eefbbbfef18ebfbc546b5cd5f798fa5fb1ec450"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/043-certification-operations.sql",
+          "sha256": "9d36cf7694fa1a17a4c72c3ed4c21d782415ae29da02e926f0642ef7e50b1cd1"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/044-first-batch.sql",
+          "sha256": "dfb19f835198a33ba205195e132adba5ae8d1ce9b5f9b307394841fc996b22a9"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/045-first-batch-revocation.sql",
+          "sha256": "4abf4df923ca821ea6d5d969d83dcd58d9684b7726b1e17287bbe26749501fc5"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/046-first-batch-attempt-provenance.sql",
+          "sha256": "1288d0a6497a07d665ec5b3cdc0f21b108e9017e3dabfad44216e30cd4d5ec32"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/047-study-attachments.sql",
+          "sha256": "755ba24749edbb4e62eab930418aef5bf061841a03597fd15ae60e5042deb06d"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/048-retire-offline-teaching.sql",
+          "sha256": "13bf843d652500eb31c86ff16bff02dd1d5b725bb47c17594e8c695eb14c25f3"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/049-online-retirement-fence.sql",
+          "sha256": "a30ed8806c14dba8218298ae96b37068bdc7efda90e661f862182035f12ef470"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/050-online-course-reader.sql",
+          "sha256": "b54caff9dc32b8b26390c3073b4a5a6383648b9047fa56e9c795fcb5dde45cdf"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/051-course-test-orders.sql",
+          "sha256": "bc175dd8b55733d6851231a3543a22f62f09e866383d41552f1dcde4294eae6e"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/052-course-test-payments.sql",
+          "sha256": "47dfb9d3248bce6e317cb20b9d5e3c04251145c967dd9df9ace59a46d5dda74f"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/053-course-payment-reconciliation.sql",
+          "sha256": "d272605b2da52b3cb100ae49b3ae46b9a297ecfc55b29f850a13bf5d515b9496"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/054-markdown-course-release.sql",
+          "sha256": "527c794f972a6f7fff903b08ad081d6f3ae2779cfec7ed6ad013f04327eec622"
+        },
+        {
+          "file": "zhiqiranxyz/apps/learn/db/initialization/permissions.sql",
+          "sha256": "f4cea1819b63dfe76ce0908b578514113f546469ccb914da714bea4d0423fe3d"
+        }
+      ]
+    },
+    "toolWithSharedLedger": {
+      "count": 9,
+      "orderedManifestSha256": "e14d408ef80ea4d363ec146b7adef8c008c28e4b739e048d9ca0b6181210555a",
+      "files": [
+        {
+          "file": "zhiqiranxyz/packages/ai-execution/db/001-execution.sql",
+          "sha256": "284c4acbda27c9362c9fa5f62cf29726beae98394d8b1294ee83a79a7d39e599"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/001-tool-runtime.sql",
+          "sha256": "9211e82b37c40b1218bcc190f673d9880215cc53e7323988f9bded50ecc23480"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/002-control-lifecycle.sql",
+          "sha256": "8070bdb6264919e3a19d7b6295a608e5d9c8f21085e646c8d7ecf78b724683b8"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/003-engine-history.sql",
+          "sha256": "fb984415d47feaf90c07ae900d4cdc6d1bce8ff3ff7630e70b248e8621f4448e"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/004-prompt-comparisons.sql",
+          "sha256": "d97dabc07c5624470b2cedb9a745bf5a7bc9dd27747078701c37e1ad99f9b3fd"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/005-prompt-assets.sql",
+          "sha256": "b5109868b1526adec2fd2bb797cdc19d46ebebcda11035e55e804e2110df11de"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/006-document-qa.sql",
+          "sha256": "8b2805f0991939fb15a2314495b5b7269c7be73d32d0f9c8d7fe1c997999aee7"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/007-evidence-versions.sql",
+          "sha256": "691bce9273050a1035a16d66cb2a0d1a5993671759ec98d92cb69a2a8c9d1f04"
+        },
+        {
+          "file": "zhiqiranxyz/apps/tool/db/forward/008-identity-lifecycle.sql",
+          "sha256": "4f8ecc2453e3d31df02cd4461114b771239936cdc25ba9de908f3622b7bb0e36"
+        }
+      ]
+    },
+    "api": {
+      "count": 1,
+      "orderedManifestSha256": "fffe1231f30388572077630f351bdc233ae7f02b4596f71608914ab8d2e2543a",
+      "files": [
+        {
+          "file": "zhiqiranxyz/apps/api/scripts/auth/sql/001_auth_audit_events.sql",
+          "sha256": "7a4406a8abb2c63394bf0eb2f735edc3891ce162bd029d538490bc339ebb1e16"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "task": "L2-I02",
+  "stage": "I",
+  "candidateSha": "b80397520477bf18463015dc94f112c019faa431",
+  "admission": "BLOCKED",
+  "targetExecution": "NOT_RUN",
+  "blockedOn": [
+    "L2-I01_DONE_NOT_ISSUED",
+    "I02_ADMISSION_NOT_AVAILABLE"
+  ],
+  "responsible": "Codex local review",
+  "workingDirectory": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/learn",
+  "preflightLog": {
+    "file": "preflight.log",
+    "sha256": "edb277ba532e5969fda16ad614d258250858ec6d4e89749cb219024f507c98ff"
+  },
+  "preflight": [
+    {
+      "task": "L2-I02",
+      "startedAt": "2026-11-25T11:58:01+08:00",
+      "endedAt": "2026-11-25T11:58:01+08:00",
+      "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02 --validate-only",
+      "exit": 1,
+      "output": {
+        "result": "FAIL_CLOSED",
+        "stage": "I",
+        "code": "MISSING_ADMISSION",
+        "receiptDirectory": null
+      }
+    },
+    {
+      "task": "L2-I02-01",
+      "startedAt": "2026-11-25T11:58:01+08:00",
+      "endedAt": "2026-11-25T11:58:01+08:00",
+      "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-01 --validate-only",
+      "exit": 1,
+      "output": {
+        "result": "FAIL_CLOSED",
+        "stage": "I",
+        "code": "MISSING_ADMISSION",
+        "receiptDirectory": null
+      }
+    },
+    {
+      "task": "L2-I02-02",
+      "startedAt": "2026-11-25T11:58:01+08:00",
+      "endedAt": "2026-11-25T11:58:01+08:00",
+      "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-02 --validate-only",
+      "exit": 1,
+      "output": {
+        "result": "FAIL_CLOSED",
+        "stage": "I",
+        "code": "MISSING_ADMISSION",
+        "receiptDirectory": null
+      }
+    },
+    {
+      "task": "L2-I02-03",
+      "startedAt": "2026-11-25T11:58:01+08:00",
+      "endedAt": "2026-11-25T11:58:01+08:00",
+      "command": "env -i PATH=\"$PATH\" LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-03 --validate-only",
+      "exit": 1,
+      "output": {
+        "result": "FAIL_CLOSED",
+        "stage": "I",
+        "code": "MISSING_ADMISSION",
+        "receiptDirectory": null
+      }
+    }
+  ],
+  "fGate": {
+    "file": "../../L2-G-F/attempt-09/gate.json",
+    "sha256": "5f7557858a89cf22fda992ad31fbd0d07dc6cb7a4f399e9e844c5c167abbb5f8",
+    "sha": "b80397520477bf18463015dc94f112c019faa431",
+    "result": "PASS",
+    "assertionsPassed": 955
+  },
+  "i01Prebuild": {
+    "file": "../../L2-I01/attempt-01/prebuild-check.json",
+    "sha256": "9630992a7f9334e2381d3fca619dc094bb8dccba904d5d4c8d734582599d613d",
+    "sha": "b80397520477bf18463015dc94f112c019faa431",
+    "admission": "BLOCKED",
+    "i02Predecessor": "NOT_ISSUED"
+  },
+  "binding": {
+    "targetId": null,
+    "environmentDigest": null,
+    "imageDigest": null,
+    "configDigest": null,
+    "stageAuthorization": null
+  },
+  "registry": {
+    "L2-I02-01": {
+      "groups": [
+        "course"
+      ],
+      "assertions": [
+        "L2-TARGET-COURSE"
+      ]
+    },
+    "L2-I02-02": {
+      "groups": [
+        "quality"
+      ],
+      "assertions": [
+        "L2-TARGET-QUALITY"
+      ]
+    },
+    "L2-I02-03": {
+      "groups": [
+        "recovery"
+      ],
+      "assertions": [
+        "L2-TARGET-RECOVERY"
+      ]
+    },
+    "L2-I02": {
+      "groups": [
+        "course",
+        "quality",
+        "recovery"
+      ],
+      "assertions": [
+        "L2-TARGET-COURSE",
+        "L2-TARGET-QUALITY",
+        "L2-TARGET-RECOVERY"
+      ]
+    }
+  },
+  "registeredRealAssertions": 3,
+  "executedRealAssertions": 0,
+  "realObservationGroups": 0,
+  "fixedInputs": {
+    "workshop": {
+      "file": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/tool/quality/prompt-workshop-v1.json",
+      "sha256": "b1f74a06517385189d919433ad97bba90fddadac6c2765f8e51a0035e9fa83dc",
+      "cases": 20,
+      "rounds": 3,
+      "comparisons": 4
+    },
+    "documentQA": {
+      "file": "../../../../../../.artifacts/learn-f08-20261125/repo/zhiqiranxyz/apps/tool/acceptance/document-qa-cases.v1.json",
+      "sha256": "eace141913a006726a970d9c6bf8da45ebcf86c5e79f9211e42514b4b7ebd3af",
+      "cases": 20,
+      "rounds": 3,
+      "caseTypes": {
+        "answered": 10,
+        "insufficient": 4,
+        "conflict": 3,
+        "denied": 3
+      }
+    }
+  },
+  "course": {
+    "result": "NOT_RUN",
+    "targetObservations": null,
+    "sourceArchive": null
+  },
+  "quality": {
+    "result": "NOT_RUN",
+    "workshopRuns": 0,
+    "workshopUsable": null,
+    "abPairs": 0,
+    "documentQARuns": 0,
+    "answerableCorrect": null,
+    "otherCasesCorrect": null,
+    "sourceArchive": null
+  },
+  "recovery": {
+    "result": "NOT_RUN",
+    "targetObservations": null,
+    "sourceArchive": null
+  },
+  "billing": {
+    "observedCharges": null,
+    "currency": null,
+    "providerUsageEvidence": null,
+    "sharedLedgerEvidence": null
+  },
+  "paymentsAndAdpTargetChecks": "NOT_RUN",
+  "realCloudCalls": 0,
+  "realProviderCalls": 0,
+  "gI": "NOT_RUN"
+}
