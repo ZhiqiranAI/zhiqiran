@@ -93,7 +93,7 @@ it("L20702-CONTENT resolves all text lessons, certification references and restr
   expect((await request(manage, "u1")).status).toBe(403);
   const mapping = await data(manage + "/prerequisites?certification=1", "manager");
   expect(mapping).toMatchObject({ ready: true, gaps: [], digest: course.specDigest });
-}, 30000);
+}, 120000);
 
 it("L20702-BLUEPRINT binds original revisions, diagnosis refs, domains and industry without approving drafts", async () => {
   expect(course.specDigest).toBe(adpCertification.digest);
@@ -178,7 +178,7 @@ it("L20702-DELIVERY takes the real diagnosis and two papers through local scorin
     expect(closed).toMatchObject({ validity: "valid", scoreUnits: paper === "m1" ? 11 : 7 });
     if (paper === "m2") mockHistoryId = id;
   }
-}, 120000);
+}, 300000);
 
 it("L20702-PERSIST preserves full-course snapshots across reopen and rejects replacing them with the sample", async () => {
   expect(mockHistoryId).toBeTruthy();

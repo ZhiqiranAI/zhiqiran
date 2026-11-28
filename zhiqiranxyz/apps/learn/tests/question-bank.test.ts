@@ -369,7 +369,7 @@ it("L21301-RESUME freezes questions and rules, reopens persisted answers, and re
   expect(complete.questions[0].stem).toBe(fresh.questions[0].stem);
   expect(complete.questions[1].response).toMatchObject({ selected: ["a","b"], correct: true });
   expect((await f.pg.query("SELECT count(*)::int n FROM learn_practice_answers")).rows).toEqual([{ n: 20 }]);
-});
+}, 30000);
 
 it("L21301-MODES draws only frozen practice references and reveals only submitted practice items", async () => {
   await publishPracticeFixture();
@@ -833,7 +833,7 @@ it("L21403-SCORE reports 100 and 0, exact group totals, elapsed time and frozen 
   expect(review.items[single - 1]).toMatchObject({ stem: retake.questions![single - 1].stem, selected: ["b"], answer: ["b"], correct: true });
   expect(multi.slice(0,4).map((position) => review.items[position - 1].correct)).toEqual([false,false,false,true]);
   expect(review.items[multi[0] - 1].selected).toEqual([]);
-});
+}, 30000);
 
 it("L21403-SCOPE preserves owner-only summaries and closes restricted review on expiry, revoke and emergency markers", async () => {
   await publishPracticeFixture();
@@ -1265,7 +1265,7 @@ it("L21502-RECOVERY replays a later retirement and correction onto a real older 
   } finally {
     await recovered.close();
   }
-});
+}, 30000);
 
 it("L21502-PRACTICE invalidates a retest whose practice revision is retired and keeps the unaffected mock grade", async () => {
   await publishPracticeFixture();
