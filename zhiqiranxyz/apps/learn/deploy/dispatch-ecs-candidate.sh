@@ -44,6 +44,7 @@ invoke=$("${ecs[@]}" InvokeCommand --RegionId "$region" --CommandId "$ECS_COMMAN
 printf 'Cloud Assistant %s for %s\n' "$invoke" "$sha"
 for attempt in {1..60}; do
   result=$("${ecs[@]}" DescribeInvocationResults --RegionId "$region" --InvokeId "$invoke" \
+    --CommandId "$ECS_COMMAND_ID" --InstanceId "$instance" \
     | jq -c --arg id "$instance" '.Invocation.InvocationResults.InvocationResult[]? | select(.InstanceId == $id)')
   status=$(jq -r '.InvocationStatus' <<< "$result")
   case "$status" in
