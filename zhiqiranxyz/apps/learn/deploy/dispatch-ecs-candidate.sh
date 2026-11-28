@@ -14,6 +14,7 @@ instance=i-uf6i1vsrq19akrpa10el
 prefix=oss://zhiqiranxyz/platform-delivery/ecs-development
 release="$prefix/releases/$sha/$run_key"
 oss=(aliyun oss cp --region "$region" --endpoint "oss-$region.aliyuncs.com" --sign-version v4 --force)
+ecs=(aliyun --region "$region" ecs)
 manifest="$source_dir/manifest.json"
 jq -e --arg sha "$sha" '.version == 2 and .candidateSha == $sha and .platform == "linux/amd64"
   and .wwwToolOrigin == "https://tool-dev.zhiqiran.xyz"
@@ -38,11 +39,11 @@ jq -n --arg sha "$sha" --arg run "$run_key" --arg digest "$manifest_digest" \
   '{candidateSha:$sha, runKey:$run, manifestSha256:$digest}' > "$pointer"
 "${oss[@]}" "$pointer" "$prefix/desired.json"
 
-invoke=$(aliyun ecs InvokeCommand --RegionId "$region" --CommandId "$ECS_COMMAND_ID" \
+invoke=$("${ecs[@]}" InvokeCommand --RegionId "$region" --CommandId "$ECS_COMMAND_ID" \
   --InstanceId.1 "$instance" --ClientToken "zhiqiran-$run_key" | jq -er .InvokeId)
 printf 'Cloud Assistant %s for %s\n' "$invoke" "$sha"
 for attempt in {1..60}; do
-  result=$(aliyun ecs DescribeInvocationResults --RegionId "$region" --InvokeId "$invoke" \
+  result=$("${ecs[@]}" DescribeInvocationResults --RegionId "$region" --InvokeId "$invoke" \
     | jq -c --arg id "$instance" '.Invocation.InvocationResults.InvocationResult[]? | select(.InstanceId == $id)')
   status=$(jq -r '.InvocationStatus' <<< "$result")
   case "$status" in
