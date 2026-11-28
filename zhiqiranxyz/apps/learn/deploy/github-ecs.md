@@ -1,6 +1,6 @@
 # GitHub Actions 到开发 ECS
 
-`zhiqiranxyz-learn-fixture` 为同 SHA 执行 `L2-F08` 及证据复核，并在推送或手动运行时并行构建六个 Linux 镜像。Learn Web 与 Worker 使用同一镜像，中央 Auth 随开发候选独立交付。开发部署要求两个作业均成功。私有 Actions 制品包含 Linux 镜像归档、镜像 ID、归档 SHA-256、含 Auth 基础 SQL 的输入摘要和 WWW 的 Tool 入口。
+`zhiqiranxyz-learn-fixture` 为同 SHA 执行 `L2-F08` 及证据复核，并在推送或手动运行时并行构建六个 Linux 镜像。Learn Web 与 Worker 使用同一镜像，中央 Auth 随开发候选独立交付。开发部署要求两个作业均成功。私有 Actions 制品包含 Linux 镜像归档、镜像 ID、归档 SHA-256、含 Auth 基础 SQL 的输入摘要，以及 WWW 引用的 Tool、Auth 和 Learn 开发入口。
 
 自动更新目标为开发 ECS `i-uf6i1vsrq19akrpa10el`。GitHub 部署环境 `zhiqiran-ecs-development` 选择 `main`。工作流要求仓库变量 `ZHIQIRAN_ECS_DEV_ENABLED=true`，用 GitHub OIDC 获取阿里云临时身份，只从当前 `main` 的成功构建发布。正式 I01 和生产门禁继续使用各自的实测回执。
 

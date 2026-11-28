@@ -15,7 +15,10 @@ prefix=oss://zhiqiranxyz/platform-delivery/ecs-development
 release="$prefix/releases/$sha/$run_key"
 oss=(aliyun oss cp --region "$region" --endpoint "oss-$region.aliyuncs.com" --sign-version v4 --force)
 manifest="$source_dir/manifest.json"
-jq -e --arg sha "$sha" '.version == 2 and .candidateSha == $sha and .platform == "linux/amd64"' "$manifest" >/dev/null
+jq -e --arg sha "$sha" '.version == 2 and .candidateSha == $sha and .platform == "linux/amd64"
+  and .wwwToolOrigin == "https://tool-dev.zhiqiran.xyz"
+  and .wwwAuthOrigin == "https://auth-dev.zhiqiran.xyz"
+  and .wwwLearnOrigin == "https://learn-dev.zhiqiran.xyz"' "$manifest" >/dev/null
 archive_digest=$(jq -er '.imageArchiveSha256 | select(test("^[a-f0-9]{64}$"))' "$manifest")
 printf '%s  %s\n' "$archive_digest" "$source_dir/images.tar.gz" | sha256sum --check --status
 manifest_digest=$(sha256sum "$manifest" | cut -d ' ' -f1)

@@ -69,6 +69,8 @@ manifest = json.loads((work / 'manifest.json').read_text())
 assert manifest['version'] == 2 and manifest['candidateSha'] == sha and manifest['platform'] == 'linux/amd64'
 assert manifest['sqlInputsSha256'] == (shared / 'approved-sql.sha256').read_text().strip()
 assert manifest['wwwToolOrigin'] == (shared / 'www-tool-origin').read_text().strip()
+assert manifest['wwwAuthOrigin'] == 'https://auth-dev.zhiqiran.xyz'
+assert manifest['wwwLearnOrigin'] == 'https://learn-dev.zhiqiran.xyz'
 digest = manifest['imageArchiveSha256']
 assert re.fullmatch(r'[a-f0-9]{64}', digest)
 images = {record['tag']: record['imageId'] for record in manifest['images']}

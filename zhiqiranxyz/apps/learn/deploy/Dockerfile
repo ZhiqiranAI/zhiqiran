@@ -6,7 +6,10 @@ RUN npm install --global pnpm@11.17.0
 COPY . .
 RUN pnpm --filter @zhiqiranxyz/www... install --frozen-lockfile
 ARG WWW_TOOL_ORIGIN
-RUN VITE_TOOL_ORIGIN="$WWW_TOOL_ORIGIN" pnpm --filter @zhiqiranxyz/www build
+ARG WWW_AUTH_ORIGIN
+ARG WWW_LEARN_ORIGIN
+RUN VITE_TOOL_ORIGIN="$WWW_TOOL_ORIGIN" VITE_AUTH_BASE_URL="$WWW_AUTH_ORIGIN" \
+    VITE_LEARN_PUBLIC_ORIGIN="$WWW_LEARN_ORIGIN" pnpm --filter @zhiqiranxyz/www build
 
 FROM ${NODE_BASE} AS www
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3010
