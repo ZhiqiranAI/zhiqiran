@@ -27,7 +27,9 @@ check_head() {
   test "$(gh api repos/ZhiqiranAI/zhiqiran/git/ref/heads/main --jq .object.sha)" = "$sha"
 }
 check_head
-"${oss[@]}" "$source_dir/images.tar.gz" "$release/images.tar.gz"
+# Transfer one large archive across regions with bounded multipart concurrency.
+"${oss[@]}" "$source_dir/images.tar.gz" "$release/images.tar.gz" \
+  --parallel 32 --part-size 5242880
 "${oss[@]}" "$manifest" "$release/manifest.json"
 check_head
 pointer=$(mktemp)

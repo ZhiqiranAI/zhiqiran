@@ -105,7 +105,7 @@ jobs:
     needs: [fixture, images]
     if: github.repository == 'ZhiqiranAI/zhiqiran' && github.ref == 'refs/heads/main' && vars.ZHIQIRAN_ECS_DEV_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     environment: zhiqiran-ecs-development
     concurrency:
       group: zhiqiran-ecs-development
@@ -126,6 +126,7 @@ jobs:
         with:
           oidc-provider-arn: ${{ vars.ZHIQIRAN_ALIYUN_OIDC_PROVIDER }}
           role-to-assume: ${{ vars.ZHIQIRAN_ALIYUN_DEPLOY_ROLE }}
+          role-session-expiration: 3600
           role-session-name: zhiqiran-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Publish release and invoke the fixed ECS deployment command
         env:
