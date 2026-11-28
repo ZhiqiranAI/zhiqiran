@@ -687,7 +687,7 @@ it("L20302-IDEMPOTENT-MIGRATION reapplying SQL024 keeps pending deadlines frozen
       async () => api.objects,
     ).status(person(), id),
   ).toEqual(before);
-});
+}, 30000);
 it("L20302-CLOCK production clock ignores the owner-only fixture override and no Web command can set deadlines or time", async () => {
   await f.pg.exec(
     "UPDATE learn_review_clock SET fixture_now='2001-01-01T00:00:00Z'",

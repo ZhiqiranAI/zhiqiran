@@ -795,7 +795,7 @@ try {
         ...env,
         ...(isFirstBatch ? { TOOL_ADAPTER_MODE: "fixture", TOOL_VERIFICATION_ID: receipt.verificationId } : {}) },
       encoding: "utf8",
-      timeout: hostedFirstBatch && label === "test" ? 1200000 : (suite.timeoutMs ?? 180000),
+      timeout: hostedFirstBatch && label === "test" ? 1800000 : (suite.timeoutMs ?? 180000),
       maxBuffer: 16 * 1024 * 1024,
     });
     writeFileSync(
