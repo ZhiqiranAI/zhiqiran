@@ -1,8 +1,9 @@
 import { createAccess } from "../src/server/access.server";
 import { createDelegations } from "../src/server/delegation.server";
-import { beforeAll, beforeEach, afterAll, it, expect } from "vitest";
+import { beforeAll, beforeEach, afterAll, it, expect, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { readFile } from "node:fs/promises";
+import type postgres from "postgres";
 import {
   createExecution,
   day,
@@ -912,6 +913,31 @@ it("F0902-PRODUCTION PostgreSQL driver factory rejects fixture and insecure conf
       TOOL_DATABASE_URL: "postgres://user@approved-db/db",
     }),
   ).toBe("postgres://user@approved-db/db");
+});
+it("F0902-PRODUCTION PostgreSQL binds already serialized JSON text once for JSON and JSONB", async () => {
+  const factory = vi.fn<
+    (url: string, options: postgres.Options<{ json: postgres.PostgresType }>) => void
+  >();
+  vi.doMock("postgres", () => ({ default: factory }));
+  try {
+    await createPostgresDriver({
+      TOOL_ADAPTER_MODE: "real",
+      TOOL_DATABASE_URL: "postgres://user@approved-db/db",
+    });
+    const [url, options] = factory.mock.calls[0];
+    expect(url).toBe("postgres://user@approved-db/db");
+    const json = options?.types?.json;
+    expect(json?.from).toEqual([114, 3802]);
+    const snapshot = { model: "synthetic", settings: { temperature: 0 } };
+    const encoded = JSON.stringify(snapshot);
+    expect(json?.serialize(encoded)).toBe(encoded);
+    expect(json?.serialize(snapshot)).toBe(encoded);
+    expect(json?.serialize('"synthetic"')).toBe('"synthetic"');
+    expect(json?.parse(encoded)).toEqual(snapshot);
+    expect(options?.ssl).toEqual({ rejectUnauthorized: true });
+  } finally {
+    vi.doUnmock("postgres");
+  }
 });
 // Shared execution-domain proof only: no coach UI/business acceptance is claimed.
 it("F0902-SHARED coach contract consumer uses the same tables/global seats with independent 20/60 category allowances", async () => {
