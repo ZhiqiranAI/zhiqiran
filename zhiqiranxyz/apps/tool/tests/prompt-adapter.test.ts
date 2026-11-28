@@ -425,6 +425,71 @@ it("F1002-HTTP streaming adapter uses one credential-scoped fetch, bounded SSE a
     expect(count).toBe(1);
   }
 });
+it("F1002-BAILIAN streams plain text and prices verified text-only usage", async () => {
+  const selected = { ...model, provider: "alibaba-bailian", modelId: "qwen4-max" };
+  const endpoint =
+    "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
+  for (const cachedTokens of [0, 2]) {
+    const transport = createOpenAITransport({
+      provider: selected.provider,
+      endpoint,
+      credential: () => "fixture",
+      fetch: async (_resource, init) => {
+        expect(JSON.parse(String(init?.body))).toMatchObject({
+          model: selected.modelId,
+          enable_thinking: false,
+          stream: true,
+          stream_options: { include_usage: true },
+        });
+        const usage = JSON.stringify({
+          id: "bailian-op",
+          choices: [],
+          usage: {
+            prompt_tokens: 27,
+            completion_tokens: 2,
+            total_tokens: 29,
+            prompt_tokens_details: {
+              cached_tokens: cachedTokens,
+              text_tokens: 27,
+            },
+            completion_tokens_details: {},
+          },
+        });
+        return new Response(`data: ${usage}\n\ndata: [DONE]\n\n`, {
+          headers: {
+            "content-type": "text/event-stream",
+            "x-request-id": "bailian-request",
+          },
+        });
+      },
+    });
+    const observed: TransportEvent[] = [];
+    for await (const event of transport.send(
+      {
+        ...intent,
+        messages: [{ role: "user", content: "Reply with OK." }],
+        model: selected,
+      },
+      signal(),
+    )) observed.push(event);
+    const usage = observed.find((event) => event.type === "usage")?.usage;
+    expect(usage?.details).toEqual({ "prompt_tokens_details.cached_tokens": cachedTokens });
+    expect(usageCost(usage, selected)).toEqual(
+      cachedTokens
+        ? null
+        : usageCost({ inputTokens: 27, outputTokens: 2, totalTokens: 29 }, selected),
+    );
+    expect(observed.at(-1)).toMatchObject({
+      type: "end",
+      requestId: "bailian-request",
+    });
+  }
+  expect(() => createOpenAITransport({
+    provider: selected.provider,
+    endpoint: "https://provider.invalid/v1/chat/completions",
+    credential: () => "fixture",
+  })).toThrow("INVALID_PROVIDER_ENDPOINT");
+});
 it("F1002-EMBED fixed core wrapper matches original artifact and exposes no external provider SDK or mutable version files at runtime", () => {
   const result = spawnSync(
     process.execPath,

@@ -13,6 +13,7 @@ export function createOpenAITransport(options: {
   fixtureOrigin?: string;
 }): EngineTransport {
   const endpoint = new URL(options.endpoint);
+  const bailian = options.provider === "alibaba-bailian";
   const fixture =
     options.fixtureOrigin &&
     endpoint.origin === options.fixtureOrigin &&
@@ -24,7 +25,13 @@ export function createOpenAITransport(options: {
     endpoint.password ||
     endpoint.search ||
     endpoint.hash ||
-    (!fixture && endpoint.protocol !== "https:")
+    (!fixture && endpoint.protocol !== "https:") ||
+    (bailian &&
+      (endpoint.protocol !== "https:" ||
+        endpoint.port ||
+        endpoint.pathname !== "/compatible-mode/v1/chat/completions" ||
+        (endpoint.hostname !== "dashscope.aliyuncs.com" &&
+          !endpoint.hostname.endsWith(".maas.aliyuncs.com"))))
   )
     fail("INVALID_PROVIDER_ENDPOINT", 503);
   return Object.freeze({
@@ -49,6 +56,7 @@ export function createOpenAITransport(options: {
           messages: request.messages,
           temperature: request.model.temperature,
           max_completion_tokens: request.model.maxOutputTokens,
+          ...(bailian ? { enable_thinking: false } : {}),
           stream: true,
           stream_options: { include_usage: true },
         }),
@@ -132,7 +140,15 @@ export function createOpenAITransport(options: {
                     n < 0
                   )
                     pricingUnverified = true;
-                  else {
+                  else if (
+                    bailian &&
+                    key === "prompt_tokens_details" &&
+                    name === "text_tokens" &&
+                    n === value.usage.prompt_tokens
+                  ) {
+                    // Bailian repeats the input total here when all input is text.
+                    continue;
+                  } else {
                     details[key + "." + name] = n;
                     if (n !== 0) pricingUnverified = true;
                   }
