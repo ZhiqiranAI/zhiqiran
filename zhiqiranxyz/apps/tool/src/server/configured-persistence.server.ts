@@ -34,6 +34,16 @@ export async function createPostgresDriver(
     max: 5,
     connect_timeout: 10,
     idle_timeout: 20,
+    types: {
+      json: {
+        to: 114,
+        from: [114, 3802],
+        // The SQL driver contract accepts JSON text already serialized by callers.
+        serialize: (value: unknown) =>
+          typeof value === "string" ? value : JSON.stringify(value),
+        parse: JSON.parse,
+      },
+    },
   });
   return {
     async transaction<T>(work: (c: Connection) => Promise<T>): Promise<T> {
