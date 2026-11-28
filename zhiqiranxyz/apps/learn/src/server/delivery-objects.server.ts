@@ -6,6 +6,8 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { DataError } from "./platform/database.server";
 import {
+  createEcsDevelopmentObjectAdapter,
+  createEcsDevelopmentStsSource,
   createPrivateObjectAdapter,
   createSaeOidcSource,
 } from "./platform/objects.server";
@@ -158,6 +160,22 @@ export function deliveryObjects(
         env.LEARN_OSS_ROOT_PREFIX !== "learn/"
       )
         throw new DataError("OBJECT_STORE_NOT_CONFIGURED");
+      const config = {
+        provider: "aliyun_oss" as const,
+        bucket: env.LEARN_OSS_BUCKET,
+        region: env.LEARN_OSS_REGION,
+        endpoint: env.LEARN_OSS_ENDPOINT,
+      };
+      if (env.LEARN_OSS_CREDENTIAL_MODE === "ecs_development_sts_file") {
+        const source = createEcsDevelopmentStsSource({
+          origin: env.LEARN_ORIGIN ?? "",
+          roleArn: env.LEARN_OSS_ROLE_ARN ?? "",
+          credentialFile: env.LEARN_OSS_STS_CREDENTIAL_FILE ?? "",
+        });
+        return createEcsDevelopmentObjectAdapter(config, source);
+      }
+      if (env.LEARN_OSS_CREDENTIAL_MODE && env.LEARN_OSS_CREDENTIAL_MODE !== "sae_oidc")
+        throw new DataError("CREDENTIAL_CONFIG_INVALID");
       const source = createSaeOidcSource({
         mode,
         roleArn: env.LEARN_OSS_ROLE_ARN ?? "",
@@ -166,13 +184,7 @@ export function deliveryObjects(
         sessionName: "learn-delivery",
       });
       return createPrivateObjectAdapter(
-        {
-          provider: "aliyun_oss",
-          bucket: env.LEARN_OSS_BUCKET,
-          region: env.LEARN_OSS_REGION,
-          endpoint: env.LEARN_OSS_ENDPOINT,
-          rootPrefix: "learn/",
-        },
+        { ...config, rootPrefix: "learn/" },
         source,
       ) as Promise<DeliveryObjects>;
     })().catch((e) => {
