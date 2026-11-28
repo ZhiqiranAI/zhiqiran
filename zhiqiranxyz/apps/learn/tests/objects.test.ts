@@ -1,11 +1,16 @@
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { Readable, PassThrough } from "node:stream";
 import { createHash } from "node:crypto";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type {
   OssAdapterDependencies,
   OssDataClient,
 } from "@zhiqiran/platform/node-entry";
 import {
+  createEcsDevelopmentObjectAdapter,
+  createEcsDevelopmentStsSource,
   createPrivateObjectAdapter,
   createSaeOidcSource,
 } from "../src/server/platform/objects.server";
@@ -115,6 +120,65 @@ it("constructs without SDK I/O and refreshes only from the explicitly selected r
   });
   expect(t.getCredential).toHaveBeenCalledTimes(2);
 });
+it("accepts the rotating STS file only for the fixed development origin and role", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "learn-dev-sts-"));
+  const roleArn = "acs:ram::1234567890123456:role/zhiqiran-learn-ecs-development";
+  const credentialFile = join(directory, "sts.json");
+  const options = { origin: "https://learn-dev.zhiqiran.xyz", roleArn, credentialFile };
+  const save = (sessionArn: string, validFor: number, token: string) => writeFile(
+    credentialFile,
+    JSON.stringify({
+      AssumedRoleUser: { Arn: sessionArn },
+      Credentials: {
+        AccessKeyId: "test-id",
+        AccessKeySecret: "test-secret",
+        SecurityToken: token,
+        Expiration: new Date(Date.now() + validFor).toISOString(),
+      },
+    }),
+  );
+  const sessionArn = roleArn + "/learn-ecs-development";
+  try {
+    vi.stubEnv("LEARN_ADAPTER_MODE", "fixture");
+    expect(() => createEcsDevelopmentStsSource(options)).toThrow("REAL_CREDENTIALS_DISABLED");
+    vi.stubEnv("LEARN_ADAPTER_MODE", "real");
+    expect(() => createEcsDevelopmentStsSource({ ...options, origin: "https://learn.zhiqiran.xyz" }))
+      .toThrow("CREDENTIAL_CONFIG_INVALID");
+    const source = createEcsDevelopmentStsSource(options);
+    await expect(source.getCredential()).rejects.toThrow("CREDENTIALS_UNAVAILABLE");
+    await save(sessionArn, 900_000, "first-token");
+    await expect(source.getCredential()).resolves.toMatchObject({ securityToken: "first-token" });
+    await save(sessionArn, 900_000, "rotated-token");
+    await expect(source.getCredential()).resolves.toMatchObject({ securityToken: "rotated-token" });
+    await save(sessionArn, 0, "expired-token");
+    await expect(source.getCredential()).rejects.toThrow("CREDENTIALS_UNAVAILABLE");
+    await save(roleArn + "/other", 900_000, "foreign-token");
+    await expect(source.getCredential()).rejects.toThrow("CREDENTIALS_UNAVAILABLE");
+  } finally {
+    vi.unstubAllEnvs();
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+it("maps development object I/O into its private prefix and rejects escape paths", async () => {
+  const t = setup();
+  const store = await createEcsDevelopmentObjectAdapter(config, t.source, {
+    createClient: t.createClient,
+  });
+  const key = "learn/objects/private.txt";
+  await store.headObject(key);
+  const file = await store.getObjectStream(key, { range: "bytes=0-4" });
+  for await (const _ of file.stream) { /* consume */ }
+  await store.putObject(key, Buffer.from("hello"), { contentType: "text/plain", maxBytes: 5 });
+  await store.deleteObject(key);
+  const physical = "learn/ecs-development/objects/private.txt";
+  for (const action of [t.client.head, t.client.getStream, t.client.putStream, t.client.delete])
+    expect(vi.mocked(action).mock.calls[0][0]).toBe(physical);
+  await expect(store.headObject("platform-delivery/desired.json")).rejects.toThrow("OBJECT_UNAVAILABLE");
+  await expect(store.headObject("learn/../private.txt")).rejects.toThrow("OSS_INVALID_KEY");
+  expect(t.client.head).toHaveBeenCalledTimes(1);
+});
+
 it("does not fall back to env/static credentials after role provider failure and can recover on a later request", async () => {
   const t = setup();
   t.getCredential.mockRejectedValueOnce(new Error("sensitive endpoint/secret"));
