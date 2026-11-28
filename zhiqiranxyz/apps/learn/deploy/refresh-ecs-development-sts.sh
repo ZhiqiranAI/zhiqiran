@@ -33,7 +33,7 @@ with open(sys.argv[1]) as file:
     response = json.load(file)
 credentials = response['Credentials']
 expiration = datetime.strptime(credentials['Expiration'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
-if response['AssumedRoleUser']['Arn'] != sys.argv[2] or not 60 < (expiration - datetime.now(timezone.utc)).total_seconds() <= 900:
+if response['AssumedRoleUser']['Arn'] != sys.argv[2] or not 60 < (expiration - datetime.now(timezone.utc)).total_seconds() <= 3600:
     raise SystemExit('STS_SESSION_INVALID')
 if not all(credentials.get(key) for key in ('AccessKeyId', 'AccessKeySecret', 'SecurityToken')):
     raise SystemExit('STS_FIELDS_MISSING')
