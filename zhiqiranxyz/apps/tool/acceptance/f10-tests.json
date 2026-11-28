@@ -21,6 +21,7 @@
     "F1002-REPAIR adapter structure repair uses explicit new-attempt messages and refuses test repair or hidden model switching",
     "F1002-CANCEL-PROOF provider cancellation confirmation is distinct from a local abort and carries request/operation evidence",
     "F1002-HTTP streaming adapter uses one credential-scoped fetch, bounded SSE and no automatic HTTP or SDK retry",
+    "F1002-BAILIAN streams plain text and prices verified text-only usage",
     "F1002-EMBED fixed core wrapper matches original artifact and exposes no external provider SDK or mutable version files at runtime",
     "F1002-ADMISSION request bridge requires source-bound F10-01 while future tool IDs and real Gates stay closed",
     "F1002-PRICING detailed or unsupported billing usage is retained and cannot silently become an exact zero or base-rate bill",

@@ -16,6 +16,21 @@ USER node
 EXPOSE 3010
 CMD ["node", ".output/server/index.mjs"]
 
+FROM ${NODE_BASE} AS auth-builder
+WORKDIR /workspace
+RUN npm install --global pnpm@11.17.0
+COPY . .
+RUN pnpm --filter @zhiqiranxyz/api... install --frozen-lockfile
+RUN pnpm --filter @zhiqiranxyz/api build
+
+FROM ${NODE_BASE} AS auth
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3050
+WORKDIR /app
+COPY --from=auth-builder --chown=node:node /workspace/zhiqiranxyz/apps/api/.output ./.output
+USER node
+EXPOSE 3050
+CMD ["node", ".output/server/index.mjs"]
+
 FROM ${NODE_BASE} AS builder
 WORKDIR /workspace
 RUN npm install --global pnpm@11.17.0

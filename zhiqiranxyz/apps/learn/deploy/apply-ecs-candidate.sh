@@ -66,19 +66,21 @@ import json, pathlib, re, sys
 work, shared = map(pathlib.Path, sys.argv[1:3])
 sha = sys.argv[3]
 manifest = json.loads((work / 'manifest.json').read_text())
-assert manifest['version'] == 1 and manifest['candidateSha'] == sha and manifest['platform'] == 'linux/amd64'
+assert manifest['version'] == 2 and manifest['candidateSha'] == sha and manifest['platform'] == 'linux/amd64'
 assert manifest['sqlInputsSha256'] == (shared / 'approved-sql.sha256').read_text().strip()
 assert manifest['wwwToolOrigin'] == (shared / 'www-tool-origin').read_text().strip()
 digest = manifest['imageArchiveSha256']
 assert re.fullmatch(r'[a-f0-9]{64}', digest)
 images = {record['tag']: record['imageId'] for record in manifest['images']}
-assert len(manifest['images']) == len(images) == 5
+assert len(manifest['images']) == len(images) == 6
 with (work / 'images.env').open('w') as env, (work / 'images.tsv').open('w') as tsv:
-    for unit in ('learn', 'www', 'converter', 'tool-web', 'tool-worker'):
+    for unit in ('learn', 'www', 'auth', 'converter', 'tool-web', 'tool-worker'):
         tag = 'zhiqiranxyz-ecs-candidate/{}:{}'.format(unit, sha)
         image_id = images[tag]
         assert re.fullmatch(r'sha256:[a-f0-9]{64}', image_id)
         env.write('ZHIQIRAN_{}_IMAGE={}\n'.format(unit.upper().replace('-', '_'), tag))
+        if unit == 'converter':
+            env.write('ZHIQIRAN_CONVERTER_IMAGE_ID={}\n'.format(image_id))
         tsv.write('{}\t{}\n'.format(tag, image_id))
 print(digest)
 PY
