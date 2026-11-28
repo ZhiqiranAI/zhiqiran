@@ -41,7 +41,8 @@ async function start(database) {
       ...process.env,
       LEARN_FIXTURE_DIRECTORY: database,
       LEARN_TEST_CHECKOUT: "1",
-      LEARN_MARKDOWN_READER: "1",
+      // The release test has already published the course in both snapshots.
+      LEARN_MARKDOWN_READER: "0",
       NODE_OPTIONS: "--import=tsx " + process.env.NODE_OPTIONS,
     },
     stdio: ["ignore", "pipe", "pipe"],
