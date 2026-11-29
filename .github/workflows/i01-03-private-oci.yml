@@ -34,7 +34,20 @@ jobs:
           set -euo pipefail
           umask 077
           work=$(mktemp -d "$RUNNER_TEMP/i01-mirror.XXXXXXXX")
-          trap 'rm -rf -- "$work"' EXIT
+          stage=verify-build
+          cleanup() {
+            local exit_code=$?
+            if (( exit_code != 0 )); then
+              printf 'mirror stopped at %s (exit %s)\n' "$stage" "$exit_code"
+              if [[ "$stage" == authenticate-ghcr ]]; then
+                grep -Ei 'denied|unauthorized|forbidden|not supported|error response' "$work/docker-login.log" | head -3 || true
+              elif [[ "$stage" == push-* ]]; then
+                grep -Ei 'denied|unauthorized|forbidden|error response' "$work/$stage.log" | head -3 || true
+              fi
+            fi
+            rm -rf -- "$work"
+          }
+          trap cleanup EXIT
           export DOCKER_CONFIG="$work/docker"
           mkdir -m 0700 "$DOCKER_CONFIG"
           run_path="repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN"
@@ -51,15 +64,20 @@ jobs:
           gh api "$run_path/artifacts" | jq -e --arg name "$artifact" --arg id "$SOURCE_ARTIFACT" '
             [.artifacts[] | select(.name == $name and (.id | tostring) == $id and .expired == false)] | length == 1
           ' >/dev/null
+          stage=download-artifact
           gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir "$work/artifact"
           manifest="$work/artifact/manifest.json"
           archive="$work/artifact/images.tar.gz"
+          stage=verify-artifact-digest
           printf '%s  %s\n' "$MANIFEST_SHA" "$manifest" "$ARCHIVE_SHA" "$archive" | sha256sum --check --status
+          stage=verify-artifact-manifest
           jq -e --arg sha "$CANDIDATE" --arg archive "$ARCHIVE_SHA" '
             .version == 2 and .candidateSha == $sha and .platform == "linux/amd64" and .imageArchiveSha256 == $archive
             and (.images | length) == 6 and ([.images[].tag] | unique | length) == 6
           ' "$manifest" >/dev/null
+          stage=load-artifact
           docker image load -i "$archive" > "$work/image-load.log"
+          stage=authenticate-ghcr
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > "$work/docker-login.log" 2>&1
 
           private_token() {
@@ -83,6 +101,7 @@ jobs:
             local_image="zhiqiranxyz-ecs-candidate/$unit:$CANDIDATE"
             config_digest=$(jq -er --arg tag "$local_image" '.images[]|select(.tag==$tag)|.imageId' "$manifest")
             [[ "$config_digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            stage=inspect-local-$unit
             docker image inspect "$local_image" | jq -e --arg sha "$CANDIDATE" --arg id "$config_digest" '
               length == 1 and .[0].Id == $id and .[0].Os == "linux" and .[0].Architecture == "amd64"
               and .[0].Config.Labels["org.opencontainers.image.revision"] == $sha
@@ -92,7 +111,9 @@ jobs:
             package="zhiqiran-i01-development-$unit-$SOURCE_RUN"
             name="zhiqiranai/$package"
             repository="ghcr.io/$name"
+            stage=precheck-anonymous-$unit
             reject_anonymous "$name" "$registry_tag"
+            stage=lookup-package-$unit
             repo_status=$(curl --silent --show-error --max-time 15 --output "$work/package.json" --write-out '%{http_code}'               --header "Authorization: Bearer $GH_TOKEN"               --header 'Accept: application/vnd.github+json'               "https://api.github.com/orgs/ZhiqiranAI/packages/container/$package")
             case "$repo_status" in
               200) jq -e '.visibility=="private"' "$work/package.json" >/dev/null ;;
@@ -103,7 +124,8 @@ jobs:
             # Reuse a previously published tag only if its config and manifest both verify.
             existing=
             if [[ "$repo_status" == 200 ]]; then
-              registry_token=$(private_token "$name")
+              stage=registry-auth-$unit
+            registry_token=$(private_token "$name")
               current_status=$(curl --silent --show-error --max-time 15 --output "$work/remote.json" --write-out '%{http_code}'                 --header "Authorization: Bearer $registry_token"                 --header 'Accept: application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json'                 "https://ghcr.io/v2/$name/manifests/$registry_tag")
               case "$current_status" in
                 200) jq -e --arg id "$config_digest" '.config.digest==$id' "$work/remote.json" >/dev/null; existing=true ;;
@@ -113,13 +135,16 @@ jobs:
             fi
             if [[ -z "$existing" ]]; then
               docker image tag "$local_image" "$repository:$registry_tag"
+              stage=push-$unit
               docker image push "$repository:$registry_tag" > "$work/push-$unit.log"
             fi
+            stage=verify-private-$unit
             verified_visibility=$(gh api "orgs/ZhiqiranAI/packages/container/$package" --jq .visibility)
             test "$verified_visibility" = private
             registry_token=$(private_token "$name")
             curl --silent --show-error --fail --retry 2 --max-time 30 --dump-header "$work/headers" --output "$work/remote.json"               --header "Authorization: Bearer $registry_token"               --header 'Accept: application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json'               "https://ghcr.io/v2/$name/manifests/$registry_tag"
             digest="sha256:$(sha256sum "$work/remote.json" | awk '{print $1}')"
+            stage=verify-tag-digest-$unit
             response_digest=$(awk 'tolower($1)=="docker-content-digest:" {gsub(/\r/,"",$2);print $2}' "$work/headers")
             test "$digest" = "$response_digest"
             jq -e --arg id "$config_digest" '.schemaVersion==2 and .config.digest==$id and (.layers|length)>0' "$work/remote.json" >/dev/null
