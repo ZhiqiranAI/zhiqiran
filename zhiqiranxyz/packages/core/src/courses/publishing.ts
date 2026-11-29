@@ -5,7 +5,11 @@ const note = z.string().trim().min(1).max(2000);
 export const publishPlanSchema = z
   .strictObject({
     target: z.enum(["trial", "formal"]),
-    releaseScope: z.enum(["L2-self-paced-online", "L1-offline-teaching"]),
+    releaseScope: z.enum([
+      "L2-self-paced-online",
+      "L2-private-online-trial",
+      "L1-offline-teaching",
+    ]),
     offeringIds: z.array(id).min(1).max(50),
     trialUsers: z
       .array(
@@ -29,6 +33,16 @@ export const publishPlanSchema = z
       .max(300),
   })
   .superRefine((plan, ctx) => {
+    if (
+      plan.releaseScope === "L2-private-online-trial" &&
+      plan.target !== "trial"
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["releaseScope"],
+        message: "Private online scope requires a trial",
+      });
+    }
     if (
       new Set(plan.offeringIds).size !== plan.offeringIds.length ||
       new Set(plan.trialUsers.map((u) => u.userId + ":" + u.surface)).size !==

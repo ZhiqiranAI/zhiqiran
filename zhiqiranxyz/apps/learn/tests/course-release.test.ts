@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { cp, mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterEach, beforeEach, expect, it } from "vitest";
 import type { Course } from "@zhiqiranxyz/core/courses";
 import type {
   PublishCandidate,
@@ -11,6 +11,7 @@ import { reviewPolicy } from "../../../packages/core/src/courses/reviews";
 import type { OnlineCoursePage } from "../src/online-course";
 import { EMPTY_ASSISTANCE } from "../../../packages/core/src/courses/attempts";
 import { compileMarkdownCourse } from "../scripts/markdown-course";
+import { createFileSecurityArchive } from "../scripts/security-archive.mjs";
 import { createFixtureAuthority, readConfig } from "../src/server/auth.server";
 import { createRuntime } from "../src/server/runtime.server";
 import {
@@ -57,16 +58,20 @@ const db = (role: string, mode: "fixture" | "real" = "fixture") =>
           await connection.exec("SET LOCAL ROLE " + role);
           return work(connection as SqlConnection);
         }),
+      ...(mode === "real" && {
+        securityArchive: createFileSecurityArchive(join(directory, "archive")),
+      }),
     },
     mode,
   );
 const web = db("learn_web_runtime");
 const config = readConfig({ LEARN_TEST_CHECKOUT: "1" });
-const runtime = createRuntime(config, authority, fetch, async () => web);
+let runtime = createRuntime(config, authority, fetch, async () => web);
 const hash = (value: Buffer) =>
   createHash("sha256").update(value).digest("hex");
 
-beforeAll(async () => {
+beforeEach(async () => {
+  runtime = createRuntime(config, authority, fetch, async () => web);
   const artifacts = resolve(".artifacts");
   await mkdir(artifacts, { recursive: true });
   directory = await mkdtemp(join(artifacts, "course-release-"));
@@ -93,6 +98,7 @@ beforeAll(async () => {
     "052-course-test-payments.sql",
     "053-course-payment-reconciliation.sql",
     "054-markdown-course-release.sql",
+    "055-i01-private-online-trial.sql",
   ])
     await f.pg.exec(await readFile(resolve("db/initialization", name), "utf8"));
   await f.pg.exec(
@@ -108,7 +114,7 @@ beforeAll(async () => {
   fileBytes = await readFile(join(root, "file-review/source.pdf"));
 }, 20000);
 
-afterAll(async () => {
+afterEach(async () => {
   await f?.pg.close();
 });
 
@@ -729,3 +735,157 @@ async function completeCourse(lesson: LessonWithTasks, enrollmentId: string) {
     export: "personal-evidence.zip",
   };
 }
+
+it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can resume", async () => {
+  runtime = createRuntime(config, authority, fetch, async () =>
+    db("learn_web_runtime", "real"),
+  );
+  const course = await compile();
+  course.lessons = course.lessons.filter((lesson) => lesson.id === third);
+  course.nodes = course.nodes.filter((node) => node.lessonId === third);
+  const markdown = course.markdownSource!;
+  markdown.access = "paid";
+  markdown.publicLessons = [];
+  markdown.media = markdown.media.filter((asset) =>
+    [
+      subject + ".poster",
+      subject + ".caption-2",
+      subject + ".segment-2",
+    ].includes(asset.id),
+  );
+  markdown.study = markdown.study.filter((item) => item.lessonId === third);
+  const graph = markdown.prerequisites!;
+  graph.tasks = graph.tasks.filter((task) => task.entryLessonId === third);
+  graph.lessonGates = [];
+  const { draftDigest } = await json(managerPath, editor, {
+    course,
+    expectedDigest: null,
+  });
+  await seedResources(course);
+  await f.pg.exec(
+    "DELETE FROM learn_course_sales WHERE subject_id='prompt-basics'",
+  );
+  const expires = "2098-01-01T00:00:00Z";
+  await f.pg.query(
+    "INSERT INTO learn_trial_test_accounts VALUES ($1,$3,false),($2,$3,false)",
+    [learner, mentor, expires],
+  );
+  const enrollmentId = "i01.sample";
+  await f.pg.query(
+    "INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until) VALUES($1,$2,$3,$4,'self_paced_online',$5)",
+    [enrollmentId, learner, subject, offering, expires],
+  );
+  await f.pg.query(
+    "INSERT INTO learn_i01_private_trials VALUES($1,$2,$3,$4,$5,$6)",
+    [subject, offering, draftDigest, learner, mentor, expires],
+  );
+  const trialPlan: PublishPlan = {
+    ...plan,
+    target: "trial",
+    releaseScope: "L2-private-online-trial",
+    trialUsers: [{ userId: learner, surface: "learner" }],
+    trialUntil: expires,
+    artifacts: plan.artifacts.map((item) => ({ ...item, required: false })),
+  };
+  const publish = {
+    action: "prepare",
+    expectedDraftDigest: draftDigest,
+    expectedCurrentDigest: "unpublished",
+    plan: trialPlan,
+  };
+  await json(
+    publicationPath,
+    editor,
+    {
+      ...publish,
+      plan: {
+        ...trialPlan,
+        trialUsers: [{ userId: mentor, surface: "learner" }],
+      },
+    },
+    409,
+  );
+  const ids = await json(publicationPath, editor, publish);
+  const { candidateId, candidateDigest } = ids;
+  const preview =
+    publicationPath +
+    "?" +
+    new URLSearchParams({ candidateId, candidateDigest, view: "management" });
+  await json(preview, reviewer);
+  for (const kind of ["content", "safety"])
+    await json(publicationPath, reviewer, {
+      action: "review",
+      candidateId,
+      candidateDigest,
+      kind,
+      approved: true,
+      evidence: "验证第三节私有试用",
+    });
+  const getCandidate = async (): Promise<PublishCandidate> =>
+    (await json(publicationPath, publisher)).candidates.find(
+      (item: PublishCandidate) => item.id === candidateId,
+    );
+  const pending = await getCandidate();
+  for (const item of pending.targets)
+    await json(publicationPath, reviewer, {
+      action: "artifact-review",
+      candidateId,
+      candidateDigest,
+      targetId: item.id,
+      fingerprint: item.fingerprint,
+      approved: true,
+      evidence: "核对素材绑定",
+    });
+  await json(publicationPath, publisher, command(await getCandidate()));
+
+  const lesson = "/api" + lessonPath(third);
+  await json(lesson, undefined, undefined, 404);
+  await json(lesson, unpaid, undefined, 404);
+  await json("/api" + lessonPath(first), learner, undefined, 404);
+  const current = await json(lesson, learner);
+  expect(current).toMatchObject({
+    state: "ready",
+    continuationEnrollmentId: enrollmentId,
+    lesson: { id: third },
+  });
+  const mentorView = await json(lesson, mentor);
+  expect(mentorView).toMatchObject({ state: "ready", lesson: { id: third } });
+  expect(mentorView).not.toHaveProperty("continuationEnrollmentId");
+  const row = await f.pg.query<{ id: string }>(
+    "SELECT id FROM learn_access_bindings WHERE subject_id=$1 AND purpose='download'",
+    [subject],
+  );
+  const download =
+    "/api/learner/assets/prompt-basics.original/download?" +
+    new URLSearchParams({
+      bindingId: row.rows[0].id,
+      context: JSON.stringify({ kind: "self_paced", enrollmentId }),
+    });
+  await json(download, learner, undefined, 403);
+  await json(download, mentor, undefined, 403);
+  const continuation =
+    "/api/learner/courses/" +
+    subject +
+    "/continuation?enrollmentId=" +
+    enrollmentId;
+  const saved = await json(continuation, learner, {
+    action: "save",
+    requestId: randomUUID(),
+    lessonId: third,
+    readingBlockId: third + ".body",
+    positionMs: 650,
+    preparation: "drafting",
+    draft: "同一组会议记录（仅试用）",
+    expectedRevision: 0,
+    expectedSessionRevision: 0,
+    fingerprint: current.lesson.study.fingerprint,
+  });
+  expect(saved.revision).toBe(1);
+  await json(continuation, mentor, undefined, 403);
+  await f.pg.exec(
+    "UPDATE learn_i01_private_trials SET valid_until=statement_timestamp()",
+  );
+  await json(lesson, learner, undefined, 404);
+  await json(lesson, mentor, undefined, 404);
+  await json(continuation, learner, undefined, 403);
+}, 25000);

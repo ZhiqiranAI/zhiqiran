@@ -1,6 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-export const Route = createFileRoute("/auth/login")({ component: Login });
+export const Route = createFileRoute("/auth/login")({
+  component: Login,
+  server: {
+    handlers: {
+      GET: async ({ request, next }) => {
+        const { runtime } = await import("../server/runtime.server");
+        return runtime.config.mode === "fixture"
+          ? next()
+          : runtime.api(request);
+      },
+    },
+  },
+});
 function Login() {
   const [info, setInfo] = useState<{
       csrfToken: string;
@@ -41,7 +53,11 @@ function Login() {
           <p>不连接真实账号服务。</p>
           <button onClick={() => login("u1")}>使用测试账号一</button>
           <button onClick={() => login("u2")}>使用测试账号二</button>
-          {new URL(info.returnTo).pathname === "/document-qa" && <button onClick={() => login("fixture-learner")}>使用本地课程账号</button>}
+          {new URL(info.returnTo).pathname === "/document-qa" && (
+            <button onClick={() => login("fixture-learner")}>
+              使用本地课程账号
+            </button>
+          )}
         </section>
       ) : (
         <p>{error || "正在确认登录入口…"}</p>

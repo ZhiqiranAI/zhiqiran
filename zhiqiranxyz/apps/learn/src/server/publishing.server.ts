@@ -18,7 +18,12 @@ import { DataError, type LearnDatabase } from "./platform/database.server";
 
 function markdownPlan(course: Course, plan: PublishPlan): PublishPlan {
   const metadata = course.markdownSource;
-  if (!metadata || plan.target !== "formal") return plan;
+  if (
+    !metadata ||
+    (plan.target !== "formal" &&
+      plan.releaseScope !== "L2-private-online-trial")
+  )
+    return plan;
   const offeringId = metadata.offeringId;
   if (plan.offeringIds.length !== 1 || plan.offeringIds[0] !== offeringId)
     throw new DataError("INVALID_PUBLICATION");
