@@ -1,0 +1,91 @@
+name: zhiqiranxyz-f08-mirror-repair
+on:
+  push:
+    branches: [codex/l2-f08-runner-22239a2]
+    paths:
+      - '.github/workflows/zhiqiranxyz-f08-mirror-repair.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: macos-15
+    timeout-minutes: 55
+    concurrency:
+      group: zhiqiranxyz-f08-mirror-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: "22239a27eb2860e493be5e02a75bfd335c6abc08"
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24.22.1
+      - name: Verify exact candidate checkout
+        run: test "$(git rev-parse HEAD)" = "22239a27eb2860e493be5e02a75bfd335c6abc08"
+      - name: Install locked workspaces
+        run: |
+          pnpm --filter . --filter './zhiqiranxyz/**'... install --frozen-lockfile
+          pnpm --dir zhiqiran-components install --frozen-lockfile
+          pnpm --dir zhiqiranxyz/apps/tool install --ignore-workspace --frozen-lockfile --ignore-scripts
+      - name: Prepare native test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies"
+          brew install poppler python@3.12
+          "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$bundle/python"
+          "$bundle/python/bin/python3" -m pip install 'reportlab==4.4.9' 'python-docx==1.2.0'
+          mkdir -p "$bundle/node" "$bundle/native/poppler" "$bundle/native/libreoffice-headless/libreoffice"
+          ln -s "$(brew --prefix poppler)/bin" "$bundle/native/poppler/bin"
+          # Keep the executable and its bootstrap resources inside the bundle used by the converter sandbox.
+          test "$(uname -m)" = arm64
+          digest=de943203795e5057785f65515063e2db5eb60b0bb6d8e2534fec59e5cc5fb988
+          file=LibreOffice_26.8.3_MacOS_aarch64.dmg
+          package="$RUNNER_TEMP/libreoffice.dmg"
+          verified=false
+          for mirror in https://ftp.osuosl.org/pub/tdf https://mirror1.cs-georgetown.net/tdf https://ftp.fau.de/tdf; do
+            source="$mirror/libreoffice/stable/26.8.3/mac/aarch64/$file"
+            if curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 12 --max-time 150 --output "$package" "$source" &&
+               printf '%s  %s\n' "$digest" "$package" | shasum -a 256 --check --status; then
+              printf 'Verified LibreOffice SHA-256 %s from %s\n' "$digest" "$mirror"
+              verified=true
+              break
+            fi
+          done
+          test "$verified" = true
+          mount=$(mktemp -d "$RUNNER_TEMP/libreoffice-mount.XXXXXXXX")
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "$package"
+          trap 'hdiutil detach "$mount" >/dev/null' EXIT
+          ditto "$mount/LibreOffice.app" "$bundle/native/libreoffice-headless/libreoffice/LibreOfficeDev.app"
+          hdiutil detach "$mount"
+          trap - EXIT
+          npm install --prefix "$bundle/node" --no-save --ignore-scripts playwright@1.62.1
+          "$bundle/node/node_modules/.bin/playwright" install chromium
+      - name: Verify native document conversion
+        working-directory: zhiqiranxyz/apps/learn
+        run: node node_modules/vitest/vitest.mjs run --config vitest.config.ts tests/file-review.test.ts -t '^F0501-CONVERT '
+      - name: Run and review L2-F08
+        working-directory: zhiqiranxyz/apps/learn
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify.mjs F --task L2-F08
+          git restore -- ':(top,glob)**/routeTree.gen.ts'
+          receipts=(.artifacts/verify/L2-F08/*/receipt.json)
+          test "${#receipts[@]}" -eq 1
+          node scripts/review-first-batch.mjs "$(dirname "${receipts[0]}")" | tee "$RUNNER_TEMP/zhiqiranxyz-f-review.json"
+        env:
+          LEARN_ADAPTER_MODE: fixture
+          TOOL_ADAPTER_MODE: fixture
+      - name: Archive controlled verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f08-22239a27eb2860e493be5e02a75bfd335c6abc08
+          include-hidden-files: true
+          path: |
+            zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/
+            ${{ runner.temp }}/zhiqiranxyz-f-review.json
