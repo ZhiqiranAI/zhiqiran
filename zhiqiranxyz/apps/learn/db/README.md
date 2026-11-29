@@ -21,7 +21,7 @@ L2-F01-01 DONE / PASS_F_CONTROLLED：个人自学授权、登录领取、领取�
 
 L2-F01-02 DONE / PASS_F_CONTROLLED：视频、文字、混合课节与当前任务要求入口贯通；原生播放/暂停、字幕、倍速、分段累计定位与本设备继续位置可用。稳定step/block及时间双向映射，正文/媒体/绑定更新持久held，A→B→A不能复活旧批准；当前编辑者显式校验后新指纹恢复，旧定位拒绝。SQL018增量、受信任媒体登记与Web权限分离；分段/封面/字幕逐项当前会话/本人权益/准确课节play绑定鉴权，Range/HEAD、流中撤销及no-store验证，播放不产生下载批准。401测试/51文件（22本项、379回归），check/test/Web与Worker构建/原HTTP/权益浏览器/媒体浏览器共6命令通过。实际四秒合成WebM解码、VTT、1.5倍速、双向定位、继续位置、正文修订阻断→编辑者重验恢复、旧指纹及撤销均有浏览器证据；不冒充10分钟720p性能或真实教学。仅01/02完成，F01包IN_PROGRESS、03 NOT_STARTED；共11包/35子任务DONE，下一L2-F01-03仅F。L1-G-F仍仅绑定039cd733原候选PASS/READY，其余8Gate及真实SSO/PG并发/云、生产媒体处理、账号跨设备进度、完整个人前置、提交评价、性能/教学/发布NOT_RUN。 [验收证据](../../../docs/execution/learn/L2-F01-02/attempt-01/review.md)。
 
-使用Node24.22.1执行 `node ../scripts/verify.mjs F --task L2-F01-02`。仅登记01/02，F01整包/03仍拒绝。[API、SQL018与媒体边界](../docs/study-media.md)；真实环境不自动DDL或种子。
+该回执为历史记录。视频测试已暂停，L2-F01-02 不参与当前 F Gate。[API、SQL018与媒体边界](../docs/study-media.md)；真实环境不自动DDL或种子。
 
 
 ## 当前：L2-F01-03及完整F01受控DONE

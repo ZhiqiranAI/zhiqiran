@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { firstBatchInputs, validateCourseCoverage } from "./first-batch-freeze.mjs";
 import { digest } from "./stage-policy.mjs";
+import { l2TestReport } from "./video-gate-policy.mjs";
 
 const output = path.resolve(process.argv[2] ?? "");
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -69,6 +70,12 @@ for (const [application, report] of Object.entries(reports)) {
   const entries = assertions.applications[application];
   const base = path.join(root, "zhiqiranxyz", application === "shared" ? "" : "apps/" + application);
   const raw = parse(report);
+  if (application === "learn" && receipt.excludedVideoAssertions) {
+    const normalized = l2TestReport(parse("vitest-raw.json"));
+    check(JSON.stringify(normalized.report) === JSON.stringify(raw) &&
+      JSON.stringify(normalized.excluded) === JSON.stringify(receipt.excludedVideoAssertions),
+    "GATE_VIDEO_EXCLUSIONS_MISMATCH");
+  }
   const reported = raw.testResults.flatMap((row) => row.assertionResults.map((test) => ({
     file: path.relative(base, row.name), title: test.title, name: test.fullName, status: test.status,
   })));

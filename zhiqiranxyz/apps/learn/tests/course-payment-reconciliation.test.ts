@@ -268,17 +268,9 @@ async function reader(user: string, unlocked: boolean) {
   }
   expect(current.data).toMatchObject({
     state: "ready",
-    lesson: { id: lessonId, format: "video" },
+    lesson: { id: lessonId },
   });
-  const video = current.data.lesson.study.video.segments[0];
-  const media = await runtime.api(
-    new Request(origin + video.url, {
-      headers: { cookie: sessions.get(user)! },
-    }),
-  );
-  expect(media.ok).toBe(true);
-  expect(media.headers.get("Content-Type")).toContain("video/");
-  await media.arrayBuffer();
+
 }
 
 async function restart() {

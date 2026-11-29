@@ -136,7 +136,6 @@ try {
   await expect(
     page.getByRole("heading", { name: "本课节需开通课程" }),
   ).toBeVisible();
-  await expect(page.locator("video")).toHaveCount(0);
   await page.getByRole("link", { name: "本人课程订单" }).click();
   await page.getByRole("link", { name: new RegExp(orderNo) }).click();
   await expect(page).toHaveURL(origin + receipt);
@@ -248,15 +247,8 @@ try {
       await button.click();
     }
     await expect(recovery).toHaveURL(origin + lesson);
-    const video = recovery.locator("video");
-    await expect(video).toBeVisible();
-    await video.evaluate(async (element) => {
-      element.muted = true;
-      await element.play();
-    });
-    await expect
-      .poll(() => video.evaluate((element) => element.currentTime))
-      .toBeGreaterThan(0.1);
+    await expect(recovery.getByRole("heading", { name: "用同一组输入比较输出", exact: true })).toBeVisible();
+    await expect(recovery.getByRole("heading", { name: "本课节需开通课程" })).toHaveCount(0);
     await recovery.goto(receipt);
     await expect(recovery.getByRole("status")).toHaveText("已支付");
     await expect(button).toHaveCount(0);

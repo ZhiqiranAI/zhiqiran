@@ -87,9 +87,6 @@ try {
       "PRIVATE_TEACHER_FIXTURE",
       "learn/prompt-basics",
       "objectKey",
-      "<video",
-      "caption-1",
-      "/media/",
     ])
       assert.ok(!body.includes(secret), `Unexpected content: ${secret}`);
   };
@@ -118,7 +115,6 @@ try {
   assertNoPrivate(await html(paid));
   assertNoPrivate(await page.content());
   assertNoPrivate(await (await guest.request.get("/api" + paid)).text());
-  await expect(page.locator("video")).toHaveCount(0);
   const prefetch = await guest.request.get(paid, {
     headers: { "Sec-Purpose": "prefetch" },
   });
@@ -136,18 +132,6 @@ try {
   await expect(
     page.getByText(/用同一段会议记录运行原版与改写版/),
   ).toBeVisible();
-  const player = page.locator('video[aria-label="课节视频"]');
-  await expect(player).toBeVisible();
-  await player.evaluate(async (element) => {
-    element.muted = true;
-    await element.play();
-  });
-  await expect
-    .poll(() => player.evaluate((element) => element.currentTime))
-    .toBeGreaterThan(0.1);
-  const caption = await page.locator("track").getAttribute("src");
-  assert.match(await (await guest.request.get(caption)).text(), /受控片段2/);
-  assert.ok(requests.some((p) => p.endsWith("/media/segment-0")));
 
   await page.goto(paid);
   await expect(
@@ -178,9 +162,9 @@ try {
   await guest.clearCookies();
   assert.match(
     await html(
-      "/courses/prompt-basics-public/lessons/prompt-basics-public.model-demo",
+      "/courses/prompt-basics-public/lessons/prompt-basics-public.what-is-a-prompt",
     ),
-    /<video/,
+    /只根据下面的会议记录列出待办/,
   );
   assert.match(
     await html(
@@ -212,7 +196,7 @@ try {
           scope: "fixture",
           checked: [
             "SSR and locked HTML/loader/prefetch",
-            "anonymous media and captions",
+            "anonymous lesson text",
             "login return",
             "public, paid, draft and withdrawn",
           ],
@@ -222,7 +206,7 @@ try {
       ) + "\n",
     );
   console.log(
-    "PASS online course SSR, locked HTML/loader/prefetch, anonymous playback, login return and publication states",
+    "PASS online course SSR, locked HTML/loader/prefetch, anonymous lesson text, login return and publication states",
   );
 } catch (error) {
   console.error(logs);

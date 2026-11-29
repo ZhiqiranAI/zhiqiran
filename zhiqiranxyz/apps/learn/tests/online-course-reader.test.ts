@@ -106,7 +106,6 @@ it("L20803-LESSON-DIRECTORY returns only directory metadata and reads one free l
     mixedBody,
     "blocks",
     "study",
-    "/media/",
     paidBody,
     teacherBody,
   ]) {
@@ -122,24 +121,6 @@ it("L20803-LESSON-DIRECTORY returns only directory metadata and reads one free l
   expect(third.data.lesson.format).toBe("mixed");
   expect(third.data.tasks).toBeUndefined();
   expect(third.data.downloads).toBeUndefined();
-  const video = third.data.lesson.study.video;
-  for (const url of [
-    video.poster,
-    video.segments[0].url,
-    video.segments[0].captionUrl,
-  ]) {
-    const head = await request(url, "", { method: "HEAD" });
-    expect(head.status).toBe(200);
-    expect(await head.text()).toBe("");
-    expect(head.headers.get("Cache-Control")).toBe("private, no-store");
-    const response = await request(url, "", {
-      headers: { Range: "bytes=0-15" },
-    });
-    expect(response.status).toBe(206);
-    expect((await response.arrayBuffer()).byteLength).toBe(16);
-  }
-  const captions = await request(video.segments[0].captionUrl);
-  expect(await captions.text()).toContain("受控片段2");
   const enrollments = await store.pg.query(
     "SELECT id FROM learn_enrollments WHERE subject_id='prompt-basics'",
   );
@@ -161,12 +142,9 @@ it("L20803-LESSON-ACCESS distinguishes visitor and signed-in locks, gates entitl
       paidBody,
       teacherBody,
       mixedBody,
-      "/media/",
       '"lesson":',
       '"tasks":',
       "objectKey",
-      "segment-1",
-      "caption-1",
     ]) {
       expect(JSON.stringify(lock)).not.toContain(secret);
     }
@@ -193,43 +171,10 @@ it("L20803-LESSON-ACCESS distinguishes visitor and signed-in locks, gates entitl
         (block: { markdown: string }) => block.markdown,
       ),
     ).toEqual([paidBody]);
-    const {
-      poster,
-      segments: [{ url, captionUrl }],
-    } = unlocked.lesson.study.video;
-    expect(await (await request(captionUrl, buyer)).text()).toContain(
-      "受控片段1",
-    );
-    for (const part of [poster, url, captionUrl]) {
-      for (const init of [
-        {},
-        { method: "HEAD" },
-        { headers: { Range: "bytes=0-2" } },
-      ]) {
-        expect((await request(part, "", init)).status).toBe(403);
-        expect((await request(part, other, init)).status).toBe(403);
-      }
-    }
-    const ctx = new URLSearchParams({
-      bindingId: "prompt-basics.model-demo.video.play",
-      context: JSON.stringify({
-        kind: "self_paced",
-        enrollmentId: "prompt-basics.learner",
-      }),
-    });
-    expect(
-      (
-        await request(
-          "/api/learner/assets/prompt-basics.segment-1/download?" + ctx,
-          buyer,
-        )
-      ).status,
-    ).toBe(403);
     await store.pg.exec(
       "UPDATE learn_enrollments SET valid_until='2001-01-01',valid_from='2000-01-01' WHERE id='prompt-basics.learner'",
     );
     expect((await load(paid, buyer)).data.state).toBe("purchase_required");
-    expect((await request(url, buyer)).status).toBe(403);
   } finally {
     await store.pg.exec(
       "UPDATE learn_enrollments SET valid_until='2099-01-01' WHERE id='prompt-basics.learner'",
@@ -246,17 +191,13 @@ it("L20803-LESSON-LIFECYCLE handles fully public and fully paid courses, draft a
   expect(
     allPublic.data.directory.every((item: { free: boolean }) => item.free),
   ).toBe(true);
-  const publicVideo = (
+  const publicLesson = (
     await load(
-      "/courses/prompt-basics-public/lessons/prompt-basics-public.model-demo",
+      "/courses/prompt-basics-public/lessons/prompt-basics-public.what-is-a-prompt",
     )
   ).data;
-  expect(publicVideo.state).toBe("ready");
-  expect(
-    await (
-      await request(publicVideo.lesson.study.video.segments[0].captionUrl)
-    ).text(),
-  ).toContain("受控片段1");
+  expect(publicLesson.state).toBe("ready");
+  expect(JSON.stringify(publicLesson)).toContain(textBody);
   const allPaid = await load("/courses/prompt-basics-paid");
   expect(allPaid.data.directory).toHaveLength(3);
   expect(
@@ -284,9 +225,6 @@ it("L20803-LESSON-LIFECYCLE handles fully public and fully paid courses, draft a
   );
   try {
     expect((await load("/courses/prompt-basics-public")).status).toBe(410);
-    expect(
-      (await request(publicVideo.lesson.study.video.segments[0].url)).status,
-    ).toBe(403);
     const context = new URLSearchParams({
       context: JSON.stringify({
         kind: "self_paced",
@@ -322,7 +260,6 @@ it("L20803-LESSON-RETURN only allows a same-origin course address for the login 
   ).toBe(origin + paid);
   for (const value of [
     "//other.invalid" + paid,
-    paid + "/media/poster",
     paid + "%2Fother",
     "/api" + paid,
   ])

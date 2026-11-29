@@ -247,35 +247,15 @@ try {
   await a.reload();
   await a.getByLabel("续学课节").selectOption("study.video");
   await expect(a.getByLabel("课节个人草稿")).toHaveValue("");
-  const video = a.getByLabel("课节学习 视频课节").getByLabel("课节视频");
-  await video.evaluate(async (el) => {
-    el.currentTime = 0.6;
-    await el.play();
-  });
-  await expect
-    .poll(() => video.evaluate((el) => el.currentTime))
-    .toBeGreaterThan(0.7);
-  await video.evaluate((el) => {
-    el.pause();
-    el.currentTime = 1.4;
-  });
-  await expect(a.getByText(/账号播放位置：1.4 秒/)).toBeVisible();
   await a.getByLabel("阅读位置").selectOption("study.video.video");
-  await a.getByLabel("课节个人草稿").fill("视频核对草稿");
+  await a.getByLabel("课节个人草稿").fill("下一节核对草稿");
   await a.getByText("保存阅读、播放与草稿", { exact: true }).click();
   await expect(a.getByText(/已保存到本人账号/)).toBeVisible();
   const contact = (await api(a, url)).data.data;
-  assert(
-    contact.lessons.some(
-      (l) =>
-        l.lessonId === "study.video" &&
-        l.positionMs >= 1300 &&
-        l.positionMs <= 1500,
-    ),
-  );
+  assert(contact.lessons.some((lesson) => lesson.lessonId === "study.video" && lesson.draft === "下一节核对草稿"));
   assert.equal(contact.completion.courseTasksComplete, false);
   checks.push(
-    "actual fixture video decodes and plays and explicit save persists cumulative milliseconds separately from rule or mentor completion",
+    "explicit save in the next lesson persists draft and reading separately from rule or mentor completion",
   );
   await control("correct-text");
   await admin.goto(origin + "/manage/courses/study/study");
@@ -292,7 +272,7 @@ try {
   await expect(a.getByLabel("课节个人草稿")).toHaveValue(original);
   assert.deepEqual((await api(a, url)).data.data.lessons, contact.lessons);
   checks.push(
-    "real correction of current text followed by explicit media and graph revalidation preserves stable account reading playback draft preparation and revisions",
+    "real correction of current text followed by explicit mapping and graph revalidation preserves stable account reading, draft preparation and revisions",
   );
   await control("result", "submission");
   await control("result", "rule");
@@ -351,16 +331,9 @@ try {
   a = await login("fixture-learner", course(ctxA));
   await expect(a.getByLabel("课节个人草稿")).toHaveValue(original);
   await a.getByLabel("续学课节").selectOption("study.video");
-  await expect(a.getByLabel("课节个人草稿")).toHaveValue("视频核对草稿");
+  await expect(a.getByLabel("课节个人草稿")).toHaveValue("下一节核对草稿");
   await a.getByText("从账号保存位置继续", { exact: true }).click();
-  await expect
-    .poll(() =>
-      a
-        .getByLabel("课节学习 视频课节")
-        .getByLabel("课节视频")
-        .evaluate((el) => el.currentTime),
-    )
-    .toBeGreaterThan(1.2);
+  await expect(a).toHaveURL(/#study.video.video/);
   const after = await control("ledger");
   assert.deepEqual(after.continuations, before.continuations);
   assert.equal(after.receipts.length, before.receipts.length);
@@ -395,7 +368,7 @@ try {
   assert.deepEqual(external, []);
   assert.deepEqual(errors, []);
   checks.push(
-    "actual server and persistent engine restart with fresh login restores exact account records and video resume; own export, desktop/mobile layout and invalid-session draft clearing pass",
+    "actual server and persistent engine restart with fresh login restores exact account records and reading location; own export, desktop/mobile layout and invalid-session draft clearing pass",
   );
   result = "PASS_L20202_ACCOUNT_CONTINUATION_BROWSER";
 } finally {

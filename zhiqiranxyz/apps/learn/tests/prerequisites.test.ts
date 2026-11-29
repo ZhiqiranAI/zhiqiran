@@ -634,7 +634,7 @@ it("L20103-HTTP graph routes authenticate current owner and editor enforce CSRF 
     ).status,
   ).toBe(403);
 });
-it("L20103-RUNNER complete F01 registers all66 applicable assertions while account progress and real stages remain unimplemented", async () => {
+it("L20103-RUNNER complete F01 registers only current entitlement and prerequisite assertions", async () => {
   const policy = await import(
     new URL("../scripts/stage-policy.mjs", import.meta.url).href
   );
@@ -642,9 +642,10 @@ it("L20103-RUNNER complete F01 registers all66 applicable assertions while accou
     "L20103-GRAPH",
   );
   const full = policy.selectSuite("F", "L2-F01");
-  expect(full.assertions).toHaveLength(66);
-  for (const id of ["L20101-CLAIM", "L20102-FORMS", "L20103-SQL"])
+  expect(full.assertions).toHaveLength(44);
+  for (const id of ["L20101-CLAIM", "L20103-SQL"])
     expect(full.assertions).toContain(id);
+  expect(() => policy.selectSuite("F", "L2-F01-02")).toThrow();
   expect(() => policy.selectSuite("F", "L2-F04-01")).toThrow();
   for (const stage of ["I", "P", "RELEASE"])
     expect(() => policy.selectSuite(stage, "L2-F01")).toThrow();

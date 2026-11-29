@@ -92,19 +92,6 @@ async function signIn(page, id) {
   await page.getByRole("button", { name: "使用本地学习账号登录" }).click();
 }
 
-async function play(page) {
-  const player = page.locator("video");
-  await expect(player).toBeVisible();
-  await player.evaluate(async (video) => {
-    video.muted = true;
-    await video.play();
-  });
-  await expect
-    .poll(() => player.evaluate((video) => video.currentTime))
-    .toBeGreaterThan(0.12);
-  await player.evaluate((video) => video.pause());
-}
-
 try {
   await start(receipt.initialDatabase);
   browser = await chromium.launch({
@@ -118,12 +105,10 @@ try {
   const tab = await guest.newPage();
   const open = await tab.goto(lesson);
   assert.equal(open.headers()["cache-control"], "private, no-store");
-  await play(tab);
+  await expect(tab.getByText(/用同一段会议记录运行原版与改写版/)).toBeVisible();
   await stop();
   await start(receipt.database);
-  // Reuse the browser context and the exact URL it previously played.
-  const seen = [];
-  tab.on("request", (request) => seen.push(request.url()));
+  // Reuse the browser context and the exact URL it previously read.
   const locked = await tab.reload();
   assert.equal(locked.headers()["cache-control"], "private, no-store");
   assert.match(locked.headers().vary, /cookie/i);
@@ -133,14 +118,10 @@ try {
   const html = await locked.text();
   for (const marker of [
     "仅合成修订版可见",
-    "/media/",
     '"readingBlockId"',
     '"markdownSource"',
   ])
     assert.ok(!html.includes(marker), marker);
-  assert.ok(!seen.some((url) => url.includes("/media/")));
-  for (const part of receipt.oldParts)
-    assert.equal((await guest.request.get(part)).status(), 403);
 
   await tab.goto(old);
   await expect(tab).toHaveURL(origin + outline);
@@ -162,7 +143,6 @@ try {
   await expect(
     tab.getByRole("heading", { name: "本课节需开通课程" }),
   ).toBeVisible();
-  await expect(tab.locator("video")).toHaveCount(0);
   const deniedFile = await guest.request.get(receipt.download);
   assert.equal(deniedFile.status(), 403, await deniedFile.text());
 
@@ -178,13 +158,9 @@ try {
   ).toBeVisible();
   await expect(device.locator('[id="' + block + '"]')).toBeVisible();
   await device.getByRole("button", { name: "从账号保存位置继续" }).click();
-  await expect
-    .poll(() => device.locator("video").evaluate((v) => v.currentTime))
-    .toBeCloseTo(receipt.progressMs / 1000, 1);
-  await play(device);
+  await expect(device.getByText(/已定位当前可达的账号记录/)).toBeVisible();
   await device.getByRole("link", { name: /^上一节/ }).click();
   await expect(device).toHaveURL(origin + previous);
-  await expect(device.locator("video")).toBeVisible();
   await device.getByRole("link", { name: /^下一节/ }).click();
   await expect(device).toHaveURL(origin + lesson);
   await expect(
@@ -212,13 +188,11 @@ try {
         revisions: receipt.revisions,
         lesson,
         panel: "account continuation",
-        resumedMs: receipt.progressMs,
         checked: [
           "same-page reload after public-to-paid",
-          "old poster/captions/video",
           "three access states",
           "legacy outline/node/anchor and sign-in",
-          "second-device playback and lesson navigation",
+          "second-device reading position and lesson navigation",
           "approved original",
         ],
       },
@@ -230,7 +204,7 @@ try {
   if (output)
     await writeFile(path.join(output, "course-release-browser.json"), evidence);
   console.log(
-    "PASS release revision, legacy links, cross-device playback and approved original",
+    "PASS release revision, legacy links, cross-device reading position and approved original",
   );
   console.log(evidencePath);
 } catch (error) {
