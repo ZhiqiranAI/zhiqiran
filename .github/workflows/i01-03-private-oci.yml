@@ -40,8 +40,13 @@ jobs:
           run_path="repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN"
           gh api "$run_path" | jq -e --arg sha "$CANDIDATE" --arg attempt "$SOURCE_ATTEMPT" '
             .head_sha == $sha and .head_branch == "main" and .event == "push"
-            and .conclusion == "success" and (.run_attempt | tostring) == $attempt
+            and .status == "completed" and (.run_attempt | tostring) == $attempt
           ' >/dev/null
+          gh api "$run_path/attempts/$SOURCE_ATTEMPT/jobs" | jq -e '
+            ([.jobs[] | select(.name=="images" and .conclusion=="success")] | length)==1
+            and ([.jobs[] | select(.name=="fixture" and .conclusion=="success")] | length)==1
+          ' >/dev/null
+          printf 'pinned build and fixture jobs verified\n'
           artifact="ecs-candidate-$CANDIDATE"
           gh api "$run_path/artifacts" | jq -e --arg name "$artifact" --arg id "$SOURCE_ARTIFACT" '
             [.artifacts[] | select(.name == $name and (.id | tostring) == $id and .expired == false)] | length == 1
