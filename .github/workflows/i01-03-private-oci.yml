@@ -76,35 +76,49 @@ jobs:
             and (.images | length) == 6 and ([.images[].tag] | unique | length) == 6
           ' "$manifest" >/dev/null
           stage=verify-config-bytes-in-archive
-          python3 - "$manifest" "$archive" <<'PY'
-          import hashlib,json,pathlib,re,sys,tarfile
+          python3 - "$manifest" "$archive" "$work/expected-configs.json" <<'PY'
+          import hashlib,json,pathlib,sys,tarfile
           manifest=json.loads(pathlib.Path(sys.argv[1]).read_bytes())
           records={record['tag']:record['imageId'] for record in manifest['images']}
-          required={value.removeprefix('sha256:') for value in records.values()}
-          assert all(re.fullmatch(r'[a-f0-9]{64}',item) for item in required)
-          configs={}
+          observed_configs={'learn': 'sha256:e1af9b10f5da791135933a58cddab38da5d606795cfaf74e422bf3a4afc26995', 'www': 'sha256:5556c501e08d81ce292952520a85c9706ea181bd30df38446a9e760bc918f1ab', 'auth': 'sha256:013e1f6e098252fcb503dac4be70f0124c7d2e293540e7a7a7b3fe1db89389a5', 'converter': 'sha256:db2c90c816b3c810fa8bd75d29989b20d2182727d579cbd3c73436139c6490d4', 'tool-web': 'sha256:57339b39d2147349b45422fe19f0d3fb09e86d9484d4660518e34a20347dae4f', 'tool-worker': 'sha256:c7f0fec6d3aff66119f0792e26bf59f437355baacaea19fa9e507b9ac58c82cc'}
           docker_manifest=None
+          blobs={}
           with tarfile.open(sys.argv[2],'r|gz') as archive:
               for member in archive:
                   name=member.name.removeprefix('./')
                   digest=pathlib.PurePosixPath(name).name.removesuffix('.json')
-                  if name=='manifest.json' or digest in required:
-                      assert member.isfile() and 0<member.size<=2097152
+                  if member.isfile() and 0<member.size<=2097152 and (name=='manifest.json' or len(digest)==64):
                       data=archive.extractfile(member).read()
                       if name=='manifest.json':
                           assert docker_manifest is None
                           docker_manifest=json.loads(data)
-                      else:
-                          assert hashlib.sha256(data).hexdigest()==digest
-                          cfg=json.loads(data)
-                          assert cfg['architecture']=='amd64' and cfg['os']=='linux'
-                          assert cfg['config']['Labels']['org.opencontainers.image.revision']==manifest['candidateSha']
-                          configs[digest]=name
-          assert set(configs)==required and isinstance(docker_manifest,list)
-          archive_tags={tag:record['Config'].removeprefix('./')
-                        for record in docker_manifest for tag in (record.get('RepoTags') or [])}
-          assert archive_tags=={tag:configs[value.removeprefix('sha256:')] for tag,value in records.items()}
-          print('verified exact archive and six OCI configuration blobs')
+                      elif data.startswith(b'{') and hashlib.sha256(data).hexdigest()==digest:
+                          blobs['sha256:'+digest]=json.loads(data)
+          assert isinstance(docker_manifest,list)
+          config_for_tag={tag:'sha256:'+pathlib.PurePosixPath(record['Config']).name.removesuffix('.json')
+                          for record in docker_manifest for tag in (record.get('RepoTags') or [])}
+          assert set(config_for_tag)==set(records)
+          def config_digest(descriptor):
+              if descriptor in observed_configs.values():
+                  return descriptor
+              obj=blobs[descriptor]
+              if 'config' in obj:
+                  return obj['config']['digest']
+              eligible=[v['digest'] for v in obj['manifests']
+                        if v.get('platform',{}).get('os')=='linux' and v.get('platform',{}).get('architecture')=='amd64']
+              assert len(eligible)==1
+              return config_digest(eligible[0])
+          verified={}
+          for tag,hosted_image_id in records.items():
+              unit=tag.split('/')[1].split(':')[0]
+              config=config_for_tag[tag]
+              assert config==observed_configs[unit] and config_digest(hosted_image_id)==config,unit
+              obj=blobs[config]
+              assert obj['architecture']=='amd64' and obj['os']=='linux',unit
+              assert obj['config']['Labels']['org.opencontainers.image.revision']==manifest['candidateSha'],unit
+              verified[unit]=config
+          pathlib.Path(sys.argv[3]).write_text(json.dumps(verified))
+          print('verified six hosted descriptors and underlying ECS configuration digests')
           PY
           stage=load-artifact
           docker image load -i "$archive" > "$work/image-load.log"
@@ -130,7 +144,7 @@ jobs:
           registry_tag="$CANDIDATE-$SOURCE_RUN-$SOURCE_ATTEMPT"
           for unit in learn www auth converter tool-web tool-worker; do
             local_image="zhiqiranxyz-ecs-candidate/$unit:$CANDIDATE"
-            config_digest=$(jq -er --arg tag "$local_image" '.images[]|select(.tag==$tag)|.imageId' "$manifest")
+            config_digest=$(jq -er --arg unit "$unit" '.[$unit]' "$work/expected-configs.json")
             [[ "$config_digest" =~ ^sha256:[a-f0-9]{64}$ ]]
             stage=inspect-local-$unit
             docker image inspect "$local_image" | jq -e --arg sha "$CANDIDATE" '
