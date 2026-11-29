@@ -75,6 +75,37 @@ jobs:
             .version == 2 and .candidateSha == $sha and .platform == "linux/amd64" and .imageArchiveSha256 == $archive
             and (.images | length) == 6 and ([.images[].tag] | unique | length) == 6
           ' "$manifest" >/dev/null
+          stage=verify-config-bytes-in-archive
+          python3 - "$manifest" "$archive" <<'PY'
+          import hashlib,json,pathlib,re,sys,tarfile
+          manifest=json.loads(pathlib.Path(sys.argv[1]).read_bytes())
+          records={record['tag']:record['imageId'] for record in manifest['images']}
+          required={value.removeprefix('sha256:') for value in records.values()}
+          assert all(re.fullmatch(r'[a-f0-9]{64}',item) for item in required)
+          configs={}
+          docker_manifest=None
+          with tarfile.open(sys.argv[2],'r|gz') as archive:
+              for member in archive:
+                  name=member.name.removeprefix('./')
+                  digest=pathlib.PurePosixPath(name).name.removesuffix('.json')
+                  if name=='manifest.json' or digest in required:
+                      assert member.isfile() and 0<member.size<=2097152
+                      data=archive.extractfile(member).read()
+                      if name=='manifest.json':
+                          assert docker_manifest is None
+                          docker_manifest=json.loads(data)
+                      else:
+                          assert hashlib.sha256(data).hexdigest()==digest
+                          cfg=json.loads(data)
+                          assert cfg['architecture']=='amd64' and cfg['os']=='linux'
+                          assert cfg['config']['Labels']['org.opencontainers.image.revision']==manifest['candidateSha']
+                          configs[digest]=name
+          assert set(configs)==required and isinstance(docker_manifest,list)
+          archive_tags={tag:record['Config'].removeprefix('./')
+                        for record in docker_manifest for tag in (record.get('RepoTags') or [])}
+          assert archive_tags=={tag:configs[value.removeprefix('sha256:')] for tag,value in records.items()}
+          print('verified exact archive and six OCI configuration blobs')
+          PY
           stage=load-artifact
           docker image load -i "$archive" > "$work/image-load.log"
           stage=authenticate-ghcr
@@ -102,8 +133,8 @@ jobs:
             config_digest=$(jq -er --arg tag "$local_image" '.images[]|select(.tag==$tag)|.imageId' "$manifest")
             [[ "$config_digest" =~ ^sha256:[a-f0-9]{64}$ ]]
             stage=inspect-local-$unit
-            docker image inspect "$local_image" | jq -e --arg sha "$CANDIDATE" --arg id "$config_digest" '
-              length == 1 and .[0].Id == $id and .[0].Os == "linux" and .[0].Architecture == "amd64"
+            docker image inspect "$local_image" | jq -e --arg sha "$CANDIDATE" '
+              length == 1 and .[0].Os == "linux" and .[0].Architecture == "amd64"
               and .[0].Config.Labels["org.opencontainers.image.revision"] == $sha
             ' >/dev/null
 
