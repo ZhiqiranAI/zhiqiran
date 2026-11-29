@@ -78,6 +78,7 @@ function mappedMedia(raw: Available) {
 export function createOnlineCourseReader(
   database: () => Promise<LearnDatabase>,
   objects: () => Promise<DeliveryObjects>,
+  developmentTrial = false,
 ) {
   async function read(
     principal: Principal | null,
@@ -91,13 +92,17 @@ export function createOnlineCourseReader(
     )
       return { state: "not_found" } as const;
     const db = await database();
-    const load = async (c: SqlConnection) =>
-      (
+    const load = async (c: SqlConnection) => {
+      if (developmentTrial && subject === "prompt-basics") {
+        await c.query("SELECT set_config('learn.i02_development_reader','on',true)");
+      }
+      return (
         await c.query<{ data: Raw }>(
           "SELECT public.learn_read_online_course($1,$2,$3) AS data",
           [subject, lesson, mediaOnly],
         )
       ).rows[0].data;
+    };
     return principal
       ? db.withIdentity(principal, "learner", load)
       : db.transaction(async (c) => {

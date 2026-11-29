@@ -14,6 +14,7 @@ import { compileMarkdownCourse } from "../scripts/markdown-course";
 import { createFileSecurityArchive } from "../scripts/security-archive.mjs";
 import { createFixtureAuthority, readConfig } from "../src/server/auth.server";
 import { createRuntime } from "../src/server/runtime.server";
+import { fixtureDeliveryObjects } from "../src/server/delivery-objects.server";
 import {
   createDatabase,
   type SqlConnection,
@@ -99,6 +100,7 @@ beforeEach(async () => {
     "053-course-payment-reconciliation.sql",
     "054-markdown-course-release.sql",
     "055-i01-private-online-trial.sql",
+    "056-i02-development-trial.sql",
   ])
     await f.pg.exec(await readFile(resolve("db/initialization", name), "utf8"));
   await f.pg.exec(
@@ -736,24 +738,24 @@ async function completeCourse(lesson: LessonWithTasks, enrollmentId: string) {
   };
 }
 
-it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can resume", async () => {
+async function publishPrivateTrial(development: boolean) {
   runtime = createRuntime(config, authority, fetch, async () =>
     db("learn_web_runtime", "real"),
   );
   const course = await compile();
-  course.lessons = course.lessons.filter((lesson) => lesson.id === third);
-  course.nodes = course.nodes.filter((node) => node.lessonId === third);
   const markdown = course.markdownSource!;
-  markdown.access = "paid";
-  markdown.publicLessons = [];
-  markdown.media = markdown.media.filter((asset) =>
-    [
-      subject + ".poster",
-      subject + ".caption-2",
-      subject + ".segment-2",
-    ].includes(asset.id),
-  );
-  markdown.study = markdown.study.filter((item) => item.lessonId === third);
+  if (development) {
+    markdown.publicLessons = [first];
+  } else {
+    course.lessons = course.lessons.filter((lesson) => lesson.id === third);
+    course.nodes = course.nodes.filter((node) => node.lessonId === third);
+    markdown.access = "paid";
+    markdown.publicLessons = [];
+    markdown.media = markdown.media.filter((asset) =>
+      ["poster", "caption-2", "segment-2"].some((name) => asset.id === subject + "." + name),
+    );
+    markdown.study = markdown.study.filter((item) => item.lessonId === third);
+  }
   const graph = markdown.prerequisites!;
   graph.tasks = graph.tasks.filter((task) => task.entryLessonId === third);
   graph.lessonGates = [];
@@ -805,6 +807,13 @@ it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can 
     },
     409,
   );
+  if (development) {
+    await json(publicationPath, editor, publish, 409);
+    await f.pg.query(
+      "INSERT INTO learn_i02_development_trials(subject_id,draft_digest,valid_until,video_until) VALUES($1,$2,$3,$3)",
+      [subject, draftDigest, expires],
+    );
+  }
   const ids = await json(publicationPath, editor, publish);
   const { candidateId, candidateDigest } = ids;
   const preview =
@@ -838,6 +847,11 @@ it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can 
     });
   await json(publicationPath, publisher, command(await getCandidate()));
 
+  return enrollmentId;
+}
+
+it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can resume", async () => {
+  const enrollmentId = await publishPrivateTrial(false);
   const lesson = "/api" + lessonPath(third);
   await json(lesson, undefined, undefined, 404);
   await json(lesson, unpaid, undefined, 404);
@@ -888,4 +902,100 @@ it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can 
   await json(lesson, learner, undefined, 404);
   await json(lesson, mentor, undefined, 404);
   await json(continuation, learner, undefined, 403);
+}, 25000);
+
+
+it("L2I0201-DEV-TRIAL opens the article and verifies the paid video and private lesson on the development reader", async () => {
+  const enrollmentId = await publishPrivateTrial(true);
+  const configure = (learnOrigin: string) => {
+    const dev = readConfig({
+      LEARN_ADAPTER_MODE: "real",
+      LEARN_ORIGIN: learnOrigin,
+      LEARN_AUTH_ORIGIN: "https://auth-dev.zhiqiran.xyz",
+      LEARN_CSRF_SECRET: "controlled-development-trial-fixture-secret",
+    });
+    runtime = createRuntime(
+      dev,
+      authority,
+      (input, init) => {
+        const url = new URL(input instanceof Request ? input.url : input);
+        return authority.transport(new URL(url.pathname, "https://fixture-auth.invalid").href, init ?? {});
+      },
+      async () => db("learn_web_runtime", "real"),
+      undefined,
+      async () => fixtureDeliveryObjects(directory),
+    );
+  };
+  const article = "/api" + lessonPath(first);
+  const video = "/api" + lessonPath(second);
+  const privateLesson = "/api" + lessonPath(third);
+  const devOrigin = "https://learn-dev.zhiqiran.xyz";
+  configure("https://learn.zhiqiran.xyz");
+  await json(article, undefined, undefined, 404);
+  await json(video, learner, undefined, 404);
+  configure(devOrigin);
+
+  const guest = await json(article);
+  expect(guest).toMatchObject({ state: "ready", lesson: { id: first } });
+  expect(guest.directory.map((lesson: { id: string }) => lesson.id)).toEqual([first, second]);
+  expect(guest.lesson.study?.video).toBeUndefined();
+  expect(guest).not.toHaveProperty("downloads");
+  expect(guest).not.toHaveProperty("continuationEnrollmentId");
+
+  for (const actor of [undefined, unpaid, mentor]) {
+    const locked = await json(video, actor);
+    expect(locked.state).toBe("purchase_required");
+    expect(locked).not.toHaveProperty("lesson");
+    expect(locked).not.toHaveProperty("continuationEnrollmentId");
+  }
+  for (const actor of [undefined, unpaid]) await json(privateLesson, actor, undefined, 404);
+  for (const actor of [learner, mentor]) expect(await json(privateLesson, actor)).toMatchObject({
+    state: "ready",
+    lesson: { id: third },
+  });
+  const entitled = await json(video, learner);
+  expect(entitled).toMatchObject({ state: "ready", lesson: { id: second } });
+  const { url, captionUrl } = entitled.lesson.study.video.segments[0];
+  const segment = await request(url, learner, undefined, { headers: { Range: "bytes=0-7" } });
+  expect(segment.status).toBe(206);
+  expect(Buffer.from(await segment.arrayBuffer())).toEqual(
+    (await readFile(join(root, subject, "media/segment-1.webm"))).subarray(0, 8),
+  );
+  const caption = await request(captionUrl, learner);
+  expect(caption.status).toBe(200);
+  expect(await caption.text()).toContain("WEBVTT");
+  for (const actor of [undefined, unpaid, mentor]) expect((await request(url, actor)).status).toBe(403);
+  await json("/api/courses/" + subject + "/checkout", learner, undefined, 404);
+  await json("/api/courses/adp-fde", learner, undefined, 404);
+
+  const context = JSON.stringify({ kind: "self_paced", enrollmentId });
+  const legacy = await db("learn_web_runtime", "real").withIdentity(
+    {
+      userId: learner,
+      sessionId: "controlled-legacy-read",
+      expiresAt: "2098-01-01T00:00:00Z",
+      displayName: "测试学员",
+    },
+    "learner",
+    async (connection) => {
+      const course = await connection.query<{ data: Course }>(
+        "SELECT public.learn_read_current_course($1,$2) AS data", [subject, context],
+      );
+      const study = await connection.query<{ data: { status: string } }>(
+        "SELECT public.learn_study_read($1,$2,$3) AS data", [subject, second, context],
+      );
+      return { course: course.rows[0].data, study: study.rows[0].data };
+    },
+  );
+  expect(legacy.course.lessons.map((lesson) => lesson.id)).toEqual([third]);
+  expect(legacy.course.markdownSource?.media.map((asset) => asset.id)).not.toContain(subject + ".segment-1");
+  expect(legacy.study.status).toBe("blocked");
+
+  await f.pg.exec("UPDATE learn_i02_development_trials SET video_until=statement_timestamp()");
+  expect(await json(video, learner)).toMatchObject({ state: "purchase_required" });
+  expect((await request(url, learner)).status).toBe(403);
+  expect(await json(privateLesson, learner)).toMatchObject({ state: "ready" });
+  await f.pg.exec("UPDATE learn_i02_development_trials SET database_name='another-database'");
+  await json(article, undefined, undefined, 404);
+  await json(video, learner, undefined, 404);
 }, 25000);

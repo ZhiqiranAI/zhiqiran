@@ -98,7 +98,11 @@ export function createRuntime(
   const continuation = createContinuation(database);
   const goals = createPersonalGoals(database);
   const study = createStudy(database, objects);
-  const onlineReader = createOnlineCourseReader(database, objects);
+  const developmentTrial =
+    config.mode === "real" &&
+    config.origin === "https://learn-dev.zhiqiran.xyz" &&
+    config.authOrigin === "https://auth-dev.zhiqiran.xyz";
+  const onlineReader = createOnlineCourseReader(database, objects, developmentTrial);
   const courseSales = createCourseSales(database);
   const testCheckout = config.mode === "fixture" && config.testCheckout === true;
   const alipayMock = testCheckout ? createAlipayMockApi(database) : undefined;
