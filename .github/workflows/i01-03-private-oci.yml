@@ -1,0 +1,126 @@
+name: I01-03 private OCI mirror
+on:
+  push:
+    branches:
+      - codex/i01-03-private-oci-806971b
+    paths:
+      - .github/workflows/i01-03-private-oci.yml
+
+permissions:
+  contents: read
+  actions: read
+  packages: write
+
+jobs:
+  mirror:
+    if: github.repository == 'ZhiqiranAI/zhiqiran'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    concurrency:
+      group: i01-03-private-oci-806971b
+      cancel-in-progress: false
+    steps:
+      - name: Verify source artifact and register private mirror
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: 806971bfd16edff268c232140d37dbd8db893a47
+          SOURCE_RUN: '46217145327'
+          SOURCE_ATTEMPT: '1'
+          SOURCE_ARTIFACT: '15292141770'
+          MANIFEST_SHA: 69c73b9b45b836dd2c3c425311f6d51734fcf8e7c055824e4c4ca65f94402d12
+          ARCHIVE_SHA: 801031ea12fdbb2b0eca8f374d09269eb4d75b4e0a4cc4aacc41183a5d9c53d1
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d "$RUNNER_TEMP/i01-mirror.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          export DOCKER_CONFIG="$work/docker"
+          mkdir -m 0700 "$DOCKER_CONFIG"
+          run_path="repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN"
+          gh api "$run_path" | jq -e --arg sha "$CANDIDATE" --arg attempt "$SOURCE_ATTEMPT" '
+            .head_sha == $sha and .head_branch == "main" and .event == "push"
+            and .conclusion == "success" and (.run_attempt | tostring) == $attempt
+          ' >/dev/null
+          artifact="ecs-candidate-$CANDIDATE"
+          gh api "$run_path/artifacts" | jq -e --arg name "$artifact" --arg id "$SOURCE_ARTIFACT" '
+            [.artifacts[] | select(.name == $name and (.id | tostring) == $id and .expired == false)] | length == 1
+          ' >/dev/null
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir "$work/artifact"
+          manifest="$work/artifact/manifest.json"
+          archive="$work/artifact/images.tar.gz"
+          printf '%s  %s\n' "$MANIFEST_SHA" "$manifest" "$ARCHIVE_SHA" "$archive" | sha256sum --check --status
+          jq -e --arg sha "$CANDIDATE" --arg archive "$ARCHIVE_SHA" '
+            .version == 2 and .candidateSha == $sha and .platform == "linux/amd64" and .imageArchiveSha256 == $archive
+            and (.images | length) == 6 and ([.images[].tag] | unique | length) == 6
+          ' "$manifest" >/dev/null
+          docker image load -i "$archive" > "$work/image-load.log"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin > "$work/docker-login.log" 2>&1
+
+          private_token() {
+            local name="$1"
+            curl --silent --show-error --fail --retry 2 --max-time 20 --user "$GITHUB_ACTOR:$GH_TOKEN" --get               --data-urlencode service=ghcr.io --data-urlencode "scope=repository:$name:pull"               https://ghcr.io/token | jq -er '(.token // .access_token) | select(length > 16)'
+          }
+          reject_anonymous() {
+            local name="$1" reference="$2" token status
+            status=$(curl --silent --show-error --max-time 15 --output "$work/anonymous.json" --write-out '%{http_code}'               --get --data-urlencode service=ghcr.io --data-urlencode "scope=repository:$name:pull" https://ghcr.io/token)
+            case "$status" in
+              401|403|404) return 0 ;;
+              200) token=$(jq -er '.token // .access_token' "$work/anonymous.json") ;;
+              *) return 1 ;;
+            esac
+            status=$(curl --silent --show-error --max-time 15 --output /dev/null --write-out '%{http_code}'               --header "Authorization: Bearer $token" "https://ghcr.io/v2/$name/manifests/$reference")
+            [[ "$status" =~ ^(401|403|404)$ ]]
+          }
+
+          registry_tag="$CANDIDATE-$SOURCE_RUN-$SOURCE_ATTEMPT"
+          for unit in learn www auth converter tool-web tool-worker; do
+            local_image="zhiqiranxyz-ecs-candidate/$unit:$CANDIDATE"
+            config_digest=$(jq -er --arg tag "$local_image" '.images[]|select(.tag==$tag)|.imageId' "$manifest")
+            [[ "$config_digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            docker image inspect "$local_image" | jq -e --arg sha "$CANDIDATE" --arg id "$config_digest" '
+              length == 1 and .[0].Id == $id and .[0].Os == "linux" and .[0].Architecture == "amd64"
+              and .[0].Config.Labels["org.opencontainers.image.revision"] == $sha
+            ' >/dev/null
+
+            # Candidate-specific names prevent replacing an existing release tag.
+            package="zhiqiran-i01-development-$unit-$SOURCE_RUN"
+            name="zhiqiranai/$package"
+            repository="ghcr.io/$name"
+            reject_anonymous "$name" "$registry_tag"
+            repo_status=$(curl --silent --show-error --max-time 15 --output "$work/package.json" --write-out '%{http_code}'               --header "Authorization: Bearer $GH_TOKEN"               --header 'Accept: application/vnd.github+json'               "https://api.github.com/orgs/ZhiqiranAI/packages/container/$package")
+            case "$repo_status" in
+              200) jq -e '.visibility=="private"' "$work/package.json" >/dev/null ;;
+              404) ;;
+              *) printf '%s package visibility lookup HTTP %s\n' "$unit" "$repo_status"; exit 1 ;;
+            esac
+
+            # Reuse a previously published tag only if its config and manifest both verify.
+            existing=
+            if [[ "$repo_status" == 200 ]]; then
+              registry_token=$(private_token "$name")
+              current_status=$(curl --silent --show-error --max-time 15 --output "$work/remote.json" --write-out '%{http_code}'                 --header "Authorization: Bearer $registry_token"                 --header 'Accept: application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json'                 "https://ghcr.io/v2/$name/manifests/$registry_tag")
+              case "$current_status" in
+                200) jq -e --arg id "$config_digest" '.config.digest==$id' "$work/remote.json" >/dev/null; existing=true ;;
+                404) ;;
+                *) exit 1 ;;
+              esac
+            fi
+            if [[ -z "$existing" ]]; then
+              docker image tag "$local_image" "$repository:$registry_tag"
+              docker image push "$repository:$registry_tag" > "$work/push-$unit.log"
+            fi
+            verified_visibility=$(gh api "orgs/ZhiqiranAI/packages/container/$package" --jq .visibility)
+            test "$verified_visibility" = private
+            registry_token=$(private_token "$name")
+            curl --silent --show-error --fail --retry 2 --max-time 30 --dump-header "$work/headers" --output "$work/remote.json"               --header "Authorization: Bearer $registry_token"               --header 'Accept: application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json'               "https://ghcr.io/v2/$name/manifests/$registry_tag"
+            digest="sha256:$(sha256sum "$work/remote.json" | awk '{print $1}')"
+            response_digest=$(awk 'tolower($1)=="docker-content-digest:" {gsub(/\r/,"",$2);print $2}' "$work/headers")
+            test "$digest" = "$response_digest"
+            jq -e --arg id "$config_digest" '.schemaVersion==2 and .config.digest==$id and (.layers|length)>0' "$work/remote.json" >/dev/null
+            curl --silent --show-error --fail --retry 2 --max-time 30 --output "$work/by-digest.json"               --header "Authorization: Bearer $registry_token"               --header 'Accept: application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.manifest.v1+json'               "https://ghcr.io/v2/$name/manifests/$digest"
+            cmp "$work/remote.json" "$work/by-digest.json"
+            reject_anonymous "$name" "$digest"
+            jq -nc --arg unit "$unit" --arg sha "$CANDIDATE" --arg repository "$repository"               --arg tag "$registry_tag" --arg digest "$digest" --arg config "$config_digest"               '{kind:"i01-private-registry-tag",unit:$unit,candidateSha:$sha,repository:$repository,
+                tag:$tag,digest:$digest,configDigest:$config,visibility:"private",anonymousDenied:true}'
+          done
