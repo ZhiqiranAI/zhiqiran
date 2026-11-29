@@ -816,6 +816,7 @@ export const suites = {
     "L1-F05-01": {
       files: [
         "tests/file-review.test.ts",
+        "tests/file-review-docx.test.ts",
         "tests/ui/file-review.test.tsx",
         "tests/foundation.test.ts",
         "tests/objects.test.ts",
@@ -833,6 +834,7 @@ export const suites = {
         "F0501-SQL",
         "F0501-PARSER",
         "F0501-DOCX",
+        "F0501-DOCX-CONVERT",
         "F0501-API",
         "F0501-PERSIST",
         "F0501-UI",

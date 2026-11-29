@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
 import { digest, validateTestReport } from "./stage-policy.mjs";
-import { isVideoAssertion, isVideoTestFile } from "./video-gate-policy.mjs";
+import { isDeferredL2Assertion, isDeferredL2TestFile } from "./l2-test-policy.mjs";
 import { engineBuild, engineBuilds, loadCore, verifyArtifact } from "../../../packages/prompt-optimizer-adapter/src/core.server.mjs";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -52,7 +52,7 @@ export function firstBatchPredecessors(sha) {
       ...(prior.toolAssertions ?? []).map((title) => ["tool", title]),
     ];
     return { row, sha: prior.sha, selectors: selectors.filter(
-      ([app, title]) => app !== "learn" || !isVideoAssertion(title),
+      ([app, title]) => app !== "learn" || !isDeferredL2Assertion(title),
     ) };
   });
 }
@@ -107,7 +107,7 @@ function collectAssertions(output, inputs, predecessors, repair) {
       /\.test\.tsx?$/.test(file) && !/(?:integration|performance)(?:\/|\.test)/.test(file),
     ).map(({ file }) => file.slice(base.length));
     const report = JSON.parse(readFileSync(path.join(output, file)));
-    validateTestReport(report, app === "learn" ? expected.filter((file) => !isVideoTestFile(file)) : expected);
+    validateTestReport(report, app === "learn" ? expected.filter((file) => !isDeferredL2TestFile(file)) : expected);
     return [app, report.testResults.flatMap((result) => result.assertionResults.map((test) => ({
       file: path.relative(path.join(root, base), result.name),
       title: test.title, name: test.fullName, status: test.status,

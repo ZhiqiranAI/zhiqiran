@@ -2607,12 +2607,16 @@
       "branches": [
         {
           "branchId": "AC16.L1-F08.02.B01",
-          "input": "F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML",
+          "input": "F0501-CONVERT actually rasterizes all PDF pages in isolation and returns only PNG",
           "expected": "通过该具名用例内的具体输入/角色/状态正反断言；原检查点：预览不返原件",
           "proofs": [
             {
               "file": "tests/file-review.test.ts",
-              "test": "F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML"
+              "test": "F0501-CONVERT actually rasterizes all PDF pages in isolation and returns only PNG"
+            },
+            {
+              "file": "tests/file-review-docx.test.ts",
+              "test": "F0501-DOCX-CONVERT actually rasterizes all DOCX pages in isolation and returns only PNG"
             }
           ]
         },
@@ -3569,12 +3573,16 @@
       "branches": [
         {
           "branchId": "RV07.L1-F05.01.B01",
-          "input": "F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML",
+          "input": "F0501-CONVERT actually rasterizes all PDF pages in isolation and returns only PNG",
           "expected": "通过该具名用例内的具体输入/角色/状态正反断言；原检查点：待批PDF/DOCX可由授权管理者审阅，网络只返回图片/清理HTML",
           "proofs": [
             {
               "file": "tests/file-review.test.ts",
-              "test": "F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML"
+              "test": "F0501-CONVERT actually rasterizes all PDF pages in isolation and returns only PNG"
+            },
+            {
+              "file": "tests/file-review-docx.test.ts",
+              "test": "F0501-DOCX-CONVERT actually rasterizes all DOCX pages in isolation and returns only PNG"
             }
           ]
         },

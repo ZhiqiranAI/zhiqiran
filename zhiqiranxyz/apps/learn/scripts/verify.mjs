@@ -25,7 +25,7 @@ import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
 import { verifyI01Development } from "./i01-development.mjs";
 import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
-import { isVideoAssertion, isVideoTestFile, l2TestReport } from "./video-gate-policy.mjs";
+import { isDeferredL2Assertion, isDeferredL2TestFile, l2TestReport } from "./l2-test-policy.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
 const stage = process.argv[2];
@@ -781,7 +781,7 @@ try {
         "test",
         "--reporter=json",
         ...(hostedFirstBatch ? ["--reporter=default"] : []),
-        ...(l2 ? ["--without-video"] : []),
+        ...(l2 ? ["--l2-gate"] : []),
         "--outputFile=" + rawReportPath,
       ]);
       function files(dir) {
@@ -803,12 +803,13 @@ try {
       if (l2) {
         const { report, excluded } = l2TestReport(testReport);
         testReport = report;
-        receipt.excludedVideoAssertions = excluded;
+        receipt.excludedVideoAssertions = excluded.video;
+        receipt.excludedDocxAssertions = excluded.docx;
         writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
       }
       receipt.testCount = validateTestReport(
         testReport,
-        [...new Set([...suite.files, ...collected])].filter((file) => !l2 || !isVideoTestFile(file)),
+        [...new Set([...suite.files, ...collected])].filter((file) => !l2 || !isDeferredL2TestFile(file)),
       );
       if (
         [
@@ -869,7 +870,7 @@ try {
           names = testReport.testResults.flatMap((f) =>
             f.assertionResults.map((a) => a.fullName),
           );
-        const applicable = required.filter((name) => !isVideoAssertion(name));
+        const applicable = required.filter((name) => !isDeferredL2Assertion(name));
         if (!applicable.length || applicable.some((name) => !names.includes(name)))
           throw Error("MISSING_SELF_ASSERTION");
       }

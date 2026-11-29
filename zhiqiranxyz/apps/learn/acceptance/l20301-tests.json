@@ -15,7 +15,7 @@
   "L20301-TYPE-DENY unsupported or unsafe filename  a.txt is rejected",
   "L20301-TYPE-DENY unsupported or unsafe filename a.txt. is rejected",
   "L20301-BYTES actual size, hash, UTF-8, NUL and JSON syntax must agree with metadata",
-  "L20301-BINARY PDF DOCX PNG JPEG signatures are checked and none are rendered or executed",
+  "L20301-BINARY PDF PNG JPEG signatures are checked and none are rendered or executed",
   "L20301-STREAM actual chunked upload bytes exceed the limit without trusting Content-Length",
   "L20301-LINKS annotated https links remain inert references and ownership/result fields cannot be injected",
   "L20301-SNAPSHOT creation freezes owned goal, task, rubric, assistance and material digests without trusting client snapshots",

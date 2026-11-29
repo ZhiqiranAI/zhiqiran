@@ -8,9 +8,7 @@ import path from "node:path";
 import { fixture, reset, person, request, cohort } from "./platform-fixture";
 import {
   convertDocument,
-  validateDocx,
   PDF,
-  DOCX,
   converterSandboxProfile,
   type PreviewOutput,
 } from "../src/server/document-converter.server";
@@ -22,32 +20,31 @@ import { createLearnerAccess } from "../src/server/access.server";
 import type { ReviewPages } from "@zhiqiranxyz/core/courses/file-review";
 let f: Awaited<ReturnType<typeof fixture>>,
   service: ReturnType<typeof createFileReviewService>;
-const outputs = new Map<string, PreviewOutput>();
+let sourcePdf: Buffer, renderedPdf: PreviewOutput;
+const pdfObjectKey = "learn/local/review/source.pdf";
+let pdfObject: { file: string; sha256: string; size: number; mime: string };
 const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
-let manifest: Record<
-  string,
-  { file: string; sha256: string; size: number; mime: string }
->;
 beforeAll(async () => {
   f = await fixture();
-  manifest = JSON.parse(
+  const manifest = JSON.parse(
     await readFile("content/fixtures/file-review/objects.json", "utf8"),
   );
+  pdfObject = manifest[pdfObjectKey];
+  sourcePdf = await readFile("content/fixtures/file-review/" + pdfObject.file);
+  renderedPdf = await convertDocument({ mime: PDF, bytes: sourcePdf });
   await mkdir(".artifacts/file-review-real", { recursive: true });
-  for (const [mime, file, prefix] of [
-    [PDF, "source.pdf", "pdf"],
-    [DOCX, "source.docx", "docx"],
-  ]) {
-    const bytes = await readFile("content/fixtures/file-review/" + file);
-    const output = await convertDocument({ mime, bytes });
-    outputs.set(sha(bytes), output);
-    for (let i = 0; i < output.pages.length; i++)
-      await writeFile(
-        `.artifacts/file-review-real/${prefix}-page-${i + 1}.png`,
-        output.pages[i].png,
-      );
+  for (const [index, page] of renderedPdf.pages.entries()) {
+    await writeFile(
+      `.artifacts/file-review-real/pdf-page-${index + 1}.png`,
+      page.png,
+    );
   }
 }, 60000);
+async function previewPdf(input: { bytes: Buffer }) {
+  if (sha(input.bytes) !== pdfObject.sha256)
+    throw new Error("Fixture source not actually rendered");
+  return renderedPdf;
+}
 afterAll(async () => {
   await f?.pg.close();
 });
@@ -56,29 +53,23 @@ beforeEach(async () => {
   await f.pg.exec(
     "INSERT INTO learn_publish_grants VALUES('manager','s1','artifact_review','2099-01-01',false)",
   );
-  for (const [objectKey, item] of Object.entries(manifest)) {
-    const id = item.file.endsWith(".pdf") ? "review-pdf" : "review-docx";
-    await f.pg.query(
-      "INSERT INTO learn_storage_objects VALUES($1,'course','s1',$2,$3,'ready')",
-      [objectKey, item.sha256, item.size],
-    );
-    await f.pg.query(
-      "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES($1,'s1',$2,$3,$4,'learner')",
-      [id, objectKey, item.sha256, item.mime],
-    );
-    await f.pg.query(
-      "INSERT INTO learn_access_bindings(id,subject_id,site_state,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce) VALUES($1,'s1','published',$1,'node','lesson','learner_delivery','offline','offline_cohort','learner','download','inherit_lesson',$2,$3)",
-      [id, "condition-" + id, "release-" + id],
-    );
-  }
+  const id = "review-pdf";
+  await f.pg.query(
+    "INSERT INTO learn_storage_objects VALUES($1,'course','s1',$2,$3,'ready')",
+    [pdfObjectKey, pdfObject.sha256, pdfObject.size],
+  );
+  await f.pg.query(
+    "INSERT INTO learn_assets(id,subject_id,object_key,current_sha256,mime,classification) VALUES($1,'s1',$2,$3,$4,'learner')",
+    [id, pdfObjectKey, pdfObject.sha256, pdfObject.mime],
+  );
+  await f.pg.query(
+    "INSERT INTO learn_access_bindings(id,subject_id,site_state,asset_id,node_id,lesson_id,access_scope,offering_id,delivery_mode,audience,purpose,release_mode,condition_digest,release_nonce) VALUES($1,'s1','published',$1,'node','lesson','learner_delivery','offline','offline_cohort','learner','download','inherit_lesson',$2,$3)",
+    [id, "condition-" + id, "release-" + id],
+  );
   service = createFileReviewService(async () => f.db, "fixture", {
     registrar: async () => f.db,
     source: fixtureReviewSource,
-    convert: async (input) => {
-      const out = outputs.get(sha(input.bytes));
-      if (!out) throw new Error("Fixture source not actually rendered");
-      return out;
-    },
+    convert: previewPdf,
   });
 });
 async function prepare(bindingId = "review-pdf") {
@@ -117,19 +108,15 @@ const download = () =>
     action: "download",
     context: cohort,
   });
-it("F0501-CONVERT actually rasterizes all PDF/DOCX pages, never original bytes or executable HTML", async () => {
-  for (const item of Object.values(manifest)) {
-    const source = await readFile("content/fixtures/file-review/" + item.file),
-      out = outputs.get(sha(source))!;
-    expect(out.pages).toHaveLength(2);
-    for (const page of out.pages) {
-      expect(page.width).toBeGreaterThan(100);
-      expect(page.height).toBeLessThanOrEqual(1400);
-      expect(page.png.equals(source)).toBe(false);
-      expect(page.png.includes(Buffer.from("ORIGINAL_"))).toBe(false);
-    }
+it("F0501-CONVERT actually rasterizes all PDF pages in isolation and returns only PNG", () => {
+  expect(renderedPdf.pages).toHaveLength(2);
+  for (const page of renderedPdf.pages) {
+    expect(page.width).toBeGreaterThan(100);
+    expect(page.height).toBeLessThanOrEqual(1400);
+    expect(page.png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(page.png.equals(sourcePdf)).toBe(false);
+    expect(page.png.includes(Buffer.from("ORIGINAL_"))).toBe(false);
   }
-  expect(() => validateDocx(Buffer.alloc(100))).toThrow();
 });
 it("F0501-APPROVE no original permission before review; all pages and explicit attestation required, approval uses exact nonce", async () => {
   await expect(download()).rejects.toMatchObject({ code: "ACCESS_DENIED" });
@@ -155,7 +142,7 @@ it("F0501-APPROVE no original permission before review; all pages and explicit a
   expect(Number.isFinite(Date.parse(approved.decidedAt!))).toBe(true);
   expect(await download()).toMatchObject({
     kind: "object",
-    digest: manifest["learn/local/review/source.pdf"].sha256,
+    digest: pdfObject.sha256,
   });
   expect(
     (
@@ -261,7 +248,7 @@ it("F0501-FAIL parsing/unsupported/encrypted/oversized files fail closed without
     convertDocument({ bytes: Buffer.from("not a pdf"), mime: PDF }),
   ).rejects.toMatchObject({ code: "DOCUMENT_CONVERSION_BLOCKED" });
   await expect(
-    convertDocument({ bytes: Buffer.alloc(5 * 1024 * 1024 + 1), mime: DOCX }),
+    convertDocument({ bytes: Buffer.alloc(5 * 1024 * 1024 + 1), mime: PDF }),
   ).rejects.toMatchObject({ code: "DOCUMENT_UNSUPPORTED" });
   const broken = createFileReviewService(async () => f.db, "fixture", {
     registrar: async () => f.db,
@@ -358,7 +345,7 @@ it("F0501-SQL Web cannot declare conversion success or access private input/page
   const scoped = createFileReviewService(async () => f.db, "fixture", {
     registrar: async () => publisher,
     source: fixtureReviewSource,
-    convert: async (input) => outputs.get(sha(input.bytes))!,
+    convert: previewPdf,
   });
   const b = (await scoped.index(person("manager"), "s1")).bindings.find(
     (b) => b.id === "review-pdf",
@@ -388,75 +375,6 @@ it("F0501-PARSER real encrypted and over-page-limit PDFs are blocked, not silent
     ).rejects.toMatchObject({ code: "DOCUMENT_CONVERSION_BLOCKED" });
   }
 });
-it("F0501-DOCX F0701-PAGEFIELD admits only static footer PAGE and rejects dynamic fields, external relationships, DDE, traversal and expansion bombs", async () => {
-  const { deflateRawSync, crc32 } = await import("node:zlib");
-  const zip = (entries: [string, string][]) => {
-    let offset = 0;
-    const local: Buffer[] = [],
-      central: Buffer[] = [];
-    for (const [name, text] of entries) {
-      const n = Buffer.from(name),
-        data = Buffer.from(text),
-        packed = deflateRawSync(data),
-        h = Buffer.alloc(30),
-        c = Buffer.alloc(46);
-      h.writeUInt32LE(0x04034b50);
-      h.writeUInt16LE(8, 8);
-      h.writeUInt32LE(crc32(data), 14);
-      h.writeUInt32LE(packed.length, 18);
-      h.writeUInt32LE(data.length, 22);
-      h.writeUInt16LE(n.length, 26);
-      c.writeUInt32LE(0x02014b50);
-      c.writeUInt16LE(8, 10);
-      c.writeUInt32LE(crc32(data), 16);
-      c.writeUInt32LE(packed.length, 20);
-      c.writeUInt32LE(data.length, 24);
-      c.writeUInt16LE(n.length, 28);
-      c.writeUInt32LE(offset, 42);
-      local.push(h, n, packed);
-      central.push(c, n);
-      offset += h.length + n.length + packed.length;
-    }
-    const cd = Buffer.concat(central),
-      e = Buffer.alloc(22);
-    e.writeUInt32LE(0x06054b50);
-    e.writeUInt16LE(entries.length, 8);
-    e.writeUInt16LE(entries.length, 10);
-    e.writeUInt32LE(cd.length, 12);
-    e.writeUInt32LE(offset, 16);
-    return Buffer.concat([...local, cd, e]);
-  };
-  const basic: [string, string][] = [
-    ["[Content_Types].xml", "<Types/>"],
-    ["word/document.xml", "<document/>"],
-    ["_rels/.rels", "<Relationships/>"],
-  ];
-  expect(() => validateDocx(zip(basic))).not.toThrow();
-  expect(() =>
-    validateDocx(
-      zip([...basic, ["word/footer1.xml", '<w:fldSimple w:instr="PAGE"/>']]),
-    ),
-  ).not.toThrow();
-  for (const entry of [
-    ["word/field.xml", '<w:fldSimple w:instr="PAGE"/>'],
-    ["word/footer1.xml", '<w:fldSimple w:instr="DATE"/>'],
-    ["word/footer1.xml", '<w:fldSimple w:instr="PAGE" w:dirty="true"/>'],
-    [
-      "word/footer1.xml",
-      '<w:fldSimple w:instr="INCLUDETEXT file:///outside"/>',
-    ],
-    ["word/footer1.xml", '<w:fldSimple w:instr="DDEAUTO"/>'],
-    ["word/footer1.xml", '<w:fldSimple w:instr="PAGE"><w:r/></w:fldSimple>'],
-    [
-      "word/_rels/document.xml.rels",
-      '<Relationship TargetMode="Ex&#116;ernal" Target="file:///outside"/>',
-    ],
-    ["word/field.xml", "<w:instrText>DDEAUTO</w:instrText>"],
-    ["../escape.xml", "<x/>"],
-    ["word/bomb.xml", "A".repeat(300000)],
-  ] as [string, string][])
-    expect(() => validateDocx(zip([...basic, entry]))).toThrow();
-});
 it("F0501-API fixed management SSR/API and PNG gateway refuse raw-original bypass, wrong surface, CSRF and stale pages", async () => {
   const { createRuntime } = await import("../src/server/runtime.server"),
     { readConfig, createFixtureAuthority } =
@@ -470,7 +388,7 @@ it("F0501-API fixed management SSR/API and PNG gateway refuse raw-original bypas
       {
         registrar: async () => f.db,
         source: fixtureReviewSource,
-        convert: async (input) => outputs.get(sha(input.bytes))!,
+        convert: previewPdf,
       },
     );
   const cookie = "zr_xyz_session=" + authority.login("manager"),
@@ -560,7 +478,7 @@ it("F0501-PERSIST approved fingerprint and rendered pages survive actual local S
     const scoped = createFileReviewService(async () => store.db, "fixture", {
       registrar: async () => store.db,
       source: fixtureReviewSource,
-      convert: async (input) => outputs.get(sha(input.bytes))!,
+      convert: previewPdf,
     });
     const b = (await scoped.index(person("manager"), "s1")).bindings.find(
       (b) => b.id === "review-pdf",

@@ -191,8 +191,10 @@ export async function convertDocument(
   );
   dir = await realpath(dir);
   try {
-    if (process.platform === "darwin")
-      for (const tool of Object.values(tools)) await stat(tool);
+    if (process.platform === "darwin") {
+      for (const tool of [tools.python, tools.info, tools.raster]) await stat(tool);
+      if (input.mime === DOCX) await stat(tools.office);
+    }
     const home = path.join(dir, "home");
     await mkdir(home);
     const source = path.join(

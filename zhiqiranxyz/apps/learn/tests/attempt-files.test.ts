@@ -70,19 +70,13 @@ it("L20301-BYTES actual size, hash, UTF-8, NUL and JSON syntax must agree with m
     }),
   ).toThrow();
 });
-it("L20301-BINARY PDF DOCX PNG JPEG signatures are checked and none are rendered or executed", async () => {
+it("L20301-BINARY PDF PNG JPEG signatures are checked and none are rendered or executed", async () => {
   const pdf = Buffer.from("%PDF-1.7\nopaque attachment\n%%EOF");
   expect(() => validateAttemptBytes(meta(pdf, "a.pdf"), pdf)).not.toThrow();
-  for (const ext of ["pdf", "docx", "png", "jpg"]) {
+  for (const ext of ["pdf", "png", "jpg"]) {
     const b = Buffer.from("not this type");
     expect(() => validateAttemptBytes(meta(b, "wrong." + ext), b)).toThrow();
   }
-  const docx = await readFile(
-    new URL("../content/fixtures/file-review/source.docx", import.meta.url),
-  );
-  expect(() =>
-    validateAttemptBytes(meta(docx, "safe.docx"), docx),
-  ).not.toThrow();
   const png = await readFile(
     new URL("../content/fixtures/study-media/poster.png", import.meta.url),
   );
@@ -91,6 +85,16 @@ it("L20301-BINARY PDF DOCX PNG JPEG signatures are checked and none are rendered
   ).not.toThrow();
   const jpg = Buffer.from([255, 216, 255, 224, 0, 0, 255, 217]);
   expect(() => validateAttemptBytes(meta(jpg, "image.jpg"), jpg)).not.toThrow();
+});
+it("L20301-DOCX-BINARY DOCX signatures are checked without rendering or executing attachments", async () => {
+  const docx = await readFile(
+    new URL("../content/fixtures/file-review/source.docx", import.meta.url),
+  );
+  expect(() =>
+    validateAttemptBytes(meta(docx, "safe.docx"), docx),
+  ).not.toThrow();
+  const invalid = Buffer.from("not a DOCX");
+  expect(() => validateAttemptBytes(meta(invalid, "wrong.docx"), invalid)).toThrow();
 });
 it("L20301-STREAM actual chunked upload bytes exceed the limit without trusting Content-Length", async () => {
   await expect(

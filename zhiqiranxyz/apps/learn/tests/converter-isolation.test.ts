@@ -130,7 +130,7 @@ it("F0503-LIMIT actual RSS, descendant process count and deadline violations kil
     ) + "\n",
   );
 }, 15000);
-it("allows LibreOffice to bind a UNIX socket only inside the conversion job", async () => {
+it("F0503-DOCX-SOCKET allows LibreOffice to bind a UNIX socket only inside the conversion job", async () => {
   const dir = await job();
   const code = `import json, socket, sys
 def bind(family, address):

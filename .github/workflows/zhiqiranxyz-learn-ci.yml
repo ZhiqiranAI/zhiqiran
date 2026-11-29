@@ -38,22 +38,19 @@ jobs:
           pnpm --filter . --filter './zhiqiranxyz/**'... install --frozen-lockfile
           pnpm --dir zhiqiran-components install --frozen-lockfile
           pnpm --dir zhiqiranxyz/apps/tool install --ignore-workspace --frozen-lockfile --ignore-scripts
-      - name: Prepare native test dependencies
+      - name: Prepare macOS PDF and browser test dependencies
         shell: bash
         run: |
           set -euo pipefail
           bundle="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies"
           brew install poppler python@3.12
-          brew install --cask libreoffice
           "$(brew --prefix python@3.12)/bin/python3.12" -m venv "$bundle/python"
-          "$bundle/python/bin/python3" -m pip install 'reportlab==4.4.9' 'python-docx==1.2.0'
-          mkdir -p "$bundle/node" "$bundle/native/poppler" "$bundle/native/libreoffice-headless/libreoffice"
+          "$bundle/python/bin/python3" -m pip install 'reportlab==4.4.9'
+          mkdir -p "$bundle/node" "$bundle/native/poppler"
           ln -s "$(brew --prefix poppler)/bin" "$bundle/native/poppler/bin"
-          # Keep the executable and its bootstrap resources inside the bundle used by the converter sandbox.
-          ditto /Applications/LibreOffice.app "$bundle/native/libreoffice-headless/libreoffice/LibreOfficeDev.app"
           npm install --prefix "$bundle/node" --no-save --ignore-scripts playwright@1.62.1
           "$bundle/node/node_modules/.bin/playwright" install chromium
-      - name: Verify native document conversion
+      - name: Verify isolated native PDF preview
         working-directory: zhiqiranxyz/apps/learn
         run: node node_modules/vitest/vitest.mjs run --config vitest.config.ts tests/file-review.test.ts -t '^F0501-CONVERT '
       - name: Run and review L2-F08

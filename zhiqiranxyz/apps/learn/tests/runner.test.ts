@@ -79,29 +79,33 @@ it("isolates F/I/P modes and rejects unknown, unimplemented or cross-stage asser
   ).toThrow("CROSS_STAGE_SUITE");
 });
 it("counts only executed L2 assertions and rejects unexpected skips", async () => {
-  const { withoutVideo, l2TestReport } = await load("video-gate-policy.mjs");
-  const pattern = new RegExp(withoutVideo);
+  const { l2TestNamePattern, l2TestReport } = await load("l2-test-policy.mjs");
+  const pattern = new RegExp(l2TestNamePattern);
   const original = "rejects filename a\n.txt";
   const legacy = "L20703-MEDIA playback";
+  const docx = "F0501-DOCX-CONVERT native DOCX";
   expect(pattern.test(original)).toBe(true);
   expect(pattern.test(legacy)).toBe(false);
+  expect(pattern.test(docx)).toBe(false);
+  expect(pattern.test("F0501-CONVERT native PDF")).toBe(true);
   const assertions = [
     { title: original, fullName: original, status: "passed" },
     { title: legacy, fullName: legacy, status: "skipped" },
+    { title: docx, fullName: docx, status: "skipped" },
   ];
   const raw = {
-    numTotalTests: 2,
+    numTotalTests: 3,
     numPassedTests: 1,
-    numPendingTests: 1,
+    numPendingTests: 2,
     testResults: [{ name: "/app/tests/course.test.ts", assertionResults: assertions }],
   };
   const { report, excluded } = l2TestReport(raw);
   expect(report.numTotalTests).toBe(1);
   expect(report.testResults[0].assertionResults).toEqual([assertions[0]]);
-  expect(excluded).toEqual([legacy]);
+  expect(excluded).toEqual({ video: [legacy], docx: [docx] });
 
   assertions[0].status = "skipped";
-  expect(() => l2TestReport({ ...raw, numPassedTests: 0, numPendingTests: 2 }))
+  expect(() => l2TestReport({ ...raw, numPassedTests: 0, numPendingTests: 3 }))
     .toThrow("L2_UNEXPECTED_TEST_STATUS");
 });
 it("refuses empty, skipped, failed and uncollected files instead of passing a stage", async () => {
