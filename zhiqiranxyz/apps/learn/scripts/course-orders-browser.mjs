@@ -247,8 +247,12 @@ try {
       await button.click();
     }
     await expect(recovery).toHaveURL(origin + lesson);
-    await expect(recovery.getByRole("heading", { name: "用同一组输入比较输出", exact: true })).toBeVisible();
-    await expect(recovery.getByRole("heading", { name: "本课节需开通课程" })).toHaveCount(0);
+    const opened = await restarted.request.get("/api" + lesson);
+    assert.equal(opened.status(), 200);
+    const { data: openedLesson } = await opened.json();
+    assert.equal(openedLesson.state, "ready");
+    assert.equal(openedLesson.lesson.id, "prompt-basics.model-demo");
+    await expect(recovery.locator("main.course-reader > article")).toBeVisible();
     await recovery.goto(receipt);
     await expect(recovery.getByRole("status")).toHaveText("已支付");
     await expect(button).toHaveCount(0);
@@ -337,7 +341,7 @@ try {
       await evidenceDb.close();
     }
     console.log(
-      "PASS mock payment, original lesson playback, repeated confirmation and course isolation",
+      "PASS mock payment, original lesson access, repeated confirmation and course isolation",
     );
   }
 
