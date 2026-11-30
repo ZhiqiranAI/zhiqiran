@@ -101,6 +101,7 @@ beforeEach(async () => {
     "054-markdown-course-release.sql",
     "055-i01-private-online-trial.sql",
     "056-i02-development-trial.sql",
+    "057-p01-private-markdown.sql",
   ])
     await f.pg.exec(await readFile(resolve("db/initialization", name), "utf8"));
   await f.pg.exec(
@@ -813,6 +814,185 @@ async function publishPrivateTrial(development: boolean) {
 
   return enrollmentId;
 }
+
+it("P01 private Markdown requires the exact roster, denies outsiders, and permits personal continuation", async () => {
+  const trial = "p01-markdown-trial";
+  const offer = trial + ".online";
+  const slugs = ["check-required-fields", "check-missing-fields"];
+  const people = Array.from(
+    { length: 20 },
+    (_, index) => "fixture-p01-" + String(index).padStart(2, "0"),
+  );
+  const courseDir = join(directory, trial);
+  await mkdir(join(courseDir, "lessons"), { recursive: true });
+  const originalCourse = await readFile(
+    join(root, subject, "course.md"),
+    "utf8",
+  );
+  await writeFile(
+    join(courseDir, "course.md"),
+    originalCourse
+      .replace("id: prompt-basics", "id: " + trial)
+      .replace("access: mixed", "access: paid")
+      .replace(/^lessons: .*$/m, "lessons: [" + slugs.join(", ") + "]")
+      .replace(/^publicLessons: .*$/m, "publicLessons: []"),
+  );
+  const text = await readFile(
+    join(root, subject, "lessons/what-is-a-prompt.md"),
+    "utf8",
+  );
+  for (const slug of slugs)
+    await writeFile(
+      join(courseDir, "lessons", slug + ".md"),
+      text.replace("id: what-is-a-prompt", "id: " + slug),
+    );
+  const course = await compileMarkdownCourse(courseDir);
+  course.editorialState = "review_ready";
+  const { draftDigest } = await json(managerPath, editor, {
+    course,
+    expectedDigest: null,
+  });
+  const expires = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  await f.pg.query(
+    "INSERT INTO learn_offerings VALUES($1,$2,'self_paced_online')",
+    [offer, trial],
+  );
+  await f.pg.query(
+    "INSERT INTO learn_accounts(user_id) SELECT unnest($1::text[])",
+    [people],
+  );
+  await f.pg.query(
+    "INSERT INTO learn_trial_test_accounts SELECT unnest($1::text[]),$2::timestamptz,false",
+    [people, expires],
+  );
+  await f.pg.query(
+    `INSERT INTO learn_enrollments(id,user_id,subject_id,offering_id,mode,valid_until)
+     SELECT u||'.study',u,$2,$3,'self_paced_online',$4::timestamptz FROM unnest($1::text[]) u`,
+    [people, trial, offer, expires],
+  );
+  await f.pg.query(
+    `INSERT INTO learn_publish_grants
+     SELECT 'fixture-reviewer',$1,cap,$2::timestamptz,false
+     FROM unnest(ARRAY['content_review','safety_review']) cap
+     UNION ALL SELECT 'fixture-publisher',$1,'publish',$2::timestamptz,false`,
+    [trial, expires],
+  );
+  await f.pg.query(
+    `INSERT INTO learn_p01_private_trial(subject_id,offering_id,draft_digest,learner_ids,valid_until)
+     VALUES($1,$2,$3,$4,$5)`,
+    [trial, offer, draftDigest, people, expires],
+  );
+  for (const id of people) cookies.set(id, login(id));
+  const publication = managerPath + "/" + trial + "/publication";
+  const privatePlan: PublishPlan = {
+    target: "trial",
+    releaseScope: "L2-private-online-trial",
+    offeringIds: [offer],
+    trialUsers: people.map((userId) => ({ userId, surface: "learner" })),
+    trialUntil: expires,
+    artifacts: [],
+  };
+  const prepareTrial = {
+    action: "prepare",
+    expectedDraftDigest: draftDigest,
+    expectedCurrentDigest: "unpublished",
+    plan: privatePlan,
+  };
+  await json(
+    publication,
+    editor,
+    {
+      ...prepareTrial,
+      plan: { ...privatePlan, trialUsers: privatePlan.trialUsers.slice(1) },
+    },
+    409,
+  );
+  await json(
+    publication,
+    editor,
+    {
+      ...prepareTrial,
+      plan: {
+        ...privatePlan,
+        target: "formal",
+        releaseScope: "L2-self-paced-online",
+        trialUsers: [],
+      },
+    },
+    409,
+  );
+  const { candidateId, candidateDigest } = await json(
+    publication,
+    editor,
+    prepareTrial,
+  );
+  const preview =
+    publication +
+    "?" +
+    new URLSearchParams({ candidateId, candidateDigest, view: "management" });
+  await json(preview, reviewer);
+  for (const kind of ["content", "safety"]) {
+    await json(publication, reviewer, {
+      action: "review",
+      candidateId,
+      candidateDigest,
+      kind,
+      approved: true,
+      evidence: "两节私有 Markdown",
+    });
+  }
+  const current = (await json(publication, publisher)).candidates.find(
+    (item: PublishCandidate) => item.id === candidateId,
+  );
+  await json(publication, publisher, command(current));
+  const catalog = "/api/courses/" + trial;
+  const lesson = trial + "." + slugs[0];
+  await json(catalog, undefined, undefined, 404);
+  await json(catalog + "/lessons/" + lesson, unpaid, undefined, 404);
+  const enrolled = people[0] + ".study";
+  const page = await json(catalog + "/lessons/" + lesson, people[0]);
+  expect(page).toMatchObject({
+    state: "ready",
+    continuationEnrollmentId: enrolled,
+  });
+  expect(page.directory.map(({ id }: { id: string }) => id)).toEqual(
+    slugs.map((slug) => trial + "." + slug),
+  );
+  expect(
+    (await json(catalog + "/lessons/" + trial + "." + slugs[1], people[19]))
+      .state,
+  ).toBe("ready");
+  const progress =
+    "/api/learner/courses/" + trial + "/continuation?enrollmentId=" + enrolled;
+  await json(progress, people[19], undefined, 403);
+  await json(progress, people[0], {
+    action: "save",
+    requestId: randomUUID(),
+    lessonId: lesson,
+    readingBlockId: lesson + ".body",
+    positionMs: null,
+    preparation: "drafting",
+    draft: "仅本人可见的续学记录",
+    expectedRevision: 0,
+    expectedSessionRevision: 0,
+    fingerprint: page.lesson.study.fingerprint,
+  });
+  expect((await json(progress, people[0])).lessons[0].draft).toBe(
+    "仅本人可见的续学记录",
+  );
+  await f.pg.query(
+    "UPDATE learn_trial_test_accounts SET revoked=true WHERE user_id=$1",
+    [people[0]],
+  );
+  await json(catalog + "/lessons/" + lesson, people[0], undefined, 404);
+  await json(progress, people[0], undefined, 403);
+  await f.pg.exec(`
+    UPDATE learn_p01_private_trial
+    SET valid_from=statement_timestamp()-interval '2 hours',
+        valid_until=statement_timestamp()-interval '1 hour';
+  `);
+  await json(catalog, people[19], undefined, 404);
+});
 
 it("I0103-PRIVATE-TRIAL admits only the named accounts and only the learner can resume", async () => {
   const enrollmentId = await publishPrivateTrial(false);
