@@ -1052,7 +1052,7 @@ export const suites = {
   ]),
   P: Object.fromEntries(["L2-P01", "L2-P02"].map(task =>
     [task, stageEvidenceSuite("performance", groups[task])])),
-  RELEASE: {},
+  RELEASE: { "L2-RELEASE": stageEvidenceSuite("release", groups["L2-RELEASE"]) },
 };
 // Package receipt includes every registered F03 assertion, not just 03's checks.
 suites.F["L1-F03"] = {
@@ -1190,7 +1190,10 @@ export function requiredReceipts(stage, task) {
     list.push(`${phase}-G-I`);
     if (task.endsWith("P02")) list.push(`${phase}-P01`);
   }
-  if (stage === "RELEASE") list.push(`${phase}-G-P`);
+  if (stage === "RELEASE") {
+    if (task === "L2-RELEASE") list.push("L2-G-F", "L2-G-I");
+    list.push(`${phase}-G-P`);
+  }
   if (phase === "L3" && stage !== "F") list.push("L2-RELEASE");
   return list;
 }
@@ -1229,6 +1232,17 @@ export function validateAdmission(stage, task, receipt, context) {
       // F freezes code; it cannot certify an image or real cloud environment
       // which is prepared for the first time only after this gate.
       if (gate.sha !== context.sha)
+        throw new Error("STALE_ADMISSION_RECEIPT:" + id);
+    } else if (task === "L2-RELEASE") {
+      // Production has its own approved target binding. I and P must agree
+      // on the rehearsal binding and the identical promoted artifact set.
+      const integration = receipt.receipts["L2-G-I"];
+      if (gate.sha !== context.sha || gate.imageDigest !== receipt.imageDigest ||
+          !/^[a-f0-9]{64}$/.test(gate.environmentDigest ?? "") ||
+          !/^[a-f0-9]{64}$/.test(gate.configDigest ?? "") ||
+          gate.environmentDigest === receipt.environmentDigest ||
+          gate.environmentDigest !== integration.environmentDigest ||
+          gate.configDigest !== integration.configDigest)
         throw new Error("STALE_ADMISSION_RECEIPT:" + id);
     } else if (
       gate.sha !== context.sha ||
@@ -1298,6 +1312,10 @@ suites.F["L2-F03"] = {
   releaseScope:
     "L2-full-immutable-attempts-reviews-transitions-offline-evidence-controlled",
 };
+export function isRealStageTestFile(file) {
+  return /(?:integration|performance)(?:\/|\.test)|(?:^|\/)tests\/release\//.test(file);
+}
+
 export function selectSuite(stage, task, registry = suites) {
   if (!["F", "I", "P", "RELEASE"].includes(stage))
     throw new Error("UNKNOWN_STAGE");
@@ -1317,12 +1335,14 @@ export function selectSuite(stage, task, registry = suites) {
       ? "tests/integration/"
       : stage === "P"
         ? "tests/performance/"
-        : null;
+        : stage === "RELEASE"
+          ? "tests/release/"
+          : null;
   if (
     suite.files.some((file) =>
       prefix
         ? !file.startsWith(prefix)
-        : /tests\/(integration|performance)\//.test(file),
+        : isRealStageTestFile(file),
     )
   )
     throw new Error("CROSS_STAGE_SUITE");

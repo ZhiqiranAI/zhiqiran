@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import courseCoverage from "../acceptance/first-batch-courses.json" with { type: "json" };
-import { digest, validateTestReport } from "./stage-policy.mjs";
+import { digest, isRealStageTestFile, validateTestReport } from "./stage-policy.mjs";
 import { isDeferredL2Assertion, isDeferredL2TestFile } from "./l2-test-policy.mjs";
 import { engineBuild, engineBuilds, loadCore, verifyArtifact } from "../../../packages/prompt-optimizer-adapter/src/core.server.mjs";
 
@@ -104,7 +104,7 @@ function collectAssertions(output, inputs, predecessors, repair) {
     const base = "zhiqiranxyz/" + (app === "shared" ? "" : "apps/" + app + "/");
     const expected = inputs.filter(({ file }) =>
       file.startsWith(base + (app === "shared" ? "packages/" : "")) &&
-      /\.test\.tsx?$/.test(file) && !/(?:integration|performance)(?:\/|\.test)/.test(file),
+      /\.test\.tsx?$/.test(file) && !isRealStageTestFile(file),
     ).map(({ file }) => file.slice(base.length));
     const report = JSON.parse(readFileSync(path.join(output, file)));
     validateTestReport(report, app === "learn" ? expected.filter((file) => !isDeferredL2TestFile(file)) : expected);

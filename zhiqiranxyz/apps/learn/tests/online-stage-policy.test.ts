@@ -5,6 +5,7 @@ import path from "node:path";
 import { afterEach, expect, it } from "vitest";
 import prompts from "../../tool/quality/prompt-workshop-v1.json";
 import qa from "../../tool/acceptance/document-qa-cases.v1.json";
+import registry from "../deploy/units.json";
 
 const load = (file: string) =>
   import(
@@ -31,7 +32,7 @@ async function example(task: string, observations: Record<string, unknown>) {
     "online-stage-evidence.mjs",
   );
   const { selectSuite } = await load("stage-policy.mjs");
-  const stage = task[3];
+  const stage = task.endsWith("-RELEASE") ? "RELEASE" : task[3];
   const base = { ...binding, task, stage };
   const groups = selectSuite(stage, task).assertions.map((id: string) =>
     id.slice(10).toLowerCase(),
@@ -43,15 +44,33 @@ async function example(task: string, observations: Record<string, unknown>) {
     writeFileSync(path.join(dir, file), bytes);
     return { file, sha256: createHash("sha256").update(bytes).digest("hex") };
   }
+  const source = seal("redacted.json", { requestId: "local-parser-example" });
+  const runbook = seal("runbook.json", { steps: "reviewed release path" });
+  const production = stage === "RELEASE";
   const plan = {
     ...base,
     result: "APPROVED",
-    isolation: "non-production",
+    isolation: production ? "production" : "non-production",
     approvedBy: "test",
     targetId: "parser-example",
     groups,
     startsAt: iso(0),
     endsAt: iso(3600),
+    runbook,
+    course: {
+      profile: "prompt-basics-markdown-pdf",
+      learner: "student",
+      unpaid: "other",
+      mentor: "teacher",
+      pdf: { sha256: "1".repeat(64), bytes: 123 },
+    },
+    changeId: "change",
+    sqlPlanDigest: "2".repeat(64),
+    contentDigest: "3".repeat(64),
+    artifactDigest: "4".repeat(64),
+    runningDigests: Object.fromEntries(Object.keys(registry.units).map(
+      (unit) => [unit, unit === "learn-web" ? binding.imageDigest : "sha256:" + "4".repeat(64)],
+    )),
   };
   const report = {
     ...base,
@@ -59,6 +78,7 @@ async function example(task: string, observations: Record<string, unknown>) {
     targetId: plan.targetId,
     startedAt: iso(0),
     endedAt: iso(2400),
+    source,
   };
   const stageEvidence = Object.fromEntries(
     Object.entries(observations).map(([group, data]) => [
@@ -70,6 +90,7 @@ async function example(task: string, observations: Record<string, unknown>) {
     ...base,
     stageAuthorization: seal("authorization.json", plan),
     stageEvidence,
+    receipts: {},
   };
   return {
     plan,
@@ -77,23 +98,40 @@ async function example(task: string, observations: Record<string, unknown>) {
     receipt,
     report,
     seal,
+    setGroup: (group: string, observations: unknown) => {
+      stageEvidence[group] = seal(group + ".json", { ...report, group, observations });
+    },
     preflight: () => authorization(receipt, dir),
     check: (group: string) => verifyGroup(receipt, dir, group),
   };
 }
 
 function course() {
+  const intro = "prompt-basics.what-is-a-prompt";
+  const restricted = "prompt-basics.rewrite-a-prompt";
+  const lesson = (id: string) => ({ id, format: "text", blocks: [{ markdown: "Synthetic text" }] });
+  const hidden = {
+    lessonId: restricted, status: 404, data: { state: "not_found" },
+  };
   return {
     subject: "prompt-basics",
-    guest: { state: "ready", lesson: { id: "prompt-basics.what-is-a-prompt" } },
-    third: { state: "ready", lesson: { id: "prompt-basics.rewrite-a-prompt" } },
-    lockedLessonId: "prompt-basics.model-demo",
-    unpaid: { state: "purchase_required" },
+    guest: {
+      account: null, requestId: "public", lessonId: intro, status: 200,
+      data: { state: "ready", authenticated: false, lesson: lesson(intro) },
+    },
+    privateGuest: { ...hidden, requestId: "guest-denied", account: null },
+    unpaid: { ...hidden, requestId: "unpaid-denied", account: "other" },
     entitled: {
-      state: "ready",
-      lesson: {
-        id: "prompt-basics.model-demo",
+      account: "student", requestId: "entitled", lessonId: restricted, status: 200,
+      data: {
+        state: "ready", authenticated: true, entitled: true, lesson: lesson(restricted),
+        continuationEnrollmentId: "enrollment",
+        downloads: { items: [{ assetId: "prompt-basics.original", bindingId: "binding" }] },
       },
+    },
+    continuation: {
+      lessonId: restricted, enrollmentId: "enrollment", independentSecondSession: true,
+      beforeRevision: 0, afterRevision: 1,
     },
     submission: { attemptId: "first", owner: "student" },
     feedback: {
@@ -118,26 +156,55 @@ function course() {
       get: 200,
       head: 200,
       range: 206,
+      anonymous: 401,
+      unpaid: 403,
       replaced: 403,
       revoked: 403,
     },
+    original: {
+      assetId: "prompt-basics.original", bindingId: "binding", mime: "application/pdf",
+      sha256: "1".repeat(64), bytes: 123, headBytes: 123, rangeMatchesGet: true,
+    },
   };
+}
+function smoke(source: { file: string; sha256: string }) {
+  return Object.fromEntries([
+    ["https-sso-logout", {}], ["course-roles", {}], ["private-original", {}],
+    ["personal-export", {}], ["workers-converter", {}], ["prompt-workshop", { runId: "p" }],
+    ["document-qa", { runId: "q" }], ["retired-paths", {}], ["adp-closed", {}],
+    ["payments-closed", { alipay: "closed", wechat: "closed", simulatedApi: "disabled" }],
+  ].map(([id, extra]) => [id, { result: "PASS", source, ...(extra as object) }]));
+}
+function releaseSteps(
+  plan: Awaited<ReturnType<typeof example>>["plan"],
+  source: { file: string; sha256: string },
+) {
+  return [
+    { id: "backup-drain", backupId: "backup", oldWorkerLeases: 0 },
+    { id: "forward-sql", sqlPlanDigest: plan.sqlPlanDigest, schemaDigest: "a".repeat(64) },
+    { id: "restricted-start", imageDigest: binding.imageDigest, artifactDigest: plan.artifactDigest,
+      runningDigests: plan.runningDigests },
+    { id: "smoke", checks: smoke(source) },
+    { id: "open-workshop" }, { id: "open-document-qa" },
+    { id: "content-and-handoff", contentDigest: plan.contentDigest, releaseDigest: "8".repeat(64),
+      onCall: "sre", rollbackOwner: "release", monitoringRef: "dashboard" },
+  ].map((step, i) => ({ ...step, at: iso(i + 1), result: "PASS", operator: "operator", source }));
 }
 const rehearsal = {
   migrationId: "migration",
   rollbackId: "rollback",
-  migratedAt: iso(1),
-  rolledBackAt: iso(2),
+  migratedAt: iso(2),
+  rolledBackAt: iso(8),
   freeLessonState: "ready",
-  paidLessonState: "purchase_required",
+  privateLessonStatus: 404,
   checkoutEnabled: false,
   oldWorkerLeases: 0,
   statuses: { adp: 403, retiredPath: 404, revokedOriginal: 403 },
   completedToolRuns: { prompt: "p", qa: "q" },
 };
 
-it("binds three I02 subgroups and both P packages to real suites and the required predecessors", async () => {
-  const { selectSuite, requiredReceipts } = await load("stage-policy.mjs");
+it("binds I02, P and RELEASE to real suites, outside the controlled F report", async () => {
+  const { selectSuite, requiredReceipts, isRealStageTestFile } = await load("stage-policy.mjs");
   const parts = ["01", "02", "03"].flatMap(
     (n) => selectSuite("I", "L2-I02-" + n).assertions,
   );
@@ -147,10 +214,19 @@ it("binds three I02 subgroups and both P packages to real suites and the require
     expect(selectSuite("P", task).assertions).toHaveLength(2);
   expect(requiredReceipts("P", "L2-P02")).toEqual(["L2-G-I", "L2-P01"]);
   expect(selectSuite("I", "L2-I01").assertions).toHaveLength(7);
+  const release = selectSuite("RELEASE", "L2-RELEASE");
+  expect(release.assertions).toEqual(["L2-TARGET-RELEASE"]);
+  expect(release.files.every(isRealStageTestFile)).toBe(true);
+  expect(isRealStageTestFile("tests/course-release.test.ts")).toBe(false);
+  expect(requiredReceipts("RELEASE", "L2-RELEASE")).toEqual(["L2-G-F", "L2-G-I", "L2-G-P"]);
 });
 
 it("rejects stale, absent, replaced, out-of-window or fixture evidence", async () => {
   const x = await example("L2-P02", { course: course(), rehearsal });
+  x.setGroup("rehearsal", {
+    ...rehearsal, runbookDigest: x.plan.runbook.sha256, smokeAfterRollback: smoke(x.report.source),
+    steps: releaseSteps(x.plan, x.report.source),
+  });
   x.check("course");
   x.check("rehearsal");
   for (const override of [
@@ -177,6 +253,65 @@ it("rejects stale, absent, replaced, out-of-window or fixture evidence", async (
     result: "DRAFT",
   });
   expect(x.preflight).toThrow();
+});
+
+it("uses the same private Markdown lesson for the unpaid and entitled accounts and proves PDF revocation", async () => {
+  const x = await example("L2-I02-01", { course: course() });
+  x.check("course");
+  for (const corrupt of [
+    (data: ReturnType<typeof course>) => { data.unpaid.lessonId = "prompt-basics.model-demo"; },
+    (data: ReturnType<typeof course>) => { data.unpaid.account = data.entitled.account; },
+    (data: ReturnType<typeof course>) => { data.entitled.data.lesson.format = "video"; },
+    (data: ReturnType<typeof course>) => { data.continuation.independentSecondSession = false; },
+    (data: ReturnType<typeof course>) => { data.originalStatuses.revoked = 200; },
+    (data: ReturnType<typeof course>) => { data.original.sha256 = "0".repeat(64); },
+  ]) {
+    const invalid = course();
+    corrupt(invalid);
+    x.setGroup("course", invalid);
+    expect(() => x.check("course")).toThrow();
+  }
+});
+
+it("requires an approved production target, the rehearsed runbook, and smoke before promotion", async () => {
+  const { readRealAdmission } = await load("real-admission.mjs");
+  const x = await example("L2-RELEASE", { release: {} });
+  const gates = Object.fromEntries(["L2-G-F", "L2-G-I", "L2-G-P"].map((id) => {
+    const gate = {
+      ...binding, id, result: "PASS", sha: binding.candidateSha,
+      environmentDigest: "5".repeat(64), configDigest: "6".repeat(64),
+      runbookDigest: x.plan.runbook.sha256,
+      artifactDigest: x.plan.artifactDigest,
+      runningDigests: x.plan.runningDigests,
+    };
+    const ref = x.seal(id + ".json", gate);
+    return [id, { ...gate, evidence: ref.file, evidenceDigest: ref.sha256 }];
+  }));
+  Object.assign(x.receipt.receipts, gates);
+  const admit = () => readRealAdmission(
+    "RELEASE", "L2-RELEASE",
+    path.join(x.dir, x.seal("admission.json", { ...x.receipt, version: 1 }).file),
+    false, { sha: binding.candidateSha, dirty: false },
+  );
+  expect(admit().receipt.task).toBe("L2-RELEASE");
+  const steps = releaseSteps(x.plan, x.report.source);
+  const release = { changeId: x.plan.changeId, runbookDigest: x.plan.runbook.sha256, steps };
+  x.setGroup("release", release);
+  x.check("release");
+  x.setGroup("release", { ...release, steps: [...steps.slice(0, 3), steps[4], steps[3], ...steps.slice(5)] });
+  expect(() => x.check("release")).toThrow();
+  x.setGroup("release", { ...release, steps: steps.map((step) =>
+    step.id === "smoke" ? { ...step, checks: { ...step.checks, "adp-closed": { result: "NOT_RUN" } } } : step,
+  ) });
+  expect(() => x.check("release")).toThrow();
+  x.receipt.stageAuthorization = x.seal("authorization.json", {
+    ...x.plan, runbook: x.seal("other-runbook.json", { steps: "unrehearsed" }),
+  });
+  expect(x.preflight).toThrow(/unrehearsed/);
+  x.receipt.stageAuthorization = x.seal("authorization.json", { ...x.plan, isolation: "non-production" });
+  expect(x.preflight).toThrow();
+  delete (x.receipt.receipts as Record<string, unknown>)["L2-G-I"];
+  expect(admit).toThrow("MISSING_ADMISSION_RECEIPT:L2-G-I");
 });
 
 it("validates frozen quality cases, citations, unique runs and actual billing recovery records", async () => {

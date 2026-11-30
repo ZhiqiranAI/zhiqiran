@@ -14,6 +14,7 @@ export default defineConfig({
           exclude: [
             "**/integration/**",
             "**/performance/**",
+            "**/tests/release/**",
             "**/*.integration.test.*",
             "**/*.performance.test.*",
           ],
@@ -28,6 +29,7 @@ export default defineConfig({
           exclude: [
             "**/integration/**",
             "**/performance/**",
+            "**/tests/release/**",
             "**/*.integration.test.*",
             "**/*.performance.test.*",
           ],

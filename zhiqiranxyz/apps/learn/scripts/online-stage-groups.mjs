@@ -5,4 +5,5 @@ export const groups = {
   "L2-I02": ["course", "quality", "recovery"],
   "L2-P01": ["load", "restore"],
   "L2-P02": ["course", "rehearsal"],
+  "L2-RELEASE": ["release"],
 };

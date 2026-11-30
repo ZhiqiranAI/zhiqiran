@@ -11,6 +11,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import {
   selectSuite,
+  isRealStageTestFile,
   requireMode,
   validateTestReport,
   digest,
@@ -532,7 +533,7 @@ try {
     releaseScope:
       stage === "F"
         ? (suite.releaseScope ?? "L1-learn-foundation")
-        : JSON.parse(readFileSync(options["--admission"], "utf8")).releaseScope,
+        : realAdmission.receipt.releaseScope,
   };
   function sourceFiles(dir) {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -797,7 +798,7 @@ try {
         .filter(
           (f) =>
             /\.test\.tsx?$/.test(f) &&
-            !/(?:integration|performance)(?:\/|\.test)/.test(f),
+            !isRealStageTestFile(f),
         );
       let testReport = JSON.parse(readFileSync(rawReportPath, "utf8"));
       if (l2) {
@@ -1322,6 +1323,10 @@ try {
       if (groups[task]) {
         const { environmentDigest, configDigest, imageDigest, stageAuthorization, stageEvidence } = realAdmission.receipt;
         Object.assign(receipt, { environmentDigest, configDigest, imageDigest, admissionDigest, stageAuthorization, stageEvidence });
+        if (task === "L2-P02" || task === "L2-RELEASE") {
+          const { runbook, artifactDigest, runningDigests } = authorization(realAdmission.receipt, realAdmission.root);
+          Object.assign(receipt, { runbookDigest: runbook.sha256, artifactDigest, runningDigests });
+        }
       }
       receipt.result = "PASS_" + stage;
     }

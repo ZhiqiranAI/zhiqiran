@@ -6,6 +6,12 @@ import qa from "../../tool/acceptance/document-qa-cases.v1.json" with { type: "j
 import { verifyQaCase } from "../../tool/acceptance/document-qa-quality.mjs";
 
 import { groups } from "./online-stage-groups.mjs";
+import {
+  verifyRelease, verifyReleaseFleet, verifyReleaseSmoke, verifyReleaseSteps,
+} from "./release-evidence.mjs";
+
+const privateLesson = "prompt-basics.rewrite-a-prompt";
+const publicLesson = "prompt-basics.what-is-a-prompt";
 
 function present(value) {
   assert(
@@ -32,14 +38,17 @@ function exact(actual, expected) {
     "missing, duplicate or unexpected observations",
   );
 }
-function read(root, reference) {
+function sealedBytes(root, reference) {
   const bytes = readLocalEvidence(root, reference?.file);
   assert.equal(
     sha256(bytes),
     reference.sha256,
     "target evidence digest mismatch",
   );
-  return JSON.parse(bytes);
+  return bytes;
+}
+function read(root, reference) {
+  return JSON.parse(sealedBytes(root, reference));
 }
 function bound(data, receipt) {
   for (const key of [
@@ -60,10 +69,38 @@ export function authorization(receipt, root, preflightTime) {
   assert.match(receipt.configDigest, /^[a-f0-9]{64}$/);
   assert.match(receipt.environmentDigest, /^[a-f0-9]{64}$/);
   assert.equal(plan.result, "APPROVED");
-  assert.equal(plan.isolation, "non-production");
+  const production = receipt.task === "L2-RELEASE";
+  assert.equal(plan.isolation, production ? "production" : "non-production");
   present(plan.approvedBy);
   present(plan.targetId);
   exact(plan.groups, groups[receipt.task]);
+  if (plan.groups.includes("course")) {
+    const { course } = plan;
+    assert.equal(course.profile, "prompt-basics-markdown-pdf");
+    for (const role of ["unpaid", "learner", "mentor"]) present(course[role]);
+    assert.equal(new Set([course.unpaid, course.learner, course.mentor]).size, 3);
+    assert.match(course.pdf.sha256, /^[a-f0-9]{64}$/);
+    assert(Number.isSafeInteger(course.pdf.bytes) && course.pdf.bytes > 0);
+  }
+  if (plan.groups.includes("rehearsal") || production) {
+    assert(sealedBytes(root, plan.runbook).length > 0, "missing release runbook");
+    assert.match(plan.sqlPlanDigest, /^[a-f0-9]{64}$/);
+    assert.match(plan.contentDigest, /^[a-f0-9]{64}$/);
+    assert.match(plan.artifactDigest, /^[a-f0-9]{64}$/);
+    verifyReleaseFleet(plan.runningDigests);
+    assert.equal(plan.runningDigests["learn-web"], receipt.imageDigest);
+  }
+  if (production) {
+    present(plan.changeId);
+    const gate = receipt.receipts["L2-G-P"];
+    const rehearsal = read(root, { file: gate.evidence, sha256: gate.evidenceDigest });
+    assert.equal(rehearsal.runbookDigest, plan.runbook.sha256, "unrehearsed release runbook");
+    assert.deepEqual(rehearsal.runningDigests, plan.runningDigests, "unrehearsed running digests");
+    assert.equal(rehearsal.artifactDigest, plan.artifactDigest);
+    const integration = receipt.receipts["L2-G-I"];
+    const reviewed = read(root, { file: integration.evidence, sha256: integration.evidenceDigest });
+    assert.equal(reviewed.artifactDigest, plan.artifactDigest);
+  }
   assert(time(plan.startsAt) < time(plan.endsAt), "invalid execution window");
   if (preflightTime !== undefined)
     assert(
@@ -73,19 +110,39 @@ export function authorization(receipt, root, preflightTime) {
   return plan;
 }
 
-function course(data) {
+function course(data, _report, plan) {
   assert.equal(data.subject, "prompt-basics");
-  const { guest, unpaid, entitled, submission, feedback, retest, exported } =
+  const { guest, privateGuest, unpaid, entitled, submission, feedback, retest, exported } =
     data;
-  assert.equal(guest.state, "ready");
-  assert.equal(guest.lesson.id, "prompt-basics.what-is-a-prompt");
-  assert.equal(data.lockedLessonId, "prompt-basics.model-demo");
-  assert.equal(unpaid.state, "purchase_required");
-  assert(!("lesson" in unpaid) && !("continuationEnrollmentId" in unpaid));
-  assert.equal(entitled.state, "ready");
-  assert.equal(entitled.lesson.id, "prompt-basics.model-demo");
-  assert.equal(data.third.state, "ready");
-  assert.equal(data.third.lesson.id, "prompt-basics.rewrite-a-prompt");
+  function readLesson(response, lessonId, account) {
+    present(response.requestId);
+    assert.equal(response.lessonId, lessonId);
+    assert.equal(response.account, account);
+    assert.equal(response.status, 200);
+    assert.equal(response.data.state, "ready");
+    assert.equal(response.data.authenticated, account !== null);
+    assert.equal(response.data.lesson.id, lessonId);
+    assert.equal(response.data.lesson.format, "text");
+    assert(!response.data.lesson.study?.video, "video is outside course scope");
+    assert(response.data.lesson.blocks.some(({ markdown }) => markdown?.trim()), "missing Markdown");
+  }
+  readLesson(guest, publicLesson, null);
+  assert(!("downloads" in guest.data) && !("continuationEnrollmentId" in guest.data));
+  readLesson(entitled, privateLesson, plan.course.learner);
+  assert.equal(entitled.data.entitled, true);
+  present(entitled.data.continuationEnrollmentId);
+  const { continuation } = data;
+  assert.equal(continuation.lessonId, privateLesson);
+  assert.equal(continuation.enrollmentId, entitled.data.continuationEnrollmentId);
+  assert.equal(continuation.independentSecondSession, true);
+  assert(number(continuation.afterRevision) > number(continuation.beforeRevision));
+  for (const [response, account] of [[privateGuest, null], [unpaid, plan.course.unpaid]]) {
+    present(response.requestId);
+    assert.equal(response.lessonId, privateLesson);
+    assert.equal(response.account, account);
+    assert.equal(response.status, 404);
+    assert.deepEqual(response.data, { state: "not_found" });
+  }
   for (const id of [
     submission.attemptId,
     submission.owner,
@@ -93,7 +150,8 @@ function course(data) {
     retest.attemptId,
   ])
     present(id);
-  assert.notEqual(feedback.mentor, submission.owner);
+  assert.equal(submission.owner, plan.course.learner);
+  assert.equal(feedback.mentor, plan.course.mentor);
   assert.equal(feedback.attemptId, submission.attemptId);
   assert.equal(feedback.currentResult, "mentor_confirmed");
   assert.equal(retest.sourceAttemptId, submission.attemptId);
@@ -109,9 +167,22 @@ function course(data) {
     get: 200,
     head: 200,
     range: 206,
+    anonymous: 401,
+    unpaid: 403,
     replaced: 403,
     revoked: 403,
   });
+  const { original } = data;
+  assert.equal(original.assetId, "prompt-basics.original");
+  assert(entitled.data.downloads.items.some(
+    (item) => item.assetId === original.assetId && item.bindingId === original.bindingId,
+  ), "PDF is outside the approved lesson");
+  present(original.bindingId);
+  assert.equal(original.mime, "application/pdf");
+  assert.equal(original.sha256, plan.course.pdf.sha256);
+  assert.equal(original.bytes, plan.course.pdf.bytes);
+  assert.equal(original.headBytes, original.bytes);
+  assert.equal(original.rangeMatchesGet, true);
 }
 
 function quality({ workshop, answers, comparisons, model }) {
@@ -309,7 +380,7 @@ function restore(data, report) {
   }
 }
 
-function rehearsal(data, report) {
+function rehearsal(data, report, plan, verifySource) {
   present(data.migrationId);
   present(data.rollbackId);
   assert(
@@ -318,13 +389,21 @@ function rehearsal(data, report) {
   );
   assert(time(data.migratedAt) <= time(data.rolledBackAt));
   assert.equal(data.freeLessonState, "ready");
-  assert.equal(data.paidLessonState, "purchase_required");
+  assert.equal(data.privateLessonStatus, 404);
   assert.equal(data.checkoutEnabled, false);
   assert.equal(data.oldWorkerLeases, 0);
   for (const key of ["adp", "retiredPath", "revokedOriginal"])
     assert([403, 404].includes(data.statuses[key]));
   for (const key of ["prompt", "qa"]) present(data.completedToolRuns[key]);
   assert.notEqual(data.completedToolRuns.prompt, data.completedToolRuns.qa);
+  assert.equal(data.runbookDigest, plan.runbook.sha256);
+  verifyReleaseSteps(data.steps, { ...report, endedAt: data.rolledBackAt }, plan, verifySource);
+  const migration = data.steps.find(({ id }) => id === "forward-sql");
+  const smoke = data.steps.find(({ id }) => id === "smoke");
+  assert.equal(migration.at, data.migratedAt);
+  assert.equal(smoke.checks["prompt-workshop"].runId, data.completedToolRuns.prompt);
+  assert.equal(smoke.checks["document-qa"].runId, data.completedToolRuns.qa);
+  verifyReleaseSmoke(data.smokeAfterRollback, verifySource);
 }
 
 export function verifyGroup(receipt, root, group) {
@@ -344,6 +423,9 @@ export function verifyGroup(receipt, root, group) {
       end <= time(plan.endsAt) &&
       end <= Date.now(),
   );
-  const checks = { course, quality, recovery, load, restore, rehearsal };
-  return checks[group](report.observations, report);
+  const verifySource = (reference) =>
+    assert(sealedBytes(root, reference).length > 0, "empty evidence source");
+  if (["course", "rehearsal", "release"].includes(group)) verifySource(report.source);
+  const checks = { course, quality, recovery, load, restore, rehearsal, release: verifyRelease };
+  return checks[group](report.observations, report, plan, verifySource);
 }

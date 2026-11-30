@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { validateTestReport, suites } from "./stage-policy.mjs";
+import { isRealStageTestFile, validateTestReport, suites } from "./stage-policy.mjs";
 import { atomicProofs, atomicHandoffs } from "./l1-atomic.mjs";
 export const app = fileURLToPath(new URL("../", import.meta.url));
 export const contract = JSON.parse(
@@ -313,7 +313,7 @@ export function freeze(directory) {
       .filter(
         (f) =>
           /\.test\.tsx?$/.test(f) &&
-          !/(?:integration|performance)(?:\/|\.test)/.test(f),
+          !isRealStageTestFile(f),
       )
       .map((f) => path.relative(app, f)),
     wwwFiles: walk(path.join(root, "zhiqiranxyz/apps/www/src"))
@@ -523,7 +523,7 @@ export function verifyFrozen(directory) {
         .filter(
           (f) =>
             /\.test\.tsx?$/.test(f) &&
-            !/(?:integration|performance)(?:\/|\.test)/.test(f),
+            !isRealStageTestFile(f),
         )
         .map((f) => path.relative(app, f)),
       wwwFiles: walk(path.join(app, "../www/src"))

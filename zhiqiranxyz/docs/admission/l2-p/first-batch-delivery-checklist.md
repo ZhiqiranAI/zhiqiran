@@ -1,5 +1,7 @@
 # 首批 L2 交付、取证与发布演练清单
 
+课程观测和生产发布 runner 的现行处理见[验收修复与执行单](./first-batch-acceptance-repair.md)。下表保留 2026-11-25 的核对结果。
+
 2026-11-25（Asia/Shanghai）。核对源码 `9b1afc5946592681492201656ee962fa2f549305`。**本地交付契约已核对。实际交付路径和真实制品待目标方确认，I01/I02、P01/P02 和正式发布均为 `NOT_RUN`。** 现行发布为 NO-GO。最近完整 F 回执绑定 `cfec82f`，拟交付 SHA、制品集合、配置及环境摘要待绑定。[F Gate](../../execution/learn/L2-G-F/attempt-08/gate.json) · [目标与授权清单](../l2-i01/first-batch-target-checklist.md)
 
 ## 交付入口与待验证项

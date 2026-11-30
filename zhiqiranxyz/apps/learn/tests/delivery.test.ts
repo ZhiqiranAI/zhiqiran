@@ -783,6 +783,45 @@ it("F0802-PROBES API accepted alone cannot commit success; exact mixed-fleet hea
     f.close();
   }
 });
+it("promotes the exact rehearsed L2 fleet to a separately configured production target", async () => {
+  const f = await fixture("RELEASE", "L2");
+  try {
+    expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("L2_RELEASE_REHEARSAL_REQUIRED");
+    f.m.environment = f.ctx.environment = "production";
+    f.m.runbookDigest = H("9");
+    const rehearsal = f.ctx.rehearsal = {
+      environmentDigest: H("8"), configDigest: H("7"), runbookDigest: f.m.runbookDigest,
+    };
+    f.ctx.baselineSchemaDigest = H("a");
+    const kind = "existing";
+    f.m.targetBaseline = { kind, ...f.ref("baseline.json", {
+      id: "L2-target-baseline", result: "VERIFIED", kind,
+      environment: f.m.environment, targetsDigest: f.p.fingerprint(f.m.targets),
+      deploymentDigest: f.m.expectedDeploymentDigest, schemaDigest: f.ctx.baselineSchemaDigest,
+    }) };
+    const fleet = Object.fromEntries(Object.entries(f.m.artifacts).map(
+      ([unit, artifact]) => [unit, (artifact as { digest: string }).digest],
+    ));
+    function gate(id: string, additional = {}) {
+      return f.ref(id + ".json", {
+        id, result: "PASS", sha: f.m.candidateSha,
+        environmentDigest: rehearsal.environmentDigest, configDigest: rehearsal.configDigest,
+        artifactDigest: f.p.artifactSetDigest(f.m.artifacts), imageDigest: fleet["learn-web"],
+        ...additional,
+      });
+    }
+    f.m.receipts["L2-G-I"] = gate("L2-G-I");
+    f.m.receipts["L2-G-P"] = gate("L2-G-P", { runbookDigest: f.m.runbookDigest, runningDigests: fleet });
+    expect(f.p.validateCandidate(f.m, f.ctx).result).toBe("ELIGIBLE_LOCAL_POLICY_ONLY");
+    f.m.receipts["L2-G-P"] = gate("L2-G-P", {
+      runbookDigest: f.m.runbookDigest, runningDigests: { ...fleet, "tool-worker": "sha256:" + H("0") },
+    });
+    expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("L2_RELEASE_UNREHEARSED_ARTIFACTS");
+  } finally {
+    f.close();
+  }
+});
+
 it("F0802-ROLLBACK allows only explicitly approved compatible artifacts under current schema/jobs/auth/permissions with current content retained", async () => {
   const f = await fixture("RELEASE");
   try {

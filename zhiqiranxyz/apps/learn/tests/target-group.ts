@@ -1,4 +1,4 @@
-export async function checkTargetGroup(stage: "I" | "P", group: string) {
+export async function checkTargetGroup(stage: "I" | "P" | "RELEASE", group: string) {
   const env = process.env;
   if (env.LEARN_VERIFICATION_STAGE !== stage) throw Error("WRONG_STAGE");
   const load = (file: string) =>

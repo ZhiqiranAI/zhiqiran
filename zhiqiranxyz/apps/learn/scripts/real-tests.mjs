@@ -9,7 +9,7 @@ import { readRealAdmission } from "./real-admission.mjs";
 import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
 
 const [stage, task, admission, output, ...extra] = process.argv.slice(2);
-if (!["I", "P"].includes(stage)) throw new Error("REAL_SUITE_STAGE_REQUIRED");
+if (!["I", "P", "RELEASE"].includes(stage)) throw new Error("REAL_SUITE_STAGE_REQUIRED");
 requireMode(stage, process.env, task);
 if (!task || !admission || !output || extra.length) throw new Error("INVALID_REAL_SUITE");
 const suite = selectSuite(stage, task);
