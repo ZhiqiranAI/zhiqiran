@@ -2,7 +2,7 @@
 
 ## 线上范围前向切换
 
-SQL057 为开发目标登记可到期的 P01 Markdown 私有试用。数据库所有者绑定 `zhiqiranxyztest`、已审草稿摘要和 20 名专用账号，再走课程审核和试用发布。发布计划中的账号按用户 ID 排序，所有账号须有当前试用身份与个人自学权益。隔离、到期或撤权后，读课和续学均按当前授权拒绝。[SQL057](./initialization/057-p01-private-markdown.sql)
+SQL057 为开发目标登记可到期的 P01 Markdown 私有试用。数据库所有者绑定 `zhiqiranxyztest`、已审草稿摘要和 20 名专用账号，再走课程审核和试用发布。发布计划中的账号按用户 ID 排序，所有账号须有当前试用身份与个人自学权益。隔离、到期或撤权后，读课和续学均按当前授权拒绝。开发 Collector 在获准窗口显式启用 `LEARN_P01_RETEST_ENABLED=true`，使用现有租约与去重机制处理该试用的复测待办。[SQL057](./initialization/057-p01-private-markdown.sql)
 
 当前空库由独立管理身份按顺序执行 001–054，再执行 `initialization/permissions.sql`。升级时按顺序补齐 [048](./initialization/048-retire-offline-teaching.sql)、[049](./initialization/049-online-retirement-fence.sql)、[050](./initialization/050-online-course-reader.sql)、[051](./initialization/051-course-test-orders.sql)、[052](./initialization/052-course-test-payments.sql)、[053](./initialization/053-course-payment-reconciliation.sql) 和 [054](./initialization/054-markdown-course-release.sql) 中尚未安装的文件，随后执行当前权限脚本。051–053 的测试销售、订单、支付和对账 RPC 仅限本地 fixture，正式 Web 启动、普通 CI 和 Flow 构建均不应用 DDL。
 

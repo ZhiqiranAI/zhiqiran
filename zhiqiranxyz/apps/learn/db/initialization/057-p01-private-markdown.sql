@@ -110,7 +110,22 @@ BEGIN
       $new$SELECT CASE WHEN p_subject='p01-markdown-trial' THEN EXISTS(
         SELECT 1 FROM public.learn_p01_trial_release(p_subject,current_setting('learn.actor_id',true)) r
         WHERE p_context->>'kind'='self_paced' AND r.enrollment_id=p_context->>'enrollmentId'
-      ) WHEN public.learn_i01_trial_reserved(p_subject) THEN EXISTS($new$)
+      ) WHEN public.learn_i01_trial_reserved(p_subject) THEN EXISTS($new$),
+    ('public.learn_claim_retest()',
+      $old$AND public.learn_retest_delivery_allowed(p)$old$,
+      $new$AND public.learn_retest_delivery_allowed(p)
+        AND (session_user<>'zrdev_learn_collector' OR EXISTS(
+          SELECT 1 FROM public.learn_attempts a
+          CROSS JOIN LATERAL public.learn_p01_trial_release(a.subject_id,a.user_id) r
+          WHERE a.id=p.attempt_id AND r.enrollment_id=a.enrollment_id
+        ))$new$),
+    ('public.learn_deliver_retest(uuid,bigint,uuid)',
+      $old$IF NOT FOUND OR plan.revision<>p_revision OR NOT public.learn_retest_delivery_allowed(plan)$old$,
+      $new$IF NOT FOUND OR plan.revision<>p_revision OR NOT public.learn_retest_delivery_allowed(plan)
+     OR (session_user='zrdev_learn_collector' AND NOT EXISTS(
+       SELECT 1 FROM public.learn_p01_trial_release(a.subject_id,a.user_id) r
+       WHERE r.enrollment_id=a.enrollment_id
+     ))$new$)
   ) edits(signature,before_text,after_text) LOOP
     definition:=pg_get_functiondef(patch.signature::regprocedure);
     IF length(definition)-length(replace(definition,patch.before_text,''))<>length(patch.before_text) THEN
@@ -119,5 +134,14 @@ BEGIN
     EXECUTE replace(definition,patch.before_text,patch.after_text);
   END LOOP;
 END $migration$;
+
+DO $grant$
+BEGIN
+  IF current_database()='zhiqiranxyztest'
+    AND EXISTS(SELECT 1 FROM pg_roles WHERE rolname='zrdev_learn_collector') THEN
+    GRANT EXECUTE ON FUNCTION public.learn_claim_retest(),public.learn_deliver_retest(uuid,bigint,uuid)
+      TO zrdev_learn_collector;
+  END IF;
+END $grant$;
 
 COMMIT;
