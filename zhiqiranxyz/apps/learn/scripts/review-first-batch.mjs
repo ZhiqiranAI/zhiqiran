@@ -49,7 +49,7 @@ const oldEvidence = JSON.parse(git("show", sha + ":zhiqiranxyz/docs/execution/le
 const inputMap = new Map(inputs.map((item) => [item.file, item.sha256]));
 const learnSql = candidate.sql.learn;
 const numbered = learnSql.filter(({ file }) => /\/\d{3}-[^/]+\.sql$/.test(file));
-check(numbered.length === 56 && numbered.every(({ file }, i) => path.basename(file).startsWith(String(i + 1).padStart(3, "0") + "-")) &&
+check(numbered.length === 57 && numbered.every(({ file }, i) => path.basename(file).startsWith(String(i + 1).padStart(3, "0") + "-")) &&
   learnSql.some(({ file }) => file.endsWith("/permissions.sql")) &&
   Object.values(candidate.sql).flat().every(({ file, sha256 }) => inputMap.get(file) === sha256),
   "GATE_MIGRATION_SEQUENCE");
@@ -58,6 +58,10 @@ for (const { file, sha256 } of numbered.slice(0, 49))
 const i01PrivateTrialBaseline = "806971bfd16edff268c232140d37dbd8db893a47";
 for (const { file, sha256 } of numbered.slice(49, 55))
   check(sha256 === digest(git("show", i01PrivateTrialBaseline + ":" + file)), "GATE_APPLIED_MIGRATION_CHANGED:" + file);
+const i02DevelopmentTrialBaseline = "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5";
+const { file: i02Migration, sha256: i02MigrationSha } = numbered[55];
+check(i02MigrationSha === digest(git("show", i02DevelopmentTrialBaseline + ":" + i02Migration)),
+  "GATE_APPLIED_MIGRATION_CHANGED:" + i02Migration);
 
 const reports = {
   learn: "vitest.json", tool: "tool-vitest.json", www: "www-vitest.json",
