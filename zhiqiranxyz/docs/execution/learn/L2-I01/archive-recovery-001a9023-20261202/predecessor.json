@@ -1,0 +1,39 @@
+{
+  "id": "L2-I01",
+  "result": "DONE",
+  "sha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+  "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+  "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "finishedAt": "2026-12-02T08:38:35Z",
+  "verificationId": "46fa4d81-dd42-4c2b-a84a-79cc8601efa5",
+  "runnerResult": "PASS_I",
+  "runnerExitCode": 0,
+  "testPassed": 7,
+  "testTotal": 7,
+  "receiptDigest": "a35f37d8ff7aa3ea090854948915b6a55a01791fc5425231af51b8421a973508",
+  "evidence": {
+    "native-receipt.json": {
+      "file": "native-receipt.json",
+      "sha256": "a35f37d8ff7aa3ea090854948915b6a55a01791fc5425231af51b8421a973508"
+    },
+    "native-vitest.json": {
+      "file": "native-vitest.json",
+      "sha256": "d16e9c2410603c953b3a44de71cb2db11b31e3b7adb8bd03e3da306f3cf4e09f"
+    },
+    "same-sha-g-f.json": {
+      "file": "same-sha-g-f.json",
+      "sha256": "c30a750ab7b5460802cac514287c5afe76e32e20b0dc60f656a1f8c757ffcf82"
+    },
+    "cloud-assistant-result.json": {
+      "file": "cloud-assistant-result.json",
+      "sha256": "22e901b6510c198a07748f414dad851b69582f707ffd2d883b55bc5c4b703fb7"
+    }
+  }
+}

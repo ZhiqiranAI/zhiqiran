@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "bd6821a1-c364-4249-b1cf-a2cc19c09230",
+  "task": "L2-I02-01",
+  "stage": "I",
+  "sha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-COURSE"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-01",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i01-db-diagnosis/admission/i02-01-formal.json",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-zero-dispatch-i01/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-01/2026-12-02T08-51-09.188Z-902bdc9d-234a-4ebe-b9fd-0e99dd00baaf/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "cb722a3758d17e5ed5664708367684b5ed113b60110312a5ccd8846d21b9317b",
+  "releaseScope": "L2-I02-01-development-markdown-pdf-course",
+  "sourceDigest": "8644b8d379c3eabb4c11c7d2a9287d171fde1ff02e4ae3e632dbd584cd5ca4e4",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "7e752e3fb6197b63feed3737989a5eb78b4d0eb3dc1725fd894005d70aa357de",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269",
+  "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+  "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+  "admissionDigest": "9507f365ee8edaac710f4387a49ae21597ec88cad172c607465e456415862551",
+  "stageAuthorization": {
+    "file": "i02-01-authorization.json",
+    "sha256": "83fc3ec2d4ea2e5987f4f97cddf51f28fc1553c5254f28332c17e348a0ce214a"
+  },
+  "stageEvidence": {
+    "course": {
+      "file": "course.json",
+      "sha256": "5ded39ae61a314fd2afec8e597612acd8ae1ca2a9c07c616df240dba63903718"
+    }
+  }
+}

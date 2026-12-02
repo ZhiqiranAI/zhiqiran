@@ -1,0 +1,59 @@
+{
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "scope": "development",
+  "reproduced": {
+    "http": [
+      404,
+      500,
+      404
+    ],
+    "matchingFailureBodySHA256": "38e85ee15263f3fd151705f50b701bfd657fa6efc99294f49fe3c5fe5e8013ad",
+    "databasePhase": "archive_lock",
+    "sqlState": null,
+    "sqlCountWhileHeld": 0,
+    "previousWriterIdentity": "UNKNOWN",
+    "faultInjectionUsesPrivateArchiveCopy": true
+  },
+  "firstGuestWithQuietArchive": {
+    "http": [
+      404,
+      404
+    ],
+    "workersRestored": 2,
+    "invocationId": "t-sh074uskdu2icxs"
+  },
+  "originalPreparationFailure": {
+    "http": 409,
+    "workerCode": "OSS_REQUEST_FAILED",
+    "stsCredentialFileError": "ENOENT"
+  },
+  "stsRecovery": {
+    "beforeModes": [
+      "0755",
+      "0755"
+    ],
+    "afterModes": [
+      "0700",
+      "0750"
+    ],
+    "groupId": 1000,
+    "existingRole": "zhiqiran-learn-ecs-development",
+    "rotationExitCode": 0,
+    "invocationId": "t-sh074utfrvmtmo0"
+  },
+  "rawEvidence": {
+    "i01-lock-diagnosis-r4.result.json": "3c714bffb88b39e912031761c754e1f70ac20f0ce702b2c3e3ce5ac2dffb9e0b",
+    "i01-lock-diagnosis-r4.stdout": "f7f170cd6329e1165139921517b90e3000e7daed0e937c83c1e6af5e3afde985",
+    "local-two-runtime-contention.json": "1657bef0958df03366cfb817575d26b2b22581e6967b9448fcf975a3711f8257",
+    "i01-cold-guest-quiet.result.json": "bdffc546de42e70d8e127887928f311e420ad77b7b359692683d6dcfd1c53c93",
+    "i01-cold-guest-quiet.stdout": "275f4326303d9659ee40c71cc83e7f799a80c9fe6674090bfe07d0b17537fc9a",
+    "i01-preview-failure.result.json": "ae91a0148bc94c4871b2e9e255f68f63da7d7c19d10d6ba43b50a32968b017e1",
+    "i01-preview-failure.stdout": "83075ef31bc1048af58fec987bcd0c3965eca276e54ef5cf054f44d02f57d13d",
+    "i01-oss-credential-readonly.result.json": "a3830a0696e52e1971c48d0c32fd9c91fedd486b48c796b8f1d87188a42eb650",
+    "i01-sts-service-diagnosis.stdout": "48589fae6fc5f534a19454322bc409d0e2f81eaba860c017cf476d35b6081db1",
+    "i01-sts-directory-repair.stdout": "d140ff8a3f6c167e43cc752ed1cf1159cfbe0b93e9ba7510918c36231543afc2",
+    "i01-sts-directory-repair.result.json": "9e080a85e0d2e77576ea0033f5efd269fd863d20ee93e083f3068fd2360ffc52",
+    "failed-pdf-attempt/i01-original-activate.result.json": "b72b3d4bca5d514f18d09902e3431ff3be41df87e4c5ac45e779b0c2cc8a5005"
+  }
+}

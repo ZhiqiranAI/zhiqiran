@@ -1,0 +1,37 @@
+{
+  "result": "APPROVED",
+  "source": "current conversation explicit reply",
+  "approvedBy": "workspace-user",
+  "task": "L2-I02-01",
+  "stage": "I",
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "database": "zhiqiranxyztest",
+  "isolation": "non-production",
+  "groups": [
+    "course"
+  ],
+  "startsAt": "2026-12-02T08:20:02+00:00",
+  "endsAt": "2026-12-02T20:00:00+08:00",
+  "scopes": [
+    "existing-test-accounts",
+    "synthetic-private-markdown-pdf",
+    "swap-approved-test-pdf-source",
+    "original-revocation"
+  ],
+  "newProviderDispatches": 0,
+  "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+  "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+  "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269",
+  "releaseScope": "L2-I02-01-development-markdown-pdf-course",
+  "course": {
+    "profile": "prompt-basics-markdown-pdf",
+    "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+    "mentor": "f3179469-af2a-4e2f-914d-6e9f2604e198",
+    "unpaid": "815f798d-81f8-42b4-953e-898fae7cd2d3",
+    "pdf": {
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "bytes": 16301
+    }
+  }
+}
