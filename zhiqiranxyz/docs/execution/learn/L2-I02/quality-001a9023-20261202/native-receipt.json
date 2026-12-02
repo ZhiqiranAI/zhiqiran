@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "45decdf6-652c-43d1-ac6f-85db70702371",
+  "task": "L2-I02-02",
+  "stage": "I",
+  "sha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-QUALITY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-02",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-02-quality/admission/i02-02-formal.json",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-zero-dispatch-i01/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-12-02T09-39-10.406Z-47517e20-cad2-47a4-9bf0-611d075db662/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "2ae39da3f1a36ec6ed3482f3a5b5afca6264e654ec8d86275085c17b7cbd8026",
+  "releaseScope": "L2-I02-02-development-markdown-pdf-tool-quality",
+  "sourceDigest": "8644b8d379c3eabb4c11c7d2a9287d171fde1ff02e4ae3e632dbd584cd5ca4e4",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "7e752e3fb6197b63feed3737989a5eb78b4d0eb3dc1725fd894005d70aa357de",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269",
+  "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+  "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+  "admissionDigest": "1c7caa7d3095547b427162c1eee35bf54c8144a708c38390913e0698e9ef166f",
+  "stageAuthorization": {
+    "file": "i02-02-authorization-supplement.json",
+    "sha256": "57feb03c26338962d9462fdba1f2dd3d611723d2c64009d0cabf7275201d91ce"
+  },
+  "stageEvidence": {
+    "quality": {
+      "file": "quality-observations.json",
+      "sha256": "004755f91af0b39f1ada431e45085b258fb360d875e7a8376285ebfc5ad6996f"
+    }
+  }
+}

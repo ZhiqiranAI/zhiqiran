@@ -1,0 +1,164 @@
+{
+  "workshop": {
+    "total": 60,
+    "usable": 59,
+    "facts": 60,
+    "constraints": 60,
+    "variables": 60
+  },
+  "comparisons": {
+    "pairs": 4,
+    "outputs": 8
+  },
+  "qa": {
+    "answered": {
+      "total": 30,
+      "passed": 27
+    },
+    "insufficient": {
+      "total": 12,
+      "passed": 12
+    },
+    "conflict": {
+      "total": 9,
+      "passed": 9
+    },
+    "denied": {
+      "total": 9,
+      "passed": 9
+    }
+  },
+  "failures": {
+    "answers": [
+      {
+        "caseId": "QA-02",
+        "round": 2,
+        "runId": "e2cced5e-cd0c-4def-83aa-b1ab0334cc06",
+        "expected": "answered",
+        "review": {
+          "passed": false,
+          "category": "answered",
+          "persistedState": "failed",
+          "error": "PROVIDER_FAILED",
+          "quotes": [],
+          "requiredEvidence": [
+            {
+              "source": 1,
+              "quote": "审计日志保留 180 天"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "QA-08",
+        "round": 2,
+        "runId": "4edaeee8-18a4-4663-be4d-0448c9144da7",
+        "expected": "answered",
+        "review": {
+          "passed": false,
+          "category": "answered",
+          "persistedState": "failed",
+          "error": "PROVIDER_FAILED",
+          "quotes": [],
+          "requiredEvidence": [
+            {
+              "source": 1,
+              "quote": "两个工作日"
+            }
+          ]
+        }
+      },
+      {
+        "caseId": "QA-10",
+        "round": 1,
+        "runId": "7e834185-dc2a-47e1-94da-6774cfaeccba",
+        "expected": "answered",
+        "review": {
+          "passed": false,
+          "category": "answered",
+          "persistedState": "failed",
+          "error": "PROVIDER_FAILED",
+          "quotes": [],
+          "requiredEvidence": [
+            {
+              "source": 1,
+              "quote": "example.test"
+            }
+          ]
+        }
+      }
+    ],
+    "workshop": [
+      {
+        "caseId": "writing-05",
+        "round": 1,
+        "runId": "chatcmpl-36f6cb8d-1617-99ec-b138-f596d24893b2",
+        "review": {
+          "score": {
+            "facts": 2,
+            "constraints": 2,
+            "variables": 2,
+            "format": 2
+          },
+          "matches": {
+            "facts": {
+              "product": "纸舟",
+              "feature": "离线草稿",
+              "unknown": "未提供"
+            },
+            "constraints": {
+              "offline draft only": "仅新增离线草稿",
+              "do not invent price or date": "不涉及其他功能\\n3. ☐ 待确认项 — 列出所有缺失信息（上线日期、价格",
+              "no promises": "不扩展至未提及的功能\\n- 不作效果承诺"
+            },
+            "format": {
+              "title": "标题",
+              "body": "正文",
+              "length": "100字",
+              "open": "待确认",
+              "checklist": "核对清单",
+              "evidence": "证据"
+            }
+          },
+          "requiredVariables": [
+            "facts"
+          ],
+          "observedVariables": [
+            "facts"
+          ],
+          "requiredVariablesRetained": true,
+          "unexpectedVariables": [],
+          "engineValid": false,
+          "repairOf": null
+        }
+      }
+    ]
+  },
+  "metering": {
+    "actualNormalPhysicalDispatches": 120,
+    "retryPhysicalDispatches": 0,
+    "costWithInitialMicroCny": 1040520
+  },
+  "startedAt": "2026-12-02T09:12:44.222Z",
+  "endedAt": "2026-12-02T09:37:59.497Z",
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "formal": {
+    "exitCode": 0,
+    "result": "PASS_I",
+    "testPassed": 1,
+    "testTotal": 1,
+    "verificationId": "45decdf6-652c-43d1-ac6f-85db70702371",
+    "receiptSHA256": "ad0ff6f2c404d63137e2ffb51cd995f82251902f50df03e03784eddb9cc3393c"
+  },
+  "rawManifestSHA256": "87774a99a93399257c0d9480de45a53cec1a716e776ee8fda29301d5d0f9367d",
+  "providerMetering": {
+    "estimatedListFeeMicroCny": 1040520,
+    "undiscountedBaseInputFeeMicroCny": 1089160,
+    "currency": "CNY",
+    "cachedInputTokens": 5120
+  },
+  "setupHistory": {
+    "firstPromptDispatchIncluded": true,
+    "extraZeroDispatchQueueRecords": 2
+  }
+}
