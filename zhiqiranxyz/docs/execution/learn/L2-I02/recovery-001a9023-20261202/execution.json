@@ -1,0 +1,202 @@
+{
+  "task": "L2-I02-03",
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "target": {
+    "region": "cn-shanghai",
+    "zone": "cn-shanghai-g",
+    "instance": "i-uf6i1vsrq19akrpa10el",
+    "database": "zhiqiranxyztest",
+    "id": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest"
+  },
+  "binding": {
+    "version": 1,
+    "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+    "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+    "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269",
+    "task": "L2-I02-03",
+    "stage": "I",
+    "releaseScope": "L2-I02-03-development-markdown-pdf-recovery",
+    "engineAProfileSha256": "814ef6c15298bda045aa833c31ad723e15cd9703d0e7a8b21684f8ec23a6d57e",
+    "engineBAdmissionSha256": "6ec5c23d66cba783f1ba3627c52f5f99f7379d7fca53b3eef3441e23ab5cc092",
+    "engineBProfileSha256": "5cc6f0302b4078df9b5c83bbb5006412905356f0399c2ef39b78faae242b53a8",
+    "stageAuthorizationSha256": "6bba25747025e7dad24146f5654e9249344404285b4fae8dc822f926f7212789"
+  },
+  "approval": {
+    "startsAt": "2026-12-02T12:13:24.000Z",
+    "endsAt": "2026-12-02T16:00:00.000Z",
+    "setupNormalDispatchLimit": 3,
+    "bParentLimit": 1,
+    "bNormalDispatchLimit": 1,
+    "retryDispatchLimit": 0,
+    "costLimitMicroCny": 5000000
+  },
+  "preflight": {
+    "exitCode": 0,
+    "result": "ADMISSION_VALIDATED_NOT_RUN"
+  },
+  "attempts": [
+    {
+      "result": "STOPPED",
+      "exitCode": 1,
+      "reason": "CONNECT_TIMEOUT",
+      "normalDispatches": 0
+    },
+    {
+      "result": "STOPPED",
+      "exitCode": 1,
+      "reason": "REVOCATION_ASSERTION",
+      "normalDispatches": 2,
+      "costMicroCny": 7420
+    },
+    {
+      "result": "STOPPED",
+      "exitCode": 1,
+      "reason": "QUEUE_DEADLINE",
+      "normalDispatches": 1,
+      "costMicroCny": 2140
+    }
+  ],
+  "actual": {
+    "bParents": 1,
+    "normalDispatches": 3,
+    "retryDispatches": 0,
+    "providerReceipts": 3,
+    "feeMicroCny": 9560,
+    "inputTokens": 524,
+    "outputTokens": 144,
+    "requests": [
+      {
+        "leg": "reference",
+        "requestId": "875b51aa-8c36-4518-bf04-a69e594f66e1",
+        "state": "succeeded",
+        "errorCode": "OK",
+        "queueDeadline": "2026-12-02T12:17:50.135Z",
+        "snapshotDigest": "e9f115a53cfae9ff8274c8d8a77d233641a487a5fde35033cd707de8f127faeb",
+        "normalDispatches": 1,
+        "retryDispatches": 0,
+        "providerReceipts": 1,
+        "costMicroCny": 3710,
+        "inputTokens": 197,
+        "outputTokens": 58,
+        "outputPersisted": true
+      },
+      {
+        "leg": "late",
+        "requestId": "4a8bdabb-a08c-4279-9020-bb997db50296",
+        "state": "uncertain",
+        "errorCode": "LEASE_EXPIRED_WITH_PROVIDER",
+        "queueDeadline": "2026-12-02T12:19:13.596Z",
+        "snapshotDigest": "e9f115a53cfae9ff8274c8d8a77d233641a487a5fde35033cd707de8f127faeb",
+        "normalDispatches": 1,
+        "retryDispatches": 0,
+        "providerReceipts": 1,
+        "costMicroCny": 3710,
+        "inputTokens": 197,
+        "outputTokens": 58,
+        "outputPersisted": false
+      },
+      {
+        "leg": "a",
+        "requestId": "319c6a2c-ce06-458e-a154-6235268cd1ac",
+        "state": "succeeded",
+        "errorCode": "OK",
+        "queueDeadline": "2026-12-02T12:29:30.066Z",
+        "snapshotDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "normalDispatches": 1,
+        "retryDispatches": 0,
+        "providerReceipts": 1,
+        "costMicroCny": 2140,
+        "inputTokens": 130,
+        "outputTokens": 28,
+        "outputPersisted": true
+      },
+      {
+        "leg": "b",
+        "requestId": "4c96bd81-4e1c-4d41-ba11-2bcad3c5fcc6",
+        "state": "timed_out",
+        "errorCode": "QUEUE_DEADLINE",
+        "queueDeadline": "2026-12-02T12:32:55.177Z",
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "normalDispatches": 0,
+        "retryDispatches": 0,
+        "providerReceipts": 0,
+        "costMicroCny": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "outputPersisted": false
+      }
+    ]
+  },
+  "bRollback": {
+    "queueWindowMs": 120000,
+    "rollbackAt": "2026-12-02T12:33:41.776Z",
+    "overrunSeconds": 46.599,
+    "requestIdMatched": true,
+    "snapshotDigestMatched": true,
+    "queueDeadlineMatched": true,
+    "compatibilityWorkerStarted": false
+  },
+  "observations": {
+    "originalCitationHttp": 200,
+    "liveSourceAfterExplicitRevokeHttp": 403,
+    "citationAfterExplicitRevokeHttp": 403,
+    "oldDelegationAfterLogoutHttp": 403,
+    "lateResultDelivered": false,
+    "lateAutomaticResends": 0,
+    "lateDuplicateReconciliations": 2,
+    "explicitRevocationAndLateObservedSeparately": true
+  },
+  "restoration": {
+    "engine": {
+      "name": "restored",
+      "at": "2026-12-02T12:34:30.074Z",
+      "definitionRevision": 13,
+      "policyRevision": 13,
+      "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+      "build": "po-01170aaa4bde-c0e3934b3cea",
+      "adapter": "prompt-adapter-v1",
+      "dispatchEnabled": true,
+      "reason": "COMPATIBLE_FIXED_PROFILE",
+      "result": null,
+      "issues": []
+    },
+    "evaluationQuota": {
+      "daily_budget": "1",
+      "tool_success": 1,
+      "tool_attempts": 1,
+      "price_version": "bailian-beijing-qwen4-max-2026-11-28"
+    },
+    "activeEvaluationRequests": 0,
+    "rights": {
+      "result": "COURSE_RIGHTS_RESTORED",
+      "at": "2026-12-02T12:26:02.153Z",
+      "originalBudget": 5000000,
+      "evaluationBudget": 1,
+      "rightsExpiredAt": "2026-11-30T13:09:46.000Z",
+      "videoEnabled": false
+    },
+    "runtimePointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+    "runtimeProbe": {
+      "InvokeId": "t-sh074vf2uzfsf0g",
+      "StartTime": "2026-12-02T12:36:12Z",
+      "FinishedTime": "2026-12-02T12:36:14Z",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0
+    },
+    "runtimeServiceCount": 8
+  },
+  "formal": {
+    "result": "NOT_RUN",
+    "exitCode": null,
+    "groupsExecuted": 0,
+    "groupsExpected": 1,
+    "gateGI": "NOT_SIGNED"
+  },
+  "archive": {
+    "path": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-recovery-attempt-02/stopped-recovery-SHA256SUMS",
+    "sha256": "dcf11bde600c360f07890691a644fe075863a733f6a4e6c2c2eba313c4f0b2e4",
+    "fileCount": 60
+  }
+}
