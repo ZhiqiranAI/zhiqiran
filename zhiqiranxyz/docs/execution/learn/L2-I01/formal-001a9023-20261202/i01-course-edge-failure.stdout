@@ -1,0 +1,6 @@
+{"surface": "page", "route": "/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt", "status": 404, "sha256": "120091fbda1bda1acfaad4bf6fe19c3b40602f1e70ada93dddbe8c3953133278", "error": null, "statusMessage": null, "message": null}
+{"surface": "api", "route": "/api/learner/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt", "status": 404, "sha256": "d3292721cf0a273278adfc682756c7e2e32b60230d65b4a9f8d689744131d15c", "error": null, "statusMessage": null, "message": null}
+2026-12-02T05:02:32.976601699Z Error: DATABASE_UNAVAILABLE
+2026-12-02T05:02:32.976639226Z     at dataError (file:///app/.output/server/_ssr/runtime.server-Byp1XVG9.mjs:50:9)
+2026-12-02T05:02:32.976647428Z   cause: DataError: DATABASE_UNAVAILABLE
+2026-12-02T05:02:32.976649733Z       at dataError (file:///app/.output/server/_ssr/runtime.server-Byp1XVG9.mjs:50:9)

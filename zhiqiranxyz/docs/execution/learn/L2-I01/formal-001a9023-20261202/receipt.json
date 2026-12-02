@@ -1,0 +1,223 @@
+{
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "target": {
+    "instanceId": "i-uf6i1vsrq19akrpa10el",
+    "regionZone": "cn-shanghai-g",
+    "database": "zhiqiranxyztest"
+  },
+  "result": "APPLICATION_ACCEPTANCE_FAILED_ROLLED_BACK",
+  "formalI01": {
+    "result": "NOT_RUN",
+    "executedAssertions": 0,
+    "registeredAssertions": 7
+  },
+  "pdf": {
+    "GET": "NOT_RUN",
+    "HEAD": "NOT_RUN",
+    "Range": "NOT_RUN",
+    "revokeAfterRead": "NOT_RUN"
+  },
+  "deploymentSmoke": {
+    "passed": 13,
+    "actual": 13,
+    "runningUnits": 8
+  },
+  "workerProof": {
+    "workerImageDigest": "sha256:b0e951b16fc16a63a09b88a0960dd1bc49917e98e585dc1f52cf41536ac795f5",
+    "normalDispatches": 2,
+    "retryDispatches": 0,
+    "providerReceipts": 2,
+    "thisRunCostMicroCNY": 6800,
+    "cumulativeNormalDispatches": 3,
+    "cumulativeCostMicroCNY": 13180
+  },
+  "guestLessonFailure": {
+    "route": "/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+    "expectedStatus": 404,
+    "observedStatuses": [
+      500,
+      500
+    ],
+    "laterFirstStatus": 404,
+    "secondAttemptApiStatus": 404,
+    "candidateOutputSHA256": "38e85ee15263f3fd151705f50b701bfd657fa6efc99294f49fe3c5fe5e8013ad",
+    "runtimeError": "DATABASE_UNAVAILABLE",
+    "underlyingSQLSTATE": null,
+    "transactionFailurePhase": null
+  },
+  "recovery": {
+    "rollbackResult": "PASS",
+    "runtimeSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+    "runningUnits": 8,
+    "baselineSmokePassed": 13,
+    "baselineSmokeActual": 13,
+    "originalPolicyMatched": true,
+    "originalProfilesMatched": true,
+    "ledgerUnchangedAfterModelSmoke": true,
+    "rightsRestored": {
+      "testers_expired": true,
+      "enrollment_expired": true,
+      "trial_grant_expired": true,
+      "video_closed": true,
+      "private_trial_expired": true,
+      "editor_expired": true,
+      "publisher_grants_expired": true
+    },
+    "activePDFApprovals": 0,
+    "temporaryCredentialsRemoved": true
+  },
+  "admissionPredecessor": {
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "sha256": "ebb7628c11cc9b439d55dce6dce9f5907332c4346b8161f57a9c319d89525b79"
+  },
+  "executionInvocations": {
+    "i01-guarded-rollout": {
+      "InvokeId": "t-sh074u9zumgyc5c",
+      "CommandId": "c-sh074u9zulzh1q8",
+      "StartTime": "2026-12-02T04:55:39Z",
+      "FinishedTime": "2026-12-02T04:55:39Z",
+      "ExitCode": 1,
+      "InvocationStatus": "Failed"
+    },
+    "i01-guarded-rollout-r2": {
+      "InvokeId": "t-sh074ua7xjs80e8",
+      "CommandId": "c-sh074ua7xjd8mbk",
+      "StartTime": "2026-12-02T04:58:10Z",
+      "FinishedTime": "2026-12-02T04:58:45Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-runtime-inventory": {
+      "InvokeId": "t-sh074uad90wijnk",
+      "CommandId": "c-sh074uad90cjcw0",
+      "StartTime": "2026-12-02T04:59:49Z",
+      "FinishedTime": "2026-12-02T04:59:50Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-course-publication": {
+      "InvokeId": "t-sh074uaivfbu0ow",
+      "CommandId": "c-sh074uaivewumm8",
+      "StartTime": "2026-12-02T05:01:34Z",
+      "FinishedTime": "2026-12-02T05:01:37Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-post-deploy": {
+      "InvokeId": "t-sh074uam38uujgg",
+      "CommandId": "c-sh074uam38dd91c",
+      "StartTime": "2026-12-02T05:02:34Z",
+      "FinishedTime": "2026-12-02T05:03:19Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-course-edge-failure": {
+      "InvokeId": "t-sh074uavfadl7uo",
+      "CommandId": "c-sh074uavf9ylts0",
+      "StartTime": "2026-12-02T05:05:28Z",
+      "FinishedTime": "2026-12-02T05:05:29Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-late-rollback": {
+      "InvokeId": "t-sh074uaz847d0qo",
+      "CommandId": "c-sh074uaz83fw4xs",
+      "StartTime": "2026-12-02T05:06:40Z",
+      "FinishedTime": "2026-12-02T05:07:03Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-zero-followup": {
+      "InvokeId": "t-sh074ubg3107rpc",
+      "CommandId": "c-sh074ubg30dqolc",
+      "StartTime": "2026-12-02T05:11:54Z",
+      "FinishedTime": "2026-12-02T05:12:14Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-followup-edge": {
+      "InvokeId": "t-sh074ubmpib8b9c",
+      "CommandId": "c-sh074ubmphw8x6o",
+      "StartTime": "2026-12-02T05:13:58Z",
+      "FinishedTime": "2026-12-02T05:13:59Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-followup-rollback": {
+      "InvokeId": "t-sh074ubr596gnb4",
+      "CommandId": "c-sh074ubr58jzk74",
+      "StartTime": "2026-12-02T05:15:21Z",
+      "FinishedTime": "2026-12-02T05:15:44Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    },
+    "i01-cleanup-and-readback": {
+      "InvokeId": "t-sh074ubuj3m51q8",
+      "CommandId": "c-sh074ubuj3encow",
+      "StartTime": "2026-12-02T05:16:24Z",
+      "FinishedTime": "2026-12-02T05:16:25Z",
+      "ExitCode": 0,
+      "InvocationStatus": "Success"
+    }
+  },
+  "archive": {
+    "approval.json": "d1993f4e4a2a60efbb85d10c5316b51f50d91b2708d0af7eaefd1fcc51c8f9f8",
+    "candidate-worker-receipts.json": "95a707751539d541f7c487cd14860cea2e88d68ab02bddb09a0e29cd34651807",
+    "course-final-readonly.json": "3d757a85c747e8647eea194f457e2353f12c854450fe46a5dfd6f39ec881e502",
+    "course-rights-first-restored.stderr": "08ee7ea0e9efdb444bcade98ea9adf74aaf343d65a63f492ae787a024478ef34",
+    "course-rights-ordered-restored.json": "886e2f4cd3881e0f10765c33b85ff1623aacc75199c9cea741176c31d87c5387",
+    "course-rights-recovery-r2.stderr": "7cc49a5da12d6c7c83389327a24d34579c1592348ff27c351f1d6d16b1d568c9",
+    "course-rights-renewed.json": "ad59b731f801740c4ed962dec1b762da658f50bb2690349d073859803377daa5",
+    "course-rights-rerun-renewed.json": "8585dde0f9faa2a30ae1c521445902396e5ffb31d81e4031cc2d80b3d33a1c0b",
+    "course-rights-restored.json": "886e2f4cd3881e0f10765c33b85ff1623aacc75199c9cea741176c31d87c5387",
+    "deployed-same-sha.json": "689829f1fe91974d155f33e95c85643839ef9f91e3abfa7ee576d24fed051d08",
+    "deployment-contracts.json": "458738c83b864aacd96b177a82102a047c79513920c10000ca29e186a9b66191",
+    "ecs-i01-cleanup-and-readback.sh": "8198523942e932809142174fbc5c490c4bd8f53a070a69324a571616d34927a8",
+    "ecs-i01-followup-rollback.sh": "597b0b7d5aad998e4d7bf69619475604b369c928c8a1b6aa12934a1b5467d05e",
+    "ecs-i01-late-rollback.sh": "405335563302f101dc6a446cd1b4757890b0fc087ec956411e8b7f21403bbb65",
+    "execute-guarded-rollout-r2.sh": "63de7cc0ac7aed224db16c030648014f1eaf2218e482ec5811d65055360e7278",
+    "execute-i01-zero-followup.sh": "c4cb14f906f96ce218cfc7e18e6f62bdad6ae25464142673807f28d643b62ff6",
+    "i01-cleanup-and-readback.invocation.json": "df968d6b2e787ede6fd940040b72587c6e5b9d5443175c61076d4ddc1a437b05",
+    "i01-cleanup-and-readback.result.json": "6a1d2ed2e53842bef268252bb352d6912a99ecb27ce0b6d8c920b5752a9c3a54",
+    "i01-cleanup-and-readback.stdout": "66090f62bce22882adc0cac38012beffaa1e4f9c32a98524b9ed13be2c903b91",
+    "i01-course-edge-failure.invocation.json": "42d107453de01592dde5d063438915f8aa555235b057fa8fa122cfb37a07194b",
+    "i01-course-edge-failure.result.json": "c6c97989c771aed632cb525c871453c1540cc054f23efe368ea57fcd5a326c51",
+    "i01-course-edge-failure.stdout": "f02af298eb35f4cfd20187cd6da73aaffa30e2ce27ae5cf8885c5d19d5ad125f",
+    "i01-course-publication.invocation.json": "743ceae3c6d717e0a1cc7a9b1dcf56dd08082692a66ec319c6c30e25d3a0eb5f",
+    "i01-course-publication.result.json": "9dd18b01b27a75ff0b9ac66758d6c0da8623a487061954d9a8c7da75aefb4524",
+    "i01-course-publication.stdout": "714424f791ee14df20e0af356f2dd24ba8cb2f666e8bee632fbeb3fe405c48aa",
+    "i01-followup-edge.invocation.json": "ef134cc5482c786b6b2981300aeefa9500249537395b8f6c28df48221a7b3924",
+    "i01-followup-edge.result.json": "d11f1b0f85676106574390f9924203fd1560a8b1d4affb692310ab901ba632e8",
+    "i01-followup-edge.stdout": "761114580f306935b61d2751b717ca6816281bdd6eb1820aeb003e365213a43a",
+    "i01-followup-rollback.invocation.json": "5a5cdd80b8214c337cbd7f5bf59d0b8e8854a79692a856ed92a6c16f10d57dfe",
+    "i01-followup-rollback.result.json": "61acc200ba766b4049f766ee8ae41ef8921b516fa028dcda96262049e84a1ff8",
+    "i01-followup-rollback.stdout": "6dd1f6e8c0d2734a10cfcb239cbe39e52543dc5377079bc1bc1c125c3fba833c",
+    "i01-guarded-rollout-r2.invocation.json": "5e1c2495ba515857be18dcde67c0c2a763b3898fdf3c00bbd8511d8b03b42f33",
+    "i01-guarded-rollout-r2.result.json": "3559a140c07630608317e05554f62da59fdf911e471c6f5c30af0402d4d95d5d",
+    "i01-guarded-rollout-r2.stdout": "ecf4180500c7051f2cdb76894ef71938d44706100ad37abfaaaf10aea8ef6cd6",
+    "i01-guarded-rollout.invocation.json": "11f7cfcac8f3f51800e13f8fa121dae39ff3da9384ac88aacfa2d8fafadc7904",
+    "i01-guarded-rollout.result.json": "7bf47121467b0090f1e09b4ba94029a2a81dcb60845b27a1ff428b034ccee375",
+    "i01-guarded-rollout.stdout": "168fa21287349ca35e8da2de2dee278ca9324bcc2026a4b5128be8e54c7f28c7",
+    "i01-late-rollback.invocation.json": "6f9be35528588eaa3bc4c6bd44f3634d8073e98ffeff6611271930bf29041670",
+    "i01-late-rollback.result.json": "4fe482c206b1033958b78fc51323b136c54c89266ba279c8f4416bb4cbb3e51f",
+    "i01-late-rollback.stdout": "5d4f47d5927148ead7b34dc1a92fb73886358af9d46e77c05304f7ed483a1f91",
+    "i01-post-deploy.invocation.json": "5ef67cb802085cc78ea4e7fe4cf77dee0bb49d5117992edbd88cfe6ee2f3e09c",
+    "i01-post-deploy.result.json": "c2ae0e8d303f33612d88c6f93b752135332b4900990832196acaafeb5c1087e0",
+    "i01-post-deploy.stdout": "a069c24bde194bb1a6f823029f1a657f1dd3dde7e552190ea7e81c7750062ff2",
+    "i01-runtime-inventory.invocation.json": "26d885ed0d8755f1beeaa2b893ae94aa27409b2fbcc0dbefc81d95917efad10a",
+    "i01-runtime-inventory.result.json": "dd7d755fbb75baa0a95b1b21da805cd3db52a5a6f9e638ef72c088402d3a6ac2",
+    "i01-runtime-inventory.stdout": "e1710c8d9e660f0d0fef0a017e0f6ceb7ba53fba8d7c3a201515f188c9abecb3",
+    "i01-zero-followup.invocation.json": "d287e902956ccc28c2d1feb0d1b803d219690fce638a02f40817f538bfde5e12",
+    "i01-zero-followup.result.json": "a4d9791a037851138253b361b36c9b54356281f39a19dedd92ba3ed8e111e05c",
+    "i01-zero-followup.stdout": "907ec19cf61566c90fd78c793d72be65f73f6e578937267ad7b5323a5a833d01",
+    "ledger-after-smoke.json": "2bfc3dc1d866bb34c83147d1d7b6cd7c0204e32862a0c9e6a942ed7033e244d7",
+    "ledger-arm-r2.json": "6bf3045cb2d89e0cb83581bddc87b2eef0e1876f118a2a7c61ecfdef1067437c",
+    "ledger-before.json": "1c9a60847cb22d5db68f347e7bef9ae4484e6c06fbd664f2846f3982bc8bad0f",
+    "ledger-failed-launch-restored.json": "62f693daa09e00edbddd5bac6a4e335598c9c373efce98b69ee313422cbf9290",
+    "ledger-final.json": "0a1abd2c5f3321904306f65374d8ad6cd7a14e53fc5096b80941717ecee100b3",
+    "ledger-restored.json": "23330977a169d70ffc44f16ec9fb3c71f60ebeaf5109d4663519bb50ab4f1b9b",
+    "new-smoke.json": "8acc5731fd767b3047f8b0391958b97ca7f49e5ed997317f2a7dfa5f6e9636bc",
+    "publication-api-receipt.json": "e86e865fa2b39d52c348fccc425ebf3c4e14f6565b936f4ff300d135c52d6f85",
+    "report.md": "4acb6c9ff6d541ee39f40196c20dccf54c46fee2812ae5a8837bed1328064919"
+  }
+}

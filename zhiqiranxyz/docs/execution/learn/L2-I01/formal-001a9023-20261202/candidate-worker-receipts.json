@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "sha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "workerImageDigest": "sha256:b0e951b16fc16a63a09b88a0960dd1bc49917e98e585dc1f52cf41536ac795f5",
+  "deploymentInvocationId": "t-sh074ua7xjs80e8",
+  "workerRunningVerifiedAt": "2026-12-02T04:58:29.302306+00:00",
+  "postDispatchRuntimeVerifiedAt": "2026-12-02T04:58:43.142350+00:00",
+  "requestKey": "deploy-001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a-202612020449-10",
+  "normalDispatches": 2,
+  "retryDispatches": 0,
+  "providerReceipts": 2,
+  "thisRunCostMicroCNY": 6800,
+  "cumulativeNormalDispatches": 3,
+  "cumulativeCostMicroCNY": 13180,
+  "requests": [
+    {
+      "id": "0862f99b-c8e8-4054-8570-f4932f3f8056",
+      "entity_id": "document-qa",
+      "state": "succeeded",
+      "snapshotDigest": "9f5c896e58f80df5817acac2ed017b868a5f994c32e70160bc13d5bdaefc17b8",
+      "snapshotMaxCost": 496810,
+      "receipts": [
+        {
+          "digest": "71935acc9b771bbe0e2e26bf62402b0e15d8422f8eb32598d7df937698561842",
+          "createdAt": 1796187520131,
+          "completion": "completed",
+          "receiptKey": "alibaba-bailian:0a5a17f4-0c79-498c-a72b-d9eb4f98f44e:qa-0e92b605-4f49-4b8c-b0c6-bd90358af1ef",
+          "reportedCost": 2520
+        }
+      ],
+      "attempts": [
+        {
+          "id": "0e92b605-4f49-4b8c-b0c6-bd90358af1ef",
+          "held": false,
+          "sent": true,
+          "outcome": "valid",
+          "sendIntentAt": 1796187518453
+        }
+      ],
+      "dispatches": [
+        {
+          "id": "0a5a17f4-0c79-498c-a72b-d9eb4f98f44e",
+          "outcome": "valid",
+          "purpose": "normal",
+          "createdAt": 1796187518448,
+          "cost_limit": 496810,
+          "cost_actual": 2520,
+          "cost_reserved": 0,
+          "providerOperationId": "chatcmpl-9090f768-8ae4-903c-b130-e31f33690629"
+        }
+      ]
+    },
+    {
+      "id": "e9f8aa01-f1b0-420c-b180-5177e3d2c57e",
+      "entity_id": "prompt-optimizer",
+      "state": "succeeded",
+      "snapshotDigest": "79ccf2d25c78b21b38af73e72bee0e17beb7ae038a8e9a94e8cb83c273a9037b",
+      "snapshotMaxCost": 496810,
+      "receipts": [
+        {
+          "digest": "733930af9c503eb60799f344fbb711cf8d944935fe1b0ab8a02e96c330ac034c",
+          "createdAt": 1796187516923,
+          "completion": "completed",
+          "receiptKey": "alibaba-bailian:ddddb6bc-85f0-4130-8cc2-29d4508a7583:engine-f37f5770-779a-4f34-a571-121826eb32e9",
+          "reportedCost": 4280
+        }
+      ],
+      "attempts": [
+        {
+          "id": "f37f5770-779a-4f34-a571-121826eb32e9",
+          "held": false,
+          "sent": true,
+          "outcome": "valid",
+          "sendIntentAt": 1796187514484
+        }
+      ],
+      "dispatches": [
+        {
+          "id": "ddddb6bc-85f0-4130-8cc2-29d4508a7583",
+          "outcome": "valid",
+          "purpose": "normal",
+          "createdAt": 1796187514478,
+          "cost_limit": 496810,
+          "cost_actual": 4280,
+          "cost_reserved": 0,
+          "providerOperationId": "chatcmpl-ab9a75a0-3f35-9171-9a85-e1f72d81a5b8"
+        }
+      ]
+    }
+  ],
+  "rawLedgerSha256": "23330977a169d70ffc44f16ec9fb3c71f60ebeaf5109d4663519bb50ab4f1b9b",
+  "rawDeploymentSha256": "3559a140c07630608317e05554f62da59fdf911e471c6f5c30af0402d4d95d5d"
+}
