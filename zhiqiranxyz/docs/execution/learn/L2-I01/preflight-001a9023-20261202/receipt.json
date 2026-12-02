@@ -1,0 +1,139 @@
+{
+  "task": "L2-I01",
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "stage": "I",
+  "result": "ADMISSION_VALIDATED_NOT_RUN",
+  "formalI01": "NOT_RUN",
+  "gI": "NOT_RUN",
+  "target": {
+    "instanceId": "i-uf6i1vsrq19akrpa10el",
+    "availabilityZone": "cn-shanghai-g",
+    "database": "zhiqiranxyztest"
+  },
+  "binding": {
+    "image": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+    "originalConfig": "b95633363ff911fe2fe8a0ddb3e909025f05ede633ef77df778de1fd87cc65b8",
+    "preflightConfig": "8b8194483dadd9974de3e5b7db4aee92b0c9611dd7f447ed4530c25e721b26e1",
+    "environment": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269"
+  },
+  "runner": {
+    "startedAt": "2026-12-02T03:48:46Z",
+    "finishedAt": "2026-12-02T03:48:46Z",
+    "exitCode": 0,
+    "gitCleanBefore": true,
+    "gitCleanAfter": true,
+    "acceptanceCasesExecuted": 0
+  },
+  "readonlyWorkerProbe": {
+    "invocationId": "t-sh074u3l3wttq0w",
+    "commandId": "c-sh074u3l3w9uj9c",
+    "resultRequestId": "01A234DC-3703-5185-ABA3-630E903050A2",
+    "startedAt": "2026-12-02T03:43:48Z",
+    "finishedAt": "2026-12-02T03:43:51Z",
+    "exitCode": 0,
+    "scope": "candidate-compiled-worker-selection-with-emulated-ledger-and-network-disabled"
+  },
+  "denominators": {
+    "sameShaGF": {
+      "passed": 939,
+      "total": 939
+    },
+    "archivedImagesReadBack": {
+      "passed": 6,
+      "total": 6
+    },
+    "workerSnapshotMatching": {
+      "passed": 8,
+      "total": 8
+    },
+    "rollbackRegression": {
+      "passed": 15,
+      "total": 15
+    },
+    "cancellationHttpRegression": {
+      "passed": 3,
+      "total": 3
+    },
+    "guardFilesHashMatched": {
+      "passed": 16,
+      "total": 16
+    }
+  },
+  "providerLedger": {
+    "before": "2026-12-02T03:44:29.438Z",
+    "after": "2026-12-02T03:49:10.617Z",
+    "unchanged": true,
+    "newActivity": {
+      "normal": 0,
+      "retries": 0,
+      "receipts": 0,
+      "costMicroCNY": 0
+    }
+  },
+  "readiness": {
+    "privateEntitlements": "EXPIRED",
+    "twoNewSmokeDispatches": "NOT_AUTHORIZED_BY_REMAINING_BUDGET",
+    "candidateDeployment": "NOT_RUN"
+  },
+  "archive": {
+    "files": {
+      "worker-preflight-invocation.json": "246e276ac6f4d7bfd45044f7eb680b36bb7a9d42235937ca8e8696d20858a5d2",
+      "worker-preflight-result.json": "312a45dcae7e8e64056d97e6cfa8c6dfb399f7183d8b9090ced3bbd7220b4f8b",
+      "worker-preflight.stdout": "865f190feabcb9cac0e9a54c122b5358ef2be0e3240932195e47415ac671c3d1",
+      "ecs-application-preflight.sh": "31701b63c51ea8543050fb7a814b2fb0f7d33f5358a99857906acb31dd15c70d",
+      "read-tool-profiles.mjs": "5a9116cde90e294e4561e5db9ac71533ac06c0371134366992cb26beaab883e2",
+      "worker-claim-check.mjs": "73092fce3d6e3b559231fc701b291306ea190b2de779e8e9884dc04fc6746f75",
+      "course-budget-readonly.mjs": "64af87c66a64e4308c04164e1ea1c11f2af9cc0449cfd43e36efc4bda9ae07f7",
+      "course-budget-readonly.raw.json": "c4537f090383f4978cd573a2e6f3fffa74c40c2e68b759a674a1c0db7e005492",
+      "course-budget-after.raw.json": "d5408e47b8998e29440bd1f1f2b6bea2a2cc7f815cf1b8d97d8e25557e078d8c",
+      "course-budget-after.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guard-sha256-check.log": "1091313a58a5435867ccab1f1ef13c8d4dac9c1b55826b40afc71c7b17a89ed6",
+      "rollback-regression.log": "e815d3a0527d532b90902a84ffbf9fd00c3e495f02a3cfaee4e1ef8cc46a3ad4",
+      "cancel-http-regression.log": "a00ab36f5d558995af85a6faadf2e6526518c4dcb3159cdaf766c2a17c1865f0",
+      "runner.command": "bb49762683d0d9b5796036e71750725ce285e89949956c9d971674cfd0140969",
+      "runner.cwd": "ae35cb002db99232e27eea0a85c74b85270c912dfb04b1b4e0e8ab6155104eff",
+      "runner.sha": "2b1f911f315c6b8978a7ec8d4ee690c57bdfb06c273040e7725b1e8b9db32197",
+      "runner.node": "249baf635bb43877fcb9422efa1a4904b702d0ddf14d3949b7cd0950d5229c81",
+      "runner.start": "ff647781c0586e9e39236f99e5282258c4867397037920f8454fd8805eb6ee14",
+      "runner.finish": "ff647781c0586e9e39236f99e5282258c4867397037920f8454fd8805eb6ee14",
+      "runner.git-before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runner.git-after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runner.stdout": "8fa9bae634154432fb666c85f383c7893e84dcc1c4cda4b640437f528c183444",
+      "runner.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runner.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "admission/aliyun-baseline-acceptance.json": "5055756015ac98906a76e7d84ecc21395802da1a53a3471c2be5df5d8646e6a8",
+      "admission/approval.json": "aa41777893e5fbf1ebb433eac9c4f21edc8667f1c4724527f3b405d8edbf6352",
+      "admission/cancel-http-regression.log": "a00ab36f5d558995af85a6faadf2e6526518c4dcb3159cdaf766c2a17c1865f0",
+      "admission/guard-sha256-check.log": "1091313a58a5435867ccab1f1ef13c8d4dac9c1b55826b40afc71c7b17a89ed6",
+      "admission/i01-preflight.json": "8cd4cb56bd0707300f8acb2a77932e9dc5a64aa4796fef24d2a47d68dde53026",
+      "admission/i01-target.json": "61656451310328c0d2a9198af2333094688781280c13dbf15a5ece2641bd89ab",
+      "admission/rollback-regression.log": "e815d3a0527d532b90902a84ffbf9fd00c3e495f02a3cfaee4e1ef8cc46a3ad4",
+      "admission/runtime-config-binding.json": "394d4c37636450b4db553fde11a432b90d1ac3828a9e87ea39b83690420353a6",
+      "admission/same-sha-g-f.json": "c30a750ab7b5460802cac514287c5afe76e32e20b0dc60f656a1f8c757ffcf82",
+      "admission/scope-readback.json": "01ced02b10136bc6f08e8fc62117fa0fb428d46cbc1315be06c53b402e4a2f6b",
+      "admission/worker-preflight.stdout": "865f190feabcb9cac0e9a54c122b5358ef2be0e3240932195e47415ac671c3d1"
+    },
+    "priorEvidence": {
+      "restricted-rollout-script": {
+        "path": "i01-20261201/approved-execution/guarded-rollout/execute-guarded-rollout.sh",
+        "sha256": "da9d3bde6fada8ccb34bfec4309a930928824b59c32cadd8814cd30664a4279d"
+      },
+      "restricted-rollout-sha256s": {
+        "path": "i01-20261201/approved-execution/guarded-rollout/SHA256SUMS",
+        "sha256": "0ecb929b282b51630d23e44485ae4ca6895cc302e8888672d829fad617e77a58"
+      },
+      "previous-rollout-ledger": {
+        "path": "i01-20261201/approved-execution/smoke-attribution.json",
+        "sha256": "8467d338aaa0b52bd466223910a51907344b33a641c90386c4716608a29f5719"
+      },
+      "readonly-sql-baseline": {
+        "path": "i01-20261201/approved-execution/rebound-readonly-result.json",
+        "sha256": "c22eb2931742132045cba0ca8f2b1daec1486313b2fb350bbb2038ecff133a81"
+      },
+      "prior-runtime-configuration": {
+        "path": "20261202-aliyun-baseline-acceptance/runtime-config-binding.json",
+        "sha256": "d5fd0db07e2198fbb84fc91a20c57fcb62c6fa93344dce663bb442679e8688b7"
+      }
+    }
+  }
+}

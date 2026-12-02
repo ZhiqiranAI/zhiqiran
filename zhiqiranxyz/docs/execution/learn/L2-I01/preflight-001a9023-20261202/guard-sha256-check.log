@@ -1,0 +1,16 @@
+build-executor.py: OK
+execute-guarded-rollout.sh: OK
+cloud-assistant-wrapper.sh: OK
+rollback-guard.sh: OK
+rollback-ledger.mjs: OK
+check-rollback-ledger.py: OK
+check-admission-profiles.py: OK
+smoke-with-request-key.mjs: OK
+test-rollback.py: OK
+test-cancel-api.mjs: OK
+local-rollback-validation.log: OK
+local-cancel-http-validation.log: OK
+local-admission-profile-validation.log: OK
+target-role-singleton-result.json: OK
+profile-mismatch-readonly.json: OK
+report.md: OK

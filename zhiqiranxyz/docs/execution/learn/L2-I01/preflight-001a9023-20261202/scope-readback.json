@@ -1,0 +1,118 @@
+{
+  "schemaAndRoleBaseline": {
+    "invocationId": "t-sh074ruso62koao",
+    "at": "2026-12-01T12:38:13Z",
+    "sha256": "c22eb2931742132045cba0ca8f2b1daec1486313b2fb350bbb2038ecff133a81",
+    "check": "ARCHIVED_SQL055_056_057"
+  },
+  "currentTarget": {
+    "ecsInvocationId": "t-sh074u3l3wttq0w",
+    "observedAt": "2026-12-02T03:43:46.967955+00:00",
+    "applicationDatabase": {
+      "db": "zhiqiranxyztest",
+      "tls": true,
+      "at": "2026-12-02T03:44:29.438Z"
+    }
+  },
+  "digests": {
+    "image": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+    "originalConfig": "b95633363ff911fe2fe8a0ddb3e909025f05ede633ef77df778de1fd87cc65b8",
+    "preflightConfig": "8b8194483dadd9974de3e5b7db4aee92b0c9611dd7f447ed4530c25e721b26e1",
+    "environment": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269"
+  },
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "frozenGf": {
+    "passed": 939,
+    "commands": 24
+  },
+  "infrastructure": "MANUAL_PASS_REUSED",
+  "authorization": {
+    "startsAt": "2026-12-01T11:55:44Z",
+    "endsAt": "2026-12-02T20:00:00+08:00"
+  },
+  "accounts": {
+    "learner": {
+      "activeAccount": true,
+      "priorEntitlementEndsAt": "2026-11-30T13:09:46.000Z",
+      "entitlementCoversObservation": false
+    },
+    "logout": {
+      "activeAccount": true,
+      "priorEntitlementEndsAt": "2026-11-30T13:09:46.000Z",
+      "entitlementCoversObservation": false
+    }
+  },
+  "markdown": {
+    "lesson": "prompt-basics.rewrite-a-prompt",
+    "formerTrial": "trial",
+    "learnerEntitlementActive": false,
+    "sourceSha256": "c90339e2de144471b5993bd9583e0c13d61d6627f8bb929668bbae6555e9f93e"
+  },
+  "privatePdf": {
+    "asset": "prompt-basics.original",
+    "mime": "application/pdf",
+    "expectedBytes": 16301,
+    "registeredSha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+    "activeApprovals": 0
+  },
+  "budget": {
+    "approvedCumulative": {
+      "normal": 2,
+      "retries": 0,
+      "costMicroCNY": 1000000
+    },
+    "used": {
+      "normal": 1,
+      "retries": 0,
+      "costMicroCNY": 6380
+    },
+    "remaining": {
+      "normal": 1,
+      "retries": 0,
+      "costMicroCNY": 993620
+    },
+    "ledgerStateAtObservation": {
+      "active": 0,
+      "spentTodayMicroCNY": 0
+    },
+    "countedHistoricalRequests": [
+      {
+        "id": "93686e28-a904-4a23-8b7c-77d8c93c1cf9",
+        "tool": "prompt-optimizer",
+        "state": "succeeded",
+        "dispatches": 1,
+        "attempts": 1,
+        "confirmed": 1,
+        "costMicroCNY": 6380,
+        "processingRuntime": "b0e5a054197ebe8ea67e697155d1380febe3adf1"
+      }
+    ],
+    "priorBaselineControlRequests": [
+      {
+        "id": "19777941-cee7-41f2-8ad0-da71e0a8eb0a",
+        "tool": "document-qa",
+        "state": "succeeded",
+        "dispatches": 1,
+        "attempts": 1,
+        "confirmed": 1,
+        "costMicroCNY": 2520
+      },
+      {
+        "id": "dec4c944-e84d-44aa-8d56-f6e2c6ff31d7",
+        "tool": "prompt-optimizer",
+        "state": "succeeded",
+        "dispatches": 1,
+        "attempts": 1,
+        "confirmed": 1,
+        "costMicroCNY": 4280
+      }
+    ],
+    "unapprovedTwoToolProposal": {
+      "normal": 2,
+      "retries": 0,
+      "reservationMicroCNYPerRequest": 496810,
+      "activated": false
+    },
+    "activatedByThisPreflight": false
+  }
+}

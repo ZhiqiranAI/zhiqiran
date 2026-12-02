@@ -1,0 +1,15 @@
+PASS cancel then verify then restore
+PASS both found in DB despite missing HTTP replies
+PASS no accepted requests
+PASS already completed with no held provider seat
+PASS late accepted request held by drain check
+PASS reported acceptance missing from authoritative ledger
+PASS previous row missing after drain
+PASS cancellation failed
+PASS open request with a dispatch is not canceled
+PASS uncertain provider attempt blocks old workers
+PASS final ledger unavailable
+PASS different user with same key
+PASS pre-smoke failure can roll back
+PASS profiles could not be restored
+PASS deployment pointer mismatch blocks old workers

@@ -1,0 +1,3 @@
+PASS cancellation API success
+PASS cancellation API refused
+PASS cancellation API still-open
