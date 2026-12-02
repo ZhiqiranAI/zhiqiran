@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "task": "L2-I02-02",
+  "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "database": "zhiqiranxyztest",
+  "digests": {
+    "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+    "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+    "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269"
+  },
+  "authorization": {
+    "sha256": "f0eceb416b33c7a6da3435a4f0391bb2d3b2c0f77ee062ce60e330c618eb7d21",
+    "startsAt": "2026-12-02T17:01:21+08:00",
+    "endsAt": "2026-12-03T00:00:00+08:00",
+    "normalDispatchLimit": 119,
+    "retryLimit": 0,
+    "costLimitMicroCny": 5000000
+  },
+  "preflight": {
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "task": "L2-I02-02",
+    "stage": "I",
+    "exitCode": 0,
+    "admissionSHA256": "f3995c0830e156dfb2b446b6123e68bc4822b960fff807b6fbc132a5a63af74c"
+  },
+  "caseSources": {
+    "apps/tool/quality/prompt-workshop-v1.json": "b1f74a06517385189d919433ad97bba90fddadac6c2765f8e51a0035e9fa83dc",
+    "apps/tool/acceptance/document-qa-cases.v1.json": "eace141913a006726a970d9c6bf8da45ebcf86c5e79f9211e42514b4b7ebd3af",
+    "apps/tool/acceptance/document-qa-quality.mjs": "193115a6fcd349722361ca896975c34dbc0d2019d3d5c8e44364eb38533ee5fd",
+    "apps/learn/scripts/online-stage-evidence.mjs": "88542282b42f2afc0d6f49f98c54f6dd3bec5a3ca02ff9cb29339bb68b97ff99"
+  },
+  "plan": {
+    "workshop": 60,
+    "abPairs": 4,
+    "qaAnswered": 30,
+    "qaOther": 30,
+    "totalObservations": 128
+  },
+  "captured": {
+    "workshopOutputs": 0,
+    "abPairs": 0,
+    "qaObservations": 0
+  },
+  "observedDispatch": {
+    "recordState": "PROVIDER_CONFIRMED_OUTPUT_UNRECOVERED",
+    "slot": "general-01/1",
+    "localDispatchId": "7483a833-bc2f-490e-863f-fd1785472359",
+    "intentAt": "2026-12-02T09:02:42.874Z",
+    "providerRequestId": "9216642a-50f4-9a76-9d33-437a3b7cd6e8",
+    "providerStartedAt": "2026-12-02T17:02:44.802000+08:00",
+    "model": "qwen4-max",
+    "httpStatus": 200,
+    "inputTokens": 227,
+    "outputTokens": 492,
+    "cachedTokens": 0,
+    "totalTokens": 719,
+    "normalPhysicalDispatches": 1,
+    "retryPhysicalDispatches": 0,
+    "meteredListCostMicroCny": 17030,
+    "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+    "feeSource": "provider audit token usage and pinned price",
+    "currency": "CNY"
+  },
+  "collector": {
+    "cloudInvocationId": "t-sh074uw1degftog",
+    "exitCode": 1,
+    "error": "ReferenceError: invocations is not defined",
+    "fixedCollectorSHA256": "ad3a60e5c7fcf2732743281854f79c98b5f44856097b606f265880836a5a30f3",
+    "offlineTraceSHA256": "4c5d55a0964591b53624d5a78db5e0123b9be72a8d7c43b301861791e1f79c5c",
+    "offlineCheck": "68 synthetic transport records with persisted header, response and usage"
+  },
+  "databaseEvaluationPolicy": {
+    "readback": {
+      "scope": "evaluation",
+      "daily_budget": "1",
+      "tool_success": 1,
+      "tool_attempts": 1,
+      "price_version": "bailian-beijing-qwen4-max-2026-11-28"
+    },
+    "temporaryPolicyApplied": false
+  },
+  "formal": {
+    "state": "NOT_RUN",
+    "exitCode": null,
+    "result": null
+  },
+  "rawSHA256": {
+    "matrix.json": "48e9d37404abbb71ed46d9810eed98a8bfec9f796c404d2dda89dbbc28ff968a",
+    "quality-runtime-reconciled.stdout": "dd56b9874b74b1befaa779017b020be45c044d15d59b7f7f16cf47976ec026e5",
+    "quality-prompt-main.result.json": "217311b52020d6de8a3673f446f83d4083dbec8de74736a1c45c730c184710ba",
+    "quality-prompt-main.stdout": "923822d0b0d5d8d2919325959c50e6a90041992905c1f7e091b5c3310c51c1d4",
+    "quality-prompt-error.stdout": "c9fbd73f05110f79fd76ebbdf0fa2c83cad17e40a1cd8698964e07fa7fd61b12",
+    "bailian-audit.stdout": "a08b8059d803c6342bc1a07c1fcd45e77c2b30e9106edb436c4ffbac4d3d66c5",
+    "bailian-inference.stderr": "633aa8059e197d0c9a143bfc106f5586d265881de0da012004403742fd88d3a6",
+    "bailian-inference-wide.stderr": "633aa8059e197d0c9a143bfc106f5586d265881de0da012004403742fd88d3a6",
+    "qa-db-preflight.json": "b0049035d91b5214632f8b098656dd09d5869b091b381f53e9d6ad7807e51575",
+    "qa-course-preflight.json": "6ebe9db7781d7e7d216901b803d06907f45991104f54319c8dca2fb3240d44df"
+  }
+}
