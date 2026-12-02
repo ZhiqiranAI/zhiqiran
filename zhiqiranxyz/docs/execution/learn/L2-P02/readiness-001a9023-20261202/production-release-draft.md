@@ -1,6 +1,10 @@
 # 001a9023 首批 L2 生产发布单草案
 
-**NO-GO，隔离演练待执行。** 候选为 `001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a`。G-I 和 P01 `predecessor.json` 待补，正式 P02 0/2，G-P 待签收。
+**NO-GO，隔离演练待执行。** 候选为 `001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a`。同 SHA G-I 已签收。P01 原生准入已通过，正式 `predecessor.json` 待签发。P02 尚未正式运行，G-P 待签收。
+
+隔离演练授权截至北京时间 2026 年 12 月 3 日 20:00。工具最多正常派发 4 次，零重试，费用上限 ¥5。执行入口、冒烟和回退步骤见[受控 ECS 交付手册](../approved-001a9023-20261202/delivery-runbook.md)，手册 SHA256 为 `24b3f37b8cb86efc63525903b96678d408afdf084fbbf40dbcbac949bd4119e2`。
+
+同 SHA [G-I 签收](../../L2-G-I/signed-001a9023-20261202/L2-G-I.json) 绑定制品组合 `a813e14aeffba33ccde849fef0615539fbbac89999cba75cf68e12193798008f`。
 
 ## 交付入口和制品
 
