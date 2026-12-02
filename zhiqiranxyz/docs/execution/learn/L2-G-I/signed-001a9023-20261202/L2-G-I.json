@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "L2-G-I",
+  "stage": "I",
+  "result": "PASS",
+  "sha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "imageDigest": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+  "configDigest": "63373a1e605b453a38e4761a54f8739f8a612f9b0bcecd1ebdeaa36921a09e02",
+  "environmentDigest": "af242691e4c5e676b6ff53d1d013ee764c41afb8e6a91d593aee8a8bc9613269",
+  "artifactDigest": "a813e14aeffba33ccde849fef0615539fbbac89999cba75cf68e12193798008f",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "scope": "approved development Markdown/PDF integration",
+  "reviewStatus": "COMPLETE",
+  "reviewAuthority": "workspace-user requested G-I signoff after same-candidate evidence",
+  "reviewedAt": "2026-12-02T14:09:48.160617+00:00",
+  "operator": "Codex",
+  "denominators": {
+    "L2-G-F": {
+      "passed": 939,
+      "total": 939,
+      "result": "PASS",
+      "exitCode": 0
+    },
+    "L2-I01": {
+      "passed": 7,
+      "total": 7,
+      "result": "DONE",
+      "exitCode": 0
+    },
+    "L2-I02-01": {
+      "passed": 1,
+      "total": 1,
+      "result": "PASS_I",
+      "exitCode": 0
+    },
+    "L2-I02-02": {
+      "passed": 1,
+      "total": 1,
+      "result": "PASS_I",
+      "exitCode": 0
+    },
+    "L2-I02-03": {
+      "passed": 1,
+      "total": 1,
+      "result": "PASS_I",
+      "exitCode": 0
+    }
+  },
+  "review": {
+    "file": "evidence-index.json",
+    "sha256": "47dbc6b3185cc5c3ef871afb63cf6a10a61854410b019bbb601fcd43abce4e17"
+  },
+  "nextTask": "L2-P01 --validate-only"
+}

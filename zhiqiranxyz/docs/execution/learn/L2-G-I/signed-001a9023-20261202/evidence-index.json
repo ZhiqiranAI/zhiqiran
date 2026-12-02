@@ -1,0 +1,56 @@
+{
+  "previousReview": {
+    "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-gi-evidence-review/evidence-index.json",
+    "sha256": "7372a1a58cf9550786fc2231380337ce83c57176de3dc2d67cca1b36c4c593e5"
+  },
+  "recovery": {
+    "formal-runner/receipt.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/formal-runner/receipt.json",
+      "sha256": "ccc6c22aca3ff836246cb8f6c228a3023e5e74b25de52364037c1f2a0122cd94"
+    },
+    "formal-runner/vitest.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/formal-runner/vitest.json",
+      "sha256": "41db2fb122c7d30f4edccbe08d5985e73126b9a5dfaaf5c9fbf4408c23d5f4f8"
+    },
+    "formal.exit": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/formal.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "admission/i02-03-formal.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/admission/i02-03-formal.json",
+      "sha256": "71757590b3e3f93e73fbbaa03461787c2d93bbf2625c69a1e18581938fe1a4b8"
+    },
+    "admission/recovery-observations.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/admission/recovery-observations.json",
+      "sha256": "81196e853e88d56e97e44d3bc96c31b5f1dfeead49dfb24059cb8c5c5319d185"
+    },
+    "admission/i02-03-authorization.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/admission/i02-03-authorization.json",
+      "sha256": "10517a4dfee32d15e4d3e4af3f6d701224b0da91069adfd059a3c93c825b2b29"
+    },
+    "recovery-meter.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/recovery-meter.json",
+      "sha256": "1e0585ad59a08b90248dc8339dc186e474a6efa3227175dafed3e58dff712e69"
+    },
+    "engine-b-switch-and-rollback.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/engine-b-switch-and-rollback.json",
+      "sha256": "220f31ed95840069dfe4205ae067904d46508b77cbfacac77b477f9052ce1c17"
+    },
+    "engine-b-final.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/engine-b-final.json",
+      "sha256": "955f3feb63a532bd256a72ccb78c77b09ef54512d3c1171a62064e85591710b3"
+    },
+    "quota-closed.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/quota-closed.json",
+      "sha256": "def2f07d04565e304193db8f40d91be4ee505e249ba9a84c030c801bf8af26a7"
+    },
+    "scoped-terminal-ledger.json": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/scoped-terminal-ledger.json",
+      "sha256": "7ce8432f8be1752b9081d6eef330bf8eef47e4130f86a921e420ec5cb44183f4"
+    },
+    "followup.exit": {
+      "file": ".artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261202-i02-03-b-internal-live/followup.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  }
+}
