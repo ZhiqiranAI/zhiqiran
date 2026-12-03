@@ -1,0 +1,131 @@
+{
+  "candidateSha": "c4f397a1df3a20c6f989081c0340895ba245823d",
+  "observedAt": "2026-12-03T03:38:24+00:00",
+  "target": {
+    "instanceId": "i-uf6i1vsrq19akrpa10el",
+    "db": "zhiqiranxyztest"
+  },
+  "build": {
+    "call": {
+      "InvokeId": "t-sh074xkh9b49k3k",
+      "StartTime": "2026-12-03T03:06:37Z",
+      "FinishedTime": "",
+      "InvocationStatus": "Timeout",
+      "ExitCode": null,
+      "ErrorCode": "ClientNotRunning",
+      "Dropped": 0
+    },
+    "stdoutBytes": 0,
+    "sameShaImageReadback": "NOT_VERIFIED"
+  },
+  "targetBuildProbe": {
+    "InvokeId": "t-sh074xn4be1gy68",
+    "StartTime": "2026-12-03T03:33:46Z",
+    "FinishedTime": "2026-12-03T03:34:01Z",
+    "InvocationStatus": "Success",
+    "ExitCode": 0,
+    "ErrorCode": "",
+    "Dropped": 0
+  },
+  "buildLockProbe": {
+    "InvokeId": "t-sh074xn7479y03k",
+    "StartTime": "2026-12-03T03:34:33Z",
+    "FinishedTime": "2026-12-03T03:34:53Z",
+    "InvocationStatus": "Success",
+    "ExitCode": 0,
+    "ErrorCode": "",
+    "Dropped": 0
+  },
+  "observedPrivateBuild": {
+    "supersededCandidate": "b0a518fbc67e",
+    "privateBuildkitPid": 2755616,
+    "parentPid": 1,
+    "availableMemoryMiB": 36,
+    "swapMiB": 0,
+    "freeDiskMiB": 6358,
+    "browserRuntime": "ready"
+  },
+  "orphanStop": {
+    "call": {
+      "InvokeId": "t-sh074xnbfz8zbb4",
+      "StartTime": "",
+      "FinishedTime": "",
+      "InvocationStatus": "Aborted",
+      "ExitCode": null,
+      "ErrorCode": "ClientNotRunning",
+      "Dropped": 0
+    },
+    "executed": false
+  },
+  "pilot": {
+    "status": "NOT_RUN",
+    "testSessionsOpened": 0,
+    "temporaryRightsOpened": 0,
+    "credentialsTransferred": 0,
+    "normalDispatches": 0,
+    "modelRetries": 0,
+    "costMicroCny": 0
+  },
+  "evidence": [
+    {
+      "file": "resume-host-build-20261203/zero-dispatch-current-agent.json",
+      "bytes": 459,
+      "sha256": "ca4658829d66a6b6b2a3cd294b753333e8d88f8fc63d1c6c0ebd0558f830efb0"
+    },
+    {
+      "file": "resume-host-build-20261203/zero-dispatch-final-ecs-build.result.json",
+      "bytes": 755,
+      "sha256": "4d27de49f4ecc192aebcae547e038b9c9929fafc643c5c169657a8e2db30dbb3"
+    },
+    {
+      "file": "resume-host-build-20261203/zero-dispatch-final-ecs-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "resume-host-build-20261203/zero-dispatch-pilot-prereqs-heartbeat.result.json",
+      "bytes": 1852,
+      "sha256": "dc11ff35b356d115788a78181b8ff291547334d27599cd09cf8abf5100019543"
+    },
+    {
+      "file": "resume-host-build-20261203/zero-dispatch-pilot-prereqs-heartbeat.stdout",
+      "bytes": 846,
+      "sha256": "c1ef1152a716b12ca4219055ffdb937c9e2a3b54666614774731fc8c5c22f86e"
+    },
+    {
+      "file": "resume-host-build-20261203/zero-dispatch-pilot-prereqs-heartbeat.invocation.json",
+      "bytes": 116,
+      "sha256": "e7218a943c1c37b0b32d268d54184fb379c834782d5d167f692c2f4d11f86f85"
+    },
+    {
+      "file": "resume-host-build-20261203/c4-build-lock-read.result.json",
+      "bytes": 2664,
+      "sha256": "ebe48f1f923eecdf88c4ef61bccd87464f6b69b79c4a4670409a62f639af107d"
+    },
+    {
+      "file": "resume-host-build-20261203/c4-build-lock-read.stdout",
+      "bytes": 1454,
+      "sha256": "dae5d816c91b34c51e0281339d997f05bbd06abec1afd1ade1f0d42eddc85e95"
+    },
+    {
+      "file": "resume-host-build-20261203/c4-build-lock-read.invocation.json",
+      "bytes": 116,
+      "sha256": "ef9894a889f2acac8222e39b1d28479629d62fce9ebc7b8db9ffbaaf92ea6092"
+    },
+    {
+      "file": "resume-host-build-20261203/stop-old-orphan-build.result.json",
+      "bytes": 735,
+      "sha256": "d5fc6d44c34354bb062a7b6f0fdac29f955f9bb3fa45e664a3b08d2fcbfddb7e"
+    },
+    {
+      "file": "resume-host-build-20261203/stop-old-orphan-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "resume-host-build-20261203/stop-old-orphan-build.invocation.json",
+      "bytes": 116,
+      "sha256": "06aa0153549e00aa4ae1a34af0ece56d97022adc265c0a414043d5b62724baf6"
+    }
+  ]
+}
