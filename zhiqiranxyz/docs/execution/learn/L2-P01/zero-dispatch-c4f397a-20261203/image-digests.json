@@ -1,0 +1,52 @@
+{
+  "candidateSha": "c4f397a1df3a20c6f989081c0340895ba245823d",
+  "platform": "linux/amd64",
+  "result": "SIX_CANDIDATE_IMAGES_VERIFIED",
+  "fleetManifestSha256": "bec4854094bfb9e1c5890ced6ad7a9fa48fa54843b5e267ca2f46ff6e7326e86",
+  "imageArchiveSha256": "d6d41512913bad43e3973dd898d245436be2dc58e667cd4d758197fd1cee1c0b",
+  "fleetAttempt": "/srv/zhiqiran/.build-input-001a9023-20261201/attempt.UwG9Ro",
+  "images": [
+    {
+      "tag": "zhiqiranxyz-ecs-candidate/learn:c4f397a1df3a20c6f989081c0340895ba245823d",
+      "configDigest": "sha256:04b49191d33db4e8e319a3ed85f3259cb3783ca14acdc516228b93be005f3bb4",
+      "manifestDigest": "sha256:633b3e3f3011dbf8570fe52355e738b697a2bf8e4f8f638aa883da1d2f40a82d",
+      "platform": "linux/amd64",
+      "sourceSha": "c4f397a1df3a20c6f989081c0340895ba245823d"
+    },
+    {
+      "tag": "zhiqiranxyz-ecs-candidate/www:c4f397a1df3a20c6f989081c0340895ba245823d",
+      "configDigest": "sha256:894915149c9916cf2c8e7cb2041d38b02c26ca8035b3f0666c42b193f356304f",
+      "manifestDigest": "sha256:88b72773c82700e125063d3d7e3993f164dc56b22ddbc0496c49e895e2268b50",
+      "platform": "linux/amd64",
+      "sourceSha": "c4f397a1df3a20c6f989081c0340895ba245823d"
+    },
+    {
+      "tag": "zhiqiranxyz-ecs-candidate/auth:c4f397a1df3a20c6f989081c0340895ba245823d",
+      "configDigest": "sha256:53a64c9ad538a72996a38ab6ef9a9b90fb32f656af4909225508f482633dea19",
+      "manifestDigest": "sha256:15a99ebd49ff7c919443aa5f4eb2903bef5cece5d1a327b19cab51a228ee4d33",
+      "platform": "linux/amd64",
+      "sourceSha": "c4f397a1df3a20c6f989081c0340895ba245823d"
+    },
+    {
+      "tag": "zhiqiranxyz-ecs-candidate/converter:c4f397a1df3a20c6f989081c0340895ba245823d",
+      "configDigest": "sha256:76d91123b38097128d82eb7a0a3d8efb9364f01553bb5667df53c5e1bc3f3443",
+      "manifestDigest": "sha256:b221edcfcb446ea2f33dea085f4ad827796a23e05012e5ef617c16f524a8dd57",
+      "platform": "linux/amd64",
+      "sourceSha": "c4f397a1df3a20c6f989081c0340895ba245823d"
+    },
+    {
+      "tag": "zhiqiranxyz-ecs-candidate/tool-web:c4f397a1df3a20c6f989081c0340895ba245823d",
+      "configDigest": "sha256:ed6613192f6c64ebeb989d033859264a9a8a09a4b3eed444ec131483179db336",
+      "manifestDigest": "sha256:bf1071f4dfe2a4b72b8b36d51b2fafa2ba58e1134875b882f0c068f8015acb7c",
+      "platform": "linux/amd64",
+      "sourceSha": "c4f397a1df3a20c6f989081c0340895ba245823d"
+    },
+    {
+      "tag": "zhiqiranxyz-ecs-candidate/tool-worker:c4f397a1df3a20c6f989081c0340895ba245823d",
+      "configDigest": "sha256:b2714b131e1ae48a64b1a148696126941ba185fcdcf941b8642c5d49ffaf85e5",
+      "manifestDigest": "sha256:e5b10abed84311f0ccf873522bcb603e8a96966d99e961e0ff602b7b1203eae0",
+      "platform": "linux/amd64",
+      "sourceSha": "c4f397a1df3a20c6f989081c0340895ba245823d"
+    }
+  ]
+}

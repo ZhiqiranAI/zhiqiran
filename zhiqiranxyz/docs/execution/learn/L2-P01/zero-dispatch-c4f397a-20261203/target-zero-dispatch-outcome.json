@@ -1,0 +1,93 @@
+{
+  "candidateSha": "c4f397a1df3a20c6f989081c0340895ba245823d",
+  "observedAt": "2026-12-03T07:13:43+00:00",
+  "fleet": {
+    "candidateSha": "c4f397a1df3a20c6f989081c0340895ba245823d",
+    "platform": "linux/amd64",
+    "result": "SIX_CANDIDATE_IMAGES_VERIFIED",
+    "fleetManifestSha256": "bec4854094bfb9e1c5890ced6ad7a9fa48fa54843b5e267ca2f46ff6e7326e86",
+    "imageArchiveSha256": "d6d41512913bad43e3973dd898d245436be2dc58e667cd4d758197fd1cee1c0b",
+    "fleetAttempt": "/srv/zhiqiran/.build-input-001a9023-20261201/attempt.UwG9Ro"
+  },
+  "preflight": {
+    "task": "L2-I01",
+    "exit": 0,
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "configDigest": "65cde1cead54339fc0c121ac56840b51bc83caf0e8911ddccb935f25c217f0fa",
+    "targetEnvironmentDigest": "6c5372c6b751a2cf7c19a4b5c97f3775ee9db4ad3593919fa9a63b8836c44b74",
+    "formalI01": "NOT_RUN"
+  },
+  "archive": {
+    "result": "ARCHIVE_CHECKPOINT_RECONCILED",
+    "priorHead": "69e28c485edd15eff8885d132af87ad43300ea8a63195695fa3383b3da875dab",
+    "head": "f268007e35e7a1b17913ec8be9fdda6c8756863bdb0d497cb3f04b9c63ffeed0",
+    "journalEvents": 5144,
+    "databaseWrite": false,
+    "finalReadbackHead": "5f46302daba904bd7316a3fc061aa00b2187caa9e00b2fc1c2df9f8847215d68",
+    "finalReadbackJournalEvents": 5556
+  },
+  "continuation": {
+    "planned": 60,
+    "executed": 60,
+    "successful": 60,
+    "syncP95Ms": 3674.2225770000005,
+    "syncMaxMs": 3743.029421000001,
+    "plannedCompleted": true,
+    "failures": []
+  },
+  "pageTurns": {
+    "count": 30,
+    "over200": 17,
+    "p95Ms": 815.1663860000008,
+    "medianMs": 224.26994650000006,
+    "maxMs": 910.1907279999996,
+    "thresholdMs": 200,
+    "result": "FAIL_THRESHOLD"
+  },
+  "coldStart": {
+    "successful": 10,
+    "p95Ms": 1111.5829840000001
+  },
+  "retest": {
+    "priorPlan": "e9103a05-c403-48f5-b45f-38fa8d30555f",
+    "priorState": "replan_pending",
+    "priorDelivered": false,
+    "at": "2026-12-03T07:10:31.362Z",
+    "result": "TARGET_RETEST_DELIVERED",
+    "planId": "62c5c448-76e3-46f2-8480-8198223a9339",
+    "actualRevision": 2,
+    "latencyMs": 5819,
+    "source": {
+      "file": "c4-single-retest-delivery-r2.ndjson",
+      "sha256": "dc39b55f950bda1b7e0a43879f5aa4d5532d8247a6cd5fc4c2f4ac7ea548ec1f"
+    },
+    "reportedWholeSecondsMs": 5000,
+    "dueAt": "2026-12-03T07:10:05.000Z",
+    "deliveredAt": "2026-12-03T07:10:10.819Z",
+    "afterRevocation": {
+      "revision": 3,
+      "state": "replan_pending",
+      "historicalDeliveryReceipts": 1
+    }
+  },
+  "collector": {
+    "result": "P01_COLLECTOR_ENABLED_RUNNING",
+    "sourceSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "image": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+    "envDigest": "fe5d0a6abc2ed2dd6987c17ffb280df9613f0d0b2d00669fb7d3fd02e5d1d68e"
+  },
+  "cleanup": {
+    "repeatPilotSessionsRevoked": 43,
+    "additionalSingleRetestSessionsRevoked": 1,
+    "initialFailedPilotSessionsRevoked": 1,
+    "remainingTestSessionsObserved": 0,
+    "testCredentialsPresent": false,
+    "remainingTemporaryLearnRights": 0,
+    "applicationLedgerNewRequests": 0,
+    "realDispatches": 0,
+    "nativeRetries": 0,
+    "costMicroCny": 0,
+    "sharedDeploymentUnchanged": true
+  },
+  "formalP01": "BLOCKED_ON_PAGE_P95_AND_SAME_SHA_G_I"
+}
