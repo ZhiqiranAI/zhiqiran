@@ -1,0 +1,428 @@
+{
+  "candidateSha": "c43ff1d97ba02f24f52d8e7064064fceb45e69f0",
+  "scope": "L2-P01 private Markdown latency specialist isolated loopback",
+  "result": "PASS_PRIVATE_MARKDOWN_PAGING_ZERO_DISPATCH",
+  "thresholdP95Ms": 200,
+  "quantile": "nearest rank ceil(0.95*N)",
+  "samples": {
+    "all": {
+      "planned": 220,
+      "attempted": 220,
+      "valid": 220,
+      "failures": 0,
+      "notAttempted": 0,
+      "over200": 4,
+      "elapsed": {
+        "n": 220,
+        "p95Ms": 135,
+        "maxMs": 421.69999999925494
+      },
+      "stages": {
+        "browserClickToRequest": {
+          "n": 220,
+          "p95Ms": 11.800000000745058,
+          "maxMs": 49.399999998509884
+        },
+        "requestToFirstByte": {
+          "n": 220,
+          "p95Ms": 114.5,
+          "maxMs": 400
+        },
+        "responseTransfer": {
+          "n": 220,
+          "p95Ms": 0.6999999992549419,
+          "maxMs": 4.5
+        },
+        "browserResponseToArticleVisible": {
+          "n": 220,
+          "p95Ms": 27.799999998882413,
+          "maxMs": 84.5
+        },
+        "archiveWriterWait": {
+          "n": 220,
+          "p95Ms": 0,
+          "maxMs": 0
+        },
+        "course-load": {
+          "n": 220,
+          "p95Ms": 104.72,
+          "maxMs": 389.59
+        },
+        "course-auth": {
+          "n": 220,
+          "p95Ms": 32.03,
+          "maxMs": 115.46
+        },
+        "course-db": {
+          "n": 220,
+          "p95Ms": 81.98,
+          "maxMs": 351.95
+        },
+        "course-archive-guard": {
+          "n": 220,
+          "p95Ms": 51.67,
+          "maxMs": 116.88
+        },
+        "course-db-setup": {
+          "n": 220,
+          "p95Ms": 13.33,
+          "maxMs": 34.41
+        },
+        "course-query": {
+          "n": 220,
+          "p95Ms": 16.04,
+          "maxMs": 71.37
+        }
+      }
+    },
+    "solo": {
+      "planned": 110,
+      "attempted": 110,
+      "valid": 110,
+      "failures": 0,
+      "notAttempted": 0,
+      "over200": 1,
+      "elapsed": {
+        "n": 110,
+        "p95Ms": 140.59999999962747,
+        "maxMs": 217.2999999988824
+      },
+      "stages": {
+        "browserClickToRequest": {
+          "n": 110,
+          "p95Ms": 15.899999998509884,
+          "maxMs": 49.399999998509884
+        },
+        "requestToFirstByte": {
+          "n": 110,
+          "p95Ms": 117.89999999850988,
+          "maxMs": 200.69999999925494
+        },
+        "responseTransfer": {
+          "n": 110,
+          "p95Ms": 0.6999999992549419,
+          "maxMs": 0.8000000007450581
+        },
+        "browserResponseToArticleVisible": {
+          "n": 110,
+          "p95Ms": 18.59999999962747,
+          "maxMs": 29.90000000037253
+        },
+        "archiveWriterWait": {
+          "n": 110,
+          "p95Ms": 0,
+          "maxMs": 0
+        },
+        "course-load": {
+          "n": 110,
+          "p95Ms": 108.28,
+          "maxMs": 184.41
+        },
+        "course-auth": {
+          "n": 110,
+          "p95Ms": 35.8,
+          "maxMs": 55.13
+        },
+        "course-db": {
+          "n": 110,
+          "p95Ms": 82.83,
+          "maxMs": 173.32
+        },
+        "course-archive-guard": {
+          "n": 110,
+          "p95Ms": 55.7,
+          "maxMs": 83.76
+        },
+        "course-db-setup": {
+          "n": 110,
+          "p95Ms": 15.17,
+          "maxMs": 25.24
+        },
+        "course-query": {
+          "n": 110,
+          "p95Ms": 20.34,
+          "maxMs": 71.37
+        }
+      }
+    },
+    "concurrent": {
+      "planned": 110,
+      "attempted": 110,
+      "valid": 110,
+      "failures": 0,
+      "notAttempted": 0,
+      "over200": 3,
+      "elapsed": {
+        "n": 110,
+        "p95Ms": 134.5,
+        "maxMs": 421.69999999925494
+      },
+      "stages": {
+        "browserClickToRequest": {
+          "n": 110,
+          "p95Ms": 11.099999999627471,
+          "maxMs": 17.799999998882413
+        },
+        "requestToFirstByte": {
+          "n": 110,
+          "p95Ms": 99.20000000111759,
+          "maxMs": 400
+        },
+        "responseTransfer": {
+          "n": 110,
+          "p95Ms": 0.6000000014901161,
+          "maxMs": 4.5
+        },
+        "browserResponseToArticleVisible": {
+          "n": 110,
+          "p95Ms": 33.5,
+          "maxMs": 84.5
+        },
+        "archiveWriterWait": {
+          "n": 110,
+          "p95Ms": 0,
+          "maxMs": 0
+        },
+        "course-load": {
+          "n": 110,
+          "p95Ms": 92.6,
+          "maxMs": 389.59
+        },
+        "course-auth": {
+          "n": 110,
+          "p95Ms": 31.22,
+          "maxMs": 115.46
+        },
+        "course-db": {
+          "n": 110,
+          "p95Ms": 69.86,
+          "maxMs": 351.95
+        },
+        "course-archive-guard": {
+          "n": 110,
+          "p95Ms": 41.36,
+          "maxMs": 116.88
+        },
+        "course-db-setup": {
+          "n": 110,
+          "p95Ms": 10.89,
+          "maxMs": 34.41
+        },
+        "course-query": {
+          "n": 110,
+          "p95Ms": 15.53,
+          "maxMs": 69.24
+        }
+      }
+    },
+    "actualColdOverlap": {
+      "planned": null,
+      "attempted": 110,
+      "valid": 110,
+      "failures": 0,
+      "notAttempted": null,
+      "over200": 3,
+      "elapsed": {
+        "n": 110,
+        "p95Ms": 134.5,
+        "maxMs": 421.69999999925494
+      },
+      "stages": {
+        "browserClickToRequest": {
+          "n": 110,
+          "p95Ms": 11.099999999627471,
+          "maxMs": 17.799999998882413
+        },
+        "requestToFirstByte": {
+          "n": 110,
+          "p95Ms": 99.20000000111759,
+          "maxMs": 400
+        },
+        "responseTransfer": {
+          "n": 110,
+          "p95Ms": 0.6000000014901161,
+          "maxMs": 4.5
+        },
+        "browserResponseToArticleVisible": {
+          "n": 110,
+          "p95Ms": 33.5,
+          "maxMs": 84.5
+        },
+        "archiveWriterWait": {
+          "n": 110,
+          "p95Ms": 0,
+          "maxMs": 0
+        },
+        "course-load": {
+          "n": 110,
+          "p95Ms": 92.6,
+          "maxMs": 389.59
+        },
+        "course-auth": {
+          "n": 110,
+          "p95Ms": 31.22,
+          "maxMs": 115.46
+        },
+        "course-db": {
+          "n": 110,
+          "p95Ms": 69.86,
+          "maxMs": 351.95
+        },
+        "course-archive-guard": {
+          "n": 110,
+          "p95Ms": 41.36,
+          "maxMs": 116.88
+        },
+        "course-db-setup": {
+          "n": 110,
+          "p95Ms": 10.89,
+          "maxMs": 34.41
+        },
+        "course-query": {
+          "n": 110,
+          "p95Ms": 15.53,
+          "maxMs": 69.24
+        }
+      }
+    },
+    "concurrentWithoutOverlap": {
+      "planned": null,
+      "attempted": 0,
+      "valid": 0,
+      "failures": 0,
+      "notAttempted": null,
+      "over200": 0,
+      "elapsed": {
+        "n": 0,
+        "p95Ms": null,
+        "maxMs": null
+      },
+      "stages": {
+        "browserClickToRequest": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "requestToFirstByte": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "responseTransfer": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "browserResponseToArticleVisible": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "archiveWriterWait": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "course-load": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "course-auth": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "course-db": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "course-archive-guard": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "course-db-setup": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        },
+        "course-query": {
+          "n": 0,
+          "p95Ms": null,
+          "maxMs": null
+        }
+      }
+    }
+  },
+  "firstAttempt": {
+    "exit": 1,
+    "valid": 0,
+    "notStarted": 220,
+    "evidence": {
+      "file": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/001a9023-ecs-20261201/20261203-p01-markdown-latency-r3/raw/browser.ndjson",
+      "bytes": 1396,
+      "sha256": "16f942c62f6a2443775234e600fd031e357dc2e14295cda97fe98a30784ec4f7"
+    }
+  },
+  "access": {
+    "freshLoaderPerTurn": 220,
+    "privateNoStore": 220,
+    "guest404": 4,
+    "signedInUnentitled404": 4,
+    "logoutsVerified": 2,
+    "postRightsRestoreGuest404": 4
+  },
+  "cleanup": {
+    "temporaryRightsActive": 0,
+    "credentialsPresent": false,
+    "isolatedRuntimeRemoved": true,
+    "modelRequests": 0,
+    "normalDispatches": 0,
+    "attempts": 0,
+    "providerReceipts": 0,
+    "costMicroCny": 0
+  },
+  "invocation": {
+    "InvokeId": "t-sh074ybuklkc5c0",
+    "StartTime": "2026-12-03T08:10:40Z",
+    "FinishedTime": "2026-12-03T08:12:04Z",
+    "InvocationStatus": "Success",
+    "ExitCode": 0,
+    "Dropped": 0
+  },
+  "build": {
+    "at": "2026-12-03T07:56:26+00:00",
+    "buildExit": 0,
+    "buildLogSHA256": "98cd3100d7ef23a964e2ef23911b4a922f9a3434f24b5e404355c9582206f862",
+    "candidateSha": "c43ff1d97ba02f24f52d8e7064064fceb45e69f0",
+    "configDigest": "sha256:91b520100a76fba47b5e881760b2a932ddf25df6065d64dca7b8e27cd88a9b3c",
+    "manifestDigest": "sha256:8b933ff37cbeba054402ae58ccbccc985d75d0e8bf2456c5f5d0b31f65c5e13a",
+    "platform": "linux/amd64",
+    "result": "LEARN_IMAGE_VERIFIED",
+    "tag": "zhiqiranxyz-ecs-candidate/learn:c43ff1d97ba02f24f52d8e7064064fceb45e69f0"
+  },
+  "digests": {
+    "candidateConfiguration": "00ad76d00b829a95cad58058ddcd89477ff8f20fcb1f3ce6de083302796e6b33",
+    "targetEnvironment": "e01b687974218439dba26c21815e2ba60578fcf35f9e9f110c4c7f4db1508ee9",
+    "actualLearnWebEnvironment": "35525dace073d9178972af22886fe4e39db0dbd33ee9d10aa0c642cc1b835b8c",
+    "actualLearnWebImage": "sha256:91b520100a76fba47b5e881760b2a932ddf25df6065d64dca7b8e27cd88a9b3c"
+  },
+  "gF": {
+    "result": "PASS",
+    "tests": 941,
+    "commands": 24,
+    "verificationId": "6b72b2b3-8dd2-4db6-b47e-8e537258ade7"
+  },
+  "i01": {
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "exit": 0,
+    "scope": "L2-I01-development-zero-dispatch-prebuild"
+  },
+  "formalI01": "NOT_RUN",
+  "formalI02": "NOT_RUN",
+  "gI": "NOT_SIGNED",
+  "p01Admission": "NOT_RUN",
+  "formalP01": "NOT_RUN"
+}
