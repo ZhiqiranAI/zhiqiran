@@ -17,6 +17,7 @@ import {
 import { cleanMarkdown } from "../content/safe-markdown";
 import type { Principal } from "./auth.server";
 import type { DeliveryObjects } from "./delivery-objects.server";
+import { courseTiming, type CourseTiming } from "./measurements.server";
 import {
   DataError,
   type LearnDatabase,
@@ -85,6 +86,7 @@ export function createOnlineCourseReader(
     subject: string,
     lesson: string | null,
     mediaOnly = false,
+    timing?: CourseTiming,
   ) {
     if (
       !onlineCourseIdPattern.test(subject) ||
@@ -103,6 +105,9 @@ export function createOnlineCourseReader(
         )
       ).rows[0].data;
     };
+    if (!mediaOnly) {
+      return db.readCourse(principal, load, timing ?? courseTiming());
+    }
     return principal
       ? db.withIdentity(principal, "learner", load)
       : db.transaction(async (c) => {
@@ -143,8 +148,11 @@ export function createOnlineCourseReader(
       principal: Principal | null,
       subject: string,
       lessonId: string | null,
+      timing = courseTiming(),
     ): Promise<OnlineCoursePage> {
-      const result = await read(principal, subject, lessonId);
+      const result = await timing.measure("course-db", () =>
+        read(principal, subject, lessonId, false, timing),
+      );
       if (!("lessons" in result)) return { state: result.state };
       const {
         state,

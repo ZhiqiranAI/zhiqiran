@@ -8,7 +8,11 @@ import {
   accountData,
 } from "../src/server/operations.server";
 import { createOperationsMaintenance } from "../src/server/recovery.server";
-import { createFileSecurityArchive } from "../scripts/security-archive.mjs";
+import {
+  createFileSecurityArchive,
+  createProductionSecurityArchive,
+} from "../scripts/security-archive.mjs";
+import { courseTiming } from "../src/server/measurements.server";
 let f: Awaited<ReturnType<typeof fixture>>;
 const root = path.resolve(".artifacts/f0801-journal");
 beforeAll(async () => {
@@ -21,6 +25,41 @@ afterAll(async () => {
 });
 beforeEach(async () => {
   await reset(f.pg);
+});
+it("F0801-COURSE-READ bypasses a held writer lock, enforces SQL read-only and fails closed during an unresolved archive commit or restore", async () => {
+  const directory = path.join(root, "course-read");
+  const archive = await createProductionSecurityArchive(directory);
+  const writer = await createProductionSecurityArchive(directory);
+  const db = createDatabase({
+    transaction: (work) => f.pg.transaction(work),
+    securityArchive: archive,
+  }, "real");
+  const read = () => db.readCourse(
+    person(),
+    (connection) => connection.query(
+      "SELECT current_setting('learn.actor_id') actor, current_setting('learn.surface') surface, current_setting('transaction_read_only') readonly",
+    ),
+    courseTiming(),
+  );
+  await writer.exclusive(async () => {
+    expect((await read()).rows).toEqual([
+      { actor: person().userId, surface: "learner", readonly: "on" },
+    ]);
+    await expect(db.readCourse(
+      person(),
+      (connection) => connection.query("DELETE FROM learn_goals"),
+      courseTiming(),
+    )).rejects.toMatchObject({ code: "DATABASE_UNAVAILABLE" });
+    await expect(db.readCourse(
+      person(),
+      async () => writeFile(path.join(directory, "pending.json"), "{}"),
+      courseTiming(),
+    )).rejects.toMatchObject({ code: "DATABASE_UNAVAILABLE" });
+    await expect(read()).rejects.toMatchObject({ code: "DATABASE_UNAVAILABLE" });
+    await rm(path.join(directory, "pending.json"));
+  });
+  await writeFile(path.join(directory, "restore-quarantine.json"), "{}");
+  await expect(read()).rejects.toMatchObject({ code: "DATABASE_UNAVAILABLE" });
 });
 it("F0801-JOURNAL security changes acknowledged only after separate durable archive commit, without personal bodies or raw identities", async () => {
   const archive = createFileSecurityArchive(path.join(root, "committed")),

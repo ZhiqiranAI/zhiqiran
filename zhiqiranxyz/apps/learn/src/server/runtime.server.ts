@@ -29,7 +29,7 @@ import { paymentOperations } from "./course-payment-operations.server";
 import { paymentOperationsPath } from "../payment-operations";
 import { selfStudyContext } from "../../../../packages/core/src/courses/study";
 import { selfIndex, claimSelf, commandSelf } from "./self-entitlements.server";
-import { withServerTiming } from "./measurements.server";
+import { courseTiming, withServerTiming } from "./measurements.server";
 import {
   accountData,
   operationsData,
@@ -365,11 +365,17 @@ export function createRuntime(
       csrfToken: csrfToken(p.sessionId, config),
     };
   }
-  async function onlineCourse(request: Request, subject: string, lesson: string | null) {
+  async function onlineCourse(
+    request: Request,
+    subject: string,
+    lesson: string | null,
+    timing = courseTiming(),
+  ) {
     const page = await onlineReader.page(
-      await adapter.session(request),
+      await timing.measure("course-auth", () => adapter.session(request)),
       subject,
       lesson,
+      timing,
     );
     return testCheckout && "course" in page
       ? { ...page, testCheckout: true as const }
@@ -488,8 +494,12 @@ export function createRuntime(
           return await onlineReader.respond(request, () => adapter.session(request), subject, lesson, part, params.get("v")!);
         }
         if (!part && request.method === "GET") {
-          const page = await onlineCourse(request, subject, lesson ?? null);
-          return Response.json({ requestId, data: page }, { status: onlineCourseStatus(page), headers: { ...headers, Vary: "Cookie" } });
+          const timing = courseTiming();
+          const page = await onlineCourse(request, subject, lesson ?? null, timing);
+          return Response.json(
+            { requestId, data: page },
+            { status: onlineCourseStatus(page), headers: { ...headers, Vary: "Cookie", "Server-Timing": timing.header() } },
+          );
         }
       }
       if (path === learnEvidencePath) return json(await evidence.verify(request));

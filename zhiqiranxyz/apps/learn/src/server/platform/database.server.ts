@@ -1,5 +1,6 @@
 import type { Principal } from "../auth.server";
 import type { PlatformPgTransaction } from "@zhiqiran/platform/database";
+import type { CourseTiming } from "../measurements.server";
 
 export type Row = Record<string, unknown>;
 export interface SqlConnection {
@@ -34,6 +35,7 @@ export async function withStatementTimeout<T>(
 
 export interface SecurityArchive {
   exclusive?<T>(work: () => Promise<T>): Promise<T>;
+  assertReadable?(): Promise<void>;
   stage(checkpoint: unknown): Promise<string | null>;
   committed(token: string | null): Promise<void>;
 }
@@ -256,6 +258,40 @@ export function createDatabase(
     return result;
   }
   return {
+    async readCourse<T>(
+      principal: Principal | null,
+      work: (connection: SqlConnection) => Promise<T>,
+      timing: CourseTiming,
+    ): Promise<T> {
+      assertPrincipal(principal);
+      const archive = driver.securityArchive;
+      if (mode === "real" && !archive?.assertReadable)
+        throw new DataError("SECURITY_ARCHIVE_REQUIRED");
+      const guard = () =>
+        timing.measure("course-archive-guard", async () => archive?.assertReadable?.());
+      try {
+        // SQL enforces that a page read cannot create an archive event.
+        // Check availability on both sides of the read, including any pending
+        // commit or recovery quarantine, without entering the writer queue.
+        await guard();
+        const value = await driver.transaction(async (connection) => {
+          await timing.measure("course-db-setup", async () => {
+            await connection.query("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY");
+            await connection.query(
+              `SELECT set_config('learn.runtime_mode',$1,true),
+                      set_config('learn.actor_id',$2,true),
+                      set_config('learn.surface',$3,true)`,
+              [mode, principal?.userId ?? "", principal ? "learner" : "public_reader"],
+            );
+          });
+          return timing.measure("course-query", () => work(connection));
+        });
+        await guard();
+        return value;
+      } catch (error) {
+        throw dataError(error);
+      }
+    },
     async transaction<T>(
       work: (connection: SqlConnection) => Promise<T>,
     ): Promise<T> {
@@ -273,12 +309,7 @@ export function createDatabase(
       work: (connection: SqlConnection) => Promise<T>,
       reportFailure?: ReportFailure,
     ): Promise<T> {
-      if (
-        !principal.userId ||
-        Date.parse(principal.expiresAt) <= Date.now() ||
-        !Number.isFinite(Date.parse(principal.expiresAt))
-      )
-        throw new DataError("AUTH_REQUIRED");
+      assertPrincipal(principal);
       let phase: DatabasePhase = "begin";
       const mark: MarkPhase = reportFailure
         ? (value) => {
@@ -312,6 +343,12 @@ export function createDatabase(
       }
     },
   };
+}
+function assertPrincipal(principal: Principal | null) {
+  if (!principal) return;
+  const expiry = Date.parse(principal.expiresAt);
+  if (!principal.userId || !Number.isFinite(expiry) || expiry <= Date.now())
+    throw new DataError("AUTH_REQUIRED");
 }
 export type LearnDatabase = ReturnType<typeof createDatabase>;
 

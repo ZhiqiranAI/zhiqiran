@@ -28,17 +28,21 @@ export function createFileSecurityArchive(directory) {
   const root = path.resolve(directory),
     pending = path.join(root, "pending.json"),
     current = path.join(root, "current.json");
+  async function assertNoPending() {
+    try {
+      await lstat(pending);
+      throw Error("SECURITY_ARCHIVE_UNCERTAIN");
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+    }
+  }
   return {
+    assertReadable: assertNoPending,
     async stage(checkpoint) {
       await mkdir(root, { recursive: true, mode: 0o700 });
       if ((await lstat(root)).isSymbolicLink())
         throw Error("SECURITY_ARCHIVE_UNSAFE");
-      try {
-        await lstat(pending);
-        throw Error("SECURITY_ARCHIVE_UNCERTAIN");
-      } catch (e) {
-        if (e.code !== "ENOENT") throw e;
-      }
+      await assertNoPending();
       const head = sha(JSON.stringify(checkpoint));
       try {
         if (JSON.parse(await readFile(current, "utf8")).head === head)
@@ -66,12 +70,7 @@ export function createFileSecurityArchive(directory) {
       await syncDirectory(root);
     },
     async latest() {
-      try {
-        await lstat(pending);
-        throw Error("SECURITY_ARCHIVE_UNCERTAIN");
-      } catch (e) {
-        if (e.code !== "ENOENT") throw e;
-      }
+      await assertNoPending();
       const result = JSON.parse(await readFile(current, "utf8"));
       if (sha(JSON.stringify(result.checkpoint)) !== result.head)
         throw Error("SECURITY_ARCHIVE_CORRUPT");
@@ -80,8 +79,8 @@ export function createFileSecurityArchive(directory) {
   };
 }
 
-// Shared durable volume reference implementation. Every production transaction
-// acquires the same atomic directory lock, including its SQL commit and receipt.
+// Shared durable volume. Mutating transactions hold the atomic directory lock
+// through SQL commit and archive confirmation.
 export async function createProductionSecurityArchive(
   directory,
   { allowQuarantine = false, identity } = {},
@@ -122,7 +121,7 @@ export async function createProductionSecurityArchive(
         path.join(root, "restore-quarantine.json"),
         "RECOVERY_QUARANTINED",
       );
-    await absent(path.join(root, "pending.json"), "SECURITY_ARCHIVE_UNCERTAIN");
+    await archive.assertReadable();
   }
   async function acquireWriter() {
     const deadline = performance.now() + writerWaitMs;
@@ -143,6 +142,7 @@ export async function createProductionSecurityArchive(
   return {
     ...archive,
     directory: root,
+    assertReadable: prepare,
     async exclusive(work) {
       if (context.getStore()) return work();
       await prepare();

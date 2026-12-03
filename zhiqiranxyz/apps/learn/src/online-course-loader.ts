@@ -1,5 +1,6 @@
 import { createMiddleware, createServerFn } from "@tanstack/react-start";
 import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
+import { courseTiming } from "./server/measurements.server";
 import {
   onlineCourseIdPattern,
   onlineCoursePathPattern,
@@ -23,11 +24,17 @@ export const loadOnlineCourse = createServerFn({ method: "GET" })
     setResponseHeader("Vary", "Cookie");
     setResponseHeader("Referrer-Policy", "no-referrer");
     const { runtime } = await import("./server/runtime.server");
-    return runtime.onlineCourse(
-      getRequest(),
-      data.courseId,
-      data.lessonId ?? null,
-    );
+    const timing = courseTiming();
+    try {
+      return await runtime.onlineCourse(
+        getRequest(),
+        data.courseId,
+        data.lessonId ?? null,
+        timing,
+      );
+    } finally {
+      setResponseHeader("Server-Timing", timing.header());
+    }
   });
 
 export const onlineCoursePageMiddleware = createMiddleware().server(
@@ -35,11 +42,14 @@ export const onlineCoursePageMiddleware = createMiddleware().server(
     const match = onlineCoursePathPattern.exec(new URL(request.url).pathname);
     if (!match) return next();
     const { runtime } = await import("./server/runtime.server");
+    const timing = courseTiming();
     const onlineCoursePage = await runtime.onlineCourse(
       request,
       match[1],
       match[2] ?? null,
+      timing,
     );
+    setResponseHeader("Server-Timing", timing.header());
     const result = await next({ context: { onlineCoursePage } });
     const status = onlineCourseStatus(onlineCoursePage);
     if (status === 200 || result.response.status !== 200) return result;
