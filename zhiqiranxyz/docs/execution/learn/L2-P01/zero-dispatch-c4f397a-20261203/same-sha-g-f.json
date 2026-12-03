@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "sha": "c4f397a1df3a20c6f989081c0340895ba245823d",
+  "result": "PASS",
+  "reviewStatus": "READY",
+  "scope": "FIRST_BATCH_F_CONTROLLED_ONLY",
+  "reviewer": "Codex local acceptance review",
+  "reviewedAt": "2026-12-03T03:04:46+00:00",
+  "verificationId": "7b3afe9e-43da-45a0-ae77-7eac98ba37d0",
+  "frozenPassingTests": 940,
+  "commandsPassed": 24,
+  "frozenTestsByApp": {
+    "learn": 620,
+    "tool": 269,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "localBuildFilesVerified": {
+    "learn": 165,
+    "tool": 40,
+    "www": 67,
+    "api": 68
+  },
+  "imageBuild": "NOT_RUN",
+  "realIntegration": "NOT_RUN",
+  "realPerformance": "NOT_RUN",
+  "release": "NOT_RUN",
+  "productionDecision": "NO-GO",
+  "l2IntegrationAdmission": "PENDING_SAME_SHA_TARGET_WITH_ARTIFACTS",
+  "nextTask": "L2-I01",
+  "evidence": [
+    {
+      "file": "receipt.json",
+      "sha256": "f9a0e6dcf9272696150c9fb304d56e7c1cb824f1bb1eb90ab948fa29ed72b54a"
+    },
+    {
+      "file": "candidate.json",
+      "sha256": "f762adcfcabf0c5db16e76580a8d93f7d6193e6b1fe849d282de04143c00e194"
+    },
+    {
+      "file": "assertions.json",
+      "sha256": "4a2da89e9652746c919daff99cd648589d6fee0cb174d8b0089f637161c9c71f"
+    },
+    {
+      "file": "f-review.json",
+      "sha256": "98ab396a04c9ab63ddf0fabc63f72f3f26340ef8ce7ae538b6c2cbf893b82c4e"
+    }
+  ]
+}

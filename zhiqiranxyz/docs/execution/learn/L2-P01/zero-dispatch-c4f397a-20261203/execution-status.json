@@ -1,0 +1,51 @@
+{
+  "observedAt": "2026-12-03T03:18:45+00:00",
+  "instance": "i-uf6i1vsrq19akrpa10el",
+  "calls": {
+    "zero-dispatch-ecs-build": {
+      "InvokeId": "t-sh074xjr0br4t8g",
+      "StartTime": "2026-12-03T02:55:41Z",
+      "FinishedTime": "",
+      "InvocationStatus": "Timeout",
+      "ErrorCode": "ClientNotRunning",
+      "ExitCode": null,
+      "Dropped": 0
+    },
+    "zero-dispatch-final-ecs-build": {
+      "InvokeId": "t-sh074xkh9b49k3k",
+      "StartTime": "2026-12-03T03:06:37Z",
+      "FinishedTime": "",
+      "InvocationStatus": "Running",
+      "ErrorCode": "",
+      "ExitCode": null,
+      "Dropped": 0
+    },
+    "zero-dispatch-pilot-prereqs": {
+      "InvokeId": "t-sh074xkp7470zr4",
+      "StartTime": "",
+      "FinishedTime": "",
+      "InvocationStatus": "Aborted",
+      "ErrorCode": "ClientNetworkBlocked",
+      "ExitCode": null,
+      "Dropped": 0
+    },
+    "zero-dispatch-pilot-prereqs-r2": {
+      "InvokeId": "t-sh074xl6vxwm4u8",
+      "StartTime": "",
+      "FinishedTime": "",
+      "InvocationStatus": "Aborted",
+      "ErrorCode": "ClientNotRunning",
+      "ExitCode": null,
+      "Dropped": 0
+    }
+  },
+  "workbench": "FAIL_TEMPORARY_SSH_KEY_LOGIN",
+  "vnc": "CONNECTED_OS_LOGIN_REQUIRED",
+  "candidateImageEvidence": "PENDING",
+  "testAccountsRenewed": 0,
+  "testCredentialsTransferred": 0,
+  "targetPilot": "NOT_RUN",
+  "modelDispatches": 0,
+  "modelRetries": 0,
+  "modelCostMicroCny": 0
+}
