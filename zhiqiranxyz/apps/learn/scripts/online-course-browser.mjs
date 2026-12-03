@@ -98,20 +98,34 @@ try {
   await page.goto(catalog);
   await page.getByRole("link", { name: "什么是提示词" }).click();
   await expect(page.getByText(/只根据下面的会议记录列出待办/)).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  const documentToken = await page.evaluate(() => {
+    const token = crypto.randomUUID();
+    document.documentElement.dataset.readerDocument = token;
+    return token;
+  });
   const next = page.getByRole("link", { name: /下一节.*用同一组输入比较输出/ });
+  const hoverStart = requests.length;
   await next.hover();
   await page.waitForTimeout(175);
   assert.equal(
-    requests.filter(
+    requests.slice(hoverStart).filter(
       (p) =>
         p === paid || p.startsWith("/api" + paid) || p.includes("/_serverFn/"),
     ).length,
     0,
   );
+  const navigationLoad = page.waitForResponse((response) =>
+    new URL(response.url()).pathname.startsWith("/_serverFn/"),
+  );
   await next.click();
   await expect(
     page.getByRole("heading", { name: "本课节需开通课程" }),
   ).toBeVisible();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.readerDocument), documentToken);
+  const navigationResponse = await navigationLoad;
+  assert.match(navigationResponse.headers()["cache-control"] ?? "", /no-store/);
+  assertNoPrivate(await navigationResponse.text());
   assertNoPrivate(await html(paid));
   assertNoPrivate(await page.content());
   assertNoPrivate(await (await guest.request.get("/api" + paid)).text());
@@ -196,6 +210,7 @@ try {
           scope: "fixture",
           checked: [
             "SSR and locked HTML/loader/prefetch",
+            "same-document lesson navigation with fresh access check",
             "anonymous lesson text",
             "login return",
             "public, paid, draft and withdrawn",
