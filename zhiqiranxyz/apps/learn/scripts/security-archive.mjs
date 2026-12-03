@@ -1,7 +1,10 @@
 import { mkdir, open, readFile, rename, unlink, lstat } from "node:fs/promises";
 import { createHash, randomUUID } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
 import path from "node:path";
 const sha = (b) => createHash("sha256").update(b).digest("hex");
+const writerWaitMs = 250;
+const writerPollMs = 20;
 async function durableWrite(file, body) {
   const h = await open(file, "wx", 0o600);
   try {
@@ -121,17 +124,29 @@ export async function createProductionSecurityArchive(
       );
     await absent(path.join(root, "pending.json"), "SECURITY_ARCHIVE_UNCERTAIN");
   }
+  async function acquireWriter() {
+    const deadline = performance.now() + writerWaitMs;
+    for (;;) {
+      try {
+        await mkdir(lock, { mode: 0o700 });
+        return;
+      } catch (error) {
+        if (error.code !== "EEXIST") throw error;
+        const remaining = deadline - performance.now();
+        if (remaining <= 0) throw Error("SECURITY_ARCHIVE_BUSY_OR_UNCERTAIN");
+        // Wait only for the lock. SQL and archive confirmation are never replayed.
+        await delay(Math.min(writerPollMs, remaining));
+        if (performance.now() >= deadline) throw Error("SECURITY_ARCHIVE_BUSY_OR_UNCERTAIN");
+      }
+    }
+  }
   return {
     ...archive,
     directory: root,
     async exclusive(work) {
       if (context.getStore()) return work();
       await prepare();
-      try {
-        await mkdir(lock, { mode: 0o700 });
-      } catch {
-        throw Error("SECURITY_ARCHIVE_BUSY_OR_UNCERTAIN");
-      }
+      await acquireWriter();
       try {
         await prepare();
         return await context.run(true, work);

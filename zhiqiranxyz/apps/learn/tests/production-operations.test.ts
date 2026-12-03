@@ -285,6 +285,29 @@ it("F0801-R2-ARCHIVE independent instances reject a busy writer; nested administ
     "SECURITY_ARCHIVE_BUSY_OR_UNCERTAIN",
   );
 });
+it("F0801-R2-ARCHIVE waits for a short competing transaction before running work once", async () => {
+  const root = path.join(dir, "short-lock"),
+    first = await createProductionSecurityArchive(root),
+    second = await createProductionSecurityArchive(root);
+  const events: string[] = [];
+  let entered!: () => void;
+  let release!: () => void;
+  const lockEntered = new Promise<void>((resolve) => { entered = resolve; });
+  const released = new Promise<void>((resolve) => { release = resolve; });
+  const writer = first.exclusive(async () => {
+    events.push("entered");
+    entered();
+    await released;
+    events.push("finished");
+  });
+  await lockEntered;
+  const next = second.exclusive(async () => {
+    events.push("next");
+  });
+  setTimeout(release, 60);
+  await Promise.all([writer, next]);
+  expect(events).toEqual(["entered", "finished", "next"]);
+});
 it("F0801-R2-ARCHIVE unknown confirmation persists pending and lock, refuses restart; no automatic cleanup", async () => {
   const e = env(),
     a = await createProductionSecurityArchive(

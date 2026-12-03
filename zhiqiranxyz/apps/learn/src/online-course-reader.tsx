@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { CourseAccessBoundary } from "./course-access-boundary";
 import { SafeMarkdown } from "./content/safe-markdown";
 import { DownloadPanel } from "./download-panel";
@@ -17,6 +17,7 @@ const states = {
   withdrawn: "内容已撤下",
   not_found: "课程或课节不存在",
 };
+const lessonRoute = "/courses/$courseId/lessons/$lessonId";
 
 export function OnlineCourseReader({
   courseId,
@@ -92,12 +93,14 @@ export function OnlineCourseReader({
           <ol>
             {page.directory.map((entry) => (
               <li key={entry.id}>
-                <a
-                  href={onlineLessonPath(courseId, entry.id)}
-                  aria-current={lessonId === entry.id ? "page" : undefined}
+                <Link
+                  to={lessonRoute}
+                  params={{ courseId, lessonId: entry.id }}
+                  preload={false}
+                  activeOptions={{ exact: true, includeSearch: false, includeHash: false }}
                 >
                   {entry.title}
-                </a>
+                </Link>
                 {" · "}
                 {entry.free ? "免费" : page.entitled ? "已开通" : "付费 · 锁定"}
               </li>
@@ -204,16 +207,16 @@ export function OnlineCourseReader({
           <nav aria-label="课节导航">
             {previous && (
               <p>
-                <a href={onlineLessonPath(courseId, previous.id)}>
+                <Link to={lessonRoute} params={{ courseId, lessonId: previous.id }} preload={false}>
                   上一节 · {previous.title}
-                </a>
+                </Link>
               </p>
             )}
             {next && (
               <p>
-                <a href={onlineLessonPath(courseId, next.id)}>
+                <Link to={lessonRoute} params={{ courseId, lessonId: next.id }} preload={false}>
                   下一节 · {next.title}
-                </a>
+                </Link>
               </p>
             )}
           </nav>
