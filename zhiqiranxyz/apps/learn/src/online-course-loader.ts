@@ -49,17 +49,15 @@ export const onlineCoursePageMiddleware = createMiddleware().server(
       match[2] ?? null,
       timing,
     );
-    setResponseHeader("Server-Timing", timing.header());
+    const serverTiming = timing.header();
     const result = await next({ context: { onlineCoursePage } });
     const status = onlineCourseStatus(onlineCoursePage);
-    if (status === 200 || result.response.status !== 200) return result;
-    return {
-      ...result,
-      response: new Response(result.response.body, {
-        status,
-        headers: result.response.headers,
-      }),
-    };
+    const headers = new Headers(result.response.headers);
+    headers.append("Server-Timing", serverTiming);
+    return new Response(result.response.body, {
+      status: result.response.status === 200 ? status : result.response.status,
+      headers,
+    });
   },
 );
 

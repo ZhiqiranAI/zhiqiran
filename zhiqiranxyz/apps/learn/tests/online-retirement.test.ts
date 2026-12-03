@@ -1,12 +1,15 @@
 import { afterEach, beforeAll, beforeEach, expect, it } from "vitest";
-import { readFile, readdir } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { Readable } from "node:stream";
 import { createHash } from "node:crypto";
 import { createRuntime } from "../src/server/runtime.server";
 import { createFixtureAuthority, readConfig } from "../src/server/auth.server";
 import { createFileReviewService } from "../src/server/file-review.server";
 import { convertDocument } from "../src/server/document-converter.server";
-import { createDatabase, type SqlConnection } from "../src/server/platform/database.server";
+import { createDatabase, type SecurityArchive, type SqlConnection } from "../src/server/platform/database.server";
+import { createFileSecurityArchive } from "../scripts/security-archive.mjs";
 import { fixture, reset, self, cohort, person } from "./platform-fixture";
 import { seedStudy, studyContext } from "./study-fixture";
 
@@ -17,6 +20,7 @@ let retire: string, fence: string, permissions: string;
 let courseMigrations: string[];
 let bytes: Buffer;
 let digest: string;
+let archiveDirectory: string | undefined;
 
 beforeAll(async () => {
   const sql = new URL("../db/initialization/", import.meta.url);
@@ -30,7 +34,11 @@ beforeAll(async () => {
   digest = createHash("sha256").update(bytes).digest("hex");
 }, 30_000);
 beforeEach(async () => { f = await fixture(); }, 30_000);
-afterEach(async () => { await f?.pg.close(); });
+afterEach(async () => {
+  await f?.pg.close();
+  if (archiveDirectory) await rm(archiveDirectory, { recursive: true, force: true });
+  archiveDirectory = undefined;
+});
 
 async function migrate() {
   await f.pg.exec(retire);
@@ -50,8 +58,13 @@ async function provision() {
   `);
 }
 
-function roleDb(role: "learn_web_runtime" | "learn_preview_runtime", mode: "fixture" | "real" = "fixture") {
+function roleDb(
+  role: "learn_web_runtime" | "learn_preview_runtime",
+  mode: "fixture" | "real" = "fixture",
+  securityArchive?: SecurityArchive,
+) {
   return createDatabase({
+    securityArchive,
     transaction: (work) => f.pg.transaction(async (tx) => {
       await tx.exec("SET LOCAL ROLE " + role);
       return work(tx as SqlConnection);
@@ -231,7 +244,8 @@ it("L20802-FIRST-BATCH preserves current course admission across both migrations
   await provision();
   await f.pg.exec(permissions);
   await f.pg.exec("UPDATE learn_subjects SET current_digest=repeat('d',64) WHERE id='study'");
-  const web = roleDb("learn_web_runtime", "real");
+  archiveDirectory = await mkdtemp(join(tmpdir(), "learn-retirement-archive-"));
+  const web = roleDb("learn_web_runtime", "real", createFileSecurityArchive(archiveDirectory));
   const { call } = runtime(web);
   const query = new URLSearchParams({ context: JSON.stringify(studyContext) });
   const course = "/api/learner/courses/study?" + query;
