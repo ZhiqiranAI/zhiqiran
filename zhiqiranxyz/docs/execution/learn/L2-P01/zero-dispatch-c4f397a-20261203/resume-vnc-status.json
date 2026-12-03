@@ -1,0 +1,86 @@
+{
+  "candidateSha": "c4f397a1df3a20c6f989081c0340895ba245823d",
+  "observedAt": "2026-12-03T03:29:01+00:00",
+  "instanceId": "i-uf6i1vsrq19akrpa10el",
+  "windowEndsAt": "2026-12-03T20:00:00+08:00",
+  "vnc": {
+    "destination": "original development ECS",
+    "operatorReportedLoggedIn": true,
+    "observed": "CONNECTED_OS_LOGIN_PROMPT_AFTER_RECONNECT"
+  },
+  "build": {
+    "InvokeId": "t-sh074xkh9b49k3k",
+    "StartTime": "2026-12-03T03:06:37Z",
+    "FinishedTime": "",
+    "InvokeRecordStatus": "Running",
+    "InvocationStatus": "Running",
+    "ErrorCode": "",
+    "ExitCode": null,
+    "Dropped": 0
+  },
+  "probe": {
+    "InvokeId": "t-sh074xmg0o90ge8",
+    "StartTime": "",
+    "FinishedTime": "",
+    "InvokeRecordStatus": "Failed",
+    "InvocationStatus": "Aborted",
+    "ErrorCode": "ClientNotRunning",
+    "ExitCode": null,
+    "Dropped": 0
+  },
+  "readonlyDatabase": {
+    "userCount": 20,
+    "temporaryEntitlements": 0,
+    "newToolRequests": 0,
+    "newDispatches": 0,
+    "providerReceipts": 0,
+    "at": "2026-12-03T03:27:27.033Z"
+  },
+  "disposition": {
+    "status": "BLOCKED_PENDING_HOST_COMMAND_CHANNEL",
+    "candidateImageReadback": "NOT_VERIFIED",
+    "actualPilot": "NOT_RUN",
+    "sessionsCreated": 0,
+    "credentialsTransferred": 0,
+    "normalDispatches": 0,
+    "modelRetries": 0,
+    "modelCostMicroCny": 0
+  },
+  "evidence": [
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-pilot-prereqs-vnc.invocation.json",
+      "bytes": 116,
+      "sha256": "d9d99d2ee233e289dfed988f5be91a0de4241521ee6da3142338329f04c3be8d"
+    },
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-pilot-prereqs-vnc.result.json",
+      "bytes": 735,
+      "sha256": "5f47fe13beadd55002d01f5140923c5c1c8e72284f1f39f64dc1fb8c4bd0b620"
+    },
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-pilot-prereqs-vnc.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-final-ecs-build.result.json",
+      "bytes": 690,
+      "sha256": "e3630a85e3e80b901ce4ae776f180df306678238483dfcf1fa4781ed65e7a09f"
+    },
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-final-ecs-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-resume-20261203-target-readonly.json",
+      "bytes": 760,
+      "sha256": "9324ec51c4fcfba9bd5b766ef55625454f25b026c15e40debeb8d7234c75b326"
+    },
+    {
+      "file": "resume-vnc-20261203/zero-dispatch-resume-20261203-target-readonly.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ]
+}
