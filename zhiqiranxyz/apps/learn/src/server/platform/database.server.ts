@@ -240,22 +240,27 @@ export function createDatabase(
     return result;
   }
   let archiveQueue: Promise<unknown> = Promise.resolve();
-  function durableTransaction<T>(
-    work: (connection: SqlConnection) => Promise<T>,
+  function orderedArchive<T>(
+    work: () => Promise<T>,
     mark: MarkPhase = ignorePhase,
   ): Promise<T> {
-    if (!driver.securityArchive) return performTransaction(work, mark);
+    const archive = driver.securityArchive;
+    if (!archive) return work();
     const result = archiveQueue.then(() => {
       mark("archive_lock");
-      return driver.securityArchive?.exclusive
-        ? driver.securityArchive.exclusive(() => performTransaction(work, mark))
-        : performTransaction(work, mark);
+      return archive.exclusive ? archive.exclusive(work) : work();
     });
     archiveQueue = result.then(
       () => undefined,
       () => undefined,
     );
     return result;
+  }
+  function durableTransaction<T>(
+    work: (connection: SqlConnection) => Promise<T>,
+    mark: MarkPhase = ignorePhase,
+  ): Promise<T> {
+    return orderedArchive(() => performTransaction(work, mark), mark);
   }
   return {
     async readCourse<T>(
@@ -269,7 +274,7 @@ export function createDatabase(
         throw new DataError("SECURITY_ARCHIVE_REQUIRED");
       const guard = () =>
         timing.measure("course-archive-guard", async () => archive?.assertReadable?.());
-      try {
+      const read = async () => {
         // SQL enforces that a page read cannot create an archive event.
         // Check availability on both sides of the read, including any pending
         // commit or recovery quarantine, without entering the writer queue.
@@ -288,6 +293,10 @@ export function createDatabase(
         });
         await guard();
         return value;
+      };
+      try {
+        // The browser fixture shares an in-process archive with its jobs.
+        return await (mode === "fixture" ? orderedArchive(read) : read());
       } catch (error) {
         throw dataError(error);
       }
