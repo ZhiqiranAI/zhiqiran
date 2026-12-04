@@ -1,0 +1,8 @@
+{
+  "result": "READY_FOR_BOUND_UPLOAD",
+  "priorCandidate": "806971bfd16edff268c232140d37dbd8db893a47",
+  "priorRunKey": "46217145327-1",
+  "sqlInputsSha256": "8c59836f6bf2d7ce654b9bdf542254e76d34c2da4094f3a22d2b7f0a30af929a",
+  "pending": false,
+  "availableBytes": 28496662528
+}

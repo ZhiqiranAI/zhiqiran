@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "verificationId": "735f0f58-85cf-4e5e-8ac5-0c166bd93057",
+  "task": "L2-I01",
+  "stage": "I",
+  "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2I0101-APPROVED-TARGET",
+    "L2I0102-EXACT-FLEET",
+    "L2I0102-LEARN-PG",
+    "L2I0102-TOOL-PG",
+    "L2I0103-HTTPS",
+    "L2I0103-ORIGINAL",
+    "L2I0103-SSO-LOGOUT"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I01",
+        "/support/admission/l2-i01-admission.json",
+        "/support/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I01/2026-11-29T08-32-16.804Z-5733c087-de03-4507-b9e3-b416d4de4a2c/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 7,
+  "suiteDigest": "058f1ea63cdffb039f4b39ed1dd5bdb6621f5ae2ffb003681ddd8fc4ff2ec58c",
+  "releaseScope": "L2-I01-development-private-online-trial",
+  "sourceDigest": "3286a83e47d0b6705ef5fce28790f57f0f3761bf58a181069d1746ca1dd7fc0c",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+  "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+  "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+  "delivery": {
+    "result": "ELIGIBLE_LOCAL_POLICY_ONLY",
+    "stage": "I",
+    "operation": "deploy",
+    "candidateDigest": "d5ec8f2dd721b2d946f8950594342b3a31a21cf07a31367d7d962c34262bccb2",
+    "artifactDigest": "f6e507fb67f0b6eb564d0a0190a96768f6b11d28bcb34eb46ed47d2b305c4596",
+    "externalActions": false,
+    "gateResult": "NOT_RUN"
+  }
+}

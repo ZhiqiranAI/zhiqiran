@@ -28,7 +28,7 @@
 | 已有资料 | 本轮处理 |
 | --- | --- |
 | 同 SHA G-F、候选、原始回执、首批范围和 65 个冻结 SQL 文件 | 已核对候选、范围与 Gate 引用摘要。源 SQL 清单可直接用于选取适用迁移，实际子集由目标基线决定。[冻结清单](../../execution/learn/L2-G-F/attempt-09/scope-and-sql.json) |
-| 已指定的开发 ECS 与 RDS | ECS 已在 RDS 所在 VPC。现有公网连接保留，私网 TLS 以证书覆盖名称校验通过。实际应用连接、两项数据库角色及配置摘要待绑定。 [现有目标实测](../../execution/learn/L2-I01/attempt-03/report.md) |
+| 阿里云基础服务 | **PASS（人工验收）**。开发 ECS、RDS、OSS 和相关基础服务直接引用人工签收。交接仍登记实际应用连接、两项数据库角色及配置摘要。 [基础服务验收](../aliyun-foundation-acceptance.md) |
 | 八项历史人工测试确认及 W1/W2 | 历史原始结果按实际环境、候选、操作及覆盖匹配引用。W2 SQL 包保留旧审批边界，当次专用双库设计退出当前准入。 [人工确认](./manual-test-confirmation.md) · [历史 W2 SQL](./w2-sql/README.md) |
 | 原件和运行单元 | 复用本地合成 PDF 16,301 字节和六单元注册。原件的目标用途、对象绑定和账号权限在目标阶段登记。[测试资产清单](../../release/first-batch-content-checklist.md) · [运行单元](../../../apps/learn/deploy/units.json) |
 | I01 预检文件 | 已预填当前候选与冻结摘要，实测目标及授权保留空值。新增本地组装器复用冻结候选的验证函数。未授权草稿实测被拒，未生成准入。隔离临时合成输入验证组装器可被冻结 runner 接受，仅作本地格式验证。临时测试文件已移除。[预填目标](./prebuild-target.pending.json) · [组装器](./prepare-i01-prebuild.mjs) |

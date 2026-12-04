@@ -1,0 +1,74 @@
+{
+  "status": "NOT_GRANTED",
+  "task": "L2-P01",
+  "stage": "P",
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "releaseScope": "L2-P01-first-batch-non-adp-development-load-and-isolated-restore",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "isolation": "non-production",
+  "groups": [
+    "load",
+    "restore"
+  ],
+  "approvedBy": null,
+  "startsAt": null,
+  "endsAt": null,
+  "load": {
+    "owner": "目标／身份及内容负责人",
+    "status": "PENDING",
+    "accountRosterReference": null,
+    "captionedAssetReference": null,
+    "clientNetworkReference": null,
+    "requestedActions": [
+      "20 account learning read/write and 10 video streams",
+      "test entitlements and retest scheduling",
+      "approved bounded fault injection and monitoring"
+    ],
+    "planned": {
+      "warmupSeconds": 300,
+      "sampleSeconds": 1800,
+      "activeSessions": 20,
+      "captionedStreams": 10,
+      "toolBatches": 3,
+      "parentRequests": 15,
+      "normalDispatches": 18,
+      "coldAtLeast": 100,
+      "pageAtLeast": 200,
+      "firstFrameAtLeast": 30,
+      "syncAtLeast": 100
+    }
+  },
+  "modelBudget": {
+    "owner": "模型／预算负责人",
+    "status": "PENDING",
+    "model": "qwen4-max",
+    "provider": "alibaba-bailian",
+    "currency": "CNY",
+    "budgetLimit": null,
+    "maxDispatchesIncludingRetries": null,
+    "maxAttemptsPerParent": null,
+    "credentialReference": null,
+    "notes": "18 scheduled nominal dispatches; separate allowances for retries and fault cases"
+  },
+  "restore": {
+    "owner": "DBA／存储负责人",
+    "status": "PENDING",
+    "sourceBackupReference": null,
+    "isolatedRestoreDatabaseReference": null,
+    "isolatedRestoreStorageReference": null,
+    "faultAndRecoveryWindow": null,
+    "requestedActions": [
+      "snapshot and restore to approved isolated destinations",
+      "verify permission/revocation/deletion/progress/content/retest",
+      "clean scoped restored test resources"
+    ],
+    "limits": {
+      "rpoHours": 24,
+      "rtoHours": 4
+    }
+  },
+  "paymentAndADP": "closed throughout"
+}

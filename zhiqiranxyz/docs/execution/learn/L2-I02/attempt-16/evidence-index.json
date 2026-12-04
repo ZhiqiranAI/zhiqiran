@@ -1,0 +1,143 @@
+{
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "imageDigest": "sha256:a318169dc0a59137b1d3425f47ee4c4e34ffca38949aeaa408032b1dd619754c",
+  "configDigest": "f9af62cf46cd485618a8e1551705009f44be0b81212dd5cd49ffd4e1262575aa",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "startsAt": "2026-11-30T06:07:55Z",
+  "endsAt": "2026-12-01T06:07:55Z",
+  "id": "L2-I02-03",
+  "status": "BLOCKED",
+  "executionPreflight": "ADMISSION_VALIDATED_NOT_RUN",
+  "formal": {
+    "status": "NOT_RUN",
+    "passed": 0,
+    "total": 1
+  },
+  "observed": {
+    "historyCompat": 186,
+    "overdueBRollback": "FAIL",
+    "currentEngine": "A",
+    "currentRevision": 7,
+    "inFlight": 0,
+    "evaluationQuotaRestored": true,
+    "fences": {
+      "payment": 404,
+      "simulated": 404,
+      "adp": 404
+    },
+    "runs": {
+      "reference": {
+        "state": "succeeded",
+        "code": "OK",
+        "dispatches": 1,
+        "physicalAttempts": 1,
+        "cnyMicros": 3710,
+        "providerReceipts": 1
+      },
+      "late": {
+        "state": "failed",
+        "code": "QA_SOURCE_CHANGED",
+        "dispatches": 0,
+        "physicalAttempts": 0,
+        "cnyMicros": 0,
+        "providerReceipts": 0
+      },
+      "late-r2": {
+        "state": "uncertain",
+        "code": "LEASE_EXPIRED_WITH_PROVIDER",
+        "dispatches": 1,
+        "physicalAttempts": 1,
+        "cnyMicros": 3710,
+        "providerReceipts": 1
+      },
+      "healthy": {
+        "state": "succeeded",
+        "code": "OK",
+        "dispatches": 1,
+        "physicalAttempts": 1,
+        "cnyMicros": 2330,
+        "providerReceipts": 1
+      },
+      "b": {
+        "state": "timed_out",
+        "code": "QUEUE_DEADLINE",
+        "dispatches": 0,
+        "physicalAttempts": 0,
+        "cnyMicros": 0,
+        "providerReceipts": 0
+      },
+      "a": {
+        "state": "succeeded",
+        "code": "OK",
+        "dispatches": 1,
+        "physicalAttempts": 1,
+        "cnyMicros": 2890,
+        "providerReceipts": 1
+      }
+    },
+    "physicalAttempts": 4,
+    "providerRetries": 0,
+    "appLedgerCostMicros": 12640,
+    "providerInvoice": "NOT_RUN",
+    "credentialTransferred": false
+  },
+  "pending": {
+    "task": "authorized fresh B admission and one physical send maximum",
+    "owner": "workspace-user and development target operator"
+  },
+  "evidence": [
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/preflight.log",
+      "sha256": "6109c8cec989da4837d22065c31dc69fbee54e5e25b1f702954150234fe15942"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/rollback-preflight-progress.json",
+      "sha256": "69b49390357608537d408598d1efcc306dfbcc21cfd7aa8436ae0b9d97727625"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/rollback-switch-and-restore-progress.json",
+      "sha256": "37b41afe73e70b415c65eedc85302f06d3abfaa1f81dbcc9cb7b29cbba18bd1f"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/evaluation-close-after-public.json",
+      "sha256": "6e00bfb0aac0a5388e87a8d2ee8666078a5e1ed9bcf8ed2ab706a625493f6a77"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/measure-history-transport-12.json",
+      "sha256": "7ccdeac95b8c2f3115a3cacb6495981383f745408c658baf0572c2b594173c09"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-course-reference-output.log",
+      "sha256": "eaa87a85f04abb986751d84a87e9e463fe4f73200e6bed43d855180d88b1d83c"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-late-reclaim-output.log",
+      "sha256": "1723e05c3b8ed7407d9c916a0b6fe38e13258a582f2a060713acb85f86aca012"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-reference-check-output.log",
+      "sha256": "c65fdd89bb91747899abb6ed5a96dc78ddef9ce745a4be26583e6cd507e78242"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-explicit-revoked-reference-output.log",
+      "sha256": "07072220bed298e96b23ad25b6bac20285bb931fe5c98daff754105dcccb3b5b"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-worker-healthy-output.log",
+      "sha256": "f0654c5feb6b20cf34dde48a3388d957da4e9dc930df5a78acc35fd021179439"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-current-state-output.log",
+      "sha256": "d82797957967ce7295d7be71864af9ebb699c2dc823d29baf7ffcf078bc721a0"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-after-timeout-engine-output.log",
+      "sha256": "ea8c27e70259fa58dc7a984938acc7cfe4d76f990a60ec0b4e4fff9d138ee355"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-rollback-key-cleanup-output.log",
+      "sha256": "541a226f731745da195a62f518a9d29445da2a4a99e23f2c16938f24a27cb76a"
+    }
+  ]
+}

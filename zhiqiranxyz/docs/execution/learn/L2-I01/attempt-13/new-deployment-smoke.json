@@ -1,0 +1,77 @@
+{
+  "result": "PASS_DEVELOPMENT_SMOKE",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "checks": [
+    {
+      "name": "HTTPS www",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "HTTPS learn",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "HTTPS tool",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "HTTPS auth",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "SSO password and Learn callback",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "SSO Tool session and independent second identity",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "Learn own export",
+      "result": "PASS",
+      "httpStatus": 200
+    },
+    {
+      "name": "Learn simulated payment endpoint denied",
+      "result": "PASS",
+      "httpStatus": 404
+    },
+    {
+      "name": "Learn ADP learner entry denied",
+      "result": "PASS",
+      "httpStatus": 403
+    },
+    {
+      "name": "Tool Prompt Worker actual request",
+      "result": "PASS",
+      "httpStatus": 200,
+      "lastWorkerState": "running",
+      "runId": "e5d9fc6f-94e4-4404-ab52-955ccaf6643f"
+    },
+    {
+      "name": "Tool Document QA Worker actual request",
+      "result": "PASS",
+      "httpStatus": 200,
+      "lastWorkerState": "running",
+      "runId": "2f14c756-3813-4389-8a10-c882b0d69df7"
+    },
+    {
+      "name": "Tool other-account run access denied",
+      "result": "PASS",
+      "httpStatus": 404
+    },
+    {
+      "name": "SSO logout and old session refused",
+      "result": "PASS",
+      "httpStatus": 200
+    }
+  ],
+  "passed": 13,
+  "executed": 13
+}

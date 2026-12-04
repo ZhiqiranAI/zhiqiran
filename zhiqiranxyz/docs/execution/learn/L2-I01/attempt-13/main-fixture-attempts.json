@@ -1,0 +1,49 @@
+{
+  "runId": "46246945582",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "attempts": [
+    {
+      "attempt": 1,
+      "fixture": "FAIL",
+      "f08": "FAIL",
+      "autoDeploy": "NOT_RUN",
+      "rawLog": {
+        "file": ".artifacts/i02-01-candidate-20261129/main-fixture-failure.log",
+        "sha256": "21c29e222f8a95746a79f4a8303aff5db29553b286fb968ee930754469e81b56"
+      },
+      "observed": [
+        "Expected: \"http://127.0.0.1:3020/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt#prompt-basics.rewrite-a-prompt.body\"",
+        "Received: \"http://127.0.0.1:3020/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt\"",
+        "{\"result\":\"FAIL_CLOSED\",\"stage\":\"F\",\"code\":\"COMMAND_FAILED:course-release-browser\"}"
+      ]
+    },
+    {
+      "attempt": 2,
+      "fixture": "BLOCKED",
+      "f08": "NOT_RUN",
+      "autoDeploy": "NOT_RUN",
+      "rawLog": {
+        "file": ".artifacts/i02-01-candidate-20261129/main-fixture-attempt-2-failure.log",
+        "sha256": "529d5977082a431fd786f21cbc0b51c0b740dd28cf2b8bb77b387d87ebb6704b"
+      },
+      "observed": [
+        "##[error]Cask libreoffice (26.8.3) reports different checksum: de943203795e5057785f65515063e2db5eb60b0bb6d8e2534fec59e5cc5fb988",
+        "SHA-256 checksum of downloaded file:                  66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454"
+      ]
+    },
+    {
+      "attempt": 3,
+      "fixture": "BLOCKED",
+      "f08": "NOT_RUN",
+      "autoDeploy": "NOT_RUN",
+      "rawLog": {
+        "file": ".artifacts/i02-01-candidate-20261129/main-fixture-attempt-3-failure.log",
+        "sha256": "a443a5abe2a72189ab0267d489a8e2d2c3bd04ff97a1808c6e5361eb0858b699"
+      },
+      "observed": [
+        "##[error]Cask libreoffice (26.8.3) reports different checksum: de943203795e5057785f65515063e2db5eb60b0bb6d8e2534fec59e5cc5fb988",
+        "SHA-256 checksum of downloaded file:                  66524a2350123ab7dfd48c76be86f3e8e371fb2e2acb606cd0e734e9aa455454"
+      ]
+    }
+  ]
+}

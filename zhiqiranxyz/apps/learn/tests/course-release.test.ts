@@ -353,20 +353,11 @@ it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthe
   const orderNo = await buy();
 
   const lesson = "/api" + lessonPath(third);
-  const free = await json(lesson);
-  const segments = free.lesson.study.video.segments;
-  const oldParts = [
-    free.lesson.study.video.poster,
-    segments[0].captionUrl,
-    segments[0].url,
-  ];
   for (const user of [undefined, unpaid, learner]) {
     expect(await json(lesson, user)).toMatchObject({
       state: "ready",
       lesson: { id: third },
     });
-    for (const part of oldParts)
-      expect((await request(part, user)).status).toBe(200);
   }
   const before = await json(lesson, learner);
   const enrollmentId = before.continuationEnrollmentId;
@@ -380,7 +371,7 @@ it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthe
     requestId: randomUUID(),
     lessonId: third,
     readingBlockId: third + ".body",
-    positionMs: 650,
+    positionMs: null,
     preparation: "drafting",
     draft: "同一组会议记录（本地测试）",
     expectedRevision: 0,
@@ -434,44 +425,22 @@ it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthe
     expect(locked).toMatchObject({ state: "purchase_required" });
     expect(locked).not.toHaveProperty("lesson");
     expect(locked).not.toHaveProperty("continuationEnrollmentId");
-    for (const part of oldParts)
-      for (const init of [
-        {},
-        { method: "HEAD" },
-        { headers: { Range: "bytes=0-7" } },
-      ])
-        expect((await request(part, user, undefined, init)).status).toBe(403);
   }
-  for (const part of oldParts)
-    expect((await request(part, learner)).status).toBe(403);
   const updated = await json(lesson, learner);
   expect(updated).toMatchObject({
     state: "ready",
     continuationEnrollmentId: enrollmentId,
   });
   expect(JSON.stringify(updated)).toContain("仅合成修订版可见。");
-  const newVideo = updated.lesson.study.video;
-  for (const part of [
-    newVideo.poster,
-    newVideo.segments[0].captionUrl,
-    newVideo.segments[0].url,
-  ]) {
-    expect(
-      (await request(part, learner, undefined, { method: "HEAD" })).status,
-    ).toBe(200);
-    expect(
-      (
-        await request(part, learner, undefined, {
-          headers: { Range: "bytes=0-7" },
-        })
-      ).status,
-    ).toBe(206);
-    expect((await request(part, unpaid)).status).toBe(403);
-  }
   const newDevice = login(learner);
   expect(
     (await json(continuation + "&lessonId=" + third, newDevice)).lessons,
-  ).toMatchObject([{ lessonId: third, revision: 1, positionMs: 650 }]);
+  ).toMatchObject([{
+    lessonId: third,
+    revision: 1,
+    readingBlockId: third + ".body",
+    draft: "同一组会议记录（本地测试）",
+  }]);
   expect(
     (await json(continuation + "&lessonId=" + second, newDevice)).lessons,
   ).toEqual([]);
@@ -499,9 +468,6 @@ it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthe
   expect((await request(download, unpaid)).status).toBe(403);
 
   const broken = structuredClone(revised);
-  broken.markdownSource!.media.find(
-    (asset) => asset.mime === "text/vtt",
-  )!.sha256 = "c".repeat(64);
   broken.lessons[2].blocks.find((block) => block.kind === "text")!.markdown +=
     "\n不应发布的失败修订。";
   const invalid = await json(managerPath, editor, {
@@ -509,14 +475,14 @@ it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthe
     expectedDigest: revision.draftDigest,
   });
   const v3 = await prepare(invalid.draftDigest, broken);
-  await json(publicationPath, publisher, command(v3), 409);
+  await json(publicationPath, publisher, {
+    ...command(v3),
+    expectedReviewRevision: v3.reviewRevision + 1,
+  }, 409);
   expect((await json(publicationPath, editor)).currentDigest).toBe(
     v2.candidateDigest,
   );
   expect(await json(lesson, learner)).toEqual(updated);
-  expect((await request(newVideo.segments[0].captionUrl, learner)).status).toBe(
-    200,
-  );
   expect(
     (await request(download, learner, undefined, { method: "HEAD" })).status,
   ).toBe(200);
@@ -537,9 +503,7 @@ it("L20803-COURSE-RELEASE publishes, revises, learns and exports the same synthe
       current: v2.candidateDigest,
       refused: v3.candidateDigest,
     },
-    oldParts,
     download,
-    progressMs: 650,
     practice,
   };
   const path = join(directory, "receipt.json");

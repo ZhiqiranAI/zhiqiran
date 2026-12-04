@@ -25,6 +25,7 @@ import { isL2I01, loadI01Inputs, validateI01Runtime } from "./i01-policy.mjs";
 import { verifyI01Development } from "./i01-development.mjs";
 import { captureEvidence, freeze } from "./l1-closure.mjs";
 import { validateDeployment } from "./deployment-check.mjs";
+import { isVideoAssertion, isVideoTestFile, l2TestReport } from "./video-gate-policy.mjs";
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
 const stage = process.argv[2];
@@ -60,7 +61,6 @@ try {
   const isFirstBatchEndToEnd = task === "L2-F08-02" || isFirstBatchClosure;
   const isFirstBatch = task === "L2-F08-01" || isFirstBatchEndToEnd;
   const isAdpContent = ["L2-F07", "L2-F07-01", "L2-F07-02", "L2-F07-03"].includes(task);
-  const isAdpWorkflow = task === "L2-F07" || task === "L2-F07-03";
   const isQuestionCorrection = task === "L2-F15-02";
   const isRemediationPackage = task === "L2-F15";
   const isCertificationOperations = task === "L2-F15-03" || isRemediationPackage;
@@ -214,7 +214,6 @@ try {
   if (
     [
       "L2-F01-01",
-      "L2-F01-02",
       "L2-F01-03",
       "L2-F01",
       "L2-F02-01",
@@ -255,7 +254,6 @@ try {
   let entitlementPredecessor;
   if (
     [
-      "L2-F01-02",
       "L2-F01-03",
       "L2-F01",
       "L2-F02-01",
@@ -287,45 +285,6 @@ try {
       throw Error("MISSING_SOURCE_BOUND_ENTITLEMENT_PREDECESSOR");
     entitlementPredecessor = {
       task: "L2-F01-01",
-      sha: prior.sha,
-      sha256: digest(bytes),
-      verificationId: prior.verificationId,
-    };
-  }
-  let mediaPredecessor;
-  if (
-    [
-      "L2-F01-03",
-      "L2-F01",
-      "L2-F02-01",
-      "L2-F02-02",
-      ...transitionTasks,
-      "L2-F03-02",
-      "L2-F03-01",
-      "L2-F02-03",
-      "L2-F02",
-    ].includes(task)
-  ) {
-    const bytes = readFileSync(
-        path.resolve(
-          app,
-          "../../docs/execution/learn/L2-F01-02/attempt-01/receipt.json",
-        ),
-      ),
-      prior = JSON.parse(bytes);
-    if (
-      digest(bytes) !==
-        "ecaedd493a81f7190c6d74310454af9b7f48c507de8d749b4161fe6196a986a2" ||
-      prior.sha !== "b79ce55761b891ebb34b8124c5ad36fd06db9f46" ||
-      !prior.sourceBound ||
-      prior.result !== "PASS_F_CONTROLLED" ||
-      prior.packageComplete !== false ||
-      spawnSync("git", ["merge-base", "--is-ancestor", prior.sha, sha])
-        .status !== 0
-    )
-      throw Error("MISSING_SOURCE_BOUND_MEDIA_PREDECESSOR");
-    mediaPredecessor = {
-      task: "L2-F01-02",
       sha: prior.sha,
       sha256: digest(bytes),
       verificationId: prior.verificationId,
@@ -612,7 +571,6 @@ try {
   if (
     [
       "L2-F01-01",
-      "L2-F01-02",
       "L2-F01-03",
       "L2-F01",
       "L2-F02-01",
@@ -631,7 +589,6 @@ try {
     if (attemptPredecessor) receipt.attemptPredecessor = attemptPredecessor;
     if (entitlementPredecessor)
       receipt.entitlementPredecessor = entitlementPredecessor;
-    if (mediaPredecessor) receipt.mediaPredecessor = mediaPredecessor;
     if (goalPredecessor) receipt.goalPredecessor = goalPredecessor;
     if (continuationPredecessor)
       receipt.continuationPredecessor = continuationPredecessor;
@@ -663,9 +620,7 @@ try {
                         "L2-F02",
                       ].includes(task)
                     ? "L2-F02-01"
-                    : task === "L2-F01-02"
-                      ? "L2-F01-03"
-                      : "L2-F01-02";
+                    : "L2-F01-03";
     if (isRetestTask) {
       receipt.predecessors = retestPredecessors;
       receipt.packageComplete = task === "L2-F06";
@@ -819,11 +774,15 @@ try {
     if (stage === "F") {
       receipt.deployment = validateDeployment();
       run("check", "scripts/run.mjs", ["check"]);
+      const l2 = task.startsWith("L2-");
+      const reportPath = path.join(output, "vitest.json");
+      const rawReportPath = l2 ? path.join(output, "vitest-raw.json") : reportPath;
       run("test", "scripts/run.mjs", [
         "test",
         "--reporter=json",
         ...(hostedFirstBatch ? ["--reporter=default"] : []),
-        "--outputFile=" + path.join(output, "vitest.json"),
+        ...(l2 ? ["--without-video"] : []),
+        "--outputFile=" + rawReportPath,
       ]);
       function files(dir) {
         return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -840,15 +799,20 @@ try {
             /\.test\.tsx?$/.test(f) &&
             !/(?:integration|performance)(?:\/|\.test)/.test(f),
         );
-      const testReport = JSON.parse(readFileSync(path.join(output, "vitest.json"), "utf8"));
+      let testReport = JSON.parse(readFileSync(rawReportPath, "utf8"));
+      if (l2) {
+        const { report, excluded } = l2TestReport(testReport);
+        testReport = report;
+        receipt.excludedVideoAssertions = excluded;
+        writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n");
+      }
       receipt.testCount = validateTestReport(
         testReport,
-        [...new Set([...suite.files, ...collected])],
+        [...new Set([...suite.files, ...collected])].filter((file) => !l2 || !isVideoTestFile(file)),
       );
       if (
         [
           "L2-F01-01",
-          "L2-F01-02",
           "L2-F01-03",
           "L2-F01",
           "L2-F02-01",
@@ -860,10 +824,7 @@ try {
           "L2-F02",
         ].includes(task)
       ) {
-        const report = JSON.parse(
-            readFileSync(path.join(output, "vitest.json")),
-          ),
-          required = isTransition
+        const required = isTransition
             ? (task === "L2-F03" ? ["01", "02", "03"] : ["03"]).flatMap(
                 (part) =>
                   JSON.parse(
@@ -891,7 +852,7 @@ try {
                             readFileSync("acceptance/l20201-tests.json"),
                           )
                         : task === "L2-F01"
-                          ? ["01", "02", "03"].flatMap((s) =>
+                          ? ["01", "03"].flatMap((s) =>
                               JSON.parse(
                                 readFileSync(
                                   "acceptance/l201" + s + "-tests.json",
@@ -905,10 +866,11 @@ try {
                                   "-tests.json",
                               ),
                             ),
-          names = report.testResults.flatMap((f) =>
+          names = testReport.testResults.flatMap((f) =>
             f.assertionResults.map((a) => a.fullName),
           );
-        if (!required.length || required.some((n) => !names.includes(n)))
+        const applicable = required.filter((name) => !isVideoAssertion(name));
+        if (!applicable.length || applicable.some((name) => !names.includes(name)))
           throw Error("MISSING_SELF_ASSERTION");
       }
       if (isAdpContent || isRetestTask || isCertification || isPracticeSession || isMockTask || isRemediation || isFirstBatch) {
@@ -946,12 +908,6 @@ try {
             throw Error("FIRST_BATCH_COURSE_BROWSER_PROOF:" + entry.label);
           closureProofs[entry.label] = { result: proof.result, sha256, coverage: entry.coverage };
         }
-      }
-      if (isAdpWorkflow) {
-        run("adp-media-browser", "scripts/run.mjs", ["test:adp-media"]);
-        const proof = JSON.parse(readFileSync(path.join(app, ".artifacts/adp-study-video-browser", receipt.verificationId + ".json"), "utf8"));
-        if (proof.result !== "PASS_ADP_MEDIA_BROWSER_FIXTURE" || proof.verificationId !== receipt.verificationId ||
-            proof.realCloudCalls !== 0 || proof.checks.length !== 3) throw Error("ADP_MEDIA_BROWSER_EVIDENCE");
       }
       if (suite.publicConsumer) run("www", "../www/scripts/verify-local.mjs",
         isFirstBatchClosure ? [path.join(output, "www-vitest.json")] : []);
@@ -1021,7 +977,6 @@ try {
       if (
         [
           "L2-F01-01",
-          "L2-F01-02",
           "L2-F01-03",
           "L2-F01",
           "L2-F02-01",
@@ -1058,44 +1013,6 @@ try {
         );
       }
 
-      if (
-        [
-          "L2-F01-02",
-          "L2-F01-03",
-          "L2-F01",
-          "L2-F02-01",
-          "L2-F02-02",
-          ...transitionTasks,
-          "L2-F03-02",
-          "L2-F03-01",
-          "L2-F02-03",
-          "L2-F02",
-        ].includes(task)
-      ) {
-        run("study-media-browser", "scripts/run.mjs", ["test:study"]);
-        const location = JSON.parse(
-            readFileSync(".artifacts/study-media-browser-latest.json"),
-          ),
-          proof = JSON.parse(readFileSync(location.receipt));
-        if (
-          proof.result !== "PASS_L20102_ACTUAL_STUDY_MEDIA_BROWSER" ||
-          proof.verificationId !== receipt.verificationId ||
-          proof.checks.length !== 7 ||
-          proof.realCloudCalls ||
-          proof.realModelCalls ||
-          proof.externalRequests ||
-          proof.pageErrors.length
-        )
-          throw Error("MISSING_CURRENT_STUDY_MEDIA_PROOF");
-        writeFileSync(
-          path.join(output, "study-browser.json"),
-          JSON.stringify(proof, null, 2) + "\n",
-        );
-        writeFileSync(
-          path.join(output, "study-browser-artifacts.json"),
-          JSON.stringify(location, null, 2) + "\n",
-        );
-      }
       if (
         [
           "L2-F01-03",

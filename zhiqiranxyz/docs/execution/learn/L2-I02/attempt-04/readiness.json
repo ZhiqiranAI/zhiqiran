@@ -1,0 +1,54 @@
+{
+  "task": "L2-I02-01",
+  "candidateSha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "predecessors": "PREDECESSORS_VALIDATED",
+  "formalAdmission": "BLOCKED",
+  "courseTargetRun": "NOT_RUN",
+  "formalSuiteObservations": "NOT_RUN",
+  "guestProbe": {
+    "target": "i-uf6i1vsrq19akrpa10el",
+    "observedAt": "2026-11-29T08:33:30Z",
+    "invocationId": "t-sh074k428q09clc",
+    "exitCode": 0,
+    "requests": 3,
+    "statuses": {
+      "prompt-basics.what-is-a-prompt": 404,
+      "prompt-basics.model-demo": 404,
+      "prompt-basics.rewrite-a-prompt": 404
+    },
+    "references": [
+      {
+        "file": "../../../../../../.artifacts/i01-03-20261129/package/i02-01-readonly-preflight-readback.json",
+        "sha256": "fbedaf549f68765b8372b8d5a7096e1cfe6310bf671524367c6085c875a89b7b"
+      },
+      {
+        "file": "../../../../../../.artifacts/i01-03-20261129/package/i02-01-readonly-preflight-output.log",
+        "sha256": "a421b5aaff4703f0472390f4a666baa6f0b3ad949a69adb790e924d85a1609d2"
+      }
+    ]
+  },
+  "pending": [
+    {
+      "owner": "workspace-user",
+      "inputs": [
+        "development guest-readable first lesson",
+        "authorized locked second lesson and video source",
+        "scope for temporary entitlement"
+      ]
+    },
+    {
+      "owner": "workspace-user",
+      "inputs": [
+        "authorized replacement version for the private original",
+        "I02-01 course authorization and execution window for test actors"
+      ]
+    },
+    {
+      "owner": "Codex",
+      "inputs": [
+        "linked submission, mentor feedback, recorded retest, authorized ZIP export and cross-account denial observations",
+        "actual source replacement and revocation observations"
+      ]
+    }
+  ]
+}

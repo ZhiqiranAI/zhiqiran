@@ -1,0 +1,349 @@
+{
+  "historyCompatibility": {
+    "action": "preflight",
+    "startedAt": "2026-11-29T12:40:51.841Z",
+    "events": [
+      {
+        "name": "initial",
+        "at": "2026-11-29T12:41:05.448Z",
+        "definitionRevision": 1,
+        "policyRevision": 1,
+        "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatchEnabled": true,
+        "reason": "INITIAL_COMPATIBLE",
+        "result": null,
+        "issues": []
+      },
+      {
+        "name": "rollback-only-compatibility-check",
+        "at": "2026-11-29T12:41:56.247Z",
+        "definitionRevision": 2,
+        "policyRevision": 2,
+        "digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "build": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "dispatchEnabled": true,
+        "reason": "COMPATIBLE_FIXED_PROFILE",
+        "result": "SWITCHED_FIXED_PROFILE",
+        "issues": []
+      }
+    ],
+    "result": "PASS",
+    "historyReadBatches": [
+      {
+        "runs": 66,
+        "steps": 66
+      }
+    ],
+    "endedAt": "2026-11-29T12:42:02.243Z"
+  },
+  "switchAndRestore": {
+    "action": "switch-and-restore",
+    "startedAt": "2026-11-29T12:43:00.199Z",
+    "events": [
+      {
+        "name": "initial",
+        "at": "2026-11-29T12:43:12.782Z",
+        "definitionRevision": 1,
+        "policyRevision": 1,
+        "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatchEnabled": true,
+        "reason": "INITIAL_COMPATIBLE",
+        "result": null,
+        "issues": []
+      },
+      {
+        "name": "activate-b",
+        "at": "2026-11-29T12:43:57.286Z",
+        "definitionRevision": 2,
+        "policyRevision": 2,
+        "digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "build": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "dispatchEnabled": true,
+        "reason": "COMPATIBLE_FIXED_PROFILE",
+        "result": "SWITCHED_FIXED_PROFILE",
+        "issues": []
+      },
+      {
+        "name": "queued-b",
+        "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+        "state": "queued",
+        "build": "po-controlled-b-70f3791b2c1f5af7",
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "queueDeadline": 1795956365966
+      },
+      {
+        "name": "rollback-a",
+        "at": "2026-11-29T12:45:17.039Z",
+        "definitionRevision": 3,
+        "policyRevision": 3,
+        "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatchEnabled": true,
+        "reason": "COMPATIBLE_FIXED_PROFILE",
+        "result": "SWITCHED_FIXED_PROFILE",
+        "issues": []
+      },
+      {
+        "name": "queued-a",
+        "id": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+        "state": "queued",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "snapshotDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "queueDeadline": 1795956451273
+      },
+      {
+        "name": "readback-after-rollback",
+        "db": {
+          "db": "zhiqiranxyztest",
+          "tls": true
+        },
+        "audit": [
+          {
+            "id": "ca2d4f14-bea4-4776-9d6f-611f7e52d8dd",
+            "previous_digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "next_digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "result": "SWITCHED_FIXED_PROFILE",
+            "created_at": "1795956232718"
+          },
+          {
+            "id": "50cf5117-2b8e-4121-899e-5fbeb82481f1",
+            "previous_digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "next_digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "result": "SWITCHED_FIXED_PROFILE",
+            "created_at": "1795956313611"
+          }
+        ],
+        "requests": [
+          {
+            "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+            "state": "queued",
+            "error_code": null,
+            "leg": "b",
+            "build": "po-controlled-b-70f3791b2c1f5af7",
+            "adapter": "prompt-adapter-v2-controlled",
+            "dispatches": 0,
+            "provider_receipts": 0,
+            "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "queueDeadline": 1795956365966
+          },
+          {
+            "id": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+            "state": "running",
+            "error_code": null,
+            "leg": "a",
+            "build": "po-01170aaa4bde-c0e3934b3cea",
+            "adapter": "prompt-adapter-v1",
+            "dispatches": 1,
+            "provider_receipts": 0,
+            "snapshotDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "queueDeadline": 1795956451273
+          }
+        ]
+      }
+    ],
+    "result": "PASS",
+    "historyReadBatches": [
+      {
+        "runs": 66,
+        "steps": 66
+      },
+      {
+        "runs": 67,
+        "steps": 67
+      }
+    ],
+    "endedAt": "2026-11-29T12:46:01.011Z"
+  },
+  "finalReadback": {
+    "action": "observe",
+    "startedAt": "2026-11-29T12:46:32.212Z",
+    "events": [
+      {
+        "name": "initial",
+        "at": "2026-11-29T12:46:56.087Z",
+        "definitionRevision": 3,
+        "policyRevision": 3,
+        "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatchEnabled": true,
+        "reason": "COMPATIBLE_FIXED_PROFILE",
+        "result": null,
+        "issues": []
+      },
+      {
+        "name": "readback",
+        "db": {
+          "db": "zhiqiranxyztest",
+          "tls": true
+        },
+        "audit": [
+          {
+            "id": "ca2d4f14-bea4-4776-9d6f-611f7e52d8dd",
+            "previous_digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "next_digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "result": "SWITCHED_FIXED_PROFILE",
+            "created_at": "1795956232718"
+          },
+          {
+            "id": "50cf5117-2b8e-4121-899e-5fbeb82481f1",
+            "previous_digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "next_digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "result": "SWITCHED_FIXED_PROFILE",
+            "created_at": "1795956313611"
+          }
+        ],
+        "requests": [
+          {
+            "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+            "state": "succeeded",
+            "error_code": "OK",
+            "leg": "b",
+            "build": "po-controlled-b-70f3791b2c1f5af7",
+            "adapter": "prompt-adapter-v2-controlled",
+            "dispatches": 1,
+            "provider_receipts": 1,
+            "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "queueDeadline": 1795956365966
+          },
+          {
+            "id": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+            "state": "succeeded",
+            "error_code": "OK",
+            "leg": "a",
+            "build": "po-01170aaa4bde-c0e3934b3cea",
+            "adapter": "prompt-adapter-v1",
+            "dispatches": 1,
+            "provider_receipts": 1,
+            "snapshotDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "queueDeadline": 1795956451273
+          }
+        ]
+      },
+      {
+        "name": "history-b",
+        "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+        "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+        "state": "succeeded",
+        "contract": "tool-history-read-v1"
+      },
+      {
+        "name": "history-a",
+        "id": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+        "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+        "state": "succeeded",
+        "contract": "tool-history-read-v1"
+      },
+      {
+        "name": "final-readback",
+        "db": {
+          "db": "zhiqiranxyztest",
+          "tls": true
+        },
+        "audit": [
+          {
+            "id": "ca2d4f14-bea4-4776-9d6f-611f7e52d8dd",
+            "previous_digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "next_digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "result": "SWITCHED_FIXED_PROFILE",
+            "created_at": "1795956232718"
+          },
+          {
+            "id": "50cf5117-2b8e-4121-899e-5fbeb82481f1",
+            "previous_digest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "next_digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "result": "SWITCHED_FIXED_PROFILE",
+            "created_at": "1795956313611"
+          }
+        ],
+        "requests": [
+          {
+            "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+            "state": "succeeded",
+            "error_code": "OK",
+            "leg": "b",
+            "build": "po-controlled-b-70f3791b2c1f5af7",
+            "adapter": "prompt-adapter-v2-controlled",
+            "dispatches": 1,
+            "provider_receipts": 1,
+            "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+            "queueDeadline": 1795956365966
+          },
+          {
+            "id": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+            "state": "succeeded",
+            "error_code": "OK",
+            "leg": "a",
+            "build": "po-01170aaa4bde-c0e3934b3cea",
+            "adapter": "prompt-adapter-v1",
+            "dispatches": 1,
+            "provider_receipts": 1,
+            "snapshotDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+            "queueDeadline": 1795956451273
+          }
+        ]
+      }
+    ],
+    "result": "PASS",
+    "historyReadBatches": [],
+    "endedAt": "2026-11-29T12:47:28.384Z"
+  },
+  "ecsWorker": "ENGINE_B_WORKER=28fa69db6980c06babd992d89dfd5362119bc57da6bf450f6b9323a150d82f9f IMAGE=sha256:8a964c5ed02d6f1a061ee13b123423a9e59b16f5364cc634f332d67673eff381 STARTED=2026-11-29T12:45:58.422254271Z STATUS=running",
+  "ecsWorkerRemoved": true,
+  "finalEngine": {
+    "status": "READ_ONLY",
+    "at": "2026-11-29T12:48:04.975Z",
+    "matrix": {
+      "a": {
+        "db": "zhiqiranxyztest",
+        "role": "zrdev_tool_web",
+        "tls": true
+      },
+      "accounts": {
+        "active": 2,
+        "outside": 0
+      },
+      "ongoing": {
+        "active": 0
+      },
+      "privileges": {
+        "definitions": false,
+        "policy": false,
+        "profiles": false,
+        "audit": false
+      }
+    },
+    "current": {
+      "configurationDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+      "definitionRevision": 3,
+      "policyRevision": 3,
+      "dispatchEnabled": true,
+      "reason": "COMPATIBLE_FIXED_PROFILE"
+    },
+    "builds": {
+      "current": {
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1"
+      },
+      "alternate": {
+        "build": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "sha256": "d4a16a463830a7e162433df6ee6500e2a1e391c3c2c5420666e7cd61efc9411f",
+        "profileConfigDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "controlledOnly": true
+      }
+    }
+  },
+  "fences": {
+    "payment": 404,
+    "simulated": 404,
+    "adp": 404
+  }
+}

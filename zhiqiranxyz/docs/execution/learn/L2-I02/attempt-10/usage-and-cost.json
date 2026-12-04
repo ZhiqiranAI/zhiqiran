@@ -1,0 +1,81 @@
+{
+  "supplemental": {
+    "providerDispatches": 2,
+    "knownTokens": 310,
+    "knownLedgerCostCny": 0.0041,
+    "unknownLedgerCostDispatches": 0,
+    "dailyBillPretaxCny": 0
+  },
+  "transactions": [
+    {
+      "scenario": "b",
+      "runId": "755fda81-1a03-430a-882d-bb972e53bc74",
+      "build": "po-controlled-b-70f3791b2c1f5af7",
+      "attempts": 1,
+      "providerOperationId": "chatcmpl-c68c80f0-5621-9f0e-a96b-64a386dd4262",
+      "usage": {
+        "details": {
+          "prompt_tokens_details.cached_tokens": 0
+        },
+        "inputTokens": 130,
+        "totalTokens": 151,
+        "outputTokens": 21
+      },
+      "costMicros": 1930,
+      "modelConfigDigest": "78134c4391a5bc88ecc32724b1ba3c3795ea91ca26c1ea9be483c54d5c2740b7"
+    },
+    {
+      "scenario": "a",
+      "runId": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+      "build": "po-01170aaa4bde-c0e3934b3cea",
+      "attempts": 1,
+      "providerOperationId": "chatcmpl-d62ad554-d957-98a0-a48b-5954dd17fc12",
+      "usage": {
+        "details": {
+          "prompt_tokens_details.cached_tokens": 0
+        },
+        "inputTokens": 130,
+        "totalTokens": 159,
+        "outputTokens": 29
+      },
+      "costMicros": 2170,
+      "modelConfigDigest": "78134c4391a5bc88ecc32724b1ba3c3795ea91ca26c1ea9be483c54d5c2740b7"
+    }
+  ],
+  "model": "qwen4-max",
+  "region": "cn-beijing",
+  "dailyBillingRows": [
+    {
+      "BillingItem": "大模型文本消耗量",
+      "Currency": "CNY",
+      "PretaxAmount": 0,
+      "PretaxGrossAmount": 0,
+      "Region": "华北2（北京）",
+      "CommodityCode": "sfm_inference_public_cn",
+      "Usage": "0",
+      "UsageUnit": "千tokens"
+    },
+    {
+      "BillingItem": "大模型文本消耗量",
+      "Currency": "CNY",
+      "PretaxAmount": 0,
+      "PretaxGrossAmount": 0,
+      "Region": "华北2（北京）",
+      "CommodityCode": "sfm_inference_public_cn",
+      "Usage": "0",
+      "UsageUnit": "千tokens"
+    },
+    {
+      "BillingItem": "大模型文本消耗量",
+      "Currency": "CNY",
+      "PretaxAmount": 0,
+      "PretaxGrossAmount": 0,
+      "Region": "华北2（北京）",
+      "CommodityCode": "sfm_inference_public_cn",
+      "Usage": "0",
+      "UsageUnit": "千tokens"
+    }
+  ],
+  "rawBillingSha256": "b269893bce3db65641f8d58f6b4aadfb48afc76334e3f3d8b67ff4bdf9d705ac",
+  "billingDate": "2026-11-29"
+}

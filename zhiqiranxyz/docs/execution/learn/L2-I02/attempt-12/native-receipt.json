@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "8b34b983-cfb4-4cba-8c7a-23b5c3622cf9",
+  "task": "L2-I02-02",
+  "stage": "I",
+  "sha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-QUALITY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-02",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/admission/i02-02-final.json",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/without-video/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-11-29T15-52-02.466Z-21acf12a-b090-42af-99a1-15415ab70cd8/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "2ae39da3f1a36ec6ed3482f3a5b5afca6264e654ec8d86275085c17b7cbd8026",
+  "releaseScope": "L2-I02-02-development-markdown-pdf-tool-quality",
+  "sourceDigest": "0031aac267a0d97798207f60bd945410c6490db01aac76c9f8f639e3cbc76844",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "configDigest": "78b6c1a3347c68bef4144615bf6660db9671d357f1e99af4dc002a83b93919e3",
+  "imageDigest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+  "admissionDigest": "72b37d69c0ba0346bbee19fef843dd105c7ad133ad6d97cb364d65d215f07cae",
+  "stageAuthorization": {
+    "file": "i02-02-authorization.json",
+    "sha256": "4a2d8ee6f5b85313245718e780278ab061b862133944451f8f299a601533bfdd"
+  },
+  "stageEvidence": {
+    "quality": {
+      "file": "quality-observations.json",
+      "sha256": "65b634c7872e89bd031e6fc6f23a8aca8f40ec638d1167db83db040f877f8353"
+    }
+  }
+}

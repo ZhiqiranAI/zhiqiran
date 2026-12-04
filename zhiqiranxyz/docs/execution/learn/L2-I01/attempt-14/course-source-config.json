@@ -1,0 +1,32 @@
+{
+  "result": "ONE_PRIVATE_LEARN_SOURCE_ENABLED",
+  "imageId": "sha256:c54ebf4fde4452b9e2f8103bd4983f6361b47131d8e707d408a108e010c8b79e",
+  "containerId": "4ee9c0002275c7d4f5a5bbff5da0ea5b25cc30a8207718f1f08614bc52f2197d",
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "previousSecretSha256": "9da6eb3ef52b543296188576caa6c1035c5a212af06251f0ea34221c2c982e41",
+  "activeSecretSha256": "d778838c1ea594826bab5595dd1abd3e4bad1dbb7c518666a5e34deb12f22272",
+  "source": "prompt-basics:prompt-basics.rewrite-a-prompt.body",
+  "previousOriginPresent": false,
+  "affectedUnits": [
+    "learn-web",
+    "learn-worker",
+    "tool-worker"
+  ],
+  "previousUnitConfigDigest": "43fba40bc7d537806396923c679a1359644c1d0eb3b159885c9a64ffa598687a",
+  "observedDigestChanges": {
+    "learn-web": {
+      "before": "43fba40bc7d537806396923c679a1359644c1d0eb3b159885c9a64ffa598687a",
+      "after": "d6e4758f35581ece387e61faa089d399727cf69d354c551e7bc887d51c731835"
+    },
+    "learn-worker": {
+      "before": "5a240e16233e86d0c89612c48df43fdf33cabb3ce0a4531f7271e8b3cb252b85",
+      "after": "a47f90a8388711e4676ecd8643de30cf0dfd4c2be0bc34196a08dad065547b5e"
+    },
+    "tool-worker": {
+      "before": "8c001fd155ffd96e76c18d819ca0d28740c9a1358a68aef483cd369d89af94d8",
+      "after": "ae87fa8e87e2f884f335e46e51f57d211d36a6bd4728caf4b1ccdff245cb5023"
+    }
+  },
+  "scopeMutation": "Only the Learn Web env-file changed and only Learn Web was recreated. Rebind all observed runtime digest changes.",
+  "actualUnitConfigDigest": "d6e4758f35581ece387e61faa089d399727cf69d354c551e7bc887d51c731835"
+}

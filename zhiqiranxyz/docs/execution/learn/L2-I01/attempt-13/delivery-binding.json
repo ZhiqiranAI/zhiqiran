@@ -1,0 +1,9 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "runKey": "46246945582-3",
+  "manifestSha256": "c42d243547cfd6c34958649f411706ff3f9621979bd5d5c8493ebc12c2e82762",
+  "archiveSha256": "c603cc98358674842adfc1bb80dff178f8b83df8285ac852720799b203642e1b",
+  "sqlInputsSha256": "8c59836f6bf2d7ce654b9bdf542254e76d34c2da4094f3a22d2b7f0a30af929a",
+  "artifactId": 15304417239,
+  "buildRunKey": "46246945582-1"
+}

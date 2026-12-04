@@ -10,10 +10,11 @@
 
 | 核对项 | 现状及证据 | 责任方与下一步 |
 | --- | --- | --- |
+| 阿里云基础服务 | **PASS（人工验收）**。ECS 与管理链路、RDS、OSS 等按用户签收引用。 | 后续准入省去独立云服务探针。 [基础服务验收](../aliyun-foundation-acceptance.md) |
 | 开发部署环境 | 已指定上海 G 区 ECS `i-uf6i1vsrq19akrpa10el` 与既有 RDS `pgm-uf6hs61s4ln82yw1`。实际构建、制品登记、站点承载、目标映射和配置摘要待确认。 [ECS 与 RDS 证据](../../execution/learn/L2-I01/attempt-03/report.md) | 平台运维登记六单元映射、受控制品入口、当前运行版本、操作人与窗口。 |
 | HTTPS 与中央 SSO | Learn、Tool、Auth、WWW 四个独立 HTTPS Origin 均待登记。中央 API/SSO 是这六个交付单元的外部依赖。[I01 目标说明](./README.md) · [目标校验器](../../../apps/learn/scripts/i01-policy.mjs) | 身份与域名运维提供隔离租户/API 版本、四个 Origin、证书、回调、Cookie/Origin 配置及脱敏引用。I01 实测登录回跳、跨站会话及注销传播。 |
 | 两个专用身份及导师角色 | 正式草案的 `learner`、`logout` 为空。已有本地学员、未购和导师角色样本。真实测试账号、权益期和导师指派待批准。[目标草案](./i01-target-draft.json) · [测试资产清单](../../release/first-batch-content-checklist.md) | 身份及课程运维发放有指定原件权益的学员、无该原件权益的拒绝/注销账号，以及仅能处理分配任务的导师角色。另确认 P01 的 20 个负载账号与测试数据范围。 |
-| Learn / Tool PostgreSQL | 开发部署候选为既有库 `zhiqiranxyztest`。本轮只读观测为旧 Learn 84 张表，Tool 和共享账本均为 0 张，现用角色未满足运行权限条件。 [本轮目录回执](../../execution/learn/L2-I01/attempt-04/rds-baselines.jsonl) | DBA 登记两应用实际连接、运行角色、schema/ACL、私网 `verify-full`、已装迁移和备份点。Learn 与 Tool 可以复用同一既有库。 |
+| Learn / Tool PostgreSQL | 开发部署候选为既有库 `zhiqiranxyztest`。本轮只读观测为旧 Learn 84 张表，Tool 和共享账本均为 0 张，现用角色未满足运行权限条件。 [本轮目录回执](../../execution/learn/L2-I01/attempt-04/rds-baselines.jsonl) | DBA 登记两应用的实际连接配置、运行角色、schema/ACL、已装迁移和备份点。Learn 与 Tool 可以复用同一既有库。 |
 | 私有 OSS 与安全归档 | 历史 W1 曾回读候选桶 private。目标前缀、获准对象、短期凭据、归档卷及备份恢复目标未绑定。[W1 盘点](./w1-inventory.md) · [运维与恢复手册](../../../apps/learn/deploy/operations-runbook.md) | 存储/IAM 与备份负责人确认私有资源、确切对象、取流/预览/回收身份和权限，配置短期身份、共享安全归档与隔离恢复目标。样本对象摘要和许可按内容清单登记。 |
 | 六个运行单元 | Learn Web、Learn Worker、Learn Converter、Tool Web、Tool Worker 和 WWW 已登记。本轮有六单元静态校验，真实制品、运行目标和实际健康未采集。[注册表](../../../apps/learn/deploy/units.json) · [交付取证清单](../l2-p/first-batch-delivery-checklist.md) | 交付运维按单元确认制品 SHA、运行入口、目标侧身份、配置和健康探针。转换器验证无 DB/OSS 运行凭据，Tool Worker 单独运行。 |
 | 两工具模型、质量集与预算 | 已有工作坊 20 例及 4 个 A/B，资料问答 20 例。目标模型、供应商配置、实际价格与 I02/P01 额度为 `UNKNOWN`。[工作坊质量集](../../../apps/tool/quality/README.md) · [资料问答质量集](../../../apps/tool/acceptance/document-qa-quality.md) · [I 阶段登记](./first-batch-i-readiness.md) | Tool 负责人和预算审批人冻结模型及适配/模板版本、适用限额、单次及阶段预算、计费币种/价格版本，登记秘密注入引用。I02/P01 分别记录授权、实际派发、用量与费用。 |
@@ -26,7 +27,7 @@
 | --- | --- | --- |
 | `target-probe` | W3 | 平台/身份运维登记四个 Origin、获准 GET/HEAD/Range、测试身份和对象。留响应、错误及摘要。 |
 | `test-session-logout` | W3 | 身份运维指定允许注销的唯一测试会话、复核者和有效期。留跨站失效记录。 |
-| `readonly-sql` | 草案无现行窗口 | DBA 与平台负责人对正式 I01 的目标、只读身份、允许的查询和窗口送审。仓库正式 I01 校验器要求该 scope 与探测、注销同时有效。开发阶段取消的 RDS 专项及旧 W1/W2 回执继续按原范围留档。[正式 I01 校验器](../../../apps/learn/scripts/i01-policy.mjs) |
+| `readonly-sql` | 草案无现行窗口 | DBA 与平台负责人对正式 I01 的应用库基线、只读身份、允许的查询和窗口送审。仓库正式 I01 校验器要求该 scope 与探测、注销同时有效。 [正式 I01 校验器](../../../apps/learn/scripts/i01-policy.mjs) |
 | `explicit-sql` | W2 | DBA 逐库审批适用文件及执行摘要、角色、备份点与停步条件。SQL 变更独立登记执行与退出状态。 |
 | `private-storage-and-identity` | W2/W3，W4 按需 | 存储/IAM 负责人按角色和对象键核准 STS、读取、安装及适用删除。发生对象变更时留回读与操作记录。 |
 | `build-register-deploy` | W2 | 交付运维分别列构建、私有仓登记、ECS/站点部署动作及制品和预算范围。留受信登记、真实部署单和运行摘要。 |

@@ -1,0 +1,61 @@
+{
+  "totals": {
+    "providerDispatches": 3,
+    "knownTokens": 687,
+    "meteredDispatches": 3,
+    "knownLedgerCostCny": 0.00975,
+    "providerDailyPretaxCny": 0.0
+  },
+  "transactions": [
+    {
+      "scenario": "reference",
+      "id": "d561c6c3-cf03-4e33-971a-9a561caf15ff",
+      "state": "succeeded",
+      "build": "qa-extract-v1",
+      "providerOperationId": "chatcmpl-c24e45ae-b7fb-9311-9476-5032ddd455e1",
+      "dispatchId": "788c2530-c9e9-4abd-85ca-89bb595f1d7b",
+      "attempts": 1,
+      "costMicros": 3710,
+      "providerReceipts": 1,
+      "meteringEvidence": {
+        "inputTokens": 197,
+        "outputTokens": 58
+      },
+      "successCharged": true
+    },
+    {
+      "scenario": "late",
+      "id": "12bc5232-b326-43f3-aba1-48110942f969",
+      "state": "uncertain",
+      "build": "qa-extract-v1",
+      "providerOperationId": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7",
+      "dispatchId": "484bb661-641b-4de5-8fbe-d350c5b1c51c",
+      "attempts": 1,
+      "costMicros": 3710,
+      "providerReceipts": 1,
+      "meteringEvidence": {
+        "code": "QA_SOURCE_CHANGED",
+        "inputTokens": 197,
+        "outputTokens": 58
+      },
+      "successCharged": false
+    },
+    {
+      "scenario": "healthy",
+      "id": "f42d77fe-8334-4910-97e6-ae0c640931b9",
+      "state": "succeeded",
+      "build": "qa-extract-v1",
+      "providerOperationId": "chatcmpl-6fbba7b2-ade0-908b-88b0-b3a08e70c7d5",
+      "dispatchId": "6655767b-b007-48cd-bd77-ad4e99653207",
+      "attempts": 1,
+      "costMicros": 2330,
+      "providerReceipts": 1,
+      "meteringEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 28
+      },
+      "successCharged": true
+    }
+  ],
+  "priceVersion": "bailian-beijing-qwen4-max-2026-11-28"
+}

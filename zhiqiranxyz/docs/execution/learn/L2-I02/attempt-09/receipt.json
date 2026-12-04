@@ -1,0 +1,225 @@
+{
+  "id": "L2-I02-03",
+  "result": "BLOCKED",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "executor": "Codex",
+  "approvedBy": "workspace-user",
+  "runner": {
+    "exitCode": 0,
+    "result": "PASS_I",
+    "passed": 1,
+    "total": 1,
+    "verificationId": "ef255cf8-3826-46ff-9442-0b80e614b4c6",
+    "workingDirectory": "zhiqiranxyz/apps/learn",
+    "command": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-03 --admission \"$I02_ADMISSION\""
+  },
+  "results": {
+    "restart": {
+      "result": "PASS",
+      "oldState": "uncertain",
+      "autoResends": 0,
+      "lateReplyDelivered": false
+    },
+    "citationRevocation": {
+      "result": "PASS",
+      "before": 200,
+      "after": 403
+    },
+    "oldDelegation": {
+      "result": "PASS",
+      "before": 200,
+      "after": 403,
+      "elapsedMsAfterVerification": 65
+    },
+    "duplicateReceipt": {
+      "result": "PASS",
+      "replays": 2,
+      "providerLedgerEntries": 1
+    },
+    "newQa": {
+      "result": "PASS",
+      "citations": 200,
+      "runId": "f42d77fe-8334-4910-97e6-ae0c640931b9"
+    },
+    "rollback": {
+      "result": "BLOCKED",
+      "reason": "BLOCKED_UNREADABLE_HISTORY",
+      "historyRunId": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+      "preflightHistoryDenominator": 66,
+      "unreadableHistory": 1,
+      "durableSwitch": "NOT_RUN",
+      "durableRollback": "NOT_RUN"
+    }
+  },
+  "metering": {
+    "providerDispatches": 3,
+    "knownTokens": 687,
+    "meteredDispatches": 3,
+    "knownLedgerCostCny": 0.00975,
+    "providerDailyPretaxCny": 0.0
+  },
+  "predecessors": {
+    "L2-G-F": {
+      "file": "../../L2-I01/attempt-14/same-sha-g-f.json",
+      "sha256": "770f7c73dd21b856babb4328f26b27f8479a3877f0ee53873c6619fc158bd44c"
+    },
+    "L2-I01": {
+      "file": "../../L2-I01/attempt-14/predecessor.json",
+      "sha256": "143057bdb6db3e019b36a1c8249085a5724f6982424601b1cab9ffb90f5b34ad"
+    },
+    "L2-I02-01": {
+      "file": "../attempt-07/receipt.json",
+      "sha256": "9696d29632e6e4f24b39c05818c1fe73721a5a20f2044d73511e7a0b38197ae2"
+    },
+    "L2-I02-02": {
+      "file": "../attempt-08/receipt.json",
+      "sha256": "268ad775865d3566b1f03e653e33e4fa09c2f502b4534538b367de96d93260a3"
+    }
+  },
+  "files": {
+    "native-receipt.json": {
+      "file": "native-receipt.json",
+      "sha256": "b77cc9c6d09dba36390a5104f1ff2af91b853006e1d4cfab228411dd05563384"
+    },
+    "native-vitest.json": {
+      "file": "native-vitest.json",
+      "sha256": "34c64df7783dfc016c8e6132eaf88a6028e5181a258a288e025867605c1b6963"
+    },
+    "runner-output.log": {
+      "file": "runner-output.log",
+      "sha256": "e338fc1210959c038561f4d54dab28a58b4c7a1906f83b7d187c20256e35545d"
+    },
+    "admission-validate-only.log": {
+      "file": "admission-validate-only.log",
+      "sha256": "6109c8cec989da4837d22065c31dc69fbee54e5e25b1f702954150234fe15942"
+    },
+    "recovery-observations.json": {
+      "file": "recovery-observations.json",
+      "sha256": "fa3b79b59b68ed9e8e8efe1bf5478924b17fc9f975ffb94a28dc6ce3397d2fda"
+    },
+    "evaluation-close.json": {
+      "file": "evaluation-close.json",
+      "sha256": "05ea2c733df4637961edae8e8d63e62a7fb38bedb88cf94411b215e85cb7aeea"
+    },
+    "deployment-bindings.json": {
+      "file": "deployment-bindings.json",
+      "sha256": "57a0af19e0c41ef55c72a36baf369e6dbbd31c905c3657a921430f14706b1dc9"
+    },
+    "i02-03-authorization.json": {
+      "file": "i02-03-authorization.json",
+      "sha256": "9c2af5b45810d862ad7da0e1ef4ab70176ce725e60394ee8078ac1cc3af8c2cf"
+    },
+    "worker-recovery.json": {
+      "file": "worker-recovery.json",
+      "sha256": "6efc4179a8afac3112451f8273b3cc1f65809e505bab29c4dfb465f879f2aaf3"
+    },
+    "rollback-evidence.json": {
+      "file": "rollback-evidence.json",
+      "sha256": "9043ac2d4a5d728884c8a8cfcefc5daf8f6b2e4cac689fd3f71dcd7bf09fb4ed"
+    },
+    "usage-and-cost.json": {
+      "file": "usage-and-cost.json",
+      "sha256": "27c8e8e28323f2244965da1a450ef1c0e71648fbe3e35b07e874df024c614f50"
+    },
+    "bailian-billing-proof.json": {
+      "file": "bailian-billing-proof.json",
+      "sha256": "4c78d467d0f26739d64b36788d3cc3d4971bed9e2e50f1a9ff469d2b7630e0d6"
+    }
+  },
+  "rawEvidence": {
+    "authorizationAdmission": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/admission/i02-03-final.json",
+      "sha256": "7bff2dac06bc7aca3a797be0fcded767d8b9a0e23d8b8e93143e9a2d52aa6870"
+    },
+    "liveScopeLedger": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-final-ledger-output.log",
+      "sha256": "98825ce24a8d4842075dce740e0eed25959f377b46b32d29d46bcf14d7e730f5"
+    },
+    "bailianAccountInvoice": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/bss-bailian-post.private.json",
+      "sha256": "234713c4bbf09fd8c7f47b3ff9887f4fae232423898cb5afc28402dcfcb64d11"
+    },
+    "defaultQuotaRejection": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-worker-late-r2-readback.json",
+      "sha256": "7056d4e0d37398a34bc8d3d3b0d129bc5b3be2d3c7c13bc4813de629745832e4"
+    },
+    "workerPreflightPythonFailure": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-worker-late-readback.json",
+      "sha256": "25c77662bc1cc10e70d7fad4211b2134be54ea86642712266862725ad8387be6"
+    },
+    "workerSetupComposeFailure": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-worker-late-r1-readback.json",
+      "sha256": "7fa9cb5f0608c348881719f192155f2512baea889d5375ba5aeae95b23cd6a38"
+    },
+    "rawTargetLatePackagingFailure": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-worker-late-r3-readback.json",
+      "sha256": "315ace954db77fe9d5413b464638cc96fe9b7602374955c867f810890c610dbf"
+    },
+    "rawReclaimedLate": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-late-reclaim-readback.json",
+      "sha256": "f2c1efe416743e19d4538a998a8571df48efef7d023ab602a1029abec0cc2a33"
+    },
+    "referenceQueued": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-course-reference-readback.json",
+      "sha256": "824b0e81be64fbbce35d6275e7b921ecb81ae1ec69e6534bfaab6320ec2674d7"
+    },
+    "rawReferenceAndDelegation": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-reference-check-r1-readback.json",
+      "sha256": "aeaf8564433d915f87afd76f4713127fc4932f5413964b319c5756145c8fce38"
+    },
+    "authorizationRevoked": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/enrollment-revoked.json",
+      "sha256": "463d3e03495360d19763b35df71a41a45cb8a75f94dfb992455f9abd9be1d4cc"
+    },
+    "authorizationRestored": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/enrollment-restored.json",
+      "sha256": "1eba6ef463798c10b391fc8ab1e872fd38dc0186a3d592299a5c7766b222ca39"
+    },
+    "workerResumeHealthy": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-worker-healthy-readback.json",
+      "sha256": "b9f8e720574695d7359db59c7bf2e7cfa462b0c05d973573095c8c2f5c971f09"
+    },
+    "rawFinalFenceCheck": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-final-fences-readback.json",
+      "sha256": "082dca1429fef1146f9a8b1e7fd5f8578bd63f62e7c1574a6353b5db9ca256d5"
+    },
+    "twelveSecondReadTimeout": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/rollback-preflight-timeout.json",
+      "sha256": "e3d314d941f9cdec374523fc35c4decf6ad81b19fb64abba6785f55f50656c00"
+    },
+    "targetRollbackInventory": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-rollback-inspect-readback.json",
+      "sha256": "67c00a2d18d9d810528ca68553427d3bed06cdfeade32151f937977765b5499b"
+    },
+    "postRollbackPolicyReadback": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-post-rollback-inspect-readback.json",
+      "sha256": "41f571c0d82e1c9caffdbc8ab8b18ea1068284ce8f5da8d350e1c71cde775c8d"
+    },
+    "historyShape": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-history-shape-readback.json",
+      "sha256": "479523ef9264d00702d0390e5dbcf05350d04186572e77dc07caa579284a9f82"
+    },
+    "rollbackCompatibilityRaw": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/rollback-preflight-unbatched.json",
+      "sha256": "75daab75cbba1137af77c66ade6832ba65b8ef9d5252bded3f8787da32e00391"
+    },
+    "alternateEngineApproval": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/engine-b-admission.json",
+      "sha256": "4dca1daf1666948fb7c627e691997a2bf036e7b1a39a3a02c91b24905de895fa"
+    },
+    "initialQuota": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/recovery-20261129/evaluation-open.json",
+      "sha256": "2a943992acf6b10a13db6b53cdceaa1abc87f948d0d5566a11b249d52d661b84"
+    }
+  },
+  "notRun": [
+    "Durable Tool engine switch",
+    "Durable Tool engine rollback",
+    "Production image rollback",
+    "L2-G-I"
+  ]
+}

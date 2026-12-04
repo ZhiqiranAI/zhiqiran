@@ -177,13 +177,12 @@ try {
   await admin.getByText("校验并发布前置图", { exact: true }).click();
   await expect(admin.getByText(/个人前置图已发布/)).toBeVisible();
   checks.push(
-    "actual editor rejects cyclic graph retaining draft then publishes valid current three-kind graph after real media validation",
+    "actual editor rejects cyclic graph retaining draft then publishes valid current three-kind graph after lesson mapping validation",
   );
   const a = await login("fixture-learner", course(ctxA)),
     b = await login("fixture-other", course(ctxB));
   await a.bringToFront();
   await expect(a.getByText("独立阅读当前文字并核对事实。")).toBeVisible();
-  await expect(a.getByLabel("课节视频")).toHaveCount(0);
   await expect(
     a.getByRole("button", { name: "查看“提交核对记录”契约" }),
   ).toBeEnabled();
@@ -193,7 +192,7 @@ try {
   await a.getByRole("button", { name: "查看“提交核对记录”契约" }).click();
   await expect(a.getByLabel("当前结果契约")).toBeVisible();
   checks.push(
-    "new owner sees reachable starting input contract and explicit missing results; locked lesson bodies and players absent",
+    "new owner sees reachable starting input contract and explicit missing results; locked lesson bodies absent",
   );
   const graphUrl =
       "/api/learner/courses/study/prerequisites?context=" +
@@ -218,14 +217,14 @@ try {
   await control("result", "submission");
   await a.reload();
   await expect(
-    a.getByLabel("课节学习 视频课节").getByLabel("课节视频"),
+    a.getByLabel("课节学习 视频课节"),
   ).toBeVisible();
   await expect(a.getByLabel("课节学习 混合课节")).toHaveCount(0);
   await b.bringToFront();
   await b.reload();
-  await expect(b.getByLabel("课节视频")).toHaveCount(0);
+  await expect(b.getByLabel("课节学习 视频课节")).toHaveCount(0);
   checks.push(
-    "controlled independent submission producer receipt opens only A video gate; B stays locked with no shared class schedule",
+    "controlled independent submission producer receipt opens only A’s next lesson; B stays locked with no shared class schedule",
   );
   await control("result", "rule");
   await a.bringToFront();
@@ -237,7 +236,7 @@ try {
   await control("result", "mentor");
   await a.reload();
   await expect(
-    a.getByLabel("课节学习 混合课节").getByLabel("课节视频"),
+    a.getByLabel("课节学习 混合课节"),
   ).toBeVisible();
   checks.push(
     "rule passed remains distinct from assigned human mentor confirmation; only all required typed receipts open mixed lesson; F03 real workflow NOT_RUN",
@@ -254,22 +253,11 @@ try {
   assert(
     await a.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
-  const media = (
-    await api(
-      a,
-      "/api/learner/courses/study/study/study.mixed?context=" +
-        encodeURIComponent(ctxA),
-    )
-  ).data.data;
   await control("withdraw");
-  assert.equal(
-    (await a.request.get(origin + media.video.segments[0].url)).status(),
-    403,
-  );
-  await expect(a.getByLabel("课节视频")).toHaveCount(0);
+  await expect(a.getByLabel("课节学习 混合课节")).toHaveCount(0);
   await expect(a.getByText(/当前规则、证据或访问已变化/)).toBeVisible();
   checks.push(
-    "390 layout has no overflow; upstream evidence withdrawal retires dependent receipts and stops already displayed media plus fresh reads",
+    "390 layout has no overflow; upstream evidence withdrawal retires dependent receipts and hides previously available dependent lessons",
   );
   const enrollmentIndex = (
     await api(admin, "/api/manage/enrollments")

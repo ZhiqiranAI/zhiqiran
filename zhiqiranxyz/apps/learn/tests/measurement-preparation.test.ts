@@ -72,7 +72,7 @@ it("F0803-LOAD fixed L1 plan separates warmup/sample, 52 actors, browser clocks 
       .filter((e: any) => e.phase === "warmup")
       .every((e: any) => e.second < 300),
   ).toBe(true);
-  expect(loadPlan.deferred).toHaveLength(3);
+  expect(loadPlan.deferred).toEqual(["20-self-paced-learners:L2-P01", "AI-batches:L2-P01/L3-P01"]);
   expect(loadPlan.requiredScenarios).toContain("converter-isolation");
   expect(browserMeasurement("coldPage", 10, 15, "sample")).toEqual({
     kind: "coldPage",

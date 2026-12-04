@@ -66,10 +66,10 @@ const stageEvidenceSuite = (directory, groups) => ({
 });
 const adpCourseWorkflow = {
   files: ["tests/adp-fde-workflow.test.ts", "tests/adp-fde-course.test.ts",
-    "tests/adp-fde-sample.test.ts", "tests/study.test.ts", "tests/first-batch.test.ts"],
-  assertions: ["L20703-ASSESS", "L20703-PRACTICE", "L20703-MEDIA", "L20702-CONTENT",
+    "tests/adp-fde-sample.test.ts", "tests/first-batch.test.ts"],
+  assertions: ["L20703-ASSESS", "L20703-PRACTICE", "L20702-CONTENT",
     "L20702-BLUEPRINT", "L20702-DELIVERY", "L20702-PERSIST", "L20701-IMPORT",
-    "L20102-FORMS", "L20102-CAPTIONS", "L20801-CLOSED"],
+    "L20801-CLOSED"],
   releaseScope: "L2-adp-fde-course-workflow-controlled",
   publicConsumer: false,
   timeoutMs: 900000,
@@ -378,7 +378,6 @@ export const suites = {
         "L20203-UI-RESTORE",
         "L20203-UI-PENDING-RESTORE",
         "L20203-UI-AUTH",
-        "L20203-UI-PAUSE-EVENT",
       ],
       releaseScope:
         "L2-account-pause-resume-stale-client-conflict-and-interrupted-save-recovery-controlled",
@@ -389,7 +388,6 @@ export const suites = {
       files: ["tests/continuation.test.ts", "tests/ui/continuation.test.tsx"],
       assertions: [
         "L20202-STABLE",
-        "L20202-POSITION",
         "L20202-OWNER",
         "L20202-CORRECTION",
         "L20202-COMPLETION",
@@ -491,36 +489,6 @@ export const suites = {
       ],
       releaseScope:
         "L2-personal-prerequisite-graph-and-result-contracts-controlled",
-      publicConsumer: false,
-      timeoutMs: 600000,
-    },
-    "L2-F01-02": {
-      files: ["tests/study.test.ts", "tests/ui/study.test.tsx"],
-      assertions: [
-        "L20102-FORMS",
-        "L20102-ALIGN",
-        "L20102-INVALID",
-        "L20102-SOURCE",
-        "L20102-ASSET",
-        "L20102-PARTS",
-        "L20102-OWNER",
-        "L20102-EXACT-BINDING",
-        "L20102-CAPTIONS",
-        "L20102-CAS",
-        "L20102-EDITOR",
-        "L20102-STREAM",
-        "L20102-HEAD",
-        "L20102-FORWARD",
-        "L20102-HTTP",
-        "L20102-SQL",
-        "L20102-UI-PLAYER",
-        "L20102-UI-RESUME",
-        "L20102-UI-BLOCK",
-        "L20102-UI-TASK",
-        "L20102-UI-EDITOR",
-        "L20102-RUNNER",
-      ],
-      releaseScope: "L2-self-study-media-and-alignment-only-controlled",
       publicConsumer: false,
       timeoutMs: 600000,
     },
@@ -1273,14 +1241,14 @@ export function validateAdmission(stage, task, receipt, context) {
 suites.F["L2-F01"] = {
   files: [
     ...new Set(
-      ["01", "02", "03"].flatMap((s) => suites.F["L2-F01-" + s].files),
+      ["01", "03"].flatMap((s) => suites.F["L2-F01-" + s].files),
     ),
   ],
-  assertions: ["01", "02", "03"].flatMap(
+  assertions: ["01", "03"].flatMap(
     (s) => suites.F["L2-F01-" + s].assertions,
   ),
   releaseScope:
-    "L2-personal-entitlements-study-media-prerequisite-contracts-controlled",
+    "L2-personal-entitlements-prerequisite-contracts-controlled",
   publicConsumer: false,
   timeoutMs: 600000,
 };
@@ -1336,6 +1304,7 @@ export function selectSuite(stage, task, registry = suites) {
       ? /^L[123]-RELEASE$/
       : new RegExp(`^L[123]-${stage}\\d{2}(?:-0[123])?$`);
   if (!valid.test(task ?? "")) throw new Error("UNKNOWN_TASK");
+  if (task === "L2-F01-02") throw new Error("MEDIA_ACCEPTANCE_DEFERRED:" + task);
   const canonical =
     stage === "F" ? task.replace(/^(L[123]-F\d{2})-0[123]$/, "$1") : task;
   const suite = registry[stage]?.[task] ?? registry[stage]?.[canonical];

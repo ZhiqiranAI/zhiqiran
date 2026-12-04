@@ -93,7 +93,6 @@ function course() {
       state: "ready",
       lesson: {
         id: "prompt-basics.model-demo",
-        study: { video: { segments: ["seg"] } },
       },
     },
     submission: { attemptId: "first", owner: "student" },
@@ -255,7 +254,7 @@ it("recomputes P01 sample coverage, latency and isolated recovery times", async 
     saves: points(30, 60),
   }));
   const samples = Object.fromEntries(
-    Object.entries({ cold: 100, page: 200, frame: 30, sync: 100 }).map(
+    Object.entries({ cold: 100, page: 200, sync: 100 }).map(
       ([key, count]) => [
         key,
         points(count, 1).map((at, i) => ({ at, ms: 180, id: String(i) })),
@@ -283,20 +282,10 @@ it("recomputes P01 sample coverage, latency and isolated recovery times", async 
     sampleStartedAt: iso(300),
     sampleEndedAt: iso(2100),
     sessions,
-    videos: sessions.slice(0, 10).map((s) => ({
-      account: s.account,
-      height: 720,
-      durationSeconds: 600,
-      bitrateMbps: 2,
-      captionsLoaded: true,
-      startedAt: iso(300),
-      endedAt: iso(2100),
-    })),
     requests,
     samples,
     browser: "test-browser",
     network: "isolated",
-    videoDigest: "b".repeat(64),
     bandwidthMbps: 20,
     rttMs: 80,
     dueDelayMs: 20,

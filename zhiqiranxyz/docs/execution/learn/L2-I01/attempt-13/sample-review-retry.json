@@ -1,0 +1,112 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "attempts": [
+    {
+      "exitCode": 1,
+      "invocationId": "t-sh074kew45643cw",
+      "phases": [
+        {
+          "result": "FAIL",
+          "phase": "activate",
+          "reason": "UNEXPECTED_HTTP_STATUS",
+          "expectedDenials": [
+            {
+              "method": "GET",
+              "status": 404,
+              "endpoint": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+              "error": null
+            },
+            {
+              "method": "HEAD",
+              "status": 403,
+              "endpoint": "/api/learner/assets/prompt-basics.original/download",
+              "error": null
+            },
+            {
+              "method": "POST",
+              "status": 409,
+              "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+              "error": "DATA_CONFLICT"
+            }
+          ],
+          "cleanup": {
+            "closed": 3,
+            "created": 3
+          }
+        }
+      ],
+      "rawRef": {
+        "file": ".artifacts/i02-01-candidate-20261129/i01-sample-probes-attempt-1-readback.json",
+        "sha256": "0451762a08c1ff2c5b3f296a55caca41d786deb794f55d9c3992be6dd7d25f6f"
+      }
+    },
+    {
+      "exitCode": 0,
+      "invocationId": "t-sh074kf39i704xs",
+      "phases": [
+        {
+          "result": "PASS",
+          "phase": "activate",
+          "reason": null,
+          "expectedDenials": [
+            {
+              "method": "GET",
+              "status": 404,
+              "endpoint": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+              "error": null
+            },
+            {
+              "method": "HEAD",
+              "status": 403,
+              "endpoint": "/api/learner/assets/prompt-basics.original/download",
+              "error": null
+            }
+          ],
+          "cleanup": {
+            "closed": 3,
+            "created": 3
+          }
+        },
+        {
+          "result": "PASS",
+          "phase": "revoke",
+          "reason": null,
+          "expectedDenials": [
+            {
+              "method": "GET",
+              "status": 403,
+              "endpoint": "/api/learner/assets/prompt-basics.original/download",
+              "error": null
+            },
+            {
+              "method": "HEAD",
+              "status": 403,
+              "endpoint": "/api/learner/assets/prompt-basics.original/download",
+              "error": null
+            },
+            {
+              "method": "GET",
+              "status": 403,
+              "endpoint": "/api/learner/assets/prompt-basics.original/download",
+              "error": null
+            },
+            {
+              "method": "GET",
+              "status": 404,
+              "endpoint": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+              "error": null
+            }
+          ],
+          "cleanup": {
+            "closed": 3,
+            "created": 3
+          }
+        }
+      ],
+      "rawRef": {
+        "file": ".artifacts/i02-01-candidate-20261129/i01-sample-probes-readback.json",
+        "sha256": "43672df262f302de8c83e62664b3b392e78279e988937eec3d0647927947e87d"
+      }
+    }
+  ]
+}

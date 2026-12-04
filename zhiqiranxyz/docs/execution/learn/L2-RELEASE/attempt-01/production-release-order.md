@@ -4,6 +4,8 @@
 
 ## 生产目标与交付组合
 
+后续执行的阿里云基础服务沿用 **PASS（人工验收）**。生产变更单绑定实际目标、运行制品、应用配置和冒烟证据。 [基础服务验收](../../../../admission/aliyun-foundation-acceptance.md)
+
 | 单元 | 仓库现有交付线索 | 生产核对项与现状 |
 | --- | --- | --- |
 | Learn Web | 应用 Dockerfile 与 `production.mjs` | 实际版本、目标不可变制品、HTTPS/SSO、双库权限、私有取流配置待核。 |

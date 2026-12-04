@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "stage": "P",
+  "task": "L2-P01",
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "releaseScope": "L2-P01-first-batch-non-adp-development-load-and-isolated-restore",
+  "receipts": {
+    "L2-G-I": {
+      "result": "PASS",
+      "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+      "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+      "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+      "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+      "evidence": "l2-g-i.json",
+      "evidenceDigest": "35052c72b636b11aaa641181d8a8a541a9e511407ce27792305e18707f447f78"
+    }
+  },
+  "stageAuthorization": null
+}

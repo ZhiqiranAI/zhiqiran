@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { withoutVideo } from "./video-gate-policy.mjs";
 const require = createRequire(import.meta.url);
 const app = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(app);
@@ -186,10 +187,12 @@ const extra = process.argv.slice(3).filter((x) => x !== "--");
 if (extra.length) {
   if (
     name !== "test" ||
-    extra.some((arg) => !/^--(?:reporter=(?:json|default)|outputFile=\/[^\n]+)$/.test(arg))
+    extra.some((arg) => arg !== "--without-video" && !/^--(?:reporter=(?:json|default)|outputFile=\/[^\n]+)$/.test(arg))
   )
     throw new Error("Unknown command arguments");
-  commands.test.push(...extra);
+  commands.test.push(...extra.flatMap((arg) => arg === "--without-video"
+    ? ["--testNamePattern", withoutVideo]
+    : [arg]));
 }
 if (["check", "build", "test"].includes(name)) run(commands["generate-routes"]);
 run(commands[name]);

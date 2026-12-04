@@ -1,0 +1,27 @@
+{
+  "action": "close",
+  "binding": {
+    "db": "zhiqiranxyztest",
+    "tls": true,
+    "at": "2026-11-29T12:47:42.315Z"
+  },
+  "prior": {
+    "daily_budget": "2000000",
+    "tool_success": 38,
+    "tool_attempts": 70,
+    "price_version": "bailian-beijing-qwen4-max-2026-11-28"
+  },
+  "baseline": {
+    "daily_budget": "5000000",
+    "tool_success": 5,
+    "tool_attempts": 10,
+    "price_version": "bailian-beijing-qwen4-max-2026-11-28"
+  },
+  "evaluation": {
+    "daily_budget": "1",
+    "tool_success": 1,
+    "tool_attempts": 1,
+    "price_version": "bailian-beijing-qwen4-max-2026-11-28"
+  },
+  "active": 0
+}

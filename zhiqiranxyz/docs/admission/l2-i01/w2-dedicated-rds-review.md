@@ -1,6 +1,6 @@
 # L2-I01 W2 上海独立非生产 RDS 送审
 
-> 历史方案。开发阶段已取消 RDS 专项放行和本方案的 RDS 预检窗口。 [现行开发范围](./README.md)
+> 历史方案。后续准入的 RDS 基础服务采用 **PASS（人工验收）**，本方案的实例专项放行和预检从后续安排移除。 [基础服务验收](../aliyun-foundation-acceptance.md) · [现行开发范围](./README.md)
 
 **送审 `DRAFT_NOT_AUTHORIZED` · 新目标待核实 · W2 变更 `NOT_RUN` · 真实 I01 `BLOCKED / NOT_RUN`**
 

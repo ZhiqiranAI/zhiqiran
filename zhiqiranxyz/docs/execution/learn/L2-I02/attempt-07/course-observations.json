@@ -1,0 +1,251 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "releaseScope": "L2-I02-01-development-non-adp-course-and-approved-original",
+  "task": "L2-I02-01",
+  "stage": "I",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "mode": "real",
+  "group": "course",
+  "startedAt": "2026-11-29T11:38:13.120Z",
+  "endedAt": "2026-11-29T11:48:25.972Z",
+  "observations": {
+    "subject": "prompt-basics",
+    "guest": {
+      "state": "ready",
+      "course": {
+        "title": "提示词基础",
+        "introduction": "**合成样课，仅供本地功能测试。**\n\n学会把模糊的请求改写成可检查的任务，再用同一组输入比较前后的结果。",
+        "synthetic": true
+      },
+      "authenticated": false,
+      "entitled": false,
+      "directory": [
+        {
+          "id": "prompt-basics.what-is-a-prompt",
+          "free": true,
+          "title": "什么是提示词",
+          "format": "text"
+        },
+        {
+          "id": "prompt-basics.model-demo",
+          "free": false,
+          "title": "用同一组输入比较输出",
+          "format": "video"
+        }
+      ],
+      "lesson": {
+        "id": "prompt-basics.what-is-a-prompt",
+        "code": "prompt-basics.what-is-a-prompt",
+        "title": "什么是提示词",
+        "format": "text",
+        "blocks": [
+          {
+            "id": "prompt-basics.what-is-a-prompt.body",
+            "kind": "text",
+            "title": "什么是提示词",
+            "markdown": "## 先说明模型要做什么\n\n“帮我整理一下”没有说明要整理的材料，也没有说明交付形式。先明确目标，再指出哪些内容属于输入，以及结果要怎样交付。\n\n试着改写为“只根据下面的会议记录列出待办。每条写负责人和截止时间。原文没写的填‘待确认’。”"
+          }
+        ]
+      }
+    },
+    "lockedLessonId": "prompt-basics.model-demo",
+    "unpaid": {
+      "state": "purchase_required",
+      "course": {
+        "title": "提示词基础",
+        "introduction": "**合成样课，仅供本地功能测试。**\n\n学会把模糊的请求改写成可检查的任务，再用同一组输入比较前后的结果。",
+        "synthetic": true
+      },
+      "authenticated": true,
+      "entitled": false,
+      "directory": [
+        {
+          "id": "prompt-basics.what-is-a-prompt",
+          "free": true,
+          "title": "什么是提示词",
+          "format": "text"
+        },
+        {
+          "id": "prompt-basics.model-demo",
+          "free": false,
+          "title": "用同一组输入比较输出",
+          "format": "video"
+        },
+        {
+          "id": "prompt-basics.rewrite-a-prompt",
+          "free": false,
+          "title": "改写一条提示词",
+          "format": "mixed"
+        }
+      ]
+    },
+    "entitled": {
+      "state": "ready",
+      "course": {
+        "title": "提示词基础",
+        "introduction": "**合成样课，仅供本地功能测试。**\n\n学会把模糊的请求改写成可检查的任务，再用同一组输入比较前后的结果。",
+        "synthetic": true
+      },
+      "authenticated": true,
+      "entitled": true,
+      "directory": [
+        {
+          "id": "prompt-basics.what-is-a-prompt",
+          "free": true,
+          "title": "什么是提示词",
+          "format": "text"
+        },
+        {
+          "id": "prompt-basics.model-demo",
+          "free": false,
+          "title": "用同一组输入比较输出",
+          "format": "video"
+        },
+        {
+          "id": "prompt-basics.rewrite-a-prompt",
+          "free": false,
+          "title": "改写一条提示词",
+          "format": "mixed"
+        }
+      ],
+      "lesson": {
+        "id": "prompt-basics.model-demo",
+        "code": "prompt-basics.model-demo",
+        "title": "用同一组输入比较输出",
+        "format": "video",
+        "blocks": [
+          {
+            "id": "prompt-basics.model-demo.video",
+            "kind": "video",
+            "title": "用同一组输入比较输出",
+            "markdown": ""
+          }
+        ],
+        "study": {
+          "status": "ready",
+          "fingerprint": "efa0385b7aaf72949a1721c62672a823e6167cbad1a09b35d3d54d062b9d01f0",
+          "steps": [
+            {
+              "id": "prompt-basics.model-demo.step",
+              "endMs": 2000,
+              "title": "用同一组输入比较输出",
+              "blockId": "prompt-basics.model-demo.video",
+              "startMs": 0
+            }
+          ],
+          "video": {
+            "durationMs": 2000,
+            "fingerprint": "8139e73212c2665b52ec872fb688221dd5f388502fbd8753f0953279017d640c",
+            "poster": "/api/courses/prompt-basics/lessons/prompt-basics.model-demo/media/poster?v=8139e73212c2665b52ec872fb688221dd5f388502fbd8753f0953279017d640c",
+            "segments": [
+              {
+                "durationMs": 2000,
+                "startMs": 0,
+                "url": "/api/courses/prompt-basics/lessons/prompt-basics.model-demo/media/segment-0?v=8139e73212c2665b52ec872fb688221dd5f388502fbd8753f0953279017d640c",
+                "captionUrl": "/api/courses/prompt-basics/lessons/prompt-basics.model-demo/media/caption-0?v=8139e73212c2665b52ec872fb688221dd5f388502fbd8753f0953279017d640c"
+              }
+            ]
+          }
+        }
+      },
+      "continuationEnrollmentId": "i01.prompt-basics.806971bfd16e"
+    },
+    "third": {
+      "state": "ready",
+      "lesson": {
+        "id": "prompt-basics.rewrite-a-prompt"
+      },
+      "mentorState": "ready"
+    },
+    "submission": {
+      "attemptId": "a063c19b-02b2-4f54-a3b6-f9a58da4b63c",
+      "owner": "smoke-learner",
+      "state": "submitted",
+      "decision": "pending_mentor",
+      "observedPostSubmit": true
+    },
+    "feedback": {
+      "attemptId": "a063c19b-02b2-4f54-a3b6-f9a58da4b63c",
+      "mentor": "smoke-mentor",
+      "currentResult": "mentor_confirmed",
+      "headId": "ca4f8905-eac1-449a-b1cf-88d02c93dc7d",
+      "revision": 1,
+      "crossAccountStatus": 403,
+      "privateNoteVisibleToLearner": false
+    },
+    "retest": {
+      "sourceAttemptId": "a063c19b-02b2-4f54-a3b6-f9a58da4b63c",
+      "attemptId": "568375bf-c2b1-446d-9e55-8142454e6db0",
+      "owner": "smoke-learner",
+      "state": "recorded"
+    },
+    "exported": {
+      "owner": "smoke-learner",
+      "attemptId": "a063c19b-02b2-4f54-a3b6-f9a58da4b63c",
+      "filename": "personal-evidence.zip",
+      "status": 200,
+      "bytes": 1454,
+      "sha256": "217921dc84166ac38bd0e3b6ec910bc22141eed151ca17536a3df4e9a2f23fad",
+      "otherAccountStatus": 403
+    },
+    "continuation": {
+      "beforeRevision": 4,
+      "afterRevision": 5,
+      "positionMs": 1010,
+      "independentSecondSession": true
+    },
+    "retestSchedule": {
+      "planId": "e2a50f79-dab0-48af-907b-6a3f48bef47f",
+      "scheduled": true,
+      "revision": 2,
+      "dueAt": "2026-11-29T11:39:18Z",
+      "beforeDue": "inactive",
+      "atDue": "due",
+      "clock": "real-wall-clock"
+    },
+    "media": {
+      "mediaUrl": "/api/courses/prompt-basics/lessons/prompt-basics.model-demo/media/segment-0?v=8139e73212c2665b52ec872fb688221dd5f388502fbd8753f0953279017d640c",
+      "sha256": "f1a8603ed8bfb7d9680ad435b4b614ad8c80238cb926f52b8881fddfe0b0d756",
+      "bytes": 23734,
+      "get": 200,
+      "range": 206,
+      "caption": 200,
+      "otherStatus": 403
+    },
+    "fences": {
+      "freeLessonGuest": 200,
+      "secondLessonGuest": 200,
+      "secondLessonUnpaid": 200,
+      "secondLessonExistingLearner": 200,
+      "thirdLessonGuest": 404,
+      "thirdLessonOther": 404,
+      "checkout": 404,
+      "testPaymentOperations": 404,
+      "adpGuest": 404,
+      "adpLearner": 404
+    },
+    "originalStatuses": {
+      "get": 200,
+      "head": 200,
+      "range": 206,
+      "replaced": 403,
+      "revoked": 403
+    },
+    "postRevocation": {
+      "oldApprovalAfterRestoringOriginal": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      },
+      "learnerState": "ready",
+      "mentorState": "ready",
+      "visitor": 404,
+      "foreign": 404,
+      "secondAfterRevoke": "purchase_required",
+      "oldVideoStatus": 403
+    }
+  }
+}

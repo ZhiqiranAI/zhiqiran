@@ -6,6 +6,7 @@
 
 | 核对项 | 已核实的入口和状态 | 责任方与下一步 |
 | --- | --- | --- |
+| 阿里云基础服务 | **PASS（人工验收）**。复用用户对计算、管理链路、制品仓、存储、数据库及模型服务基础可用性的签收。 | 交付验收核对实际候选制品、目标配置及应用运行结果。 [基础服务验收](../aliyun-foundation-acceptance.md) |
 | 构建与基础制品 | Learn Web/Worker 复用 Learn Dockerfile，转换器走独立 Dockerfile。Tool Web/Worker 为两个构建目标。WWW 有单独站点构建，部署映射未登记。已有本地静态校验。实际镜像/站点制品 `NOT_RUN`。[Learn 交付注册表](../../../apps/learn/deploy/units.json) · [Tool 构建目标](../../../apps/tool/deploy/Dockerfile) · [WWW 构建入口](../../../apps/www/package.json) | 交付工程确认现用构建服务、源分支/候选、安装锁和基座不可变摘要，覆盖 Learn Node 22、Tool Node 24.22.1 和转换器。I01 记录构建 run、实际产物、配置及源码摘要。 |
 | 私有仓登记 | Flow 契约定义唯一 `<sha>-<run>` tag、按 digest 推广和登记占位步骤，实际私仓工单、tag→digest 及签收回执 `UNKNOWN`。[Flow 契约](../../../apps/learn/deploy/flow-contract.json) | 发布/仓库负责人提供现行私仓、服务身份、构建登记和读取证据的入口。I01 以受信仓库回读实际 digest，绑定六单元组合与当前目标。 |
 | 隔离部署及并发控制 | Learn Flow 和 Tool pipeline 均关闭。交付 CLI 可本地校验 scope、清单与兼容关系，交付状态是本地参考协调器。仓库内未找到可确认的目标部署执行路径或有效部署单。[交付手册](../../../apps/learn/deploy/delivery-runbook.md) · [Tool pipeline](../../../apps/tool/deploy/pipeline.json) | 目标运维优先提供现行可复用的 Flow/ECS 或受控交付入口，包括六单元映射、授权、持久协调、当前部署基线和失败处置。缺项按实际目标补齐。I01 实测已验 digest 的部署、重检、并发及未知发布单恢复。 |
@@ -21,7 +22,7 @@
 | --- | --- | --- |
 | I01 | 同候选 G-F、批准的 `i01Target`、`L2-target-baseline`、`i01Execution`、迁移及六单元 `post-deploy`，附真实样本绑定。 | 准入 `BLOCKED`，实测 `NOT_RUN`。目标和动作见授权清单。 |
 | I02 | `course` 保存身份、课节和原件、角色提交至导出。 `quality` 保存工作坊 20×3 + 4 组 A/B、问答 20×3 的原始观察和费用。 `recovery` 保存 Worker 进程、唯一账本/凭证、撤权、重启和晚回包。 | 3 组入口已注册。真实三组 `NOT_RUN`，同候选 G-I 待签。 |
-| P01 | `load` 保存 20 学习会话、10 路视频和三批共 15 个工具父请求，以及 PRD 采样。 `restore` 保存备份 ID、最后可恢复写入到恢复可用的时点及权限/进度核验。通过后留 `predecessor.json`。 | 准入 `BLOCKED`，原始负载和实际恢复 `NOT_RUN`。 |
+| P01 | `load` 保存 20 学习会话和三批共 15 个工具父请求，以及 PRD 采样。 `restore` 保存备份 ID、最后可恢复写入到恢复可用的时点及权限/进度核验。通过后留 `predecessor.json`。 | 准入 `BLOCKED`，原始负载和实际恢复 `NOT_RUN`。 |
 | P02 | 引用 G-I 和 P01 的 `predecessor.json`。交付同目标 `course`、`rehearsal`、迁移及回退记录，签出 G-P 和已演练的生产发布单。 | 目标业务回归及发布演练 `NOT_RUN`。 |
 | RELEASE | 同候选 G-F/G-I/G-P、生产变更单、六单元不可变制品、迁移及回退、受限启动、生产冒烟、上线开关与监控值守。冒烟覆盖收款关闭、模拟 API 禁用、ADP 封闭和获准原件。 | `NOT_RUN`。 |
 

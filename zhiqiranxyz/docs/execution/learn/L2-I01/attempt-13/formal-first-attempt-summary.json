@@ -1,0 +1,23 @@
+{
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "result": "FAIL_CLOSED",
+  "exitCode": 1,
+  "passed": 6,
+  "total": 7,
+  "failed": "L2I0103-ORIGINAL",
+  "error": "I01_ORIGINAL_RANGE_FAILED",
+  "cleanup": {
+    "review": "revoked",
+    "reviewId": "5063e0d8-1fb8-4313-905e-d5ce1561a637",
+    "oldGet": 403,
+    "oldHead": 403,
+    "oldRange": 403,
+    "graphRevision": 45,
+    "privateLesson": "ready",
+    "anonymousLesson": 404
+  },
+  "rawRef": {
+    "file": ".artifacts/i02-01-candidate-20261129/i01-sample-formal-attempt-1-output.log",
+    "sha256": "d517daeb9ce2f99fe09c8b2e199189d6b2e59b96728861aee0626f32f44d67f1"
+  }
+}

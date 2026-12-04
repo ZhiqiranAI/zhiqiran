@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "hostedReview": "PASS_F_EVIDENCE_INTEGRITY",
+  "runId": "46245638582",
+  "verificationId": "d3e2c693-67d5-4d73-8cfb-ddaa9c807904",
+  "originalReceiptSha256": "730fce8a4b5388138e9916f63ca63068876f18189b1db79afbb3bb3400cb063f",
+  "assertionSha256": "e1d75e87afb598e0b85dccada0c6dc953c86e199b73d8c0667a62977189e0b9f",
+  "candidateSha256": "e555fe3e41bb764f52c09c8c58fa92f5213210e499bfd382f26dc1afc291a524",
+  "tests": 962,
+  "commands": 24,
+  "sql056": "3a8d403d8489c1ae5743558975c7a6099d2477e1baf4e16ea32942e7e3243fff",
+  "historicalComparison": 950,
+  "formalContent": "FIXTURE_ONLY",
+  "realIntegration": "NOT_RUN",
+  "packagedSqlInputs": 71,
+  "sqlDigest": "8c59836f6bf2d7ce654b9bdf542254e76d34c2da4094f3a22d2b7f0a30af929a"
+}

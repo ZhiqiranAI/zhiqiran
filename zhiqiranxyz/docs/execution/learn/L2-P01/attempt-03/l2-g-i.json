@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "L2-G-I",
+  "stage": "I",
+  "result": "PASS",
+  "reviewStatus": "COMPLETE",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "scope": "first-batch restricted non-ADP I integration on the existing development target",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "operator": "Codex",
+  "reviewedAt": "2026-11-29T13:02:23.301Z",
+  "evidence": {
+    "L2-G-F": {
+      "file": "../../L2-I01/attempt-14/same-sha-g-f.json",
+      "sha256": "770f7c73dd21b856babb4328f26b27f8479a3877f0ee53873c6619fc158bd44c"
+    },
+    "L2-I01": {
+      "file": "../../L2-I01/attempt-14/predecessor.json",
+      "sha256": "143057bdb6db3e019b36a1c8249085a5724f6982424601b1cab9ffb90f5b34ad"
+    },
+    "L2-I02-01": {
+      "file": "../../L2-I02/attempt-07/receipt.json",
+      "sha256": "9696d29632e6e4f24b39c05818c1fe73721a5a20f2044d73511e7a0b38197ae2"
+    },
+    "L2-I02-02": {
+      "file": "../../L2-I02/attempt-08/receipt.json",
+      "sha256": "268ad775865d3566b1f03e653e33e4fa09c2f502b4534538b367de96d93260a3"
+    },
+    "L2-I02-03": {
+      "file": "../../L2-I02/attempt-10/receipt.json",
+      "sha256": "9de1d02606fa23315709e2f4e0ef3bc85e7cb38a0df3fea4a70a6fdd5ecae412"
+    }
+  },
+  "review": {
+    "file": "evidence-review.json",
+    "sha256": "fff50ca404c863a46dbd6c1f7ba69d05979ff4c8607cf73f42fe201fe2527595"
+  },
+  "denominators": {
+    "L2-G-F": {
+      "passed": 962,
+      "total": 962
+    },
+    "L2-I01": {
+      "passed": 7,
+      "total": 7
+    },
+    "L2-I02-01": {
+      "passed": 1,
+      "total": 1
+    },
+    "L2-I02-02": {
+      "passed": 1,
+      "total": 1
+    },
+    "L2-I02-03": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "nextTask": "L2-P01",
+  "p01Admission": "BLOCKED",
+  "productionDecision": "NO-GO"
+}

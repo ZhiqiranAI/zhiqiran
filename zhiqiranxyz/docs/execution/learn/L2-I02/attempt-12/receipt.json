@@ -1,0 +1,69 @@
+{
+  "id": "L2-I02-02",
+  "stage": "I",
+  "result": "PASS_I",
+  "sha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "imageDigest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+  "configDigest": "78b6c1a3347c68bef4144615bf6660db9671d357f1e99af4dc002a83b93919e3",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "runner": {
+    "result": "PASS_I",
+    "exitCode": 0,
+    "passed": 1,
+    "total": 1,
+    "verificationId": "8b34b983-cfb4-4cba-8c7a-23b5c3622cf9"
+  },
+  "observations": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/admission/quality-observations.json",
+    "sha256": "65b634c7872e89bd031e6fc6f23a8aca8f40ec638d1167db83db040f877f8353",
+    "startedAt": "2026-11-29T15:30:29.804Z",
+    "endedAt": "2026-11-29T15:50:59.854Z"
+  },
+  "evidence": {
+    "receipt.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/frozen/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-11-29T15-52-02.466Z-21acf12a-b090-42af-99a1-15415ab70cd8/receipt.json",
+      "sha256": "a8eee38b628c217a86b3be0c80efa48880eae76f0e1b4a6ddbf35c22e039db7d"
+    },
+    "vitest.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/frozen/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-11-29T15-52-02.466Z-21acf12a-b090-42af-99a1-15415ab70cd8/vitest.json",
+      "sha256": "117b0a65e510086b8fa31fea1affbc9a663125fa1f1e04bf179f8d761ec644d9"
+    },
+    "quality-formal-output.log": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/quality-formal-output.log",
+      "sha256": "2a7498895b7736fc21553489ad88e1441c93631f9c05efc127ed1bfe10d21256"
+    },
+    "i02-01-scoped-receipt.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i02-01-scoped-receipt.json",
+      "sha256": "edc09d7e065a98bd3d6dc56599b1d82d9cc4852ec9b438fbe55cff539a5c2428"
+    },
+    "quality-score-summary.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/quality-score-summary.json",
+      "sha256": "8740e2264b23bcc91d1f72bc6a7b39b4457a8f87d644d95058efc3c1b8da85a4"
+    },
+    "metered-usage.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/metered-usage.json",
+      "sha256": "4fa6648b25a3cf237916872a60354072ea7375451afe3115ba7d844eff1a2acc"
+    },
+    "evaluation-close.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/evaluation-close.json",
+      "sha256": "aaabb6e4e2dac324a9cfc5f4e8bc1cec92ea25c45b86162db8355d974047a50a"
+    },
+    "one-shot-policy.ndjson": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/one-shot-policy.ndjson",
+      "sha256": "145b300b9c3ecf5cb5b6148faf54b871d426a2836df9bfc3640a8c30b56649e9"
+    },
+    "quality-evidence.tgz": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/quality-evidence.tgz",
+      "sha256": "2fe140a9647ae60f346fe7417864e74926b0fb10c1c8b0a0b16add3c38f239fa"
+    },
+    "billing-day-sanitized.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/billing-day-sanitized.json",
+      "sha256": "444212f1d82c059c2444c86197a4a7fe9a2fe77c14429cea82659287d9446516"
+    },
+    "a-b-review.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/a-b-review.json",
+      "sha256": "8acc8d546de7e390978f078756d879520689eaa056d2f59aa24c2720e673aeeb"
+    }
+  }
+}

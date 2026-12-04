@@ -1,0 +1,46 @@
+{
+  "workshop": {
+    "usable": 56,
+    "total": 60,
+    "variables": 60,
+    "exactVariableSets": 60,
+    "constraints": 60,
+    "facts": 60
+  },
+  "comparisons": {
+    "realPairs": 4,
+    "realRequests": 8
+  },
+  "qa": {
+    "answered": {
+      "passed": 28,
+      "total": 30
+    },
+    "insufficient": {
+      "passed": 12,
+      "total": 12
+    },
+    "conflict": {
+      "passed": 9,
+      "total": 9
+    },
+    "denied": {
+      "passed": 9,
+      "total": 9
+    }
+  },
+  "failures": [
+    {
+      "caseId": "QA-08",
+      "round": 3,
+      "error": "PROVIDER_FAILED",
+      "runId": "c8088cb7-b3a3-40bd-80da-54c8cea21997"
+    },
+    {
+      "caseId": "QA-09",
+      "round": 3,
+      "error": "PROVIDER_FAILED",
+      "runId": "0a5a9c6b-bd89-44e7-9ac4-8e25886282a1"
+    }
+  ]
+}

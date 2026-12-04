@@ -1,0 +1,27 @@
+{
+  "origins": {
+    "learn": "https://learn-dev.zhiqiran.xyz",
+    "tool": "https://tool-dev.zhiqiran.xyz",
+    "auth": "https://auth-dev.zhiqiran.xyz",
+    "www": "https://www-dev.zhiqiran.xyz"
+  },
+  "environment": "ecs-development-i02-course-trial",
+  "adapterMode": "real",
+  "runtimeDigests": {
+    "compose": "6aaf2da9d0e437fcdd771276316983f6905c34f1c18de4a0348d7f7712769ac4",
+    "env": "29f4f114a71cc81d5d7e1743a035eb6ed45383a3b3b8c5127933c53ae7e2bd13"
+  },
+  "testingProfile": {
+    "bind": "127.0.0.2:443",
+    "cookie": "zr_xyz_session",
+    "ttlSeconds": 600
+  },
+  "database": "zhiqiranxyztest",
+  "sqlInputsSha256": "8c59836f6bf2d7ce654b9bdf542254e76d34c2da4094f3a22d2b7f0a30af929a",
+  "trial": {
+    "subject": "prompt-basics",
+    "guestOnlyOnDevelopment": true,
+    "videoWindowRevocable": true,
+    "privateParticipants": 2
+  }
+}

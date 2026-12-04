@@ -2,7 +2,7 @@
 
 > 已归档候选 `50feee5` · 同 SHA L2-G-F 为 `PASS / READY`（仅 F） · I01 开发验证 `PASS_I01_DEVELOPMENT_LOCAL` · 真实 I01 `NOT_RUN`
 
-2026-11-27 决定取消 I01 专用双测试库隔离要求，继续使用已确认的开发 RDS `pgm-uf6hs61s4ln82yw1`，推进 ECS 开发环境部署。旧 W2 双空库 SQL 包及维护库 `PUBLIC CONNECT` 判据作为历史记录。按实际选用的库核对 Learn、Tool、共享账本及私网 TLS，数据变更依实际目标、SQL 与时窗执行。 [现行交接](./next-admission.md)
+2026-11-27 决定取消 I01 专用双测试库隔离要求，继续使用已确认的开发 RDS `pgm-uf6hs61s4ln82yw1`，推进 ECS 开发环境部署。旧 W2 双空库 SQL 包及维护库 `PUBLIC CONNECT` 判据作为历史记录。阿里云基础服务按 **PASS（人工验收）** 引用。按实际选用的库核对 Learn、Tool 和共享账本的连接配置及运行角色，数据变更依实际目标、SQL 与时窗执行。 [基础服务验收](../aliyun-foundation-acceptance.md) · [现行交接](./next-admission.md)
 
 开发部署继续按同候选整理实际制品、配置、测试账号、获准原件和操作授权，并验收课程及原件访问、SSO 和 Worker。正式 I01 runner 继续核对两项应用连接、实际数据库行为及其余目标断言。 [操作授权清单](./authorization-request.json) · [开发验证回执](../../execution/learn/L2-G-F/attempt-07/report.md)
 

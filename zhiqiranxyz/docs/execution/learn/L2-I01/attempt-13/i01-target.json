@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "L2-I01-target",
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "result": "APPROVED",
+  "configDigest": "1c87a2c19a2195af29ab08bbf08f7b934f56f32f7f328b7be62a6ace6d1911e0",
+  "target": {
+    "environment": "ecs-development-i02-course-trial",
+    "isolation": "non-production",
+    "baselineKind": "existing",
+    "schemaDigest": "710f99c87e1a0e093453b25d05428ca88a670054d1be684a20e21ec4b2e5b84f",
+    "targetsDigest": "485ed4e08dc5aa3c89fa81f99901beaf146ac5d701f61cf3bcb43b069793afd9",
+    "deploymentDigest": "741c011e2188a0eecc57aa03ad5b1d218974c5217f4ac75f58089ed7833c9ddf",
+    "origins": {
+      "learn": "https://learn-dev.zhiqiran.xyz",
+      "tool": "https://tool-dev.zhiqiran.xyz",
+      "auth": "https://auth-dev.zhiqiran.xyz",
+      "www": "https://www-dev.zhiqiran.xyz"
+    },
+    "databases": {
+      "learn": {
+        "fingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122",
+        "role": "zrdev_learn_web"
+      },
+      "tool": {
+        "fingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122",
+        "role": "zrdev_tool_web"
+      }
+    },
+    "testUsers": {
+      "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "logout": "f3179469-af2a-4e2f-914d-6e9f2604e198"
+    }
+  },
+  "authorization": {
+    "approvedBy": "workspace-user",
+    "operator": "Codex",
+    "startsAt": "2026-11-29T16:54:55+08:00",
+    "endsAt": "2026-11-30T09:48:09+08:00",
+    "scopes": [
+      "target-probe",
+      "readonly-sql",
+      "test-session-logout",
+      "isolated-auth",
+      "migrate-sql056",
+      "deploy-approved-candidate",
+      "private-object-review",
+      "test-entitlement",
+      "mentor-feedback",
+      "original-revocation"
+    ]
+  }
+}

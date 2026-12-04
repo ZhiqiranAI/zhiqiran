@@ -1,0 +1,27 @@
+{
+  "task": "L2-I02-01",
+  "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "result": "PREDECESSORS_VALIDATED",
+  "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+  "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+  "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+  "receipts": {
+    "L2-G-F": {
+      "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+      "result": "PASS",
+      "evidence": "same-sha-g-f.json",
+      "evidenceDigest": "2f157990b182719a78e89cf2e89c965eb6eaa38e3512063de031669b85fabde4"
+    },
+    "L2-I01": {
+      "result": "DONE",
+      "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+      "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+      "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+      "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+      "evidence": "predecessor.json",
+      "evidenceDigest": "54b3dcf7b8cae8feb9d1bab79f53f9eab626652bb821edbffc47488846d5571b"
+    }
+  },
+  "stageAuthorization": "MISSING",
+  "courseTargetRun": "NOT_RUN"
+}

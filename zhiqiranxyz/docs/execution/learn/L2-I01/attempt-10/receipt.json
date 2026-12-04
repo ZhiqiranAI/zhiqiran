@@ -1,0 +1,570 @@
+{
+  "version": 1,
+  "id": "L2-I01-03-execution-readback",
+  "stage": "I",
+  "result": "BLOCKED",
+  "candidateSha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "recordedAt": "2026-11-29T14:19:36+08:00",
+  "executor": "Codex",
+  "owners": {
+    "acceptanceEvidence": "Codex",
+    "formalDeliveryAdapter": "ZhiqiranXYZ 交付维护方"
+  },
+  "authorization": {
+    "approvedBy": "workspace-user",
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "endsAt": "2026-11-30T09:48:09+08:00",
+    "scope": "审批和撤销仅限《提示词基础》第三节合成 PDF；课节仅两名冒烟账号；导师角色仅本次指派",
+    "actions": [
+      "same-SHA development deployment",
+      "record already executed SQL digest",
+      "private course and scoped entitlement",
+      "original approval / revoke",
+      "target HTTP probes",
+      "read-only diagnostics",
+      "learner progress and mentor feedback",
+      "logout designated sessions"
+    ]
+  },
+  "sameShaGF": {
+    "result": "PASS",
+    "runId": "46217145327",
+    "tests": {
+      "passed": 961,
+      "total": 961
+    },
+    "commands": {
+      "passed": 24,
+      "total": 24
+    },
+    "historicalTests": 950,
+    "receipt": {
+      "file": "../attempt-09/main-806971b-g-f.json",
+      "sha256": "116c93a4f0b7d79e05d6d12ebad0139d4c449731370e9a06376bdfb8c9877c33"
+    }
+  },
+  "delivery": {
+    "result": "PASS",
+    "manifestSha256": "69c73b9b45b836dd2c3c425311f6d51734fcf8e7c055824e4c4ca65f94402d12",
+    "runKey": "46217145327-1",
+    "archiveSha256": "801031ea12fdbb2b0eca8f374d09269eb4d75b4e0a4cc4aacc41183a5d9c53d1",
+    "sqlInputsSha256": "9283d614991b1877b7c048275818051fec8593b19deda75947ca47003f197298",
+    "sqlInputCount": 70,
+    "sql055Sha256": "f8c4d8c9113a77d3963bd2c3493fa6d555ea51836c5f4b849d9d49842445e56f",
+    "loadedImages": {
+      "passed": 6,
+      "total": 6
+    },
+    "unitRevisions": {
+      "passed": 8,
+      "total": 8
+    },
+    "developmentSmoke": {
+      "passed": 13,
+      "total": 13
+    },
+    "liveConfigFileHashes": {
+      "compose.yaml": "6aaf2da9d0e437fcdd771276316983f6905c34f1c18de4a0348d7f7712769ac4",
+      "runtime.env": "29f4f114a71cc81d5d7e1743a035eb6ed45383a3b3b8c5127933c53ae7e2bd13",
+      "approved-sql.sha256": "52e963cff5b76a4458e5142b3824b26d4d804ba7447cec839943f1472a078750"
+    },
+    "admissionConfigDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+    "admissionTargetDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389"
+  },
+  "observed": {
+    "result": "PASS",
+    "privateAudience": 2,
+    "siteState": "trial",
+    "publicAnonymousDenied": {
+      "passed": 4,
+      "total": 4
+    },
+    "toolLogin": 303,
+    "previewPages": 2,
+    "original": {
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "size": 16301,
+      "get": 200,
+      "head": 200,
+      "range": 206,
+      "rangeHeader": "bytes 0-7/16301",
+      "mentor": 403,
+      "visitor": 401
+    },
+    "revocation": {
+      "get": 403,
+      "head": 403,
+      "range": 403,
+      "activeDownloadApprovals": 0,
+      "learnerLessonAfterRevalidation": "ready"
+    },
+    "learning": {
+      "candidate": "806971bfd16edff268c232140d37dbd8db893a47",
+      "toolLogin": 303,
+      "publicCatalogue": 404,
+      "unentitledReviewer": 404,
+      "checkout": 404,
+      "resumedRevision": 1,
+      "resumedPositionMs": 650,
+      "attemptId": "1c233381-31f2-4dee-98fc-e2da9431e0e0",
+      "mentorFeedback": "mentor_confirmed"
+    },
+    "frozenTargetAssertions": {
+      "passed": 3,
+      "total": 3
+    },
+    "isolatedExecutionChecks": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "formalRunner": {
+    "admission": {
+      "result": "FAIL",
+      "exitCode": 1,
+      "reason": "MISSING_IMAGE_DIGEST",
+      "evidence": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/formal-runner-admission.log",
+        "sha256": "5b39aaac487fa434a8705274bb78f641dc10e282173045abf8ceaf8c9a7102a8"
+      }
+    },
+    "targetSuite": {
+      "result": "NOT_RUN",
+      "executed": 0,
+      "total": 3
+    },
+    "overall": "BLOCKED",
+    "missing": [
+      "immutable private-registry Learn Web digest and matching release entries",
+      "sealed i01Execution delivery manifest and post-deploy health receipt per contract"
+    ]
+  },
+  "otherNotRun": [
+    "I01-01",
+    "I01-02",
+    "L2-G-I",
+    "I02",
+    "P",
+    "production release"
+  ],
+  "evidence": {
+    "target": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/admission/i01-target.json",
+      "sha256": "3de73f39e15b7215bc19254364be9b1d248d1a92fa945bdd01c5924512c8bb25"
+    },
+    "prebuildAdmission": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/admission/prebuild-admission.json",
+      "sha256": "eabfce031345b4e34ea4885b96d686783e6769be824fe88ad83782064e7acc7f"
+    },
+    "prebuild": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/prebuild-admission.log",
+      "sha256": "20c5a94ef311c7fd853dd444cfe36fb8ec996dbaf2aad7564203ebd37f0b4e8b"
+    },
+    "existingBaseline": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/target-baseline.json",
+      "sha256": "64e71ff68443ee3936699dd381e110cb9e49bd0db7ba9b2e1236347743b0d6ea"
+    },
+    "sql055": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/migrate-receipt.json",
+      "sha256": "3a0794c5c728f2d1f12433f0e30bf3266ee109f2f27210e9544aa11d09f7742c"
+    },
+    "postMigration": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/target-after-055.json",
+      "sha256": "4b71c6229b4a0894e894ed1ddb14d9bd68a55ba3f4dc0df52f6134e1767115f4"
+    },
+    "independentRoles": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/roles-receipt.json",
+      "sha256": "3cf4185789d426019b06a63cff29a3745cf7905807b1f292ce11c2073a8349d7"
+    },
+    "privateManifest": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/manifest-on-oss.json",
+      "sha256": "69c73b9b45b836dd2c3c425311f6d51734fcf8e7c055824e4c4ca65f94402d12"
+    },
+    "deployedRuntime": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/deployed-same-sha.json",
+      "sha256": "4fefaa13e5a0a547770a354f0bd8b3bf496f5991efd65249ca5c899de2dc5bc3"
+    },
+    "scopeBinding": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/bind-receipt.json",
+      "sha256": "4cac81ad5561e7edb7860c8584d167be576fd0cf1f0e0a2682f6a8e579b383ed"
+    },
+    "publication": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/publication-api-receipt.json",
+      "sha256": "2a5deaa741b0dbf39b4d03bd3ddea5878659b7666825d73eabb759b6151f0ee1"
+    },
+    "firstPublicationDiagnostic": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/publish-rds-errors-redacted.log",
+      "sha256": "4f86ad16c573ad674daeb3d8b5e424f223d659c8551b52132eb1f59a215edcbd"
+    },
+    "originalApproval": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/original-approval-api-receipt.json",
+      "sha256": "b7e0929504ea7251f2526a74d2f38671ad0f1dcccabccc0b4caca2e7cdab88a0"
+    },
+    "approvalDiagnostic": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/approved-db-diagnostic.json",
+      "sha256": "b8848e723c0b182ab767af1822f9b3fa7be71a3a661af8e27fdfcc50db2dcc46"
+    },
+    "frozenProbeResults": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/frozen-assertions-final.json",
+      "sha256": "f38f297c311f5c9734c7291b0f9669a4c9f505d9efa79bda846f13d1c46d55fb"
+    },
+    "revocation": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/revocation-api-receipt.json",
+      "sha256": "83e4bc7cba5d4faf36f43ed191d839bb6534e44701b95d1a9025e0629796c030"
+    },
+    "postRevocation": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/post-revocation-verification.json",
+      "sha256": "d644b2c3ad988fa0c5889abfb6f30e6190bd3b136f9e0be77a2b626f47dbe97c"
+    },
+    "learnerMentor": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/business-exercise-api-receipt.json",
+      "sha256": "09f1100689ff727ddf21c636739e8eeecfa408a4b0292f62e2d92a555702e376"
+    },
+    "finalTestDatabase": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/trial-state-final.json",
+      "sha256": "3551999bb16251a11a4479b3a069d473099ac645ee5487cd9863ed0ee094c0f8"
+    }
+  },
+  "successfulInvocations": [
+    {
+      "invocationId": "t-sh074jpws125c00",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T05:54:52Z",
+      "resultRequestId": "01A225DE-E0B3-5F52-A903-831950B634F9",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-confirmed-approve-sql-readback.json",
+        "sha256": "dda1dd597a676781eff85e4853fbe53a0c114a2a7f09e25065763caf39155843"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-confirmed-approve-sql-output.log",
+        "sha256": "7e0558d3ef00b6fc9eaf914af793354532d89430822c07586bef2a78dca77025"
+      }
+    },
+    {
+      "invocationId": "t-sh074jpxskl68lc",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T05:55:11Z",
+      "resultRequestId": "01A225E0-38A5-5A60-A335-81BAD0F8FA46",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-confirmed-deploy-readback.json",
+        "sha256": "b2d94702bc6f1c2f65a0680644ed7a80de0f4927c21f9114e3544a7afca57c00"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-confirmed-deploy-output.log",
+        "sha256": "7c1bc9a31526fdb960f3203541a28a23c72d8b4bcd8b0ce61dd3e5fb54545e66"
+      }
+    },
+    {
+      "invocationId": "t-sh074jq77sp8zr4",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T05:58:07Z",
+      "resultRequestId": "01A225E1-D94D-5E49-9526-058C93F37CD8",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-confirmed-readiness-readback.json",
+        "sha256": "78245391abc13c2cc302921c7801080adeee4a5a71ccb5832910ee48e18b255e"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-confirmed-readiness-output.log",
+        "sha256": "86d9204ecf5ae1f5359a0441ec1aa4140857b5acccb5cd8f2e5ccf0bae3d29a0"
+      }
+    },
+    {
+      "invocationId": "t-sh074jqdik1x8u8",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:00:04Z",
+      "resultRequestId": "01A225E3-B61E-5DF6-A9D1-7881B1CF5D70",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-draft-import-retry-readback.json",
+        "sha256": "7bd765ca7ae30d0d10a608a16ee5814705f95fef8db131224dd6c827ed69cdba"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-draft-import-retry-output.log",
+        "sha256": "0f0120677b6520d9ab98cda542e3e4f0e2a89e59bae15fa54b9fbd0e9e4a9a3b"
+      }
+    },
+    {
+      "invocationId": "t-sh074jqxnzpbugw",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:06:20Z",
+      "resultRequestId": "01A225E9-6A7F-52F2-8D1E-58B70EC3646F",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-publish-v4-readback.json",
+        "sha256": "228a00ac852597ec787b9d179114f163d5b115968a71ab30e3ca830ace1dd6b5"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-publish-v4-output.log",
+        "sha256": "bfb73e291761762820b7e3d4e110568c86fcbe5c36fc6a83685030832dec1c79"
+      }
+    },
+    {
+      "invocationId": "t-sh074jr8ih8e6f4",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:09:43Z",
+      "resultRequestId": "01A225EC-7D3A-5517-AA0D-2CE175971165",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-ecs-anonymous-scope-readback.json",
+        "sha256": "0d14cba4844df600480bffdc1ed398bb5e21fa03b84685d8eedf1142f26b3d04"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-ecs-anonymous-scope-output.log",
+        "sha256": "5c5ddd3fd413a1dabdf17b223c70f08549b91fc86674c18aebd8c1dbc35168e4"
+      }
+    },
+    {
+      "invocationId": "t-sh074jr7mfoa5fk",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:09:26Z",
+      "resultRequestId": "01A225EC-3B06-525B-85AE-A6DF1C1F6D08",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-original-review-replay-readback.json",
+        "sha256": "7f327066b636c4915bb6554c922c6b2050ac3a623087c8f52ad299a022f1d6ff"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-original-review-replay-output.log",
+        "sha256": "72a16007385150866129d90deeec475e81b1deda64b02a9a0077e67b08b5cb59"
+      }
+    },
+    {
+      "invocationId": "t-sh074jrjrl1kvls",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:13:13Z",
+      "resultRequestId": "01A225EF-C555-5F7C-A5C5-D317781EC8BD",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-approved-observation-readback.json",
+        "sha256": "387f0e600128de07bc2ca937c0c7a516bcf4c9eaf10b402397906e5f5cd1302e"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-approved-observation-output.log",
+        "sha256": "7ced82eeab59d890d40849ae4632c451dc0404b1781b969f6c4d3326448d9f88"
+      }
+    },
+    {
+      "invocationId": "t-sh074jrl4lutyio",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:13:39Z",
+      "resultRequestId": "01A225F0-2811-5522-8AD1-1D77298C140D",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-approved-graph-refresh-readback.json",
+        "sha256": "7936b358a90747d8013df58238ed422d2f660f6526769592e945099cb190b5b0"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-approved-graph-refresh-output.log",
+        "sha256": "3d16247053776c42c3fda2e3e0f9e161c51ec17d289b6a6f377e6ed92957e025"
+      }
+    },
+    {
+      "invocationId": "t-sh074jrta8k5f5s",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:16:11Z",
+      "resultRequestId": "01A225F2-8223-5D08-8318-3AF48A849811",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-frozen-probes-v3-readback.json",
+        "sha256": "bf54949f20f9edd382506598734fae5ceec644d051b04e333ac6432d69438f40"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-frozen-probes-v3-output.log",
+        "sha256": "2dfb14250b183fc36b5e6cf0ab34b6628956d089ed2dd1bdd8140cabc88993af"
+      }
+    },
+    {
+      "invocationId": "t-sh074jruxqnkrnk",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:16:42Z",
+      "resultRequestId": "01A225F2-EA3C-5831-8C7E-EE6744152ACC",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-original-revoke-readback.json",
+        "sha256": "0a99168e06680024499de03862628ed45cbd276d9a2220334ac2c7e4d4c39989"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-original-revoke-output.log",
+        "sha256": "6beb25f409cccf55719b0bcba648f01c35a4d5c56d21f23923b9ed795b581137"
+      }
+    },
+    {
+      "invocationId": "t-sh074jrve650qo0",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:16:51Z",
+      "resultRequestId": "01A225F3-1919-5FDD-A13E-CBE44CF3FA7B",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-revoked-graph-refresh-readback.json",
+        "sha256": "4ab8a33c5149b3d89f9b085aea4bbc4abd6d0eede2e5dd539a3fb9fec4c1b22d"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-revoked-graph-refresh-output.log",
+        "sha256": "a46fe9a500c2a7d021c77e7aa155edd9b481b43117d30fb05ca4935c643eab85"
+      }
+    },
+    {
+      "invocationId": "t-sh074jrvyd0z9c0",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:17:01Z",
+      "resultRequestId": "01A225F3-3AFE-525E-A836-1B012920B189",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-business-after-revoke-readback.json",
+        "sha256": "7394b9e97b363670000bb47af99d5eed5de47813cfa081396ee4fbcbf77bd082"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-business-after-revoke-output.log",
+        "sha256": "ee03e4f94b86c4166028fc47c5b6cc1da86e12360fd9fc4614b9b62315b1b98e"
+      }
+    },
+    {
+      "invocationId": "t-sh074js042keb5s",
+      "aliyunResult": "Success",
+      "result": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-29T06:18:19Z",
+      "resultRequestId": "01A225F4-580D-5F55-B282-82C27114082D",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-tmp-role-cleanup-readback.json",
+        "sha256": "2ab36862915fe6ea34e5dbf032d5ef4f5ca3f963a353391d391a0f4766da6257"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-tmp-role-cleanup-output.log",
+        "sha256": "2be3715cf0eb6bfb93a1cde36ef336e95b619a7063dfefddf113ff73fb09e3d0"
+      }
+    }
+  ],
+  "priorInvocations": [
+    {
+      "invocationId": "t-sh074jqgyo7ab5s",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:01:08Z",
+      "resultRequestId": "01A225E4-A463-5250-BBB5-C4F13D1B3DB8",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-private-publish-readback.json",
+        "sha256": "814145f6773fa7f60989c08e52f51ad5e3388a81871d54b5f76e9837ef876b0f"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-private-publish-output.log",
+        "sha256": "d67b0d153507fbf7d1b802bcbe65ea0d72681c8235b1ebf6411d1dbeb7eadb99"
+      }
+    },
+    {
+      "invocationId": "t-sh074jqr6hi16o0",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:04:19Z",
+      "resultRequestId": "01A225E7-89CE-522C-BE66-620830EEF82E",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-private-publish-retry-readback.json",
+        "sha256": "c21847098092ea1cc309beee6910ef294754c4109966d460980b9fe686283f0e"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-private-publish-retry-output.log",
+        "sha256": "502d924896304183330a76fba75b768f4382793f09e69c2d9285caf762b2c683"
+      }
+    },
+    {
+      "invocationId": "t-sh074jqu0yj2vb4",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:05:12Z",
+      "resultRequestId": "01A225E8-6C73-567C-9A1C-E64C814A32C0",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-publish-v3-readback.json",
+        "sha256": "673dc8958c9812c28f6b2ca2d6eeb97393a474eb0e79833a03bd850a515f179c"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-publish-v3-output.log",
+        "sha256": "15a167c33a160cfc87205ee2b26b11b830e5ce6619a5d1db305e6b0aaa0af4a5"
+      }
+    },
+    {
+      "invocationId": "t-sh074jqy3udmry8",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:06:29Z",
+      "resultRequestId": "01A225E9-A0B2-5EDC-80B5-4F7B1F159A71",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-original-review-readback.json",
+        "sha256": "221bca397c9ba49b0989bcf940137c53191929b8f2fe3fb0f1e3385463418929"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-original-review-output.log",
+        "sha256": "333ebe156868070ab8a2e61a157c7baf5a737565917fbb567adc6035779472ae"
+      }
+    },
+    {
+      "invocationId": "t-sh074jra9i26gow",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:10:16Z",
+      "resultRequestId": "01A225ED-0E44-588A-AA14-F32FFBEA72D4",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-business-exercise-readback.json",
+        "sha256": "a2ae4cae82649e126072dfe23b4275ca1e71acc3087134150bfbd763b89c68af"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-business-exercise-output.log",
+        "sha256": "8aecb5453b826c60f7a2fb1089b7a9a7a764bb4afd0a22de76b41528893b4de9"
+      }
+    },
+    {
+      "invocationId": "t-sh074jravhe02rk",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:10:27Z",
+      "resultRequestId": "01A225ED-4682-598B-94E0-DD607B4E9A44",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-frozen-probes-readback.json",
+        "sha256": "ffdf6979bb6e4fc4f402a2689b229a7f96fa6438872af4dfae4db16b5b80a653"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-frozen-probes-output.log",
+        "sha256": "f8e1adf5e9a74321edf574e0bbe20f7dad3074b9f48b851cd62d60e4c873907d"
+      }
+    },
+    {
+      "invocationId": "t-sh074jrno5sd81s",
+      "aliyunResult": "Failed",
+      "result": "FAIL",
+      "exitCode": 1,
+      "startedAt": "2026-11-29T06:14:26Z",
+      "resultRequestId": "01A225F0-FA95-5A10-AD7B-970F46F8504B",
+      "rawResponse": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-frozen-probes-retry-readback.json",
+        "sha256": "96b0e474a724cfba2bb8d5d997a00c21e846add3e4cf5ff8f9fef23d18f1bf23"
+      },
+      "decoded": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-frozen-probes-retry-output.log",
+        "sha256": "e05eec6e6462070857c1bb2c44a96a15e6f89238acf8e9ffc8c24740552e7740"
+      }
+    }
+  ]
+}

@@ -68,7 +68,6 @@ function identities(course: Course) {
     offeringId: source.offeringId,
     publicLessons: source.publicLessons,
     tasks: source.prerequisites?.tasks,
-    media: source.media,
     lessons: course.lessons
       .map((l) => [l.id, l.blocks.map((b) => b.id)])
       .sort(),
@@ -93,7 +92,7 @@ async function reorder(name: string) {
   return directory;
 }
 
-it("L20803-MARKDOWN-GENERATE generates byte-identical draft JSON with the three access/format combinations and an existing task", () => {
+it("L20803-MARKDOWN-GENERATE generates byte-identical draft JSON with public and restricted lessons and an existing task", () => {
   const bytes = generate();
   expect(generate()).toBe(bytes);
   const course: Course = JSON.parse(bytes);
@@ -102,16 +101,10 @@ it("L20803-MARKDOWN-GENERATE generates byte-identical draft JSON with the three 
     title: "提示词基础",
     contentStatus: "synthetic",
   });
-  expect(
-    course.lessons.map((lesson) => [
-      lesson.id,
-      lesson.format,
-      lesson.blocks.map((block) => block.kind),
-    ]),
-  ).toEqual([
-    ["prompt-basics.what-is-a-prompt", "text", ["text"]],
-    ["prompt-basics.model-demo", "video", ["video"]],
-    ["prompt-basics.rewrite-a-prompt", "mixed", ["video", "text"]],
+  expect(course.lessons.map(({ id }) => id)).toEqual([
+    "prompt-basics.what-is-a-prompt",
+    "prompt-basics.model-demo",
+    "prompt-basics.rewrite-a-prompt",
   ]);
   expect(course.markdownSource).toMatchObject({
     access: "mixed",
@@ -133,7 +126,7 @@ it("L20803-MARKDOWN-GENERATE generates byte-identical draft JSON with the three 
   });
 });
 
-it("L20803-MARKDOWN-IDS keeps course, lesson, node, block, media, study and task identities across reorder and rename", async () => {
+it("L20803-MARKDOWN-IDS keeps course, lesson, node, block, study and task identities across reorder and rename", async () => {
   const original: Course = JSON.parse(generate());
   const moved: Course = JSON.parse(generate(await reorder("reordered")));
   expect(moved.lessons.map((lesson) => lesson.id)).toEqual(
@@ -148,7 +141,7 @@ it("L20803-MARKDOWN-IDS keeps course, lesson, node, block, media, study and task
   );
 });
 
-it("L20803-MARKDOWN-REFERENCES reports bad lesson, media and existing task references against their source files", async () => {
+it("L20803-MARKDOWN-REFERENCES reports bad lesson and existing task references against their source files", async () => {
   const broken = await copy("broken");
   await edit(
     broken,
@@ -164,24 +157,6 @@ it("L20803-MARKDOWN-REFERENCES reports bad lesson, media and existing task refer
     "course.md",
     "publicLessons: [typo]",
     "publicLessons: [what-is-a-prompt, rewrite-a-prompt]",
-  );
-
-  const video = "lessons/model-demo.md";
-  await edit(
-    broken,
-    video,
-    "assetId: prompt-basics.segment-1",
-    "assetId: prompt-basics.unknown",
-  );
-  await expect(compileMarkdownCourse(broken, tasks)).rejects.toThrow(
-    video +
-      ": lesson prompt-basics.model-demo: invalid video reference prompt-basics.unknown",
-  );
-  await edit(
-    broken,
-    video,
-    "assetId: prompt-basics.unknown",
-    "assetId: prompt-basics.segment-1",
   );
 
   const practice = "lessons/rewrite-a-prompt.md";

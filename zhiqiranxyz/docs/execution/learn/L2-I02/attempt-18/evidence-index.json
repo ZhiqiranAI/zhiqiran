@@ -1,0 +1,303 @@
+{
+  "task": "L2-I02-03",
+  "status": "PASS_OFFLINE_ONLY",
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "reusedHistoricalWindow": {
+    "startsAt": "2026-11-30T08:14:56.164Z",
+    "endsAt": "2026-12-01T06:07:55.000Z"
+  },
+  "historicalAuthorizationUsedFor": "offline binding verification only",
+  "liveRequeueAuthorizedThisAttempt": false,
+  "assertions": {
+    "passed": 12,
+    "total": 12,
+    "correctInputExit": 0,
+    "rejectedInputExit": 1
+  },
+  "targetOperations": {
+    "cloudCalls": 0,
+    "databaseOperations": 0,
+    "quotaChanges": 0,
+    "bEnqueue": 0,
+    "physicalDispatches": 0
+  },
+  "p01": {
+    "normalReserved": 18,
+    "formalUsed": 0
+  },
+  "i02Formal": "NOT_RUN",
+  "gI": "BLOCKED",
+  "run": {
+    "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+    "command": [
+      "node",
+      "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/verify-b-worker-offline.mjs",
+      "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/frozen/zhiqiranxyz",
+      "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130",
+      "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3"
+    ],
+    "exitCode": 0
+  },
+  "packet": {
+    "engine-b-admission.json": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet/engine-b-admission.json",
+      "sha256": "5e0d324bfbef94c6a163eed46f9bac57c41f18b1fabf3e7ff13e10acd5d23b77"
+    },
+    "engine-b-profile.json": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet/engine-b-profile.json",
+      "sha256": "cbcd027295320f9830793e52656c5d49ab6ed6ff31fa9e5f612b53d942d23efc"
+    },
+    "worker-launch.sh": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet/worker-launch.sh",
+      "sha256": "14f758cb4a5b66e4992a366267b6f9e5e6278deec5a020022e21ed8a4ab2950a"
+    },
+    "run-before-enqueue.sh": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet/run-before-enqueue.sh",
+      "sha256": "76b08fe78d3ce4a0a1e1b1bc7c945fb68fd35c78ebc19007210e73797ceaf9b8"
+    },
+    "packet-manifest.json": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet/packet-manifest.json",
+      "sha256": "c54a4a9e6d44d46db9d6ab8a3efcb1afdc0bb50daa600e03c583f5089a6f3acc"
+    }
+  },
+  "cases": [
+    {
+      "name": "01-pack",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/Users/anray/.nvm/versions/node/v24.22.1/bin/node",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/b-worker-packet.mjs",
+        "pack",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/frozen/zhiqiranxyz",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet"
+      ],
+      "exitCode": 0,
+      "expectedExit": 0,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/01-pack.log",
+        "sha256": "fbe9348c4b5ff79676c3fa745d5de179976856bc5ad38f584c2714b70d50ff0d"
+      }
+    },
+    {
+      "name": "02-controller-correct",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/packet/run-before-enqueue.sh",
+        "--validate-only"
+      ],
+      "exitCode": 0,
+      "expectedExit": 0,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/02-controller-correct.log",
+        "sha256": "e3e92489fae61636d508dc7f347fd420b69a393649951e49e42ee1e7de52469e"
+      }
+    },
+    {
+      "name": "03-old-hashes",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/03-old-hashes/run-before-enqueue.sh"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/03-old-hashes.log",
+        "sha256": "d7b0d6f2720e935ab492d6fda59e3d0ee7a5fe943e82931423c6792e2a86e84c"
+      }
+    },
+    {
+      "name": "04-tampered-admission",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/04-tampered-admission/run-before-enqueue.sh"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/04-tampered-admission.log",
+        "sha256": "f0b93d2abf292ddee55efc4f01afeee09c3333311e3d7d04433e288cb7113549"
+      }
+    },
+    {
+      "name": "05-tampered-profile",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/05-tampered-profile/run-before-enqueue.sh"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/05-tampered-profile.log",
+        "sha256": "c6412d9c5bef39e1f15ac26acfe4590c5e7f5f74e0dd77d0f6e075be507e913b"
+      }
+    },
+    {
+      "name": "06-rehashed-but-different-sidecar",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/06-rehashed-but-different-sidecar/run-before-enqueue.sh"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/06-rehashed-but-different-sidecar.log",
+        "sha256": "ea54b16cecf800d8c59a69d20e7b6fa7cb4beb31f54202634c5bfe21f7a61eba"
+      }
+    },
+    {
+      "name": "07-launcher-old-hashes",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/launcher-with-legacy-hashes.sh"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/07-launcher-old-hashes.log",
+        "sha256": "eb171127229d05cab8d7053bdaa3ce681e6b630e0d858cf2421e118536b42d7f"
+      }
+    },
+    {
+      "name": "08-launcher-tampered-payload",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/bin/bash",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/launcher-with-tampered-payload.sh"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/08-launcher-tampered-payload.log",
+        "sha256": "946166ba5a7d77513273d1e10a728c20bef79edba71863be16d33d98e879916e"
+      }
+    },
+    {
+      "name": "09-wrong-candidate",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/Users/anray/.nvm/versions/node/v24.22.1/bin/node",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/b-worker-packet.mjs",
+        "pack",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/frozen/zhiqiranxyz",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/09-wrong-candidate",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/09-wrong-candidate/packet"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/09-wrong-candidate.log",
+        "sha256": "96044ad8bf8c49d7589e2f425f05d17534756249adec9e892ee5231cd27bf335"
+      }
+    },
+    {
+      "name": "10-wrong-target",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/Users/anray/.nvm/versions/node/v24.22.1/bin/node",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/b-worker-packet.mjs",
+        "pack",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/frozen/zhiqiranxyz",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/10-wrong-target",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/10-wrong-target/packet"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/10-wrong-target.log",
+        "sha256": "dd2dc268f14822cf44e8bde7fe28a59a47b5796e5d48df94b129992f73d8cac1"
+      }
+    },
+    {
+      "name": "11-outside-stage-window",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/Users/anray/.nvm/versions/node/v24.22.1/bin/node",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/b-worker-packet.mjs",
+        "pack",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/frozen/zhiqiranxyz",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/11-outside-stage-window",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/11-outside-stage-window/packet"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/11-outside-stage-window.log",
+        "sha256": "f8ff703fb75518814e288cfac821e4c7271c6001d48a4102da63493897baccd9"
+      }
+    },
+    {
+      "name": "12-expired-b-window",
+      "cwd": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/p01-private-markdown-20261130/zhiqiranxyz/apps/learn",
+      "command": [
+        "/Users/anray/.nvm/versions/node/v24.22.1/bin/node",
+        "/Users/anray/Documents/project/zhiqiran/zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/b-worker-packet.mjs",
+        "pack",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/frozen/zhiqiranxyz",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/12-expired-b-window",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/12-expired-b-window/packet"
+      ],
+      "exitCode": 1,
+      "expectedExit": 1,
+      "targetOperationAttempts": false,
+      "log": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/12-expired-b-window.log",
+        "sha256": "d75cab0ce7dca5018ec1683d2b970709119946168ce10f91ed58f651db3d3958"
+      }
+    }
+  ],
+  "additionalEvidence": {
+    "results": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/verification-results.json",
+      "sha256": "8b95fb64897d613d9daaec2584c61e3421ab9b29e6cb805c9a85deec470e0dcb"
+    },
+    "syntaxChecks": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/syntax.log",
+      "sha256": "d507e3dce541054a0312174af6b6f4b55cbfe9b412c34c0664347669bbdad39e"
+    },
+    "cleanCheckout": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r3/raw/candidate-status.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt17": {
+      "path": "zhiqiranxyz/docs/execution/learn/L2-I02/attempt-17/evidence-index.json",
+      "sha256": "6b83a29d1bae855db4af94de76299dbe0a28c1f0c7766ad0f9e96b72277fa439"
+    },
+    "earlierPortabilityFailure": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r1/raw/02-controller-correct.log",
+      "sha256": "27dfb57485eccd5f0557a0d07c798e88e1bc107199ae1ff9ce09d4830cd8901e"
+    },
+    "earlierTemplateMatchFailure": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/b-worker-offline-attempt-18/verified-r2/raw/01-pack.log",
+      "sha256": "c7ea45f1da640722ae40d363f7d7304b8e2304818b34167fdb471f346a8586c3"
+    },
+    "sources": [
+      {
+        "path": "zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/b-worker-packet.mjs",
+        "sha256": "9a723e4197ca3922882e9ecaf5b9853df15a3dea97843f15e36188b4534364d2"
+      },
+      {
+        "path": "zhiqiranxyz/docs/execution/learn/L2-I02/attempt-18/scripts/verify-b-worker-offline.mjs",
+        "sha256": "e489aef3269ffde61c728ed0137b4a793736e253f27856fa811145b3e9e801e3"
+      }
+    ]
+  }
+}

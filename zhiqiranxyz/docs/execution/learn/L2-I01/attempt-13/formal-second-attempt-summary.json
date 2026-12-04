@@ -1,0 +1,34 @@
+{
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "result": "FAIL_CLOSED",
+  "exitCode": 1,
+  "passed": 6,
+  "total": 7,
+  "failed": "L2I0103-ORIGINAL",
+  "error": "I01_ORIGINAL_FOREIGN_ALLOWED",
+  "direct": {
+    "status": 206,
+    "range": "bytes 0-7/16301",
+    "length": "8"
+  },
+  "followupNativeRange": {
+    "phase": "native-diagnostic",
+    "rangeStatus": 206,
+    "contentRange": "bytes 0-7/16301",
+    "contentLength": "8"
+  },
+  "cleanup": {
+    "review": "revoked",
+    "reviewId": "9fd792c6-d83d-4515-a643-97eb49f90bdf",
+    "oldGet": 403,
+    "oldHead": 403,
+    "oldRange": 403,
+    "graphRevision": 50,
+    "privateLesson": "ready",
+    "anonymousLesson": 404
+  },
+  "rawRef": {
+    "file": ".artifacts/i02-01-candidate-20261129/i01-sample-formal-attempt-2-output.log",
+    "sha256": "ecc7dc5755b680130a36a4e64f958b747c982122611b4baa0c7075bf03b701c7"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "id": "L2-I01-03-execution-readback",
+  "stage": "I",
+  "result": "BLOCKED",
+  "candidateSha": "8d6f6666edd217596cf1991ef110d3b74ae2f2a0",
+  "sourceClean": true,
+  "operator": "Codex",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "region": "cn-shanghai",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "runKey": "46160878903-1"
+  },
+  "authorization": {
+    "approvedBy": "workspace user",
+    "source": "本次 Codex 对话中的用户授权",
+    "firstRecordedAt": "2026-11-29T09:50:58+08:00",
+    "conservativeCutoff": "2026-11-30T09:48:09+08:00",
+    "subject": "prompt-basics",
+    "lesson": "prompt-basics.rewrite-a-prompt",
+    "publicAudienceApproved": false,
+    "roles": [
+      "entitled synthetic learner",
+      "mentor without original entitlement"
+    ],
+    "actions": [
+      "target-probe",
+      "readonly-sql",
+      "test-session-logout",
+      "isolated-test-auth",
+      "install-development-private-original",
+      "register-qualified-download-approval",
+      "bind-test-entitlement",
+      "lesson-scoped-mentor-feedback",
+      "revoke-test-entitlement"
+    ]
+  },
+  "delivery": {
+    "gateF": "../attempt-06/main-8d6f666-g-f.json",
+    "gateFHashes": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/authorized/g-f-source-verification.json",
+      "sha256": "4a9d647182cc7ffa92c26ba7ad5a756834e201342254415699b924b44218365c"
+    },
+    "manifestSha256": "ec0bdaea4212c88c6a8a5e252258aec84c92ff73e5551fbd6093ef5b7e645d6d",
+    "imageArchiveSha256": "eb2c6673fb294dfdbc57d44947edbcde054d577c5264ff306508032a2f6c2058",
+    "sqlInputSha256": "68301da5915f9032439014bdff928d91a3cc38aa1928df85abd09571e98fdebe",
+    "imageConfigMatches": {
+      "passed": 6,
+      "executed": 6
+    },
+    "archiveProbe": {
+      "invokeId": "t-sh074j4s01e5lvk",
+      "exitCode": 0,
+      "startTime": "2026-11-29T01:57:58Z",
+      "finishedTime": "2026-11-29T01:58:10Z",
+      "requestId": "01A22506-BC3B-52BD-A088-F22D95598E4A",
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/authorized/ecs-archive-configs-readback.json",
+        "sha256": "e71acbacec89c070807de144bba254e78ac5a2d8b63f42e558dc6bcd420bfd89"
+      }
+    },
+    "manifestProbe": {
+      "invokeId": "t-sh074j4pc8fue4g",
+      "exitCode": 0,
+      "startTime": "2026-11-29T01:57:08Z",
+      "finishedTime": "2026-11-29T01:57:09Z",
+      "requestId": "01A22505-7F92-58A9-AC7D-E61E78B9AC6E",
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/authorized/ecs-artifact-recheck-retry-readback.json",
+        "sha256": "937989c935a3e24d24b3cc9e56451171b0b7547b2810693cc3234521d86e8702"
+      }
+    }
+  },
+  "formalRunner": {
+    "executed": 0,
+    "passed": 0,
+    "planned": 3,
+    "result": "NOT_RUN",
+    "admission": "BLOCKED",
+    "exitCode": null,
+    "missing": [
+      "bound sample asset, download binding and learner enrollment",
+      "sealed execution inputs for the formal delivery evidence contract"
+    ]
+  },
+  "supplemental": {
+    "existingHttps": {
+      "passed": 4,
+      "executed": 4,
+      "probe": {
+        "invokeId": "t-sh074j4i4y4abr4",
+        "exitCode": 0,
+        "startTime": "2026-11-29T01:54:53Z",
+        "finishedTime": "2026-11-29T01:54:54Z",
+        "requestId": "01A22503-BE06-5E09-B635-E45C7466A0BF",
+        "raw": {
+          "path": "../../../../../../.artifacts/i01-03-20261129/authorized/ecs-target-binding-readback.json",
+          "sha256": "76723a0720f99270d7745ad10b8891a594736c032147e7928138a2a80edca297"
+        }
+      }
+    },
+    "isolatedAuth": {
+      "passed": 3,
+      "executed": 4,
+      "failure": "Tool GET /auth/login returned HTTP 200 HTML; frozen probe requires HTTP 303",
+      "configDigest": "64c3d4a7ccdcb8f254dd121189bcee8e30e5b2b17b327673825b23e9e2c60406",
+      "config": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/authorized/isolated-auth-config.json",
+        "sha256": "64c3d4a7ccdcb8f254dd121189bcee8e30e5b2b17b327673825b23e9e2c60406"
+      },
+      "observations": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/authorized/isolated-auth-observations.json",
+        "sha256": "a9564b3338fb607ab7160ab0a2a6897e76c1e30fa13bc7e3e850787872272d34"
+      },
+      "firstAttempt": {
+        "invokeId": "t-sh074j500xiw4qo",
+        "exitCode": 1,
+        "startTime": "2026-11-29T02:00:28Z",
+        "finishedTime": "2026-11-29T02:00:29Z",
+        "requestId": "01A22508-A0DE-5D8A-97C8-9B83F82FBA82",
+        "raw": {
+          "path": "../../../../../../.artifacts/i01-03-20261129/authorized/ecs-isolated-auth-readback.json",
+          "sha256": "0c9a83a1a57088c28d439988328a6bea9c4b3c751f7d7981f8794c6204c22d81"
+        }
+      },
+      "retry": {
+        "invokeId": "t-sh074j52lrsj08w",
+        "exitCode": 1,
+        "startTime": "2026-11-29T02:01:16Z",
+        "finishedTime": "2026-11-29T02:01:24Z",
+        "requestId": "01A22509-751B-5B3A-B02F-745C9B7A237D",
+        "raw": {
+          "path": "../../../../../../.artifacts/i01-03-20261129/authorized/ecs-isolated-auth-retry-readback.json",
+          "sha256": "e509f135879ae7796d49adba910e53cf18a011fa522d14bb525e9e9ff3fb8e68"
+        }
+      },
+      "cleanup": "PASS"
+    },
+    "entryRoutes": {
+      "invokeId": "t-sh074j57jz98tts",
+      "exitCode": 0,
+      "startTime": "2026-11-29T02:02:48Z",
+      "finishedTime": "2026-11-29T02:02:50Z",
+      "requestId": "01A2250A-AD8E-5D29-8B09-30B3C1F57C3D",
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/authorized/ecs-entry-route-readback.json",
+        "sha256": "6ba86c96723209d0a63f0eb50f8ba8657a7274fe1efa9b2849c572066b5ede1a"
+      }
+    },
+    "databaseInventory": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/authorized/db-i01-03-inventory.json",
+      "sha256": "26cc994593336cfd7821bd7436a5c598e4687d428fdd21fe79f288f34ace7fdf"
+    }
+  },
+  "storage": {
+    "result": "PASS",
+    "passed": 3,
+    "executed": 3,
+    "physicalKey": "learn/ecs-development/i01-03/b67148d4-afae-4c6a-ba6a-2ffdb991f9aa/prompt-basics.original.pdf",
+    "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+    "bytes": 16301,
+    "checks": [
+      "private ACL and PDF metadata",
+      "authorized full read equals candidate PDF",
+      "anonymous read denied by OSS"
+    ],
+    "upload": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/authorized/oss-put.log",
+      "sha256": "1eba5eb34d5e638d59b16ec6436da21449f94b8ad7f996a7c8327ec3031f9ee5"
+    },
+    "metadata": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/authorized/oss-stat.log",
+      "sha256": "c2e65d3b0960bd65818a6af2646a076971342c4d39f788cf1ba637f053764f35"
+    },
+    "signedReadback": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/authorized/oss-get.log",
+      "sha256": "6439a6e3912f088e34d6187febbdcf6bfa1b4d04b4dd80595ec45a49c1c2f725"
+    },
+    "anonymousReadback": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/authorized/oss-anonymous-readback.json",
+      "sha256": "d10738bb796a5b6d8fd7201dfc4d8a4ce00146248f6c1675440adc0a5efd274c"
+    }
+  },
+  "checks": {
+    "I01-03-HTTPS": "FAIL",
+    "I01-03-SSO-LOGOUT": "PASS",
+    "I01-03-ORIGINAL": "NOT_RUN",
+    "applicationGET": "NOT_RUN",
+    "applicationHEAD": "NOT_RUN",
+    "applicationRange": "NOT_RUN",
+    "mentorOriginalDenial": "NOT_RUN",
+    "applicationRevocation": "NOT_RUN",
+    "learnerResume": "NOT_RUN",
+    "mentorFeedback": "NOT_RUN",
+    "courseMaterialization": "BLOCKED",
+    "downloadApprovalRegistration": "BLOCKED",
+    "studentEnrollmentAndMentorAssignment": "BLOCKED"
+  },
+  "thirdLessonDraft": {
+    "path": "../../../../../../.artifacts/i01-03-20261129/authorized/third-lesson-draft.json",
+    "sha256": "ee6e4a2fe9f51da70717158a3a440067572a4eeb3b7e957e9f6ca880ad158779"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "56f53694-8de6-4153-a08c-59f3b55ba4be",
+  "task": "L2-I02-01",
+  "stage": "I",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-COURSE"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-01",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i0202-course-source-rebind-20261129/admission/i02-01-final.json",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/frozen/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-01/2026-11-29T11-50-26.661Z-51653a21-c081-42ad-a831-fbabb98cda42/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "cb722a3758d17e5ed5664708367684b5ed113b60110312a5ccd8846d21b9317b",
+  "releaseScope": "L2-I02-01-development-non-adp-course-and-approved-original",
+  "sourceDigest": "0da4587cb528458c16b61d0be1df005c8c1a7ee5f3ee12ddcd2f19149c17a5ce",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "admissionDigest": "bea212e580b01789a434457e0c8f98ce2b05597c68b33bb87ff255ec851ee00d",
+  "stageAuthorization": {
+    "file": "i02-01-authorization.json",
+    "sha256": "ef541be1f1000a7fc354b28e716c822c1a543bf9da5974ecc747109d88c8ee22"
+  },
+  "stageEvidence": {
+    "course": {
+      "file": "course-observations.json",
+      "sha256": "6262a310ef7facac7600e294a8d233ac3c8168f9a03c111fe754d7a1a4419c6a"
+    }
+  }
+}

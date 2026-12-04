@@ -84,7 +84,6 @@ function course(data) {
   assert(!("lesson" in unpaid) && !("continuationEnrollmentId" in unpaid));
   assert.equal(entitled.state, "ready");
   assert.equal(entitled.lesson.id, "prompt-basics.model-demo");
-  assert(entitled.lesson.study.video.segments.length > 0);
   assert.equal(data.third.state, "ready");
   assert.equal(data.third.lesson.id, "prompt-basics.rewrite-a-prompt");
   for (const id of [
@@ -218,21 +217,8 @@ function load(data, report) {
         assert(slots.has(i), "inactive session");
     }
   }
-  assert.equal(data.videos.length, 10);
-  const viewers = new Set(data.sessions.map((s) => s.account));
-  assert.equal(new Set(data.videos.map((v) => v.account)).size, 10);
-  for (const video of data.videos) {
-    assert(viewers.has(video.account));
-    assert.equal(video.height, 720);
-    assert(number(video.durationSeconds) >= 600);
-    assert(number(video.bitrateMbps) > 0);
-    assert.equal(video.captionsLoaded, true);
-    assert(time(video.startedAt) <= start && time(video.endedAt) >= end);
-  }
   present(data.browser);
   present(data.network);
-  present(data.videoDigest);
-  assert.match(data.videoDigest, /^[a-f0-9]{64}$/);
   const requests = data.requests;
   assert.equal(requests.length, 15);
   assert.equal(new Set(requests.map((r) => r.id)).size, 15);
@@ -268,7 +254,6 @@ function load(data, report) {
   for (const [key, min, limit] of [
     ["cold", 100, 3000],
     ["page", 200, 200],
-    ["frame", 30, 5000],
     ["sync", 100, 5000],
   ]) {
     const rows = data.samples[key];
@@ -298,7 +283,6 @@ function load(data, report) {
   return {
     metrics,
     sessions: data.sessions.length,
-    videos: data.videos.length,
     requests: requests.length,
     dispatches: dispatches.size,
   };

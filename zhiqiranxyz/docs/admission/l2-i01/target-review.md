@@ -1,6 +1,6 @@
 # L2-I01 隔离目标证据复核与待审核项
 
-下文归档 W1 前的历史草案。当前开发阶段已取消 RDS 专项放行、预检窗口及补验。 [现行开发范围](./README.md) · [W1 历史盘点](./w1-inventory.md)
+下文归档 W1 前的历史草案。后续准入的阿里云基础服务统一采用 **PASS（人工验收）**，历史基础服务预检与补验退出后续任务。 [基础服务验收](../aliyun-foundation-acceptance.md) · [现行开发范围](./README.md) · [W1 历史盘点](./w1-inventory.md)
 
 2026-11-17（Asia/Shanghai）。候选 `00ae01c427b250fb1481cb51d19f34f50384760e` 的源输入、候选清单、F 回执以及同 SHA Gate 摘要已核对。L2-G-F 为 `PASS / READY`（仅 F），F 冻结回执为 `PASS_F_CONTROLLED`，921 项通过。真实 I01 准入为 `BLOCKED`，真实联调为 `NOT_RUN`。 [同 SHA Gate](../../execution/learn/L2-G-F/attempt-05/gate.json) · [i01Target 草案](./i01-target-draft.json) · [八项操作授权清单](./authorization-request.json)
 

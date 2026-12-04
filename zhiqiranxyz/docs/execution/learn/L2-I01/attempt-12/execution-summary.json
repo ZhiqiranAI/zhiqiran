@@ -1,0 +1,170 @@
+{
+  "id": "L2-I01",
+  "result": "DONE",
+  "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+  "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+  "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+  "recordedAt": "2026-11-29T16:34:53+08:00",
+  "operator": "Codex",
+  "authorizedBy": "workspace-user",
+  "authorization": {
+    "approvedBy": "workspace-user",
+    "operator": "Codex",
+    "startsAt": "2026-11-29T14:21:04+08:00",
+    "endsAt": "2026-11-30T14:20:04+08:00",
+    "scopes": [
+      "target-probe",
+      "readonly-sql",
+      "test-session-logout",
+      "private-registry-evidence",
+      "post-deploy-evidence",
+      "isolated-auth",
+      "private-object-review",
+      "original-revocation"
+    ]
+  },
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "publicAccess": false,
+  "trialAccounts": 2,
+  "workingDirectory": "apps/learn",
+  "commands": {
+    "validateOnly": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I01 --admission /support/admission/l2-i01-admission.json --validate-only",
+    "formal": "LEARN_ADAPTER_MODE=real TOOL_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I01 --admission /support/admission/l2-i01-admission.json"
+  },
+  "preflight": {
+    "invocationId": "t-sh074k3txvy2osg",
+    "requestId": "01A2266D-D7F4-51E6-B38F-F77051FF809A",
+    "target": "i-uf6i1vsrq19akrpa10el",
+    "startedAt": "2026-11-29T08:30:55Z",
+    "finishedAt": "2026-11-29T08:31:01Z",
+    "exitCode": 0,
+    "cloudReadback": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/i01-package-prepare-readback.json",
+      "sha256": "fdf7dfad34533d707242eeeca4db6fdcd3329ed3867780a1ac255ecc7995de76"
+    },
+    "cloudOutput": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/i01-package-prepare-output.log",
+      "sha256": "7f5e129f9052cf6badf5b548d092c06db8d097f8f99081450960dcdd36c1983e"
+    },
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "localReadback": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/validate-only-local.log",
+      "sha256": "8fa9bae634154432fb666c85f383c7893e84dcc1c4cda4b640437f528c183444"
+    }
+  },
+  "formalRunner": {
+    "invocationId": "t-sh074k3xfw7nzeo",
+    "requestId": "01A2266F-4846-5BD8-AEED-7C71ED02E891",
+    "target": "i-uf6i1vsrq19akrpa10el",
+    "startedAt": "2026-11-29T08:32:00Z",
+    "finishedAt": "2026-11-29T08:32:33Z",
+    "exitCode": 0,
+    "cloudReadback": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/i01-package-native-and-revoke-readback.json",
+      "sha256": "99a64ed8ada0205de12ad797b2b951574356d79f42c7da97a6d72bb138810642"
+    },
+    "cloudOutput": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/i01-package-native-and-revoke-output.log",
+      "sha256": "1afb39e837b5744844cbc9453849507355a8417b384900795b0358edc3235ba2"
+    },
+    "result": "PASS_I",
+    "verificationId": "735f0f58-85cf-4e5e-8ac5-0c166bd93057",
+    "denominator": 7,
+    "passed": 7,
+    "failed": 0,
+    "notRun": 0,
+    "assertions": {
+      "L2I0102-EXACT-FLEET": "PASS",
+      "L2I0102-LEARN-PG": "PASS",
+      "L2I0102-TOOL-PG": "PASS",
+      "L2I0103-HTTPS": "PASS",
+      "L2I0103-ORIGINAL": "PASS",
+      "L2I0103-SSO-LOGOUT": "PASS",
+      "L2I0101-APPROVED-TARGET": "PASS"
+    }
+  },
+  "delivery": {
+    "deploymentPointerSha256": "056f792f75684f859455ad608e1797e8d63bcccb62d5bec620a6d228f611979f",
+    "artifactSetSha256": "f6e507fb67f0b6eb564d0a0190a96768f6b11d28bcb34eb46ed47d2b305c4596",
+    "sqlInputsSha256": "9283d614991b1877b7c048275818051fec8593b19deda75947ca47003f197298",
+    "baseline": "existing-non-production",
+    "registryImagesVerified": 6,
+    "sealedPostDeployProbesPassed": 21,
+    "isolatedAuthOverlaySha256": "fcb0a1b5444e720ec6ae8f9307e3b022966131764af09aa8a900d3a7de2bc544",
+    "runtimePointerUnchanged": true,
+    "learnDbRole": "zrdev_learn_web",
+    "toolDbRole": "zrdev_tool_web",
+    "transactionsReadOnly": true
+  },
+  "originalCleanup": {
+    "activation": {
+      "reviewId": "e94fcf99-470b-4f3a-9535-15fe52caa871",
+      "pages": 2,
+      "priorHead": 403,
+      "confirmedHead": 200,
+      "graphRevision": 20
+    },
+    "revocation": {
+      "review": "revoked",
+      "reviewId": "e94fcf99-470b-4f3a-9535-15fe52caa871",
+      "oldGet": 403,
+      "oldHead": 403,
+      "oldRange": 403,
+      "graphRevision": 22,
+      "privateLesson": "ready",
+      "anonymousLesson": 404
+    },
+    "isolatedSessionsClosed": 2,
+    "applicationActivationSessionsClosed": 3,
+    "applicationRevocationSessionsClosed": 3,
+    "cleanupExitCode": 0
+  },
+  "evidence": {
+    "nativeReceipt": {
+      "file": "native-receipt.json",
+      "sha256": "ac3daced926856b91535bf8f238720faab0058692f81ef73d99d92e85a7a69e8"
+    },
+    "nativeVitest": {
+      "file": "native-vitest.json",
+      "sha256": "c6fd255de2f260d50eb0b1d068a73e31c7139e58d9367bac46cff5f696fb64aa"
+    },
+    "sameShaGF": {
+      "file": "same-sha-g-f.json",
+      "sha256": "2f157990b182719a78e89cf2e89c965eb6eaa38e3512063de031669b85fabde4"
+    },
+    "i01Execution": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/admission/i01-execution.json",
+      "sha256": "092c76803f4f556f836feb38de9fbff9a947dfe39a7d0e6787c7dbb151a6ee9c"
+    },
+    "i01Target": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/admission/i01-target.json",
+      "sha256": "fa695966a312ddad12e394c8e92985536f998db9424b99525d5dd162e9d90c3c"
+    },
+    "migration": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/admission/migration.json",
+      "sha256": "33d0571be89e9be2f37ee180f6134db4bd8a568cd258453a28db616453ab292f"
+    },
+    "registry": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/admission/registry-observations.json",
+      "sha256": "92a5113d14d1a108723360d1192fe5eda272639a92f55a5c79575db291129584"
+    },
+    "postDeploy": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/admission/post-deploy.json",
+      "sha256": "822706299cb979e13f278ba63d74862802a5e24cc17abe37c236995b7d87b451"
+    },
+    "admission": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/package/admission/l2-i01-admission.json",
+      "sha256": "188ae1545401b14dde51ee23f83efca5edc20208d0c7d2926d86df67fef5bb31"
+    },
+    "predecessor": {
+      "file": "predecessor.json",
+      "sha256": "54b3dcf7b8cae8feb9d1bab79f53f9eab626652bb821edbffc47488846d5571b"
+    }
+  }
+}

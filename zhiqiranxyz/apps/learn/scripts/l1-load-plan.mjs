@@ -27,7 +27,6 @@ export const loadPlan = Object.freeze({
   ],
   deferred: [
     "20-self-paced-learners:L2-P01",
-    "10-video-streams:L2-P01",
     "AI-batches:L2-P01/L3-P01",
   ],
 });

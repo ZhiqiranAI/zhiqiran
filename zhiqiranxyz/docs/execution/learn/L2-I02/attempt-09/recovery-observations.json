@@ -1,0 +1,42 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "stage": "I",
+  "task": "L2-I02-03",
+  "releaseScope": "L2-I02-03-development-bailian-recovery",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "group": "recovery",
+  "mode": "real",
+  "startedAt": "2026-11-29T12:09:29.049Z",
+  "endedAt": "2026-11-29T12:25:55.624Z",
+  "observations": {
+    "beforeWorker": "bfce45f95d1f912a27a49c6feca56e612e1f7110a50477bd41aa92897cf1d5bd:1398905:2026-11-29T10:37:46.324754236Z",
+    "afterWorker": "bfce45f95d1f912a27a49c6feca56e612e1f7110a50477bd41aa92897cf1d5bd:1521870:2026-11-29T12:22:46.992030337Z",
+    "providerTransaction": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7",
+    "providerUnits": 255,
+    "providerAmount": 0.00371,
+    "providerCurrency": "CNY",
+    "ledger": [
+      {
+        "transaction": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7",
+        "units": 255,
+        "amount": 0.00371,
+        "currency": "CNY",
+        "receiptKey": "alibaba-bailian:484bb661-641b-4de5-8fbe-d350c5b1c51c:qa-c9453162-6d49-4b9f-849b-4831cf018b11"
+      }
+    ],
+    "unknownAutomaticResends": 0,
+    "revokedCitationStatus": 403,
+    "oldDelegationStatus": 403,
+    "lateResultDelivered": false,
+    "healthyRunId": "f42d77fe-8334-4910-97e6-ae0c640931b9",
+    "duplicateReceiptReplays": 2,
+    "paymentAndAdp": {
+      "payment": 404,
+      "simulated": 404,
+      "adp": 404
+    }
+  }
+}

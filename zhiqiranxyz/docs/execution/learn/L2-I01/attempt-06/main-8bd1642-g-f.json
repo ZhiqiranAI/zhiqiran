@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "sha": "8bd1642b490d6416e8364863ffa585f61c8a4c13",
+  "candidateFile": "../../../../../../.artifacts/gh-ecs-deployment-20261128/followup/main-fixture/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-28T09-41-29.328Z-11da9ba7-638c-4bcf-b350-16990c72adee/candidate.json",
+  "candidateSha256": "dc40f046670f8be6eed158aa41164a55f09f181d018619c3b5d71e5626ce2fc2",
+  "receiptFile": "../../../../../../.artifacts/gh-ecs-deployment-20261128/followup/main-fixture/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-28T09-41-29.328Z-11da9ba7-638c-4bcf-b350-16990c72adee/receipt.json",
+  "receiptSha256": "f65eb67ecf8b9ea0d6406c9e2e489ffc2720aa467f2f83c7909eb1a95fe3947f",
+  "verificationId": "2166138d-7bbf-4130-a044-486890f0cf32",
+  "frozenPassingTests": 956,
+  "historicalComparison": 950,
+  "recordedCommandCount": 24,
+  "toolRegistryReadback": {
+    "registered": 267,
+    "matched": 267,
+    "qualityCaseRegistrations": 20,
+    "standaloneRunner": "NOT_RUN"
+  },
+  "openBlockingFindings": [],
+  "fEvidenceIntegrity": "../../../../../../.artifacts/gh-ecs-deployment-20261128/followup/main-fixture/_temp/zhiqiranxyz-f-review.json",
+  "fEvidenceIntegritySha256": "3cef5e7793e743651bac33551ffd2b8f136cbaf02108170260c535fc56741984",
+  "originalEvidence": {
+    "actionsRun": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46131398307",
+    "artifact": "f08-8bd1642b490d6416e8364863ffa585f61c8a4c13",
+    "receipt": "../../../../../../.artifacts/gh-ecs-deployment-20261128/followup/main-fixture/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-28T09-41-29.328Z-11da9ba7-638c-4bcf-b350-16990c72adee/receipt.json",
+    "assertions": "../../../../../../.artifacts/gh-ecs-deployment-20261128/followup/main-fixture/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-28T09-41-29.328Z-11da9ba7-638c-4bcf-b350-16990c72adee/assertions.json",
+    "assertionsSha256": "97257391dfd0f556cc35b04e635ee21d3c9b5ae417036611004e82e0e3299e3f"
+  },
+  "reviewer": "Codex hosted evidence review",
+  "reviewedAt": "2026-11-28T18:01:53+08:00",
+  "independentHumanSignoff": "NOT_RUN",
+  "realCloudCalls": 0,
+  "realIntegration": "NOT_RUN",
+  "realPerformance": "NOT_RUN",
+  "release": "NOT_RUN",
+  "l2IntegrationAdmission": "BLOCKED_PENDING_RUNTIME_AND_TARGET_EVIDENCE"
+}

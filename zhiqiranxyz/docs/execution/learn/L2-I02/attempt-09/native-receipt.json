@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "ef255cf8-3826-46ff-9442-0b80e614b4c6",
+  "task": "L2-I02-03",
+  "stage": "I",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-RECOVERY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-03",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/recovery-20261129/admission/i02-03-final.json",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/frozen/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-03/2026-11-29T12-28-56.071Z-20ca9d77-59f9-4966-a85f-4a0a34be3b9c/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "613e9b0d89abea66f82bdc666324fe8adc88edd51962c00d448e06eb11d7c0e1",
+  "releaseScope": "L2-I02-03-development-bailian-recovery",
+  "sourceDigest": "0da4587cb528458c16b61d0be1df005c8c1a7ee5f3ee12ddcd2f19149c17a5ce",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "admissionDigest": "7bff2dac06bc7aca3a797be0fcded767d8b9a0e23d8b8e93143e9a2d52aa6870",
+  "stageAuthorization": {
+    "file": "i02-03-authorization.json",
+    "sha256": "9c2af5b45810d862ad7da0e1ef4ab70176ce725e60394ee8078ac1cc3af8c2cf"
+  },
+  "stageEvidence": {
+    "recovery": {
+      "file": "recovery-observations.json",
+      "sha256": "fa3b79b59b68ed9e8e8efe1bf5478924b17fc9f975ffb94a28dc6ce3397d2fda"
+    }
+  }
+}
