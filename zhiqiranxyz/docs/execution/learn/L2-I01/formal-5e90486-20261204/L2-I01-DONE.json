@@ -1,0 +1,47 @@
+{
+  "id": "L2-I01",
+  "result": "DONE",
+  "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "finishedAt": "2026-12-04T12:58:38Z",
+  "verificationId": "80336000-1a89-4598-8aaf-8e4a233e21f4",
+  "runnerResult": "PASS_I",
+  "runnerExitCode": 0,
+  "testPassed": 7,
+  "testTotal": 7,
+  "receiptDigest": "4038653c94887a51d7e3e38b6f95cb331cb91476f5f47a17391856534bdbf95e",
+  "evidence": {
+    "native-receipt.json": {
+      "file": "native-receipt.json",
+      "sha256": "4038653c94887a51d7e3e38b6f95cb331cb91476f5f47a17391856534bdbf95e"
+    },
+    "native-vitest.json": {
+      "file": "native-vitest.json",
+      "sha256": "fd3728baecf73f576d80a37564b6940fbd462d0e78faa24f3f8bef197bbf1f30"
+    },
+    "runner.log": {
+      "file": "runner.log",
+      "sha256": "d6735bfbca329d2816f4a81bced8ad7d087f9df2bd8113073d97eab7ed0fec1c"
+    },
+    "runner.exit": {
+      "file": "runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "same-sha-g-f.json": {
+      "file": "same-sha-g-f.json",
+      "sha256": "8188cef636d16c47d6dd06873a493e1de63c5ba0c9a2096f62ccc40aa535d25c"
+    },
+    "cloud-assistant-result.json": {
+      "file": "cloud-assistant-result.json",
+      "sha256": "848e7e4870ea7213e143f7e59e340bac61facc0577d84aeeeebe3ed60dee715c"
+    }
+  }
+}
