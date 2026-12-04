@@ -1,0 +1,43 @@
+{
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "stage": "I",
+  "task": "L2-I02-01",
+  "releaseScope": "L2-I02-01-development-markdown-pdf-course",
+  "result": "APPROVED",
+  "approvedBy": "workspace-user",
+  "source": "2026-12-04 explicit request for same-candidate L2-I02-01, course and scoped synthetic original replacement",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "database": "zhiqiranxyztest",
+  "isolation": "non-production",
+  "groups": [
+    "course"
+  ],
+  "startsAt": "2026-12-04T21:42:14+08:00",
+  "endsAt": "2026-12-05T00:00:00+08:00",
+  "scopes": [
+    "existing-test-accounts",
+    "synthetic-private-markdown-pdf",
+    "swap-approved-test-pdf-source",
+    "original-revocation"
+  ],
+  "newProviderDispatches": 0,
+  "course": {
+    "profile": "prompt-basics-markdown-pdf",
+    "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+    "mentor": "f3179469-af2a-4e2f-914d-6e9f2604e198",
+    "unpaid": "815f798d-81f8-42b4-953e-898fae7cd2d3",
+    "pdf": {
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "bytes": 16301
+    }
+  },
+  "operator": "codex",
+  "trialEndsAt": "2026-12-04T23:30:00+08:00",
+  "sourceReplacement": {
+    "sha256": "3db7d84e2868e3b20aa539f1d8d800e7ec041c03a87e8388d1aa542e8463a339",
+    "bytes": 732
+  }
+}

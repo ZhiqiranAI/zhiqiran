@@ -1,0 +1,326 @@
+{
+  "task": "L2-I02-01",
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "artifactBundleSha256": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "centralAuth": "0.1.0",
+  "result": "PASS_I",
+  "exitCode": 0,
+  "actualDenominator": 1,
+  "passed": 1,
+  "verificationId": "a0241cea-7daf-44f9-b8c2-c0c37277d3c5",
+  "database": "zhiqiranxyztest",
+  "deployment": {
+    "result": "SAME_ARTIFACTS_AND_APP_CONFIGURATION",
+    "matchingImageIds": 8,
+    "matchingMounts": 8,
+    "matchingNonAuthEffectiveConfigurations": 7,
+    "authSessionSecretRotated": true,
+    "previousAuthConfigDigest": "f643a224e3d49044a120935dc146bdbdc3b1ab0db2870867e3e57bedd222f429",
+    "freshAuthConfigDigest": "080050a72e0ceafd5e1fddc6cda04fd174e32b4d1b768fb2d377c5019ff194c1",
+    "newRunKey": "202612041345-1",
+    "previousRunKey": "202612041245-1"
+  },
+  "sql": {
+    "applicableSqlInputSha256": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+    "forwardMigrationsApplied": 0,
+    "sqlPlan": "EMPTY_EQUAL_APPROVED_INVENTORY"
+  },
+  "authorizationWindow": {
+    "start": "2026-12-04T21:42:14+08:00",
+    "end": "2026-12-05T00:00:00+08:00"
+  },
+  "observations": {
+    "start": "2026-12-04T13:52:50.235Z",
+    "end": "2026-12-04T13:57:02.768Z",
+    "traceCount": 168,
+    "traceSourceCounts": {
+      "target": 9,
+      "sentObserverHeader": 159
+    }
+  },
+  "identityRoles": {
+    "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+    "mentor": "f3179469-af2a-4e2f-914d-6e9f2604e198",
+    "unpaid": "815f798d-81f8-42b4-953e-898fae7cd2d3",
+    "pdfReviewer": "815f798d-81f8-42b4-953e-898fae7cd2d3",
+    "publisher": "2f9b1209-04ea-4ab2-845e-7514fe8c640d"
+  },
+  "cleanup": {
+    "closedSessions": 21,
+    "database": {
+      "result": "COURSE_VERIFY_PASS",
+      "live": {
+        "head": "1ff683f35bb110596edb5331b5d7ed6fc1a6cf22e570f4108e64819e4f0c6c80",
+        "draft": "38f1ee5a31315a829a9455237c27829add6718e88fc9f90263cfd91048bbbc7c",
+        "pub": "7dc25d69-d6d5-49f2-b06c-405193617ec5",
+        "effective": false
+      },
+      "effects": {
+        "checkpoints": 0,
+        "open_jobs": 0,
+        "open_packages": 0,
+        "approved_pdf": 0,
+        "active_enrollment": 0,
+        "pending_preview": 0,
+        "ai_active": 0,
+        "active_mentor": 0,
+        "active_i02": 0
+      },
+      "counts": {
+        "learn_content_items": {
+          "n": 4,
+          "same": 4
+        },
+        "learn_nodes": {
+          "n": 3,
+          "same": 3
+        },
+        "learn_access_bindings": {
+          "n": 7,
+          "same": 7
+        },
+        "learn_current_courses": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_subjects": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_course_publications": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_subject_drafts": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_i01_private_trials": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_i02_development_trials": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_prerequisite_mentors": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_enrollments": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_trial_test_accounts": {
+          "n": 2,
+          "same": 2
+        },
+        "learn_subject_grants": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_course_editors": {
+          "n": 1,
+          "same": 1
+        },
+        "learn_publish_grants": {
+          "n": 4,
+          "same": 4
+        },
+        "learn_study_maps": {
+          "n": 3,
+          "same": 3
+        },
+        "learn_prerequisite_graphs": {
+          "n": 1,
+          "same": 1
+        }
+      },
+      "expires": "2026-12-04T15:30:00.000Z",
+      "verifiedQaGenerationBehavior": true
+    },
+    "deployment": {
+      "result": "DEVELOPMENT_BASELINE_MATCH",
+      "services": 8,
+      "identicalConfigurations": true,
+      "pointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "identityReferencesCleared": true,
+      "baseline": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a"
+    },
+    "temporaryCredentialsRemoved": true,
+    "restoredOriginalSha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+    "remainingPdfApprovals": 0,
+    "previousBusinessSnapshotSha256": "85816828bd2e3b6862427525f0c8d092f50a50e71188579c5d844aff7a5878a1"
+  },
+  "modelLedgerDelta": {
+    "normalDispatches": 0,
+    "retries": 0,
+    "costMicroCny": 0
+  },
+  "rawEvidence": {
+    "directory": ".artifacts/i02-01-5e90486-20261204",
+    "manifestSha256": "29ca187dfbfdd7cca5af4d2a091ab951264e694ed7c2e381ddd51cdd8a1bd363",
+    "files": [
+      {
+        "path": "course-renew.stdout",
+        "sha256": "cc1861c3188f86e1c66315622c1f689b79afb66270fffd8392b1d50bdced311e"
+      },
+      {
+        "path": "course-restore.stdout",
+        "sha256": "2e92c007028433f7ab95ff987ed4bad01d9518908b7c703a670638ede1ed16cb"
+      },
+      {
+        "path": "course-restored-verify.stdout",
+        "sha256": "a8105b09c9cc05bd0a0db0dfaea65cb0da293f784def98fcebe888b7bdc82fd9"
+      },
+      {
+        "path": "deployment-compatibility.json",
+        "sha256": "8ca701b3264f95fe0c4e61b0c8e9426a5841d181dea14dc0e47eff9339a8285a"
+      },
+      {
+        "path": "i02-development-observer.mjs",
+        "sha256": "3809c20c10de6ceeb1ede741095f395345484b2b8a76d29977054e6eab87b7c1"
+      },
+      {
+        "path": "i02-observe-approve-v1.stdout",
+        "sha256": "cbbae2893e5162c2f08dacf2506bcf699e2a0b9e33d7e0c673b9e0b5ce1e388e"
+      },
+      {
+        "path": "i02-observe-business.stdout",
+        "sha256": "c699174d9bf5cb0c788e9afd106b9ff24556a7ae4aa4ba8ddb200ac74994f8b1"
+      },
+      {
+        "path": "i02-observe-final.stdout",
+        "sha256": "b5862d9f4a3796f1b9a3ed10bd2b57dc942a27a5329719a43567e4118ef84fd3"
+      },
+      {
+        "path": "i02-observe-locked.stdout",
+        "sha256": "d35eea76038f572c54da852595a208a6c5a9dff1b5f263432993c6bb2d3b9b53"
+      },
+      {
+        "path": "i02-observe-replace.stdout",
+        "sha256": "e8b17724ad9291dae5cb5a9c5d77a070654734a76f37b2a2f1b272ab9c0aee06"
+      },
+      {
+        "path": "i02-scoped-publication.mjs",
+        "sha256": "5032242de37512961e64c020fdd5c73214dff87cd7d3f2fff1aa5a276fb80a83"
+      },
+      {
+        "path": "i02-source-baseline.json",
+        "sha256": "2a0fedf3ce8779a74da377c1c4c48b27da8841e242c07894b40fcda014a38ec6"
+      },
+      {
+        "path": "i02-source-final.json",
+        "sha256": "eabe30e571a2eb2f74366641ca29484d7d6711785e6d7954e368010baa34f88d"
+      },
+      {
+        "path": "i02-source-restored.json",
+        "sha256": "2528551ce45a3c40a571417e38cd58014f2796a0baefc4c95ca861d6fa30c121"
+      },
+      {
+        "path": "i02-source-switch.json",
+        "sha256": "509de116952ea3f2dec17ff4df78fea3f405d4996b1be3f22baf6a5312c56a33"
+      },
+      {
+        "path": "invocations/i02-final-baseline.result.json",
+        "sha256": "b945e27ebb837d9325fd22db6bc5fb5b749b3ebe4e4e104630d0c3a0a6dee96a"
+      },
+      {
+        "path": "invocations/i02-final-baseline.stdout",
+        "sha256": "ef01c50d36219cc36181936a2cff5570e14e0daa4f762a8db4ed6358fa7d298d"
+      },
+      {
+        "path": "invocations/i02-guarded-deploy.result.json",
+        "sha256": "92887bc1326c89954e5781a1e4b17bc5d053d403f05ce3114f3fc3b88215a5ac"
+      },
+      {
+        "path": "invocations/i02-guarded-deploy.stdout",
+        "sha256": "1b8e7dba1bd93c07531f2a5940f6af613bd9d15e7a3ed2b5de69c97b4d09c763"
+      },
+      {
+        "path": "invocations/i02-native-originals.result.json",
+        "sha256": "a10694898a4dfe26b12362a00efb734396ff71d9fe9d23a20b91ccd8bff4d1ff"
+      },
+      {
+        "path": "invocations/i02-native-originals.stdout",
+        "sha256": "25058e5738814fa6ae0d8c20d538b81e358d76c55003b1b31e3c6d172ec9b4f1"
+      },
+      {
+        "path": "invocations/i02-native-run.result.json",
+        "sha256": "2beb4fc95260afcfa84b5afeeabf42adae6d0177527e8880b817faee4c12d507"
+      },
+      {
+        "path": "invocations/i02-native-run.stdout",
+        "sha256": "daa4b11845dd62c044c2ee2c275eb3cdd18b2fd8f41301c97a894067dc966751"
+      },
+      {
+        "path": "invocations/i02-observe-approve-v1.result.json",
+        "sha256": "a8cdbab60800814662a2114165c48a0c59e30c6d47795ceec3219721603e638f"
+      },
+      {
+        "path": "invocations/i02-observe-approve-v1.stdout",
+        "sha256": "e3020949cac29ee11a45f6565a10e4c375ba4f44e5c2f1daaf68d2e601981473"
+      },
+      {
+        "path": "invocations/i02-observe-business.result.json",
+        "sha256": "3677ab1cb4d50327a505a5ca16dc194e85db9e5521835452af18b9f0500fd988"
+      },
+      {
+        "path": "invocations/i02-observe-business.stdout",
+        "sha256": "b8c12d76aaac3c9e9a665c366135d8470806a9d7a089fe9d6cd99295a2588a20"
+      },
+      {
+        "path": "invocations/i02-observe-final.result.json",
+        "sha256": "78ecb692222d5c4cf08da9edc47b353fade3795bb09ef0dfd4889fef9a8808a0"
+      },
+      {
+        "path": "invocations/i02-observe-final.stdout",
+        "sha256": "3367abf7c8b14884a47619fd1fd7420414fe85dbb7e6ce93eca898dd309e4158"
+      },
+      {
+        "path": "invocations/i02-observe-locked.result.json",
+        "sha256": "c063e18351f8fd62af02d89b5c58fa831cb9a07d2ac85aef869c18e7e3cac947"
+      },
+      {
+        "path": "invocations/i02-observe-locked.stdout",
+        "sha256": "9a9d1b5e39cf3bbebd70cb0225a55dce7d13e0030ccf647f3609aaf6edecc7e6"
+      },
+      {
+        "path": "invocations/i02-observe-replace.result.json",
+        "sha256": "02fd91982210740d64fa7f06a1979f9aa18e3ffca36cd34f85eeadc722b182cf"
+      },
+      {
+        "path": "invocations/i02-observe-replace.stdout",
+        "sha256": "4a628061ca9a550b7853cf3c9e12ad3b404de8f0276ba1bcef869a089680dfcd"
+      },
+      {
+        "path": "invocations/i02-publish-course.result.json",
+        "sha256": "49e478bb563bd443ca474280a66f68689d096679151eb84ac2623cde3d55eae9"
+      },
+      {
+        "path": "invocations/i02-publish-course.stdout",
+        "sha256": "2b6380a7e7d5f31122e2d80d6185cf15d99fbc117db408e935068fb69ebf37a2"
+      },
+      {
+        "path": "invocations/i02-restore-deployment.result.json",
+        "sha256": "402e0d8cf93e13e03ea1873becbe4f7ffc9a82ebba9b8d3ee98ce44ec1c0d130"
+      },
+      {
+        "path": "invocations/i02-restore-deployment.stdout",
+        "sha256": "6f778f14f5b14ab52e9340dcc6de6792935565a6d3eae1250ce50be046c4b755"
+      },
+      {
+        "path": "ledger-after.stdout",
+        "sha256": "1254747f120a92bdf2ad497e18b4e1f49df84e90a86856071ef0145d1a0f81d9"
+      },
+      {
+        "path": "ledger-before.stdout",
+        "sha256": "29f70b5a39a4caa992a0131eeb4119d61392ac80ee00ca6ef7b533079aace5bf"
+      },
+      {
+        "path": "replacement-registry.stdout",
+        "sha256": "df758bf4a2a5f38379ffb0d11c89d4dd2f240b8b7ceec7859e43f32c2958a568"
+      }
+    ]
+  }
+}
