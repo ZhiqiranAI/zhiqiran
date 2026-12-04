@@ -1,0 +1,45 @@
+{
+  "verificationId": "e19d3e1d-a3eb-462d-8003-ce2ddad9bdd0",
+  "result": "PASS_COURSE_RELEASE_BROWSER_FIXTURE",
+  "scope": "fixture",
+  "revisions": {
+    "initial": "594b985ca12695d1d280353e5a6b365e48e5b330b8fcd09a5bc02e9d1948aeeb",
+    "current": "3eeb9cdd242a64affae433c22eacd1fd0d86141b63caf2e408f92d0f214366ab",
+    "refused": "c09e0215bda359bb2157f51e091668f262be6b48ec5c7ea0ea83297e5e2049ad"
+  },
+  "lesson": "/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+  "panel": "account continuation",
+  "historyReturn": {
+    "persisted": false,
+    "privateTextVisible": false
+  },
+  "bfcacheRestore": {
+    "persisted": true,
+    "privateTextVisible": false,
+    "frames": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "browserVersion": "151.0.7922.34",
+    "policy": "local Chromium test override with cookie-change eviction retained",
+    "serverSessionRevoked": true,
+    "sessionCookieUnchanged": true
+  },
+  "checked": [
+    "same-page reload after public-to-paid",
+    "three access states",
+    "legacy outline/node/anchor and sign-in",
+    "second-device reading position and lesson navigation",
+    "approved original",
+    "history return to paid lesson after switching to an unpaid account",
+    "actual BFCache restore after server logout with no private text in the first ten animation frames"
+  ]
+}

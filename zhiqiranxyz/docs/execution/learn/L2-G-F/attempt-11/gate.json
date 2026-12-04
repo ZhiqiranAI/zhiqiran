@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "scope": "FIRST_BATCH_F_CONTROLLED_ONLY",
+  "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "verificationId": "e19d3e1d-a3eb-462d-8003-ce2ddad9bdd0",
+  "reviewer": "Codex local acceptance review",
+  "reviewedAt": "2026-12-04T16:27:36+08:00",
+  "previousCandidate": {
+    "sha": "553f618a373ea52319d43f62c319ffca7f64a451",
+    "disposition": "SUPERSEDED_BFCACHE_REGRESSION",
+    "observations": {
+      "path": ".artifacts/learn-f08-20261204/553f618/bfcache-observation-test-policy.json",
+      "bytes": 2094,
+      "sha256": "f3c58f063268a7accf4bcc6cee80f249791e0139f0d0bca946ebab063ea3c249"
+    }
+  },
+  "testCount": 941,
+  "counts": {
+    "learn": 621,
+    "tool": 269,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "commands": 24,
+  "courseAssertions": 27,
+  "excludedVideoAssertions": 26,
+  "excludedDocxAssertions": 4,
+  "gateEvidence": {
+    "review": {
+      "path": ".artifacts/learn-f08-20261204/5e90486/final.review.json",
+      "bytes": 2809,
+      "sha256": "de459a34f7a66cdca4654edf31ab22fc2b39dd7d92d606c9491dc755601336cf"
+    },
+    "receipt": {
+      "path": ".artifacts/learn-f08-20261204/5e90486/native/receipt.json",
+      "bytes": 16757,
+      "sha256": "c77e699f39b84ae9b0c03fa616ce0a89fcf222ee1504b0d0f0f4c94ca68d5a0b"
+    },
+    "candidate": {
+      "path": ".artifacts/learn-f08-20261204/5e90486/native/candidate.json",
+      "bytes": 78057,
+      "sha256": "21384143dea1f06b5fb1c0b4bde5b423f4cbbbc9432a1998fc88b6d6f44963d4"
+    },
+    "assertions": {
+      "path": ".artifacts/learn-f08-20261204/5e90486/native/assertions.json",
+      "bytes": 488036,
+      "sha256": "1b14dfd959c07453d2817223a5a1d686196c5ee315c29e5cbd99d7289b77c66b"
+    },
+    "courseBrowser": {
+      "path": ".artifacts/learn-f08-20261204/5e90486/native/course-release-browser.json",
+      "bytes": 1427,
+      "sha256": "f8c116899134daaf682e35d2d9ef3c1479eb610bbc015586f73944adde75916e"
+    },
+    "localBuildArchive": {
+      "path": ".artifacts/learn-f08-20261204/5e90486/local-builds.tar.gz",
+      "bytes": 4152707,
+      "sha256": "a3f98867e7ab665e436dc8e5f56cec662bfb0da63f5d73ac34abec5d23536444"
+    }
+  },
+  "formalContent": "FIXTURE_ONLY",
+  "openBlockingFindings": [],
+  "independentHumanSignoff": "NOT_RUN",
+  "deployment": "PASS_STATIC_ONLY",
+  "realIntegration": "NOT_RUN",
+  "realPerformance": "NOT_RUN",
+  "release": "NOT_RUN",
+  "realCloudCalls": 0
+}
