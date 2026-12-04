@@ -1,0 +1,54 @@
+{
+  "candidateSha": "553f618a373ea52319d43f62c319ffca7f64a451",
+  "comparisonSha": "c43ff1d97ba02f24f52d8e7064064fceb45e69f0",
+  "frozenOn": "2026-12-04",
+  "timeZone": "Asia/Shanghai",
+  "releaseDecision": "NO-GO",
+  "scope": {
+    "courseSubject": "NON_ADP",
+    "lessonBody": "MARKDOWN",
+    "originalDownload": "INDEPENDENTLY_APPROVED_PDF",
+    "formalLearnLessons": [],
+    "formalPdfOriginals": [],
+    "formalAudience": [],
+    "existingWwwPreviews": [
+      "sample-inquiry-welcome",
+      "sample-planning-welcome"
+    ],
+    "personalLearning": [
+      "entitlement",
+      "prerequisites",
+      "continuation",
+      "practice-submission",
+      "assigned-mentor-feedback",
+      "personal-outcomes",
+      "retest",
+      "transfer",
+      "own-export",
+      "revocation"
+    ],
+    "toolOpeningOrder": ["prompt-optimizer", "document-qa"],
+    "deferred": ["video", "docx-preview", "adp-opening", "L3"]
+  },
+  "productionRequirements": {
+    "realPayments": "CLOSED",
+    "simulatedPaymentApi": "DISABLED",
+    "adpServerAccess": "CLOSED",
+    "targetVerification": "NOT_RUN"
+  },
+  "aliyunFoundation": {
+    "result": "PASS",
+    "source": "用户人工签收",
+    "record": "zhiqiranxyz/docs/admission/aliyun-foundation-acceptance.md"
+  },
+  "candidateFiles": {
+    "zhiqiranxyz/apps/learn/content/fixtures/first-batch.json": "1be59d99e4e3f531601cae008445afc77f109e6875313c4f9d442e36e8e6e3ac",
+    "zhiqiranxyz/apps/www/src/core/courses/public-catalog.json": "03bc0bcfb0cfabedf23ac750271963c1ccd0bfde966fb0815ec359777c45c8c7",
+    "zhiqiranxyz/apps/learn/content/fixtures/file-review/objects.json": "6691cfe0becef2459abd1da109d6dbe53ad25d1d5603a9245023bd5131e3318e",
+    "zhiqiranxyz/apps/learn/acceptance/first-batch-courses.json": "4bdc10d00dcc916132df3e18829c852f8e584b0fd6d1d5f82ce5976ec326d346",
+    "zhiqiranxyz/apps/learn/acceptance/first-batch-handoff.json": "8346c59016316f8c6cb5d0c1f7660c656b03a8d1813dae39909feda1a980d00d",
+    "zhiqiranxyz/apps/learn/deploy/units.json": "3f603744e24ca45e258f6af14e2103eefadfc655425d608f0e3866e460e32bf4",
+    "zhiqiranxyz/docs/release/first-batch.md": "7c0850eb8fb152a17d8029e9274b27130a62b7bb2065e1201590405036119764",
+    "zhiqiranxyz/apps/learn/scripts/course-release-browser.mjs": "20f4dbd7fdc76a3a345fbe418e802845663fb1a9971cccd8b954b1e48293e821"
+  }
+}

@@ -1,5 +1,7 @@
 # 首批 L2 测试素材、账号与公开内容清单
 
+2026-12-04 的首批候选、范围、生产开关和验收状态见[553f618 冻结回执](./first-batch-553f618.md)及[冻结清单](./first-batch-553f618.json)。下文保留原素材与账号核对的覆盖范围。
+
 2026-11-25（Asia/Shanghai）。核对源码 `9b1afc5946592681492201656ee962fa2f549305`。首批 fixture 的 `formalContent=0`、`formalAudience=0`，用途为 `FIXTURE_ONLY`。**当前可点名的目标环境获准测试课、原件及账号为 0，正式 Learn 公开课程为 0。** WWW 有两条目录内已有公开审批记录的独立合成试看，正课和下载分别见下表。真实目标检查与生产开放 `NOT_RUN`。[首批 fixture](../../apps/learn/content/fixtures/first-batch.json) · [首批发布范围](./first-batch.md) · [非 ADP 样课原记录](./first-batch-non-adp-course.md)
 
 ## 隔离 I/P 测试资产登记
