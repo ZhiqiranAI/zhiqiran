@@ -1,0 +1,23 @@
+{
+  "result": "PASS_COURSE_RELEASE_BROWSER_FIXTURE",
+  "scope": "fixture",
+  "revisions": {
+    "initial": "17e3f5f0b83c45df7fd2222ac989acbdc3deb6737cf6aa8f34712e8d9e640702",
+    "current": "a921005d90a2d676eb5ef2311dc669c8f290d7af5314ef1665a19e70d4f97022",
+    "refused": "165c911046b59bc81b90d20df33bec1416af998eb88bbefeba674ebbdb61efa9"
+  },
+  "lesson": "/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+  "panel": "account continuation",
+  "historyReturn": {
+    "persisted": false,
+    "privateTextVisible": false
+  },
+  "checked": [
+    "same-page reload after public-to-paid",
+    "three access states",
+    "legacy outline/node/anchor and sign-in",
+    "second-device reading position and lesson navigation",
+    "approved original",
+    "history return to paid lesson after switching to an unpaid account"
+  ]
+}

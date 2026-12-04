@@ -95,6 +95,7 @@ async function signIn(page, id) {
 try {
   await start(receipt.initialDatabase);
   browser = await chromium.launch({
+    ignoreDefaultArgs: ["--disable-back-forward-cache"],
     args: [
       "--disable-background-networking",
       "--disable-sync",
@@ -175,6 +176,38 @@ try {
     ).status(),
     206,
   );
+  // Leave a paid lesson, change accounts in a second tab, then return via browser history.
+  const privateText = "仅合成修订版可见";
+  await device.addInitScript((marker) => {
+    window.addEventListener("pagehide", () => { window.courseHistoryShow = null; });
+    window.addEventListener("pageshow", (event) => {
+      window.courseHistoryShow = {
+        persisted: event.persisted,
+        privateTextVisible: document.body.innerText.includes(marker),
+      };
+    });
+  }, privateText);
+  await device.goto(lesson);
+  await expect(device.getByText(privateText, { exact: false })).toBeVisible();
+  await device.goto(outline);
+  const account = await own.newPage();
+  await account.goto("/workspace");
+  await account.getByRole("button", { name: "退出登录" }).click();
+  await expect.poll(async () =>
+    (await (await own.request.get("/api/auth/session")).json()).data.authenticated,
+  ).toBe(false);
+  await account.goto("/auth/login?returnTo=/workspace");
+  await signIn(account, "fixture-learner");
+  await expect.poll(async () =>
+    (await (await own.request.get("/api/auth/session")).json()).data.user?.userId,
+  ).toBe("fixture-learner");
+  await device.goBack({ waitUntil: "commit" });
+  await expect(device).toHaveURL(origin + lesson);
+  await device.waitForFunction(() => window.courseHistoryShow != null);
+  const historyReturn = await device.evaluate(() => window.courseHistoryShow);
+  assert.equal(historyReturn.privateTextVisible, false);
+  await expect(device.getByRole("heading", { name: "本课节需开通课程" })).toBeVisible();
+  assert.ok(!(await device.content()).includes(privateText));
   const evidencePath = path.join(
     path.dirname(receiptPath),
     "browser-evidence.json",
@@ -188,12 +221,14 @@ try {
         revisions: receipt.revisions,
         lesson,
         panel: "account continuation",
+        historyReturn,
         checked: [
           "same-page reload after public-to-paid",
           "three access states",
           "legacy outline/node/anchor and sign-in",
           "second-device reading position and lesson navigation",
           "approved original",
+          "history return to paid lesson after switching to an unpaid account",
         ],
       },
       null,
