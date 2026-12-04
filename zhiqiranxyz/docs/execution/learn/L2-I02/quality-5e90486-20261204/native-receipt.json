@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "d4e3b492-3fa6-4812-894c-7ad0adb22341",
+  "task": "L2-I02-02",
+  "stage": "I",
+  "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-QUALITY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-02",
+        "/support/admission-i02-quality/l2-i02-02.json",
+        "/support/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-12-04T14-58-57.863Z-62a0d8eb-d456-477b-9d68-819d60168351/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "2ae39da3f1a36ec6ed3482f3a5b5afca6264e654ec8d86275085c17b7cbd8026",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "sourceDigest": "76636ffeb53c412e5d4d2444ba63e6ce581797e39203e6a87da68036beb41654",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "7e752e3fb6197b63feed3737989a5eb78b4d0eb3dc1725fd894005d70aa357de",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "admissionDigest": "d144c5e8d5138dc27289f6391b36e2c002e11f2a7fe9931f6f5aae04b3185132",
+  "stageAuthorization": {
+    "file": "i02-02-authorization.json",
+    "sha256": "092b0f42dfacf39a08109bbcf69ef97710cd688c736626fd6663f728642a74e7"
+  },
+  "stageEvidence": {
+    "quality": {
+      "file": "quality-observations.json",
+      "sha256": "6a009133fac9201aa0b3cfe74a5e141e9ba4c7c06366730c774d9d84c056f3c9"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "stage": "I",
+  "task": "L2-I02-02",
+  "startsAt": "2026-12-04T22:12:43+08:00",
+  "endsAt": "2026-12-05T00:00:00+08:00",
+  "result": "APPROVED",
+  "approvedBy": "workspace-user",
+  "operator": "codex",
+  "source": "2026-12-04 explicit user authorization for this same-candidate I02-02 and caps",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "database": "zhiqiranxyztest",
+  "zone": "cn-shanghai-g",
+  "isolation": "non-production",
+  "groups": [
+    "quality"
+  ],
+  "provider": "alibaba-bailian",
+  "region": "beijing",
+  "model": "qwen4-max",
+  "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+  "i02NormalPhysicalDispatches": 119,
+  "retryPhysicalDispatches": 0,
+  "costLimitMicroCny": 5000000,
+  "currency": "CNY",
+  "scopes": [
+    "restricted-development-start-and-rollback",
+    "temporary-evaluation-quota",
+    "synthetic-material-and-test-seat-authorize-revoke-restore"
+  ],
+  "artifactBundleSha256": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "matrixSHA256": "d259f4adb053d55ef9b17283741cf0c4d5d288e96c0bd53ad7c789676f867342",
+  "modelProfiles": {
+    "prompt": {
+      "configDigest": "78134c4391a5bc88ecc32724b1ba3c3795ea91ca26c1ea9be483c54d5c2740b7",
+      "maxCost": 1000000,
+      "model": "qwen4-max",
+      "parameters": {
+        "enableThinking": false,
+        "maxOutputTokens": 2048,
+        "temperature": 0
+      },
+      "price": {
+        "inputMicrosPerMillion": 10000000,
+        "outputMicrosPerMillion": 30000000,
+        "version": "bailian-beijing-qwen4-max-2026-11-28"
+      },
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "provider": "alibaba-bailian",
+      "sha256": "814ef6c15298bda045aa833c31ad723e15cd9703d0e7a8b21684f8ec23a6d57e"
+    },
+    "qa": {
+      "configDigest": "b956b16052686a3c99e49009881eba1fcb3394fc080eec70cfd145c6fd61128a",
+      "maxCost": 1000000,
+      "model": "qwen4-max",
+      "parameters": {
+        "enableThinking": false,
+        "maxOutputTokens": 4096,
+        "temperature": 0
+      },
+      "price": {
+        "inputMicrosPerMillion": 10000000,
+        "outputMicrosPerMillion": 30000000,
+        "version": "bailian-beijing-qwen4-max-2026-11-28"
+      },
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "provider": "alibaba-bailian",
+      "sha256": "991000432049f50f86ea5cdcf4415700dc30e32aad3ea49e6bf2c55b101f497e"
+    }
+  }
+}

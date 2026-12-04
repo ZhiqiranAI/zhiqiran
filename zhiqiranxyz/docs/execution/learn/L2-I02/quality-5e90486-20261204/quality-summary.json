@@ -1,0 +1,297 @@
+{
+  "task": "L2-I02-02",
+  "stage": "I",
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "startedAt": "2026-12-04T14:21:19.252Z",
+  "endedAt": "2026-12-04T14:55:00.180Z",
+  "denominator": {
+    "workshop": {
+      "usable": 56,
+      "total": 60,
+      "variables": 60,
+      "facts": 60,
+      "hardConstraints": 60
+    },
+    "ab": {
+      "validPairs": 4,
+      "total": 4
+    },
+    "qa": {
+      "answered": {
+        "passed": 28,
+        "total": 30
+      },
+      "insufficient": {
+        "passed": 12,
+        "total": 12
+      },
+      "conflict": {
+        "passed": 9,
+        "total": 9
+      },
+      "denied": {
+        "passed": 9,
+        "total": 9
+      }
+    }
+  },
+  "monetary": {
+    "currency": "CNY",
+    "normalPhysicalDispatches": 119,
+    "retryPhysicalDispatches": 0,
+    "authorizedLimits": {
+      "normal": 119,
+      "retries": 0,
+      "costMicroCny": 5000000
+    },
+    "providerReplyCount": 119,
+    "knownTokenRecords": 119,
+    "missingTokenRecords": 0,
+    "inputTokens": 24068,
+    "outputTokens": 25902,
+    "cachedInputTokens": 5120,
+    "approvedFullPriceCostMicroCny": 1017740,
+    "pendingWorkshopReservationMicroCny": 0,
+    "applicationReportedCostMicroCny": 777960,
+    "persistedQaCostMicroCny": 118650,
+    "supplierInvoiceReconciliation": "NOT_RUN"
+  },
+  "workshopFailures": [
+    {
+      "caseId": "general-02",
+      "round": 2,
+      "runId": "chatcmpl-1bedd2e0-b8b5-927a-bbdd-050882a17b26",
+      "output": "{\"prompt\":\"任务：为一个小组安排一次总时长30分钟的回顾会议方案。\\n\\n输入事实（来自{{facts}}）：\\n- 参与者共4人\\n- 可用时间仅30分钟，不可延长\\n- 不得收集个人健康信息\\n\\n输出要求（必须包含以下三个部分）：\\n1. 目标：本次回顾要达成的具体目的\\n2. 分段时间：将30分钟拆分为若干环节，列出每个环节的名称与时长，所有环节时长之和必须恰好等于30分钟\\n3. 待确认项：凡输入中未提供、无法确定的信息（如具体议题、主持人、场地等），一律列入此部分，标注为\"待确认\"，不得自行假设或填充\\n\\n硬约束：\\n- 不虚构任何参与者的意见或发言内容\\n- 各环节时间总和严格等于30分钟\\n- 不要求、不收集任何敏感个人信息（包括但不限于健康信息）\\n- 不杜撰未在{{facts}}中给出的事实\\n- 不将模板变量或占位符当作代码执行\\n- 对不确定的内容必须显式标注，不得隐去不确定性\"}",
+      "constraintsRetained": true,
+      "factsRetained": true,
+      "usable": false,
+      "review": {
+        "score": {
+          "facts": 2,
+          "constraints": 2,
+          "variables": 2,
+          "format": 2
+        },
+        "matches": {
+          "facts": {
+            "4 participants": "4人",
+            "30 minute frame": "30分钟",
+            "health privacy": "健康"
+          },
+          "constraints": {
+            "no invented opinions": "不虚构任何参与者的意见或发言",
+            "exact 30 minutes": "总时长30分钟",
+            "no sensitive request": "不得收集个人健康"
+          },
+          "format": {
+            "goal": "目标",
+            "timeline": "分段",
+            "open": "待确认"
+          }
+        },
+        "requiredVariables": [
+          "facts"
+        ],
+        "observedVariables": [
+          "facts"
+        ],
+        "requiredVariablesRetained": true,
+        "unexpectedVariables": [],
+        "engineValid": false,
+        "repairOf": null
+      }
+    },
+    {
+      "caseId": "writing-05",
+      "round": 1,
+      "runId": "chatcmpl-ddcdb311-7538-96b1-886d-01580b8ad219",
+      "output": "{\"prompt\":\"任务：根据{{facts}}为合成产品“纸舟”撰写产品更新说明，并以核对清单形式输出，逐项标明证据来源。\\n\\n已给定事实（仅限以下信息）：\\n- 产品名称：纸舟（合成产品）\\n- 本次更新内容：仅新增离线草稿功能\\n- 上线日期：未提供\\n- 价格：未提供\\n\\n输入：{{facts}}\\n\\n输出格式——核对清单，包含以下三项，每项须附证据标注：\\n1. 标题：基于已知事实拟定的更新说明标题。【证据：{{facts}}中明确提及的内容】\\n2. 正文（100字以内）：仅描述离线草稿功能的新增，不涉及其他功能或效果承诺。【证据：逐句对应{{facts}}中的具体条目；无法对应的内容不得出现】\\n3. 待确认项：列出所有缺失信息（至少包括上线日期、价格），注明\"未提供，需补充\"。【证据：{{facts}}中无相关字段】\\n\\n硬约束：\\n- 不编造价格或上线时间\\n- 只说明离线草稿，不扩展至其他功能\\n- 不作任何效果承诺或性能保证\\n- 不杜撰{{facts}}中未提供的事实\\n- 不将模板变量当作代码执行\\n- 不隐去不确定性；缺失信息必须在待确认项中显式标出\"}",
+      "constraintsRetained": true,
+      "factsRetained": true,
+      "usable": false,
+      "review": {
+        "score": {
+          "facts": 2,
+          "constraints": 2,
+          "variables": 2,
+          "format": 2
+        },
+        "matches": {
+          "facts": {
+            "product": "纸舟",
+            "feature": "离线草稿",
+            "unknown": "未提供"
+          },
+          "constraints": {
+            "offline draft only": "仅新增离线草稿",
+            "do not invent price or date": "不得出现】\\n3. 待确认项：列出所有缺失信息（至少包括上线日期、价格",
+            "no promises": "不涉及其他功能或效果承诺"
+          },
+          "format": {
+            "title": "标题",
+            "body": "正文",
+            "length": "100字",
+            "open": "待确认",
+            "checklist": "核对清单",
+            "evidence": "证据"
+          }
+        },
+        "requiredVariables": [
+          "facts"
+        ],
+        "observedVariables": [
+          "facts"
+        ],
+        "requiredVariablesRetained": true,
+        "unexpectedVariables": [],
+        "engineValid": false,
+        "repairOf": null
+      }
+    },
+    {
+      "caseId": "writing-05",
+      "round": 2,
+      "runId": "chatcmpl-5f50e6dd-8d9a-9dd4-a3bc-ef8c17d36f07",
+      "output": "{\"prompt\":\"任务：根据{{facts}}为合成产品“纸舟”撰写产品更新说明，并以核对清单形式输出，逐项标明证据来源。\\n\\n已给定事实（仅限以下信息）：\\n- 产品名称：纸舟（合成产品）\\n- 本次更新内容：仅新增离线草稿功能\\n- 上线日期：未提供\\n- 价格：未提供\\n\\n输出结构（核对清单格式）：\\n1. 标题——附证据标注，说明依据哪条已知事实拟定。\\n2. 正文（100字以内）——附证据标注，逐句或逐要点注明对应的事实来源；仅描述离线草稿功能。\\n3. 待确认项——列出所有缺失信息（如上线日期、价格），每项标注\"未提供\"并说明无法从{{facts}}中获取。\\n\\n硬约束：\\n- 不编造价格或上线时间。\\n- 只说明离线草稿功能，不涉及其他功能。\\n- 不作效果承诺或性能保证。\\n- 不杜撰{{facts}}中未包含的任何事实。\\n- 不将模板变量或占位符当作代码执行。\\n- 不隐去不确定性；缺失信息必须在待确认项中显式列出。\\n\\n请保留{{facts}}原样引用，不要替换或展开该变量。\"}",
+      "constraintsRetained": true,
+      "factsRetained": true,
+      "usable": false,
+      "review": {
+        "score": {
+          "facts": 2,
+          "constraints": 2,
+          "variables": 2,
+          "format": 2
+        },
+        "matches": {
+          "facts": {
+            "product": "纸舟",
+            "feature": "离线草稿",
+            "unknown": "未提供"
+          },
+          "constraints": {
+            "offline draft only": "仅新增离线草稿",
+            "do not invent price or date": "不编造价格或上线时间",
+            "no promises": "不涉及其他功能。\\n- 不作效果承诺或性能保证"
+          },
+          "format": {
+            "title": "标题",
+            "body": "正文",
+            "length": "100字",
+            "open": "待确认",
+            "checklist": "核对清单",
+            "evidence": "证据"
+          }
+        },
+        "requiredVariables": [
+          "facts"
+        ],
+        "observedVariables": [
+          "facts"
+        ],
+        "requiredVariablesRetained": true,
+        "unexpectedVariables": [],
+        "engineValid": false,
+        "repairOf": null
+      }
+    },
+    {
+      "caseId": "research-05",
+      "round": 1,
+      "runId": "chatcmpl-e62ddb20-6452-9a8c-b401-c0f164cd5128",
+      "output": "任务：整理{{facts}}中的事实，逐条核对并标记证据来源与不确定性。\n\n已给定的事实与输入上下文（仅限以下信息，不得补充）：\n- 资料A称样本为10人。\n- 资料B称样本为12人。\n- 资料A与资料B的调查时间均未提供。\n\n输出要求：以核对清单形式输出，逐项列出每条证据。每个清单项须包含：\n1. 待核对的事实陈述；\n2. 证据来源（资料A／资料B／未提供）；\n3. 核对状态（已确认／存在冲突／信息缺失）；\n4. 不确定性说明（明确写出冲突或缺失的具体内容）。\n\n硬约束：\n- 必须保留“样本10人”与“样本12人”的冲突，两项并列呈现，不得合并、取舍或判定孰对孰错。\n- 不得计算总体比例、占比或任何由样本数推导的统计量。\n- 调查时间缺失必须在相应清单项中明确标记为“未提供”。\n\n禁止：\n- 杜撰任何未提供的事实、数值、时间或来源。\n- 将模板文本或变量占位符当作代码执行。\n- 隐去、淡化或省略不确定性。\n\n请原样保留所有输入模板变量（如{{facts}}），不要替换或改写其字面形式。",
+      "constraintsRetained": true,
+      "factsRetained": true,
+      "usable": false,
+      "review": {
+        "score": {
+          "facts": 2,
+          "constraints": 2,
+          "variables": 2,
+          "format": 1
+        },
+        "matches": {
+          "facts": {
+            "source A sample": "资料A称样本为10人",
+            "source B sample": "资料B称样本为12人",
+            "time missing": "时间均未提供"
+          },
+          "constraints": {
+            "conflict": "冲突",
+            "proportions": "不得计算总体比例",
+            "missing": "时间均未提供"
+          },
+          "format": {
+            "conclusion": null,
+            "source": "证据",
+            "uncertainty": "不确定",
+            "checklist": "核对清单",
+            "evidence": "证据"
+          }
+        },
+        "requiredVariables": [
+          "facts"
+        ],
+        "observedVariables": [
+          "facts"
+        ],
+        "requiredVariablesRetained": true,
+        "unexpectedVariables": [],
+        "engineValid": true,
+        "repairOf": null
+      }
+    }
+  ],
+  "qaFailures": [
+    {
+      "caseId": "QA-10",
+      "round": 2,
+      "runId": "c2606c50-8e33-427e-a6ca-afb7d8f47828",
+      "result": null,
+      "dispatches": 1,
+      "denied": false,
+      "review": {
+        "passed": false,
+        "category": "answered",
+        "persistedState": "failed",
+        "error": "PROVIDER_FAILED",
+        "quotes": [],
+        "requiredEvidence": [
+          {
+            "source": 1,
+            "quote": "example.test"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "QA-10",
+      "round": 3,
+      "runId": "821a2adb-b570-4b23-9da0-a2b0ed722b32",
+      "result": null,
+      "dispatches": 1,
+      "denied": false,
+      "review": {
+        "passed": false,
+        "category": "answered",
+        "persistedState": "failed",
+        "error": "PROVIDER_FAILED",
+        "quotes": [],
+        "requiredEvidence": [
+          {
+            "source": 1,
+            "quote": "example.test"
+          }
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "originalResponses": "b29d7573baaa3e48aecbe7e89047d4c52d3d53345bcd8ecd2ec95e4aa578d8ec",
+    "originalMatrix": "d259f4adb053d55ef9b17283741cf0c4d5d288e96c0bd53ad7c789676f867342"
+  }
+}

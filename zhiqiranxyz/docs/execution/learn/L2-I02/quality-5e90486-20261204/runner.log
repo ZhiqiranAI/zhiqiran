@@ -1,0 +1,2 @@
+JSON report written to /support/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-12-04T14-58-57.863Z-62a0d8eb-d456-477b-9d68-819d60168351/vitest.json
+{"result":"PASS_I","task":"L2-I02-02","receipt":".artifacts/verify/L2-I02-02/2026-12-04T14-58-57.863Z-62a0d8eb-d456-477b-9d68-819d60168351/receipt.json","testCount":1}
