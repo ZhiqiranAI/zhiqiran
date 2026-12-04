@@ -29,7 +29,8 @@ export function OnlineCourseReader({
   page: OnlineCoursePage;
 }) {
   const router = useRouter();
-  const recheck = useCallback(() => router.invalidate(), [router]);
+  // Keep the access boundary closed until the route loader has replaced the old view.
+  const recheck = useCallback(() => router.invalidate({ sync: true }), [router]);
   const [hash, setHash] = useState("");
   const [legacyMissing, setLegacyMissing] = useState(false);
   useEffect(() => {

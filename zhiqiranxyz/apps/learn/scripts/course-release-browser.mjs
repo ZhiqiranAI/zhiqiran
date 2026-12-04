@@ -31,7 +31,7 @@ const require = createRequire(
     ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/package.json",
   ),
 );
-const { chromium, expect } = require("playwright/test");
+const { chromium, expect, request } = require("playwright/test");
 let server, browser;
 let logs = "";
 
@@ -208,6 +208,74 @@ try {
   assert.equal(historyReturn.privateTextVisible, false);
   await expect(device.getByRole("heading", { name: "本课节需开通课程" })).toBeVisible();
   assert.ok(!(await device.content()).includes(privateText));
+
+  // Restore the actual cached document with unchanged browser cookies after a server-side logout.
+  await browser.close();
+  browser = await chromium.launch({
+    channel: "chromium",
+    ignoreDefaultArgs: ["--disable-back-forward-cache"],
+    args: [
+      "--disable-background-networking",
+      "--disable-sync",
+      "--no-first-run",
+      "--proxy-server=http://127.0.0.1:9",
+      "--proxy-bypass-list=127.0.0.1;localhost",
+      "--enable-features=BackForwardCache:should_ignore_blocklists/true,CacheControlNoStoreEnterBackForwardCache:level/restore-unless-cookie-change",
+    ],
+  });
+  const restoredContext = await browser.newContext({ baseURL: origin, serviceWorkers: "block" });
+  const restoredTab = await restoredContext.newPage();
+  await restoredTab.addInitScript((marker) => {
+    window.addEventListener("pagehide", () => { window.paidLessonRestore = null; });
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      const markerVisible = () => document.body.innerText.includes(marker);
+      const observation = { persisted: event.persisted, privateTextVisible: markerVisible(), frames: [] };
+      window.paidLessonRestore = observation;
+      const sample = () => {
+        observation.frames.push(markerVisible());
+        if (observation.frames.length < 10) requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    });
+  }, privateText);
+  await restoredTab.goto("/auth/login?returnTo=" + encodeURIComponent(lesson));
+  await signIn(restoredTab, "fixture-other");
+  await expect(restoredTab).toHaveURL(origin + lesson);
+  const paidLesson = await restoredTab.goto(lesson);
+  assert.equal(paidLesson.headers()["cache-control"], "private, no-store");
+  await expect(restoredTab.getByText(privateText, { exact: false })).toBeVisible();
+  await restoredTab.waitForLoadState("networkidle");
+  const session = async () => (await (await restoredContext.request.get("/api/auth/session")).json()).data;
+  const paidSession = await session();
+  assert.equal(paidSession.user.userId, "fixture-other");
+  const sessionCookie = (await restoredContext.cookies()).find(({ name }) => name === "zr_xyz_session");
+  assert.ok(sessionCookie);
+  await restoredTab.goto("/");
+  const separateClient = await request.newContext({ baseURL: origin });
+  try {
+    const logout = await separateClient.post("/api/auth/logout", {
+      headers: { origin, cookie: `${sessionCookie.name}=${sessionCookie.value}` },
+      form: { csrfToken: paidSession.csrfToken },
+      maxRedirects: 0,
+    });
+    assert.equal(logout.status(), 303);
+  } finally {
+    await separateClient.dispose();
+  }
+  assert.equal((await session()).authenticated, false);
+  assert.ok((await restoredContext.cookies()).some(({ name, value }) =>
+    name === sessionCookie.name && value === sessionCookie.value));
+  assert.equal(await restoredTab.goBack({ waitUntil: "commit" }), null);
+  await expect(restoredTab).toHaveURL(origin + lesson);
+  await restoredTab.waitForFunction(() => window.paidLessonRestore?.frames.length === 10);
+  const bfcacheRestore = await restoredTab.evaluate(() => window.paidLessonRestore);
+  assert.equal(bfcacheRestore.persisted, true);
+  assert.equal(bfcacheRestore.privateTextVisible, false);
+  assert.ok(bfcacheRestore.frames.every((visible) => !visible), JSON.stringify(bfcacheRestore));
+  await expect(restoredTab.getByRole("heading", { name: "本课节需开通课程" })).toBeVisible();
+  await expect(restoredTab.getByText(privateText, { exact: false })).toHaveCount(0);
+
   const evidencePath = path.join(
     path.dirname(receiptPath),
     "browser-evidence.json",
@@ -222,6 +290,13 @@ try {
         lesson,
         panel: "account continuation",
         historyReturn,
+        bfcacheRestore: {
+          ...bfcacheRestore,
+          browserVersion: browser.version(),
+          policy: "local Chromium test override with cookie-change eviction retained",
+          serverSessionRevoked: true,
+          sessionCookieUnchanged: true,
+        },
         checked: [
           "same-page reload after public-to-paid",
           "three access states",
@@ -229,6 +304,7 @@ try {
           "second-device reading position and lesson navigation",
           "approved original",
           "history return to paid lesson after switching to an unpaid account",
+          "actual BFCache restore after server logout with no private text in the first ten animation frames",
         ],
       },
       null,
