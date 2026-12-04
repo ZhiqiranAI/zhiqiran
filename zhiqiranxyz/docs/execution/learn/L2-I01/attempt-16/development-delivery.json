@@ -1,0 +1,130 @@
+{
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "prebuild": {
+    "exitCode": 0,
+    "result": "ADMISSION_VALIDATED_NOT_RUN"
+  },
+  "formalRunner": {
+    "exitCode": 0,
+    "result": "PASS_I",
+    "passed": 7,
+    "total": 7
+  },
+  "binding": {
+    "imageDigest": "sha256:a318169dc0a59137b1d3425f47ee4c4e34ffca38949aeaa408032b1dd619754c",
+    "configDigest": "f9af62cf46cd485618a8e1551705009f44be0b81212dd5cd49ffd4e1262575aa",
+    "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970"
+  },
+  "delivery": {
+    "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+    "runKey": "46364849328-1",
+    "manifestSha256": "7b0ed975d06e70f303128b664bf1c29beb2eef9607235dcd7a3c9eee28193cc8",
+    "sqlInputsSha256": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+    "archiveSha256": "98587894f3e037a8a7b6127c22716c0d740dde2b0e4c1ecfb5a6084fc1eb1c9b",
+    "artifactId": "15352180989",
+    "invokeId": "t-sh074ndaih8gr9c"
+  },
+  "privateRegistryRun": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46365765275",
+  "privateImages": [
+    {
+      "unit": "learn",
+      "digest": "sha256:a318169dc0a59137b1d3425f47ee4c4e34ffca38949aeaa408032b1dd619754c",
+      "configDigest": "sha256:13eb802a398ac32cabff4a30346452ae0f04fe09fb88479fad816f0c3587f101",
+      "visibility": "private",
+      "anonymousDenied": true
+    },
+    {
+      "unit": "www",
+      "digest": "sha256:93247152a2709f159f65678031b17c53f8286335e0ba9d43936e1545d3a3a508",
+      "configDigest": "sha256:00c81c6466541be9c61b2203150199524732386c2887242b0cbeec3b7bebe363",
+      "visibility": "private",
+      "anonymousDenied": true
+    },
+    {
+      "unit": "auth",
+      "digest": "sha256:81671d7c0d79d8ec67e45cf6c77c840e39836ede43a89c2d991bf7762e991971",
+      "configDigest": "sha256:b6e92455ddca200915479a13b07d87c2750f2c49a5b9f7f361ba944f5939591d",
+      "visibility": "private",
+      "anonymousDenied": true
+    },
+    {
+      "unit": "converter",
+      "digest": "sha256:7b2a9f8861d96730ef5361a70dee41c90a8b796562b9a32c3b05474c634b63a3",
+      "configDigest": "sha256:ca45c64112c8d3e964cd7428d7a64d8b5692536e941d6a03145dfafff3215305",
+      "visibility": "private",
+      "anonymousDenied": true
+    },
+    {
+      "unit": "tool-web",
+      "digest": "sha256:935f4460f2c56a7907750cd1985791d18d2bc81374bed9aac643412cbcae6f7a",
+      "configDigest": "sha256:a98e452c59544d43ca1f3503346959c5e3b0f71140dc5c31d9d86b80358094f1",
+      "visibility": "private",
+      "anonymousDenied": true
+    },
+    {
+      "unit": "tool-worker",
+      "digest": "sha256:fed969fc0a82357b0cb71d410a30abd8f197eb08337a9e641079c5bb48087595",
+      "configDigest": "sha256:8d5b1f8755f4e145b9594493e35fb5a0d5f170debbea5e65f014e4d2d61f83c0",
+      "visibility": "private",
+      "anonymousDenied": true
+    }
+  ],
+  "migration": {
+    "sql057": {
+      "result": "SQL057_COMMITTED",
+      "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+      "startedAt": "2026-11-30T06:12:03.587Z",
+      "endedAt": "2026-11-30T06:12:23.056Z",
+      "migrationSha256": "9807885c8e563f0a430efc036d574c8553f4f517e44315699d4aa9505e79e554",
+      "target": "zhiqiranxyztest",
+      "before": {
+        "p01_table": false,
+        "claim": false,
+        "deliver": false
+      },
+      "after": {
+        "p01_table": true,
+        "claim": true,
+        "deliver": true
+      },
+      "fence": {
+        "rls": true,
+        "owned": true,
+        "web_denied": true,
+        "cohort_rows": 0
+      },
+      "changed": 7
+    },
+    "beforeSchemaDigest": "fe9715e232080684780247611dd19e88a38f8fda4568cbfe2a8e88dbb9c17737",
+    "afterSchemaDigest": "e694066e4a5b2c3e0ce514ed8916098baf28ea00cf8a01506be9cb2f7c37b003",
+    "permissionsDigest": "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+  },
+  "developmentSmoke": {
+    "result": "PASS_DEVELOPMENT_SMOKE",
+    "executed": 13,
+    "passed": 13
+  },
+  "approvalAfterCleanup": 0,
+  "restrictedHTTPS": {
+    "listen": "127.0.0.1:443",
+    "publicConnection": "TIMEOUT",
+    "ssrNavigationOverPublicEdge": "NOT_RUN"
+  },
+  "referenceSha256": {
+    "raw/i01-prebuild.log": "8fa9bae634154432fb666c85f383c7893e84dcc1c4cda4b640437f528c183444",
+    "raw/i01-original-probes.log": "58ff2e2a7f6483d8ee068901118f9e0e222db8f90fa8b7d133f879895bf0d61e",
+    "raw/registry-build-proof.json": "10b9b7fd1087a43662a59da6da3051d4039746f74e9c1ce5ba21c7210baf61eb",
+    "i01-bound-admission-output.log": "614e2df333c2b7d390c1c70e219b98bc1d55cb8ca27c5ca864ebb3a278e266aa",
+    "i01-tool-stops-output.log": "dada4faef622f365ca332f5de780cfa58325ef8a013e72b7e387c8e6783398de",
+    "i01-learn-stops-output.log": "5ddfa13aa653d16bd6abad282143127f9610df10e16ac060f31a305bdcd89ff4",
+    "raw/p01-publish-r3.log": "b778061e0a85eeef342b5fdbca7912913b5c4b17416a25be9eced3fc0a3ac8b3",
+    "raw/p01-verify-r3.log": "548a1fa9224d35c6cf937dabfd5f4608171646cc8b9835643f5affd4a3683098",
+    "raw/p01-final-db.json": "783aacad309a04fca52123f9f72c34795c33f44c91fc7e0cb1d5d54e9a49b57a"
+  }
+}

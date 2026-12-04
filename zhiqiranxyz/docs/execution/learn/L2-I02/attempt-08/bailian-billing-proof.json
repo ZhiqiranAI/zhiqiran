@@ -1,0 +1,55 @@
+{
+  "provider": "alibaba-bailian",
+  "model": "qwen4-max",
+  "billingDate": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "productCode": "sfm",
+  "matchedRows": 3,
+  "rows": [
+    {
+      "Region": "华北2（北京）",
+      "Currency": "CNY",
+      "Usage": "0",
+      "UsageUnit": "千tokens",
+      "BillingItem": "大模型文本消耗量",
+      "PretaxGrossAmount": 0.0,
+      "PretaxAmount": 0.0,
+      "CommodityCode": "sfm_inference_public_cn"
+    },
+    {
+      "Region": "华北2（北京）",
+      "Currency": "CNY",
+      "Usage": "0",
+      "UsageUnit": "千tokens",
+      "BillingItem": "大模型文本消耗量",
+      "PretaxGrossAmount": 0.0,
+      "PretaxAmount": 0.0,
+      "CommodityCode": "sfm_inference_public_cn"
+    },
+    {
+      "Region": "华北2（北京）",
+      "Currency": "CNY",
+      "Usage": "0",
+      "UsageUnit": "千tokens",
+      "BillingItem": "大模型文本消耗量",
+      "PretaxGrossAmount": 0.0,
+      "PretaxAmount": 0.0,
+      "CommodityCode": "sfm_inference_public_cn"
+    }
+  ],
+  "pretaxPayableCny": 0.0,
+  "freeQuota": {
+    "model": "qwen4-max",
+    "type": "Text",
+    "remaining": 528878,
+    "total": 1000000,
+    "usagePercent": 47.1,
+    "remainingPercent": 52.9,
+    "expires": "2027-02-14",
+    "autoStop": true
+  },
+  "rawSha256": "4350b2f6506eae58fa35397cf644a423cc130cb4a7cfa5feb280d2850d458837",
+  "scope": "Daily model inference bill. Token denominators are verified per assessment request from provider and Tool ledger, not inferred from paid bill usage.",
+  "priceReference": "https://help.aliyun.com/zh/model-studio/qwen4-max",
+  "billReference": "https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management"
+}

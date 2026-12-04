@@ -1,0 +1,663 @@
+{
+  "task": "L2-P01",
+  "result": "BLOCKED",
+  "formalResult": "NOT_RUN",
+  "predecessorDone": null,
+  "production": "NO-GO",
+  "completedAssertions": 0,
+  "assertionDenominator": 2,
+  "candidateSha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "imageDigest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+  "configDigest": "78b6c1a3347c68bef4144615bf6660db9671d357f1e99af4dc002a83b93919e3",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "authorizationWindow": [
+    "2026-11-30T03:38:12Z",
+    "2026-12-01T03:38:12Z"
+  ],
+  "scope": {
+    "markdown": true,
+    "pdf": true,
+    "video": "DEFERRED",
+    "docx": "DEFERRED",
+    "payments": "NO_CHANGE",
+    "adp": "NO_CHANGE"
+  },
+  "owner": "Codex",
+  "admission": {
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "exitCode": 0,
+    "checkout": "clean candidate",
+    "command": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --admission \"$P01_ADMISSION\" --validate-only",
+    "priorAdmission": {
+      "path": "zhiqiranxyz/docs/execution/learn/L2-P01/attempt-05/status.json",
+      "sha256": "aa622a0bcca5bcdc0278525497ff357ef5e03ffa3fcd8224efccbd6215c32707"
+    },
+    "sameShaGi": "830d36e1c671023918811ec8d1e637848765fff663293f3fa69d30952036f0af",
+    "boundInput": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/admission/preflight.json",
+      "sha256": "add2d72230d9ca93c0ac951ac5d70e0afaf85f61f70873eca15da8039d514d0c"
+    },
+    "authorization": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/admission/p01-authorization.json",
+      "sha256": "d5b4047e310b201c7f99a2f53b21c54bf5737f3b01c536ca2ef2bea1bd4c89cc"
+    }
+  },
+  "target": {
+    "mainHead": "147c6756ce52d46f196f0fa7d725b0968405debc",
+    "hostedBuild": {
+      "url": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46274430162",
+      "overall": "failure",
+      "jobs": [
+        {
+          "name": "images",
+          "conclusion": "success"
+        },
+        {
+          "name": "fixture",
+          "conclusion": "success"
+        },
+        {
+          "name": "deploy-development",
+          "conclusion": "failure"
+        }
+      ]
+    },
+    "ecsCurrentRevision": "BLOCKED",
+    "ecsCli": {
+      "error": "invalid_grant",
+      "exitCode": 2,
+      "recheckError": "invalid_grant"
+    },
+    "devHttps": {
+      "result": "FAIL",
+      "attempted": 4,
+      "timeouts": 4
+    },
+    "database": {
+      "tls": true,
+      "accounts": 20,
+      "entitlements": 40,
+      "thirdLessonMembers": 0
+    }
+  },
+  "load": {
+    "result": "NOT_RUN",
+    "sessions": {
+      "actual": 0,
+      "required": 20
+    },
+    "warmupMinutes": {
+      "actual": 0,
+      "required": 5
+    },
+    "samplingMinutes": {
+      "actual": 0,
+      "required": 30
+    },
+    "reads": {
+      "actual": 0,
+      "required": 1200
+    },
+    "saves": {
+      "actual": 0,
+      "required": 600
+    },
+    "cold": {
+      "actual": 0,
+      "min": 100,
+      "p95Ms": null
+    },
+    "page": {
+      "actual": 0,
+      "min": 200,
+      "p95Ms": null
+    },
+    "sync": {
+      "actual": 0,
+      "min": 100,
+      "p95Ms": null
+    },
+    "course": {
+      "checked_at": "2026-11-30T03:52:54.767Z",
+      "dev_reader_ends": "2026-11-30T01:48:09.000Z",
+      "video_ends": "2026-11-29T11:39:54.977Z",
+      "private_trial_ends": "2026-11-30T01:48:09.000Z",
+      "site_state": "trial",
+      "release_scope": "L2-private-online-trial",
+      "dev_reader_open": false,
+      "current_private_release": 0,
+      "roster_active_enrollments": 0,
+      "roster_formal_audience": 0,
+      "formal_publications": 0,
+      "scheduled_retests": 0
+    },
+    "draft": {
+      "result": "PASS",
+      "scope": "LOCAL_DRAFT",
+      "targetImport": "NOT_RUN",
+      "reproducible": true,
+      "metadata": {
+        "subject": "p01-markdown-trial",
+        "contentStatus": "synthetic",
+        "lessonCount": 2,
+        "publicLessons": [],
+        "media": [],
+        "taskCount": 1
+      },
+      "evidence": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/markdown-fixture-draft.json",
+        "sha256": "b696d72a993219186744d127c2716bf2b3ecd3c34a08d3581db86cb6fb5b961c"
+      },
+      "bytes": 6157,
+      "command": "node --import tsx scripts/markdown-course.ts \"$P01_PRIVATE_MARKDOWN\" --tasks content/fixtures/study-media/prerequisites.json"
+    },
+    "normalRetest": "NOT_RUN",
+    "recoveredRetest": "NOT_RUN",
+    "tools": {
+      "actualParents": 0,
+      "requiredParents": 15,
+      "actualDispatch": 0,
+      "normalDispatchLimit": 18,
+      "retries": 0,
+      "retryLimit": 0,
+      "ledgerRows": 0,
+      "p01CostCny": 0,
+      "ledgerCheckedAt": "2026-11-30T04:38:00.551Z"
+    }
+  },
+  "restore": {
+    "result": "BLOCKED",
+    "databaseTarget": "zrp01_restore_68c1c79",
+    "objectTarget": "zhiqiranxyz-p01-restore-68c1c79-20261129",
+    "isolatedTargetInitial": {
+      "db": "zrp01_restore_68c1c79",
+      "role": "zrp01_restore_owner_68c1c79",
+      "tls": true,
+      "objects": 0,
+      "functions": 0
+    },
+    "sourceCounts": {
+      "stored_ready": 7,
+      "stored_ready_bytes": "76647",
+      "video_ready": 4,
+      "deletion_rows": 0,
+      "continuation_rows": 1,
+      "retest_rows": 4,
+      "approved_downloads": 20,
+      "security_journal_rows": 615
+    },
+    "dumpAttempts": [
+      {
+        "status": "FAIL",
+        "exitCode": 1,
+        "start": "2026-11-30T03:44:56.543Z",
+        "end": "2026-11-30T03:50:57.390Z",
+        "reason": "LOCAL_360S_TIMEOUT"
+      },
+      {
+        "status": "PASS",
+        "exitCode": 0,
+        "start": "2026-11-30T03:51:23.755Z",
+        "end": "2026-11-30T04:02:51.728Z"
+      }
+    ],
+    "databaseSnapshot": {
+      "id": "p01-147c675-r2-070382565586e053",
+      "sha256": "070382565586e053bd727e38c09d49b4a83a2f28f58cdc3e54cfd04c9d3f7225",
+      "bytes": 2802752,
+      "point": "2026-11-30T03:51:12.840Z",
+      "lastRecoveredWriteAt": "2026-11-29T15:19:44.304Z"
+    },
+    "archiveRender": [
+      {
+        "status": "FAIL",
+        "exitCode": 1,
+        "startedAt": "2026-11-30T04:03:01.973Z",
+        "endedAt": "2026-11-30T04:03:01.984Z"
+      },
+      {
+        "status": "PASS",
+        "exitCode": 0,
+        "startedAt": "2026-11-30T04:03:30.812Z",
+        "endedAt": "2026-11-30T04:03:30.844Z"
+      }
+    ],
+    "sequentialReplay": {
+      "status": "CANCELED",
+      "exit": null,
+      "signal": "SIGTERM",
+      "startedAt": "2026-11-30T04:03:30.845Z",
+      "endedAt": "2026-11-30T04:17:47.849Z"
+    },
+    "recoveryReplay": {
+      "status": "PASS",
+      "exit": 0,
+      "method": "batched-single-transaction",
+      "originalCommandExit": 1,
+      "initialObserverError": "42P01",
+      "commitBound": [
+        "2026-11-30T04:35:40.896Z",
+        "2026-11-30T04:35:42.931Z"
+      ],
+      "startedAtSemantics": "first logged render event",
+      "startedAt": "2026-11-30T04:17:48.960Z",
+      "endedAt": "2026-11-30T04:36:43.775Z",
+      "combinations": {
+        "permissions": false,
+        "deletions": true,
+        "progress": true,
+        "content": true,
+        "retests": false
+      },
+      "isolation": {
+        "db": "zrp01_restore_68c1c79",
+        "role": "zrp01_restore_owner_68c1c79",
+        "tls": true,
+        "no_source_connect": true,
+        "live_roles_denied": true,
+        "quarantined": true,
+        "public_tables": 190,
+        "live_roles_schema_usage": 0
+      },
+      "permissionsAfterLock": {
+        "active_learn_accounts": 0,
+        "active_enrollments": 0,
+        "active_subject_grants": 0,
+        "active_download_approvals": 0
+      }
+    },
+    "retestDiff": {
+      "at": "2026-11-30T04:37:29.371Z",
+      "source": {
+        "plans": [
+          {
+            "schedule_state": "replan_pending",
+            "revision": "3",
+            "plans": 4
+          }
+        ],
+        "todos": [
+          {
+            "total": 0,
+            "delivered": 0
+          }
+        ],
+        "triggers": [
+          {
+            "tgname": "learn_account_recreation_guard"
+          },
+          {
+            "tgname": "learn_account_stopped"
+          },
+          {
+            "tgname": "learn_checkpoint_retire"
+          },
+          {
+            "tgname": "learn_checkpoint_retire"
+          },
+          {
+            "tgname": "learn_continuation_erase"
+          },
+          {
+            "tgname": "learn_continuation_recovery_erase"
+          },
+          {
+            "tgname": "learn_evidence_account_fence"
+          },
+          {
+            "tgname": "learn_first_batch_retire_reviews"
+          },
+          {
+            "tgname": "learn_mock_account_block"
+          },
+          {
+            "tgname": "learn_mock_enrollment_block"
+          },
+          {
+            "tgname": "learn_package_retire"
+          },
+          {
+            "tgname": "learn_package_retire"
+          },
+          {
+            "tgname": "learn_payment_enrollment_base"
+          },
+          {
+            "tgname": "learn_prerequisite_erase"
+          },
+          {
+            "tgname": "learn_prerequisite_retire_issuer"
+          },
+          {
+            "tgname": "learn_publish_policy_epoch"
+          },
+          {
+            "tgname": "learn_publish_policy_epoch"
+          },
+          {
+            "tgname": "learn_qa_enrollment_fence"
+          },
+          {
+            "tgname": "learn_retest_enrollment_fence"
+          },
+          {
+            "tgname": "learn_retire_file_reviewer_account"
+          },
+          {
+            "tgname": "learn_review_stop"
+          },
+          {
+            "tgname": "learn_security_journal"
+          },
+          {
+            "tgname": "learn_security_journal"
+          },
+          {
+            "tgname": "learn_self_stop_jobs"
+          }
+        ]
+      },
+      "target": {
+        "plans": [
+          {
+            "schedule_state": "replan_pending",
+            "revision": "7",
+            "plans": 4
+          }
+        ],
+        "todos": [
+          {
+            "total": 0,
+            "delivered": 0
+          }
+        ],
+        "triggers": [
+          {
+            "tgname": "learn_account_recreation_guard"
+          },
+          {
+            "tgname": "learn_account_stopped"
+          },
+          {
+            "tgname": "learn_checkpoint_retire"
+          },
+          {
+            "tgname": "learn_checkpoint_retire"
+          },
+          {
+            "tgname": "learn_continuation_erase"
+          },
+          {
+            "tgname": "learn_continuation_recovery_erase"
+          },
+          {
+            "tgname": "learn_evidence_account_fence"
+          },
+          {
+            "tgname": "learn_first_batch_retire_reviews"
+          },
+          {
+            "tgname": "learn_mock_account_block"
+          },
+          {
+            "tgname": "learn_mock_enrollment_block"
+          },
+          {
+            "tgname": "learn_package_retire"
+          },
+          {
+            "tgname": "learn_package_retire"
+          },
+          {
+            "tgname": "learn_payment_enrollment_base"
+          },
+          {
+            "tgname": "learn_prerequisite_erase"
+          },
+          {
+            "tgname": "learn_prerequisite_retire_issuer"
+          },
+          {
+            "tgname": "learn_publish_policy_epoch"
+          },
+          {
+            "tgname": "learn_publish_policy_epoch"
+          },
+          {
+            "tgname": "learn_qa_enrollment_fence"
+          },
+          {
+            "tgname": "learn_retest_enrollment_fence"
+          },
+          {
+            "tgname": "learn_retire_file_reviewer_account"
+          },
+          {
+            "tgname": "learn_review_stop"
+          },
+          {
+            "tgname": "learn_security_journal"
+          },
+          {
+            "tgname": "learn_security_journal"
+          },
+          {
+            "tgname": "learn_self_stop_jobs"
+          }
+        ]
+      }
+    },
+    "retestFields": {
+      "snapshotSourceMatch": true,
+      "plansCompared": 4,
+      "changesByRow": [
+        [
+          "revision"
+        ],
+        [
+          "revision"
+        ],
+        [
+          "revision"
+        ],
+        [
+          "revision"
+        ]
+      ],
+      "sourceTodoCount": 0,
+      "targetTodoCount": 0
+    },
+    "objectRestore": "NOT_RUN",
+    "applicationReady": "NOT_RUN",
+    "rpoMs": null,
+    "rtoMs": null
+  },
+  "nextBlockedBy": [
+    "ECS_OAUTH_REAUTHENTICATION",
+    "P01_CLOSED_COURSE_ENTITLEMENT_PATH",
+    "ISOLATED_OBJECT_AND_SERVICE_RECOVERY"
+  ],
+  "rawEvidence": [
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/admission.log",
+      "sha256": "bef613ebd1a227b69006d59df60acb055529bad50027cd17f45159dd4db1389f"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/admission.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/readonly-resources.json",
+      "sha256": "7a8278277d1a5673abfd7626be18e9e46b25542216228be5ff77cb4c1adb72fd"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/github-main-head.txt",
+      "sha256": "a332dfd8aca6baec4af7e9e3719f09b023d1c14f73d612518ee6b9dfdd926349"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/github-main-jobs.json",
+      "sha256": "e50f2a73355fd64ad36e10ebb812ab9428a6593e35748ae2d434393921396139"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/ecs-status.err",
+      "sha256": "7c67310b0d7e57bb643ca5dc59cb01fd703ff2fc38fa1f85fd635d331352f629"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/ecs-status.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/ecs-status-recheck.err",
+      "sha256": "d9eb24b6ec92151f88cc7c5ed091a06370a2e282d48951c0ec98a715e7bc9dc6"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/ecs-status-recheck.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/ecs-status-final.err",
+      "sha256": "717a38421c1bad40f695ee7447c12f6e32e42b29f066fd1c4ea9bf24bf429c91"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/ecs-status-final.exit",
+      "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/local-edge-diagnostics.log",
+      "sha256": "4ba825455c9d53564dca9dca38a20b394076bfd1c19a80e770ab9ee5ac50a383"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/edge-ssh-connect.log",
+      "sha256": "e2fab2201d41a3740d5ea8287c4016b8a5a5895b37df6b207cd8792febb22151"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/course-eligibility.json",
+      "sha256": "ae8de957e88f5c33f679e0acf3cfb6ab6884589353eac5ebe82dc1daea1edcce"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/budget-baseline.json",
+      "sha256": "f6e2def6fb245f1d7c5ba8735d6a2437e62eb4e1b9b226ef9fe0e4ea48fc7ef1"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/budget-final.err",
+      "sha256": "ebb8cc62737bd013ad106be1f9585addf83e113f54991728304adc8e099c1edc"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/budget-final-r2.json",
+      "sha256": "5c484547f1997316958bfc63b8bc8ff41f9cc39cfca03de60a81e594654ce522"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/recovery-source-scope.json",
+      "sha256": "9562a6e38b3ad233bd9e3b6a57bcf914f84a1e2f0d51e6ba7e310041109b7a81"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/r1-pg-dump.json",
+      "sha256": "77ab765d671ad85d1d43f123690c4c3d97086782f2539cf5162568f084e3d523"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/r1-pg-dump.err",
+      "sha256": "42ff32bd1e2ddfb936874bc6712142fa56f938437ddbec24d03e78b1e68e5346"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/r2-pg-dump.json",
+      "sha256": "3dda2366bc01a138af57bfcff5b020310ef79875a680428725d83c3a723abe3b"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/r2-snapshot.json",
+      "sha256": "aecf0bc9b9c0c8f83a3e6339c1fe8fcf431e9e5236800c4cc073c44e36064c3d"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay1-isolation.json",
+      "sha256": "67de04ab6b56e2848a1c6989c31890e05c51da468bca12918ac25466f9f67df1"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay1-toc.json",
+      "sha256": "b5f35a2007a206fd6f9d5a5f2c20accae27163ed77061aa616cd1091894c5d43"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay1-render.json",
+      "sha256": "8855473cfb96cce1c69aac68491feb72b0637c8b43db9731eb0a2f9ac14389bb"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay1.log",
+      "sha256": "7146cb4cff703db502587510a07fbe7c39bdb2cacc81bda495f6e41dc5bc4b34"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay2-isolation.json",
+      "sha256": "67de04ab6b56e2848a1c6989c31890e05c51da468bca12918ac25466f9f67df1"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay2-toc.json",
+      "sha256": "e7e810ff8815a7b559913dbbcacc33fb9d599428f1c2f8a26b725ab726c9ddfb"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay2-render.json",
+      "sha256": "4e04dcd6ef308bc0449fef1be5cabbd914c12c06c7c2013fc9d7df45ef710283"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay2-psql.json",
+      "sha256": "a79bdd2bc636bc8a42847c3764707ced82dfdd7f1b46a374e776e6a5957598fc"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay2.log",
+      "sha256": "fa6a8eabf3e2957cc7186ed51713abe89357f4b5293a572b8e184dcae408a685"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay2-stop-reason.txt",
+      "sha256": "ccd505a8ccc171ef104a6ce8f4121a7ffc1c7597894aeb5c05bb2746923e43f4"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3-events.ndjson",
+      "sha256": "0496244609733562e6cb2fc84ca5f9569faeae7a2983ec62969a88df10950041"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3-verification.json",
+      "sha256": "34ecfba48dfa2c567d842e9f4b50397a311c1acc6edf29c8a541b818c9e86c5a"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3.log",
+      "sha256": "636c315aaad2bfd42016a772d8a2e36b61c2079be310fb6242d82be790c6eee0"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3-readback.log",
+      "sha256": "69536cd06fc12f6de779b1a8d3d1222470a1336cb3d74a3555ee478a7b5d921c"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay-retest-diff.json",
+      "sha256": "688a294803c207dd3d9e38b84ec55c42c69df97d50b24266ee84eadc20bf436d"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay-retest-fields.json",
+      "sha256": "ce74577515180e33dc5993fac8c570de0a2718514d57c66385f489caa1c3c4cf"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3-server-progress.json",
+      "sha256": "1f4343e6d9a6c06cee577398f470eaaffb8ffc156f7f6ba43db924f9815fa323"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/replay3-server-progress-2.json",
+      "sha256": "21ce80cc4daced01cc36158ee6ba1f2cbc992a82301c7f7fcfdfa11eba10009b"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/replay1-render.err",
+      "sha256": "cd4f53a802d5fee93d38b8327fd2419f87b96802e35cf33235d2c762c4daef1a"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/replay2-psql.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/replay2-psql.out",
+      "sha256": "5b239bf314a5265ccdad2b44d97fa1219aa524118a0ba28652ecba4600e5197e"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/raw/markdown-fixture-metadata.json",
+      "sha256": "55bf0814c94ec3abaaf2cc0b19a3758fefd811d001cc12025861cee2d18d5751"
+    }
+  ]
+}

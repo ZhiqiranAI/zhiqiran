@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "verificationId": "77de28e4-42ff-45b8-a2c0-115ac1749722",
+  "task": "L2-I01",
+  "stage": "I",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "dirty": false,
+  "result": "FAIL",
+  "assertions": [
+    "L2I0101-APPROVED-TARGET",
+    "L2I0102-EXACT-FLEET",
+    "L2I0102-LEARN-PG",
+    "L2I0102-TOOL-PG",
+    "L2I0103-HTTPS",
+    "L2I0103-ORIGINAL",
+    "L2I0103-SSO-LOGOUT"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I01",
+        "/support/admission/l2-i01-admission.json",
+        "/support/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I01/2026-11-29T10-42-33.837Z-9c375ffc-37c2-4dfd-ab97-f3bf5f1ff4da/vitest.json"
+      ],
+      "exit": 1,
+      "signal": null
+    }
+  ],
+  "testCount": 0,
+  "suiteDigest": "058f1ea63cdffb039f4b39ed1dd5bdb6621f5ae2ffb003681ddd8fc4ff2ec58c",
+  "releaseScope": "L2-I01-development-i02-course-trial",
+  "sourceDigest": "0da4587cb528458c16b61d0be1df005c8c1a7ee5f3ee12ddcd2f19149c17a5ce",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "failure": "COMMAND_FAILED:test"
+}

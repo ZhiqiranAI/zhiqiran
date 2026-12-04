@@ -1,0 +1,241 @@
+{
+  "reviewedAt": "2026-11-29T13:02:23.301Z",
+  "sourceCheckout": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/frozen/zhiqiranxyz",
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "rawReferencesVerified": 160,
+  "rawSourceChecks": {
+    "hostedActions": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i-stage-gate-20261129/gh-f08-run.json",
+      "sha256": "95f0ba0fb40eda28ac9721accbdded36bcedc96bfa12ab138eed2dcc32f82045"
+    },
+    "originalFReview": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-f08/_temp/zhiqiranxyz-f-review.json",
+      "sha256": "49c4a5d7b698698acfb1f7ee65c736eb59da3318cb6cb1764d0b8f8036bcbacb"
+    },
+    "normalizedFAssertions": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i-stage-gate-20261129/f-normalized-review.json",
+      "sha256": "158a2546067dd813192315a5a79d80f611f3d7b3ab9991134d31a16f746bfc61"
+    },
+    "originalI01Invocation": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/i01-sample-formal-readback.json",
+      "sha256": "da2c35a9e464027c8d24eccb4ad69db7d94e889cd84d33e6a8588ef981116512"
+    },
+    "iPoliciesAndPredicates": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i-stage-gate-20261129/i-policy-review.ndjson",
+      "sha256": "671aa186a94908700d3cb502cc1aed94120cb94468f27e9d918f54a3fcb0252b"
+    },
+    "fullReferenceIndexAndRawAudit": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i-stage-gate-20261129/raw-audit.json",
+      "sha256": "718e04623191ce9da5c904d59288f90de97369eda73f5983cf91576757992e61"
+    },
+    "targetFinalSnapshot": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-repair-final-binding-output.log",
+      "sha256": "d75f85c258da0e64dd1fbda4cc5e4c409cb542dd1af262eb05be961f129c35ac"
+    },
+    "targetFinalFences": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0203-repair-final-probes-output.log",
+      "sha256": "c2a44861b2bf22163500ddc052b78c7ecdfd0ed30dd8aa875d38477af0c1061b"
+    }
+  },
+  "predecessorChecks": {
+    "L2-G-F": {
+      "file": "../../L2-I01/attempt-14/same-sha-g-f.json",
+      "sha256": "770f7c73dd21b856babb4328f26b27f8479a3877f0ee53873c6619fc158bd44c",
+      "actual": {
+        "passed": 962,
+        "total": 962,
+        "commandPassed": 24,
+        "commandTotal": 24,
+        "hostedRunId": 46245638582
+      }
+    },
+    "L2-I01": {
+      "file": "../../L2-I01/attempt-14/predecessor.json",
+      "sha256": "143057bdb6db3e019b36a1c8249085a5724f6982424601b1cab9ffb90f5b34ad",
+      "actual": {
+        "passed": 7,
+        "total": 7,
+        "smokePassed": 13,
+        "smokeTotal": 13
+      }
+    },
+    "L2-I02-01": {
+      "file": "../../L2-I02/attempt-07/receipt.json",
+      "sha256": "9696d29632e6e4f24b39c05818c1fe73721a5a20f2044d73511e7a0b38197ae2",
+      "actual": {
+        "passed": 1,
+        "total": 1,
+        "validatedTargetInvocations": 8
+      }
+    },
+    "L2-I02-02": {
+      "file": "../../L2-I02/attempt-08/receipt.json",
+      "sha256": "268ad775865d3566b1f03e653e33e4fa09c2f502b4534538b367de96d93260a3",
+      "actual": {
+        "passed": 1,
+        "total": 1,
+        "workshop": {
+          "usable": 60,
+          "total": 60,
+          "variables": 60,
+          "constraints": 60,
+          "facts": 60
+        },
+        "comparisons": {
+          "realPairs": 4,
+          "realRequests": 8
+        },
+        "qa": {
+          "answered": {
+            "passed": 28,
+            "total": 30
+          },
+          "insufficient": {
+            "passed": 12,
+            "total": 12
+          },
+          "conflict": {
+            "passed": 9,
+            "total": 9
+          },
+          "denied": {
+            "passed": 9,
+            "total": 9
+          }
+        },
+        "failures": [
+          {
+            "caseId": "QA-08",
+            "round": 3,
+            "error": "PROVIDER_FAILED",
+            "runId": "6c66dea5-3d02-4991-8332-bec2c2c08e14"
+          },
+          {
+            "caseId": "QA-10",
+            "round": 1,
+            "error": "PROVIDER_FAILED",
+            "runId": "c90fa30f-a626-4575-8b51-6cf6636df8d8"
+          }
+        ]
+      }
+    },
+    "L2-I02-03": {
+      "file": "../../L2-I02/attempt-10/receipt.json",
+      "sha256": "9de1d02606fa23315709e2f4e0ef3bc85e7cb38a0df3fea4a70a6fdd5ecae412",
+      "actual": {
+        "passed": 1,
+        "total": 1,
+        "readableHistory": 66,
+        "historyTotal": 66,
+        "repairedRows": 1
+      }
+    }
+  },
+  "authorizedWindows": {
+    "L2-I01": {
+      "approvedBy": "workspace-user",
+      "window": {
+        "startsAt": "2026-11-29T16:54:55+08:00",
+        "endsAt": "2026-11-30T09:48:09+08:00"
+      },
+      "period": {
+        "startedAt": "2026-11-29T11:36:09Z",
+        "endedAt": "2026-11-29T11:36:42Z"
+      }
+    },
+    "L2-I02-01": {
+      "approvedBy": "workspace-user",
+      "window": {
+        "startsAt": "2026-11-29T16:54:55+08:00",
+        "endsAt": "2026-11-30T09:48:09+08:00"
+      },
+      "period": {
+        "startedAt": "2026-11-29T11:38:13.120Z",
+        "endedAt": "2026-11-29T11:48:25.972Z"
+      }
+    },
+    "L2-I02-02": {
+      "approvedBy": "workspace-user",
+      "window": {
+        "startsAt": "2026-11-29T10:56:26.489Z",
+        "endsAt": "2026-11-30T10:56:26.489Z"
+      },
+      "period": {
+        "startedAt": "2026-11-29T11:00:56.421Z",
+        "endedAt": "2026-11-29T11:54:59.828Z"
+      }
+    },
+    "L2-I02-03": {
+      "approvedBy": "workspace-user",
+      "window": {
+        "startsAt": "2026-11-29T12:09:19.518Z",
+        "endsAt": "2026-11-30T12:36:20.000Z"
+      },
+      "period": {
+        "startedAt": "2026-11-29T12:09:29.049Z",
+        "endedAt": "2026-11-29T12:47:48.789Z"
+      }
+    }
+  },
+  "recordedTargetObservedAt": "2026-11-29T12:47:48.789Z",
+  "production": false,
+  "confirmedScope": {
+    "releaseTask": "I01 and task 6 I02 course, quality, recovery",
+    "configurationRebind": {
+      "baselineConfigDigest": "1c87a2c19a2195af29ab08bbf08f7b934f56f32f7f328b7be62a6ace6d1911e0",
+      "activeConfigDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+      "reusedScope": "Prompt and comparisons plus QA-01 to QA-18 ran before only the Learn course resolver source was allowed. Those samples used no course reference. QA-19 and QA-20 ran after I01 and I02-01 were renewed."
+    },
+    "sql056": "3a8d403d8489c1ae5743558975c7a6099d2477e1baf4e16ea32942e7e3243fff",
+    "latestProtectionFence": {
+      "payment": 404,
+      "simulated": 404,
+      "adp": 404
+    }
+  },
+  "residual": [
+    {
+      "item": "QA-08/3、QA-10/1",
+      "status": "FAIL",
+      "handling": "保留失败和计量。Worker 拒绝该结构，服务未持久化原文。可回答为 28/30。",
+      "owner": "Tool"
+    },
+    {
+      "item": "写作 A/B 的两组内容偏差",
+      "status": "OBSERVED",
+      "handling": "达到 4 对真实 A/B 的门槛并保留输出。第二位独立评阅 NOT_RUN。",
+      "owner": "Tool"
+    },
+    {
+      "item": "复测提醒邮件或推送",
+      "status": "NOT_RUN",
+      "handling": "真实到期状态及复测提交已观察。外部投递在相应用途和授权下另验。",
+      "owner": "Learn"
+    },
+    {
+      "item": "无课实践、旧线下提交与历史成果的扩展目标用例",
+      "status": "NOT_RUN",
+      "handling": "真实课程结果覆盖课内个人提交和本人导出。同 SHA F 与目标数据库证据覆盖各自退役围栏。扩展目标用例随 P02。",
+      "owner": "Learn／目标验收"
+    },
+    {
+      "item": "正式内容和受众、真实支付渠道、生产发布",
+      "status": "NOT_RUN",
+      "handling": "测试使用合成内容与专用角色。ADP、收款和模拟支付关闭。",
+      "owner": "发布／内容负责人"
+    },
+    {
+      "item": "P01 与 P02",
+      "status": "NOT_RUN",
+      "handling": "待获准窗口、负载与恢复范围及预算，独立留存实际证据。",
+      "owner": "目标、DBA 与模型预算负责人"
+    }
+  ],
+  "actualCommands": [
+    "gh run view 46245638582 --repo ZhiqiranAI/zhiqiran --json databaseId,headSha,headBranch,event,conclusion,status,jobs,url",
+    "node scripts/review-first-batch.mjs \"$HOSTED_F08_ARTIFACT_DIR\" (local comparison failed on hosted absolute paths; original hosted review and repo-relative row comparison verified)",
+    "node verify-predecessors.mjs (replay exact I admissions and frozen predicates)",
+    "python3 audit.py (verify archived scope, window and evidence digests)"
+  ]
+}

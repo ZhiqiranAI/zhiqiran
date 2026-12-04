@@ -1,0 +1,64 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "correction": "Rebind stale expected request IDs to two Worker requests from this candidate’s target smoke receipt",
+  "attempts": [
+    {
+      "result": "FAIL",
+      "exitCode": 1,
+      "invocationId": "t-sh074keqeu51yww",
+      "checks": [
+        {
+          "name": "designated Tool accounts and SSO",
+          "result": "PASS",
+          "httpStatus": 200,
+          "error": null
+        },
+        {
+          "name": "Tool Prompt Worker exact replay",
+          "result": "FAIL",
+          "httpStatus": 202,
+          "error": "ASSERTION_FAILED"
+        }
+      ],
+      "rawRef": {
+        "file": ".artifacts/i02-01-candidate-20261129/i01-tool-replay-attempt-1-readback.json",
+        "sha256": "455468d1f4c6b5d5b4f9f49f97e9c76e814a2bc0a4dda6ceaae2b19140d721fd"
+      }
+    },
+    {
+      "result": "PASS",
+      "exitCode": 0,
+      "invocationId": "t-sh074keub9ekgsg",
+      "checks": [
+        {
+          "name": "designated Tool accounts and SSO",
+          "result": "PASS",
+          "httpStatus": 200,
+          "error": null
+        },
+        {
+          "name": "Tool Prompt Worker exact replay",
+          "result": "PASS",
+          "httpStatus": 200,
+          "error": null
+        },
+        {
+          "name": "Tool Document QA Worker exact replay",
+          "result": "PASS",
+          "httpStatus": 200,
+          "error": null
+        },
+        {
+          "name": "Tool other-account run access denied",
+          "result": "PASS",
+          "httpStatus": 404,
+          "error": null
+        }
+      ],
+      "rawRef": {
+        "file": ".artifacts/i02-01-candidate-20261129/i01-tool-replay-readback.json",
+        "sha256": "68315af1184af38e6004fb4302658c121cdfcae07d1ce6a431f67ccba2b1ff4f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "imageDigest": "sha256:a318169dc0a59137b1d3425f47ee4c4e34ffca38949aeaa408032b1dd619754c",
+  "configDigest": "f9af62cf46cd485618a8e1551705009f44be0b81212dd5cd49ffd4e1262575aa",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "startsAt": "2026-11-30T06:07:55Z",
+  "endsAt": "2026-12-01T06:07:55Z",
+  "id": "L2-P01",
+  "status": "BLOCKED",
+  "production": "NO-GO",
+  "scope": {
+    "markdown": true,
+    "pdf": true,
+    "video": "DEFERRED",
+    "docx": "DEFERRED"
+  },
+  "candidate": {
+    "f08": {
+      "passed": 936,
+      "total": 936
+    },
+    "developmentSmoke": {
+      "passed": 13,
+      "total": 13
+    },
+    "i01": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "prerequisites": {
+    "learners": 20,
+    "lessons": 2,
+    "lessonLoads": 40,
+    "continuationReadbacks": 1,
+    "publicReleases": 0,
+    "accountAccessUntil": "2026-11-30T13:09:46.000Z",
+    "abPreparatoryPhysical": 3,
+    "abPreparatoryLedgerCostMicros": 14310,
+    "preparatoryRetries": 0,
+    "gI": "BLOCKED",
+    "validateOnly": "NOT_RUN",
+    "validateOnlyExit": null
+  },
+  "formal": {
+    "runner": "NOT_RUN",
+    "passed": 0,
+    "total": 2,
+    "sessions": 0,
+    "parents": 0,
+    "physical": 0,
+    "budget": 18,
+    "retries": 0,
+    "ledgerCostMicros": 0,
+    "cold": 0,
+    "page": 0,
+    "sync": 0,
+    "p95": null,
+    "retests": "NOT_RUN",
+    "isolatedDatabase": "NOT_RUN",
+    "ossRestore": "NOT_RUN",
+    "recoveredApplication": "NOT_RUN",
+    "rpoMs": null,
+    "rtoMs": null
+  },
+  "evidence": [
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/raw/sql057-execution.json",
+      "sha256": "e89286b1980a6a4157fc0f69c5446444a5b9207f94f37e6e765b9f11239dd81a"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/raw/p01-final-db.json",
+      "sha256": "783aacad309a04fca52123f9f72c34795c33f44c91fc7e0cb1d5d54e9a49b57a"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/raw/p01-verify-r3.log",
+      "sha256": "548a1fa9224d35c6cf937dabfd5f4608171646cc8b9835643f5affd4a3683098"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/raw/p01-ab-metered.json",
+      "sha256": "fac6a7f67f372906e891eadefc7b627f6de9ced74f16f6889d307ab854c6fb0d"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/p01-ab-prepare-output.log",
+      "sha256": "794bed22a7989af47fa7649d885456a3d566a719e8ab2a3bf7a531779df1a950"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/raw/p01-recovery-preflight.json",
+      "sha256": "8e07aa58f0a9efdc3939a7f67d85864f7e4445364c0bae3b494b33c6db767016"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/p01-browser-probe-r4-output.log",
+      "sha256": "0244bf66061e91ba4e2947af04e590325d99811fa4589af2d4c2ec19f192b298"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/p01-network-baseline-output.log",
+      "sha256": "f0447125d070b97528ce4d4d92b517948de4a68aed30e961e907c76e55a813c7"
+    }
+  ]
+}

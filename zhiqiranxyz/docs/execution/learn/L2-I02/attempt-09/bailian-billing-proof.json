@@ -1,0 +1,42 @@
+{
+  "model": "qwen4-max",
+  "provider": "alibaba-bailian",
+  "region": "cn-beijing",
+  "billingDate": "2026-11-29",
+  "currency": "CNY",
+  "pretaxPayableCny": 0.0,
+  "dailyRows": [
+    {
+      "BillingItem": "大模型文本消耗量",
+      "CommodityCode": "sfm_inference_public_cn",
+      "Currency": "CNY",
+      "PretaxAmount": 0.0,
+      "PretaxGrossAmount": 0.0,
+      "Region": "华北2（北京）",
+      "Usage": "0",
+      "UsageUnit": "千tokens"
+    },
+    {
+      "BillingItem": "大模型文本消耗量",
+      "CommodityCode": "sfm_inference_public_cn",
+      "Currency": "CNY",
+      "PretaxAmount": 0.0,
+      "PretaxGrossAmount": 0.0,
+      "Region": "华北2（北京）",
+      "Usage": "0",
+      "UsageUnit": "千tokens"
+    },
+    {
+      "BillingItem": "大模型文本消耗量",
+      "CommodityCode": "sfm_inference_public_cn",
+      "Currency": "CNY",
+      "PretaxAmount": 0.0,
+      "PretaxGrossAmount": 0.0,
+      "Region": "华北2（北京）",
+      "Usage": "0",
+      "UsageUnit": "千tokens"
+    }
+  ],
+  "rawSha256": "234713c4bbf09fd8c7f47b3ff9887f4fae232423898cb5afc28402dcfcb64d11",
+  "scope": "Provider model daily invoice. Per-dispatch token and quote evidence comes from the run and shared ledger."
+}

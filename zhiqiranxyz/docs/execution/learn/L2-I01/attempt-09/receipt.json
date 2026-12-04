@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "id": "L2-I01-03-execution-readback",
+  "stage": "I",
+  "candidateSha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "result": "BLOCKED",
+  "environment": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "database": "zhiqiranxyztest",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "operator": "Codex",
+    "authorizedWindowEndsBy": "2026-11-30T09:48:09+08:00"
+  },
+  "gF": {
+    "file": "main-806971b-g-f.json",
+    "result": "PASS",
+    "tests": 961,
+    "commands": 24,
+    "actionsRun": 46217145327
+  },
+  "prebuild": {
+    "result": "ADMISSION_VALIDATED_NOT_RUN",
+    "raw": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/next/prebuild-admission.log",
+      "sha256": "20c5a94ef311c7fd853dd444cfe36fb8ec996dbaf2aad7564203ebd37f0b4e8b"
+    },
+    "binding": {
+      "candidate": "806971bfd16edff268c232140d37dbd8db893a47",
+      "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+      "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+      "baselineSchemaDigest": "ebca415840b57b2a10cbb49a64782a76818265ebc7c8bb3efaf3c8790c70bf15",
+      "beforeDeploymentDigest": "beeb69837f10369d05645001974ab5d25ebed58e684173f8db1629734f815125",
+      "windowEnd": "2026-11-30T01:48:09Z"
+    }
+  },
+  "migration": {
+    "result": "PASS",
+    "beforeSchema": "ebca415840b57b2a10cbb49a64782a76818265ebc7c8bb3efaf3c8790c70bf15",
+    "afterSchema": "4a539dce20bdfa89bc2c9166a17f795c09283594e7864836ed443f18982ebe2e",
+    "beforeRaw": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/next/target-baseline.json",
+      "sha256": "64e71ff68443ee3936699dd381e110cb9e49bd0db7ba9b2e1236347743b0d6ea"
+    },
+    "afterRaw": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/next/target-after-055.json",
+      "sha256": "4b71c6229b4a0894e894ed1ddb14d9bd68a55ba3f4dc0df52f6134e1767115f4"
+    },
+    "schemaSnapshotSha256": "70dd0734cadcfd088a253da3388665505887219012118a2eddcfeaef495b6285",
+    "sql055": "f8c4d8c9113a77d3963bd2c3493fa6d555ea51836c5f4b849d9d49842445e56f",
+    "raw": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/next/migrate-receipt.json",
+      "sha256": "3a0794c5c728f2d1f12433f0e30bf3266ee109f2f27210e9544aa11d09f7742c"
+    }
+  },
+  "delivery": {
+    "runKey": "46217145327-1",
+    "manifestSha256": "69c73b9b45b836dd2c3c425311f6d51734fcf8e7c055824e4c4ca65f94402d12",
+    "imageArchiveSha256": "801031ea12fdbb2b0eca8f374d09269eb4d75b4e0a4cc4aacc41183a5d9c53d1",
+    "sqlInputsSha256": "9283d614991b1877b7c048275818051fec8593b19deda75947ca47003f197298",
+    "privateManifestOnOss": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/next/manifest-on-oss.json",
+      "sha256": "69c73b9b45b836dd2c3c425311f6d51734fcf8e7c055824e4c4ca65f94402d12"
+    },
+    "githubManifest": {
+      "path": "../../../../../../.artifacts/i01-03-20261129/next/main-oci-manifest-extracted.json",
+      "sha256": "69c73b9b45b836dd2c3c425311f6d51734fcf8e7c055824e4c4ca65f94402d12"
+    },
+    "result": "BLOCKED",
+    "reason": "审批拒绝开发 ECS SQL 批准标记写入，要求为最终候选 SHA 取得明确授权",
+    "initialDeployment": {
+      "result": "FAIL",
+      "exitCode": 1,
+      "invocationId": "t-sh074jbbu7st62o",
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/next/main-deploy-initial-failed.log",
+        "sha256": "aafacac8bc9e049ce84daba99157613adac38ac20433a2b5176f378af01c765b"
+      },
+      "ecsRaw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/next/initial-deploy-ecs-failed-readback.json",
+        "sha256": "58e9a6f1c00852c225a8791efd0215c0390126ea2e7893cf6b276a1bebe14897"
+      }
+    },
+    "activeTarget": {
+      "candidateSha": "8d6f6666edd217596cf1991ef110d3b74ae2f2a0",
+      "pending": false,
+      "anonLesson": 404,
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/next/i01-03-read-blocked-state-readback.json",
+        "sha256": "b0f3a7fcaef94c9e0576d61a9a15b379eced308308de14f85e88a8564bdc7c1a"
+      }
+    }
+  },
+  "course": {
+    "subject": "prompt-basics",
+    "lesson": "prompt-basics.rewrite-a-prompt",
+    "public": false,
+    "independentManagementRoles": {
+      "result": "PASS",
+      "count": 2,
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/next/roles-receipt.json",
+        "sha256": "3cf4185789d426019b06a63cff29a3745cf7905807b1f292ce11c2073a8349d7"
+      }
+    },
+    "privateMedia": {
+      "result": "PASS",
+      "passed": 3,
+      "executed": 3,
+      "raw": {
+        "path": "../../../../../../.artifacts/i01-03-20261129/next/oss-media-receipt.json",
+        "sha256": "fdbe91c3b7e80f52ea1fd5eb74bc215a35505a80c9068b6e84ba12503d0ced1b"
+      }
+    },
+    "draftImport": "NOT_RUN",
+    "entitlementBinding": "NOT_RUN",
+    "originalApproval": "NOT_RUN"
+  },
+  "runner": {
+    "status": "NOT_RUN",
+    "passed": 0,
+    "executed": 0,
+    "total": 3,
+    "exitCode": null
+  },
+  "checks": {
+    "toolLogin303Target": "NOT_RUN",
+    "learnOriginalGet": "NOT_RUN",
+    "learnOriginalHead": "NOT_RUN",
+    "learnOriginalRange": "NOT_RUN",
+    "learnOriginalRevoke": "NOT_RUN",
+    "learnResume": "NOT_RUN",
+    "mentorFeedback": "NOT_RUN"
+  }
+}

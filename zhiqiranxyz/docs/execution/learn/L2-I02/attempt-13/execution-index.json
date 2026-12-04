@@ -1,0 +1,70 @@
+{
+  "i0203-reference-check-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-reference-check-output.log",
+    "sha256": "f8185f7b28a7aad163b607761961c04199ed7bf9e48d7672c9973ca309a546fb"
+  },
+  "i0203-worker-late-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-worker-late-output.log",
+    "sha256": "7fcc28471fb56315af2c55c28c0807238203e114d8efb4753576b54cb3210637"
+  },
+  "i0203-late-reclaim-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-late-reclaim-output.log",
+    "sha256": "83095afbe3e7e7b1366c8d711e2cd892de10a48113368a88f74579e0a7016c26"
+  },
+  "i0203-explicit-revoked-reference-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-explicit-revoked-reference-output.log",
+    "sha256": "2c8ab79ee9064ce71c977b774f3f2da02cc6c404c177901283dcea750861f07c"
+  },
+  "i0203-worker-healthy-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-worker-healthy-output.log",
+    "sha256": "9a330f40d8d5457c14d34817844714399363ef6f7f61226e9ec4584671108131"
+  },
+  "i0203-internal-control-r6-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-internal-control-r6-output.log",
+    "sha256": "dd4923bfd28b5c91074769ac0b77a3c734a027897b9eafa9677f5f5326073cb9"
+  },
+  "i0203-rollback-run-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-rollback-run-output.log",
+    "sha256": "7646438dd7c76d3f25b6698371f3fc2deae06bae765fc0e60dbb3d7be99ff721"
+  },
+  "i0203-final-probes-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-final-probes-output.log",
+    "sha256": "1193b3b77f01e8f860cdad9c7ac98e2586dedbcc374f3551c9788f3a03125cf3"
+  },
+  "i0203-final-engine-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0203-final-engine-output.log",
+    "sha256": "5377b7e5ed94dbb86e6f74da71313a8c484b9f22f97756e73612af69b7a69437"
+  },
+  "recovery-20261129/explicit-reference-revoked.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/explicit-reference-revoked.json",
+    "sha256": "088504c68acc6724f6513058fe7fa60051bf80885588e28228d76d7ccee52fba"
+  },
+  "recovery-20261129/explicit-reference-restored.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/explicit-reference-restored.json",
+    "sha256": "7f805261ded158c0e841e977e8f9157e3d4956507c476f1dd1e4c386029507a5"
+  },
+  "recovery-20261129/recovery-account-scope.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/recovery-account-scope.json",
+    "sha256": "77112ab280d92f04f1420189d1a31e95fddf48802b4a5ad6520cd71c2bac9492"
+  },
+  "recovery-20261129/engine-switch-live-readonly.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/engine-switch-live-readonly.json",
+    "sha256": "6af51fe747e2badbe028f1faf5127e3569c969d8eb2800e5c75ffa8bd40561fb"
+  },
+  "recovery-20261129/switch-unstarted-readback.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/switch-unstarted-readback.json",
+    "sha256": "16988e872fe0af070088da8959db4c495d9b943ca4b259d66b618bd4d5b9cb9b"
+  },
+  "recovery-20261129/rollback-switch-cursor-failed.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/rollback-switch-cursor-failed.json",
+    "sha256": "fe75144270c7d4e06386078150ab22e835ded3810411f47e3c40eed6ba1c4201"
+  },
+  "recovery-20261129/evaluation-close.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/evaluation-close.json",
+    "sha256": "aa864371c014e92f426de79ed8452c93dc1f92cf9995bcb516439d26cb50ce1e"
+  },
+  "recovery-20261129/recovery-meter.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/recovery-meter.json",
+    "sha256": "f6bd73d9ac9ac0ef3f4d07a127a6970a47460c0b791bd8d6f18218cc32be080d"
+  }
+}

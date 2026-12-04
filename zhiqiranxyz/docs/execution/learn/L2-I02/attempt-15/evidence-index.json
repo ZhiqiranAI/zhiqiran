@@ -1,0 +1,75 @@
+{
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "formalRunner": {
+    "exitCode": 0,
+    "result": "PASS_I",
+    "passed": 1,
+    "total": 1
+  },
+  "providerMetering": {
+    "currency": "CNY",
+    "applicationMicrosKnown": 790800,
+    "listMicrosEstimate": 984820,
+    "physicalDispatches": 119,
+    "automaticRetryPhysicalDispatches": 0,
+    "actualProviderInvoice": "NOT_RUN"
+  },
+  "refs": {
+    "prompt-main.ndjson": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/prompt-main.ndjson",
+      "sha256": "0482b0f6a1bb2a1b49918aa4e3583a6c3c87554261b0818ec754818c42d867fd"
+    },
+    "qa-resumed-main.ndjson": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/qa-resumed-main.ndjson",
+      "sha256": "66ca807789451325d6c66f984ef811dc7e04137c01b0c481af3aa95129a4b8dc"
+    },
+    "score-workshop.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/score-workshop.json",
+      "sha256": "f6f78438ea0dc1793382054c83fbef4872e053ee5c5f6fa680bf57282a4b23cd"
+    },
+    "score-qa-baseline.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/score-qa-baseline.json",
+      "sha256": "ed425570d5286d3df20cecd1dce7c293aae34c1cb432587d91904abd08469966"
+    },
+    "metered-usage.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/metered-usage.json",
+      "sha256": "0fc59fad46c46b655277cc7020c7ece29c65643b15295c74bdcf213620e23be6"
+    },
+    "qa-ledger-final.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/qa-ledger-final.json",
+      "sha256": "1175aa83d6dd2d91d2f5ffc01c0741f38bbbfc4743c0bad9bbfb08f271e0a8e7"
+    },
+    "evaluation-close.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/evaluation-close.json",
+      "sha256": "2352f1b28cb74d404e2b57f438e4cb6402335b8af5e89de3fed04788fd6854ac"
+    },
+    "qa20-resume-progress-r5.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/qa20-resume-progress-r5.log",
+      "sha256": "3857a7a3653d585dd6d53497c2b9505cb6451434e4fea4893d14bb5fb227f4a8"
+    },
+    "qa20-final-3.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/qa20-final-3.json",
+      "sha256": "b283a5bdfb02b8be624e22cc2908c2622e0476f516eeee1aaf753927c9e1e18d"
+    },
+    "qa20-resume-progress-r8.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/qa20-resume-progress-r8.log",
+      "sha256": "56aac45f3b8013975ea65c7cf922b4adeab774e181b56ed093fbe4710c6c4d09"
+    },
+    "quality-formal-output.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/quality-formal-output.log",
+      "sha256": "6dff5dd187c30b24b1b748d10bc4776e1d2aec7e4a44984a0f9edb0695faaea6"
+    },
+    "quality-denials-progress.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/quality-20261130/quality-denials-progress.log",
+      "sha256": "3002779bd65b4e1b89cd89a6670df7ad715888df0aa3fb50d61e568720d06763"
+    },
+    "i0202-qa19-foreign-output.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/i0202-qa19-foreign-output.log",
+      "sha256": "9fe3435508448b198ed4f78f95e0d6837495f142810386eef2386348d0dc4faa"
+    },
+    "i0202-qa20-queue-r7-3-output.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/i0202-qa20-queue-r7-3-output.log",
+      "sha256": "af563f1064c711dc55dc6df0f792f0e61ddea9a212030d2d7e14061e7339735c"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "result": "DONE",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "runner": {
+    "id": "t-sh074kkctngouf4",
+    "exitCode": 0,
+    "passed": 7,
+    "total": 7,
+    "startedAt": "2026-11-29T11:36:09Z",
+    "finishedAt": "2026-11-29T11:36:42Z",
+    "verificationId": "b1fefb7b-0673-47d9-bab1-f2ca6532c0be"
+  },
+  "cleanup": {
+    "review": "revoked",
+    "reviewId": "a435bea9-2b67-448c-925c-aa5a6dad2925",
+    "oldGet": 403,
+    "oldHead": 403,
+    "oldRange": 403,
+    "graphRevision": 96,
+    "privateLesson": "ready",
+    "anonymousLesson": 404
+  },
+  "evidence": {
+    "i01-sample-formal-output.log": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/i01-sample-formal-output.log",
+      "sha256": "e0073531d67e9bf5a791d875385f8b9e515dff980a5fd83a2928789adee48975"
+    },
+    "i01-sample-formal-readback.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/i01-sample-formal-readback.json",
+      "sha256": "da2c35a9e464027c8d24eccb4ad69db7d94e889cd84d33e6a8588ef981116512"
+    },
+    "admission/l2-i01-admission.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/admission/l2-i01-admission.json",
+      "sha256": "d42f8c3ca33662af35eac10a3cf2c97f23bca9685835c9af09eef671bce9cb00"
+    },
+    "admission/i01-execution.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/admission/i01-execution.json",
+      "sha256": "5fc915c207bcd9669e678b8a02dac78fa038c82469ae51dd1da0339905b1829d"
+    },
+    "new-deployment-smoke.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/new-deployment-smoke.json",
+      "sha256": "83cbba1cee7f6f3a8570b30171543241e8bc45aee14e75994719894ccc75fbbe"
+    },
+    "migration-sql056.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/migration-sql056.json",
+      "sha256": "9984a21070b825e99009c9b543c537b2398cd7eace9b24507414b149f0de89d0"
+    },
+    "after-db.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/after-db.json",
+      "sha256": "8f2b8133891430a43f207d224b2a915f9617f1d253173796ed70f38e52ab0569"
+    },
+    "i02-candidate-sql-registration-output.log": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/i02-candidate-sql-registration-output.log",
+      "sha256": "e1e2ced7e41156dae36d6bf0af2308ff676f4c860c26593f9af1a8cb1f5649f6"
+    },
+    "registry-descriptors.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/registry-descriptors.json",
+      "sha256": "b69567317055ef5981dff89922a8fc2a963e857a9c98f936077ec3699ef7d4d6"
+    },
+    "current-deployment.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/current-deployment.json",
+      "sha256": "65bd33925484a77cad1122027a287aaf0c10fb36abcba4155086b93ebb93c28a"
+    },
+    "worker-rows.json": {
+      "file": "../../../../../../.artifacts/i0202-course-source-rebind-20261129/worker-rows.json",
+      "sha256": "4848284124b295ed1be15b8c4614bce5448efe1028d17a5173356ba951d8452e"
+    }
+  }
+}

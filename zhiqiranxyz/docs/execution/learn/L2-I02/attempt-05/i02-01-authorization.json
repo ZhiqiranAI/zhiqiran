@@ -1,0 +1,26 @@
+{
+  "candidateSha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+  "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+  "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+  "releaseScope": "L2-I02-01-development-non-adp-course-and-approved-original",
+  "task": "L2-I02-01",
+  "stage": "I",
+  "result": "APPROVED",
+  "isolation": "non-production",
+  "approvedBy": "workspace-user",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "groups": [
+    "course"
+  ],
+  "startsAt": "2026-11-29T16:37:51+08:00",
+  "endsAt": "2026-11-30T16:37:51+08:00",
+  "scopes": [
+    "development-only-first-lesson-guest-read",
+    "synthetic-second-lesson-video-and-temporary-entitlement",
+    "third-lesson-two-existing-smoke-accounts",
+    "continuation-submission-mentor-feedback-due-retest-owner-export",
+    "private-synthetic-pdf-version-replacement-and-revocation",
+    "read-only-payment-closed-and-adp-closed-verification"
+  ]
+}

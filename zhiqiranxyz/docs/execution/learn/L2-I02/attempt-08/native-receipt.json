@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "25983819-3b71-4931-8202-d139662642a3",
+  "task": "L2-I02-02",
+  "stage": "I",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-QUALITY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-02",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/quality-20261129/admission/i02-02-final.json",
+        "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/frozen/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-02/2026-11-29T11-55-59.143Z-8dd39768-bde3-4cfe-a021-b6449501dc5d/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "2ae39da3f1a36ec6ed3482f3a5b5afca6264e654ec8d86275085c17b7cbd8026",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "sourceDigest": "0da4587cb528458c16b61d0be1df005c8c1a7ee5f3ee12ddcd2f19149c17a5ce",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "admissionDigest": "78471d19736097c0964999bfb0f907ba150f953244b92e7efe6b5845afabf6fe",
+  "stageAuthorization": {
+    "file": "i02-02-authorization-rebound.json",
+    "sha256": "f7da5e37d580c4ffc1de6362c2442310245e4c7f2066dd3d55bb32bd1548627f"
+  },
+  "stageEvidence": {
+    "quality": {
+      "file": "quality-observations.json",
+      "sha256": "7cc56a47514a4d2148529a16eb2247dc4917b072a94c377888b31c8a5bce4bb7"
+    }
+  }
+}

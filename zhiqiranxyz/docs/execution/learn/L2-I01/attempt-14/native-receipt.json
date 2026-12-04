@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "verificationId": "b1fefb7b-0673-47d9-bab1-f2ca6532c0be",
+  "task": "L2-I01",
+  "stage": "I",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2I0101-APPROVED-TARGET",
+    "L2I0102-EXACT-FLEET",
+    "L2I0102-LEARN-PG",
+    "L2I0102-TOOL-PG",
+    "L2I0103-HTTPS",
+    "L2I0103-ORIGINAL",
+    "L2I0103-SSO-LOGOUT"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I01",
+        "/support/admission-i0202/l2-i01-admission.json",
+        "/support/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I01/2026-11-29T11-36-22.953Z-693fa655-2d73-4bbd-82ce-eb5240c46cc6/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 7,
+  "suiteDigest": "058f1ea63cdffb039f4b39ed1dd5bdb6621f5ae2ffb003681ddd8fc4ff2ec58c",
+  "releaseScope": "L2-I01-development-i02-course-trial",
+  "sourceDigest": "0da4587cb528458c16b61d0be1df005c8c1a7ee5f3ee12ddcd2f19149c17a5ce",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "846a1a743a73f47ed4770b21384c314c6d756195b969a0b7a458174b336eb179",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "delivery": {
+    "result": "ELIGIBLE_LOCAL_POLICY_ONLY",
+    "stage": "I",
+    "operation": "deploy",
+    "candidateDigest": "b2195cdc4c6c2a3c92e5fdf70e99d3ea034aea8c8163a827a3b6e75b4bf21477",
+    "artifactDigest": "9de3ccecb629011a2d328825ca3eb5f030afb55bc718821d0220e0d04fc9106e",
+    "externalActions": false,
+    "gateResult": "NOT_RUN"
+  }
+}

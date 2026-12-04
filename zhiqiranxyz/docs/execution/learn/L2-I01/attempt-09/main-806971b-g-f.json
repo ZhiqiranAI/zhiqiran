@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "hostedReview": "PASS_F_EVIDENCE_INTEGRITY",
+  "runId": "46217145327",
+  "verificationId": "70db23f4-5949-4493-a1f3-4d3544d68dd3",
+  "originalReceiptSha256": "94e3ef4dcf6576870104e1ae0db06f2a0ec21c6068aa46b9d01106fabaf32635",
+  "assertionSha256": "b75f6aa1cfa4d1b10ef0d7f6c68b18c4d7b6c47d9633260983fd2f5be4a8fa34",
+  "candidateSha256": "7d00c76184729c659bd4223661b06777548826b50e5f45111cea16ac5689c9be",
+  "tests": 961,
+  "commands": 24,
+  "sql055": "f8c4d8c9113a77d3963bd2c3493fa6d555ea51836c5f4b849d9d49842445e56f",
+  "historicalComparison": 950,
+  "formalContent": "FIXTURE_ONLY",
+  "realIntegration": "NOT_RUN",
+  "evidenceReview": {
+    "path": "../../../../../../.artifacts/i01-03-20261129/next/main-f08/_temp/zhiqiranxyz-f-review.json",
+    "sha256": "c6993a61c1f3acf2ab832a557212f93272b1a2cb4900beeb0c967e02868395a2"
+  },
+  "candidateFile": {
+    "path": "../../../../../../.artifacts/i01-03-20261129/next/main-f08/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-29T02-46-31.419Z-dcc74d7b-f153-42de-a785-96594a4a134f/candidate.json",
+    "sha256": "7d00c76184729c659bd4223661b06777548826b50e5f45111cea16ac5689c9be"
+  },
+  "receiptFile": {
+    "path": "../../../../../../.artifacts/i01-03-20261129/next/main-f08/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-29T02-46-31.419Z-dcc74d7b-f153-42de-a785-96594a4a134f/receipt.json",
+    "sha256": "94e3ef4dcf6576870104e1ae0db06f2a0ec21c6068aa46b9d01106fabaf32635"
+  },
+  "assertionFile": {
+    "path": "../../../../../../.artifacts/i01-03-20261129/next/main-f08/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-29T02-46-31.419Z-dcc74d7b-f153-42de-a785-96594a4a134f/assertions.json",
+    "sha256": "b75f6aa1cfa4d1b10ef0d7f6c68b18c4d7b6c47d9633260983fd2f5be4a8fa34"
+  },
+  "actionsRun": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46217145327",
+  "mergePr": "https://github.com/ZhiqiranAI/zhiqiran/pull/8",
+  "realPerformance": "NOT_RUN",
+  "deployment": "CURRENT_SEPARATE_EVIDENCE"
+}

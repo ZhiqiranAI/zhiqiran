@@ -1,0 +1,304 @@
+{
+  "id": "L2-I02-01",
+  "version": 1,
+  "stage": "I",
+  "sha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "result": "FAIL",
+  "runnerResult": "FAIL_CLOSED",
+  "stageAdmission": "ADMISSION_VALIDATED_NOT_RUN",
+  "recordedAt": "2026-11-29T16:51:48+08:00",
+  "observedWindow": {
+    "startedAt": "2026-11-29T08:46:33.141Z",
+    "endedAt": "2026-11-29T08:49:49.344Z"
+  },
+  "executor": "Codex",
+  "approvedBy": "workspace-user",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+  "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+  "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+  "runner": {
+    "exitCode": 1,
+    "passed": 0,
+    "failed": 1,
+    "notRun": 0,
+    "denominator": 1,
+    "verificationId": "34019faa-8adb-4d70-b70f-23ac83ef7fff",
+    "assertion": "L2-TARGET-COURSE",
+    "failure": "guest.state expected ready, observed not_found (HTTP 404)",
+    "command": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-01 --admission \"$I02_ADMISSION\"",
+    "workingDirectory": "apps/learn"
+  },
+  "coverage": {
+    "thirdLessonPrivate": "PASS",
+    "resumeInNewSession": "PASS",
+    "submission": "PASS",
+    "mentorFeedback": "PASS",
+    "wallClockRetestAndRecordedEvidence": "PASS",
+    "ownerZipAndCrossAccountDenial": "PASS",
+    "originalGetHeadRange": "PASS",
+    "originalReplacementAndRevocation": "PASS",
+    "paymentAndADPClosed": "PASS",
+    "firstLessonGuestTrial": "FAIL_HTTP_404",
+    "secondLessonUnpaidLock": "FAIL_HTTP_404",
+    "secondLessonTemporaryEntitlementAndVideo": "NOT_RUN",
+    "automatedRetestReminderDelivery": "NOT_RUN"
+  },
+  "blocker": {
+    "owner": "Codex / Learn course release",
+    "currentPolicy": "SQL055 I01-private trial is one synthetic lesson with no public lessons",
+    "affected": [
+      "first-lesson-guest",
+      "second-lesson-purchase-required",
+      "second-lesson-temporary-entitlement-and-video"
+    ]
+  },
+  "original": {
+    "v1": {
+      "previous": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      },
+      "approved": {
+        "reviewId": "2e246692-e089-4455-b26b-f4baaeb09051",
+        "sourceFingerprint": "05588a42595d49e0a0a07bd0703a1d2268525a060d839f35e2acdef20a921d5d",
+        "pageDigests": [
+          "ac51626fd171fccc3fec61b6b1e8ddaf3e72d8abce30e1fa1c6cdd829b6e458a",
+          "495ccbb3e030bf328407d4863c4fd6d70ab9689701d96b4440ef5bab33f651e6"
+        ]
+      },
+      "current": {
+        "get": 200,
+        "head": 200,
+        "range": 206,
+        "bytes": 16301,
+        "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+        "mentorStatus": 403,
+        "guestStatus": 401
+      }
+    },
+    "v2": {
+      "bindingId": "pub.b45caad4379f80f965ff8b2b66afb48839dd6bd917f5fd3436c9b8d96a3d54e4",
+      "oldApprovalDeniedAfterSwitch": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      },
+      "approved": {
+        "reviewId": "8828c0b7-285a-4238-8e94-28442623c729",
+        "sourceFingerprint": "378fbca01944a7c9f282d23997e3c94d6cb0116640601482d58a723ad0d6822c",
+        "pageDigests": [
+          "81df7830364749095e33584ec992e2ca2d2c5cb8bb6e888b66308ca72a35df1d"
+        ]
+      },
+      "current": {
+        "get": 200,
+        "head": 200,
+        "range": 206,
+        "bytes": 732,
+        "sha256": "3db7d84e2868e3b20aa539f1d8d800e7ec041c03a87e8388d1aa542e8463a339",
+        "mentorStatus": 403,
+        "guestStatus": 401
+      },
+      "revoked": {
+        "reviewId": "8828c0b7-285a-4238-8e94-28442623c729",
+        "state": "revoked"
+      },
+      "afterRevocation": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      }
+    },
+    "postRestore": {
+      "oldApprovalAfterRestoringOriginal": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      },
+      "learnerState": "ready",
+      "mentorState": "ready",
+      "visitor": 404,
+      "foreign": 404
+    },
+    "activeApprovals": 0,
+    "v2LocationState": "private-detached-test-object"
+  },
+  "source": {
+    "sameShaGF": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/admission/same-sha-g-f.json",
+      "sha256": "2f157990b182719a78e89cf2e89c965eb6eaa38e3512063de031669b85fabde4"
+    },
+    "i01Done": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/admission/predecessor.json",
+      "sha256": "54b3dcf7b8cae8feb9d1bab79f53f9eab626652bb821edbffc47488846d5571b"
+    },
+    "admissionFile": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/admission/i02-01-final.json",
+      "sha256": "bc2a0d180fc9f5cbeef1a5e1c6a8fef46a285599218db9805d3f407adc0e82d0"
+    },
+    "admissionOutput": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/final-validate-only.log",
+      "sha256": "bd873e4fa3824ceb18e5c272735c7259eba4a27e99cb8803fe554ba9eafe4b03"
+    },
+    "runnerLog": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/runner.log",
+      "sha256": "09050e313aa3d1bc12628ede1e448137ff68828fa80502750e10de06794892de"
+    },
+    "runnerExitCode": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/runner.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "native-receipt.json": {
+      "file": "native-receipt.json",
+      "sha256": "3b46f63589a621366943fbcc705c9fbfbef970ae012f8cbb61ed2d8bb2a14e2c"
+    },
+    "native-vitest.json": {
+      "file": "native-vitest.json",
+      "sha256": "4b9b81e72857db56b5b55d7084828ac3e96f5db8780af8301a965d842bcb59ef"
+    },
+    "course-observations.json": {
+      "file": "course-observations.json",
+      "sha256": "9f349c0b3a70b1f6a7d71f44b6360da108b2d4a0ef59420ae7d37568c464352e"
+    },
+    "i02-01-authorization.json": {
+      "file": "i02-01-authorization.json",
+      "sha256": "d46450c2c0dd45e2b2ba56e1969ccaa272f778f883723432eed1401af049d3be"
+    },
+    "objectReadback": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/replacement-object.json",
+      "sha256": "e604978b0aa5fc5700a54cd7e7852fc8ac05306dc346c3949451cda072ed092f"
+    },
+    "databaseBaseline": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/db-baseline.json",
+      "sha256": "ffef544b69b915d11aa75b8dd87023aeb884f384d1ee26e397e28d005916620b"
+    },
+    "databaseSourceSwitch": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/db-switch.json",
+      "sha256": "d7f040ce56434d6498389df250193c2077b7bb8de2ef24565323c2aad02de876"
+    },
+    "databaseSourceRestore": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/db-restore.json",
+      "sha256": "f56170f03eb7f52d609e2b27ddbe442e4b8f3c97e7b4fd9049937e6d60f6a8a0"
+    },
+    "databaseFinal": {
+      "file": "../../../../../../.artifacts/i02-01-20261129/db-final.json",
+      "sha256": "343039e8631059ecc08b661c1f7a57bf6d9b76ae1076890c176f1477dc0230dd"
+    }
+  },
+  "targetInvocations": {
+    "readiness": {
+      "id": "t-sh074k4qpni4l4w",
+      "requestId": "01A22677-1BD8-5E8F-91F0-6628872B9FFC",
+      "exitCode": 0,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:41:07Z",
+      "finishedAt": "2026-11-29T08:41:09Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-target-readiness-v2-readback.json",
+        "sha256": "cceefaa74bd49d976985bfbb31177e08ae2794af082a96fc163bacd9cc44c0c6"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-target-readiness-v2-output.log",
+        "sha256": "1f2fe8ad064d4cb2cdff1b4ddb74886fe86af88b16cbc09043cde8031511d913"
+      }
+    },
+    "submissionAndInitialObserverFailure": {
+      "id": "t-sh074k588idxn28",
+      "requestId": "01A2267C-2A41-5E58-A5ED-D7A9F2490B35",
+      "exitCode": 1,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:46:34Z",
+      "finishedAt": "2026-11-29T08:46:38Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-business-readback.json",
+        "sha256": "bd9891a6ae8f94345c169a80722ca84a09832a587e20d0469b7bb88a65fea0e4"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-business-output.log",
+        "sha256": "431d8379b1b74f8e3fa94fee86b8c66c7ab1b9a42769c511da50b8676ab3a618"
+      }
+    },
+    "businessRecheck": {
+      "id": "t-sh074k5cqas6q68",
+      "requestId": "01A2267D-EAB9-53BE-A72D-9504034A5EF0",
+      "exitCode": 0,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:47:58Z",
+      "finishedAt": "2026-11-29T08:48:36Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-business-mentor-recheck-readback.json",
+        "sha256": "bd44080deab75f4e6e9e4b99d93bd8e52d16c3a38c8a7bec9282e18c3290af19"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-business-mentor-recheck-output.log",
+        "sha256": "f71d3e857eafcd35098103a3d8351c8ee1cfff6c14d1ef7e9db86aa9377b08b7"
+      }
+    },
+    "originalV1": {
+      "id": "t-sh074k5fih72mm8",
+      "requestId": "01A2267E-528A-50E8-ACE0-9FC6F034D2EC",
+      "exitCode": 0,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:48:50Z",
+      "finishedAt": "2026-11-29T08:49:01Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-original-v1-readback.json",
+        "sha256": "b92b13e6c0b643b726aed091872bf0797feb443f103e09a1a3f002f76d58f707"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-original-v1-output.log",
+        "sha256": "dd5315dc277ce74fe960731c2d54e61c39bba2e80552dfeb4ae93b2b920c61a8"
+      }
+    },
+    "originalV2": {
+      "id": "t-sh074k5h645b01s",
+      "requestId": "01A2267E-C909-58D4-BD60-0FDF8DB75D9B",
+      "exitCode": 0,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:49:21Z",
+      "finishedAt": "2026-11-29T08:49:31Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-original-replace-readback.json",
+        "sha256": "f0bff41a35a543b0be515e39e5faf681f2d6fb2a87ce160c76d7c618239c20af"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-original-replace-output.log",
+        "sha256": "4684a8bbd0590b3e1f7904e6739e363d0d12a36ad4136574188b39d3735034a9"
+      }
+    },
+    "postRestore": {
+      "id": "t-sh074k5imn4xr7k",
+      "requestId": "01A2267F-1F19-54E7-8C21-9D98A28E003B",
+      "exitCode": 0,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:49:49Z",
+      "finishedAt": "2026-11-29T08:49:51Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-original-final-readback.json",
+        "sha256": "a3bcaed92c2e363380ffafaeaebb84836f15c2836e9ad4d34e9055b8b1149dde"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-original-final-output.log",
+        "sha256": "d7cecda0b3db54a87f760748cf021ed98704def32fcf244b62f871184ee8a1b4"
+      }
+    },
+    "temporaryReviewCleanup": {
+      "id": "t-sh074k5lgxuqscg",
+      "requestId": "01A2267F-DA87-5F6C-B58E-776C4B89AD13",
+      "exitCode": 0,
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "startedAt": "2026-11-29T08:50:42Z",
+      "finishedAt": "2026-11-29T08:50:42Z",
+      "rawReadback": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-temporary-review-cleanup-readback.json",
+        "sha256": "7453dfe09170635ff24be5af022501232fe30c2c72dce7617cbaf82f3e6bffd1"
+      },
+      "sanitizedOutput": {
+        "file": "../../../../../../.artifacts/i02-01-20261129/i02-01-temporary-review-cleanup-output.log",
+        "sha256": "e9f84eb45db4f09e8baa7ccf69179a7267c5b7090f9044a3f2399bb73ac4f4ad"
+      }
+    }
+  }
+}

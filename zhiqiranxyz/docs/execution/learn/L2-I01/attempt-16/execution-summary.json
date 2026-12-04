@@ -1,0 +1,74 @@
+{
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "result": "DONE",
+  "imageDigest": "sha256:a318169dc0a59137b1d3425f47ee4c4e34ffca38949aeaa408032b1dd619754c",
+  "configDigest": "f9af62cf46cd485618a8e1551705009f44be0b81212dd5cd49ffd4e1262575aa",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "runner": {
+    "id": "t-sh074nf2cf9ov0g",
+    "exitCode": 0,
+    "passed": 7,
+    "total": 7,
+    "startedAt": "2026-11-30T06:47:32Z",
+    "finishedAt": "2026-11-30T06:47:58Z",
+    "verificationId": "f2280584-ac0c-4bc7-97d9-ad96d5021138"
+  },
+  "cleanup": {
+    "review": "revoked",
+    "reviewId": "1ac6ab53-5d7d-4399-adee-11c451d7e0b0",
+    "oldGet": 403,
+    "oldHead": 403,
+    "oldRange": 403,
+    "graphRevision": 168,
+    "privateLesson": "ready",
+    "anonymousLesson": 404
+  },
+  "evidence": {
+    "i01-sample-formal-output.log": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/i01-sample-formal-output.log",
+      "sha256": "966206701769e05ed7a983e4cc91ebc886adb949b1ec4b2c5a5d9c51d2642e13"
+    },
+    "i01-sample-formal-readback.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/i01-sample-formal-readback.json",
+      "sha256": "0741da3ce0599e894593d6afe1a185571cfc5b5083293270281ee1bd45a255ef"
+    },
+    "admission/l2-i01-admission.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/admission/l2-i01-admission.json",
+      "sha256": "f4e303c6712070ce9c89da72ec8c1b533df9c7831c882e2558af4fdd7cd97ecc"
+    },
+    "admission/i01-execution.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/admission/i01-execution.json",
+      "sha256": "6b254e99c6b9abbb7d01c973a6b4f31c9a78d755e3afee04296f9a84a57c4677"
+    },
+    "new-deployment-smoke.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/new-deployment-smoke.json",
+      "sha256": "0e14878a2ab4e485089f7e79bce08155d495d2bf4e29fafe1cee423be1008e58"
+    },
+    "raw/sql057-execution.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/raw/sql057-execution.json",
+      "sha256": "e89286b1980a6a4157fc0f69c5446444a5b9207f94f37e6e765b9f11239dd81a"
+    },
+    "deployed-db.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/deployed-db.json",
+      "sha256": "e2fc140f9edbba469f7eb4adb91cacbd609ea654397a44199cdb35d1a5c88c88"
+    },
+    "registry-descriptors.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/registry-descriptors.json",
+      "sha256": "7f3667ccb81de8828aa3e9ee74236fda75dd0900b9723303110730e0fb6ea28a"
+    },
+    "current-deployment.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/current-deployment.json",
+      "sha256": "d358c4bce4a48f2786a97e4528d19c9be849e78148a75289611cca103bcb83a0"
+    },
+    "worker-rows.json": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/main-b0e5a05/worker-rows.json",
+      "sha256": "5d0a869c3bf61d0361f4eac23c1ef40f22f7116cfde0bcc7e2eabc2531302596"
+    }
+  }
+}

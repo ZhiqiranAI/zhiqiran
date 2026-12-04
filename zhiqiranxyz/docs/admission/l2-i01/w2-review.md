@@ -1,6 +1,6 @@
 # L2-I01 W2 送审方案
 
-> 共享实例方案留档。开发阶段已取消 RDS 专项放行和预检窗口。 [现行开发范围](./README.md)
+> 共享实例方案留档。后续准入的阿里云基础服务统一为 **PASS（人工验收）**，本方案的 RDS 和 OSS 基础服务探针已退出后续任务。 [基础服务验收](../aliyun-foundation-acceptance.md) · [现行开发范围](./README.md)
 
 **待审 `DRAFT_NOT_AUTHORIZED`** · 候选 `00ae01c427b250fb1481cb51d19f34f50384760e` · 同 SHA L2-G-F `PASS / READY`（仅 F） · W2 `NOT_RUN` · 真实 I01 准入 `BLOCKED`、联调 `NOT_RUN`。方案依据 W1 的 `PARTIAL` 回执；本轮仅核对本地证据。 [Gate](../../execution/learn/L2-G-F/attempt-05/gate.json) · [W1 回执](./w1-inventory.md) · [i01Target 草案](./i01-target-draft.json) · [授权清单](./authorization-request.json)
 

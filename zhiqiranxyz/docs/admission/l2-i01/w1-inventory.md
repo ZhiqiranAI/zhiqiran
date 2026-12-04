@@ -1,5 +1,7 @@
 # L2-I01 W1 只读盘点回执
 
+> 以下为 W1 的历史资源盘点。后续准入的阿里云基础服务统一为 **PASS（人工验收）**，W1 的 RDS、私网和 OSS 基础探测无需补测。 [基础服务验收](../aliyun-foundation-acceptance.md)
+
 2026-11-17（Asia/Shanghai），依据本轮会话中对 `00ae01c` 的 W1 批准，仅回读上海 RDS/OSS 资源元数据及开发库系统目录。观测回执时间为 08:25:03–08:29:25。源候选和同 SHA Gate 摘要匹配。L2-I01 真实准入 `BLOCKED`，真实联调 `NOT_RUN`。 [同 SHA Gate](../../execution/learn/L2-G-F/attempt-05/gate.json) · [选定字段回执](./w1-inventory.json)
 
 ## 复用判断与草案回填

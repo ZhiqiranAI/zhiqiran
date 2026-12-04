@@ -1,0 +1,44 @@
+{
+  "task": "L2-P01",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "admission": "BLOCKED",
+  "candidateAndGate": "STATIC_BINDING_VERIFIED",
+  "preflight": {
+    "result": "NOT_RUN",
+    "exitCode": null,
+    "file": "admission.draft.json",
+    "command": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --admission \"$P01_ADMISSION\" --validate-only",
+    "cwd": "zhiqiranxyz/apps/learn"
+  },
+  "targetExecution": "NOT_RUN",
+  "assertions": {
+    "registered": 2,
+    "executed": 0,
+    "passed": 0
+  },
+  "blockedOn": [
+    "P01_APPROVED_LOAD_OPERATIONS_AND_ACCOUNTS",
+    "P01_BUDGET_AND_RETRY_CAP",
+    "P01_ISOLATED_RESTORE_TARGET_AND_WINDOW"
+  ],
+  "gate": {
+    "file": "../../L2-G-I/attempt-01/gate.json",
+    "sha256": "35052c72b636b11aaa641181d8a8a541a9e511407ce27792305e18707f447f78"
+  },
+  "staticCheck": {
+    "mode": "local readRealAdmission plus explicit suite lookup",
+    "result": "PASS",
+    "gateReceiptSha256": "35052c72b636b11aaa641181d8a8a541a9e511407ce27792305e18707f447f78",
+    "draftSha256": "4a50478c30d5670f6d0e175b836caf41e0d8b3d4b673c957bd3963bc4537b53c",
+    "assertions": [
+      "L2-TARGET-LOAD",
+      "L2-TARGET-RESTORE"
+    ],
+    "authorization": "NOT_GRANTED",
+    "runner": "NOT_RUN"
+  }
+}

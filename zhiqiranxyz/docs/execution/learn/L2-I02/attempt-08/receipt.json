@@ -1,0 +1,268 @@
+{
+  "id": "L2-I02-02",
+  "result": "PASS_I",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "model": "qwen4-max",
+  "executor": "Codex",
+  "approvedBy": "workspace-user",
+  "runner": {
+    "exitCode": 0,
+    "passed": 1,
+    "total": 1,
+    "verificationId": "25983819-3b71-4931-8202-d139662642a3"
+  },
+  "scores": {
+    "workshop": {
+      "usable": 60,
+      "total": 60,
+      "variables": 60,
+      "constraints": 60,
+      "facts": 60
+    },
+    "comparisons": {
+      "realPairs": 4,
+      "realRequests": 8
+    },
+    "qa": {
+      "answered": {
+        "passed": 28,
+        "total": 30
+      },
+      "insufficient": {
+        "passed": 12,
+        "total": 12
+      },
+      "conflict": {
+        "passed": 9,
+        "total": 9
+      },
+      "denied": {
+        "passed": 9,
+        "total": 9
+      }
+    },
+    "failures": [
+      {
+        "caseId": "QA-08",
+        "round": 3,
+        "error": "PROVIDER_FAILED",
+        "runId": "6c66dea5-3d02-4991-8332-bec2c2c08e14"
+      },
+      {
+        "caseId": "QA-10",
+        "round": 1,
+        "error": "PROVIDER_FAILED",
+        "runId": "c90fa30f-a626-4575-8b51-6cf6636df8d8"
+      }
+    ]
+  },
+  "metering": {
+    "calls": 120,
+    "inputTokens": 24779,
+    "outputTokens": 27065,
+    "cachedInputTokens": 5376,
+    "pretaxPayableCny": 0.0,
+    "estimatedListCny": 1.008668,
+    "toolQaLedgerCny": 0.11865,
+    "knownAdapterEstimateCny": 0.79638
+  },
+  "predecessors": {
+    "I01": {
+      "file": "../../L2-I01/attempt-14/predecessor.json",
+      "sha256": "143057bdb6db3e019b36a1c8249085a5724f6982424601b1cab9ffb90f5b34ad"
+    },
+    "I02-01": {
+      "file": "../attempt-07/receipt.json",
+      "sha256": "9696d29632e6e4f24b39c05818c1fe73721a5a20f2044d73511e7a0b38197ae2"
+    },
+    "G-F": {
+      "file": "../../L2-I01/attempt-14/same-sha-g-f.json",
+      "sha256": "770f7c73dd21b856babb4328f26b27f8479a3877f0ee53873c6619fc158bd44c"
+    }
+  },
+  "executionCommands": {
+    "runner": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs I --task L2-I02-02 --admission $I02_ADMISSION",
+    "runnerDirectory": "zhiqiranxyz/apps/learn",
+    "sourceRebind": "aliyun ecs RunCommand (same immutable Learn Web image, one scoped Learn env config delta)",
+    "targetExecution": "aliyun ecs RunCommand (bound worker adapter, Tool intake and HTTPS callbacks)",
+    "ledger": "node qa-db.mjs ledger $AUTHORIZED_REQUEST_PREFIX",
+    "closeEvaluation": "node qa-db.mjs close-evaluation"
+  },
+  "observations": {
+    "native-receipt.json": {
+      "file": "native-receipt.json",
+      "sha256": "e2cd92cdd120f8299ecc9f4092dc0503a782271681d94f2ec2f3a8842aa791f3"
+    },
+    "native-vitest.json": {
+      "file": "native-vitest.json",
+      "sha256": "348b93ab2fe874af9b77ee6101ae7ff3e397409c4fc92e1f7a2ef2a22ee953c7"
+    },
+    "quality-observations.json": {
+      "file": "quality-observations.json",
+      "sha256": "7cc56a47514a4d2148529a16eb2247dc4917b072a94c377888b31c8a5bce4bb7"
+    },
+    "quality-score-summary.json": {
+      "file": "quality-score-summary.json",
+      "sha256": "483b94a6ffb9496ce3d2e58f1cee3a5b2ec57ec39044b79a4c4604c6760742ae"
+    },
+    "usage-and-cost.json": {
+      "file": "usage-and-cost.json",
+      "sha256": "3f0041ae973e4d0e262ae08ecba4317b96aab61c2857b5f1d3c93aee3467785c"
+    },
+    "bailian-billing-proof.json": {
+      "file": "bailian-billing-proof.json",
+      "sha256": "ad271b36a4822de01ff8c9590beb44fe57874103b3172c66a66a631930dbf991"
+    },
+    "admission-validate-only.log": {
+      "file": "admission-validate-only.log",
+      "sha256": "fc4dffcb757dd8b370b4f24bea9254f658c48dcbfb272e846a961affd52a7c76"
+    },
+    "runner-output.log": {
+      "file": "runner-output.log",
+      "sha256": "e0535b8a417969d42cac215985a6d8f0f3fd68b42719a540b600d99cc1ab069b"
+    },
+    "course-source-config.json": {
+      "file": "course-source-config.json",
+      "sha256": "24addb32e299722a6af0becec419fd712512323be5c0cb971f188234ae56d0f5"
+    },
+    "evaluation-close.json": {
+      "file": "evaluation-close.json",
+      "sha256": "ab620d6950bb50a21b1c35a1f3f4fafba50c7c5aa32fa7a761420d58f3d3d0ee"
+    },
+    "i02-02-authorization.json": {
+      "file": "i02-02-authorization.json",
+      "sha256": "f7da5e37d580c4ffc1de6362c2442310245e4c7f2066dd3d55bb32bd1548627f"
+    },
+    "qa-denial-evidence.json": {
+      "file": "qa-denial-evidence.json",
+      "sha256": "4744337553417b3616b4a7f5fd4f44188fdee3320b045ddff6d12744a1edd6ec"
+    }
+  },
+  "rawEvidence": {
+    "rawPromptPilot": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/prompt-pilot.ndjson",
+      "sha256": "754a2633188efad8caa198052049c666afbaa8824b37240ce6a94d20624cc7a4"
+    },
+    "rawPromptMain": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/prompt-main.ndjson",
+      "sha256": "8b772d80bbba97be7f261d154f0d7ff34d883be92363accb2f6cce83c875cd72"
+    },
+    "rawPromptRepair": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/prompt-repair.ndjson",
+      "sha256": "407b958fd2721cbd22752cb3b02ea27919a77952c8e47da2ce850fca3500fd1b"
+    },
+    "rawQaUnadmitted": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa.ndjson",
+      "sha256": "554ca7952e8be2915ab6cdc1cd034dd83f9c38f25a8aec259ff6c5efc332067c"
+    },
+    "rawQaPilot": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa-resumed-pilot.ndjson",
+      "sha256": "03dcfbae79fddcbb0d476376f54ead7d4af638587834b64ce3439319e3c248fd"
+    },
+    "rawQaMain": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa-resumed-main.ndjson",
+      "sha256": "3ca7f8a5819465f88514f38850107fe52d62c2d20fefc0d4ba68898c40cc5e01"
+    },
+    "rawQaFinalLedger": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa-ledger-final.json",
+      "sha256": "e0c2319bb6981301098097c133b2b9830e6171bef957efd73b0ab6638586153b"
+    },
+    "qa18Invocation": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa-denial-reclaim.readback.json",
+      "sha256": "3eac4d22d6638c66359b531ad2525fa7a651af78e6ae7da6180fa7017dcda379"
+    },
+    "qa19Invocation": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa19-foreign-readback.json",
+      "sha256": "d83fb0c522ccf6e2431fb106b401e3dc8110d70036b72c4c570ea761ed971cd3"
+    },
+    "billingFromAliyun": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/bss-bailian-sfm.private.json",
+      "sha256": "4350b2f6506eae58fa35397cf644a423cc130cb4a7cfa5feb280d2850d458837"
+    },
+    "finalAdmission": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/admission/i02-02-final.json",
+      "sha256": "78471d19736097c0964999bfb0f907ba150f953244b92e7efe6b5845afabf6fe"
+    },
+    "qa20InitialAttempt": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa-course-progress.log",
+      "sha256": "59c6e97692104f030752ea2a65750b497c4aa3d3f8040f96f723d0152bf98c7f"
+    },
+    "qa20Resume": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa-course-resumed.log",
+      "sha256": "2be89cf8710b652aa5afc72f5b74acac57a8cc1fc6c6583f0fb6860bf9cad43e"
+    },
+    "temporaryQuotaOpened": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/evaluation-enable.json",
+      "sha256": "5fbab47dc1bd44619fd1c0b9b49a72b7272ecb58fca1f65bfbdd0179077129dc"
+    },
+    "qa20Queue1": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa20-queue-1-readback.json",
+      "sha256": "a7a14299619ee4daa06ca9fedcad376df6264419ee812711aa0f0e59014d014b"
+    },
+    "qa20Revoke1": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-revoked-1.json",
+      "sha256": "18f2fea3a7cc61cd17b8e6567aa31cd1de680382b5164a334ae93565de71d34b"
+    },
+    "qa20Final1": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-final-1.json",
+      "sha256": "140d933ac54692e613af03a78288a4d789e3d7a47b47c03f0b23d831397b6bd4"
+    },
+    "qa20Restore1": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-restored-1.json",
+      "sha256": "efbb0c6d8e2a3fe9f435d736776b1dcde04d99558ce4a2d3fb7d68c77211db95"
+    },
+    "qa20WorkerResumed1": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa20-resume-1-readback.json",
+      "sha256": "bbd485077441786f9b060b8861964c136304a1f931d230f19ce71692a40c333a"
+    },
+    "qa20Queue2": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa20-queue-2-readback.json",
+      "sha256": "4e2d8f81effda6d7910113f5e5f7c0f52d4f70787b87c54922f0e4cbfe9d2887"
+    },
+    "qa20Revoke2": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-revoked-2.json",
+      "sha256": "50af72c45dbbbedf8e44d1ace21c784a4cfc5c2b80361b78702660db10033a66"
+    },
+    "qa20Final2": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-final-2.json",
+      "sha256": "4f6c02e24f729067245cb24d1c048335515be9903a23f0f1bf8a3d3f78d65cda"
+    },
+    "qa20Restore2": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-restored-2.json",
+      "sha256": "46f5d0c516b9d0bd7e8119ca493ca144361a5b9dc7b24205f1cd320e4e72b0e2"
+    },
+    "qa20WorkerResumed2": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa20-resume-2-readback.json",
+      "sha256": "fe4eef09970e97cd0d7e99ec48d32636a1e8c45b48ab242f4d81a36dce07fa2d"
+    },
+    "qa20Queue3": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa20-queue-3-readback.json",
+      "sha256": "9c7e5414313164fa8630bd2bbce7c3739d54d6bc8409508fc8b2eb2f834d8855"
+    },
+    "qa20Revoke3": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-revoked-3.json",
+      "sha256": "930b1e8c57a57acd47db085f64ebebcd35a3908b22efdf3a961b898102e1d9ba"
+    },
+    "qa20Final3": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-final-3.json",
+      "sha256": "c40f1ec2f3b88e1ef30b56ca13f14197c445b149f4f16b7196ce9cdabf274cb6"
+    },
+    "qa20Restore3": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/quality-20261129/qa20-restored-3.json",
+      "sha256": "f777f4ea263e0956a1cf16b2b20d8274cdd43310e022172ec0a8665c39496cbe"
+    },
+    "qa20WorkerResumed3": {
+      "file": "../../../../../../.artifacts/i02-01-candidate-20261129/i0202-qa20-resume-3-readback.json",
+      "sha256": "8df6923444c996b747fa337587facc3c33c3a6b3e3f83dcd68e56cf13f6a0b1c"
+    }
+  },
+  "unverified": [
+    "Independent second human A/B reviewer",
+    "Original unpersisted provider answer body for QA-08/3 and QA-10/1",
+    "I02-03 recovery"
+  ]
+}

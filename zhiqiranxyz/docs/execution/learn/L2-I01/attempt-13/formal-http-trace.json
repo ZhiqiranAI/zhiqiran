@@ -1,0 +1,74 @@
+{
+  "3": {
+    "result": "BLOCKED",
+    "runner": {
+      "result": "FAIL_CLOSED",
+      "stage": "I",
+      "code": "I01_RUNTIME_ORIGIN_MISMATCH",
+      "receiptDirectory": null
+    },
+    "evidence": null,
+    "rawRef": {
+      "file": ".artifacts/i02-01-candidate-20261129/i01-sample-formal-attempt-3-output.log",
+      "sha256": "41c28ab96e476667d1f8b395715cc06f7fe3090cee5006eca99317e9ad5088f0"
+    }
+  },
+  "4": {
+    "result": "PASS_I",
+    "runner": {
+      "result": "PASS_I",
+      "task": "L2-I01",
+      "receipt": ".artifacts/verify/L2-I01/2026-11-29T10-47-48.070Z-0ab1e8d8-1a4b-42d9-ac5b-b79aabfd081b/receipt.json",
+      "testCount": 7
+    },
+    "evidence": {
+      "phase": "native-caddy-original",
+      "requests": [
+        {
+          "method": "HEAD",
+          "authenticated": true,
+          "requestedRange": false,
+          "status": 200,
+          "contentRange": null,
+          "duration": 0.619872552
+        },
+        {
+          "method": "GET",
+          "authenticated": true,
+          "requestedRange": false,
+          "status": 200,
+          "contentRange": null,
+          "duration": 0.159191757
+        },
+        {
+          "method": "GET",
+          "authenticated": true,
+          "requestedRange": true,
+          "status": 206,
+          "contentRange": "bytes 0-7/16301",
+          "duration": 0.099415491
+        },
+        {
+          "method": "GET",
+          "authenticated": false,
+          "requestedRange": false,
+          "status": 401,
+          "contentRange": null,
+          "duration": 0.108432293
+        },
+        {
+          "method": "GET",
+          "authenticated": true,
+          "requestedRange": true,
+          "status": 403,
+          "contentRange": null,
+          "duration": 0.176019169
+        }
+      ]
+    },
+    "rawRef": {
+      "file": ".artifacts/i02-01-candidate-20261129/i01-sample-formal-output.log",
+      "sha256": "877013408b9422d1bed3acb9d168802f7a19db9edefa4041331d643b17a00e16"
+    }
+  }
+}

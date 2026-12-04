@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "i01-private-registry-tag",
+    "unit": "learn",
+    "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "repository": "ghcr.io/zhiqiranai/zhiqiran-i01-development-learn-46246945582",
+    "tag": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5-46246945582-1",
+    "digest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+    "configDigest": "sha256:c54ebf4fde4452b9e2f8103bd4983f6361b47131d8e707d408a108e010c8b79e",
+    "visibility": "private",
+    "anonymousDenied": true
+  },
+  {
+    "kind": "i01-private-registry-tag",
+    "unit": "www",
+    "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "repository": "ghcr.io/zhiqiranai/zhiqiran-i01-development-www-46246945582",
+    "tag": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5-46246945582-1",
+    "digest": "sha256:c203cf0e499014b0c3c4355ab20b211cb347dd604f0be98338d2db8d8a6956fc",
+    "configDigest": "sha256:4ff607a6be4942e1907212506289391d8b12c160e61754637b3333bf69d228f8",
+    "visibility": "private",
+    "anonymousDenied": true
+  },
+  {
+    "kind": "i01-private-registry-tag",
+    "unit": "auth",
+    "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "repository": "ghcr.io/zhiqiranai/zhiqiran-i01-development-auth-46246945582",
+    "tag": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5-46246945582-1",
+    "digest": "sha256:bc89554e82f0887e84f66b5eae34a6f4008f92291a51780cf95e49d36d8fbdd2",
+    "configDigest": "sha256:c0510d7142c005d022c508fe8b258a07a08138211f716e29686ea76fc8471a67",
+    "visibility": "private",
+    "anonymousDenied": true
+  },
+  {
+    "kind": "i01-private-registry-tag",
+    "unit": "converter",
+    "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "repository": "ghcr.io/zhiqiranai/zhiqiran-i01-development-converter-46246945582",
+    "tag": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5-46246945582-1",
+    "digest": "sha256:415954345e3eea85a2918275601c4458629a455366457b429e98e71b833f512a",
+    "configDigest": "sha256:8af2778a7984e507170ce6393827dc138ab1b7b5f0410933a5b7313517a4cb80",
+    "visibility": "private",
+    "anonymousDenied": true
+  },
+  {
+    "kind": "i01-private-registry-tag",
+    "unit": "tool-web",
+    "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "repository": "ghcr.io/zhiqiranai/zhiqiran-i01-development-tool-web-46246945582",
+    "tag": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5-46246945582-1",
+    "digest": "sha256:33bab499263769904e87ba7e1199256a7a1c21e43cbf2245c8bd5c077914161c",
+    "configDigest": "sha256:a2547960c5835329a49d34cc3b34fb0815a19211552fe8b831f2fafcff570a3c",
+    "visibility": "private",
+    "anonymousDenied": true
+  },
+  {
+    "kind": "i01-private-registry-tag",
+    "unit": "tool-worker",
+    "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "repository": "ghcr.io/zhiqiranai/zhiqiran-i01-development-tool-worker-46246945582",
+    "tag": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5-46246945582-1",
+    "digest": "sha256:ade8ba6d2e94dc8a65c1487d4d530fb79c6ec4d10f7f77fad4c8aaef879344df",
+    "configDigest": "sha256:8a964c5ed02d6f1a061ee13b123423a9e59b16f5364cc634f332d67673eff381",
+    "visibility": "private",
+    "anonymousDenied": true
+  }
+]

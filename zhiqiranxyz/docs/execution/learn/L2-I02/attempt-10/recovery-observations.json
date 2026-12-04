@@ -1,0 +1,95 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "stage": "I",
+  "task": "L2-I02-03",
+  "releaseScope": "L2-I02-03-development-bailian-recovery",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "group": "recovery",
+  "mode": "real",
+  "startedAt": "2026-11-29T12:09:29.049Z",
+  "endedAt": "2026-11-29T12:47:48.789Z",
+  "observations": {
+    "beforeWorker": "bfce45f95d1f912a27a49c6feca56e612e1f7110a50477bd41aa92897cf1d5bd:1398905:2026-11-29T10:37:46.324754236Z",
+    "afterWorker": "bfce45f95d1f912a27a49c6feca56e612e1f7110a50477bd41aa92897cf1d5bd:1521870:2026-11-29T12:22:46.992030337Z",
+    "providerTransaction": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7",
+    "providerUnits": 255,
+    "providerAmount": 0.00371,
+    "providerCurrency": "CNY",
+    "ledger": [
+      {
+        "transaction": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7",
+        "units": 255,
+        "amount": 0.00371,
+        "currency": "CNY",
+        "receiptKey": "alibaba-bailian:484bb661-641b-4de5-8fbe-d350c5b1c51c:qa-c9453162-6d49-4b9f-849b-4831cf018b11"
+      }
+    ],
+    "unknownAutomaticResends": 0,
+    "revokedCitationStatus": 403,
+    "oldDelegationStatus": 403,
+    "lateResultDelivered": false,
+    "healthyRunId": "f42d77fe-8334-4910-97e6-ae0c640931b9",
+    "duplicateReceiptReplays": 2,
+    "paymentAndAdp": {
+      "payment": 404,
+      "simulated": 404,
+      "adp": 404
+    },
+    "repairAndRollback": {
+      "backupSha256": "a3737299b8dff9dc4d367444a0ebc37e0a3d57a5d2f13433146469a36241e03d",
+      "rowsUpdated": 1,
+      "historicalRunsChecked": 66,
+      "unchangedHistoryAndLedger": true,
+      "retainedBWhileQueued": {
+        "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+        "state": "queued",
+        "error_code": null,
+        "leg": "b",
+        "build": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "dispatches": 0,
+        "provider_receipts": 0,
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "queueDeadline": 1795956365966
+      },
+      "historyA": {
+        "id": "953ea24b-0b4f-4a11-aa5e-63ddcf39abbe",
+        "state": "succeeded",
+        "error_code": "OK",
+        "leg": "a",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatches": 1,
+        "provider_receipts": 1,
+        "snapshotDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "queueDeadline": 1795956451273
+      },
+      "historyB": {
+        "id": "755fda81-1a03-430a-882d-bb972e53bc74",
+        "state": "succeeded",
+        "error_code": "OK",
+        "leg": "b",
+        "build": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "dispatches": 1,
+        "provider_receipts": 1,
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "queueDeadline": 1795956365966
+      },
+      "switchedTo": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+      "restoredTo": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+      "finalFences": {
+        "payment": 404,
+        "simulated": 404,
+        "adp": 404
+      },
+      "priorRecoveryReference": {
+        "file": "/Users/anray/Documents/project/zhiqiran/.artifacts/i02-01-candidate-20261129/recovery-20261129/admission/recovery-observations.json",
+        "sha256": "fa3b79b59b68ed9e8e8efe1bf5478924b17fc9f975ffb94a28dc6ce3397d2fda"
+      }
+    }
+  }
+}

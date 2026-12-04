@@ -1,0 +1,123 @@
+{
+  "workerBefore": "bfce45f95d1f912a27a49c6feca56e612e1f7110a50477bd41aa92897cf1d5bd 1398905 2026-11-29T10:37:46.324754236Z sha256:8a964c5ed02d6f1a061ee13b123423a9e59b16f5364cc634f332d67673eff381",
+  "workerAfter": "bfce45f95d1f912a27a49c6feca56e612e1f7110a50477bd41aa92897cf1d5bd 1521870 2026-11-29T12:22:46.992030337Z sha256:8a964c5ed02d6f1a061ee13b123423a9e59b16f5364cc634f332d67673eff381",
+  "heldProvider": {
+    "at": "2026-11-29T12:22:46.032Z",
+    "runId": "12bc5232-b326-43f3-aba1-48110942f969",
+    "attemptId": "c9453162-6d49-4b9f-849b-4831cf018b11",
+    "provider": {
+      "type": "end",
+      "requestId": "5b26941b-6874-9666-9e70-711eee0443b7",
+      "operationId": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7"
+    },
+    "usage": {
+      "inputTokens": 197,
+      "outputTokens": 58,
+      "totalTokens": 255,
+      "details": {
+        "prompt_tokens_details.cached_tokens": 0
+      }
+    },
+    "finish": "stop",
+    "outputDigest": "1a0d6f74e5115cccde3ea5ae14375c2c94ceb5e9240eaf1ce0c96b103f539035",
+    "physicalSends": 1
+  },
+  "providerReplyReleased": {
+    "at": "2026-11-29T12:23:36.851Z",
+    "runId": "12bc5232-b326-43f3-aba1-48110942f969",
+    "operationId": "chatcmpl-5b26941b-6874-9666-9e70-711eee0443b7"
+  },
+  "leaseRejected": "LEASE_EXPIRED_WITH_PROVIDER",
+  "targetRun": {
+    "action": "read",
+    "start": "2026-11-29T12:23:37.993Z",
+    "run": {
+      "status": 200,
+      "state": "uncertain",
+      "error": null,
+      "outputPresent": false
+    },
+    "citations": {
+      "status": 404,
+      "state": null,
+      "error": "NOT_FOUND",
+      "outputPresent": false
+    },
+    "logout": 200,
+    "end": "2026-11-29T12:23:38.508Z",
+    "terminal": "uncertain",
+    "ledgerStoredResponse": false
+  },
+  "referenceCitationBefore": {
+    "status": 200,
+    "state": null,
+    "error": null,
+    "outputPresent": false
+  },
+  "referenceCitationRevoked": {
+    "status": 403,
+    "state": null,
+    "error": "COURSE_SOURCE_UNAVAILABLE",
+    "outputPresent": false
+  },
+  "delegation": {
+    "action": "delegation",
+    "start": "2026-11-29T12:11:34.615Z",
+    "issued": 200,
+    "tokenDigest": "726a60572441960bc587780c789e76f928c6c219fee6aca3ad3a4c81355fc77c",
+    "before": 200,
+    "logout": 200,
+    "after": 403,
+    "error": "INVALID_DELEGATION",
+    "elapsedMs": 65,
+    "end": "2026-11-29T12:11:35.073Z"
+  },
+  "duplicateReconciliations": [
+    {
+      "round": 1,
+      "at": "2026-11-29T12:23:38.987Z",
+      "ledgerRows": 5,
+      "providerReceipts": 1
+    },
+    {
+      "round": 2,
+      "at": "2026-11-29T12:23:39.069Z",
+      "ledgerRows": 5,
+      "providerReceipts": 1
+    }
+  ],
+  "enrollmentRestored": {
+    "active": true,
+    "at": "2026-11-29T12:23:58.360Z",
+    "validUntil": "2026-11-30T01:48:09.000Z"
+  },
+  "healthyRun": {
+    "action": "read",
+    "start": "2026-11-29T12:25:54.658Z",
+    "run": {
+      "status": 200,
+      "state": "succeeded",
+      "error": null,
+      "outputPresent": true
+    },
+    "citations": {
+      "status": 200,
+      "state": null,
+      "error": null,
+      "outputPresent": false
+    },
+    "logout": 200,
+    "end": "2026-11-29T12:25:55.624Z"
+  },
+  "fences": {
+    "action": "fences",
+    "start": "2026-11-29T12:32:50.312Z",
+    "statuses": {
+      "payment": 404,
+      "simulated": 404,
+      "adp": 404
+    },
+    "logout": 200,
+    "end": "2026-11-29T12:32:51.214Z"
+  }
+}

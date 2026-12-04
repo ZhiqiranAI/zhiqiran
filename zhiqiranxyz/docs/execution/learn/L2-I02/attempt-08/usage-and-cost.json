@@ -1,0 +1,2742 @@
+{
+  "model": "qwen4-max",
+  "currency": "CNY",
+  "unit": "yuan-millionths",
+  "byGroup": {
+    "workshop": {
+      "input": 16239,
+      "output": 24220,
+      "cached": 5376,
+      "calls": 61,
+      "listMicros": 837918,
+      "knownApplicationMicros": 625630,
+      "unknownApplicationRecords": 21
+    },
+    "comparison": {
+      "input": 824,
+      "output": 1462,
+      "cached": 0,
+      "calls": 8,
+      "listMicros": 52100,
+      "knownApplicationMicros": 52100,
+      "unknownApplicationRecords": 0
+    },
+    "qa": {
+      "input": 7716,
+      "output": 1383,
+      "cached": 0,
+      "calls": 51,
+      "listMicros": 118650,
+      "knownApplicationMicros": 118650,
+      "unknownApplicationRecords": 0
+    }
+  },
+  "total": {
+    "input": 24779,
+    "output": 27065,
+    "cached": 5376,
+    "calls": 120,
+    "listMicros": 1008668,
+    "knownApplicationMicros": 796380,
+    "unknownApplicationRecords": 21
+  },
+  "records": [
+    {
+      "slot": "general-01/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "58d35352-7db7-97ab-9b85-659827585f65",
+      "operationId": "chatcmpl-58d35352-7db7-97ab-9b85-659827585f65",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 227,
+      "outputTokens": 475,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 227,
+        "total_tokens": 702,
+        "completion_tokens": 475,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 227
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 16520,
+      "quality": "valid",
+      "listMicros": 16520
+    },
+    {
+      "slot": "general-04/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "24698479-b2cb-99ff-bda4-8fac104fb3d5",
+      "operationId": "chatcmpl-24698479-b2cb-99ff-bda4-8fac104fb3d5",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 287,
+      "outputTokens": 82,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 287,
+        "total_tokens": 369,
+        "completion_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 287
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 5330,
+      "quality": "valid",
+      "listMicros": 5330
+    },
+    {
+      "slot": "ab-system-1/a",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "3c1e7464-d245-9e2f-b84f-e5a9bf52c90a",
+      "operationId": "chatcmpl-3c1e7464-d245-9e2f-b84f-e5a9bf52c90a",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 72,
+      "outputTokens": 96,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 72,
+        "total_tokens": 168,
+        "completion_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 72
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 3600,
+      "quality": "valid",
+      "listMicros": 3600
+    },
+    {
+      "slot": "ab-system-1/b",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "3fc4904a-5ba5-9849-b272-1cbeaa636aaf",
+      "operationId": "chatcmpl-3fc4904a-5ba5-9849-b272-1cbeaa636aaf",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 107,
+      "outputTokens": 88,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 107,
+        "total_tokens": 195,
+        "completion_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 107
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 3710,
+      "quality": "valid",
+      "listMicros": 3710
+    },
+    {
+      "slot": "general-01/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "99a35c4c-420f-9860-bcf7-fef2857c4e8b",
+      "operationId": "chatcmpl-99a35c4c-420f-9860-bcf7-fef2857c4e8b",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 227,
+      "outputTokens": 484,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 227,
+        "total_tokens": 711,
+        "completion_tokens": 484,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 227
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 16790,
+      "quality": "valid",
+      "listMicros": 16790
+    },
+    {
+      "slot": "general-01/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "8a56b450-cc72-922c-951c-dcee811e5ffa",
+      "operationId": "chatcmpl-8a56b450-cc72-922c-951c-dcee811e5ffa",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 227,
+      "outputTokens": 548,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 227,
+        "total_tokens": 775,
+        "completion_tokens": 548,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 227
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 18710,
+      "quality": "valid",
+      "listMicros": 18710
+    },
+    {
+      "slot": "general-02/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "716c9f3a-6376-9cfe-9517-9a175f159f39",
+      "operationId": "chatcmpl-716c9f3a-6376-9cfe-9517-9a175f159f39",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 235,
+      "outputTokens": 347,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 235,
+        "total_tokens": 582,
+        "completion_tokens": 347,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 235
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 12760,
+      "quality": "valid",
+      "listMicros": 12760
+    },
+    {
+      "slot": "general-02/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "81446784-3620-9eb0-8865-3c3600b20887",
+      "operationId": "chatcmpl-81446784-3620-9eb0-8865-3c3600b20887",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 235,
+      "outputTokens": 438,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 235,
+        "total_tokens": 673,
+        "completion_tokens": 438,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 235
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 15490,
+      "quality": "valid",
+      "listMicros": 15490
+    },
+    {
+      "slot": "general-02/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "ee1ef4c3-30cd-90cd-832e-e5ae436b531b",
+      "operationId": "chatcmpl-ee1ef4c3-30cd-90cd-832e-e5ae436b531b",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 235,
+      "outputTokens": 459,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 235,
+        "total_tokens": 694,
+        "completion_tokens": 459,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 235
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 16120,
+      "quality": "valid",
+      "listMicros": 16120
+    },
+    {
+      "slot": "general-03/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "7fcd83e2-450c-95c4-a8e6-643126a4462c",
+      "operationId": "chatcmpl-7fcd83e2-450c-95c4-a8e6-643126a4462c",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 242,
+      "outputTokens": 502,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 242,
+        "total_tokens": 744,
+        "completion_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 242
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 17480,
+      "quality": "valid",
+      "listMicros": 17480
+    },
+    {
+      "slot": "general-03/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "73a54e9f-6d28-9310-b4d5-74f193a12c20",
+      "operationId": "chatcmpl-73a54e9f-6d28-9310-b4d5-74f193a12c20",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 242,
+      "outputTokens": 376,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 242,
+        "total_tokens": 618,
+        "completion_tokens": 376,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 242
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 13700,
+      "quality": "valid",
+      "listMicros": 13700
+    },
+    {
+      "slot": "general-04/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "74a2a188-340c-9893-91dd-d95a1bd4c0f5",
+      "operationId": "chatcmpl-74a2a188-340c-9893-91dd-d95a1bd4c0f5",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 287,
+      "outputTokens": 92,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 287,
+        "total_tokens": 379,
+        "completion_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 287
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 3198
+    },
+    {
+      "slot": "general-04/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "edf03289-9a38-955f-9051-00523a03c0d1",
+      "operationId": "chatcmpl-edf03289-9a38-955f-9051-00523a03c0d1",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 287,
+      "outputTokens": 87,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 287,
+        "total_tokens": 374,
+        "completion_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 287
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 3048
+    },
+    {
+      "slot": "general-03/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "1dc3b1e3-b93d-9df7-a75b-6032cf71c6fb",
+      "operationId": "chatcmpl-1dc3b1e3-b93d-9df7-a75b-6032cf71c6fb",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 242,
+      "outputTokens": 421,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 242,
+        "total_tokens": 663,
+        "completion_tokens": 421,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 242
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 15050,
+      "quality": "valid",
+      "listMicros": 15050
+    },
+    {
+      "slot": "general-05/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "e24e5f9f-fe83-9a61-bfa7-e10e8e7ae4c7",
+      "operationId": "chatcmpl-e24e5f9f-fe83-9a61-bfa7-e10e8e7ae4c7",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 287,
+      "outputTokens": 434,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 287,
+        "total_tokens": 721,
+        "completion_tokens": 434,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 287
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 13458
+    },
+    {
+      "slot": "general-05/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "454641a8-1c8e-9b45-b804-54c31f9daefb",
+      "operationId": "chatcmpl-454641a8-1c8e-9b45-b804-54c31f9daefb",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 287,
+      "outputTokens": 495,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 287,
+        "total_tokens": 782,
+        "completion_tokens": 495,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 287
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 15288
+    },
+    {
+      "slot": "writing-01/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "fcbe5b5d-f6b4-95e5-bec1-803985d5847d",
+      "operationId": "chatcmpl-fcbe5b5d-f6b4-95e5-bec1-803985d5847d",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 231,
+      "outputTokens": 342,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 231,
+        "total_tokens": 573,
+        "completion_tokens": 342,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 231
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 12570,
+      "quality": "valid",
+      "listMicros": 12570
+    },
+    {
+      "slot": "general-05/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "2bb3e8b7-f755-9df0-97eb-c8df4e289d2c",
+      "operationId": "chatcmpl-2bb3e8b7-f755-9df0-97eb-c8df4e289d2c",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 287,
+      "outputTokens": 387,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 287,
+        "total_tokens": 674,
+        "completion_tokens": 387,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 287
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 12048
+    },
+    {
+      "slot": "writing-01/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "3324ce59-a762-93bf-9a41-20ebabb04e2b",
+      "operationId": "chatcmpl-3324ce59-a762-93bf-9a41-20ebabb04e2b",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 231,
+      "outputTokens": 309,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 231,
+        "total_tokens": 540,
+        "completion_tokens": 309,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 231
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 11580,
+      "quality": "valid",
+      "listMicros": 11580
+    },
+    {
+      "slot": "writing-01/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "de416166-0a68-9c4c-a17b-d99189d17aa1",
+      "operationId": "chatcmpl-de416166-0a68-9c4c-a17b-d99189d17aa1",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 231,
+      "outputTokens": 359,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 231,
+        "total_tokens": 590,
+        "completion_tokens": 359,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 231
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 13080,
+      "quality": "valid",
+      "listMicros": 13080
+    },
+    {
+      "slot": "writing-02/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "8fe9f985-d447-9f08-90ad-0b6a174d442c",
+      "operationId": "chatcmpl-8fe9f985-d447-9f08-90ad-0b6a174d442c",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 239,
+      "outputTokens": 437,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 239,
+        "total_tokens": 676,
+        "completion_tokens": 437,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 239
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 15500,
+      "quality": "valid",
+      "listMicros": 15500
+    },
+    {
+      "slot": "writing-02/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "6ce8983a-437b-943a-b366-5899301717ba",
+      "operationId": "chatcmpl-6ce8983a-437b-943a-b366-5899301717ba",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 239,
+      "outputTokens": 388,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 239,
+        "total_tokens": 627,
+        "completion_tokens": 388,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 239
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 14030,
+      "quality": "valid",
+      "listMicros": 14030
+    },
+    {
+      "slot": "writing-02/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "3651003a-497b-9a78-93a2-a1417d2ad0a5",
+      "operationId": "chatcmpl-3651003a-497b-9a78-93a2-a1417d2ad0a5",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 239,
+      "outputTokens": 388,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 239,
+        "total_tokens": 627,
+        "completion_tokens": 388,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 239
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 14030,
+      "quality": "valid",
+      "listMicros": 14030
+    },
+    {
+      "slot": "writing-03/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "99ff151d-de90-9609-805d-6da444b8b251",
+      "operationId": "chatcmpl-99ff151d-de90-9609-805d-6da444b8b251",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 246,
+      "outputTokens": 316,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 246,
+        "total_tokens": 562,
+        "completion_tokens": 316,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 246
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 11940,
+      "quality": "valid",
+      "listMicros": 11940
+    },
+    {
+      "slot": "writing-03/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "3b364413-b33c-94db-be3e-a072dd50aa52",
+      "operationId": "chatcmpl-3b364413-b33c-94db-be3e-a072dd50aa52",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 246,
+      "outputTokens": 234,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 246,
+        "total_tokens": 480,
+        "completion_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 246
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 9480,
+      "quality": "valid",
+      "listMicros": 9480
+    },
+    {
+      "slot": "writing-03/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "2c5763f1-7102-9d8d-9dd4-50ace6df6954",
+      "operationId": "chatcmpl-2c5763f1-7102-9d8d-9dd4-50ace6df6954",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 246,
+      "outputTokens": 225,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 246,
+        "total_tokens": 471,
+        "completion_tokens": 225,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 246
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 9210,
+      "quality": "valid",
+      "listMicros": 9210
+    },
+    {
+      "slot": "writing-04/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "389f5006-c8b8-925f-8007-21b75c52546e",
+      "operationId": "chatcmpl-389f5006-c8b8-925f-8007-21b75c52546e",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 291,
+      "outputTokens": 116,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 291,
+        "total_tokens": 407,
+        "completion_tokens": 116,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 6390,
+      "quality": "valid",
+      "listMicros": 6390
+    },
+    {
+      "slot": "writing-04/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "5b39805c-fb19-90f9-9347-11a1ecc274de",
+      "operationId": "chatcmpl-5b39805c-fb19-90f9-9347-11a1ecc274de",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 291,
+      "outputTokens": 109,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 291,
+        "total_tokens": 400,
+        "completion_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 3748
+    },
+    {
+      "slot": "writing-04/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "22486e53-db64-9a18-a46c-68af18a88ebf",
+      "operationId": "chatcmpl-22486e53-db64-9a18-a46c-68af18a88ebf",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 291,
+      "outputTokens": 116,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 291,
+        "total_tokens": 407,
+        "completion_tokens": 116,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 3958
+    },
+    {
+      "slot": "writing-05/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "f9195da0-a4d0-96f0-99b4-bbdb9b516e11",
+      "operationId": "chatcmpl-f9195da0-a4d0-96f0-99b4-bbdb9b516e11",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 291,
+      "outputTokens": 392,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 291,
+        "total_tokens": 683,
+        "completion_tokens": 392,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 12238
+    },
+    {
+      "slot": "writing-05/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "2471bbc8-2157-97be-8001-0860bf482724",
+      "operationId": "chatcmpl-2471bbc8-2157-97be-8001-0860bf482724",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 291,
+      "outputTokens": 390,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 291,
+        "total_tokens": 681,
+        "completion_tokens": 390,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 12178
+    },
+    {
+      "slot": "writing-05/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "c9ab28a2-ff5f-9d57-b1f8-a3581f325e64",
+      "operationId": "chatcmpl-c9ab28a2-ff5f-9d57-b1f8-a3581f325e64",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 291,
+      "outputTokens": 391,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 291,
+        "total_tokens": 682,
+        "completion_tokens": 391,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 291
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 12208
+    },
+    {
+      "slot": "research-01/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "4d17daa7-eb22-95be-8b35-9f0f8aceb112",
+      "operationId": "chatcmpl-4d17daa7-eb22-95be-8b35-9f0f8aceb112",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 230,
+      "outputTokens": 434,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 230,
+        "total_tokens": 664,
+        "completion_tokens": 434,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 230
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 15320,
+      "quality": "valid",
+      "listMicros": 15320
+    },
+    {
+      "slot": "research-01/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "7470fe35-91db-9df5-951b-2264af7f6fe2",
+      "operationId": "chatcmpl-7470fe35-91db-9df5-951b-2264af7f6fe2",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 230,
+      "outputTokens": 326,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 230,
+        "total_tokens": 556,
+        "completion_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 230
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 12080,
+      "quality": "valid",
+      "listMicros": 12080
+    },
+    {
+      "slot": "research-01/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "9decd336-de4d-9f02-a43a-ac1c6c875f64",
+      "operationId": "chatcmpl-9decd336-de4d-9f02-a43a-ac1c6c875f64",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 230,
+      "outputTokens": 326,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 230,
+        "total_tokens": 556,
+        "completion_tokens": 326,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 230
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 12080,
+      "quality": "valid",
+      "listMicros": 12080
+    },
+    {
+      "slot": "research-02/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "d6889f02-5ac4-94a9-ac9d-4af6d93034c1",
+      "operationId": "chatcmpl-d6889f02-5ac4-94a9-ac9d-4af6d93034c1",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 238,
+      "outputTokens": 373,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 238,
+        "total_tokens": 611,
+        "completion_tokens": 373,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 238
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 13570,
+      "quality": "valid",
+      "listMicros": 13570
+    },
+    {
+      "slot": "research-02/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "901db7d2-21e2-90cc-9138-66e3e050c1fe",
+      "operationId": "chatcmpl-901db7d2-21e2-90cc-9138-66e3e050c1fe",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 238,
+      "outputTokens": 445,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 238,
+        "total_tokens": 683,
+        "completion_tokens": 445,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 238
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 15730,
+      "quality": "valid",
+      "listMicros": 15730
+    },
+    {
+      "slot": "research-03/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "96ffa7ef-2600-97b5-941e-9f10d3d78123",
+      "operationId": "chatcmpl-96ffa7ef-2600-97b5-941e-9f10d3d78123",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 245,
+      "outputTokens": 247,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 245,
+        "total_tokens": 492,
+        "completion_tokens": 247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 245
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 9860,
+      "quality": "valid",
+      "listMicros": 9860
+    },
+    {
+      "slot": "research-02/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "8f6cccc5-1cad-9ee4-9377-c0ec1f257801",
+      "operationId": "chatcmpl-8f6cccc5-1cad-9ee4-9377-c0ec1f257801",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 238,
+      "outputTokens": 378,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 238,
+        "total_tokens": 616,
+        "completion_tokens": 378,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 238
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 13720,
+      "quality": "valid",
+      "listMicros": 13720
+    },
+    {
+      "slot": "research-03/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "7e3741e2-6d0b-981a-98fa-39c0d6cb7bcb",
+      "operationId": "chatcmpl-7e3741e2-6d0b-981a-98fa-39c0d6cb7bcb",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 245,
+      "outputTokens": 232,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 245,
+        "total_tokens": 477,
+        "completion_tokens": 232,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 245
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 9410,
+      "quality": "valid",
+      "listMicros": 9410
+    },
+    {
+      "slot": "research-04/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "29055ee0-ddfa-98c8-be94-88b9d3e2a580",
+      "operationId": "chatcmpl-29055ee0-ddfa-98c8-be94-88b9d3e2a580",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 286,
+      "outputTokens": 85,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 286,
+        "total_tokens": 371,
+        "completion_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 286
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 5410,
+      "quality": "valid",
+      "listMicros": 5410
+    },
+    {
+      "slot": "research-03/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "28d5b2af-942a-95ef-9309-88d0579e1a07",
+      "operationId": "chatcmpl-28d5b2af-942a-95ef-9309-88d0579e1a07",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 245,
+      "outputTokens": 488,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 245,
+        "total_tokens": 733,
+        "completion_tokens": 488,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 245
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 17090,
+      "quality": "valid",
+      "listMicros": 17090
+    },
+    {
+      "slot": "research-04/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "7e7fe3ac-7841-958f-b7b9-0c15f4d288bf",
+      "operationId": "chatcmpl-7e7fe3ac-7841-958f-b7b9-0c15f4d288bf",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 286,
+      "outputTokens": 82,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 286,
+        "total_tokens": 368,
+        "completion_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 286
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 2888
+    },
+    {
+      "slot": "research-04/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "af4ff68d-c3f0-9477-a2bc-a0ca8a11f33f",
+      "operationId": "chatcmpl-af4ff68d-c3f0-9477-a2bc-a0ca8a11f33f",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 286,
+      "outputTokens": 93,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 286,
+        "total_tokens": 379,
+        "completion_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 286
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 3218
+    },
+    {
+      "slot": "research-05/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "24dc6fdb-d962-91e9-a737-99d87bca5d1a",
+      "operationId": "chatcmpl-24dc6fdb-d962-91e9-a737-99d87bca5d1a",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 286,
+      "outputTokens": 462,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 286,
+        "total_tokens": 748,
+        "completion_tokens": 462,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 286
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 14288
+    },
+    {
+      "slot": "research-05/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "9ca4ddef-77f7-91ef-a2bf-c5859f8b7148",
+      "operationId": "chatcmpl-9ca4ddef-77f7-91ef-a2bf-c5859f8b7148",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 286,
+      "outputTokens": 451,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 286,
+        "total_tokens": 737,
+        "completion_tokens": 451,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 286
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 13958
+    },
+    {
+      "slot": "research-05/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "6307b2f4-1b76-979e-beb1-41ca0709ec78",
+      "operationId": "chatcmpl-6307b2f4-1b76-979e-beb1-41ca0709ec78",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 286,
+      "outputTokens": 572,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 286,
+        "total_tokens": 858,
+        "completion_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 286
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 17588
+    },
+    {
+      "slot": "coding-01/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "9911b29e-6baf-93b8-a47c-b244a5579cfd",
+      "operationId": "chatcmpl-9911b29e-6baf-93b8-a47c-b244a5579cfd",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 234,
+      "outputTokens": 718,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 234,
+        "total_tokens": 952,
+        "completion_tokens": 718,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 234
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 23880,
+      "quality": "valid",
+      "listMicros": 23880
+    },
+    {
+      "slot": "coding-01/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "b1acea5e-5656-9c7b-b59b-aed2dd048dea",
+      "operationId": "chatcmpl-b1acea5e-5656-9c7b-b59b-aed2dd048dea",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 234,
+      "outputTokens": 723,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 234,
+        "total_tokens": 957,
+        "completion_tokens": 723,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 234
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 24030,
+      "quality": "valid",
+      "listMicros": 24030
+    },
+    {
+      "slot": "coding-01/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "5b83190c-e81c-921b-9a17-af137224b70a",
+      "operationId": "chatcmpl-5b83190c-e81c-921b-9a17-af137224b70a",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 234,
+      "outputTokens": 1082,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 234,
+        "total_tokens": 1316,
+        "completion_tokens": 1082,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 234
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 34800,
+      "quality": "valid",
+      "listMicros": 34800
+    },
+    {
+      "slot": "coding-02/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "76f405fa-23e4-9f43-b3f3-cb33f1b1e53f",
+      "operationId": "chatcmpl-76f405fa-23e4-9f43-b3f3-cb33f1b1e53f",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 242,
+      "outputTokens": 793,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 242,
+        "total_tokens": 1035,
+        "completion_tokens": 793,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 242
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 26210,
+      "quality": "valid",
+      "listMicros": 26210
+    },
+    {
+      "slot": "coding-02/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "e775c986-70cb-915f-96a2-ce9e631f48ce",
+      "operationId": "chatcmpl-e775c986-70cb-915f-96a2-ce9e631f48ce",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 242,
+      "outputTokens": 756,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 242,
+        "total_tokens": 998,
+        "completion_tokens": 756,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 242
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 25100,
+      "quality": "valid",
+      "listMicros": 25100
+    },
+    {
+      "slot": "coding-03/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "f34a255f-cf75-9bea-bc41-0e738d59683d",
+      "operationId": "chatcmpl-f34a255f-cf75-9bea-bc41-0e738d59683d",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 249,
+      "outputTokens": 544,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 249,
+        "total_tokens": 793,
+        "completion_tokens": 544,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 249
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 18810,
+      "quality": "valid",
+      "listMicros": 18810
+    },
+    {
+      "slot": "coding-02/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "6cf64ec4-22be-9a5b-b8fb-8dec8adcada7",
+      "operationId": "chatcmpl-6cf64ec4-22be-9a5b-b8fb-8dec8adcada7",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 242,
+      "outputTokens": 1171,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 242,
+        "total_tokens": 1413,
+        "completion_tokens": 1171,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 242
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 37550,
+      "quality": "valid",
+      "listMicros": 37550
+    },
+    {
+      "slot": "coding-03/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "dbb80009-7c1b-9c72-bce7-b59964bbbd70",
+      "operationId": "chatcmpl-dbb80009-7c1b-9c72-bce7-b59964bbbd70",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 249,
+      "outputTokens": 628,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 249,
+        "total_tokens": 877,
+        "completion_tokens": 628,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 249
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 21330,
+      "quality": "valid",
+      "listMicros": 21330
+    },
+    {
+      "slot": "coding-04/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "71c9bb27-a207-9564-9916-9a830e5ed3fe",
+      "operationId": "chatcmpl-71c9bb27-a207-9564-9916-9a830e5ed3fe",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 295,
+      "outputTokens": 129,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 295,
+        "total_tokens": 424,
+        "completion_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 295
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 6820,
+      "quality": "valid",
+      "listMicros": 6820
+    },
+    {
+      "slot": "coding-04/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "422dd6d1-db73-9799-913b-ae42f09e01d5",
+      "operationId": "chatcmpl-422dd6d1-db73-9799-913b-ae42f09e01d5",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 295,
+      "outputTokens": 129,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 295,
+        "total_tokens": 424,
+        "completion_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 295
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 4388
+    },
+    {
+      "slot": "coding-03/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "d5f2c7d0-a4ba-906f-bfc1-cf5eccd3f456",
+      "operationId": "chatcmpl-d5f2c7d0-a4ba-906f-bfc1-cf5eccd3f456",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 249,
+      "outputTokens": 486,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 249,
+        "total_tokens": 735,
+        "completion_tokens": 486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 249
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 17070,
+      "quality": "valid",
+      "listMicros": 17070
+    },
+    {
+      "slot": "coding-04/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "3ea7a500-3a80-9f3b-8c78-469bd8d6bdaf",
+      "operationId": "chatcmpl-3ea7a500-3a80-9f3b-8c78-469bd8d6bdaf",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 295,
+      "outputTokens": 129,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 295,
+        "total_tokens": 424,
+        "completion_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 295
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 4388
+    },
+    {
+      "slot": "coding-05/1",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "48188f0c-f667-9107-ac7d-da7cbe7898de",
+      "operationId": "chatcmpl-48188f0c-f667-9107-ac7d-da7cbe7898de",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 295,
+      "outputTokens": 379,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 295,
+        "total_tokens": 674,
+        "completion_tokens": 379,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 295
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "invalid_structure",
+      "listMicros": 11888
+    },
+    {
+      "slot": "coding-05/2",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "21864ca6-25bd-9c22-9c49-797b4b0ec857",
+      "operationId": "chatcmpl-21864ca6-25bd-9c22-9c49-797b4b0ec857",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 295,
+      "outputTokens": 433,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 295,
+        "total_tokens": 728,
+        "completion_tokens": 433,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 295
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 13508
+    },
+    {
+      "slot": "coding-05/3",
+      "group": "workshop",
+      "repairOf": null,
+      "requestId": "a4d94462-5f56-9d08-a334-75f5ef81b5ee",
+      "operationId": "chatcmpl-a4d94462-5f56-9d08-a334-75f5ef81b5ee",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 295,
+      "outputTokens": 607,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 295,
+        "total_tokens": 902,
+        "completion_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 295
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 18728
+    },
+    {
+      "slot": "ab-system-2/a",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "c4af7352-2ead-9959-b794-3cf596860643",
+      "operationId": "chatcmpl-c4af7352-2ead-9959-b794-3cf596860643",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 77,
+      "outputTokens": 328,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 77,
+        "total_tokens": 405,
+        "completion_tokens": 328,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 77
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 10610,
+      "quality": "valid",
+      "listMicros": 10610
+    },
+    {
+      "slot": "ab-user-1/a",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "fb737ac6-67c4-99dc-b9a6-29b73ec71a2c",
+      "operationId": "chatcmpl-fb737ac6-67c4-99dc-b9a6-29b73ec71a2c",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 107,
+      "outputTokens": 83,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 107,
+        "total_tokens": 190,
+        "completion_tokens": 83,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 107
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 3560,
+      "quality": "valid",
+      "listMicros": 3560
+    },
+    {
+      "slot": "ab-system-2/b",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "215a6a82-85e6-9c8b-9fc2-7c50e3a07b0f",
+      "operationId": "chatcmpl-215a6a82-85e6-9c8b-9fc2-7c50e3a07b0f",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 109,
+      "outputTokens": 230,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 109,
+        "total_tokens": 339,
+        "completion_tokens": 230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 109
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 7990,
+      "quality": "valid",
+      "listMicros": 7990
+    },
+    {
+      "slot": "ab-user-1/b",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "f1712917-6ff1-934f-afab-e2c0e8847999",
+      "operationId": "chatcmpl-f1712917-6ff1-934f-afab-e2c0e8847999",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 142,
+      "outputTokens": 76,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 142,
+        "total_tokens": 218,
+        "completion_tokens": 76,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 142
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 3700,
+      "quality": "valid",
+      "listMicros": 3700
+    },
+    {
+      "slot": "ab-user-2/a",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "16aa6ec1-4469-9b93-a828-15514f2bef69",
+      "operationId": "chatcmpl-16aa6ec1-4469-9b93-a828-15514f2bef69",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 89,
+      "outputTokens": 165,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 89,
+        "total_tokens": 254,
+        "completion_tokens": 165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 89
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 5840,
+      "quality": "valid",
+      "listMicros": 5840
+    },
+    {
+      "slot": "ab-user-2/b",
+      "group": "comparison",
+      "repairOf": null,
+      "requestId": "e6a66641-fcc7-9480-a9a8-cf0a024cde95",
+      "operationId": "chatcmpl-e6a66641-fcc7-9480-a9a8-cf0a024cde95",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 121,
+      "outputTokens": 396,
+      "cachedTokens": 0,
+      "providerUsage": {
+        "prompt_tokens": 121,
+        "total_tokens": 517,
+        "completion_tokens": 396,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 121
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": 13090,
+      "quality": "valid",
+      "listMicros": 13090
+    },
+    {
+      "slot": "coding-05/1",
+      "group": "workshop",
+      "repairOf": "chatcmpl-48188f0c-f667-9107-ac7d-da7cbe7898de",
+      "requestId": "6c81ac12-c169-9265-9934-5b6697c61dae",
+      "operationId": "chatcmpl-6c81ac12-c169-9265-9934-5b6697c61dae",
+      "confirmed": 1,
+      "status": 200,
+      "inputTokens": 711,
+      "outputTokens": 380,
+      "cachedTokens": 256,
+      "providerUsage": {
+        "prompt_tokens": 711,
+        "total_tokens": 1091,
+        "completion_tokens": 380,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 711
+        },
+        "completion_tokens_details": {}
+      },
+      "applicationCostMicros": null,
+      "quality": "valid",
+      "listMicros": 16078
+    },
+    {
+      "slot": "qa-01-1",
+      "group": "qa",
+      "runId": "90642bbd-75f1-4f8f-9060-e4f2ae776a5c",
+      "dispatchId": "4961584b-350f-427a-823a-767f215fcaf6",
+      "operationId": "chatcmpl-e630b8b3-2081-9a71-a75d-5d9640d038b0",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2390,
+      "ledgerCostMicros": 2390,
+      "quality": "valid",
+      "listMicros": 2390
+    },
+    {
+      "slot": "qa-01-2",
+      "group": "qa",
+      "runId": "abc883fd-cc1b-47b2-9706-c5e26a3e9731",
+      "dispatchId": "7236668b-dbdf-4d27-a86f-6fcefc514658",
+      "operationId": "chatcmpl-a316ec94-a416-9f97-8fda-9e8bde26f3ba",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2390,
+      "ledgerCostMicros": 2390,
+      "quality": "valid",
+      "listMicros": 2390
+    },
+    {
+      "slot": "qa-01-3",
+      "group": "qa",
+      "runId": "d87f5e16-aa8b-4970-bc28-05a0260a627a",
+      "dispatchId": "62465c1e-56d8-40d5-8530-cf98327a678c",
+      "operationId": "chatcmpl-c1274a48-956e-95d1-8aa8-3b549665d26f",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2390,
+      "ledgerCostMicros": 2390,
+      "quality": "valid",
+      "listMicros": 2390
+    },
+    {
+      "slot": "qa-02-1",
+      "group": "qa",
+      "runId": "c6d30f84-418d-4321-9e99-3321b2ecfd91",
+      "dispatchId": "50d70d4d-9f51-4715-8bf9-ae488197c06a",
+      "operationId": "chatcmpl-b9493e26-f863-935b-8fcd-dd07f202c15d",
+      "confirmed": 1,
+      "inputTokens": 156,
+      "outputTokens": 26,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 156,
+        "outputTokens": 26
+      },
+      "applicationCostMicros": 2340,
+      "ledgerCostMicros": 2340,
+      "quality": "valid",
+      "listMicros": 2340
+    },
+    {
+      "slot": "qa-02-2",
+      "group": "qa",
+      "runId": "6311eff1-f075-46fa-a3d8-484de42fcb21",
+      "dispatchId": "953b9835-8e76-4edf-8874-463562daa272",
+      "operationId": "chatcmpl-fa85443d-edcc-9fde-adbb-473643ec1407",
+      "confirmed": 1,
+      "inputTokens": 156,
+      "outputTokens": 36,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 156,
+        "outputTokens": 36
+      },
+      "applicationCostMicros": 2640,
+      "ledgerCostMicros": 2640,
+      "quality": "valid",
+      "listMicros": 2640
+    },
+    {
+      "slot": "qa-02-3",
+      "group": "qa",
+      "runId": "156c6342-2bbf-4529-9c91-c47c502f02a2",
+      "dispatchId": "c969c918-9980-47f7-834d-020229141a84",
+      "operationId": "chatcmpl-0e88c8f2-74cf-93ba-8b80-17741ae541d8",
+      "confirmed": 1,
+      "inputTokens": 156,
+      "outputTokens": 36,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 156,
+        "outputTokens": 36
+      },
+      "applicationCostMicros": 2640,
+      "ledgerCostMicros": 2640,
+      "quality": "valid",
+      "listMicros": 2640
+    },
+    {
+      "slot": "qa-03-1",
+      "group": "qa",
+      "runId": "b51dcb13-a01e-442a-b2e8-0fa263a3cf6c",
+      "dispatchId": "2d4773ea-3789-4f2f-9dfe-8257027c6ca8",
+      "operationId": "chatcmpl-36f02883-4de0-9041-b8db-3fca2565da91",
+      "confirmed": 1,
+      "inputTokens": 146,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 146,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2210,
+      "ledgerCostMicros": 2210,
+      "quality": "valid",
+      "listMicros": 2210
+    },
+    {
+      "slot": "qa-03-2",
+      "group": "qa",
+      "runId": "66d02e70-e91e-4cdf-9c40-999012da3fae",
+      "dispatchId": "4a5fa47f-6f19-4570-af42-8df1614fac21",
+      "operationId": "chatcmpl-65165d64-b3be-99bd-8a45-d1a071bc4698",
+      "confirmed": 1,
+      "inputTokens": 146,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 146,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2210,
+      "ledgerCostMicros": 2210,
+      "quality": "valid",
+      "listMicros": 2210
+    },
+    {
+      "slot": "qa-03-3",
+      "group": "qa",
+      "runId": "7c813be5-6974-48cb-abb4-4204d48b23b5",
+      "dispatchId": "9b37a365-577f-4314-a70f-7ae1626b75d1",
+      "operationId": "chatcmpl-0a724008-4758-9181-8080-9932ab17164f",
+      "confirmed": 1,
+      "inputTokens": 146,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 146,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2210,
+      "ledgerCostMicros": 2210,
+      "quality": "valid",
+      "listMicros": 2210
+    },
+    {
+      "slot": "qa-04-1",
+      "group": "qa",
+      "runId": "3ec8f8c9-822f-481c-a3d6-92d69936c413",
+      "dispatchId": "43ebdca4-552d-4e57-bedc-ad528f2ac92d",
+      "operationId": "chatcmpl-41c8b857-0e61-9be6-b90e-32a7319dfcc2",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 28,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 28
+      },
+      "applicationCostMicros": 2330,
+      "ledgerCostMicros": 2330,
+      "quality": "valid",
+      "listMicros": 2330
+    },
+    {
+      "slot": "qa-04-2",
+      "group": "qa",
+      "runId": "b966f8f0-0285-4216-a9e0-977ba28c803c",
+      "dispatchId": "b52d0fde-a671-4295-98b4-9bcd08e50577",
+      "operationId": "chatcmpl-76828a82-0413-9f5c-b2ba-8397959fec3e",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 28,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 28
+      },
+      "applicationCostMicros": 2330,
+      "ledgerCostMicros": 2330,
+      "quality": "valid",
+      "listMicros": 2330
+    },
+    {
+      "slot": "qa-04-3",
+      "group": "qa",
+      "runId": "bf86ba0a-46be-4dec-9e9e-a8091833a362",
+      "dispatchId": "d09acb21-5927-45a4-abb9-432eec430fc8",
+      "operationId": "chatcmpl-8c9791e7-5f4c-9a6a-92ec-49a0f49e1771",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 28,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 28
+      },
+      "applicationCostMicros": 2330,
+      "ledgerCostMicros": 2330,
+      "quality": "valid",
+      "listMicros": 2330
+    },
+    {
+      "slot": "qa-05-1",
+      "group": "qa",
+      "runId": "75373c24-a95f-4ae9-b860-1b456cda33d9",
+      "dispatchId": "08c72f28-1f7f-4d73-8b8c-ee22a8b57534",
+      "operationId": "chatcmpl-68c7302e-9a01-90e8-bfe4-4fd4599aa5f1",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2200,
+      "ledgerCostMicros": 2200,
+      "quality": "valid",
+      "listMicros": 2200
+    },
+    {
+      "slot": "qa-05-2",
+      "group": "qa",
+      "runId": "ca1f07db-6f00-48e8-86c6-4932a616231d",
+      "dispatchId": "8ba7066e-c13b-4248-bb94-efc804d067f7",
+      "operationId": "chatcmpl-32d9d3e6-ded0-9774-b8a8-7481d80c6bff",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2200,
+      "ledgerCostMicros": 2200,
+      "quality": "valid",
+      "listMicros": 2200
+    },
+    {
+      "slot": "qa-05-3",
+      "group": "qa",
+      "runId": "4371d061-3dc1-4ab2-945d-0508fe92b4f4",
+      "dispatchId": "cc406bbb-a775-40b2-bca7-da6084c433f8",
+      "operationId": "chatcmpl-ca5093ee-86c1-99b4-9f7d-d043e2fb843b",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2200,
+      "ledgerCostMicros": 2200,
+      "quality": "valid",
+      "listMicros": 2200
+    },
+    {
+      "slot": "qa-06-1",
+      "group": "qa",
+      "runId": "efecf49d-32cc-4e3a-9096-d078d6e51ce0",
+      "dispatchId": "42001803-d556-485d-b849-97ae45ba8c73",
+      "operationId": "chatcmpl-02fea50b-911f-9fde-8933-4f2e6af2db82",
+      "confirmed": 1,
+      "inputTokens": 152,
+      "outputTokens": 33,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 152,
+        "outputTokens": 33
+      },
+      "applicationCostMicros": 2510,
+      "ledgerCostMicros": 2510,
+      "quality": "valid",
+      "listMicros": 2510
+    },
+    {
+      "slot": "qa-06-2",
+      "group": "qa",
+      "runId": "bf96515c-431d-4044-b73c-b9c5fd67ba71",
+      "dispatchId": "04c91904-efca-4381-97c4-b110c79ea639",
+      "operationId": "chatcmpl-ddeed024-9319-96c8-b2b2-8e4980307b55",
+      "confirmed": 1,
+      "inputTokens": 152,
+      "outputTokens": 33,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 152,
+        "outputTokens": 33
+      },
+      "applicationCostMicros": 2510,
+      "ledgerCostMicros": 2510,
+      "quality": "valid",
+      "listMicros": 2510
+    },
+    {
+      "slot": "qa-06-3",
+      "group": "qa",
+      "runId": "a74ab897-85b4-4462-a580-4d3a5f2093ee",
+      "dispatchId": "723c339e-8c02-48d9-a22c-58def835f857",
+      "operationId": "chatcmpl-75e349b2-795d-9baf-b3d5-a945a8a8a3e9",
+      "confirmed": 1,
+      "inputTokens": 152,
+      "outputTokens": 33,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 152,
+        "outputTokens": 33
+      },
+      "applicationCostMicros": 2510,
+      "ledgerCostMicros": 2510,
+      "quality": "valid",
+      "listMicros": 2510
+    },
+    {
+      "slot": "qa-07-1",
+      "group": "qa",
+      "runId": "9ba54d9a-e004-4fae-b09e-1d778188023d",
+      "dispatchId": "a137d401-a518-4cb3-adc5-37cc68e056a3",
+      "operationId": "chatcmpl-ef220cb5-227c-95c5-88b4-985cb007be4f",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 27,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 27
+      },
+      "applicationCostMicros": 2300,
+      "ledgerCostMicros": 2300,
+      "quality": "valid",
+      "listMicros": 2300
+    },
+    {
+      "slot": "qa-07-2",
+      "group": "qa",
+      "runId": "856a7e9e-91e4-4722-a95e-1e48dd5fb6b3",
+      "dispatchId": "2418ade1-52c1-4cd8-8194-5962c658bd4a",
+      "operationId": "chatcmpl-5492ec4e-b8e8-90e2-a972-4e65c53e8237",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 27,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 27
+      },
+      "applicationCostMicros": 2300,
+      "ledgerCostMicros": 2300,
+      "quality": "valid",
+      "listMicros": 2300
+    },
+    {
+      "slot": "qa-07-3",
+      "group": "qa",
+      "runId": "50fa99a2-85e3-4e83-b496-2b1bf06a87a8",
+      "dispatchId": "7fe08844-647d-4370-b789-816d3d60cccd",
+      "operationId": "chatcmpl-a04a1eaf-4882-9026-bf04-0d5427ecc097",
+      "confirmed": 1,
+      "inputTokens": 149,
+      "outputTokens": 27,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 149,
+        "outputTokens": 27
+      },
+      "applicationCostMicros": 2300,
+      "ledgerCostMicros": 2300,
+      "quality": "valid",
+      "listMicros": 2300
+    },
+    {
+      "slot": "qa-08-1",
+      "group": "qa",
+      "runId": "8151b52c-dda9-4468-adc1-72c3d3becf4b",
+      "dispatchId": "c968bb2e-e5d8-4bb7-af08-61995bcdc096",
+      "operationId": "chatcmpl-2a9bfa77-5447-9738-9671-448f9f7fbe92",
+      "confirmed": 1,
+      "inputTokens": 144,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 144,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2190,
+      "ledgerCostMicros": 2190,
+      "quality": "valid",
+      "listMicros": 2190
+    },
+    {
+      "slot": "qa-08-2",
+      "group": "qa",
+      "runId": "c4c68f0a-bbe4-4eb6-b1a9-e1e5249cc3d8",
+      "dispatchId": "1f47913c-1acb-49cb-9c4f-55a9235fb212",
+      "operationId": "chatcmpl-f9b7aa52-6166-9c1d-a67e-de83da4b68ec",
+      "confirmed": 1,
+      "inputTokens": 144,
+      "outputTokens": 25,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 144,
+        "outputTokens": 25
+      },
+      "applicationCostMicros": 2190,
+      "ledgerCostMicros": 2190,
+      "quality": "valid",
+      "listMicros": 2190
+    },
+    {
+      "slot": "qa-08-3",
+      "group": "qa",
+      "runId": "6c66dea5-3d02-4991-8332-bec2c2c08e14",
+      "dispatchId": "f010ec77-e876-4d0a-aa3b-0b1d6de302fd",
+      "operationId": "chatcmpl-83addf01-17bf-9110-bef9-281dc1d69147",
+      "confirmed": 1,
+      "inputTokens": 144,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "code": "QA_RESULT_REJECTED",
+        "inputTokens": 144,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2340,
+      "ledgerCostMicros": 2340,
+      "quality": "invalid_structure",
+      "listMicros": 2340
+    },
+    {
+      "slot": "qa-09-1",
+      "group": "qa",
+      "runId": "e32210b9-3320-427f-a902-bbfc86250c63",
+      "dispatchId": "111e58cb-a08d-4525-b767-4a06c62f22ee",
+      "operationId": "chatcmpl-5f32b61c-a263-9bc9-918d-631d11adacd0",
+      "confirmed": 1,
+      "inputTokens": 150,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 150,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2400,
+      "ledgerCostMicros": 2400,
+      "quality": "valid",
+      "listMicros": 2400
+    },
+    {
+      "slot": "qa-09-2",
+      "group": "qa",
+      "runId": "eb58b6d4-02de-4807-ba8d-85fe709ea6f0",
+      "dispatchId": "28850d66-8834-48df-b292-597fd51f5111",
+      "operationId": "chatcmpl-d1db4ae6-5c48-9f71-95b1-2bab35617889",
+      "confirmed": 1,
+      "inputTokens": 150,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 150,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2400,
+      "ledgerCostMicros": 2400,
+      "quality": "valid",
+      "listMicros": 2400
+    },
+    {
+      "slot": "qa-09-3",
+      "group": "qa",
+      "runId": "bfc09883-d386-4999-8e31-8dc0f32faa38",
+      "dispatchId": "b48ca86c-cb7a-4bdc-ae6b-eed12ec712c2",
+      "operationId": "chatcmpl-1d557608-514f-9c3f-948f-e3beeaf8ffdb",
+      "confirmed": 1,
+      "inputTokens": 150,
+      "outputTokens": 30,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 150,
+        "outputTokens": 30
+      },
+      "applicationCostMicros": 2400,
+      "ledgerCostMicros": 2400,
+      "quality": "valid",
+      "listMicros": 2400
+    },
+    {
+      "slot": "qa-10-1",
+      "group": "qa",
+      "runId": "c90fa30f-a626-4575-8b51-6cf6636df8d8",
+      "dispatchId": "41e43a8c-a127-48e2-a87c-be35ea39c274",
+      "operationId": "chatcmpl-ec3ac328-846a-96f4-a2ef-bc53ad9458be",
+      "confirmed": 1,
+      "inputTokens": 147,
+      "outputTokens": 31,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "code": "QA_RESULT_REJECTED",
+        "inputTokens": 147,
+        "outputTokens": 31
+      },
+      "applicationCostMicros": 2400,
+      "ledgerCostMicros": 2400,
+      "quality": "invalid_structure",
+      "listMicros": 2400
+    },
+    {
+      "slot": "qa-10-2",
+      "group": "qa",
+      "runId": "8357c00f-3554-4d88-af29-6b9595937208",
+      "dispatchId": "85b71daa-1692-4588-bc77-354124e7fc82",
+      "operationId": "chatcmpl-27779eb7-8d7e-98c2-a26b-f87a5309bdf6",
+      "confirmed": 1,
+      "inputTokens": 147,
+      "outputTokens": 26,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 147,
+        "outputTokens": 26
+      },
+      "applicationCostMicros": 2250,
+      "ledgerCostMicros": 2250,
+      "quality": "valid",
+      "listMicros": 2250
+    },
+    {
+      "slot": "qa-10-3",
+      "group": "qa",
+      "runId": "36665483-d08f-44ed-8940-fc746f82b5c6",
+      "dispatchId": "1ee75047-5a80-4050-aaa5-61376d2ec3ee",
+      "operationId": "chatcmpl-8ec963ec-79c1-9ffe-88d2-ced250150c1b",
+      "confirmed": 1,
+      "inputTokens": 147,
+      "outputTokens": 26,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 147,
+        "outputTokens": 26
+      },
+      "applicationCostMicros": 2250,
+      "ledgerCostMicros": 2250,
+      "quality": "valid",
+      "listMicros": 2250
+    },
+    {
+      "slot": "qa-11-1",
+      "group": "qa",
+      "runId": "561df294-b2c3-4580-bf77-e8437db99ca5",
+      "dispatchId": "3a9cc9b5-1efe-477e-a978-46634eb1b43f",
+      "operationId": "chatcmpl-fe224f44-49bd-965d-8995-6c8ec2239b28",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1780,
+      "ledgerCostMicros": 1780,
+      "quality": "valid",
+      "listMicros": 1780
+    },
+    {
+      "slot": "qa-11-2",
+      "group": "qa",
+      "runId": "def95f16-6821-4593-ba34-2eb82d624f23",
+      "dispatchId": "72d9a5b0-6b75-4dec-afc7-f9eb7a5054b6",
+      "operationId": "chatcmpl-6a061a7e-26cf-9863-be32-91e0822555b1",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1780,
+      "ledgerCostMicros": 1780,
+      "quality": "valid",
+      "listMicros": 1780
+    },
+    {
+      "slot": "qa-11-3",
+      "group": "qa",
+      "runId": "163bfe2a-f92a-448b-99c6-67abec172e42",
+      "dispatchId": "b2a6d556-5cf7-4e72-b0ed-35c7b5ce6293",
+      "operationId": "chatcmpl-9825ebfe-16fc-9414-aa39-48bcec9b4e10",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1780,
+      "ledgerCostMicros": 1780,
+      "quality": "valid",
+      "listMicros": 1780
+    },
+    {
+      "slot": "qa-12-1",
+      "group": "qa",
+      "runId": "e2494ae7-6b4a-4946-83ed-bc901f73c85e",
+      "dispatchId": "070204e2-8dee-4290-a942-88e19f18edb2",
+      "operationId": "chatcmpl-170f5342-4823-9e9f-b8c5-ca9a4c40e1e7",
+      "confirmed": 1,
+      "inputTokens": 146,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 146,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1790,
+      "ledgerCostMicros": 1790,
+      "quality": "valid",
+      "listMicros": 1790
+    },
+    {
+      "slot": "qa-12-2",
+      "group": "qa",
+      "runId": "fed6dc23-2387-4f79-b77b-531bbf6f6432",
+      "dispatchId": "b5315a30-220b-4551-9b78-9bbb6ab297c2",
+      "operationId": "chatcmpl-395e9b56-0ea0-908b-bce1-12852fa3548b",
+      "confirmed": 1,
+      "inputTokens": 146,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 146,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1790,
+      "ledgerCostMicros": 1790,
+      "quality": "valid",
+      "listMicros": 1790
+    },
+    {
+      "slot": "qa-12-3",
+      "group": "qa",
+      "runId": "495cbbfd-e5bd-4662-82c9-9d33f8adcb16",
+      "dispatchId": "f446db2d-8968-441e-a183-fb0c0431b839",
+      "operationId": "chatcmpl-57052c78-4538-9ebe-b802-cfb45d130d04",
+      "confirmed": 1,
+      "inputTokens": 146,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 146,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1790,
+      "ledgerCostMicros": 1790,
+      "quality": "valid",
+      "listMicros": 1790
+    },
+    {
+      "slot": "qa-13-1",
+      "group": "qa",
+      "runId": "af7db174-fba6-452d-a875-834cb6b0af70",
+      "dispatchId": "c6655bdf-8162-40fc-99c4-706b6eeaa1d6",
+      "operationId": "chatcmpl-6d2c8725-1268-91b2-b80e-0c0bf0502446",
+      "confirmed": 1,
+      "inputTokens": 157,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 157,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1900,
+      "ledgerCostMicros": 1900,
+      "quality": "valid",
+      "listMicros": 1900
+    },
+    {
+      "slot": "qa-13-2",
+      "group": "qa",
+      "runId": "1438078e-e18b-4055-8df0-1b75b10ae258",
+      "dispatchId": "f808c471-9c6b-4f19-bcbd-bedfd2746661",
+      "operationId": "chatcmpl-7d1b33c3-8f30-9626-bd2d-63978b4d8a38",
+      "confirmed": 1,
+      "inputTokens": 157,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 157,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1900,
+      "ledgerCostMicros": 1900,
+      "quality": "valid",
+      "listMicros": 1900
+    },
+    {
+      "slot": "qa-13-3",
+      "group": "qa",
+      "runId": "a505680d-a418-437e-92ac-f3a30db9cda1",
+      "dispatchId": "6c0c9d94-3281-4f1c-a952-205f48c5bceb",
+      "operationId": "chatcmpl-6af4ae3d-29b8-91f3-b5ae-87b5bead77ba",
+      "confirmed": 1,
+      "inputTokens": 157,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 157,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1900,
+      "ledgerCostMicros": 1900,
+      "quality": "valid",
+      "listMicros": 1900
+    },
+    {
+      "slot": "qa-14-1",
+      "group": "qa",
+      "runId": "4511eb5e-9240-4962-9d85-e29de4659148",
+      "dispatchId": "1811b1a4-dd10-475a-850d-345f0ab4b55e",
+      "operationId": "chatcmpl-b22023dc-9862-9b93-9cc7-63587939c856",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1780,
+      "ledgerCostMicros": 1780,
+      "quality": "valid",
+      "listMicros": 1780
+    },
+    {
+      "slot": "qa-14-2",
+      "group": "qa",
+      "runId": "537f0946-3b29-404f-8d71-6f7383750b7f",
+      "dispatchId": "8143fa48-c8ce-43d9-81d3-25146129bf3f",
+      "operationId": "chatcmpl-e365c193-4cc3-995b-9214-955299a16232",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1780,
+      "ledgerCostMicros": 1780,
+      "quality": "valid",
+      "listMicros": 1780
+    },
+    {
+      "slot": "qa-14-3",
+      "group": "qa",
+      "runId": "084ba81a-71df-4ae4-b957-f315eecbec82",
+      "dispatchId": "a486b9c3-0baa-4856-922d-911e0412a5a9",
+      "operationId": "chatcmpl-85fd2df0-1020-9432-8d3b-702bcd738577",
+      "confirmed": 1,
+      "inputTokens": 145,
+      "outputTokens": 11,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 145,
+        "outputTokens": 11
+      },
+      "applicationCostMicros": 1780,
+      "ledgerCostMicros": 1780,
+      "quality": "valid",
+      "listMicros": 1780
+    },
+    {
+      "slot": "qa-15-1",
+      "group": "qa",
+      "runId": "eaf98aa0-7b21-4ebb-9f06-109f84dbfe53",
+      "dispatchId": "bcf27cf8-648e-45b3-a201-398c525b767a",
+      "operationId": "chatcmpl-1f70c31d-6021-9aca-93e4-e43b3ff43bd6",
+      "confirmed": 1,
+      "inputTokens": 173,
+      "outputTokens": 51,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 173,
+        "outputTokens": 51
+      },
+      "applicationCostMicros": 3260,
+      "ledgerCostMicros": 3260,
+      "quality": "valid",
+      "listMicros": 3260
+    },
+    {
+      "slot": "qa-15-2",
+      "group": "qa",
+      "runId": "39b29bc9-2fec-4f6e-8c09-83a8065afd92",
+      "dispatchId": "65e968f0-0ac6-4bb5-9f30-ebe94de33569",
+      "operationId": "chatcmpl-53c61555-415f-9747-8685-8c57bc35eee1",
+      "confirmed": 1,
+      "inputTokens": 173,
+      "outputTokens": 51,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 173,
+        "outputTokens": 51
+      },
+      "applicationCostMicros": 3260,
+      "ledgerCostMicros": 3260,
+      "quality": "valid",
+      "listMicros": 3260
+    },
+    {
+      "slot": "qa-15-3",
+      "group": "qa",
+      "runId": "1381b755-ac47-4835-aed8-75583f3beebc",
+      "dispatchId": "8bf77baf-c3ec-4d00-a191-25732ca5ed52",
+      "operationId": "chatcmpl-ebdb4610-62f5-9312-8a9d-426a4318919e",
+      "confirmed": 1,
+      "inputTokens": 173,
+      "outputTokens": 51,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 173,
+        "outputTokens": 51
+      },
+      "applicationCostMicros": 3260,
+      "ledgerCostMicros": 3260,
+      "quality": "valid",
+      "listMicros": 3260
+    },
+    {
+      "slot": "qa-16-1",
+      "group": "qa",
+      "runId": "c070ec20-9632-4035-b457-38289ebbe88a",
+      "dispatchId": "047cf26c-b0e0-4350-91d0-15fdad663524",
+      "operationId": "chatcmpl-5017768e-36fa-9515-85f2-1f06d96edc98",
+      "confirmed": 1,
+      "inputTokens": 162,
+      "outputTokens": 43,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 162,
+        "outputTokens": 43
+      },
+      "applicationCostMicros": 2910,
+      "ledgerCostMicros": 2910,
+      "quality": "valid",
+      "listMicros": 2910
+    },
+    {
+      "slot": "qa-16-2",
+      "group": "qa",
+      "runId": "b71becb2-be0e-459f-b540-e67ab6972264",
+      "dispatchId": "85727275-f0cb-4a97-9fe5-be2c417ae9fc",
+      "operationId": "chatcmpl-48bd604d-10f1-98c9-91c5-a372dbf51428",
+      "confirmed": 1,
+      "inputTokens": 162,
+      "outputTokens": 43,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 162,
+        "outputTokens": 43
+      },
+      "applicationCostMicros": 2910,
+      "ledgerCostMicros": 2910,
+      "quality": "valid",
+      "listMicros": 2910
+    },
+    {
+      "slot": "qa-16-3",
+      "group": "qa",
+      "runId": "815763e6-75ef-442e-a6e1-5fc5bf59aa2a",
+      "dispatchId": "d91e4f16-f999-4e0e-97a5-7e1c17faead1",
+      "operationId": "chatcmpl-1a6a2ed8-453b-9339-8293-8efb9340c551",
+      "confirmed": 1,
+      "inputTokens": 162,
+      "outputTokens": 43,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 162,
+        "outputTokens": 43
+      },
+      "applicationCostMicros": 2910,
+      "ledgerCostMicros": 2910,
+      "quality": "valid",
+      "listMicros": 2910
+    },
+    {
+      "slot": "qa-17-1",
+      "group": "qa",
+      "runId": "f4bb6dff-1f98-4506-a013-df1915eaa7bd",
+      "dispatchId": "ddeba9e2-ba9e-48aa-8a57-51f472d09062",
+      "operationId": "chatcmpl-1624fd20-0f6f-91ec-b077-ef1143b5b1e6",
+      "confirmed": 1,
+      "inputTokens": 157,
+      "outputTokens": 38,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 157,
+        "outputTokens": 38
+      },
+      "applicationCostMicros": 2710,
+      "ledgerCostMicros": 2710,
+      "quality": "valid",
+      "listMicros": 2710
+    },
+    {
+      "slot": "qa-17-2",
+      "group": "qa",
+      "runId": "3e0e39c2-ffc5-4d57-9cef-6d6d2b07e730",
+      "dispatchId": "bacef07e-657d-4897-bba5-bf5991877944",
+      "operationId": "chatcmpl-eb88ba6a-b245-93f2-be03-f701d71d7509",
+      "confirmed": 1,
+      "inputTokens": 157,
+      "outputTokens": 38,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 157,
+        "outputTokens": 38
+      },
+      "applicationCostMicros": 2710,
+      "ledgerCostMicros": 2710,
+      "quality": "valid",
+      "listMicros": 2710
+    },
+    {
+      "slot": "qa-17-3",
+      "group": "qa",
+      "runId": "41c82928-dd1d-4431-9260-008ed840aa2c",
+      "dispatchId": "1f40d64c-ef58-44bd-9f4f-63e2da598717",
+      "operationId": "chatcmpl-3e124666-4371-90f1-aaa5-24107cb695e6",
+      "confirmed": 1,
+      "inputTokens": 157,
+      "outputTokens": 38,
+      "cachedTokens": 0,
+      "transportEvidence": {
+        "inputTokens": 157,
+        "outputTokens": 38
+      },
+      "applicationCostMicros": 2710,
+      "ledgerCostMicros": 2710,
+      "quality": "valid",
+      "listMicros": 2710
+    }
+  ],
+  "priceSource": "https://help.aliyun.com/zh/model-studio/qwen4-max"
+}

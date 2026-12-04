@@ -1,0 +1,285 @@
+{
+  "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "imageDigest": "sha256:a318169dc0a59137b1d3425f47ee4c4e34ffca38949aeaa408032b1dd619754c",
+  "configDigest": "f9af62cf46cd485618a8e1551705009f44be0b81212dd5cd49ffd4e1262575aa",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "task": "L2-I02-03",
+  "status": "BLOCKED",
+  "authorization": {
+    "task": "L2-I02-03",
+    "candidateSha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+    "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+    "approvedBy": "workspace-user",
+    "startsAt": "2026-11-30T08:14:56.164Z",
+    "endsAt": "2026-12-01T08:14:56.164Z",
+    "intersectionEndsAt": "2026-12-01T06:07:55Z",
+    "scenario": "b",
+    "maxAdditionalParents": 1,
+    "maxAdditionalDispatches": 1,
+    "allowResendAfterProviderDispatch": false,
+    "existingASuccessReceiptReused": true,
+    "dbTransport": "existing local TLS verify-full",
+    "p01ReservedNormalDispatches": 18
+  },
+  "bRequeue": {
+    "parentsUsed": 1,
+    "parentsAuthorized": 1,
+    "physicalUsed": 0,
+    "physicalAuthorized": 1,
+    "providerReceiptsAdded": 0,
+    "applicationFeeCnyMicros": 0,
+    "identifiersUnchangedDuringRollback": true,
+    "accepted": {
+      "name": "queued-b",
+      "id": "575fd828-ee5e-4a1a-a87e-75055669ad28",
+      "state": "queued",
+      "build": "po-controlled-b-70f3791b2c1f5af7",
+      "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+      "queueDeadline": 1796026713011
+    },
+    "retainedAfterRollback": {
+      "id": "575fd828-ee5e-4a1a-a87e-75055669ad28",
+      "state": "queued",
+      "error_code": null,
+      "leg": "b-r2",
+      "build": "po-controlled-b-70f3791b2c1f5af7",
+      "adapter": "prompt-adapter-v2-controlled",
+      "dispatches": 0,
+      "provider_receipts": 0,
+      "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+      "queueDeadline": 1796026713011
+    },
+    "terminal": {
+      "id": "575fd828-ee5e-4a1a-a87e-75055669ad28",
+      "state": "timed_out",
+      "code": "QUEUE_DEADLINE",
+      "dispatches": 0,
+      "physical": 0,
+      "providerReceipts": 0,
+      "cnyMicros": 0
+    }
+  },
+  "launch": {
+    "result": "FAIL",
+    "exitCode": 1,
+    "startedAt": "2026-11-30T08:18:02Z",
+    "endedAt": "2026-11-30T08:18:03Z",
+    "guard": "sha256sum -c --status",
+    "expectedDigests": {
+      "engine-b-admission.json": "a72119c8b7cfab01dcdadbbedaa7296141bd37c1396faff89f4d8ddfabfbb4c0",
+      "engine-b-profile.json": "9ddb01f4ee6ab15517b0355552b8a5aa027d386bc2ea5e14a0d234e8924fa792"
+    },
+    "actualDigests": {
+      "engine-b-admission.json": "5e0d324bfbef94c6a163eed46f9bac57c41f18b1fabf3e7ff13e10acd5d23b77",
+      "engine-b-profile.json": "cbcd027295320f9830793e52656c5d49ab6ed6ff31fa9e5f612b53d942d23efc"
+    },
+    "alternateWorker": "ABSENT"
+  },
+  "recoveryAfterStop": {
+    "originalEngineRestored": true,
+    "engine": {
+      "configurationDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+      "definitionRevision": 9,
+      "policyRevision": 9,
+      "dispatchEnabled": true,
+      "reason": "COMPATIBLE_FIXED_PROFILE"
+    },
+    "active": 0,
+    "evaluationQuotaRestored": true,
+    "evaluation": {
+      "daily_budget": "1",
+      "tool_success": 1,
+      "tool_attempts": 1,
+      "price_version": "bailian-beijing-qwen4-max-2026-11-28"
+    },
+    "fenceStatuses": {
+      "payment": 404,
+      "simulated": 404,
+      "adp": 404
+    }
+  },
+  "priorAttempt": {
+    "expiredB": {
+      "id": "ef08cea8-0ee0-4117-8d99-11c6b4c8d464",
+      "state": "timed_out",
+      "code": "QUEUE_DEADLINE",
+      "dispatches": 0,
+      "physical": 0,
+      "providerReceipts": 0,
+      "cnyMicros": 0
+    },
+    "successfulAReused": {
+      "id": "78df838e-ae60-4248-a28f-7ccaa8d303c7",
+      "state": "succeeded",
+      "code": "OK",
+      "dispatches": 1,
+      "physical": 1,
+      "providerReceipts": 1,
+      "cnyMicros": 2890
+    }
+  },
+  "combinedI0203": {
+    "physical": 4,
+    "providerReceipts": 4,
+    "feeCnyMicros": 12640,
+    "providerInvoice": "NOT_RUN",
+    "runs": {
+      "reference": {
+        "id": "e012382d-2336-4e4b-a9f5-2adc90c0fe80",
+        "state": "succeeded",
+        "code": "OK",
+        "dispatches": 1,
+        "physical": 1,
+        "providerReceipts": 1,
+        "cnyMicros": 3710
+      },
+      "late": {
+        "id": "57ee0e5a-349a-40c1-b325-0620231ec10e",
+        "state": "failed",
+        "code": "QA_SOURCE_CHANGED",
+        "dispatches": 0,
+        "physical": 0,
+        "providerReceipts": 0,
+        "cnyMicros": 0
+      },
+      "late-r2": {
+        "id": "f9a9d481-01e2-4be0-992c-e58cd28be777",
+        "state": "uncertain",
+        "code": "LEASE_EXPIRED_WITH_PROVIDER",
+        "dispatches": 1,
+        "physical": 1,
+        "providerReceipts": 1,
+        "cnyMicros": 3710
+      },
+      "healthy": {
+        "id": "77fbdbd5-0569-4b01-9282-0401039f4e36",
+        "state": "succeeded",
+        "code": "OK",
+        "dispatches": 1,
+        "physical": 1,
+        "providerReceipts": 1,
+        "cnyMicros": 2330
+      },
+      "b": {
+        "id": "ef08cea8-0ee0-4117-8d99-11c6b4c8d464",
+        "state": "timed_out",
+        "code": "QUEUE_DEADLINE",
+        "dispatches": 0,
+        "physical": 0,
+        "providerReceipts": 0,
+        "cnyMicros": 0
+      },
+      "a": {
+        "id": "78df838e-ae60-4248-a28f-7ccaa8d303c7",
+        "state": "succeeded",
+        "code": "OK",
+        "dispatches": 1,
+        "physical": 1,
+        "providerReceipts": 1,
+        "cnyMicros": 2890
+      },
+      "b-r2": {
+        "id": "575fd828-ee5e-4a1a-a87e-75055669ad28",
+        "state": "timed_out",
+        "code": "QUEUE_DEADLINE",
+        "dispatches": 0,
+        "physical": 0,
+        "providerReceipts": 0,
+        "cnyMicros": 0
+      }
+    }
+  },
+  "gates": {
+    "formalRunner": "NOT_RUN",
+    "formalExitCode": null,
+    "formalPassed": 0,
+    "formalTotal": 1,
+    "gI": "BLOCKED",
+    "p01": "BLOCKED",
+    "p01FormalDispatchUsed": 0,
+    "p01Reserved": 18,
+    "production": "NO-GO"
+  },
+  "evidence": [
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/admission/b-only-requeue-approval.json",
+      "sha256": "30971d40c56bc588135ece6996bdc2a49f70ba25f9e59d2d6a1ef074393002c0"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/admission/i02-03-authorization.json",
+      "sha256": "628d3eb52ef274abe2cb563b60b667a45462068202d9f9d658e56adb0ca4b478"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/rollback-switch-and-restore-progress.json",
+      "sha256": "37b41afe73e70b415c65eedc85302f06d3abfaa1f81dbcc9cb7b29cbba18bd1f"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/rollback-switch-b-r2-progress.json",
+      "sha256": "257025a2aeb9dbc8ff7357aa267424159aa22db3ee7dcd14c338f5ce772c65cf"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/evaluation-close-after-public.json",
+      "sha256": "6e00bfb0aac0a5388e87a8d2ee8666078a5e1ed9bcf8ed2ab706a625493f6a77"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/evaluation-arm-b-r2.json",
+      "sha256": "7816bab45c0dc5a5d980b6d4209a540661eacb3ea474e2a50a9454468957b1a0"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/evaluation-close.json",
+      "sha256": "daa47f8bed0c5143f0413b84822b1f1ec15037a1febe22fbef68b91be83d755a"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/rollback-run-r2.sh",
+      "sha256": "4ce59cf34787a62a22b5a228082706f7c6b504e6d7f80fcd4b2d5d5a2b0b5056"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/gi-predecessor-audit.json",
+      "sha256": "538d4a02152f74e0294f1841d4512ca073978c542579b447639ee62501545dd1"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-rollback-run-r2-readback.json",
+      "sha256": "94a3c0f1d9c901161ec1686d283a5c21e61acf36ddbe9482deef5ee2f2ee6dad"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-b-r2-failure-output.log",
+      "sha256": "a030986c4f5083da50c130750c86251092344dc0c4c4d22ed5f2171466c3879f"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-b-r2-failure-readback.json",
+      "sha256": "0dbadd5b305680a2a8cbb2462b44edb037599de30545b68de386fcc015393f8f"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-b-r2-engine-output.log",
+      "sha256": "73022bba0426a4e5dd7dc521e23f46f76e615bc0d74b69bcaab7872e4158a252"
+    },
+    {
+      "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/i0203-b-r2-engine-readback.json",
+      "sha256": "2f37ffebfde27001c44e92b40cb5cdf0ac2fce6cacfd7a6af9ce6497dbc57550"
+    }
+  ],
+  "commands": {
+    "oneShotControl": {
+      "cwd": "/Users/anray/Documents/project/zhiqiran",
+      "command": "bash .artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/run-rollback-local-b-once.sh",
+      "exitCode": 1,
+      "script": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/run-rollback-local-b-once.sh",
+        "sha256": "3650ac052546610086436285d3cc36901a54895ea1825c39627947c82defcf37"
+      }
+    },
+    "workerLaunch": {
+      "channel": "Aliyun ECS Cloud Assistant",
+      "exitCode": 1,
+      "script": {
+        "path": ".artifacts/i02-01-candidate-20261129/main-b0e5a05/recovery-20261130/ecs-rollback-run-r2.sh",
+        "sha256": "013b3cb55bf03724b1540cb5a85ce9a0e5a97df314455b3f24bf3232d35f4c98"
+      }
+    },
+    "formalRunner": {
+      "result": "NOT_RUN",
+      "exitCode": null
+    }
+  }
+}

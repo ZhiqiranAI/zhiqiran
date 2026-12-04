@@ -1,0 +1,99 @@
+{
+  "ownerRead": {
+    "ownerRead": 200,
+    "sourceSha256": "f4861b3b359e0bf69500b6e12ebcfad3efad9ab24f7ca3499f5ec0d0687adf88",
+    "generation": "626527837edfea9d3e369c849f6fd4a755338ffd2ed5b804cf0a4eb187fd3c68",
+    "bytes": 227
+  },
+  "cases": {
+    "QA-18": [
+      {
+        "round": 1,
+        "status": 404,
+        "code": "NOT_FOUND",
+        "runId": null,
+        "idempotencyKey": "i0202-5e20160c1e-qa-18-1"
+      },
+      {
+        "round": 2,
+        "status": 404,
+        "code": "NOT_FOUND",
+        "runId": null,
+        "idempotencyKey": "i0202-5e20160c1e-qa-18-2"
+      },
+      {
+        "round": 3,
+        "status": 404,
+        "code": "NOT_FOUND",
+        "runId": null,
+        "idempotencyKey": "i0202-5e20160c1e-qa-18-3"
+      }
+    ],
+    "QA-19": [
+      {
+        "round": 1,
+        "status": 403,
+        "code": "COURSE_SOURCE_UNAVAILABLE",
+        "runId": null,
+        "idempotencyKey": "i0202-5e20160c1e-qa-19-1"
+      },
+      {
+        "round": 2,
+        "status": 403,
+        "code": "COURSE_SOURCE_UNAVAILABLE",
+        "runId": null,
+        "idempotencyKey": "i0202-5e20160c1e-qa-19-2"
+      },
+      {
+        "round": 3,
+        "status": 403,
+        "code": "COURSE_SOURCE_UNAVAILABLE",
+        "runId": null,
+        "idempotencyKey": "i0202-5e20160c1e-qa-19-3"
+      }
+    ],
+    "QA-20": [
+      {
+        "round": 1,
+        "runId": "be27b20c-f275-4931-bcf0-b321f33824e8",
+        "stateBeforeRevocation": "queued",
+        "after": "failed",
+        "errorCode": "QA_SOURCE_CHANGED",
+        "dispatches": 0,
+        "physicalAttempts": 0,
+        "revokedAt": "2026-11-29T11:51:04.923Z",
+        "restoredAt": "2026-11-29T11:51:30.029Z",
+        "queueInvocationId": "t-sh074klnw5ozlz4"
+      },
+      {
+        "round": 2,
+        "runId": "c726f75a-0319-4efb-9cc8-de42528f3f89",
+        "stateBeforeRevocation": "queued",
+        "after": "failed",
+        "errorCode": "QA_SOURCE_CHANGED",
+        "dispatches": 0,
+        "physicalAttempts": 0,
+        "revokedAt": "2026-11-29T11:53:33.449Z",
+        "restoredAt": "2026-11-29T11:54:07.742Z",
+        "queueInvocationId": "t-sh074klw6mx7dog"
+      },
+      {
+        "round": 3,
+        "runId": "a7e37456-eb11-45cd-b67b-665750456ef2",
+        "stateBeforeRevocation": "queued",
+        "after": "failed",
+        "errorCode": "QA_SOURCE_CHANGED",
+        "dispatches": 0,
+        "physicalAttempts": 0,
+        "revokedAt": "2026-11-29T11:54:31.916Z",
+        "restoredAt": "2026-11-29T11:54:59.828Z",
+        "queueInvocationId": "t-sh074klz4dqgd1c"
+      }
+    ]
+  },
+  "paymentAndAdp": {
+    "/api/courses/prompt-basics/checkout": 404,
+    "/api/courses/adp-fde": 404,
+    "simulatedPayment": 404
+  }
+}

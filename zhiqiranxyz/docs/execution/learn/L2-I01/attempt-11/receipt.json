@@ -1,0 +1,231 @@
+{
+  "id": "L2-I01-03",
+  "version": 1,
+  "stage": "I",
+  "candidateSha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "result": "PASS_I",
+  "recordedAt": "2026-11-29T15:06:13+08:00",
+  "authorization": {
+    "startsAt": "2026-11-29T14:21:04+08:00",
+    "endsAt": "2026-11-30T14:20:04+08:00"
+  },
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "development",
+    "testUsers": 2,
+    "publicAccess": false
+  },
+  "executor": "Codex",
+  "sameShaGF": {
+    "run": 46217145327,
+    "passed": 961,
+    "total": 961,
+    "commandsPassed": 24,
+    "commandsTotal": 24,
+    "historicalCount": 950,
+    "source": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/same-sha-g-f.json",
+      "sha256": "2f157990b182719a78e89cf2e89c965eb6eaa38e3512063de031669b85fabde4"
+    }
+  },
+  "delivery": {
+    "registry": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46235167085",
+    "verifiedPrivateImages": 6,
+    "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+    "postDeployChecks": 21,
+    "archiveSha256": "801031ea12fdbb2b0eca8f374d09269eb4d75b4e0a4cc4aacc41183a5d9c53d1",
+    "sqlDigest": "9283d614991b1877b7c048275818051fec8593b19deda75947ca47003f197298",
+    "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+    "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+    "i01Execution": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/admission/i01-execution.json",
+      "sha256": "092c76803f4f556f836feb38de9fbff9a947dfe39a7d0e6787c7dbb151a6ee9c"
+    },
+    "admission": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/admission/formal-admission.json",
+      "sha256": "a6e0f3d335a18fdf3e447c3353dbe9fd313647444a36fd6722092ccfeecde151"
+    },
+    "candidateDigest": "d5ec8f2dd721b2d946f8950594342b3a31a21cf07a31367d7d962c34262bccb2",
+    "artifactDigest": "f6e507fb67f0b6eb564d0a0190a96768f6b11d28bcb34eb46ed47d2b305c4596",
+    "registryEvidence": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/admission/registry-observations.json",
+      "sha256": "92a5113d14d1a108723360d1192fe5eda272639a92f55a5c79575db291129584"
+    },
+    "health": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/admission/post-deploy.json",
+      "sha256": "822706299cb979e13f278ba63d74862802a5e24cc17abe37c236995b7d87b451"
+    }
+  },
+  "formalRunner": {
+    "command": "node scripts/verify.mjs I --task L2-I01-03 --admission /support/admission/formal-admission.json",
+    "workdir": "apps/learn",
+    "exitCode": 0,
+    "result": "PASS_I",
+    "testTotal": 3,
+    "testExecuted": 3,
+    "testPassed": 3,
+    "raw": {
+      "receipt.json": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/native-receipt.json",
+        "sha256": "6ca333566054ea30df15e9a6888d01ea052c501947b9d8d57ba70a2d5026972e",
+        "archiveCopy": "./native-receipt.json"
+      },
+      "vitest.json": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/native-vitest.json",
+        "sha256": "929383d93f86b700179107ca2a78e3db409aac18f4f3d17c2f1e5053f3365c48",
+        "archiveCopy": "./native-vitest.json"
+      }
+    },
+    "verificationId": "70d24d46-92b5-4209-8aba-2b8695f14596",
+    "invocation": {
+      "id": "t-sh074jw71d0fpq8",
+      "requestId": "01A2261F-C8EE-5C02-9B4F-9511AF5EF163",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-native-run-and-revoke-bound-ca-readback.json",
+        "sha256": "e171f5a7b050eeb56cf91cd03fccabc0380796829a90f3a7e047e13f9fe7a4a2"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-native-run-and-revoke-bound-ca-output.log",
+        "sha256": "c9b82d145c1971e6badc5d7dac0793403573e9e0abf615b8b932e55d1e6214ad"
+      }
+    }
+  },
+  "sample": {
+    "activated": {
+      "reviewId": "a313f1a7-0a31-4a37-8d99-40bc3cff1414",
+      "pages": 2,
+      "priorHead": 403,
+      "confirmedHead": 200,
+      "graphRevision": 15
+    },
+    "revocation": {
+      "review": "revoked",
+      "reviewId": "a313f1a7-0a31-4a37-8d99-40bc3cff1414",
+      "oldGet": 403,
+      "oldHead": 403,
+      "oldRange": 403,
+      "graphRevision": 17,
+      "privateLesson": "ready",
+      "anonymousLesson": 404
+    },
+    "oldEvidence": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/next/trial-state-final.json",
+      "sha256": "3551999bb16251a11a4479b3a069d473099ac645ee5487cd9863ed0ee094c0f8"
+    },
+    "newRevocationVerified": true,
+    "finalDatabaseReadback": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/final-revocation-db.json",
+      "sha256": "56dddcfd650f1bf320a91201cc2461c939959de620da5725d75714628c36af48"
+    }
+  },
+  "scopeExclusions": [
+    "L2-I01-01",
+    "L2-I01-02",
+    "L2-G-I",
+    "I02",
+    "P",
+    "production"
+  ],
+  "evidence": {
+    "registryRunOutput": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/registry-helper-descriptor.log",
+      "sha256": "119e5eb612cda415914f5e054c9f4af45e797341128eb3172013f6571959e1e3"
+    },
+    "scope": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/scope-observation.json",
+      "sha256": "17d9c427d497619f487496c5aa468d3e611986312b34a6a296f554f2218039dc"
+    },
+    "dbContracts": {
+      "file": "../../../../../../.artifacts/i01-03-20261129/formal/deployment-database-contracts.json",
+      "sha256": "c663ccd64ae6096ba10d141608c1e5303b3e2bc3bd6c01a7ae88bc5664c3d034"
+    },
+    "isolatedToolDelegation": {
+      "id": "t-sh074jv0l8tn4zk",
+      "requestId": "01A22613-5FDE-5573-B9F0-6131DC54CDDD",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-tool-delegation-readback.json",
+        "sha256": "ed8f3d4b295f4060efa4d066977bb9aafc09732e07f98ce538c88c31c5bda192"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-tool-delegation-output.log",
+        "sha256": "5b8d9813a532c4608b922758147e1f4fdd38ffb84ff342a6ce254e3be71f3d39"
+      }
+    },
+    "toolReplays": {
+      "id": "t-sh074jt0mr50tfk",
+      "requestId": "01A225FE-D61E-5A27-A6AE-7E6D9CECE962",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-exact-tool-replay-readback.json",
+        "sha256": "111c184e49c7a945ef4f72bfa9aed869dc013c064b8760dbf77957b4da2503cf"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-exact-tool-replay-output.log",
+        "sha256": "8cf01c3c074a5f71a3d5dd85279a94f10f7881131d18739d3e1da3eb96ee4662"
+      }
+    },
+    "shorterGracefulStopAttempt": {
+      "id": "t-sh074jtamvqiqrk",
+      "requestId": "01A22602-2905-5375-8AF5-3C1BFBC6E015",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-idle-graceful-stop-readback.json",
+        "sha256": "867cccdf4761f1debe1eb738f99ba1c05de1f2edcaaacd7b01d42a71f1a8f4d8"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-idle-graceful-stop-output.log",
+        "sha256": "5c3de56dce3065fb1f5aa59ea5805889d08e0719f27cc9775cbd69f3bffd5466"
+      }
+    },
+    "learnGracefulOnRetry": {
+      "id": "t-sh074jtj8n3po8w",
+      "requestId": "01A22604-C3B5-5969-9B58-241025B28EF5",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-learn-graceful-retry-readback.json",
+        "sha256": "b403ac2f07209bee1021792948c5957ac3581f97e2bc9305828f4f60c250d3cd"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-learn-graceful-retry-output.log",
+        "sha256": "b66f44a71e232c4ad6cd5ce3637bc4f5d15a900d83085d3f8e2bc6ff8847dde0"
+      }
+    },
+    "nativeSetup": {
+      "id": "t-sh074jv50xvyfwg",
+      "requestId": "01A22614-9E65-5852-A94D-F7234D49F339",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-native-runner-setup-retry-readback.json",
+        "sha256": "8787f2a143d54183da1aed2c91c7ba389f8e2b4a97c802dade9095a447d09d58"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-native-runner-setup-retry-output.log",
+        "sha256": "7fa65cdc2320200068ec08871e9b9425e12f908febd0f74f2a6916fcb07898c8"
+      }
+    },
+    "targetAdmission": {
+      "id": "t-sh074jvgj0e0mww",
+      "requestId": "01A22617-E5DA-50D0-8794-5B5CCCFAA49F",
+      "status": "Success",
+      "exitCode": 0,
+      "response": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-input-admission-readback.json",
+        "sha256": "5d9159e018d4569522e8761be500a62d28191795181ce8dc7b37ecc217a84e0b"
+      },
+      "output": {
+        "file": "../../../../../../.artifacts/i01-03-20261129/formal/i01-03-formal-input-admission-output.log",
+        "sha256": "64c3e48318319b7741d61303e4e34a9fe69311d5d45da72cea62c9b0255aa368"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "stage": "I",
+  "task": "L2-I02-03",
+  "releaseScope": "L2-I02-03-development-bailian-recovery",
+  "result": "APPROVED",
+  "approvedBy": "workspace-user",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "groups": [
+    "recovery"
+  ],
+  "isolation": "non-production",
+  "startsAt": "2026-11-29T12:36:20.000Z",
+  "endsAt": "2026-11-30T12:36:20.000Z",
+  "additionalPredecessors": {
+    "L2-I02-01": {
+      "file": "l2-i02-01.json",
+      "sha256": "9696d29632e6e4f24b39c05818c1fe73721a5a20f2044d73511e7a0b38197ae2"
+    },
+    "L2-I02-02": {
+      "file": "l2-i02-02.json",
+      "sha256": "268ad775865d3566b1f03e653e33e4fa09c2f502b4534538b367de96d93260a3"
+    }
+  },
+  "approvedActions": [
+    "exact historical snapshot repair",
+    "controlled engine switch and rollback",
+    "test queue and admission",
+    "billing readback",
+    "formal verification"
+  ],
+  "repairRunId": "0b40a641-eb58-4532-adf0-2b6c2e001a31"
+}

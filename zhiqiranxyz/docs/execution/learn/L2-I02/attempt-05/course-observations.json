@@ -1,0 +1,126 @@
+{
+  "candidateSha": "806971bfd16edff268c232140d37dbd8db893a47",
+  "imageDigest": "sha256:7d0686d5e0afb2d2d4bee0c6a555ee0ba9dc8aa77abd00364f0edf62dc51312f",
+  "configDigest": "e3902382f01487fed01bf1d92da30aa93725f61adab8bdf54aeb932d83905222",
+  "environmentDigest": "85043bd7c0a645cad39fdff04a99beaf7985c0bbc098075c729c01933dbd2389",
+  "task": "L2-I02-01",
+  "stage": "I",
+  "releaseScope": "L2-I02-01-development-non-adp-course-and-approved-original",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "mode": "real",
+  "group": "course",
+  "startedAt": "2026-11-29T08:46:33.141Z",
+  "endedAt": "2026-11-29T08:49:49.344Z",
+  "observations": {
+    "subject": "prompt-basics",
+    "guest": {
+      "httpStatus": 404,
+      "state": "not_found"
+    },
+    "lockedLessonId": "prompt-basics.model-demo",
+    "unpaid": {
+      "httpStatus": 404,
+      "state": "not_found"
+    },
+    "existingLearnerSecondLesson": {
+      "httpStatus": 404,
+      "state": "not_found"
+    },
+    "third": {
+      "state": "ready",
+      "lesson": {
+        "id": "prompt-basics.rewrite-a-prompt"
+      },
+      "mentorState": "ready"
+    },
+    "originalStatuses": {
+      "get": 200,
+      "head": 200,
+      "range": 206,
+      "replaced": 403,
+      "revoked": 403
+    },
+    "targetFences": {
+      "freeLessonGuest": 404,
+      "secondLessonGuest": 404,
+      "secondLessonUnpaid": 404,
+      "secondLessonExistingLearner": 404,
+      "thirdLessonGuest": 404,
+      "thirdLessonOther": 404,
+      "checkout": 404,
+      "testPaymentOperations": 404,
+      "adpGuest": 404,
+      "adpLearner": 404
+    },
+    "continuation": {
+      "beforeRevision": 2,
+      "afterRevision": 3,
+      "positionMs": 1010,
+      "independentSecondSession": true
+    },
+    "objectVersionReplacement": {
+      "v1Sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "v2Sha256": "3db7d84e2868e3b20aa539f1d8d800e7ec041c03a87e8388d1aa542e8463a339",
+      "afterReplacement": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      },
+      "afterRevocation": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      },
+      "restored": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      }
+    },
+    "notRun": [
+      "second-lesson-temporary-entitlement",
+      "second-lesson-synthetic-video"
+    ],
+    "submission": {
+      "attemptId": "1ec4c9c0-39a6-497a-a271-469018bac40f",
+      "owner": "smoke-learner",
+      "state": "submitted",
+      "decision": "pending_mentor",
+      "observedPostSubmit": true,
+      "reusedThisRunsAttempt": true
+    },
+    "feedback": {
+      "attemptId": "1ec4c9c0-39a6-497a-a271-469018bac40f",
+      "mentor": "smoke-mentor",
+      "currentResult": "mentor_confirmed",
+      "headId": "27c1ab10-e2ec-4c22-a2d7-eb2c67983647",
+      "revision": 1,
+      "crossAccountStatus": 403,
+      "privateNoteVisibleToLearner": false
+    },
+    "exported": {
+      "owner": "smoke-learner",
+      "attemptId": "1ec4c9c0-39a6-497a-a271-469018bac40f",
+      "filename": "personal-evidence.zip",
+      "status": 200,
+      "bytes": 1456,
+      "sha256": "ddc8202539e9cc39af8bac896fea7d1138555b348d58f1b0ac3b29e560671f9c",
+      "otherAccountStatus": 403
+    },
+    "retest": {
+      "sourceAttemptId": "1ec4c9c0-39a6-497a-a271-469018bac40f",
+      "attemptId": "c8af0870-3b78-4bc6-83bd-f95f13cc7f1c",
+      "owner": "smoke-learner",
+      "state": "recorded"
+    },
+    "retestSchedule": {
+      "planId": "caf08f9a-e2ab-490c-912a-ce2c76dce4fa",
+      "scheduled": true,
+      "revision": 2,
+      "dueAt": "2026-11-29T08:48:30Z",
+      "beforeDue": "inactive",
+      "atDue": "due",
+      "clock": "real-wall-clock"
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "backup": {
+    "action": "backup",
+    "status": "SAVED",
+    "backupSha256": "a3737299b8dff9dc4d367444a0ebc37e0a3d57a5d2f13433146469a36241e03d",
+    "observation": {
+      "at": "2026-11-29T12:37:47.740Z",
+      "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+      "database": "zhiqiranxyztest",
+      "tls": true,
+      "snapshotType": "string",
+      "snapshotTextSha256": "32ddb7e198e0ec54659b03a5723052fcfe20985edac154ad169ffd2b96b52966",
+      "retained": {
+        "other_request": {
+          "sha256": "ed4db2976fc12f8dedbcfbda4cc3c43aefd5e6f27e6ae773679c64f422075177",
+          "rows": 1
+        },
+        "tool_run": {
+          "sha256": "80cb9f61217a7b3aedd472b762cf6a1aea80b87d45117fc8cfa36b242ebff643",
+          "rows": 1
+        },
+        "steps": {
+          "sha256": "216d999b2abd4d21825ad3e2bae05fffaf769ea3eecd23dc64f181e87a201491",
+          "rows": 1
+        },
+        "dispatches": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "attempts": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "ledger": {
+          "sha256": "8daade1ac8a3888a12a072cf17b40fd47aa2d02ae08fe66ceaa573c5ddf3fbbe",
+          "rows": 2
+        }
+      }
+    },
+    "canonicalInnerSha256": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991"
+  },
+  "commit": {
+    "action": "repair",
+    "status": "COMMITTED",
+    "rowsUpdated": 1,
+    "backupSha256": "a3737299b8dff9dc4d367444a0ebc37e0a3d57a5d2f13433146469a36241e03d",
+    "original": {
+      "at": "2026-11-29T12:37:47.740Z",
+      "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+      "database": "zhiqiranxyztest",
+      "tls": true,
+      "snapshotType": "string",
+      "snapshotTextSha256": "32ddb7e198e0ec54659b03a5723052fcfe20985edac154ad169ffd2b96b52966",
+      "retained": {
+        "other_request": {
+          "sha256": "ed4db2976fc12f8dedbcfbda4cc3c43aefd5e6f27e6ae773679c64f422075177",
+          "rows": 1
+        },
+        "tool_run": {
+          "sha256": "80cb9f61217a7b3aedd472b762cf6a1aea80b87d45117fc8cfa36b242ebff643",
+          "rows": 1
+        },
+        "steps": {
+          "sha256": "216d999b2abd4d21825ad3e2bae05fffaf769ea3eecd23dc64f181e87a201491",
+          "rows": 1
+        },
+        "dispatches": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "attempts": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "ledger": {
+          "sha256": "8daade1ac8a3888a12a072cf17b40fd47aa2d02ae08fe66ceaa573c5ddf3fbbe",
+          "rows": 2
+        }
+      }
+    },
+    "target": {
+      "at": "2026-11-29T12:40:30.951Z",
+      "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+      "database": "zhiqiranxyztest",
+      "tls": true,
+      "snapshotType": "object",
+      "snapshotTextSha256": "9ef80425ed240dec50862edf0edace12df4ac346d4b83f198019cdc563b5c5c5",
+      "retained": {
+        "other_request": {
+          "sha256": "ed4db2976fc12f8dedbcfbda4cc3c43aefd5e6f27e6ae773679c64f422075177",
+          "rows": 1
+        },
+        "tool_run": {
+          "sha256": "80cb9f61217a7b3aedd472b762cf6a1aea80b87d45117fc8cfa36b242ebff643",
+          "rows": 1
+        },
+        "steps": {
+          "sha256": "216d999b2abd4d21825ad3e2bae05fffaf769ea3eecd23dc64f181e87a201491",
+          "rows": 1
+        },
+        "dispatches": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "attempts": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "ledger": {
+          "sha256": "8daade1ac8a3888a12a072cf17b40fd47aa2d02ae08fe66ceaa573c5ddf3fbbe",
+          "rows": 2
+        }
+      }
+    },
+    "canonicalInnerSha256": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991"
+  },
+  "readback": {
+    "action": "verify",
+    "status": "READBACK",
+    "rowsUpdated": 0,
+    "backupSha256": "a3737299b8dff9dc4d367444a0ebc37e0a3d57a5d2f13433146469a36241e03d",
+    "original": {
+      "at": "2026-11-29T12:37:47.740Z",
+      "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+      "database": "zhiqiranxyztest",
+      "tls": true,
+      "snapshotType": "string",
+      "snapshotTextSha256": "32ddb7e198e0ec54659b03a5723052fcfe20985edac154ad169ffd2b96b52966",
+      "retained": {
+        "other_request": {
+          "sha256": "ed4db2976fc12f8dedbcfbda4cc3c43aefd5e6f27e6ae773679c64f422075177",
+          "rows": 1
+        },
+        "tool_run": {
+          "sha256": "80cb9f61217a7b3aedd472b762cf6a1aea80b87d45117fc8cfa36b242ebff643",
+          "rows": 1
+        },
+        "steps": {
+          "sha256": "216d999b2abd4d21825ad3e2bae05fffaf769ea3eecd23dc64f181e87a201491",
+          "rows": 1
+        },
+        "dispatches": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "attempts": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "ledger": {
+          "sha256": "8daade1ac8a3888a12a072cf17b40fd47aa2d02ae08fe66ceaa573c5ddf3fbbe",
+          "rows": 2
+        }
+      }
+    },
+    "target": {
+      "at": "2026-11-29T12:40:49.270Z",
+      "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+      "database": "zhiqiranxyztest",
+      "tls": true,
+      "snapshotType": "object",
+      "snapshotTextSha256": "9ef80425ed240dec50862edf0edace12df4ac346d4b83f198019cdc563b5c5c5",
+      "retained": {
+        "other_request": {
+          "sha256": "ed4db2976fc12f8dedbcfbda4cc3c43aefd5e6f27e6ae773679c64f422075177",
+          "rows": 1
+        },
+        "tool_run": {
+          "sha256": "80cb9f61217a7b3aedd472b762cf6a1aea80b87d45117fc8cfa36b242ebff643",
+          "rows": 1
+        },
+        "steps": {
+          "sha256": "216d999b2abd4d21825ad3e2bae05fffaf769ea3eecd23dc64f181e87a201491",
+          "rows": 1
+        },
+        "dispatches": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "attempts": {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        },
+        "ledger": {
+          "sha256": "8daade1ac8a3888a12a072cf17b40fd47aa2d02ae08fe66ceaa573c5ddf3fbbe",
+          "rows": 2
+        }
+      }
+    },
+    "canonicalInnerSha256": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991"
+  },
+  "ecsHistoryReadback": {
+    "at": "2026-11-29T12:47:49.136Z",
+    "db": {
+      "db": "zhiqiranxyztest",
+      "tls": true
+    },
+    "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+    "schema": "tool-run-v1",
+    "tool": "prompt-optimizer",
+    "operation": "optimize",
+    "state": "timed_out",
+    "sample": false,
+    "purged": false,
+    "requestOrigin": "deployment-smoke",
+    "snapshot": {
+      "storedJsonbType": "object",
+      "outerJsType": "object",
+      "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+      "adapterVersion": "prompt-adapter-v1"
+    },
+    "idShape": [
+      true,
+      true,
+      true
+    ],
+    "inputDigestPresent": true,
+    "timeOrder": {
+      "creationBeforeQueue": true,
+      "creationBeforeExecution": true
+    },
+    "steps": [
+      {
+        "step": "main",
+        "state": "pending",
+        "ordinal": 0,
+        "hasOutput": false,
+        "digestMatches": false,
+        "hasDispatchId": false
+      }
+    ],
+    "decoder": {
+      "ok": true
+    }
+  },
+  "exactSql": "UPDATE xyz_ai_requests SET snapshot=(snapshot #>> '{}')::jsonb WHERE id=$1 AND entity_id='prompt-optimizer' AND state='timed_out' AND jsonb_typeof(snapshot)='string' AND snapshot::text=$2",
+  "backupAccess": {
+    "mode": "0600",
+    "sha256": "a3737299b8dff9dc4d367444a0ebc37e0a3d57a5d2f13433146469a36241e03d",
+    "retained": [
+      "request fields",
+      "tool run",
+      "step",
+      "dispatches",
+      "attempts",
+      "ledger"
+    ]
+  }
+}

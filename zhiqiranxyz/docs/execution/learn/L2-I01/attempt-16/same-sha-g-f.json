@@ -1,0 +1,54 @@
+{
+  "id": "L2-G-F",
+  "stage": "F",
+  "result": "PASS",
+  "sha": "b0e5a054197ebe8ea67e697155d1380febe3adf1",
+  "runId": 46359425482,
+  "runUrl": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46359425482",
+  "verificationId": "9e3946d5-ebd4-4377-8c1b-f03fefbe4ece",
+  "testCount": 936,
+  "counts": {
+    "learn": 616,
+    "tool": 269,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "commands": 24,
+  "formalContent": "FIXTURE_ONLY",
+  "realIntegration": "NOT_RUN",
+  "historicalComparison": {
+    "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+    "total": 923,
+    "delta": {
+      "learn": 10,
+      "tool": 2,
+      "www": 1,
+      "api": 0,
+      "shared": 0
+    }
+  },
+  "gateEvidence": {
+    "review": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/f08-b0e5a05/_temp/zhiqiranxyz-f-review.json",
+      "sha256": "761309afc53df995c13a844c5360bef23893a676b0190f470e7a25a0b157bf3f"
+    },
+    "receipt": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/f08-b0e5a05/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-30T05-26-52.993Z-2996e9a2-511d-48b4-9cf8-ef6f037fd2be/receipt.json",
+      "sha256": "1c231e199bd9e246c5f3482c256e0b8291ea7ab0d26915fa161e8edd668d4a9e"
+    },
+    "candidate": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/f08-b0e5a05/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-30T05-26-52.993Z-2996e9a2-511d-48b4-9cf8-ef6f037fd2be/candidate.json",
+      "sha256": "50224c611cedbc6378dd11d5aefb2dec0ca1127e416cbb39b4340347e045dfe3"
+    },
+    "assertions": {
+      "path": ".artifacts/i02-01-candidate-20261129/main-147c675/p01-execution-20261130/private/f08-b0e5a05/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-30T05-26-52.993Z-2996e9a2-511d-48b4-9cf8-ef6f037fd2be/assertions.json",
+      "sha256": "b696601ac0bc160160fc8894269d33c7bffde0d3cc42358ecaf8ba6858b46be1"
+    }
+  },
+  "hostedImageArchive": {
+    "name": "ecs-candidate-b0e5a054197ebe8ea67e697155d1380febe3adf1",
+    "artifactZipDigest": "sha256:9eff390336469d18988d90439ecbafc4224be28ee91b221297fc0818fc0dbfaa",
+    "bytes": 448450751
+  }
+}

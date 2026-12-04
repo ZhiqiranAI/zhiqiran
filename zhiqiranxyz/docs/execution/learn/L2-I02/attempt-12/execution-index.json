@@ -1,0 +1,70 @@
+{
+  "i0202-qa-denial-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0202-qa-denial-output.log",
+    "sha256": "6c319c4631bcf11433977c04f1af0ef735fc3a55103722ac80796822be3814a8"
+  },
+  "i0202-qa19-foreign-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0202-qa19-foreign-output.log",
+    "sha256": "841a1adf2a79adac053be1817f3b8a01ce0556e75668afba653bf330aa23c2bd"
+  },
+  "quality-20261129/qa-ledger-final.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa-ledger-final.json",
+    "sha256": "3a71c5ae03b67fe7f0b1fa5de5bdcdf924846491da3396450509fa0a42d70aeb"
+  },
+  "quality-20261129/evaluation-freeze.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/evaluation-freeze.json",
+    "sha256": "95ce2bea5ef07a23e57532056b36f5f409ec118ff431fcb942aa26a3cb93c120"
+  },
+  "quality-20261129/quality-formal-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/quality-formal-output.log",
+    "sha256": "2a7498895b7736fc21553489ad88e1441c93631f9c05efc127ed1bfe10d21256"
+  },
+  "i0202-qa20-queue-r3-1-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0202-qa20-queue-r3-1-output.log",
+    "sha256": "1589521f749736b7b3d2b9bfea31d25f7b0b4847808e4bc4f33bffaab01b749c"
+  },
+  "quality-20261129/qa20-revoked-1.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-revoked-1.json",
+    "sha256": "fe08acbbb64e6db1f238af0e61abe5e9199eb60b7906f8b48beccb2cc9030491"
+  },
+  "quality-20261129/qa20-final-1.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-final-1.json",
+    "sha256": "88edf815b7cc326927d137cdc5f190880d8f4c9f6049fc9d70497e194ac30a76"
+  },
+  "quality-20261129/qa20-restored-1.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-restored-1.json",
+    "sha256": "3b82ed8d37a5142e635e9c8305d3b07cfb801e9cd06df0dc76a40b9beeb60543"
+  },
+  "i0202-qa20-queue-r3-2-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0202-qa20-queue-r3-2-output.log",
+    "sha256": "f4366462875f9baf30d39b888343fd3963ddd8914bc177b880d5f87bd2707842"
+  },
+  "quality-20261129/qa20-revoked-2.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-revoked-2.json",
+    "sha256": "3fa343e3c1133122ef539d21b8a2d12ab80bd4e4ce8dd8404d37f5b6ef28b4b1"
+  },
+  "quality-20261129/qa20-final-2.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-final-2.json",
+    "sha256": "0d0ef987cfbcbf5a11321d0f44aeba9cebe33ff38deabfdd3557be5e10468fda"
+  },
+  "quality-20261129/qa20-restored-2.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-restored-2.json",
+    "sha256": "ef865f2b8eaaabb017f5a651a0a082f8719d438686d2960efde8dd1b4aab2fea"
+  },
+  "i0202-qa20-queue-r3-3-output.log": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i0202-qa20-queue-r3-3-output.log",
+    "sha256": "737f17ed368593c32bf456accc07aafd5cbfc5797c63980f308a235a9bd83e54"
+  },
+  "quality-20261129/qa20-revoked-3.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-revoked-3.json",
+    "sha256": "720e05ad661ecaa7b7ccf644da7878d2ec42253716371c322f5845071813c09e"
+  },
+  "quality-20261129/qa20-final-3.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-final-3.json",
+    "sha256": "c67e9b9072d1e9654e166cf5264051478f12acdc9115a8624c6269f589c76f6e"
+  },
+  "quality-20261129/qa20-restored-3.json": {
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/qa20-restored-3.json",
+    "sha256": "5b471eea640215c08409d837c3c6d900cab490b9e30ad15db1072e03f69c7eee"
+  }
+}

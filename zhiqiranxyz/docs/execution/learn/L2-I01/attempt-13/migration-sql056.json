@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "candidateSha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "sql056Sha256": "3a8d403d8489c1ae5743558975c7a6099d2477e1baf4e16ea32942e7e3243fff",
+  "transaction": "committed",
+  "before": {
+    "database": "zhiqiranxyztest",
+    "tls": true,
+    "i01_installed": true,
+    "i02_installed": false,
+    "opened": true,
+    "sample_reserved": true
+  },
+  "after": {
+    "row_security": true,
+    "learn_role_fenced": true,
+    "tool_role_fenced": true,
+    "no_trial_enabled_by_migration": true,
+    "existing_trial_live": true,
+    "retired_rpcs_absent": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "sha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "hostedReview": "PASS_F_EVIDENCE_INTEGRITY",
+  "runId": "46272396736",
+  "runAttempt": 1,
+  "runUrl": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46272396736",
+  "verificationId": "7067ee3e-c7ab-4012-8d56-d3f1a8b1b25f",
+  "originalReceiptSha256": "75d478279d76f48f850fe4c119834be5fea67ae5256d22a81b0e5433b2ced963",
+  "assertionSha256": "5d24683a96ea5a256770f997edeb19164661a62dff1ac2b79a1a1e6beb9f60eb",
+  "candidateSha256": "42c23ef1c52068a3a493e3ae19fa70e342fe8a10bcb4d4ede25d1ab0319656e9",
+  "releaseScopeDigest": "f0afbff67149b2a3f9da4ee44c456038005330489d05742700be2200b40fba1a",
+  "tests": 935,
+  "counts": {
+    "learn": 615,
+    "tool": 269,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "commands": 24,
+  "videoAssertionsExcluded": 26,
+  "docxAssertionsExcluded": 4,
+  "sql056": "3a8d403d8489c1ae5743558975c7a6099d2477e1baf4e16ea32942e7e3243fff",
+  "historicalComparison": 950,
+  "formalContent": "FIXTURE_ONLY",
+  "realIntegration": "NOT_RUN",
+  "evidence": {
+    "review": "github-f08/_temp/zhiqiranxyz-f-review.json",
+    "receipt": "github-f08/zhiqiran/zhiqiran/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-29T14-23-29.163Z-c704c3ea-3d1c-498f-a9aa-4eae7b31e11e/receipt.json"
+  }
+}

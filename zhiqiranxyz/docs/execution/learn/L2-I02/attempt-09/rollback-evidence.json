@@ -1,0 +1,123 @@
+{
+  "nativeCompatibilityPreflight": {
+    "action": "preflight",
+    "startedAt": "2026-11-29T12:30:15.467Z",
+    "events": [
+      {
+        "name": "initial",
+        "at": "2026-11-29T12:30:25.518Z",
+        "definitionRevision": 1,
+        "policyRevision": 1,
+        "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatchEnabled": true,
+        "reason": "INITIAL_COMPATIBLE",
+        "result": null,
+        "issues": []
+      },
+      {
+        "name": "rollback-only-compatibility-check",
+        "at": "2026-11-29T12:30:59.278Z",
+        "definitionRevision": 1,
+        "policyRevision": 2,
+        "digest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "build": "po-01170aaa4bde-c0e3934b3cea",
+        "adapter": "prompt-adapter-v1",
+        "dispatchEnabled": false,
+        "reason": "UNREADABLE_HISTORY",
+        "result": "BLOCKED_UNREADABLE_HISTORY",
+        "issues": [
+          "UNREADABLE_RUN:0b40a641-eb58-4532-adf0-2b6c2e001a31"
+        ]
+      }
+    ],
+    "result": "FAIL",
+    "failure": "ERR_ASSERTION",
+    "queryProgress": {
+      "count": 82,
+      "last": "SELECT * FROM tool_engine_policy"
+    },
+    "historyReadBatches": [
+      {
+        "runs": 66,
+        "steps": 66
+      }
+    ],
+    "endedAt": "2026-11-29T12:30:59.282Z"
+  },
+  "status": "BLOCKED",
+  "currentPolicyReadback": {
+    "configurationDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+    "definitionRevision": 1,
+    "policyRevision": 1,
+    "dispatchEnabled": true,
+    "reason": "INITIAL_COMPATIBLE"
+  },
+  "historyDiagnosis": {
+    "at": "2026-11-29T12:33:53.458Z",
+    "db": {
+      "db": "zhiqiranxyztest",
+      "tls": true
+    },
+    "id": "0b40a641-eb58-4532-adf0-2b6c2e001a31",
+    "schema": "tool-run-v1",
+    "tool": "prompt-optimizer",
+    "operation": "optimize",
+    "state": "timed_out",
+    "sample": false,
+    "purged": false,
+    "requestOrigin": "deployment-smoke",
+    "snapshot": {
+      "storedJsonbType": "string",
+      "outerJsType": "string",
+      "oneDecode": {
+        "decoderOk": true,
+        "innerType": "object",
+        "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+        "adapterVersion": "prompt-adapter-v1",
+        "innerSha256": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991"
+      },
+      "engineBuild": null,
+      "adapterVersion": null
+    },
+    "idShape": [
+      true,
+      true,
+      true
+    ],
+    "inputDigestPresent": true,
+    "timeOrder": {
+      "creationBeforeQueue": true,
+      "creationBeforeExecution": true
+    },
+    "steps": [
+      {
+        "step": "main",
+        "state": "pending",
+        "ordinal": 0,
+        "hasOutput": false,
+        "digestMatches": false,
+        "hasDispatchId": false
+      }
+    ],
+    "decoder": {
+      "ok": false,
+      "code": "HISTORICAL_CONTRACT_INVALID"
+    }
+  },
+  "engineBuilds": {
+    "current": {
+      "build": "po-01170aaa4bde-c0e3934b3cea",
+      "adapter": "prompt-adapter-v1"
+    },
+    "alternate": {
+      "build": "po-controlled-b-70f3791b2c1f5af7",
+      "adapter": "prompt-adapter-v2-controlled",
+      "sha256": "d4a16a463830a7e162433df6ee6500e2a1e391c3c2c5420666e7cd61efc9411f",
+      "profileConfigDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+      "controlledOnly": true
+    }
+  },
+  "runtimeFenceSet": "same development deployment, only the Prompt engine selection was eligible for the I-stage exercise"
+}

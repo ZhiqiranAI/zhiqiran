@@ -1,6 +1,6 @@
 # L2-I01 W2 只读预检与分步授权送审
 
-> 共享实例历史回执。开发阶段已取消 RDS 专项放行及相关预检窗口。 [现行开发范围](./README.md)
+> 共享实例历史回执。该轮只读预检按实际结果留档。后续准入的 RDS 基础服务采用 **PASS（人工验收）**，旧预检窗口退出安排。 [基础服务验收](../aliyun-foundation-acceptance.md) · [现行开发范围](./README.md)
 
 **现上海共享 RDS `NO_GO`，已停在只读预检。** 候选 `00ae01c427b250fb1481cb51d19f34f50384760e`，同 SHA L2-G-F `PASS / READY`（仅 F）。用户已审通过 W2 SQL 并批准本轮只读预检。核对了 12 份送审 SQL、演练 runner 和 59 份候选 SQL。送审摘要清单 SHA-256 为 `9c2600bfc4e57461993e5708a038f2df9e06d112f39648a4c612dc8711fd8956`。W2 变更和真实 I01 均为 `NOT_RUN`。 [同 SHA Gate](../../execution/learn/L2-G-F/attempt-05/gate.json) · [W1 回执](./w1-inventory.json) · [送审 SQL 摘要](./w2-sql/review-sql.sha256) · [本轮只读回执](./w2-readonly-preflight.json)
 

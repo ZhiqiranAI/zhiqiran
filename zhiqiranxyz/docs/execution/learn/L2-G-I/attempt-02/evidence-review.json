@@ -1,0 +1,127 @@
+{
+  "sha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "imageDigest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+  "configDigest": "78b6c1a3347c68bef4144615bf6660db9671d357f1e99af4dc002a83b93919e3",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "approvedScope": "Markdown 与 PDF，开发受限目标",
+  "waived": [
+    {
+      "name": "第二节获权视频和字幕取流",
+      "result": "NOT_RUN",
+      "approval": "用户批准跳过本轮视频验收"
+    }
+  ],
+  "deferred": [
+    "DOCX"
+  ],
+  "quality": {
+    "workshop": {
+      "usable": 57,
+      "total": 60,
+      "variables": 60,
+      "exactVariableSets": 58,
+      "constraints": 60,
+      "facts": 60
+    },
+    "comparisons": {
+      "realPairs": 4,
+      "realRequests": 8
+    },
+    "qa": {
+      "answered": {
+        "passed": 29,
+        "total": 30
+      },
+      "insufficient": {
+        "passed": 12,
+        "total": 12
+      },
+      "conflict": {
+        "passed": 9,
+        "total": 9
+      },
+      "denied": {
+        "passed": 9,
+        "total": 9
+      }
+    },
+    "failures": [
+      {
+        "caseId": "QA-10",
+        "round": 1,
+        "error": "PROVIDER_FAILED",
+        "runId": "6b153d42-f3e7-4b25-8106-bacd9076cc6e"
+      }
+    ]
+  },
+  "physicalDispatches": {
+    "quality": 119,
+    "recovery": 5,
+    "p01": 0
+  },
+  "remaining": [
+    "P01 实测",
+    "P02 演练",
+    "L2-G-P",
+    "L2-RELEASE"
+  ],
+  "evidence": {
+    "L2-G-F": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/same-sha-g-f.json",
+      "sha256": "00c0218d2a8dc47f256c5c59c823598901fc0d45ac84e834b7946921321d9d5b"
+    },
+    "L2-I01": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/admission/predecessor.json",
+      "sha256": "e1c696694236a82b7244760c7910aa7f7dfc7c8df351c208905120ce2ce69e0b"
+    },
+    "L2-I02-01": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i02-01-scoped-receipt.json",
+      "sha256": "edc09d7e065a98bd3d6dc56599b1d82d9cc4852ec9b438fbe55cff539a5c2428"
+    },
+    "L2-I02-02": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/same-sha-stage-receipt.json",
+      "sha256": "9642f573dd7c40bd5082b6743e44a4294a127fe15df43c34e8ab64d348799c29"
+    },
+    "L2-I02-03": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/same-sha-stage-receipt.json",
+      "sha256": "a37352f46a47bae0d0a97a6ca1537fd5416c9dde81abf29f1c12de7ddc4a1ef7"
+    },
+    "deployment": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/delivery-binding.json",
+      "sha256": "9bbf6cbcebe391263cc04c5d14b2d95992d805be9a43f648ad0ee81b73216b14"
+    },
+    "target": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/current-deployment.json",
+      "sha256": "739f7e7f41f8bf8e51d3ad4e7dcaef5c4d0d451e5f7964bd41ad3b6d2ebb9190"
+    },
+    "runtime": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/runtime-config-digests.json",
+      "sha256": "63720cfcccf744bd070422184ac38c749be26ca12b9f81dad13d7c33dc27fa3a"
+    },
+    "registry": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/registry-descriptors.json",
+      "sha256": "f3b4b0efb746bd360776ae65688649602ffa3f76e8240e145c94f9d36ca3c6f1"
+    },
+    "authorization": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/window.json",
+      "sha256": "7f6a4837889b7913f020edb14cf1453dedddb91cd41646e91be7e2ab415ef4b4"
+    },
+    "qualityAuthorization": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/admission/i02-02-authorization.json",
+      "sha256": "4a2d8ee6f5b85313245718e780278ab061b862133944451f8f299a601533bfdd"
+    },
+    "recoveryAuthorization": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/admission/i02-03-authorization.json",
+      "sha256": "8f0ade170765d3edc95a9baa32a8e0848ef708b9c8e55f898b39be6566b19e48"
+    },
+    "qualityCosts": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/quality-20261129/metered-usage.json",
+      "sha256": "4fa6648b25a3cf237916872a60354072ea7375451afe3115ba7d844eff1a2acc"
+    },
+    "recoveryCosts": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/recovery-20261129/recovery-meter.json",
+      "sha256": "f6bd73d9ac9ac0ef3f4d07a127a6970a47460c0b791bd8d6f18218cc32be080d"
+    }
+  }
+}

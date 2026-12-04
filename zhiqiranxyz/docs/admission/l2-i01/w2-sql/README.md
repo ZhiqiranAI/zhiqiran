@@ -1,6 +1,6 @@
 # L2-I01 W2 双库 SQL 送审包
 
-> 历史 SQL 送审和演练记录。开发阶段取消 RDS 专项放行，停止相关测试及预检。 [现行开发范围](../README.md)
+> 历史 SQL 送审和演练记录。后续准入的 RDS、OSS 与身份基础服务沿用 **PASS（人工验收）**，旧方案的基础服务探测退出后续任务。 [基础服务验收](../../aliyun-foundation-acceptance.md) · [现行开发范围](../README.md)
 
 **待批准 `DRAFT_NOT_AUTHORIZED`**。基线 `00ae01c427b250fb1481cb51d19f34f50384760e`，L2-G-F `PASS / READY`（仅 F）。用户已认可优先评估上海 RDS 双空库与 OSS 专用前缀。SQL、操作者和执行窗口仍待审。W2 云端变更、真实 I01 `NOT_RUN`。 [W2 方案](../w2-review.md) · [W1 回执](../w1-inventory.md) · [授权清单](../authorization-request.json)
 

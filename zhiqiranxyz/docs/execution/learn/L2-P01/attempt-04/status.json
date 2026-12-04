@@ -1,0 +1,79 @@
+{
+  "task": "L2-P01",
+  "sha": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "imageDigest": "sha256:243c1e527990125318e951024f140c9f26838605f7c66e6fe1e5b36b4d9f1292",
+  "configDigest": "ed55f34b897202c1fdc8241208c819912d91329c60300cb233d5023b01ace835",
+  "environmentDigest": "c20ae3837e15d67512c69c03402d4eca918d5de007128b95a1689f94b8f26dfb",
+  "gate": {
+    "file": "../../L2-G-I/attempt-01/gate.json",
+    "sha256": "35052c72b636b11aaa641181d8a8a541a9e511407ce27792305e18707f447f78"
+  },
+  "admission": "BLOCKED",
+  "preflight": {
+    "result": "NOT_RUN",
+    "exitCode": null,
+    "command": "LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --admission \"$P01_ADMISSION\" --validate-only",
+    "cwd": "zhiqiranxyz/apps/learn"
+  },
+  "targetExecution": "NOT_RUN",
+  "assertions": {
+    "registered": 2,
+    "executed": 0,
+    "passed": 0
+  },
+  "authorization": {
+    "startsAt": "2026-11-29T13:09:46.000Z",
+    "endsAt": "2026-11-30T13:09:46.000Z",
+    "normalModelDispatchCap": 18,
+    "retryModelDispatchCap": 0
+  },
+  "prepared": {
+    "dedicatedAccounts": 20,
+    "isolatedRestoreDatabase": "zrp01_restore_68c1c79",
+    "privateRestoreBucket": "zhiqiranxyz-p01-restore-68c1c79-20261129",
+    "modelDispatches": 0
+  },
+  "videoCleanup": {
+    "at": "2026-11-29T13:30:26.195925+00:00",
+    "prefix": "oss://zhiqiranxyz/learn/p01-preflight/68c1c79/20261129/",
+    "completedObjectsDeleted": 10,
+    "outstandingObjectCount": 0,
+    "outstandingMultipartCount": 0,
+    "historicalCourseObjectsTouched": 0,
+    "bucketVersioning": "UNCONFIGURED",
+    "localTemporaryMediaRemoved": true,
+    "duplicateLocalFixtureFilesDeleted": 96
+  },
+  "blockedOn": [
+    "SAME_SHA_G_F_AND_G_I",
+    "BIND_P_AUTHORIZATION_TO_UPDATED_CANDIDATE"
+  ],
+  "updatedCandidate": {
+    "sha": "22239a27eb2860e493be5e02a75bfd335c6abc08",
+    "base": "68c1c79e1dbc94f64c6365cd76e07e246e44bfa5",
+    "branch": "codex/l2-video-gate-deferred",
+    "workspaceRef": ".artifacts/i02-01-candidate-20261129/without-video",
+    "targetExecution": "NOT_RUN",
+    "localF08": {
+      "result": "PASS_F_CONTROLLED",
+      "reviewResult": "PASS_F_EVIDENCE_INTEGRITY",
+      "tests": {
+        "learn": 617,
+        "tool": 269,
+        "www": 22,
+        "api": 21,
+        "shared": 8
+      },
+      "totalTests": 937,
+      "commands": 24,
+      "videoAssertionsExcluded": 26,
+      "receiptSha256": "299aed5379e50a0ce69f87b1320451a2cf00f081c02c0c972564ca2d037ffa27",
+      "candidateSha256": "cc26ea240ec605a177485d643cadab38cc77af9d57aae4f4c715eb2c63eef697",
+      "releaseScopeDigest": "67d6f6572bed8e26f28f5e62ca3ad4ea7a0dc9d09d7d9c88950742b95a82d18a",
+      "receiptRef": ".artifacts/i02-01-candidate-20261129/without-video/zhiqiranxyz/apps/learn/.artifacts/verify/L2-F08/2026-11-29T13-56-30.113Z-b1063067-11a6-4aef-84be-842a597685b7/receipt.json",
+      "reviewRef": ".artifacts/i02-01-candidate-20261129/verification-without-video/f08-22239a2-review.json",
+      "realCloudCalls": 0
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "L2-I02-01",
+  "stage": "I",
+  "result": "PASS_SCOPED",
+  "sha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "configDigest": "78b6c1a3347c68bef4144615bf6660db9671d357f1e99af4dc002a83b93919e3",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "imageDigest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "scope": "Markdown/PDF 受限开发验收",
+  "passed": 10,
+  "total": 10,
+  "checks": [
+    {
+      "assertion": "游客试读 Markdown",
+      "result": "PASS"
+    },
+    {
+      "assertion": "未购课节锁定",
+      "result": "PASS"
+    },
+    {
+      "assertion": "第三节两名获准账号可见",
+      "result": "PASS"
+    },
+    {
+      "assertion": "独立会话续学",
+      "result": "PASS"
+    },
+    {
+      "assertion": "真实提交与导师反馈",
+      "result": "PASS"
+    },
+    {
+      "assertion": "复测调度、到期与独立复测",
+      "result": "PASS"
+    },
+    {
+      "assertion": "本人导出和跨账号拒绝",
+      "result": "PASS"
+    },
+    {
+      "assertion": "PDF 审批、GET/HEAD/Range 和换源后的旧审批拒绝",
+      "result": "PASS"
+    },
+    {
+      "assertion": "撤权并恢复基线原件",
+      "result": "PASS"
+    },
+    {
+      "assertion": "收款关闭、ADP 封闭与会话清理",
+      "result": "PASS"
+    }
+  ],
+  "deferred": [
+    {
+      "item": "第二节获权视频 ready、视频与字幕取流",
+      "result": "NOT_RUN",
+      "exclusion": "用户批准跳过视频验收"
+    }
+  ],
+  "nativeFullCourseGroup": "NOT_RUN",
+  "evidence": {
+    "i02-locked-output.log": "11428536d26c790c3f13d10cd6af3f783cc58be16316fb1e717c072b94588ecd",
+    "i02-business-output.log": "5fb2bf28ad0768d0715487163c76b2c3bb7823a5cb664ad90616e2b6e645b782",
+    "i02-original-v1-output.log": "a1f376672ebb9c96fde3944907ae355a9e7bc0ea0a340742bc94246e56313279",
+    "i02-original-replace-output.log": "678ef3a6f7a1b0cb0f5918665a77a3a1c7bdf1e5cdcd969c141d75a7c74a06c1",
+    "i02-original-final-output.log": "7b0256a94cdbc688579fe9028361251feb0190d94cf6145976565b945cf2ff57",
+    "course-scope-after.json": "257624af2b752353eb5c73151c7a6baced96ef37ceedce3ff69ca5743ca43a29",
+    "original-final.json": "0d6a76b4945e8667e733adcef870af1f83a58e112f4ed9472de4705ba9224cf6",
+    "i02-01-validate-only.log": "bd873e4fa3824ceb18e5c272735c7259eba4a27e99cb8803fe554ba9eafe4b03"
+  }
+}

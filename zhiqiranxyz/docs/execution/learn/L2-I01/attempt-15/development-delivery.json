@@ -1,0 +1,154 @@
+{
+  "id": "L2-development-delivery",
+  "result": "PASS_DEVELOPMENT_SMOKE",
+  "sha": "147c6756ce52d46f196f0fa7d725b0968405debc",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "main": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46274430162",
+  "registry": "https://github.com/ZhiqiranAI/zhiqiran/actions/runs/46274942387",
+  "runKey": "46274430162-1",
+  "manifestSha256": "12c9ab677b757ad508d212dfe944d372a4af1cd6e94bb4c9f3d35f81ec567fa4",
+  "archiveSha256": "12cd7dea15b3850b70ecaef8cd0ece675765222feb7fb2bd76371e4e8893147f",
+  "sqlInputsSha256": "8c59836f6bf2d7ce654b9bdf542254e76d34c2da4094f3a22d2b7f0a30af929a",
+  "sqlExecution": "NOT_RUN_EXISTING_VERIFIED",
+  "imageDigest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+  "configDigest": "78b6c1a3347c68bef4144615bf6660db9671d357f1e99af4dc002a83b93919e3",
+  "environmentDigest": "efc2f6717623d2379a0a46dccaba0d63102a9e8ca41ff34d81e722ea2b391970",
+  "images": [
+    {
+      "unit": "learn",
+      "digest": "sha256:6218fae20eb49e673d856d1ea4e9409027c0f9e519d902332f1ea95629cd5bc1",
+      "configDigest": "sha256:2611f6cea0913833c87712608d8f9b10ea9d3e86ec01bddad34b0afaaee81326"
+    },
+    {
+      "unit": "www",
+      "digest": "sha256:713fc1010ad0f8dbbade85ac3906f00dc9d70ee7bfa0a470ea525f7c1e9e247d",
+      "configDigest": "sha256:bf46044e7242906abe9ddab0b620f69c5a25fe848948f3fae994142289a48bd1"
+    },
+    {
+      "unit": "auth",
+      "digest": "sha256:0c5a91cc2b6c397fb0931f8b3b286359408b53fcee0ea4bc243d969bada80db9",
+      "configDigest": "sha256:e9d6b59c810fd9f4b262f51573f4823354560f67893ac71b8a1eca6a1af4aa6a"
+    },
+    {
+      "unit": "converter",
+      "digest": "sha256:08b1af3e9bd0106b0ae82f56b9d017a4653a06f4d9eaba9ba3a23cf7f00398ca",
+      "configDigest": "sha256:6d5d33af74eec84b859a8f3ffc833d60422f06e7669940072626bee4f592efb8"
+    },
+    {
+      "unit": "tool-web",
+      "digest": "sha256:3f479f045b435dcfe4b6ceaa1a229dcbbdba4363b3320c54f7cf0aa3464bacdd",
+      "configDigest": "sha256:7ea07c9ea587363af2bf2b71d17813cad4ef782483f42454b32635dd83a8186e"
+    },
+    {
+      "unit": "tool-worker",
+      "digest": "sha256:76f89cae3dbc3025ca0dc89ba9c820bbb195f36f655681ed5eeaa65e9b962d7c",
+      "configDigest": "sha256:c94c0b4fe0ac4acffa91423152dc609196d3641d0fc4cde613fa9dafdbb16390"
+    }
+  ],
+  "mainFixture": {
+    "passed": 935,
+    "total": 935,
+    "commandsPassed": 24,
+    "commandsTotal": 24
+  },
+  "firstSmoke": {
+    "result": "FAIL",
+    "passed": 9,
+    "executed": 10,
+    "code": "SUCCESS_QUOTA",
+    "physicalDispatches": 0,
+    "invokeId": "t-sh074l2bmkcjmdc"
+  },
+  "recoveredSmoke": {
+    "result": "PASS",
+    "passed": 13,
+    "executed": 13,
+    "physicalDispatches": 2,
+    "retryDispatches": 0,
+    "invokeId": "t-sh074l2zq005qm8"
+  },
+  "scope": {
+    "content": [
+      "Markdown",
+      "PDF"
+    ],
+    "video": "NOT_RUN",
+    "docx": "NOT_RUN",
+    "payments": "closed",
+    "adp": "closed"
+  },
+  "evidence": {
+    "main-run.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/main-run.json",
+      "sha256": "a2e811faa7cca18c5b547c0c89b0b7d6ac3884eb0cc53b291aed2580c3bfedd5"
+    },
+    "main-f08/_temp/zhiqiranxyz-f-review.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/main-f08/_temp/zhiqiranxyz-f-review.json",
+      "sha256": "6f38876ddd339ea8935180bf22b22af53d3fe8851155b55782eee26e1358c47e"
+    },
+    "same-sha-g-f.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/same-sha-g-f.json",
+      "sha256": "00c0218d2a8dc47f256c5c59c823598901fc0d45ac84e834b7946921321d9d5b"
+    },
+    "i01-prebuild.log": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i01-prebuild.log",
+      "sha256": "8fa9bae634154432fb666c85f383c7893e84dcc1c4cda4b640437f528c183444"
+    },
+    "main-after.txt": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/main-after.txt",
+      "sha256": "a332dfd8aca6baec4af7e9e3719f09b023d1c14f73d612518ee6b9dfdd926349"
+    },
+    "manifest.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/manifest.json",
+      "sha256": "12c9ab677b757ad508d212dfe944d372a4af1cd6e94bb4c9f3d35f81ec567fa4"
+    },
+    "registry-descriptors.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/registry-descriptors.json",
+      "sha256": "f3b4b0efb746bd360776ae65688649602ffa3f76e8240e145c94f9d36ca3c6f1"
+    },
+    "deployment-attempt-1-readback.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/deployment-attempt-1-readback.json",
+      "sha256": "2688fbf296d5d45e7503bbe5e413481fbf66dc0d2e448775bb3590c09dc53c4f"
+    },
+    "pending-reconcile-readback.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/pending-reconcile-readback.json",
+      "sha256": "6fcfc20a429712f15531a9c4e789a5438e3151b120a27b8f71e23db32f622f02"
+    },
+    "new-deployment-smoke.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/new-deployment-smoke.json",
+      "sha256": "d9988a52b8d1c9ed1321600feea9b2e685a871ca7de70b47834af6df08b0ef1a"
+    },
+    "smoke-quota-after-first.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/smoke-quota-after-first.json",
+      "sha256": "27f02a36069a41a5cc044b9e3c87efa9943607ed7f8e20448cea5084e44d44cf"
+    },
+    "smoke-quota-after-reconcile.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/smoke-quota-after-reconcile.json",
+      "sha256": "8c36ea5fe14b66538493120c9d19d99df4088ef394b8ddf805724a14f55554ed"
+    },
+    "current-deployment.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/current-deployment.json",
+      "sha256": "739f7e7f41f8bf8e51d3ad4e7dcaef5c4d0d451e5f7964bd41ad3b6d2ebb9190"
+    },
+    "runtime-config-digests.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/runtime-config-digests.json",
+      "sha256": "63720cfcccf744bd070422184ac38c749be26ca12b9f81dad13d7c33dc27fa3a"
+    },
+    "migration-sql056.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/migration-sql056.json",
+      "sha256": "63cca8ab1bad68d290b86121343808cbbec72f16eae8d6d63a3e3c74117a4617"
+    },
+    "i01-edge-health-output.log": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i01-edge-health-output.log",
+      "sha256": "ff22d7aed7f7c68c091a4e43efeac175f76fe39eb3f04d0da0bd12ca8843168a"
+    },
+    "i01-sample-probes-output.log": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/i01-sample-probes-output.log",
+      "sha256": "2d8199ddbec6b56d0b996272f0cc81da32b2edec909863f4f3edd69a2995fc57"
+    },
+    "worker-rows.json": {
+      "workspaceRef": ".artifacts/i02-01-candidate-20261129/main-147c675/worker-rows.json",
+      "sha256": "048a86c64c8e59092e783d76681a4fd1b960d4deb712747d18d77a7f56d83b3e"
+    }
+  }
+}
