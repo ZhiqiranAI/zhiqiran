@@ -1,0 +1,228 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "runKey": "20261205-i01-f1d356a",
+  "archiveSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "archiveArtifactBindings": [
+    {
+      "unit": "learn",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "configDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "platform": "linux/amd64",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "manifestDigest": "sha256:ca18d2d04911505e47de7c0b0a25e3b2ff21790cc22bd8e882a43260af891104",
+      "exactExportManifestBytesVerified": false,
+      "archiveManifestDigests": [
+        "sha256:d7fd1e8018ed94c22d0fa3dba3c57caabce9ac8caf67674df78ec3e103d14bf1"
+      ],
+      "archiveIndexMentions": [
+        "sha256:d7fd1e8018ed94c22d0fa3dba3c57caabce9ac8caf67674df78ec3e103d14bf1"
+      ],
+      "dockerSaveEntryDigest": null,
+      "immutableManifestDigest": "sha256:d7fd1e8018ed94c22d0fa3dba3c57caabce9ac8caf67674df78ec3e103d14bf1"
+    },
+    {
+      "unit": "www",
+      "tag": "zhiqiranxyz-ecs-candidate/www:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8",
+      "configDigest": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8",
+      "platform": "linux/amd64",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "manifestDigest": "sha256:8334adbd46c391aca8884cb0a0ed65270915e81967d8f16ec8526a00dc3f5998",
+      "exactExportManifestBytesVerified": false,
+      "archiveManifestDigests": [
+        "sha256:b2cc8fef99efd3b6ac9989b9df3a108a4b8b2a3383cbd2c28ae172f17f3a2057"
+      ],
+      "archiveIndexMentions": [
+        "sha256:b2cc8fef99efd3b6ac9989b9df3a108a4b8b2a3383cbd2c28ae172f17f3a2057"
+      ],
+      "dockerSaveEntryDigest": null,
+      "immutableManifestDigest": "sha256:b2cc8fef99efd3b6ac9989b9df3a108a4b8b2a3383cbd2c28ae172f17f3a2057"
+    },
+    {
+      "unit": "auth",
+      "tag": "zhiqiranxyz-ecs-candidate/auth:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+      "configDigest": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+      "platform": "linux/amd64",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "manifestDigest": "sha256:8003a9bcf7262c0aa087e2abf0382af55d5077e90d1d94141fd8691586de8933",
+      "exactExportManifestBytesVerified": false,
+      "archiveManifestDigests": [
+        "sha256:77f666f518bbdc8877c7776aa2f1ba748fa0b5696bca3b9c25aa4811aa792ace"
+      ],
+      "archiveIndexMentions": [
+        "sha256:77f666f518bbdc8877c7776aa2f1ba748fa0b5696bca3b9c25aa4811aa792ace"
+      ],
+      "dockerSaveEntryDigest": null,
+      "immutableManifestDigest": "sha256:77f666f518bbdc8877c7776aa2f1ba748fa0b5696bca3b9c25aa4811aa792ace"
+    },
+    {
+      "unit": "converter",
+      "tag": "zhiqiranxyz-ecs-candidate/converter:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:a9bab4f88a91b7068d07be18fe29a0512044406a87a39ec052d8f8a98a3f5ff9",
+      "configDigest": "sha256:a9bab4f88a91b7068d07be18fe29a0512044406a87a39ec052d8f8a98a3f5ff9",
+      "platform": "linux/amd64",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "manifestDigest": "sha256:6c24e522d2205b1cf16a5edc15a69b3d436adce1f032552eda2b3e42fd6e8988",
+      "exactExportManifestBytesVerified": false,
+      "archiveManifestDigests": [
+        "sha256:2f15901f6ac585644bd8434f016ba7c7160f6d33310de0c5bfe910af16fc4a58"
+      ],
+      "archiveIndexMentions": [
+        "sha256:2f15901f6ac585644bd8434f016ba7c7160f6d33310de0c5bfe910af16fc4a58"
+      ],
+      "dockerSaveEntryDigest": null,
+      "immutableManifestDigest": "sha256:2f15901f6ac585644bd8434f016ba7c7160f6d33310de0c5bfe910af16fc4a58"
+    },
+    {
+      "unit": "tool-web",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-web:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+      "configDigest": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+      "platform": "linux/amd64",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "manifestDigest": "sha256:0c41e9d8630ec082f081269c75ffb93b3d1e3657bd82b547945ced01d03dfacd",
+      "exactExportManifestBytesVerified": false,
+      "archiveManifestDigests": [
+        "sha256:e5783839a1f0bc12b83d112053429eb31c33642d4a6f0cca7a34f4353b827368"
+      ],
+      "archiveIndexMentions": [
+        "sha256:e5783839a1f0bc12b83d112053429eb31c33642d4a6f0cca7a34f4353b827368"
+      ],
+      "dockerSaveEntryDigest": null,
+      "immutableManifestDigest": "sha256:e5783839a1f0bc12b83d112053429eb31c33642d4a6f0cca7a34f4353b827368"
+    },
+    {
+      "unit": "tool-worker",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-worker:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+      "configDigest": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+      "platform": "linux/amd64",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "manifestDigest": "sha256:c182a6840bc60b1b1f0cf1da11ce67e64f05aa1555ab6e168b854e63c7cb2bc2",
+      "exactExportManifestBytesVerified": false,
+      "archiveManifestDigests": [
+        "sha256:0c8a6a94730fd4d255df531934a2dfdc0b16bfd116720ea32e59382d712cf67e"
+      ],
+      "archiveIndexMentions": [
+        "sha256:0c8a6a94730fd4d255df531934a2dfdc0b16bfd116720ea32e59382d712cf67e"
+      ],
+      "dockerSaveEntryDigest": null,
+      "immutableManifestDigest": "sha256:0c8a6a94730fd4d255df531934a2dfdc0b16bfd116720ea32e59382d712cf67e"
+    }
+  ],
+  "actualConfig": [
+    {
+      "configDigest": "ca86242a4f3b92d57d8ce688baac499ea04b1c19cede9f0fd1c69997cead0b50",
+      "environmentDigest": "5c162059c2d3f273a6c2a6cad5701890ed088be2ac0fb78946ef1046ff390bd0",
+      "health": "healthy",
+      "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+      "mountsDigest": "e0dae8945f43e3d8ee3579d3ebe3faea92177d125294ee6fe8a35597c32249a8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/auth:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "auth"
+    },
+    {
+      "configDigest": "5c52c6faf850fd294bbf43b95158b737210128459d224426228b41deac96140a",
+      "environmentDigest": "982253e8be67001ca6363dd0166ecf08302688e96c3748b3c8c67c04f87c256e",
+      "health": "running",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "mountsDigest": "b08bb50e806efd6e49124f0a7b760da0e4e07bb8905c044818a0e5097b1da535",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "learn-collector"
+    },
+    {
+      "configDigest": "71ca94d0487f956801a3609e82a3cb19b2f1ea8227caa5250e99bed5d3ac6d06",
+      "environmentDigest": "640b282fb51f91b9a4673c69c60a13bc140b292ee60c35672a19e1386d1aaeaf",
+      "health": "running",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "mountsDigest": "c04190b99c0f3556c8b9742323db3feaf6292adb9f0ed3a6ac8ecf7524ec9973",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "learn-preview"
+    },
+    {
+      "configDigest": "6368b2890b97767c5527776acdee009c7eece6bedaf2b8560df99a2b82b3e803",
+      "environmentDigest": "1eeb4c8ae66f7f94c9a9bb7809221c879cef30a0d44f81cf523fac3b9af35cce",
+      "health": "healthy",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "mountsDigest": "b08bb50e806efd6e49124f0a7b760da0e4e07bb8905c044818a0e5097b1da535",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "learn-web"
+    },
+    {
+      "configDigest": "998cc2582d52b5c944eb36719c7ef49f9144613a7d468278412528ccac21ca92",
+      "environmentDigest": "30720fc78b6df213e1880cae23b9ba63207da70d32909ce8a44990cccec21c73",
+      "health": "running",
+      "imageId": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+      "mountsDigest": "b4144227d9d0c7a3ca353d00136db4bc65ddf4a813fb9ff1e35b54c36654f7e8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-worker:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "tool-prompt-worker"
+    },
+    {
+      "configDigest": "4cad39b0914c2f899c7c25c92b9396f45a58bd6d748be4bcc9ffea3ade6c28d5",
+      "environmentDigest": "3b8bc694b900603cd1269170def50979ec4f86b646b86a6ef618f33950451855",
+      "health": "running",
+      "imageId": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+      "mountsDigest": "b4144227d9d0c7a3ca353d00136db4bc65ddf4a813fb9ff1e35b54c36654f7e8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-worker:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "tool-qa-worker"
+    },
+    {
+      "configDigest": "a0140639fd6214ad213798a00719d655807b0cc8c7b143fcb2d1365bdee2c79b",
+      "environmentDigest": "b2e53e770995434b5be2eaaa6021976068feb54a950841618e13d1137f74daf0",
+      "health": "healthy",
+      "imageId": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+      "mountsDigest": "e0dae8945f43e3d8ee3579d3ebe3faea92177d125294ee6fe8a35597c32249a8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-web:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "tool-web"
+    },
+    {
+      "configDigest": "f0773a0162d462dc8866cd2fbf7b6074ce95ba17dba16e211f4324c56db16046",
+      "environmentDigest": "cdffaf322181739b9e63b673ad9d10d6d263bb69e26ff8f4869bd560b0fae8b0",
+      "health": "healthy",
+      "imageId": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8",
+      "mountsDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/www:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+      "unit": "www"
+    }
+  ],
+  "centralAuth": {
+    "version": "0.1.0",
+    "sourceTree": "47d86820d3a7e9bc6ff134fff90616f4c08d01fd",
+    "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+    "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+    "manifestDigest": "sha256:8003a9bcf7262c0aa087e2abf0382af55d5077e90d1d94141fd8691586de8933",
+    "revision": "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+  },
+  "roleSchemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+  "ownerCatalogDigest": "e694066e4a5b2c3e0ce514ed8916098baf28ea00cf8a01506be9cb2f7c37b003",
+  "actualContracts": {
+    "schema": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+    "jobs": "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1",
+    "auth": "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d",
+    "permissions": "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+  },
+  "observations": {
+    "invocations/guarded-deploy.stdout": "847a1553c11baa42fa5543e45b61c36451fd908db25b85b0353f5a3b34aba0d4",
+    "invocations/live-app-worker-probes.stdout": "ffa3aff5486511b3c1ed9152aa498a929eb63980042ef3eb55449115412b4783",
+    "invocations/live-native-db-roles.stdout": "8a59aa66979e1dfa4462ec0252274a8158569a3c1c2b32b4efc378144b4830f3",
+    "invocations/first-guest-and-draft.stdout": "d672c1718005d7764bdea8cbc9a1c5fd580a661f6c42f911bbeae2992c6c353d",
+    "invocations/canonical-guest-and-publish.stdout": "d672c1718005d7764bdea8cbc9a1c5fd580a661f6c42f911bbeae2992c6c353d",
+    "invocations/actual-pdf-activate.stdout": "d9dd0a9b2d4e67b89a2411f66b2124ff35bc284c88465e2fe8e33fe1ead36ad3",
+    "invocations/i01-f1d-pdf-activate.stdout": "fbf042190d8861c07a6df52eaea8fee4200cbd6d0bf78de4c6e86df6eef00ddc",
+    "invocations/i01-f1d-guest-canonical-original.stdout": "d0347e33a46b0193e473f7264c49e22ba8ee695e289325d1784aa8f1ec1d5336",
+    "invocations/archive-lock-reconcile-r2.stdout": "b87ce2c03145e8a474eb62ae8dc9a69296f9286d77c6f0b73b3fb3d14da76744",
+    "ledger-before.stdout": "24f94bf1fe581acf6f120ff72f2724344f0ef5cf5f202dac1c975fd477a50b85",
+    "contracts.stdout": "ee90bc6a83b48b63ec1f8a335c251719bf38544eb7863d21177d511191da84ea",
+    "guest-originals.tar.gz": "13f7ad0d66ae3893ce6e49d5f0a5ec42349214e591910ca961724fcc07e319e8",
+    "guest/canonical-api-after-publish/api.body": "13d9f22e5b6792a562589765da315c3d2fd5e80fc38cd5398e181c0af2b86386"
+  }
+}

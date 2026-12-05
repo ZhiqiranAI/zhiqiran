@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "id": "L2-I01-execution",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "delivery": {
+    "manifest": {
+      "version": 1,
+      "stage": "I",
+      "phase": "L2",
+      "operation": "deploy",
+      "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "runId": "20261205-i01-f1d356a",
+      "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+      "environment": "ecs-development-i02-course-trial",
+      "expectedDeploymentDigest": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+      "contentDigest": "2e87b65e57e13a4c09f7c8bf14c13230c8c47f1be22e93452ad0936355f175c6",
+      "authenticationRevision": "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d",
+      "targets": {
+        "learn-converter": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "learn-web": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "learn-worker": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "tool-web": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "tool-worker": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "www": [
+          "i-uf6i1vsrq19akrpa10el"
+        ]
+      },
+      "scopeDigest": "d672f871831ceb272345d84a3c825c43d893f70052984a674096519e987574d5",
+      "affectedUnits": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "tool-web",
+        "tool-worker",
+        "www"
+      ],
+      "autoDDL": false,
+      "restoreContent": false,
+      "restoreGrants": false,
+      "artifacts": {
+        "learn-converter": {
+          "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+          "runId": "20261205-i01-f1d356a",
+          "repository": "zhiqiranxyz-ecs-candidate/converter",
+          "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+          "digest": "sha256:a9bab4f88a91b7068d07be18fe29a0512044406a87a39ec052d8f8a98a3f5ff9",
+          "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+          "configDigest": "990e2948e35e80be9ae1a7a705a0f78fcde264a1fd7a470646b11907f486dad2",
+          "baseDigest": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+          "provides": "00034d495bd7dda0b482f70297bf4659e203eb4e61757f8806302e41d3d7b211",
+          "accepts": {
+            "schema": [
+              "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+            ],
+            "jobs": [
+              "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+            ],
+            "auth": [
+              "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+            ],
+            "permissions": [
+              "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+            ]
+          },
+          "buildEvidence": {
+            "file": "build/learn-converter.json",
+            "sha256": "41b193a868db69d8b159043c079c27ee000d4983fa44f69117b7a9afbdce4350"
+          }
+        },
+        "learn-web": {
+          "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+          "runId": "20261205-i01-f1d356a",
+          "repository": "zhiqiranxyz-ecs-candidate/learn",
+          "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+          "digest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+          "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+          "configDigest": "4b8ea27503385bc9efbca73209c6206459034c8bca42ec9e3dab850512fe8783",
+          "baseDigest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+          "provides": "31f22e52a1f763b0373dfa6bcebae9f9000450c4622f48ce0a14e36dff525c17",
+          "accepts": {
+            "schema": [
+              "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+            ],
+            "jobs": [
+              "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+            ],
+            "auth": [
+              "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+            ],
+            "permissions": [
+              "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+            ],
+            "unit:learn-worker": [
+              "f83c19617dd4ee873576fac56feff73310cd5038f8f1f397aa9a5192ef6142a3"
+            ]
+          },
+          "buildEvidence": {
+            "file": "build/learn-web.json",
+            "sha256": "53660f14697f070fd30053612068487aefebd5209406cc99131b1058174ae147"
+          }
+        },
+        "learn-worker": {
+          "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+          "runId": "20261205-i01-f1d356a",
+          "repository": "zhiqiranxyz-ecs-candidate/learn",
+          "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+          "digest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+          "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+          "configDigest": "54eef6456fd08ea98bb5a7e1a35fc1a396482247845bf719b27c2f9dd402912f",
+          "baseDigest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+          "provides": "f83c19617dd4ee873576fac56feff73310cd5038f8f1f397aa9a5192ef6142a3",
+          "accepts": {
+            "schema": [
+              "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+            ],
+            "jobs": [
+              "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+            ],
+            "auth": [
+              "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+            ],
+            "permissions": [
+              "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+            ],
+            "unit:learn-converter": [
+              "00034d495bd7dda0b482f70297bf4659e203eb4e61757f8806302e41d3d7b211"
+            ]
+          },
+          "buildEvidence": {
+            "file": "build/learn-worker.json",
+            "sha256": "9057522c6ee0164f6c8dd6a6d999fdc4b571c15c4c524d2e6a2e1b25d76027cd"
+          }
+        },
+        "tool-web": {
+          "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+          "runId": "20261205-i01-f1d356a",
+          "repository": "zhiqiranxyz-ecs-candidate/tool-web",
+          "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+          "digest": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+          "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+          "configDigest": "e0aba29502535518e92472f23e630393db542bee5d66fa02bbce8eb0359d28e2",
+          "baseDigest": "sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+          "provides": "3cd8bad702f7ef65b81f4b928daba55a498fad10469e43bfb7b5f5b43bfb1d19",
+          "accepts": {
+            "schema": [
+              "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+            ],
+            "jobs": [
+              "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+            ],
+            "auth": [
+              "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+            ],
+            "permissions": [
+              "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+            ],
+            "unit:tool-worker": [
+              "998c8561224438853556a89b0b6cefd94acbc284d14956e39fed53f476fa3f50"
+            ]
+          },
+          "buildEvidence": {
+            "file": "build/tool-web.json",
+            "sha256": "29a948ffbfad17f9b31214fea5b5cb87f72ca0ac2a14208700ce732351ee5ecd"
+          }
+        },
+        "tool-worker": {
+          "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+          "runId": "20261205-i01-f1d356a",
+          "repository": "zhiqiranxyz-ecs-candidate/tool-worker",
+          "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+          "digest": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+          "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+          "configDigest": "882988357d318e2abf580ee3d0e9b35a51bf278960cdfb0f1774b983fa253683",
+          "baseDigest": "sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+          "provides": "998c8561224438853556a89b0b6cefd94acbc284d14956e39fed53f476fa3f50",
+          "accepts": {
+            "schema": [
+              "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+            ],
+            "jobs": [
+              "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+            ],
+            "auth": [
+              "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+            ],
+            "permissions": [
+              "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+            ]
+          },
+          "buildEvidence": {
+            "file": "build/tool-worker.json",
+            "sha256": "8264c08148a91910ab105ef31c68d0ebdd1ba5d24ab7f691b5f82dd3751ac2e3"
+          }
+        },
+        "www": {
+          "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+          "runId": "20261205-i01-f1d356a",
+          "repository": "zhiqiranxyz-ecs-candidate/www",
+          "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+          "digest": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8",
+          "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+          "configDigest": "b001b4fda42b51ff4e4a5666410d4a56f61539455c032721cd0ef2cf08b5ad4e",
+          "baseDigest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+          "provides": "56726d4c25dfc2c84eb7978899157a67ed8e364c58408dbd09a12cb21eddbfa4",
+          "accepts": {
+            "schema": [
+              "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+            ],
+            "jobs": [
+              "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+            ],
+            "auth": [
+              "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+            ],
+            "permissions": [
+              "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+            ]
+          },
+          "buildEvidence": {
+            "file": "build/www.json",
+            "sha256": "02ecefe26e17659e691ac3a2f58f050526a83dd5a51b61466840dc5e422e8a2e"
+          }
+        }
+      },
+      "targetBaseline": {
+        "kind": "existing",
+        "file": "existing-target-baseline.json",
+        "sha256": "2b638c3460d74099fe673461a0f0ff159d8fc76a24cf97b02c73a35684f5bf3c"
+      },
+      "receipts": {
+        "L2-G-F": {
+          "file": "same-sha-g-f.json",
+          "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+        }
+      }
+    },
+    "context": {
+      "environment": "ecs-development-i02-course-trial",
+      "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+      "currentDeploymentDigest": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "contentDigest": "2e87b65e57e13a4c09f7c8bf14c13230c8c47f1be22e93452ad0936355f175c6",
+      "authenticationRevision": "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d",
+      "scope": {
+        "version": 1,
+        "phase": "L2",
+        "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "event": "push",
+        "ref": "refs/heads/main",
+        "publishBranch": true,
+        "byUnit": {
+          "learn-converter": {
+            "baseSha": null,
+            "files": [],
+            "full": true,
+            "reason": "FIRST_DEPLOYMENT",
+            "affected": true
+          },
+          "learn-web": {
+            "baseSha": null,
+            "files": [],
+            "full": true,
+            "reason": "FIRST_DEPLOYMENT",
+            "affected": true
+          },
+          "learn-worker": {
+            "baseSha": null,
+            "files": [],
+            "full": true,
+            "reason": "FIRST_DEPLOYMENT",
+            "affected": true
+          },
+          "tool-web": {
+            "baseSha": null,
+            "files": [],
+            "full": true,
+            "reason": "FIRST_DEPLOYMENT",
+            "affected": true
+          },
+          "tool-worker": {
+            "baseSha": null,
+            "files": [],
+            "full": true,
+            "reason": "FIRST_DEPLOYMENT",
+            "affected": true
+          },
+          "www": {
+            "baseSha": null,
+            "files": [],
+            "full": true,
+            "reason": "FIRST_DEPLOYMENT",
+            "affected": true
+          }
+        },
+        "checkUnits": [
+          "learn-converter",
+          "learn-web",
+          "learn-worker",
+          "tool-web",
+          "tool-worker",
+          "www"
+        ],
+        "buildUnits": [
+          "learn-converter",
+          "learn-web",
+          "learn-worker",
+          "tool-web",
+          "tool-worker",
+          "www"
+        ],
+        "deployUnits": [
+          "learn-converter",
+          "learn-web",
+          "learn-worker",
+          "tool-web",
+          "tool-worker",
+          "www"
+        ],
+        "unavailableUnits": [],
+        "source": "local-git-last-success-per-target-unit",
+        "externalActions": false
+      },
+      "latestSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "ref": "refs/heads/main",
+      "fleetUnits": [
+        "learn-converter",
+        "learn-web",
+        "learn-worker",
+        "tool-web",
+        "tool-worker",
+        "www"
+      ],
+      "phaseUnits": {
+        "L2": [
+          "learn-converter",
+          "learn-web",
+          "learn-worker",
+          "tool-web",
+          "tool-worker",
+          "www"
+        ]
+      },
+      "targets": {
+        "learn-converter": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "learn-web": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "learn-worker": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "tool-web": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "tool-worker": [
+          "i-uf6i1vsrq19akrpa10el"
+        ],
+        "www": [
+          "i-uf6i1vsrq19akrpa10el"
+        ]
+      },
+      "contracts": {
+        "schema": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+        "jobs": "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1",
+        "auth": "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d",
+        "permissions": "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+      },
+      "dependencies": {
+        "learn-converter": [],
+        "learn-web": [
+          "learn-worker"
+        ],
+        "learn-worker": [
+          "learn-converter"
+        ],
+        "tool-web": [
+          "tool-worker"
+        ],
+        "tool-worker": [],
+        "www": []
+      },
+      "unitConfigs": {
+        "learn-converter": "990e2948e35e80be9ae1a7a705a0f78fcde264a1fd7a470646b11907f486dad2",
+        "learn-web": "4b8ea27503385bc9efbca73209c6206459034c8bca42ec9e3dab850512fe8783",
+        "learn-worker": "54eef6456fd08ea98bb5a7e1a35fc1a396482247845bf719b27c2f9dd402912f",
+        "tool-web": "e0aba29502535518e92472f23e630393db542bee5d66fa02bbce8eb0359d28e2",
+        "tool-worker": "882988357d318e2abf580ee3d0e9b35a51bf278960cdfb0f1774b983fa253683",
+        "www": "b001b4fda42b51ff4e4a5666410d4a56f61539455c032721cd0ef2cf08b5ad4e"
+      },
+      "baseDigests": {
+        "learn-converter": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e",
+        "learn-web": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+        "learn-worker": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+        "tool-web": "sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+        "tool-worker": "sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+        "www": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+      },
+      "tagDigests": {
+        "zhiqiranxyz-ecs-candidate/converter:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a": "sha256:a9bab4f88a91b7068d07be18fe29a0512044406a87a39ec052d8f8a98a3f5ff9",
+        "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+        "zhiqiranxyz-ecs-candidate/tool-web:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+        "zhiqiranxyz-ecs-candidate/tool-worker:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+        "zhiqiranxyz-ecs-candidate/www:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8"
+      },
+      "runningArtifacts": {},
+      "baselineSchemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+      "releaseConfiguration": "1654ebe67baf8e75e7acda88b247ca9ac191ef10167c15f118b5243386c15cba"
+    }
+  },
+  "probes": {
+    "file": "post-deploy.json",
+    "sha256": "60c3dbecfb7aa0c82b25818cfc0b0d7f560563f3bbb217570e917f2ee2a8f9a3"
+  },
+  "migration": {
+    "file": "migration.json",
+    "sha256": "ff6d2b55988a710eea15d24ff9651bf30e9a7ca6df3e08db80e883856c41f8ac"
+  },
+  "sample": {
+    "assetId": "prompt-basics.original",
+    "bindingId": "pub.b45caad4379f80f965ff8b2b66afb48839dd6bd917f5fd3436c9b8d96a3d54e4",
+    "enrollmentId": "i01.prompt-basics.806971bfd16e",
+    "userId": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+    "logoutUserId": "f3179469-af2a-4e2f-914d-6e9f2604e198",
+    "size": 16301,
+    "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02"
+  }
+}

@@ -1,0 +1,7 @@
+ARCHIVE_WRITER=learn-collector c18b0d254836b988fe811385215f1afb5a8bf78db64ef27a345134663baac39d
+ARCHIVE_WRITER=learn-preview 4ce87f6ce5d69ba24473b195d138023a0eb05dfd03be629b293ba44cf8f7f0d7
+ARCHIVE_WRITER=learn-web 6b2d0c91c015cff1f54a09292547b7fb34082bb4a0c08e0634578a93571f6df7
+ARCHIVE_HEAD_PRECHECK=833b6d8223f977ed0e5179f8bb4d0abc4ff2169f7d0ff22f22fd6f1f5f7db80b storage_identity_match=true
+{"learnOpenTransactions":0,"unobservableRelevantSessions":0,"preparedTransactions":0,"objectState":"ready","bytes":16301,"sha256":"7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02"}
+ARCHIVE_STALE_LOCK_PRESERVED=/srv/zhiqiran/shared/security-archive/.i01-f1d356a-stale-writer-lock-20261205 stat=64771:139538:1000:1000:700:1796473646 head=833b6d8223f977ed0e5179f8bb4d0abc4ff2169f7d0ff22f22fd6f1f5f7db80b pending=0 quarantine=0
+RESTORED_ARCHIVE_WRITERS=3 rc=0

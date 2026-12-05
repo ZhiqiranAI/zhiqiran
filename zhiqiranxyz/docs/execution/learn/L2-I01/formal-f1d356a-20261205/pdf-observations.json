@@ -1,0 +1,466 @@
+{
+  "initial": {
+    "candidate": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+    "phase": "activate",
+    "result": "FAIL",
+    "reason": "REQUEST_FAILED",
+    "cleanup": {
+      "closed": 3,
+      "created": 3
+    },
+    "observed": [
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+        "method": "GET",
+        "status": 404,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "HEAD",
+        "status": 403,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "GET",
+        "status": 503,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "POST",
+        "status": 503,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews/ee10b5f5-b435-4539-afe8-7e910ebfc461/pages/1",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews/ee10b5f5-b435-4539-afe8-7e910ebfc461/pages/2",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/prerequisites",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      }
+    ]
+  },
+  "readback": {
+    "candidate": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+    "phase": "resume",
+    "result": "PASS",
+    "details": {
+      "reviewId": "ee10b5f5-b435-4539-afe8-7e910ebfc461",
+      "pages": 2,
+      "priorHead": 403,
+      "priorHeadEvidence": "initial-pdf-attempt.json",
+      "confirmedHead": 200,
+      "graphRevision": 295,
+      "directApprovedGet": 200,
+      "directApprovedRange": {
+        "status": 206,
+        "range": "bytes 0-7/16301",
+        "length": "8"
+      }
+    },
+    "cleanup": {
+      "closed": 4,
+      "created": 4
+    },
+    "observed": [
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews/ee10b5f5-b435-4539-afe8-7e910ebfc461/pages/1",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews/ee10b5f5-b435-4539-afe8-7e910ebfc461/pages/2",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/prerequisites",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/prerequisites",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "HEAD",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "GET",
+        "status": 206,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "GET",
+        "status": 403,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      }
+    ]
+  },
+  "revoke": {
+    "candidate": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+    "phase": "revoke",
+    "result": "PASS",
+    "details": {
+      "review": "revoked",
+      "reviewId": "ee10b5f5-b435-4539-afe8-7e910ebfc461",
+      "oldGet": 403,
+      "oldHead": 403,
+      "oldRange": 403,
+      "graphRevision": 297,
+      "privateLesson": "ready",
+      "anonymousLesson": 404
+    },
+    "cleanup": {
+      "closed": 3,
+      "created": 3
+    },
+    "observed": [
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/login/password",
+        "method": "POST",
+        "status": 302,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/session",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/file-reviews",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/prerequisites",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/manage/courses/prompt-basics/prerequisites",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "GET",
+        "status": 403,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "HEAD",
+        "status": 403,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/learner/assets/prompt-basics.original/download",
+        "method": "GET",
+        "status": 403,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+        "method": "GET",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "learn-dev.zhiqiran.xyz",
+        "endpoint": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt",
+        "method": "GET",
+        "status": 404,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      },
+      {
+        "app": "auth-dev.zhiqiran.xyz",
+        "endpoint": "/api/auth/logout",
+        "method": "POST",
+        "status": 200,
+        "requestId": null
+      }
+    ]
+  }
+}

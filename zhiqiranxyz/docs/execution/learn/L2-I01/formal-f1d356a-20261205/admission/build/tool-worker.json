@@ -1,0 +1,29 @@
+{
+  "id": "build:tool-worker",
+  "result": "PASS",
+  "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "runId": "20261205-i01-f1d356a",
+  "repository": "zhiqiranxyz-ecs-candidate/tool-worker",
+  "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+  "digest": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "configDigest": "882988357d318e2abf580ee3d0e9b35a51bf278960cdfb0f1774b983fa253683",
+  "baseDigest": "sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c",
+  "provides": "998c8561224438853556a89b0b6cefd94acbc284d14956e39fed53f476fa3f50",
+  "accepts": {
+    "schema": [
+      "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+    ],
+    "jobs": [
+      "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+    ],
+    "auth": [
+      "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+    ],
+    "permissions": [
+      "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+    ]
+  },
+  "ociManifestDigest": "sha256:0c8a6a94730fd4d255df531934a2dfdc0b16bfd116720ea32e59382d712cf67e",
+  "archiveSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be"
+}

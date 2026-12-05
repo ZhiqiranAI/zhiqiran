@@ -1,0 +1,10 @@
+{
+  "id": "L2-target-baseline",
+  "result": "VERIFIED",
+  "kind": "existing",
+  "environment": "ecs-development-i02-course-trial",
+  "targetsDigest": "485ed4e08dc5aa3c89fa81f99901beaf146ac5d701f61cf3bcb43b069793afd9",
+  "deploymentDigest": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+  "schemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+  "runtimeDatabaseRolesEvidence": "8a59aa66979e1dfa4462ec0252274a8158569a3c1c2b32b4efc378144b4830f3"
+}

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "L2-I01-target",
+  "result": "APPROVED",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "target": {
+    "environment": "ecs-development-i02-course-trial",
+    "isolation": "non-production",
+    "baselineKind": "existing",
+    "schemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+    "targetsDigest": "485ed4e08dc5aa3c89fa81f99901beaf146ac5d701f61cf3bcb43b069793afd9",
+    "deploymentDigest": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+    "origins": {
+      "learn": "https://learn-dev.zhiqiran.xyz",
+      "tool": "https://tool-dev.zhiqiran.xyz",
+      "auth": "https://auth-dev.zhiqiran.xyz",
+      "www": "https://www-dev.zhiqiran.xyz"
+    },
+    "databases": {
+      "learn": {
+        "role": "zrdev_learn_web",
+        "fingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122"
+      },
+      "tool": {
+        "role": "zrdev_tool_web",
+        "fingerprint": "895ccd98d7bcc59fe8b93d139f43536cf749ca1ed481456ea501040493d46122"
+      }
+    },
+    "testUsers": {
+      "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "logout": "f3179469-af2a-4e2f-914d-6e9f2604e198"
+    }
+  },
+  "authorization": {
+    "operator": "codex",
+    "approvedBy": "workspace-user",
+    "startsAt": "2026-12-05T14:49:57.177Z",
+    "endsAt": "2026-12-07T00:00:00+08:00",
+    "scopes": [
+      "target-probe",
+      "readonly-sql",
+      "test-session-logout",
+      "deploy-approved-candidate",
+      "rollback-approved-candidate",
+      "worker-stop-start",
+      "temporary-trial",
+      "private-object-review",
+      "original-revocation"
+    ],
+    "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+    "instanceId": "i-uf6i1vsrq19akrpa10el",
+    "database": "zhiqiranxyztest",
+    "executionMode": "formal-i01-after-validate-only",
+    "approvedWindowReference": "original-window",
+    "model": {
+      "provider": "alibaba-bailian",
+      "region": "cn-beijing",
+      "model": "qwen4-max",
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 2,
+      "nativeRetries": 0,
+      "manualRetries": 0,
+      "amountMicroCny": 1000000
+    }
+  }
+}

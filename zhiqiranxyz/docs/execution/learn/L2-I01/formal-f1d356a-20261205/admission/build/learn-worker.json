@@ -1,0 +1,32 @@
+{
+  "id": "build:learn-worker",
+  "result": "PASS",
+  "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "runId": "20261205-i01-f1d356a",
+  "repository": "zhiqiranxyz-ecs-candidate/learn",
+  "tag": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-20261205-i01-f1d356a",
+  "digest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "configDigest": "54eef6456fd08ea98bb5a7e1a35fc1a396482247845bf719b27c2f9dd402912f",
+  "baseDigest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "provides": "f83c19617dd4ee873576fac56feff73310cd5038f8f1f397aa9a5192ef6142a3",
+  "accepts": {
+    "schema": [
+      "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+    ],
+    "jobs": [
+      "970b3386078d497c8fc9336824ff6eb77a942184703107fa63097d5208467cc1"
+    ],
+    "auth": [
+      "3e049a020d913d13f37034718ca8ec337032feadf0ed9635c80bc5c00b7d628d"
+    ],
+    "permissions": [
+      "2c6db81b0fcd4af7efbc4875483e03bf0112c90aede2ecf36e15c50c4cf9575d"
+    ],
+    "unit:learn-converter": [
+      "00034d495bd7dda0b482f70297bf4659e203eb4e61757f8806302e41d3d7b211"
+    ]
+  },
+  "ociManifestDigest": "sha256:d7fd1e8018ed94c22d0fa3dba3c57caabce9ac8caf67674df78ec3e103d14bf1",
+  "archiveSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be"
+}

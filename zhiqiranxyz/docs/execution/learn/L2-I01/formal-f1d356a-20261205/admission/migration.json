@@ -1,0 +1,15 @@
+{
+  "id": "L2-I01-migration",
+  "result": "VERIFIED",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "baselineKind": "existing",
+  "beforeSchemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+  "contractSchemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+  "sql048Sha256": "13bf843d652500eb31c86ff16bff02dd1d5b725bb47c17594e8c695eb14c25f3",
+  "sql049Sha256": "a30ed8806c14dba8218298ae96b37068bdc7efda90e661f862182035f12ef470",
+  "permissionsSha256": "f4cea1819b63dfe76ce0908b578514113f546469ccb914da714bea4d0423fe3d",
+  "sqlInputsSha256": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+  "executedSqlFiles": [],
+  "schemaComparison": "matching approved inventory and same read-only deployed runtime roles"
+}

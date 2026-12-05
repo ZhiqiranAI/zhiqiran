@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "task": "L2-I01",
+  "stage": "I",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "releaseScope": "7c0850eb8fb152a17d8029e9274b27130a62b7bb2065e1201590405036119764",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "imageArchiveDigest": "sha256:846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "i01Target": {
+    "file": "i01-target.json",
+    "sha256": "a8e955b8531dc34b6229095380c63bd2bff644369dcd7de2c6c497e106f6d64a"
+  },
+  "configuration": {
+    "file": "runtime-config-binding.json",
+    "sha256": "1654ebe67baf8e75e7acda88b247ca9ac191ef10167c15f118b5243386c15cba"
+  },
+  "fleetArtifacts": {
+    "file": "image-readback.json",
+    "sha256": "5ad8a7167d81a306cdfd93dc5c0a184162e87fc8e44bdb2980bf499c4fa212d3"
+  },
+  "receipts": {
+    "L2-G-F": {
+      "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "result": "PASS",
+      "evidence": "same-sha-g-f.json",
+      "evidenceDigest": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    }
+  },
+  "i01Execution": {
+    "file": "i01-execution.json",
+    "sha256": "7a4e3cb13570b68a99b7e9422cfdbaeb497c9a338e07f3f0d8ed034068c5bb55"
+  }
+}

@@ -1,0 +1,12 @@
+HTTPS_PROBE www /courses 200
+HTTPS_PROBE learn /api/health 200
+HTTPS_PROBE tool /api/health 200
+HTTPS_PROBE auth /api/health 200
+WWW_DIRECTORY_AND_REAL_HEALTH=PASS
+CONVERTER_PROBE=PASS_2_OF_2
+{"converterImageId": "sha256:a9bab4f88a91b7068d07be18fe29a0512044406a87a39ec052d8f8a98a3f5ff9", "noNetwork": true, "noCredentialVariables": true, "isolatedMounts": 1, "graceSeconds": 22, "brokerDigest": "254e06700aef835141120fc2ce6a24110a060d4703ba0bbb5faeaf367ed1187e"}
+{"result":"PASS","sha":"f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d","checks":[{"name":"issue scoped read delegation","result":"PASS","httpStatus":200,"expiresInSeconds":60},{"name":"delegated read of the same completed test request","result":"PASS","httpStatus":200},{"name":"delegation rejected across resource scope","result":"PASS","httpStatus":403},{"name":"logout revokes the scoped Tool grant","result":"PASS","httpStatus":403}],"grantRevoked":true}
+{"unit":"tool-prompt-worker","exitCode":0,"oomKilled":false,"elapsedSeconds":0,"sameContainerRestored":true}
+{"unit":"tool-qa-worker","exitCode":0,"oomKilled":false,"elapsedSeconds":0,"sameContainerRestored":true}
+{"unit":"learn-preview","exitCode":0,"oomKilled":false,"elapsedSeconds":1,"sameContainerRestored":true}
+{"unit":"learn-collector","exitCode":0,"oomKilled":false,"elapsedSeconds":1,"sameContainerRestored":true}
