@@ -1,7 +1,7 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
 > 进度评估 · 2026-11-30（Asia/Shanghai）· 计划基线 v3.1.0<br>
-> **2026-12-05 更新。** 候选 `5e90486` 的 L2-P01 已由用户人工签收 **PASS** 并结项。P02 使用同候选人工签收前置，按本阶段授权继续准备。[签收回执](./execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md)
+> **2026-12-05 更新。** L2-P01 与 L2-P02 均为 **PASS（用户人工签收）**，已结项。L2-P02 无需补验，L2-G-P 待签。[P01 签收](./execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](./execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
 >
 > **2026-11-30 开发记录 `b0e5a05`。** `main` 同 SHA F08 936/936，命令 24/24。SQL057 已在 `zhiqiranxyztest` 执行，开发 ECS 受限冒烟 13/13，正式 L2-I01 7/7、`DONE`。I02-01 Markdown／PDF 范围 10/10，I02-02 正式 `PASS_I` 1/1。I02-03 的 B 单次重新入队后通过切回 A 的标识一致性检查，兼容 Worker 启动前摘要校验失败，B 超时且零派发。原引擎与配额已恢复。启动校验修复已通过本地离线验证 12/12，真实 B 待新授权，同候选 G-I 为 `BLOCKED`。P01 的 20 名学员已具备两节私有 Markdown 权益，生产决策 `NO-GO`。[G-F](./execution/learn/L2-I01/attempt-16/same-sha-g-f.json) · [I01](./execution/learn/L2-I01/attempt-16/report.md) · [I02-01](./execution/learn/L2-I02/attempt-14/report.md) · [I02-02](./execution/learn/L2-I02/attempt-15/report.md) · [I02-03 单次复验](./execution/learn/L2-I02/attempt-17/report.md) · [启动校验离线修复](./execution/learn/L2-I02/attempt-18/report.md)
 
@@ -62,7 +62,7 @@ L2-F16 已用本地模拟支付宝 API 跑通下单、开通、返回原节、�
 | <a id="task-l2-i01"></a>L2-I01 环境接入 | [ x ] 核对获准开发目标、时窗、同 SHA L2-G-F 和部署三摘要。 | [ x ] 从同 SHA 候选核对制品组合、已执行前向迁移和部署后回读。Learn 和 Tool 对 `zhiqiranxyztest` 的低权限只读 TLS 探测通过。 | [ x ] HTTPS、获准原件取流及 SSO 注销均通过，复验后原件已撤权，第三节维持私有。正式整包 `PASS_I`、7/7，`L2-I01 / DONE`。[正式整包](./execution/learn/L2-I01/attempt-16/report.md) · [I02 前置回执](./execution/learn/L2-I01/attempt-16/predecessor.json) |
 | <a id="online-l2-i02"></a><a id="task-l2-i02"></a>L2-I02 真实联调 | [ x ] 用两个独立线上身份验证个人前置、学习进度、线上课程任务和独立个人实践，以及导师、成果和复测。核对当前原件审批与获准学员的私有 OSS GET/HEAD/Range 下载，校验旧权益、换源及撤销后链接拒绝。候选 `b0e5a05` 的 Markdown／PDF 实测 10/10。第二节视频断言按授权跳过。第三节保持私有，原件换源、撤权和恢复均已复核。[I02-01 回执](./execution/learn/L2-I02/attempt-14/report.md) | [ x ] 候选 `b0e5a05` 两工具百炼真实质量固定集已验。工作坊 56/60 可用，原变量与硬约束 60/60，A/B 4/4 对，资料问答可回答 28/30，其余 30/30。[I02-02 正式回执](./execution/learn/L2-I02/attempt-15/report.md) | [ ] I02-03 在开发目标验证共享账本、旧委托拒绝、引用撤权、Worker 重启和晚回包，以及引擎兼容切换、排队任务保留和回退。候选 `b0e5a05` 单次补验在 A → B → A 中验证 B 请求 ID、快照摘要及期限不变。兼容 Worker 启动前摘要校验失败，B 超时且零派发。引擎 A 和原配额已恢复，在途 0。正式 runner `NOT_RUN`。[本轮 I02-03](./execution/learn/L2-I02/attempt-17/report.md) · [历史 `147c675` 正式回执](./execution/learn/L2-I02/attempt-13/report.md) |
 | <a id="task-l2-p01"></a>L2-P01 性能与恢复 | 候选 `5e90486` 已绑定。 | **PASS（用户人工签收）**，P01 已结项。[签收回执](./execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) | 原正式重跑 `FAIL_P` 1/2，隔离恢复通过。[原生裁决](./execution/learn/L2-P01/formal-rerun-5e90486-20261205/verdict.json) |
-| <a id="task-l2-p02"></a>L2-P02 业务回归与发布演练 | [ ] 核对 I 安全和 P01 性能，确认目标可用的课程样本、测试账号与权益。 | [ ] 用受限测试账号运行两项工具，验证任务提交、导师角色反馈、复测调度与迁移成果。 | [ ] 演练收款关闭时的课程访问、部署、迁移和回退，核对全部适用证据、值守及内容权益，送 L2-G-P。 |
+| <a id="task-l2-p02"></a>L2-P02 业务回归与发布演练 | 当前候选 `f1d356a`。 | **PASS（用户人工签收）**，已结项，无需补验。[签收回执](./execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) | `5e90486` 正式回执为 `FAIL_P` 1/2，`f1d356a` 工作坊定向复验为 `BLOCKED_NOT_RUN`。[正式原件](./execution/learn/L2-P02/formal-5e90486-20261205/native/verdict.json) · [定向复验原件](./execution/learn/L2-P02/prompt-targeted-f1d356a-20261205/status.json) |
 | <a id="task-l2-release"></a>L2-RELEASE 首批线上 | [ ] 核对 G-F/G-I/G-P、正式批准目标、退役和兼容回退方案。执行已审前向 SQL，并核对数据。 | [ ] 核对生产的模拟 API 不可访问，两种真实支付入口关闭。受限启动已验镜像，按清单核对内容、正式权益、课程/获准原件下载/两工具/退役路径冒烟及 ADP 封闭。 | [ ] 先启用提示词工作坊，再启用资料问答及已签收线上范围。记录实际发布、监控和值守。 |
 | <a id="task-l3-i01"></a>L3-I01 / I02 平台联调 | [ ] 依据实际 L2 线上发布基线，完成增量资源及兼容部署，核对保留数据和已开放内容。 | [ ] 真实验证个人教练链路。保留 20 个教练案例各 3 次人工复核的质量矩阵。 | [ ] 回归线上课、工具、适用认证能力、撤权和恢复，送 L3-G-I。 |
 | <a id="task-l3-p01"></a>L3-P01 / P02 累计封板 | [ ] 测线上组合负载、工具/教练竞争及恢复，沿用 PRD 的样本和目标。 | [ ] 用角色测试账号贯通教练、学习任务、反馈、复测和迁移流程。 | [ ] 累计核对 70 项需求、55 项平台 AC、ADP 适用证据和切换验收，演练手册与回退，送 L3-G-P。 |
@@ -112,7 +112,7 @@ ADP 已有 F07 本地证据见[整包回执](./execution/learn/L2-F07-03/attempt
 | 顺序与任务 | 状态 | 还缺什么 |
 | --- | --- | --- |
 | 2 · L2-I02-01～03 → L2-G-I | `BLOCKED`，候选 `b0e5a05` | I02-01 10/10，I02-02 正式 1/1。I02-03 的 B 单次补验已用完重新入队授权，Worker 启动摘要不匹配，零派发。入队前摘要校验已离线通过 12/12。待新的目标复验授权，正式 I02-03 通过后签收同候选 G-I。[I02-03 复验结果](./execution/learn/L2-I02/attempt-17/report.md) · [离线修复回执](./execution/learn/L2-I02/attempt-18/report.md) · [历史联调签收](./execution/learn/L2-G-I/attempt-02/gate.json) |
-| 4 · L2-P02-01～03 → L2-G-P | `NOT_RUN` | 引用[同候选 P01 人工签收前置](./execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)，取得 P02 自身授权后用受限账号贯通两工具、提交、导师角色反馈、复测和迁移成果，演练关收款、前向迁移、权限撤销、回退与值守，按实际结果提交 G-P。[业务回归与演练](./admission/l2-p/P阶段准入任务与提示词.md) |
+| 4 · L2-G-P | 待签 | L2-P02 已人工签收结项。[人工签收回执](./execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) |
 | 5 · L2-RELEASE-01～03 | `NOT_RUN` | 取得同候选 G-F/G-I/G-P 与正式目标授权，执行适用迁移和受限启动，核对模拟 API 禁用、真实收款关闭、获准原件和 ADP 封闭。冒烟通过后先开放提示词工作坊，再开放资料问答和获准内容，登记监控、回退及交接。[首批发布清单](./release/first-batch.md) |
 
 ### 内容、支付与下一期教练

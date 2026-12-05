@@ -1,6 +1,6 @@
 # 首批线上 L2 上线前准备与执行提示词
 
-**2026-12-05 更新。** 候选 `5e90486` 的 L2-P01 为 **PASS（用户人工签收）**，已结项。任务 7、8 的 P01 运行步骤仅供历史追溯。任务 9 引用本次 [P01 前置文件](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)，P02 按自身授权执行。[签收回执](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md)
+**2026-12-05 更新。** L2-P01 与 L2-P02 均为 **PASS（用户人工签收）**，已结项。任务 7 至 9 的 P01、P02 验收步骤留作历史参考。L2-G-P 待签。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
 
 **截至 2026-11-25（Asia/Shanghai），首批 L2 生产上线为 NO-GO，可以开始上线前准备。** 当前开发提交为 `9b1afc5`。最近通过 L2-G-F 的是 `cfec82f`，950/950 项通过。此后合入了独立 F09 登记、工作坊版本链接、资料问答引用撤权和 I/P 验收入口，现行首批发布清单也有工作区修改。拟交付提交尚需同 SHA F08/G-F。真实 I01/I02、G-I、P01/P02、G-P 与 RELEASE 均为 `NOT_RUN`。旧授权草案的 8 项动作均为 `NOT_GRANTED`。已有人工通过汇总，实际目标、候选、窗口与逐项回执待绑定。[F Gate](../../execution/learn/L2-G-F/attempt-08/gate.json) · [目标授权草案](../l2-i01/authorization-request.json) · [人工确认](../l2-i01/manual-test-confirmation.md)
 
@@ -16,7 +16,7 @@
 | 5 | 平台与联调人员绑定最终候选，执行 I01 | 真实目标 I01 回执及制品、配置、环境摘要 |
 | 6 | Learn 与 Tool 开发完成 I02 | 课程与原件、两工具质量、费用与撤权恢复的真实证据 |
 | **7** | 按实际测试结果复核 G-I 及 P 目标授权 | **同候选 G-I 通过，P01 准入检查通过，可开始 P** |
-| 8 → 9 | P01 已人工签收，开发与运维按自身授权执行 P02 | P01 人工签收前置 → P02 业务回归、发布演练及 L2-G-P |
+| 8 → 9 | P01 与 P02 已人工签收，P02 无需补验 | P01 与 P02 人工签收回执，L2-G-P 待签 |
 | **10 上线前最后签收** | 核对同候选门禁、生产目标和操作授权、兼容迁移及回退、冒烟与值守 | GO 或 NO-GO、发布单与生产开放清单。GO 后按单执行 L2-RELEASE |
 
 ## 可直接复制的提示词
@@ -90,7 +90,7 @@ LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --admission "$P0
 
 正式运行时，在准入文件中加入实际的 `load`、`restore` 观测。P01 通过后保存 `predecessor.json` 及摘要供 P02 引用。[性能与恢复分母](./first-batch-p-readiness.md#p01-组合负载与恢复) · [证据格式](../../../apps/learn/docs/online-stage-verification.md)
 
-### 9. 引用 P01 人工签收后执行 P02 并提交 L2-G-P
+### 9. P02 业务回归与发布演练历史流程
 
 > 绑定同候选 G-I 和 P01 回执。在获准目标用角色测试账号跑课程任务、反馈、复测调度和迁移成果，以及两个独立工具。复用目标上已通过的同候选证据，补测变更与缺口。按第 3 项确定的实际交付路径演练收款关闭、公开与受限课节访问、前向迁移、受限启动、兼容回退、原件撤权、旧路径拒绝、ADP 封闭与值守。保存实际运行结果和遗留故障，校验 `course`、`rehearsal` 观测，通过适用项后提交 L2-G-P，并交付演练过的生产发布单草案。
 

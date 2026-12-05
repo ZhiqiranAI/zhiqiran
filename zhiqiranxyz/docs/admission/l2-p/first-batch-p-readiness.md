@@ -1,10 +1,10 @@
 # 首批 L2-P01／P02 执行与签收登记
 
-2026-12-05（北京时间）。候选 `5e90486` 的 **L2-P01 为 PASS（用户人工签收）**，P01 已结项。同候选 L2-P02 正式为 **`FAIL_P` 1/2**，课程回归通过，发布演练因两轮工作坊变量集校验失败暂缓。L2-G-P 待通过的演练回执。[人工签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 的 P01 前置文件](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)
+2026-12-05（北京时间）。**L2-P01 与 L2-P02 均为 PASS（用户人工签收）**，已结项。L2-P02 无需继续验收。L2-G-P 待签。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
 
-P02 准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `load` 与 `restore` 正式结果仍记为负载失败、隔离恢复通过。[同 SHA G-I](../../execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json) · [原 P01 实测](../../execution/learn/L2-P01/formal-rerun-5e90486-20261205/report.md)
+候选 `5e90486` 的 P02 正式准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `load` 与 `restore` 正式结果仍记为负载失败、隔离恢复通过。[同 SHA G-I](../../execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json) · [原 P01 实测](../../execution/learn/L2-P01/formal-rerun-5e90486-20261205/report.md)
 
-阿里云基础服务沿用 **PASS（人工验收）**。P02 采集业务回归及实际交付演练证据。 [基础服务验收](../aliyun-foundation-acceptance.md)
+阿里云基础服务沿用 **PASS（人工验收）**。[基础服务验收](../aliyun-foundation-acceptance.md)
 
 ## P01 组合负载与恢复历史参考
 
@@ -24,13 +24,13 @@ P02 准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `
 
 实际采样按冷启动主体可读、已加载正文翻页及跨设备可见性分别记时间，保留设备、浏览器、网络、资源、候选与配置摘要。故障注入、权限隔离、费用及重试单列。线上首批持续验证 ADP 封闭，限时模考负载归 ADP 后续批次。
 
-## P02 业务回归与发布演练
+## P02 业务回归与发布演练历史参考
 
-2026-12-05 正式回执已归档。下表为演练前取证清单，实际结果见本轮回执。已回退开发运行指针并恢复测试权益。[正式 P02](../../execution/learn/L2-P02/formal-5e90486-20261205/report.md) · [恢复结果](../../execution/learn/L2-P02/formal-5e90486-20261205/restore-summary.json)
+`5e90486` 的正式回执为 `FAIL_P` 1/2，课程回归通过。已回退开发运行指针并恢复测试权益。`f1d356a` 的工作坊定向复验为 `BLOCKED_NOT_RUN`。下表保留正式演练前的取证清单。[正式 P02](../../execution/learn/L2-P02/formal-5e90486-20261205/report.md) · [恢复结果](../../execution/learn/L2-P02/formal-5e90486-20261205/restore-summary.json) · [定向复验](../../execution/learn/L2-P02/prompt-targeted-f1d356a-20261205/status.json)
 
 用测试账号走学员提交、导师角色反馈、到期复测、迁移与成果导出。分母按技术用例统计，记录实际执行时间及结果。
 
-| 演练和签收事项 | 当前状态 |
+| 演练和签收事项 | 演练前准备状态 |
 | --- | --- |
 | 非 ADP 样课、原件与测试角色 | 目标验证为 `NOT_RUN`。按测试用途核对授权。课程正式公开另按材料许可办理。[课程材料](../../release/first-batch-non-adp-course.md) |
 | 收款关闭时免费节可读、未购付费节锁定 | 上一轮保留 6 项本地定向测试通过，本轮核对报告摘要。获准目标的学员、游客及未购账号复验为 `NOT_RUN`。[本地测试和准入回执](../l2-i01/first-batch-i-readiness.md#本地复跑与交接) |
@@ -38,9 +38,9 @@ P02 准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `
 | 前向迁移、受限启动、回退和值守 | `NOT_RUN`。演练当前审批原件下载、撤权、旧入口拒绝、旧作业和旧权益不复活，以及 ADP 封闭。登记实际制品、环境、执行时间、回退点、观察结果、未解问题及责任人。 |
 | P02 签收、提交 L2-G-P | `NOT_RUN`。尚无可签收的目标结果。 |
 
-## P02 同候选准入检查
+## P02 同候选准入历史命令
 
-取得 P02 自身授权及同候选前置后，从干净候选的 `apps/learn` 执行准入检查，记录实际退出码和准入结果。P01 前置采用[同 SHA 人工签收文件](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)。
+`5e90486` 正式演练从干净候选的 `apps/learn` 执行准入检查，P01 前置采用[同 SHA 人工签收文件](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)。
 
 ```sh
 LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P02 --admission "$P02_ADMISSION" --validate-only
