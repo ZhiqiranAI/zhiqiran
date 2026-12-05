@@ -77,6 +77,9 @@ it("F1002-CORE real frozen core streams system/user optimization, iteration and 
     if (input.operation === "test") {
       expect(t.calls[0].messages[1].content).toBe("测试{{literal}}");
       expect(t.calls[0].messages).toHaveLength(2);
+    } else {
+      expect(t.calls[0].messages[0].content).not.toContain("{{");
+      expect(t.calls[0].messages[0].content).toContain("Do not add placeholders");
     }
   }
 });
@@ -266,6 +269,14 @@ it("F1002-SCHEMA completed JSON must have exactly one nonempty prompt field; tru
   ).toBe("variables_missing");
   expect(
     (
+      await attempt(events('{"prompt":"same {{name}} and extra {{variable}}"}'), {
+        ...prompt,
+        prompt: "hello {{name}}",
+      })
+    ).report.quality,
+  ).toBe("variables_missing");
+  expect(
+    (
       await attempt(events('{"prompt":"same {{name}}"}'), {
         ...prompt,
         prompt: "hello {{name}}",
@@ -313,6 +324,8 @@ it("F1002-REPAIR adapter structure repair uses explicit new-attempt messages and
   expect(t.calls[0].messages.at(-1)?.content).toContain(
     "Repair the JSON structure only",
   );
+  expect(t.calls[0].messages.at(-1)?.content).not.toContain("{{");
+  expect(t.calls[0].messages.at(-1)?.content).toContain("Do not add placeholders");
   const test = await engine.attempt(
     { operation: "test", systemPrompt: "", userPrompt: "case" },
     intent,

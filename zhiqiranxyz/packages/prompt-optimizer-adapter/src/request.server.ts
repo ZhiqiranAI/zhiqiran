@@ -71,6 +71,9 @@ async function nextWithAbort<T>(
     signal.removeEventListener("abort", listener);
   }
 }
+const preservePlaceholders =
+  "Keep exactly the placeholders present in the original prompt input, with their spelling unchanged. Do not add placeholders or placeholder examples.";
+
 function outboundMessages(
   messages: Message[],
   input: PromptInput,
@@ -81,7 +84,8 @@ function outboundMessages(
     outbound.unshift({
       role: "system",
       content:
-        'Return exactly one JSON object with a nonempty string field "prompt" and no other fields. Preserve all {{variable}} tokens literally. Do not wrap JSON in Markdown.',
+        'Return exactly one JSON object with a nonempty string field "prompt" and no other fields. Do not wrap JSON in Markdown. ' +
+        preservePlaceholders,
     });
   if (repairText !== undefined) {
     if (input.operation === "test" || repairText.length > 100000)
@@ -91,7 +95,8 @@ function outboundMessages(
       {
         role: "user",
         content:
-          'Repair the JSON structure only. Return exactly {"prompt":"..."}, retaining the previous intended prompt and all original {{variable}} tokens.',
+          'Repair the JSON structure only. Return exactly {"prompt":"..."}, retaining the previous intended prompt. ' +
+          preservePlaceholders,
       },
     );
   }
