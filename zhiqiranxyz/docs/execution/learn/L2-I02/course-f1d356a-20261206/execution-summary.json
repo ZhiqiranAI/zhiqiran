@@ -1,0 +1,232 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "testTotal": 1,
+  "testPassed": 1,
+  "runnerResult": "PASS_I",
+  "runnerExit": 0,
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "imageArchiveSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "centralAuth": "0.1.0",
+  "aliyunFoundation": {
+    "result": "PASS",
+    "source": "用户人工签收"
+  },
+  "requestsByIdSource": {
+    "sent-observer-header": 163,
+    "target-body": 9
+  },
+  "requestsObserved": 172,
+  "firstGuestRecords": 4,
+  "authenticatedSessionsClosed": 22,
+  "receipts": {
+    "target-readonly-r3": {
+      "InvokeId": "t-sh0756laf35vy80",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:45:00Z",
+      "FinishedTime": "2026-12-05T15:45:02Z"
+    },
+    "preflight": {
+      "InvokeId": "t-sh0756kz53nib5s",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:41:29Z",
+      "FinishedTime": "2026-12-05T15:41:30Z"
+    },
+    "start-candidate": {
+      "InvokeId": "t-sh0756ly6rr7egw",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Failed",
+      "ExitCode": 1,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:52:24Z",
+      "FinishedTime": "2026-12-05T15:52:24Z"
+    },
+    "start-candidate-r2": {
+      "InvokeId": "t-sh0756m1f81a9z4",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:53:25Z",
+      "FinishedTime": "2026-12-05T15:53:54Z"
+    },
+    "open-trial": {
+      "InvokeId": "t-sh0756m8ajnv1ts",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Failed",
+      "ExitCode": 1,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:55:33Z",
+      "FinishedTime": "2026-12-05T15:55:54Z"
+    },
+    "open-trial-r2": {
+      "InvokeId": "t-sh0756mbphfg6ww",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:56:37Z",
+      "FinishedTime": "2026-12-05T15:57:01Z"
+    },
+    "observe-locked": {
+      "InvokeId": "t-sh0756mjehx2l1c",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:59:00Z",
+      "FinishedTime": "2026-12-05T15:59:03Z"
+    },
+    "observe-business": {
+      "InvokeId": "t-sh0756mjzab5qf4",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T15:59:11Z",
+      "FinishedTime": "2026-12-05T15:59:56Z"
+    },
+    "observe-approve-v1": {
+      "InvokeId": "t-sh0756mms4sks8w",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:00:04Z",
+      "FinishedTime": "2026-12-05T16:00:17Z"
+    },
+    "switch-pdf": {
+      "InvokeId": "t-sh0756mp5pjuscg",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:00:48Z",
+      "FinishedTime": "2026-12-05T16:00:49Z"
+    },
+    "observe-replace": {
+      "InvokeId": "t-sh0756mphzhdla8",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:00:54Z",
+      "FinishedTime": "2026-12-05T16:01:07Z"
+    },
+    "restore-pdf": {
+      "InvokeId": "t-sh0756mqp9ijtvk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:01:17Z",
+      "FinishedTime": "2026-12-05T16:01:17Z"
+    },
+    "observe-final": {
+      "InvokeId": "t-sh0756mqydh7xfk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:01:22Z",
+      "FinishedTime": "2026-12-05T16:01:24Z"
+    },
+    "restore-controlled": {
+      "InvokeId": "t-sh0756mstxld340",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Failed",
+      "ExitCode": 1,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:01:57Z",
+      "FinishedTime": "2026-12-05T16:01:57Z"
+    },
+    "restore-controlled-diagnose": {
+      "InvokeId": "t-sh0756myu5xf1fk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Failed",
+      "ExitCode": 1,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:03:49Z",
+      "FinishedTime": "2026-12-05T16:03:50Z"
+    },
+    "restore-controlled-r2": {
+      "InvokeId": "t-sh0756n3dae7ta8",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:05:14Z",
+      "FinishedTime": "2026-12-05T16:05:50Z"
+    },
+    "read-ledger-in-window": {
+      "InvokeId": "t-sh0756msr0fmp6o",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:01:55Z",
+      "FinishedTime": "2026-12-05T16:01:56Z"
+    },
+    "native": {
+      "InvokeId": "t-sh0756n8z7w7xmo",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:06:58Z",
+      "FinishedTime": "2026-12-05T16:07:02Z"
+    },
+    "native-originals": {
+      "InvokeId": "t-sh0756nctlhpm9s",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:08:10Z",
+      "FinishedTime": "2026-12-05T16:08:11Z"
+    },
+    "cleanup-private": {
+      "InvokeId": "t-sh0756n8696lts0",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "InvocationStatus": "Success",
+      "ExitCode": 0,
+      "Dropped": 0,
+      "StartTime": "2026-12-05T16:06:43Z",
+      "FinishedTime": "2026-12-05T16:06:44Z"
+    }
+  },
+  "approvedWindow": "2026-12-05T23:41:27+08:00/2026-12-07T00:00:00+08:00",
+  "ledger": {
+    "result": "I0201_ZERO_MODEL_WINDOW",
+    "startsAt": "2026-12-05T15:41:27.000Z",
+    "endsAt": "2026-12-05T16:01:55.276Z",
+    "normaldispatchrows": 0,
+    "repairdispatchrows": 0,
+    "physicalattemptrows": 0,
+    "confirmedsends": 0,
+    "providerreceipts": 0,
+    "cost_micro_cny": "0",
+    "normalDispatches": 0,
+    "nativeRetries": 0,
+    "manualRetries": 0,
+    "amountMicroCny": 0
+  },
+  "recovery": {
+    "result": "I0201_BASELINE_RESTORED",
+    "services": 8,
+    "identical": true,
+    "pointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872"
+  },
+  "recoveryTables": 17,
+  "evidenceDigests": {
+    "native": "4ce01fcaa1fbe5f56b137a9e436443525c7591b0f715c1479018cb500e573f55",
+    "formalAdmission": "501c31de5194769c603e7f301e54038034c5ccfe8ccdfe8351757f3dc33acde3"
+  }
+}

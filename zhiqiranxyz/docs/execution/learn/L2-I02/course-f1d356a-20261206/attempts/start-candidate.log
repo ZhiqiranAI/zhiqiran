@@ -1,0 +1,5 @@
+I0201_SNAPSHOT_EXPIRY=2026-12-05T17:02:39.596Z
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AttributeError: type object 'datetime.datetime' has no attribute 'fromisoformat'
+I0201_DEPLOY_FAILURE_LINE=82

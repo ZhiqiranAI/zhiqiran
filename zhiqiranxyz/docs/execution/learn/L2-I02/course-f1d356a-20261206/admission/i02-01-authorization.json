@@ -1,0 +1,54 @@
+{
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "stage": "I",
+  "task": "L2-I02-01",
+  "releaseScope": "L2-I02-01-development-markdown-pdf-course",
+  "result": "APPROVED",
+  "approvedBy": "workspace-user",
+  "operator": "codex",
+  "source": "用户批准上述窗口和范围，原上海 G 开发 ECS，沿用原测试身份和受控引用",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "database": "zhiqiranxyztest",
+  "isolation": "non-production",
+  "groups": [
+    "course"
+  ],
+  "startsAt": "2026-12-05T23:41:27+08:00",
+  "endsAt": "2026-12-07T00:00:00+08:00",
+  "newProviderDispatches": 0,
+  "nativeRetries": 0,
+  "manualRetries": 0,
+  "amountMicroCny": 0,
+  "scopes": [
+    "restricted-candidate-start",
+    "rollback-original-development-baseline",
+    "scoped-synthetic-course-and-rights",
+    "scoped-personal-learning-submission-independent-feedback-retest-export",
+    "same-audited-synthetic-pdf-pair",
+    "original-source-replace-reapprove-revoke-restore",
+    "requested-test-session-cleanup"
+  ],
+  "course": {
+    "profile": "prompt-basics-markdown-pdf",
+    "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+    "mentor": "f3179469-af2a-4e2f-914d-6e9f2604e198",
+    "unpaid": "815f798d-81f8-42b4-953e-898fae7cd2d3",
+    "pdf": {
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "bytes": 16301
+    }
+  },
+  "sourceReplacement": {
+    "sha256": "3db7d84e2868e3b20aa539f1d8d800e7ec041c03a87e8388d1aa542e8463a339",
+    "bytes": 732
+  },
+  "secureReferences": [
+    "ecs/shared/secrets/smoke-accounts.json",
+    "原受控课程管理及审核账号交接",
+    "原受控开发 RDS 管理交接",
+    "已登记 Learn ECS 角色"
+  ]
+}

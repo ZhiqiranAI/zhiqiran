@@ -1,0 +1,1 @@
+{"stage": "first-guest-after-renewal", "route": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt", "status": 404, "source": "first-scoped-request", "at": "2026-12-05T15:55:53.523176+00:00", "bytes": 61, "sha256": "2bb8b59d72d561837ad9454c6fae15559dadb068f78eb76709bf68c3f871c9f5", "requestId": "f914f57d0e809e4b", "dataState": "not_found", "error": null}

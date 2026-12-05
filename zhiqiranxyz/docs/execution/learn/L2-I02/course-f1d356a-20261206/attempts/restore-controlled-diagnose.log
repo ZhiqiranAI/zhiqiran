@@ -1,0 +1,2 @@
+{"result":"I0201_PDF_SOURCE_RESTORED","before":"7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02","after":"7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02","activeApprovals":0,"unchanged":true}
+{"result":"COURSE_OPERATION_FAILED","action":"restore","step":"connect","code":"ERR_ASSERTION","line":"45"}

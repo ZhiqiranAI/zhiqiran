@@ -1,0 +1,10 @@
+HTTP/2 404 
+cache-control: private, no-store
+content-type: application/json
+date: Sat, 05 Dec 2026 15:55:53 GMT
+referrer-policy: no-referrer
+server-timing: course-load;dur=31.87, course-auth;dur=3.46, course-archive-guard;dur=9.48, course-db-setup;dur=6.75, course-query;dur=7.13, course-db;dur=28.38, learn-api;dur=32.13
+vary: Cookie
+via: 1.1 Caddy
+x-content-type-options: nosniff
+

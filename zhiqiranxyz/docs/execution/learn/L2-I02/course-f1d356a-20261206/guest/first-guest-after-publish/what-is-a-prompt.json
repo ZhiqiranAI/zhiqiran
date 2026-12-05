@@ -1,0 +1,1 @@
+{"stage": "first-guest-after-publish", "route": "/api/courses/prompt-basics/lessons/prompt-basics.what-is-a-prompt", "status": 200, "source": "first-scoped-request", "at": "2026-12-05T15:57:00.356543+00:00", "bytes": 1127, "sha256": "38a6126b7a931d16df435329bb7846983964d5d5b61aec1ed812ea8f844663ea", "requestId": "85e1b8f12cc12231", "dataState": "ready", "error": null}

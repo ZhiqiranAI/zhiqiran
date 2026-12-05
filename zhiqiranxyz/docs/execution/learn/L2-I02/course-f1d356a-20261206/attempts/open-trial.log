@@ -1,0 +1,25 @@
+{"result":"COURSE_RENEW_PASS","live":{"head":"1ff683f35bb110596edb5331b5d7ed6fc1a6cf22e570f4108e64819e4f0c6c80","draft":"38f1ee5a31315a829a9455237c27829add6718e88fc9f90263cfd91048bbbc7c","pub":"7dc25d69-d6d5-49f2-b06c-405193617ec5","effective":false},"effects":{"checkpoints":0,"open_jobs":0,"open_packages":0,"approved_pdf":0,"active_enrollment":0,"pending_preview":0,"ai_active":0,"active_mentor":0,"active_i02":0,"unpaid_active":0,"unpaid_grants":0},"counts":{"learn_content_items":{"n":4,"same":4},"learn_nodes":{"n":3,"same":3},"learn_access_bindings":{"n":7,"same":7},"learn_current_courses":{"n":1,"same":1},"learn_subjects":{"n":1,"same":1},"learn_course_publications":{"n":1,"same":1},"learn_subject_drafts":{"n":1,"same":1},"learn_i01_private_trials":{"n":1,"same":1},"learn_i02_development_trials":{"n":1,"same":1},"learn_prerequisite_mentors":{"n":1,"same":1},"learn_enrollments":{"n":1,"same":1},"learn_trial_test_accounts":{"n":2,"same":2},"learn_subject_grants":{"n":1,"same":1},"learn_course_editors":{"n":1,"same":1},"learn_publish_grants":{"n":4,"same":4},"learn_study_maps":{"n":3,"same":3},"learn_prerequisite_graphs":{"n":1,"same":1}},"expires":"2026-12-05T17:02:39.596Z","verifiedQaGenerationBehavior":false}
+{"stage": "first-guest-after-renewal", "route": "/api/courses/prompt-basics/lessons/prompt-basics.what-is-a-prompt", "status": 404, "source": "first-scoped-request", "at": "2026-12-05T15:55:53.426125+00:00", "bytes": 61, "sha256": "8529138a624045c949059da85873577410dd80cd94755fed0b9f6c98229fe06c", "requestId": "041eef074b7eb90b", "dataState": "not_found", "error": null}
+{"stage": "first-guest-after-renewal", "route": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt", "status": 404, "source": "first-scoped-request", "at": "2026-12-05T15:55:53.523176+00:00", "bytes": 61, "sha256": "2bb8b59d72d561837ad9454c6fae15559dadb068f78eb76709bf68c3f871c9f5", "requestId": "f914f57d0e809e4b", "dataState": "not_found", "error": null}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(['draft','publish'].includes(phase))
+
+    at file:///run/zhiqiran-i02-01-f1d356a/program/publish.mjs:7:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+I0201_TRIAL_WORKERS_RESTORED=2 rc=1

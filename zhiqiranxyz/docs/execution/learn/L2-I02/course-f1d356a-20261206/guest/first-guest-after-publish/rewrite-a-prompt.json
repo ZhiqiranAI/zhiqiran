@@ -1,0 +1,1 @@
+{"stage": "first-guest-after-publish", "route": "/api/courses/prompt-basics/lessons/prompt-basics.rewrite-a-prompt", "status": 404, "source": "first-scoped-request", "at": "2026-12-05T15:57:00.452739+00:00", "bytes": 61, "sha256": "b8f0aabb3edf92e325d38a413cfca5da2aec6e595bee3ca33b30c70c9f7dff5c", "requestId": "2ba4e9b709d1e29e", "dataState": "not_found", "error": null}
