@@ -1,0 +1,80 @@
+{
+  "result": "PASS_F_EVIDENCE_INTEGRITY",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "verificationId": "d3b62b3e-35ff-4b24-a3d3-73518590bc8f",
+  "candidateSha256": "81deb36ae67fa0998ecba736e172f2576843d8ddb83131701c7aa271f6ae7f92",
+  "receiptSha256": "a71296c81a978d610804a81aebc2d34cea24abdf7208b6d8179cd9b7da15b693",
+  "assertionSha256": "bfc438afb05bf028327a9ca690d7032106fa875374fb3f55e812725c17bb474e",
+  "handoffSha256": "ae0f8602599f0b439f7c2d1af8c918816de3b282f29e52bcc1dcac1e51fa41e0",
+  "gitInputsVerified": {
+    "candidate": 1146,
+    "runner": 755
+  },
+  "unchangedHistoricalMigrations": 49,
+  "newMigrations": [
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/050-online-course-reader.sql",
+      "sha256": "b54caff9dc32b8b26390c3073b4a5a6383648b9047fa56e9c795fcb5dde45cdf"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/051-course-test-orders.sql",
+      "sha256": "bc175dd8b55733d6851231a3543a22f62f09e866383d41552f1dcde4294eae6e"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/052-course-test-payments.sql",
+      "sha256": "47dfb9d3248bce6e317cb20b9d5e3c04251145c967dd9df9ace59a46d5dda74f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/053-course-payment-reconciliation.sql",
+      "sha256": "d272605b2da52b3cb100ae49b3ae46b9a297ecfc55b29f850a13bf5d515b9496"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/054-markdown-course-release.sql",
+      "sha256": "527c794f972a6f7fff903b08ad081d6f3ae2779cfec7ed6ad013f04327eec622"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/055-i01-private-online-trial.sql",
+      "sha256": "f8c4d8c9113a77d3963bd2c3493fa6d555ea51836c5f4b849d9d49842445e56f"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/056-i02-development-trial.sql",
+      "sha256": "3a8d403d8489c1ae5743558975c7a6099d2477e1baf4e16ea32942e7e3243fff"
+    },
+    {
+      "file": "zhiqiranxyz/apps/learn/db/initialization/057-p01-private-markdown.sql",
+      "sha256": "9807885c8e563f0a430efc036d574c8553f4f517e44315699d4aa9505e79e554"
+    }
+  ],
+  "candidateTestsPassed": {
+    "learn": 621,
+    "tool": 269,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "totalTestsPassed": 941,
+  "historicalComparison": {
+    "sha": "50feee5209cbcafa3badd68f04149a87de1eb1b2",
+    "total": 923,
+    "delta": {
+      "learn": 15,
+      "tool": 2,
+      "www": 1,
+      "api": 0,
+      "shared": 0
+    }
+  },
+  "courseAssertions": 27,
+  "historicalSelectorMappingsVerified": 538,
+  "historicalRepairAssertionsVerified": 2,
+  "supplementalProofsVerified": 14,
+  "commandsPassed": 24,
+  "localBuildFilesVerified": {
+    "learn": 165,
+    "tool": 40,
+    "www": 60,
+    "api": 59
+  },
+  "deployment": "PASS_STATIC_ONLY",
+  "realCloudCalls": 0
+}

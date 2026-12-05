@@ -1,0 +1,26 @@
+{
+  "result": "DIAGNOSED_AND_NEW_F_GATE_SIGNED",
+  "oldSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "newSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "actualRequestsChecked": 2,
+  "actualResponsesChecked": 2,
+  "realDispatches": 0,
+  "providerChargesMicroCny": 0,
+  "oldFormalP02": "FAIL_P 1/2",
+  "oldResponseDiagnostic": "extra placeholder variable in both responses",
+  "directFixture": {
+    "passed": 16,
+    "total": 16,
+    "exitCode": 0
+  },
+  "newF08": {
+    "passed": 941,
+    "total": 941,
+    "exitCode": 0,
+    "commands": 24,
+    "reviewExitCode": 0,
+    "reviewResult": "PASS_F_EVIDENCE_INTEGRITY"
+  },
+  "newRealChecks": "NOT_RUN",
+  "G-P": "NOT_SIGNED"
+}
