@@ -1,0 +1,25 @@
+{
+  "result": "APPROVED",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "sourceTree": "97274889d56b7ad49084d2176a1665ce68e95179",
+  "seedSourceSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "recordedAt": "2026-12-05T19:21:20+08:00",
+  "startsAt": "2026-12-05T19:21:20+08:00",
+  "endsAt": "2026-12-07T00:00:00+08:00",
+  "approvedBy": "workspace-user",
+  "operator": "Codex",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "authorizationScope": "six linux/amd64 artifacts via the established development Cloud Assistant, private registration, verified restricted start with temporary test entitlement, original name placeholder directed test and rollback",
+  "gateSha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b",
+  "testingScope": "P02_WORKSHOP_VARIABLE_TARGETED",
+  "modelBudget": {
+    "provider": "alibaba-bailian",
+    "region": "cn-beijing",
+    "model": "qwen4-max",
+    "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+    "normalDispatches": 2,
+    "nativeRetries": 0,
+    "manualRetries": 0,
+    "costCapMicroCny": 2000000
+  }
+}

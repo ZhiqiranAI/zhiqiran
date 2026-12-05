@@ -1,0 +1,160 @@
+[
+  {
+    "InvokeId": "t-sh0755y5q6ty6f4",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotOnline",
+    "ErrorInfo": "The aliyun service is not connected to the server.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "build-check-01"
+  },
+  {
+    "InvokeId": "t-sh0755yklllfxts",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "build-check-03"
+  },
+  {
+    "InvokeId": "t-sh0755z6epq0npc",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "build-check-05"
+  },
+  {
+    "InvokeId": "t-sh0755zctqfydxc",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "build-check-06"
+  },
+  {
+    "InvokeId": "t-sh0755zh4tnho8w",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "build-check-07"
+  },
+  {
+    "InvokeId": "t-sh0755ye66nkwe8",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "stage-seat"
+  },
+  {
+    "InvokeId": "t-sh0755yzybw3chs",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "stage-seat-r2"
+  },
+  {
+    "InvokeId": "t-sh0755znwou4n40",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "verify-six"
+  },
+  {
+    "InvokeId": "t-sh0755zvftjuwao",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "verify-six-r2"
+  },
+  {
+    "InvokeId": "t-sh075603g8hayv4",
+    "InvocationStatus": "Aborted",
+    "InvokeRecordStatus": "Failed",
+    "ErrorCode": "ClientNotRunning",
+    "ErrorInfo": "The aliyun service is not running on the instance.",
+    "StartTime": "",
+    "FinishedTime": "",
+    "Dropped": 0,
+    "label": "verify-six-r3"
+  },
+  {
+    "InvokeId": "t-sh0755y36z6fcao",
+    "InvocationStatus": "Success",
+    "InvokeRecordStatus": "Finished",
+    "ErrorCode": "",
+    "ErrorInfo": "",
+    "ExitCode": 0,
+    "StartTime": "2026-12-05T11:24:56Z",
+    "FinishedTime": "2026-12-05T11:24:57Z",
+    "Dropped": 0,
+    "label": "read-sql-baseline"
+  },
+  {
+    "InvokeId": "t-sh0755y3ic3b01s",
+    "InvocationStatus": "Success",
+    "InvokeRecordStatus": "Finished",
+    "ErrorCode": "",
+    "ErrorInfo": "",
+    "ExitCode": 0,
+    "StartTime": "2026-12-05T11:25:02Z",
+    "FinishedTime": "2026-12-05T11:25:02Z",
+    "Dropped": 0,
+    "label": "start-six"
+  },
+  {
+    "InvokeId": "t-sh0755y7k53fz0g",
+    "InvocationStatus": "Success",
+    "InvokeRecordStatus": "Finished",
+    "ErrorCode": "",
+    "ErrorInfo": "",
+    "ExitCode": 0,
+    "StartTime": "2026-12-05T11:27:17Z",
+    "FinishedTime": "2026-12-05T11:27:20Z",
+    "Dropped": 0,
+    "label": "prepare-ingress"
+  },
+  {
+    "InvokeId": "t-sh0755yursckjy8",
+    "InvocationStatus": "Success",
+    "InvokeRecordStatus": "Finished",
+    "ErrorCode": "",
+    "ErrorInfo": "",
+    "ExitCode": 0,
+    "StartTime": "2026-12-05T11:34:16Z",
+    "FinishedTime": "2026-12-05T11:34:22Z",
+    "Dropped": 0,
+    "label": "build-check-04"
+  }
+]

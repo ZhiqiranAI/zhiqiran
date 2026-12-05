@@ -1,0 +1,10 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "sourceTree": "97274889d56b7ad49084d2176a1665ce68e95179",
+  "seed": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "seedTree": "387fa7dd1d88eca86fdadea8bff93f038b4cb2b6",
+  "packSha256": "0682fc9e13ec8de2e1d8a984e3a9b3d0fe50ff986bef642b079bf5c919fab130",
+  "packBytes": 919546,
+  "objects": 573,
+  "object": "oss://zhiqiranxyz/platform-delivery/ecs-development/build-input/f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d/0682fc9e13ec8de2e1d8a984e3a9b3d0fe50ff986bef642b079bf5c919fab130.pack"
+}

@@ -1,0 +1,17 @@
+SHARED_compose.yaml_SHA256=48a89c8aec1b5d695496a111a19f614f8d463e48858d36cbeb3c97447c7cf7c8
+SHARED_runtime.env_SHA256=7121305ccaca66508fa1afb8dbc95e3167a1610227667e5146063cad80ff8789
+SHARED_approved-sql.sha256_SHA256=c381ed79645e97784df9daac07c150f2b018e6f2a65fc8a6e54f3a31af11dc52
+Result=success
+ExecMainStatus=0
+ActiveState=active
+SubState=running
+SOURCE_BOUND=f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d TREE=97274889d56b7ad49084d2176a1665ce68e95179 PACK=0682fc9e13ec8de2e1d8a984e3a9b3d0fe50ff986bef642b079bf5c919fab130 UTC=2026-12-05T11:25:02Z
+zhiqiran-offline-bkQggmpu
+PRIVATE_BUILDKIT=buildkitd github.com/moby/buildkit v0.33.1 8c91502cf280bd70a0c50912ce251c46a8881d9f
+ID				PLATFORMS
+yxetszropoi8xsdzcrwiykgl9	linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386
+warning: templates not found in /usr/share/git-core/templates
+BUILD_LOG_BYTES=7401
+#12 530.6 Progress: resolved 535, reused 0, downloaded 378, added 20
+#12 530.9 Progress: resolved 535, reused 0, downloaded 379, added 20
+#12 532.7 Progress: resolved 535, reused 0, downloaded 380, added 21
