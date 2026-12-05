@@ -1,18 +1,18 @@
 # 首批 L2-P01／P02 执行与签收登记
 
-2026-11-29 更新。**P 阶段准入 `BLOCKED`，L2-P01、L2-P02 和 L2-G-P 均为 `NOT_RUN`。** 开发目标的 `68c1c79` 已有同候选 G-I。当前更新验收范围后，先冻结新候选并完成同 SHA G-F、G-I 及 P 授权绑定。本轮准备了 20 个专用账号、独立恢复库与私有恢复桶。[G-I 回执](../../execution/learn/L2-G-I/attempt-01/gate.json) · [本轮准备](../../execution/learn/L2-P01/attempt-04/report.md)
+2026-12-05（北京时间）。候选 `5e90486` 的 **L2-P01 为 PASS（用户人工签收）**，P01 已结项。L2-P02 和 L2-G-P 为 `NOT_RUN`。[人工签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 的 P01 前置文件](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)
 
-P01 的已登记断言为 `load` 与 `restore`。P01 读取同候选 G-I，P02 再核对同候选 P01 回执。当前正式 `--validate-only`、目标负载和实际恢复均未运行。[准入与断言注册](../../../apps/learn/scripts/stage-policy.mjs)
+P02 准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `load` 与 `restore` 正式结果仍记为负载失败、隔离恢复通过。[同 SHA G-I](../../execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json) · [原 P01 实测](../../execution/learn/L2-P01/formal-rerun-5e90486-20261205/report.md)
 
-阿里云基础服务沿用 **PASS（人工验收）**。P01 采集应用的负载和隔离恢复证据，P02 采集业务回归及实际交付演练证据。 [基础服务验收](../aliyun-foundation-acceptance.md)
+阿里云基础服务沿用 **PASS（人工验收）**。P02 采集业务回归及实际交付演练证据。 [基础服务验收](../aliyun-foundation-acceptance.md)
 
-## P01 组合负载与恢复
+## P01 组合负载与恢复历史参考
 
 2026-11-29 起，视频将改用阿里云流媒体服务。当前负载只冻结学习会话、工具请求和适用的页面与同步样本。旧候选准备及临时素材清理见[本轮回执](../../execution/learn/L2-P01/attempt-04/report.md)。
 
-以通过 G-I 的同一候选在获准目标采样。预热 5 分钟，连续采样 30 分钟。以下为 PRD §13.2–13.3 的既有指标。当前实测日期、计时分位和错误率均未采集。[PRD §13.3](../../ZhiqiranXYZ平台PRD.md#133-可重复的验收负载)
+以通过 G-I 的同一候选在获准目标采样。预热 5 分钟，连续采样 30 分钟。以下为 2026-11-29 的准备记录与 PRD §13.2–13.3 的既有指标。当前候选实测见上方原 P01 回执。[PRD §13.3](../../ZhiqiranXYZ平台PRD.md#133-可重复的验收负载)
 
-| 项目 | 计划分母及指标 | 本轮实采 |
+| 项目 | 计划分母及指标 | 2026-11-29 旧候选准备状态 |
 | --- | --- | --- |
 | 线上会话 | 20 个活跃非 ADP 自学会话。每账号每 30 秒导航或读取状态，每 60 秒保存进度；30 分钟调度量约 1,200 次读取及 600 次保存。保留成功、失败及重试的实际计数。 | 未启动 |
 | 工具负载 | 开始、中段、结束各 5 个真实父请求，共 15 个。每批为两次提示词优化/迭代、一次 A/B、两次资料问答，正常共 18 次供应商派发；重试和费用另记。受理或排队状态 2 秒内可见，真实执行最长 120 秒。 | 0 个父请求、0 次派发 |
@@ -36,13 +36,10 @@ P01 的已登记断言为 `load` 与 `restore`。P01 读取同候选 G-I，P02 �
 | 前向迁移、受限启动、回退和值守 | `NOT_RUN`。演练当前审批原件下载、撤权、旧入口拒绝、旧作业和旧权益不复活，以及 ADP 封闭。登记实际制品、环境、执行时间、回退点、观察结果、未解问题及责任人。 |
 | P02 签收、提交 L2-G-P | `NOT_RUN`。尚无可签收的目标结果。 |
 
-## 同候选准入检查
+## P02 同候选准入检查
 
-待授权及同候选前置绑定齐备，从干净候选的 `apps/learn` 执行对应检查。记录实际退出码和准入结果。
+取得 P02 自身授权及同候选前置后，从干净候选的 `apps/learn` 执行准入检查，记录实际退出码和准入结果。P01 前置采用[同 SHA 人工签收文件](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/predecessor.json)。
 
 ```sh
-LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P01 --admission "$P01_ADMISSION" --validate-only
 LEARN_ADAPTER_MODE=real node scripts/verify.mjs P --task L2-P02 --admission "$P02_ADMISSION" --validate-only
 ```
-
-P01 隔离负载和恢复实测通过并签收后，再执行 P02 业务回归与发布演练。
