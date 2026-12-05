@@ -1,0 +1,522 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "officialP01": "FAIL_P",
+  "formalP01DenominatorModified": false,
+  "historical": {
+    "pastPlannedFaultSlots": 14,
+    "pastFaultHttpAttempts": 16,
+    "clockCalibration": {
+      "independentCandidateOffsets": 148,
+      "clusterSize": 135,
+      "medianMs": 2445.0,
+      "acceptedResidualMs": 150,
+      "doesNotUseOriginal14Slots": true
+    },
+    "historicalClientJoin": {
+      "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE": 16
+    },
+    "coldFailures": 8,
+    "coldFailuresWithNearbyLog": 7
+  },
+  "main": {
+    "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+    "coldDiagnosticPlanned": 108,
+    "zeroDispatchAuthorization": true,
+    "range": {
+      "pressureWarmupAt": "2026-12-05T08:30:19Z",
+      "diagnosticStartsAt": "2026-12-05T08:31:04Z",
+      "diagnosticEndsAt": "2026-12-05T08:39:04Z"
+    },
+    "componentExits": {
+      "pressureExit": 0,
+      "browserExit": 0,
+      "rdsObserverExit": 1,
+      "archiveObserverExit": 0,
+      "socketObserverExit": 0,
+      "tcpObserverExit": 124
+    },
+    "replayedHistoricalSlots": 14,
+    "recordedReplays": 14,
+    "coldReplays": 8,
+    "coldReplaysExecuted": 8,
+    "operationObservations": {
+      "resume-pre-get": {
+        "codes": {
+          "200": 158,
+          "503": 2
+        },
+        "errors": {
+          "n": 2,
+          "strictPendingOverlap": 2,
+          "paddedPendingOverlap": 2,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 2,
+          "persistedExactIds": 2,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 158,
+          "strictPendingOverlap": 96,
+          "paddedPendingOverlap": 96,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 158,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 4,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "lesson-get": {
+        "codes": {
+          "200": 320,
+          "503": 31
+        },
+        "errors": {
+          "n": 31,
+          "strictPendingOverlap": 31,
+          "paddedPendingOverlap": 31,
+          "pendingFirst50Ms": 22,
+          "pendingAtStart": 13,
+          "writerLockOverlap": 31,
+          "persistedExactIds": 31,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 1,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 320,
+          "strictPendingOverlap": 2,
+          "paddedPendingOverlap": 4,
+          "pendingFirst50Ms": 2,
+          "pendingAtStart": 2,
+          "writerLockOverlap": 221,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "save-post": {
+        "codes": {
+          "200": 158,
+          "503": 3
+        },
+        "errors": {
+          "n": 3,
+          "strictPendingOverlap": 3,
+          "paddedPendingOverlap": 3,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 3,
+          "persistedExactIds": 3,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 158,
+          "strictPendingOverlap": 158,
+          "paddedPendingOverlap": 158,
+          "pendingFirst50Ms": 1,
+          "pendingAtStart": 1,
+          "writerLockOverlap": 158,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 6,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "second-get": {
+        "codes": {
+          "200": 158,
+          "503": 2
+        },
+        "errors": {
+          "n": 2,
+          "strictPendingOverlap": 2,
+          "paddedPendingOverlap": 2,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 2,
+          "persistedExactIds": 1,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 158,
+          "strictPendingOverlap": 79,
+          "paddedPendingOverlap": 143,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 158,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 1,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "cold-html": {
+        "codes": {
+          "200": 103,
+          "500": 5
+        },
+        "errors": {
+          "n": 5,
+          "strictPendingOverlap": 5,
+          "paddedPendingOverlap": 5,
+          "pendingFirst50Ms": 2,
+          "pendingAtStart": 2,
+          "writerLockOverlap": 5,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 4,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 103,
+          "strictPendingOverlap": 4,
+          "paddedPendingOverlap": 4,
+          "pendingFirst50Ms": 4,
+          "pendingAtStart": 4,
+          "writerLockOverlap": 65,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        }
+      }
+    },
+    "coldActualCount": 108,
+    "pendingIntervals": 158,
+    "occupiedPendingFraction": 0.028933,
+    "writerLockOccupiedFraction": 0.570574,
+    "pendingMaximumMs": 214.186,
+    "pgReadOnlySamples": 103,
+    "rdsSnapshotsDuringSample": 0,
+    "rdsClockOffset": {
+      "minMs": 2583.23,
+      "medianMs": 2587.59,
+      "maxMs": 2592.21,
+      "observationsWithRttUnder100Ms": 102
+    },
+    "rdsPgStatisticsDelta": {
+      "xact_rollback": 0,
+      "deadlocks": 0,
+      "conflicts": 0,
+      "sessions_abandoned": 0,
+      "sessions_fatal": 0,
+      "sessions_killed": 0
+    },
+    "knownRdsLearnPidCount": 1,
+    "peakRdsActivityRoleConnections": 1,
+    "peakRdsRoleActiveSessions": 1,
+    "tcpStateSamples": 947,
+    "observedPeakEstablishedSockets": 9,
+    "tcpFlagCounts": {},
+    "capturedArchiveRightCensored": {
+      "pending": false,
+      "lock": false
+    },
+    "learnStackCounts": {
+      "DATABASE_UNAVAILABLE": 12
+    },
+    "unownedPersistedFailureRowsDuringDiagnostic": 0,
+    "matchingLiveRequestIds": 37,
+    "pausedArchiveObserver": false,
+    "archivedOriginalLoadDenominatorUnchanged": true
+  },
+  "followup": {
+    "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+    "coldDiagnosticPlanned": 54,
+    "zeroDispatchAuthorization": true,
+    "range": {
+      "pressureWarmupAt": "2026-12-05T08:44:43Z",
+      "diagnosticStartsAt": "2026-12-05T08:45:28Z",
+      "diagnosticEndsAt": "2026-12-05T08:49:28Z"
+    },
+    "componentExits": {
+      "pressureExit": 0,
+      "browserExit": 0,
+      "rdsObserverExit": 1,
+      "archiveObserverExit": 0,
+      "socketObserverExit": 0,
+      "tcpObserverExit": 124
+    },
+    "replayedHistoricalSlots": 0,
+    "recordedReplays": 0,
+    "coldReplays": 0,
+    "coldReplaysExecuted": 0,
+    "operationObservations": {
+      "resume-pre-get": {
+        "codes": {
+          "200": 77,
+          "503": 3
+        },
+        "errors": {
+          "n": 3,
+          "strictPendingOverlap": 2,
+          "paddedPendingOverlap": 2,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 3,
+          "persistedExactIds": 3,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 77,
+          "strictPendingOverlap": 44,
+          "paddedPendingOverlap": 44,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 77,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 3,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "lesson-get": {
+        "codes": {
+          "200": 160,
+          "503": 17
+        },
+        "errors": {
+          "n": 17,
+          "strictPendingOverlap": 17,
+          "paddedPendingOverlap": 17,
+          "pendingFirst50Ms": 13,
+          "pendingAtStart": 9,
+          "writerLockOverlap": 17,
+          "persistedExactIds": 16,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 160,
+          "strictPendingOverlap": 2,
+          "paddedPendingOverlap": 3,
+          "pendingFirst50Ms": 2,
+          "pendingAtStart": 2,
+          "writerLockOverlap": 112,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "save-post": {
+        "codes": {
+          "200": 77,
+          "503": 1
+        },
+        "errors": {
+          "n": 1,
+          "strictPendingOverlap": 0,
+          "paddedPendingOverlap": 0,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 1,
+          "persistedExactIds": 1,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 77,
+          "strictPendingOverlap": 77,
+          "paddedPendingOverlap": 77,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 77,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 6,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "second-get": {
+        "codes": {
+          "200": 77,
+          "503": 1
+        },
+        "errors": {
+          "n": 1,
+          "strictPendingOverlap": 1,
+          "paddedPendingOverlap": 1,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 1,
+          "persistedExactIds": 1,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 77,
+          "strictPendingOverlap": 35,
+          "paddedPendingOverlap": 77,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 77,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 3,
+          "rdsSnapshotWithin1s": 0
+        }
+      },
+      "cold-html": {
+        "codes": {
+          "200": 52,
+          "500": 2
+        },
+        "errors": {
+          "n": 2,
+          "strictPendingOverlap": 2,
+          "paddedPendingOverlap": 2,
+          "pendingFirst50Ms": 1,
+          "pendingAtStart": 1,
+          "writerLockOverlap": 2,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 2,
+          "rdsSnapshotWithin1s": 0
+        },
+        "successControls": {
+          "n": 52,
+          "strictPendingOverlap": 0,
+          "paddedPendingOverlap": 0,
+          "pendingFirst50Ms": 0,
+          "pendingAtStart": 0,
+          "writerLockOverlap": 30,
+          "persistedExactIds": 0,
+          "nearTcpCloseOrReset": 0,
+          "nearLearnLogs": 0,
+          "rdsSnapshotWithin1s": 0
+        }
+      }
+    },
+    "coldActualCount": 54,
+    "pendingIntervals": 77,
+    "occupiedPendingFraction": 0.030779,
+    "writerLockOccupiedFraction": 0.576634,
+    "pendingMaximumMs": 193.26,
+    "pgReadOnlySamples": 83,
+    "rdsSnapshotsDuringSample": 0,
+    "rdsClockOffset": {
+      "minMs": 2585.03,
+      "medianMs": 2589.77,
+      "maxMs": 2594.01,
+      "observationsWithRttUnder100Ms": 82
+    },
+    "rdsPgStatisticsDelta": {
+      "xact_rollback": 0,
+      "deadlocks": 0,
+      "conflicts": 0,
+      "sessions_abandoned": 0,
+      "sessions_fatal": 0,
+      "sessions_killed": 0
+    },
+    "knownRdsLearnPidCount": 1,
+    "peakRdsActivityRoleConnections": 1,
+    "peakRdsRoleActiveSessions": 1,
+    "tcpStateSamples": 553,
+    "observedPeakEstablishedSockets": 9,
+    "tcpFlagCounts": {
+      "('LEARN_TO_RDS', 'S')": 13,
+      "('RDS_TO_LEARN', 'S.')": 13,
+      "('LEARN_TO_RDS', 'F.')": 8,
+      "('LEARN_TO_RDS', 'R')": 16,
+      "('RDS_TO_LEARN', 'F.')": 8
+    },
+    "capturedArchiveRightCensored": {
+      "pending": false,
+      "lock": false
+    },
+    "learnStackCounts": {
+      "DATABASE_UNAVAILABLE": 6
+    },
+    "unownedPersistedFailureRowsDuringDiagnostic": 0,
+    "matchingLiveRequestIds": 21,
+    "pausedArchiveObserver": false,
+    "archivedOriginalLoadDenominatorUnchanged": true
+  },
+  "localFrozenProof": {
+    "result": "EXACT_FROZEN_ARCHIVE_GUARD_MAPPING_LOCAL_PROOF",
+    "duringWriterIntent": [
+      {
+        "location": "cold-course-guard",
+        "code": "DATABASE_UNAVAILABLE",
+        "sqlState": null,
+        "retryable": false
+      },
+      {
+        "location": "continuation-read-identity",
+        "code": "DATABASE_UNAVAILABLE",
+        "sqlState": null,
+        "retryable": false
+      }
+    ],
+    "sqlTransactionsWhilePending": 0,
+    "afterCommit": [
+      {
+        "location": "cold-course-guard",
+        "value": "ready"
+      },
+      {
+        "location": "continuation-read-identity",
+        "value": "ready"
+      }
+    ],
+    "realRdsUsed": false,
+    "runtimeChanges": false
+  },
+  "zeroLedger": {
+    "result": "P01_COLD_LEDGER_READ_BACK",
+    "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "startsAt": "2026-12-05T16:12:09+08:00",
+    "accountCount": 20,
+    "binding": {
+      "db": "zhiqiranxyztest",
+      "ssl": true,
+      "at": "2026-12-05T08:53:34.614Z"
+    },
+    "ledger": {
+      "parent_requests": 0,
+      "dispatch_rows": 0,
+      "attempt_rows": 0,
+      "provider_receipts": 0,
+      "application_micros": 0
+    },
+    "sessions": {
+      "sessions": 109,
+      "revoked": 109,
+      "active": 0
+    }
+  },
+  "baseline": {
+    "result": "RESUME_BASELINE_RESTORED",
+    "runningSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "checkedRunningUnits": 8,
+    "at": "2026-12-05T08:54:29.449643+00:00",
+    "temporaryCredentialsRemoved": true,
+    "authOverrideRemoved": true,
+    "pendingRemoved": true
+  },
+  "httpsReadback": [
+    "BASELINE_HTTPS www-dev.zhiqiran.xyz / 200",
+    "BASELINE_HTTPS learn-dev.zhiqiran.xyz /api/health 200",
+    "BASELINE_HTTPS tool-dev.zhiqiran.xyz /api/health 200",
+    "BASELINE_HTTPS auth-dev.zhiqiran.xyz /api/health 200"
+  ]
+}

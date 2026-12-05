@@ -1,0 +1,973 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "attribution": "Weak matches use same account, response code plus offsets. Original HTTP response IDs were discarded by the load recorder.",
+  "pastPlannedFaultSlots": 14,
+  "pastFaultHttpAttempts": 16,
+  "clockCalibration": {
+    "independentCandidateOffsets": 148,
+    "clusterSize": 135,
+    "medianMs": 2445.0,
+    "acceptedResidualMs": 150,
+    "doesNotUseOriginal14Slots": true
+  },
+  "historicalClientJoin": {
+    "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE": 16
+  },
+  "persistedFailureRowsInOfficialWindow": 161,
+  "coldFailures": 8,
+  "coldFailuresWithNearbyLog": 7,
+  "cases": [
+    {
+      "account": "p01-02",
+      "historicalSlot": 8,
+      "operation": "pre-get",
+      "lessonIndex": 0,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:27:01.824Z",
+          "operation": "pre-get",
+          "account": "p01-02",
+          "slot": 8,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:27:01.824Z",
+            "operation": "pre-get",
+            "account": "p01-02",
+            "slot": 8,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "88e5becb64be8b12",
+              "recordedAt": "2026-12-05T07:27:04.285Z",
+              "serverMinusClientMs": 2461.0,
+              "residualMs": 16.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-03",
+      "historicalSlot": 26,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:36:02.669Z",
+          "operation": "pre-get",
+          "account": "p01-03",
+          "slot": 26,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:36:02.669Z",
+            "operation": "pre-get",
+            "account": "p01-03",
+            "slot": 26,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "bf7016a45ee1ec07",
+              "recordedAt": "2026-12-05T07:36:05.088Z",
+              "serverMinusClientMs": 2419.0,
+              "residualMs": -26.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-03",
+      "historicalSlot": 46,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:46:02.760Z",
+          "operation": "pre-get",
+          "account": "p01-03",
+          "slot": 46,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:46:02.760Z",
+            "operation": "pre-get",
+            "account": "p01-03",
+            "slot": 46,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "a95e7884a385af6c",
+              "recordedAt": "2026-12-05T07:46:05.191Z",
+              "serverMinusClientMs": 2431.0,
+              "residualMs": -14.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-03",
+      "historicalSlot": 50,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:48:02.696Z",
+          "operation": "pre-get",
+          "account": "p01-03",
+          "slot": 50,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:48:02.696Z",
+            "operation": "pre-get",
+            "account": "p01-03",
+            "slot": 50,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "d91173af8ab728c1",
+              "recordedAt": "2026-12-05T07:48:05.134Z",
+              "serverMinusClientMs": 2438.0,
+              "residualMs": -7.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-06",
+      "historicalSlot": 8,
+      "operation": "pre-get",
+      "lessonIndex": 0,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:27:05.374Z",
+          "operation": "pre-get",
+          "account": "p01-06",
+          "slot": 8,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:27:05.374Z",
+            "operation": "pre-get",
+            "account": "p01-06",
+            "slot": 8,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "1befa73e818ed580",
+              "recordedAt": "2026-12-05T07:27:07.811Z",
+              "serverMinusClientMs": 2437.0,
+              "residualMs": -8.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-06",
+      "historicalSlot": 42,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:44:05.506Z",
+          "operation": "pre-get",
+          "account": "p01-06",
+          "slot": 42,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:44:05.506Z",
+            "operation": "pre-get",
+            "account": "p01-06",
+            "slot": 42,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "43350099b07ce4aa",
+              "recordedAt": "2026-12-05T07:44:07.921Z",
+              "serverMinusClientMs": 2415.0,
+              "residualMs": -30.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-07",
+      "historicalSlot": 10,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:28:06.904Z",
+          "operation": "pre-get",
+          "account": "p01-07",
+          "slot": 10,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:28:06.904Z",
+            "operation": "pre-get",
+            "account": "p01-07",
+            "slot": 10,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "1bf9e6f6a5a7b3ec",
+              "recordedAt": "2026-12-05T07:28:09.340Z",
+              "serverMinusClientMs": 2436.0,
+              "residualMs": -9.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-07",
+      "historicalSlot": 52,
+      "operation": "pre-get",
+      "lessonIndex": 0,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:49:07.224Z",
+          "operation": "pre-get",
+          "account": "p01-07",
+          "slot": 52,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:49:07.224Z",
+            "operation": "pre-get",
+            "account": "p01-07",
+            "slot": 52,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "f3969587b4e45009",
+              "recordedAt": "2026-12-05T07:49:09.606Z",
+              "serverMinusClientMs": 2382.0,
+              "residualMs": -63.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-08",
+      "historicalSlot": 52,
+      "operation": "pre-get",
+      "lessonIndex": 0,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:49:08.106Z",
+          "operation": "pre-get",
+          "account": "p01-08",
+          "slot": 52,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:49:08.106Z",
+            "operation": "pre-get",
+            "account": "p01-08",
+            "slot": 52,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "ac90afbf65c42927",
+              "recordedAt": "2026-12-05T07:49:10.549Z",
+              "serverMinusClientMs": 2443.0,
+              "residualMs": -2.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-09",
+      "historicalSlot": 42,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:44:07.883Z",
+          "operation": "pre-get",
+          "account": "p01-09",
+          "slot": 42,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:44:07.883Z",
+            "operation": "pre-get",
+            "account": "p01-09",
+            "slot": 42,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "bc314439435f0934",
+              "recordedAt": "2026-12-05T07:44:10.331Z",
+              "serverMinusClientMs": 2448.0,
+              "residualMs": 3.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-12",
+      "historicalSlot": 28,
+      "operation": "pre-get",
+      "lessonIndex": 0,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:37:10.301Z",
+          "operation": "pre-get",
+          "account": "p01-12",
+          "slot": 28,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:37:10.301Z",
+            "operation": "pre-get",
+            "account": "p01-12",
+            "slot": 28,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "9fe62838c6d2a2ae",
+              "recordedAt": "2026-12-05T07:37:12.700Z",
+              "serverMinusClientMs": 2399.0,
+              "residualMs": -46.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-14",
+      "historicalSlot": 50,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:48:12.405Z",
+          "operation": "pre-get",
+          "account": "p01-14",
+          "slot": 50,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:48:12.405Z",
+            "operation": "pre-get",
+            "account": "p01-14",
+            "slot": 50,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "875e1a0d03107d79",
+              "recordedAt": "2026-12-05T07:48:14.823Z",
+              "serverMinusClientMs": 2418.0,
+              "residualMs": -27.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-16",
+      "historicalSlot": 34,
+      "operation": "pre-get",
+      "lessonIndex": 1,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:40:14.172Z",
+          "operation": "pre-get",
+          "account": "p01-16",
+          "slot": 34,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:40:14.172Z",
+            "operation": "pre-get",
+            "account": "p01-16",
+            "slot": 34,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "c353d6a62b87b33e",
+              "recordedAt": "2026-12-05T07:40:16.601Z",
+              "serverMinusClientMs": 2429.0,
+              "residualMs": -16.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    },
+    {
+      "account": "p01-19",
+      "historicalSlot": 48,
+      "operation": "read",
+      "lessonIndex": 0,
+      "events": [
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:47:16.075Z",
+          "operation": "read",
+          "account": "p01-19",
+          "slot": 48,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        },
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:47:17.116Z",
+          "operation": "read",
+          "account": "p01-19",
+          "slot": 48,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        },
+        {
+          "type": "failure",
+          "at": "2026-12-05T07:47:17.707Z",
+          "operation": "read",
+          "account": "p01-19",
+          "slot": 48,
+          "phase": "sample",
+          "error": "HTTP_503_DATABASE_UNAVAILABLE"
+        }
+      ],
+      "attempts": [
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:47:16.075Z",
+            "operation": "read",
+            "account": "p01-19",
+            "slot": 48,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "a2ae714ad2b34ec4",
+              "recordedAt": "2026-12-05T07:47:18.532Z",
+              "serverMinusClientMs": 2457.0,
+              "residualMs": 12.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        },
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:47:17.116Z",
+            "operation": "read",
+            "account": "p01-19",
+            "slot": 48,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "56af87863e5fdb04",
+              "recordedAt": "2026-12-05T07:47:19.573Z",
+              "serverMinusClientMs": 2457.0,
+              "residualMs": 12.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        },
+        {
+          "raw": {
+            "type": "failure",
+            "at": "2026-12-05T07:47:17.707Z",
+            "operation": "read",
+            "account": "p01-19",
+            "slot": 48,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          "candidateIds": [
+            {
+              "serverId": "2ad72f4d3b243f96",
+              "recordedAt": "2026-12-05T07:47:20.157Z",
+              "serverMinusClientMs": 2450.0,
+              "residualMs": 5.0
+            }
+          ],
+          "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+          "directHttpIdCaptured": false,
+          "nearLearnLog": [],
+          "nearRdsError": []
+        }
+      ]
+    }
+  ],
+  "coldCases": [
+    {
+      "slot": 4,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:24:06.882Z",
+          "slot": 4,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 100.97723900002893,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:24:06.892491227Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": 10.491
+        },
+        {
+          "at": "2026-12-05T07:24:06.899759522Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": 17.759
+        },
+        {
+          "at": "2026-12-05T07:24:06.899785492Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": 17.785
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 15,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:27:10.246Z",
+          "slot": 15,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 169.4214820000343,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:27:10.233686522Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -12.314
+        },
+        {
+          "at": "2026-12-05T07:27:10.234510866Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -11.49
+        },
+        {
+          "at": "2026-12-05T07:27:10.234586287Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -11.414
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 37,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:33:16.809Z",
+          "slot": 37,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 85.82354900008067,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:33:16.768791284Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -40.209
+        },
+        {
+          "at": "2026-12-05T07:33:16.770483889Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -38.517
+        },
+        {
+          "at": "2026-12-05T07:33:16.770526340Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -38.474
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 44,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:35:13.477Z",
+          "slot": 44,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 79.9564529999625,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:35:13.469495527Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -7.505
+        },
+        {
+          "at": "2026-12-05T07:35:13.471625497Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -5.375
+        },
+        {
+          "at": "2026-12-05T07:35:13.471650711Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -5.35
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 47,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:36:03.456Z",
+          "slot": 47,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 69.26017799996771,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:36:03.446902502Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -9.098
+        },
+        {
+          "at": "2026-12-05T07:36:03.447045092Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -8.955
+        },
+        {
+          "at": "2026-12-05T07:36:03.447098846Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -8.902
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 69,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:42:10.117Z",
+          "slot": 69,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 50.19624700001441,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:42:10.115612461Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -1.388
+        },
+        {
+          "at": "2026-12-05T07:42:10.133819441Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": 16.819
+        },
+        {
+          "at": "2026-12-05T07:42:10.133849912Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": 16.849
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 83,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:46:03.631Z",
+          "slot": 83,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 213.7979429999832,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [
+        {
+          "at": "2026-12-05T07:46:03.617825102Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -13.175
+        },
+        {
+          "at": "2026-12-05T07:46:03.619261740Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -11.739
+        },
+        {
+          "at": "2026-12-05T07:46:03.619292240Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ],
+          "deltaMs": -11.708
+        }
+      ],
+      "nearRdsError": []
+    },
+    {
+      "slot": 101,
+      "status": "FAILED",
+      "observations": [
+        {
+          "operation": "cold-failure",
+          "at": "2026-12-05T07:51:03.584Z",
+          "slot": 101,
+          "error": "ERR_ASSERTION",
+          "documentStatus": 500,
+          "navigationMs": 158.07143899984658,
+          "redirects": []
+        }
+      ],
+      "requestIdLink": "NO_HTML_APPLICATION_ID",
+      "nearLearnLog": [],
+      "nearRdsError": []
+    }
+  ]
+}

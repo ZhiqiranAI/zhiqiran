@@ -1,0 +1,5825 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "rows": [
+    {
+      "historical": {
+        "account": "p01-02",
+        "historicalSlot": 8,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:27:01.824Z",
+            "operation": "pre-get",
+            "account": "p01-02",
+            "slot": 8,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:27:01.824Z",
+              "operation": "pre-get",
+              "account": "p01-02",
+              "slot": 8,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "88e5becb64be8b12",
+                "recordedAt": "2026-12-05T07:27:04.285Z",
+                "serverMinusClientMs": 2461.0,
+                "residualMs": 16.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-02",
+        "historicalSlot": 8,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "replaySlot": 0
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:05.745Z",
+            "account": "p01-02",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "ccb48add-5756-450c-ada0-74c96a17cded",
+            "startedAt": "2026-12-05T08:31:05.334Z",
+            "status": 503,
+            "requestId": "4f57296d61f2bfd3",
+            "errorCode": "DATABASE_UNAVAILABLE",
+            "recorded": true,
+            "timing": {
+              "learn-api": 389.55
+            },
+            "headerMs": 410.4265500000038,
+            "totalMs": 410.8090070000035,
+            "redirectPath": null
+          },
+          "hasObservedServerError": true,
+          "rdsFailureRowByRequestId": {
+            "account": "p01-02",
+            "request_id": "4f57296d61f2bfd3",
+            "occurred_at": "2026-12-05T08:31:08.197Z",
+            "status": 503,
+            "code": "DATABASE_UNAVAILABLE"
+          },
+          "exactClientAndPersistedRequestId": true,
+          "pendingOverlapsFirst50Ms": true,
+          "pendingAtObservedRequestStart": true,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": -29.613,
+              "endMsFromRequest": 70.895
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:05.481940+00:00",
+            "ageMs": 147.9,
+            "states": {
+              "ESTAB": 8
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 45415.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:05.996Z",
+            "account": "p01-02",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 1,
+            "diagId": "0c97cbf3-b824-40e9-82b7-cb5937d317da",
+            "startedAt": "2026-12-05T08:31:05.955Z",
+            "status": 200,
+            "requestId": "675be9e27e7611e7",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 37.94,
+              "course-auth": 6.42,
+              "course-archive-guard": 6.37,
+              "course-db-setup": 8.49,
+              "course-query": 10.6,
+              "course-db": 31.41,
+              "learn-api": 38.16
+            },
+            "headerMs": 40.65012600002228,
+            "totalMs": 41.07812400002149,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:06.136533+00:00",
+            "ageMs": 181.5,
+            "states": {
+              "ESTAB": 8
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 46036.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:06.268Z",
+            "account": "p01-02",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "021c4c2e-ef07-48bb-8ce7-59c67abca338",
+            "startedAt": "2026-12-05T08:31:05.996Z",
+            "status": 200,
+            "requestId": "daff07cf7a6cc7c8",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 268.13
+            },
+            "headerMs": 270.4705050000048,
+            "totalMs": 271.1000639999984,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:06.136533+00:00",
+            "ageMs": 140.5,
+            "states": {
+              "ESTAB": 8
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 46077.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:07.103Z",
+            "account": "p01-02",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "18ba109f-7925-44a5-b26d-b50c89554fc7",
+            "startedAt": "2026-12-05T08:31:06.268Z",
+            "status": 200,
+            "requestId": "609b61f524cb2032",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 831.2
+            },
+            "headerMs": 834.6724180000019,
+            "totalMs": 835.1012830000254,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 734.141,
+              "endMsFromRequest": 828.006
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:06.136533+00:00",
+            "ageMs": 131.5,
+            "states": {
+              "ESTAB": 8
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 46349.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:07.884Z",
+            "account": "p01-02",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "6de891d9-5e4f-4eb0-8b9c-3b1e23c26d0b",
+            "startedAt": "2026-12-05T08:31:07.103Z",
+            "status": 200,
+            "requestId": "d68ef0d28a411675",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 775
+            },
+            "headerMs": 780.9355510000023,
+            "totalMs": 781.3828789999825,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 341.74,
+              "endMsFromRequest": 410.076
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:06.792995+00:00",
+            "ageMs": 310.0,
+            "states": {
+              "ESTAB": 8
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 47184.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:31:07.884Z",
+        "sampleId": "ab8c27e3-14d6-4d7e-8d3b-cf71aabd1630",
+        "account": "p01-02",
+        "slot": 0,
+        "phase": "sample",
+        "ms": 781.4832889999961,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-03",
+        "historicalSlot": 26,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:36:02.669Z",
+            "operation": "pre-get",
+            "account": "p01-03",
+            "slot": 26,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:36:02.669Z",
+              "operation": "pre-get",
+              "account": "p01-03",
+              "slot": 26,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "bf7016a45ee1ec07",
+                "recordedAt": "2026-12-05T07:36:05.088Z",
+                "serverMinusClientMs": 2419.0,
+                "residualMs": -26.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-03",
+        "historicalSlot": 26,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 2
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:06.699Z",
+            "account": "p01-03",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 26,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "55564cd9-1702-4594-8f7a-673ae1274812",
+            "startedAt": "2026-12-05T08:32:06.160Z",
+            "status": 503,
+            "requestId": "ca489109e7fa2033",
+            "errorCode": "DATABASE_UNAVAILABLE",
+            "recorded": true,
+            "timing": {
+              "learn-api": 529.99
+            },
+            "headerMs": 538.7622850000043,
+            "totalMs": 539.3656029999838,
+            "redirectPath": null
+          },
+          "hasObservedServerError": true,
+          "rdsFailureRowByRequestId": {
+            "account": "p01-03",
+            "request_id": "ca489109e7fa2033",
+            "occurred_at": "2026-12-05T08:32:09.145Z",
+            "status": 503,
+            "code": "DATABASE_UNAVAILABLE"
+          },
+          "exactClientAndPersistedRequestId": true,
+          "pendingOverlapsFirst50Ms": true,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 5.947,
+              "endMsFromRequest": 121.119
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:05.950146+00:00",
+            "ageMs": 209.9,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 106241.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:06.949Z",
+            "account": "p01-03",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 26,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 1,
+            "diagId": "711ef5ec-c429-497d-afdf-483d827c0417",
+            "startedAt": "2026-12-05T08:32:06.910Z",
+            "status": 200,
+            "requestId": "e8b468b23b71fe58",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 34.97,
+              "course-auth": 8.23,
+              "course-archive-guard": 5.52,
+              "course-db-setup": 6.65,
+              "course-query": 9.71,
+              "course-db": 26.66,
+              "learn-api": 35.27
+            },
+            "headerMs": 38.48920499999076,
+            "totalMs": 39.015220000001136,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": false,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:06.605262+00:00",
+            "ageMs": 304.7,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 106991.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:07.116Z",
+            "account": "p01-03",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 26,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "7031e995-bc1d-4f08-953e-f86030940b97",
+            "startedAt": "2026-12-05T08:32:06.949Z",
+            "status": 200,
+            "requestId": "e230e385a6439db3",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 164.15
+            },
+            "headerMs": 167.18419199998607,
+            "totalMs": 167.67166399999405,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:07.260445+00:00",
+            "ageMs": 311.4,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 107030.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:07.620Z",
+            "account": "p01-03",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 26,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "ab866bf5-f842-445b-8ae5-3ecd3fdbe1de",
+            "startedAt": "2026-12-05T08:32:07.117Z",
+            "status": 200,
+            "requestId": "5f90a9bcb2fb2946",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 499.19
+            },
+            "headerMs": 502.65223500001593,
+            "totalMs": 502.96823600001517,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 422.867,
+              "endMsFromRequest": 496.052
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:07.260445+00:00",
+            "ageMs": 143.4,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 107198.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:08.994Z",
+            "account": "p01-03",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 26,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "bb5e46bf-4f69-4c4d-8b2f-50231ab4f2d2",
+            "startedAt": "2026-12-05T08:32:07.620Z",
+            "status": 503,
+            "requestId": "3615feb3f61eae35",
+            "errorCode": "DATABASE_UNAVAILABLE",
+            "recorded": true,
+            "timing": {
+              "learn-api": 1366.34
+            },
+            "headerMs": 1373.335848000017,
+            "totalMs": 1373.9773300000234,
+            "redirectPath": null
+          },
+          "hasObservedServerError": true,
+          "rdsFailureRowByRequestId": {
+            "account": "p01-03",
+            "request_id": "3615feb3f61eae35",
+            "occurred_at": "2026-12-05T08:32:11.383Z",
+            "status": 503,
+            "code": "DATABASE_UNAVAILABLE"
+          },
+          "exactClientAndPersistedRequestId": true,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 169.86,
+              "endMsFromRequest": 244.952
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:07.915382+00:00",
+            "ageMs": 295.4,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 107701.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:10.125Z",
+            "account": "p01-03",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 26,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 1,
+            "diagId": "a91407e9-3c74-4b1d-9452-f45a61bdb989",
+            "startedAt": "2026-12-05T08:32:09.229Z",
+            "status": 200,
+            "requestId": "1ed8120ed121dbe0",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 878.95
+            },
+            "headerMs": 895.5691170000064,
+            "totalMs": 895.9871660000063,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 579.277,
+              "endMsFromRequest": 705.922
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:09.243327+00:00",
+            "ageMs": 14.3,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 109310.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:32:10.125Z",
+        "sampleId": "43683aae-9400-4b0f-a69b-e4297079777b",
+        "account": "p01-03",
+        "slot": 2,
+        "phase": "sample",
+        "ms": 2505.333221000008,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-03",
+        "historicalSlot": 46,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:46:02.760Z",
+            "operation": "pre-get",
+            "account": "p01-03",
+            "slot": 46,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:46:02.760Z",
+              "operation": "pre-get",
+              "account": "p01-03",
+              "slot": 46,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "a95e7884a385af6c",
+                "recordedAt": "2026-12-05T07:46:05.191Z",
+                "serverMinusClientMs": 2431.0,
+                "residualMs": -14.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-03",
+        "historicalSlot": 46,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 6
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:34:06.263Z",
+            "account": "p01-03",
+            "slot": 6,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 46,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "4eb36803-1dca-4a5d-b7c7-f27686c17b28",
+            "startedAt": "2026-12-05T08:34:06.160Z",
+            "status": 200,
+            "requestId": "72922fdfa830e884",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 76.05,
+              "course-auth": 20.93,
+              "course-archive-guard": 33.44,
+              "course-db-setup": 7.7,
+              "course-query": 8.5,
+              "course-db": 54.97,
+              "learn-api": 76.3
+            },
+            "headerMs": 101.8262790000299,
+            "totalMs": 102.31865500001004,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:34:06.219248+00:00",
+            "ageMs": 59.2,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 226241.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:34:06.491Z",
+            "account": "p01-03",
+            "slot": 6,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 46,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "63ef8ca3-3a63-405e-ad12-4b44c8daf01b",
+            "startedAt": "2026-12-05T08:34:06.263Z",
+            "status": 200,
+            "requestId": "b97349004639df3e",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 221.21
+            },
+            "headerMs": 228.30889300000854,
+            "totalMs": 228.6308120000176,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:34:06.219248+00:00",
+            "ageMs": 43.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 226344.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:34:06.832Z",
+            "account": "p01-03",
+            "slot": 6,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 46,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "4f69113c-48e6-4e0a-b223-49fffed8a4c5",
+            "startedAt": "2026-12-05T08:34:06.492Z",
+            "status": 200,
+            "requestId": "bb2b1a2a742bbcf0",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 328.6
+            },
+            "headerMs": 340.22850099997595,
+            "totalMs": 340.75945299997693,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 228.032,
+              "endMsFromRequest": 296.94
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:34:06.219248+00:00",
+            "ageMs": 272.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 226573.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:34:07.615Z",
+            "account": "p01-03",
+            "slot": 6,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 46,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "a4cab2d1-345f-4b88-be71-5911bf6033d0",
+            "startedAt": "2026-12-05T08:34:06.832Z",
+            "status": 200,
+            "requestId": "bea4df95bea30126",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 778.64
+            },
+            "headerMs": 781.530660999997,
+            "totalMs": 782.1321670000325,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:34:06.874205+00:00",
+            "ageMs": 42.2,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 226913.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:34:07.615Z",
+        "sampleId": "deb258a1-5b70-4ff5-bb26-98a81298b01b",
+        "account": "p01-03",
+        "slot": 6,
+        "phase": "sample",
+        "ms": 782.2471290000249,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-03",
+        "historicalSlot": 50,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:48:02.696Z",
+            "operation": "pre-get",
+            "account": "p01-03",
+            "slot": 50,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:48:02.696Z",
+              "operation": "pre-get",
+              "account": "p01-03",
+              "slot": 50,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "d91173af8ab728c1",
+                "recordedAt": "2026-12-05T07:48:05.134Z",
+                "serverMinusClientMs": 2438.0,
+                "residualMs": -7.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-03",
+        "historicalSlot": 50,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 10
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:36:06.804Z",
+            "account": "p01-03",
+            "slot": 10,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "4b85af5c-bfbe-43ea-9908-5b368ba17bc8",
+            "startedAt": "2026-12-05T08:36:06.161Z",
+            "status": 503,
+            "requestId": "30014128dabdefef",
+            "errorCode": "DATABASE_UNAVAILABLE",
+            "recorded": true,
+            "timing": {
+              "learn-api": 626.36
+            },
+            "headerMs": 642.9302080000052,
+            "totalMs": 643.3266019999865,
+            "redirectPath": null
+          },
+          "hasObservedServerError": true,
+          "rdsFailureRowByRequestId": {
+            "account": "p01-03",
+            "request_id": "30014128dabdefef",
+            "occurred_at": "2026-12-05T08:36:09.173Z",
+            "status": 503,
+            "code": "DATABASE_UNAVAILABLE"
+          },
+          "exactClientAndPersistedRequestId": true,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 60.458,
+              "endMsFromRequest": 151.819
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:36:06.325884+00:00",
+            "ageMs": 164.9,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 346242.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:36:07.075Z",
+            "account": "p01-03",
+            "slot": 10,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 1,
+            "diagId": "2e5b6943-e8da-428f-aa4a-f86af2721051",
+            "startedAt": "2026-12-05T08:36:07.015Z",
+            "status": 200,
+            "requestId": "8632d1ffb280c193",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 55.42,
+              "course-auth": 6.41,
+              "course-archive-guard": 29.83,
+              "course-db-setup": 6.4,
+              "course-query": 8.26,
+              "course-db": 48.93,
+              "learn-api": 56.55
+            },
+            "headerMs": 59.811545000004116,
+            "totalMs": 60.213593999971636,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:36:06.981380+00:00",
+            "ageMs": 33.6,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 347096.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:36:07.482Z",
+            "account": "p01-03",
+            "slot": 10,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "5792b4f8-46e2-4c53-b982-40ecfdd6be62",
+            "startedAt": "2026-12-05T08:36:07.075Z",
+            "status": 200,
+            "requestId": "7425faac133ec374",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 391.21
+            },
+            "headerMs": 406.82421499997145,
+            "totalMs": 407.22735999996075,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:36:06.981380+00:00",
+            "ageMs": 93.6,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 347156.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:36:08.211Z",
+            "account": "p01-03",
+            "slot": 10,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "9599e48d-b11e-4291-a937-9259b645e0d1",
+            "startedAt": "2026-12-05T08:36:07.482Z",
+            "status": 200,
+            "requestId": "1bdfc68b29daaf62",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 725.6
+            },
+            "headerMs": 728.6951520000002,
+            "totalMs": 729.0967769999988,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 180.381,
+              "endMsFromRequest": 249.914
+            },
+            {
+              "startMsFromRequest": 611.812,
+              "endMsFromRequest": 721.8
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:36:07.636513+00:00",
+            "ageMs": 154.5,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 347563.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:36:08.813Z",
+            "account": "p01-03",
+            "slot": 10,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "13908129-9b72-4812-8c5a-551ac9f0f463",
+            "startedAt": "2026-12-05T08:36:08.212Z",
+            "status": 200,
+            "requestId": "3e5ee7a472c5de8d",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 598.07
+            },
+            "headerMs": 601.0614589999896,
+            "totalMs": 601.5006469999789,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:36:08.292895+00:00",
+            "ageMs": 80.9,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 348293.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:36:08.813Z",
+        "sampleId": "78fd8d0b-5d96-4ead-93de-d1cce4bf935f",
+        "account": "p01-03",
+        "slot": 10,
+        "phase": "sample",
+        "ms": 601.5978500000201,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-06",
+        "historicalSlot": 8,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:27:05.374Z",
+            "operation": "pre-get",
+            "account": "p01-06",
+            "slot": 8,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:27:05.374Z",
+              "operation": "pre-get",
+              "account": "p01-06",
+              "slot": 8,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "1befa73e818ed580",
+                "recordedAt": "2026-12-05T07:27:07.811Z",
+                "serverMinusClientMs": 2437.0,
+                "residualMs": -8.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-06",
+        "historicalSlot": 8,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "replaySlot": 0
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:08.885Z",
+            "account": "p01-06",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "d8416564-1955-4322-adc8-2968ad9c8ab2",
+            "startedAt": "2026-12-05T08:31:08.651Z",
+            "status": 200,
+            "requestId": "a1f0c867e61830a8",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 230.14,
+              "course-auth": 8.42,
+              "course-archive-guard": 5.47,
+              "course-db-setup": 48.66,
+              "course-query": 70.87,
+              "course-db": 221.62,
+              "learn-api": 230.38
+            },
+            "headerMs": 233.65613500002655,
+            "totalMs": 234.01427300000796,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:08.772060+00:00",
+            "ageMs": 121.1,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 48732.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:09.598Z",
+            "account": "p01-06",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "b948185d-1180-481a-a30a-659b4dd40af2",
+            "startedAt": "2026-12-05T08:31:08.885Z",
+            "status": 200,
+            "requestId": "89f7a763deddd887",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 710
+            },
+            "headerMs": 712.9989430000132,
+            "totalMs": 713.3822060000093,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 124.138,
+              "endMsFromRequest": 183.508
+            },
+            {
+              "startMsFromRequest": 385.411,
+              "endMsFromRequest": 448.089
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:08.772060+00:00",
+            "ageMs": 112.9,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 48966.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:10.560Z",
+            "account": "p01-06",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "27cb8cc6-b254-4701-9761-304683148c75",
+            "startedAt": "2026-12-05T08:31:09.598Z",
+            "status": 200,
+            "requestId": "e3bf97a1dee39b1a",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 958.79
+            },
+            "headerMs": 961.5500900000043,
+            "totalMs": 961.9235290000215,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 895.48,
+              "endMsFromRequest": 957.252
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:09.429196+00:00",
+            "ageMs": 168.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 49679.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:11.199Z",
+            "account": "p01-06",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 8,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "37b2527f-5e1f-4dce-9aa8-051113a6f668",
+            "startedAt": "2026-12-05T08:31:10.561Z",
+            "status": 200,
+            "requestId": "1c8b6203e92f7771",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 635.13
+            },
+            "headerMs": 638.0401290000009,
+            "totalMs": 638.4423539999989,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 192.311,
+              "endMsFromRequest": 253.081
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:10.740202+00:00",
+            "ageMs": 179.2,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 50642.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:31:11.199Z",
+        "sampleId": "8bf5ab2e-c974-4f78-a3ff-73550aa70b2d",
+        "account": "p01-06",
+        "slot": 0,
+        "phase": "sample",
+        "ms": 638.5797029999958,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-06",
+        "historicalSlot": 42,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:44:05.506Z",
+            "operation": "pre-get",
+            "account": "p01-06",
+            "slot": 42,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:44:05.506Z",
+              "operation": "pre-get",
+              "account": "p01-06",
+              "slot": 42,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "43350099b07ce4aa",
+                "recordedAt": "2026-12-05T07:44:07.921Z",
+                "serverMinusClientMs": 2415.0,
+                "residualMs": -30.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-06",
+        "historicalSlot": 42,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 2
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:08.686Z",
+            "account": "p01-06",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "14388a10-1291-4b54-805b-3135e3ea8e9d",
+            "startedAt": "2026-12-05T08:32:08.650Z",
+            "status": 200,
+            "requestId": "59eca5068867c051",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 32.31,
+              "course-auth": 8,
+              "course-archive-guard": 2.14,
+              "course-db-setup": 6.85,
+              "course-query": 10.44,
+              "course-db": 24.21,
+              "learn-api": 32.59
+            },
+            "headerMs": 35.637807999999495,
+            "totalMs": 36.020135999977356,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:08.572164+00:00",
+            "ageMs": 77.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 108731.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:09.228Z",
+            "account": "p01-06",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "c5bfd38e-1b65-4dcf-aca3-6ccffd508f8f",
+            "startedAt": "2026-12-05T08:32:08.686Z",
+            "status": 200,
+            "requestId": "940f2d71b445c39e",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 530
+            },
+            "headerMs": 541.431218999991,
+            "totalMs": 541.7490910000051,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:08.572164+00:00",
+            "ageMs": 113.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 108767.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:09.947Z",
+            "account": "p01-06",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "df1fa176-8b7c-43a8-98ff-3835db6d13f6",
+            "startedAt": "2026-12-05T08:32:09.228Z",
+            "status": 200,
+            "requestId": "a50f4ab85ee8d415",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 709.27
+            },
+            "headerMs": 718.5531799999881,
+            "totalMs": 718.9391769999929,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 580.277,
+              "endMsFromRequest": 706.922
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:09.243327+00:00",
+            "ageMs": 15.3,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 109309.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:11.063Z",
+            "account": "p01-06",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "e68b0f65-500e-49c2-ab60-9d1d39fc7ece",
+            "startedAt": "2026-12-05T08:32:09.947Z",
+            "status": 200,
+            "requestId": "b1d341a087caa555",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1110.26
+            },
+            "headerMs": 1115.7745390000055,
+            "totalMs": 1116.1757180000131,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 535.937,
+              "endMsFromRequest": 601.902
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:09.900757+00:00",
+            "ageMs": 46.2,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 110028.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:32:11.063Z",
+        "sampleId": "b8ef7460-0adf-4764-957a-1dbf5972cf67",
+        "account": "p01-06",
+        "slot": 2,
+        "phase": "sample",
+        "ms": 1116.3041990000056,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-07",
+        "historicalSlot": 10,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:28:06.904Z",
+            "operation": "pre-get",
+            "account": "p01-07",
+            "slot": 10,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:28:06.904Z",
+              "operation": "pre-get",
+              "account": "p01-07",
+              "slot": 10,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "1bf9e6f6a5a7b3ec",
+                "recordedAt": "2026-12-05T07:28:09.340Z",
+                "serverMinusClientMs": 2436.0,
+                "residualMs": -9.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-07",
+        "historicalSlot": 10,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 2
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:09.520Z",
+            "account": "p01-07",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 10,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "ad410d13-9e7f-4a70-a564-d06446e24ffc",
+            "startedAt": "2026-12-05T08:32:09.480Z",
+            "status": 200,
+            "requestId": "1e9e386632fe6e74",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 35.9,
+              "course-auth": 7.17,
+              "course-archive-guard": 2.41,
+              "course-db-setup": 9.44,
+              "course-query": 10.6,
+              "course-db": 28.58,
+              "learn-api": 36.19
+            },
+            "headerMs": 39.55727700001444,
+            "totalMs": 40.24206600000616,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:09.243327+00:00",
+            "ageMs": 236.7,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 109561.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:10.804Z",
+            "account": "p01-07",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 10,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "6377084a-0232-4d7d-95cb-be48759a3ac3",
+            "startedAt": "2026-12-05T08:32:09.520Z",
+            "status": 200,
+            "requestId": "ec41c9bf327c461e",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1276.24
+            },
+            "headerMs": 1282.9002409999957,
+            "totalMs": 1283.3979669999972,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 288.277,
+              "endMsFromRequest": 414.922
+            },
+            {
+              "startMsFromRequest": 962.937,
+              "endMsFromRequest": 1028.902
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:09.243327+00:00",
+            "ageMs": 276.7,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 109601.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:12.333Z",
+            "account": "p01-07",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 10,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "84649628-24e1-4aa7-a9f1-3ca8039fcbe3",
+            "startedAt": "2026-12-05T08:32:10.804Z",
+            "status": 200,
+            "requestId": "14c8457f80526d7e",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1524.1
+            },
+            "headerMs": 1528.9105550000095,
+            "totalMs": 1529.3477260000072,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 1406.693,
+              "endMsFromRequest": 1486.359
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:10.555988+00:00",
+            "ageMs": 248.0,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 110885.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:13.948Z",
+            "account": "p01-07",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 10,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "8399aad4-509d-4772-a6b8-89ea36723c71",
+            "startedAt": "2026-12-05T08:32:12.333Z",
+            "status": 200,
+            "requestId": "89f21bb8f256bf26",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1610.63
+            },
+            "headerMs": 1613.9159189999918,
+            "totalMs": 1614.2672230000026,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 1147.478,
+              "endMsFromRequest": 1217.691
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:12.524139+00:00",
+            "ageMs": 191.1,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 112414.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:32:13.948Z",
+        "sampleId": "5a7215b6-6405-4df2-b747-5ed0274d824d",
+        "account": "p01-07",
+        "slot": 2,
+        "phase": "sample",
+        "ms": 1614.366811999993,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-07",
+        "historicalSlot": 52,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:49:07.224Z",
+            "operation": "pre-get",
+            "account": "p01-07",
+            "slot": 52,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:49:07.224Z",
+              "operation": "pre-get",
+              "account": "p01-07",
+              "slot": 52,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "f3969587b4e45009",
+                "recordedAt": "2026-12-05T07:49:09.606Z",
+                "serverMinusClientMs": 2382.0,
+                "residualMs": -63.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-07",
+        "historicalSlot": 52,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "replaySlot": 0
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:09.517Z",
+            "account": "p01-07",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "eb108a04-e149-450b-9c64-b0809f88a4cd",
+            "startedAt": "2026-12-05T08:31:09.480Z",
+            "status": 200,
+            "requestId": "dd8d130f002d3807",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 31.62,
+              "course-auth": 8.79,
+              "course-archive-guard": 2.2,
+              "course-db-setup": 6.8,
+              "course-query": 9.33,
+              "course-db": 22.74,
+              "learn-api": 31.84
+            },
+            "headerMs": 34.97675600001821,
+            "totalMs": 36.14847300000838,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:09.429196+00:00",
+            "ageMs": 50.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 49561.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:10.325Z",
+            "account": "p01-07",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "04f85839-f8d5-4c00-86f9-72192ff16483",
+            "startedAt": "2026-12-05T08:31:09.517Z",
+            "status": 200,
+            "requestId": "be73fc6868b6799b",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 791.65
+            },
+            "headerMs": 808.0358590000251,
+            "totalMs": 808.3789030000044,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:09.429196+00:00",
+            "ageMs": 87.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 49598.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:10.820Z",
+            "account": "p01-07",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "70cccef0-3e4e-44e1-bde0-b2a51c217a8d",
+            "startedAt": "2026-12-05T08:31:10.325Z",
+            "status": 200,
+            "requestId": "a9df1e6bb90a81d7",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 490.37
+            },
+            "headerMs": 494.66974300000584,
+            "totalMs": 495.0326279999863,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 168.48,
+              "endMsFromRequest": 230.252
+            },
+            {
+              "startMsFromRequest": 428.311,
+              "endMsFromRequest": 489.081
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:10.083923+00:00",
+            "ageMs": 241.1,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 50406.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:11.370Z",
+            "account": "p01-07",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "a732588c-1009-4061-9418-2032c8d993f9",
+            "startedAt": "2026-12-05T08:31:10.820Z",
+            "status": 200,
+            "requestId": "14d7ca204be39eee",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 547.24
+            },
+            "headerMs": 549.4714920000115,
+            "totalMs": 549.9189520000073,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:10.740202+00:00",
+            "ageMs": 79.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 50901.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:31:11.370Z",
+        "sampleId": "4ef2a388-3ebd-420b-b1a9-9a0cb7d11c9d",
+        "account": "p01-07",
+        "slot": 0,
+        "phase": "sample",
+        "ms": 550.0181710000033,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-08",
+        "historicalSlot": 52,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:49:08.106Z",
+            "operation": "pre-get",
+            "account": "p01-08",
+            "slot": 52,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:49:08.106Z",
+              "operation": "pre-get",
+              "account": "p01-08",
+              "slot": 52,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "ac90afbf65c42927",
+                "recordedAt": "2026-12-05T07:49:10.549Z",
+                "serverMinusClientMs": 2443.0,
+                "residualMs": -2.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-08",
+        "historicalSlot": 52,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "replaySlot": 0
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:10.361Z",
+            "account": "p01-08",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "a5c4622a-71c7-43e1-ada3-e595f8dd10ef",
+            "startedAt": "2026-12-05T08:31:10.311Z",
+            "status": 200,
+            "requestId": "8e56f4118c328de1",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 41.23,
+              "course-auth": 7.59,
+              "course-archive-guard": 8.4,
+              "course-db-setup": 8.32,
+              "course-query": 10.44,
+              "course-db": 33.51,
+              "learn-api": 41.53
+            },
+            "headerMs": 49.812879999983124,
+            "totalMs": 50.61877999998978,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:10.083923+00:00",
+            "ageMs": 227.1,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 50392.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:11.027Z",
+            "account": "p01-08",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "96d5e6aa-4c36-494c-94bb-2617a3b6bf4b",
+            "startedAt": "2026-12-05T08:31:10.362Z",
+            "status": 200,
+            "requestId": "2820080385dc97dc",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 661.74
+            },
+            "headerMs": 664.8878529999929,
+            "totalMs": 665.2210529999866,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 131.48,
+              "endMsFromRequest": 193.252
+            },
+            {
+              "startMsFromRequest": 391.311,
+              "endMsFromRequest": 452.081
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:10.083923+00:00",
+            "ageMs": 278.1,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 50443.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:11.633Z",
+            "account": "p01-08",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "f72671c5-e383-4072-9b2b-fc182ce799cb",
+            "startedAt": "2026-12-05T08:31:11.027Z",
+            "status": 200,
+            "requestId": "e800096c3b24a659",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 602.39
+            },
+            "headerMs": 605.1765479999885,
+            "totalMs": 605.5215199999802,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 541.277,
+              "endMsFromRequest": 599.735
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:10.740202+00:00",
+            "ageMs": 286.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 51108.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:12.594Z",
+            "account": "p01-08",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 52,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "b23cdab7-d02a-493f-a29a-a39fa0d44b6c",
+            "startedAt": "2026-12-05T08:31:11.633Z",
+            "status": 200,
+            "requestId": "763df056d3a38ba9",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 956.91
+            },
+            "headerMs": 960.5583380000025,
+            "totalMs": 960.8966429999855,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:11.395494+00:00",
+            "ageMs": 237.5,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 51714.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:31:12.594Z",
+        "sampleId": "0907e168-0511-4c52-ac6e-af80cdc6fd9a",
+        "account": "p01-08",
+        "slot": 0,
+        "phase": "sample",
+        "ms": 961.0025060000189,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-09",
+        "historicalSlot": 42,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:44:07.883Z",
+            "operation": "pre-get",
+            "account": "p01-09",
+            "slot": 42,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:44:07.883Z",
+              "operation": "pre-get",
+              "account": "p01-09",
+              "slot": 42,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "bc314439435f0934",
+                "recordedAt": "2026-12-05T07:44:10.331Z",
+                "serverMinusClientMs": 2448.0,
+                "residualMs": 3.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-09",
+        "historicalSlot": 42,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 2
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:11.184Z",
+            "account": "p01-09",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "d70de418-bc96-46b8-a047-930800bfaac4",
+            "startedAt": "2026-12-05T08:32:11.140Z",
+            "status": 200,
+            "requestId": "d35b9b9d22c6b408",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 37.29,
+              "course-auth": 9.04,
+              "course-archive-guard": 3.18,
+              "course-db-setup": 6.77,
+              "course-query": 13.32,
+              "course-db": 28.17,
+              "learn-api": 37.82
+            },
+            "headerMs": 42.932245999982115,
+            "totalMs": 43.61057799999253,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:11.213285+00:00",
+            "ageMs": 73.3,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 111221.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:13.112Z",
+            "account": "p01-09",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "5ddb7ca5-f5d8-4597-9a33-3dda0ab23c49",
+            "startedAt": "2026-12-05T08:32:11.184Z",
+            "status": 200,
+            "requestId": "e45f79bc258c4aed",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1924
+            },
+            "headerMs": 1927.8103150000097,
+            "totalMs": 1928.724218999996,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 1026.693,
+              "endMsFromRequest": 1106.359
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:11.213285+00:00",
+            "ageMs": 29.3,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 111265.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:14.561Z",
+            "account": "p01-09",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "d4d8a8c5-2f2b-4b04-92e0-7780f7d54f72",
+            "startedAt": "2026-12-05T08:32:13.113Z",
+            "status": 200,
+            "requestId": "d133a6eaef398324",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1442.97
+            },
+            "headerMs": 1447.9135590000078,
+            "totalMs": 1448.1887150000257,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 367.478,
+              "endMsFromRequest": 437.691
+            },
+            {
+              "startMsFromRequest": 1227.04,
+              "endMsFromRequest": 1441.226
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:13.191745+00:00",
+            "ageMs": 78.7,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 113194.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:16.180Z",
+            "account": "p01-09",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 42,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "68922543-5f95-4e52-929b-940f480d5987",
+            "startedAt": "2026-12-05T08:32:14.561Z",
+            "status": 200,
+            "requestId": "efd7067cdd47d586",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1616.12
+            },
+            "headerMs": 1618.8287800000107,
+            "totalMs": 1619.2227010000206,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 571.501,
+              "endMsFromRequest": 698.882
+            },
+            {
+              "startMsFromRequest": 1327.659,
+              "endMsFromRequest": 1392.763
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:14.521729+00:00",
+            "ageMs": 39.3,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 114642.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:32:16.180Z",
+        "sampleId": "8e02232c-0f93-4725-a346-588917ca106e",
+        "account": "p01-09",
+        "slot": 2,
+        "phase": "sample",
+        "ms": 1619.3235219999915,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-12",
+        "historicalSlot": 28,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:37:10.301Z",
+            "operation": "pre-get",
+            "account": "p01-12",
+            "slot": 28,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:37:10.301Z",
+              "operation": "pre-get",
+              "account": "p01-12",
+              "slot": 28,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "9fe62838c6d2a2ae",
+                "recordedAt": "2026-12-05T07:37:12.700Z",
+                "serverMinusClientMs": 2399.0,
+                "residualMs": -46.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-12",
+        "historicalSlot": 28,
+        "operation": "pre-get",
+        "lessonIndex": 0,
+        "replaySlot": 0
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:13.715Z",
+            "account": "p01-12",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 28,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "71722bb8-2c3d-42ba-8d39-9fb20f48741c",
+            "startedAt": "2026-12-05T08:31:13.630Z",
+            "status": 200,
+            "requestId": "b24eacd8eb04e400",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 78.26,
+              "course-auth": 15.4,
+              "course-archive-guard": 34.06,
+              "course-db-setup": 12.92,
+              "course-query": 10.24,
+              "course-db": 62.75,
+              "learn-api": 78.5
+            },
+            "headerMs": 83.5565549999883,
+            "totalMs": 84.0293149999925,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:13.403142+00:00",
+            "ageMs": 226.9,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 53711.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:15.010Z",
+            "account": "p01-12",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 28,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "0c025f1c-2d27-4e40-8552-6f1611301c48",
+            "startedAt": "2026-12-05T08:31:13.715Z",
+            "status": 200,
+            "requestId": "ce875a0d0ad0ae7c",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1288.4
+            },
+            "headerMs": 1295.2460590000264,
+            "totalMs": 1295.635396000027,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 165.338,
+              "endMsFromRequest": 236.564
+            },
+            {
+              "startMsFromRequest": 840.796,
+              "endMsFromRequest": 927.075
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:13.403142+00:00",
+            "ageMs": 311.9,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 53796.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:16.357Z",
+            "account": "p01-12",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 28,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "3ceae72a-6bd8-4e46-8be8-7dccc40b7672",
+            "startedAt": "2026-12-05T08:31:15.010Z",
+            "status": 200,
+            "requestId": "18d079a2c9d9a573",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1341.86
+            },
+            "headerMs": 1345.7142829999793,
+            "totalMs": 1346.1223719999834,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 1220.339,
+              "endMsFromRequest": 1292.327
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:14.712804+00:00",
+            "ageMs": 297.2,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 55091.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:17.764Z",
+            "account": "p01-12",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 28,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "e7d048ce-a982-44c1-8db2-9cddb4569a98",
+            "startedAt": "2026-12-05T08:31:16.357Z",
+            "status": 200,
+            "requestId": "556bfe487da13669",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1398.78
+            },
+            "headerMs": 1406.8078720000049,
+            "totalMs": 1407.142984999984,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:16.679659+00:00",
+            "ageMs": 322.7,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 56438.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:31:17.764Z",
+        "sampleId": "486ab10c-a4f7-4694-ac94-f3cdb477db0a",
+        "account": "p01-12",
+        "slot": 0,
+        "phase": "sample",
+        "ms": 1407.2454679999792,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-14",
+        "historicalSlot": 50,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:48:12.405Z",
+            "operation": "pre-get",
+            "account": "p01-14",
+            "slot": 50,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:48:12.405Z",
+              "operation": "pre-get",
+              "account": "p01-14",
+              "slot": 50,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "875e1a0d03107d79",
+                "recordedAt": "2026-12-05T07:48:14.823Z",
+                "serverMinusClientMs": 2418.0,
+                "residualMs": -27.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-14",
+        "historicalSlot": 50,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 2
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:15.430Z",
+            "account": "p01-14",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "f6df5420-4891-40cd-91bf-2541c596d6f2",
+            "startedAt": "2026-12-05T08:32:15.289Z",
+            "status": 200,
+            "requestId": "4c7bc6a444e32f3b",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 135.74,
+              "course-auth": 21.61,
+              "course-archive-guard": 86.71,
+              "course-db-setup": 6.41,
+              "course-query": 13.71,
+              "course-db": 114.03,
+              "learn-api": 136.48
+            },
+            "headerMs": 140.28442599999835,
+            "totalMs": 140.66090799999074,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:15.176973+00:00",
+            "ageMs": 112.0,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 115370.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:17.282Z",
+            "account": "p01-14",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "f072c2a3-8eed-43e4-a5bd-94719549b3a7",
+            "startedAt": "2026-12-05T08:32:15.430Z",
+            "status": 200,
+            "requestId": "d0f50293893a9852",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1833.38
+            },
+            "headerMs": 1851.3440110000083,
+            "totalMs": 1851.6835680000077,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 458.659,
+              "endMsFromRequest": 523.763
+            },
+            {
+              "startMsFromRequest": 1221.305,
+              "endMsFromRequest": 1285.675
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:15.176973+00:00",
+            "ageMs": 253.0,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 115511.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:18.875Z",
+            "account": "p01-14",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "4810558e-8049-4f73-a26f-695798a97126",
+            "startedAt": "2026-12-05T08:32:17.282Z",
+            "status": 200,
+            "requestId": "8981571ed0953665",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1589.62
+            },
+            "headerMs": 1592.3688459999976,
+            "totalMs": 1592.6459939999913,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 1525.377,
+              "endMsFromRequest": 1586.807
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:17.145776+00:00",
+            "ageMs": 136.2,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 117363.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:20.962Z",
+            "account": "p01-14",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 50,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "61c2fd17-d63b-4ac0-9469-f37872d1412e",
+            "startedAt": "2026-12-05T08:32:18.875Z",
+            "status": 200,
+            "requestId": "04db4e8e69989c5c",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 2084.08
+            },
+            "headerMs": 2086.9897869999986,
+            "totalMs": 2087.4806640000024,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 169.953,
+              "endMsFromRequest": 236.997
+            },
+            {
+              "startMsFromRequest": 1592.096,
+              "endMsFromRequest": 1659.277
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:19.118316+00:00",
+            "ageMs": 243.3,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 118956.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:32:20.962Z",
+        "sampleId": "e30332f7-2bef-4775-b9d0-6143711bb6fc",
+        "account": "p01-14",
+        "slot": 2,
+        "phase": "sample",
+        "ms": 2087.5876720000233,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-16",
+        "historicalSlot": 34,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:40:14.172Z",
+            "operation": "pre-get",
+            "account": "p01-16",
+            "slot": 34,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:40:14.172Z",
+              "operation": "pre-get",
+              "account": "p01-16",
+              "slot": 34,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "c353d6a62b87b33e",
+                "recordedAt": "2026-12-05T07:40:16.601Z",
+                "serverMinusClientMs": 2429.0,
+                "residualMs": -16.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-16",
+        "historicalSlot": 34,
+        "operation": "pre-get",
+        "lessonIndex": 1,
+        "replaySlot": 2
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:16.982Z",
+            "account": "p01-16",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 34,
+            "originalOperation": "pre-get",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "70d46c0e-1ea2-4177-a753-846ea09a1e4e",
+            "startedAt": "2026-12-05T08:32:16.949Z",
+            "status": 200,
+            "requestId": "7eb3d9d3a8b9d428",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 29.37,
+              "course-auth": 7.41,
+              "course-archive-guard": 1.94,
+              "course-db-setup": 6.55,
+              "course-query": 8.75,
+              "course-db": 21.91,
+              "learn-api": 29.63
+            },
+            "headerMs": 32.075757999991765,
+            "totalMs": 32.447320999985095,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:17.145776+00:00",
+            "ageMs": 196.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 117030.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:18.610Z",
+            "account": "p01-16",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 34,
+            "originalOperation": "pre-get",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "669238bf-e14c-4714-8cd5-4b3ee53d119b",
+            "startedAt": "2026-12-05T08:32:16.982Z",
+            "status": 200,
+            "requestId": "d257cb6bb9536590",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1621.8
+            },
+            "headerMs": 1627.687030000001,
+            "totalMs": 1628.0167559999973,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:17.145776+00:00",
+            "ageMs": 163.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 117063.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:20.581Z",
+            "account": "p01-16",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 34,
+            "originalOperation": "pre-get",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "cfa19152-1999-4b48-81b7-9095c63996e4",
+            "startedAt": "2026-12-05T08:32:18.610Z",
+            "status": 200,
+            "requestId": "a7397495bfb7aebd",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1966.52
+            },
+            "headerMs": 1970.3376070000231,
+            "totalMs": 1970.64307000002,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 197.377,
+              "endMsFromRequest": 258.807
+            },
+            {
+              "startMsFromRequest": 434.953,
+              "endMsFromRequest": 501.997
+            },
+            {
+              "startMsFromRequest": 1857.096,
+              "endMsFromRequest": 1924.277
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:18.462468+00:00",
+            "ageMs": 147.5,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 118691.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:32:22.800Z",
+            "account": "p01-16",
+            "slot": 2,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-missing-fields",
+            "historicalSlot": 34,
+            "originalOperation": "pre-get",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "7bb165e1-72e9-4b51-98ca-898c66c3e5ff",
+            "startedAt": "2026-12-05T08:32:20.581Z",
+            "status": 200,
+            "requestId": "e1635a4cff223d0d",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 2213.2
+            },
+            "headerMs": 2218.3305610000098,
+            "totalMs": 2218.8729969999986,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 762.513,
+              "endMsFromRequest": 826.76
+            },
+            {
+              "startMsFromRequest": 1551.742,
+              "endMsFromRequest": 1613.2
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:32:20.446363+00:00",
+            "ageMs": 134.6,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 120662.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:32:22.800Z",
+        "sampleId": "56f56d4b-b815-4ea0-b985-2a13d22aa2b7",
+        "account": "p01-16",
+        "slot": 2,
+        "phase": "sample",
+        "ms": 2219.1194010000036,
+        "latestRevisionVisible": true
+      }
+    },
+    {
+      "historical": {
+        "account": "p01-19",
+        "historicalSlot": 48,
+        "operation": "read",
+        "lessonIndex": 0,
+        "events": [
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:47:16.075Z",
+            "operation": "read",
+            "account": "p01-19",
+            "slot": 48,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:47:17.116Z",
+            "operation": "read",
+            "account": "p01-19",
+            "slot": 48,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          },
+          {
+            "type": "failure",
+            "at": "2026-12-05T07:47:17.707Z",
+            "operation": "read",
+            "account": "p01-19",
+            "slot": 48,
+            "phase": "sample",
+            "error": "HTTP_503_DATABASE_UNAVAILABLE"
+          }
+        ],
+        "attempts": [
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:47:16.075Z",
+              "operation": "read",
+              "account": "p01-19",
+              "slot": 48,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "a2ae714ad2b34ec4",
+                "recordedAt": "2026-12-05T07:47:18.532Z",
+                "serverMinusClientMs": 2457.0,
+                "residualMs": 12.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          },
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:47:17.116Z",
+              "operation": "read",
+              "account": "p01-19",
+              "slot": 48,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "56af87863e5fdb04",
+                "recordedAt": "2026-12-05T07:47:19.573Z",
+                "serverMinusClientMs": 2457.0,
+                "residualMs": 12.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          },
+          {
+            "raw": {
+              "type": "failure",
+              "at": "2026-12-05T07:47:17.707Z",
+              "operation": "read",
+              "account": "p01-19",
+              "slot": 48,
+              "phase": "sample",
+              "error": "HTTP_503_DATABASE_UNAVAILABLE"
+            },
+            "candidateIds": [
+              {
+                "serverId": "2ad72f4d3b243f96",
+                "recordedAt": "2026-12-05T07:47:20.157Z",
+                "serverMinusClientMs": 2450.0,
+                "residualMs": 5.0
+              }
+            ],
+            "requestIdLink": "ACCOUNT_CODE_CLOCK_CALIBRATED_UNIQUE_CANDIDATE",
+            "directHttpIdCaptured": false,
+            "nearLearnLog": [],
+            "nearRdsError": []
+          }
+        ]
+      },
+      "replayPlan": {
+        "account": "p01-19",
+        "historicalSlot": 48,
+        "operation": "read",
+        "lessonIndex": 0,
+        "replaySlot": 0
+      },
+      "newObservations": [
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:19.571Z",
+            "account": "p01-19",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 48,
+            "originalOperation": "read",
+            "operation": "lesson-get",
+            "try": 0,
+            "diagId": "a6388e09-29fd-42c8-a639-3227be7ded80",
+            "startedAt": "2026-12-05T08:31:19.441Z",
+            "status": 200,
+            "requestId": "3ed4407a79e0fac2",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "course-load": 102.65,
+              "course-auth": 21.88,
+              "course-archive-guard": 46.21,
+              "course-db-setup": 15.45,
+              "course-query": 12.46,
+              "course-db": 80.63,
+              "learn-api": 102.94
+            },
+            "headerMs": 129.41977199999383,
+            "totalMs": 129.89914500000305,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:19.309201+00:00",
+            "ageMs": 131.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 59522.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:21.084Z",
+            "account": "p01-19",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 48,
+            "originalOperation": "read",
+            "operation": "pre-get",
+            "try": 0,
+            "diagId": "8fe6d7ce-fd2e-421c-9389-45f884c1d7c0",
+            "startedAt": "2026-12-05T08:31:19.571Z",
+            "status": 200,
+            "requestId": "2cd563e3b50ca08d",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1508.34
+            },
+            "headerMs": 1512.3532859999978,
+            "totalMs": 1512.8144299999985,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 537.804,
+              "endMsFromRequest": 600.143
+            },
+            {
+              "startMsFromRequest": 1264.283,
+              "endMsFromRequest": 1322.242
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:19.309201+00:00",
+            "ageMs": 261.8,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 59652.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:22.310Z",
+            "account": "p01-19",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 48,
+            "originalOperation": "read",
+            "operation": "save-post",
+            "try": 0,
+            "diagId": "42fd2a75-2106-464e-adba-d5c933bc00af",
+            "startedAt": "2026-12-05T08:31:21.084Z",
+            "status": 200,
+            "requestId": "854924f2ce644a85",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 1215.66
+            },
+            "headerMs": 1226.150735000003,
+            "totalMs": 1226.500331999996,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [
+            {
+              "startMsFromRequest": 565.814,
+              "endMsFromRequest": 628.453
+            },
+            {
+              "startMsFromRequest": 1044.861,
+              "endMsFromRequest": 1199.301
+            }
+          ],
+          "readUntilBodyPendingOverlap": true,
+          "pendingOverlapPadding25Ms": true,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:21.273527+00:00",
+            "ageMs": 189.5,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 61165.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        },
+        {
+          "raw": {
+            "type": "http-observation",
+            "at": "2026-12-05T08:31:23.311Z",
+            "account": "p01-19",
+            "slot": 0,
+            "phase": "sample",
+            "lessonId": "p01-markdown-trial.check-required-fields",
+            "historicalSlot": 48,
+            "originalOperation": "read",
+            "operation": "second-get",
+            "try": 0,
+            "diagId": "604bd4ec-2f96-476c-bbfc-a91498fd0a4a",
+            "startedAt": "2026-12-05T08:31:22.310Z",
+            "status": 200,
+            "requestId": "7bcde26fdf9cf809",
+            "errorCode": null,
+            "recorded": null,
+            "timing": {
+              "learn-api": 995.04
+            },
+            "headerMs": 999.73573700001,
+            "totalMs": 1000.1703829999897,
+            "redirectPath": null
+          },
+          "hasObservedServerError": false,
+          "rdsFailureRowByRequestId": null,
+          "exactClientAndPersistedRequestId": false,
+          "pendingOverlapsFirst50Ms": false,
+          "pendingAtObservedRequestStart": false,
+          "strictPendingOverlaps": [],
+          "readUntilBodyPendingOverlap": false,
+          "pendingOverlapPadding25Ms": false,
+          "writerLockOverlap": true,
+          "nearAppLog": [],
+          "poolSample": {
+            "at": "2026-12-05T08:31:22.606571+00:00",
+            "ageMs": 296.6,
+            "states": {
+              "ESTAB": 9
+            }
+          },
+          "rdsSample": {
+            "at": "2026-12-05T08:30:19.919Z",
+            "dbAt": "2026-12-05T16:30:22.505448+08:00",
+            "ageMs": 62391.0,
+            "connections": [
+              {
+                "pid": 28654,
+                "state": "active",
+                "wait_event_type": null,
+                "query_class": "archive"
+              }
+            ]
+          },
+          "tcpCloseOrResetNearby": []
+        }
+      ],
+      "syncOutcome": {
+        "type": "sync",
+        "at": "2026-12-05T08:31:23.311Z",
+        "sampleId": "7f81ee41-38d7-4322-afeb-bcc5ba9d18de",
+        "account": "p01-19",
+        "slot": 0,
+        "phase": "sample",
+        "ms": 1000.2822049999959,
+        "latestRevisionVisible": true
+      }
+    }
+  ],
+  "coldRows": [
+    {
+      "historical": {
+        "slot": 4,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:24:06.882Z",
+            "slot": 4,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 100.97723900002893,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:24:06.892491227Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": 10.491
+          },
+          {
+            "at": "2026-12-05T07:24:06.899759522Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": 17.759
+          },
+          {
+            "at": "2026-12-05T07:24:06.899785492Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": 17.785
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:31:22.185Z",
+          "slot": 4,
+          "historicalSlot": 4,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 33.68,
+                "course-auth": 7.01,
+                "course-archive-guard": 2.21,
+                "course-db-setup": 8.06,
+                "course-query": 10.48,
+                "course-db": 26.5
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:31:21.991Z",
+          "requestedAt": "2026-12-05T08:31:21.841Z",
+          "commitMs": 150.02099699998507,
+          "bodyVisibleMs": 343.30990100000054,
+          "articleVisibleMs": 330.66804499999853,
+          "textLength": 148,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 33.68,
+            "course-auth": 7.01,
+            "course-archive-guard": 2.21,
+            "course-db-setup": 8.06,
+            "course-query": 10.48,
+            "course-db": 26.5
+          },
+          "failure": null,
+          "diagId": "b33b6a0e-5ebb-416f-83c9-8d9ab2242103",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": true,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:31:21.929928+00:00",
+          "ageMs": 88.9,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 61922.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 15,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:27:10.246Z",
+            "slot": 15,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 169.4214820000343,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:27:10.233686522Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -12.314
+          },
+          {
+            "at": "2026-12-05T07:27:10.234510866Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -11.49
+          },
+          {
+            "at": "2026-12-05T07:27:10.234586287Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -11.414
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:32:11.114Z",
+          "slot": 15,
+          "historicalSlot": 15,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 44.38,
+                "course-auth": 18.97,
+                "course-archive-guard": 6.46,
+                "course-db-setup": 6.14,
+                "course-query": 8.23,
+                "course-db": 25.36
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:32:10.899Z",
+          "requestedAt": "2026-12-05T08:32:10.768Z",
+          "commitMs": 131.1343109999725,
+          "bodyVisibleMs": 345.7088549999753,
+          "articleVisibleMs": 342.7388389999978,
+          "textLength": 145,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 44.38,
+            "course-auth": 18.97,
+            "course-archive-guard": 6.46,
+            "course-db-setup": 6.14,
+            "course-query": 8.23,
+            "course-db": 25.36
+          },
+          "failure": null,
+          "diagId": "cd48d5fc-aca7-44b1-a51f-3df5b70db3bd",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": true,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:32:10.555988+00:00",
+          "ageMs": 212.0,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 110849.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 37,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:33:16.809Z",
+            "slot": 37,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 85.82354900008067,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:33:16.768791284Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -40.209
+          },
+          {
+            "at": "2026-12-05T07:33:16.770483889Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -38.517
+          },
+          {
+            "at": "2026-12-05T07:33:16.770526340Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -38.474
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:33:48.779Z",
+          "slot": 37,
+          "historicalSlot": 37,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 28.91,
+                "course-auth": 7.55,
+                "course-archive-guard": 2.38,
+                "course-db-setup": 6.23,
+                "course-query": 8.18,
+                "course-db": 21.22
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:33:48.589Z",
+          "requestedAt": "2026-12-05T08:33:48.501Z",
+          "commitMs": 87.99198799999431,
+          "bodyVisibleMs": 278.32007100002375,
+          "articleVisibleMs": 272.06754399999045,
+          "textLength": 145,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 28.91,
+            "course-auth": 7.55,
+            "course-archive-guard": 2.38,
+            "course-db-setup": 6.23,
+            "course-query": 8.18,
+            "course-db": 21.22
+          },
+          "failure": null,
+          "diagId": "0c4749b6-82ad-4b28-bdf0-96b35c1b1f5b",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": true,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:33:48.476166+00:00",
+          "ageMs": 24.8,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 208582.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 44,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:35:13.477Z",
+            "slot": 44,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 79.9564529999625,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:35:13.469495527Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -7.505
+          },
+          {
+            "at": "2026-12-05T07:35:13.471625497Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -5.375
+          },
+          {
+            "at": "2026-12-05T07:35:13.471650711Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -5.35
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:34:20.015Z",
+          "slot": 44,
+          "historicalSlot": 44,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 30.85,
+                "course-auth": 5.88,
+                "course-archive-guard": 3.95,
+                "course-db-setup": 6.94,
+                "course-query": 9.17,
+                "course-db": 24.89
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:34:19.794Z",
+          "requestedAt": "2026-12-05T08:34:19.631Z",
+          "commitMs": 162.83877899998333,
+          "bodyVisibleMs": 384.1231479999842,
+          "articleVisibleMs": 379.133034999948,
+          "textLength": 148,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 30.85,
+            "course-auth": 5.88,
+            "course-archive-guard": 3.95,
+            "course-db-setup": 6.94,
+            "course-query": 9.17,
+            "course-db": 24.89
+          },
+          "failure": null,
+          "diagId": "d73812c6-f39a-48d4-865e-3ed46c0104bd",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": true,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:34:19.367140+00:00",
+          "ageMs": 263.9,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 239712.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 47,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:36:03.456Z",
+            "slot": 47,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 69.26017799996771,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:36:03.446902502Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -9.098
+          },
+          {
+            "at": "2026-12-05T07:36:03.447045092Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -8.955
+          },
+          {
+            "at": "2026-12-05T07:36:03.447098846Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -8.902
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:34:33.401Z",
+          "slot": 47,
+          "historicalSlot": 47,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 28.33,
+                "course-auth": 7.03,
+                "course-archive-guard": 1.85,
+                "course-db-setup": 6.45,
+                "course-query": 8.55,
+                "course-db": 21.25
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:34:33.062Z",
+          "requestedAt": "2026-12-05T08:34:32.975Z",
+          "commitMs": 87.66093800001545,
+          "bodyVisibleMs": 426.8637170000002,
+          "articleVisibleMs": 418.6048399999854,
+          "textLength": 145,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 28.33,
+            "course-auth": 7.03,
+            "course-archive-guard": 1.85,
+            "course-db-setup": 6.45,
+            "course-query": 8.55,
+            "course-db": 21.25
+          },
+          "failure": null,
+          "diagId": "e8c092f4-8e34-4572-9962-25b64df3bd5d",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": false,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:34:33.128044+00:00",
+          "ageMs": 153.0,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 253056.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 69,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:42:10.117Z",
+            "slot": 69,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 50.19624700001441,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:42:10.115612461Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -1.388
+          },
+          {
+            "at": "2026-12-05T07:42:10.133819441Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": 16.819
+          },
+          {
+            "at": "2026-12-05T07:42:10.133849912Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": 16.849
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:36:11.073Z",
+          "slot": 69,
+          "historicalSlot": 69,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 500,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {}
+            }
+          ],
+          "httpStatus": 500,
+          "navigationAt": "2026-12-05T08:36:10.800Z",
+          "requestedAt": "2026-12-05T08:36:10.723Z",
+          "commitMs": 76.59153500001412,
+          "bodyVisibleMs": null,
+          "articleVisibleMs": null,
+          "textLength": null,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {},
+          "failure": "HTTP_STATUS",
+          "diagId": "86bbe2b3-1ba3-4dd6-bfd5-f2f654ea21e9",
+          "serverRequestId": null,
+          "vary": null,
+          "cacheControl": null,
+          "errorMarkers": [],
+          "session": {
+            "status": 200,
+            "location": null,
+            "serverTiming": {
+              "learn-api": 6.58
+            },
+            "ms": 34.9724339999957,
+            "transport": "chromium-navigation",
+            "accountMatches": true,
+            "authenticated": true
+          },
+          "followupApi": {
+            "status": 200,
+            "location": null,
+            "serverTiming": {
+              "course-load": 31.59,
+              "course-auth": 6.86,
+              "course-archive-guard": 3.27,
+              "course-db-setup": 7.26,
+              "course-query": 8.75,
+              "course-db": 24.65,
+              "learn-api": 31.86
+            },
+            "ms": 82.73444099997869,
+            "requestId": "a9943afaec0667ee",
+            "state": "ready",
+            "errorCode": null
+          }
+        },
+        "hasObservedServerError": true,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [
+          {
+            "startMsFromRequest": 57.463,
+            "endMsFromRequest": 207.798
+          }
+        ],
+        "readUntilBodyPendingOverlap": true,
+        "pendingOverlapPadding25Ms": true,
+        "writerLockOverlap": true,
+        "nearAppLog": [
+          {
+            "at": "2026-12-05T08:36:10.795627870Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "safeFields": [],
+            "sourceMarkers": []
+          },
+          {
+            "at": "2026-12-05T08:36:10.795659901Z",
+            "codes": [],
+            "safeFields": [],
+            "sourceMarkers": [
+              "dataError"
+            ]
+          },
+          {
+            "at": "2026-12-05T08:36:10.795670357Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "safeFields": [],
+            "sourceMarkers": []
+          },
+          {
+            "at": "2026-12-05T08:36:10.795673467Z",
+            "codes": [],
+            "safeFields": [],
+            "sourceMarkers": [
+              "dataError"
+            ]
+          },
+          {
+            "at": "2026-12-05T08:36:10.795676785Z",
+            "codes": [],
+            "safeFields": [],
+            "sourceMarkers": [
+              "readCourse"
+            ]
+          },
+          {
+            "at": "2026-12-05T08:36:10.795686807Z",
+            "codes": [],
+            "safeFields": [],
+            "sourceMarkers": [
+              "onlineCourse"
+            ]
+          },
+          {
+            "at": "2026-12-05T08:36:10.795718038Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "safeFields": [],
+            "sourceMarkers": []
+          },
+          {
+            "at": "2026-12-05T08:36:10.795720875Z",
+            "codes": [],
+            "safeFields": [
+              [
+                "retryable",
+                "false"
+              ]
+            ],
+            "sourceMarkers": []
+          },
+          {
+            "at": "2026-12-05T08:36:10.795723469Z",
+            "codes": [],
+            "safeFields": [
+              [
+                "sqlState",
+                "undefined"
+              ]
+            ],
+            "sourceMarkers": []
+          },
+          {
+            "at": "2026-12-05T08:36:10.795730004Z",
+            "codes": [],
+            "safeFields": [
+              [
+                "cancelReason",
+                "undefined"
+              ]
+            ],
+            "sourceMarkers": []
+          }
+        ],
+        "poolSample": {
+          "at": "2026-12-05T08:36:10.919071+00:00",
+          "ageMs": 196.1,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 350804.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 83,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:46:03.631Z",
+            "slot": 83,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 213.7979429999832,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [
+          {
+            "at": "2026-12-05T07:46:03.617825102Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -13.175
+          },
+          {
+            "at": "2026-12-05T07:46:03.619261740Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -11.739
+          },
+          {
+            "at": "2026-12-05T07:46:03.619292240Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ],
+            "deltaMs": -11.708
+          }
+        ],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:37:13.411Z",
+          "slot": 83,
+          "historicalSlot": 83,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 141.46,
+                "course-auth": 14.57,
+                "course-archive-guard": 65.6,
+                "course-db-setup": 15.93,
+                "course-query": 26.97,
+                "course-db": 126.84
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:37:13.183Z",
+          "requestedAt": "2026-12-05T08:37:12.948Z",
+          "commitMs": 235.55668899999,
+          "bodyVisibleMs": 463.60428500000853,
+          "articleVisibleMs": 457.52250100002857,
+          "textLength": 145,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 141.46,
+            "course-auth": 14.57,
+            "course-archive-guard": 65.6,
+            "course-db-setup": 15.93,
+            "course-query": 26.97,
+            "course-db": 126.84
+          },
+          "failure": null,
+          "diagId": "fcd09d27-1acc-4de8-95ee-6a2131de834f",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": true,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:37:12.632516+00:00",
+          "ageMs": 315.5,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 413029.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    },
+    {
+      "historical": {
+        "slot": 101,
+        "status": "FAILED",
+        "observations": [
+          {
+            "operation": "cold-failure",
+            "at": "2026-12-05T07:51:03.584Z",
+            "slot": 101,
+            "error": "ERR_ASSERTION",
+            "documentStatus": 500,
+            "navigationMs": 158.07143899984658,
+            "redirects": []
+          }
+        ],
+        "requestIdLink": "NO_HTML_APPLICATION_ID",
+        "nearLearnLog": [],
+        "nearRdsError": []
+      },
+      "newObservation": {
+        "raw": {
+          "event": "cold",
+          "at": "2026-12-05T08:38:33.282Z",
+          "slot": 101,
+          "historicalSlot": 101,
+          "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "cache": "disabled",
+          "redirects": [],
+          "documentResponses": [
+            {
+              "status": 200,
+              "url": {
+                "origin": "https://learn-dev.zhiqiran.xyz",
+                "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+                "queryKeys": []
+              },
+              "location": null,
+              "serverTiming": {
+                "course-load": 29.16,
+                "course-auth": 5.97,
+                "course-archive-guard": 2.07,
+                "course-db-setup": 6.42,
+                "course-query": 9.89,
+                "course-db": 23.14
+              }
+            }
+          ],
+          "httpStatus": 200,
+          "navigationAt": "2026-12-05T08:38:33.055Z",
+          "requestedAt": "2026-12-05T08:38:32.962Z",
+          "commitMs": 93.00564999994822,
+          "bodyVisibleMs": 320.75004700000864,
+          "articleVisibleMs": 305.7001669999445,
+          "textLength": 145,
+          "finalUrl": {
+            "origin": "https://learn-dev.zhiqiran.xyz",
+            "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+            "queryKeys": []
+          },
+          "serverTiming": {
+            "course-load": 29.16,
+            "course-auth": 5.97,
+            "course-archive-guard": 2.07,
+            "course-db-setup": 6.42,
+            "course-query": 9.89,
+            "course-db": 23.14
+          },
+          "failure": null,
+          "diagId": "35dee30a-0dc1-44bb-af77-efa88e41d7bc",
+          "serverRequestId": null,
+          "vary": "Cookie",
+          "cacheControl": "private, no-store",
+          "session": null
+        },
+        "hasObservedServerError": false,
+        "rdsFailureRowByRequestId": null,
+        "exactClientAndPersistedRequestId": false,
+        "pendingOverlapsFirst50Ms": false,
+        "pendingAtObservedRequestStart": false,
+        "strictPendingOverlaps": [],
+        "readUntilBodyPendingOverlap": false,
+        "pendingOverlapPadding25Ms": false,
+        "writerLockOverlap": true,
+        "nearAppLog": [],
+        "poolSample": {
+          "at": "2026-12-05T08:38:32.724151+00:00",
+          "ageMs": 237.8,
+          "states": {
+            "ESTAB": 9
+          }
+        },
+        "rdsSample": {
+          "at": "2026-12-05T08:30:19.919Z",
+          "dbAt": "2026-12-05T16:30:22.505448+08:00",
+          "ageMs": 493043.0,
+          "connections": [
+            {
+              "pid": 28654,
+              "state": "active",
+              "wait_event_type": null,
+              "query_class": "archive"
+            }
+          ]
+        },
+        "tcpCloseOrResetNearby": []
+      }
+    }
+  ]
+}

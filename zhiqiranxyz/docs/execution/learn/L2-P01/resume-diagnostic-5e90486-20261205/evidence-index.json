@@ -1,0 +1,762 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "privateRaw": [
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/admission/L2-G-I.json",
+      "sha256": "a0a96a8c3866f923c72c1abffb94131f19dbf499454936bf747a1125cd2e5eca",
+      "bytes": 1576
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/admission/p01-authorization.json",
+      "sha256": "c3f8793991ffc0383df713bf70b37d2be164bbf4168a81a671ec4374e6d616c5",
+      "bytes": 2092
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/align-historical.py",
+      "sha256": "cbdd7a75f3b0e0a2cab21ca3e48e602aa09d0966a1b43c9a6a4d6f7788851137",
+      "bytes": 4928
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/analyze-resume.py",
+      "sha256": "b91d4a3f50e35bc73f55f34da5afd0c4b7b750fa5bb8f2cd4abf53653f225c24",
+      "bytes": 10124
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/followup-progress-final.result.json",
+      "sha256": "9a7c503932f9d5abaf7c4511bca8a8ac942ce536317cc654d0a568172fe51525",
+      "bytes": 4280
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/followup-progress-final.stdout",
+      "sha256": "c82edf01473ed1b548319abfeb45a9f864ed9f67ab34093aaf4a6fd40b5ea212",
+      "bytes": 2667
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/followup-progress-middle.result.json",
+      "sha256": "2f2ab64acb0b21267c561c9f4065d3a75e945f7480db7daf237a27aec3ed26cd",
+      "bytes": 3816
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/followup-progress-middle.stdout",
+      "sha256": "15d95768531d5b5b67bbfaeac051eaf5c9827707d5621276f18fb4b97e79a7b8",
+      "bytes": 2319
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/followup-progress-start.result.json",
+      "sha256": "39a6abf6f7f13730066af4249ccbc084ad4a038d1cd8508fa862ffbebf964158",
+      "bytes": 2620
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/followup-progress-start.stdout",
+      "sha256": "51f5d848df20b56260dfebb46694601f5711108a6eacac935d571ec4c7e84cd5",
+      "bytes": 1420
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/resume-seal-runtime.result.json",
+      "sha256": "e792b2eda2139f38a4564c4adc74d1f761d45f6570f2d7a06c7b6b79f9699df9",
+      "bytes": 3868
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/resume-seal-runtime.stdout",
+      "sha256": "14a43897dde7024d47367ab25561cc7292c47714e981698eb0786d221eca7875",
+      "bytes": 2356
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/start-resume-followup.result.json",
+      "sha256": "5986e489d4aaf4bf1482d9cd294d25b28a17304205d476e088c3870cd3599683",
+      "bytes": 1080
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/start-resume-followup.stdout",
+      "sha256": "438414b32c40b8ec8270bf74b93f342d62ed58a5c73995c61cf6881e7300cecc",
+      "bytes": 266
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/upload-followup-a.result.json",
+      "sha256": "a60c767dc9a80cf41dcbf5f4e6149f518321fd025c30f5425f4f44636a3f5bfd",
+      "bytes": 724
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/upload-followup-a.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/upload-followup-b.result.json",
+      "sha256": "12122101ca8d6927d90e1f0856645af7e1a2a9cc01219c53458aafa6937dd461",
+      "bytes": 724
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/invocations/upload-followup-b.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/live-learn-rds.json",
+      "sha256": "d4799891857cdd716342ddef6c4d6d317c63d0e0a4301688e9fe0605d268daf2",
+      "bytes": 5706
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/SHA256SUMS",
+      "sha256": "d1e964346acb6f248e40576adb04a478c7eeff0ef695088dfb9dc64569197b18",
+      "bytes": 668
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/observe-archive.py",
+      "sha256": "4b4a1e3e730f87db363bb8838113d320da328115817368d28d2f8272622ebc15",
+      "bytes": 1572
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/observe-control.py",
+      "sha256": "aed53001c826398bdbc9b776a8564c0dd13888dd8df125326f5cc9268e6ee23d",
+      "bytes": 1399
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/observe-sockets.py",
+      "sha256": "40233f005cb7bb518fc9926904b6815402ccb2f6cef4986b93ba4e0978d9762b",
+      "bytes": 717
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/pg-observer.mjs",
+      "sha256": "be8276403be7526c5757857788cf1f9478f712277363077d45179d033bd131bf",
+      "bytes": 4349
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/plan.json",
+      "sha256": "18dfb3e68eda87924eadaa54b64cdaa1646a36af39994127b037e33565b74da5",
+      "bytes": 2546
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/resume-browser.mjs",
+      "sha256": "bc5f215a3f8d0e83617b2a3d4acf7467e2dd270e3b53a85af8865ee2d571d44e",
+      "bytes": 9506
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/resume-pressure.mjs",
+      "sha256": "b53425a7f34dd1e49c172984a726b566298398ec354507a4abbba97a9080f56a",
+      "bytes": 9591
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/packet/resume-runtime.sh",
+      "sha256": "884e469b5a87f3d1621636622f1b5cccb997a8265198710e690ebab5a443e554",
+      "bytes": 6537
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/rds-live-errors.json",
+      "sha256": "0cc1d356eb3119d753a602143edd8cbacf69953989dddb1781cfdde81a99f1ab",
+      "bytes": 642
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/SHA256SUMS",
+      "sha256": "d1e964346acb6f248e40576adb04a478c7eeff0ef695088dfb9dc64569197b18",
+      "bytes": 668
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/archive.ndjson",
+      "sha256": "3305290e2b1f541b0781d2dab10549be48fcd7b40e40b1215c4cff2bc824d0b4",
+      "bytes": 264785
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/archive.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/browser.ndjson",
+      "sha256": "543b2a8860576b270d8312fc4eb86c7c48c9bc55035b6a573fe5e162c9ab84fb",
+      "bytes": 69670
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/browser.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/containers.log",
+      "sha256": "f2f7bdc1c74767df9d95d90c00e55fea5d738964605d12185a706cca8880e35d",
+      "bytes": 131
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/exit-by-component.json",
+      "sha256": "2609ab186b3b1f719064eee8e51f592bf4b4a4c5e292d7353a1e48b09d3c5e73",
+      "bytes": 124
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/learn-errors.json",
+      "sha256": "7f697b3f8f16c77c0213584ee44c9f74561193ecdcc4e57cf8fc23aba0b530f4",
+      "bytes": 2310
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/plan.json",
+      "sha256": "18dfb3e68eda87924eadaa54b64cdaa1646a36af39994127b037e33565b74da5",
+      "bytes": 2546
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/pressure.ndjson",
+      "sha256": "2b6e9163f1ebcf97481ded9e83d92e4d1216078619e474ea717a70b25bcc337e",
+      "bytes": 374006
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/rds.ndjson",
+      "sha256": "aa75e33da8e61a00f931faecb9b2fc26a03e2141bb5a08cd9d376a6cc000648b",
+      "bytes": 64914
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/rds.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/result.json",
+      "sha256": "28e66fc43c4fd305cadebd976a389b7bbe0273b3ed712ccd7b1df2f1716d90f7",
+      "bytes": 101
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/sockets.ndjson",
+      "sha256": "f397c49ee10db2e74ac2476443528c479c857f24b47b2120d9d4c83f69b2051e",
+      "bytes": 289070
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/sockets.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/started.json",
+      "sha256": "bad3721ba21ae7b87cbbefec1fd6fde1198bd9541fb882e00e1d613e41655501",
+      "bytes": 92
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/systemd-final.log",
+      "sha256": "90343b47204208f05a4441ef870547afa0188dc6122f79e6e692c5f94691b843",
+      "bytes": 67
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/tcp.ndjson",
+      "sha256": "22a13ed55daa8558f426758245477b744a5ebdcc1dc0f28badea9cf27882c8e3",
+      "bytes": 7221
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-device-raw/tcp.stderr",
+      "sha256": "fc251c244f0c9e5abdfc3ecc91d79e32865c6f55de7e808655e8b0900070cd0a",
+      "bytes": 191
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-new-failures.json",
+      "sha256": "4963f9f31fcdc87644c350d032b4b8db863cafb62eafe7f9b349fa17f74bd034",
+      "bytes": 55972
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-packet.tar.xz",
+      "sha256": "41e17cc2bf57da09496af02c995a8334185a29bafa3a6f87cf53ba0ec5dca64b",
+      "bytes": 13520
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-raw-evidence.tgz",
+      "sha256": "9db5aadfc7bdbe3e28e933c0dd9164ebcbb5caf0f6515d9a55e8b6e3544496a7",
+      "bytes": 96963
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-sampling-plan.json",
+      "sha256": "18dfb3e68eda87924eadaa54b64cdaa1646a36af39994127b037e33565b74da5",
+      "bytes": 2546
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/followup/resume-summary.json",
+      "sha256": "7a9adb00c951fb1f484d54ac3117ede467edab59bc9b2621434c2dcac4ce5381",
+      "bytes": 5741
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/inspect-live-telemetry.result.json",
+      "sha256": "85b849d0704601d1d7cdf87257cccf732cd99f9723b31ebcd006c7a97a9a69cf",
+      "bytes": 1296
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/inspect-live-telemetry.stdout",
+      "sha256": "a40f3c6a9f7494fb775f945c00597adccccf610e7217800d379dcae7ef5945f8",
+      "bytes": 429
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/publish-resume-confirmed.result.json",
+      "sha256": "afbfd1f9e5f5412c48d92a86b4b7161a19f75671e44e3e24776332bda0ea67db",
+      "bytes": 1488
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/publish-resume-confirmed.stdout",
+      "sha256": "8ead2eaf15a31d0831312218e62a70b1ab0c595de0f459201369dfffd5470df6",
+      "bytes": 572
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/publish-resume-private.result.json",
+      "sha256": "2471331af0389e8be56bbbb94fe3876bf6ff120019b6a28a8c5e721e3aca721d",
+      "bytes": 1066
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/publish-resume-private.stdout",
+      "sha256": "dc2523b3c03466912b2e7f7165849fba19a47caa96e2adc844913ebc06e75d58",
+      "bytes": 211
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/restore-resume-baseline.result.json",
+      "sha256": "e3e4be851240b831855172f80bbe0bdc28f82337f8b00f41a05d20156fc0b8de",
+      "bytes": 7196
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/restore-resume-baseline.stdout",
+      "sha256": "ec0724c9ded2c065a9dd93787249c5e401314b55fb370d5cb81dab15d33a2bef",
+      "bytes": 4854
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/stage-resume-candidate.result.json",
+      "sha256": "8052b6e8158f1009014193ec4b75f1c06d5bafe30b5ea2df54e4f8d0d1f3dfe2",
+      "bytes": 7220
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/stage-resume-candidate.stdout",
+      "sha256": "52802dc3b6086c5ac49b36a91270e3702a2a012192840bad768422e70c9ba63f",
+      "bytes": 4870
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/stage-resume-inputs.result.json",
+      "sha256": "d150f26e93b9baa6468a395dc5035e95e671de88ff56122d4469244f1a786fed",
+      "bytes": 932
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/stage-resume-inputs.stdout",
+      "sha256": "44b82d059b60ddbf28ef1d2cb2a92872adbb0fd30db0cb4dab7ee923f52112a6",
+      "bytes": 155
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/verify-resume-private.result.json",
+      "sha256": "ff8f0b3d63a5ebb39652f14946612dca582bc37e839168e78a253c01fa618e1f",
+      "bytes": 5152
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/verify-resume-private.stdout",
+      "sha256": "6fadccba922eeac57853b080f52622f9f1f119d8d1103fe27ae1fcb085e377cf",
+      "bytes": 3320
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/verify-resume-runtime.result.json",
+      "sha256": "231a369ebc18bc7b826e6832f2c5cad76b6cf2738e9ca8c44a4caa104d0c6d54",
+      "bytes": 9696
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/invocations/verify-resume-runtime.stdout",
+      "sha256": "daa3563f5f2304d701bea7a7defe5fa161d918e778b35aff2aceb021afa52490",
+      "bytes": 6729
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/analyze-resume.py",
+      "sha256": "3d288d8340e4ab54d7ec9b8ec6b24c5176602a30a0aff594ccd97ab59a2f94ff",
+      "bytes": 10103
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-02.result.json",
+      "sha256": "2e8304bfeb926e52b27729579d314f958800bdb29a6c36a5bcab495592753d66",
+      "bytes": 3628
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-02.stdout",
+      "sha256": "b21150f4444f9a075609cf04ba85fb37ae679572d8009277f89d1b51ed97d6fe",
+      "bytes": 2177
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-final.result.json",
+      "sha256": "ae60116e8a554ecf2be4f82ad0dff904048db9ad1e68b360e1297ed31a63e50c",
+      "bytes": 4100
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-final.stdout",
+      "sha256": "0f1a7811ef9369065d2dd3e5020c75c8e18497ffa22deecfb836e3b3d37542cb",
+      "bytes": 2532
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-late.result.json",
+      "sha256": "696873968e1c84eb9eec50e997d947bdb387ad4761ef582123c245c2b4d14001",
+      "bytes": 3680
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-late.stdout",
+      "sha256": "306471b21e6fba8b53757ea941233a077f75b2bee125e1a070eea16fb2be8c6c",
+      "bytes": 2215
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-middle.result.json",
+      "sha256": "5a893665af37db121381bd14f34484e9e48719c7e046b2e54123b5d9db2e2661",
+      "bytes": 3640
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-middle.stdout",
+      "sha256": "a554d38a3ef02d17f135d7b52665cc30e966cda15178f60cdc741702b7a09a14",
+      "bytes": 2187
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-r2.result.json",
+      "sha256": "8a1d1ea8a05cf4a6f2f5566fcec1c8fc31442fe59f6b27064b11435e26256e25",
+      "bytes": 2252
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-r2.stdout",
+      "sha256": "2f96deea5a0c63ac3e745620a5c65e38250651064706c7480c35dec12fa7253b",
+      "bytes": 1144
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-start.result.json",
+      "sha256": "ae8b0cb97244d10d6eeb06d760c0123c8a9d46f72a65e337859fbe4047c13b19",
+      "bytes": 1104
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-progress-start.stdout",
+      "sha256": "9969bfe18b89182d64da4ba250a9462b6b71dfabbb1c231f09e09da4d8a21b99",
+      "bytes": 283
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-rds-observer-terminal.result.json",
+      "sha256": "54c4d02302a449874f2e7a04a67a9e7e34e4df2aa5cb3f8ba0b0963d0abcae2a",
+      "bytes": 1092
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-rds-observer-terminal.stdout",
+      "sha256": "6ab1234d78ee0701954782ccc77d23bce1ed2e8cb5f79491baebe66cbd7fc836",
+      "bytes": 274
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-seal-runtime.result.json",
+      "sha256": "3b14690c29ff11abbd8036b78a898b13e273b8e2ad149e8721ef195e2b7923fc",
+      "bytes": 3868
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-seal-runtime.stdout",
+      "sha256": "406c5d195575162a68d7f647aae20c14796b6fe81cc43352f0cef56a9f340118",
+      "bytes": 2357
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-startup-diagnosis.result.json",
+      "sha256": "c4ccd0380d65891f25a7f7514bfc562c939549a30a8e96175f3f4bd90d2b5643",
+      "bytes": 2824
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/resume-startup-diagnosis.stdout",
+      "sha256": "743a259d01e03217efd0e2f1068351da25ab5a448e0ab452ae1b4e9d3ceecad3",
+      "bytes": 1573
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/start-resume-specialist-r2.result.json",
+      "sha256": "403c37385fb6ff54d854eff08279d3649f3ec63effd2ee069fb0f37234804830",
+      "bytes": 1088
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/start-resume-specialist-r2.stdout",
+      "sha256": "9db012224a7495acd74412288962944cc951191a4210198166d35b7fa437cdf7",
+      "bytes": 272
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/start-resume-specialist.result.json",
+      "sha256": "899e2d64d9079d8db9c8058e771304d037318c1268e0a51e6513cd269d789aa9",
+      "bytes": 1084
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/invocations/start-resume-specialist.stdout",
+      "sha256": "43042d5fe210d0820cd1b5cdebd08b4acae6f209ccf49c20b0d700c625345b53",
+      "bytes": 269
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/live-learn-rds.json",
+      "sha256": "899e369c2c905d1100e472949f223a0cdd38648f6273bb83d930c9dd2a3a95d2",
+      "bytes": 8035
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/SHA256SUMS",
+      "sha256": "a9c0d376c7e4cd42bafa751b7c3a6c06cd6bc43d9b8f8d040304b69aaf71e094",
+      "bytes": 668
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/observe-archive.py",
+      "sha256": "4b4a1e3e730f87db363bb8838113d320da328115817368d28d2f8272622ebc15",
+      "bytes": 1572
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/observe-control.py",
+      "sha256": "53bbeb06ab4b209b5e612d36bb0835c45d7a8f63e85db45ef534c4a833257fc3",
+      "bytes": 619
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/observe-sockets.py",
+      "sha256": "40233f005cb7bb518fc9926904b6815402ccb2f6cef4986b93ba4e0978d9762b",
+      "bytes": 717
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/pg-observer.mjs",
+      "sha256": "3437be2c7ea3297bce0f53f31c3a5504907b98cc2ab2149bc35fbe11546d8e55",
+      "bytes": 3790
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/plan.json",
+      "sha256": "7ffe5bdf7e30ec9b09ed93da90adc8577383e5e16821e5622f9adbc62e9f0935",
+      "bytes": 4622
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/resume-browser.mjs",
+      "sha256": "a2ad7d72857bb67899d4af72c212a8d2032943ff58c9e5472d8337c06b274fb5",
+      "bytes": 9470
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/resume-pressure.mjs",
+      "sha256": "01f35b550498b81f1d7242a0172c666c344bb2e14e78462a69335d53850659df",
+      "bytes": 9569
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/packet/resume-runtime.sh",
+      "sha256": "54a76615f79fe6ad26caacad8d34d9a747191c419594bdf22fd69df5f2f00428",
+      "bytes": 6503
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/rds-live-errors.json",
+      "sha256": "f41c950932944ef6edb2549b2070a7d70c2e4a25b0fc680f89a596b734b2ce9c",
+      "bytes": 1109
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/SHA256SUMS",
+      "sha256": "a9c0d376c7e4cd42bafa751b7c3a6c06cd6bc43d9b8f8d040304b69aaf71e094",
+      "bytes": 668
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/archive.ndjson",
+      "sha256": "7fdca19b35530aa7708ae845db771ab6c53df050666b0fd209f367dfcff22dff",
+      "bytes": 469265
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/archive.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/browser.ndjson",
+      "sha256": "f9b703eb5016893eb1a768c4196400d398fe9bb5272ba5d9ba8a6aec33079685",
+      "bytes": 139259
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/browser.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/containers.log",
+      "sha256": "2b0e2e3116714d4f05d662c8650fee32e0fb8ddcfe10b432d8e975465334c0d9",
+      "bytes": 104
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/exit-by-component.json",
+      "sha256": "2609ab186b3b1f719064eee8e51f592bf4b4a4c5e292d7353a1e48b09d3c5e73",
+      "bytes": 124
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/learn-errors.json",
+      "sha256": "4d0631680011f6f2ad3929594ddf722b1eaf6d2ed922bc74035dc078d0d60850",
+      "bytes": 4571
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/plan.json",
+      "sha256": "7ffe5bdf7e30ec9b09ed93da90adc8577383e5e16821e5622f9adbc62e9f0935",
+      "bytes": 4622
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/pressure.ndjson",
+      "sha256": "1e90c83ed5bf7eabb748bed3ab945022157c6f4f6e6779a3449eac40c3fddf09",
+      "bytes": 676335
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/pressure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/rds.ndjson",
+      "sha256": "138e472d59547d18b59226c001bed5d429db173f0828a9f8cac414b9b35a3a1d",
+      "bytes": 79146
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/rds.stderr",
+      "sha256": "9e9f21e1c825a77570faf0889d27762785d372a715210a7178d78e55403a0e3a",
+      "bytes": 932
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/result.json",
+      "sha256": "ed0da7edfb8205cefa27b14bca71213c03335939e07dbdfd9215a02037d99d85",
+      "bytes": 101
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/sockets.ndjson",
+      "sha256": "19c91d4a457176a1a9afcbad69fd81f568884d3c18b795559be18330ca06f0a9",
+      "bytes": 495938
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/sockets.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/started.json",
+      "sha256": "08e09c15ede72b895d2945e2e0872756de437c9f116594b744b7704f1f0b4e73",
+      "bytes": 92
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/systemd-final.log",
+      "sha256": "90343b47204208f05a4441ef870547afa0188dc6122f79e6e692c5f94691b843",
+      "bytes": 67
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/tcp.ndjson",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-device-raw/tcp.stderr",
+      "sha256": "339e26195a4a9634a78b1b68ed50588daf42a386641e2d380cd69b226ccb1621",
+      "bytes": 257
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-new-failures.json",
+      "sha256": "cfcd6782b7250f54beaa957f9c3720a2c8a4a9fd3cbf676d93f6e580f18bdb56",
+      "bytes": 104897
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-packet.tar.xz",
+      "sha256": "49b22674cac55d66866bb48fbd140ad62695645bf9120136b73dee9160f0920e",
+      "bytes": 13160
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-raw-evidence.tgz",
+      "sha256": "3556dd58ea209bdba2b296c61416d12e78e11babb7f84eed793db3bd036ce2db",
+      "bytes": 168563
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-sampling-plan.json",
+      "sha256": "7ffe5bdf7e30ec9b09ed93da90adc8577383e5e16821e5622f9adbc62e9f0935",
+      "bytes": 4622
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/main/resume-summary.json",
+      "sha256": "624f2b61fdccc674705c3c32745061142711a4d2e93c0f68cff67d82f34d82de",
+      "bytes": 5597
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/probe-archive-guard.mjs",
+      "sha256": "eaf682858bf3a6de7c5f378ed7ed834957f1ae5858b7e3d1d69f7234312057fc",
+      "bytes": 2757
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/cold-cleanup.stdout",
+      "sha256": "6f5538e05bda994695a3bf4fa7ea88cc08034782f69bced802cab510837c2029",
+      "bytes": 312
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/cold-course-restored-verify.json",
+      "sha256": "cd2c3eaa97427a307a345a2008a12378dc768e596713159ea7fc9527f469b3e2",
+      "bytes": 761
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/cold-course-restored.json",
+      "sha256": "b82f30cd9dad067c3b3cbf98f16411c6414275aa284e35eb86f6f0ba8de1e014",
+      "bytes": 761
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/cold-database-after.json",
+      "sha256": "8140691831eeb3899064ffb7abd168932b3adc87e857aa00c06f2c6a7ad1ec30",
+      "bytes": 1379
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/cold-final-zero-ledger.json",
+      "sha256": "0ce085c92b5e4a50d5495155a548f209314968f430a2b0d79e219649159d1902",
+      "bytes": 396
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/cold-lesson-rights-restored.json",
+      "sha256": "7d8ca3dddb456b42596caf1e9052c4977e1155b4bf85ff49c13c2ff7b0221a28",
+      "bytes": 799
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/course-baseline.json",
+      "sha256": "df7e750e231eb90f4e6df7e21e1503c8bfda7eb85da894ae7839f9c352eac354",
+      "bytes": 628
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/database-baseline.json",
+      "sha256": "b5ed38422e37439e24a3d01e49e77245aaaa79633277f6ab429a539819770b31",
+      "bytes": 1379
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/database-live-entitlements.json",
+      "sha256": "c661af08caa2d22d348353e85dda048133923ed332d686f29e63bd1e2fa047b7",
+      "bytes": 1382
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/historical-learn-rds.json",
+      "sha256": "786ed30099e17855e7ae1e2963cbd8af5ee5849c43a626c223d0526f3efd1638",
+      "bytes": 23649
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/learning-entitlements-open.json",
+      "sha256": "fe90425122844c14d99bdc35e819775f08b8f47b4a8aa0e42e6010a528f83179",
+      "bytes": 795
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/local-archive-mapping.stdout",
+      "sha256": "2c06a03a830f30a31c0dae1babb755181b5a7232e081352c7d327f707cc31312",
+      "bytes": 484
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/rds-historical-errors.json",
+      "sha256": "8f107d8b1bf2637d1d50a4ebffe653ca6ba6299ab769f05d160654bfd1273ace",
+      "bytes": 2978
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/rds-management-query-transport.json",
+      "sha256": "c469ab051f559c8bcbde0fe079b17622e0d8352c5f1312ccf71c70fd1637d7ff",
+      "bytes": 238
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/raw/zero-before.json",
+      "sha256": "83117dc288b30479b9a51576945fdbcfc50467abe077e9ca816e62fca10100cc",
+      "bytes": 392
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/read-database-diagnostic.mjs",
+      "sha256": "979c1655bd25faf36a9f3ab467edb9cc703b33aac7921f75b0e4feeb67d3c386",
+      "bytes": 3670
+    },
+    {
+      "file": ".artifacts/p01-resume-diagnostic-5e90486-20261205/sanitize-rds-logs.py",
+      "sha256": "df56329ce7f5fa888e7a45339ab80bb880af210e61eaad453ab0708f41d96add",
+      "bytes": 2102
+    }
+  ],
+  "historicalOriginals": [
+    {
+      "file": ".artifacts/p01-formal-rerun-5e90486-20261205/raw/planned-learning-slots.json",
+      "sha256": "5ad321dd5a5aa0910801e4a630e2d280b2cf0924f89f84181ef2f78d6b5602fc",
+      "bytes": 1184324
+    },
+    {
+      "file": ".artifacts/p01-formal-rerun-5e90486-20261205/raw/planned-browser-slots.json",
+      "sha256": "8908a0610d865346d5289405e870d568442ff7dc7f89579397a5215fac3bdf72",
+      "bytes": 126767
+    },
+    {
+      "file": ".artifacts/p01-formal-rerun-5e90486-20261205/invocations/formal-sample-app-phases.stdout",
+      "sha256": "bf0dc926e156e38da1e183a3bc92dd8700fd6f7468531a1462ba335b45a9fd03",
+      "bytes": 1717
+    },
+    {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-P01/formal-rerun-5e90486-20261205/verdict.json",
+      "sha256": "b7300adfa02c3c05e7f5df57b37f93298399bb3ebd03ca6f0004de7df8c988aa",
+      "bytes": 1153
+    }
+  ]
+}
