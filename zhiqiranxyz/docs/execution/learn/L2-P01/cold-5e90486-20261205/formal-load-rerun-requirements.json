@@ -1,0 +1,42 @@
+{
+  "task": "L2-P01",
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "authorization": "NEW_AUTHORIZATION_REQUIRED",
+  "target": "Shanghai G development ECS and zhiqiranxyztest",
+  "window": {
+    "timezone": "Asia/Shanghai",
+    "startsAt": null,
+    "endsAt": null,
+    "preparedLeadMinutesSuggested": 20,
+    "warmupMinutesRequired": 5,
+    "continuousSampleMinutesRequired": 30,
+    "retestsAndCleanupMinutesSuggested": 35,
+    "loadWindowMinutesSuggested": 90,
+    "reservedIsolatedRestoreMinutesIfRepeated": 240,
+    "includePreparationAndRollbackInTheApprovedWindow": true
+  },
+  "budget": {
+    "provider": "Alibaba Cloud Model Studio Beijing",
+    "model": "qwen4-max",
+    "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+    "normalPhysicalDispatches": 18,
+    "parentRequests": 15,
+    "nativeRetryPhysicalDispatchLimitRequested": 15,
+    "operatorRetryPhysicalDispatchLimit": 0,
+    "monetaryLimitMicrosCnyRequested": 5000000,
+    "newAuthorizationForAllFigures": true
+  },
+  "prechecks": [
+    "Recompute the same G-I artifact, config, environment and target bindings",
+    "Read back 20 scoped course and tool entitlements, three A/B originals and the collector",
+    "Confirm prior run ledger closed and the new budget is independent",
+    "Resolve the restore evidence window before admission",
+    "Run check-p01-rerun-readiness.mjs and frozen P01 validate-only before any dispatch"
+  ],
+  "restore": {
+    "technicalEvidenceReusable": true,
+    "directReuseInNewWindowByFrozenVerifier": false,
+    "reuseRequiresExplicitAuthorityForBothObservedIntervalsAndIdenticalBindings": true,
+    "otherwiseRepeatInIsolatedTargetWithZeroModelDispatches": true
+  }
+}

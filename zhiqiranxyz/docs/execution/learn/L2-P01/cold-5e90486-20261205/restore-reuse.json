@@ -1,0 +1,19 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "sameTarget": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "restoreHash": "b4d05605a2e80da458fdb5a84998fcf606d81095eca4e08d74867015a43ff521",
+  "restoreStartedAt": "2026-12-05T04:17:29Z",
+  "restoreEndedAt": "2026-12-05T04:19:42Z",
+  "originalWindow": {
+    "startsAt": "2026-12-05T02:35:26Z",
+    "endsAt": "2026-12-06T00:00:00+08:00"
+  },
+  "inOriginalAuthorization": "PASS",
+  "strictNewWindow": "REJECTED",
+  "documentsHistoricalRecovery": true,
+  "newFormalAdmissionRequiresAuthorizedEvidenceWindow": true,
+  "simulationStartedAt": "2026-12-05T05:13:41.104Z"
+}

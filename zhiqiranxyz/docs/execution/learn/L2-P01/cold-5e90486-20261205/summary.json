@@ -1,0 +1,456 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "newOnly": true,
+  "historicalFormalCold": {
+    "valid": 99,
+    "failure": 9,
+    "denominator": 108,
+    "annotationCorrelated": 7
+  },
+  "cold": {
+    "success": 105,
+    "failed": 3,
+    "notStarted": 0,
+    "httpStatuses": {
+      "200": 105,
+      "500": 3
+    },
+    "redirected": 0,
+    "sessionStatuses": {
+      "200": 108
+    },
+    "sessionMatched": 108,
+    "causes": {
+      "HTTP_STATUS": 3
+    },
+    "timesMs": {
+      "commitMs": {
+        "valid": 105,
+        "p95": 153.97922099998686,
+        "max": 203.95098699998925
+      },
+      "bodyVisibleMs": {
+        "valid": 105,
+        "p95": 407.58147899998585,
+        "max": 643.8547740000067
+      }
+    }
+  },
+  "failures": [
+    {
+      "slot": 19,
+      "httpStatus": 500,
+      "redirects": [],
+      "bodyVisibleMs": null,
+      "failure": "HTTP_STATUS",
+      "session": {
+        "status": 200,
+        "location": null,
+        "serverTiming": {
+          "learn-api": 30.75
+        },
+        "ms": 66.37728399998741,
+        "transport": "chromium-navigation",
+        "accountMatches": true,
+        "authenticated": true
+      },
+      "followupApi": {
+        "status": 200,
+        "location": null,
+        "serverTiming": {
+          "course-load": 37.8,
+          "course-auth": 8.06,
+          "course-archive-guard": 5.82,
+          "course-db-setup": 8.39,
+          "course-query": 9.79,
+          "course-db": 29.64,
+          "learn-api": 41.29
+        },
+        "ms": 91.68227200000547,
+        "state": "ready",
+        "errorCode": null
+      },
+      "serverTiming": {},
+      "errorMarkers": [],
+      "appLogCandidatesDuringNavigation": [
+        {
+          "at": "2026-12-05T05:40:25.009422156Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T05:40:25.009477696Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T05:40:25.009518587Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "directRequestIdMatch": false
+    },
+    {
+      "slot": 48,
+      "httpStatus": 500,
+      "redirects": [],
+      "bodyVisibleMs": null,
+      "failure": "HTTP_STATUS",
+      "session": {
+        "status": 200,
+        "location": null,
+        "serverTiming": {
+          "learn-api": 7.56
+        },
+        "ms": 36.89175100001739,
+        "transport": "chromium-navigation",
+        "accountMatches": true,
+        "authenticated": true
+      },
+      "followupApi": {
+        "status": 200,
+        "location": null,
+        "serverTiming": {
+          "course-load": 66.37,
+          "course-auth": 8.32,
+          "course-archive-guard": 2.56,
+          "course-db-setup": 29.55,
+          "course-query": 21.31,
+          "course-db": 57.95,
+          "learn-api": 66.72
+        },
+        "ms": 113.3357599999872,
+        "state": "ready",
+        "errorCode": null
+      },
+      "serverTiming": {},
+      "errorMarkers": [],
+      "appLogCandidatesDuringNavigation": [
+        {
+          "at": "2026-12-05T05:42:17.780246083Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T05:42:17.780289338Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T05:42:17.780318430Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "directRequestIdMatch": false
+    },
+    {
+      "slot": 93,
+      "httpStatus": 500,
+      "redirects": [],
+      "bodyVisibleMs": null,
+      "failure": "HTTP_STATUS",
+      "session": {
+        "status": 200,
+        "location": null,
+        "serverTiming": {
+          "learn-api": 7.49
+        },
+        "ms": 31.229458999994677,
+        "transport": "chromium-navigation",
+        "accountMatches": true,
+        "authenticated": true
+      },
+      "followupApi": {
+        "status": 200,
+        "location": null,
+        "serverTiming": {
+          "course-load": 72.35,
+          "course-auth": 32,
+          "course-archive-guard": 19.96,
+          "course-db-setup": 6.51,
+          "course-query": 9.03,
+          "course-db": 40.26,
+          "learn-api": 72.68
+        },
+        "ms": 133.44274399999995,
+        "state": "ready",
+        "errorCode": null
+      },
+      "serverTiming": {},
+      "errorMarkers": [],
+      "appLogCandidatesDuringNavigation": [
+        {
+          "at": "2026-12-05T05:45:12.776474925Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T05:45:12.777273272Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T05:45:12.777307188Z",
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "directRequestIdMatch": false
+    }
+  ],
+  "nines": {
+    "success": 9,
+    "outcomes": [
+      {
+        "historicalSlot": 62,
+        "status": 200,
+        "bodyVisibleMs": 350.322490999999,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 65,
+        "status": 200,
+        "bodyVisibleMs": 351.57598099997267,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 80,
+        "status": 200,
+        "bodyVisibleMs": 344.1383920000517,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 83,
+        "status": 200,
+        "bodyVisibleMs": 248.2800569999963,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 91,
+        "status": 200,
+        "bodyVisibleMs": 272.10181199997896,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 94,
+        "status": 200,
+        "bodyVisibleMs": 350.77261799998814,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 98,
+        "status": 200,
+        "bodyVisibleMs": 302.28175900003407,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 101,
+        "status": 200,
+        "bodyVisibleMs": 313.5448750000214,
+        "redirects": 0,
+        "sessionVerified": true
+      },
+      {
+        "historicalSlot": 105,
+        "status": 200,
+        "bodyVisibleMs": 289.8292530000326,
+        "redirects": 0,
+        "sessionVerified": true
+      }
+    ]
+  },
+  "pressures": {
+    "warmup": {
+      "session-read": 38,
+      "session-save": 20,
+      "sync": 20,
+      "failure": 5
+    },
+    "sample": {
+      "session-read": 280,
+      "session-save": 138,
+      "sync": 138,
+      "failure": 25
+    }
+  },
+  "parallelBrowser": {
+    "parallel-navigation": 51
+  },
+  "applicationErrorCounts": {
+    "DATABASE_UNAVAILABLE": 9
+  },
+  "runtimeMatch": {
+    "services": 8,
+    "nonAuthConfigAndEnvironment": 7,
+    "authTemporaryTtlSeconds": 5400
+  },
+  "mode": "real",
+  "window": {
+    "pressureWarmupAt": "2026-12-05T05:38:26Z",
+    "diagnosticStartsAt": "2026-12-05T05:39:11Z",
+    "diagnosticEndsAt": "2026-12-05T05:46:11Z"
+  },
+  "runtimeExit": {
+    "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "code": 0,
+    "at": "2026-12-05T05:46:12.235Z"
+  },
+  "componentExits": {
+    "pressureExit": 0,
+    "browserExit": 0
+  },
+  "originalArchiveSha256": "07d1d788620a47fb723f03de0629ad85e7a077ea8624b6e73094b22ff814c372",
+  "scope": "ZERO_DISPATCH_COLD_DIAGNOSTIC",
+  "formalP01Verdict": "FAIL_P",
+  "formalP01PassedGroups": 1,
+  "formalP01TotalGroups": 2,
+  "firstDiagnostic": {
+    "window": {
+      "pressureWarmupAt": "2026-12-05T05:26:22Z",
+      "diagnosticStartsAt": "2026-12-05T05:27:07Z",
+      "diagnosticEndsAt": "2026-12-05T05:34:07Z"
+    },
+    "planned": 108,
+    "http200BodyVisible": 92,
+    "failed": 2,
+    "notStarted": 14,
+    "httpStatuses": {
+      "200": 92,
+      "500": 2
+    },
+    "sessionTransport": "playwright-api-request",
+    "sessionStatus": {
+      "None": 94
+    },
+    "sessionErrors": {
+      "TimeoutError": 94
+    },
+    "bodyVisibleP95Ms": 408.0310149999568,
+    "componentExits": {
+      "pressureExit": 0,
+      "browserExit": 0
+    },
+    "runtimeExit": {
+      "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "code": 0,
+      "at": "2026-12-05T05:34:35.915Z"
+    },
+    "originalSlotsWithHttp200": 5,
+    "failures": [
+      {
+        "slot": 2,
+        "requestedAt": "2026-12-05T05:27:15.955Z",
+        "navigationAt": "2026-12-05T05:27:16.021Z",
+        "httpStatus": 500,
+        "redirects": [],
+        "bodyVisibleMs": null,
+        "serverTiming": {},
+        "session": {
+          "status": null,
+          "error": "TimeoutError",
+          "ms": 4000.783499000012
+        },
+        "followupApi": {
+          "error": "TimeoutError"
+        },
+        "appLogCandidates": [
+          {
+            "at": "2026-12-05T05:27:16.011186819Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ]
+          },
+          {
+            "at": "2026-12-05T05:27:16.012292482Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ]
+          },
+          {
+            "at": "2026-12-05T05:27:16.012336778Z",
+            "codes": [
+              "DATABASE_UNAVAILABLE"
+            ]
+          }
+        ]
+      },
+      {
+        "slot": 14,
+        "requestedAt": "2026-12-05T05:28:12.945Z",
+        "navigationAt": "2026-12-05T05:28:13.079Z",
+        "httpStatus": 500,
+        "redirects": [],
+        "bodyVisibleMs": null,
+        "serverTiming": {
+          "course-load": 64.77,
+          "course-auth": 8.24,
+          "course-archive-guard": 39.75,
+          "course-db-setup": 4.51,
+          "course-query": 8.86,
+          "course-db": 56.39
+        },
+        "session": {
+          "status": null,
+          "error": "TimeoutError",
+          "ms": 3999.9025630000106
+        },
+        "followupApi": {
+          "error": "TimeoutError"
+        },
+        "appLogCandidates": []
+      }
+    ]
+  },
+  "ledger": {
+    "result": "P01_COLD_LEDGER_READ_BACK",
+    "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "startsAt": "2026-12-05T05:11:38.912414Z",
+    "accountCount": 20,
+    "binding": {
+      "db": "zhiqiranxyztest",
+      "ssl": true,
+      "at": "2026-12-05T05:49:39.555Z"
+    },
+    "ledger": {
+      "parent_requests": 0,
+      "dispatch_rows": 0,
+      "attempt_rows": 0,
+      "provider_receipts": 0,
+      "application_micros": 0
+    },
+    "sessions": {
+      "sessions": 107,
+      "revoked": 107,
+      "active": 0
+    }
+  },
+  "foundationAcceptance": "PASS_USER_MANUAL_RECEIPT",
+  "formalLoadRerun": "NEW_AUTHORIZATION_REQUIRED",
+  "predecessorIssued": false,
+  "targetRestoration": [
+    "{\"result\": \"COLD_BASELINE_RESTORED\", \"runningSha\": \"001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a\", \"checkedRunningUnits\": 8, \"at\": \"2026-12-05T05:50:41.866707+00:00\", \"temporaryCredentialsRemoved\": true, \"authOverrideRemoved\": true, \"pendingRemoved\": true}",
+    "BASELINE_HTTPS www-dev.zhiqiran.xyz / 200",
+    "BASELINE_HTTPS learn-dev.zhiqiran.xyz /api/health 200",
+    "BASELINE_HTTPS tool-dev.zhiqiran.xyz /api/health 200",
+    "BASELINE_HTTPS auth-dev.zhiqiran.xyz /api/health 200"
+  ]
+}

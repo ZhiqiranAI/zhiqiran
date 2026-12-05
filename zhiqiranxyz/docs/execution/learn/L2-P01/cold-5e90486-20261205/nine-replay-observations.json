@@ -1,0 +1,912 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "edgeSearch": {
+    "lines": 0,
+    "matchedRows": 0
+  },
+  "rows": [
+    {
+      "historicalSlot": 62,
+      "plannedAt": "2026-12-05T03:13:13.333000+00:00",
+      "failedAt": "2026-12-05T03:13:13.463Z",
+      "lesson": "check-required-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [],
+      "originalClassification": "UNRESOLVED_ORIGINAL_HTTP_STATUS",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:43:12.606Z",
+        "slot": 62,
+        "historicalSlot": 62,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 38.49,
+              "course-auth": 12.23,
+              "course-archive-guard": 2.31,
+              "course-db-setup": 8.33,
+              "course-query": 9.92,
+              "course-db": 26.19
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:43:12.294Z",
+        "requestedAt": "2026-12-05T05:43:12.170Z",
+        "commitMs": 123.42644000001019,
+        "bodyVisibleMs": 350.322490999999,
+        "articleVisibleMs": 347.6166090000188,
+        "textLength": 148,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 38.49,
+          "course-auth": 12.23,
+          "course-archive-guard": 2.31,
+          "course-db-setup": 8.33,
+          "course-query": 9.92,
+          "course-db": 26.19
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 8.43
+          },
+          "ms": 34.626304999983404,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 65,
+      "plannedAt": "2026-12-05T03:14:03.333000+00:00",
+      "failedAt": "2026-12-05T03:14:03.467Z",
+      "lesson": "check-missing-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:14:03.457627957Z",
+          "offsetMs": -9,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:14:03.457747587Z",
+          "offsetMs": -9,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:43:24.309Z",
+        "slot": 65,
+        "historicalSlot": 65,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 27.02,
+              "course-auth": 6.98,
+              "course-archive-guard": 1.99,
+              "course-db-setup": 6.08,
+              "course-query": 7.55,
+              "course-db": 19.99
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:43:23.942Z",
+        "requestedAt": "2026-12-05T05:43:23.851Z",
+        "commitMs": 90.10889899998438,
+        "bodyVisibleMs": 351.57598099997267,
+        "articleVisibleMs": 346.965739999956,
+        "textLength": 145,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 27.02,
+          "course-auth": 6.98,
+          "course-archive-guard": 1.99,
+          "course-db-setup": 6.08,
+          "course-query": 7.55,
+          "course-db": 19.99
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 8.34
+          },
+          "ms": 41.67542200000025,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 80,
+      "plannedAt": "2026-12-05T03:18:13.333000+00:00",
+      "failedAt": "2026-12-05T03:18:13.473Z",
+      "lesson": "check-required-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:18:13.465640489Z",
+          "offsetMs": -7,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:18:13.466498171Z",
+          "offsetMs": -7,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:18:13.466610009Z",
+          "offsetMs": -6,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:44:22.674Z",
+        "slot": 80,
+        "historicalSlot": 80,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 34.7,
+              "course-auth": 11.56,
+              "course-archive-guard": 2.13,
+              "course-db-setup": 6.32,
+              "course-query": 9.95,
+              "course-db": 22.82
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:44:22.319Z",
+        "requestedAt": "2026-12-05T05:44:22.179Z",
+        "commitMs": 140.65599600004498,
+        "bodyVisibleMs": 344.1383920000517,
+        "articleVisibleMs": 337.7650400000275,
+        "textLength": 148,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 34.7,
+          "course-auth": 11.56,
+          "course-archive-guard": 2.13,
+          "course-db-setup": 6.32,
+          "course-query": 9.95,
+          "course-db": 22.82
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 17.91
+          },
+          "ms": 60.010097999998834,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 83,
+      "plannedAt": "2026-12-05T03:19:03.333000+00:00",
+      "failedAt": "2026-12-05T03:19:03.478Z",
+      "lesson": "check-missing-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:19:03.470237237Z",
+          "offsetMs": -8,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:19:03.471135078Z",
+          "offsetMs": -7,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:19:03.471160400Z",
+          "offsetMs": -7,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:44:34.178Z",
+        "slot": 83,
+        "historicalSlot": 83,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 33.29,
+              "course-auth": 7.99,
+              "course-archive-guard": 1.91,
+              "course-db-setup": 8.08,
+              "course-query": 9.49,
+              "course-db": 25.25
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:44:33.912Z",
+        "requestedAt": "2026-12-05T05:44:33.829Z",
+        "commitMs": 82.63891799998237,
+        "bodyVisibleMs": 248.2800569999963,
+        "articleVisibleMs": 245.477332999988,
+        "textLength": 145,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 33.29,
+          "course-auth": 7.99,
+          "course-archive-guard": 1.91,
+          "course-db-setup": 8.08,
+          "course-query": 9.49,
+          "course-db": 25.25
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 9.19
+          },
+          "ms": 40.78636899997946,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 91,
+      "plannedAt": "2026-12-05T03:21:16.666000+00:00",
+      "failedAt": "2026-12-05T03:21:16.852Z",
+      "lesson": "check-missing-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:21:16.834611432Z",
+          "offsetMs": -17,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:21:16.835943937Z",
+          "offsetMs": -16,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:21:16.835969275Z",
+          "offsetMs": -16,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:45:05.340Z",
+        "slot": 91,
+        "historicalSlot": 91,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 32.95,
+              "course-auth": 7.1,
+              "course-archive-guard": 1.98,
+              "course-db-setup": 8.22,
+              "course-query": 9.9,
+              "course-db": 25.82
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:45:05.047Z",
+        "requestedAt": "2026-12-05T05:45:04.952Z",
+        "commitMs": 94.46224799996708,
+        "bodyVisibleMs": 272.10181199997896,
+        "articleVisibleMs": 263.234832999995,
+        "textLength": 145,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 32.95,
+          "course-auth": 7.1,
+          "course-archive-guard": 1.98,
+          "course-db-setup": 8.22,
+          "course-query": 9.9,
+          "course-db": 25.82
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 7.59
+          },
+          "ms": 54.62288499996066,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 94,
+      "plannedAt": "2026-12-05T03:22:06.666000+00:00",
+      "failedAt": "2026-12-05T03:22:06.873Z",
+      "lesson": "check-required-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:22:06.863208746Z",
+          "offsetMs": -10,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:22:06.864482613Z",
+          "offsetMs": -9,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:22:06.864512512Z",
+          "offsetMs": -8,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:45:17.091Z",
+        "slot": 94,
+        "historicalSlot": 94,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 37.6,
+              "course-auth": 10.76,
+              "course-archive-guard": 2.57,
+              "course-db-setup": 8.26,
+              "course-query": 10.2,
+              "course-db": 26.78
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:45:16.753Z",
+        "requestedAt": "2026-12-05T05:45:16.613Z",
+        "commitMs": 140.02857100003166,
+        "bodyVisibleMs": 350.77261799998814,
+        "articleVisibleMs": 345.76608100003796,
+        "textLength": 148,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 37.6,
+          "course-auth": 10.76,
+          "course-archive-guard": 2.57,
+          "course-db-setup": 8.26,
+          "course-query": 10.2,
+          "course-db": 26.78
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 9.12
+          },
+          "ms": 57.460309999994934,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 98,
+      "plannedAt": "2026-12-05T03:23:13.333000+00:00",
+      "failedAt": "2026-12-05T03:23:13.530Z",
+      "lesson": "check-required-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:23:13.497271868Z",
+          "offsetMs": -33,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:23:13.498965838Z",
+          "offsetMs": -31,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:23:13.499027178Z",
+          "offsetMs": -31,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:45:32.612Z",
+        "slot": 98,
+        "historicalSlot": 98,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 37.49,
+              "course-auth": 8.86,
+              "course-archive-guard": 3,
+              "course-db-setup": 8.33,
+              "course-query": 10.98,
+              "course-db": 28.54
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:45:32.275Z",
+        "requestedAt": "2026-12-05T05:45:32.171Z",
+        "commitMs": 103.40504799998598,
+        "bodyVisibleMs": 302.28175900003407,
+        "articleVisibleMs": 292.9163520000293,
+        "textLength": 148,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-required-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 37.49,
+          "course-auth": 8.86,
+          "course-archive-guard": 3,
+          "course-db-setup": 8.33,
+          "course-query": 10.98,
+          "course-db": 28.54
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 29.03
+          },
+          "ms": 70.47678700002143,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 101,
+      "plannedAt": "2026-12-05T03:24:03.333000+00:00",
+      "failedAt": "2026-12-05T03:24:03.543Z",
+      "lesson": "check-missing-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [
+        {
+          "at": "2026-12-05T03:24:03.531775645Z",
+          "offsetMs": -11,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:24:03.534848978Z",
+          "offsetMs": -8,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        },
+        {
+          "at": "2026-12-05T03:24:03.534887393Z",
+          "offsetMs": -8,
+          "codes": [
+            "DATABASE_UNAVAILABLE"
+          ]
+        }
+      ],
+      "originalClassification": "TIMESTAMP_CORRELATION_DATABASE_UNAVAILABLE",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:45:44.305Z",
+        "slot": 101,
+        "historicalSlot": 101,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 36.68,
+              "course-auth": 10.93,
+              "course-archive-guard": 2.14,
+              "course-db-setup": 8.33,
+              "course-query": 9.57,
+              "course-db": 25.7
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:45:43.934Z",
+        "requestedAt": "2026-12-05T05:45:43.837Z",
+        "commitMs": 97.05441199999768,
+        "bodyVisibleMs": 313.5448750000214,
+        "articleVisibleMs": 310.1109840000281,
+        "textLength": 145,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 36.68,
+          "course-auth": 10.93,
+          "course-archive-guard": 2.14,
+          "course-db-setup": 8.33,
+          "course-query": 9.57,
+          "course-db": 25.7
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 29.89
+          },
+          "ms": 79.88419499999145,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    },
+    {
+      "historicalSlot": 105,
+      "plannedAt": "2026-12-05T03:25:10+00:00",
+      "failedAt": "2026-12-05T03:25:10.291Z",
+      "lesson": "check-missing-fields",
+      "error": "ERR_ASSERTION",
+      "browserOriginalFields": [
+        "at",
+        "error",
+        "operation",
+        "slot"
+      ],
+      "httpStatusOriginal": "NOT_RECORDED",
+      "redirectOriginal": "NOT_RECORDED",
+      "sessionOriginal": "NOT_RECORDED",
+      "bodyVisibleOriginal": "NOT_RECORDED",
+      "sampleAppLogCandidates": [],
+      "originalClassification": "UNRESOLVED_ORIGINAL_HTTP_STATUS",
+      "directHistoricalHttpMatch": false,
+      "replay": {
+        "status": "SUCCESS",
+        "event": "cold",
+        "at": "2026-12-05T05:45:59.760Z",
+        "slot": 105,
+        "historicalSlot": 105,
+        "route": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+        "cache": "disabled",
+        "redirects": [],
+        "documentResponses": [
+          {
+            "status": 200,
+            "url": {
+              "origin": "https://learn-dev.zhiqiran.xyz",
+              "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+              "queryKeys": []
+            },
+            "location": null,
+            "serverTiming": {
+              "course-load": 33.27,
+              "course-auth": 7.39,
+              "course-archive-guard": 6.25,
+              "course-db-setup": 6.46,
+              "course-query": 8.46,
+              "course-db": 25.84
+            }
+          }
+        ],
+        "httpStatus": 200,
+        "navigationAt": "2026-12-05T05:45:59.491Z",
+        "requestedAt": "2026-12-05T05:45:59.388Z",
+        "commitMs": 102.36514399998123,
+        "bodyVisibleMs": 289.8292530000326,
+        "articleVisibleMs": 284.05261600000085,
+        "textLength": 145,
+        "finalUrl": {
+          "origin": "https://learn-dev.zhiqiran.xyz",
+          "path": "/courses/p01-markdown-trial/lessons/p01-markdown-trial.check-missing-fields",
+          "queryKeys": []
+        },
+        "serverTiming": {
+          "course-load": 33.27,
+          "course-auth": 7.39,
+          "course-archive-guard": 6.25,
+          "course-db-setup": 6.46,
+          "course-query": 8.46,
+          "course-db": 25.84
+        },
+        "failure": null,
+        "vary": "Cookie",
+        "cacheControl": "private, no-store",
+        "session": {
+          "status": 200,
+          "location": null,
+          "serverTiming": {
+            "learn-api": 6.79
+          },
+          "ms": 35.916811000031885,
+          "transport": "chromium-navigation",
+          "accountMatches": true,
+          "authenticated": true
+        }
+      },
+      "replayNearNavigationAppCodes": []
+    }
+  ]
+}
