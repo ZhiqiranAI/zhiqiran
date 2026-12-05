@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "id": "L2-G-P",
+  "stage": "P",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "result": "BLOCKED",
+  "signed": false,
+  "checkedAt": "2026-12-05T22:03:42+08:00",
+  "previousReview": {
+    "file": "execution/learn/L2-G-P/readiness-f1d356a-20261205/readiness.json",
+    "sha256": "666ecd45605885dedd1ec7a61a764a49468ca5f11fe7c0ffb9b3ca09dec0240c"
+  },
+  "build": {
+    "observed": "INACTIVE_WITH_ZERO_EXPORTS",
+    "startedAt": "2026-12-05T19:24:59+08:00",
+    "ecsBootedAt": "2026-12-05T13:22:27Z",
+    "originalProcessExitCode": null,
+    "stopReason": null,
+    "exported": 0,
+    "taggedImages": 0,
+    "expected": 6,
+    "missingUnits": [
+      "auth",
+      "converter",
+      "learn",
+      "tool-web",
+      "tool-worker",
+      "www"
+    ],
+    "archiveSha256": null,
+    "probe": {
+      "invokeId": "t-sh0756c0qp0kpvk",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:01:06Z",
+      "output": {
+        "file": "execution/learn/L2-G-P/readback-f1d356a-20261205/original-build.stdout",
+        "sha256": "6d93b4e0bdee0e0c52db0ac1802539002f91e1d8c6f68527d2ab76a4fa000118"
+      }
+    },
+    "oss": {
+      "exitCode": 0,
+      "objectCount": 0,
+      "output": {
+        "file": "execution/learn/L2-G-P/readback-f1d356a-20261205/oss-list.stdout",
+        "sha256": "8dd99f430092709fa2746660bb21cb387eec66cbc62350678d37d08252146b24"
+      }
+    }
+  },
+  "targetRuntime": {
+    "candidateUnitsRunning": 0,
+    "currentSourceSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "currentUnitsRunning": 8,
+    "currentPointer": {
+      "sha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+      "fileSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872"
+    },
+    "pendingPointerPresent": false,
+    "candidateConfigDigest": null,
+    "candidateEnvironmentDigest": null,
+    "probe": {
+      "invokeId": "t-sh0756c931e1q0w",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:03:42Z",
+      "output": {
+        "file": "execution/learn/L2-G-P/readback-f1d356a-20261205/running-binding.stdout",
+        "sha256": "f134d5ec73d08c8b9345fe26a727a20d55200afb137b3135cd37bc860f1019ab"
+      }
+    }
+  },
+  "functionalGate": {
+    "result": "PASS",
+    "testCount": 941,
+    "commands": 24,
+    "evidence": {
+      "file": "execution/learn/L2-G-F/signed-f1d356a-20261205/gate.json",
+      "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    }
+  },
+  "integrationGate": {
+    "result": "MISSING_SAME_SHA",
+    "mostRecentSignedSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "historicalEvidence": {
+      "file": "execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json",
+      "sha256": "a0a96a8c3866f923c72c1abffb94131f19dbf499454936bf747a1125cd2e5eca"
+    }
+  },
+  "manualSignoffs": [
+    {
+      "id": "L2-P01",
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "receiptSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "rerunRequired": false,
+      "evidence": {
+        "file": "execution/learn/L2-P01/manual-pass-5e90486-20261205/receipt.json",
+        "sha256": "9243fba4150d462f8e33b750c739a3ca9f188b168b225e8f9ea77776d2e93ddf"
+      }
+    },
+    {
+      "id": "L2-P02",
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "receiptSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "rerunRequired": false,
+      "evidence": {
+        "file": "execution/learn/L2-P02/manual-pass-f1d356a-20261205/receipt.json",
+        "sha256": "0813a6ae784299a77dd101e3972a5fafaa222e631295e98056ed4ee0c1ccdb4b"
+      }
+    }
+  ],
+  "foundationAcceptance": {
+    "result": "PASS",
+    "source": "USER_MANUAL",
+    "evidence": {
+      "file": "admission/aliyun-foundation-acceptance.md",
+      "sha256": "70711b3881eaaadce8fc835eb9bd6225a0f4bcb4d2ae68ad250ebbb2d64567a6"
+    }
+  },
+  "missing": [
+    "same_sha_integration_gate",
+    "six_immutable_images_and_archive_digest",
+    "same_sha_running_configuration_and_environment_digests"
+  ],
+  "actions": {
+    "p01Rerun": false,
+    "p02Rerun": false,
+    "buildRelaunch": false,
+    "deployment": false,
+    "modelDispatchCount": 0,
+    "release": false
+  }
+}

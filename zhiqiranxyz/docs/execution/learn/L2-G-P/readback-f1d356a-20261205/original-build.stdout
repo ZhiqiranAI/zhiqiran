@@ -1,0 +1,23 @@
+AT=2026-12-05T14:01:05Z
+ORIGINAL_JOB=zr-p02-f1d356a-fleet-20261205
+Result=success
+ExecMainStatus=0
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+SOURCE_BOUND=f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d TREE=97274889d56b7ad49084d2176a1665ce68e95179 PACK=0682fc9e13ec8de2e1d8a984e3a9b3d0fe50ff986bef642b079bf5c919fab130 UTC=2026-12-05T11:25:02Z
+BUILD_LOG_BYTES=7746
+FLEET_EXPORTS=0
+#12 532.7 Progress: resolved 535, reused 0, downloaded 380, added 21
+#12 543.0 Progress: resolved 535, reused 0, downloaded 381, added 21
+#12 544.4 Progress: resolved 535, reused 0, downloaded 381, added 22
+#12 550.4 Progress: resolved 535, reused 0, downloaded 381, added 23
+#12 551.4 Progress: resolved 535, reused 0, downloaded 383, added 24
+#12 552.2 Progress: resolved 535, reused 0, downloaded 394, added 24
+warning: templates not found in /usr/share/git-core/templates
+IMAGE_MISSING=learn
+IMAGE_MISSING=www
+IMAGE_MISSING=auth
+IMAGE_MISSING=converter
+IMAGE_MISSING=tool-web
+IMAGE_MISSING=tool-worker
