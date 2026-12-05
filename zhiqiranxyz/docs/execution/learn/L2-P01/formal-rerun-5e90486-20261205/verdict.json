@@ -1,0 +1,18 @@
+{
+  "exitCode": 1,
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "result": "FAIL_P",
+  "assertions": {
+    "L2-TARGET-LOAD": {
+      "status": "failed",
+      "message": "AssertionError [ERR_ASSERTION]: inactive session\n    at Object.load (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/scripts/online-stage-evidence.mjs:288:15)\n    at verifyGroup (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/scripts/online-stage-evidence.mjs:430:23)\n    at checkTargetGroup (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/tests/target-group.ts:17:24)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at /private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/tests/performance/load.test.ts:5:3\n    at file:///Users/anray/Documents/project/zhiqiran/node_modules/.pnpm/@vitest+runner@4.1.8/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+    },
+    "L2-TARGET-RESTORE": {
+      "status": "passed",
+      "message": null
+    }
+  },
+  "predecessorGenerated": false,
+  "passed": 1,
+  "total": 2
+}

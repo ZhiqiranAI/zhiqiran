@@ -1,0 +1,125 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "scheduled": {
+    "warmup": "2026-12-05T07:18:00.000Z",
+    "sampleStart": "2026-12-05T07:23:00.000Z",
+    "sampleEnd": "2026-12-05T07:53:00.000Z"
+  },
+  "actualMarkers": {
+    "warmup-start": "2026-12-05T07:18:00.094Z",
+    "sample-start": "2026-12-05T07:23:00.005Z",
+    "sample-end": "2026-12-05T07:53:00.005Z"
+  },
+  "samplerExit": {
+    "exitCode": 0,
+    "at": "2026-12-05T07:53:01Z"
+  },
+  "componentExits": {
+    "learnerExit": 0,
+    "browserExit": 0
+  },
+  "learningPlannedSlots": {
+    "read": {
+      "planned": 1200,
+      "success": 1199,
+      "failed": 1,
+      "notStarted": 0,
+      "unresolved": 0
+    },
+    "preGet": {
+      "planned": 600,
+      "success": 586,
+      "failed": 13,
+      "notStarted": 1,
+      "unresolved": 0
+    },
+    "post": {
+      "planned": 600,
+      "success": 586,
+      "failed": 0,
+      "notStarted": 14,
+      "unresolved": 0
+    },
+    "readback": {
+      "planned": 600,
+      "success": 586,
+      "failed": 0,
+      "notStarted": 14,
+      "unresolved": 0
+    }
+  },
+  "learningFailedAttempts": {
+    "sync-read": 22,
+    "save": 24,
+    "pre-get": 13,
+    "save-sync": 13,
+    "read": 99
+  },
+  "browserPlannedSlots": {
+    "cold": {
+      "SUCCESS": 100,
+      "FAILED": 8
+    },
+    "page": {
+      "SUCCESS": 208,
+      "FAILED": 12
+    }
+  },
+  "latency": {
+    "cold": {
+      "valid": 100,
+      "p95Ms": 431.06067200005054,
+      "maxMs": 821.2140740000177,
+      "minimum": 100,
+      "limitMs": 3000,
+      "passed": true
+    },
+    "page": {
+      "valid": 208,
+      "p95Ms": 107.7200919999741,
+      "maxMs": 206.27541300002486,
+      "minimum": 200,
+      "limitMs": 200,
+      "passed": true
+    },
+    "sync": {
+      "valid": 586,
+      "p95Ms": 929.7516090000281,
+      "maxMs": 2619.401878000004,
+      "minimum": 100,
+      "limitMs": 5000,
+      "passed": true
+    }
+  },
+  "tools": {
+    "planned": 15,
+    "accepted": 15,
+    "succeeded": 15,
+    "acceptanceMaxMs": 1103,
+    "executionMaxMs": 14551,
+    "normal": 18,
+    "nativeRetries": 0,
+    "operatorRetries": 0,
+    "applicationFeeMicros": 53030,
+    "providerReceipts": 18,
+    "unconfirmed": 0
+  },
+  "sessionCleanup": {
+    "learningClosed": 40,
+    "browserClosed": 2
+  },
+  "source": {
+    "learning": {
+      "file": "formal-load-raw/learning.ndjson",
+      "sha256": "a03a02b8b39a693717072b08b710576f10f1f376fd1ecfea8b44d741a0f77087"
+    },
+    "browser": {
+      "file": "formal-load-raw/browser.ndjson",
+      "sha256": "9e6c18bcfca9e4eb729c59c569221557d4cfe6ba1d5f2e19b2e9ab2870908c1f"
+    },
+    "ledger": {
+      "file": "raw/formal-load-ledger.json",
+      "sha256": "b6590434ce5cf5e2ab3b89f22e30746c72b9cce21fb5ff450f705c62242bf677"
+    }
+  }
+}
