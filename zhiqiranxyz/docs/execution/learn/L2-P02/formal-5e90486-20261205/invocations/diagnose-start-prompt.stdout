@@ -1,0 +1,13 @@
+start-prompt.api.stdout 1130
+start-prompt.enqueue.json 1130
+{"result": "QUEUED", "status": 202, "code": null, "runId": "1c62e7cf-dcf2-42db-b6bb-e5c5b70ffbb8", "logout": 200, "requests": [{"event": "/api/auth/login/password", "method": "POST", "status": 302, "requestId": "c9e5b01f-60f6-4e92-95e0-bedc261800c4", "at": "2026-12-05T10:07:02.474Z"}, {"event": "/api/auth/session", "method": "GET", "status": 200, "requestId": "ab9957fc-a522-4e35-bbe2-008a9b40162f", "at": "2026-12-05T10:07:02.557Z"}, {"event": "/api/prompt-workshop/runs", "method": "POST", "status": 202, "requestId": "d3798928-938a-4c89-9675-4dbcd9df88b9", "at": "2026-12-05T10:07:02.980Z"}, {"event": "/api/auth/logout", "method": "POST", "status": 200, "requestId": "fc10f592-c26f-4875-9344-d48f5efa018d", "at": "2026-12-05T10:07:03.021Z"}]}
+start-prompt.provider-intent.json 183
+start-prompt.provider-response.raw 13816
+start-prompt.provider-result.json 225
+start-prompt.stop.log 206
+start-prompt.worker.stderr 478
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ 'failed'
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  actual: 'failed',
+start-prompt.worker.stdout 102

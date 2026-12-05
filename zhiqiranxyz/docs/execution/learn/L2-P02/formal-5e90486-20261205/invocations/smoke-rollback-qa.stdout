@@ -1,0 +1,2 @@
+{"runId":"9918d7ee-e2ce-47d9-bf74-273f1fac2f25","slot":"rollback-qa","status":200,"requestId":"06ef9a5c-d687-913f-bb88-28577a7f8438","sha256":"fbedf6184a5499dca4fc4cb2fd388f440eddaf1d130c5d5161e8f5b3574727de","bytes":2330}
+{"runId":"9918d7ee-e2ce-47d9-bf74-273f1fac2f25","slot":"rollback-qa","actual":"succeeded","physical":1}

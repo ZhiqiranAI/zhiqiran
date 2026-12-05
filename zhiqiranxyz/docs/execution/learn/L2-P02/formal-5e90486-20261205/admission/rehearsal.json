@@ -1,0 +1,299 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "releaseScope": "L2-P02-development-markdown-pdf-two-tools-release-rehearsal",
+  "stage": "P",
+  "task": "L2-P02",
+  "mode": "real",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "group": "rehearsal",
+  "startedAt": "2026-12-05T09:47:15Z",
+  "endedAt": "2026-12-05T10:11:59.718Z",
+  "observations": {
+    "migrationId": "p02-5e90486-empty-053cf00da5ee",
+    "rollbackId": "t-sh0755rfstc2k1s",
+    "migratedAt": "2026-12-05T09:53:33.309754+00:00",
+    "rolledBackAt": "2026-12-05T10:10:55.148930+00:00",
+    "freeLessonState": "ready",
+    "privateLessonStatus": 404,
+    "checkoutEnabled": false,
+    "oldWorkerLeases": 0,
+    "statuses": {
+      "adp": 404,
+      "retiredPath": 404,
+      "revokedOriginal": 403
+    },
+    "completedToolRuns": {
+      "prompt": "1c62e7cf-dcf2-42db-b6bb-e5c5b70ffbb8",
+      "qa": "85db3aa0-fe35-4281-ad23-a6411d37a71e"
+    },
+    "runbookDigest": "ca06b43b69fa90ae54678a73eb0f04f107c3a863f409a584e8fbc9674c39dda2",
+    "steps": [
+      {
+        "id": "backup-drain",
+        "result": "PASS",
+        "operator": "Codex",
+        "at": "2026-12-05T09:47:15Z",
+        "source": {
+          "file": "sources/prestart.json",
+          "sha256": "034904415e4cb9567717abd2ca886bcd1a0ae7afe767a2602b629eebd82f4203"
+        },
+        "backupId": "p02-5e90486-7dea27f7af8990a7",
+        "oldWorkerLeases": 0
+      },
+      {
+        "id": "forward-sql",
+        "result": "PASS",
+        "operator": "Codex",
+        "at": "2026-12-05T09:53:33.309754+00:00",
+        "source": {
+          "file": "sources/prestart.json",
+          "sha256": "034904415e4cb9567717abd2ca886bcd1a0ae7afe767a2602b629eebd82f4203"
+        },
+        "sqlPlanDigest": "053cf00da5ee12ec2c600287ebfc836a2a452a26f3a725c05a99ff59d7ff862a",
+        "schemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e"
+      },
+      {
+        "id": "restricted-start",
+        "result": "PASS",
+        "operator": "Codex",
+        "at": "2026-12-05T09:53:33.309754+00:00",
+        "source": {
+          "file": "sources/restricted-runtime.json",
+          "sha256": "11bf3509fcd42b27d3d374d21601280aed3e844494f6a33c5f6c778512d997b0"
+        },
+        "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+        "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+        "runningDigests": {
+          "learn-web": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+          "learn-worker": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+          "learn-converter": "sha256:886d516431b15bcf0df0363be567a884458fd2b70baac42f024d00dc3287d460",
+          "www": "sha256:75fe6473734665e7616e12011b258e3276962c6e1f18138f07f074ec12aed263",
+          "tool-web": "sha256:2a3092c2952c3a085b41a3b033b416dfe1ab011d0bdb985dbdb7d497ad476ba5",
+          "tool-worker": "sha256:e5b980279fdf699f5fb1baa396929a52998bd64239297fa14087923c44fe4925"
+        }
+      },
+      {
+        "id": "smoke",
+        "result": "FAIL",
+        "operator": "Codex",
+        "at": "2026-12-05T10:10:03.892Z",
+        "source": {
+          "file": "sources/evidence-start.tgz",
+          "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+        },
+        "checks": {
+          "https-sso-logout": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            }
+          },
+          "course-roles": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            }
+          },
+          "private-original": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            }
+          },
+          "personal-export": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            }
+          },
+          "workers-converter": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/restricted-runtime.json",
+              "sha256": "11bf3509fcd42b27d3d374d21601280aed3e844494f6a33c5f6c778512d997b0"
+            }
+          },
+          "retired-paths": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            }
+          },
+          "adp-closed": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            }
+          },
+          "payments-closed": {
+            "result": "PASS",
+            "source": {
+              "file": "sources/evidence-start.tgz",
+              "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+            },
+            "alipay": "closed",
+            "wechat": "closed",
+            "simulatedApi": "disabled"
+          },
+          "prompt-workshop": {
+            "result": "FAIL",
+            "runId": "1c62e7cf-dcf2-42db-b6bb-e5c5b70ffbb8",
+            "source": {
+              "file": "sources/start-prompt.provider-response.raw",
+              "sha256": "57a070a6a7749aa9779ee8c80340371de80fce961f00d045a888c655d57f8713"
+            },
+            "outcome": "variables_missing"
+          },
+          "document-qa": {
+            "result": "PASS",
+            "runId": "85db3aa0-fe35-4281-ad23-a6411d37a71e",
+            "source": {
+              "file": "sources/start-qa.provider-response.raw",
+              "sha256": "c4ff77b74247e2f273e226e6263852c1b4655fdd80f0b8f219495cf784761054"
+            },
+            "outcome": "valid"
+          }
+        }
+      },
+      {
+        "id": "open-workshop",
+        "result": "NOT_RUN",
+        "operator": "Codex",
+        "at": "2026-12-05T10:10:03.892Z",
+        "source": {
+          "file": "dispatch-ledger.json",
+          "sha256": "f36882de7f6b7cdfea4032a336331b5d35361f3f0bcf2b86d860c0d26294041a"
+        },
+        "reason": "prompt smoke failed; opening held"
+      },
+      {
+        "id": "open-document-qa",
+        "result": "NOT_RUN",
+        "operator": "Codex",
+        "at": "2026-12-05T10:10:03.892Z",
+        "source": {
+          "file": "dispatch-ledger.json",
+          "sha256": "f36882de7f6b7cdfea4032a336331b5d35361f3f0bcf2b86d860c0d26294041a"
+        },
+        "reason": "opening held"
+      },
+      {
+        "id": "content-and-handoff",
+        "result": "NOT_RUN",
+        "operator": "Codex",
+        "at": "2026-12-05T10:10:03.892Z",
+        "source": {
+          "file": "dispatch-ledger.json",
+          "sha256": "f36882de7f6b7cdfea4032a336331b5d35361f3f0bcf2b86d860c0d26294041a"
+        },
+        "reason": "promotion handoff withheld"
+      }
+    ],
+    "smokeAfterRollback": {
+      "https-sso-logout": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        }
+      },
+      "course-roles": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        }
+      },
+      "private-original": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        }
+      },
+      "personal-export": {
+        "result": "NOT_RUN",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        }
+      },
+      "workers-converter": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/rollback-original.txt",
+          "sha256": "fd806434b59396b90cf9c49530770a76e596db47237b8dbbc74bd2100b8f8af1"
+        }
+      },
+      "retired-paths": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        }
+      },
+      "adp-closed": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        }
+      },
+      "payments-closed": {
+        "result": "PASS",
+        "source": {
+          "file": "sources/evidence-rollback.tgz",
+          "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+        },
+        "alipay": "closed",
+        "wechat": "closed",
+        "simulatedApi": "disabled"
+      },
+      "prompt-workshop": {
+        "result": "FAIL",
+        "runId": "5ed68930-d6dc-464f-8dac-7dd9deb00b48",
+        "source": {
+          "file": "sources/rollback-prompt.provider-response.raw",
+          "sha256": "d10875f6ccaf19d6d12fc803e971369637b4b640cd0e7b0e2a89f978295634f2"
+        },
+        "outcome": "variables_missing"
+      },
+      "document-qa": {
+        "result": "PASS",
+        "runId": "9918d7ee-e2ce-47d9-bf74-273f1fac2f25",
+        "source": {
+          "file": "sources/rollback-qa.provider-response.raw",
+          "sha256": "fbedf6184a5499dca4fc4cb2fd388f440eddaf1d130c5d5161e8f5b3574727de"
+        },
+        "outcome": "valid"
+      }
+    },
+    "originalSources": {
+      "runtime": {
+        "file": "sources/restricted-runtime.json",
+        "sha256": "11bf3509fcd42b27d3d374d21601280aed3e844494f6a33c5f6c778512d997b0"
+      },
+      "rollback": {
+        "file": "sources/rollback-original.txt",
+        "sha256": "fd806434b59396b90cf9c49530770a76e596db47237b8dbbc74bd2100b8f8af1"
+      },
+      "dispatchLedger": {
+        "file": "dispatch-ledger.json",
+        "sha256": "f36882de7f6b7cdfea4032a336331b5d35361f3f0bcf2b86d860c0d26294041a"
+      }
+    }
+  },
+  "source": {
+    "file": "sources/evidence-rollback.tgz",
+    "sha256": "a1a59fe57cc0c977fa9ff8aafc05c023c2a0f7cea9c00de6de261922c51cce9f"
+  }
+}

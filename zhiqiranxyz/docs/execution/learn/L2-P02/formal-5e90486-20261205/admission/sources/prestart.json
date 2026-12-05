@@ -1,0 +1,25 @@
+{
+  "result": "BACKUP_AND_SQL_BASELINE_VERIFIED",
+  "backup": {
+    "result": "P02_BACKUP_SEALED",
+    "backupId": "p02-5e90486-7dea27f7af8990a7",
+    "sha256": "7dea27f7af8990a7bc13fed4cc57e9412d47889e0d26b082bba34fd08c42ee69",
+    "bytes": 5051260,
+    "at": "2026-12-05T09:47:15Z"
+  },
+  "privateOriginal": {
+    "result": "PRIVATE_SYNTHETIC_ORIGINAL_BACKUP_VERIFIED",
+    "object": "oss://zhiqiranxyz/learn/ecs-development/p02/5e90486-20261205/backup/prompt-basics.original.pdf",
+    "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+    "acl": "private",
+    "bytes": 16301,
+    "at": "2026-12-05T09:47:46Z"
+  },
+  "oldWorkerLeases": 0,
+  "historicalProviderSeats": 2,
+  "historicalProviderFinalReceiptSha256": "1cd0b00a572686af80aba8540fdb05b6929687008bfd77508e8b0cd3f7451e3c",
+  "schemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+  "sqlPlanDigest": "053cf00da5ee12ec2c600287ebfc836a2a452a26f3a725c05a99ff59d7ff862a",
+  "sqlWrites": 0,
+  "plannedSqlFiles": []
+}

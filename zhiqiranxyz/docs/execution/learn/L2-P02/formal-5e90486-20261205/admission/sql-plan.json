@@ -1,0 +1,12 @@
+{
+  "result": "EMPTY_IF_BASELINE_UNCHANGED",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "sourceSqlDigest": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+  "schemaDigest": "695173af6a018b6d6774b8bbbeb5d112c51b35c8b67e8c1af1b6236e54c3f64e",
+  "sqlFilesToExecute": [],
+  "onDrift": "stop before SQL writes and record differences",
+  "recordedBaseline": {
+    "file": ".artifacts/i01-5e90486-20261204/preflight-r3/target-baseline.json",
+    "sha256": "db695e5fceb7219316e732a38143fad7386787acb5b3dd325474970499e8398a"
+  }
+}

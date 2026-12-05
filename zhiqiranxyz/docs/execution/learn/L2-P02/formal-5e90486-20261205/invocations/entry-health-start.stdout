@@ -1,0 +1,5 @@
+P02_HTTPS www-dev.zhiqiran.xyz / 200
+P02_HTTPS learn-dev.zhiqiran.xyz /api/health 200
+P02_HTTPS tool-dev.zhiqiran.xyz /api/health 200
+P02_HTTPS auth-dev.zhiqiran.xyz /api/health 200
+P02_CONVERTER=active

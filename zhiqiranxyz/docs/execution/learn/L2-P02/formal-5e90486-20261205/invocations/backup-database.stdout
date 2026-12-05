@@ -1,0 +1,2 @@
+{"result":"POSTGRES_PRIVATE_SNAPSHOT","point":{"database":"zhiqiranxyztest","tls":true,"readOnly":"on","at":"2026-12-05T17:47:15.097878+08:00"},"entries":1805}
+{"result":"P02_BACKUP_SEALED","backupId":"p02-5e90486-7dea27f7af8990a7","sha256":"7dea27f7af8990a7bc13fed4cc57e9412d47889e0d26b082bba34fd08c42ee69","bytes":5051260,"at":"2026-12-05T09:47:15Z"}

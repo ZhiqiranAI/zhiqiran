@@ -1,0 +1,314 @@
+{
+  "backup-database": {
+    "invocationId": "t-sh0755pdg1uof0g",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/backup-database.stdout",
+      "sha256": "6e4eea3938e7fa844d312a71a4ec0549d343e734a8f87039047256db212296c4"
+    }
+  },
+  "read-catalog": {
+    "invocationId": "t-sh0755pj0ainabk",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/read-catalog.stdout",
+      "sha256": "1346df212f9b48d0c8641ffcdf2b8d67db8235b3978468451ed0f876ad140300"
+    }
+  },
+  "restricted-start": {
+    "invocationId": "t-sh0755pwarigqv4",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/restricted-start.stdout",
+      "sha256": "922f29132909a62c2c526180cb079e8639df914687e4e67e0062e5e1ae1284e0"
+    }
+  },
+  "effective-read": {
+    "invocationId": "t-sh0755qadaopmgw",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/effective-read.stdout",
+      "sha256": "11bf3509fcd42b27d3d374d21601280aed3e844494f6a33c5f6c778512d997b0"
+    }
+  },
+  "entry-health-start": {
+    "invocationId": "t-sh0755qh9loujgg",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/entry-health-start.stdout",
+      "sha256": "0439d8614ff3afbffde4d7ae30d60af38242c76d433959a5b8c5076b8395f3bf"
+    }
+  },
+  "draft-course-r3": {
+    "invocationId": "t-sh0755qfbpkmww0",
+    "exitCode": 1,
+    "status": "Failed",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/draft-course-r3.stdout",
+      "sha256": "86bddaf63dcd7db63ed09c499f3bf2f76822a644be1f54ff35732821447a43e9"
+    }
+  },
+  "draft-course-r4": {
+    "invocationId": "t-sh0755qlmpvflz4",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/draft-course-r4.stdout",
+      "sha256": "c58bbdda82566731ef579b5f1dce9f8153c076790cdf648a0a70c46c8fdab9ea"
+    }
+  },
+  "draft-diagnose": {
+    "invocationId": "t-sh0755qj69mdb7k",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/draft-diagnose.stdout",
+      "sha256": "555afa5851675e0fdacf6d22ae206ecc980c7d86aed19681436166730b95f4f5"
+    }
+  },
+  "publish-course": {
+    "invocationId": "t-sh0755qmsdpgidc",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/publish-course.stdout",
+      "sha256": "6c427b87165dd1a7ef9673777a618fec9c13a3157435ff08ead2bf6824cfc25f"
+    }
+  },
+  "course-locked": {
+    "invocationId": "t-sh0755qng8o1q0w",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/course-locked.stdout",
+      "sha256": "4d9f01cb55477c60c227232ddfeda8005e2b3d5e2a307ac0521c6edc62d1d076"
+    }
+  },
+  "course-business": {
+    "invocationId": "t-sh0755qo0lq9czk",
+    "exitCode": 1,
+    "status": "Failed",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/course-business.stdout",
+      "sha256": "d23ccdc30a4b5094fc455412fa9164d3b6e9da5b07ddd35d01678b0d952bce38"
+    }
+  },
+  "course-evidence-tail": {
+    "invocationId": "t-sh0755quj4k23uo",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/course-evidence-tail.stdout",
+      "sha256": "1653a49190907ea1659b1f0d747495b36ecf054386b7486fe4dc8d8ce2b18418"
+    }
+  },
+  "transfer-supplement": {
+    "invocationId": "t-sh0755r7frn3q4g",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/transfer-supplement.stdout",
+      "sha256": "e2ed305c74ea104a3815b84bdeed7547e25b9af078f02d7ad3f5fbb79e664dab"
+    }
+  },
+  "pdf-approve-original": {
+    "invocationId": "t-sh0755quuqckruo",
+    "exitCode": 1,
+    "status": "Failed",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/pdf-approve-original.stdout",
+      "sha256": "c2a68a9eeaf58115745e8325aebcd04cdd3685dabbef6c03da1925f61a31cc45"
+    }
+  },
+  "pdf-approve-original-r2": {
+    "invocationId": "t-sh0755r39tpj4sg",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/pdf-approve-original-r2.stdout",
+      "sha256": "a3524ed0e800107ad082037786ddb1aed675c7450dbc6f6f0c90da6d6c39a649"
+    }
+  },
+  "pdf-replace-reapprove-revoke": {
+    "invocationId": "t-sh0755rapqazgg0",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/pdf-replace-reapprove-revoke.stdout",
+      "sha256": "7a061751aa39c9ddacbc55116e9c0ae172a383c281091b899c185208bbf217d2"
+    }
+  },
+  "pdf-final": {
+    "invocationId": "t-sh0755rch733z7k",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/pdf-final.stdout",
+      "sha256": "e9e1a220d5d18d12afed64da0cd6c2e50b51474970f3e4c1df4182dabc1f1f45"
+    }
+  },
+  "fences-start": {
+    "invocationId": "t-sh0755retevdeyo",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/fences-start.stdout",
+      "sha256": "afcf4c08df797261090a44203390df599853b6542407f442fa0aeb8370920a26"
+    }
+  },
+  "smoke-start-prompt": {
+    "invocationId": "t-sh0755r55aws8hs",
+    "exitCode": 1,
+    "status": "Failed",
+    "outputDropped": 0
+  },
+  "diagnose-start-prompt": {
+    "invocationId": "t-sh0755r7g1wor9c",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/diagnose-start-prompt.stdout",
+      "sha256": "920063bc77052c23393f28174bc20af963dc734c4c8ba96b91079b9f81a559a4"
+    }
+  },
+  "smoke-start-qa": {
+    "invocationId": "t-sh0755r8yz9bcow",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/smoke-start-qa.stdout",
+      "sha256": "8e1cfc420f6110bf479270bfbeeb4e49366d44a35e128b3e27b86ce601a91264"
+    }
+  },
+  "model-start-resume": {
+    "invocationId": "t-sh0755rf8uz9rsw",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/model-start-resume.stdout",
+      "sha256": "7a8f501aa2832d9229d525ffc5d88f1634caf2f768cfe77fc3513e0184e5c3fa"
+    }
+  },
+  "rollback": {
+    "invocationId": "t-sh0755rfstc2k1s",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/rollback.stdout",
+      "sha256": "fd806434b59396b90cf9c49530770a76e596db47237b8dbbc74bd2100b8f8af1"
+    }
+  },
+  "entry-health-rollback": {
+    "invocationId": "t-sh0755rhxs8fjeo",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/entry-health-rollback.stdout",
+      "sha256": "0439d8614ff3afbffde4d7ae30d60af38242c76d433959a5b8c5076b8395f3bf"
+    }
+  },
+  "fences-rollback": {
+    "invocationId": "t-sh0755ri6bvf2m8",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/fences-rollback.stdout",
+      "sha256": "cdfd67a0154278827742eaf9b26996a4579162cb5e1a2b8bdb4118279cdcc3ac"
+    }
+  },
+  "smoke-rollback-prompt": {
+    "invocationId": "t-sh0755rk5i1ri80",
+    "exitCode": 1,
+    "status": "Failed",
+    "outputDropped": 0
+  },
+  "verify-rollback-prompt-terminal": {
+    "invocationId": "t-sh0755rksgh6osg",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/verify-rollback-prompt-terminal.stdout",
+      "sha256": "c3aebe6f2909a42d16307044b1477644f10219913d551edb79bb281be36e6e3c"
+    }
+  },
+  "smoke-rollback-qa": {
+    "invocationId": "t-sh0755rl0l2akg0",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/smoke-rollback-qa.stdout",
+      "sha256": "b1521c359222b6b707ddc25a892aad390ccbbb710b1b10f03bff56dd56be4b22"
+    }
+  },
+  "model-rollback-resume": {
+    "invocationId": "t-sh0755rll54p1xc",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/model-rollback-resume.stdout",
+      "sha256": "40389b84c8eca2ae2d715e2e961d7bae17c5fd33de1f76c50105a2ee9180792b"
+    }
+  },
+  "pack-start-evidence": {
+    "invocationId": "t-sh0755rgzdp9w5c",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/pack-start-evidence.stdout",
+      "sha256": "d351e3c1bbf836da4546f7b409b6480b30b701b48498ffcc7b503ebab03c8d62"
+    }
+  },
+  "pack-rollback-evidence": {
+    "invocationId": "t-sh0755rlsa4rdog",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/pack-rollback-evidence.stdout",
+      "sha256": "fd48547ffc7c2e2b0a8e697879a1440d1ac6f0cebeeb59e3bc538d900240b8b2"
+    }
+  },
+  "final-live-cleanup": {
+    "invocationId": "t-sh0755s9ui5nda8",
+    "exitCode": 0,
+    "status": "Success",
+    "outputDropped": 0,
+    "original": {
+      "file": "invocations/final-live-cleanup.stdout",
+      "sha256": "3a6908c620790171770b2548c275eb03f34729bad474d4d5f96a67b6569174f3"
+    }
+  }
+}

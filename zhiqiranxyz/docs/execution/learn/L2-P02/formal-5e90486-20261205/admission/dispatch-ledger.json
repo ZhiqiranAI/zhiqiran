@@ -1,0 +1,117 @@
+{
+  "model": "qwen4-max",
+  "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+  "approved": {
+    "provider": "Bailian",
+    "providerRegion": "cn-beijing",
+    "model": "qwen4-max",
+    "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+    "normalDispatches": 4,
+    "nativeRetries": 0,
+    "operatorRetries": 0,
+    "costLimitMicroCny": 5000000,
+    "currency": "CNY"
+  },
+  "normalDispatches": 4,
+  "nativeRetries": 0,
+  "operatorRetries": 0,
+  "feeMicroCny": 17560,
+  "providerReceipts": 4,
+  "unconfirmed": 0,
+  "slots": [
+    {
+      "slot": "start-prompt",
+      "runId": "1c62e7cf-dcf2-42db-b6bb-e5c5b70ffbb8",
+      "requestId": "d3798928-938a-4c89-9675-4dbcd9df88b9",
+      "providerRequestId": "df1a12a4-b411-9aaf-bb81-ad0565c34628",
+      "providerOperationId": "chatcmpl-df1a12a4-b411-9aaf-bb81-ad0565c34628",
+      "attemptId": "51ba60ee-8205-4a70-ac62-70e745cd4eb9",
+      "dispatchId": "5e4b0d0f-09c4-40cc-8258-cc9b767e21f8",
+      "state": "failed",
+      "outcome": "variables_missing",
+      "inputTokens": 150,
+      "outputTokens": 169,
+      "feeMicroCny": 6570,
+      "providerHttpStatus": 200,
+      "originalSha256": "57a070a6a7749aa9779ee8c80340371de80fce961f00d045a888c655d57f8713",
+      "placeholders": [
+        "{{name}}",
+        "{{variable}}"
+      ],
+      "source": {
+        "file": "sources/start-prompt.provider-response.raw",
+        "sha256": "57a070a6a7749aa9779ee8c80340371de80fce961f00d045a888c655d57f8713"
+      }
+    },
+    {
+      "slot": "start-qa",
+      "runId": "85db3aa0-fe35-4281-ad23-a6411d37a71e",
+      "requestId": "9c987ff6-9376-48ee-ad2f-70fe6fe06d91",
+      "providerRequestId": "01f60ebb-4e3a-91eb-a342-17590bab2028",
+      "providerOperationId": "chatcmpl-01f60ebb-4e3a-91eb-a342-17590bab2028",
+      "attemptId": "f22904da-9e9d-4cff-a163-072c67ed3f26",
+      "dispatchId": "28b4e181-fb3e-433f-b9fd-0949ee5aced2",
+      "state": "succeeded",
+      "outcome": "valid",
+      "inputTokens": 172,
+      "outputTokens": 32,
+      "feeMicroCny": 2680,
+      "providerHttpStatus": 200,
+      "originalSha256": "c4ff77b74247e2f273e226e6263852c1b4655fdd80f0b8f219495cf784761054",
+      "placeholders": [],
+      "source": {
+        "file": "sources/start-qa.provider-response.raw",
+        "sha256": "c4ff77b74247e2f273e226e6263852c1b4655fdd80f0b8f219495cf784761054"
+      }
+    },
+    {
+      "slot": "rollback-prompt",
+      "runId": "5ed68930-d6dc-464f-8dac-7dd9deb00b48",
+      "requestId": "7114d3e9-7f0e-4ec3-9235-11d7ce473b3f",
+      "providerRequestId": "8abc6dcc-c291-90ce-8451-bbe5c71d234b",
+      "providerOperationId": "chatcmpl-8abc6dcc-c291-90ce-8451-bbe5c71d234b",
+      "attemptId": "1723242f-8897-4dd5-8644-a768442e02a3",
+      "dispatchId": "eb9710ef-5445-4fe0-8100-2a3e2e38516e",
+      "state": "failed",
+      "outcome": "variables_missing",
+      "inputTokens": 151,
+      "outputTokens": 137,
+      "feeMicroCny": 5620,
+      "providerHttpStatus": 200,
+      "originalSha256": "d10875f6ccaf19d6d12fc803e971369637b4b640cd0e7b0e2a89f978295634f2",
+      "placeholders": [
+        "{{name}}",
+        "{{variable}}"
+      ],
+      "source": {
+        "file": "sources/rollback-prompt.provider-response.raw",
+        "sha256": "d10875f6ccaf19d6d12fc803e971369637b4b640cd0e7b0e2a89f978295634f2"
+      }
+    },
+    {
+      "slot": "rollback-qa",
+      "runId": "9918d7ee-e2ce-47d9-bf74-273f1fac2f25",
+      "requestId": "abd79402-16c0-45bd-bdfa-c4c3021e57fc",
+      "providerRequestId": "06ef9a5c-d687-913f-bb88-28577a7f8438",
+      "providerOperationId": "chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438",
+      "attemptId": "bd25589c-325a-4e8c-afef-b16e967d3856",
+      "dispatchId": "82c3d907-e165-48d6-ac2f-f4d1509ea9e8",
+      "state": "succeeded",
+      "outcome": "valid",
+      "inputTokens": 173,
+      "outputTokens": 32,
+      "feeMicroCny": 2690,
+      "providerHttpStatus": 200,
+      "originalSha256": "fbedf6184a5499dca4fc4cb2fd388f440eddaf1d130c5d5161e8f5b3574727de",
+      "placeholders": [],
+      "source": {
+        "file": "sources/rollback-qa.provider-response.raw",
+        "sha256": "fbedf6184a5499dca4fc4cb2fd388f440eddaf1d130c5d5161e8f5b3574727de"
+      }
+    }
+  ],
+  "applicationLedger": {
+    "file": "sources/model-ledger-final.json",
+    "sha256": "972a3db00840b17322848a1196daf74a713dbe18618e6106008dca64a035c7c5"
+  }
+}

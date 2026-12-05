@@ -1,0 +1,1 @@
+{"result": "FAIL", "phase": "business", "error": {"code": "UNEXPECTED_HTTP_STATUS", "checkpoint": "transfer-submission"}, "cleanup": {"closed": 4, "created": 4}, "startedAt": "2026-12-05T10:01:41.532Z", "endedAt": "2026-12-05T10:02:35.159Z"}

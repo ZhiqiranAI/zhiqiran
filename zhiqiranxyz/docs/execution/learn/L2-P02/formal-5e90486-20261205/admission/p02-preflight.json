@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "stage": "P",
+  "task": "L2-P02",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "releaseScope": "L2-P02-development-markdown-pdf-two-tools-release-rehearsal",
+  "receipts": {
+    "L2-G-I": {
+      "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+      "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+      "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+      "result": "PASS",
+      "evidence": "prerequisites/L2-G-I.json",
+      "evidenceDigest": "a0a96a8c3866f923c72c1abffb94131f19dbf499454936bf747a1125cd2e5eca"
+    },
+    "L2-P01": {
+      "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+      "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+      "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+      "result": "DONE",
+      "evidence": "prerequisites/L2-P01-predecessor.json",
+      "evidenceDigest": "646af4bdcc851fdcf982968be6f0abcd7f51c28771ea0e37e27edd0019a818b7"
+    }
+  },
+  "stageAuthorization": {
+    "file": "stage-authorization.json",
+    "sha256": "daa14a7c6c9dca3ee7699dbf1ad15d014cd15027e1960340cb747e78d03efbc8"
+  }
+}

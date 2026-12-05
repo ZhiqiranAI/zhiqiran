@@ -1,0 +1,28 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "operation": "final",
+  "target": "zhiqiranxyztest",
+  "trial": {
+    "candidate_id": "d0cccff8-f8b1-4be6-9510-43cfa3da78be",
+    "site_state": "trial",
+    "release_scope": "L2-private-online-trial",
+    "public_lessons": [
+      "prompt-basics.what-is-a-prompt"
+    ],
+    "lessons": [
+      "prompt-basics.what-is-a-prompt",
+      "prompt-basics.model-demo",
+      "prompt-basics.rewrite-a-prompt"
+    ],
+    "cutoff": "2026-12-05 18:30:14.528+08",
+    "current_trial": true,
+    "guest_plan": true,
+    "second_plan": false,
+    "reader_authored_condition": true,
+    "first_batch_enforced": true
+  },
+  "databaseTLS": true,
+  "objectSha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+  "activeApprovals": 0,
+  "result": "PASS"
+}

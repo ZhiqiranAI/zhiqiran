@@ -1,0 +1,15 @@
+{
+  "id": "L2-P01",
+  "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "result": "DONE",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "receiptDigest": "9243fba4150d462f8e33b750c739a3ca9f188b168b225e8f9ea77776d2e93ddf",
+  "acceptanceResult": "PASS",
+  "acceptanceMode": "USER_MANUAL",
+  "reviewAuthority": "workspace-user",
+  "reviewedAt": "2026-12-05T17:11:07+08:00",
+  "receiptFile": "receipt.json",
+  "runnerGenerated": false
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "verificationId": "4d52c930-d758-4766-a007-a84bab06cfe9",
+  "task": "L2-P02",
+  "stage": "P",
+  "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "dirty": false,
+  "result": "FAIL",
+  "assertions": [
+    "L2-TARGET-COURSE",
+    "L2-TARGET-REHEARSAL"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "P",
+        "L2-P02",
+        "/private/tmp/zhiqiran-p02-formal.w1w4HVwi/admission/p02-formal.json",
+        "/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-P02/2026-12-05T10-17-31.624Z-181fae7e-bef1-4993-9686-c83a0104866b/vitest.json"
+      ],
+      "exit": 1,
+      "signal": null
+    }
+  ],
+  "testCount": 0,
+  "suiteDigest": "54546dbef71a6b7860fefdd41ae1d602bb89b8a9920242d095debd01987ac619",
+  "releaseScope": "L2-P02-development-markdown-pdf-two-tools-release-rehearsal",
+  "sourceDigest": "76636ffeb53c412e5d4d2444ba63e6ce581797e39203e6a87da68036beb41654",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "7e752e3fb6197b63feed3737989a5eb78b4d0eb3dc1725fd894005d70aa357de",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "failure": "COMMAND_FAILED:test"
+}

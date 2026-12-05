@@ -1,0 +1,17 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "result": "FAIL_P",
+  "exitCode": 1,
+  "passed": 1,
+  "total": 2,
+  "assertions": {
+    "L2-TARGET-COURSE": {
+      "status": "passed",
+      "message": null
+    },
+    "L2-TARGET-REHEARSAL": {
+      "status": "failed",
+      "message": "AssertionError [ERR_ASSERTION]: smoke\n\n'FAIL' !== 'PASS'\n\n    at verifyReleaseSteps (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/scripts/release-evidence.mjs:50:12)\n    at Object.rehearsal (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/scripts/online-stage-evidence.mjs:400:21)\n    at verifyGroup (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/scripts/online-stage-evidence.mjs:430:23)\n    at checkTargetGroup (/private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/tests/target-group.ts:17:24)\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at /private/tmp/zhiqiran-p01-5e90486.3tzY6k58/candidate/zhiqiranxyz/apps/learn/tests/performance/rehearsal.test.ts:5:3\n    at file:///Users/anray/Documents/project/zhiqiran/node_modules/.pnpm/@vitest+runner@4.1.8/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+    }
+  }
+}

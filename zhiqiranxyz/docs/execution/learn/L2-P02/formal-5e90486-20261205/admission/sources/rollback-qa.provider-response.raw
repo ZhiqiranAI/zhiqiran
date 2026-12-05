@@ -1,0 +1,20 @@
+data: {"model":"qwen4-max","id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","created":1796465522,"object":"chat.completion.chunk","usage":null,"choices":[{"logprobs":null,"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":"{\""},"logprobs":null,"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":"status\":\"answered\",\"citations"},"logprobs":null,"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":"\":[{\"source\":1,\"quote"},"logprobs":null,"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":"\":\"复核记录的提交日期是"},"logprobs":null,"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":" 12 月 "},"logprobs":null,"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":"3 日。\"}]}"},"logprobs":null,"finish_reason":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[{"index":0,"delta":{"content":""},"finish_reason":"stop","logprobs":null}],"usage":null}
+
+data: {"id":"chatcmpl-06ef9a5c-d687-913f-bb88-28577a7f8438","object":"chat.completion.chunk","created":1796465522,"model":"qwen4-max","choices":[],"usage":{"prompt_tokens":173,"total_tokens":205,"completion_tokens":32,"prompt_tokens_details":{"cached_tokens":0,"text_tokens":173},"completion_tokens_details":{}}}
+
+data: [DONE]
+

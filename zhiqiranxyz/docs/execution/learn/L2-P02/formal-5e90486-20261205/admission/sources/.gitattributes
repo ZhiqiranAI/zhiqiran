@@ -1,0 +1,2 @@
+# Preserve the byte framing of the provider SSE originals.
+*.provider-response.raw -text -diff

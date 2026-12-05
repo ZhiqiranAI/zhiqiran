@@ -1,0 +1,249 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "releaseScope": "L2-P02-development-markdown-pdf-two-tools-release-rehearsal",
+  "stage": "P",
+  "task": "L2-P02",
+  "mode": "real",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "group": "course",
+  "startedAt": "2026-12-05T10:01:31.092Z",
+  "endedAt": "2026-12-05T10:09:22.347Z",
+  "observations": {
+    "subject": "prompt-basics",
+    "guest": {
+      "lessonId": "prompt-basics.what-is-a-prompt",
+      "account": null,
+      "status": 200,
+      "data": {
+        "state": "ready",
+        "course": {
+          "title": "提示词基础",
+          "introduction": "**合成样课，仅供本地功能测试。**\n\n学会把模糊的请求改写成可检查的任务，再用同一组输入比较前后的结果。",
+          "synthetic": true
+        },
+        "authenticated": false,
+        "entitled": false,
+        "directory": [
+          {
+            "id": "prompt-basics.what-is-a-prompt",
+            "free": true,
+            "title": "什么是提示词",
+            "format": "text"
+          },
+          {
+            "id": "prompt-basics.model-demo",
+            "free": false,
+            "title": "用同一组输入比较输出",
+            "format": "video"
+          }
+        ],
+        "lesson": {
+          "id": "prompt-basics.what-is-a-prompt",
+          "code": "prompt-basics.what-is-a-prompt",
+          "title": "什么是提示词",
+          "format": "text",
+          "blocks": [
+            {
+              "id": "prompt-basics.what-is-a-prompt.body",
+              "kind": "text",
+              "title": "什么是提示词",
+              "markdown": "## 先说明模型要做什么\n\n“帮我整理一下”没有说明要整理的材料，也没有说明交付形式。先明确目标，再指出哪些内容属于输入，以及结果要怎样交付。\n\n试着改写为“只根据下面的会议记录列出待办。每条写负责人和截止时间。原文没写的填‘待确认’。”"
+            }
+          ]
+        }
+      },
+      "requestId": "02b70521ee71c8fc"
+    },
+    "privateGuest": {
+      "lessonId": "prompt-basics.rewrite-a-prompt",
+      "account": null,
+      "status": 404,
+      "data": {
+        "state": "not_found"
+      },
+      "requestId": "a8d27cf9f90528ba"
+    },
+    "unpaid": {
+      "lessonId": "prompt-basics.rewrite-a-prompt",
+      "account": "815f798d-81f8-42b4-953e-898fae7cd2d3",
+      "status": 404,
+      "data": {
+        "state": "not_found"
+      },
+      "requestId": "6f8f573125d71e58"
+    },
+    "entitled": {
+      "lessonId": "prompt-basics.rewrite-a-prompt",
+      "account": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "status": 200,
+      "data": {
+        "state": "ready",
+        "course": {
+          "title": "提示词基础",
+          "introduction": "**合成样课，仅供本地功能测试。**\n\n学会把模糊的请求改写成可检查的任务，再用同一组输入比较前后的结果。",
+          "synthetic": true
+        },
+        "authenticated": true,
+        "entitled": true,
+        "directory": [
+          {
+            "id": "prompt-basics.what-is-a-prompt",
+            "free": true,
+            "title": "什么是提示词",
+            "format": "text"
+          },
+          {
+            "id": "prompt-basics.model-demo",
+            "free": false,
+            "title": "用同一组输入比较输出",
+            "format": "video"
+          },
+          {
+            "id": "prompt-basics.rewrite-a-prompt",
+            "free": false,
+            "title": "改写一条提示词",
+            "format": "text"
+          }
+        ],
+        "lesson": {
+          "id": "prompt-basics.rewrite-a-prompt",
+          "code": "prompt-basics.rewrite-a-prompt",
+          "title": "改写一条提示词",
+          "format": "text",
+          "blocks": [
+            {
+              "id": "prompt-basics.rewrite-a-prompt.body",
+              "kind": "text",
+              "title": "改写一条提示词",
+              "markdown": "## 记下改写的证据\n\n用同一段会议记录运行原版与改写版。对照每项要求查看输出，并标记无法从原文核实的负责人或日期。提交时保留原始记录和两版输出，供他人复核。"
+            }
+          ],
+          "study": {
+            "status": "ready",
+            "fingerprint": "0e68688d9050db2d9ce942a86b4c209dc981451a6dce1cedc93814c0950ebb17",
+            "steps": [
+              {
+                "id": "prompt-basics.rewrite-a-prompt.step",
+                "title": "改写一条提示词",
+                "blockId": "prompt-basics.rewrite-a-prompt.body"
+              }
+            ]
+          }
+        },
+        "continuationEnrollmentId": "i01.prompt-basics.806971bfd16e",
+        "downloads": {
+          "items": [
+            {
+              "title": "prompt-basics.original",
+              "assetId": "prompt-basics.original",
+              "bindingId": "pub.b45caad4379f80f965ff8b2b66afb48839dd6bd917f5fd3436c9b8d96a3d54e4"
+            }
+          ],
+          "context": {
+            "kind": "self_paced",
+            "enrollmentId": "i01.prompt-basics.806971bfd16e"
+          }
+        },
+        "tasks": [
+          {
+            "id": "study.submit",
+            "title": "提交核对记录",
+            "url": "/workspace/attempts?task=%2Fapi%2Flearner%2Fcourses%2Fprompt-basics%2Fprerequisites%2Ftasks%2Fstudy.submit%3Fcontext%3D%257B%2522kind%2522%253A%2522self_paced%2522%252C%2522enrollmentId%2522%253A%2522i01.prompt-basics.806971bfd16e%2522%257D%26v%3Dd75c5158068280f769dc454594d2371e18f8c5df37877e02ec5b57f8bc416110"
+          }
+        ]
+      },
+      "requestId": "1ca66f8018d9f4e8"
+    },
+    "continuation": {
+      "lessonId": "prompt-basics.rewrite-a-prompt",
+      "enrollmentId": "i01.prompt-basics.806971bfd16e",
+      "beforeRevision": 9,
+      "afterRevision": 10,
+      "positionMs": null,
+      "independentSecondSession": true
+    },
+    "submission": {
+      "attemptId": "07ca16f0-52f0-4cc5-a2a5-ceaab82017df",
+      "owner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "state": "submitted",
+      "decision": "pending_mentor",
+      "observedPostSubmit": true
+    },
+    "feedback": {
+      "attemptId": "07ca16f0-52f0-4cc5-a2a5-ceaab82017df",
+      "mentor": "f3179469-af2a-4e2f-914d-6e9f2604e198",
+      "currentResult": "mentor_confirmed",
+      "headId": "e581d3bc-3866-4699-aded-24e96d75b34f",
+      "revision": 1,
+      "crossAccountStatus": 403,
+      "privateNoteVisibleToLearner": false
+    },
+    "exported": {
+      "owner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "attemptId": "07ca16f0-52f0-4cc5-a2a5-ceaab82017df",
+      "filename": "personal-evidence.zip",
+      "status": 200,
+      "bytes": 1452,
+      "sha256": "729885a0ef475dbebfb2f09f9faac7f79cd1a7968d2c40ae6ba503dd704d9702",
+      "otherAccountStatus": 403
+    },
+    "retestSchedule": {
+      "planId": "7b6dcee9-4126-4ba3-978e-00375d58d1e9",
+      "scheduled": true,
+      "revision": 2,
+      "dueAt": "2026-12-05T10:02:24Z",
+      "beforeDue": "inactive",
+      "atDue": "due",
+      "clock": "real-wall-clock"
+    },
+    "retest": {
+      "sourceAttemptId": "07ca16f0-52f0-4cc5-a2a5-ceaab82017df",
+      "attemptId": "3435377b-81f4-431b-98a8-0499a148d720",
+      "owner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "state": "recorded"
+    },
+    "transfer": {
+      "sourceAttemptId": "07ca16f0-52f0-4cc5-a2a5-ceaab82017df",
+      "attemptId": "cc983f8d-73ef-4daf-83d6-01dd72fd7f70",
+      "owner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+      "conditionsChanged": true,
+      "otherAccountStatus": 403
+    },
+    "original": {
+      "mime": "application/pdf",
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "bytes": 16301,
+      "headBytes": 16301,
+      "rangeMatchesGet": true,
+      "assetId": "prompt-basics.original",
+      "bindingId": "pub.b45caad4379f80f965ff8b2b66afb48839dd6bd917f5fd3436c9b8d96a3d54e4"
+    },
+    "originalStatuses": {
+      "get": 200,
+      "head": 200,
+      "range": 206,
+      "anonymous": 401,
+      "unpaid": 403,
+      "replaced": 403,
+      "revoked": 403
+    },
+    "collectorDeliveriesObserved": 0,
+    "observationSources": {
+      "courseAndPdf": {
+        "file": "sources/evidence-start.tgz",
+        "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+      },
+      "practiceReadback": {
+        "file": "sources/practice-readback.json",
+        "sha256": "6614d8079ceeebc43558a2be19fc48217e0edd338745dfb3be1ea37b68020b67"
+      }
+    }
+  },
+  "source": {
+    "file": "sources/evidence-start.tgz",
+    "sha256": "c701cf2ad15abc83c0942aa0325c78bf01a6e1df41be7cb51b014fc060d75bbb"
+  }
+}
