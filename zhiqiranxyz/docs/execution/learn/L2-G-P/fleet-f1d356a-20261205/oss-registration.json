@@ -1,0 +1,14 @@
+{
+  "result": "PRIVATE_METADATA_REGISTERED",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "sourceArchiveDigest": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "ossPrefix": "oss://zhiqiranxyz/platform-delivery/ecs-development/build-artifacts/f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d/846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "metadata": [
+    "manifest.json",
+    "image-readback.json",
+    "SHA256SUMS"
+  ],
+  "acl": "private",
+  "byteMatched": 3,
+  "verifiedAt": "2026-12-05T14:42:36Z"
+}

@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "id": "L2-G-P",
+  "stage": "P",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "result": "BLOCKED",
+  "signed": false,
+  "fleetResult": "VERIFIED_AND_PRIVATELY_REGISTERED",
+  "artifactsVerified": 6,
+  "artifactsExpected": 6,
+  "imageArchiveSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "centralAuthVersion": "0.1.0",
+  "imageReadback": {
+    "file": "execution/learn/L2-G-P/fleet-f1d356a-20261205/image-readback.json",
+    "sha256": "5ad8a7167d81a306cdfd93dc5c0a184162e87fc8e44bdb2980bf499c4fa212d3"
+  },
+  "registry": {
+    "file": "execution/learn/L2-G-P/fleet-f1d356a-20261205/oss-registration.json",
+    "sha256": "0d210ca7d4f2da7687d80c5b700e9547e6af829859b5dd7ef07713c25aef0c72"
+  },
+  "buildAuthorization": {
+    "source": "workspace-user",
+    "windowEnd": "2026-12-07T00:00:00+08:00",
+    "scope": [
+      "build-six-linux-amd64-on-original-development-ecs",
+      "private-artifact-registration"
+    ]
+  },
+  "invocations": {
+    "rebuild-original-diagnosis": {
+      "invokeId": "t-sh0756e7wf2u4g0",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:25:45Z"
+    },
+    "rebuild-cache-capabilities": {
+      "invokeId": "t-sh0756ehcwmknwg",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:28:42Z"
+    },
+    "build-six-relaunch": {
+      "invokeId": "t-sh0756ekqrjrfuo",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:29:45Z"
+    },
+    "rebuilt-watch-03": {
+      "invokeId": "t-sh0756ewwtb86io",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:33:32Z"
+    },
+    "build-six-resume-r3": {
+      "invokeId": "t-sh0756f21l1by0w",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:35:08Z"
+    },
+    "resume-watch-final": {
+      "invokeId": "t-sh0756fm5uxgbnk",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:41:24Z"
+    },
+    "seal-rebuilt-fleet-r3": {
+      "invokeId": "t-sh0756fhzfxk0sg",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:41:05Z"
+    },
+    "runtime-post-fleet-check2": {
+      "invokeId": "t-sh0756ftwy212ps",
+      "exitCode": 0,
+      "finishedAt": "2026-12-05T14:43:50Z"
+    }
+  },
+  "currentRuntime": {
+    "sourceSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "runningServices": 8,
+    "candidateConfigDigest": null,
+    "candidateEnvironmentDigest": null,
+    "evidence": {
+      "file": "execution/learn/L2-G-P/fleet-f1d356a-20261205/running-binding.stdout",
+      "sha256": "2e5afa04eee2f08392238bfe1d4fa12add31294719da22d88baf3435b22fe5d9"
+    }
+  },
+  "functionalGate": {
+    "result": "PASS",
+    "testCount": 941,
+    "commands": 24,
+    "evidence": {
+      "file": "execution/learn/L2-G-F/signed-f1d356a-20261205/gate.json",
+      "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    }
+  },
+  "integrationGate": {
+    "result": "MISSING_SAME_SHA",
+    "mostRecentSignedSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "historicalEvidence": {
+      "file": "execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json",
+      "sha256": "a0a96a8c3866f923c72c1abffb94131f19dbf499454936bf747a1125cd2e5eca"
+    }
+  },
+  "manualSignoffs": [
+    {
+      "id": "L2-P01",
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "receiptSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "rerunRequired": false,
+      "evidence": {
+        "file": "execution/learn/L2-P01/manual-pass-5e90486-20261205/receipt.json",
+        "sha256": "9243fba4150d462f8e33b750c739a3ca9f188b168b225e8f9ea77776d2e93ddf"
+      }
+    },
+    {
+      "id": "L2-P02",
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "receiptSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "rerunRequired": false,
+      "evidence": {
+        "file": "execution/learn/L2-P02/manual-pass-f1d356a-20261205/receipt.json",
+        "sha256": "0813a6ae784299a77dd101e3972a5fafaa222e631295e98056ed4ee0c1ccdb4b"
+      }
+    }
+  ],
+  "foundationAcceptance": {
+    "result": "PASS",
+    "source": "USER_MANUAL",
+    "evidence": {
+      "file": "admission/aliyun-foundation-acceptance.md",
+      "sha256": "70711b3881eaaadce8fc835eb9bd6225a0f4bcb4d2ae68ad250ebbb2d64567a6"
+    }
+  },
+  "outstandingEvidence": [
+    "candidate_running_image_binding_and_configDigest_and_environmentDigest",
+    "same_sha_I01_and_I02_01_I02_02_I02_03_original_receipts_and_G_I_signature"
+  ],
+  "outstandingApprovals": [
+    "candidate_bound_I_stage_window_with_restricted_deployment_rollback_and_worker_stop_start",
+    "scoped_I_stage_test_sessions_entitlements_private_sources_and_approvals_with_restoration",
+    "per_I_task_model_region_price_dispatch_native_retry_manual_retry_and_cost_caps_where_required"
+  ],
+  "actions": {
+    "modelDispatches": 0,
+    "p01Rerun": false,
+    "p02Rerun": false,
+    "deployed": false,
+    "released": false
+  }
+}

@@ -1,0 +1,29 @@
+AT=2026-12-05T14:33:32Z
+BOOT_AGE_SECONDS=4264
+Result=exit-code
+ExecMainStatus=143
+MemoryCurrent=[not set]
+TasksCurrent=[not set]
+LoadState=loaded
+ActiveState=failed
+SubState=failed
+DISK_AVAILABLE_MIB=979
+REUSED_READ_ONLY_ORIGINAL_SOURCE=/srv/zhiqiran/.build-input-001a9023-20261201/p02-f1d356a-fleet-20261205/source
+SOURCE_BOUND=f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d TREE=97274889d56b7ad49084d2176a1665ce68e95179 PACK=0682fc9e13ec8de2e1d8a984e3a9b3d0fe50ff986bef642b079bf5c919fab130 UTC=2026-12-05T14:29:45Z
+zhiqiran-offline-bkJ6FTN5
+PRIVATE_BUILDKIT=buildkitd github.com/moby/buildkit v0.33.1 8c91502cf280bd70a0c50912ce251c46a8881d9f
+ID				PLATFORMS
+yxetszropoi8xsdzcrwiykgl9	linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386
+PRIVATE_CACHE_GC_BEGIN_FREE_MIB=2732
+PRIVATE_CACHE_GC_END_FREE_MIB=5434
+Total:	2.18GB
+DISK_GUARD_STOP_FREE_MIB=979
+BUILD_LOG_BYTES=79075
+FLEET_EXPORTS=3
+#10 DONE 29.2s
+
+#11 [auth-builder 5/6] RUN pnpm --filter @zhiqiranxyz/api build
+#11 CANCELED
+ERROR: failed to build: failed to solve: Canceled: context canceled
+/srv/zhiqiran/.build-input-001a9023-20261201/p02-f1d356a-fleet-20261205-r2/build.sh: line 81: 76135 Terminated              timeout --signal=TERM --kill-after=25s "$remaining" bash zhiqiranxyz/apps/learn/deploy/build-ecs-candidate.sh "$job/images" > "$job/build.log" 2>&1
+BUILD_EXIT=143

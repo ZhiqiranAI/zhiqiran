@@ -1,0 +1,24 @@
+NOW_UTC=2026-12-05T14:25:44Z
+BOOT_UTC=2026-12-05T13:22:27Z
+CPU_COUNT=2
+MemTotal:        1915840 kB
+MemAvailable:    1113584 kB
+SwapTotal:       1048572 kB
+SwapFree:        1048048 kB
+DISK_AVAILABLE_MIB=2733
+ORIGINAL_EXIT_MISSING
+ORIGINAL_FILE=controller.stdout BYTES=431 MODIFIED=2026-12-05 19:25:05.555511633 +0800
+ORIGINAL_FILE=controller.stderr BYTES=62 MODIFIED=2026-12-05 19:24:59.658280766 +0800
+ORIGINAL_FILE=build.log BYTES=7746 MODIFIED=2026-12-05 19:34:32.793718180 +0800
+5775f256b1f500f9f4fd094ef2e4bad81978931f2469e8665f86d63c677e4786  /srv/zhiqiran/.build-input-001a9023-20261201/p02-f1d356a-fleet-20261205/build.log
+#12 550.4 Progress: resolved 535, reused 0, downloaded 381, added 23
+#12 551.4 Progress: resolved 535, reused 0, downloaded 383, added 24
+#12 552.2 Progress: resolved 535, reused 0, downloaded 394, added 24
+-4 c76f872ff7474a6691b8907988b4e6a8 Fri 2026-11-27 14:48:40 CST—Fri 2026-11-27 16:41:35 CST
+-3 f774ec8c1a6b430982f3015675276622 Fri 2026-11-27 16:43:09 CST—Mon 2026-11-30 18:04:05 CST
+-2 cca799ebf541447bbffeed927b3c8857 Tue 2026-12-01 16:21:15 CST—Thu 2026-12-03 11:35:08 CST
+-1 d630602a22654a5086d8e1f685355698 Thu 2026-12-03 13:20:15 CST—Sat 2026-12-05 20:24:11 CST
+ 0 4b32e216fd7944a1973f905be75753dc Sat 2026-12-05 21:22:28 CST—Sat 2026-12-05 22:23:19 CST
+2026-12-05T19:24:59+0800 iZuf6i1vsrq19akrpa10elZ systemd[1]: Started /bin/bash -c umask 077; bash "$1/build.sh" > "$1/controller.stdout" 2> "$1/controller.stderr"; rc=$?; printf "%s\n" "$rc" > "$1/exit"; exit "$rc" _ /srv/zhiqiran/.build-input-001a9023-20261201/p02-f1d356a-fleet-20261205.
+f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872  /srv/zhiqiran/deployment-state/current.json
+RUNNING_COMPOSE_SERVICES=8

@@ -1,0 +1,29 @@
+AT=2026-12-05T14:41:23Z
+BOOT_AGE_SECONDS=4736
+Result=success
+ExecMainStatus=0
+MemoryCurrent=[not set]
+TasksCurrent=[not set]
+LoadState=not-found
+ActiveState=inactive
+SubState=dead
+DISK_AVAILABLE_MIB=3182
+REUSED_READ_ONLY_ORIGINAL_SOURCE=/srv/zhiqiran/.build-input-001a9023-20261201/p02-f1d356a-fleet-20261205/source
+SOURCE_BOUND=f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d TREE=97274889d56b7ad49084d2176a1665ce68e95179 PACK=0682fc9e13ec8de2e1d8a984e3a9b3d0fe50ff986bef642b079bf5c919fab130 UTC=2026-12-05T14:35:08Z
+zhiqiran-offline-bkIz0GcO
+PRIVATE_BUILDKIT=buildkitd github.com/moby/buildkit v0.33.1 8c91502cf280bd70a0c50912ce251c46a8881d9f
+ID				PLATFORMS
+yxetszropoi8xsdzcrwiykgl9	linux/amd64,linux/amd64/v2,linux/amd64/v3,linux/amd64/v4,linux/386
+PRIVATE_CACHE_GC_BEGIN_FREE_MIB=979
+PRIVATE_CACHE_GC_END_FREE_MIB=5500
+Total:	2.81GB
+REUSED_R2_VERIFIED_UNITS=learn,www
+BUILD_COMPLETE=/srv/zhiqiran/.build-input-001a9023-20261201/p02-f1d356a-fleet-20261205-r3 UTC=2026-12-05T14:40:51Z
+BUILD_LOG_BYTES=121178
+FLEET_EXPORTS=4
+
+#26 importing to docker
+#26 loading layer c9dbb9076a32 634.59kB / 634.59kB 0.3s done
+#26 loading layer 75baed2fc82a 2.44kB / 2.44kB 0.1s done
+#26 DONE 0.3s
+BUILD_EXIT=0
