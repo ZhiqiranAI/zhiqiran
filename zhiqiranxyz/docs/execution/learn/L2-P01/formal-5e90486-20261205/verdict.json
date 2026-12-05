@@ -1,0 +1,19 @@
+{
+  "result": "FAIL_P",
+  "runnerReceiptResult": "FAIL",
+  "runnerResult": "FAIL_CLOSED",
+  "exitCode": 1,
+  "passed": 1,
+  "total": 2,
+  "assertions": {
+    "L2-TARGET-LOAD": {
+      "status": "failed",
+      "failure": "AssertionError [ERR_ASSERTION]: insufficient cold samples"
+    },
+    "L2-TARGET-RESTORE": {
+      "status": "passed",
+      "failure": null
+    }
+  },
+  "predecessorGenerated": false
+}

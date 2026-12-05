@@ -1,0 +1,156 @@
+{
+  "task": "L2-P01",
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "result": "FAIL_P",
+  "native": {
+    "result": "FAIL_P",
+    "runnerReceiptResult": "FAIL",
+    "runnerResult": "FAIL_CLOSED",
+    "exitCode": 1,
+    "passed": 1,
+    "total": 2,
+    "assertions": {
+      "L2-TARGET-LOAD": {
+        "status": "failed",
+        "failure": "AssertionError [ERR_ASSERTION]: insufficient cold samples"
+      },
+      "L2-TARGET-RESTORE": {
+        "status": "passed",
+        "failure": null
+      }
+    },
+    "predecessorGenerated": false
+  },
+  "binding": {
+    "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+    "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+  },
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "accountCleanup": {
+    "result": "P01_ACCESS_AND_LEDGER_CLOSED",
+    "p01ActivePublications": 0,
+    "courseAccess": 0,
+    "toolRights": 0,
+    "activeSessions": 0,
+    "testSessionReadback": [
+      {
+        "cohort": "P01 learner",
+        "sessions": 105,
+        "revoked": 105,
+        "active": 0,
+        "expired_only": 0
+      },
+      {
+        "cohort": "publication reviewer",
+        "sessions": 5,
+        "revoked": 5,
+        "active": 0,
+        "expired_only": 0
+      }
+    ],
+    "ledgerNormal": 18,
+    "ledgerAmountMicros": 55280,
+    "ledgerUnconfirmed": 0
+  },
+  "developmentBaseline": {
+    "result": "P01_BASELINE_RESTORED",
+    "runningSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "checkedRunningUnits": 8,
+    "at": "2026-12-05T04:22:40.985148+00:00",
+    "temporaryCredentialsRemoved": true,
+    "authOverrideRemoved": true,
+    "pendingRemoved": true
+  },
+  "evidence": {
+    "admission": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/admission/p01-formal.json",
+      "sha256": "581bb26c8845cdaca03482cb11a5d41f57cb6ff611f6a28704d416800658beac"
+    },
+    "authorization": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/admission/p01-authorization.json",
+      "sha256": "61d74b3de9cb67b39575cb8e82161e7e095b9ce4d14f093419227d5635a32db6"
+    },
+    "gateI": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/admission/L2-G-I.json",
+      "sha256": "a0a96a8c3866f923c72c1abffb94131f19dbf499454936bf747a1125cd2e5eca"
+    },
+    "loadGroup": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/admission/formal-load.json",
+      "sha256": "93174b53c14cb5fdc213456951c383f5a0c0ffaeded86bc28575af02855a07c8"
+    },
+    "restoreGroup": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/admission/formal-restore.json",
+      "sha256": "b4d05605a2e80da458fdb5a84998fcf606d81095eca4e08d74867015a43ff521"
+    },
+    "loadPacket": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-load-evidence.tgz",
+      "sha256": "28d0fe7ce532af1c9c705f58a5c998e9f1cfd4ac1cb745562f2167fa3cc31566"
+    },
+    "learningSlots": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/raw/planned-learning-slots.json",
+      "sha256": "3b47061c7955abfe6a8ae93e31e85eabcce37740dfd12c57944e2c3928a0eef1"
+    },
+    "browserSlots": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/raw/planned-browser-slots.json",
+      "sha256": "a56972bcd4c1f66f459e16c53785f6d390152a907dc59b6616871f76b0dbf29a"
+    },
+    "toolSlots": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/raw/planned-tool-slots.json",
+      "sha256": "5d721a4a508a290bed90ffab9e13bb9e4edfb3f10d878823ccb8e45b8c7fa49b"
+    },
+    "nativeReceipt": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-native/native-receipt.json",
+      "sha256": "ec22bd4e60eca08758b59ddb9a6250b8f7b8e19636284e358691581811a7e9d3"
+    },
+    "nativeVitest": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-native/native-vitest.json",
+      "sha256": "7263f38e629f004e319ac4bd98cea9bb26fb557219d5629e7e28eb17fe20f1e2"
+    },
+    "nativeStdout": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-native/runner.stdout",
+      "sha256": "e754e654e550c19cf92ce7f0e3ca25e22cbc599e6fe1539601257c2e68802ce9"
+    },
+    "nativeStderr": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-native/runner.stderr",
+      "sha256": "8fa314083485d5009a19fb0937aea61e14ca02a5520d8b8d5f4b54b169b78a8d"
+    },
+    "nativeExit": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-native/runner.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "retest": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-restore/raw/retest-final-with-recovery-clock.json",
+      "sha256": "eb23c9b38ba471869ad21814602640b3bb7c6621231d61c6b7c1dbcf0c70f76d"
+    },
+    "isolatedDatabase": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/invocations/formal-internal-db-replay-r2.stdout",
+      "sha256": "ea6f41d725e8c68d10073c4e22999516007bd5c93a2c01d68225afe7a91de082"
+    },
+    "privateObject": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/formal-restore/raw/oss-restored.json",
+      "sha256": "554cab2abbf055758f72149fd9652ac0853330941ee750d77405ca4140d0b905"
+    },
+    "isolatedApp": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/invocations/formal-restored-app.stdout",
+      "sha256": "54650d8e213e7e9171d74db02806b53892698629e88bd5b3cde7224168fd4fd2"
+    },
+    "finalLedger": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/raw/formal-final-ledger.json",
+      "sha256": "25450790216cb9eb7acc2583babf9323221d8b10b8c6690e2a3e7b86d62274ff"
+    },
+    "cleanup": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/raw/formal-access-cleanup.stdout",
+      "sha256": "9502b33f893d94f697bb6ee718552b1f548cb245b49f0dacc8a2af0cf9ab36c7"
+    },
+    "deploymentRestored": {
+      "file": ".artifacts/p01-formal-5e90486-20261205/invocations/formal-baseline-cleanup-r2.stdout",
+      "sha256": "15ab087ad4c4f933e9756ecfa6397f86f3d13472455e16d395419ade3b9df7b1"
+    }
+  },
+  "rawArchiveChecksum": {
+    "file": ".artifacts/p01-formal-5e90486-20261205/SHA256SUMS",
+    "sha256": "82f44c13365441fca5e9148d79efc9c356ce7e2d020f974ac063bad451eb65b8"
+  },
+  "rawObjectCount": 96
+}

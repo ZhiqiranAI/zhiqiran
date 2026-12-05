@@ -1,0 +1,79 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "result": "ISOLATED_RESTORE_VERIFIED",
+  "rpoMs": 651615,
+  "rtoMs": 128722,
+  "sourceArchiveSha256": "299d863a38014362462ead849a0e88bebfac73657c324e786d8d162bf00d98f6",
+  "restoredChecks": {
+    "content": true,
+    "retests": true,
+    "progress": true,
+    "deletions": true,
+    "permissions": true
+  },
+  "backupId": "p01-5e90486-299d863a38014362",
+  "object": {
+    "result": "PRIVATE_OSS_REHYDRATED",
+    "startedAt": "2026-12-05T04:19:04Z",
+    "verifiedAt": "2026-12-05T04:19:15Z",
+    "bytes": 16301,
+    "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+    "restoredObject": "oss://zhiqiranxyz-p01-restore-68c1c79-20261129/p01-5e904861de4b-2c038e/rehydrated/prompt-basics.original.pdf",
+    "destinationAbsentBefore": true,
+    "acl": "private"
+  },
+  "quarantine": {
+    "result": "RECOVERED_SEMANTICS_VERIFIED",
+    "at": "2026-12-05T04:19:12.098Z",
+    "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "goalId": "cd633b9b-5520-4803-be57-65e7fad0c352",
+    "deletionId": "4b6df7d7-17f6-4d2b-a7ff-520c05538675",
+    "positiveDeletionCase": "PASS",
+    "phaseSpecificRetestPlans": 2,
+    "binding": {
+      "db": "zrp01_restore_68c1c79",
+      "tls": true,
+      "quarantined": true
+    },
+    "deleted": {
+      "deleted": true,
+      "state": "pending",
+      "kind": "goal",
+      "purge_at": "2027-01-04T04:07:39.249Z"
+    },
+    "revocation": {
+      "approved_original": 0,
+      "active_targets": 0,
+      "active_grants": 0,
+      "active_enrollments": 0
+    },
+    "plans": [
+      {
+        "id": "c4ba0463-1aff-4ffc-bf23-be8a2f3f7e0d",
+        "schedule_state": "replan_pending",
+        "revision": "3",
+        "todos": 1,
+        "active_todos": 0
+      },
+      {
+        "id": "d4d0f86c-46f5-41a8-b35c-5af8583acea5",
+        "schedule_state": "replan_pending",
+        "revision": "3",
+        "todos": 1,
+        "active_todos": 0
+      }
+    ],
+    "inventory": {
+      "deletion_records": 2,
+      "progress_records": 41,
+      "published_courses": 2,
+      "retest_plans": 14
+    }
+  },
+  "timeMarkers": {
+    "faultAt": "2026-12-05T04:17:33.278Z",
+    "lastRecoveredWriteAt": "2026-12-05T04:06:41.662895+00:00",
+    "restoreStartedAt": "2026-12-05T04:17:33.278Z",
+    "serviceReadyAt": "2026-12-05T04:19:42Z"
+  }
+}
