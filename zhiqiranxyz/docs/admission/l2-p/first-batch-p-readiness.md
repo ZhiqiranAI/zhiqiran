@@ -1,6 +1,6 @@
 # 首批 L2-P01／P02 执行与签收登记
 
-2026-12-05（北京时间）。**L2-P01 与 L2-P02 均为 PASS（用户人工签收）**，已结项。L2-P02 无需继续验收。L2-G-P 待签。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
+2026-12-05（北京时间）。**L2-P01 与 L2-P02 均为 PASS（用户人工签收）**，已结项，无需补验。候选 `f1d356a` 的 L2-G-P 待同 SHA G-I、六制品及目标配置和环境摘要。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) · [G-P 签发核对](../../execution/learn/L2-G-P/readiness-f1d356a-20261205/report.md)
 
 候选 `5e90486` 的 P02 正式准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `load` 与 `restore` 正式结果仍记为负载失败、隔离恢复通过。[同 SHA G-I](../../execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json) · [原 P01 实测](../../execution/learn/L2-P01/formal-rerun-5e90486-20261205/report.md)
 

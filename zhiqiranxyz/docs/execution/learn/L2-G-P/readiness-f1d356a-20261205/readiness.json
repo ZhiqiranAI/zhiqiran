@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "id": "L2-G-P",
+  "stage": "P",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "result": "BLOCKED",
+  "signed": false,
+  "reviewedAt": "2026-12-05T20:02:02+08:00",
+  "foundationAcceptance": {
+    "result": "PASS",
+    "source": "USER_MANUAL",
+    "evidence": {
+      "file": "admission/aliyun-foundation-acceptance.md",
+      "sha256": "70711b3881eaaadce8fc835eb9bd6225a0f4bcb4d2ae68ad250ebbb2d64567a6"
+    }
+  },
+  "functionalGate": {
+    "result": "PASS",
+    "testCount": 941,
+    "commands": 24,
+    "evidence": {
+      "file": "execution/learn/L2-G-F/signed-f1d356a-20261205/gate.json",
+      "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    }
+  },
+  "manualSignoffs": [
+    {
+      "id": "L2-P01",
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "receiptSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "rerunRequired": false,
+      "evidence": {
+        "file": "execution/learn/L2-P01/manual-pass-5e90486-20261205/receipt.json",
+        "sha256": "9243fba4150d462f8e33b750c739a3ca9f188b168b225e8f9ea77776d2e93ddf"
+      }
+    },
+    {
+      "id": "L2-P02",
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "receiptSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "rerunRequired": false,
+      "evidence": {
+        "file": "execution/learn/L2-P02/manual-pass-f1d356a-20261205/receipt.json",
+        "sha256": "0813a6ae784299a77dd101e3972a5fafaa222e631295e98056ed4ee0c1ccdb4b"
+      }
+    }
+  ],
+  "integrationGate": {
+    "result": "MISSING_SAME_SHA",
+    "mostRecentSignedSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "historicalEvidence": {
+      "file": "execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json",
+      "sha256": "a0a96a8c3866f923c72c1abffb94131f19dbf499454936bf747a1125cd2e5eca"
+    }
+  },
+  "fleet": {
+    "result": "UNVERIFIED",
+    "platform": "linux/amd64",
+    "units": [
+      "learn",
+      "www",
+      "auth",
+      "converter",
+      "tool-web",
+      "tool-worker"
+    ],
+    "verified": 0,
+    "total": 6,
+    "imageArchiveSha256": null,
+    "buildStatus": "STARTED_TERMINAL_UNVERIFIED",
+    "buildCheckpoint": {
+      "file": "execution/learn/L2-P02/prompt-targeted-f1d356a-20261205/status.json",
+      "sha256": "820f1ced6c41d9df2b143c6ec9426019dcadb12d4f213c1c02f64bfb871aa867"
+    },
+    "ecsProbe": {
+      "invokeId": "t-sh0756150j0dn28",
+      "status": "Aborted",
+      "errorCode": "ClientNotRunning",
+      "exitCode": null,
+      "evidence": {
+        "file": "execution/learn/L2-G-P/readiness-f1d356a-20261205/ecs-build-read.json",
+        "sha256": "bedc85d898debc8c09dd263b719f0cf332b46ccfe38784b3af52dd9c51ec7c24"
+      }
+    },
+    "ossList": {
+      "prefix": "oss://zhiqiranxyz/platform-delivery/ecs-development/build-artifacts/f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d/",
+      "exitCode": 0,
+      "objectCount": 0,
+      "evidence": {
+        "file": "execution/learn/L2-G-P/readiness-f1d356a-20261205/oss-list.stdout",
+        "sha256": "0ad918e278ee29b3d3585c6886d25752bcdcd85ae9d5bf13b1bdd17688fc90e3"
+      }
+    }
+  },
+  "targetRuntime": {
+    "result": "MISSING_SAME_SHA",
+    "configDigest": null,
+    "environmentDigest": null,
+    "runningDigests": null,
+    "historicalSharedFiles": {
+      "compose.yaml": "48a89c8aec1b5d695496a111a19f614f8d463e48858d36cbeb3c97447c7cf7c8",
+      "runtime.env": "7121305ccaca66508fa1afb8dbc95e3167a1610227667e5146063cad80ff8789",
+      "approved-sql.sha256": "c381ed79645e97784df9daac07c150f2b018e6f2a65fc8a6e54f3a31af11dc52"
+    },
+    "historicalEvidence": {
+      "file": "execution/learn/L2-P02/prompt-targeted-f1d356a-20261205/build-last-progress.stdout",
+      "sha256": "6828216e9c667ff2236b5a1224ac97b143d95df081a139ca5c10bec9f2f064ec"
+    }
+  },
+  "missing": [
+    "same_sha_integration_gate",
+    "six_immutable_images_and_archive_digest",
+    "same_sha_running_configuration_and_environment_digests"
+  ],
+  "actions": {
+    "p01Rerun": false,
+    "p02Rerun": false,
+    "modelDispatchCount": 0,
+    "deployment": false,
+    "release": false
+  }
+}

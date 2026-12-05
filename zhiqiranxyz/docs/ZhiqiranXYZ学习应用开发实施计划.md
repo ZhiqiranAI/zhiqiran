@@ -1,7 +1,7 @@
 # ZhiqiranXYZ 学习应用开发实施计划
 
 > 进度评估 · 2026-11-30（Asia/Shanghai）· 计划基线 v3.1.0<br>
-> **2026-12-05 更新。** L2-P01 与 L2-P02 均为 **PASS（用户人工签收）**，已结项。L2-P02 无需补验，L2-G-P 待签。[P01 签收](./execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](./execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
+> **2026-12-05 更新。** L2-P01 与 L2-P02 均为 **PASS（用户人工签收）**，已结项。候选 `f1d356a` 的 L2-G-P 待同 SHA G-I、六制品及目标配置和环境摘要。[P01 签收](./execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](./execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) · [G-P 签发核对](./execution/learn/L2-G-P/readiness-f1d356a-20261205/report.md)
 >
 > **2026-11-30 开发记录 `b0e5a05`。** `main` 同 SHA F08 936/936，命令 24/24。SQL057 已在 `zhiqiranxyztest` 执行，开发 ECS 受限冒烟 13/13，正式 L2-I01 7/7、`DONE`。I02-01 Markdown／PDF 范围 10/10，I02-02 正式 `PASS_I` 1/1。I02-03 的 B 单次重新入队后通过切回 A 的标识一致性检查，兼容 Worker 启动前摘要校验失败，B 超时且零派发。原引擎与配额已恢复。启动校验修复已通过本地离线验证 12/12，真实 B 待新授权，同候选 G-I 为 `BLOCKED`。P01 的 20 名学员已具备两节私有 Markdown 权益，生产决策 `NO-GO`。[G-F](./execution/learn/L2-I01/attempt-16/same-sha-g-f.json) · [I01](./execution/learn/L2-I01/attempt-16/report.md) · [I02-01](./execution/learn/L2-I02/attempt-14/report.md) · [I02-02](./execution/learn/L2-I02/attempt-15/report.md) · [I02-03 单次复验](./execution/learn/L2-I02/attempt-17/report.md) · [启动校验离线修复](./execution/learn/L2-I02/attempt-18/report.md)
 
@@ -112,7 +112,7 @@ ADP 已有 F07 本地证据见[整包回执](./execution/learn/L2-F07-03/attempt
 | 顺序与任务 | 状态 | 还缺什么 |
 | --- | --- | --- |
 | 2 · L2-I02-01～03 → L2-G-I | `BLOCKED`，候选 `b0e5a05` | I02-01 10/10，I02-02 正式 1/1。I02-03 的 B 单次补验已用完重新入队授权，Worker 启动摘要不匹配，零派发。入队前摘要校验已离线通过 12/12。待新的目标复验授权，正式 I02-03 通过后签收同候选 G-I。[I02-03 复验结果](./execution/learn/L2-I02/attempt-17/report.md) · [离线修复回执](./execution/learn/L2-I02/attempt-18/report.md) · [历史联调签收](./execution/learn/L2-G-I/attempt-02/gate.json) |
-| 4 · L2-G-P | 待签 | L2-P02 已人工签收结项。[人工签收回执](./execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) |
+| 4 · L2-G-P | `BLOCKED`，候选 `f1d356a` | 待同 SHA G-I、六制品与整包摘要、目标运行配置和环境摘要。P01、P02 已人工签收。[G-P 签发核对](./execution/learn/L2-G-P/readiness-f1d356a-20261205/report.md) |
 | 5 · L2-RELEASE-01～03 | `NOT_RUN` | 取得同候选 G-F/G-I/G-P 与正式目标授权，执行适用迁移和受限启动，核对模拟 API 禁用、真实收款关闭、获准原件和 ADP 封闭。冒烟通过后先开放提示词工作坊，再开放资料问答和获准内容，登记监控、回退及交接。[首批发布清单](./release/first-batch.md) |
 
 ### 内容、支付与下一期教练
