@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "stage": "P",
+  "task": "L2-P02",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "releaseScope": "L2-P02-development-markdown-pdf-two-tools-release-rehearsal",
+  "result": "PENDING_USER_APPROVAL",
+  "isolation": "non-production",
+  "groups": [
+    "course",
+    "rehearsal"
+  ],
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "operator": "Codex",
+  "startsAt": null,
+  "endsAt": null,
+  "approvedBy": null,
+  "approvalRequested": {
+    "start": "on approval",
+    "end": "2026-12-07T00:00:00+08:00",
+    "operations": [
+      "isolated backup",
+      "worker drain and stop/start",
+      "reviewed SQL baseline read and empty plan",
+      "restricted deployment and compatible rollback",
+      "designated test sessions",
+      "synthetic trial content and PDF approval/revocation",
+      "retest collector and dedicated tool entitlements",
+      "restore original access, publishing, collector and deployment state"
+    ],
+    "modelBudget": {
+      "provider": "Bailian",
+      "providerRegion": "cn-beijing",
+      "model": "qwen4-max",
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 4,
+      "nativeRetries": 0,
+      "operatorRetries": 0,
+      "costLimitMicroCny": 5000000,
+      "currency": "CNY"
+    }
+  },
+  "runbook": {
+    "file": "execution-runbook.md",
+    "sha256": "ca06b43b69fa90ae54678a73eb0f04f107c3a863f409a584e8fbc9674c39dda2"
+  },
+  "sqlPlanDigest": "053cf00da5ee12ec2c600287ebfc836a2a452a26f3a725c05a99ff59d7ff862a",
+  "contentDigest": "8f111d12afb52dc193a144735d6f0cd5fe9bd969156a5919191e61a57207ab22",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "runningDigests": {
+    "learn-web": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "learn-worker": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "learn-converter": "sha256:886d516431b15bcf0df0363be567a884458fd2b70baac42f024d00dc3287d460",
+    "www": "sha256:75fe6473734665e7616e12011b258e3276962c6e1f18138f07f074ec12aed263",
+    "tool-web": "sha256:2a3092c2952c3a085b41a3b033b416dfe1ab011d0bdb985dbdb7d497ad476ba5",
+    "tool-worker": "sha256:e5b980279fdf699f5fb1baa396929a52998bd64239297fa14087923c44fe4925"
+  },
+  "courseRoleBinding": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/i02-01-authorization.json",
+    "sha256": "6bea019d351e5d0d1abac57130650221ba06d5715c8e28ff1bc1d04c75067049"
+  },
+  "previousApprovalExcluded": {
+    "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+    "endedAt": "2026-12-03T20:00:00+08:00"
+  }
+}

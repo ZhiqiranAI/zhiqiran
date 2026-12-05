@@ -1,0 +1,42 @@
+{
+  "kind": "RESTRICTED_DEVELOPMENT_REHEARSAL",
+  "course": "prompt-basics",
+  "publicMarkdown": "prompt-basics.what-is-a-prompt",
+  "privateMarkdown": "prompt-basics.rewrite-a-prompt",
+  "pdf": {
+    "assetId": "prompt-basics.original",
+    "source": {
+      "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+      "bytes": 16301
+    },
+    "replacement": {
+      "sha256": "3db7d84e2868e3b20aa539f1d8d800e7ec041c03a87e8388d1aa542e8463a339",
+      "bytes": 732
+    }
+  },
+  "testRoles": [
+    "guest",
+    "unpaid",
+    "learner",
+    "independent-learner-session",
+    "mentor",
+    "logout-session",
+    "pdf-reviewer",
+    "tool-test-seat"
+  ],
+  "courseRoleBinding": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/i02-01-authorization.json",
+    "sha256": "6bea019d351e5d0d1abac57130650221ba06d5715c8e28ff1bc1d04c75067049"
+  },
+  "toolsInOpeningOrder": [
+    "prompt-optimizer",
+    "document-qa"
+  ],
+  "payments": {
+    "alipay": "closed",
+    "wechat": "closed",
+    "simulatedApi": "disabled"
+  },
+  "adp": "server-closed",
+  "audience": "designated development test seats"
+}

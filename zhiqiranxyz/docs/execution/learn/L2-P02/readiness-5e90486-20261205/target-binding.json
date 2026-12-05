@@ -1,0 +1,323 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "environment": "ecs-development-i02-course-trial",
+  "database": "zhiqiranxyztest",
+  "origins": {
+    "learn": "https://learn-dev.zhiqiran.xyz",
+    "tool": "https://tool-dev.zhiqiran.xyz",
+    "auth": "https://auth-dev.zhiqiran.xyz",
+    "www": "https://www-dev.zhiqiran.xyz"
+  },
+  "privateOss": {
+    "learn": "oss://zhiqiranxyz/learn/ecs-development/",
+    "delivery": "oss://zhiqiranxyz/platform-delivery/ecs-development/"
+  },
+  "databaseRuntimeRoles": {
+    "learn": "zrdev_learn_web",
+    "tool": "zrdev_tool_web"
+  },
+  "cloudMetadataReadback": {
+    "observedAt": "2026-12-05T17:34:36+08:00",
+    "ecs": {
+      "instanceId": "i-uf6i1vsrq19akrpa10el",
+      "zone": "cn-shanghai-g",
+      "status": "Running",
+      "method": "aliyun ecs DescribeInstances"
+    },
+    "rds": {
+      "instanceId": "pgm-uf6hs61s4ln82yw1",
+      "zone": "cn-shanghai-c",
+      "engine": "PostgreSQL",
+      "status": "Running",
+      "method": "aliyun rds DescribeDBInstances"
+    }
+  },
+  "lastArchivedRollbackSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+  "currentLiveDeployment": {
+    "invocation": "t-sh0755ofc51ku0w",
+    "exitCode": 0,
+    "observation": {
+      "observedAt": "2026-12-05T09:36:35.244450+00:00",
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "pointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "pointerCandidates": {
+        "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a"
+      },
+      "pointerDigests": {},
+      "hasPending": false,
+      "services": [
+        {
+          "unit": "auth",
+          "imageId": "sha256:dee61c4e5659b1a92ad3846bccc12d13207a9b093a4274de611c0238f29f4b01",
+          "state": "running"
+        },
+        {
+          "unit": "learn-collector",
+          "imageId": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+          "state": "running"
+        },
+        {
+          "unit": "learn-preview",
+          "imageId": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+          "state": "running"
+        },
+        {
+          "unit": "learn-web",
+          "imageId": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+          "state": "running"
+        },
+        {
+          "unit": "tool-prompt-worker",
+          "imageId": "sha256:b0e951b16fc16a63a09b88a0960dd1bc49917e98e585dc1f52cf41536ac795f5",
+          "state": "running"
+        },
+        {
+          "unit": "tool-qa-worker",
+          "imageId": "sha256:b0e951b16fc16a63a09b88a0960dd1bc49917e98e585dc1f52cf41536ac795f5",
+          "state": "running"
+        },
+        {
+          "unit": "tool-web",
+          "imageId": "sha256:133363fdc7fd691310805fe8d7d2da595196014b241cda7b18e436bfa64723c1",
+          "state": "running"
+        },
+        {
+          "unit": "www",
+          "imageId": "sha256:1c5cec870b901ada692d7691825c399f4228d0362e6cad0d38aae9b082166b6f",
+          "state": "running"
+        }
+      ],
+      "https": {
+        "www": {
+          "status": 200,
+          "exitCode": 0
+        },
+        "learn": {
+          "status": 200,
+          "exitCode": 0
+        },
+        "tool": {
+          "status": 200,
+          "exitCode": 0
+        },
+        "auth": {
+          "status": 200,
+          "exitCode": 0
+        }
+      }
+    }
+  },
+  "archivedFleet": [
+    {
+      "unit": "learn",
+      "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "platform": "linux/amd64",
+      "imageId": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+      "immutableManifestDigest": "sha256:df0615679182ad310c28f645d8e976adfaa9255e81c9f4e03baace3f775b8317",
+      "buildExportManifestDigest": "sha256:102e11d98467220dcb950d2cbc46209bef413822fa385ede058b02952a6bd719",
+      "archiveManifestBytesVerified": true
+    },
+    {
+      "unit": "www",
+      "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "platform": "linux/amd64",
+      "imageId": "sha256:75fe6473734665e7616e12011b258e3276962c6e1f18138f07f074ec12aed263",
+      "immutableManifestDigest": "sha256:3d342c0380550bdb24cef8eab9038859a9630454814c5bf58fc03e60954b90e7",
+      "buildExportManifestDigest": "sha256:8fa20432a0cbc8250497c7bbe1082090ec6742e50c12933a89fcb6b8edbc5ea0",
+      "archiveManifestBytesVerified": true
+    },
+    {
+      "unit": "auth",
+      "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "platform": "linux/amd64",
+      "imageId": "sha256:85eefdb35b2e01a3530e232b9b34f2823218750b545a3d3f8998d92d410d88e4",
+      "immutableManifestDigest": "sha256:1607fe56b55160c831d0d87a5b2c410b8139c7117a6d8bcac4b92403833c5ac1",
+      "buildExportManifestDigest": "sha256:8796409b7c05d0c585f806fe0f726620059eb2e0591e7f323aeaa938cf2bbd40",
+      "archiveManifestBytesVerified": true
+    },
+    {
+      "unit": "converter",
+      "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "platform": "linux/amd64",
+      "imageId": "sha256:886d516431b15bcf0df0363be567a884458fd2b70baac42f024d00dc3287d460",
+      "immutableManifestDigest": "sha256:1ec86fc21bad602ffc7d8ae6f2829f6b3e7a430043ebaea48603520fadf55487",
+      "buildExportManifestDigest": "sha256:11cb8600ed00111c5d96e031aee8f29018bd606f20f5874a95e25d3d6600d302",
+      "archiveManifestBytesVerified": true
+    },
+    {
+      "unit": "tool-web",
+      "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "platform": "linux/amd64",
+      "imageId": "sha256:2a3092c2952c3a085b41a3b033b416dfe1ab011d0bdb985dbdb7d497ad476ba5",
+      "immutableManifestDigest": "sha256:05637df262e78e8dbab48467a3663fb7ff9466658cda168ea6556674a016bced",
+      "buildExportManifestDigest": "sha256:bfc0467aa6051a2d6084e4056a6369b9a407fa2d5ec2bc44d524417adbf4d635",
+      "archiveManifestBytesVerified": true
+    },
+    {
+      "unit": "tool-worker",
+      "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "platform": "linux/amd64",
+      "imageId": "sha256:e5b980279fdf699f5fb1baa396929a52998bd64239297fa14087923c44fe4925",
+      "immutableManifestDigest": "sha256:30e07a929129cfa31b0366c22d4b61570b49db20f525d7754438edf4bbe6a0c4",
+      "buildExportManifestDigest": "sha256:41772835084045155f110d7786d2448fad9eeefbfb32b5766f7c8d81c2996d0f",
+      "archiveManifestBytesVerified": true
+    }
+  ],
+  "runningDigests": {
+    "learn-web": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "learn-worker": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "learn-converter": "sha256:886d516431b15bcf0df0363be567a884458fd2b70baac42f024d00dc3287d460",
+    "www": "sha256:75fe6473734665e7616e12011b258e3276962c6e1f18138f07f074ec12aed263",
+    "tool-web": "sha256:2a3092c2952c3a085b41a3b033b416dfe1ab011d0bdb985dbdb7d497ad476ba5",
+    "tool-worker": "sha256:e5b980279fdf699f5fb1baa396929a52998bd64239297fa14087923c44fe4925"
+  },
+  "centralAuth": {
+    "version": "0.1.0",
+    "sourceTree": "47d86820d3a7e9bc6ff134fff90616f4c08d01fd",
+    "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "imageId": "sha256:85eefdb35b2e01a3530e232b9b34f2823218750b545a3d3f8998d92d410d88e4",
+    "manifestDigest": "sha256:8796409b7c05d0c585f806fe0f726620059eb2e0591e7f323aeaa938cf2bbd40"
+  },
+  "sourceReferences": {
+    "archiveManifest": {
+      "file": ".artifacts/i01-5e90486-20261204/verified-fleet-r3/manifest.json",
+      "sha256": "94b4ebe4633965a34ae44bc39a510fdf0cbe35d9e60dbd3d6a2bfa2ca01c87f7"
+    },
+    "verifiedImageReadback": {
+      "file": ".artifacts/i01-5e90486-20261204/verified-fleet-r3/image-readback.json",
+      "sha256": "adb818b0747dc89c7390911a3ef36f97f42b902650cd6ab594d590736b43178c"
+    },
+    "immutableArtifactBinding": {
+      "file": ".artifacts/i01-5e90486-20261204/preflight-r3/artifact-bindings.json",
+      "sha256": "0f3e078cb5a8a30837f771592604c325ecdf2542b89b1b302d78bcaa04286ff8"
+    },
+    "configuration": {
+      "file": ".artifacts/i01-5e90486-formal-20261204/admission/runtime-config-binding.json",
+      "sha256": "f667276c0daf0412038a06bce2aa770197effe0cab83488f782e9e958f9ac8bb"
+    },
+    "environment": {
+      "file": ".artifacts/i01-5e90486-formal-20261204/admission/i01-target.json",
+      "sha256": "489c229447aa61bccc82833061865a0638de9d643adb8fe68b7a91d904729429"
+    },
+    "lastSameCandidateRuntime": {
+      "file": ".artifacts/p01-formal-rerun-5e90486-20261205/raw/live-binding.json",
+      "sha256": "e808496825832531fad448bb55c94668557d4a6fabf3750e5540e8f0fdfcbc7c"
+    },
+    "lastRollback": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-P01/formal-rerun-5e90486-20261205/report.md",
+      "sha256": "0a78f08ec22a4afacfafd5a08fb1a08670dee5308a5f1bee701ad978d0233f24"
+    }
+  },
+  "previousReadbackAttempt": {
+    "invocation": "t-sh0755o9c9bzpc0",
+    "exitCode": 1,
+    "cause": "ECS Python 3.6 does not implement subprocess text keyword"
+  },
+  "directHttpsFromEcs": {
+    "invocation": "t-sh0755ob6vgia68",
+    "exitCode": 0,
+    "observation": {
+      "observedAt": "2026-12-05T09:35:23.680663+00:00",
+      "target": "i-uf6i1vsrq19akrpa10el",
+      "pointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "pointerCandidates": {
+        "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a"
+      },
+      "pointerDigests": {},
+      "hasPending": false,
+      "services": [
+        {
+          "unit": "auth",
+          "imageId": "sha256:dee61c4e5659b1a92ad3846bccc12d13207a9b093a4274de611c0238f29f4b01",
+          "state": "running"
+        },
+        {
+          "unit": "learn-collector",
+          "imageId": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+          "state": "running"
+        },
+        {
+          "unit": "learn-preview",
+          "imageId": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+          "state": "running"
+        },
+        {
+          "unit": "learn-web",
+          "imageId": "sha256:f6b8570c1156b662272be37c6852f13a8af0c11c6ee0c0caab0affcd2f16eb86",
+          "state": "running"
+        },
+        {
+          "unit": "tool-prompt-worker",
+          "imageId": "sha256:b0e951b16fc16a63a09b88a0960dd1bc49917e98e585dc1f52cf41536ac795f5",
+          "state": "running"
+        },
+        {
+          "unit": "tool-qa-worker",
+          "imageId": "sha256:b0e951b16fc16a63a09b88a0960dd1bc49917e98e585dc1f52cf41536ac795f5",
+          "state": "running"
+        },
+        {
+          "unit": "tool-web",
+          "imageId": "sha256:133363fdc7fd691310805fe8d7d2da595196014b241cda7b18e436bfa64723c1",
+          "state": "running"
+        },
+        {
+          "unit": "www",
+          "imageId": "sha256:1c5cec870b901ada692d7691825c399f4228d0362e6cad0d38aae9b082166b6f",
+          "state": "running"
+        }
+      ],
+      "https": {
+        "www": {
+          "status": 0,
+          "exitCode": 28
+        },
+        "learn": {
+          "status": 0,
+          "exitCode": 28
+        },
+        "tool": {
+          "status": 0,
+          "exitCode": 28
+        },
+        "auth": {
+          "status": 0,
+          "exitCode": 28
+        }
+      }
+    }
+  },
+  "httpsLoopbackProbe": {
+    "tlsHostPreserved": true,
+    "destination": "127.0.0.1",
+    "routes": {
+      "www": "/",
+      "learn": "/api/health",
+      "tool": "/api/health",
+      "auth": "/api/health"
+    }
+  },
+  "desktopHttpsProbe": {
+    "www": {
+      "status": 0,
+      "exitCode": 28
+    },
+    "learn": {
+      "status": 0,
+      "exitCode": 28
+    },
+    "tool": {
+      "status": 0,
+      "exitCode": 28
+    },
+    "auth": {
+      "status": 0,
+      "exitCode": 28
+    }
+  }
+}
