@@ -1,5 +1,10 @@
 # AGENTS.md
 
+## 本地工作区与分支
+
+- 本地开发、验证和提交只能在原工作区 `/Users/anray/Documents/project/zhiqiran` 的 `main` 分支上进行。
+- 未经用户明确同意，不得创建额外工作树、创建临时克隆、切换分支或检出到分离 HEAD（detached HEAD）。
+
 ## 阿里云基础服务验收
 
 - 按用户决定，阿里云基础服务统一沿用 **PASS（人工验收）**，覆盖 ECS 及其管理链路、RDS、OSS、百炼等服务的基础可用性。
