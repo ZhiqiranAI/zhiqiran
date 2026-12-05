@@ -1,0 +1,196 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "stage": "I",
+  "task": "L2-I02-03",
+  "releaseScope": "L2-I02-03-development-markdown-pdf-recovery",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "mode": "real",
+  "group": "recovery",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "startedAt": "2026-12-05T02:04:22.333Z",
+  "endedAt": "2026-12-05T02:12:30.276Z",
+  "observations": {
+    "beforeWorker": "650988f5f5c15b6c251bb4b147c2548e12c89aec039f556b1091de9c6df44fe1 2855706 2026-12-05T01:49:45.868123113Z sha256:e5b980279fdf699f5fb1baa396929a52998bd64239297fa14087923c44fe4925",
+    "afterWorker": "650988f5f5c15b6c251bb4b147c2548e12c89aec039f556b1091de9c6df44fe1 2878293 2026-12-05T02:09:21.60041547Z sha256:e5b980279fdf699f5fb1baa396929a52998bd64239297fa14087923c44fe4925",
+    "providerTransaction": "chatcmpl-968f60d0-a98f-9eac-b9c9-82e155f0dde7",
+    "providerUnits": 255,
+    "providerAmount": 0.00371,
+    "providerCurrency": "CNY",
+    "ledger": [
+      {
+        "transaction": "chatcmpl-968f60d0-a98f-9eac-b9c9-82e155f0dde7",
+        "units": 255,
+        "amount": 0.00371,
+        "currency": "CNY",
+        "receiptKey": "alibaba-bailian:a92ac73e-3b04-4974-8d8b-016d5880437b:qa-83979840-67b8-4dad-a3e5-a13f1a68f2b3"
+      }
+    ],
+    "unknownAutomaticResends": 0,
+    "revokedCitationStatus": 403,
+    "oldDelegationStatus": 403,
+    "lateResultDelivered": false,
+    "original": {
+      "bindingId": "pub.b45caad4379f80f965ff8b2b66afb48839dd6bd917f5fd3436c9b8d96a3d54e4",
+      "reviewId": "c7c56331-128f-4579-9734-8e1c645a83bc",
+      "activeApprovalBefore": {
+        "get": 200,
+        "head": 200,
+        "range": 206,
+        "bytes": 16301,
+        "sha256": "7768077dceff9d2fce7d06139388720894764728082bda296a74a24791e98e02",
+        "mime": "application/pdf",
+        "headBytes": 16301,
+        "rangeMatchesGet": true,
+        "mentorStatus": 403,
+        "guestStatus": 401
+      },
+      "revoked": {
+        "reviewId": "c7c56331-128f-4579-9734-8e1c645a83bc",
+        "state": "revoked"
+      },
+      "deniedAfter": {
+        "get": 403,
+        "head": 403,
+        "range": 403
+      }
+    },
+    "lateReply": {
+      "runId": "13194974-2267-419a-b67a-f6edbff7c4db",
+      "stateBeforeRestart": "running",
+      "stateBeforeReply": "uncertain",
+      "stateAfterReply": "uncertain",
+      "duplicateReconciliations": [
+        {
+          "round": 1,
+          "at": "2026-12-05T02:09:39.695Z",
+          "ledgerRows": 5,
+          "providerReceipts": 1
+        },
+        {
+          "round": 2,
+          "at": "2026-12-05T02:09:39.752Z",
+          "ledgerRows": 5,
+          "providerReceipts": 1
+        }
+      ]
+    },
+    "rollback": {
+      "queued": {
+        "name": "queued-b",
+        "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+        "state": "queued",
+        "queueDeadline": 1796436858905,
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "engineBuild": "po-controlled-b-70f3791b2c1f5af7"
+      },
+      "retainedAfterRollback": {
+        "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+        "owner_id": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+        "state": "queued",
+        "error_code": null,
+        "lease_owner": null,
+        "lease_epoch": 0,
+        "retry_used": false,
+        "dispatches": 0,
+        "confirmed": 0,
+        "provider_receipts": 0,
+        "leg": "b",
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "queueDeadline": 1796436858905
+      },
+      "remainingBeforeWorkerLaunchMs": 119541,
+      "claim": {
+        "event": "b-claim-and-settlement",
+        "state": "succeeded",
+        "requestId": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "queueDeadline": 1796436858905,
+        "providerReceipt": "alibaba-bailian:e2cac830-78b7-4670-815a-f4d4cb69ac1d:engine-cb3e6a16-0075-4949-b99a-857971822605",
+        "leaseEpoch": 1,
+        "dispatchAt": 1796436740379,
+        "workerReadbacks": [
+          {
+            "at": "2026-12-05T02:12:20.059Z",
+            "state": "queued",
+            "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+            "leaseOwner": null,
+            "leaseEpoch": 0,
+            "dispatches": 0
+          },
+          {
+            "at": "2026-12-05T02:12:20.777Z",
+            "state": "running",
+            "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+            "leaseOwner": "i0203-b7e54fe97a37-prompt-b",
+            "leaseEpoch": 1,
+            "dispatches": 1
+          },
+          {
+            "at": "2026-12-05T02:12:21.489Z",
+            "state": "running",
+            "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+            "leaseOwner": "i0203-b7e54fe97a37-prompt-b",
+            "leaseEpoch": 1,
+            "dispatches": 1
+          },
+          {
+            "at": "2026-12-05T02:12:22.219Z",
+            "state": "running",
+            "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+            "leaseOwner": "i0203-b7e54fe97a37-prompt-b",
+            "leaseEpoch": 1,
+            "dispatches": 1
+          },
+          {
+            "at": "2026-12-05T02:12:22.954Z",
+            "state": "succeeded",
+            "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+            "leaseOwner": null,
+            "leaseEpoch": 1,
+            "dispatches": 1
+          }
+        ],
+        "actualCostMicroCny": 1900
+      },
+      "final": {
+        "name": "b-receipt",
+        "id": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+        "owner_id": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+        "state": "succeeded",
+        "error_code": "OK",
+        "lease_owner": null,
+        "lease_epoch": 1,
+        "retry_used": false,
+        "dispatches": 1,
+        "confirmed": 1,
+        "provider_receipts": 1,
+        "leg": "b",
+        "snapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+        "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+        "adapter": "prompt-adapter-v2-controlled",
+        "queueDeadline": 1796436858905
+      },
+      "runningA": {
+        "at": "2026-12-05T02:12:19.299Z",
+        "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+        "configurationDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+        "definitionRevision": 17,
+        "policyRevision": 17,
+        "dispatchEnabled": true,
+        "result": null
+      },
+      "bProfileSha256": "aaa0a3b30d53aa497ed8a439a73944b37b255f55efdf026efff6c2fae4ce6a24",
+      "bAdmissionSha256": "04838d3899cade92606abe34a06d47594710bb985837eef30be7e76cfb97798f"
+    }
+  },
+  "evidenceSHA256": {
+    "pdf": "7dc1a89e9cb5580f83e78f001bb4edc50b6c73251e7f32e55d273cf0eb298d0d",
+    "restartAndLate": "668f0b831c517294347ef1a97f1268105cf653defea7f0ef0c57921ac94c5b3f",
+    "switchAndClaim": "641df019d97cdee2488f27a4ea180db550cca3009f1fca6027365fb14deb0117",
+    "billing": "d7561139e75aa53215608df796d5a6a0c862ae680e79f9927b8780a47c4ea619"
+  }
+}

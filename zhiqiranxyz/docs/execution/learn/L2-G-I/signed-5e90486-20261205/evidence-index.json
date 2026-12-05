@@ -1,0 +1,321 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "centralAuth": {
+    "version": "0.1.0",
+    "sourceTree": "47d86820d3a7e9bc6ff134fff90616f4c08d01fd",
+    "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "imageId": "sha256:85eefdb35b2e01a3530e232b9b34f2823218750b545a3d3f8998d92d410d88e4",
+    "manifestDigest": "sha256:8796409b7c05d0c585f806fe0f726620059eb2e0591e7f323aeaa938cf2bbd40"
+  },
+  "fleetManifest": {
+    "file": ".artifacts/i01-5e90486-20261204/verified-fleet-r3/manifest.json",
+    "sha256": "94b4ebe4633965a34ae44bc39a510fdf0cbe35d9e60dbd3d6a2bfa2ca01c87f7"
+  },
+  "fleetReadback": {
+    "file": ".artifacts/i01-5e90486-20261204/verified-fleet-r3/image-readback.json",
+    "sha256": "adb818b0747dc89c7390911a3ef36f97f42b902650cd6ab594d590736b43178c"
+  },
+  "appBinding": {
+    "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+    "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+  },
+  "verifiedInputReceipts": {
+    "L2-G-F": {
+      "status": "PASS",
+      "passed": 941,
+      "total": 941,
+      "exit": 0,
+      "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "componentCounts": {
+        "learn": 621,
+        "tool": 269,
+        "www": 22,
+        "api": 21,
+        "shared": 8
+      },
+      "artifactBinding": "SOURCE_FREEZE",
+      "rawReceipt": {
+        "file": ".artifacts/learn-f08-20261204/5e90486/native/receipt.json",
+        "sha256": "c77e699f39b84ae9b0c03fa616ce0a89fcf222ee1504b0d0f0f4c94ca68d5a0b"
+      },
+      "gate": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-G-F/attempt-11/gate.json",
+        "sha256": "8188cef636d16c47d6dd06873a493e1de63c5ba0c9a2096f62ccc40aa535d25c"
+      },
+      "exitFile": {
+        "file": ".artifacts/learn-f08-20261204/5e90486/final.f08.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "review": {
+        "file": ".artifacts/learn-f08-20261204/5e90486/final.review.json",
+        "sha256": "de459a34f7a66cdca4654edf31ab22fc2b39dd7d92d606c9491dc755601336cf"
+      },
+      "componentReports": {
+        "learn": {
+          "file": ".artifacts/learn-f08-20261204/5e90486/native/vitest.json",
+          "sha256": "ecd50dbbbacd4d1fa53ba9f793ceb24dc0671b7629b7468599cb890db288ae2d"
+        },
+        "tool": {
+          "file": ".artifacts/learn-f08-20261204/5e90486/native/tool-vitest.json",
+          "sha256": "a624b2ef7b238c07ac41aeaac545677059e5a00e0e3b93032659eafa50b5956f"
+        },
+        "www": {
+          "file": ".artifacts/learn-f08-20261204/5e90486/native/www-vitest.json",
+          "sha256": "a11a24dc088183beaeffefe12b03ae7593ba54190d02886fddcaf0917e352a31"
+        },
+        "api": {
+          "file": ".artifacts/learn-f08-20261204/5e90486/native/api-vitest.json",
+          "sha256": "094d2a88c1dbc85a81afa965b64a4cb4b1f1b6898fd0793acf8feea98982b5d4"
+        },
+        "shared": {
+          "file": ".artifacts/learn-f08-20261204/5e90486/native/shared-vitest.json",
+          "sha256": "119c9ae66d20bf0ff917673094fb134e2503c5b15268c226648d36d56e158a69"
+        }
+      }
+    },
+    "L2-I01": {
+      "status": "DONE",
+      "passed": 7,
+      "total": 7,
+      "exit": 0,
+      "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "binding": {
+        "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+        "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+        "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+      },
+      "nativeReceipt": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-5e90486-20261204/native-receipt.json",
+        "sha256": "4038653c94887a51d7e3e38b6f95cb331cb91476f5f47a17391856534bdbf95e"
+      },
+      "nativeReport": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-5e90486-20261204/native-vitest.json",
+        "sha256": "fd3728baecf73f576d80a37564b6940fbd462d0e78faa24f3f8bef197bbf1f30"
+      },
+      "exitFile": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-5e90486-20261204/runner.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "startupReadback": {
+        "file": ".artifacts/i01-5e90486-formal-20261204/invocations/guarded-deploy.stdout",
+        "sha256": "97b02e7ae36e39323c4685157b2be5798169ee1b1436696a48ded29b103499ab"
+      },
+      "readbackDifferencesToI01": {}
+    },
+    "L2-I02-01": {
+      "status": "PASS_I",
+      "passed": 1,
+      "total": 1,
+      "exit": 0,
+      "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "binding": {
+        "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+        "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+        "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+      },
+      "nativeReceipt": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/native-receipt.json",
+        "sha256": "254bdc1da1aef951a11fb85f3d738d0487168fcaa4729244f7d3d70f9f97e2ac"
+      },
+      "nativeReport": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/native-vitest.json",
+        "sha256": "b8c75cfa3f1324119ff546fe06667de6749628629ed6731cfe11c9fcd1ff0dd5"
+      },
+      "exitFile": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/runner.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "startupReadback": {
+        "file": ".artifacts/i02-01-5e90486-20261204/invocations/i02-guarded-deploy.stdout",
+        "sha256": "1b8e7dba1bd93c07531f2a5940f6af613bd9d15e7a3ed2b5de69c97b4d09c763"
+      },
+      "readbackDifferencesToI01": {
+        "auth": [
+          "configDigest",
+          "environmentDigest"
+        ]
+      },
+      "admission": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/i02-01-formal.json",
+        "sha256": "653a1922293daf175f1b98307843fee8cb5f5d83f37ddccb2aa26b83db3f854d"
+      },
+      "temporaryChanges": {
+        "authSessionKeyRotation": true,
+        "evidence": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-5e90486-20261204/summary.json",
+          "sha256": "92b04b2373921537a95267a046ce39f3bdb36ceb40c851ce9ac7b4cb16294ed4"
+        }
+      }
+    },
+    "L2-I02-02": {
+      "status": "PASS_I",
+      "passed": 1,
+      "total": 1,
+      "exit": 0,
+      "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "binding": {
+        "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+        "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+        "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+      },
+      "nativeReceipt": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/quality-5e90486-20261204/native-receipt.json",
+        "sha256": "3e81e319f4fa5f1f74be4a71991c25d733a171ec49aafec07cf85642b10e4468"
+      },
+      "nativeReport": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/quality-5e90486-20261204/native-vitest.json",
+        "sha256": "c69aff86ba2ddb18cfcadd334073e248b2e08c9c84313d00fdc5d27094478e5a"
+      },
+      "exitFile": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/quality-5e90486-20261204/runner.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "startupReadback": {
+        "file": ".artifacts/i02-02-5e90486-20261204/invocations/stage-deploy.stdout",
+        "sha256": "c150f0a63526b31cf37081533ad446d8d64f82ede6fc25ed2cbe93b97e6963fc"
+      },
+      "readbackDifferencesToI01": {
+        "auth": [
+          "configDigest",
+          "environmentDigest"
+        ]
+      },
+      "admission": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/quality-5e90486-20261204/i02-02-formal.json",
+        "sha256": "d144c5e8d5138dc27289f6391b36e2c002e11f2a7fe9931f6f5aae04b3185132"
+      },
+      "temporaryChanges": {
+        "authSessionKeyRotation": true,
+        "qaResponseObserverAndMounts": true,
+        "evidence": {
+          "file": ".artifacts/i02-02-5e90486-20261204/invocations/attach-capture.stdout",
+          "sha256": "f236bea3232a55b3c65ec8b835e7bcd38e4db5914a221d2364740de7ea73778e"
+        },
+        "restoration": {
+          "file": ".artifacts/i02-02-5e90486-20261204/invocations/final-baseline.stdout",
+          "sha256": "ef01c50d36219cc36181936a2cff5570e14e0daa4f762a8db4ed6358fa7d298d"
+        }
+      }
+    },
+    "L2-I02-03": {
+      "status": "PASS_I",
+      "passed": 1,
+      "total": 1,
+      "exit": 0,
+      "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "binding": {
+        "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+        "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+        "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+      },
+      "nativeReceipt": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/native-receipt.json",
+        "sha256": "180c08ba0081e8f460d1a9341107c84769839d6280574aac496aca43b1eec95c"
+      },
+      "nativeReport": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/native-vitest.json",
+        "sha256": "819cfc059bc55119d100d91a4e9e62ce41fab8c10ce35dd36475e780b1acd271"
+      },
+      "exitFile": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/runner.exit",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "admission": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/i02-03-formal.json",
+        "sha256": "7e1fead819cbbb314fd3f7783ba049590018e8a2ce1400c11bc930f3c10e4011"
+      },
+      "startupReadback": {
+        "file": ".artifacts/i02-03-5e90486-20261205/invocations/stage-deploy.stdout",
+        "sha256": "ff35e04c98f103b60a6cc80a020d759196a50c5a78a37cb96a2b374e71cb8178"
+      },
+      "readbackDifferencesToI01": {
+        "auth": [
+          "configDigest",
+          "environmentDigest"
+        ]
+      },
+      "temporaryChanges": {
+        "authSessionKeyRotation": true,
+        "isolatedQaWorkerRestart": true,
+        "temporaryCompatibleBWorker": true,
+        "evidence": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/evidence-index.json",
+          "sha256": "6172750b549b2a651af4b965f812555cd8c4f8763ac89023fee8b9145ec1d89f"
+        },
+        "restoration": {
+          "file": ".artifacts/i02-03-5e90486-20261205/invocations/restore-deployment.stdout",
+          "sha256": "991d74f0458b597de8a393b40d87bd726f424549a3c8c8f8c62e2f5518dcf94b"
+        }
+      }
+    }
+  },
+  "result": "PASS",
+  "reviewStatus": "COMPLETE",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "applicableSql": {
+    "applicableSqlInputSha256": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+    "forwardMigrationsApplied": 0,
+    "sqlPlan": "EMPTY_EQUAL_APPROVED_INVENTORY"
+  },
+  "foundationAcceptance": {
+    "result": "PASS",
+    "source": "用户人工签收",
+    "readbackRetest": false
+  },
+  "targetRollback": {
+    "deployment": {
+      "event": "baseline-restored",
+      "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+      "serviceRowsExact": 8,
+      "observedAt": "2026-12-05T02:18:35.628993+00:00",
+      "currentPointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "pendingRemoved": true,
+      "temporaryWorkersRemoved": true,
+      "temporaryRoleAndEngineDirectoriesRemoved": true,
+      "temporaryAuthOverrideRemoved": true,
+      "fallbackTimersStopped": true
+    },
+    "https": {
+      "www": 200,
+      "learn": 200,
+      "tool": 200,
+      "auth": 200
+    },
+    "readback": {
+      "file": ".artifacts/i02-03-5e90486-20261205/invocations/restore-deployment.stdout",
+      "sha256": "991d74f0458b597de8a393b40d87bd726f424549a3c8c8f8c62e2f5518dcf94b"
+    },
+    "engine": {
+      "name": "initial-a",
+      "at": "2026-12-05T02:12:30.156Z",
+      "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+      "configurationDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+      "definitionRevision": 17,
+      "policyRevision": 17,
+      "dispatchEnabled": true,
+      "result": null
+    },
+    "engineReadback": {
+      "file": ".artifacts/i02-03-5e90486-20261205/switch-and-claim/control-observe-b.json",
+      "sha256": "7f3435c40e2676c02d244ffd7c119bfa2e59e6f7db399cf73464b4a9ddec0ac2"
+    },
+    "coursePublication": {
+      "file": ".artifacts/i02-03-5e90486-20261205/course-final-verification.json",
+      "sha256": "90194ad86d1730511d31e7bd9d4a8fb8dc7f1411618996d6a7b799e970bd668b"
+    },
+    "courseRights": {
+      "file": ".artifacts/i02-03-5e90486-20261205/course-rights-restored.json",
+      "sha256": "35c96b77ca487dbd05aeab237236bb96b71993f7cafafb289a2afb336ad5d7a4"
+    },
+    "quota": {
+      "file": ".artifacts/i02-03-5e90486-20261205/quota-restored.json",
+      "sha256": "83ec88b95eb792730c08c1a639fcc17d20375a6420fff2f9727edb4726a7e5cc"
+    }
+  },
+  "rawRecoveryArchive": {
+    "file": ".artifacts/i02-03-5e90486-20261205/SHA256SUMS",
+    "sha256": "72a1eff63c1d7ebd119384377fe7eb51da4a509c8238e74c6a2f44b5e2ad1c72"
+  }
+}

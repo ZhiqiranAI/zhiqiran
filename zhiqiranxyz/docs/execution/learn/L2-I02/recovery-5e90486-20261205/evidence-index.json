@@ -1,0 +1,182 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "centralAuth": {
+    "version": "0.1.0",
+    "sourceTree": "47d86820d3a7e9bc6ff134fff90616f4c08d01fd",
+    "sourceSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "imageId": "sha256:85eefdb35b2e01a3530e232b9b34f2823218750b545a3d3f8998d92d410d88e4",
+    "manifestDigest": "sha256:8796409b7c05d0c585f806fe0f726620059eb2e0591e7f323aeaa938cf2bbd40"
+  },
+  "test": {
+    "assertion": "L2-TARGET-RECOVERY",
+    "passed": 1,
+    "total": 1,
+    "exitCode": 0,
+    "result": "PASS_I"
+  },
+  "binding": {
+    "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+    "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+    "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+  },
+  "applicableSql": {
+    "applicableSqlInputSha256": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+    "forwardMigrationsApplied": 0,
+    "sqlPlan": "EMPTY_EQUAL_APPROVED_INVENTORY"
+  },
+  "startupReadback": {
+    "file": ".artifacts/i02-03-5e90486-20261205/invocations/stage-deploy.stdout",
+    "sha256": "ff35e04c98f103b60a6cc80a020d759196a50c5a78a37cb96a2b374e71cb8178"
+  },
+  "readbackDifferencesToI01": {
+    "auth": [
+      "configDigest",
+      "environmentDigest"
+    ]
+  },
+  "preflightLog": {
+    "file": ".artifacts/i02-03-5e90486-20261205/invocations/native-preflight.stdout",
+    "sha256": "31893a023856ba13718d66d0abe3f45dc3f1290271a3ce7f5b0454ccd615a208"
+  },
+  "nativeReceipt": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/native-receipt.json",
+    "sha256": "180c08ba0081e8f460d1a9341107c84769839d6280574aac496aca43b1eec95c"
+  },
+  "nativeReport": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/native-vitest.json",
+    "sha256": "819cfc059bc55119d100d91a4e9e62ce41fab8c10ce35dd36475e780b1acd271"
+  },
+  "nativeLog": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/runner.log",
+    "sha256": "0a953f731012470a5941a2a22f7cfc15185e3ca95402caea579ba3a4b779c16d"
+  },
+  "nativeExit": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/runner.exit",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "authorization": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/i02-03-authorization.json",
+    "sha256": "1324d358f83d9889cffead812f929ae5c1fd091c409acc9c61767dc4ad989992"
+  },
+  "formalAdmission": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/i02-03-formal.json",
+    "sha256": "7e1fead819cbbb314fd3f7783ba049590018e8a2ce1400c11bc930f3c10e4011"
+  },
+  "recoveryObservations": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/recovery-observations.json",
+    "sha256": "8062c18c82ebfd161bfa7337da595f7844edd497bc971f3b3d50c88cbdb3689f"
+  },
+  "dispatchLedger": {
+    "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-5e90486-20261205/dispatch-ledger.json",
+    "sha256": "d7561139e75aa53215608df796d5a6a0c862ae680e79f9927b8780a47c4ea619"
+  },
+  "originals": {
+    "pdfActiveRevocation": {
+      "file": ".artifacts/i02-03-5e90486-20261205/pdf-active-revocation.json",
+      "sha256": "7dc1a89e9cb5580f83e78f001bb4edc50b6c73251e7f32e55d273cf0eb298d0d"
+    },
+    "pdfFirstObserver": {
+      "file": ".artifacts/i02-03-5e90486-20261205/pdf-approve-v1-first.json",
+      "sha256": "4ce19cbf5bf4661c4085ab4ccbaa908c54dbd439b7e3a80d288151c71730c4cc"
+    },
+    "historicalCitationBefore": {
+      "file": ".artifacts/i02-03-5e90486-20261205/invocations/reference-before-revocation.stdout",
+      "sha256": "7ada58642aa718a4bbd2a042bba40471e47652fe41d45f3af0063c65c5e0fa37"
+    },
+    "historicalCitationAfter": {
+      "file": ".artifacts/i02-03-5e90486-20261205/worker-originals/reference-revoked.json",
+      "sha256": "2d8cfda736be94bfc31c6a56271360627c207e5b95a572368a9d1e5869bdcd47"
+    },
+    "workerBeforeRestart": {
+      "file": ".artifacts/i02-03-5e90486-20261205/worker-originals/worker-before.txt",
+      "sha256": "394f5f6ffb23da4fecd8742bd95ece6a8401a4094e602cd3d08a023b888bcf72"
+    },
+    "workerAfterRestart": {
+      "file": ".artifacts/i02-03-5e90486-20261205/worker-originals/worker-after.txt",
+      "sha256": "223bad0419d604d6c071d298f9e59622b2cf6c6a9f4232402e143c50381b871f"
+    },
+    "unknownBeforeReply": {
+      "file": ".artifacts/i02-03-5e90486-20261205/worker-originals/after-restart-before-reply.json",
+      "sha256": "ba123c5cb6cbac1b5b5c863ec498964a7d67b73d6547ebae88822ea4c3700e06"
+    },
+    "lateReply": {
+      "file": ".artifacts/i02-03-5e90486-20261205/worker-originals/after-late-reply.json",
+      "sha256": "82bdb3b210a9c88a6a74d016a761b19649c12291676a2090293b263df63a0cdc"
+    },
+    "duplicateReconciliation": {
+      "file": ".artifacts/i02-03-5e90486-20261205/worker-originals/duplicates.json",
+      "sha256": "50add47ac1656689411b6ad635b02c0b3914f150eb5cdd08af4b88c0d3941a17"
+    },
+    "bPreflight": {
+      "file": ".artifacts/i02-03-5e90486-20261205/invocations/b-packet-target-preflight.stdout",
+      "sha256": "b61fcafa592de1ac9ff05bf96b1987b3bf72663f6996e8c954d846e91e396369"
+    },
+    "bRollbackRetention": {
+      "file": ".artifacts/i02-03-5e90486-20261205/switch-and-claim/switch-b.json",
+      "sha256": "d8ca531db97c94e5fd9b27190dfec99c6fabe7db05aa726f465406a505952d26"
+    },
+    "bClaim": {
+      "file": ".artifacts/i02-03-5e90486-20261205/switch-and-claim/b-claim-states.ndjson",
+      "sha256": "14c082e51fafd09c0257e7abc02fcedc9931f36f05be13cc0a3682486b36d188"
+    },
+    "bFinalLedger": {
+      "file": ".artifacts/i02-03-5e90486-20261205/switch-and-claim/ledger-final.json",
+      "sha256": "46639b111ee552ba906342921b72627b5fb8b5ee3347bb6f329c16dc43710e94"
+    }
+  },
+  "restoration": {
+    "deployment": {
+      "event": "baseline-restored",
+      "candidateSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+      "serviceRowsExact": 8,
+      "observedAt": "2026-12-05T02:18:35.628993+00:00",
+      "currentPointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "pendingRemoved": true,
+      "temporaryWorkersRemoved": true,
+      "temporaryRoleAndEngineDirectoriesRemoved": true,
+      "temporaryAuthOverrideRemoved": true,
+      "fallbackTimersStopped": true
+    },
+    "https": {
+      "www": 200,
+      "learn": 200,
+      "tool": 200,
+      "auth": 200
+    },
+    "readback": {
+      "file": ".artifacts/i02-03-5e90486-20261205/invocations/restore-deployment.stdout",
+      "sha256": "991d74f0458b597de8a393b40d87bd726f424549a3c8c8f8c62e2f5518dcf94b"
+    },
+    "engine": {
+      "name": "initial-a",
+      "at": "2026-12-05T02:12:30.156Z",
+      "engineBuild": "po-01170aaa4bde-c0e3934b3cea",
+      "configurationDigest": "e724bde40be14c58948ce5224e2923d448af5ca7af8ee91aefe31d5b50241991",
+      "definitionRevision": 17,
+      "policyRevision": 17,
+      "dispatchEnabled": true,
+      "result": null
+    },
+    "engineReadback": {
+      "file": ".artifacts/i02-03-5e90486-20261205/switch-and-claim/control-observe-b.json",
+      "sha256": "7f3435c40e2676c02d244ffd7c119bfa2e59e6f7db399cf73464b4a9ddec0ac2"
+    },
+    "coursePublication": {
+      "file": ".artifacts/i02-03-5e90486-20261205/course-final-verification.json",
+      "sha256": "90194ad86d1730511d31e7bd9d4a8fb8dc7f1411618996d6a7b799e970bd668b"
+    },
+    "courseRights": {
+      "file": ".artifacts/i02-03-5e90486-20261205/course-rights-restored.json",
+      "sha256": "35c96b77ca487dbd05aeab237236bb96b71993f7cafafb289a2afb336ad5d7a4"
+    },
+    "quota": {
+      "file": ".artifacts/i02-03-5e90486-20261205/quota-restored.json",
+      "sha256": "83ec88b95eb792730c08c1a639fcc17d20375a6420fff2f9727edb4726a7e5cc"
+    }
+  },
+  "rawArchiveChecksums": {
+    "file": ".artifacts/i02-03-5e90486-20261205/SHA256SUMS",
+    "sha256": "72a1eff63c1d7ebd119384377fe7eb51da4a509c8238e74c6a2f44b5e2ad1c72"
+  }
+}

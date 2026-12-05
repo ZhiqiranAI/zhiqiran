@@ -1,0 +1,37 @@
+{
+  "candidateSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "stage": "I",
+  "task": "L2-I02-03",
+  "releaseScope": "L2-I02-03-development-markdown-pdf-recovery",
+  "imageDigest": "sha256:6a67769938e2f9ec9c6f29dc92c30d7ec48a4658e98cc5be8e513b8c08e302b9",
+  "configDigest": "6de089e957163a068758157c8ff3ec01c71da5e4bf6bad6a8352e4d58492c6e8",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+  "startedAt": "2026-12-05T02:04:22.333Z",
+  "endedAt": "2026-12-05T02:12:30.276Z",
+  "pdfStatusesBefore": [
+    200,
+    200,
+    206
+  ],
+  "pdfStatusesAfter": [
+    403,
+    403,
+    403
+  ],
+  "citationBefore": 200,
+  "citationAfter": 403,
+  "lateState": "uncertain",
+  "unknownAutomaticResends": 0,
+  "duplicateReconciliations": 2,
+  "normalPhysicalDispatches": 4,
+  "physicalRetries": 0,
+  "amountMicroCny": 12210,
+  "bRequestId": "972dcde9-d867-4a0d-b3a0-14a40c23b062",
+  "bSnapshotDigest": "3a42e9cf493e052b89c8178e54533f2a004a247df2c6354915bcebb5f03f329d",
+  "bQueueDeadline": 1796436858905,
+  "bPhysicallyDispatchedAt": 1796436740379,
+  "bRemainingBeforeWorkerLaunchMs": 119541,
+  "bLeaseEpoch": 1,
+  "bState": "succeeded"
+}

@@ -1,0 +1,20 @@
+{
+  "stage": "I",
+  "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+  "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+  "adapterVersion": "prompt-adapter-v2-controlled",
+  "artifactSha256": "d4a16a463830a7e162433df6ee6500e2a1e391c3c2c5420666e7cd61efc9411f",
+  "profileDigest": "c28505ccb318e6edf91872d63232ed8cb93f5f636fe974d90b015a3213c36b2c",
+  "readContract": "tool-history-read-v1",
+  "externalActionsAuthorized": true,
+  "gates": [
+    {
+      "id": "L2-G-F",
+      "result": "PASS",
+      "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8"
+    }
+  ],
+  "verifiedAgainstTarget": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "startsAt": "2026-12-05T09:48:09+08:00",
+  "endsAt": "2026-12-06T00:00:00+08:00"
+}
