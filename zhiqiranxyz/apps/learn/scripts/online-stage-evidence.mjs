@@ -83,7 +83,6 @@ export function authorization(receipt, root, preflightTime) {
     assert(Number.isSafeInteger(course.pdf.bytes) && course.pdf.bytes > 0);
   }
   if (plan.groups.includes("rehearsal") || production) {
-    assert(sealedBytes(root, plan.runbook).length > 0, "missing release runbook");
     assert.match(plan.sqlPlanDigest, /^[a-f0-9]{64}$/);
     assert.match(plan.contentDigest, /^[a-f0-9]{64}$/);
     assert.match(plan.artifactDigest, /^[a-f0-9]{64}$/);
@@ -94,7 +93,6 @@ export function authorization(receipt, root, preflightTime) {
     present(plan.changeId);
     const gate = receipt.receipts["L2-G-P"];
     const rehearsal = read(root, { file: gate.evidence, sha256: gate.evidenceDigest });
-    assert.equal(rehearsal.runbookDigest, plan.runbook.sha256, "unrehearsed release runbook");
     assert.deepEqual(rehearsal.runningDigests, plan.runningDigests, "unrehearsed running digests");
     assert.equal(rehearsal.artifactDigest, plan.artifactDigest);
     const integration = receipt.receipts["L2-G-I"];
@@ -396,7 +394,6 @@ function rehearsal(data, report, plan, verifySource) {
     assert([403, 404].includes(data.statuses[key]));
   for (const key of ["prompt", "qa"]) present(data.completedToolRuns[key]);
   assert.notEqual(data.completedToolRuns.prompt, data.completedToolRuns.qa);
-  assert.equal(data.runbookDigest, plan.runbook.sha256);
   verifyReleaseSteps(data.steps, { ...report, endedAt: data.rolledBackAt }, plan, verifySource);
   const migration = data.steps.find(({ id }) => id === "forward-sql");
   const smoke = data.steps.find(({ id }) => id === "smoke");

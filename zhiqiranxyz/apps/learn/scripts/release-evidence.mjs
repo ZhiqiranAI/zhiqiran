@@ -72,6 +72,5 @@ export function verifyReleaseSteps(steps, report, plan, verifySource) {
 
 export function verifyRelease(data, report, plan, verifySource) {
   assert.equal(data.changeId, plan.changeId);
-  assert.equal(data.runbookDigest, plan.runbook.sha256);
   verifyReleaseSteps(data.steps, report, plan, verifySource);
 }

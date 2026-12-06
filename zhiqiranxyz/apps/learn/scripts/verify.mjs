@@ -1324,8 +1324,8 @@ try {
         const { environmentDigest, configDigest, imageDigest, stageAuthorization, stageEvidence } = realAdmission.receipt;
         Object.assign(receipt, { environmentDigest, configDigest, imageDigest, admissionDigest, stageAuthorization, stageEvidence });
         if (task === "L2-P02" || task === "L2-RELEASE") {
-          const { runbook, artifactDigest, runningDigests } = authorization(realAdmission.receipt, realAdmission.root);
-          Object.assign(receipt, { runbookDigest: runbook.sha256, artifactDigest, runningDigests });
+          const { artifactDigest, runningDigests } = authorization(realAdmission.receipt, realAdmission.root);
+          Object.assign(receipt, { artifactDigest, runningDigests });
         }
       }
       receipt.result = "PASS_" + stage;

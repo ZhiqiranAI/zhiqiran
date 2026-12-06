@@ -34,6 +34,8 @@ LEARN_ADAPTER_MODE=real node scripts/verify.mjs RELEASE --phase L2 --admission "
 - `stageAuthorization` 引用授权文件。引用格式为 `{"file":"相对路径","sha256":"文件的64位小写十六进制 SHA-256"}`。授权正文包括相同的阶段、任务、SHA、三个摘要及范围，另含 `result: "APPROVED"`、approvedBy、targetId、groups、startsAt、endsAt。I/P 使用 `isolation: "non-production"`，RELEASE 使用 `isolation: "production"`。
 - `stageEvidence` 按上表逐组引用目标产生的 JSON。每份含同一组绑定字段、授权的 targetId、group、`mode: "real"`、带时区的 startedAt 与 endedAt，以及 observations。使用每次真实运行的记录；测试中的内存样例仅用于本地校验代码。
 
+生产准入从已签 G-I、G-P 核对同候选整包和六单元摘要。发布手册作为可选操作参考。实际迁移、启动、冒烟和开放结果使用带摘要的原始运行记录。
+
 | 观测组 | 采集与校验 |
 | --- | --- |
 | course | 第一节游客读 Markdown，第三节对游客和无权账号返回 404、对指定学员返回 200。串联续学、提交、导师反馈、复测、本人导出，以及同一已批准 PDF 的字节核对、换源和撤权。 |
@@ -41,7 +43,7 @@ LEARN_ADAPTER_MODE=real node scripts/verify.mjs RELEASE --phase L2 --admission "
 | recovery | 对比 Worker 重启前后实例、供应商交易与唯一账本记录的用量、金额、币种，核对未知结果重发次数、引用和委托撤权及晚到响应。 |
 | load | 记录预热及采样起止、浏览器和网络。20 个账号分别提供读取与保存时间序列。三批真实请求保留父 ID、派发 ID、账号、受理及执行耗时。cold/page/sync 每样本提供 id、at、ms。由原始样本计算分位并核对复测调度时限。 |
 | restore | 记录备份 ID、最后可恢复写入、故障、开始恢复、恢复可用四个时间点。对比恢复基准和恢复后的权限、删除、进度、内容及复测摘要。 |
-| rehearsal | 按批准的发布手册在隔离目标演练，留发布步骤、受限启动冒烟、回退标识与回退后冒烟。 |
+| rehearsal | 在隔离目标记录实际执行步骤、受限启动冒烟、回退标识与回退后冒烟。 |
 | release | 归档生产变更号、受审迁移、实际启动的制品、冒烟、开放顺序和交接。 |
 
 课程角色、原件、发布步骤、证据归档和责任人见[验收修复与执行单](../../../docs/admission/l2-p/first-batch-acceptance-repair.md)。各组字段、单位及样例见[开发验证用例](../tests/online-stage-policy.test.ts)和[实际校验器](../scripts/online-stage-evidence.mjs)。

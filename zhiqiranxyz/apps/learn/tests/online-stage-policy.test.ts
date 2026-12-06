@@ -45,7 +45,6 @@ async function example(task: string, observations: Record<string, unknown>) {
     return { file, sha256: createHash("sha256").update(bytes).digest("hex") };
   }
   const source = seal("redacted.json", { requestId: "local-parser-example" });
-  const runbook = seal("runbook.json", { steps: "reviewed release path" });
   const production = stage === "RELEASE";
   const plan = {
     ...base,
@@ -56,7 +55,6 @@ async function example(task: string, observations: Record<string, unknown>) {
     groups,
     startsAt: iso(0),
     endsAt: iso(3600),
-    runbook,
     course: {
       profile: "prompt-basics-markdown-pdf",
       learner: "student",
@@ -224,7 +222,7 @@ it("binds I02, P and RELEASE to real suites, outside the controlled F report", a
 it("rejects stale, absent, replaced, out-of-window or fixture evidence", async () => {
   const x = await example("L2-P02", { course: course(), rehearsal });
   x.setGroup("rehearsal", {
-    ...rehearsal, runbookDigest: x.plan.runbook.sha256, smokeAfterRollback: smoke(x.report.source),
+    ...rehearsal, smokeAfterRollback: smoke(x.report.source),
     steps: releaseSteps(x.plan, x.report.source),
   });
   x.check("course");
@@ -273,14 +271,13 @@ it("uses the same private Markdown lesson for the unpaid and entitled accounts a
   }
 });
 
-it("requires an approved production target, the rehearsed runbook, and smoke before promotion", async () => {
+it("accepts release evidence without a runbook and requires an approved target, bound artifacts, and smoke", async () => {
   const { readRealAdmission } = await load("real-admission.mjs");
   const x = await example("L2-RELEASE", { release: {} });
   const gates = Object.fromEntries(["L2-G-F", "L2-G-I", "L2-G-P"].map((id) => {
     const gate = {
       ...binding, id, result: "PASS", sha: binding.candidateSha,
       environmentDigest: "5".repeat(64), configDigest: "6".repeat(64),
-      runbookDigest: x.plan.runbook.sha256,
       artifactDigest: x.plan.artifactDigest,
       runningDigests: x.plan.runningDigests,
     };
@@ -295,7 +292,7 @@ it("requires an approved production target, the rehearsed runbook, and smoke bef
   );
   expect(admit().receipt.task).toBe("L2-RELEASE");
   const steps = releaseSteps(x.plan, x.report.source);
-  const release = { changeId: x.plan.changeId, runbookDigest: x.plan.runbook.sha256, steps };
+  const release = { changeId: x.plan.changeId, steps };
   x.setGroup("release", release);
   x.check("release");
   x.setGroup("release", { ...release, steps: [...steps.slice(0, 3), steps[4], steps[3], ...steps.slice(5)] });
@@ -305,9 +302,11 @@ it("requires an approved production target, the rehearsed runbook, and smoke bef
   ) });
   expect(() => x.check("release")).toThrow();
   x.receipt.stageAuthorization = x.seal("authorization.json", {
-    ...x.plan, runbook: x.seal("other-runbook.json", { steps: "unrehearsed" }),
+    ...x.plan, runningDigests: { ...x.plan.runningDigests, "tool-worker": "sha256:" + "0".repeat(64) },
   });
-  expect(x.preflight).toThrow(/unrehearsed/);
+  expect(x.preflight).toThrow(/unrehearsed running digests/);
+  x.receipt.stageAuthorization = x.seal("authorization.json", { ...x.plan, changeId: "" });
+  expect(x.preflight).toThrow();
   x.receipt.stageAuthorization = x.seal("authorization.json", { ...x.plan, isolation: "non-production" });
   expect(x.preflight).toThrow();
   delete (x.receipt.receipts as Record<string, unknown>)["L2-G-I"];

@@ -21,8 +21,8 @@
 
 | 入口 | 可执行的检查与关口 | 责任人 |
 | --- | --- | --- |
-| P02 隔离演练 | 用已登记的交付路径和同一份手册演练下表步骤。还原兼容制品，回读现有 schema／权限／内容、旧 Worker 围栏，再跑同一组冒烟。须先通过新候选的 G-I 和 P01。通过后签 G-P，签名回执绑定 P02、手册摘要和实际六单元制品。 | 交付工程、Learn／Tool QA、DBA 和 SRE；发布负责人签收 |
-| 生产交付预检 | 用受信登记生成生产 `manifest/context`，运行 `node scripts/delivery-cli.mjs validate "$L2_DELIVERY_INPUT" "$L2_EVIDENCE_ROOT"`。核对生产基线、私仓及可兼容版本。部署清单的 `runbookDigest` 和 `context.rehearsal` 指向已批准的演练手册及 I/P 环境、配置摘要。 | 交付工程和生产运维准备，发布负责人复核 |
+| P02 隔离演练 | 用已登记的交付路径演练下表步骤。还原兼容制品，回读现有 schema／权限／内容、旧 Worker 围栏，再跑同一组冒烟。须先通过新候选的 G-I 和 P01。P01/P02 已人工签收时直接引用实际签收。G-P 回执绑定实际整包和六单元制品。 | 交付工程、Learn／Tool QA、DBA 和 SRE；发布负责人签收 |
+| 生产交付预检 | 用受信登记生成生产 `manifest/context`，运行 `node scripts/delivery-cli.mjs validate "$L2_DELIVERY_INPUT" "$L2_EVIDENCE_ROOT"`。核对生产基线、私仓及可兼容版本。交付校验直接读取 G-I 的配置及环境摘要，并与 G-P 核对。 | 交付工程和生产运维准备，发布负责人复核 |
 | 生产准入和执行 | 用下列 `--validate-only` 入口核对准入。同 SHA G-F、G-I、G-P、受审生产工单和窗口齐全后，由目标运维在变更单内执行批准命令。任一步失败或结果未知时停止开放，保留原始回执，核明实际状态后按批准的兼容回退并重做冒烟。 | 发布负责人作 GO 决策，生产运维执行，DBA／存储负责迁移和恢复 |
 | 冒烟、推广和归档 | 受限启动后采集十项冒烟并由 QA 复核，批准开放后依次启用工作坊、资料问答、已批准的课程／原件与受众。随后用下列正式入口复核归档文件。 | Learn／Tool QA、身份／存储负责人验证；内容／工具运营操作开关；SRE 接班 |
 
@@ -46,7 +46,7 @@ LEARN_ADAPTER_MODE=real node scripts/verify.mjs RELEASE --phase L2 --admission "
 
 十组冒烟包括 HTTPS/SSO 与注销（`https-sso-logout`）、批准课程各角色（`course-roles`）、私有原件（`private-original`）、本人导出（`personal-export`）、Worker 与转换器（`workers-converter`）、工作坊（`prompt-workshop`）、资料问答（`document-qa`）、退役入口（`retired-paths`）、ADP 服务端封闭（`adp-closed`）及收款和模拟 API（`payments-closed`）。生产课程与原件使用正式批准的探测内容和受众。核对两个真实渠道均关闭、支付确认模拟 API 禁用、未购仍未取得权益。分别留两个独立成功的工具 run ID。每项写 `result: "PASS"`、脱敏原始文件引用 `source`。具体正反例和操作责任见[发布单](../../execution/learn/L2-RELEASE/attempt-01/production-release-order.md)。
 
-P02 和 RELEASE 的授权附件都保存已评审 `runbook` 的文件引用、`sqlPlanDigest`、`contentDigest`、制品组合 `artifactDigest` 和六单元 `runningDigests`。生产另填 `changeId`、单独批准的目标和配置。G-I、G-P 保留同一 I/P 环境及配置摘要，G-P 记录 `runbookDigest` 和六单元 digest。各报告的 `source`、各步骤及冒烟项的 `source` 均引用该受控目录内的脱敏文件与 SHA-256。步骤保留 `id/result/operator/at/source`，P02 另记 `smokeAfterRollback`。归档目录留准入、前置、手册、原始脱敏观测与 runner 输出的 `receipt.json`、`vitest.json` 和执行日志。保留失败及未知观察，回执提交生产工单复核。签发最终 `L2-RELEASE DONE` 时带 `sha`、实际 `releaseDigest`、正式验收回执的引用与摘要、实际开放记录及值守签收。[校验器](../../../apps/learn/scripts/release-evidence.mjs) · [受控样例](../../../apps/learn/tests/online-stage-policy.test.ts)
+P02 和 RELEASE 的授权附件保存 `sqlPlanDigest`、`contentDigest`、整包 `artifactDigest` 和六单元 `runningDigests`。生产另填 `changeId`、单独批准的目标和配置。G-I、G-P 保留一致的 I/P 环境及配置摘要，G-P 记录六单元 digest。发布手册作为可选操作参考。各报告、步骤及冒烟项的 `source` 引用脱敏原件与 SHA-256。步骤保留 `id/result/operator/at/source`，P02 另记 `smokeAfterRollback`。归档保全原始观测、失败及未知状态，以及 runner 回执、报告和日志。最终 `L2-RELEASE DONE` 写入 `sha`、实际 `releaseDigest`、正式回执的引用与摘要、实际开放记录及值守签收。[校验器](../../../apps/learn/scripts/release-evidence.mjs) · [受控样例](../../../apps/learn/tests/online-stage-policy.test.ts)
 
 ## 新候选签收
 

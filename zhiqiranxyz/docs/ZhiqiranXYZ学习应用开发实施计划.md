@@ -113,7 +113,7 @@ ADP 已有 F07 本地证据见[整包回执](./execution/learn/L2-F07-03/attempt
 | --- | --- | --- |
 | 2 · L2-I02-01～03 → L2-G-I | `BLOCKED`，候选 `b0e5a05` | I02-01 10/10，I02-02 正式 1/1。I02-03 的 B 单次补验已用完重新入队授权，Worker 启动摘要不匹配，零派发。入队前摘要校验已离线通过 12/12。待新的目标复验授权，正式 I02-03 通过后签收同候选 G-I。[I02-03 复验结果](./execution/learn/L2-I02/attempt-17/report.md) · [离线修复回执](./execution/learn/L2-I02/attempt-18/report.md) · [历史联调签收](./execution/learn/L2-G-I/attempt-02/gate.json) |
 | 4 · L2-G-P | `PASS`，候选 `f1d356a` | 同 SHA G-F、G-I、六制品 6/6 及目标配置和环境摘要已核对。P01、P02 沿用人工签收。[G-P 签收](./execution/learn/L2-G-P/signed-f1d356a-20261206/report.md) |
-| 5 · L2-RELEASE-01～03 | `NO-GO`，生产 `NOT_RUN`，候选 `f1d356a` | 同 SHA G-F、G-I、G-P 已齐。待生产兼容制品、同候选发布手册演练绑定、生产变更单及目标、适用 SQL、回退点、冒烟准备和值守。[放行核对](./execution/learn/L2-RELEASE/readiness-f1d356a-20261206/go-no-go.md) |
+| 5 · L2-RELEASE-01～03 | `NO-GO`，生产 `NOT_RUN`，已验候选 `f1d356a` | 发布手册及摘要已退出准入。生产仍待兼容制品及其门禁绑定、实际目标和变更批准。按批准单登记适用 SQL、回退点、生产冒烟和值守。[前次放行核对](./execution/learn/L2-RELEASE/readiness-f1d356a-20261206/go-no-go.md) |
 
 ### 内容、支付与下一期教练
 

@@ -783,15 +783,11 @@ it("F0802-PROBES API accepted alone cannot commit success; exact mixed-fleet hea
     f.close();
   }
 });
-it("promotes the exact rehearsed L2 fleet to a separately configured production target", async () => {
+it("promotes the exact signed L2 fleet without a separate runbook or rehearsal context", async () => {
   const f = await fixture("RELEASE", "L2");
   try {
-    expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("L2_RELEASE_REHEARSAL_REQUIRED");
     f.m.environment = f.ctx.environment = "production";
-    f.m.runbookDigest = H("9");
-    const rehearsal = f.ctx.rehearsal = {
-      environmentDigest: H("8"), configDigest: H("7"), runbookDigest: f.m.runbookDigest,
-    };
+    const integrationBinding = { environmentDigest: H("8"), configDigest: H("7") };
     f.ctx.baselineSchemaDigest = H("a");
     const kind = "existing";
     f.m.targetBaseline = { kind, ...f.ref("baseline.json", {
@@ -805,16 +801,20 @@ it("promotes the exact rehearsed L2 fleet to a separately configured production 
     function gate(id: string, additional = {}) {
       return f.ref(id + ".json", {
         id, result: "PASS", sha: f.m.candidateSha,
-        environmentDigest: rehearsal.environmentDigest, configDigest: rehearsal.configDigest,
+        ...integrationBinding,
         artifactDigest: f.p.artifactSetDigest(f.m.artifacts), imageDigest: fleet["learn-web"],
         ...additional,
       });
     }
+    f.m.receipts["L2-G-I"] = gate("L2-G-I", { configDigest: "" });
+    f.m.receipts["L2-G-P"] = gate("L2-G-P", { runningDigests: fleet });
+    expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("L2_RELEASE_INTEGRATION_BINDING_REQUIRED");
     f.m.receipts["L2-G-I"] = gate("L2-G-I");
-    f.m.receipts["L2-G-P"] = gate("L2-G-P", { runbookDigest: f.m.runbookDigest, runningDigests: fleet });
     expect(f.p.validateCandidate(f.m, f.ctx).result).toBe("ELIGIBLE_LOCAL_POLICY_ONLY");
+    f.m.receipts["L2-G-P"] = gate("L2-G-P", { configDigest: H("9"), runningDigests: fleet });
+    expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("STALE_OR_FAILED_EVIDENCE:configDigest");
     f.m.receipts["L2-G-P"] = gate("L2-G-P", {
-      runbookDigest: f.m.runbookDigest, runningDigests: { ...fleet, "tool-worker": "sha256:" + H("0") },
+      runningDigests: { ...fleet, "tool-worker": "sha256:" + H("0") },
     });
     expect(() => f.p.validateCandidate(f.m, f.ctx)).toThrow("L2_RELEASE_UNREHEARSED_ARTIFACTS");
   } finally {

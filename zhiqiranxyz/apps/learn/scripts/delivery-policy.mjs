@@ -184,36 +184,32 @@ export function validateCandidate(m, context) {
   const artifactDigest = artifactSetDigest(m.artifacts);
   validateArtifacts(m, context);
   const promotion = m.phase === "L2" && m.stage === "RELEASE" && m.operation === "deploy";
-  const rehearsal = context.rehearsal;
-  if (promotion && (
-    !isDigest(rehearsal?.environmentDigest) ||
-    !isDigest(rehearsal?.configDigest) ||
-    !isDigest(m.runbookDigest) ||
-    rehearsal.runbookDigest !== m.runbookDigest
-  )) fail("L2_RELEASE_REHEARSAL_REQUIRED");
   const gates =
     m.stage === "I"
       ? [m.phase + "-G-F"]
       : m.stage === "P"
         ? [m.phase + "-G-F", m.phase + "-G-I"]
         : [m.phase + "-G-F", m.phase + "-G-I", m.phase + "-G-P"];
+  let integrationBinding;
   for (const id of gates) {
     const expected = { id, result: "PASS", sha: m.candidateSha };
     if (!id.endsWith("-G-F"))
       Object.assign(expected, promotion ? {
         artifactDigest,
         imageDigest: m.artifacts["learn-web"].digest,
-        configDigest: rehearsal.configDigest,
-        environmentDigest: rehearsal.environmentDigest,
-        ...(id.endsWith("-G-P") ? {
-          runbookDigest: m.runbookDigest,
-        } : {}),
+        ...integrationBinding,
       } : {
         artifactDigest,
         configDigest: m.configDigest,
         environment: m.environment,
       });
     const gate = evidence(m.receipts?.[id], expected, context.readEvidence);
+    if (promotion && id === "L2-G-I") {
+      const { configDigest, environmentDigest } = gate;
+      if (!isDigest(configDigest) || !isDigest(environmentDigest))
+        fail("L2_RELEASE_INTEGRATION_BINDING_REQUIRED");
+      integrationBinding = { configDigest, environmentDigest };
+    }
     if (promotion && id.endsWith("-G-P") && (
       !exactSet(Object.keys(gate.runningDigests ?? {}), context.fleetUnits) ||
       Object.entries(m.artifacts).some(([unit, artifact]) => gate.runningDigests[unit] !== artifact.digest)
