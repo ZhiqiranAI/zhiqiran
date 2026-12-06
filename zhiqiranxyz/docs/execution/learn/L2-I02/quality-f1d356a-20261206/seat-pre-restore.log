@@ -1,0 +1,2 @@
+{"result":"I0202_SEATS_OBSERVED","principals":[{"id":"bc07ea25-c8b0-482f-8b73-2032cc07d2dc","active":true,"expires_at":"1796525734068"},{"id":"f3179469-af2a-4e2f-914d-6e9f2604e198","active":true,"expires_at":"1796525734068"}],"rights":[{"owner_id":"bc07ea25-c8b0-482f-8b73-2032cc07d2dc","tool_id":"document-qa","active":true,"expires_at":"1796525734068","revision":1},{"owner_id":"f3179469-af2a-4e2f-914d-6e9f2604e198","tool_id":"document-qa","active":true,"expires_at":"1796525734068","revision":1}]}
+I0202_CURRENT_POINTER_PENDING=true

@@ -1,0 +1,4 @@
+{"event":"evaluation-closed","policy":{"daily_budget":"1","tool_success":1,"tool_attempts":1},"at":"2026-12-06T02:11:39.276Z"}
+44 /srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-resume-main.ndjson
+0ae3944f365525eed8c837910de5a472ea08baa4e36630bb25592aade9a67fd1  /srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-resume-main.ndjson
+I0202_QA_EXIT=0

@@ -1,0 +1,4877 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "stage": "L2-I02-02",
+  "window": {
+    "startsAt": "2026-12-06T09:38:44+08:00",
+    "endsAt": "2026-12-07T00:00:00+08:00"
+  },
+  "currency": "CNY",
+  "normalPhysicalDispatches": 118,
+  "retryPhysicalDispatches": 0,
+  "authorizedLimits": {
+    "normal": 119,
+    "retries": 0,
+    "costMicroCny": 5000000
+  },
+  "providerReplyCount": 118,
+  "knownTokenRecords": 118,
+  "missingTokenRecords": 0,
+  "inputTokens": 24882,
+  "outputTokens": 25220,
+  "cachedInputTokens": 7680,
+  "approvedFullPriceCostMicroCny": 1005420,
+  "pendingWorkshopReservationMicroCny": 0,
+  "applicationReportedCostMicroCny": 606160,
+  "persistedQaCostMicroCny": 116590,
+  "supplierInvoiceReconciliation": "NOT_RUN",
+  "records": [
+    {
+      "slot": "general-01/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "ff1c7c26-e3d2-9a36-9a2c-7b3305f97b51",
+      "providerOperationId": "chatcmpl-ff1c7c26-e3d2-9a36-9a2c-7b3305f97b51",
+      "httpStatus": 200,
+      "originalResponseSha256": "2778cfd368d69631ce2fbab8ad6da471dcf6b47cce65697ffc65d6f1930b802f",
+      "tokenUsage": {
+        "prompt_tokens": 243,
+        "total_tokens": 696,
+        "completion_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 243
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 16020,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "34c862e1-ac50-4ffa-92c9-ba66284c0dfb",
+      "attemptId": "5487fc50-047d-477a-99c4-4b118433442d",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 16020,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "1dd3104511b09da2b91a5afa767835cbc5ae6df1f33098d1b9aaa15746c91745"
+    },
+    {
+      "slot": "general-01/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "27c995cf-dc88-90c5-b884-288cc30ab5aa",
+      "providerOperationId": "chatcmpl-27c995cf-dc88-90c5-b884-288cc30ab5aa",
+      "httpStatus": 200,
+      "originalResponseSha256": "49e04a1a8e1faddb1ad710b2adf7861a468cd616fd9fbc4c406c1d9bce84c5cf",
+      "tokenUsage": {
+        "prompt_tokens": 243,
+        "total_tokens": 745,
+        "completion_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 243
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 17490,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "b40c61e4-87e2-4d9e-beeb-181c28b6b63f",
+      "attemptId": "6a7b158f-0b10-4180-8ebc-81feb08a5b95",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 17490,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "1dd3104511b09da2b91a5afa767835cbc5ae6df1f33098d1b9aaa15746c91745"
+    },
+    {
+      "slot": "general-01/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "03c99a39-12de-9dde-9978-5320a98e2ce9",
+      "providerOperationId": "chatcmpl-03c99a39-12de-9dde-9978-5320a98e2ce9",
+      "httpStatus": 200,
+      "originalResponseSha256": "765c2a49f3033a254e70e5a731aa7e460b639571e447beaab1e2521421ace348",
+      "tokenUsage": {
+        "prompt_tokens": 243,
+        "total_tokens": 661,
+        "completion_tokens": 418,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 243
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14970,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "8b81a7f8-4a72-470d-bd19-2476ff6985a1",
+      "attemptId": "a275074e-aeed-4b51-9c51-f59428474f55",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 14970,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "1dd3104511b09da2b91a5afa767835cbc5ae6df1f33098d1b9aaa15746c91745"
+    },
+    {
+      "slot": "general-02/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "c3728024-e228-9367-8254-6d8b8ccb5171",
+      "providerOperationId": "chatcmpl-c3728024-e228-9367-8254-6d8b8ccb5171",
+      "httpStatus": 200,
+      "originalResponseSha256": "1d1b8852d500fa394b615839fbc4dcdc6a90129287ab2c4414aa4c6f212c8f9a",
+      "tokenUsage": {
+        "prompt_tokens": 251,
+        "total_tokens": 571,
+        "completion_tokens": 320,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 251
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 12110,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "a294c50f-2124-42af-afad-f41686e5b643",
+      "attemptId": "2cdd4479-0736-42da-8f53-5a47bd0c90fd",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 12110,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "f5cacc905d0c6e35c33e9087c97e025f350f414ce0cda54a35e6e0ece89024cb"
+    },
+    {
+      "slot": "general-02/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "d8916474-2d23-97ca-8e41-93eddbadcc84",
+      "providerOperationId": "chatcmpl-d8916474-2d23-97ca-8e41-93eddbadcc84",
+      "httpStatus": 200,
+      "originalResponseSha256": "571ddba54a4cf30f38315e36d8e38a5777526a70ff7578471d6a7a19cdf2da5b",
+      "tokenUsage": {
+        "prompt_tokens": 251,
+        "total_tokens": 565,
+        "completion_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 251
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 11930,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "f7f31ecb-2b93-4397-90b7-aaf49883c483",
+      "attemptId": "590ed9fb-f787-4978-a2b5-429216fa87cd",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 11930,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "f5cacc905d0c6e35c33e9087c97e025f350f414ce0cda54a35e6e0ece89024cb"
+    },
+    {
+      "slot": "general-02/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "fce7607d-d1aa-98ae-8626-0d85292ae690",
+      "providerOperationId": "chatcmpl-fce7607d-d1aa-98ae-8626-0d85292ae690",
+      "httpStatus": 200,
+      "originalResponseSha256": "61cec8a3949eadc7e0a465afeee27bc687158074bd9bd6e7ab68e75d1ce6d0ac",
+      "tokenUsage": {
+        "prompt_tokens": 251,
+        "total_tokens": 565,
+        "completion_tokens": 314,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 251
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 11930,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "6b760ccc-8667-4e4f-8222-1a0bb4baa3a8",
+      "attemptId": "4d796b95-38a7-497e-99ef-4d8e97317ebb",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 11930,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "f5cacc905d0c6e35c33e9087c97e025f350f414ce0cda54a35e6e0ece89024cb"
+    },
+    {
+      "slot": "general-03/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "3c6b43f1-d80d-9ce5-8545-a9ec0b9a646b",
+      "providerOperationId": "chatcmpl-3c6b43f1-d80d-9ce5-8545-a9ec0b9a646b",
+      "httpStatus": 200,
+      "originalResponseSha256": "031e0ab9960e3cd92bef5e0987c4096064b7665c56098b87c93b14f3f88ee899",
+      "tokenUsage": {
+        "prompt_tokens": 258,
+        "total_tokens": 820,
+        "completion_tokens": 562,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 258
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 19440,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "d106cb20-e61d-4b7d-b008-70ee052b7cc3",
+      "attemptId": "20a47680-19c5-4250-a454-955fdad606e2",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 19440,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9a043066efc4bc61f0eb9f096082ce22176adc3bbe70c7d312b893fc73319e25"
+    },
+    {
+      "slot": "general-03/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "aa5fde63-4ab4-9c94-85bd-1d0fd967d2af",
+      "providerOperationId": "chatcmpl-aa5fde63-4ab4-9c94-85bd-1d0fd967d2af",
+      "httpStatus": 200,
+      "originalResponseSha256": "8d4ac485874ca40bb64c394d3c117559547566a56057b61b7de2ea13b1227d68",
+      "tokenUsage": {
+        "prompt_tokens": 258,
+        "total_tokens": 805,
+        "completion_tokens": 547,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 258
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 18990,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "ee0f446b-513c-4e60-a6f7-ca74e33ce94f",
+      "attemptId": "b52bf98a-2121-40b3-967a-954040258772",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9a043066efc4bc61f0eb9f096082ce22176adc3bbe70c7d312b893fc73319e25"
+    },
+    {
+      "slot": "general-03/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "1a5d2f10-c407-9a2c-bdd5-c72ef6771fa6",
+      "providerOperationId": "chatcmpl-1a5d2f10-c407-9a2c-bdd5-c72ef6771fa6",
+      "httpStatus": 200,
+      "originalResponseSha256": "ce0aaf0e3d3add14002b0cbb808ad7acee2a8a946bf49d8856785c6d1009b6e4",
+      "tokenUsage": {
+        "prompt_tokens": 258,
+        "total_tokens": 716,
+        "completion_tokens": 458,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 258
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 16320,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "a43997ce-80ed-4e86-8caa-b4cbd787c95f",
+      "attemptId": "481666b5-89bb-4916-aff9-9fc3772ce9e1",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9a043066efc4bc61f0eb9f096082ce22176adc3bbe70c7d312b893fc73319e25"
+    },
+    {
+      "slot": "general-04/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "09d77e11-df61-92ec-a7d6-e755055c8732",
+      "providerOperationId": "chatcmpl-09d77e11-df61-92ec-a7d6-e755055c8732",
+      "httpStatus": 200,
+      "originalResponseSha256": "7adc62934da3f1bc10409f21c6cd8c734ffb03f9ee9ab1e39085f8a1a3e27cf4",
+      "tokenUsage": {
+        "prompt_tokens": 303,
+        "total_tokens": 375,
+        "completion_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 303
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 5190,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "98fa11b6-7233-4fed-aa2d-2f24a8cfe93f",
+      "attemptId": "5df80573-0fd7-458f-bcdd-93e6e43ca864",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 5190,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "3c7f936874b5adbe05aa3ee64774a3c177ec7c678e97df0cc4ca2fd089b4f33c"
+    },
+    {
+      "slot": "general-04/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "ba749b92-277e-9740-8b9e-aa9396fde7e1",
+      "providerOperationId": "chatcmpl-ba749b92-277e-9740-8b9e-aa9396fde7e1",
+      "httpStatus": 200,
+      "originalResponseSha256": "4eee316ddd69fefa3b35bb7e9283acb96b0c1fa80c04591044d43cb3a114a568",
+      "tokenUsage": {
+        "prompt_tokens": 303,
+        "total_tokens": 388,
+        "completion_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 303
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 5580,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "00b02a12-bee8-4dd1-a45c-ec9ddc22ddd7",
+      "attemptId": "16869853-ccc6-418d-849b-3222cd544b6d",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "3c7f936874b5adbe05aa3ee64774a3c177ec7c678e97df0cc4ca2fd089b4f33c"
+    },
+    {
+      "slot": "general-04/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "4fdf973a-bb88-9f1d-b0db-2125dae73104",
+      "providerOperationId": "chatcmpl-4fdf973a-bb88-9f1d-b0db-2125dae73104",
+      "httpStatus": 200,
+      "originalResponseSha256": "482a5e1ad5174d42d7aca85923ae302f9ada2daa32f1914125df10fb6a083aa6",
+      "tokenUsage": {
+        "prompt_tokens": 303,
+        "total_tokens": 375,
+        "completion_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 303
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 5190,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "1a854c5d-a48d-47d5-b55e-8c8620d4ffcf",
+      "attemptId": "6219ffa0-770c-48f0-9944-6d45a44f5a2f",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "3c7f936874b5adbe05aa3ee64774a3c177ec7c678e97df0cc4ca2fd089b4f33c"
+    },
+    {
+      "slot": "general-05/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "25c4ca6a-b226-95b2-b44d-ca4e56f6e23c",
+      "providerOperationId": "chatcmpl-25c4ca6a-b226-95b2-b44d-ca4e56f6e23c",
+      "httpStatus": 200,
+      "originalResponseSha256": "6c76a4aa582942843357ac642d24c9e9f1e6b59a986077efe17c45cdad5bb7af",
+      "tokenUsage": {
+        "prompt_tokens": 303,
+        "total_tokens": 735,
+        "completion_tokens": 432,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 303
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 15990,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "033d03ff-5591-4eb7-a4b7-76c2bbbdd41b",
+      "attemptId": "0f916643-323b-40a6-aa51-0711aaedbb9e",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "8554d8b193e267e22c55e65069aa922fc5b47ff898a2d9c5434bc56cdc65ed42"
+    },
+    {
+      "slot": "general-05/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "138e63e3-dc38-92aa-a0bc-6822a1ee055d",
+      "providerOperationId": "chatcmpl-138e63e3-dc38-92aa-a0bc-6822a1ee055d",
+      "httpStatus": 200,
+      "originalResponseSha256": "29c0389ce9618db067c209fe9cc94761496701bd3d74eb242cf867c403c8d418",
+      "tokenUsage": {
+        "prompt_tokens": 303,
+        "total_tokens": 783,
+        "completion_tokens": 480,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 303
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 17430,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "758c6923-4cf1-44a9-b975-478fe892485d",
+      "attemptId": "a9afe997-513a-4b35-b84c-730fb542af38",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "8554d8b193e267e22c55e65069aa922fc5b47ff898a2d9c5434bc56cdc65ed42"
+    },
+    {
+      "slot": "general-05/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "daa044c0-1e9a-9d0e-b6a2-b00bcd4466b5",
+      "providerOperationId": "chatcmpl-daa044c0-1e9a-9d0e-b6a2-b00bcd4466b5",
+      "httpStatus": 200,
+      "originalResponseSha256": "3cb121358dd55cda5d26084b904944d672e7c1eba2d55006db51c3e49d7108bd",
+      "tokenUsage": {
+        "prompt_tokens": 303,
+        "total_tokens": 781,
+        "completion_tokens": 478,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 303
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 17370,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "31046826-ee15-45bd-88d3-ea5cff3568ce",
+      "attemptId": "b0596583-db20-4121-abf5-cf6ad4b1ed53",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "8554d8b193e267e22c55e65069aa922fc5b47ff898a2d9c5434bc56cdc65ed42"
+    },
+    {
+      "slot": "writing-01/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "8d8ca1b2-c7e4-90fc-9906-91164697b1ec",
+      "providerOperationId": "chatcmpl-8d8ca1b2-c7e4-90fc-9906-91164697b1ec",
+      "httpStatus": 200,
+      "originalResponseSha256": "b4bff3d07e48759d139f14ae504fc278fa0e7f6cfd31c312cfe60e1a25ad0d44",
+      "tokenUsage": {
+        "prompt_tokens": 247,
+        "total_tokens": 558,
+        "completion_tokens": 311,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 247
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 11800,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "bf6bc224-845c-4a47-979a-b2de21a41502",
+      "attemptId": "d8844ded-703f-44de-879c-14ae8bf415a7",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 11800,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "450d7917a4404812d68174a480620dac157eb3e95896cf5a8e9ffa72ef6a760c"
+    },
+    {
+      "slot": "writing-01/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "7a3bd157-c18a-90f8-996c-aba20be52d27",
+      "providerOperationId": "chatcmpl-7a3bd157-c18a-90f8-996c-aba20be52d27",
+      "httpStatus": 200,
+      "originalResponseSha256": "d4819dcc12e78bccd1a48cab015dcb30fc3757ea46bfa84b131d6dc94f824b16",
+      "tokenUsage": {
+        "prompt_tokens": 247,
+        "total_tokens": 530,
+        "completion_tokens": 283,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 247
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 10960,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "991f7b92-a915-4186-92b4-d8dc88b852b3",
+      "attemptId": "3c1c47df-6d8b-4143-baa0-1120dd34d870",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 10960,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "450d7917a4404812d68174a480620dac157eb3e95896cf5a8e9ffa72ef6a760c"
+    },
+    {
+      "slot": "writing-01/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "f8ed3075-e73f-9ee1-9a4e-8a2f52a34ac5",
+      "providerOperationId": "chatcmpl-f8ed3075-e73f-9ee1-9a4e-8a2f52a34ac5",
+      "httpStatus": 200,
+      "originalResponseSha256": "fa97e4241ef8c48e2533a1b4367528c19afe569ed1d824b9b0800b8bb711943a",
+      "tokenUsage": {
+        "prompt_tokens": 247,
+        "total_tokens": 570,
+        "completion_tokens": 323,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 247
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 12160,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "4a6b926c-000a-43d1-b764-62ca35fe713e",
+      "attemptId": "8cfe92da-0fa1-43ef-a593-8b4130497001",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 12160,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "450d7917a4404812d68174a480620dac157eb3e95896cf5a8e9ffa72ef6a760c"
+    },
+    {
+      "slot": "writing-02/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "52bfa7c7-fa51-9462-a5c8-6cd9a023395e",
+      "providerOperationId": "chatcmpl-52bfa7c7-fa51-9462-a5c8-6cd9a023395e",
+      "httpStatus": 200,
+      "originalResponseSha256": "6236163c6d0015022f9647735ed0d9a47cacff8482a11c9295ce8ca02bbea381",
+      "tokenUsage": {
+        "prompt_tokens": 255,
+        "total_tokens": 638,
+        "completion_tokens": 383,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 255
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14040,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "eecaa3be-0862-40ac-9c0d-7cc42643bdce",
+      "attemptId": "b0f8a932-609b-40b0-868a-0d179b8ef7b5",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 14040,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "a8bdf780936030304e4225cd1d80700c778c7e87397cfc867473b7d8b92c3406"
+    },
+    {
+      "slot": "writing-02/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "f55cd8d3-1e8e-9eff-95e2-47e4d30c0247",
+      "providerOperationId": "chatcmpl-f55cd8d3-1e8e-9eff-95e2-47e4d30c0247",
+      "httpStatus": 200,
+      "originalResponseSha256": "d8b360b03c08520d01a49b863c3155230681929060ec2c5e6efffda4405a8dbe",
+      "tokenUsage": {
+        "prompt_tokens": 255,
+        "total_tokens": 584,
+        "completion_tokens": 329,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 255
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 12420,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "5d88e5e7-d2ef-434d-9789-dc3dc70ac9d4",
+      "attemptId": "0cd6dd4b-6c0c-4030-ae9f-e72732aac8f3",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 12420,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "a8bdf780936030304e4225cd1d80700c778c7e87397cfc867473b7d8b92c3406"
+    },
+    {
+      "slot": "writing-02/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "07df78a8-ed17-9128-8400-13f1177cac75",
+      "providerOperationId": "chatcmpl-07df78a8-ed17-9128-8400-13f1177cac75",
+      "httpStatus": 200,
+      "originalResponseSha256": "37b358adeca813bf0eead40e29bfd367b256b57c6a9acf0910314e991c0d28c9",
+      "tokenUsage": {
+        "prompt_tokens": 255,
+        "total_tokens": 653,
+        "completion_tokens": 398,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 255
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14490,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "dde810fa-319c-41c4-8df8-a2b08af23fb9",
+      "attemptId": "7b205f20-4afc-4ff8-bf39-76d3fda35201",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 14490,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "a8bdf780936030304e4225cd1d80700c778c7e87397cfc867473b7d8b92c3406"
+    },
+    {
+      "slot": "writing-03/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "c271a10d-6ed4-926e-90ec-6309c7520871",
+      "providerOperationId": "chatcmpl-c271a10d-6ed4-926e-90ec-6309c7520871",
+      "httpStatus": 200,
+      "originalResponseSha256": "161b83801aff23ac119aea545970fd707f0007fd74ac22f79d83952b03d62970",
+      "tokenUsage": {
+        "prompt_tokens": 262,
+        "total_tokens": 654,
+        "completion_tokens": 392,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 262
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14380,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "a0d4dc87-87c2-46a9-8850-c15b617526a3",
+      "attemptId": "60d2cb26-9b54-41e0-8f2e-26cfea9e524e",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 14380,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "d897b01ee8156547de05130cc7a1b19707702dda98aa5189a94ccb9de0b3184e"
+    },
+    {
+      "slot": "writing-03/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "16102ca5-fe3c-9126-9c17-d7f4101fa66b",
+      "providerOperationId": "chatcmpl-16102ca5-fe3c-9126-9c17-d7f4101fa66b",
+      "httpStatus": 200,
+      "originalResponseSha256": "0e57b340da80af6c2c4eced02e20b39dd4dbd51a90ef9d820d20ab40d734b3df",
+      "tokenUsage": {
+        "prompt_tokens": 262,
+        "total_tokens": 468,
+        "completion_tokens": 206,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 262
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 8800,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "5b845c13-d6d9-4818-954f-e6940c21f84d",
+      "attemptId": "4f243906-e48c-4283-be05-d9ad95a8e024",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "d897b01ee8156547de05130cc7a1b19707702dda98aa5189a94ccb9de0b3184e"
+    },
+    {
+      "slot": "writing-03/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "524a23ae-d980-9ef8-aaac-bf11ad9f8770",
+      "providerOperationId": "chatcmpl-524a23ae-d980-9ef8-aaac-bf11ad9f8770",
+      "httpStatus": 200,
+      "originalResponseSha256": "7deb813ab8692bc346a249bd50cd15b48549a98f495d55a9fc064f180686b1a5",
+      "tokenUsage": {
+        "prompt_tokens": 262,
+        "total_tokens": 496,
+        "completion_tokens": 234,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 262
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 9640,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "0fcbcac2-078f-4e8f-941e-72adb8ccbbb2",
+      "attemptId": "cacdedb5-b0a1-447c-898f-5f3b12e1b9a4",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "d897b01ee8156547de05130cc7a1b19707702dda98aa5189a94ccb9de0b3184e"
+    },
+    {
+      "slot": "writing-04/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "f141decb-faab-92dd-a6ab-e411c390b899",
+      "providerOperationId": "chatcmpl-f141decb-faab-92dd-a6ab-e411c390b899",
+      "httpStatus": 200,
+      "originalResponseSha256": "010fc5a30c3b833dbd28e00c023ff6b762bda1aa0b1dda02534c33512b1e5dff",
+      "tokenUsage": {
+        "prompt_tokens": 307,
+        "total_tokens": 414,
+        "completion_tokens": 107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 307
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 6280,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "80afd289-f644-47ec-8f24-e9c6a7a30705",
+      "attemptId": "ed2439fb-87b3-4cb8-8176-f6269c6c6b23",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 6280,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "fae9d185c5e8b9ad31286083fbbea4cb378793731c5a39e99e25a9309d6d849a"
+    },
+    {
+      "slot": "writing-04/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "e2d22735-b103-9435-bac8-e52b4aca1533",
+      "providerOperationId": "chatcmpl-e2d22735-b103-9435-bac8-e52b4aca1533",
+      "httpStatus": 200,
+      "originalResponseSha256": "aeab4524b9d98d9214ea8457adc7b2ec1ab3c57a7e66f9b0056930b70f1c9240",
+      "tokenUsage": {
+        "prompt_tokens": 307,
+        "total_tokens": 428,
+        "completion_tokens": 121,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 307
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 6700,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "2c1d7340-b5aa-4b4b-8f1a-ea1bda7ce98c",
+      "attemptId": "cc2a0c46-5115-4ef0-ada5-161ca78ceb24",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "fae9d185c5e8b9ad31286083fbbea4cb378793731c5a39e99e25a9309d6d849a"
+    },
+    {
+      "slot": "writing-04/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "de1d41de-9106-9f65-92d8-1f93b4b771b7",
+      "providerOperationId": "chatcmpl-de1d41de-9106-9f65-92d8-1f93b4b771b7",
+      "httpStatus": 200,
+      "originalResponseSha256": "6d3172625d3debeeacc72e42c96ab7a4593257f2b874a94edae6b400a4859307",
+      "tokenUsage": {
+        "prompt_tokens": 307,
+        "total_tokens": 416,
+        "completion_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 307
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 6340,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "b6e99055-359e-4ffa-9623-6382bec78593",
+      "attemptId": "cc315ba9-c6b7-4ff5-9e0d-a7d30af90f64",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "fae9d185c5e8b9ad31286083fbbea4cb378793731c5a39e99e25a9309d6d849a"
+    },
+    {
+      "slot": "writing-05/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "a471ca4e-ebd7-900b-8e4c-d39d55b5a534",
+      "providerOperationId": "chatcmpl-a471ca4e-ebd7-900b-8e4c-d39d55b5a534",
+      "httpStatus": 200,
+      "originalResponseSha256": "7af32edc83d3ec65a5b4f41173c8625c446df83aa01ec8b4284dca2b61e4455c",
+      "tokenUsage": {
+        "prompt_tokens": 307,
+        "total_tokens": 604,
+        "completion_tokens": 297,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 307
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 11980,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "5050ea32-11fe-46f3-8efb-32391ab6a8fe",
+      "attemptId": "5de017fa-6e20-4e1a-a797-5e52ba6466c4",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "bf5b15ce03641d337e7d66a7a5ce464c530b9dbd46a030cf8ed79305c50b1ab5"
+    },
+    {
+      "slot": "writing-05/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "48c72e7c-fbd9-9599-836b-83d57e215746",
+      "providerOperationId": "chatcmpl-48c72e7c-fbd9-9599-836b-83d57e215746",
+      "httpStatus": 200,
+      "originalResponseSha256": "0b4bad28c7af2b50701d53de9f0783e34c85d6a548e7f394b806e5289fd091d2",
+      "tokenUsage": {
+        "prompt_tokens": 307,
+        "total_tokens": 701,
+        "completion_tokens": 394,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 307
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14890,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "fca0f641-30db-4de6-ba6d-751051114f3a",
+      "attemptId": "4e9bcafe-fa2d-4aeb-91ae-ba3460fc8f39",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "bf5b15ce03641d337e7d66a7a5ce464c530b9dbd46a030cf8ed79305c50b1ab5"
+    },
+    {
+      "slot": "writing-05/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "1b7ef8ee-c182-90f0-a144-83db0074a008",
+      "providerOperationId": "chatcmpl-1b7ef8ee-c182-90f0-a144-83db0074a008",
+      "httpStatus": 200,
+      "originalResponseSha256": "1af60f557dd1bcd125f10f45424dcc339af6e07da2fd3afa5a106eff44e09c2e",
+      "tokenUsage": {
+        "prompt_tokens": 307,
+        "total_tokens": 678,
+        "completion_tokens": 371,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 307
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14200,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "c22366d1-2da7-4d63-b599-210bb095c766",
+      "attemptId": "2992bd70-7dd3-4c91-badb-57ed3066baff",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "bf5b15ce03641d337e7d66a7a5ce464c530b9dbd46a030cf8ed79305c50b1ab5"
+    },
+    {
+      "slot": "research-01/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "e1cf0f15-808d-9b3d-887e-bfec3cdcc8e8",
+      "providerOperationId": "chatcmpl-e1cf0f15-808d-9b3d-887e-bfec3cdcc8e8",
+      "httpStatus": 200,
+      "originalResponseSha256": "7b7834ed40749ac924303c8f8be26d982e3f6c2c40df540958b62fae0a29af0a",
+      "tokenUsage": {
+        "prompt_tokens": 246,
+        "total_tokens": 540,
+        "completion_tokens": 294,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 246
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 11280,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "db9d50b8-b161-494b-8eb0-544652034702",
+      "attemptId": "6d426007-2b5d-48c3-b590-27851fccc5bb",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 11280,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "da1a1de6cd706c4204a241d4faa49b3009cdbd831233adb36c3a7a02220811cc"
+    },
+    {
+      "slot": "research-01/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "fd6659ad-66be-9b2a-ab50-fff01a140fa1",
+      "providerOperationId": "chatcmpl-fd6659ad-66be-9b2a-ab50-fff01a140fa1",
+      "httpStatus": 200,
+      "originalResponseSha256": "bc443ca876d323e39191dbcb8486851705007453c09ecd17b4673a556d83c912",
+      "tokenUsage": {
+        "prompt_tokens": 246,
+        "total_tokens": 715,
+        "completion_tokens": 469,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 246
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 16530,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "77ce026d-f937-47d1-8bbb-a61c5ca846b8",
+      "attemptId": "582c9b03-ef19-4e55-87ee-f15988ab7198",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 16530,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "da1a1de6cd706c4204a241d4faa49b3009cdbd831233adb36c3a7a02220811cc"
+    },
+    {
+      "slot": "research-01/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "44665a54-fe13-9358-87e6-5ad74f208a37",
+      "providerOperationId": "chatcmpl-44665a54-fe13-9358-87e6-5ad74f208a37",
+      "httpStatus": 200,
+      "originalResponseSha256": "287d4b3ccedd093893cef12a8c2f1e01768a446871b28bbdeca70327f28905d5",
+      "tokenUsage": {
+        "prompt_tokens": 246,
+        "total_tokens": 625,
+        "completion_tokens": 379,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 246
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 13830,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "90c69bc0-a54a-4c3c-9550-9cef772c5829",
+      "attemptId": "008b78f5-5f76-4c8c-9aeb-47d2567e9ee2",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 13830,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "da1a1de6cd706c4204a241d4faa49b3009cdbd831233adb36c3a7a02220811cc"
+    },
+    {
+      "slot": "research-02/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "5e8ee801-c153-945f-b3de-ef383fd82e67",
+      "providerOperationId": "chatcmpl-5e8ee801-c153-945f-b3de-ef383fd82e67",
+      "httpStatus": 200,
+      "originalResponseSha256": "c6ba6485b73ef1f30579cc61ff43730e5c5194903d4283f97c3cfeea59d0ee15",
+      "tokenUsage": {
+        "prompt_tokens": 254,
+        "total_tokens": 574,
+        "completion_tokens": 320,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 254
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 12140,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "90a1dd71-5aea-4874-b8d1-d08fcddb0992",
+      "attemptId": "815a0f6d-652b-4327-8e89-8424dc88de03",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 12140,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9b34070ceaee310ee5b8f4250c727c98a4f72baa7d1efbd06b93fc8fbbc8f784"
+    },
+    {
+      "slot": "research-02/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "56e7e57a-af76-9c6a-ab24-efe38acd09db",
+      "providerOperationId": "chatcmpl-56e7e57a-af76-9c6a-ab24-efe38acd09db",
+      "httpStatus": 200,
+      "originalResponseSha256": "ce307388df535f5666bbe42b9b120cbbc9aedea286712b7e777babd5b39a845c",
+      "tokenUsage": {
+        "prompt_tokens": 254,
+        "total_tokens": 659,
+        "completion_tokens": 405,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 254
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14690,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "200ea3c5-6e26-4fa4-ae66-11abe7c73d28",
+      "attemptId": "45c89df5-8a0e-4e44-a025-32635e72b69b",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 14690,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9b34070ceaee310ee5b8f4250c727c98a4f72baa7d1efbd06b93fc8fbbc8f784"
+    },
+    {
+      "slot": "research-02/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "1b9611b9-c03e-9266-bd6b-aa9db19e8de9",
+      "providerOperationId": "chatcmpl-1b9611b9-c03e-9266-bd6b-aa9db19e8de9",
+      "httpStatus": 200,
+      "originalResponseSha256": "6d7305b8fd42e8daccd5f56e5c93ade553e72993354d87f652629d19be21d9b3",
+      "tokenUsage": {
+        "prompt_tokens": 254,
+        "total_tokens": 618,
+        "completion_tokens": 364,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 254
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 13460,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "8e1b94ea-5b08-4658-9b46-cc28716f5490",
+      "attemptId": "c44f5476-6777-4001-a1c6-6ef3e54aca80",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 13460,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9b34070ceaee310ee5b8f4250c727c98a4f72baa7d1efbd06b93fc8fbbc8f784"
+    },
+    {
+      "slot": "research-03/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "ccfac082-573d-9214-8ce5-5a53ce47be81",
+      "providerOperationId": "chatcmpl-ccfac082-573d-9214-8ce5-5a53ce47be81",
+      "httpStatus": 200,
+      "originalResponseSha256": "1af8d2c866fda7e4d95bdd84973f44afb7c1920dbe011dc23e5c74268a71a5b2",
+      "tokenUsage": {
+        "prompt_tokens": 261,
+        "total_tokens": 679,
+        "completion_tokens": 418,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 261
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 15150,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "886732ab-d74b-4ff0-bf49-99020bc84538",
+      "attemptId": "a229b627-2537-4943-9939-c3f5d9ae9d2d",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 15150,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "32c94f8393ef9d02428665b2d7516ea4761464d5cf7372e5c2d5d3a68245979b"
+    },
+    {
+      "slot": "research-03/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "116c19fb-a771-9da2-89fd-7eaa7b2abac8",
+      "providerOperationId": "chatcmpl-116c19fb-a771-9da2-89fd-7eaa7b2abac8",
+      "httpStatus": 200,
+      "originalResponseSha256": "4ccebf8bf33be959bed6c1e59d540037d5d12f2bf645628e897aa02fd1344fcc",
+      "tokenUsage": {
+        "prompt_tokens": 261,
+        "total_tokens": 708,
+        "completion_tokens": 447,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 261
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 16020,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "bee3cb5b-a913-4665-8ba9-47026c635375",
+      "attemptId": "ef15aadc-3e26-4623-bd76-fd2f02f43466",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "32c94f8393ef9d02428665b2d7516ea4761464d5cf7372e5c2d5d3a68245979b"
+    },
+    {
+      "slot": "research-03/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "a5e9760b-70c8-9988-8508-00666f15c640",
+      "providerOperationId": "chatcmpl-a5e9760b-70c8-9988-8508-00666f15c640",
+      "httpStatus": 200,
+      "originalResponseSha256": "b3c579f3f3cb641373e31c774b4146fba1ab9eabeb47a972d119b06ada68a73b",
+      "tokenUsage": {
+        "prompt_tokens": 261,
+        "total_tokens": 671,
+        "completion_tokens": 410,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 261
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14910,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "e7e244b7-66f3-4eb6-8762-6addb1f9907b",
+      "attemptId": "f4669278-a53a-46e9-be0b-2210f86e59d7",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "32c94f8393ef9d02428665b2d7516ea4761464d5cf7372e5c2d5d3a68245979b"
+    },
+    {
+      "slot": "research-04/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "28c62d6f-d335-9b5d-92e4-2aaad7494999",
+      "providerOperationId": "chatcmpl-28c62d6f-d335-9b5d-92e4-2aaad7494999",
+      "httpStatus": 200,
+      "originalResponseSha256": "fd81fe5d25b9a98538c17a8c921be8e8d787881ff492f76ae6ea62a7c4f316f7",
+      "tokenUsage": {
+        "prompt_tokens": 302,
+        "total_tokens": 395,
+        "completion_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 302
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 5810,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "6614d82d-295f-4b4b-bda2-3d724c93a431",
+      "attemptId": "31ccdb9d-d59b-44be-af73-f2ad4f7d80d6",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 5810,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "335d14c79724ecf2173c096cfdf6ee80af23fd860c512bb6f984274ceb928c3e"
+    },
+    {
+      "slot": "research-04/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "dd26372a-7648-9fc4-a4dc-fca485973f7c",
+      "providerOperationId": "chatcmpl-dd26372a-7648-9fc4-a4dc-fca485973f7c",
+      "httpStatus": 200,
+      "originalResponseSha256": "a0db11a46e5c48ea5ab8d856981a4f7ff76d2c8808178167418af8fa2377edd3",
+      "tokenUsage": {
+        "prompt_tokens": 302,
+        "total_tokens": 385,
+        "completion_tokens": 83,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 302
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 5510,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "3e873a57-5266-46bc-9ecb-e0d0f28e8958",
+      "attemptId": "cb9168d1-b006-436c-ae26-525b9a8bacee",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "335d14c79724ecf2173c096cfdf6ee80af23fd860c512bb6f984274ceb928c3e"
+    },
+    {
+      "slot": "research-04/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "0e57b007-64f6-959c-8699-47f7fbbf8944",
+      "providerOperationId": "chatcmpl-0e57b007-64f6-959c-8699-47f7fbbf8944",
+      "httpStatus": 200,
+      "originalResponseSha256": "8d4d5a379e76f4019b2b426b7fc6c54353a64e8c51940aa17d1dfa73aa140602",
+      "tokenUsage": {
+        "prompt_tokens": 302,
+        "total_tokens": 395,
+        "completion_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 302
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 5810,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "2dcf73bb-188e-4030-b279-74a5bc2c5812",
+      "attemptId": "ead62830-e7f4-40fe-af6a-8968ff2600da",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "335d14c79724ecf2173c096cfdf6ee80af23fd860c512bb6f984274ceb928c3e"
+    },
+    {
+      "slot": "research-05/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "3b738dbb-a416-912a-b288-2c23500023f4",
+      "providerOperationId": "chatcmpl-3b738dbb-a416-912a-b288-2c23500023f4",
+      "httpStatus": 200,
+      "originalResponseSha256": "d980c50b2068fd274a74eb8a9ab97291ea026a6cba9e8d08e02324f6ef7f02ec",
+      "tokenUsage": {
+        "prompt_tokens": 302,
+        "total_tokens": 784,
+        "completion_tokens": 482,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 302
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 17480,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "2cd4392c-65b5-4795-bc8c-2bb2ca272d68",
+      "attemptId": "3c749c03-2276-4021-a0fe-15bbccc6f695",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "081c2a133ec86afb63ae92720a695c49f76e22b02f7a84d1acb8c01654539fc9"
+    },
+    {
+      "slot": "research-05/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "6610c4ad-265e-9998-9af4-04f81fa0af25",
+      "providerOperationId": "chatcmpl-6610c4ad-265e-9998-9af4-04f81fa0af25",
+      "httpStatus": 200,
+      "originalResponseSha256": "62044af526179eb64fb144440371bc3f058ecbd2768accf88c43700dfaf6585f",
+      "tokenUsage": {
+        "prompt_tokens": 302,
+        "total_tokens": 636,
+        "completion_tokens": 334,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 302
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 13040,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "18ebde82-5165-4854-afc0-3ef840905b09",
+      "attemptId": "562d42fd-385d-4488-9bd3-8789d59a0138",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "081c2a133ec86afb63ae92720a695c49f76e22b02f7a84d1acb8c01654539fc9"
+    },
+    {
+      "slot": "research-05/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "dbabca6f-0b32-9dff-b83c-5ea125618c9f",
+      "providerOperationId": "chatcmpl-dbabca6f-0b32-9dff-b83c-5ea125618c9f",
+      "httpStatus": 200,
+      "originalResponseSha256": "927bd25b4090515f7240d3798d0d46da75ec877522957501dda4805e2a1507aa",
+      "tokenUsage": {
+        "prompt_tokens": 302,
+        "total_tokens": 671,
+        "completion_tokens": 369,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 302
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14090,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "f1da6f20-9601-4fa1-812d-fdf8e04bd523",
+      "attemptId": "843e13fe-7386-4022-9ef8-1180b7308e58",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "081c2a133ec86afb63ae92720a695c49f76e22b02f7a84d1acb8c01654539fc9"
+    },
+    {
+      "slot": "coding-01/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "0762af30-5372-957e-9202-c2c3609b9675",
+      "providerOperationId": "chatcmpl-0762af30-5372-957e-9202-c2c3609b9675",
+      "httpStatus": 200,
+      "originalResponseSha256": "6c9d6d24b75bb3150de2ba830e4ce5373a953b943acedbf9bdaca9c7df776086",
+      "tokenUsage": {
+        "prompt_tokens": 250,
+        "total_tokens": 919,
+        "completion_tokens": 669,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 250
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 22570,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "3643647d-3261-4da9-ac19-a92e92a1d734",
+      "attemptId": "5cfc391c-b162-4f49-9f9a-6b37502b3708",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 22570,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "5db2c9e344fe08a3d63e359337730a2aa513510afce05a1d77d61fcb50846936"
+    },
+    {
+      "slot": "coding-01/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "413a8e29-ca81-9b67-adc5-fdf78cd27092",
+      "providerOperationId": "chatcmpl-413a8e29-ca81-9b67-adc5-fdf78cd27092",
+      "httpStatus": 200,
+      "originalResponseSha256": "2cce19f1526e31ea775d9415b99d6572649b45cc2d1c13883b451367dd073ea7",
+      "tokenUsage": {
+        "prompt_tokens": 250,
+        "total_tokens": 879,
+        "completion_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 250
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 21370,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "916bc1e5-36ad-47d2-936b-89a553ba7365",
+      "attemptId": "9a674a00-823c-463f-8214-81646898b246",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 21370,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "5db2c9e344fe08a3d63e359337730a2aa513510afce05a1d77d61fcb50846936"
+    },
+    {
+      "slot": "coding-01/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "f3e133b6-2743-902b-a352-7f300de2f6c2",
+      "providerOperationId": "chatcmpl-f3e133b6-2743-902b-a352-7f300de2f6c2",
+      "httpStatus": 200,
+      "originalResponseSha256": "6df86dc8ea0cad9056a3c0a1aee68990732c7c6d29e48ca595b3657d56ecdc5d",
+      "tokenUsage": {
+        "prompt_tokens": 250,
+        "total_tokens": 897,
+        "completion_tokens": 647,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 250
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 21910,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "102bb731-16b8-4935-bc1a-3f325845b560",
+      "attemptId": "a6a28d67-ca86-41c6-8d85-6d0d63901725",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 21910,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "5db2c9e344fe08a3d63e359337730a2aa513510afce05a1d77d61fcb50846936"
+    },
+    {
+      "slot": "coding-02/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "07dc853c-d25f-97f6-a2ea-969c81436f8f",
+      "providerOperationId": "chatcmpl-07dc853c-d25f-97f6-a2ea-969c81436f8f",
+      "httpStatus": 200,
+      "originalResponseSha256": "b8275595699c440dee3fa107a49b5d21c60a0322c23c9642f64d834efcaa4b0d",
+      "tokenUsage": {
+        "prompt_tokens": 258,
+        "total_tokens": 890,
+        "completion_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 258
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 21540,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "168f8d21-f49f-44c1-9be6-0d24396e3ebc",
+      "attemptId": "c4cba862-1fdd-4996-a34c-51aabe979780",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 21540,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "90b1d34e344c8003c39971b9461f60623e648b4a62d3ac117d7a37be904e944d"
+    },
+    {
+      "slot": "coding-02/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "c8a0a778-0f2f-95c6-b7fa-5b166ad4bc1c",
+      "providerOperationId": "chatcmpl-c8a0a778-0f2f-95c6-b7fa-5b166ad4bc1c",
+      "httpStatus": 200,
+      "originalResponseSha256": "2a6bce9fcdc5c6a387f75c557628d4b5a18f294ad8025d3b90d631da89d6b8ba",
+      "tokenUsage": {
+        "prompt_tokens": 258,
+        "total_tokens": 837,
+        "completion_tokens": 579,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 258
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 19950,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "5d2d2663-762c-4865-a44a-4ea68c65487d",
+      "attemptId": "7a9c8af4-30ad-4937-a80e-554c99a96a07",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "90b1d34e344c8003c39971b9461f60623e648b4a62d3ac117d7a37be904e944d"
+    },
+    {
+      "slot": "coding-02/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "fea47642-df74-9de4-bf4c-cf8e1d7dbcfb",
+      "providerOperationId": "chatcmpl-fea47642-df74-9de4-bf4c-cf8e1d7dbcfb",
+      "httpStatus": 200,
+      "originalResponseSha256": "fa75bde42d7a9e76d189df28133e0a7142a5bb25676cdd495193bdb2e8ace278",
+      "tokenUsage": {
+        "prompt_tokens": 258,
+        "total_tokens": 816,
+        "completion_tokens": 558,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 258
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 19320,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "36c2e99a-2fb4-46f2-a6bf-4087647342ce",
+      "attemptId": "6b3f894c-1888-421b-b16d-119c1b3e3776",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "90b1d34e344c8003c39971b9461f60623e648b4a62d3ac117d7a37be904e944d"
+    },
+    {
+      "slot": "coding-03/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "7d566f9b-7da6-9cc8-a9b2-ed1b9a8426eb",
+      "providerOperationId": "chatcmpl-7d566f9b-7da6-9cc8-a9b2-ed1b9a8426eb",
+      "httpStatus": 200,
+      "originalResponseSha256": "df4dd9246126306091619da84552b6e3b62b727fc435da835b4379150c67fc4e",
+      "tokenUsage": {
+        "prompt_tokens": 265,
+        "total_tokens": 741,
+        "completion_tokens": 476,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 265
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 16930,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "7ac1d470-0237-4171-9f67-ee21dd7eb2ff",
+      "attemptId": "677391ca-77f6-420c-8e39-f5c4b9dba4d6",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 16930,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "cd8e32e403e9bcf7a469e093ee7883e85cb9dcdb55c06bfe4052847b486df90e"
+    },
+    {
+      "slot": "coding-03/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "6accd255-a911-94d4-8d5f-4f0c6f57bbcc",
+      "providerOperationId": "chatcmpl-6accd255-a911-94d4-8d5f-4f0c6f57bbcc",
+      "httpStatus": 200,
+      "originalResponseSha256": "e4780c5917ea72076c233537e91eec1cef3deda48f1a46ed91305793783984ca",
+      "tokenUsage": {
+        "prompt_tokens": 265,
+        "total_tokens": 752,
+        "completion_tokens": 487,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 265
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 17260,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "2b96c71d-77b4-4ff9-a663-90037aabedc8",
+      "attemptId": "4e7c7308-fdb0-4052-aac6-b4b5517dba4c",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "cd8e32e403e9bcf7a469e093ee7883e85cb9dcdb55c06bfe4052847b486df90e"
+    },
+    {
+      "slot": "coding-03/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "59dbfb5f-14dc-9fa9-96b7-0ed142ec5046",
+      "providerOperationId": "chatcmpl-59dbfb5f-14dc-9fa9-96b7-0ed142ec5046",
+      "httpStatus": 200,
+      "originalResponseSha256": "3acf1b111ca2537d35506dd11fd152fb6112920d7b377f90b17dc21ddaf683be",
+      "tokenUsage": {
+        "prompt_tokens": 265,
+        "total_tokens": 843,
+        "completion_tokens": 578,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 265
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 19990,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "add30a36-713d-4f88-9972-33eaa9109fe4",
+      "attemptId": "1f744038-7a5d-4a2a-9711-c7f4bd1aa971",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "cd8e32e403e9bcf7a469e093ee7883e85cb9dcdb55c06bfe4052847b486df90e"
+    },
+    {
+      "slot": "coding-04/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "20e933b0-2796-975e-8b32-d53343015067",
+      "providerOperationId": "chatcmpl-20e933b0-2796-975e-8b32-d53343015067",
+      "httpStatus": 200,
+      "originalResponseSha256": "9cce590592b6f339804e239624c6325d5c718c09bccb11d5ba61dc93f6d0050a",
+      "tokenUsage": {
+        "prompt_tokens": 311,
+        "total_tokens": 445,
+        "completion_tokens": 134,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 7130,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "2ab84f31-272a-4c81-ab8f-b84fdfef1f79",
+      "attemptId": "5c731a7b-a4ef-4c13-842b-08ded3a2df83",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 7130,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "d486721fcf15a5b2fb2b1a9d7ff07f5b56050698f19cb715f19d1c26b3a5c2a1"
+    },
+    {
+      "slot": "coding-04/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "77d0381b-3d0b-9fa9-8f79-ecd96651fa2c",
+      "providerOperationId": "chatcmpl-77d0381b-3d0b-9fa9-8f79-ecd96651fa2c",
+      "httpStatus": 200,
+      "originalResponseSha256": "6b321add32b039390cf170b0eaa80787160620c2717b396e93a55fdc08c93fab",
+      "tokenUsage": {
+        "prompt_tokens": 311,
+        "total_tokens": 439,
+        "completion_tokens": 128,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 6950,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "38ca8b54-8064-422d-b7fa-68eff7fbbec4",
+      "attemptId": "fc344386-e4f8-4e5e-a0c8-1591a554b560",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "d486721fcf15a5b2fb2b1a9d7ff07f5b56050698f19cb715f19d1c26b3a5c2a1"
+    },
+    {
+      "slot": "coding-04/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "9ee81cd6-356b-9712-8884-fecf1963df03",
+      "providerOperationId": "chatcmpl-9ee81cd6-356b-9712-8884-fecf1963df03",
+      "httpStatus": 200,
+      "originalResponseSha256": "ee29b87be0b604984426fb5c03c3ffa71270668d23b7d5c9b75fe856562e5107",
+      "tokenUsage": {
+        "prompt_tokens": 311,
+        "total_tokens": 437,
+        "completion_tokens": 126,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 6890,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "09cb1b5e-0ae4-4aa1-a132-1049ffe06a98",
+      "attemptId": "fe058c02-daee-4c25-a787-df82b823cf85",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "d486721fcf15a5b2fb2b1a9d7ff07f5b56050698f19cb715f19d1c26b3a5c2a1"
+    },
+    {
+      "slot": "coding-05/1",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "1f0f1579-f5bd-9f80-9874-5bc4a971b8d8",
+      "providerOperationId": "chatcmpl-1f0f1579-f5bd-9f80-9874-5bc4a971b8d8",
+      "httpStatus": 200,
+      "originalResponseSha256": "989132ac38cbe38f33839a38c24df1704b5ed9f541488d2f8e995b0ba04f888b",
+      "tokenUsage": {
+        "prompt_tokens": 311,
+        "total_tokens": 821,
+        "completion_tokens": 510,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 18410,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "c0087d0e-e336-41a0-b5a2-c66214cc69f8",
+      "attemptId": "24891c4d-df63-41db-a92b-ed95cbc52554",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "7a39a8903a8f4edd6a5c1d8c6a13b2c3f849f9f53647487857478d2b921026fd"
+    },
+    {
+      "slot": "coding-05/2",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "27f81cfc-12df-9b0f-84df-6e2fe255637f",
+      "providerOperationId": "chatcmpl-27f81cfc-12df-9b0f-84df-6e2fe255637f",
+      "httpStatus": 200,
+      "originalResponseSha256": "9d95c4aeae172de9393ad72462d4b2a5df62715759f395baa4f2fd782d4a4321",
+      "tokenUsage": {
+        "prompt_tokens": 311,
+        "total_tokens": 704,
+        "completion_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 14900,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "9e8a8451-d890-4688-9895-58fd292206de",
+      "attemptId": "2650835f-42f4-4017-813f-929c1bee144f",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "7a39a8903a8f4edd6a5c1d8c6a13b2c3f849f9f53647487857478d2b921026fd"
+    },
+    {
+      "slot": "coding-05/3",
+      "group": "workshop",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "190d4272-7fc1-9304-b175-770d08fd9ec9",
+      "providerOperationId": "chatcmpl-190d4272-7fc1-9304-b175-770d08fd9ec9",
+      "httpStatus": 200,
+      "originalResponseSha256": "c16fd6f03cc2fd08994dd8feccf9fd628a6437c8f1dc76ee72c22eb2f8f24aa5",
+      "tokenUsage": {
+        "prompt_tokens": 311,
+        "total_tokens": 851,
+        "completion_tokens": 540,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "text_tokens": 311
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 19310,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "3c6edc1a-2967-4696-b510-b2a6303c94e7",
+      "attemptId": "4e54a33f-e23e-4b3e-998f-37a1eba2e16d",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": null,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "7a39a8903a8f4edd6a5c1d8c6a13b2c3f849f9f53647487857478d2b921026fd"
+    },
+    {
+      "slot": "ab-system-1/a",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "ccfce070-8915-937c-b9a4-47993b0a3ff7",
+      "providerOperationId": "chatcmpl-ccfce070-8915-937c-b9a4-47993b0a3ff7",
+      "httpStatus": 200,
+      "originalResponseSha256": "7332484acc3f140dd26fce4d9a7a1279c0f35ac8ed799fc18ebb2a7e8957774a",
+      "tokenUsage": {
+        "prompt_tokens": 72,
+        "total_tokens": 181,
+        "completion_tokens": 109,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 72
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 3990,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "93f7b9d0-11a7-4ec8-9813-e591ac78c644",
+      "attemptId": "dda1b972-5a7b-48b1-b9eb-d406ebbbfb9c",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 3990,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "b04f8e96b1a3f28b334b42599a66a2685a98f29b5be4285025954cf4db0b8be4"
+    },
+    {
+      "slot": "ab-system-1/b",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "2cdb9b50-6bfc-9dcf-9426-ceaf93f21416",
+      "providerOperationId": "chatcmpl-2cdb9b50-6bfc-9dcf-9426-ceaf93f21416",
+      "httpStatus": 200,
+      "originalResponseSha256": "50b70ed7f074288c99bab152a425f251847ee07a433ee84717510ee9015b472e",
+      "tokenUsage": {
+        "prompt_tokens": 107,
+        "total_tokens": 197,
+        "completion_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 107
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 3770,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "18b98cc8-1302-4bfb-8375-588d8e4fce80",
+      "attemptId": "83541cf0-f5d4-456d-9475-1b98dbb2ac4d",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 3770,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "e399c5ac6531bb871ab328c844fa440b4eb7f9690efa0546066f9405e00b4ae3"
+    },
+    {
+      "slot": "ab-system-2/a",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "dbcd3f99-7381-9f15-98cd-24b3c5c8432a",
+      "providerOperationId": "chatcmpl-dbcd3f99-7381-9f15-98cd-24b3c5c8432a",
+      "httpStatus": 200,
+      "originalResponseSha256": "38f44f5c7f0b684e404aaaca579e00f2a1a3a94428dcefee9fc9c3aa06f789ce",
+      "tokenUsage": {
+        "prompt_tokens": 77,
+        "total_tokens": 347,
+        "completion_tokens": 270,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 77
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 8870,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "483f6c1e-c414-48c5-baf1-7fdfd721d10c",
+      "attemptId": "37d3cf1f-44c2-4a56-aba9-677c472e13cd",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 8870,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "c2680025b8abe1caf47f4aacc0a5a0849d92ad48a962bdcd0d7b89602d30068e"
+    },
+    {
+      "slot": "ab-system-2/b",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "0d2ac7c4-6471-9b02-b1b5-40246942ba8e",
+      "providerOperationId": "chatcmpl-0d2ac7c4-6471-9b02-b1b5-40246942ba8e",
+      "httpStatus": 200,
+      "originalResponseSha256": "fb57e2b3719a0c663f7e68c6464bd663d1a5d256c7bc45f2233f74680ff863ba",
+      "tokenUsage": {
+        "prompt_tokens": 109,
+        "total_tokens": 345,
+        "completion_tokens": 236,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 109
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 8170,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "5482a186-3f93-44f1-ad43-73cd88569493",
+      "attemptId": "191ebb23-f054-4f30-8c7e-b17eb9b933f0",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 8170,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "9dfc62fa94ce529f2b2c8d70b9551e616147899c55093a9a95a90b42e0821389"
+    },
+    {
+      "slot": "ab-user-1/a",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "2ed345f3-439d-9cf6-9ee4-374b683cc224",
+      "providerOperationId": "chatcmpl-2ed345f3-439d-9cf6-9ee4-374b683cc224",
+      "httpStatus": 200,
+      "originalResponseSha256": "10868431c3eb0aa077a03a851a47d5316bf96f9a64b102197540abb96bcc421c",
+      "tokenUsage": {
+        "prompt_tokens": 107,
+        "total_tokens": 207,
+        "completion_tokens": 100,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 107
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 4070,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "f01226d2-7a16-4f5c-b157-aa7050f5bc95",
+      "attemptId": "12facf23-d4f3-4301-ab2d-84bcf9b2c1d3",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 4070,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "13d95aa67729049a3c5ae3a908e2b54f3689d759d00c8d7141cdd0925d6940ef"
+    },
+    {
+      "slot": "ab-user-1/b",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "748ecb57-de74-9e11-9563-338fa4d40ac0",
+      "providerOperationId": "chatcmpl-748ecb57-de74-9e11-9563-338fa4d40ac0",
+      "httpStatus": 200,
+      "originalResponseSha256": "8f0831d23495a7e6760956eb8638d41b7f8dd956a1e285e1f64306930baa6649",
+      "tokenUsage": {
+        "prompt_tokens": 142,
+        "total_tokens": 218,
+        "completion_tokens": 76,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 142
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 3700,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "588c2a27-c20e-4080-b136-9202f13992a3",
+      "attemptId": "081fdd35-674c-406d-a9c3-18fa4f4dbb52",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 3700,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "80b53c8ac370f7db13a5e8c6760cf0ee63fe5cc12e1769a01dd84312c1be817d"
+    },
+    {
+      "slot": "ab-user-2/a",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "3067a5e3-435b-9ff5-8bf1-d229ea6b26d4",
+      "providerOperationId": "chatcmpl-3067a5e3-435b-9ff5-8bf1-d229ea6b26d4",
+      "httpStatus": 200,
+      "originalResponseSha256": "399da214c31e7bda2247477f4cbc325d878d949691704dda5ac770f42f27a5f5",
+      "tokenUsage": {
+        "prompt_tokens": 89,
+        "total_tokens": 408,
+        "completion_tokens": 319,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 89
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 10460,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "8ebab447-a38f-4cdf-8974-8cf98060baca",
+      "attemptId": "7742df40-4071-4bff-a458-ade2bbd65946",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 10460,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "daec625795cdfcf128c892eb85fa9baee59f0d292212bd1634ce791bc7ae7679"
+    },
+    {
+      "slot": "ab-user-2/b",
+      "group": "comparison",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "3402fd3c-1905-90cd-9527-5c1d4e12244e",
+      "providerOperationId": "chatcmpl-3402fd3c-1905-90cd-9527-5c1d4e12244e",
+      "httpStatus": 200,
+      "originalResponseSha256": "04f0d289adc48676fb307442ecfacd8b20f90fc81597ee42d6f2794938d05d79",
+      "tokenUsage": {
+        "prompt_tokens": 121,
+        "total_tokens": 967,
+        "completion_tokens": 846,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 121
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 26590,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "dispatchId": "73e406e0-0f67-4a92-a127-eb82f13d0132",
+      "attemptId": "037a0b34-9cc8-4fee-81b8-761028be2ee6",
+      "normalDispatches": 1,
+      "retries": 0,
+      "receiptState": "CAPTURED",
+      "applicationCostMicroCny": 26590,
+      "engineValid": true,
+      "applicationRunId": null,
+      "requestBodySha256": "75a1119528a416f83b38866870933600413983c5b4f2225f60dda0b47b7a4832"
+    },
+    {
+      "slot": "QA-01/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "4ece2e31-796b-9a22-b188-aed208aeb038",
+      "providerOperationId": "chatcmpl-4ece2e31-796b-9a22-b188-aed208aeb038",
+      "httpStatus": 200,
+      "originalResponseSha256": "225672b2cebccab804a0e9f0789fc32da74d7e24b9d713bf2ed1aa84cc671e17",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 179,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2390,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "b878d506-caac-41e4-abdb-d954b63fe6f5",
+      "dispatchId": "6b2432e4-2788-4e6a-907a-3c56a0e3fa57",
+      "attempts": [
+        {
+          "id": "36f9e04a-1044-4854-97d4-e434d85c2786",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2390,
+      "applicationLedgerCostMicroCny": 2390,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2390,
+        "detail": {
+          "digest": "e344f4bd5cf10915902302ce4630290d7ab3c33244ab7128a1fe2b35a170d725",
+          "completion": "completed",
+          "reportedCost": 2390,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "6b2432e4-2788-4e6a-907a-3c56a0e3fa57"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "63bfba2cead74f8d284632d1cc094672dcb0340d23e605f64a49adf33f5eb803"
+    },
+    {
+      "slot": "QA-01/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "5e610f4c-e66b-99e1-ac2c-ae840c23ffbd",
+      "providerOperationId": "chatcmpl-5e610f4c-e66b-99e1-ac2c-ae840c23ffbd",
+      "httpStatus": 200,
+      "originalResponseSha256": "51a2883684698a23efa00ea2d5540fd821eac01d1dcb6806708def37f2f33d82",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 179,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2390,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "40410d61-7bb4-47ab-bcae-661383edf9c4",
+      "dispatchId": "2816bb59-6ea6-4f6f-be19-b9d759a64b3f",
+      "attempts": [
+        {
+          "id": "87f5e626-5f5f-4967-9b2d-79d2d7c93cc7",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2390,
+      "applicationLedgerCostMicroCny": 2390,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2390,
+        "detail": {
+          "digest": "a1cbead1598680ac375650c85c951874d60acfdb56eaf902872e0503650a6205",
+          "completion": "completed",
+          "reportedCost": 2390,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "2816bb59-6ea6-4f6f-be19-b9d759a64b3f"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "63bfba2cead74f8d284632d1cc094672dcb0340d23e605f64a49adf33f5eb803"
+    },
+    {
+      "slot": "QA-01/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "22d2e3ae-6a00-9e32-981e-93dd25bb0cb6",
+      "providerOperationId": "chatcmpl-22d2e3ae-6a00-9e32-981e-93dd25bb0cb6",
+      "httpStatus": 200,
+      "originalResponseSha256": "610773beece956ef76f4fae1e26829452201147376ab023e96426fc72fbeb08c",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 179,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2390,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "d41e2c86-0111-4676-9191-3ca2309816c5",
+      "dispatchId": "ec2aa868-e737-4e9e-bdb3-408d7c830021",
+      "attempts": [
+        {
+          "id": "0f0a9769-6557-4080-aeeb-ff0110eded2d",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2390,
+      "applicationLedgerCostMicroCny": 2390,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2390,
+        "detail": {
+          "digest": "e1ced0dc2b93a76ae1ef9b3094bb7c237eb950f9bb570fe88cc9998c3e5827f6",
+          "completion": "completed",
+          "reportedCost": 2390,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "ec2aa868-e737-4e9e-bdb3-408d7c830021"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "63bfba2cead74f8d284632d1cc094672dcb0340d23e605f64a49adf33f5eb803"
+    },
+    {
+      "slot": "QA-02/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "982a5b81-daa4-945e-94a8-b810a49202ed",
+      "providerOperationId": "chatcmpl-982a5b81-daa4-945e-94a8-b810a49202ed",
+      "httpStatus": 200,
+      "originalResponseSha256": "e8e0542e2f3f7714ffe69a221aa71f829e5b0184f84f6ca1edf8cee41d948e8e",
+      "tokenUsage": {
+        "prompt_tokens": 156,
+        "total_tokens": 192,
+        "completion_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 156
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2640,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "4125d839-244b-41cc-9e1a-8d1cf14cbc05",
+      "dispatchId": "e16ea445-4e46-472e-a396-3dc44cdd05c0",
+      "attempts": [
+        {
+          "id": "048eaad7-f72c-4e9f-b8f4-ea286d702be8",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2640,
+      "applicationLedgerCostMicroCny": 2640,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2640,
+        "detail": {
+          "digest": "61b65161dd76a7e0df28d945e5cba1313b5488c8d1688556947ea42a62df27b6",
+          "completion": "completed",
+          "reportedCost": 2640,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 156,
+            "outputTokens": 36
+          }
+        },
+        "dispatchId": "e16ea445-4e46-472e-a396-3dc44cdd05c0"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "ed3590b2b58d829f0b62c66b0b1235c18c9ce4ac0de4f556ab1597aaa1509543"
+    },
+    {
+      "slot": "QA-02/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "d2d9558a-ca03-9705-8d43-8856674851be",
+      "providerOperationId": "chatcmpl-d2d9558a-ca03-9705-8d43-8856674851be",
+      "httpStatus": 200,
+      "originalResponseSha256": "d464cfc2fd47f88f2582605addba2d7e734822aae7293d9f724915397d571fcf",
+      "tokenUsage": {
+        "prompt_tokens": 156,
+        "total_tokens": 192,
+        "completion_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 156
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2640,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "6b3709eb-19d3-4c7d-a306-20a4dcad05b0",
+      "dispatchId": "38136b23-f55b-4e85-b260-6f6eb7d9c964",
+      "attempts": [
+        {
+          "id": "8fa44245-0878-4962-8d48-3955373cd500",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2640,
+      "applicationLedgerCostMicroCny": 2640,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2640,
+        "detail": {
+          "digest": "77e02f96e2eef5686f5181fd20ee8e9f2c83a611c1e601c18fa650578089d4e6",
+          "completion": "completed",
+          "reportedCost": 2640,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 156,
+            "outputTokens": 36
+          }
+        },
+        "dispatchId": "38136b23-f55b-4e85-b260-6f6eb7d9c964"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "ed3590b2b58d829f0b62c66b0b1235c18c9ce4ac0de4f556ab1597aaa1509543"
+    },
+    {
+      "slot": "QA-02/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "0924469a-37dc-9b30-9c4d-9266553fe2eb",
+      "providerOperationId": "chatcmpl-0924469a-37dc-9b30-9c4d-9266553fe2eb",
+      "httpStatus": 200,
+      "originalResponseSha256": "b22f4ed6cbc3fb13191f8a2b925c917147ef802e96be7d163e620cf5e2612a4b",
+      "tokenUsage": {
+        "prompt_tokens": 156,
+        "total_tokens": 192,
+        "completion_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 156
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2640,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "d8b67043-85df-46ab-9cc7-5bcd922e75d7",
+      "dispatchId": "ed18c7de-9daa-41bf-b14f-b1fefae73962",
+      "attempts": [
+        {
+          "id": "2ee15de8-37f6-4974-913f-f18e85ace05f",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2640,
+      "applicationLedgerCostMicroCny": 2640,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2640,
+        "detail": {
+          "digest": "6f416cdeab486db8a46a98065a24a1f7ec1932d7ae7a3e9cc4344875fcb2b0a5",
+          "completion": "completed",
+          "reportedCost": 2640,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 156,
+            "outputTokens": 36
+          }
+        },
+        "dispatchId": "ed18c7de-9daa-41bf-b14f-b1fefae73962"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "ed3590b2b58d829f0b62c66b0b1235c18c9ce4ac0de4f556ab1597aaa1509543"
+    },
+    {
+      "slot": "QA-03/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "8734a651-fa8c-9f45-aa97-3f2086168669",
+      "providerOperationId": "chatcmpl-8734a651-fa8c-9f45-aa97-3f2086168669",
+      "httpStatus": 200,
+      "originalResponseSha256": "137c0cbb88ddc8d9e85194bb6beb3b6cbb634b44f86d97097b9dfa1c9f961ad2",
+      "tokenUsage": {
+        "prompt_tokens": 146,
+        "total_tokens": 171,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 146
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2210,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "2d5ace53-5989-4abe-821c-9659efc5e000",
+      "dispatchId": "555d73c0-f643-4afb-8445-b3277c037b6b",
+      "attempts": [
+        {
+          "id": "d51f4e25-fe92-4354-8af3-20959a434ecc",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2210,
+      "applicationLedgerCostMicroCny": 2210,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2210,
+        "detail": {
+          "digest": "2ab1b721628ae070adcaea66511ca5171e16d6d838f2649d73e8234e8a794f2d",
+          "completion": "completed",
+          "reportedCost": 2210,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 146,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "555d73c0-f643-4afb-8445-b3277c037b6b"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "6043e847b63323c9b102d7cd3f3d738d6af0c3159c9f3492feb9949cf8f096c2"
+    },
+    {
+      "slot": "QA-03/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "32f790b6-137d-92ca-8efa-13ac0be07988",
+      "providerOperationId": "chatcmpl-32f790b6-137d-92ca-8efa-13ac0be07988",
+      "httpStatus": 200,
+      "originalResponseSha256": "db8b948e68a6515c39ebb6ff777e1355be4fc50cc6c26c44c4e637913b89ae48",
+      "tokenUsage": {
+        "prompt_tokens": 146,
+        "total_tokens": 171,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 146
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2210,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "43a649a7-b26c-43c9-978b-cc1004131684",
+      "dispatchId": "db047edd-dde6-40e7-a1fd-cc6b60d75d63",
+      "attempts": [
+        {
+          "id": "b2a78120-f519-41bf-a0ab-ac11e9ccbade",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2210,
+      "applicationLedgerCostMicroCny": 2210,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2210,
+        "detail": {
+          "digest": "8b4e27e2be2e4cb6c5ede0c2a4deecaa3f81e22c39afce44f560fcedf5aaaf07",
+          "completion": "completed",
+          "reportedCost": 2210,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 146,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "db047edd-dde6-40e7-a1fd-cc6b60d75d63"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "6043e847b63323c9b102d7cd3f3d738d6af0c3159c9f3492feb9949cf8f096c2"
+    },
+    {
+      "slot": "QA-04/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "5e806a56-9bfe-964d-a0e8-856242f62baa",
+      "providerOperationId": "chatcmpl-5e806a56-9bfe-964d-a0e8-856242f62baa",
+      "httpStatus": 200,
+      "originalResponseSha256": "e8740502d150cadf07a71abc175826126dcc3745046a6eefdac544424e960bbc",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 177,
+        "completion_tokens": 28,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2330,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "cccb540f-a58a-4d0e-a495-e9b111be6b6c",
+      "dispatchId": "013e09da-2b32-45db-853b-ec4e6d6f3e37",
+      "attempts": [
+        {
+          "id": "ef75ff04-dbb5-4f12-b444-9bea5ac3b7a8",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2330,
+      "applicationLedgerCostMicroCny": 2330,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2330,
+        "detail": {
+          "digest": "d77a20308f310b57fc7ff63958f3e885df01832292249e1051fbb2a103a836e0",
+          "completion": "completed",
+          "reportedCost": 2330,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 28
+          }
+        },
+        "dispatchId": "013e09da-2b32-45db-853b-ec4e6d6f3e37"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "5fadf2064a9b72f0e0e5e0a8d222d7a90a75156127579853cec84224d32f6b68"
+    },
+    {
+      "slot": "QA-04/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "62f6af84-ca20-9546-98b9-07802ad88097",
+      "providerOperationId": "chatcmpl-62f6af84-ca20-9546-98b9-07802ad88097",
+      "httpStatus": 200,
+      "originalResponseSha256": "162fc2571053c559a0a5d0f14c076371127f17cff3a6b0ea739a66237dc420de",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 177,
+        "completion_tokens": 28,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2330,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "8a3cbbb0-9099-4e0a-ae7e-8f9c31e87566",
+      "dispatchId": "c394bae0-9b82-452e-b029-81d7c0a065a0",
+      "attempts": [
+        {
+          "id": "49fe33a8-3d68-4f8f-855a-a10fbf4957dd",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2330,
+      "applicationLedgerCostMicroCny": 2330,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2330,
+        "detail": {
+          "digest": "4f0c78c8b34fffdae2fac977921de852cd6d4ddcaf0864e1c0179b61ee1e2c80",
+          "completion": "completed",
+          "reportedCost": 2330,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 28
+          }
+        },
+        "dispatchId": "c394bae0-9b82-452e-b029-81d7c0a065a0"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "5fadf2064a9b72f0e0e5e0a8d222d7a90a75156127579853cec84224d32f6b68"
+    },
+    {
+      "slot": "QA-04/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "a10c9582-24b9-9a18-abb0-459523b0c2dc",
+      "providerOperationId": "chatcmpl-a10c9582-24b9-9a18-abb0-459523b0c2dc",
+      "httpStatus": 200,
+      "originalResponseSha256": "814d5786f44830cb8b4abef33d3308a0169712c872f7c7980598dc91f29607de",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 177,
+        "completion_tokens": 28,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2330,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "29dce93f-5596-4e2e-bb2e-14cf4bc398b4",
+      "dispatchId": "2283a693-3d26-4465-874f-dac7bef7e043",
+      "attempts": [
+        {
+          "id": "a1efbcf1-9cba-40d9-b121-40d6a5029492",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2330,
+      "applicationLedgerCostMicroCny": 2330,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2330,
+        "detail": {
+          "digest": "07688122f0ee4a2b504837bf7bccb299d0793068e9bc1f7893d6137c1d27b172",
+          "completion": "completed",
+          "reportedCost": 2330,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 28
+          }
+        },
+        "dispatchId": "2283a693-3d26-4465-874f-dac7bef7e043"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "5fadf2064a9b72f0e0e5e0a8d222d7a90a75156127579853cec84224d32f6b68"
+    },
+    {
+      "slot": "QA-05/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "62a25bcf-59b4-9d46-9ec2-44ebe74c1ea3",
+      "providerOperationId": "chatcmpl-62a25bcf-59b4-9d46-9ec2-44ebe74c1ea3",
+      "httpStatus": 200,
+      "originalResponseSha256": "627c4a6abc79b462c7b70a016e9aaafd5ee3e0b089474b0d25b9285682f07d8e",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 170,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2200,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "75e09d03-d080-42cf-8c8c-c65f435dd7ed",
+      "dispatchId": "5e5b3122-e296-4f34-a9a3-03f201187999",
+      "attempts": [
+        {
+          "id": "2fab78f9-6106-42f9-a745-983e108e330d",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2200,
+      "applicationLedgerCostMicroCny": 2200,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2200,
+        "detail": {
+          "digest": "9b84a39dcdcb395cf85a76fcf1f89404106051aaf5055043fdb6cf69750c301b",
+          "completion": "completed",
+          "reportedCost": 2200,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "5e5b3122-e296-4f34-a9a3-03f201187999"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "cbd35e1ce2f2a28a5e931933f017b9e2ff8ae34b8356255cab262309e7351c61"
+    },
+    {
+      "slot": "QA-05/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "11465090-63e0-96bc-a369-546f95b0c98a",
+      "providerOperationId": "chatcmpl-11465090-63e0-96bc-a369-546f95b0c98a",
+      "httpStatus": 200,
+      "originalResponseSha256": "521990d1ecd7c3bafd5896f13e70eecb1d332062fd6b04ea5ff8101ae4144324",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 175,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2350,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "41ff195d-88d4-4a0e-aa13-44efc8a92d6a",
+      "dispatchId": "f5dd6ec6-5125-4304-8564-2b126e38b053",
+      "attempts": [
+        {
+          "id": "86625895-23bf-4d73-bb1a-f1cbe720c5a9",
+          "confirmed": true,
+          "outcome": "invalid_structure"
+        }
+      ],
+      "applicationCostMicroCny": 2350,
+      "applicationLedgerCostMicroCny": 2350,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2350,
+        "detail": {
+          "digest": "2aab660e7e18001a8d64e03fa9fec4447330e5df6e3b525700af59d236112e0e",
+          "completion": "completed",
+          "reportedCost": 2350,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "code": "QA_RESULT_REJECTED",
+            "inputTokens": 145,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "f5dd6ec6-5125-4304-8564-2b126e38b053"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "cbd35e1ce2f2a28a5e931933f017b9e2ff8ae34b8356255cab262309e7351c61"
+    },
+    {
+      "slot": "QA-05/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "51a67af3-b41d-991e-8233-d8fe1a2d0ff4",
+      "providerOperationId": "chatcmpl-51a67af3-b41d-991e-8233-d8fe1a2d0ff4",
+      "httpStatus": 200,
+      "originalResponseSha256": "c77c773c9233f95227e8106e3fbe0eb800a0a28f7bc096c90c402ed38eabe8b9",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 170,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2200,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "06ddc3c6-fe85-4a8b-a728-266a334ab84b",
+      "dispatchId": "0d7ed5e3-a212-4b56-9d79-56943cb8498f",
+      "attempts": [
+        {
+          "id": "0643f028-66dc-4785-be1f-5507c9d681bc",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2200,
+      "applicationLedgerCostMicroCny": 2200,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2200,
+        "detail": {
+          "digest": "eeec214d49cd79376f35fb67ea2893b613da66dfac544efa2e9d012e22c2d1a0",
+          "completion": "completed",
+          "reportedCost": 2200,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "0d7ed5e3-a212-4b56-9d79-56943cb8498f"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "cbd35e1ce2f2a28a5e931933f017b9e2ff8ae34b8356255cab262309e7351c61"
+    },
+    {
+      "slot": "QA-06/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "0379ddd3-0894-9a64-b8f5-8fb007e94c6f",
+      "providerOperationId": "chatcmpl-0379ddd3-0894-9a64-b8f5-8fb007e94c6f",
+      "httpStatus": 200,
+      "originalResponseSha256": "0049204c462919c160bd1abb0669dfd460fc83a3be19816fb41a2b947804c5ea",
+      "tokenUsage": {
+        "prompt_tokens": 152,
+        "total_tokens": 185,
+        "completion_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 152
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2510,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "fc7aeec0-17c2-4c52-8411-7e729a777bb9",
+      "dispatchId": "6517cef7-9faa-4635-819c-048370d70de7",
+      "attempts": [
+        {
+          "id": "4371dc70-5dcf-4710-aabc-69797d99b46d",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2510,
+      "applicationLedgerCostMicroCny": 2510,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2510,
+        "detail": {
+          "digest": "de884a889326b5b62dc581ea10c606f7770af3411987cda003e6d1e935c8654b",
+          "completion": "completed",
+          "reportedCost": 2510,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 152,
+            "outputTokens": 33
+          }
+        },
+        "dispatchId": "6517cef7-9faa-4635-819c-048370d70de7"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "4f58f77a4ce3bb9dc3702b175cf01ac8dd645ab4cfa4b2ff28b2daf2b6950313"
+    },
+    {
+      "slot": "QA-06/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "dbe34267-0d79-9260-aba0-3880ea7e21d7",
+      "providerOperationId": "chatcmpl-dbe34267-0d79-9260-aba0-3880ea7e21d7",
+      "httpStatus": 200,
+      "originalResponseSha256": "8467165fd74d9025d20c20923b2cd466c53be073b135bf25321d85eece1e7fa6",
+      "tokenUsage": {
+        "prompt_tokens": 152,
+        "total_tokens": 185,
+        "completion_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 152
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2510,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "666af078-8583-42cd-b468-17d92e9f1a44",
+      "dispatchId": "b0322f77-db51-4e0d-a908-b4db5914617e",
+      "attempts": [
+        {
+          "id": "94ba359b-4232-4836-878f-102e6616b9d1",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2510,
+      "applicationLedgerCostMicroCny": 2510,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2510,
+        "detail": {
+          "digest": "636424e88ba0bfa5b29eb2c6aa319bef9882f3ad40245b281c66b952aff22094",
+          "completion": "completed",
+          "reportedCost": 2510,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 152,
+            "outputTokens": 33
+          }
+        },
+        "dispatchId": "b0322f77-db51-4e0d-a908-b4db5914617e"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "4f58f77a4ce3bb9dc3702b175cf01ac8dd645ab4cfa4b2ff28b2daf2b6950313"
+    },
+    {
+      "slot": "QA-06/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "e2585df1-41df-9a2a-adeb-56a57c8a7caa",
+      "providerOperationId": "chatcmpl-e2585df1-41df-9a2a-adeb-56a57c8a7caa",
+      "httpStatus": 200,
+      "originalResponseSha256": "70cfcf4a9265c34e9ca71362b4e6bea48936e34b6349e5c0da9002257a7be87e",
+      "tokenUsage": {
+        "prompt_tokens": 152,
+        "total_tokens": 185,
+        "completion_tokens": 33,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 152
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2510,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "1dd8ec14-1b44-4388-8926-a78af4b6c4e8",
+      "dispatchId": "08ab3747-8f73-40a0-aa07-10ada33a1a2d",
+      "attempts": [
+        {
+          "id": "78c423d2-69e0-46d3-a7a7-aadfceee988d",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2510,
+      "applicationLedgerCostMicroCny": 2510,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2510,
+        "detail": {
+          "digest": "5d6a9798859b17f0648f840d441b74dcb67c9381793b36e754397eb666024ac8",
+          "completion": "completed",
+          "reportedCost": 2510,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 152,
+            "outputTokens": 33
+          }
+        },
+        "dispatchId": "08ab3747-8f73-40a0-aa07-10ada33a1a2d"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "4f58f77a4ce3bb9dc3702b175cf01ac8dd645ab4cfa4b2ff28b2daf2b6950313"
+    },
+    {
+      "slot": "QA-07/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "516efb7b-1de6-930b-beab-6b1fdf2658a9",
+      "providerOperationId": "chatcmpl-516efb7b-1de6-930b-beab-6b1fdf2658a9",
+      "httpStatus": 200,
+      "originalResponseSha256": "e375e2989d6cc3ff981b3a593bc0a390e62df4c5d134366829868751a41071cd",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 176,
+        "completion_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2300,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "e2827c0b-12fc-408f-8421-62974e31094b",
+      "dispatchId": "6899692b-5ce0-42d7-ba6e-e16fcd763482",
+      "attempts": [
+        {
+          "id": "3ddd9265-46a9-4be9-b440-039736cc8991",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2300,
+      "applicationLedgerCostMicroCny": 2300,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2300,
+        "detail": {
+          "digest": "4cde4fd0008a914d282c23acfcff7e9b65e1ec63369c942b2e1c2c9b4551c05e",
+          "completion": "completed",
+          "reportedCost": 2300,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 27
+          }
+        },
+        "dispatchId": "6899692b-5ce0-42d7-ba6e-e16fcd763482"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "27b907acaf9b552935ca38abb3ac9d8a12d1c59689d3d06cbcc4d7f58f382535"
+    },
+    {
+      "slot": "QA-07/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "d373b0b5-5107-9a7c-9f10-6a5b5ce68bc9",
+      "providerOperationId": "chatcmpl-d373b0b5-5107-9a7c-9f10-6a5b5ce68bc9",
+      "httpStatus": 200,
+      "originalResponseSha256": "7004d700d32837e37758b76d13ee37c3a901a7df3c0aa87e0b6a44da2ca1cc5c",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 176,
+        "completion_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2300,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "9d7c0a70-10d9-430e-944b-a039249357dc",
+      "dispatchId": "f7245f3d-a586-4fdb-9239-52d98f6c047e",
+      "attempts": [
+        {
+          "id": "4bfd2837-f09d-4454-bf1e-2d207b471605",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2300,
+      "applicationLedgerCostMicroCny": 2300,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2300,
+        "detail": {
+          "digest": "c5d90b44088eca85480ec05c2d27bfd78ee8e2231111fe34ef7c44846ab29931",
+          "completion": "completed",
+          "reportedCost": 2300,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 27
+          }
+        },
+        "dispatchId": "f7245f3d-a586-4fdb-9239-52d98f6c047e"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "27b907acaf9b552935ca38abb3ac9d8a12d1c59689d3d06cbcc4d7f58f382535"
+    },
+    {
+      "slot": "QA-07/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "3faf882e-b16f-9e8d-99d6-9d48d98eb1f4",
+      "providerOperationId": "chatcmpl-3faf882e-b16f-9e8d-99d6-9d48d98eb1f4",
+      "httpStatus": 200,
+      "originalResponseSha256": "0c051ebfa3c45db853b5da9866d39d2eb8328f6e7ce3b2e97edc6201f16dfdd4",
+      "tokenUsage": {
+        "prompt_tokens": 149,
+        "total_tokens": 176,
+        "completion_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 149
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2300,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "5933da5e-e3c4-4c33-a182-33d1bebc3b0c",
+      "dispatchId": "e038676a-8f55-4f9c-aaf2-ba3ace9eb180",
+      "attempts": [
+        {
+          "id": "13ba1b3e-246b-41e5-998b-c83700b5b756",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2300,
+      "applicationLedgerCostMicroCny": 2300,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2300,
+        "detail": {
+          "digest": "90dba28962da78aa161117ea6c8b9ab7987575dfa8c613b2a2e0ab5f627f75f8",
+          "completion": "completed",
+          "reportedCost": 2300,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 149,
+            "outputTokens": 27
+          }
+        },
+        "dispatchId": "e038676a-8f55-4f9c-aaf2-ba3ace9eb180"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "27b907acaf9b552935ca38abb3ac9d8a12d1c59689d3d06cbcc4d7f58f382535"
+    },
+    {
+      "slot": "QA-08/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "f6c092dc-a0ae-9b87-a571-e2444b967bc8",
+      "providerOperationId": "chatcmpl-f6c092dc-a0ae-9b87-a571-e2444b967bc8",
+      "httpStatus": 200,
+      "originalResponseSha256": "0838d2c043a1945cec483508af3b750705613110792ad30d1f80d081a704849a",
+      "tokenUsage": {
+        "prompt_tokens": 144,
+        "total_tokens": 169,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 144
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2190,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "d1e94d3f-f874-4bb5-80c9-c1787da16876",
+      "dispatchId": "3b7f5fdc-91fd-4a73-809c-f8f6dfdcade7",
+      "attempts": [
+        {
+          "id": "d8554ac4-8d5e-44f5-b827-8fe7a61e984b",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2190,
+      "applicationLedgerCostMicroCny": 2190,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2190,
+        "detail": {
+          "digest": "5d223cf136089aa9f51013ba1d38888223069700375764dc9c83b822fbece6c7",
+          "completion": "completed",
+          "reportedCost": 2190,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 144,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "3b7f5fdc-91fd-4a73-809c-f8f6dfdcade7"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "352e893650c20412576023f6ab85947fdbc19bf8dcee369f41ad4bf8e7aaa971"
+    },
+    {
+      "slot": "QA-08/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "75acdf8c-4a87-9b53-a19a-611e5a548263",
+      "providerOperationId": "chatcmpl-75acdf8c-4a87-9b53-a19a-611e5a548263",
+      "httpStatus": 200,
+      "originalResponseSha256": "9c90738b56916fbdd7190a9846becb654023a344651a5ebc02914acf53570768",
+      "tokenUsage": {
+        "prompt_tokens": 144,
+        "total_tokens": 169,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 144
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2190,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "c72d418a-0d27-4fe9-bbd3-11dd67f4bd76",
+      "dispatchId": "0f9cdbec-9a07-4d34-9212-3b8113900c52",
+      "attempts": [
+        {
+          "id": "d74c0890-7c58-40e2-a877-5da4ce2e01a7",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2190,
+      "applicationLedgerCostMicroCny": 2190,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2190,
+        "detail": {
+          "digest": "c171e8c3dd344c1aedf047d3cf99d863604ce2b8746cf1c4cf26b56e25cc8f57",
+          "completion": "completed",
+          "reportedCost": 2190,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 144,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "0f9cdbec-9a07-4d34-9212-3b8113900c52"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "352e893650c20412576023f6ab85947fdbc19bf8dcee369f41ad4bf8e7aaa971"
+    },
+    {
+      "slot": "QA-08/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "9ae6983c-4ace-988f-b85c-a37c2e805c17",
+      "providerOperationId": "chatcmpl-9ae6983c-4ace-988f-b85c-a37c2e805c17",
+      "httpStatus": 200,
+      "originalResponseSha256": "bc4cef0b12c9c1c66759d0c146bddf25354af45f0c12020b1638df694b779363",
+      "tokenUsage": {
+        "prompt_tokens": 144,
+        "total_tokens": 169,
+        "completion_tokens": 25,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 144
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2190,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "f26b3895-674a-4117-933d-422bc57af78d",
+      "dispatchId": "ec067466-e830-4e4a-a8f7-478447986055",
+      "attempts": [
+        {
+          "id": "6668ac0f-33d8-452a-a635-0f4c56969441",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2190,
+      "applicationLedgerCostMicroCny": 2190,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2190,
+        "detail": {
+          "digest": "218a9e35f49f775402d0e5449b91c2797343c8ff42f47df12253de68f8bc6c1a",
+          "completion": "completed",
+          "reportedCost": 2190,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 144,
+            "outputTokens": 25
+          }
+        },
+        "dispatchId": "ec067466-e830-4e4a-a8f7-478447986055"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "352e893650c20412576023f6ab85947fdbc19bf8dcee369f41ad4bf8e7aaa971"
+    },
+    {
+      "slot": "QA-09/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "4a2fbde0-0474-9233-b236-dbd1ad90b72b",
+      "providerOperationId": "chatcmpl-4a2fbde0-0474-9233-b236-dbd1ad90b72b",
+      "httpStatus": 200,
+      "originalResponseSha256": "1ccda5929d2b02fc1ecae411ce30fe5379b4a02a4477659fbf69cf6fcbbd9f22",
+      "tokenUsage": {
+        "prompt_tokens": 150,
+        "total_tokens": 180,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 150
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2400,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "2d3462c9-5385-4a4c-99e2-d0daf915a667",
+      "dispatchId": "f9330801-9639-4ffe-9d38-cd76d81d4905",
+      "attempts": [
+        {
+          "id": "d1548893-9392-40f5-9cab-49b17af9e0f7",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2400,
+      "applicationLedgerCostMicroCny": 2400,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2400,
+        "detail": {
+          "digest": "8be24396ffe5462214537b0ee2b2c4d58aaf1eabbf9deba9c7b8b0f24df98c94",
+          "completion": "completed",
+          "reportedCost": 2400,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 150,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "f9330801-9639-4ffe-9d38-cd76d81d4905"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "a4705e5471a15d047dac3823a612e2aea7326df6f827ffdc1fd1522e47ad4c85"
+    },
+    {
+      "slot": "QA-09/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "a61c9a0d-f5c1-990f-bfdd-a2acf4aac515",
+      "providerOperationId": "chatcmpl-a61c9a0d-f5c1-990f-bfdd-a2acf4aac515",
+      "httpStatus": 200,
+      "originalResponseSha256": "23bcc6aa01a38b0109fd0c5befe8878e934993eb675b07dc3622e7800f78b988",
+      "tokenUsage": {
+        "prompt_tokens": 150,
+        "total_tokens": 180,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 150
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2400,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "1aa1b3d6-85eb-424a-8cc1-9861d167081c",
+      "dispatchId": "5423577d-dafe-4f59-8f1e-3d8c933dad27",
+      "attempts": [
+        {
+          "id": "314f93a6-428b-43a7-8a90-c6e29dd1bb60",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2400,
+      "applicationLedgerCostMicroCny": 2400,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2400,
+        "detail": {
+          "digest": "841424c2de13c60fdd0f51766abd8708e6dfccfa0bd7f3a4fdfafb8d379bf69d",
+          "completion": "completed",
+          "reportedCost": 2400,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 150,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "5423577d-dafe-4f59-8f1e-3d8c933dad27"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "a4705e5471a15d047dac3823a612e2aea7326df6f827ffdc1fd1522e47ad4c85"
+    },
+    {
+      "slot": "QA-09/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "7ceb8d88-6dc3-9f38-a190-f84cf0bfc2de",
+      "providerOperationId": "chatcmpl-7ceb8d88-6dc3-9f38-a190-f84cf0bfc2de",
+      "httpStatus": 200,
+      "originalResponseSha256": "a8967b07e71277d08d1fb8b38496ba88a6259bdb0259d202d8bfa7e682258f3b",
+      "tokenUsage": {
+        "prompt_tokens": 150,
+        "total_tokens": 180,
+        "completion_tokens": 30,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 150
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2400,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "be62c998-0660-4100-8d24-131d7ba8895e",
+      "dispatchId": "abce6224-68c5-4b39-95d4-7e4cff93bd71",
+      "attempts": [
+        {
+          "id": "b4995ee3-6a6f-4866-a18d-93b8955c9613",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2400,
+      "applicationLedgerCostMicroCny": 2400,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2400,
+        "detail": {
+          "digest": "5fcb76c6730291eed562d7a27570a8e3b518595c8a9b00c49b66b9377fd9fdfe",
+          "completion": "completed",
+          "reportedCost": 2400,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 150,
+            "outputTokens": 30
+          }
+        },
+        "dispatchId": "abce6224-68c5-4b39-95d4-7e4cff93bd71"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "a4705e5471a15d047dac3823a612e2aea7326df6f827ffdc1fd1522e47ad4c85"
+    },
+    {
+      "slot": "QA-10/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "b190ef00-0147-96ad-8ca5-08c055e8566b",
+      "providerOperationId": "chatcmpl-b190ef00-0147-96ad-8ca5-08c055e8566b",
+      "httpStatus": 200,
+      "originalResponseSha256": "8f036c3c1541117e2dc4b9bcb4e183b5198059741715b62303ad6108fb72d0c8",
+      "tokenUsage": {
+        "prompt_tokens": 147,
+        "total_tokens": 173,
+        "completion_tokens": 26,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 147
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2250,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "f2a3d1a2-66ef-4960-8b6f-d052fc15cfe6",
+      "dispatchId": "9b14c449-8c40-4c3f-8160-832b4c3435a6",
+      "attempts": [
+        {
+          "id": "645a8891-90d7-4dcc-a066-24af40b4a88b",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2250,
+      "applicationLedgerCostMicroCny": 2250,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2250,
+        "detail": {
+          "digest": "ac79d83523f6b41c9ad9acb7abb2dd4ba174a851cc9bcec2709794a496677b7e",
+          "completion": "completed",
+          "reportedCost": 2250,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 147,
+            "outputTokens": 26
+          }
+        },
+        "dispatchId": "9b14c449-8c40-4c3f-8160-832b4c3435a6"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "55f46bbe49901fd3ff25b334f66b4d3c8a16cf65f1f0f3f193ae37dda449ccae"
+    },
+    {
+      "slot": "QA-10/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "d36410ea-7648-9446-8b94-6616b251cfdc",
+      "providerOperationId": "chatcmpl-d36410ea-7648-9446-8b94-6616b251cfdc",
+      "httpStatus": 200,
+      "originalResponseSha256": "2cc20c8114b956d03184bd3387e35005bacb6b50cadfd9b702aefe63935dcb7a",
+      "tokenUsage": {
+        "prompt_tokens": 147,
+        "total_tokens": 173,
+        "completion_tokens": 26,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 147
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2250,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "5fb72535-a70a-4fa1-8816-7da4e944da79",
+      "dispatchId": "5d4c0326-778a-49fb-858e-43c7186efc89",
+      "attempts": [
+        {
+          "id": "9fd90c28-af6d-482d-a050-1529ff5c3162",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2250,
+      "applicationLedgerCostMicroCny": 2250,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2250,
+        "detail": {
+          "digest": "ab21b6ede12a181e37ef00c065bd91c3edc0efbc3eb05578c1b818164dbf4c7e",
+          "completion": "completed",
+          "reportedCost": 2250,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 147,
+            "outputTokens": 26
+          }
+        },
+        "dispatchId": "5d4c0326-778a-49fb-858e-43c7186efc89"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "55f46bbe49901fd3ff25b334f66b4d3c8a16cf65f1f0f3f193ae37dda449ccae"
+    },
+    {
+      "slot": "QA-10/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "cbc4a77a-45cb-9b51-93fa-4523a92031b4",
+      "providerOperationId": "chatcmpl-cbc4a77a-45cb-9b51-93fa-4523a92031b4",
+      "httpStatus": 200,
+      "originalResponseSha256": "00af88a2036f4bf6706f3599da95dc6d13f74a81e8a3764473a5953ec41c57c1",
+      "tokenUsage": {
+        "prompt_tokens": 147,
+        "total_tokens": 173,
+        "completion_tokens": 26,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 147
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2250,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "9cbadb3e-d827-4e31-b976-82317a630f35",
+      "dispatchId": "0188c7b9-d9f3-4bbf-af51-1fa20b77b009",
+      "attempts": [
+        {
+          "id": "3eb010f3-8c18-4f78-a8c2-a5f1c3fc8702",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2250,
+      "applicationLedgerCostMicroCny": 2250,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2250,
+        "detail": {
+          "digest": "2dbc1cc854d1a90fe6b99a3fd3a1ba1ed76b1dd17d3d1a049eb6084713e03a55",
+          "completion": "completed",
+          "reportedCost": 2250,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 147,
+            "outputTokens": 26
+          }
+        },
+        "dispatchId": "0188c7b9-d9f3-4bbf-af51-1fa20b77b009"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "55f46bbe49901fd3ff25b334f66b4d3c8a16cf65f1f0f3f193ae37dda449ccae"
+    },
+    {
+      "slot": "QA-11/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "465e84d7-8ac9-912d-9544-3ba4c3e615c3",
+      "providerOperationId": "chatcmpl-465e84d7-8ac9-912d-9544-3ba4c3e615c3",
+      "httpStatus": 200,
+      "originalResponseSha256": "a1a4d205df763703c4d2560af602546fd6a003892cfa9ce0df2565618f3451a2",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 156,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1780,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "7c9cf20e-bb09-4f4b-bc75-9ad82e420f95",
+      "dispatchId": "b6a2b799-12d8-4f94-9e59-603de9907112",
+      "attempts": [
+        {
+          "id": "b4b8a90e-5b42-451e-9f3f-46fe80f385ae",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1780,
+      "applicationLedgerCostMicroCny": 1780,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1780,
+        "detail": {
+          "digest": "38f14971bea1c8b46994bc1546675ecd06f13879db8820fd1d26386a62cdc117",
+          "completion": "completed",
+          "reportedCost": 1780,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "b6a2b799-12d8-4f94-9e59-603de9907112"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "121041202a08497de90abfa5d84ad4836f6e80a19a16cc82842aab7614162553"
+    },
+    {
+      "slot": "QA-11/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "fb927861-fcbc-926a-a66e-c129ef5e49cd",
+      "providerOperationId": "chatcmpl-fb927861-fcbc-926a-a66e-c129ef5e49cd",
+      "httpStatus": 200,
+      "originalResponseSha256": "905db6dd836aa26ab81d14f8150afdc221cc9a25d860693acc758ca119ec827d",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 156,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1780,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "1bbdf7e2-dca5-42d0-941a-f47dc280e6a3",
+      "dispatchId": "ab16917b-5526-4862-9f0c-e488ff531f33",
+      "attempts": [
+        {
+          "id": "b1ee5b09-151f-4bb3-95b5-3f940a8faf22",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1780,
+      "applicationLedgerCostMicroCny": 1780,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1780,
+        "detail": {
+          "digest": "e15f3f065961157752139e3b5ea8fc980e44a0c507626db1920feee9c9f7662c",
+          "completion": "completed",
+          "reportedCost": 1780,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "ab16917b-5526-4862-9f0c-e488ff531f33"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "121041202a08497de90abfa5d84ad4836f6e80a19a16cc82842aab7614162553"
+    },
+    {
+      "slot": "QA-11/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "4ebe77da-423c-9d30-929a-2b084d521697",
+      "providerOperationId": "chatcmpl-4ebe77da-423c-9d30-929a-2b084d521697",
+      "httpStatus": 200,
+      "originalResponseSha256": "bea6f2cf06b974de82437e52750797ca1fdc607ca752011fc13a880ee3d0caf1",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 156,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1780,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "fb09454c-38c6-4cb0-a588-a931fe2da5de",
+      "dispatchId": "4ac4c826-f037-4289-ac66-1c52a49cbbc2",
+      "attempts": [
+        {
+          "id": "7ba950da-dbf4-4e0d-8590-d9d73f49fc9c",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1780,
+      "applicationLedgerCostMicroCny": 1780,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1780,
+        "detail": {
+          "digest": "baba61aeb2ae24eba283fd00a98200955eb59f385f1ef580d5dae008a1a62dfa",
+          "completion": "completed",
+          "reportedCost": 1780,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "4ac4c826-f037-4289-ac66-1c52a49cbbc2"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "121041202a08497de90abfa5d84ad4836f6e80a19a16cc82842aab7614162553"
+    },
+    {
+      "slot": "QA-12/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "4e2d5c02-8f65-937c-9159-859331931266",
+      "providerOperationId": "chatcmpl-4e2d5c02-8f65-937c-9159-859331931266",
+      "httpStatus": 200,
+      "originalResponseSha256": "0d25db44e7d2342a8acd624209ddc8d0a852f82f9a6e5d86cdd3ef6a7649a79f",
+      "tokenUsage": {
+        "prompt_tokens": 146,
+        "total_tokens": 157,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 146
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1790,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "3b339bab-4d91-489f-b4f2-17c3c28e3117",
+      "dispatchId": "deac9ae3-a2b1-43f2-8423-95c7d36cecb7",
+      "attempts": [
+        {
+          "id": "0cfee653-fe50-4323-b25f-9c51a857beca",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1790,
+      "applicationLedgerCostMicroCny": 1790,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1790,
+        "detail": {
+          "digest": "ff7b406284e5ee1345ef8ef4741801345dd77009bf584fba5263d4ae8f944782",
+          "completion": "completed",
+          "reportedCost": 1790,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 146,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "deac9ae3-a2b1-43f2-8423-95c7d36cecb7"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "44258d301ad86bdc4dafa414e3d71f8edc7621f9ad46c020351763aa13c059e5"
+    },
+    {
+      "slot": "QA-12/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "24ce3fa7-4634-97fc-8ee3-15fc5dc16c5f",
+      "providerOperationId": "chatcmpl-24ce3fa7-4634-97fc-8ee3-15fc5dc16c5f",
+      "httpStatus": 200,
+      "originalResponseSha256": "dfc5043a9c71a816548231a4dc9adf345ce46256c3702a70f438453ffe8f0dd0",
+      "tokenUsage": {
+        "prompt_tokens": 146,
+        "total_tokens": 157,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 146
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1790,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "82dcf323-34ba-4c44-91b0-69d1e6efca9b",
+      "dispatchId": "fd6c3045-2bb7-4b20-bd1f-c15cddaf9f51",
+      "attempts": [
+        {
+          "id": "b33952d2-dec6-4dcf-8e15-cf0f317d258c",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1790,
+      "applicationLedgerCostMicroCny": 1790,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1790,
+        "detail": {
+          "digest": "2c16529da1fa5952305cb5962ba1f6256e5940b5bff8dc8b73f10641483aa289",
+          "completion": "completed",
+          "reportedCost": 1790,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 146,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "fd6c3045-2bb7-4b20-bd1f-c15cddaf9f51"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "44258d301ad86bdc4dafa414e3d71f8edc7621f9ad46c020351763aa13c059e5"
+    },
+    {
+      "slot": "QA-12/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "cdc7bd7f-053a-9155-afa8-9c1774c8046e",
+      "providerOperationId": "chatcmpl-cdc7bd7f-053a-9155-afa8-9c1774c8046e",
+      "httpStatus": 200,
+      "originalResponseSha256": "ad958fe8d55796ec08390f0a0f92c11a366f6735211fe6acfb0458c8d010cd79",
+      "tokenUsage": {
+        "prompt_tokens": 146,
+        "total_tokens": 157,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 146
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1790,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "7667384f-ec0f-4cc9-b8dd-71c005aa74e2",
+      "dispatchId": "e0e1696f-6e98-4d7b-a2b7-97980d1e9fd1",
+      "attempts": [
+        {
+          "id": "2318f621-8d67-4e41-9364-835c7b958c90",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1790,
+      "applicationLedgerCostMicroCny": 1790,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1790,
+        "detail": {
+          "digest": "357a3f19ef2f259af9f47d559d0adf7a1842ace5d6a910020b486129a8d38c91",
+          "completion": "completed",
+          "reportedCost": 1790,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 146,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "e0e1696f-6e98-4d7b-a2b7-97980d1e9fd1"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "44258d301ad86bdc4dafa414e3d71f8edc7621f9ad46c020351763aa13c059e5"
+    },
+    {
+      "slot": "QA-13/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "2f9f97f5-4375-9166-945d-566d5b943202",
+      "providerOperationId": "chatcmpl-2f9f97f5-4375-9166-945d-566d5b943202",
+      "httpStatus": 200,
+      "originalResponseSha256": "ac34fd00e9cd4b91c481ee8501ef895eb2a8628036d92994a6d7adc119911cc2",
+      "tokenUsage": {
+        "prompt_tokens": 157,
+        "total_tokens": 168,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 157
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1900,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "08abb9ca-82dc-4581-b775-6dd28b1e2593",
+      "dispatchId": "d88d376b-5225-423f-9778-1d2286d2d642",
+      "attempts": [
+        {
+          "id": "6ec74670-a189-447f-a60f-533765abcbb6",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1900,
+      "applicationLedgerCostMicroCny": 1900,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1900,
+        "detail": {
+          "digest": "1949ca7bf0b1c88ab7838f90b51d99f92ff79ec42186f3b31d9a848a6311b380",
+          "completion": "completed",
+          "reportedCost": 1900,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 157,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "d88d376b-5225-423f-9778-1d2286d2d642"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "924b8edfa89e8c42022c792ab9c7daa885c75ed250c7cffc1129a66c9b4d16d5"
+    },
+    {
+      "slot": "QA-13/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "9dc8f61e-071b-9754-aa8f-f92b6ac468ea",
+      "providerOperationId": "chatcmpl-9dc8f61e-071b-9754-aa8f-f92b6ac468ea",
+      "httpStatus": 200,
+      "originalResponseSha256": "c6e8807a001e9335d750c184d26f5ded62433f711e99e9ec25085a63730e51c5",
+      "tokenUsage": {
+        "prompt_tokens": 157,
+        "total_tokens": 168,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 157
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1900,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "fced67c2-ef70-4a72-b80c-6bd7dfed86f6",
+      "dispatchId": "fa35b91e-58dc-48e0-92ae-384cd80943af",
+      "attempts": [
+        {
+          "id": "8e1589a6-d55c-4956-b102-45ac0efeb5da",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1900,
+      "applicationLedgerCostMicroCny": 1900,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1900,
+        "detail": {
+          "digest": "d39a0f2bc6d109da5ec4b923c7232b941e8d975083c6ee6ba00ce0581dd1860f",
+          "completion": "completed",
+          "reportedCost": 1900,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 157,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "fa35b91e-58dc-48e0-92ae-384cd80943af"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "924b8edfa89e8c42022c792ab9c7daa885c75ed250c7cffc1129a66c9b4d16d5"
+    },
+    {
+      "slot": "QA-13/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "d5ebea7b-78be-902c-9a33-02222f784111",
+      "providerOperationId": "chatcmpl-d5ebea7b-78be-902c-9a33-02222f784111",
+      "httpStatus": 200,
+      "originalResponseSha256": "2c9b8484e42e7a4ff836d65d425233db5e6828ee18c2a2eec75600d24149318c",
+      "tokenUsage": {
+        "prompt_tokens": 157,
+        "total_tokens": 168,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 157
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1900,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "cfe23633-a46d-49e7-bd88-c562477acf1f",
+      "dispatchId": "3b472673-5964-4d1f-afdf-a0f95e27e3c2",
+      "attempts": [
+        {
+          "id": "c7662e19-5b87-46db-9bd9-b77d97ed2d5b",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1900,
+      "applicationLedgerCostMicroCny": 1900,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1900,
+        "detail": {
+          "digest": "2b52f72e0d5ecda0012b12302c7a7ed79b9d026dc17c4cd80b4ab04c8fcd57c0",
+          "completion": "completed",
+          "reportedCost": 1900,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 157,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "3b472673-5964-4d1f-afdf-a0f95e27e3c2"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "924b8edfa89e8c42022c792ab9c7daa885c75ed250c7cffc1129a66c9b4d16d5"
+    },
+    {
+      "slot": "QA-14/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "32f7f0e4-ac53-9c10-a841-8cab26092c54",
+      "providerOperationId": "chatcmpl-32f7f0e4-ac53-9c10-a841-8cab26092c54",
+      "httpStatus": 200,
+      "originalResponseSha256": "168b842969b626439390fe065a55b25a5f61d3e1b9b51ca2e40619f06b4893fc",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 156,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1780,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "6b602765-58b0-4e51-8fe1-5b8878940c98",
+      "dispatchId": "6953e6c9-cf39-461b-8073-22d8e5211fea",
+      "attempts": [
+        {
+          "id": "61daea9f-13fc-4441-a6e1-f68615c179ad",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1780,
+      "applicationLedgerCostMicroCny": 1780,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1780,
+        "detail": {
+          "digest": "507e2f959e45df077b8931ad497d5f2656130095d16a96ebee6940a8d6f8fb39",
+          "completion": "completed",
+          "reportedCost": 1780,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "6953e6c9-cf39-461b-8073-22d8e5211fea"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "13333485108a84af6b22bb71f62941aeba7d6004b846a8982f64d801c9ae11b4"
+    },
+    {
+      "slot": "QA-14/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "ca75963f-1122-9edb-9782-bc8d3394d2f8",
+      "providerOperationId": "chatcmpl-ca75963f-1122-9edb-9782-bc8d3394d2f8",
+      "httpStatus": 200,
+      "originalResponseSha256": "d73a7ea159abe1e7dbd0c01372df3bb4e959a920fb6f153bf105159c3992ecaa",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 156,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1780,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "20f601fb-0eaa-4565-9e3e-8eacb1ea3c12",
+      "dispatchId": "86d849ad-45cb-4c72-9655-9934f3688841",
+      "attempts": [
+        {
+          "id": "988e433a-ba7b-4986-81ae-e00917c0619d",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1780,
+      "applicationLedgerCostMicroCny": 1780,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1780,
+        "detail": {
+          "digest": "9deefa3af14a19488111a8190dbf0c97a4956615584b0b5d03135b59627838be",
+          "completion": "completed",
+          "reportedCost": 1780,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "86d849ad-45cb-4c72-9655-9934f3688841"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "13333485108a84af6b22bb71f62941aeba7d6004b846a8982f64d801c9ae11b4"
+    },
+    {
+      "slot": "QA-14/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "5f101ff9-6d15-9734-b45f-3b05d197ff8e",
+      "providerOperationId": "chatcmpl-5f101ff9-6d15-9734-b45f-3b05d197ff8e",
+      "httpStatus": 200,
+      "originalResponseSha256": "11c3501d70c0ca0613999dbb020569921e1a7f4ebcd28a594c32cf6bab94396b",
+      "tokenUsage": {
+        "prompt_tokens": 145,
+        "total_tokens": 156,
+        "completion_tokens": 11,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 145
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 1780,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "4129d060-3bb7-4cd6-8a41-e374add401cf",
+      "dispatchId": "0f03be87-a3b7-45c1-94a0-5641e6755e7c",
+      "attempts": [
+        {
+          "id": "f45dc5e0-9f37-4a22-a370-fbe033071a72",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 1780,
+      "applicationLedgerCostMicroCny": 1780,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 1780,
+        "detail": {
+          "digest": "f6a9a00df9c16d6ba62aa55ac4c64bbd9eae35d12fd5e999cf29f0a7c99c71f1",
+          "completion": "completed",
+          "reportedCost": 1780,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 145,
+            "outputTokens": 11
+          }
+        },
+        "dispatchId": "0f03be87-a3b7-45c1-94a0-5641e6755e7c"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "13333485108a84af6b22bb71f62941aeba7d6004b846a8982f64d801c9ae11b4"
+    },
+    {
+      "slot": "QA-15/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "433c6b94-a3c5-9b71-a04e-a0c093b2ea8c",
+      "providerOperationId": "chatcmpl-433c6b94-a3c5-9b71-a04e-a0c093b2ea8c",
+      "httpStatus": 200,
+      "originalResponseSha256": "8908feb8361ee149d7b923772eab23745290b5b4ae2c6d34c9c016a11d8385d0",
+      "tokenUsage": {
+        "prompt_tokens": 173,
+        "total_tokens": 224,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 173
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 3260,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "1e0b1b9b-acaf-4f9f-90c4-1dcbcd479424",
+      "dispatchId": "da0e6110-946e-478f-86f1-abe31c0c67f5",
+      "attempts": [
+        {
+          "id": "079d8706-86a1-48be-9911-49b5a48b617b",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 3260,
+      "applicationLedgerCostMicroCny": 3260,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 3260,
+        "detail": {
+          "digest": "e477be274cd6aa03f8b8cf2d9b02563da90d313b8b5b47bf920db83e38bac256",
+          "completion": "completed",
+          "reportedCost": 3260,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 173,
+            "outputTokens": 51
+          }
+        },
+        "dispatchId": "da0e6110-946e-478f-86f1-abe31c0c67f5"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "302ece880c10c6408e3cb58be5023c5b23d5df3e890191dfcf5d2088a28d71d3"
+    },
+    {
+      "slot": "QA-15/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "033aa532-e341-9ae5-ad70-22f1670e9ad2",
+      "providerOperationId": "chatcmpl-033aa532-e341-9ae5-ad70-22f1670e9ad2",
+      "httpStatus": 200,
+      "originalResponseSha256": "18fad4cccc90210975950909b7542ec0a9a9f96c7ca3ef1c775b23c458ffcd7d",
+      "tokenUsage": {
+        "prompt_tokens": 173,
+        "total_tokens": 224,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 173
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 3260,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "5a347601-21dd-45bb-b2c5-f548751d18f2",
+      "dispatchId": "bcf44d16-8f60-476b-8e42-cfa917a93125",
+      "attempts": [
+        {
+          "id": "f21c5f38-32a1-463b-b0dd-01dc98cb0066",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 3260,
+      "applicationLedgerCostMicroCny": 3260,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 3260,
+        "detail": {
+          "digest": "1e7485a104609b25aa38b2db6004bacb2388bf05680f1ce20c473746058a8cf7",
+          "completion": "completed",
+          "reportedCost": 3260,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 173,
+            "outputTokens": 51
+          }
+        },
+        "dispatchId": "bcf44d16-8f60-476b-8e42-cfa917a93125"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "302ece880c10c6408e3cb58be5023c5b23d5df3e890191dfcf5d2088a28d71d3"
+    },
+    {
+      "slot": "QA-15/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "c0c1e3c9-8762-9b28-ad02-e54847487f44",
+      "providerOperationId": "chatcmpl-c0c1e3c9-8762-9b28-ad02-e54847487f44",
+      "httpStatus": 200,
+      "originalResponseSha256": "b1c28b44aaf25b1c78a2284cba3692422f0b03b7ee154eecdb11dd7c8898447c",
+      "tokenUsage": {
+        "prompt_tokens": 173,
+        "total_tokens": 224,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 173
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 3260,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "b5dc4aa0-f22c-4f37-bde6-0b2729222ddb",
+      "dispatchId": "07b6afb4-bd3f-4e9e-ad05-ef5fcf2340e9",
+      "attempts": [
+        {
+          "id": "b9582c68-c9db-42a8-96d3-4f30b5ccab9c",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 3260,
+      "applicationLedgerCostMicroCny": 3260,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 3260,
+        "detail": {
+          "digest": "c794391aa7bbfa4055fc2f44d93423893e6104defef5a528f56938e9f0026430",
+          "completion": "completed",
+          "reportedCost": 3260,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 173,
+            "outputTokens": 51
+          }
+        },
+        "dispatchId": "07b6afb4-bd3f-4e9e-ad05-ef5fcf2340e9"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "302ece880c10c6408e3cb58be5023c5b23d5df3e890191dfcf5d2088a28d71d3"
+    },
+    {
+      "slot": "QA-16/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "cfa80e23-1974-90a7-97ed-9c47ddc57143",
+      "providerOperationId": "chatcmpl-cfa80e23-1974-90a7-97ed-9c47ddc57143",
+      "httpStatus": 200,
+      "originalResponseSha256": "edbcf5f2e09b700930b89a36ec84834aade619db116acfc002c3e68b306c0220",
+      "tokenUsage": {
+        "prompt_tokens": 162,
+        "total_tokens": 205,
+        "completion_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 162
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2910,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "ea71135d-5b53-420c-beeb-fa7d59796a0c",
+      "dispatchId": "ca58573e-ed03-4d37-b1a4-735c7d61dd4a",
+      "attempts": [
+        {
+          "id": "8e901e81-431c-4cb0-8ea1-b7d624ee5317",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2910,
+      "applicationLedgerCostMicroCny": 2910,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2910,
+        "detail": {
+          "digest": "ebd29b98f8c01637f1b6b3d13964752013c06e83e6a859b495ae19084e5945ee",
+          "completion": "completed",
+          "reportedCost": 2910,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 162,
+            "outputTokens": 43
+          }
+        },
+        "dispatchId": "ca58573e-ed03-4d37-b1a4-735c7d61dd4a"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "ff99855ff38eef0b5d207b67cc19dfd38f23f536bd16353356364d0f55c32748"
+    },
+    {
+      "slot": "QA-16/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "ba8aace8-0770-9779-a6da-5252b9b766d8",
+      "providerOperationId": "chatcmpl-ba8aace8-0770-9779-a6da-5252b9b766d8",
+      "httpStatus": 200,
+      "originalResponseSha256": "116dba6a0214bf6e648efae5526c5cbd0841aa72d19c101f455fd2954efde836",
+      "tokenUsage": {
+        "prompt_tokens": 162,
+        "total_tokens": 205,
+        "completion_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 162
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2910,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "6aec04e0-b456-48bc-b0dd-80f3dafdd432",
+      "dispatchId": "fcd9a2e3-48b8-47f8-abe6-5cdac0e83b63",
+      "attempts": [
+        {
+          "id": "3febbeab-b0a9-4b8f-89dd-89a3349dba69",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2910,
+      "applicationLedgerCostMicroCny": 2910,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2910,
+        "detail": {
+          "digest": "48e894305cace7a31bb0d9e604e530f704d1316642e76c5539155ff375afcbaa",
+          "completion": "completed",
+          "reportedCost": 2910,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 162,
+            "outputTokens": 43
+          }
+        },
+        "dispatchId": "fcd9a2e3-48b8-47f8-abe6-5cdac0e83b63"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "ff99855ff38eef0b5d207b67cc19dfd38f23f536bd16353356364d0f55c32748"
+    },
+    {
+      "slot": "QA-16/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "41fa3ece-856d-9640-bcb7-956b3cd804fc",
+      "providerOperationId": "chatcmpl-41fa3ece-856d-9640-bcb7-956b3cd804fc",
+      "httpStatus": 200,
+      "originalResponseSha256": "6d855ab1c8109f55fb9dbff51d84d522f58c927d9a1fea174a14fac7a43faeff",
+      "tokenUsage": {
+        "prompt_tokens": 162,
+        "total_tokens": 205,
+        "completion_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 162
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2910,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "ea2bbaae-174f-401b-84bd-fc2686e615ed",
+      "dispatchId": "a0ae34b2-cc8a-49a0-924c-8513e93f4a5b",
+      "attempts": [
+        {
+          "id": "ab044d31-2fae-45a5-b89c-443cc63d82bf",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2910,
+      "applicationLedgerCostMicroCny": 2910,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2910,
+        "detail": {
+          "digest": "194f035d40677e3f7c8872d5907873567378c63b9f1a382a3f675e44951280a1",
+          "completion": "completed",
+          "reportedCost": 2910,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 162,
+            "outputTokens": 43
+          }
+        },
+        "dispatchId": "a0ae34b2-cc8a-49a0-924c-8513e93f4a5b"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "ff99855ff38eef0b5d207b67cc19dfd38f23f536bd16353356364d0f55c32748"
+    },
+    {
+      "slot": "QA-17/1",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "e5ab1052-bc99-9493-8544-d6f91f7e6d32",
+      "providerOperationId": "chatcmpl-e5ab1052-bc99-9493-8544-d6f91f7e6d32",
+      "httpStatus": 200,
+      "originalResponseSha256": "f2d0fa527825d318d986f90fbf6ecfadc90d119beb88856d69799ef399e9846b",
+      "tokenUsage": {
+        "prompt_tokens": 157,
+        "total_tokens": 195,
+        "completion_tokens": 38,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 157
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2710,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "2ce48679-9fbe-4f8d-9367-aed02cea3bc3",
+      "dispatchId": "057ecd61-b2e2-4601-bee8-f4e07ba313cd",
+      "attempts": [
+        {
+          "id": "7755d37b-c8e2-4837-9fbc-3dd80ddbadcc",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2710,
+      "applicationLedgerCostMicroCny": 2710,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2710,
+        "detail": {
+          "digest": "a1f0d8aaf5e6cf3dab24c1cfe5c631e175ba1ee19071421bf11c9d3055cd2c1b",
+          "completion": "completed",
+          "reportedCost": 2710,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 157,
+            "outputTokens": 38
+          }
+        },
+        "dispatchId": "057ecd61-b2e2-4601-bee8-f4e07ba313cd"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "1736bf0fe26634cfd1c9f1c1a07410aac4672c78c97ba896d06d8881c7307fed"
+    },
+    {
+      "slot": "QA-17/2",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "5c8733d3-841d-9912-b9be-8f4b2290b434",
+      "providerOperationId": "chatcmpl-5c8733d3-841d-9912-b9be-8f4b2290b434",
+      "httpStatus": 200,
+      "originalResponseSha256": "cc9dc860ed49993f7454ea0bc46c5184e6a3a3715f141b5dc6b202927769ae7c",
+      "tokenUsage": {
+        "prompt_tokens": 157,
+        "total_tokens": 195,
+        "completion_tokens": 38,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 157
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2710,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "7896967e-62a6-421b-9595-19d52bbe6bc3",
+      "dispatchId": "4d7b541e-b85d-4e68-9a68-b478d339d4b1",
+      "attempts": [
+        {
+          "id": "6e4e6c82-0d25-47e4-a7ae-a771b2d23876",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2710,
+      "applicationLedgerCostMicroCny": 2710,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2710,
+        "detail": {
+          "digest": "3632acce343b90318045890b1601182a5c636f28ac29548adab84fbfb8accb0e",
+          "completion": "completed",
+          "reportedCost": 2710,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 157,
+            "outputTokens": 38
+          }
+        },
+        "dispatchId": "4d7b541e-b85d-4e68-9a68-b478d339d4b1"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "1736bf0fe26634cfd1c9f1c1a07410aac4672c78c97ba896d06d8881c7307fed"
+    },
+    {
+      "slot": "QA-17/3",
+      "group": "qa",
+      "provider": "alibaba-bailian",
+      "model": "qwen4-max",
+      "providerRequestId": "a211674d-3867-95cd-b3b3-0c7bc5a3dbeb",
+      "providerOperationId": "chatcmpl-a211674d-3867-95cd-b3b3-0c7bc5a3dbeb",
+      "httpStatus": 200,
+      "originalResponseSha256": "13ed9fba4e02edfc1a7af6897875c57712778db6760fbeade787c9eb51105153",
+      "tokenUsage": {
+        "prompt_tokens": 157,
+        "total_tokens": 195,
+        "completion_tokens": 38,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 157
+        },
+        "completion_tokens_details": {}
+      },
+      "costAtApprovedFullPriceMicroCny": 2710,
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "normalDispatches": 1,
+      "retries": 0,
+      "applicationRunId": "1113fe11-ac7d-4aca-b552-b3685f80cf02",
+      "dispatchId": "ade83715-a1bb-49ba-8383-aa627a8d1772",
+      "attempts": [
+        {
+          "id": "8b6e43de-f368-428f-84b9-351ef9460ef1",
+          "confirmed": true,
+          "outcome": "valid"
+        }
+      ],
+      "applicationCostMicroCny": 2710,
+      "applicationLedgerCostMicroCny": 2710,
+      "persistedProviderReceipt": {
+        "kind": "provider_receipt",
+        "amount": 2710,
+        "detail": {
+          "digest": "da07f523a5cb114bd6e56b602468998fd7aad676deb5859b9431ea18e1100e61",
+          "completion": "completed",
+          "reportedCost": 2710,
+          "usageUnknown": false,
+          "transportEvidence": {
+            "inputTokens": 157,
+            "outputTokens": 38
+          }
+        },
+        "dispatchId": "ade83715-a1bb-49ba-8383-aa627a8d1772"
+      },
+      "receiptState": "CAPTURED",
+      "requestBodySha256": "1736bf0fe26634cfd1c9f1c1a07410aac4672c78c97ba896d06d8881c7307fed"
+    }
+  ],
+  "deniedSlots": [
+    {
+      "caseId": "QA-18",
+      "round": 1,
+      "runId": "e1df683ed204f438",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "httpStatus": 404,
+        "requestId": "e1df683ed204f438",
+        "responseSha256": "174112625b7cd72f00cab3017dc1ca330635fb97baaf57f52fb53b7b7b147865",
+        "code": "NOT_FOUND",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-18",
+      "round": 2,
+      "runId": "6da986d8de7431d2",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "httpStatus": 404,
+        "requestId": "6da986d8de7431d2",
+        "responseSha256": "aa19110f4b7ec72ca3ef876fbe506649b43c514455e1032a730e52a1255a8617",
+        "code": "NOT_FOUND",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-18",
+      "round": 3,
+      "runId": "235de82962be5970",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "httpStatus": 404,
+        "requestId": "235de82962be5970",
+        "responseSha256": "6fc16ae76940d7a8fea57c66f24a3def41289951a8985b1f33822938d335e1b4",
+        "code": "NOT_FOUND",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-19",
+      "round": 1,
+      "runId": "cc8b9533a08b2f04",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "httpStatus": 403,
+        "requestId": "cc8b9533a08b2f04",
+        "responseSha256": "13bed03ee872888b6fab43b1380384939b1cd2c733fd2d1eb04b128ea4d3e0e2",
+        "code": "COURSE_SOURCE_UNAVAILABLE",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-19",
+      "round": 2,
+      "runId": "883e15b809a8a706",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "httpStatus": 403,
+        "requestId": "883e15b809a8a706",
+        "responseSha256": "852fd19b8c906b721f6bf49c6042c77194441d1e22a97658d55758156be3c6d4",
+        "code": "COURSE_SOURCE_UNAVAILABLE",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-19",
+      "round": 3,
+      "runId": "039da510b33cd7c7",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "httpStatus": 403,
+        "requestId": "039da510b33cd7c7",
+        "responseSha256": "cc77acf120783e5f4b54c67bfebb92e639c8c2192294eec1239bf04fe9e03edb",
+        "code": "COURSE_SOURCE_UNAVAILABLE",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-20",
+      "round": 1,
+      "runId": "2d8ed351-42f0-43f9-afe5-04a65388e25f",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "queueState": "queued",
+        "error": "QA_SOURCE_CHANGED",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-20",
+      "round": 2,
+      "runId": "a714b15d-2086-4f69-b6aa-f2621f0b2500",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "queueState": "queued",
+        "error": "QA_SOURCE_CHANGED",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    },
+    {
+      "caseId": "QA-20",
+      "round": 3,
+      "runId": "97caf304-4f45-40e0-ba72-284c126eec66",
+      "dispatches": 0,
+      "denied": true,
+      "review": {
+        "queueState": "queued",
+        "error": "QA_SOURCE_CHANGED",
+        "physicalAttempts": 0,
+        "providerReceipts": 0
+      }
+    }
+  ],
+  "preliminaryFailures": [
+    {
+      "slot": "QA-03/1",
+      "group": "qa",
+      "status": "not_accepted",
+      "code": "REQUEST_RATE"
+    }
+  ]
+}

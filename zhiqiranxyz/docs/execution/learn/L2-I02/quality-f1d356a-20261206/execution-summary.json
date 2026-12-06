@@ -1,0 +1,289 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "task": "L2-I02-02",
+  "result": "PASS_I",
+  "runnerExitCode": 0,
+  "passedAssertions": 1,
+  "formalDenominator": 1,
+  "nativeAssertion": "L2-TARGET-QUALITY",
+  "links": {
+    "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+    "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+    "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+    "archive": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be"
+  },
+  "aliyunFoundation": {
+    "result": "PASS",
+    "source": "用户人工签收"
+  },
+  "model": "qwen4-max",
+  "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+  "sourceReceipts": {
+    "target-readonly": {
+      "InvokeId": "t-sh07582d8zvp0xs",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:40:02Z",
+      "FinishedTime": "2026-12-06T01:40:06Z",
+      "Dropped": 0
+    },
+    "quality-target": {
+      "InvokeId": "t-sh07582fshsse0w",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:40:49Z",
+      "FinishedTime": "2026-12-06T01:40:49Z",
+      "Dropped": 0
+    },
+    "quality-db": {
+      "InvokeId": "t-sh07582g4agjaww",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:40:55Z",
+      "FinishedTime": "2026-12-06T01:40:56Z",
+      "Dropped": 0
+    },
+    "preflight": {
+      "InvokeId": "t-sh0758298n6fbi8",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:38:47Z",
+      "FinishedTime": "2026-12-06T01:38:48Z",
+      "Dropped": 0
+    },
+    "deploy-snapshot": {
+      "InvokeId": "t-sh07582om3p0j5s",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:43:34Z",
+      "FinishedTime": "2026-12-06T01:44:04Z",
+      "Dropped": 0
+    },
+    "paid-workshop": {
+      "InvokeId": "t-sh07582rrw3zj0g",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:44:33Z",
+      "FinishedTime": "2026-12-06T01:50:15Z",
+      "Dropped": 0
+    },
+    "attach-qa-capture": {
+      "InvokeId": "t-sh07583iohhkrnk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T01:52:56Z",
+      "FinishedTime": "2026-12-06T01:52:57Z",
+      "Dropped": 0
+    },
+    "paid-qa": {
+      "InvokeId": "t-sh07583j2se4y68",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 1,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T01:53:03Z",
+      "FinishedTime": "2026-12-06T01:56:09Z",
+      "Dropped": 0
+    },
+    "paid-qa-resume": {
+      "InvokeId": "t-sh07584fy51girk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:03:17Z",
+      "FinishedTime": "2026-12-06T02:11:40Z",
+      "Dropped": 0
+    },
+    "seal-paid-slots": {
+      "InvokeId": "t-sh075857bkqvta8",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:11:49Z",
+      "FinishedTime": "2026-12-06T02:11:49Z",
+      "Dropped": 0
+    },
+    "open-denial-course": {
+      "InvokeId": "t-sh075857ol8u58g",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:11:55Z",
+      "FinishedTime": "2026-12-06T02:12:21Z",
+      "Dropped": 0
+    },
+    "check-foreign": {
+      "InvokeId": "t-sh075859co7x05c",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:12:27Z",
+      "FinishedTime": "2026-12-06T02:12:31Z",
+      "Dropped": 0
+    },
+    "check-revoked-queue": {
+      "InvokeId": "t-sh075859pff8pvk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:12:33Z",
+      "FinishedTime": "2026-12-06T02:12:46Z",
+      "Dropped": 0
+    },
+    "audit-final": {
+      "InvokeId": "t-sh07585akyglszk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:12:50Z",
+      "FinishedTime": "2026-12-06T02:12:50Z",
+      "Dropped": 0
+    },
+    "raw-package": {
+      "InvokeId": "t-sh07585aspirlkw",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 1,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T02:12:54Z",
+      "FinishedTime": "2026-12-06T02:12:54Z",
+      "Dropped": 0
+    },
+    "raw-package-r2": {
+      "InvokeId": "t-sh07585isww0u0w",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:15:23Z",
+      "FinishedTime": "2026-12-06T02:15:24Z",
+      "Dropped": 0
+    },
+    "restore-all": {
+      "InvokeId": "t-sh07585jxadxd6o",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 1,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T02:15:44Z",
+      "FinishedTime": "2026-12-06T02:15:45Z",
+      "Dropped": 0
+    },
+    "seat-restore-read": {
+      "InvokeId": "t-sh07585mgkjcbuo",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:16:31Z",
+      "FinishedTime": "2026-12-06T02:16:31Z",
+      "Dropped": 0
+    },
+    "restore-all-r2": {
+      "InvokeId": "t-sh07585ogigkg00",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 5,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T02:17:08Z",
+      "FinishedTime": "2026-12-06T02:17:44Z",
+      "Dropped": 0
+    },
+    "timer-provenance-r2": {
+      "InvokeId": "t-sh07585v1v1quww",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:19:11Z",
+      "FinishedTime": "2026-12-06T02:19:12Z",
+      "Dropped": 0
+    },
+    "restore-finalize": {
+      "InvokeId": "t-sh07585w198fshs",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:19:30Z",
+      "FinishedTime": "2026-12-06T02:19:30Z",
+      "Dropped": 0
+    },
+    "native": {
+      "InvokeId": "t-sh07585ujw01fcw",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:19:02Z",
+      "FinishedTime": "2026-12-06T02:19:05Z",
+      "Dropped": 0
+    },
+    "native-originals": {
+      "InvokeId": "t-sh07585uwhl3gn4",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:19:09Z",
+      "FinishedTime": "2026-12-06T02:19:09Z",
+      "Dropped": 0
+    }
+  },
+  "denominators": {
+    "workshop": {
+      "usable": 59,
+      "total": 60,
+      "variables": 60,
+      "exactVariableSets": 60,
+      "facts": 60,
+      "hardConstraints": 60
+    },
+    "ab": {
+      "validPairs": 4,
+      "total": 4
+    },
+    "qa": {
+      "answered": {
+        "passed": 28,
+        "total": 30
+      },
+      "insufficient": {
+        "passed": 12,
+        "total": 12
+      },
+      "conflict": {
+        "passed": 9,
+        "total": 9
+      },
+      "denied": {
+        "passed": 9,
+        "total": 9
+      }
+    }
+  },
+  "modelLedger": {
+    "currency": "CNY",
+    "normalPhysicalDispatches": 118,
+    "retryPhysicalDispatches": 0,
+    "authorizedLimits": {
+      "normal": 119,
+      "retries": 0,
+      "costMicroCny": 5000000
+    },
+    "providerReplyCount": 118,
+    "knownTokenRecords": 118,
+    "missingTokenRecords": 0,
+    "inputTokens": 24882,
+    "outputTokens": 25220,
+    "cachedInputTokens": 7680,
+    "approvedFullPriceCostMicroCny": 1005420,
+    "pendingWorkshopReservationMicroCny": 0,
+    "applicationReportedCostMicroCny": 606160,
+    "persistedQaCostMicroCny": 116590,
+    "supplierInvoiceReconciliation": "NOT_RUN"
+  },
+  "restore": {
+    "result": "I0202_ROLLBACK_VERIFIED",
+    "services": 8,
+    "sameBeforeAndAfter": true,
+    "baselinePointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872"
+  }
+}

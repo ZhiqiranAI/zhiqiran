@@ -1,0 +1,21 @@
+{"candidateSha":"f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d","runKey":"i02-02-f1d356a","manifestSha256":"2764fa6dc195c1572a9b2389a4b9e1a54fc81b4bfe6e884c99cb13ffd368036c"}
+systemd-run --quiet --on-active="${rollback_seconds}s" --unit=zr-i0201-f1d356a-formal-rollback /bin/bash "$work/deploy.sh" rollback
+NextElapseUSecMonotonic=infinity
+LastTriggerUSec=
+Id=zr-i0202-f1d356a-formal-rollback.timer
+Triggers=
+LoadState=not-found
+ActiveState=inactive
+Id=zr-i0202-f1d356a-formal-rollback.service
+LoadState=not-found
+ActiveState=inactive
+NextElapseUSecMonotonic=13h 34min 8.686789s
+LastTriggerUSec=
+Id=zr-i0201-f1d356a-formal-rollback.timer
+Triggers=zr-i0201-f1d356a-formal-rollback.service
+LoadState=loaded
+ActiveState=active
+ExecStart={ path=/bin/bash ; argv[]=/bin/bash /srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/deploy.sh rollback ; ignore_errors=no ; start_time=[n/a] ; stop_time=[n/a] ; pid=0 ; code=(null) ; status=0/0 }
+Id=zr-i0201-f1d356a-formal-rollback.service
+LoadState=loaded
+ActiveState=inactive

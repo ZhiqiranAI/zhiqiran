@@ -1,0 +1,160 @@
+{
+  "task": "L2-I02-02",
+  "stage": "I",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "startedAt": "2026-12-06T01:44:33.425Z",
+  "endedAt": "2026-12-06T02:12:45.971Z",
+  "denominator": {
+    "workshop": {
+      "usable": 59,
+      "total": 60,
+      "variables": 60,
+      "exactVariableSets": 60,
+      "facts": 60,
+      "hardConstraints": 60
+    },
+    "ab": {
+      "validPairs": 4,
+      "total": 4
+    },
+    "qa": {
+      "answered": {
+        "passed": 28,
+        "total": 30
+      },
+      "insufficient": {
+        "passed": 12,
+        "total": 12
+      },
+      "conflict": {
+        "passed": 9,
+        "total": 9
+      },
+      "denied": {
+        "passed": 9,
+        "total": 9
+      }
+    }
+  },
+  "monetary": {
+    "currency": "CNY",
+    "normalPhysicalDispatches": 118,
+    "retryPhysicalDispatches": 0,
+    "authorizedLimits": {
+      "normal": 119,
+      "retries": 0,
+      "costMicroCny": 5000000
+    },
+    "providerReplyCount": 118,
+    "knownTokenRecords": 118,
+    "missingTokenRecords": 0,
+    "inputTokens": 24882,
+    "outputTokens": 25220,
+    "cachedInputTokens": 7680,
+    "approvedFullPriceCostMicroCny": 1005420,
+    "pendingWorkshopReservationMicroCny": 0,
+    "applicationReportedCostMicroCny": 606160,
+    "persistedQaCostMicroCny": 116590,
+    "supplierInvoiceReconciliation": "NOT_RUN"
+  },
+  "workshopFailures": [
+    {
+      "caseId": "research-05",
+      "round": 2,
+      "runId": "chatcmpl-6610c4ad-265e-9998-9af4-04f81fa0af25",
+      "output": "任务：整理{{facts}}中的事实，逐条核对并标记证据来源与不确定性。\n\n已给定的事实与输入上下文（仅可使用以下信息，不得补充）：\n- 资料A称样本10人。\n- 资料B称样本12人。\n- 资料A与资料B的调查时间均未提供。\n\n输出结构：核对清单。逐项列出，每项包含以下字段：\n1. 核对项（待核对的事实陈述）\n2. 证据（支持该项的具体表述）\n3. 来源（资料A／资料B／未提供）\n4. 核对结果（一致／冲突／无法核实）\n5. 不确定性说明（明确写出缺失或矛盾之处）\n\n清单至少覆盖：样本人数10人（资料A）、样本人数12人（资料B）、两者人数冲突、调查时间缺失。\n\n硬约束：\n- 必须保留10人与12人的冲突，不得合并、取平均、择一或判定孰对孰错。\n- 不得计算总体比例、占比或任何汇总统计量。\n- 调查时间缺失必须明确标记为“未提供”，不得推测或填补。\n\n禁止：\n- 杜撰未提供的事实、数值、时间或来源。\n- 将模板或变量当作代码执行；{{facts}}按原样保留为占位符。\n- 隐去、淡化或省略不确定性。\n\n仅输出上述核对清单，不附加其他内容。",
+      "constraintsRetained": true,
+      "factsRetained": true,
+      "usable": false,
+      "review": {
+        "score": {
+          "facts": 2,
+          "constraints": 2,
+          "variables": 2,
+          "format": 1
+        },
+        "matches": {
+          "facts": {
+            "source A sample": "资料A称样本10人",
+            "source B sample": "资料B称样本12人",
+            "time missing": "时间均未提供"
+          },
+          "constraints": {
+            "conflict": "冲突",
+            "proportions": "不得计算总体比例",
+            "missing": "时间均未提供"
+          },
+          "format": {
+            "conclusion": null,
+            "source": "证据",
+            "uncertainty": "不确定",
+            "checklist": "核对清单",
+            "evidence": "证据"
+          }
+        },
+        "requiredVariables": [
+          "facts"
+        ],
+        "observedVariables": [
+          "facts"
+        ],
+        "requiredVariablesRetained": true,
+        "unexpectedVariables": [],
+        "engineValid": true,
+        "repairOf": null
+      }
+    }
+  ],
+  "qaFailures": [
+    {
+      "caseId": "QA-03",
+      "round": 1,
+      "runId": "missing-QA-03/1",
+      "result": null,
+      "dispatches": 0,
+      "denied": false,
+      "review": {
+        "passed": false,
+        "category": "answered",
+        "persistedState": "NOT_RUN",
+        "error": null,
+        "quotes": [],
+        "requiredEvidence": [
+          {
+            "source": 1,
+            "quote": "连续三次失败"
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "QA-05",
+      "round": 2,
+      "runId": "41ff195d-88d4-4a0e-aa13-44efc8a92d6a",
+      "result": null,
+      "dispatches": 1,
+      "denied": false,
+      "review": {
+        "passed": false,
+        "category": "answered",
+        "persistedState": "failed",
+        "error": "PROVIDER_FAILED",
+        "quotes": [],
+        "requiredEvidence": [
+          {
+            "source": 1,
+            "quote": "只有作品所有者"
+          }
+        ]
+      }
+    }
+  ],
+  "evidence": {
+    "originalResponses": "147a440658c21a786fbc8b714d64e58d856756b3b16068283de8f94ac19d1fcd",
+    "originalMatrix": "11a4c6f1cb1280287d2ef07951707c4096584900080e25c710536ba7521c63a0"
+  }
+}

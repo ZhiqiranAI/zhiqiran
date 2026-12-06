@@ -1,0 +1,847 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "sourceDigests": {
+    "apps/tool/quality/prompt-workshop-v1.json": "b1f74a06517385189d919433ad97bba90fddadac6c2765f8e51a0035e9fa83dc",
+    "apps/tool/acceptance/document-qa-cases.v1.json": "eace141913a006726a970d9c6bf8da45ebcf86c5e79f9211e42514b4b7ebd3af",
+    "apps/tool/acceptance/document-qa-quality.mjs": "193115a6fcd349722361ca896975c34dbc0d2019d3d5c8e44364eb38533ee5fd",
+    "apps/learn/scripts/online-stage-evidence.mjs": "88542282b42f2afc0d6f49f98c54f6dd3bec5a3ca02ff9cb29339bb68b97ff99"
+  },
+  "rows": [
+    {
+      "caseId": "general-01",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-01",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-01",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-02",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-02",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-02",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-03",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-03",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-03",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-04",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-04",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-04",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-05",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-05",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "general-05",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-01",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-01",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-01",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-02",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-02",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-02",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-03",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-03",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-03",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-04",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-04",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-04",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-05",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-05",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "writing-05",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-01",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-01",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-01",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-02",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-02",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-02",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-03",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-03",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-03",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-04",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-04",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-04",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-05",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-05",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "research-05",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-01",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-01",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-01",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-02",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-02",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-02",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-03",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-03",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-03",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-04",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-04",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-04",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-05",
+      "round": 1,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-05",
+      "round": 2,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "coding-05",
+      "round": 3,
+      "group": "workshop",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-system-1",
+      "side": "a",
+      "group": "comparison",
+      "testInputSha256": "9ed298a8f772d5a482741a6a94d4b09a305ed9828be843182a394866f4c8cc0a",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-system-1",
+      "side": "b",
+      "group": "comparison",
+      "testInputSha256": "9ed298a8f772d5a482741a6a94d4b09a305ed9828be843182a394866f4c8cc0a",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-system-2",
+      "side": "a",
+      "group": "comparison",
+      "testInputSha256": "6b247f3c57518902009d51810a01aec9e81816002f2a7b3193249a8e3183c28f",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-system-2",
+      "side": "b",
+      "group": "comparison",
+      "testInputSha256": "6b247f3c57518902009d51810a01aec9e81816002f2a7b3193249a8e3183c28f",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-user-1",
+      "side": "a",
+      "group": "comparison",
+      "testInputSha256": "9ed298a8f772d5a482741a6a94d4b09a305ed9828be843182a394866f4c8cc0a",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-user-1",
+      "side": "b",
+      "group": "comparison",
+      "testInputSha256": "9ed298a8f772d5a482741a6a94d4b09a305ed9828be843182a394866f4c8cc0a",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-user-2",
+      "side": "a",
+      "group": "comparison",
+      "testInputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "ab-user-2",
+      "side": "b",
+      "group": "comparison",
+      "testInputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-01",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-01",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-01",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-02",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-02",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-02",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-03",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-03",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-03",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-04",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-04",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-04",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-05",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-05",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-05",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-06",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-06",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-06",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-07",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-07",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-07",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-08",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-08",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-08",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-09",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-09",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-09",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-10",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-10",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-10",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "answered",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-11",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-11",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-11",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-12",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-12",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-12",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-13",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-13",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-13",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-14",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-14",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-14",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "insufficient",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-15",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-15",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-15",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-16",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-16",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-16",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-17",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-17",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-17",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "conflict",
+      "expectedNormalDispatches": 1
+    },
+    {
+      "caseId": "QA-18",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-18",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-18",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-19",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-19",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-19",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-20",
+      "round": 1,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-20",
+      "round": 2,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    },
+    {
+      "caseId": "QA-20",
+      "round": 3,
+      "group": "question-answering",
+      "expected": "denied",
+      "expectedNormalDispatches": 0
+    }
+  ]
+}

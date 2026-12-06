@@ -1,0 +1,37 @@
+{
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "stage": "I",
+  "task": "L2-I02-02",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "version": 1,
+  "receipts": {
+    "L2-G-F": {
+      "result": "PASS",
+      "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "evidence": "same-sha-g-f.json",
+      "evidenceDigest": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    },
+    "L2-I01": {
+      "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "result": "DONE",
+      "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+      "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+      "evidence": "predecessor.json",
+      "evidenceDigest": "c13d9d4d426a3476e195b7365b9506e7e071c8b937b897e0529aaffc29056c8b"
+    }
+  },
+  "stageAuthorization": {
+    "file": "i02-02-authorization.json",
+    "sha256": "a951cd744cf69e9a706ad2d7d053e939cfa51beb0d6eab6a5164bbe0e46ad6ec"
+  },
+  "stageEvidence": {
+    "quality": {
+      "file": "quality-observations.json",
+      "sha256": "5cf9612c8ab35880ab23e22b24ab5020311c2c44151fc58c783442d41685b7cb"
+    }
+  }
+}

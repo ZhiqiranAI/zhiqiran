@@ -1,0 +1,7 @@
+{"event":"evaluation-closed","policy":{"daily_budget":"1","tool_success":1,"tool_attempts":1},"at":"2026-12-06T01:56:08.812Z"}
+7 /srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-main.ndjson
+565bbd0bdd4e2557021d7897db502944460f4e1ea0c9856e8576088279f3bdf1  /srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-main.ndjson
+/srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-process.private.log:  throw Error('QA_SLOT_NOT_AUTHORIZED');
+/srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-process.private.log:Error: QA_SLOT_NOT_AUTHORIZED
+/srv/zhiqiran/deployment-state/.i02-02-f1d356a-formal-20261206/qa-policy.private.log:{"result":"FAIL","error":"QA_SLOT_UNVERIFIED"}
+I0202_QA_EXIT=1

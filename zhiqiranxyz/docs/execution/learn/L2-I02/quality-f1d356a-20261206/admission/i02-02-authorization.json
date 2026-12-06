@@ -1,0 +1,86 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "releaseScope": "L2-I02-02-development-bailian-synthetic-quality",
+  "stage": "I",
+  "task": "L2-I02-02",
+  "startsAt": "2026-12-06T09:38:44+08:00",
+  "endsAt": "2026-12-07T00:00:00+08:00",
+  "result": "APPROVED",
+  "approvedBy": "workspace-user",
+  "operator": "codex",
+  "source": "用户明确批准原开发 ECS、历史两席、合成资料、临时评估配额及清理，119 / 0 / 0 / ¥5",
+  "targetId": "i-uf6i1vsrq19akrpa10el",
+  "database": "zhiqiranxyztest",
+  "zone": "cn-shanghai-g",
+  "isolation": "non-production",
+  "groups": [
+    "quality"
+  ],
+  "provider": "alibaba-bailian",
+  "region": "beijing",
+  "model": "qwen4-max",
+  "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+  "i02NormalPhysicalDispatches": 119,
+  "retryPhysicalDispatches": 0,
+  "costLimitMicroCny": 5000000,
+  "currency": "CNY",
+  "scopes": [
+    "restricted-development-start-and-rollback",
+    "temporary-evaluation-quota",
+    "synthetic-material-and-test-seat-authorize-revoke-restore"
+  ],
+  "artifactBundleSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "matrixSHA256": "11a4c6f1cb1280287d2ef07951707c4096584900080e25c710536ba7521c63a0",
+  "modelProfiles": {
+    "prompt": {
+      "configDigest": "78134c4391a5bc88ecc32724b1ba3c3795ea91ca26c1ea9be483c54d5c2740b7",
+      "maxCost": 1000000,
+      "model": "qwen4-max",
+      "parameters": {
+        "enableThinking": false,
+        "maxOutputTokens": 2048,
+        "temperature": 0
+      },
+      "price": {
+        "inputMicrosPerMillion": 10000000,
+        "outputMicrosPerMillion": 30000000,
+        "version": "bailian-beijing-qwen4-max-2026-11-28"
+      },
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "provider": "alibaba-bailian",
+      "sha256": "814ef6c15298bda045aa833c31ad723e15cd9703d0e7a8b21684f8ec23a6d57e"
+    },
+    "qa": {
+      "configDigest": "b956b16052686a3c99e49009881eba1fcb3394fc080eec70cfd145c6fd61128a",
+      "maxCost": 1000000,
+      "model": "qwen4-max",
+      "parameters": {
+        "enableThinking": false,
+        "maxOutputTokens": 4096,
+        "temperature": 0
+      },
+      "price": {
+        "inputMicrosPerMillion": 10000000,
+        "outputMicrosPerMillion": 30000000,
+        "version": "bailian-beijing-qwen4-max-2026-11-28"
+      },
+      "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+      "provider": "alibaba-bailian",
+      "sha256": "991000432049f50f86ea5cdcf4415700dc30e32aad3ea49e6bf2c55b101f497e"
+    }
+  },
+  "nativeRetries": 0,
+  "manualRetries": 0,
+  "testSeats": {
+    "learner": "bc07ea25-c8b0-482f-8b73-2032cc07d2dc",
+    "mentor": "f3179469-af2a-4e2f-914d-6e9f2604e198"
+  },
+  "secureReferences": [
+    "ecs/shared/secrets/smoke-accounts.json",
+    "原受控课程及数据管理交接",
+    "原 Tool Worker 引擎配置和百炼凭据引用"
+  ]
+}
