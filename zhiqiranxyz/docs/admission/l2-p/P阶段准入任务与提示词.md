@@ -1,6 +1,6 @@
 # 首批线上 L2 上线前准备与执行提示词
 
-**2026-12-05 更新。** L2-P01 与 L2-P02 均为 **PASS（用户人工签收）**，已结项。任务 7 至 9 的 P01、P02 验收步骤留作历史参考。L2-G-P 待签。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
+**2026-12-06 更新。** 候选 `f1d356a` 的 **L2-G-P 已签发 PASS**。L2-P01 与 L2-P02 沿用人工签收，任务 7 至 9 保留作历史参考。[G-P 签收](../../execution/learn/L2-G-P/signed-f1d356a-20261206/report.md) · [P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md)
 
 **截至 2026-11-25（Asia/Shanghai），首批 L2 生产上线为 NO-GO，可以开始上线前准备。** 当前开发提交为 `9b1afc5`。最近通过 L2-G-F 的是 `cfec82f`，950/950 项通过。此后合入了独立 F09 登记、工作坊版本链接、资料问答引用撤权和 I/P 验收入口，现行首批发布清单也有工作区修改。拟交付提交尚需同 SHA F08/G-F。真实 I01/I02、G-I、P01/P02、G-P 与 RELEASE 均为 `NOT_RUN`。旧授权草案的 8 项动作均为 `NOT_GRANTED`。已有人工通过汇总，实际目标、候选、窗口与逐项回执待绑定。[F Gate](../../execution/learn/L2-G-F/attempt-08/gate.json) · [目标授权草案](../l2-i01/authorization-request.json) · [人工确认](../l2-i01/manual-test-confirmation.md)
 
@@ -16,7 +16,7 @@
 | 5 | 平台与联调人员绑定最终候选，执行 I01 | 真实目标 I01 回执及制品、配置、环境摘要 |
 | 6 | Learn 与 Tool 开发完成 I02 | 课程与原件、两工具质量、费用与撤权恢复的真实证据 |
 | **7** | 按实际测试结果复核 G-I 及 P 目标授权 | **同候选 G-I 通过，P01 准入检查通过，可开始 P** |
-| 8 → 9 | P01 与 P02 已人工签收，P02 无需补验 | P01 与 P02 人工签收回执，L2-G-P 待签 |
+| 8 → 9 | P01 与 P02 已人工签收 | [L2-G-P 已签发](../../execution/learn/L2-G-P/signed-f1d356a-20261206/report.md) |
 | **10 上线前最后签收** | 核对同候选门禁、生产目标和操作授权、兼容迁移及回退、冒烟与值守 | GO 或 NO-GO、发布单与生产开放清单。GO 后按单执行 L2-RELEASE |
 
 ## 可直接复制的提示词

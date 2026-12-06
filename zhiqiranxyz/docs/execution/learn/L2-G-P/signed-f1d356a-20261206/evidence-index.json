@@ -1,0 +1,315 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "result": "PASS",
+  "reviewStatus": "COMPLETE",
+  "functional": {
+    "receipt": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-F/signed-f1d356a-20261205/gate.json",
+      "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    },
+    "checked": 941
+  },
+  "integration": {
+    "receipt": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-I/signed-f1d356a-20261206/L2-G-I.json",
+      "sha256": "ca3a5043b4d26624fdf892834742c3e18c4081009c5baac46b79f9eafa026581"
+    },
+    "review": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-I/signed-f1d356a-20261206/evidence-index.json",
+      "sha256": "1eec8d82c3ec5f4fb9afa1085966fb7d9aa0a6d10bf6efc1f3e1147a29f67e1b"
+    },
+    "denominators": {
+      "L2-G-F": {
+        "passed": 941,
+        "total": 941,
+        "result": "PASS",
+        "exitCode": 0
+      },
+      "L2-I01": {
+        "passed": 7,
+        "total": 7,
+        "result": "DONE",
+        "exitCode": 0
+      },
+      "L2-I02-01": {
+        "passed": 1,
+        "total": 1,
+        "result": "PASS_I",
+        "exitCode": 0
+      },
+      "L2-I02-02": {
+        "passed": 1,
+        "total": 1,
+        "result": "PASS_I",
+        "exitCode": 0
+      },
+      "L2-I02-03": {
+        "passed": 1,
+        "total": 1,
+        "result": "PASS_I",
+        "exitCode": 0
+      }
+    }
+  },
+  "performanceAcceptance": {
+    "L2-P01": {
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "disposition": "CARRIED_FORWARD_BY_WORKSPACE_USER_FOR_THIS_GATE",
+      "originalReceiptSha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+      "acceptedForGateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "runnerGenerated": false,
+      "noRerun": true,
+      "receipt": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-P01/manual-pass-5e90486-20261205/receipt.json",
+        "sha256": "9243fba4150d462f8e33b750c739a3ca9f188b168b225e8f9ea77776d2e93ddf"
+      },
+      "historicalRunner": {
+        "result": "FAIL_P",
+        "exitCode": 1,
+        "passed": 1,
+        "total": 2,
+        "load": "failed",
+        "restore": "passed",
+        "evidence": {
+          "file": "execution/learn/L2-P01/formal-rerun-5e90486-20261205/verdict.json",
+          "relativeTo": "zhiqiranxyz/docs",
+          "sha256": "b7300adfa02c3c05e7f5df57b37f93298399bb3ebd03ca6f0004de7df8c988aa"
+        },
+        "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8"
+      }
+    },
+    "L2-P02": {
+      "result": "PASS",
+      "acceptanceMode": "USER_MANUAL",
+      "disposition": "CANDIDATE_PROJECT_TASK_CLOSURE_BY_WORKSPACE_USER",
+      "originalReceiptSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "acceptedForGateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "runnerGenerated": false,
+      "noRerun": true,
+      "receipt": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-P02/manual-pass-f1d356a-20261205/receipt.json",
+        "sha256": "0813a6ae784299a77dd101e3972a5fafaa222e631295e98056ed4ee0c1ccdb4b"
+      },
+      "historicalRunner": {
+        "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+        "result": "FAIL_P",
+        "exitCode": 1,
+        "passed": 1,
+        "total": 2,
+        "course": "passed",
+        "rehearsal": "failed",
+        "evidence": {
+          "file": "execution/learn/L2-P02/formal-5e90486-20261205/native/verdict.json",
+          "relativeTo": "zhiqiranxyz/docs",
+          "sha256": "612eb34fb24ffd0b42510bd23e7bebc19baf9ebb6f8cbcff865dd12124c15336"
+        }
+      },
+      "targetedVerification": {
+        "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "result": "BLOCKED_NOT_RUN",
+        "executedCases": 0,
+        "plannedCases": 2,
+        "dispatchCount": 0,
+        "artifactsVerified": 0,
+        "artifactsPlanned": 6,
+        "evidence": {
+          "file": "execution/learn/L2-P02/prompt-targeted-f1d356a-20261205/status.json",
+          "relativeTo": "zhiqiranxyz/docs",
+          "sha256": "820f1ced6c41d9df2b143c6ec9426019dcadb12d4f213c1c02f64bfb871aa867"
+        }
+      }
+    }
+  },
+  "artifactVerification": {
+    "archiveDigest": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+    "manifest": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-P/fleet-f1d356a-20261205/manifest.json",
+      "sha256": "2764fa6dc195c1572a9b2389a4b9e1a54fc81b4bfe6e884c99cb13ffd368036c"
+    },
+    "images": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-P/fleet-f1d356a-20261205/image-readback.json",
+      "sha256": "5ad8a7167d81a306cdfd93dc5c0a184162e87fc8e44bdb2980bf499c4fa212d3"
+    },
+    "originalChecksumManifest": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-P/fleet-f1d356a-20261205/ECS-SHA256SUMS",
+      "sha256": "d5a84beb403c08c7cb1fe27a279e59f76540fd6598cceb73f85be5fbad9f556d"
+    },
+    "privateMetadataRegistration": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-G-P/fleet-f1d356a-20261205/oss-registration.json",
+      "sha256": "0d210ca7d4f2da7687d80c5b700e9547e6af829859b5dd7ef07713c25aef0c72"
+    },
+    "artifacts": {
+      "learn": {
+        "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "platform": "linux/amd64",
+        "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+        "immutableArchiveManifestDigest": "sha256:d7fd1e8018ed94c22d0fa3dba3c57caabce9ac8caf67674df78ec3e103d14bf1",
+        "buildExportManifestDigest": "sha256:ca18d2d04911505e47de7c0b0a25e3b2ff21790cc22bd8e882a43260af891104",
+        "exactExportManifestBytesVerified": false
+      },
+      "www": {
+        "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "platform": "linux/amd64",
+        "imageId": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8",
+        "immutableArchiveManifestDigest": "sha256:b2cc8fef99efd3b6ac9989b9df3a108a4b8b2a3383cbd2c28ae172f17f3a2057",
+        "buildExportManifestDigest": "sha256:8334adbd46c391aca8884cb0a0ed65270915e81967d8f16ec8526a00dc3f5998",
+        "exactExportManifestBytesVerified": false
+      },
+      "auth": {
+        "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "platform": "linux/amd64",
+        "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+        "immutableArchiveManifestDigest": "sha256:77f666f518bbdc8877c7776aa2f1ba748fa0b5696bca3b9c25aa4811aa792ace",
+        "buildExportManifestDigest": "sha256:8003a9bcf7262c0aa087e2abf0382af55d5077e90d1d94141fd8691586de8933",
+        "exactExportManifestBytesVerified": false
+      },
+      "converter": {
+        "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "platform": "linux/amd64",
+        "imageId": "sha256:a9bab4f88a91b7068d07be18fe29a0512044406a87a39ec052d8f8a98a3f5ff9",
+        "immutableArchiveManifestDigest": "sha256:2f15901f6ac585644bd8434f016ba7c7160f6d33310de0c5bfe910af16fc4a58",
+        "buildExportManifestDigest": "sha256:6c24e522d2205b1cf16a5edc15a69b3d436adce1f032552eda2b3e42fd6e8988",
+        "exactExportManifestBytesVerified": false
+      },
+      "tool-web": {
+        "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "platform": "linux/amd64",
+        "imageId": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+        "immutableArchiveManifestDigest": "sha256:e5783839a1f0bc12b83d112053429eb31c33642d4a6f0cca7a34f4353b827368",
+        "buildExportManifestDigest": "sha256:0c41e9d8630ec082f081269c75ffb93b3d1e3657bd82b547945ced01d03dfacd",
+        "exactExportManifestBytesVerified": false
+      },
+      "tool-worker": {
+        "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+        "platform": "linux/amd64",
+        "imageId": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+        "immutableArchiveManifestDigest": "sha256:0c8a6a94730fd4d255df531934a2dfdc0b16bfd116720ea32e59382d712cf67e",
+        "buildExportManifestDigest": "sha256:c182a6840bc60b1b1f0cf1da11ce67e64f05aa1555ab6e168b854e63c7cb2bc2",
+        "exactExportManifestBytesVerified": false
+      }
+    },
+    "centralAuth": {
+      "version": "0.1.0",
+      "sourceTree": "47d86820d3a7e9bc6ff134fff90616f4c08d01fd",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+      "manifestDigest": "sha256:8003a9bcf7262c0aa087e2abf0382af55d5077e90d1d94141fd8691586de8933"
+    }
+  },
+  "runtime": {
+    "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+    "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+    "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+    "configSource": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-f1d356a-20261205/admission/runtime-config-binding.json",
+      "sha256": "1654ebe67baf8e75e7acda88b247ca9ac191ef10167c15f118b5243386c15cba"
+    },
+    "environmentSource": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-f1d356a-20261205/admission/i01-target.json",
+      "sha256": "a8e955b8531dc34b6229095380c63bd2bff644369dcd7de2c6c497e106f6d64a"
+    },
+    "actualRunRefs": {
+      "I01": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-f1d356a-20261205/admission/runtime-config-binding.json",
+        "sha256": "1654ebe67baf8e75e7acda88b247ca9ac191ef10167c15f118b5243386c15cba"
+      },
+      "I0201": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/course-f1d356a-20261206/runtime-compatibility.json",
+        "sha256": "dbc794fdee2855c4d49b2e451c4d15b06ada5eba3c9ad1e8b645fa9a64a180eb"
+      },
+      "I0202": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/quality-f1d356a-20261206/runtime-compatibility.json",
+        "sha256": "ab6b544e24ad40907900e2ebdd0c84425e003d57a944d89ba83391e718241199"
+      },
+      "I0203": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-f1d356a-20261206/startup.json",
+        "sha256": "53b0ab2df0996673c3e75151f676f568f92eda3639d610b5b406305d1db8a509"
+      }
+    },
+    "actualDifferences": {
+      "I0201": {
+        "auth": [
+          "configDigest",
+          "environmentDigest"
+        ],
+        "learn-collector": [],
+        "learn-preview": [],
+        "learn-web": [],
+        "tool-prompt-worker": [],
+        "tool-qa-worker": [],
+        "tool-web": [],
+        "www": []
+      },
+      "I0202": {
+        "auth": [
+          "configDigest",
+          "environmentDigest"
+        ],
+        "learn-collector": [],
+        "learn-preview": [],
+        "learn-web": [],
+        "tool-prompt-worker": [],
+        "tool-qa-worker": [],
+        "tool-web": [],
+        "www": []
+      },
+      "I0203": {
+        "auth": [
+          "configDigest",
+          "environmentDigest"
+        ],
+        "learn-collector": [],
+        "learn-preview": [],
+        "learn-web": [],
+        "tool-prompt-worker": [],
+        "tool-qa-worker": [],
+        "tool-web": [],
+        "www": []
+      }
+    },
+    "approvedTarget": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+    "sqlReadback": {
+      "applicableSqlInputSha256": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+      "forwardMigrationsApplied": 0,
+      "sqlPlan": "EMPTY_EQUAL_APPROVED_INVENTORY"
+    },
+    "developmentRollback": {
+      "sourceSha": "001a9023ed4a5e9ff0bb0c98e7a3d1682f80001a",
+      "result": "I0203_ROLLBACK_VERIFIED",
+      "services": 8,
+      "sameBeforeAndAfter": true,
+      "baselinePointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872",
+      "evidence": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-f1d356a-20261206/restoration.log",
+        "sha256": "186b2a6f7c52f02088d45aafbc05edf635299ee2d781e509d95b3b2ace0e1711"
+      }
+    }
+  },
+  "foundation": {
+    "id": "aliyun-baseline",
+    "result": "PASS",
+    "source": "用户人工签收"
+  },
+  "checkedOriginalManifestRows": {
+    "zhiqiranxyz/docs/execution/learn/L2-G-F/signed-f1d356a-20261205": 5,
+    "zhiqiranxyz/docs/execution/learn/L2-G-I/signed-f1d356a-20261206": 3,
+    "zhiqiranxyz/docs/execution/learn/L2-G-P/fleet-f1d356a-20261205": 10,
+    "zhiqiranxyz/docs/execution/learn/L2-P01/manual-pass-5e90486-20261205": 3,
+    "zhiqiranxyz/docs/execution/learn/L2-P02/manual-pass-f1d356a-20261205": 2,
+    "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-f1d356a-20261206": 41
+  },
+  "missingGateEvidence": [],
+  "missingGateApprovals": [],
+  "releaseAdmission": {
+    "result": "NOT_RUN",
+    "missingPrerequisites": [
+      "同候选通过演练的发布手册及摘要",
+      "生产变更批准和正式目标执行输入"
+    ],
+    "releasePolicy": {
+      "file": "zhiqiranxyz/apps/learn/scripts/online-stage-evidence.mjs",
+      "sha256": "88542282b42f2afc0d6f49f98c54f6dd3bec5a3ca02ff9cb29339bb68b97ff99"
+    }
+  }
+}

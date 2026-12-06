@@ -1,6 +1,6 @@
 # 首批 L2-P01／P02 执行与签收登记
 
-2026-12-05（北京时间）。**L2-P01 与 L2-P02 均为 PASS（用户人工签收）**，已结项，无需补验。候选 `f1d356a` 的六制品已重建并登记，L2-G-P 待同 SHA G-I 及目标运行配置和环境摘要。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) · [六制品回执和 G-P 缺项](../../execution/learn/L2-G-P/fleet-f1d356a-20261205/report.md)
+2026-12-06（北京时间）。候选 `f1d356a` 的 **L2-G-P 已签发 PASS**。同 SHA G-F、G-I、六制品及开发运行摘要已核对，L2-P01 与 L2-P02 沿用人工签收。[P01 签收](../../execution/learn/L2-P01/manual-pass-5e90486-20261205/report.md) · [P02 签收](../../execution/learn/L2-P02/manual-pass-f1d356a-20261205/report.md) · [G-P 签收](../../execution/learn/L2-G-P/signed-f1d356a-20261206/report.md)
 
 候选 `5e90486` 的 P02 正式准入引用同 SHA 的 G-I 与 P01 人工签收前置文件。原 P01 的 `load` 与 `restore` 正式结果仍记为负载失败、隔离恢复通过。[同 SHA G-I](../../execution/learn/L2-G-I/signed-5e90486-20261205/L2-G-I.json) · [原 P01 实测](../../execution/learn/L2-P01/formal-rerun-5e90486-20261205/report.md)
 
@@ -36,7 +36,7 @@
 | 收款关闭时免费节可读、未购付费节锁定 | 上一轮保留 6 项本地定向测试通过，本轮核对报告摘要。获准目标的学员、游客及未购账号复验为 `NOT_RUN`。[本地测试和准入回执](../l2-i01/first-batch-i-readiness.md#本地复跑与交接) |
 | 测试账号的两项独立工具回归、课程成果与原件权益 | `NOT_RUN`。保留课程、原件、工具用户及适用授权的实际路径证据。 |
 | 前向迁移、受限启动、回退和值守 | `NOT_RUN`。演练当前审批原件下载、撤权、旧入口拒绝、旧作业和旧权益不复活，以及 ADP 封闭。登记实际制品、环境、执行时间、回退点、观察结果、未解问题及责任人。 |
-| P02 签收、提交 L2-G-P | `NOT_RUN`。尚无可签收的目标结果。 |
+| P02 人工签收与 G-P | P02 已人工签收。当前候选 G-P 已签发。[G-P 签收](../../execution/learn/L2-G-P/signed-f1d356a-20261206/report.md) |
 
 ## P02 同候选准入历史命令
 
