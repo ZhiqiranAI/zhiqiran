@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "id": "L2-RELEASE",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "decision": "NO-GO",
+  "releaseStatus": "NOT_RUN",
+  "scope": "local production release readiness review",
+  "reviewedAt": "2026-12-06T16:19:27+08:00",
+  "performanceAcceptance": {
+    "p01": "USER_MANUAL",
+    "p02": "USER_MANUAL",
+    "reruns": []
+  },
+  "foundationAcceptance": {
+    "result": "PASS",
+    "source": "用户人工签收",
+    "evidence": {
+      "file": "zhiqiranxyz/docs/admission/aliyun-foundation-acceptance.md",
+      "sha256": "70711b3881eaaadce8fc835eb9bd6225a0f4bcb4d2ae68ad250ebbb2d64567a6"
+    }
+  },
+  "conditions": {
+    "sameCandidateGates": {
+      "result": "PASS",
+      "evidence": {
+        "L2-G-F": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-G-F/signed-f1d356a-20261205/gate.json",
+          "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b",
+          "result": "PASS",
+          "testCount": 941
+        },
+        "L2-G-I": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-G-I/signed-f1d356a-20261206/L2-G-I.json",
+          "sha256": "ca3a5043b4d26624fdf892834742c3e18c4081009c5baac46b79f9eafa026581",
+          "result": "PASS",
+          "denominators": {
+            "L2-G-F": {
+              "passed": 941,
+              "total": 941,
+              "result": "PASS",
+              "exitCode": 0
+            },
+            "L2-I01": {
+              "passed": 7,
+              "total": 7,
+              "result": "DONE",
+              "exitCode": 0
+            },
+            "L2-I02-01": {
+              "passed": 1,
+              "total": 1,
+              "result": "PASS_I",
+              "exitCode": 0
+            },
+            "L2-I02-02": {
+              "passed": 1,
+              "total": 1,
+              "result": "PASS_I",
+              "exitCode": 0
+            },
+            "L2-I02-03": {
+              "passed": 1,
+              "total": 1,
+              "result": "PASS_I",
+              "exitCode": 0
+            }
+          }
+        },
+        "L2-G-P": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-G-P/signed-f1d356a-20261206/L2-G-P.json",
+          "sha256": "6f6458c43937ae88519e5f1da5978678901a3089b8b84dd937c2f035d91a067c",
+          "result": "PASS",
+          "performanceAcceptanceMode": "USER_MANUAL"
+        }
+      }
+    },
+    "rehearsedRunbook": {
+      "result": "BLOCKED",
+      "releaseRunbookDigest": null,
+      "previous": {
+        "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+        "verdict": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-P02/formal-5e90486-20261205/native/verdict.json",
+          "sha256": "612eb34fb24ffd0b42510bd23e7bebc19baf9ebb6f8cbcff865dd12124c15336"
+        },
+        "result": "FAIL_P",
+        "handbook": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-P02/formal-5e90486-20261205/admission/execution-runbook.md",
+          "sha256": "ca06b43b69fa90ae54678a73eb0f04f107c3a863f409a584e8fbc9674c39dda2"
+        },
+        "observations": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-P02/formal-5e90486-20261205/admission/rehearsal.json",
+          "sha256": "095d8bf206f6956290bf062f01f58637ff32c49ae065ae0005d1ee6246042179"
+        },
+        "artifactDigest": "1f9c5edf7569d0332684a7bb1fb00d05cbafa7bc193ae19acbd245535526544a",
+        "matchingUnits": [],
+        "smoke": "FAIL",
+        "completeReleasePath": false
+      },
+      "recoveryEvidence": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-f1d356a-20261206/admission/recovery-observations.json",
+        "sha256": "e4dba739eb11fafa2d100166692e971baccdd4c70c3c898150fa3ee0be53449e"
+      },
+      "required": "与拟推广制品整包、运行配置及六逻辑单元 digest 绑定的同候选通过演练手册原件及 SHA-256"
+    },
+    "productionArtifacts": {
+      "result": "BLOCKED",
+      "archiveDigest": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+      "verifiedDevelopmentUnits": 6,
+      "wwwBuildOrigins": {
+        "auth": "https://auth-dev.zhiqiran.xyz",
+        "learn": "https://learn-dev.zhiqiran.xyz",
+        "tool": "https://tool-dev.zhiqiran.xyz"
+      },
+      "required": "生产入口兼容的 WWW 制品、私仓推广引用，以及变更后的整包和门禁推进入参绑定"
+    },
+    "productionTarget": {
+      "result": "MISSING_VERIFIED_BINDING",
+      "developmentTarget": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-I01/formal-f1d356a-20261205/admission/i01-target.json",
+        "sha256": "a8e955b8531dc34b6229095380c63bd2bff644369dcd7de2c6c497e106f6d64a"
+      },
+      "required": "生产环境 ID、WWW/Learn/Tool/Auth HTTPS 与路由和运行单元映射、当前部署摘要、生产配置与环境摘要、Learn/Tool/Auth 数据目标、私有 OSS 及安全引用、批准的交付入口"
+    },
+    "productionApproval": {
+      "result": "MISSING_APPROVAL",
+      "changeId": null,
+      "required": "生产变更单、批准人、操作者、复核人、北京时间窗口、生效动作与回退授权、生产工具试跑模型价版及派发/原生重试/人工重试/费用上限"
+    },
+    "forwardSql": {
+      "result": "UNKNOWN_PRODUCTION_BASELINE",
+      "sourceInventoryVerified": 72,
+      "sourceInventoryDigest": "217c82732b9cf2370732938b974700299a614dd8dc7b839b71e49b6d02846e1a",
+      "developmentApplied": 0,
+      "productionPlan": null,
+      "required": "实际库型、安装台账及 schema/ACL 摘要、独立执行角色与批准的逐文件前向子集或空计划"
+    },
+    "rollback": {
+      "result": "MISSING_PRODUCTION_ROLLBACK_POINT",
+      "developmentEvidence": {
+        "summary": {
+          "result": "I0203_ROLLBACK_VERIFIED",
+          "services": 8,
+          "sameBeforeAndAfter": true,
+          "baselinePointerSha256": "f867d40b9b453e301088b0ea97cb3b640f4cbe0c340a48c4ad2f7f91a89c8872"
+        },
+        "proof": {
+          "file": "zhiqiranxyz/docs/execution/learn/L2-I02/recovery-f1d356a-20261206/restoration.log",
+          "sha256": "186b2a6f7c52f02088d45aafbc05edf635299ee2d781e509d95b3b2ace0e1711"
+        }
+      },
+      "required": "生产数据库和对象备份 ID、可恢复时间点和校验、实际前版制品/路由指针、当前 schema/权限兼容性、停领和在途终态、回退顺序与复验责任人"
+    },
+    "smokeAndContent": {
+      "setup": "MISSING_PRODUCTION_IDENTITIES_AND_APPROVED_SCOPE",
+      "productionSmoke": "NOT_RUN",
+      "actualChecksRun": 0,
+      "requiredChecks": 10,
+      "checks": {
+        "https-sso-logout": "NOT_RUN",
+        "course-roles": "NOT_RUN",
+        "private-original": "NOT_RUN",
+        "personal-export": "NOT_RUN",
+        "workers-converter": "NOT_RUN",
+        "prompt-workshop": "NOT_RUN",
+        "document-qa": "NOT_RUN",
+        "retired-paths": "NOT_RUN",
+        "adp-closed": "NOT_RUN",
+        "payments-closed": "NOT_RUN"
+      },
+      "required": "批准的生产探测席位及课程、原件版本/审批/受众，和工具及内容开放单"
+    },
+    "onCall": {
+      "result": "MISSING_ON_CALL_ASSIGNMENT",
+      "required": "onCall、替补、rollbackOwner、monitoringRef、告警路由和升级路径、签收人及首轮观察窗口"
+    }
+  },
+  "offline": {
+    "suite": {
+      "files": [
+        "tests/release/release.test.ts"
+      ],
+      "assertions": [
+        "L2-TARGET-RELEASE"
+      ]
+    },
+    "preflight": {
+      "exitCode": 1,
+      "result": "FAIL_CLOSED",
+      "stage": "RELEASE",
+      "code": "MISSING_ADMISSION",
+      "receiptDirectory": null,
+      "source": {
+        "file": "zhiqiranxyz/docs/execution/learn/L2-RELEASE/readiness-f1d356a-20261206/preflight.log",
+        "sha256": "9b30c9e172042ec7d45eac6890d2eeac838a38d6248c8b6eddd6f2c9c338fdfa"
+      }
+    },
+    "localEvidence": {
+      "file": "zhiqiranxyz/docs/execution/learn/L2-RELEASE/readiness-f1d356a-20261206/local-evidence.json",
+      "sha256": "4c1bd723a7041277cf2ca334c8fc26988ec97d67bf41cda9b0c47c3b916ecc0b"
+    }
+  },
+  "actions": {
+    "cloudCalls": 0,
+    "modelDispatches": 0,
+    "productionSqlExecuted": 0,
+    "pushed": false,
+    "deployed": false,
+    "published": false
+  }
+}

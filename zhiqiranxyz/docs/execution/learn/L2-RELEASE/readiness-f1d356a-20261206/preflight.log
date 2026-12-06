@@ -1,0 +1,4 @@
+Command from zhiqiranxyz/apps/learn
+env -i PATH="$PATH" LEARN_ADAPTER_MODE=real node scripts/verify.mjs RELEASE --phase L2 --validate-only
+Exit code 1
+{"result":"FAIL_CLOSED","stage":"RELEASE","code":"MISSING_ADMISSION","receiptDirectory":null}
