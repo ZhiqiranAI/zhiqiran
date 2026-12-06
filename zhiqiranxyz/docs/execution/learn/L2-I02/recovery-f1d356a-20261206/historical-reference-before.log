@@ -1,0 +1,2 @@
+{"action":"read","start":"2026-12-06T02:44:47.254Z","run":{"status":200,"state":"succeeded","error":null,"outputPresent":true},"citations":{"status":200,"state":null,"error":null,"outputPresent":false},"logout":200,"end":"2026-12-06T02:44:48.219Z"}
+{"action":"delegation","start":"2026-12-06T02:44:48.418Z","issued":200,"tokenDigest":"b7405e10e6acc880696350888e3da4ee1241ff73910668e4b5d978352602315a","before":200,"logout":200,"after":403,"error":"INVALID_DELEGATION","elapsedMs":102,"end":"2026-12-06T02:44:48.804Z"}

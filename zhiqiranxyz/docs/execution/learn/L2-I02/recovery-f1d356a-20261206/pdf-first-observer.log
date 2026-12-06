@@ -1,0 +1,11 @@
+file:///case/observe-pdf.mjs:111
+const enrollmentId=jsonFile('bind-receipt.json').checks[0].enrollmentId;
+                                                       ^
+
+TypeError: Cannot read properties of undefined (reading '0')
+    at file:///case/observe-pdf.mjs:111:56
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

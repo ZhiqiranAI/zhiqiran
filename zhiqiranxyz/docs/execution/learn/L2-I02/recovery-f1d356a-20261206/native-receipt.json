@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "verificationId": "59269347-5ab3-4471-860a-bbe9c5af152c",
+  "task": "L2-I02-03",
+  "stage": "I",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "dirty": false,
+  "result": "PASS_I",
+  "assertions": [
+    "L2-TARGET-RECOVERY"
+  ],
+  "adapterMode": "real",
+  "node": "v24.22.1",
+  "lockDigest": "e0f0bc29c012444069b2cf26c685b82e675186d88a2e608f74ee464f4a394da6",
+  "commands": [
+    {
+      "label": "test",
+      "command": [
+        "node",
+        "scripts/real-tests.mjs",
+        "I",
+        "L2-I02-03",
+        "/support/admission/i02-03-formal.json",
+        "/support/candidate/zhiqiranxyz/apps/learn/.artifacts/verify/L2-I02-03/2026-12-06T02-49-55.689Z-de4bb77f-fe69-4d7e-a170-dcebd9c98681/vitest.json"
+      ],
+      "exit": 0,
+      "signal": null
+    }
+  ],
+  "testCount": 1,
+  "suiteDigest": "613e9b0d89abea66f82bdc666324fe8adc88edd51962c00d448e06eb11d7c0e1",
+  "releaseScope": "L2-I02-03-development-markdown-pdf-recovery",
+  "sourceDigest": "76636ffeb53c412e5d4d2444ba63e6ce581797e39203e6a87da68036beb41654",
+  "configDigests": {
+    "package.json": "6adbadc37064531fa4beaef3d59784c2d7803e81f2ea68aeaee1f9187fff4c79",
+    "vite.config.ts": "6c29b610ba30bb5cabf1e650808e88e90277d43daf89b6c99eb01d1480cd5f87",
+    "vitest.config.ts": "7e752e3fb6197b63feed3737989a5eb78b4d0eb3dc1725fd894005d70aa357de",
+    "tsconfig.json": "0295a19b6c149b8e617b03fa02790fc941bff24917bed5eff2889ce247d27bd0",
+    "../../packages/core/package.json": "2196006086429969ab73ea4362906dc0646d67c179fdc9758ddf914a3908a0ef"
+  },
+  "fixtureDigest": "ad66b0c8b297a83028beace923a94ec667047b4d6575aa1eefea52cdf531aa42",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "admissionDigest": "cb7f2056cf15f1166f5c00a978e8178914ec04a817b5e9ec1420ade5009cef37",
+  "stageAuthorization": {
+    "file": "i02-03-authorization.json",
+    "sha256": "bd13738a03ed8a4e60ba51b29f94665ae2b40b6aeaf1d8597b09be9652655dd6"
+  },
+  "stageEvidence": {
+    "recovery": {
+      "file": "recovery-observations.json",
+      "sha256": "e4dba739eb11fafa2d100166692e971baccdd4c70c3c898150fa3ee0be53449e"
+    }
+  }
+}

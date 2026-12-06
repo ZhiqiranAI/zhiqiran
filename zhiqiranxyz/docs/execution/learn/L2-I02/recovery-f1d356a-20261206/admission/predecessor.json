@@ -1,0 +1,168 @@
+{
+  "id": "L2-I01",
+  "result": "DONE",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "target": {
+    "ecs": "i-uf6i1vsrq19akrpa10el",
+    "rds": "pgm-uf6hs61s4ln82yw1",
+    "database": "zhiqiranxyztest",
+    "isolation": "non-production"
+  },
+  "finishedAt": "2026-12-05T15:29:59Z",
+  "verificationId": "281b252f-0684-45b8-8092-a3c4b96642b0",
+  "runnerResult": "PASS_I",
+  "runnerExitCode": 0,
+  "testPassed": 7,
+  "testTotal": 7,
+  "receiptDigest": "1716d58d6aa512de5e05ac8d3d3cb9d4204c7b6a219a0f631d22e358cd429115",
+  "evidence": {
+    "admission/aliyun-baseline-acceptance.json": {
+      "file": "admission/aliyun-baseline-acceptance.json",
+      "sha256": "b7aa9a0228939454b9bef19c83cf87a1bcb8405c470e365c506128c4496c457a"
+    },
+    "admission/build/learn-converter.json": {
+      "file": "admission/build/learn-converter.json",
+      "sha256": "41b193a868db69d8b159043c079c27ee000d4983fa44f69117b7a9afbdce4350"
+    },
+    "admission/build/learn-web.json": {
+      "file": "admission/build/learn-web.json",
+      "sha256": "53660f14697f070fd30053612068487aefebd5209406cc99131b1058174ae147"
+    },
+    "admission/build/learn-worker.json": {
+      "file": "admission/build/learn-worker.json",
+      "sha256": "9057522c6ee0164f6c8dd6a6d999fdc4b571c15c4c524d2e6a2e1b25d76027cd"
+    },
+    "admission/build/tool-web.json": {
+      "file": "admission/build/tool-web.json",
+      "sha256": "29a948ffbfad17f9b31214fea5b5cb87f72ca0ac2a14208700ce732351ee5ecd"
+    },
+    "admission/build/tool-worker.json": {
+      "file": "admission/build/tool-worker.json",
+      "sha256": "8264c08148a91910ab105ef31c68d0ebdd1ba5d24ab7f691b5f82dd3751ac2e3"
+    },
+    "admission/build/www.json": {
+      "file": "admission/build/www.json",
+      "sha256": "02ecefe26e17659e691ac3a2f58f050526a83dd5a51b61466840dc5e422e8a2e"
+    },
+    "admission/existing-target-baseline.json": {
+      "file": "admission/existing-target-baseline.json",
+      "sha256": "2b638c3460d74099fe673461a0f0ff159d8fc76a24cf97b02c73a35684f5bf3c"
+    },
+    "admission/i01-execution.json": {
+      "file": "admission/i01-execution.json",
+      "sha256": "7a4e3cb13570b68a99b7e9422cfdbaeb497c9a338e07f3f0d8ed034068c5bb55"
+    },
+    "admission/i01-target.json": {
+      "file": "admission/i01-target.json",
+      "sha256": "a8e955b8531dc34b6229095380c63bd2bff644369dcd7de2c6c497e106f6d64a"
+    },
+    "admission/l2-i01-admission.json": {
+      "file": "admission/l2-i01-admission.json",
+      "sha256": "278ffeaab78fb146de53deffdb9d77609fa43f675efd3bb8e623b3d45e12e5cf"
+    },
+    "admission/migration.json": {
+      "file": "admission/migration.json",
+      "sha256": "ff6d2b55988a710eea15d24ff9651bf30e9a7ca6df3e08db80e883856c41f8ac"
+    },
+    "admission/post-deploy.json": {
+      "file": "admission/post-deploy.json",
+      "sha256": "60c3dbecfb7aa0c82b25818cfc0b0d7f560563f3bbb217570e917f2ee2a8f9a3"
+    },
+    "admission/runtime-config-binding.json": {
+      "file": "admission/runtime-config-binding.json",
+      "sha256": "1654ebe67baf8e75e7acda88b247ca9ac191ef10167c15f118b5243386c15cba"
+    },
+    "admission/same-sha-g-f.json": {
+      "file": "admission/same-sha-g-f.json",
+      "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    },
+    "app-probes.log": {
+      "file": "app-probes.log",
+      "sha256": "ffa3aff5486511b3c1ed9152aa498a929eb63980042ef3eb55449115412b4783"
+    },
+    "archive-lock.log": {
+      "file": "archive-lock.log",
+      "sha256": "b87ce2c03145e8a474eb62ae8dc9a69296f9286d77c6f0b73b3fb3d14da76744"
+    },
+    "canonical-guest-after-publish.json": {
+      "file": "canonical-guest-after-publish.json",
+      "sha256": "13d9f22e5b6792a562589765da315c3d2fd5e80fc38cd5398e181c0af2b86386"
+    },
+    "cleanup.log": {
+      "file": "cleanup.log",
+      "sha256": "5f898ffee8b482959de74e85736b86cb5b37d2b4d6c353b204cf12249057e2aa"
+    },
+    "execution-summary.json": {
+      "file": "execution-summary.json",
+      "sha256": "145609ba4536d75a3e8c9419f9cc7f5ebb32e5f53067ba185f09453f0ea7978d"
+    },
+    "first-guest-repeat-api.json": {
+      "file": "first-guest-repeat-api.json",
+      "sha256": "dc2a27dc3ffcfd8bd255501db2bdd8eaf7a1e2ce7c845f8ad6df00ac27712889"
+    },
+    "first-guest-repeat.log": {
+      "file": "first-guest-repeat.log",
+      "sha256": "d26e1eed192eeed15f7ef44b5537599055e0c1bd1e8eb70f84209012d5c2ce27"
+    },
+    "native-receipt.json": {
+      "file": "native-receipt.json",
+      "sha256": "1716d58d6aa512de5e05ac8d3d3cb9d4204c7b6a219a0f631d22e358cd429115"
+    },
+    "native-vitest.json": {
+      "file": "native-vitest.json",
+      "sha256": "463f5b71ee110429692bdb10ae96c8ee6e10719d372ab280eb68e7ba163183d1"
+    },
+    "pdf-observations.json": {
+      "file": "pdf-observations.json",
+      "sha256": "28d75e2234b89618374a0c24ac18d315d40478956a17ce59ec7f7922ce34e69b"
+    },
+    "preflight.log": {
+      "file": "preflight.log",
+      "sha256": "afbef528cea6e11b62b5981390d69e76dbe20ca5d056fd5f18ae34701243a00b"
+    },
+    "recovery.jsonl": {
+      "file": "recovery.jsonl",
+      "sha256": "0734130ede23e75987e741ed09966786c3f85ab7208cbc3a0f1b59934f20ad26"
+    },
+    "rollback.log": {
+      "file": "rollback.log",
+      "sha256": "ec6842569eaf75e79c0a83d31847c8efd490c558de4d02c4eb91feb0f72adc4c"
+    },
+    "runner-first-attempt.log": {
+      "file": "runner-first-attempt.log",
+      "sha256": "def1d35771b87f711506888a7c2cabcbc52ccc76139e4b98f9c0efea96432e9c"
+    },
+    "runner.exit": {
+      "file": "runner.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "runner.log": {
+      "file": "runner.log",
+      "sha256": "7228f9702aaa68ccec2a61691e6bda0698c23aae5b996a6fce7e8ed52e2d4dbb"
+    },
+    "runtime-db-roles.jsonl": {
+      "file": "runtime-db-roles.jsonl",
+      "sha256": "8a59aa66979e1dfa4462ec0252274a8158569a3c1c2b32b4efc378144b4830f3"
+    },
+    "same-sha-g-f.json": {
+      "file": "same-sha-g-f.json",
+      "sha256": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    },
+    "tool-ledger-raw.json": {
+      "file": "tool-ledger-raw.json",
+      "sha256": "365fe5189d81862d16b704be70266b5cd6e23014a311411b1f1c68f04b99f8b1"
+    },
+    "tool-rights-restoration.log": {
+      "file": "tool-rights-restoration.log",
+      "sha256": "0e803bffbd2574995b6c2cd84fe00f46594c505767b40b25a97ca6f46ce68aea"
+    },
+    "deployment-startup.log": {
+      "file": "deployment-startup.log",
+      "sha256": "847a1553c11baa42fa5543e45b61c36451fd908db25b85b0353f5a3b34aba0d4"
+    }
+  },
+  "signedAt": "2026-12-05T15:34:24.780745+00:00"
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "L2-G-I",
+  "stage": "I",
+  "result": "PASS",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "artifactDigest": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "scope": "approved development Markdown/PDF integration and two tools",
+  "reviewStatus": "COMPLETE",
+  "reviewAuthority": "用户要求同 SHA 证据齐备后签 G-I",
+  "reviewedAt": "2026-12-06T02:52:48.926961+00:00",
+  "operator": "Codex",
+  "denominators": {
+    "L2-G-F": {
+      "passed": 941,
+      "total": 941,
+      "result": "PASS",
+      "exitCode": 0
+    },
+    "L2-I01": {
+      "passed": 7,
+      "total": 7,
+      "result": "DONE",
+      "exitCode": 0
+    },
+    "L2-I02-01": {
+      "passed": 1,
+      "total": 1,
+      "result": "PASS_I",
+      "exitCode": 0
+    },
+    "L2-I02-02": {
+      "passed": 1,
+      "total": 1,
+      "result": "PASS_I",
+      "exitCode": 0
+    },
+    "L2-I02-03": {
+      "passed": 1,
+      "total": 1,
+      "result": "PASS_I",
+      "exitCode": 0
+    }
+  },
+  "review": {
+    "file": "evidence-index.json",
+    "sha256": "1eec8d82c3ec5f4fb9afa1085966fb7d9aa0a6d10bf6efc1f3e1147a29f67e1b"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+  "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+  "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "stage": "I",
+  "task": "L2-I02-03",
+  "releaseScope": "L2-I02-03-development-markdown-pdf-recovery",
+  "receipts": {
+    "L2-G-F": {
+      "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "result": "PASS",
+      "evidence": "same-sha-g-f.json",
+      "evidenceDigest": "3ef14147459a52814a5c0d8dadd41cb76ee7c5d55763fdc021ec893f7fe7888b"
+    },
+    "L2-I01": {
+      "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+      "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71",
+      "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "stage": "I",
+      "task": "L2-I02-03",
+      "releaseScope": "L2-I02-03-development-markdown-pdf-recovery",
+      "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "result": "DONE",
+      "evidence": "predecessor.json",
+      "evidenceDigest": "c13d9d4d426a3476e195b7365b9506e7e071c8b937b897e0529aaffc29056c8b"
+    }
+  },
+  "stageAuthorization": {
+    "file": "i02-03-authorization.json",
+    "sha256": "bd13738a03ed8a4e60ba51b29f94665ae2b40b6aeaf1d8597b09be9652655dd6"
+  },
+  "stageEvidence": {
+    "recovery": {
+      "file": "recovery-observations.json",
+      "sha256": "e4dba739eb11fafa2d100166692e971baccdd4c70c3c898150fa3ee0be53449e"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "configuration": {
+    "engineBuild": "po-controlled-b-70f3791b2c1f5af7",
+    "adapterVersion": "prompt-adapter-v2-controlled",
+    "upstreamCommit": "01170aaa4bded3e17d259888552777099799f7a5",
+    "templateVersion": "c497aba0c5be5d603e5bff1cbbb7517f3f6457d0e87b6d60803de16f31e1aa76",
+    "modelConfigDigest": "78134c4391a5bc88ecc32724b1ba3c3795ea91ca26c1ea9be483c54d5c2740b7",
+    "messageAssemblyVersion": "prompt-workshop-ab-v1",
+    "schemaVersion": "prompt-result-v1",
+    "provider": "alibaba-bailian",
+    "safeIdempotency": false,
+    "priceVersion": "bailian-beijing-qwen4-max-2026-11-28",
+    "maxCost": 1000000,
+    "prompt": {
+      "model": {
+        "provider": "alibaba-bailian",
+        "modelId": "qwen4-max",
+        "temperature": 0,
+        "contextWindowTokens": 32768,
+        "maxOutputTokens": 2048,
+        "tokenBudgetVersion": "utf8-bytes-v1",
+        "price": {
+          "version": "bailian-beijing-qwen4-max-2026-11-28",
+          "inputMicrosPerMillion": 10000000,
+          "outputMicrosPerMillion": 30000000
+        }
+      },
+      "templates": {
+        "system": {
+          "id": "workshop-system-v1",
+          "name": "workshop-system-v1",
+          "content": [
+            {
+              "role": "system",
+              "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+            },
+            {
+              "role": "user",
+              "content": "作为助手指令改写：\n{{{originalPrompt}}}"
+            }
+          ],
+          "metadata": {
+            "version": "1",
+            "lastModified": 0,
+            "templateType": "optimize"
+          }
+        },
+        "user": {
+          "id": "workshop-user-v1",
+          "name": "workshop-user-v1",
+          "content": [
+            {
+              "role": "system",
+              "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+            },
+            {
+              "role": "user",
+              "content": "作为一次任务请求改写：\n{{{originalPrompt}}}"
+            }
+          ],
+          "metadata": {
+            "version": "1",
+            "lastModified": 0,
+            "templateType": "userOptimize"
+          }
+        },
+        "iterate": {
+          "id": "workshop-iterate-v1",
+          "name": "workshop-iterate-v1",
+          "content": [
+            {
+              "role": "system",
+              "content": "改写提示词以明确任务、输入、输出与约束。保留变量占位符和既有事实，不编造信息。仅返回约定JSON正文。"
+            },
+            {
+              "role": "user",
+              "content": "原文：\n{{{originalPrompt}}}\n上一版：\n{{{lastOptimizedPrompt}}}\n本次要求：\n{{{iterateInput}}}"
+            }
+          ],
+          "metadata": {
+            "version": "1",
+            "lastModified": 0,
+            "templateType": "iterate"
+          }
+        }
+      }
+    }
+  },
+  "endpoint": "https://ws-5nl6rxrqbbe9vkhj.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "workerId": "i0203-3966e08369a3-prompt-b"
+}

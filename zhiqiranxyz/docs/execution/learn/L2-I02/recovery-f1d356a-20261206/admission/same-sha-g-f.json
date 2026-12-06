@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "L2-G-F",
+  "stage": "F",
+  "sha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "reviewStatus": "COMPLETE",
+  "result": "PASS",
+  "admission": "READY",
+  "candidateDisposition": "ACCEPTED_FOR_G_F_ONLY",
+  "scope": "FIRST_BATCH_F_CONTROLLED_ONLY",
+  "reviewer": "Codex local acceptance review",
+  "reviewedAt": "2026-12-05T19:16:35+08:00",
+  "verificationId": "d3b62b3e-35ff-4b24-a3d3-73518590bc8f",
+  "previousCandidate": {
+    "sha": "5e904861de4bd8c4c7a5cb76c0167ad01f16bea8",
+    "disposition": "P02_PROMPT_PLACEHOLDER_DIAGNOSED"
+  },
+  "testCount": 941,
+  "counts": {
+    "learn": 621,
+    "tool": 269,
+    "www": 22,
+    "api": 21,
+    "shared": 8
+  },
+  "commands": 24,
+  "courseAssertions": 27,
+  "gateEvidence": {
+    "receipt": {
+      "file": "native-receipt.json",
+      "sha256": "a71296c81a978d610804a81aebc2d34cea24abdf7208b6d8179cd9b7da15b693",
+      "bytes": 16793
+    },
+    "review": {
+      "file": "native-review.json",
+      "sha256": "1641af1bf55d1bfcb95362f1462094de16433bdf0421c6daeb3c8be027e57758",
+      "bytes": 2809
+    },
+    "courseBrowser": {
+      "file": "course-release-browser.json",
+      "sha256": "2ad1b1aec6043e2fa7814e4fc7b9b4c2ebd4d34d8c6b8789b8b4c47760f32dd9",
+      "bytes": 1427
+    },
+    "originalArchive": ".artifacts/learn-f08-20261205/f1d356a"
+  },
+  "formalContent": "FIXTURE_ONLY",
+  "deployment": "PASS_STATIC_ONLY",
+  "realIntegration": "NOT_RUN",
+  "realPerformance": "NOT_RUN",
+  "release": "NOT_RUN",
+  "realCloudCalls": 0
+}

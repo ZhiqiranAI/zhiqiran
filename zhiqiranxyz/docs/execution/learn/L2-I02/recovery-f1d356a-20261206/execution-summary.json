@@ -1,0 +1,348 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "task": "L2-I02-03",
+  "result": "PASS_I",
+  "passCount": 1,
+  "testCount": 1,
+  "runnerExit": 0,
+  "artifactBundleSha256": "846199bd9e90cfbb67b79ecf9b97fef775b9647f17c12d77b22279de502672be",
+  "binding": {
+    "imageDigest": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+    "configDigest": "6bf1d766f278b742c32aaf3300243d822b36d83663be498c4efd5ab71edfc0d2",
+    "environmentDigest": "1561a014072eae2a8f8e41838491a27ded67083fdccf37e82f09ab417f572f71"
+  },
+  "centralAuth": {
+    "version": "0.1.0",
+    "sourceTree": "47d86820d3a7e9bc6ff134fff90616f4c08d01fd",
+    "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+    "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+    "manifestDigest": "sha256:8003a9bcf7262c0aa087e2abf0382af55d5077e90d1d94141fd8691586de8933"
+  },
+  "foundation": {
+    "id": "aliyun-baseline",
+    "result": "PASS",
+    "source": "用户人工签收"
+  },
+  "scopedAuthDifference": {
+    "auth": [
+      "configDigest",
+      "environmentDigest"
+    ],
+    "learn-collector": [],
+    "learn-preview": [],
+    "learn-web": [],
+    "tool-prompt-worker": [],
+    "tool-qa-worker": [],
+    "tool-web": [],
+    "www": []
+  },
+  "observedServices": {
+    "auth": {
+      "configDigest": "890ff7e41c5d578bbc9ab4fcc6b4c20df46288bf3f0fc9f642dee322298c34a3",
+      "environmentDigest": "d81f9b2d49dace7de83e7763279949c698e15762f50e18a776ea51f90a1dd129",
+      "health": "healthy",
+      "imageId": "sha256:a3b6b75466c9bf5119329f3661c3ce2d6abb1e9ace2cf6fbb7d977ef8ddbb2ab",
+      "mountsDigest": "e0dae8945f43e3d8ee3579d3ebe3faea92177d125294ee6fe8a35597c32249a8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/auth:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "auth"
+    },
+    "learn-collector": {
+      "configDigest": "5c52c6faf850fd294bbf43b95158b737210128459d224426228b41deac96140a",
+      "environmentDigest": "982253e8be67001ca6363dd0166ecf08302688e96c3748b3c8c67c04f87c256e",
+      "health": "running",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "mountsDigest": "b08bb50e806efd6e49124f0a7b760da0e4e07bb8905c044818a0e5097b1da535",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "learn-collector"
+    },
+    "learn-preview": {
+      "configDigest": "71ca94d0487f956801a3609e82a3cb19b2f1ea8227caa5250e99bed5d3ac6d06",
+      "environmentDigest": "640b282fb51f91b9a4673c69c60a13bc140b292ee60c35672a19e1386d1aaeaf",
+      "health": "running",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "mountsDigest": "c04190b99c0f3556c8b9742323db3feaf6292adb9f0ed3a6ac8ecf7524ec9973",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "learn-preview"
+    },
+    "learn-web": {
+      "configDigest": "6368b2890b97767c5527776acdee009c7eece6bedaf2b8560df99a2b82b3e803",
+      "environmentDigest": "1eeb4c8ae66f7f94c9a9bb7809221c879cef30a0d44f81cf523fac3b9af35cce",
+      "health": "healthy",
+      "imageId": "sha256:62fa3626eb3a5ab2f19b4dad61dba71d65ce06f905e50ea5f094e385afc8dfd7",
+      "mountsDigest": "b08bb50e806efd6e49124f0a7b760da0e4e07bb8905c044818a0e5097b1da535",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/learn:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "learn-web"
+    },
+    "tool-prompt-worker": {
+      "configDigest": "998cc2582d52b5c944eb36719c7ef49f9144613a7d468278412528ccac21ca92",
+      "environmentDigest": "30720fc78b6df213e1880cae23b9ba63207da70d32909ce8a44990cccec21c73",
+      "health": "running",
+      "imageId": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+      "mountsDigest": "b4144227d9d0c7a3ca353d00136db4bc65ddf4a813fb9ff1e35b54c36654f7e8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-worker:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "tool-prompt-worker"
+    },
+    "tool-qa-worker": {
+      "configDigest": "4cad39b0914c2f899c7c25c92b9396f45a58bd6d748be4bcc9ffea3ade6c28d5",
+      "environmentDigest": "3b8bc694b900603cd1269170def50979ec4f86b646b86a6ef618f33950451855",
+      "health": "running",
+      "imageId": "sha256:b609d4f63570fb4f6dd40dd685054bb9a99e77ef5fc60e66fa4bbd460dffcee2",
+      "mountsDigest": "b4144227d9d0c7a3ca353d00136db4bc65ddf4a813fb9ff1e35b54c36654f7e8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-worker:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "tool-qa-worker"
+    },
+    "tool-web": {
+      "configDigest": "a0140639fd6214ad213798a00719d655807b0cc8c7b143fcb2d1365bdee2c79b",
+      "environmentDigest": "b2e53e770995434b5be2eaaa6021976068feb54a950841618e13d1137f74daf0",
+      "health": "healthy",
+      "imageId": "sha256:8539880096b0b54c336295b27324e5d63205b03be8b4fb4e59af168121131e36",
+      "mountsDigest": "e0dae8945f43e3d8ee3579d3ebe3faea92177d125294ee6fe8a35597c32249a8",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/tool-web:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "tool-web"
+    },
+    "www": {
+      "configDigest": "f0773a0162d462dc8866cd2fbf7b6074ce95ba17dba16e211f4324c56db16046",
+      "environmentDigest": "cdffaf322181739b9e63b673ad9d10d6d263bb69e26ff8f4869bd560b0fae8b0",
+      "health": "healthy",
+      "imageId": "sha256:218a2e27dfadd2a051210b229dc2b16cc6f3cabd4e82d642f7d751ca752d3eb8",
+      "mountsDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sourceSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+      "tag": "zhiqiranxyz-ecs-candidate/www:f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d-i02-03-f1d356a",
+      "unit": "www"
+    }
+  },
+  "cloud": {
+    "preflight": {
+      "InvokeId": "t-sh07587k9ifygao",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:38:15Z",
+      "FinishedTime": "2026-12-06T02:38:16Z",
+      "Dropped": 0
+    },
+    "target-readonly": {
+      "InvokeId": "t-sh07587n6y860hs",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:39:10Z",
+      "FinishedTime": "2026-12-06T02:39:10Z",
+      "Dropped": 0
+    },
+    "deploy-and-snapshot": {
+      "InvokeId": "t-sh07587ugnt6igw",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:41:26Z",
+      "FinishedTime": "2026-12-06T02:41:55Z",
+      "Dropped": 0
+    },
+    "open-scoped-course": {
+      "InvokeId": "t-sh07587wc9sqsqo",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:42:01Z",
+      "FinishedTime": "2026-12-06T02:42:26Z",
+      "Dropped": 0
+    },
+    "active-pdf": {
+      "InvokeId": "t-sh07587xytrju2o",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 1,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T02:42:31Z",
+      "FinishedTime": "2026-12-06T02:42:32Z",
+      "Dropped": 0
+    },
+    "active-pdf-r2": {
+      "InvokeId": "t-sh075880vew07wg",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:43:25Z",
+      "FinishedTime": "2026-12-06T02:43:38Z",
+      "Dropped": 0
+    },
+    "engine-target-check": {
+      "InvokeId": "t-sh075882od5gkqo",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:43:59Z",
+      "FinishedTime": "2026-12-06T02:44:00Z",
+      "Dropped": 0
+    },
+    "model-ref-allowance": {
+      "InvokeId": "t-sh075884ki58nwg",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:44:34Z",
+      "FinishedTime": "2026-12-06T02:44:36Z",
+      "Dropped": 0
+    },
+    "reference-submit": {
+      "InvokeId": "t-sh075884wkq36yo",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:44:41Z",
+      "FinishedTime": "2026-12-06T02:44:42Z",
+      "Dropped": 0
+    },
+    "reference-before-revocation": {
+      "InvokeId": "t-sh0758858qhsc8w",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:44:47Z",
+      "FinishedTime": "2026-12-06T02:44:49Z",
+      "Dropped": 0
+    },
+    "model-late-allowance": {
+      "InvokeId": "t-sh075885kv5jmyo",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:44:53Z",
+      "FinishedTime": "2026-12-06T02:44:54Z",
+      "Dropped": 0
+    },
+    "worker-restart-late-reply": {
+      "InvokeId": "t-sh075885oa51ibk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:44:55Z",
+      "FinishedTime": "2026-12-06T02:45:17Z",
+      "Dropped": 0
+    },
+    "model-a": {
+      "InvokeId": "t-sh075887gl5xtds",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:45:28Z",
+      "FinishedTime": "2026-12-06T02:45:30Z",
+      "Dropped": 0
+    },
+    "engine-a-readback": {
+      "InvokeId": "t-sh075887t8meuio",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:45:35Z",
+      "FinishedTime": "2026-12-06T02:45:36Z",
+      "Dropped": 0
+    },
+    "model-b-allowance": {
+      "InvokeId": "t-sh075887x8z1r0g",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:45:37Z",
+      "FinishedTime": "2026-12-06T02:45:38Z",
+      "Dropped": 0
+    },
+    "engine-b-single-claim": {
+      "InvokeId": "t-sh0758880ptze9s",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 5,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T02:45:39Z",
+      "FinishedTime": "2026-12-06T02:46:19Z",
+      "Dropped": 0
+    },
+    "continue-b-same-parent": {
+      "InvokeId": "t-sh07588bzxte8zk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:46:53Z",
+      "FinishedTime": "2026-12-06T02:46:57Z",
+      "Dropped": 0
+    },
+    "engine-b-final-readback": {
+      "InvokeId": "t-sh07588d2kjd340",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:47:13Z",
+      "FinishedTime": "2026-12-06T02:47:14Z",
+      "Dropped": 0
+    },
+    "model-close": {
+      "InvokeId": "t-sh07588ahfinlds",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 1,
+      "InvocationStatus": "Failed",
+      "StartTime": "2026-12-06T02:46:25Z",
+      "FinishedTime": "2026-12-06T02:46:25Z",
+      "Dropped": 0
+    },
+    "model-close-r2": {
+      "InvokeId": "t-sh07588dgne8su8",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:47:21Z",
+      "FinishedTime": "2026-12-06T02:47:21Z",
+      "Dropped": 0
+    },
+    "collect-target": {
+      "InvokeId": "t-sh07588dstky0ow",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:47:27Z",
+      "FinishedTime": "2026-12-06T02:47:27Z",
+      "Dropped": 4966
+    },
+    "restore-all": {
+      "InvokeId": "t-sh07588dwfs5dkw",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:47:29Z",
+      "FinishedTime": "2026-12-06T02:48:06Z",
+      "Dropped": 0
+    },
+    "pack-target-chunks": {
+      "InvokeId": "t-sh07588gl701zwg",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:48:19Z",
+      "FinishedTime": "2026-12-06T02:48:19Z",
+      "Dropped": 0
+    },
+    "native": {
+      "InvokeId": "t-sh07588lqh8wz5s",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:49:55Z",
+      "FinishedTime": "2026-12-06T02:49:57Z",
+      "Dropped": 0
+    },
+    "native-originals": {
+      "InvokeId": "t-sh07588m3dv10jk",
+      "InstanceId": "i-uf6i1vsrq19akrpa10el",
+      "ExitCode": 0,
+      "InvocationStatus": "Success",
+      "StartTime": "2026-12-06T02:50:02Z",
+      "FinishedTime": "2026-12-06T02:50:02Z",
+      "Dropped": 0
+    }
+  }
+}

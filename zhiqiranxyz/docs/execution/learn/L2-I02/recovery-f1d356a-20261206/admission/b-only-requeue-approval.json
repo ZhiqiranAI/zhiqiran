@@ -1,0 +1,13 @@
+{
+  "candidateSha": "f1d356a84dc847dd60aaf1f2ea93fc7e0cbde18d",
+  "targetId": "ecs:i-uf6i1vsrq19akrpa10el/rds:pgm-uf6hs61s4ln82yw1/zhiqiranxyztest",
+  "task": "L2-I02-03",
+  "scenario": "b",
+  "approvedBy": "workspace-user",
+  "maxAdditionalParents": 1,
+  "maxAdditionalDispatches": 1,
+  "allowResendAfterProviderDispatch": false,
+  "startsAt": "2026-12-06T10:37:12+08:00",
+  "endsAt": "2026-12-07T00:00:00+08:00",
+  "intersectionEndsAt": "2026-12-07T00:00:00+08:00"
+}
