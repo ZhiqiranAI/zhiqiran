@@ -1,5 +1,11 @@
 import type { PublicCourseDTO } from "@zhiqiranxyz/core/courses/public";
-export function CoursesPage({ courses }: { courses: PublicCourseDTO[] }) {
+export function CoursesPage({
+  courses,
+  learnOrigin,
+}: {
+  courses: PublicCourseDTO[];
+  learnOrigin?: string;
+}) {
   return (
     <section className="section-card">
       <h1>课程目录</h1>
@@ -17,7 +23,11 @@ export function CoursesPage({ courses }: { courses: PublicCourseDTO[] }) {
             ))}
           </ul>
           {course.preview && (
-            <a href={`/previews/${course.preview.id}`}>阅读独立公开试看</a>
+            <a
+              href={`${course.preview.learnLesson ? "" : (learnOrigin ?? "")}/previews/${course.preview.id}`}
+            >
+              阅读独立公开试看
+            </a>
           )}
         </article>
       ))}

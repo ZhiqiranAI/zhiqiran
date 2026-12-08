@@ -21,8 +21,8 @@
 
 | 项目 | 已有许可或登记 | 首发状态、责任方及下一步 |
 | --- | --- | --- |
-| WWW《资料核对合成样课》独立试看 | `sample-inquiry-welcome` 为 `approved_public`，本地目录记录 `F0301-SYNTHETIC-PUBLIC-SELF-REVIEW-20261029`。[公开目录](../../apps/www/src/core/courses/public-catalog.json) | 纳入 WWW 已审批独立试看核对。课程正文和新 Learn 映射关闭。内容运营及 WWW 负责人在首发目标复核内容修订与公开状态。 |
-| WWW《项目计划合成样课》独立试看 | `sample-planning-welcome` 为 `approved_public`，本地目录记录同一审批引用。[公开目录](../../apps/www/src/core/courses/public-catalog.json) | 纳入 WWW 已审批独立试看核对。课程正文和新 Learn 映射关闭。若未来映射，先确认稳定课节 ID、审定引用和目标 Origin。 |
+| WWW《资料核对合成样课》独立试看 | `sample-inquiry-welcome` 为 `approved_public`，本地目录记录 `F0301-SYNTHETIC-PUBLIC-SELF-REVIEW-20261029`。[公开目录](../../packages/core/src/courses/public-catalog.json) | 纳入 WWW 已审批独立试看核对。课程正文和新 Learn 映射关闭。内容运营及 WWW 负责人在首发目标复核内容修订与公开状态。 |
+| WWW《项目计划合成样课》独立试看 | `sample-planning-welcome` 为 `approved_public`，本地目录记录同一审批引用。[公开目录](../../packages/core/src/courses/public-catalog.json) | 纳入 WWW 已审批独立试看核对。课程正文和新 Learn 映射关闭。若未来映射，先确认稳定课节 ID、审定引用和目标 Origin。 |
 | 《提示词基础》与其他非 ADP Learn 正式课程 | 合成三节样课可供申请隔离验证。正式母稿、媒体许可、可公开课节和正式受众未登记。[正式接入缺项](./first-batch-non-adp-course.md#正式接入缺项与提供方) | **关闭。** 内容负责人按实际开放条目提供母稿、素材指纹与许可、目标版本、免费课节与受众，适用时安排辅导服务。平台可先开放已就绪功能。 |
 | 独立原件下载 | 有本地合成 PDF 审批试验。首批正式原件及受众空。[原件审批与下载](./first-batch.md#首批线上准入) | **关闭未获许可条目。** 权利人和审批人逐件签收下载用途、独立审批、目标对象指纹、受众权益及期限。已获准条目随目标实测并逐项开放。 |
 | 提示词工作坊、资料问答 | 首批功能清单列两项工具，本轮缺真实 I/P/RELEASE 发布回执。[发布顺序](./first-batch.md#首批线上准入) | 生产开放 `NOT_RUN`。发布负责人在 GO 及冒烟后先启用工作坊，再启用资料问答，按批准用户范围登记。 |

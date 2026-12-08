@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 
 import { isDemoSessionEnabled } from "@/core/auth/demo-session";
 import { runtimeEnv } from "@/core/config/runtime-env";
+import { publicLearnOrigin } from "@/core/courses/catalog";
 import { useAppStore } from "@/core/state/app-store";
 import { ActionButton } from "@/shared/ui/action-button";
 import { DemoRoleSwitcher } from "@/shared/ui/demo-role-switcher";
@@ -11,6 +12,7 @@ export function SiteHeader() {
   const toggleSidebar = useAppStore((state) => state.toggleSidebar);
   const identity = useAppStore((state) => state.identity);
   const authStatus = useAppStore((state) => state.authStatus);
+  const learnOrigin = publicLearnOrigin();
 
   return (
     <header className="site-header">
@@ -33,6 +35,11 @@ export function SiteHeader() {
         <Link className="nav-link" to="/courses">
           课程目录
         </Link>
+        {learnOrigin && (
+          <a className="nav-link" href={learnOrigin + "/"}>
+            学习平台
+          </a>
+        )}
         <Link
           activeProps={{ className: "nav-link nav-link-active" }}
           className="nav-link"

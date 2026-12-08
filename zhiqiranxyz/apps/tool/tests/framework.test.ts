@@ -316,6 +316,9 @@ it("F0901-REAL real-mode protocol can use injected ports/transport, never choose
       expect(new Headers(init.headers).get("cookie")).toBe(
         "zr_xyz_session=controlled",
       );
+      expect(new Headers(init.headers).get("accept-language")).toBe(
+        "zh-CN,zh;q=0.9",
+      );
       return Response.json({
         success: true,
         data: {
@@ -332,7 +335,10 @@ it("F0901-REAL real-mode protocol can use injected ports/transport, never choose
     (
       await r.api(
         new Request("https://tools.example.test" + own, {
-          headers: { cookie: "zr_xyz_session=controlled" },
+          headers: {
+            cookie: "zr_xyz_session=controlled",
+            "accept-language": "zh-CN,zh;q=0.9",
+          },
         }),
       )
     ).status,

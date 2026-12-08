@@ -42,7 +42,8 @@ it("F0301-PUBLIC keeps public routes and their data dependency free of learn, DB
     "routes/previews.$publicItemId.tsx",
     "features/courses/courses-page.tsx",
     "core/courses/catalog.ts",
-    "core/courses/public-catalog.json",
+    "../../../packages/core/src/courses/public.ts",
+    "../../../packages/core/src/courses/public-catalog.json",
   ];
   for (const name of files) {
     const source = readFileSync(path.join(root, name), "utf8");
@@ -53,7 +54,21 @@ it("F0301-PUBLIC keeps public routes and their data dependency free of learn, DB
   // Ensure every public corpus file has been inspected by this boundary check.
   expect(readdirSync(path.join(root, "core/courses")).sort()).toEqual([
     "catalog.ts",
-    "public-catalog.json",
+  ]);
+});
+
+it("links approved standalone samples to Learn when its public origin is configured", () => {
+  const origin = "https://learn.example.test";
+  const { getAllByRole } = render(
+    <CoursesPage courses={publicCourses} learnOrigin={origin} />,
+  );
+  expect(
+    getAllByRole("link", { name: "阅读独立公开试看" }).map((link) =>
+      link.getAttribute("href"),
+    ),
+  ).toEqual([
+    origin + "/previews/sample-inquiry-welcome",
+    origin + "/previews/sample-planning-welcome",
   ]);
 });
 

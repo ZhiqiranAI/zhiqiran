@@ -2,7 +2,7 @@
 
 2026-11-24（Asia/Shanghai）核对基线为 `b398a65`。首批范围要求使用获准的非 ADP 自学条目，并按许可确定实际可公开的内容与受众。本次核对 Learn 课程源目录、WWW 公开课程目录、首批 fixture 清单及冻结候选 `cfec82f`。`formalContent` 和 `formalAudience` 均为 0，权限标记为 `FIXTURE_ONLY`。该课程公开仍待真实材料和许可，平台可先按就绪范围上线。[首批发布范围](./first-batch.md) · [首批清单](../../apps/learn/content/fixtures/first-batch.json) · [同 SHA F Gate](../execution/learn/L2-G-F/attempt-08/gate.json)
 
-选择《提示词基础》作为拟报审方向和本地样板。WWW 的《资料核对合成样课》《项目计划合成样课》为独立公开试看，暂无经确认的正课映射。私有 FDE 原件与学员版材料按后续批次登记。[WWW 公开目录](../../apps/www/src/core/courses/public-catalog.json) · [FDE 原件来源登记](../../apps/learn/content/private/fde-samples/manifest.json)
+选择《提示词基础》作为拟报审方向和本地样板。WWW 的《资料核对合成样课》《项目计划合成样课》为独立公开试看，暂无经确认的正课映射。私有 FDE 原件与学员版材料按后续批次登记。[WWW 公开目录](../../packages/core/src/courses/public-catalog.json) · [FDE 原件来源登记](../../apps/learn/content/private/fde-samples/manifest.json)
 
 ## 母稿、课节和素材实查
 

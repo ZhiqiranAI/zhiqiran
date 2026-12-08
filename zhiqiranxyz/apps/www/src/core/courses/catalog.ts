@@ -1,22 +1,10 @@
-import { publicCatalogSchema } from "@zhiqiranxyz/core/courses/public";
-import data from "./public-catalog.json";
-// This module has no learn/DB/source-content dependency. Invalid extra private
-// fields fail closed instead of being silently copied into public hydration.
-export const publicCourses = publicCatalogSchema.parse(data);
-if (
-  new Set(publicCourses.map((c) => c.id)).size !== publicCourses.length ||
-  new Set(publicCourses.flatMap((c) => (c.preview ? [c.preview.id] : [])))
-    .size !== publicCourses.filter((c) => c.preview).length
-)
-  throw new Error("DUPLICATE_PUBLIC_ID");
+import type { PublicCourseDTO } from "@zhiqiranxyz/core/courses/public";
+export { publicCourses } from "@zhiqiranxyz/core/courses/public";
 
-// The catalog records a reviewed content match. Learn evaluates the current
-// publication and lesson access on every visit to the destination.
-export function learnPreviewUrl(
-  preview: NonNullable<(typeof publicCourses)[number]["preview"]>,
-  configuredOrigin: string | undefined,
+export function publicLearnOrigin(
+  configuredOrigin = import.meta.env.VITE_LEARN_PUBLIC_ORIGIN,
 ) {
-  if (!preview.learnLesson || !configuredOrigin) return;
+  if (!configuredOrigin) return;
   try {
     const origin = new URL(configuredOrigin);
     if (
@@ -28,15 +16,25 @@ export function learnPreviewUrl(
       origin.hash
     )
       return;
-    const { courseId, lessonId } = preview.learnLesson;
-    return new URL(
-      "/courses/" +
-        encodeURIComponent(courseId) +
-        "/lessons/" +
-        encodeURIComponent(lessonId),
-      origin,
-    ).href;
+    return origin.origin;
   } catch {
     return;
   }
+}
+
+// Learn evaluates the current publication and lesson access at the destination.
+export function learnPreviewUrl(
+  preview: NonNullable<PublicCourseDTO["preview"]>,
+  configuredOrigin: string | undefined,
+) {
+  const origin = configuredOrigin && publicLearnOrigin(configuredOrigin);
+  if (!preview.learnLesson || !origin) return;
+  const { courseId, lessonId } = preview.learnLesson;
+  return new URL(
+    "/courses/" +
+      encodeURIComponent(courseId) +
+      "/lessons/" +
+      encodeURIComponent(lessonId),
+    origin,
+  ).href;
 }

@@ -16,6 +16,7 @@ import { Route as WorkspaceGoalsRouteImport } from './routes/workspace_.goals'
 import { Route as WorkspaceCoursesRouteImport } from './routes/workspace_.courses'
 import { Route as WorkspaceAttemptsRouteImport } from './routes/workspace_.attempts'
 import { Route as WorkspaceAccountRouteImport } from './routes/workspace_.account'
+import { Route as PreviewsPublicItemIdRouteImport } from './routes/previews.$publicItemId'
 import { Route as MentorReviewsRouteImport } from './routes/mentor.reviews'
 import { Route as ManageReviewsRouteImport } from './routes/manage.reviews'
 import { Route as ManageOperationsRouteImport } from './routes/manage.operations'
@@ -123,6 +124,11 @@ const WorkspaceAttemptsRoute = WorkspaceAttemptsRouteImport.update({
 const WorkspaceAccountRoute = WorkspaceAccountRouteImport.update({
   id: '/workspace_/account',
   path: '/workspace/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreviewsPublicItemIdRoute = PreviewsPublicItemIdRouteImport.update({
+  id: '/previews/$publicItemId',
+  path: '/previews/$publicItemId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MentorReviewsRoute = MentorReviewsRouteImport.update({
@@ -544,6 +550,7 @@ export interface FileRoutesByFullPath {
   '/manage/operations': typeof ManageOperationsRoute
   '/manage/reviews': typeof ManageReviewsRoute
   '/mentor/reviews': typeof MentorReviewsRoute
+  '/previews/$publicItemId': typeof PreviewsPublicItemIdRoute
   '/workspace/account': typeof WorkspaceAccountRoute
   '/workspace/attempts': typeof WorkspaceAttemptsRoute
   '/workspace/courses': typeof WorkspaceCoursesRoute
@@ -626,6 +633,7 @@ export interface FileRoutesByTo {
   '/manage/operations': typeof ManageOperationsRoute
   '/manage/reviews': typeof ManageReviewsRoute
   '/mentor/reviews': typeof MentorReviewsRoute
+  '/previews/$publicItemId': typeof PreviewsPublicItemIdRoute
   '/workspace/account': typeof WorkspaceAccountRoute
   '/workspace/attempts': typeof WorkspaceAttemptsRoute
   '/workspace/courses': typeof WorkspaceCoursesRoute
@@ -709,6 +717,7 @@ export interface FileRoutesById {
   '/manage/operations': typeof ManageOperationsRoute
   '/manage/reviews': typeof ManageReviewsRoute
   '/mentor/reviews': typeof MentorReviewsRoute
+  '/previews/$publicItemId': typeof PreviewsPublicItemIdRoute
   '/workspace_/account': typeof WorkspaceAccountRoute
   '/workspace_/attempts': typeof WorkspaceAttemptsRoute
   '/workspace_/courses': typeof WorkspaceCoursesRoute
@@ -793,6 +802,7 @@ export interface FileRouteTypes {
     | '/manage/operations'
     | '/manage/reviews'
     | '/mentor/reviews'
+    | '/previews/$publicItemId'
     | '/workspace/account'
     | '/workspace/attempts'
     | '/workspace/courses'
@@ -875,6 +885,7 @@ export interface FileRouteTypes {
     | '/manage/operations'
     | '/manage/reviews'
     | '/mentor/reviews'
+    | '/previews/$publicItemId'
     | '/workspace/account'
     | '/workspace/attempts'
     | '/workspace/courses'
@@ -957,6 +968,7 @@ export interface FileRouteTypes {
     | '/manage/operations'
     | '/manage/reviews'
     | '/mentor/reviews'
+    | '/previews/$publicItemId'
     | '/workspace_/account'
     | '/workspace_/attempts'
     | '/workspace_/courses'
@@ -1040,6 +1052,7 @@ export interface RootRouteChildren {
   ManageOperationsRoute: typeof ManageOperationsRoute
   ManageReviewsRoute: typeof ManageReviewsRoute
   MentorReviewsRoute: typeof MentorReviewsRoute
+  PreviewsPublicItemIdRoute: typeof PreviewsPublicItemIdRoute
   WorkspaceAccountRoute: typeof WorkspaceAccountRoute
   WorkspaceAttemptsRoute: typeof WorkspaceAttemptsRoute
   WorkspaceCoursesRoute: typeof WorkspaceCoursesRoute
@@ -1125,6 +1138,13 @@ declare module '@tanstack/react-router' {
       path: '/workspace/account'
       fullPath: '/workspace/account'
       preLoaderRoute: typeof WorkspaceAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/previews/$publicItemId': {
+      id: '/previews/$publicItemId'
+      path: '/previews/$publicItemId'
+      fullPath: '/previews/$publicItemId'
+      preLoaderRoute: typeof PreviewsPublicItemIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mentor/reviews': {
@@ -1929,6 +1949,7 @@ const rootRouteChildren: RootRouteChildren = {
   ManageOperationsRoute: ManageOperationsRoute,
   ManageReviewsRoute: ManageReviewsRoute,
   MentorReviewsRoute: MentorReviewsRoute,
+  PreviewsPublicItemIdRoute: PreviewsPublicItemIdRoute,
   WorkspaceAccountRoute: WorkspaceAccountRoute,
   WorkspaceAttemptsRoute: WorkspaceAttemptsRoute,
   WorkspaceCoursesRoute: WorkspaceCoursesRoute,

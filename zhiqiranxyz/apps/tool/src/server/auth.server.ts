@@ -149,6 +149,7 @@ export function createAuthAdapter(
         headers: {
           cookie: request.headers.get("cookie") ?? "",
           "user-agent": request.headers.get("user-agent") ?? "",
+          "accept-language": request.headers.get("accept-language") ?? "",
           ...(method === "POST"
             ? { origin: config.authOrigin, "content-type": "application/json" }
             : {}),

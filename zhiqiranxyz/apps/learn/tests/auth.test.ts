@@ -86,7 +86,11 @@ describe("controlled central authentication protocol", () => {
     };
     const adapter = createAuthAdapter(real, transport);
     const request = new Request(real.origin + "/workspace", {
-      headers: { cookie: "zr_xyz_session=secret", "user-agent": "learn-test" },
+      headers: {
+        cookie: "zr_xyz_session=secret",
+        "user-agent": "learn-test",
+        "accept-language": "zh-CN,zh;q=0.9",
+      },
     });
     const user = await adapter.session(request);
     expect(user).not.toHaveProperty("isAdmin");
@@ -106,6 +110,11 @@ describe("controlled central authentication protocol", () => {
       "zr_xyz_session=secret",
     );
     expect(calls[1].init.method).toBe("POST");
+    for (const call of calls) {
+      expect(new Headers(call.init.headers).get("accept-language")).toBe(
+        "zh-CN,zh;q=0.9",
+      );
+    }
     expect(
       new URL(adapter.loginUrl("/workspace")).searchParams.get("returnTo"),
     ).toBe(real.origin + "/workspace");
