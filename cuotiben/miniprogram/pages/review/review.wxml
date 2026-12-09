@@ -1,0 +1,113 @@
+<view class="container">
+  <view wx:if="{{!current}}">
+    <view class="review-heading">
+      <view class="eyebrow">SPACED REPETITION</view>
+      <view class="title">今日复习</view>
+      <view class="caption">按遗忘曲线安排，先回忆再核对答案</view>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading">正在安排今日复习…</view>
+    <view wx:elif="{{items.length === 0}}" class="empty">
+      <view class="empty-symbol">✓</view>
+      <view class="empty-title">今天的复习完成了</view>
+      <view class="caption">去练一道变式题，或明天再来巩固</view>
+    </view>
+
+    <block wx:else>
+      <view class="review-summary"
+        >今天还有 <text>{{items.length}}</text> 道题需要巩固</view
+      >
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        class="card review-card"
+        data-id="{{item.id}}"
+        bindtap="startReview"
+        hover-class="review-hover"
+      >
+        <view class="space-between">
+          <text class="subject-label"
+            >{{item.subject}}<text wx:if="{{item.grade}}">
+              · {{item.grade}}</text
+            ></text
+          >
+          <text class="caption">{{item.reviewCount}} 次复习</text>
+        </view>
+        <view class="review-question">{{item.summary}}</view>
+        <view class="space-between">
+          <text class="stars">{{item.difficultyStars}}</text>
+          <text class="start-text">开始回忆 ›</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:else class="active-review">
+    <view class="space-between review-progress">
+      <button class="text-button" bindtap="cancelReview">‹ 返回列表</button>
+      <text class="caption">剩余 {{items.length}} 道</text>
+    </view>
+    <view class="card review-active-card">
+      <view class="row gap">
+        <text class="subject-label">{{current.subject}}</text>
+        <text class="stars">{{current.difficultyStars}}</text>
+      </view>
+      <view class="question-text active-question"
+        >{{current.questionText}}</view
+      >
+      <view class="wrap">
+        <text wx:for="{{current.knowledgePoints}}" wx:key="*this" class="tag"
+          >{{item}}</text
+        >
+      </view>
+    </view>
+
+    <view wx:if="{{!showAnswer}}" class="recall-card">
+      <view class="recall-title">先在心里回忆答案和思路</view>
+      <view class="caption">尽量说出关键步骤，再核对解析</view>
+      <button class="primary-button" bindtap="revealAnswer">查看答案</button>
+    </view>
+
+    <block wx:else>
+      <view class="card answer-reveal">
+        <view class="answer-label">参考答案</view>
+        <view class="question-text">{{current.answerText || '暂未填写'}}</view>
+        <view class="divider"></view>
+        <view class="answer-label">解析</view>
+        <view class="question-text">{{current.analysis || '暂未填写'}}</view>
+        <button
+          class="text-button detail-link"
+          data-id="{{current.id}}"
+          bindtap="goDetail"
+        >
+          查看原图和完整详情 ›
+        </button>
+      </view>
+      <view class="review-question-label">这次能独立回忆出来吗？</view>
+      <view class="review-actions">
+        <button
+          class="review-again"
+          disabled="{{submitting}}"
+          data-remembered="{{false}}"
+          bindtap="submitReview"
+        >
+          仍不熟练
+        </button>
+        <button
+          class="review-remembered"
+          disabled="{{submitting}}"
+          data-remembered="{{true}}"
+          bindtap="submitReview"
+        >
+          已经掌握
+        </button>
+      </view>
+    </block>
+  </view>
+  <view class="safe-bottom"></view>
+  <phone-registration
+    visible="{{showPhoneRegistration}}"
+    required="{{true}}"
+    bindcomplete="onPhoneComplete"
+  />
+</view>

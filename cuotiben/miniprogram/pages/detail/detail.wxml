@@ -1,0 +1,173 @@
+<view class="container" wx:if="{{question}}">
+  <view class="detail-heading">
+    <view class="row gap wrap">
+      <text class="subject-pill">{{question.subject}}</text>
+      <text wx:if="{{question.grade}}" class="caption">{{question.grade}}</text>
+      <text class="mastery-text">{{question.masteryText}}</text>
+    </view>
+    <view class="detail-date">收录于 {{question.createdText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="space-between">
+      <view class="section-title">原题</view>
+      <text class="stars">{{question.difficultyStars}}</text>
+    </view>
+    <image
+      wx:if="{{imagePath}}"
+      class="original-image"
+      src="{{imagePath}}"
+      mode="widthFix"
+      bindtap="previewImage"
+    />
+    <view wx:if="{{!editing}}" class="question-text detail-question"
+      >{{question.questionText}}</view
+    >
+    <textarea
+      wx:else
+      class="textarea edit-textarea"
+      value="{{question.questionText}}"
+      data-field="questionText"
+      bindinput="onEditInput"
+      auto-height
+      maxlength="30000"
+    />
+    <view class="wrap tags" wx:if="{{question.knowledgePoints.length}}">
+      <text wx:for="{{question.knowledgePoints}}" wx:key="*this" class="tag"
+        >{{item}}</text
+      >
+    </view>
+    <view wx:if="{{question.source}}" class="caption"
+      >来源：{{question.source}}</view
+    >
+  </view>
+
+  <view wx:if="{{question.wrongAnswer || editing}}" class="card wrong-card">
+    <view class="section-title">我的错误答案</view>
+    <view wx:if="{{!editing}}" class="question-text"
+      >{{question.wrongAnswer || '未填写'}}</view
+    >
+    <textarea
+      wx:else
+      class="textarea"
+      value="{{question.wrongAnswer}}"
+      data-field="wrongAnswer"
+      bindinput="onEditInput"
+      auto-height
+      maxlength="10000"
+    />
+    <view wx:if="{{question.mistakeAnalysis && !editing}}">
+      <view class="divider"></view>
+      <view class="section-title">错因分析</view>
+      <view class="question-text">{{question.mistakeAnalysis}}</view>
+    </view>
+  </view>
+
+  <view class="card answer-card">
+    <view class="space-between" bindtap="toggleAnswer">
+      <view class="section-title answer-title">答案与解析</view>
+      <text class="text-button">{{showAnswer ? '收起' : '查看'}}</text>
+    </view>
+    <view wx:if="{{showAnswer}}">
+      <view class="answer-block">
+        <view class="answer-label">参考答案</view>
+        <view wx:if="{{!editing}}" class="question-text"
+          >{{question.answerText || '暂未填写'}}</view
+        >
+        <textarea
+          wx:else
+          class="textarea"
+          value="{{question.answerText}}"
+          data-field="answerText"
+          bindinput="onEditInput"
+          auto-height
+          maxlength="30000"
+        />
+      </view>
+      <view class="answer-block">
+        <view class="answer-label">分步解析</view>
+        <view wx:if="{{!editing}}" class="question-text"
+          >{{question.analysis || '暂未填写'}}</view
+        >
+        <textarea
+          wx:else
+          class="textarea"
+          value="{{question.analysis}}"
+          data-field="analysis"
+          bindinput="onEditInput"
+          auto-height
+          maxlength="30000"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{question.notes || editing}}" class="card">
+    <view class="section-title">我的笔记</view>
+    <view wx:if="{{!editing}}" class="question-text"
+      >{{question.notes || '暂无笔记'}}</view
+    >
+    <textarea
+      wx:else
+      class="textarea"
+      value="{{question.notes}}"
+      data-field="notes"
+      bindinput="onEditInput"
+      auto-height
+      maxlength="10000"
+      placeholder="记录自己的理解"
+    />
+  </view>
+
+  <view wx:if="{{!editing}}" class="practice-entry" bindtap="goPractice">
+    <view class="practice-icon">↻</view>
+    <view class="flex-1">
+      <view class="practice-title">举一反三</view>
+      <view class="caption">生成同类变式题，检验是否真正掌握</view>
+    </view>
+    <view class="chevron">›</view>
+  </view>
+
+  <view wx:if="{{editing}}" class="edit-actions">
+    <button class="secondary-button flex-1" bindtap="cancelEdit">取消</button>
+    <button
+      class="primary-button flex-1"
+      loading="{{saving}}"
+      disabled="{{saving}}"
+      bindtap="saveEdit"
+    >
+      保存修改
+    </button>
+  </view>
+  <button wx:else class="secondary-button edit-button" bindtap="startEdit">
+    编辑题目与笔记
+  </button>
+
+  <view wx:if="{{records.length}}" class="history-section">
+    <view class="section-title">最近练习</view>
+    <view wx:for="{{records}}" wx:key="id" class="card history-card">
+      <view class="space-between">
+        <text
+          class="history-result {{item.isCorrect ? 'correct' : 'incorrect'}}"
+          >{{item.isCorrect ? '回答正确' : '仍需巩固'}}</text
+        >
+        <text class="caption">{{item.date}}</text>
+      </view>
+      <view class="history-question">{{item.questionText}}</view>
+      <view class="caption">我的作答：{{item.userAnswer}}</view>
+      <view wx:if="{{item.feedback}}" class="history-feedback"
+        >{{item.feedback}}</view
+      >
+    </view>
+  </view>
+
+  <view class="review-info"
+    >下次复习：{{question.reviewText}} · 已完成 {{question.reviewCount}}
+    次有效复习</view
+  >
+  <button class="text-button delete-button" bindtap="deleteQuestion">
+    删除这道错题
+  </button>
+  <view class="safe-bottom"></view>
+</view>
+<view wx:elif="{{loading}}" class="loading">正在加载题目…</view>

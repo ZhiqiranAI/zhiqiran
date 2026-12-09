@@ -17,6 +17,7 @@ function target(name, relativePath) {
 }
 
 export const rootTaskTargets = [
+  target("cuotiben", "cuotiben"),
   target("zhiqiran-shared", "zhiqiran-shared"),
   target("zhiqiran-components", "zhiqiran-components"),
   target("ideatone", "ideatone"),

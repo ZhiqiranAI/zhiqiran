@@ -1,0 +1,47 @@
+<view wx:if="{{visible}}" class="phone-mask" catchtouchmove="noop">
+  <view class="phone-dialog" role="dialog" aria-label="绑定手机号">
+    <view class="phone-icon">✓</view>
+    <view class="phone-title"
+      >{{required ? '完善账号信息' : '更换手机号'}}</view
+    >
+    <view class="phone-description"
+      >请选择要绑定到错题本账号的手机号，手机号仅用于账号识别。</view
+    >
+
+    <button
+      class="primary-button wechat-phone-button"
+      open-type="getPhoneNumber"
+      bindgetphonenumber="onWechatPhone"
+      disabled="{{submitting}}"
+    >
+      使用微信绑定手机号
+    </button>
+
+    <view class="phone-divider"
+      ><view></view><text>或使用新手机号</text><view></view
+    ></view>
+    <input
+      class="phone-input"
+      type="text"
+      value="{{manualPhone}}"
+      bindinput="onManualInput"
+      bindconfirm="submitManual"
+      confirm-type="done"
+      maxlength="20"
+      placeholder="输入手机号，可包含国际区号"
+      disabled="{{submitting}}"
+    />
+    <button
+      class="secondary-button manual-phone-button"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="submitManual"
+    >
+      确认使用此手机号
+    </button>
+    <view wx:if="{{errorMessage}}" class="phone-error">{{errorMessage}}</view>
+    <button wx:if="{{!required}}" class="phone-cancel" bindtap="close">
+      暂不更换
+    </button>
+  </view>
+</view>

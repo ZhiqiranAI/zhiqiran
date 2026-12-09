@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="profile-hero">
+    <view class="avatar">{{user.nickname ? '学' : '我'}}</view>
+    <view class="profile-name">{{user.nickname || '微信用户'}}</view>
+    <view class="profile-caption">认真整理，也要认真复习</view>
+  </view>
+
+  <view class="stats-card">
+    <view class="stat-item"
+      ><view class="profile-number">{{stats.total}}</view
+      ><view class="caption">全部错题</view></view
+    >
+    <view class="stat-item"
+      ><view class="profile-number">{{stats.learningCount}}</view
+      ><view class="caption">复习中</view></view
+    >
+    <view class="stat-item"
+      ><view class="profile-number">{{stats.masteredCount}}</view
+      ><view class="caption">已掌握</view></view
+    >
+    <view class="stat-item"
+      ><view class="profile-number accent-number">{{stats.practicedToday}}</view
+      ><view class="caption">今日练习</view></view
+    >
+  </view>
+
+  <view class="card">
+    <view class="section-title">学习闭环</view>
+    <view class="feature-row"
+      ><text class="feature-index">01</text
+      ><view
+        ><view class="feature-title">AI 识别与错因分析</view
+        ><view class="caption">由阿里云百炼配置模型提供支持</view></view
+      ></view
+    >
+    <view class="feature-row"
+      ><text class="feature-index">02</text
+      ><view
+        ><view class="feature-title">举一反三</view
+        ><view class="caption">生成同类变式题并自动判题</view></view
+      ></view
+    >
+    <view class="feature-row"
+      ><text class="feature-index">03</text
+      ><view
+        ><view class="feature-title">间隔复习</view
+        ><view class="caption"
+          >根据掌握情况安排 1、2、4、7、15、30 天复习</view
+        ></view
+      ></view
+    >
+  </view>
+
+  <view class="card connection-card">
+    <view class="space-between"
+      ><text class="muted">服务状态</text
+      ><text class="connection-status"
+        >{{health.status || '检查中'}}</text
+      ></view
+    >
+    <view class="space-between connection-line"
+      ><text class="muted">绑定手机号</text
+      ><view
+        ><text>{{user.phoneNumber || '未绑定'}}</text
+        ><text class="phone-change" bindtap="changePhone"
+          >{{user.phoneNumber ? '更换' : '去绑定'}}</text
+        ></view
+      ></view
+    >
+    <view class="space-between connection-line"
+      ><text class="muted">API 地址</text
+      ><text class="api-address">{{apiLabel}}</text></view
+    >
+    <view class="space-between"
+      ><text class="muted">数据存储</text
+      ><text>阿里云 RDS PostgreSQL</text></view
+    >
+  </view>
+
+  <button
+    class="secondary-button refresh-button"
+    loading="{{refreshing}}"
+    disabled="{{refreshing}}"
+    bindtap="refreshLogin"
+  >
+    重新登录
+  </button>
+  <view class="version">错题本 · 让错误有价值</view>
+  <view class="safe-bottom"></view>
+  <phone-registration
+    visible="{{showPhoneRegistration}}"
+    required="{{phoneRequired}}"
+    bindcomplete="onPhoneComplete"
+    bindclose="closePhoneRegistration"
+  />
+</view>

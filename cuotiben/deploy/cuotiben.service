@@ -1,0 +1,24 @@
+[Unit]
+Description=Cuotiben WeChat Mini Program API
+After=network.target
+
+[Service]
+Type=simple
+User=cuotiben
+Group=cuotiben
+WorkingDirectory=/opt/zhiqiran/cuotiben
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+EnvironmentFile=/etc/cuotiben/cuotiben.env
+ExecStart=/usr/bin/node /opt/zhiqiran/cuotiben/server/index.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=/opt/zhiqiran
+
+[Install]
+WantedBy=multi-user.target

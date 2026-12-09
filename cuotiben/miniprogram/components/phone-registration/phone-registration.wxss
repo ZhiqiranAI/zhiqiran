@@ -1,0 +1,83 @@
+.phone-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44rpx;
+  background: rgba(20, 30, 25, 0.55);
+}
+.phone-dialog {
+  width: 100%;
+  max-width: 640rpx;
+  padding: 40rpx 34rpx 28rpx;
+  border-radius: 30rpx;
+  background: #ffffff;
+  box-shadow: 0 24rpx 80rpx rgba(18, 36, 27, 0.2);
+}
+.phone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 24rpx;
+  background: #e8f2ec;
+  color: #27614f;
+  font-size: 38rpx;
+}
+.phone-title {
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+.phone-description {
+  margin: 14rpx 8rpx 30rpx;
+  color: #7a837c;
+  text-align: center;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+.wechat-phone-button,
+.manual-phone-button {
+  width: 100%;
+}
+.phone-divider {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin: 30rpx 0 22rpx;
+  color: #949a94;
+  font-size: 23rpx;
+}
+.phone-divider view {
+  flex: 1;
+  height: 1rpx;
+  background: #e6eae5;
+}
+.phone-input {
+  height: 88rpx;
+  padding: 20rpx 24rpx;
+  border: 2rpx solid #e0e6df;
+  border-radius: 18rpx;
+  background: #f7f8f5;
+  font-size: 28rpx;
+}
+.manual-phone-button {
+  margin-top: 18rpx;
+}
+.phone-error {
+  margin-top: 20rpx;
+  color: #b35643;
+  text-align: center;
+  font-size: 24rpx;
+}
+.phone-cancel {
+  margin: 24rpx auto 0;
+  padding: 8rpx 24rpx;
+  background: transparent;
+  color: #7f8780;
+  font-size: 25rpx;
+}

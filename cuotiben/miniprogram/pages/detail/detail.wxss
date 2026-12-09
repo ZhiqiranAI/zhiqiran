@@ -1,0 +1,122 @@
+.detail-heading {
+  margin: 12rpx 6rpx 26rpx;
+}
+.subject-pill {
+  color: #285e4e;
+  background: #e6f0eb;
+  padding: 5rpx 18rpx;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+}
+.mastery-text {
+  color: #a36538;
+  font-size: 24rpx;
+}
+.detail-date {
+  color: #929790;
+  font-size: 23rpx;
+  margin-top: 12rpx;
+}
+.detail-question {
+  font-size: 31rpx;
+}
+.original-image {
+  display: block;
+  width: 100%;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  background: #f0f1ed;
+}
+.tags {
+  margin-top: 24rpx;
+}
+.answer-title {
+  margin-bottom: 0;
+}
+.answer-block {
+  margin-top: 26rpx;
+}
+.answer-label {
+  color: #28604f;
+  font-weight: 650;
+  margin-bottom: 10rpx;
+}
+.edit-textarea {
+  min-height: 240rpx;
+}
+.practice-entry {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  color: #ffffff;
+  background: linear-gradient(120deg, #b86536, #d18a4c);
+  border-radius: 26rpx;
+}
+.practice-entry .caption {
+  color: #fae7d9;
+}
+.practice-icon {
+  width: 70rpx;
+  height: 70rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 22rpx;
+  font-size: 38rpx;
+  margin-right: 20rpx;
+}
+.practice-title {
+  font-size: 31rpx;
+  font-weight: 650;
+}
+.chevron {
+  font-size: 48rpx;
+}
+.edit-actions {
+  display: flex;
+  gap: 18rpx;
+}
+.edit-button {
+  width: 100%;
+}
+.history-section {
+  margin-top: 40rpx;
+}
+.history-card {
+  padding: 24rpx;
+}
+.history-result {
+  font-weight: 650;
+}
+.correct {
+  color: #2f725c;
+}
+.incorrect {
+  color: #b25d39;
+}
+.history-question {
+  max-height: 145rpx;
+  overflow: hidden;
+  margin: 16rpx 0;
+}
+.history-feedback {
+  margin-top: 14rpx;
+  color: #59665d;
+  background: #f5f7f3;
+  padding: 16rpx;
+  border-radius: 12rpx;
+  font-size: 25rpx;
+}
+.review-info {
+  text-align: center;
+  color: #8b918b;
+  font-size: 23rpx;
+  margin: 34rpx 0 18rpx;
+}
+.delete-button {
+  display: block;
+  color: #b56b60;
+  margin: 0 auto;
+}

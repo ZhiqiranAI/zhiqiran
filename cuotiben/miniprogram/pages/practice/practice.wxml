@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="practice-heading">
+    <view class="eyebrow">SIMILAR QUESTION</view>
+    <view class="title">举一反三</view>
+    <view class="caption">先独立作答，再查看答案和 AI 反馈</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading practice-loading">
+    <view class="thinking-symbol">···</view>
+    <view>正在根据原题生成变式题</view>
+    <view class="caption">通常需要几秒钟，请稍候</view>
+  </view>
+
+  <block wx:elif="{{practice}}">
+    <view class="card practice-question-card">
+      <view class="question-number">变式题</view>
+      <view class="question-text practice-question"
+        >{{practice.questionText}}</view
+      >
+    </view>
+
+    <view class="card" wx:if="{{!result}}">
+      <view class="form-label">我的答案</view>
+      <textarea
+        class="textarea answer-input"
+        value="{{userAnswer}}"
+        bindinput="onAnswerInput"
+        placeholder="写下答案和必要的解题过程"
+        auto-height
+        maxlength="10000"
+      />
+      <button
+        class="primary-button submit-button"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bindtap="submit"
+      >
+        提交并由 AI 判题
+      </button>
+    </view>
+
+    <view wx:if="{{result}}" id="practice-result">
+      <view
+        class="result-banner {{result.record.isCorrect ? 'result-correct' : 'result-wrong'}}"
+      >
+        <view class="result-symbol"
+          >{{result.record.isCorrect ? '✓' : '↻'}}</view
+        >
+        <view>
+          <view class="result-title"
+            >{{result.record.isCorrect ? '回答正确' : '再巩固一下'}}</view
+          >
+          <view class="result-subtitle"
+            >{{result.record.isCorrect ? '掌握程度已更新，继续保持' :
+            '已为你安排尽快复习'}}</view
+          >
+        </view>
+      </view>
+      <view class="card">
+        <view class="section-title">AI 点评</view>
+        <view class="question-text">{{result.record.feedback}}</view>
+      </view>
+      <view class="card">
+        <view class="answer-label">参考答案</view>
+        <view class="question-text answer-content"
+          >{{result.record.answerText}}</view
+        >
+        <view class="divider"></view>
+        <view class="answer-label">解题思路</view>
+        <view class="question-text">{{result.record.analysis}}</view>
+      </view>
+      <button class="primary-button" bindtap="generate">再练一道</button>
+      <button class="secondary-button back-button" bindtap="backToDetail">
+        返回原题
+      </button>
+    </view>
+  </block>
+
+  <view wx:elif="{{!loading}}" class="empty">
+    <view class="empty-symbol">!</view>
+    <view>暂时无法生成练习</view>
+    <button class="secondary-button retry-button" bindtap="generate">
+      重新生成
+    </button>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

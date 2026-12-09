@@ -1,0 +1,203 @@
+<view class="container">
+  <view class="page-heading">
+    <view class="eyebrow">NEW QUESTION</view>
+    <view class="title">记录错题</view>
+    <view class="caption">先录入，再由 AI 识别、解答，最后校对保存</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">1. 题目信息</view>
+    <view class="photo-actions">
+      <button class="photo-button" bindtap="chooseImage" data-source="camera">
+        <text class="photo-icon">◎</text>拍照识题
+      </button>
+      <button class="photo-button" bindtap="chooseImage" data-source="album">
+        <text class="photo-icon">▧</text>从相册选择
+      </button>
+    </view>
+    <view wx:if="{{imagePath}}" class="image-preview">
+      <image src="{{imagePath}}" mode="widthFix" bindtap="previewImage" />
+      <button class="remove-image" bindtap="removeImage">移除原图</button>
+    </view>
+    <view class="form-item">
+      <text class="form-label"
+        >题目文字 <text class="caption">（拍照后也可补充）</text></text
+      >
+      <textarea
+        class="textarea"
+        data-field="questionText"
+        value="{{questionText}}"
+        bindinput="onInput"
+        placeholder="输入题目，或与照片一起提交"
+        auto-height
+        maxlength="30000"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label">我的错误答案</text>
+      <textarea
+        class="textarea short-textarea"
+        data-field="wrongAnswer"
+        value="{{wrongAnswer}}"
+        bindinput="onInput"
+        placeholder="可选，AI 会据此分析错因"
+        auto-height
+        maxlength="10000"
+      />
+    </view>
+    <view class="two-columns">
+      <view class="form-item">
+        <text class="form-label">学科</text>
+        <picker
+          range="{{subjects}}"
+          value="{{subjectIndex}}"
+          bindchange="onSubjectChange"
+        >
+          <view class="picker space-between"
+            >{{subjects[subjectIndex]}}<text class="picker-arrow">⌄</text></view
+          >
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">年级</text>
+        <input
+          class="input"
+          data-field="grade"
+          value="{{grade}}"
+          bindinput="onInput"
+          placeholder="如：初二"
+          maxlength="30"
+        />
+      </view>
+    </view>
+    <view class="two-columns">
+      <view class="form-item">
+        <text class="form-label">来源</text>
+        <input
+          class="input"
+          data-field="source"
+          value="{{source}}"
+          bindinput="onInput"
+          placeholder="如：期中考试"
+          maxlength="100"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">笔记</text>
+        <input
+          class="input"
+          data-field="notes"
+          value="{{notes}}"
+          bindinput="onInput"
+          placeholder="可选"
+          maxlength="10000"
+        />
+      </view>
+    </view>
+    <button
+      class="primary-button {{analyzing ? 'button-disabled' : ''}}"
+      loading="{{analyzing}}"
+      disabled="{{analyzing}}"
+      bindtap="analyze"
+    >
+      AI 识别并解析
+    </button>
+    <button
+      wx:if="{{!analysis && questionText}}"
+      class="text-button direct-save"
+      disabled="{{saving}}"
+      data-direct="{{true}}"
+      bindtap="save"
+    >
+      不调用 AI，直接保存
+    </button>
+  </view>
+
+  <view wx:if="{{analysis}}" id="analysis-result" class="card analysis-card">
+    <view class="section-title">2. 校对 AI 解析</view>
+    <view class="notice">请核对题目和答案，必要时直接修改后再保存。</view>
+    <view class="form-item analysis-field">
+      <text class="form-label">完整题目</text>
+      <textarea
+        class="textarea"
+        value="{{analysis.questionText}}"
+        data-key="questionText"
+        bindinput="onAnalysisInput"
+        auto-height
+        maxlength="30000"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label">参考答案</text>
+      <textarea
+        class="textarea short-textarea"
+        value="{{analysis.answerText}}"
+        data-key="answerText"
+        bindinput="onAnalysisInput"
+        auto-height
+        maxlength="30000"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label">分步解析</text>
+      <textarea
+        class="textarea"
+        value="{{analysis.analysis}}"
+        data-key="analysis"
+        bindinput="onAnalysisInput"
+        auto-height
+        maxlength="30000"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label">错因分析</text>
+      <textarea
+        class="textarea short-textarea"
+        value="{{analysis.mistakeAnalysis}}"
+        data-key="mistakeAnalysis"
+        bindinput="onAnalysisInput"
+        auto-height
+        maxlength="10000"
+      />
+    </view>
+    <view class="form-item">
+      <text class="form-label"
+        >知识点 <text class="caption">（用顿号分隔）</text></text
+      >
+      <input
+        class="input"
+        value="{{knowledgeText}}"
+        bindinput="onKnowledgeInput"
+      />
+    </view>
+    <view class="space-between difficulty-row">
+      <text class="form-label">题目难度</text>
+      <view class="row gap">
+        <button
+          class="difficulty-button"
+          data-delta="-1"
+          bindtap="changeDifficulty"
+        >
+          −
+        </button>
+        <text class="stars difficulty-stars">{{analysis.difficulty}} 星</text>
+        <button
+          class="difficulty-button"
+          data-delta="1"
+          bindtap="changeDifficulty"
+        >
+          ＋
+        </button>
+      </view>
+    </view>
+    <button
+      class="primary-button {{saving ? 'button-disabled' : ''}}"
+      loading="{{saving}}"
+      disabled="{{saving}}"
+      bindtap="save"
+    >
+      确认并保存到错题本
+    </button>
+  </view>
+  <view class="safe-bottom"></view>
+</view>

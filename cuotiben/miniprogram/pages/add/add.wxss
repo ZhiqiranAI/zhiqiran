@@ -1,0 +1,93 @@
+.page-heading {
+  margin: 18rpx 8rpx 30rpx;
+}
+.page-heading .title {
+  margin: 6rpx 0 12rpx;
+}
+.photo-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 28rpx;
+}
+.photo-button {
+  flex: 1;
+  min-width: 0;
+  height: 112rpx;
+  background: #edf4f0;
+  color: #285e4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border-radius: 20rpx;
+  font-size: 27rpx;
+  padding: 0;
+}
+.photo-icon {
+  font-size: 38rpx;
+}
+.image-preview {
+  position: relative;
+  margin-bottom: 28rpx;
+}
+.image-preview image {
+  display: block;
+  width: 100%;
+  max-height: 700rpx;
+  border-radius: 18rpx;
+  background: #eef0eb;
+}
+.remove-image {
+  position: absolute;
+  right: 16rpx;
+  top: 16rpx;
+  background: rgba(27, 37, 31, 0.75);
+  color: #ffffff;
+  font-size: 22rpx;
+  padding: 8rpx 18rpx;
+  line-height: 1.5;
+  border-radius: 12rpx;
+}
+.short-textarea {
+  min-height: 120rpx;
+}
+.two-columns {
+  display: flex;
+  gap: 18rpx;
+}
+.two-columns > view {
+  flex: 1;
+  min-width: 0;
+}
+.direct-save {
+  margin: 24rpx auto 0;
+}
+.analysis-card {
+  border-top: 8rpx solid #d78c4d;
+}
+.analysis-field {
+  margin-top: 28rpx;
+}
+.difficulty-row {
+  margin-bottom: 30rpx;
+}
+.difficulty-row .form-label {
+  margin: 0;
+}
+.difficulty-button {
+  width: 64rpx;
+  height: 58rpx;
+  padding: 0;
+  margin: 0;
+  background: #edf1ec;
+  color: #315c4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  font-size: 32rpx;
+}
+.difficulty-stars {
+  min-width: 90rpx;
+  text-align: center;
+}

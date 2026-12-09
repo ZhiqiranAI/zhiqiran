@@ -1,4 +1,5 @@
 packages:
+  - cuotiben
   - zhiqiran-shared
   - zhiqiran-shared/packages/*
   - zhiqiranai

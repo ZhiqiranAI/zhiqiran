@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/review/review",
+    "pages/profile/profile",
+    "pages/add/add",
+    "pages/detail/detail",
+    "pages/practice/practice"
+  ],
+  "window": {
+    "navigationBarTitleText": "错题本",
+    "navigationBarBackgroundColor": "#f7f8f5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8f5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7b807b",
+    "selectedColor": "#195b4b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "错题本" },
+      { "pagePath": "pages/review/review", "text": "今日复习" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
