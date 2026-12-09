@@ -13,18 +13,28 @@ export const Route = createFileRoute("/previews/$publicItemId")({
       markdown: course.preview.paragraphs.join("\n\n"),
     };
   },
+  head: ({ loaderData }) => ({
+    meta: loaderData ? [{ title: `${loaderData.title} · 知其然学习` }] : [],
+  }),
   component: PublicPreview,
 });
 
 function PublicPreview() {
   const { title, markdown } = Route.useLoaderData();
   return (
-    <main>
-      <article>
-        <h1>{title} · 公开试读</h1>
-        <SafeMarkdown source={markdown} />
+    <main className="learn-preview">
+      <a className="learn-back-link" href="/#previews">
+        <span aria-hidden="true">←</span> 返回公开试读
+      </a>
+      <article className="learn-preview-article">
+        <div className="learn-preview-heading">
+          <p className="learn-kicker">公开试读</p>
+          <h1>{title}</h1>
+        </div>
+        <div className="learn-preview-body">
+          <SafeMarkdown source={markdown} />
+        </div>
       </article>
-      <a href="/">返回学习入口</a>
     </main>
   );
 }

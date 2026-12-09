@@ -44,7 +44,22 @@ try {
   assert.ok(ready, "Fixture server failed to start: " + logs);
   const home = await call("/");
   assert.equal(home.status, 200);
-  assert.match(await home.text(), /从理解，到独立完成/);
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /<html lang="zh-CN"/);
+  assert.match(homeHtml, /到独立完成/);
+  assert.match(homeHtml, /id="previews"/);
+  for (const [previewPath, title] of [
+    ["/previews/sample-inquiry-welcome", "资料核对合成样课"],
+    ["/previews/sample-planning-welcome", "项目计划合成样课"],
+  ]) {
+    assert.ok(homeHtml.includes(`href="${previewPath}"`), previewPath);
+    const preview = await call(previewPath);
+    assert.equal(preview.status, 200, previewPath);
+    const previewHtml = await preview.text();
+    assert.ok(previewHtml.includes(`<h1>${title}</h1>`), previewPath);
+    assert.match(previewHtml, /href="\/#previews"/);
+  }
+  assert.equal((await call("/previews/unknown-sample")).status, 404);
   assert.equal((await call("/api/workspace")).status, 401);
   assert.equal((await call("/api/learner/assessments")).status, 401);
   assert.equal((await call("/api/learner/remediation")).status, 401);
